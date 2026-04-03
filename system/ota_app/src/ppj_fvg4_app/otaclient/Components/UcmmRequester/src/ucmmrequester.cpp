@@ -1163,7 +1163,11 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             // std::ignore = sleep(2);
             // need to set flag to distinguish StartUpdate/StartRevert/StartActivate phase as we do activate in Update mode now
             Log_Info(m_paraRef.log) << "set ota mode to OTA_MODE_REQUEST";
-            (void)system("echo ABFC > /ota/ota_mode_signature.txt");
+            const Int32 ret = system("echo ABFC > /ota/ota_mode_signature.txt"); //PRQA S 3160, 5024, 5031, 5368
+            if (ret != 0)
+            {
+                Log_Error(m_paraRef.log) << "Write ABFC to ota_mode_signature.txt failed!";
+            }
             OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, false);
             //Enable the active flag
             OtaPersistence::setStartActivateFlag(m_paraRef.persistence, true);
