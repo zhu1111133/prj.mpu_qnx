@@ -47,7 +47,7 @@ jobs:
 
     steps:
       - name: 📥 Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v3
         with:
           sparse-checkout: tools/fetch-pr-jira-data-between-two-commits
           sparse-checkout-cone-mode: true
@@ -123,7 +123,7 @@ jobs:
 
       - name: 📤 Upload output files
         if: success()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v3
         with:
           name: pr-jira-data-output
           path: |
