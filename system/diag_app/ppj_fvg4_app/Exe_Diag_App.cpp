@@ -221,10 +221,10 @@ void CyclicCheckAndSetFlag()
 #define MODULE_NAME         "Exe_Diag_App"
 
 //#define SMP_1KB_LEN		    (1024)/**< sample send and recv data length*/
-constexpr uint32_t kSmp4KbLen{1024U * 4U}; /**< sample send and recv data length*/
+constexpr uint32_t kSmp4KbLen{1024U * 4U}; //PRQA S 2300 /**< sample send and recv data length*/
 //#define PAYLOAD_LENGTH      4
 //#define SMP_TIMEOUT_VAL		(1000)/**< sample recv timeout value*/
-constexpr unsigned int kSmpSleep1S{1U}; /**< sample sleep 1s*/
+constexpr unsigned int kSmpSleep1S{1U}; //PRQA S 2300 /**< sample sleep 1s*/
 //#define SMP_SLEEP_10S       (10u)/**< sample sleep 10s*/
 //#define SMP_100CNT          (100u)/**< sample 100 counts*/
 //#define SMP_CHAN_NUM        (2)/**< sample channel number*/
@@ -236,7 +236,7 @@ constexpr unsigned int kSmpSleep1S{1U}; /**< sample sleep 1s*/
 //#define CONTROL_MSG_START   "start"
 //#define CONTROL_MSG_STOP    "stop"
 //#define SMP_RUN_TIME        (600u)/**< sample run time, unit: s*/
-constexpr int32_t kResTimeoutVal{1800}; /**< recv timeout value*/
+constexpr int32_t kResTimeoutVal{1800}; //PRQA S 2300 /**< recv timeout value*/
 
 #pragma clang diagnostic push                    //PRQA S 1040
 #pragma clang diagnostic ignored "-Wconversion"  //PRQA S 1040
@@ -271,7 +271,7 @@ static ipcfhal_chan_t ipcf_generic_ch_tx;
 static bool flag_initialized_tx = false;
 //PRQA S 2400, 2300, 2313, 4102 --
 
-//PRQA S 2000, 4290, 3000, 3230 4074, 3363 ++
+// PRQA S 2000, 4290, 3000, 3230, 4074, 3363 ++
 static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 {
     int retry_count = 5;
@@ -289,7 +289,7 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 
     return 0;
 }
-//PRQA S 2000, 4290, 3000, 3230 4074, 3363 --
+//PRQA S 2000, 4290, 3000, 3230, 4074, 3363 --
 
 namespace Executable
 {
