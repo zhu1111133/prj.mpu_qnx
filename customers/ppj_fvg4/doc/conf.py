@@ -33,6 +33,9 @@ from das_metamodel.needs import REQ as requirement
 from das_metamodel import DAS
 # NOT intended to be overwritten, but extendable.
 
+# -- Project information -----------------------------------------------------
+project = "prj-mpu-qnx-ppj-fvg4"
+
 # path config
 mpu_repo = str(Path(subprocess.check_output("git rev-parse --show-toplevel".split()).decode().strip()))
 build_path = Path(f"{mpu_repo}/tools/docs/build/")
@@ -122,16 +125,12 @@ myst_enable_extensions = ["colon_fence", "attrs_inline"]
 myst_heading_anchors = 4
 # Needs
 needs_build_json = True
-# Use the PPJ FVG4-specific index.rst as the master document so that
-# "PPJ_PVG4 project documentation!" appears on the generated index.html.
 master_doc = "index"
 needs_id_regex = "^[A-Za-z0-9_]{5,}"  # Allow variants to be lowercase
 # Include the ppj_fvg4-specific docs and symlinked trees Sphinx should see
 include_patterns = [
     "index.rst",
     "doc/**",
-    #"customers/ppj_fvg4/index.rst",
-    # Customer doc symlinks under customers/ppj_fvg4/
     "doc_symlink/tools/taco_mpu/docs/**",
     "doc_symlink/system/persistency_manager/doc/**",
     "doc_symlink/system/security/doc/**",
@@ -143,6 +142,8 @@ include_patterns = [
     "test/test_management/**",
     # Customer-specific OTA docs
     "ota/doc/**",
+    "diag/doc/**",
+    "aracom_gw/doc/**",
 
 ]
 

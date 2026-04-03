@@ -21,6 +21,8 @@ echo "Repository root: $REPO_ROOT"
 SPHINX_DOC_PATH="$REPO_ROOT/tools/docs/source"
 BUILD_DIR="${BUILD_DIR:-$REPO_ROOT/.build/html}"
 
+# Default change directory is repo root; overridden per customer
+CHANGE_DIR="$REPO_ROOT"
 
 case "$1" in
     --ppj_fvg4)
@@ -29,37 +31,43 @@ case "$1" in
         BUILD_DIR=".build"
         ;;
     --isuzu)
-        CHANGE_DIR="$REPO_ROOT/customers/isuzu"
+        CHANGE_DIR="$REPO_ROOT/customers/cpj_isuzu"
         SPHINX_DOC_PATH="doc"
-        BUILD_DIR=".build
+        BUILD_DIR=".build"
         ;;
     --nissan)
-        CHANGE_DIR="$REPO_ROOT/customers/nissan"
+        CHANGE_DIR="$REPO_ROOT/customers/cpj_nissan"
         SPHINX_DOC_PATH="doc"
-        BUILD_DIR=".build
+        BUILD_DIR=".build"
         ;;
     --msil)
-        CHANGE_DIR="$REPO_ROOT/customers/msil"
+        CHANGE_DIR="$REPO_ROOT/customers/cpj_msil"
         SPHINX_DOC_PATH="doc"
-        BUILD_DIR=".build
+        BUILD_DIR=".build"
         ;;
     --byd)
-        CHANGE_DIR="$REPO_ROOT/customers/byd"
+        CHANGE_DIR="$REPO_ROOT/customers/cpj_byd"
         SPHINX_DOC_PATH="doc"
-        BUILD_DIR=".build
+        BUILD_DIR=".build"
         ;;
     --gwm)
-        CHANGE_DIR="$REPO_ROOT/customers/gwm"
+        CHANGE_DIR="$REPO_ROOT/customers/cpj_gwm"
         SPHINX_DOC_PATH="doc"
-        BUILD_DIR=".build
+        BUILD_DIR=".build"
         ;;
     --chery)
-        CHANGE_DIR="$REPO_ROOT/customers/chery"
+        CHANGE_DIR="$REPO_ROOT/customers/cpj_chery"
         SPHINX_DOC_PATH="doc"
-        BUILD_DIR=".build
+        BUILD_DIR=".build"
         ;;
+        --jetour)
+            CHANGE_DIR="$REPO_ROOT/customers/cpj_jetour"
+            SPHINX_DOC_PATH="doc"
+            BUILD_DIR=".build"
+            ;;
     ""|*)
-        # default: project-wide docs from tools/docs/source
+        echo "Please specify a supported project (e.g., --ppj_fvg4, --isuzu, --nissan, --msil, --byd, --gwm, --chery). Default command is disabled."
+        exit 1
         ;;
 esac
 

@@ -2,9 +2,6 @@
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-CPJ_CHERY
-=========
-
 This is the documentation for the prj.mpu_qnx project. It contains the following:
 
 CPJ_CHERY project documentation!
@@ -15,7 +12,9 @@ CPJ_CHERY project documentation!
    :maxdepth: 2
    :caption: Components list
 
-   ota/doc/index.rst
+   diag/doc/index
+   ota/doc/index
+   security/firewall/doc/index
 
 Platform project documentation!
 ----------------------------------
@@ -23,9 +22,9 @@ Platform project documentation!
 .. toctree::
    :numbered:
    :maxdepth: 2
-   :caption: Components list
+   :caption: Platform
 
-   doc_symlink/system/ota_app/doc/platform
+   doc_symlink/system/ota_app/doc/platform/index
 
 
 SW_Arch

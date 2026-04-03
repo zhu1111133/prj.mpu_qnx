@@ -2,9 +2,6 @@
    You can adapt this file completely to your liking, but it should at least
    contain the root `toctree` directive.
 
-CPJ_BYD
-=======
-
 This is the documentation for the prj.mpu_qnx project. It contains the following:
 
 CPJ_BYD project documentation!
@@ -15,8 +12,9 @@ CPJ_BYD project documentation!
    :maxdepth: 2
    :caption: Components list
 
-   ov_dia/doc/index
-   ov_ota/doc/index
+   diag/doc/index
+   ota/doc/index
+   security/firewall/doc/index
 
 Platform project documentation!
 ----------------------------------
@@ -24,9 +22,9 @@ Platform project documentation!
 .. toctree::
    :numbered:
    :maxdepth: 2
-   :caption: Components list
+   :caption: Platform
 
-   doc_symlink/system/ota_app/doc/platform
+   doc_symlink/system/ota_app/doc/platform/index
 
 
 SW_Arch

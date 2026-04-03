@@ -33,6 +33,9 @@ from das_metamodel.needs import REQ as requirement
 from das_metamodel import DAS
 # NOT intended to be overwritten, but extendable.
 
+# -- Project information -----------------------------------------------------
+project = "prj-mpu-qnx-nissan"
+
 # path config
 mpu_repo = str(Path(subprocess.check_output("git rev-parse --show-toplevel".split()).decode().strip()))
 build_path = Path(f"{mpu_repo}/tools/docs/build/")
@@ -122,21 +125,24 @@ myst_enable_extensions = ["colon_fence", "attrs_inline"]
 myst_heading_anchors = 4
 # Needs
 needs_build_json = True
-master_doc = "customers/cpj_nissan/index"
+master_doc = "index"
 needs_id_regex = "^[A-Za-z0-9_]{5,}"  # Allow variants to be lowercase
+# Include the cpj-nissan specific docs and symlinked trees Sphinx should see
 include_patterns = [
     "index.rst",
-    "customers/cpj_nissan/index.rst",
-    "customers/cpj_nissan/doc_symlink/tools/taco_mpu/docs/**",
+    "doc/**",
+    "doc_symlink/tools/taco_mpu/docs/**",
+    "doc_symlink/system/persistency_manager/doc/**",
+    "doc_symlink/system/security/doc/**",
+    "doc_symlink/system/qnx_bsp/doc/**",
+    "doc_symlink/system/ota_app/doc/**",
+    "doc_symlink/arch/doc/**",
+    "doc_symlink/tools/sw_int_test/**",
+    # Test management artifacts
     "test/test_management/**",
-    "customers/cpj_nissan/ota/doc/**",
-    "customers/cpj_nissan/doc_symlink/system/ota_app/doc/**",
-    "customers/cpj_nissan/doc_symlink/system/persistency_manager/doc/**",
-    "customers/cpj_nissan/doc_symlink/system/security/doc/**",
-    "customers/cpj_nissan/diag/doc/**",
-    "customers/cpj_nissan/doc_symlink/system/qnx_bsp/doc/**",
-    "customers/cpj_nissan/doc_symlink/arch/doc/**",
-    "customers/cpj_nissan/doc_symlink/tools/sw_int_test/**",
+    # Customer-specific diagnostics and OTA docs
+    "diag/doc/**",
+    "ota/doc/**",
 ]
 
 needs_plus_file_path = str(build_path /"output"/"needs_plus.json")

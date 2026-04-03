@@ -13,6 +13,8 @@ PPJ_PVG4 project documentation!
    :caption: Components list
 
    ota/doc/index
+   diag/doc/index
+   aracom_gw/doc/index
 
 Platform project documentation!
 ----------------------------------
