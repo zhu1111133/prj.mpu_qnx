@@ -6,7 +6,7 @@
         ],
         "fs_type": null,
         "medium": "emmc",
-        "load_addr": "0x42A00000",
+        "load_addr": "0x43400000",
         "ota_is_update": true,
         "ota_update_mode": "image",
         "part_type": "AB",
