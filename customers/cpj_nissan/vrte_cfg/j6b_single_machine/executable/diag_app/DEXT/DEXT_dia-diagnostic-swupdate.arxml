@@ -571,7 +571,7 @@
                           </DATA-ELEMENTS>
                         </DIAGNOSTIC-PARAMETER>
                       </DATA-ELEMENTS>
-                      <DID-SIZE>256</DID-SIZE>
+                      <DID-SIZE>32</DID-SIZE>
                     </DIAGNOSTIC-DATA-IDENTIFIER>
                   </ELEMENTS>
                 </AR-PACKAGE>
