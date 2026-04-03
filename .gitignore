@@ -23,4 +23,3 @@ tools/docs/build/
 CMakeUserPresets.json
 local.keytab
 .idea/
-.cb/

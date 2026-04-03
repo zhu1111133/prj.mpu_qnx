@@ -1,6 +1,0 @@
-tree f169cb8c86d8193c35f244e5423e580aff1aee41
-parent 05ac18297b7ced89f3424e5b184d898aabc04328
-author Seifert Thorsten (XC-AS/EDE2) <Thorsten.Seifert@de.bosch.com> 1758269222 +0200
-committer Seifert Thorsten (XC-AS/EDE2) <Thorsten.Seifert@de.bosch.com> 1758269222 +0200
-
-MPCGIV-2960 Update .gitignore
