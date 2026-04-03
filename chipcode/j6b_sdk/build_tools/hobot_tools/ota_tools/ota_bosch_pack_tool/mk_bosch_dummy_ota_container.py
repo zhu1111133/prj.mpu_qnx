@@ -188,7 +188,10 @@ Usage Example:
         
         input_dir = os.path.abspath(args.input)
         output_dir = os.path.abspath(args.output)
-        base_dummy_header_dir = os.path.abspath(args.dummy_header)
+        # base_dummy_header_dir = os.path.abspath(args.dummy_header)
+        base_dummy_header_dir = None
+        if hasattr(args, "dummy_header") and args.dummy_header:
+            print("[INFO] Ignoring dummy header, will generate own header")
 
         # Validate input directory
         if not os.path.exists(input_dir):

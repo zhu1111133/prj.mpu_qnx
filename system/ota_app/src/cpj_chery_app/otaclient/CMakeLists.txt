@@ -25,6 +25,9 @@ foreach (COMPONENT ${COMPONENT_LIST})
     add_subdirectory(Components/${COMPONENT})
 endforeach ()
 
+include_directories(Components/TestClient/inc/)
+add_subdirectory(Components/TestClient)
+
 add_subdirectory(Executable)
 
 

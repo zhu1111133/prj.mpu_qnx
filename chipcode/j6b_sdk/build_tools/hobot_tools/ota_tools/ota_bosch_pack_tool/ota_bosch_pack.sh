@@ -25,63 +25,77 @@ OPTIONS:
                       Optional value: full, full_signed, sys, sys_signed, asw, bsw, asw_bsw, dataset, mcu, mcu_signed
     -S SEC_TYPE       Specify the Bosch OTA Container Security types to be generated.
                       Optional value: true, false, dummy
+    -K KEY_MODE       Specify the key mode for encryption and signing (only used when -S true).
+                      Optional value: kms, local (default: kms)
+    -A AES_KEY_FILE   Path to AES-256 key file (required when -K local)
+                      Key format: 32 bytes raw binary or 64 hex characters
+    -E ECDSA_KEY_FILE Path to ECDSA SECP256R1 private key file (required when -K local)
+                      Key format: PEM or DER format
     -h, --help        Display this help message and exit
 
 EXAMPLES:
-    bash ota_bosch_pack.sh -O full -S false         # Generate HR OTA package(all_in_one_full.zip) and pack as Bosch Non-Secure OTA Container (update.zip)
-    bash ota_bosch_pack.sh -O full_signed -S true   # Generate HR OTA package(all_in_one_full_signed.zip) and pack as Bosch Secure OTA Container (update_enc_signed.zip)
-    bash ota_bosch_pack.sh -O full_signed -S dummy  # Generate HR OTA package(all_in_one_full_signed.zip) and pack as Bosch Dummy-Secure OTA Container (update_enc_signed.zip)
-    bash ota_bosch_pack.sh -O sys -S false          # Generate HR OTA package(all_in_one.zip) and pack as Bosch Non-Secure OTA Container (update.zip)
-    bash ota_bosch_pack.sh -O sys_signed -S true    # Generate HR OTA package(all_in_one_signed.zip) and pack as Bosch Secure OTA Container (update_enc_signed.zip)
-    bash ota_bosch_pack.sh -O sys_signed -S dummy   # Generate HR OTA package(all_in_one_signed.zip) and pack as Bosch Dummy-Secure OTA Container (update_enc_signed.zip)
-    bash ota_bosch_pack.sh -O bsw -S true           # Generate HR OTA package(bsw.zip), then renamed with (all_in_one.zip) and pack as Bosch Secure OTA Container (update_enc_signed.zip)
-    bash ota_bosch_pack.sh -O bsw -S false          # Generate HR OTA package(bsw.zip), then renamed with (all_in_one.zip) and pack as Bosch Non-Secure OTA Container (update.zip)
-    bash ota_bosch_pack.sh -O bsw -S dummy          # Generate HR OTA package(bsw.zip), then renamed with (all_in_one.zip) and pack as Bosch Dummy-Secure OTA Container (update_enc_signed.zip)
-    bash ota_bosch_pack.sh -O mcu -S false          # Generate HR OTA package(mcu_all_in_one.zip), then renamed with (all_in_one.zip) and pack as Bosch Non-Secure OTA Container (update.zip)
-    bash ota_bosch_pack.sh -O mcu_signed -S true    # Generate HR OTA package(mcu_all_in_one_signed.zip), then renamed with (all_in_one_signed.zip) and pack as Bosch Secure OTA Container (update_enc_signed.zip)
-    bash ota_bosch_pack.sh -O mcu_signed -S dummy   # Generate HR OTA package(mcu_all_in_one_signed.zip, then renamed with (all_in_one_signed.zip)) and pack as Bosch Dummy-Secure OTA Container (update_enc_signed.zip)
+    # Non-secure container (no encryption/signing)
+    bash ota_bosch_pack.sh -O full -S false
+
+    # Secure container with KMS (default, requires KMS setup)
+    bash ota_bosch_pack.sh -O full_signed -S true
+    bash ota_bosch_pack.sh -O full_signed -S true -K kms
+
+    # Secure container with local keys (no KMS required)
+    bash ota_bosch_pack.sh -O full_signed -S true -K local -A /path/to/aes256.key -E /path/to/ecdsa_p256.pem
+    bash ota_bosch_pack.sh -O sys_signed -S true -K local -A ./keys/aes.key -E ./keys/ecdsa.pem
+
+    # Dummy secure container (for testing, no real encryption)
+    bash ota_bosch_pack.sh -O full_signed -S dummy
 
  Table of Parameter Combination:
-    # +----------------+-----------------------------+
-    # | -O param value | -S param value              |
-    # +----------------+-----------------------------+
-    # | full           | false                       |
-    # | full_signed    | true, dummy                 |
-    # | sys            | false,                      |
-    # | sys_signed     | true, dummy                 |
-    # | asw            | true, false, dummy          |
-    # | bsw            | true, false, dummy          |
-    # | asw_bsw        | true, false, dummy          |
-    # | dataset        | true, false, dummy          |
-    # | mcu            | false                       |
-    # | mcu_signed     | true, dummy                 |
-    # +----------------+-----------------------------+
+    # +----------------+-----------------------------+------------------+
+    # | -O param value | -S param value              | -K param value   |
+    # +----------------+-----------------------------+------------------+
+    # | full           | false                       | N/A              |
+    # | full_signed    | true, dummy                 | kms, local       |
+    # | sys            | false                       | N/A              |
+    # | sys_signed     | true, dummy                 | kms, local       |
+    # | asw            | true, false, dummy          | kms, local       |
+    # | bsw            | true, false, dummy          | kms, local       |
+    # | asw_bsw        | true, false, dummy          | kms, local       |
+    # | dataset        | true, false, dummy          | kms, local       |
+    # | mcu            | false                       | N/A              |
+    # | mcu_signed     | true, dummy                 | kms, local       |
+    # +----------------+-----------------------------+------------------+
+
+Generate Local Keys (for testing):
+    # Generate ECDSA P-256 private key
+    openssl ecparam -name prime256v1 -genkey -noout -out ecdsa_p256.pem
+    
+    # Generate AES-256 key (32 bytes)
+    openssl rand -out aes256.key 32
 
 Trouble shooting:
     1. ImportError: No module named 'zstandard' -> Try to install the missing module by command like 'pip install zstandard'
     2. ImportError: No module named 'progressbar' -> Try to install the missing module by command like 'pip install progressbar'
     3. ImportError: No module named 'fastecdsa' -> Try to install the missing module by command like 'pip install fastecdsa'
+    4. ImportError: No module named 'cryptography' -> Try to install the missing module by command like 'pip install cryptography'
     
 EOF
     exit 1
 }
 show_usage_and_exit() {
     echo "==========================================================" >&2
-    echo "Correct format: $0 -O OTAPKG_TYPE -S SEC_TYPE" >&2
+    echo "Correct format: $0 -O OTAPKG_TYPE -S SEC_TYPE [-K KEY_MODE] [-A AES_KEY] [-E ECDSA_KEY]" >&2
     echo "" >&2
     echo "Options:" >&2
     echo "  -O OTAPKG_TYPE    Specify OTA package type (full, full_signed, sys, sys_signed, asw, bsw, asw_bsw, dataset, mcu, mcu_signed)" >&2
     echo "  -S SEC_TYPE       Specify Secure container type (true, false, dummy)" >&2
+    echo "  -K KEY_MODE       Specify key mode: kms or local (default: kms, only for -S true)" >&2
+    echo "  -A AES_KEY        Path to AES-256 key file (required for -K local)" >&2
+    echo "  -E ECDSA_KEY      Path to ECDSA private key file (required for -K local)" >&2
     echo "" >&2
     echo "Examples:" >&2
-    echo "  $0 -O full -S true" >&2
-    echo "  $0 -O full -S false" >&2
-    echo "  $0 -O full -S dummy" >&2
-    echo "  $0 -O full_signed -S true" >&2
-    echo "  $0 -O full_signed -S dummy" >&2
-    echo "  $0 -O bsw -S true" >&2
-    echo "  $0 -O bsw -S false" >&2
-    echo "  $0 -O bsw -S dummy" >&2
+    echo "  $0 -O full -S false                                          # Non-secure" >&2
+    echo "  $0 -O full_signed -S true                                    # Secure with KMS" >&2
+    echo "  $0 -O full_signed -S true -K local -A aes.key -E ecdsa.pem   # Secure with local keys" >&2
+    echo "  $0 -O full_signed -S dummy                                   # Dummy secure" >&2
     echo "" >&2
     exit 0
 }
@@ -90,8 +104,11 @@ WAS_O_PROVIDED=false
 WAS_S_PROVIDED=false
 OTAPKG_TYPE=""
 SEC_TYPE=""
+KEY_MODE="kms"
+AES_KEY_FILE=""
+ECDSA_KEY_FILE=""
 
-while getopts "O:S:h-:" opt; do
+while getopts "O:S:K:A:E:h-:" opt; do
     case $opt in
         O)
             OTAPKG_TYPE="$OPTARG"
@@ -100,6 +117,15 @@ while getopts "O:S:h-:" opt; do
         S)
             SEC_TYPE="$OPTARG"
             WAS_S_PROVIDED=true
+            ;;
+        K)
+            KEY_MODE="$OPTARG"
+            ;;
+        A)
+            AES_KEY_FILE="$OPTARG"
+            ;;
+        E)
+            ECDSA_KEY_FILE="$OPTARG"
             ;;
         h)
             show_help
@@ -169,6 +195,44 @@ validate_sec_type() {
     esac
 }
 
+validate_key_mode() {
+    case "$KEY_MODE" in
+        kms|local)
+            echo "Key mode: $KEY_MODE"
+            ;;
+        *)
+            echo "Error: Invalid -K value '$KEY_MODE'" >&2
+            echo "Valid values are: kms, local" >&2
+            exit 1
+            ;;
+    esac
+    
+    # If local key mode is selected, validate key files
+    if [[ "$KEY_MODE" == "local" ]] && [[ "$SEC_TYPE" == "true" ]]; then
+        if [[ -z "$AES_KEY_FILE" ]]; then
+            echo "Error: -A (AES key file) is required when using local key mode (-K local)" >&2
+            exit 1
+        fi
+        if [[ -z "$ECDSA_KEY_FILE" ]]; then
+            echo "Error: -E (ECDSA key file) is required when using local key mode (-K local)" >&2
+            exit 1
+        fi
+        if [[ ! -f "$AES_KEY_FILE" ]]; then
+            echo "Error: AES key file not found: $AES_KEY_FILE" >&2
+            exit 1
+        fi
+        if [[ ! -f "$ECDSA_KEY_FILE" ]]; then
+            echo "Error: ECDSA key file not found: $ECDSA_KEY_FILE" >&2
+            exit 1
+        fi
+        # Convert to absolute path
+        AES_KEY_FILE=$(realpath "$AES_KEY_FILE")
+        ECDSA_KEY_FILE=$(realpath "$ECDSA_KEY_FILE")
+        echo "AES key file: $AES_KEY_FILE"
+        echo "ECDSA key file: $ECDSA_KEY_FILE"
+    fi
+}
+
 validate_option_combination() {
      case "$OTAPKG_TYPE" in
         full_signed|sys_signed|mcu_signed)
@@ -192,6 +256,7 @@ validate_option_combination() {
 
 validate_otapkg_type
 validate_sec_type
+validate_key_mode
 validate_option_combination
 
 ##Get the script directory and set the root directory
@@ -404,54 +469,83 @@ fi
 if [[ "$SEC_TYPE" == "true" ]]; then
 
     echo "══════════════════════════════════════════════════════════════════"
-    echo "                 Searching KMS script (WRAPPER) absolute path "
-    echo "══════════════════════════════════════════════════════════════════"
-    # Set the starting directory (the directory where the current script is located)
-    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE}")" && pwd)"
-    SEARCH_ROOT="$SCRIPT_DIR"
-    
-    # Search upward for a specified number of levels (e.g., 4 or 6 levels)
-    LAYERS=4 
-    
-    # Recursively move up
-    for ((i=0; i<LAYERS; i++)); do
-        SEARCH_ROOT="$(dirname "$SEARCH_ROOT")"
-    done
-    
-    # Search for the target path
-    FOUND_PATH=$(find "$SEARCH_ROOT" -type d -path "*/system/security/kms/script" 2>/dev/null | head -n 1)
-    
-    if [[ -z "$FOUND_PATH" ]]; then
-        echo "[ERROR] system/security/kms/script directory not found under $SEARCH_ROOT!"
-        exit 1
-    fi
-    
-    WRAPPER_DIR_ABSOLUTE_PATH=$(realpath "$FOUND_PATH")
-    echo "[SUCCESS] Found KMS script (WRAPPER) directory: $WRAPPER_DIR_ABSOLUTE_PATH"
-
-    echo "══════════════════════════════════════════════════════════════════"
     echo "                 Generating Bosch Secure OTA Container"
     echo "══════════════════════════════════════════════════════════════════"
     
-    if [ -d "$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed" ]; then
-        mkdir -p "$WORK_OTA_BOSCH_CONTAINER_DIR/sec"
-        echo "Step 11: Run command: python3 mk_bosch_secure_ota_container.py -d [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed] -w [$WRAPPER_DIR_ABSOLUTE_PATH]"
-        if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py" ]; then
-            echo "Error: mk_bosch_secure_ota_container.py not found!"
-            exit 1
+    if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py" ]; then
+        echo "Error: mk_bosch_secure_ota_container.py not found!"
+        exit 1
+    fi
+
+    if [[ "$KEY_MODE" == "local" ]]; then
+        # Local key mode - use local ECDSA and AES keys
+        echo "Using LOCAL KEY mode for encryption and signing"
+        echo "AES key: $AES_KEY_FILE"
+        echo "ECDSA key: $ECDSA_KEY_FILE"
+        
+        if [ -d "$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed" ]; then
+            mkdir -p "$WORK_OTA_BOSCH_CONTAINER_DIR/sec"
+            echo "Step 11: Run command: python3 mk_bosch_secure_ota_container.py -d [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed] -l --aes-key [$AES_KEY_FILE] --ecdsa-key [$ECDSA_KEY_FILE]"
+            python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py \
+                -d $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed \
+                -l \
+                --aes-key "$AES_KEY_FILE" \
+                --ecdsa-key "$ECDSA_KEY_FILE"
+            if [ $? -ne 0 ]; then
+                echo "Error: mk_bosch_secure_ota_container.py run failed!"
+                exit 1
+            fi
+            
+            mv $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed/update_enc_signed.zip $WORK_OTA_BOSCH_CONTAINER_DIR/sec/update_enc_signed.zip
+            echo "Secure container file copied from $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed to $WORK_OTA_BOSCH_CONTAINER_DIR/sec"
+        else
+            echo "Warning: signed plaintext package not exists, skipping creating secure container"
         fi
-        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py -d $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed -w $WRAPPER_DIR_ABSOLUTE_PATH
-        if [ $? -ne 0 ]; then
-            echo "Error: mk_bosch_secure_ota_container.py run failed!"
+    else
+        # KMS mode - search for KMS wrapper directory
+        echo "Using KMS mode for encryption and signing"
+        echo "══════════════════════════════════════════════════════════════════"
+        echo "                 Searching KMS script (WRAPPER) absolute path "
+        echo "══════════════════════════════════════════════════════════════════"
+        # Set the starting directory (the directory where the current script is located)
+        SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE}")" && pwd)"
+        SEARCH_ROOT="$SCRIPT_DIR"
+        
+        # Search upward for a specified number of levels (e.g., 4 or 6 levels)
+        LAYERS=4 
+        
+        # Recursively move up
+        for ((i=0; i<LAYERS; i++)); do
+            SEARCH_ROOT="$(dirname "$SEARCH_ROOT")"
+        done
+        
+        # Search for the target path
+        FOUND_PATH=$(find "$SEARCH_ROOT" -type d -path "*/system/security/kms/script" 2>/dev/null | head -n 1)
+        
+        if [[ -z "$FOUND_PATH" ]]; then
+            echo "[ERROR] system/security/kms/script directory not found under $SEARCH_ROOT!"
+            echo "[TIP] You can use local key mode instead: -K local -A <aes_key_file> -E <ecdsa_key_file>"
             exit 1
         fi
         
-        mv $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed/update_enc_signed.zip $WORK_OTA_BOSCH_CONTAINER_DIR/sec/update_enc_signed.zip
-        exit 1
-        echo "Secure container file copied from $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed to $WORK_OTA_BOSCH_CONTAINER_DIR/sec"
-    else
-        echo "Warning: signed plaintext package not exists, skipping creating secure container"
-    fi   
+        WRAPPER_DIR_ABSOLUTE_PATH=$(realpath "$FOUND_PATH")
+        echo "[SUCCESS] Found KMS script (WRAPPER) directory: $WRAPPER_DIR_ABSOLUTE_PATH"
+        
+        if [ -d "$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed" ]; then
+            mkdir -p "$WORK_OTA_BOSCH_CONTAINER_DIR/sec"
+            echo "Step 11: Run command: python3 mk_bosch_secure_ota_container.py -d [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed] -w [$WRAPPER_DIR_ABSOLUTE_PATH]"
+            python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py -d $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed -w $WRAPPER_DIR_ABSOLUTE_PATH
+            if [ $? -ne 0 ]; then
+                echo "Error: mk_bosch_secure_ota_container.py run failed!"
+                exit 1
+            fi
+            
+            mv $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed/update_enc_signed.zip $WORK_OTA_BOSCH_CONTAINER_DIR/sec/update_enc_signed.zip
+            echo "Secure container file copied from $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed to $WORK_OTA_BOSCH_CONTAINER_DIR/sec"
+        else
+            echo "Warning: signed plaintext package not exists, skipping creating secure container"
+        fi
+    fi
     
 fi
 
