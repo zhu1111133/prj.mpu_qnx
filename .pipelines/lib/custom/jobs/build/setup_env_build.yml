@@ -18,7 +18,7 @@ steps:
       mkdir -p ~/.qnx/license && cp licenses ~/.qnx/license/
       touch ~/.flexlmrc
       echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech" > ~/.flexlmrc
-      echo "##vso[task.setvariable variable=QNX_SHARED_LICENSE_FILE]~/.qnx/license/licenses"
+      echo "##vso[task.setvariable variable=QNX_SHARED_LICENSE_FILE]$HOME/.qnx/license/licenses"
     displayName: 'Download QNX license'
 
   - ${{ if eq(parameters.USE_ONPREM_AGENT, true) }}:
