@@ -227,3 +227,63 @@ The following chapter describes all requirements for `OTA dia routine control se
                0x83 = RollBackInProgress
                0x84 = RollbackComplete
 
+
+.. req-sw:: RoutineControl service for FOTA system reset (RID 02A4)
+   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_08
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a) Send 31 01 02 A4 while current FOTA status is Idle
+                                 - Expected positive response: 71 01 02 A4 20 00
+                              b) Send 31 01 02 A4 while current FOTA status is CopyingInProgress
+                                 - Expected positive response: 71 01 02 A4 20 00
+                              c) During RID 02A4 execution, late asynchronous FOTA status updates shall not overwrite
+                                 the final status to UpdateErrorDetected (0x82)
+   :da_cfr_index: Low
+
+   The SW shall send a positive response for the subfunction 01 (StartRoutine) with routine identifier 0x02A4,
+   allowing the tester to request a FOTA system reset to Idle.
+
+   For non-Idle states, the SW shall process the intermediate cancellation/reset flow first and return the final
+   response only after the Nissan reset/reprogramming response is received.
+
+   The routineInfo byte in the response indicates whether the system reset request was accepted.
+   The statusFlag byte reflects the resulting FOTA status after RID 02A4 completion.
+
+   The request and response message format is as below:
+
+   .. code-block:: text
+
+      e.g.:
+      Request:      31 01 02 A4
+      routineInfo:  0x20 (Successful)
+      statusFlag:   0x00 (Idle)
+
+      Request code:
+         | RC    | RCTP  | RID_HB | RID_LB |
+         | 31    | 01    | 02     | A4     |
+
+         Byte Description:
+            RC     - RoutineControl Request SID (0x31)
+            RCTP   - routineControlType / subFunction (0x01 = StartRoutine)
+            RID_HB - routineIdentifier high byte (0x02)
+            RID_LB - routineIdentifier low byte  (0xA4)
+
+      Response code:
+         | RCPR  | RCTP  | RID_HB | RID_LB | RI    |
+         | 71    | 01    | 02     | A4     | 20    |
+
+         Byte Description:
+            RCPR   - RoutineControl Response SID (0x71)
+            RCTP   - routineControlType (0x01)
+            RID_HB - routineIdentifier high byte (0x02)
+            RID_LB - routineIdentifier low byte  (0xA4)
+            RI     - routineInfo (indicates whether the system reset request was accepted)
+               0x20 = Successful
+               0x21 = Failure
+               0x22 = Inprogress
+

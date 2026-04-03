@@ -133,6 +133,7 @@ public:
     void diag_RID_C002_Res(const Message& msg);
 
     Future<RID_02A4_StartAck> diag_RID_02A4_Start(const Vector<UInt8>& payload);
+    void diag_RID_02A4_Res(const Message& msg);
 
     Future<RID_02A0_FotaStatus_StartAck> diagRid02A0FotaStatusStart(const Vector<UInt8>& payload);
     void diagRid02A0FotaStatus02Res(const Message& msg);
@@ -143,11 +144,12 @@ public:
 
     Future<RID_FF06_SelfCheck_StartAck> diagRidFF06SelfCheckStart(const Vector<UInt8>& payload);
     void diagRidFF06SelfCheckRes(const Message& msg);
+    void kNissanDiagReprogrammingCallback(Message& msg);
 
     UInt8 getInstallProgress() const;
 
     void kDiagUpgradeStartCallback(const Message& msg);
-    enum class SrcReqType : UInt8 {RID_DD03, RID_C001, RID_02A0_02, RID_02A0_CANCEL};
+    enum class SrcReqType : UInt8 {RID_DD03, RID_C001, RID_02A0_02, RID_02A0_CANCEL, RID_02A4};
     std::map<SeqId, SrcReqType> seqidToSrcReqMap{};
 
     void setDiagSession(UInt8 input);
@@ -169,6 +171,7 @@ private:
     void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);
     DoPromiseType&& safeMapAt(SeqId seqId);
     void safeMapErase(SeqId seqId);
+    Bool safeMapMove(SeqId fromSeqId, SeqId toSeqId);
 
 private:
     Map<SeqId, DoPromiseType> m_promiseMap{};  /// promise map of SeqId and DoPromiseType
@@ -186,6 +189,7 @@ private:
 
     DiagFOTAStatus::DiagFOTAStatusDef m_DiagProviderFOTAStatus{DiagFOTAStatus::DiagFOTAStatusDef::kIdle};
     UInt8 m_DiagSession = 0x01;
+    Bool m_forceIdleByRid02A4{false};
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};

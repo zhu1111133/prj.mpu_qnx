@@ -463,6 +463,14 @@ void NissanStateMachine::DiagReprogrammingRequest(Message& msg)
         return;
     }
     Log_Info(m_paraRef.log) << "recv Nissan diag reprogramming request";
+
+    // High-priority force-idle request: drop stale queued events from previous OTA flow.
+    {
+        std::lock_guard<std::mutex> lock(m_queueMutex);
+        std::queue<NissanEvent> emptyQueue;
+        std::swap(m_eventQueue, emptyQueue);
+    }
+
     NissanEvent newEvent = NissanEvent::kDiagnosticReprogrammingRequest;
 
     if (true == handleEvent(newEvent)) {
