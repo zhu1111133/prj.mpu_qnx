@@ -483,17 +483,13 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
             break;
         }
 
-        DID_FD01_DigestReadAck l_DID_FD01_DigestReadAck{};
-        for (UInt16 idx = 0U; idx < kDidFd01ByteSize; ++idx) {
-            l_DID_FD01_DigestReadAck.data[idx] = digestBytes[idx];
-        }
-
-        Vector<UInt8> data{l_DID_FD01_DigestReadAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
+        // Assign digestBytes directly - avoid DID_FD01_DigestReadAck::getPayload() which uses
+        // setValue(UInt8[32]) (template overload) and would reverse the byte order.
+        operationOutput.responseData.assign(digestBytes.begin(), digestBytes.end());
         promise.set_value(operationOutput);
 
         Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read DID_FD01 from persistence: " << digestHexText;
-        Log_Trace(m_paraRef.log) << toString(data);
+        Log_Trace(m_paraRef.log) << toString(digestBytes);
         break;
     }
     default: {
@@ -585,17 +581,15 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
             break;
         }
         case DID_DIGEST_FD01: {
-            DID_FD01_DigestWriteAck m_DID_FD01_DigestWriteAck{};
-            if (!m_DID_FD01_DigestWriteAck.deserialzeMsg(reqData)) {
-                Log_Error(m_paraRef.log) << "[DiagDownloadDid] DID_FD01 parse failed";
+            // Use reqData directly - avoid DID_FD01_DigestWriteAck::deserialzeMsg() which uses
+            // getValue(UInt8[32]) (template overload) and would reverse the byte order.
+            if (reqData.size() != kDidFd01ByteSize) {
+                Log_Error(m_paraRef.log) << "[DiagDownloadDid] DID_FD01 invalid request size: " << reqData.size();
                 promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
                 break;
             }
 
-            Vector<UInt8> digestBytes{};
-            digestBytes.assign(m_DID_FD01_DigestWriteAck.data, m_DID_FD01_DigestWriteAck.data + kDidFd01ByteSize);
-            const String digestHexText = bytesToHexString(digestBytes);
-
+            const String digestHexText = bytesToHexString(reqData);
             if (digestHexText.size() != kDidFd01HexTextSize) {
                 Log_Error(m_paraRef.log) << "[DiagDownloadDid] DID_FD01 hex conversion failed";
                 promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
