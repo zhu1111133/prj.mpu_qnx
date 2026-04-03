@@ -21,3 +21,4 @@ Software Requirements Summary
     02_Security_Policy.rst
     03_secure_boot.rst
     04_Security_Ota.rst
+    05_Security_Keyinjection_RPMB.rst
