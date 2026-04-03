@@ -97,7 +97,7 @@ namespace Executable
     class App
     {
     public:
-        explicit App(const ara::core::StringView& root_ctx) :mMyReadWrite{root_ctx},mDidF012{root_ctx},mDidF194{root_ctx},mDidF195{root_ctx},mEcuResetHandlerHard{root_ctx},mEcuResetHandlerKeyOffOn{root_ctx},mSecurityAccessAppl{ara::core::String{root_ctx}}
+        explicit App(const ara::core::StringView& root_ctx) : mDid2700{root_ctx},mDidF011{root_ctx},mDidF012{root_ctx},mDidF062{root_ctx},mDidF18C{root_ctx},mDidF194{root_ctx},mDidF195{root_ctx},mEcuResetHandlerHard{root_ctx},mEcuResetHandlerKeyOffOn{root_ctx},mSecurityAccessAppl{ara::core::String{root_ctx}}
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -105,8 +105,11 @@ namespace Executable
         void Init() const
         {
             printf("[INFO] Initializing application\n");
-            static_cast<void>(mMyReadWrite.Offer());
+            static_cast<void>(mDid2700.Offer());
+            static_cast<void>(mDidF011.Offer());
             static_cast<void>(mDidF012.Offer());
+            static_cast<void>(mDidF062.Offer());
+            static_cast<void>(mDidF18C.Offer());
             static_cast<void>(mDidF194.Offer());
             static_cast<void>(mDidF195.Offer());
             static_cast<void>(mEcuResetHandlerHard.Offer());
@@ -120,7 +123,10 @@ namespace Executable
         }
 
     private:
-        diagapp::MyReadWrite mMyReadWrite;
+        diagapp::DID_2700 mDid2700;
+        diagapp::DID_F011 mDidF011;
+        diagapp::DID_F062 mDidF062;
+        diagapp::DID_F18C mDidF18C;
         diagapp::DID_F012 mDidF012;
         diagapp::DID_F194 mDidF194;
         diagapp::DID_F195 mDidF195;

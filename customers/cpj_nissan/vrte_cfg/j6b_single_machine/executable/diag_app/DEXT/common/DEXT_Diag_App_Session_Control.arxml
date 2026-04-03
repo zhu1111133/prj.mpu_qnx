@@ -57,6 +57,9 @@
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended_SecurityLevel1</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Extended_Fota</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
@@ -177,6 +180,15 @@
                   <DIAGNOSTIC-SESSION-REFS>
                     <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Extended</DIAGNOSTIC-SESSION-REF>
                   </DIAGNOSTIC-SESSION-REFS>
+                </DIAGNOSTIC-ACCESS-PERMISSION>
+                <DIAGNOSTIC-ACCESS-PERMISSION>
+                  <SHORT-NAME>AP_Extended_SecurityLevel1</SHORT-NAME>
+                  <DIAGNOSTIC-SESSION-REFS>
+                    <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Extended</DIAGNOSTIC-SESSION-REF>
+                  </DIAGNOSTIC-SESSION-REFS>
+                  <SECURITY-LEVEL-REFS>
+                    <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/DCM/AccessPermissions/SecurityLevels/DiagnosticSecurityLevel_1</SECURITY-LEVEL-REF>
+                  </SECURITY-LEVEL-REFS>
                 </DIAGNOSTIC-ACCESS-PERMISSION>
                 <DIAGNOSTIC-ACCESS-PERMISSION>
                   <SHORT-NAME>AP_Fota</SHORT-NAME>

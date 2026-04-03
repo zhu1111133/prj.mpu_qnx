@@ -1,21 +1,24 @@
 #ifndef SRC_DIAG_APP_READ_H_
 #define SRC_DIAG_APP_READ_H_
 
-#include <diagapp/dataidentifier_myport.h>
+#include <diagapp/dataidentifier_2700.h>
+#include <diagapp/dataidentifier_f011.h>
 #include <diagapp/dataidentifier_f012.h>
+#include <diagapp/dataidentifier_f062.h>
+#include <diagapp/dataidentifier_f18c.h>
 #include <diagapp/dataidentifier_f194.h>
 #include <diagapp/dataidentifier_f195.h>
 
 
 namespace diagapp {
 
-class MyReadWrite : public DataIdentifier_MyPort {
+class DID_F011 : public DataIdentifier_F011 {
 public:
-    explicit MyReadWrite(const ara::core::StringView& root_ctx);
-    
+    explicit DID_F011(const ara::core::StringView& root_ctx);
+
     using ara::diag::GenericDataIdentifier::Read; // unhide overloads into derived scope
 
-    ara::core::Future<DataIdentifier_MyPort::Output> Read(
+    ara::core::Future<DataIdentifier_F011::Output> Read(
         const ara::diag::MetaInfo& meta_info,
         ara::diag::CancellationHandler cancellation_handler) override;
 };
@@ -27,6 +30,49 @@ public:
     using ara::diag::GenericDataIdentifier::Read; // unhide overloads into derived scope
 
     ara::core::Future<DataIdentifier_F012::Output> Read(
+        const ara::diag::MetaInfo& meta_info,
+        ara::diag::CancellationHandler cancellation_handler) override;
+};
+
+class DID_2700 : public DataIdentifier_2700 {
+public:
+    explicit DID_2700(const ara::core::StringView& root_ctx);
+
+    using ara::diag::GenericDataIdentifier::Read; // unhide overloads into derived scope
+
+    ara::core::Future<DataIdentifier_2700::Output> Read(
+        const ara::diag::MetaInfo& meta_info,
+        ara::diag::CancellationHandler cancellation_handler) override;
+
+    ara::core::Future<void> Write(
+        DFL_2700_DataType value1,
+        const ara::diag::MetaInfo& meta_info,
+        ara::diag::CancellationHandler cancellation_handler) override;
+};
+
+class DID_F062 : public DataIdentifier_F062 {
+public:
+    explicit DID_F062(const ara::core::StringView& root_ctx);
+
+    using ara::diag::GenericDataIdentifier::Read; // unhide overloads into derived scope
+
+    ara::core::Future<DataIdentifier_F062::Output> Read(
+        const ara::diag::MetaInfo& meta_info,
+        ara::diag::CancellationHandler cancellation_handler) override;
+
+    ara::core::Future<void> Write(
+        DFL_F062_DataType value,
+        const ara::diag::MetaInfo& meta_info,
+        ara::diag::CancellationHandler cancellation_handler) override;
+};
+
+class DID_F18C : public DataIdentifier_F18C {
+public:
+    explicit DID_F18C(const ara::core::StringView& root_ctx);
+
+    using ara::diag::GenericDataIdentifier::Read; // unhide overloads into derived scope
+
+    ara::core::Future<DataIdentifier_F18C::Output> Read(
         const ara::diag::MetaInfo& meta_info,
         ara::diag::CancellationHandler cancellation_handler) override;
 };

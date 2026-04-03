@@ -20,16 +20,25 @@
  constexpr uint16_t MPU_DID = 0x0458;
 
  // customer DIDs
+ constexpr uint16_t MCU_DID_2700 = 0x2700;
+ constexpr uint16_t MCU_DID_F011 = 0xF011;
  constexpr uint16_t MCU_DID_F012 = 0xF012;
+ constexpr uint16_t MCU_DID_F062 = 0xF062;
+ constexpr uint16_t MCU_DID_F18C = 0xF18C;
  constexpr uint16_t MCU_DID_F194 = 0xF194;
  constexpr uint16_t MCU_DID_F195 = 0xF195;
 
+ constexpr uint16_t MCU_DID_2700_SIZE = 32;
+ constexpr uint16_t MCU_DID_F011_SIZE = 10;
  constexpr uint16_t MCU_DID_F012_SIZE = 10;
+ constexpr uint16_t MCU_DID_F062_SIZE = 256;
+ constexpr uint16_t MCU_DID_F18C_SIZE = 20;
  constexpr uint16_t MCU_DID_F194_SIZE = 32;
  constexpr uint16_t MCU_DID_F195_SIZE = 32;
 
  //Service identifier for Read DID service
  constexpr uint8_t SID_READ_DID = 0x22;
+ constexpr uint8_t SID_WRITE_DID = 0x2E;
 
  //Service identifier for Read DID service
  constexpr uint8_t SID_ECU_RESET = 0x11;
@@ -45,6 +54,9 @@
 
  //POSITIVE RESPONSE for Read DID
  constexpr uint8_t POS_RESP_READ_DID = 0x62;
+
+ //POSITIVE RESPONSE for Write DID
+ constexpr uint8_t POS_RESP_WRITE_DID = 0x6E;
 
  //POSITIVE RESPONSE for ECU Reset
  constexpr uint8_t POS_RESP_ECU_RESET = 0x51;
