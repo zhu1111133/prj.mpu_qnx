@@ -1063,24 +1063,31 @@ Future<RID_C002_StartAck> DiagProvider::diag_RID_C002_Start(const Vector<UInt8>&
     Promise<RID_C002_StartAck> p;
     Future<RID_C002_StartAck> f = p.get_future();
 
-    Log_Debug(m_paraRef.log) << "payload[0]: " << toString(payload[0]);
-    Bool setret = false;
-    // convert from Nissan input to Horizon input
-    UInt8 toSetValue = (payload[0] == 0x02 ? 0x01 : 0x00);
+    // No payload: read current active bank, then switch to the opposite bank
+    const DiagGetActiveBootChainOutput bootChainOut = diagGetActiveBootChainReq().get();
+    const String& currentBank = bootChainOut.bootchain;
+    Log_Info(m_paraRef.log) << "C002: current active boot chain: " << currentBank;
+
+    if (currentBank != "A" && currentBank != "B") {
+        Log_Error(m_paraRef.log) << "C002: cannot determine current active boot chain, aborting";
+        p.set_value(RID_C002_StartAck{RID_C002_StartAck::IndicatesType::Failure});
+        return f;
+    }
+
+    // If current is A -> switch to B (Horizon 0x01), if current is B -> switch to A (Horizon 0x00)
+    UInt8 toSetValue = (currentBank == "A") ? 0x01U : 0x00U;
     char cmd[64];
     snprintf(cmd, sizeof(cmd), "ota_tool -s %d", toSetValue);
-    Log_Info(m_paraRef.log) << "Try to set active boot chain: " << cmd;
+    Log_Info(m_paraRef.log) << "C002: switching to opposite bank, cmd: " << cmd;
     int sysret = system(cmd);
-    Log_Error(m_paraRef.log) << "sysret: " << sysret;
-    setret = (sysret == 0)? true : false;
+    Log_Info(m_paraRef.log) << "C002: ota_tool sysret: " << sysret;
+    const Bool setret = (sysret == 0);
 
-    auto l_indicate = setret ? 
-        RID_C002_StartAck::IndicatesType::Successful : 
+    auto l_indicate = setret ?
+        RID_C002_StartAck::IndicatesType::Successful :
         RID_C002_StartAck::IndicatesType::Failure;
 
-    const RID_C002_StartAck l_diagRidC002StartAck{l_indicate};
-    p.set_value(l_diagRidC002StartAck);
-
+    p.set_value(RID_C002_StartAck{l_indicate});
     return f;
 }
 

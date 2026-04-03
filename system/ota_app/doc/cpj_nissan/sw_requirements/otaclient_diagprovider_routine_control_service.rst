@@ -349,7 +349,7 @@ The following chapter describes all requirements for `OTA dia routine control se
                0x02 = Bank B
 
 
-.. req-sw:: RoutineControl service for set boot chain (RID C002)
+.. req-sw:: RoutineControl service for switch boot chain to opposite bank (RID C002)
    :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_10
    :da_safety_integrity: QM
    :derives:
@@ -358,38 +358,42 @@ The following chapter describes all requirements for `OTA dia routine control se
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: a) Send 31 01 C0 02 01 (select Bank A)
+   :da_verification_criteria: a) With current active bank = Bank A, send 31 01 C0 02 (no payload)
+                                 - SW reads current bank (A), switches to Bank B
                                  - Expected positive response: 71 01 C0 02 20
-                              b) Send 31 01 C0 02 02 (select Bank B)
+                              b) With current active bank = Bank B, send 31 01 C0 02 (no payload)
+                                 - SW reads current bank (B), switches to Bank A
                                  - Expected positive response: 71 01 C0 02 20
-                              c) If the boot chain set fails, expected response: 71 01 C0 02 21
+                              c) If the current active bank cannot be determined or the switch fails,
+                                 expected response: 71 01 C0 02 21
    :da_cfr_index: Low
 
    The SW shall send a positive response for the subfunction 01 (StartRoutine) with routine identifier 0xC002,
-   allowing the tester to set the active boot chain. The routineInfo byte indicates the result only;
-   the active bank after the operation is not reflected in the response.
+   triggering an automatic switch of the active boot chain to the **opposite** bank.
+   The request carries no application payload; the SW internally reads the current active bank
+   (via DiagGetActiveBootChainReq) and calls ``ota_tool -s <opposite>`` to perform the switch.
+   The routineInfo byte in the response indicates whether the switch succeeded; the resulting bank
+   is not reflected in the response payload.
 
    The request and response message format is as below:
 
    .. code-block:: text
 
       e.g.:
-      Select Bank B:
-      Send: 31 01 C0 02 02
+      Current bank = A -> switch to B:
+      Send: 31 01 C0 02
       Recv: 71 01 C0 02 20
 
       Request code:
-         | RC    | RCTP  | RID_HB | RID_LB | BN    |
-         | 31    | 01    | C0     | 02     | 01    |
+         | RC    | RCTP  | RID_HB | RID_LB |
+         | 31    | 01    | C0     | 02     |
 
          Byte Description:
             RC     - RoutineControl Request SID (0x31)
             RCTP   - routineControlType / subFunction (0x01 = StartRoutine)
             RID_HB - routineIdentifier high byte (0xC0)
             RID_LB - routineIdentifier low byte  (0x02)
-            BN     - bankNumber (input bank to set)
-               0x01 = Bank A
-               0x02 = Bank B
+            (no application payload bytes)
 
       Response code:
          | RCPR  | RCTP  | RID_HB | RID_LB | RI    |
@@ -400,11 +404,14 @@ The following chapter describes all requirements for `OTA dia routine control se
             RCTP   - routineControlType (0x01)
             RID_HB - routineIdentifier high byte (0xC0)
             RID_LB - routineIdentifier low byte  (0x02)
-            RI     - routineInfo (result of the set boot chain request)
-               0x20 = Successful
-               0x21 = Failure
+            RI     - routineInfo (result of the switch request)
+               0x20 = Successful (bank switched to opposite)
+               0x21 = Failure    (current bank unknown, or ota_tool call failed)
                0x22 = Inprogress
 
+      Implementation note:
+         - Current bank is read via DiagGetActiveBootChainReq / diagGetActiveBootChainReq().get().
+         - out.bootchain returns "A" or "B"; any other value (empty/unknown) results in RI = 0x21.
 
 .. req-sw:: RoutineControl service for self check / digest verify (RID FF06)
    :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_11
