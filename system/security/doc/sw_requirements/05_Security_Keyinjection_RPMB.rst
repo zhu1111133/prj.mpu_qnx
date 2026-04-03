@@ -218,7 +218,7 @@ Replay Protected Memory Block
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: BSW_HoL
+   :da_test_platform: BSW_HoLf
    :da_verification_criteria: Attempt key injection via UDS service 0x31 RID 0xF1EC without unlocking SEC_LVL_31 (RB Secure Access). 
                               Verify the request is rejected. Then unlock SEC_LVL_31 and confirm the injection proceeds.
    :da_cfr_index: Low
@@ -389,7 +389,7 @@ Functional Behaviour
    The Key Injection Application shall return E_KEY_TYPE_INVALID to MCU if the injected key length does not match the key length supported by the key type.
 
 .. req-sw:: Key Initialization Validation
-   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_15
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_13
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
@@ -406,7 +406,7 @@ Functional Behaviour
    The Key Injection Application shall return E_RESP_OK if the secure storage Trusted Application initialization is successful, else it shall return E_RESP_GENERAL_ERROR to the MCU.
 
 .. req-sw:: Subfunction 01 — Key Injection Execution After Successful Init
-   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_19
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_14
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
@@ -422,7 +422,7 @@ Functional Behaviour
    The Key Injection Application shall call ``InjectKeyIntoRPMB`` interface to perform the key injection into RPMB only when ``InitKeyInjection`` returns E_RESP_OK.
 
 .. req-sw:: Key Store Error Code Mapping
-   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_17
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_15
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
@@ -437,7 +437,7 @@ Functional Behaviour
    The result of ``InjectKeyIntoRPMB`` shall be mapped to the internal return code enumeration using ``InjectKeyResult`` and the mapped result shall be stored in the global result variable.
 
 .. req-sw:: Subfunction 03 — Injection Result Query
-   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_20
+   :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_16
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
@@ -454,7 +454,7 @@ Functional Behaviour
    The Key Injection application shall return the result of the key injection operation stored in the global result variable as the response result code when IPC subfunction 0x03 is received.
 
 .. req-sw:: Key injection IPC response message format
-  :id: REQ_SW_FV_SEC_RPMB_KEY_INJECTION_05
+  :id: REQ_SW_FV_SEC_RPMB_KEY_INJECTION_17
   :da_safety_integrity: QM
   :derives: CB_507472, CB_507471, CB_276406, CB_507473
   :da_general_comment: Reviewed by NJN6KOR and DBE6KOR. 
