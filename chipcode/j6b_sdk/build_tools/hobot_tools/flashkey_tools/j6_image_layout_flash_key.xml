@@ -5,7 +5,10 @@
 			<tag>0xb6</tag>
 			<rsvd1>0x00</rsvd1>
 			<version>0x0001</version>
-			<kfile_path length="230">${PART_CRYPT_KEY_PATH}/ota/ota_p256_public.pem</kfile_path>
+			<!-- KMS OFF: ${PART_CRYPT_KEY_PATH}/ota/ota_p256_public.pem -->
+			<!-- KMS ON : ${SRC_TOP_DIR}/system/security/keyimage/platform/keys/ecc/6506198_public_key.pem -->
+			<!-- Set FLASH_KEY_OTA_PUBKEY_PEM in build.sh based on PART_BUILD_WITH_KMS_KEYS -->
+			<kfile_path length="230">${FLASH_KEY_OTA_PUBKEY_PEM}</kfile_path>
 			<klen>0x0040</klen>
 			<cfg_crc>0x00000000</cfg_crc>
 			<cfg_gmac>00000000000000000000000000000000</cfg_gmac>
