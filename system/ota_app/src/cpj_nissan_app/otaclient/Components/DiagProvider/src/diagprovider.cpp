@@ -979,11 +979,35 @@ Future<RID_C000_StartAck> DiagProvider::diag_RID_C000_Start(const Vector<UInt8>&
     Promise<RID_C000_StartAck> p;
     Future<RID_C000_StartAck> f = p.get_future();
 
-    // do something here 
-    // f.wait();
+    // Check if SW_PACKAGE_PATH is a valid ZIP file by reading the 4-byte local file header signature.
+    // A ZIP file always starts with: 50 4B 03 04 (PK\x03\x04). No extraction is performed.
+    RID_C000_StartAck::IndicatesType indicate{RID_C000_StartAck::IndicatesType::Failure};
+    std::ifstream zipStream(ota_paths::SW_PACKAGE_PATH.c_str(), std::ios::binary);
+    if (zipStream.is_open()) {
+        unsigned char magic[4] = {0, 0, 0, 0};
+        zipStream.read(reinterpret_cast<char*>(magic), sizeof(magic));
+        const bool isValidZip = (zipStream.gcount() == 4)
+                                && (magic[0] == 0x50U)   // 'P'
+                                && (magic[1] == 0x4BU)   // 'K'
+                                && (magic[2] == 0x03U)
+                                && (magic[3] == 0x04U);
+        zipStream.close();
+        Log_Debug(m_paraRef.log) << "C000: file=" << ota_paths::SW_PACKAGE_PATH
+                                 << " magic=[" << std::hex
+                                 << static_cast<UInt32>(magic[0]) << " "
+                                 << static_cast<UInt32>(magic[1]) << " "
+                                 << static_cast<UInt32>(magic[2]) << " "
+                                 << static_cast<UInt32>(magic[3]) << "]"
+                                 << " isValidZip=" << isValidZip;
+        if (isValidZip) {
+            indicate = RID_C000_StartAck::IndicatesType::Successful;
+        }
+    }
+    else {
+        Log_Error(m_paraRef.log) << "C000: cannot open file: " << ota_paths::SW_PACKAGE_PATH;
+    }
 
-    // dummy set_value to ignore wait() 
-    p.set_value(RID_C000_StartAck{RID_C000_StartAck::IndicatesType::Successful});
+    p.set_value(RID_C000_StartAck{indicate});
     return f;
 }
 

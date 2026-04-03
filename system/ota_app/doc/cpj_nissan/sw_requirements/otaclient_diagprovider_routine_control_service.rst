@@ -481,3 +481,60 @@ The following chapter describes all requirements for `OTA dia routine control se
          - The stored digest in slot "DID_FD01" is also a 64-character uppercase hex string written by 2E FD01.
          - If RI = 0x21, RS is always 0x01 (error sentinel).
 
+
+.. req-sw:: RoutineControl service for package zip format check (RID C000)
+   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_12
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a) Ensure ``SW_PACKAGE_PATH`` points to an existing valid zip package, then send 31 01 C0 00
+                                 - Expected positive response: 71 01 C0 00 20
+                              b) If ``SW_PACKAGE_PATH`` is missing, unreadable, or not a valid zip file, send 31 01 C0 00
+                                 - Expected positive response: 71 01 C0 00 21
+   :da_cfr_index: Low
+
+   The SW shall validate whether the software package file at ``SW_PACKAGE_PATH`` is a real zip file and can be opened,
+   without unzipping the file. The validation result shall be returned by the routineInfo byte in the positive response.
+
+   The SW shall print debug logs for traceability, including the file path and the header-check result.
+
+   The request and response message format is as below:
+
+   .. code-block:: text
+
+      e.g.:
+      Send: 31 01 C0 00
+      Recv: 71 01 C0 00 20
+
+      Request code:
+         | RC    | RCTP  | RID_HB | RID_LB |
+         | 31    | 01    | C0     | 00     |
+
+         Byte Description:
+            RC     - RoutineControl Request SID (0x31)
+            RCTP   - routineControlType / subFunction (0x01 = StartRoutine)
+            RID_HB - routineIdentifier high byte (0xC0)
+            RID_LB - routineIdentifier low byte  (0x00)
+
+      Response code:
+         | RCPR  | RCTP  | RID_HB | RID_LB | RI    |
+         | 71    | 01    | C0     | 00     | 20    |
+
+         Byte Description:
+            RCPR   - RoutineControl Response SID (0x71)
+            RCTP   - routineControlType (0x01)
+            RID_HB - routineIdentifier high byte (0xC0)
+            RID_LB - routineIdentifier low byte  (0x00)
+            RI     - routineInfo (result of zip format check)
+               0x20 = Successful (file exists, can be opened, and zip header is valid)
+               0x21 = Failure    (file not found, cannot be opened, or invalid zip header)
+               0x22 = Inprogress
+
+      Implementation note:
+         - The check reads only the zip header signature (PK\x03\x04) from ``SW_PACKAGE_PATH``.
+         - No unzip/extract operation is performed by RID C000.
+
