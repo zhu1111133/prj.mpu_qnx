@@ -26,10 +26,9 @@
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
 
-// Socket and network includes for Ethernet register access
+// Network includes for Ethernet register access
 #include <net/if.h>
 #include <unistd.h>
-#include <sys/socket.h>
 
 // Add for STM state request
 #include "sm_manager.hpp"
@@ -222,10 +221,10 @@ void CyclicCheckAndSetFlag()
 #define MODULE_NAME         "Exe_Diag_App"
 
 //#define SMP_1KB_LEN		    (1024)/**< sample send and recv data length*/
-#define SMP_4KB_LEN         (1024*4)/**< sample send and recv data length*/
+constexpr uint32_t kSmp4KbLen{1024U * 4U}; /**< sample send and recv data length*/
 //#define PAYLOAD_LENGTH      4
 //#define SMP_TIMEOUT_VAL		(1000)/**< sample recv timeout value*/
-#define SMP_SLEEP_1S		(1u)/**< sample sleep 1s*/
+constexpr unsigned int kSmpSleep1S{1U}; /**< sample sleep 1s*/
 //#define SMP_SLEEP_10S       (10u)/**< sample sleep 10s*/
 //#define SMP_100CNT          (100u)/**< sample 100 counts*/
 //#define SMP_CHAN_NUM        (2)/**< sample channel number*/
@@ -237,7 +236,7 @@ void CyclicCheckAndSetFlag()
 //#define CONTROL_MSG_START   "start"
 //#define CONTROL_MSG_STOP    "stop"
 //#define SMP_RUN_TIME        (600u)/**< sample run time, unit: s*/
-#define RES_TIMEOUT_VAL      (1800)/**< recv timeout value*/
+constexpr int32_t kResTimeoutVal{1800}; /**< recv timeout value*/
 
 #pragma clang diagnostic push                    //PRQA S 1040
 #pragma clang diagnostic ignored "-Wconversion"  //PRQA S 1040
@@ -247,7 +246,7 @@ void CyclicCheckAndSetFlag()
 std::atomic<bool> g_ipc_is_ready{false};
 
 // De-initializes the global IPC channels(Rx and Tx) before the application exits.
-static void cleanup_ipc();
+static void cleanup_ipc(); //PRQA S 2000
 
 /*thread arg*/
 /*struct th_arg_t {
@@ -255,41 +254,42 @@ static void cleanup_ipc();
     bool is_running; // running status
 	const char *device; // ShareMeM or IPC device name
 };*/
-
+//PRQA S 2400, 2300, 2313, 4102 ++
 struct service_context_t {
     uint32_t package_size; /* Max package size*/
     const char* ipcfhal_config; /* ipcfhal json config file */
 };
 
 static struct service_context_t g_ctx {
-    .package_size=SMP_4KB_LEN,
+    .package_size=kSmp4KbLen,
     .ipcfhal_config=SMP_CFG_FILE,
 };
 
-//static th_arg_t g_thread_arg[SMP_THREAD_NUM_MAX];
-//static pthread_t g_thread_tid[SMP_THREAD_NUM_IPC];
 static ipcfhal_chan_t ipcf_generic_ch;
 static bool flag_initialized = false;
 static ipcfhal_chan_t ipcf_generic_ch_tx;
 static bool flag_initialized_tx = false;
+//PRQA S 2400, 2300, 2313, 4102 --
 
+//PRQA S 2000, 4290, 3000, 3230 4074, 3363 ++
 static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 {
     int retry_count = 5;
 
     while((hb_ipcfhal_send(data, len, channel) != len) && (retry_count-- > 0))
     {
-        sleep(SMP_SLEEP_1S);
+        (void)sleep(kSmpSleep1S);
     }
 
     if (retry_count == 0)
     {
-        printf("ipcfhal_send fail!\n");
+        (void)printf("ipcfhal_send fail!\n");
         return -1;
     }
 
     return 0;
 }
+//PRQA S 2000, 4290, 3000, 3230 4074, 3363 --
 
 namespace Executable
 {
@@ -453,7 +453,7 @@ int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<ui
     }
 
     // 2. Wait for the response from MCU
-    int32_t timeout_ms = RES_TIMEOUT_VAL;
+    int32_t timeout_ms = kResTimeoutVal;
     int recv_ret = hb_ipcfhal_recv(response_msg.data(), response_msg.size(), timeout_ms, &ipcf_generic_ch);
   
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
