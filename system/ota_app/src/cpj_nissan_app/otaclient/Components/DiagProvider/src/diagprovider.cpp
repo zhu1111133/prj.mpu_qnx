@@ -107,9 +107,19 @@ void DiagProvider::start()
     EventService::start();
     Log_Debug(m_paraRef.log) << "start";
     startServer();
-    auto lastFOTAStatus = getLastFOTAStatus();
-    m_DiagProviderFOTAStatus = (lastFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kActivationComplete) ? DiagFOTAStatus::DiagFOTAStatusDef::kIdle : lastFOTAStatus;
-    Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
+    auto lastFOTAStatus = getPersistentFotaStatus();
+    auto nextStatus = lastFOTAStatus;
+    if (lastFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kActivationComplete) 
+    {
+        nextStatus = DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
+    }
+    else if (lastFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kSwitchInProgress || 
+             lastFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kRebootInProgress) 
+    {
+        nextStatus = DiagFOTAStatus::DiagFOTAStatusDef::kComponentVersionCheckInProgress;
+    }
+    setPersistentFotaStatus(nextStatus);
+    Log_Info(m_paraRef.log) << "Change FOTA status from " << static_cast<UInt32>(lastFOTAStatus) << " " << DiagFOTAStatus::str(lastFOTAStatus) << " to " << static_cast<UInt32>(nextStatus) << " " << DiagFOTAStatus::str(nextStatus);
 }
 void DiagProvider::stop()
 {
@@ -692,11 +702,14 @@ void DiagProvider::diagInstallationProgressandResultObtainingInd(Message& msg)
 Future<DID_F0A0_FotaStatusReadAck> DiagProvider::diagF0A0Read()
 {
     Log_Debug(m_paraRef.log) << "diagF0A0Read()";
+    auto currentStatus = m_DiagProviderFOTAStatus;
+    auto nextStatus = m_DiagProviderFOTAStatus;
 
-    if (m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kIdle && 
+    if (currentStatus == DiagFOTAStatus::DiagFOTAStatusDef::kIdle && 
         m_DiagSession == 0x42)
     {
-        m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kInstallationInProgress;
+        nextStatus = DiagFOTAStatus::DiagFOTAStatusDef::kInstallationInProgress;
+        setPersistentFotaStatus(nextStatus);
 
         // for debugging only 
         m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanFotaSessionReq>());
@@ -706,7 +719,8 @@ Future<DID_F0A0_FotaStatusReadAck> DiagProvider::diagF0A0Read()
     Promise<DID_F0A0_FotaStatusReadAck> p;
     Future<DID_F0A0_FotaStatusReadAck> f = p.get_future();
     DID_F0A0_FotaStatusReadAck didF0A0FotaStatusReadAck{};
-    didF0A0FotaStatusReadAck.data[0] = static_cast<UInt8>(m_DiagProviderFOTAStatus);
+    didF0A0FotaStatusReadAck.data[0] = static_cast<UInt8>(nextStatus);
+    Log_Info(m_paraRef.log) << "Change FOTA status from " << static_cast<UInt32>(currentStatus) << " " << DiagFOTAStatus::str(currentStatus) << " to " << static_cast<UInt32>(nextStatus) << " " << DiagFOTAStatus::str(nextStatus);
     p.set_value(didF0A0FotaStatusReadAck);
 
     // for debugging only 
@@ -769,9 +783,9 @@ void DiagProvider::diagFOTAStatusChangeCallback(Message& msg)
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const DiagFOTAStatus* const diagFOTAStatus = dynamic_cast<DiagFOTAStatus*>(&msg);
         if (diagFOTAStatus != nullptr) {
-            m_DiagProviderFOTAStatus = diagFOTAStatus->getFOTAStatus();
-            Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
-            if (m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kVehicleConditionCheckInProgress)
+            auto statusToBeSet = diagFOTAStatus->getFOTAStatus();
+            setPersistentFotaStatus(statusToBeSet);
+            if (statusToBeSet == DiagFOTAStatus::DiagFOTAStatusDef::kVehicleConditionCheckInProgress)
             {
                 auto msgPtr = std::make_unique<DiagGetVehicleStatusReq>();
                 const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
@@ -1065,29 +1079,46 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
     Log_Debug(m_paraRef.log) << "payload: " << toString(payload);
 
     RID_02A0_FotaStatus_StartAck::FotaStatusChangeType changeRequest = static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusChangeType>(payload[0]);
+    auto currentStatus = m_DiagProviderFOTAStatus;
 
     switch (changeRequest) 
     {
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::BackToIdle: 
-        case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::CancelFOTASequence: 
         {
-            if (m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kIdle ||
-                m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kErrorDetected ||
-                m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kUpdateErrorDetected)
+            if (currentStatus == DiagFOTAStatus::DiagFOTAStatusDef::kUpdateErrorDetected ||
+                currentStatus == DiagFOTAStatus::DiagFOTAStatusDef::kRollbackComplete)
             {
-                Log_Info(m_paraRef.log) << "Cancel accepted in state " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus) << ", returning to kIdle";
-                m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
+                Log_Info(m_paraRef.log) << "BackToIdle accepted in state " << DiagFOTAStatus::str(currentStatus) << ", changing to kIdle";
+                setPersistentFotaStatus(DiagFOTAStatus::DiagFOTAStatusDef::kIdle);
                 Promise<RID_02A0_FotaStatus_StartAck> p;
                 Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
                 p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
-                                                         static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(m_DiagProviderFOTAStatus)});
+                                                         static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus)});
+
+                // for debugging only
+                m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanBackToIdleReq>());
+                return f;
+            }
+        }
+        case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::CancelFOTASequence: 
+        {
+            if (currentStatus == DiagFOTAStatus::DiagFOTAStatusDef::kIdle ||
+                currentStatus == DiagFOTAStatus::DiagFOTAStatusDef::kErrorDetected ||
+                currentStatus == DiagFOTAStatus::DiagFOTAStatusDef::kUpdateErrorDetected)
+            {
+                Log_Info(m_paraRef.log) << "CancelFOTASequence accepted in state " << DiagFOTAStatus::str(currentStatus) << ", changing to kIdle";
+                setPersistentFotaStatus(DiagFOTAStatus::DiagFOTAStatusDef::kIdle);
+                Promise<RID_02A0_FotaStatus_StartAck> p;
+                Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+                p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
+                                                         static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus)});
 
                 // for debugging only
                 m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanBackToIdleReq>());
                 return f;
             }
 
-            m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
+            setPersistentFotaStatus(DiagFOTAStatus::DiagFOTAStatusDef::kIdle);
             Log_Info(m_paraRef.log) << "Trigger FuncCancelAsRevertReq via FunctionManager";
             Promise<RID_02A0_FotaStatus_StartAck> p;
             Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
@@ -1099,13 +1130,15 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
             m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
             Log_Info(m_paraRef.log) << "Sent FuncCancelAsRevertReq to FunctionManager";
 
+            // for debugging only
+            m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanCancelRequestReq>());
             return f;
         }
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToCopyingInProgressFromInstallationInProgress: 
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToCopyingInProgressFromIdle: 
         {
             Log_Info(m_paraRef.log) << "case CopyingInProgress";
-            // m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress;
+
             Promise<RID_02A0_FotaStatus_StartAck> p;
             Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
             
@@ -1123,17 +1156,19 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
         }
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToActivationComplete: 
         {
-            m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kActivationComplete;
-            Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
-            // msgPtr =  std::make_unique<....>();
+            if (currentStatus == DiagFOTAStatus::DiagFOTAStatusDef::kComponentVersionCheckInProgress)
+            {
+                Log_Info(m_paraRef.log) << "ChangeToActivationComplete accepted in state " << DiagFOTAStatus::str(currentStatus) << ", changing to kActivationComplete";
+                setPersistentFotaStatus(DiagFOTAStatus::DiagFOTAStatusDef::kActivationComplete);
 
-            // dummy set_value 
-            // will be replaced when real msgPtr later 
-            Promise<RID_02A0_FotaStatus_StartAck> p;
-            Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
-            p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
-                                                     static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(m_DiagProviderFOTAStatus)});
-            return f;
+                // dummy set_value 
+                // will be replaced when real msgPtr later 
+                Promise<RID_02A0_FotaStatus_StartAck> p;
+                Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+                p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
+                                                        static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus)});
+                return f;
+            }
         }
         default: {
             Log_Warn(m_paraRef.log) << "Unknown status";
@@ -1144,7 +1179,7 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
     Promise<RID_02A0_FotaStatus_StartAck> p;
     Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
     p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Failure,
-                                                static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(m_DiagProviderFOTAStatus)});
+                                                static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus)});
     return f;
 }
 
@@ -1171,8 +1206,9 @@ void DiagProvider::diagRid02A0FotaStatus02Res(const Message& msg)
 void DiagProvider::diagRid02A0FotaStatusCancelRes(const Message& msg)
 {
     STUB;
+    auto currentStatus = m_DiagProviderFOTAStatus;
     const RID_02A0_FotaStatus_StartAck l_ack{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
-                                              static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(m_DiagProviderFOTAStatus)};
+                                              static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus)};
     auto pr = safeMapAt(msg.getSeqId());
     auto* p = &ara::core::get<ara::core::Promise<RID_02A0_FotaStatus_StartAck, ara::core::ErrorCode>>(pr);
 
@@ -1229,12 +1265,8 @@ Future<RID_02A2_SwitchAbBank_StartAck> DiagProvider::diagRid02A2SwitchAbBankStar
     //                                            RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA});
     // Workaround end 
 
-    m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kSwitchInProgress;
-    Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
+    setPersistentFotaStatus(DiagFOTAStatus::DiagFOTAStatusDef::kSwitchInProgress);
     Log_Info(m_paraRef.log) << "diagRid02A2SwitchAbBankStart() done";
-
-    // Workaround solution to set status for next operatioin cycle: 
-    Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(DiagFOTAStatus::DiagFOTAStatusDef::kComponentVersionCheckInProgress) << " " << DiagFOTAStatus::str(DiagFOTAStatus::DiagFOTAStatusDef::kComponentVersionCheckInProgress);
 
     return f;
 
@@ -1356,7 +1388,8 @@ void DiagProvider::safeMapErase(SeqId seqId)
 
 UInt8 DiagProvider::getInstallProgress() const
 {
-    if (m_DiagProviderFOTAStatus != DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress)
+    auto currentStatus = m_DiagProviderFOTAStatus;
+    if (currentStatus != DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress)
     {
         return 0;
     }
@@ -1407,32 +1440,24 @@ void DiagProvider::setDiagSession(UInt8 input)
     m_DiagSession = input;
 }
 
-DiagFOTAStatus::DiagFOTAStatusDef DiagProvider::getLastFOTAStatus()
+void DiagProvider::setPersistentFotaStatus(DiagFOTAStatus::DiagFOTAStatusDef status)
 {
-    // Workaround solution to get status from previous operatioin cycle: 
-    std::string cmd = "awk '/m_DiagProviderFOTAStatus/ {match($0, /m_DiagProviderFOTAStatus[ ]+([0-9]+)/, arr); num=arr[1]} END {print num}' /ota/bsw/log/otaclient.log";
-    FILE* pipe = popen(cmd.c_str(), "r");
-    if (!pipe) 
-    {
-        Log_Debug(m_paraRef.log) << "Can not read log file";
-        return DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
-    }
-    char buffer[4];
-    std::string result;
-    if (fgets(buffer, sizeof(buffer), pipe) != nullptr) 
-    {
-        result = buffer;
-        pclose(pipe);
-        auto statusNum = std::atoi(result.c_str());
-        Log_Debug(m_paraRef.log) << "Found status from log file: " << statusNum;
-        return static_cast<DiagFOTAStatus::DiagFOTAStatusDef>(statusNum);
-    }
-    else
-    {
-        Log_Debug(m_paraRef.log) << "No status found from log file";
-        pclose(pipe);
-        return DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
-    }
+    // keep m_DiagProviderFOTAStatus to prevent frequent access to persistence
+    m_DiagProviderFOTAStatus = status;
+    const UInt16 statusValue = static_cast<UInt16>(status);
+    const String KEY{"DiagProviderFOTAStatusField"};
+    std::ignore = m_paraRef.persistence->StoreValue(KEY, statusValue);
+    Log_Debug(m_paraRef.log) << "Stored FOTA status " << statusValue << " " << DiagFOTAStatus::str(status);
+}
+
+DiagFOTAStatus::DiagFOTAStatusDef DiagProvider::getPersistentFotaStatus()
+{
+    const String KEY{"DiagProviderFOTAStatusField"};
+    const UInt16 defaultValue = static_cast<UInt16>(DiagFOTAStatus::DiagFOTAStatusDef::kIdle);
+    const UInt16 retrievedValue = m_paraRef.persistence->GetValue(KEY, defaultValue);
+    const auto diagFOTAStatusValue = static_cast<DiagFOTAStatus::DiagFOTAStatusDef>(retrievedValue);
+    Log_Debug(m_paraRef.log) << "Retrieved FOTA status " << retrievedValue << " " << DiagFOTAStatus::str(diagFOTAStatusValue);
+    return diagFOTAStatusValue;
 }
 
 void DiagProvider::kDiagVehicleStatusCheckCallback(Message& msg)
@@ -1474,9 +1499,16 @@ void DiagProvider::diagFOTAStatusVehicleConditionCheckRes(Message& msg)
 
             if (false == diagGetVehicleStatusRes->getVehicleStatus()) 
             {
-                m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kVehicleConditionCheckInProgress;
-                Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
-                std::this_thread::sleep_for(std::chrono::milliseconds(100));
+                // test purpose only: 
+                if (m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kSwitchInProgress)
+                {
+                    Log_Info(m_paraRef.log) << "bypass kVehicleConditionCheckInProgress";
+                    return;
+                }
+
+                setPersistentFotaStatus(DiagFOTAStatus::DiagFOTAStatusDef::kVehicleConditionCheckInProgress);
+                // need to ask Customer about cycle to check vehicle status again 
+                std::this_thread::sleep_for(std::chrono::milliseconds(1000));
                 auto msgPtr = std::make_unique<DiagGetVehicleStatusReq>();
                 const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
                 seqidToGetVehicleStatusSrcReqMap[id] = GetVehicleStatusSrcReqType::FOTA_STATUS_CHANGE;
@@ -1484,8 +1516,7 @@ void DiagProvider::diagFOTAStatusVehicleConditionCheckRes(Message& msg)
             }
             else
             {
-                m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kReadyForActivation;
-                Log_Info(m_paraRef.log) << "m_DiagProviderFOTAStatus " << static_cast<UInt32>(m_DiagProviderFOTAStatus) << " " << DiagFOTAStatus::str(m_DiagProviderFOTAStatus);
+                setPersistentFotaStatus(DiagFOTAStatus::DiagFOTAStatusDef::kReadyForActivation);
             }
 
         }

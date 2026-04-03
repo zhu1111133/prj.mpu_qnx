@@ -151,7 +151,8 @@ public:
     std::map<SeqId, SrcReqType> seqidToSrcReqMap{};
 
     void setDiagSession(UInt8 input);
-    DiagFOTAStatus::DiagFOTAStatusDef getLastFOTAStatus();
+    void setPersistentFotaStatus(DiagFOTAStatus::DiagFOTAStatusDef status);
+    DiagFOTAStatus::DiagFOTAStatusDef getPersistentFotaStatus();
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
