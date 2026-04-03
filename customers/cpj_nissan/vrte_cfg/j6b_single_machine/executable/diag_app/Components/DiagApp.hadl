@@ -1,11 +1,12 @@
-import AUTOSAR.StdTypes.uint8_t
 import RB.DFL_DataTypes.DFL_2700_DataType
 import RB.DFL_DataTypes.DFL_F011_DataType
+import RB.DFL_DataTypes.DFL_F012_DataType
 import RB.DFL_DataTypes.DFL_F062_DataType
 import RB.DFL_DataTypes.DFL_F18C_DataType
+import RB.DFL_DataTypes.DFL_F194_DataType
+import RB.DFL_DataTypes.DFL_F195_DataType
 
-package RB.DiagApp namespace DiagApp {
-
+package RB.DiagApp {
 	interface<DiagnosticDataIdentifierInterface> DataIdentifier_2700 namespace DiagApp {
 
 		read(value of DFL_2700_DataType)
@@ -22,8 +23,7 @@ package RB.DiagApp namespace DiagApp {
 
 	interface<DiagnosticDataIdentifierInterface> DataIdentifier_F012 namespace DiagApp {
 
-		read(value1 of uint8_t, value2 of uint8_t, value3 of uint8_t, value4 of uint8_t, value5 of uint8_t,
-		value6 of uint8_t, value7 of uint8_t, value8 of uint8_t, value9 of uint8_t, value10 of uint8_t)
+		read(value of DFL_F012_DataType)
 
 	}
 
@@ -43,25 +43,13 @@ package RB.DiagApp namespace DiagApp {
 
 	interface<DiagnosticDataIdentifierInterface> DataIdentifier_F194 namespace DiagApp {
 
-		read(value1 of uint8_t, value2 of uint8_t, value3 of uint8_t, value4 of uint8_t, value5 of uint8_t,
-		value6 of uint8_t, value7 of uint8_t, value8 of uint8_t, value9 of uint8_t, value10 of uint8_t, value11 of uint8_t,
-		value12 of uint8_t, value13 of uint8_t, value14 of uint8_t, value15 of uint8_t, value16 of uint8_t,
-		value17 of uint8_t, value18 of uint8_t, value19 of uint8_t, value20 of uint8_t, value21 of uint8_t,
-		value22 of uint8_t, value23 of uint8_t, value24 of uint8_t, value25 of uint8_t, value26 of uint8_t,
-		value27 of uint8_t, value28 of uint8_t, value29 of uint8_t, value30 of uint8_t, value31 of uint8_t,
-		value32 of uint8_t)
+		read(value of DFL_F194_DataType)
 
 	}
 
 	interface<DiagnosticDataIdentifierInterface> DataIdentifier_F195 namespace DiagApp {
 
-		read(value1 of uint8_t, value2 of uint8_t, value3 of uint8_t, value4 of uint8_t, value5 of uint8_t,
-		value6 of uint8_t, value7 of uint8_t, value8 of uint8_t, value9 of uint8_t, value10 of uint8_t, value11 of uint8_t,
-		value12 of uint8_t, value13 of uint8_t, value14 of uint8_t, value15 of uint8_t, value16 of uint8_t,
-		value17 of uint8_t, value18 of uint8_t, value19 of uint8_t, value20 of uint8_t, value21 of uint8_t,
-		value22 of uint8_t, value23 of uint8_t, value24 of uint8_t, value25 of uint8_t, value26 of uint8_t,
-		value27 of uint8_t, value28 of uint8_t, value29 of uint8_t, value30 of uint8_t, value31 of uint8_t,
-		value32 of uint8_t)
+		read(value of DFL_F195_DataType)
 
 	}
 
