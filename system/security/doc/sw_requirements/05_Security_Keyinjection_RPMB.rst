@@ -198,7 +198,7 @@ Replay Protected Memory Block
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_01
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407
-   :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
@@ -214,11 +214,11 @@ Replay Protected Memory Block
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_02
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407
-   :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: BSW_HoLf
+   :da_test_platform: BSW_HoL
    :da_verification_criteria: Attempt key injection via UDS service 0x31 RID 0xF1EC without unlocking SEC_LVL_31 (RB Secure Access). 
                               Verify the request is rejected. Then unlock SEC_LVL_31 and confirm the injection proceeds.
    :da_cfr_index: Low
@@ -230,7 +230,7 @@ Replay Protected Memory Block
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_03
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407
-   :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
@@ -245,7 +245,7 @@ Replay Protected Memory Block
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_04
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407
-   :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
@@ -260,7 +260,7 @@ Replay Protected Memory Block
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_05
    :da_safety_integrity: QM
    :derives: CB_507473
-   :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
@@ -278,7 +278,7 @@ Key Injection Application
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_06
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
@@ -294,7 +294,7 @@ Key Injection Application
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_07
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
@@ -310,13 +310,13 @@ Key Injection Application
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_08
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: BSW_HoL, Debugger_SoL
    :da_verification_criteria: 1. Disable the key inject application via SSH and trigger UDS service 0x31 RID 0xF1EC. Since the application is unavailable, key injection request is rejected (NRC 0x10 - General Reject is received)
-                              2. Unit test ReadIPCdataPerEachcycle_sec function.
+                              1. Unit test ReadIPCdataPerEachcycle_sec function.
    :da_cfr_index: Low
    :da_req_category: REQ
 
@@ -329,7 +329,7 @@ Functional Behaviour
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_09
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
@@ -344,7 +344,7 @@ Functional Behaviour
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_10
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
@@ -360,7 +360,7 @@ Functional Behaviour
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_11
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
@@ -376,7 +376,7 @@ Functional Behaviour
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_12
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
@@ -392,7 +392,7 @@ Functional Behaviour
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_13
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
@@ -409,7 +409,7 @@ Functional Behaviour
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_14
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
@@ -425,7 +425,7 @@ Functional Behaviour
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_15
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
@@ -440,7 +440,7 @@ Functional Behaviour
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_16
    :da_safety_integrity: QM
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
-   :da_general_comment: Reviewed by NJN6KOR and DBE6KOR.
+   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
@@ -457,7 +457,7 @@ Functional Behaviour
   :id: REQ_SW_FV_SEC_RPMB_KEY_INJECTION_17
   :da_safety_integrity: QM
   :derives: CB_507472, CB_507471, CB_276406, CB_507473
-  :da_general_comment: Reviewed by NJN6KOR and DBE6KOR. 
+  :da_general_comment: Reviewed by NJN6KOR, DBE6KOR. 
   :da_safety_relevance: NO
   :da_security_relevance: YES
   :da_status: Submitted

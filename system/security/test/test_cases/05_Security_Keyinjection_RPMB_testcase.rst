@@ -11,7 +11,7 @@ Review
 .. test-case:: RPMB Data Encryption via AES CBC-256 - Review
    :id: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_REVIEW_01
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_REVIEW_01
-   :da_status: agreed
+   :da_status: approved
    :tags: SYSTEM_SECURITY_RPMB_KEY_INJECT
    :verifies: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_03
    :da_safety_integrity: QM
@@ -43,7 +43,7 @@ Review
 .. test-case:: RPMB Data Integrity via HMAC-SHA256 - Review
    :id: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_REVIEW_02
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_REVIEW_02
-   :da_status: agreed
+   :da_status: approved
    :tags: SYSTEM_SECURITY_RPMB_KEY_INJECT
    :verifies: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_04
    :da_safety_integrity: QM
@@ -75,7 +75,7 @@ Review
 .. test-case:: RPMB Secure Storage Path Convention - Review
    :id: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_REVIEW_03
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_REVIEW_03
-   :da_status: agreed
+   :da_status: approved
    :tags: SYSTEM_SECURITY_RPMB_KEY_INJECT
    :verifies: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_05
    :da_safety_integrity: QM
@@ -113,7 +113,7 @@ Review
 .. test-case:: Key Payload Structure - Review
    :id: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_REVIEW_04
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_REVIEW_04
-   :da_status: agreed
+   :da_status: approved
    :tags: SYSTEM_SECURITY_RPMB_KEY_INJECT
    :verifies: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_09
    :da_safety_integrity: QM
@@ -159,7 +159,7 @@ Debugger_HoL
 .. test-case:: Key Injection Request Routing via IPC - Debugger_HoL
    :id: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_DEBUGGER_HOL_01
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_DEBUGGER_HOL_01
-   :da_status: agreed
+   :da_status: approved
    :tags: SYSTEM_SECURITY_RPMB_KEY_INJECT
    :verifies: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_06
    :da_safety_integrity: QM
@@ -201,7 +201,7 @@ Debugger_HoL
 .. test-case:: Key Injection Response Routing via IPC - Debugger_HoL
    :id: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_DEBUGGER_HOL_02
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_DEBUGGER_HOL_02
-   :da_status: agreed
+   :da_status: approved
    :tags: SYSTEM_SECURITY_RPMB_KEY_INJECT
    :verifies: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_07
    :da_safety_integrity: QM
@@ -246,7 +246,7 @@ Debugger_HoL
 .. test-case:: Key Injection Execution After Successful Init - Debugger_HoL
    :id: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_DEBUGGER_HOL_03
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_DEBUGGER_HOL_03
-   :da_status: agreed
+   :da_status: approved
    :tags: SYSTEM_SECURITY_RPMB_KEY_INJECT
    :verifies: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_14
    :da_safety_integrity: QM
@@ -296,7 +296,7 @@ Debugger_HoL
 .. test-case:: Key Injection IPC Response Message Format - Debugger_HoL
    :id: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_DEBUGGER_HOL_04
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_DEBUGGER_HOL_04
-   :da_status: agreed
+   :da_status: approved
    :tags: SYSTEM_SECURITY_RPMB_KEY_INJECT
    :verifies: REQ_SW_FV_SEC_RPMB_KEY_INJECTION_17
    :da_safety_integrity: QM
@@ -343,7 +343,7 @@ Debugger_HoL
 
         - ``g_sec_rpmb_Msg.messageID`` = ``0x02`` (response from MPU to MCU).
         - ``g_sec_rpmb_Msg.subfunc``   = ``0x03`` (echoes the request subfunction).
-        - ``g_sec_rpmb_Msg.data``      = result code of the last ``InjectKeyIntoRPMB`` - value stored in g_g_respRPMB
+        - ``g_sec_rpmb_Msg.data``      = result code of the last ``InjectKeyIntoRPMB`` - value stored in g_respRPMB
 
      8. Verify the diagnostic tester receives ``71 03 F1EC 30 <result_code>`` where
         ``<result_code>`` matches ``g_sec_rpmb_Msg.data`` observed in step 7.
