@@ -223,11 +223,11 @@ void VehicleDataRequester::queryMcuVehicleData()
         VectorVehicleData vectorVehicleData{};
 
         const UInt32 vehicleSpeed = reqVehicleSpeed();
-        Log_Debug(m_paraRef.log) << "[resp] Vehicle Speed Raw = " << vehicleSpeed << ", Phy = " << static_cast<Double>((vehicleSpeed) * g_vehicleSpeed_factor_f32);
+        //Log_Debug(m_paraRef.log) << "[resp] Vehicle Speed Raw = " << vehicleSpeed << ", Phy = " << static_cast<Double>((vehicleSpeed) * g_vehicleSpeed_factor_f32);
         vectorVehicleData.push_back({"Speed", std::to_string(static_cast<Double>(vehicleSpeed) * g_vehicleSpeed_factor_f32)});
         
         const ActualGearEnum actualGear = static_cast<ActualGearEnum>(reqGearPosition());
-        Log_Debug(m_paraRef.log) << "[resp] Gear Position: " << std::hex << static_cast<int>(actualGear) << std::dec;
+        //Log_Debug(m_paraRef.log) << "[resp] Gear Position: " << std::hex << static_cast<int>(actualGear) << std::dec;
         const char* gearText = gearToString(actualGear);
         if (gearText != nullptr) {
             vectorVehicleData.push_back({"Gear", gearText});
