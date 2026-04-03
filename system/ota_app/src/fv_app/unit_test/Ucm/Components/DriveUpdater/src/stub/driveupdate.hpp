@@ -3,12 +3,8 @@
 
 #include <algorithm>
 #include <atomic>
-#include <cstdint>
-#include <memory>
-#include <sstream>
-#include <string>
-#include <tuple>
-#include <vector>
+
+#include "api_drive.h"
 
 typedef int slog2_log_t;
 
@@ -32,125 +28,64 @@ namespace bosch
 {
 namespace bsw
 {
-using Bool = bool;
-using Char = char;
-using UInt8 = std::uint8_t;
-using UInt32 = std::uint32_t;
-using UInt64 = std::uint64_t;
-
-namespace swupdate
-{
-namespace log
-{
-class Logger
-{
-public:
-    using Ptr = std::shared_ptr<Logger>;
-
-    void pushMessage(const std::string& message)
-    {
-        messages.push_back(message);
-    }
-
-    std::vector<std::string> messages;
-};
-
-class LogSink
-{
-public:
-    explicit LogSink(const Logger::Ptr& loggerPtr)
-        : logger{loggerPtr}
-    {
-    }
-
-    LogSink(LogSink&& other) noexcept
-        : logger{std::move(other.logger)}
-        , stream{std::move(other.stream)}
-    {
-    }
-
-    LogSink& operator=(LogSink&& other) noexcept
-    {
-        if (this != &other) {
-            logger = std::move(other.logger);
-            stream.str(other.stream.str());
-            stream.clear();
-        }
-        return *this;
-    }
-
-    LogSink(const LogSink&) = delete;
-    LogSink& operator=(const LogSink&) = delete;
-
-    ~LogSink()
-    {
-        if (logger != nullptr) {
-            logger->pushMessage(stream.str());
-        }
-    }
-
-    template <typename T>
-    LogSink& operator<<(const T& value)
-    {
-        stream << value;
-        return *this;
-    }
-
-private:
-    Logger::Ptr logger;
-    std::ostringstream stream;
-};
-
-inline LogSink WriteLevel(const Logger::Ptr& logger)
-{
-    return LogSink(logger);
-}
-
-}  // namespace log
-}  // namespace swupdate
-
 namespace ucm
 {
-struct DummyPersistence
-{
-    using Ptr = std::shared_ptr<DummyPersistence>;
-};
 
-struct DummyDataMgr
-{
-    using Ptr = std::shared_ptr<DummyDataMgr>;
-};
-
-struct ComponentParameterRef
-{
-    ComponentParameterRef(swupdate::log::Logger::Ptr& logger,
-                          DummyPersistence::Ptr& persistenceRef,
-                          DummyDataMgr::Ptr& dataMgrRef)
-        : log{logger}
-        , persistence{persistenceRef}
-        , dataMgr{dataMgrRef}
-    {
-    }
-
-    swupdate::log::Logger::Ptr& log;
-    DummyPersistence::Ptr& persistence;
-    DummyDataMgr::Ptr& dataMgr;
-};
+constexpr uint8_t BOOTCHAIN_A = 0;
+constexpr uint8_t BOOTCHAIN_B = 1;
+constexpr uint8_t BOOTCHAIN_INVALID_ID = 64;
 
 class DriveUpdate final
 {
 public:
-    explicit DriveUpdate(ComponentParameterRef& paraRef)
-        : m_paraRef{paraRef}
-    {
-    }
+    explicit DriveUpdate(ComponentParameterRef& paraRef);
+    DriveUpdate(DriveUpdate&&) = delete;
+    DriveUpdate(DriveUpdate const&) = delete;
+    DriveUpdate& operator=(DriveUpdate&&) = delete;
+    DriveUpdate& operator=(DriveUpdate const&) = delete;
+    ~DriveUpdate();
 
+    enum class BootChainType : UInt8
+    {
+        kSetActive = 0x01,
+        kSetInactive = 0x02,
+    };
+
+    Bool deploy(const String& zipPath);
+    Bool clone();
+    Bool revert();
+    Bool updateNorFlashBak();
+    Bool updateNorFlashMain();
+    Bool setNextBootChain(BootChainType bootChain);
+    void storeDeployChain();
+    Bool checkDeploy();
+    Bool getActivateBootChain(UInt8& bootChain) const;
+    UInt32 getProgress() { return m_progress; }
+
+    Bool initOTALib() noexcept;
+    void deinitOTALib() noexcept;
+    Bool checkInit();
+    const Char* otaUpdateResult2Str(ota_update_result result);
+    Bool monitorUpdate() noexcept;
+    void startRemoteLogThread();
+    void stopRemoteLogThread();
+    void printRemoteLog();
+    void findRemoteLogFile();
     void printRemoteLogThroughSlogger2();
     static int printSlogger2LogCallback(slog2_packet_info_t* info, void* payload, void* param);
-    void printPayload(const std::string& message) const;
-    void findRemoteLogFile();
+    void printPayload(const std::string& payload) const;
+    Bool processUpdate(const Char* pPkgPath) noexcept;
+    Bool checkDeployImpl();
+    void clearFlags();
+    Bool checkClonePackage();
+    Bool partitionsync();
+
+    inline const Char* logComponentName() const { return "DriveUpdate"; }
 
     ComponentParameterRef& m_paraRef;
+    UInt32 m_progress{0};
+    Bool m_inited{false};
+    std::thread m_remoteLogThread{};
     std::atomic<Bool> m_readingLog{false};
     std::string m_remoteLogFile{};
     std::string m_remoteLogProcess{};
@@ -159,10 +94,6 @@ public:
 }  // namespace ucm
 }  // namespace bsw
 }  // namespace bosch
-
-#define Log_Info(logger) bosch::bsw::swupdate::log::WriteLevel(logger)
-#define Log_Error(logger) bosch::bsw::swupdate::log::WriteLevel(logger)
-#define Log_Warn(logger) bosch::bsw::swupdate::log::WriteLevel(logger)
 
 #define SLOG2_LOG_INFO_INIT {0}
 #define SLOG2_PACKET_INFO_INIT {0}

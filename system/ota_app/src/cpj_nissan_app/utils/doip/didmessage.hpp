@@ -323,18 +323,27 @@ public:
 
     Vector<UInt8> serialzeMsg() override
     {
-        std::ignore = setValue(data);
+        std::ignore = setValue(resumeIdentifier);
+        std::ignore = setValue(addressOrFileAndLengthFormatIdentifier);
+        std::ignore = setValue(memoryAddressOrFileInfo);
+        std::ignore = setValue(remainedSize);
         return Serialzers::serialzeMsg();
     }
 
     Vector<UInt8> getPayload() override
     {
-        std::ignore = setValue(data);
+        std::ignore = setValue(resumeIdentifier);
+        std::ignore = setValue(addressOrFileAndLengthFormatIdentifier);
+        std::ignore = setValue(memoryAddressOrFileInfo);
+        std::ignore = setValue(remainedSize);
         return UDSMessage::getPayload();
     }
 
 public:
-    UInt8 data[DID_F0A1_SIZE] = {0};
+    UInt8 resumeIdentifier{0};
+    UInt8 addressOrFileAndLengthFormatIdentifier{0x88};
+    UInt64 memoryAddressOrFileInfo{0};
+    UInt64 remainedSize{0};
 };
 
 // Flash Memory Bank Number - F0A2

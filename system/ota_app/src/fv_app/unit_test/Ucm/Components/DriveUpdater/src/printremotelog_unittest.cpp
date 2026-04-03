@@ -116,20 +116,29 @@ TEST_F(PrintRemoteLogTest, CallbackTrimsTrailingNewline)
 TEST_F(PrintRemoteLogTest, CallbackIgnoresNullPayload)
 {
     auto driveUpdate = CreateDriveUpdate();
+    const auto initialMessageCount = logger->messages.size();
 
     EXPECT_EQ(DriveUpdate::printSlogger2LogCallback(nullptr, nullptr, driveUpdate.get()), 0);
-    EXPECT_TRUE(logger->messages.empty());
+    EXPECT_EQ(logger->messages.size(), initialMessageCount);
 }
 
 TEST_F(PrintRemoteLogTest, PrintRemoteLogWarnsWhenRemoteLogFileMissing)
 {
     auto driveUpdate = CreateDriveUpdate();
     driveUpdate->m_remoteLogProcess = "ota_process";
+    const auto initialMessageCount = logger->messages.size();
 
     driveUpdate->printRemoteLogThroughSlogger2();
 
-    ASSERT_GE(logger->messages.size(), 2U);
-    EXPECT_NE(logger->messages[1].find("cannot find remote log file for ota_process"), std::string::npos);
+    ASSERT_GT(logger->messages.size(), initialMessageCount);
+    bool foundWarning = false;
+    for (std::size_t index = initialMessageCount; index < logger->messages.size(); ++index) {
+        if (logger->messages[index].find("cannot find remote log file for ota_process") != std::string::npos) {
+            foundWarning = true;
+            break;
+        }
+    }
+    EXPECT_TRUE(foundWarning);
 }
 
 TEST_F(PrintRemoteLogTest, PrintRemoteLogReadsAndPrintsSloggerPayload)
@@ -137,12 +146,13 @@ TEST_F(PrintRemoteLogTest, PrintRemoteLogReadsAndPrintsSloggerPayload)
     auto driveUpdate = CreateDriveUpdate();
     driveUpdate->m_remoteLogFile = "/tmp/remote.slog";
     g_sloggerStubState.payload = "remote-message\n";
+    const auto initialMessageCount = logger->messages.size();
 
     driveUpdate->printRemoteLogThroughSlogger2();
 
-    ASSERT_GE(logger->messages.size(), 3U);
-    EXPECT_EQ(logger->messages.front(), "------------- START OF OTA LOG -------------");
-    EXPECT_EQ(logger->messages[1], "remote-message");
+    ASSERT_GE(logger->messages.size(), initialMessageCount + 3U);
+    EXPECT_EQ(logger->messages[initialMessageCount], "------------- START OF OTA LOG -------------");
+    EXPECT_EQ(logger->messages[initialMessageCount + 1U], "remote-message");
     EXPECT_EQ(logger->messages.back(), "------------- END OF OTA LOG -------------");
     EXPECT_EQ(g_sloggerStubState.closeLogCallCount, 1);
 }

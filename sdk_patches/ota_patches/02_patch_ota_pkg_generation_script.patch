@@ -1,170 +1,314 @@
-diff --git a/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/keys/ota_p256_private.pem b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/keys/ota_p256_private.pem
-new file mode 100755
-index 0000000000..3a749834a8
+diff --git a/build/build.sh b/build/build.sh
+index 7e6b61328f..1b6bca85d6 100755
+--- a/build/build.sh
++++ b/build/build.sh
+@@ -46,6 +46,12 @@ build_hr_ota_package()
+             sys)
+                 bash "$OTA_SCRIPT" -c sys -d "${PRODUCT_IMAGE_DIR}"
+                 ;;
++            full_signed)
++                bash "$OTA_SCRIPT" -c full_signed -d "${PRODUCT_IMAGE_DIR}"
++                ;;
++            sys_signed)
++                bash "$OTA_SCRIPT" -c sys_signed -d "${PRODUCT_IMAGE_DIR}"
++                ;;
+             asw)
+                 bash "$OTA_SCRIPT" -c asw -d "${PRODUCT_IMAGE_DIR}"
+                 ;;
+@@ -55,6 +61,9 @@ build_hr_ota_package()
+             asw_bsw)
+                 bash "$OTA_SCRIPT" -c asw_bsw -d "${PRODUCT_IMAGE_DIR}"
+                 ;;
++            dataset)
++                bash "$OTA_SCRIPT" -c dataset -d "${PRODUCT_IMAGE_DIR}"
++                ;;
+             mcu)
+                 bash "$OTA_SCRIPT" -c mcu -d "${PRODUCT_IMAGE_DIR}"
+                 ;;
+@@ -63,7 +72,7 @@ build_hr_ota_package()
+                 ;;
+             *)
+                 echo "ERROR: Unknown ota package type: $build_type"
+-                echo "Available types: full, sys, asw, bsw, asw_bsw, mcu, mcu_signed"
++                echo "Available types: full, sys, full_signed, sys_signed, asw, bsw, asw_bsw, dataset, mcu, mcu_signed"
+                 return 1
+                 ;;
+         esac
+@@ -82,6 +91,8 @@ post_build()
+ 
+     if [ "$BUILD_HR_OTAPKG" != false ]; then
+         build_hr_ota_package "$BUILD_HR_OTAPKG"
++    else
++        echo "HR OTA package build is skipped."
+     fi
+ }
+ 
+diff --git a/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/dummy_update.header b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/dummy_update.header
+new file mode 100644
+index 0000000000..7565cd4cf6
+Binary files /dev/null and b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/dummy_update.header differ
+diff --git a/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/mk_bosch_dummy_ota_container.py b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/mk_bosch_dummy_ota_container.py
+new file mode 100644
+index 0000000000..dfc4e0d923
 --- /dev/null
-+++ b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/keys/ota_p256_private.pem
-@@ -0,0 +1,5 @@
-+-----BEGIN EC PRIVATE KEY-----
-+MHcCAQEEIHhLCr7yPTQScrlgdLSTY+kwDpAadKr0ZQp9DipsB4QloAoGCCqGSM49
-+AwEHoUQDQgAEt5kO00RehA4nrLuv2XlW53zb/oodAKbs0XayGg1JZ7P97/xKalnb
-+t3emkhuR4G1PXTbGEW63PPDKXK3e+ub15g==
-+-----END EC PRIVATE KEY-----
-diff --git a/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/keys/ota_p256_public.pem b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/keys/ota_p256_public.pem
-new file mode 100755
-index 0000000000..a7b6611d13
++++ b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/mk_bosch_dummy_ota_container.py
+@@ -0,0 +1,217 @@
++#!/usr/bin/env python3
++import os
++import sys
++import argparse
++import shutil
++from datetime import datetime
++
++
++# update_enc_signed.zip structure:
++# |--update.header (4096 bytes, with CRC32 of first 4092 bytes patched in last 4 bytes)
++# |--update.zip (plaintext zip)
++
++def create_dummy_header(base_dummy_header_dir, output_dir):
++
++    if not os.path.exists(base_dummy_header_dir):
++        raise FileNotFoundError(f"dummy_update.header not found in {base_dummy_header_dir}")
++    
++    dummy_header_file = os.path.join(base_dummy_header_dir, "dummy_update.header")
++    
++    if not os.path.isfile(dummy_header_file):
++        print(f"Error: File not found '{dummy_header_file}'")
++        return False
++
++    os.makedirs(output_dir, exist_ok=True)
++    
++    destination_file = os.path.join(output_dir, "update.header")
++    
++    try:
++        shutil.copy2(dummy_header_file, destination_file)
++        print(f"Done copy dummy header file from'{dummy_header_file}' to '{destination_file}'")
++
++        with open(destination_file, "rb+") as f:
++            header = f.read(4092)
++            if len(header) != 4092:
++                raise ValueError(
++                    f"Invalid destination file size for CRC: expected at least 4092 bytes, got {len(header)}"
++                )
++
++            import zlib
++            crc = zlib.crc32(header) & 0xFFFFFFFF
++            crc_bytes = crc.to_bytes(4, byteorder="big")
++
++            f.seek(-4, os.SEEK_END)
++            f.write(crc_bytes)
++
++        print(f"Done patch CRC32(0~4091) to last 4 bytes of '{destination_file}'")
++        return True
++    except Exception as e:
++        print(f"Error during copy: {e}")
++        return False
++    
++def create_dummy_secure_container(header_file, zip_file):
++    """
++    Create a container file based on the input header file and zip file
++    The size of the header file must be strictly equal to 4096 bytes
++    The output file is saved by default in the directory where header file is located
++    """
++    container_dir = os.path.dirname(os.path.abspath(header_file))
++    output_file = os.path.join(container_dir, "update_enc_signed.zip")
++    
++    try:
++        if not os.path.isfile(header_file):
++            print(f"Error: header file not exist - {header_file}")
++            return False
++        
++        if not os.path.isfile(zip_file):
++            print(f"Error: zip file not exist - {zip_file}")
++            return False
++        
++        with open(header_file, 'rb') as f:
++            header_content = f.read()
++        
++        if len(header_content) != 4096:
++            print(f"Error: header file size({len(header_content)}byte) must equal to 4096 bytes")
++            return False
++        
++        with open(zip_file, 'rb') as f:
++            zip_content = f.read()
++        
++        # Create container file
++        with open(output_file, 'wb') as f:
++            f.write(header_content)  # Directly write the original header content (4096 bytes)
++            f.write(zip_content)    # Write into zip file
++
++        os.remove(header_file)
++        os.remove(zip_file)
++        
++        print(f"Successfully created the dummy security container file: {output_file}")
++        
++        return True
++        
++    except Exception as e:
++        print(f"Error when creating dummy security container file: {e}")
++        return False
++    
++def copy_input_zip_to_output(input_dir, output_dir):
++
++    plaintext_file = os.path.join(input_dir, "update.zip")
++    
++    if not os.path.isfile(plaintext_file):
++        print(f"Error: File not found '{plaintext_file}'")
++        return False
++
++    os.makedirs(output_dir, exist_ok=True)
++    
++    destination_file = os.path.join(output_dir, "update.zip")
++    
++    try:
++        shutil.copy2(plaintext_file, destination_file)
++        print(f"Done copy plaintext OTA package file from '{plaintext_file}' to '{destination_file}'")
++
++    except Exception as e:
++        print(f"Error during copy: {e}")
++        return False
++
++def create_bosch_dummy_sec_ota_container(input_dir, base_dummy_header_dir, output_dir):
++    
++    result = None
++
++    copy_input_zip_to_output(input_dir, output_dir)
++
++    create_dummy_header(base_dummy_header_dir, output_dir)
++    
++    ota_bosch_dummy_header = os.path.join(output_dir, "update.header")
++    ota_bosch_plaintext_zip = os.path.join(output_dir, "update.zip")
++    result = create_dummy_secure_container(ota_bosch_dummy_header, ota_bosch_plaintext_zip)
++
++    if result is not True:
++        print(f"Dummy-secured Bosch OTA container generation failed")
++        return False
++    else:
++        print(f"Dummy-secured Bosch OTA container generated in {output_dir}")
++        return True
++
++# =================== MAIN ===================
++if __name__ == "__main__":
++    try:
++        # Custom help formatter
++        class CustomHelpFormatter(argparse.HelpFormatter):
++            def format_help(self):
++                return """
++========================================================================
++                Bosch OTA dummy security container Generation Tool - User Guide
++========================================================================
++
++Function Description:
++    Generate Bosch OTA dummy security container, supporting both signed and unsigned versions.
++    The script will automatically detect specific files in the designated directory 
++    And generate corresponding OTA container.
++
++Basic grammar:
++    python mk_bosch_dummy_ota_container.py -i <plaintext ota package directory path> -dh <dummy header file path> -o <output directory path>
++    Note 1: <plaintext ota package directory path> must include the plaintext ota package file(update.zip)
++    Note 2: <dummy header file path> must include the dummy_update.header file and size must be 4096 bytes
++
++Mandatory parameters:
++    -i, --input    plaintext ota package directory path
++    -dh, --dummy-header   dummy header file path (file must be named as dummy_update.header and size must be 4096 bytes)
++    -o, --output   output directory path for generated Bosch dummy OTA container
++
++=========================== Usage Example ================================
++Usage Example:
++    python mk_bosch_dummy_ota_container.py -i /home/user/ota_pack_out/ota_bosch_plaintext_packages/signed -dh /home/user/ota_pack_out/dummy_update.header -o /home/user/ota_pack_out/ota_bosch_containers/dummy_sec
++    Get Help: python mk_bosch_dummy_ota_container.py -h
++
++==========================================================================
++                           End of User Guide
++==========================================================================
++"""
++        
++        parser = argparse.ArgumentParser(
++            description="Script for generate Bosch OTA dummy container",
++            formatter_class=CustomHelpFormatter,
++            add_help=True
++        )
++        
++        parser.add_argument('-i', '--input', type=str, required=True,
++                          help='Plaintext OTA package directory path')
++        
++        parser.add_argument('-o', '--output', type=str, required=True,
++                          help='Output directory path for generated Bosch dummy OTA container')
++        
++        parser.add_argument('-dh', '--dummy_header', type=str, required=True,
++                          help='Dummy header file path (must be named as dummy_update.header and size must be 4096 bytes)')
++
++        
++        args = parser.parse_args()
++        
++        input_dir = os.path.abspath(args.input)
++        output_dir = os.path.abspath(args.output)
++        base_dummy_header_dir = os.path.abspath(args.dummy_header)
++
++        # Validate input directory
++        if not os.path.exists(input_dir):
++            print(f"Error: Directory does not exist - {input_dir}")
++            sys.exit(1)
++
++        # Validate dummy header file
++        if not os.path.exists(base_dummy_header_dir):
++            print(f"Error: Dummy header file does not exist - {base_dummy_header_dir}")
++            sys.exit(1)
++
++        create_bosch_dummy_sec_ota_container(input_dir, base_dummy_header_dir, output_dir)
++
++    except SystemExit:
++        raise
++    except KeyboardInterrupt:
++        print("\n\nOperation interrupted by user")
++        sys.exit(1)
++    except Exception as e:
++        print(f"\nError: {e}", file=sys.stderr)
++        print("\nPlease check:")
++        print("1. Is the specified directory path correct")
++        print("2. Does the directory contain the required files")
++        print("3. Do you have sufficient permissions")
++        print("\nGet help: python3 mk_bosch_dummy_ota_container.py -h")
++        sys.exit(1)
+diff --git a/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/mk_bosch_plaintext_otapkg.json b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/mk_bosch_plaintext_otapkg.json
+new file mode 100644
+index 0000000000..805de3f078
 --- /dev/null
-+++ b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/keys/ota_p256_public.pem
-@@ -0,0 +1,4 @@
-+-----BEGIN PUBLIC KEY-----
-+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEt5kO00RehA4nrLuv2XlW53zb/ood
-+AKbs0XayGg1JZ7P97/xKalnbt3emkhuR4G1PXTbGEW63PPDKXK3e+ub15g==
-+-----END PUBLIC KEY-----
-diff --git a/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/keys/p256.key b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/keys/p256.key
-new file mode 100755
-index 0000000000..2bacf232c2
---- /dev/null
-+++ b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/keys/p256.key
-@@ -0,0 +1,5 @@
-+-----BEGIN EC PRIVATE KEY-----
-+MHcCAQEEIOZRh6tY2lOnXXsKzJ7+mMOi6Grg/4fS8Z0gu5vqb7RQoAoGCCqGSM49
-+AwEHoUQDQgAE66MIr2/cLU8w9atF4vAjuMdx7ot8+j/713ZTi8ozpqwBDHqm9Io9
-+YOihFjjDzvWD5cBqE7UX4yZTVWd2qyoO5w==
-+-----END EC PRIVATE KEY-----
-\ No newline at end of file
-diff --git a/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/keys/p256.pub b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/keys/p256.pub
-new file mode 100755
-index 0000000000..41b81e1b0e
---- /dev/null
-+++ b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/keys/p256.pub
-@@ -0,0 +1,4 @@
-+-----BEGIN PUBLIC KEY-----
-+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE66MIr2/cLU8w9atF4vAjuMdx7ot8
-++j/713ZTi8ozpqwBDHqm9Io9YOihFjjDzvWD5cBqE7UX4yZTVWd2qyoO5w==
-+-----END PUBLIC KEY-----
-\ No newline at end of file
-diff --git a/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/keys/private_key.pem b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/keys/private_key.pem
-new file mode 100755
-index 0000000000..1987a847a1
---- /dev/null
-+++ b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/keys/private_key.pem
-@@ -0,0 +1,51 @@
-+-----BEGIN RSA PRIVATE KEY-----
-+MIIJKAIBAAKCAgEAu5pVvYgVHXjFPS+gjWk0t18ycacrWMVeRiXHWFvUV/iqLgse
-+tRF23DGAysJrcarFzlW10qCBh/P8hYoPw8TbPqQvNEn3QOjwverQc+YTwYXsyLUy
-+tMPWelLhi0t0jo8xilDQSLb7kxVdYq+Aoz/lB5gZuEaHLsvhG6donv1fm3BP0v6x
-+rXF6gNLXSc605jtiKtRkgydH1xUmVZpNATD5TP8kSUTJVxhu+hmLwhBoz1xgwbN1
-+ymR1WpkMiZKUA5E9X4YiBpz+hHRPuBd1dJj9OsxZgLXauo17D7ZuFLv+ieEM8Rmn
-+3AALqnYS/ygyEzkqtrxOMY2fnHZ78SZyFTSsi/pQc9gaODWPtDALtkyH/hmoS13h
-+mTfuykMsK9nhQDEghctE65/Kvn4sBNV89QmboeKJ5f6/kScSAUsZbRfM8v+cOiQB
-+ebTewwFDxk1jIq/nc0fjnReiGzHjCCCuKgUcFkIoEXNbmncXPiWSVbNAcjw4/pGO
-+oVbAHIZghvL3M4C9hJkPpT+BRjkSLD5VE1nfxtIDGpERu8bQCcBYPow4qZBriB3Y
-+GmmFX8jHe6rMcsPeY0dzxc8ms8CGlfcrGL18IHOnTDmTjqP7Ie7tQSz/OWZB+Wq5
-++9qnCU03bideKpN/vkujTiHIOPhkCX1AFvOPYJsjYHmnBGiqkrwjk0q7hr0CAwEA
-+AQKCAgEAus6c8CUQuY8oAJxraETJnIsr5OZMkJHAJWO7E+4lDRBtDXo/MphYXjzg
-+/YYJjV86pxLMAheXxDQdUTBAMHXWx5Kf+pZoofcSulqXBcGmDH96YAWmnz+fU6Ey
-+PA1/2/EUqKF+NdoXusd8fSc7ldOrERvRCKEaPWwBFRNnZ2HwEQ0OP5EkhgxIqvzI
-+KhOuKNAbGYDzMXIs5CyIRpdmdHg61wP9MwRO5O5Mm7hSZYUHiOx44Ij+EvJjtTpP
-+tLIDt2Wp0nPzb9hmzKgxNaQObnNlPWZ8/WCYlEkLsIK9LOJiPROfWnlsn/Jfq3b1
-+xaRV8LRtJxdtWYSn2hpVorTgxuLzqJ6fMbyhif1NiVrRMpnkcqrx2HV0TyCFnWR8
-+KHN9w8bWLr8pitU1IFgYBoWJjFSFpUv49M4pwqtpYzB//vViHJ+fSiUuT+WhJLsr
-+7WrlZkOPyF0Fw3GEbAcQo74Zj9H0tEmrJZ6KLh7loPEchyXqo9rPD+AYL5hgMFd2
-+ll/Kvqxfm51LwVuA9STy7xBCj/4yvR5gzGN5jxQKjz5gXebCxvSYCmfSQAAri39S
-+JNmpdVILJuTiYXZ1ataivCZUdz0lQOiKHjFhnVJQWovnWhBcO4p1QgjmrEamHLpX
-+6pdZc/SxxsiUt3DYayLqs2v2Ka14ryNWtkpO3XM92W6Rm2jKPuECggEBAOCD7cEY
-+tzxqKEUimeVIsvzS98Vd3t5zR/YBpgzUHW6d1K38yU0GqljisSWxaEvWK3aINWgj
-+F1Wh9ho+g6rNVELYd4MtxZXIpTf7uraF11Sy5PcFfpkHxIQQntN08Z0eVbt/a2xd
-+I6WjcWrQXQGrR6+OuGOOvp8vkCfPLdcSptLKEDz5TZsYd3pmBoV+FR+FDXZDr2Mm
-+lnE48ZAIdBfg6/ECKDkycVHjkSLiiuoSDzw9DtI3ghleLMGZFpflH3rleR5bDG6N
-+Zq9BVRigh2/LmElG2hBgeD48eZGJ6FvGHskYuTg2EvVX6a79mT7oQED84YkEsuZT
-+k9xGEDXi0SmbzwkCggEBANXpQNE5uS8gbbjibcEujnFLM7y+KP5fLrylmQk3BM+A
-+ynlgfq/09HrNfRMD1sfQWmMNv9wEAgKhNsslrN0W1dmqHh1Y+0Ec5MJCylBpPqB4
-+dNyFGbUkfJ1h9NBw5bsEEBxmPOGJIjPRfELy3VaJ3YzmnMiNDcaYBr5UCO3BgkyZ
-+1mdFEo1klofw2QuuAJ8vF9TaisLRT9P4M/px5RQF10nPwayWWLM5nj6nlzMFwBdI
-+Sy4pFZwP0NXFZDDMEcmEKEQDhV3OK6zSUoKuWWdAVPTi8LG0U7I/zBWGGDK9nCFv
-+dbr3AzxZqs4XLSQS1GNwgrACq6Q2jom8VeGHe61+8xUCggEAVazioKo+2lYkUeWX
-+VrC8ZNBY7r8YmkjhsBYG+KRFKv4dt9tcMgGWJd8z/I9Lnoz2/v+RadDiSbJJiNBM
-+THSYb/3M9YkU+kicC9YK9TXz6wVtbHpzShB1xHPXOBhLT0rRKoDATJTqUn4hfMJQ
-+i5+B9pN+97b0NSjgWOCtvIIImS20rp/wJnxas6GVYYGwq9uJPJUtq6eBB2nUfMNN
-+EgOp5cmN8e224qn1q5tJqXMEz1b5feziv615ZNN3lLVBoxNIefYCs3lQMxa6U3CG
-+3nmR/nyEIHW/zPgk6A35VnQvMUw2+iVgbLGEoltyDFhylJorsq7RWiWQqiEudHG+
-+oaMsiQKCAQAV0dYvwWCXYwpuKoKhivsyqUYcwZTy5Yih645ht0ABXpTIrsQddLIf
-+eKiCcQjOlv0xT2y7p5kA5aruK+inILYtnsG1oqb2bFkVS7TRYPrnaYIaIGWP6ang
-+b+aGAI4ednqiOveI1fEsMfkn5xgWxLdZsQhbGLBICqfdcDr87Zk58RNCs3QCAjms
-+oi+xlk0v76DRsH0pBCrNZ2r95/JDCZl9SPjrfuaLWZw/rd6pcLO4bEJm8f/nTGGz
-+/I+MvrQtxxJIZceL2wTvewC5nck21AQWerOsnMVQ0Fsj8uqy+k5bxr/Ok3W8CTV4
-+Ejsji9woTIi4JX2WoY4GlLR57dT6zJFFAoIBAHI5M01xnYw/mTZ2DbrE3LmJosck
-+vtZnuU2yVFkQ98vSKWv6gUtgFebgLYXHAw8dz7+LUwbUhyzxFnWYKJKldNAsNFRx
-+yOXPnt3B6Ce449ADWN9RpGswnI0innFVpbMOWClAO9uSl8YVfCSZQmjMSfDYcN4Q
-+HrZeuwtbH+s9lRtP4Kak8Ri5Gox3ESAZiAce8Jm5RZJDqQUPoFL/bGLh0AIkEKE0
-+P5WUT50TEJHe7cCq1Fq9XPsOuhm63pGa4HEJBkylvxMhl668zyqMOetbgRZsUEWw
-+Xfnr2z8XwaDlIuFD4MIsQLkrPTAV8QjFYfT5sGEygpLpLvl8YNbn0gUzRLY=
-+-----END RSA PRIVATE KEY-----
-diff --git a/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/keys/public_key.pem b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/keys/public_key.pem
-new file mode 100755
-index 0000000000..2c5642679b
---- /dev/null
-+++ b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/keys/public_key.pem
-@@ -0,0 +1,13 @@
-+-----BEGIN RSA PUBLIC KEY-----
-+MIICCgKCAgEAu5pVvYgVHXjFPS+gjWk0t18ycacrWMVeRiXHWFvUV/iqLgsetRF2
-+3DGAysJrcarFzlW10qCBh/P8hYoPw8TbPqQvNEn3QOjwverQc+YTwYXsyLUytMPW
-+elLhi0t0jo8xilDQSLb7kxVdYq+Aoz/lB5gZuEaHLsvhG6donv1fm3BP0v6xrXF6
-+gNLXSc605jtiKtRkgydH1xUmVZpNATD5TP8kSUTJVxhu+hmLwhBoz1xgwbN1ymR1
-+WpkMiZKUA5E9X4YiBpz+hHRPuBd1dJj9OsxZgLXauo17D7ZuFLv+ieEM8Rmn3AAL
-+qnYS/ygyEzkqtrxOMY2fnHZ78SZyFTSsi/pQc9gaODWPtDALtkyH/hmoS13hmTfu
-+ykMsK9nhQDEghctE65/Kvn4sBNV89QmboeKJ5f6/kScSAUsZbRfM8v+cOiQBebTe
-+wwFDxk1jIq/nc0fjnReiGzHjCCCuKgUcFkIoEXNbmncXPiWSVbNAcjw4/pGOoVbA
-+HIZghvL3M4C9hJkPpT+BRjkSLD5VE1nfxtIDGpERu8bQCcBYPow4qZBriB3YGmmF
-+X8jHe6rMcsPeY0dzxc8ms8CGlfcrGL18IHOnTDmTjqP7Ie7tQSz/OWZB+Wq5+9qn
-+CU03bideKpN/vkujTiHIOPhkCX1AFvOPYJsjYHmnBGiqkrwjk0q7hr0CAwEAAQ==
-+-----END RSA PUBLIC KEY-----
-diff --git a/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/mk_bosch_otapkg.json b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/mk_bosch_otapkg.json
-new file mode 100755
-index 0000000000..21867e2ab4
---- /dev/null
-+++ b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/mk_bosch_otapkg.json
++++ b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/mk_bosch_plaintext_otapkg.json
 @@ -0,0 +1,11 @@
 +{
 +    "platform": {
-+        "enableclone": 1,
-+        "enablerollback": 1,
++        "enableclone": 0,
++        "enablerollback": 0,
 +        "upgrade_type": "full",
-+        "sys_version": "BSP_V0.6.0_1b_2b_v1 default version"
++        "sys_version": "BSP_V0.8.0_1b_2b_v1 default version"
 +    },
 +    "customer": {
 +        "otaAutoReset": 1
 +    }
 +}
 \ No newline at end of file
-diff --git a/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/mk_bosch_otapkg.py b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/mk_bosch_otapkg.py
-new file mode 100755
-index 0000000000..49a0e6742a
+diff --git a/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/mk_bosch_plaintext_otapkg.py b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/mk_bosch_plaintext_otapkg.py
+new file mode 100644
+index 0000000000..834d23cacc
 --- /dev/null
-+++ b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/mk_bosch_otapkg.py
-@@ -0,0 +1,595 @@
++++ b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/mk_bosch_plaintext_otapkg.py
+@@ -0,0 +1,454 @@
 +#!/usr/bin/env python3
 +import json
 +import os
 +import sys
 +import zipfile
-+import logging
 +import argparse
 +import shutil
-+import hashlib
-+import subprocess
 +from datetime import datetime
-+
-+from cryptography.hazmat.primitives.asymmetric import rsa, padding
-+from cryptography.hazmat.primitives import serialization, hashes
-+from cryptography.exceptions import InvalidSignature
-+
 +
 +# update.zip structure:
 +# |--app_1
 +# 	|--manifest.json
 +# 	|--artefact_0
-+# 		|--all_in_one_full_signed.signature (only in signed)
-+# 		|--all_in_one_full_signed.zip OR all_in_one_full.zip
++# 		|--clone.zip (for roll back or AB sync)
++# 		|--all_in_one_full_signed.zip OR all_in_one_full.zip Or all_in_one_signed Or all_in_one.zip
 +# 		|--j6b-gpt.json
 +# 		|--manifest.json
 +# |--vehiclepkg
@@ -177,76 +321,14 @@ index 0000000000..49a0e6742a
 +def load_ota_config():
 +    """Load OTA configuration from ota_config.json"""
 +    script_dir = os.path.dirname(os.path.abspath(__file__))
-+    config_path = os.path.join(script_dir, "mk_bosch_otapkg.json")
++    config_path = os.path.join(script_dir, "mk_bosch_plaintext_otapkg.json")
 +    if not os.path.exists(config_path):
 +        raise FileNotFoundError(f"OTA config file not found: {config_path}")
 +    with open(config_path, 'r') as f:
 +        return json.load(f)
 +
 +
-+def calculate_sha256(file_path):
-+    sha256_hash = hashlib.sha256()
-+    with open(file_path, "rb") as f:
-+        for byte_block in iter(lambda: f.read(4096), b""):
-+            sha256_hash.update(byte_block)
-+    return sha256_hash.digest()
-+
-+
-+def load_private_key(private_key_file):
-+    with open(private_key_file, 'rb') as f:
-+        pem_private_key = f.read()
-+    private_key = serialization.load_pem_private_key(
-+        pem_private_key,
-+        password=None,
-+    )
-+    return private_key
-+
-+
-+def load_public_key(public_key_file):
-+    with open(public_key_file, 'rb') as f:
-+        pem_public_key = f.read()
-+    public_key = serialization.load_pem_public_key(pem_public_key)
-+    return public_key
-+
-+
-+def sign_data(private_key, data):
-+    signature = private_key.sign(
-+        data,
-+        padding.PSS(
-+            mgf=padding.MGF1(hashes.SHA256()),
-+            salt_length=padding.PSS.MAX_LENGTH
-+        ),
-+        hashes.SHA256()
-+    )
-+    return signature
-+
-+
-+def save_signature_to_file(signature, signature_file):
-+    hex_signature = ', '.join(f'0x{byte:02x}' for byte in signature)
-+    with open(signature_file, 'w') as f:
-+        f.write(hex_signature)
-+
-+
-+def verify_signature(public_key, data, signature, output_dir):
-+    rsa_file = os.path.join(output_dir, "update.rsa")
-+    try:
-+        public_key.verify(
-+            signature,
-+            data,
-+            padding.PSS(
-+                mgf=padding.MGF1(hashes.SHA256()),
-+                salt_length=padding.PSS.MAX_LENGTH
-+            ),
-+            hashes.SHA256()
-+        )
-+        print("The signature is valid.")
-+        save_signature_to_file(signature, rsa_file)
-+        print(f"The signature written to {rsa_file}.")
-+    except InvalidSignature:
-+        print("The signature is invalid.")
-+
-+
-+def create_app_1_package(output_dir, use_signed_zip):
++def create_app_1_package(output_dir, use_unsigned_zip):
 +    img_packages_dir = os.path.join(base_dir, "img_packages")
 +    ota_hr_packages_dir = os.path.join(base_dir, "ota_hr_packages")
 +    # ota pkg
@@ -255,9 +337,11 @@ index 0000000000..49a0e6742a
 +    all_in_one_signed_dir = os.path.join(ota_hr_packages_dir, "all_in_one_signed.zip")
 +    all_in_one_full_signed_dir = os.path.join(ota_hr_packages_dir, "all_in_one_full_signed.zip")
 +    # inc ota pkg
-+    #all_in_one_inc_dir = os.path.join(ota_hr_packages_dir, "all_in_one_inc.zip")
++    all_in_one_inc_dir = os.path.join(ota_hr_packages_dir, "all_in_one_inc.zip")
 +    all_in_one_signed_inc_dir = os.path.join(ota_hr_packages_dir, "all_in_one_signed_inc.zip")
-+    #all_in_one_full_signed_inc_dir = os.path.join(ota_hr_packages_dir, "all_in_one_full_signed_inc.zip")
++    all_in_one_full_signed_inc_dir = os.path.join(ota_hr_packages_dir, "all_in_one_full_signed_inc.zip")
++    # clone pkg
++    clone_dir = os.path.join(ota_hr_packages_dir, "clone.zip")
 +
 +    os.makedirs(output_dir, exist_ok=True)
 +
@@ -268,32 +352,34 @@ index 0000000000..49a0e6742a
 +    shutil.copy(gpt_json_file, output_dir)
 +
 +    # Determine filenames
-+    if use_signed_zip:
-+        if os.path.exists(all_in_one_signed_dir):
-+            zip_filename = "all_in_one_signed.zip"
-+            sig_filename = "all_in_one_signed.signature"
-+        elif os.path.exists(all_in_one_full_signed_dir):
-+            zip_filename = "all_in_one_full_signed.zip"
-+            sig_filename = "all_in_one_full_signed.signature"
-+        elif os.path.exists(all_in_one_signed_inc_dir):
-+            zip_filename = "all_in_one_signed_inc.zip"
-+            sig_filename = "all_in_one_signed_inc.signature"
-+        else:
-+            zip_filename = "all_in_one_full_signed_inc.zip"
-+            sig_filename = "all_in_one_full_signed_inc.signature"
-+    else:
-+        sig_filename = None
++    if use_unsigned_zip:
 +        if os.path.exists(all_in_one_dir):
 +            zip_filename = "all_in_one.zip"
 +        elif os.path.exists(all_in_one_full_dir):
 +            zip_filename = "all_in_one_full.zip"
-+        else:
++        elif os.path.exists(all_in_one_inc_dir):
 +            zip_filename = "all_in_one_inc.zip"
++        else:
++            raise FileNotFoundError(f"can not find expected HR signed package!")   
++    else:
++        if os.path.exists(all_in_one_signed_dir):
++            zip_filename = "all_in_one_signed.zip"
++        elif os.path.exists(all_in_one_full_signed_dir):
++            zip_filename = "all_in_one_full_signed.zip"
++        elif os.path.exists(all_in_one_signed_inc_dir):
++            zip_filename = "all_in_one_signed_inc.zip"
++        elif os.path.exists(all_in_one_full_signed_inc_dir):
++            zip_filename = "all_in_one_full_signed_inc.zip"  
++        else:
++            raise FileNotFoundError(f"can not find expected HR signed package!") 
++
++    # Determine clone filenames
++    if os.path.exists(clone_dir):
++        clone_filename = "clone.zip"
 +
 +    # Copy files
 +    files_to_copy = [zip_filename]
-+    if sig_filename:
-+        files_to_copy.append(sig_filename)
++    files_to_copy.append(clone_filename)
 +
 +    for filename in files_to_copy:
 +        src = os.path.join(ota_hr_packages_dir, filename)
@@ -304,18 +390,18 @@ index 0000000000..49a0e6742a
 +
 +    # Generate inner manifest.json
 +    manifest_data = {"packages": []}
-+    if sig_filename:
-+        manifest_data["packages"].append({
-+            "filename": sig_filename,
-+            "type": "signature",
-+            "full": 1,
-+            "signed": 1
-+        })
++
++    manifest_data["packages"].append({
++        "filename": clone_filename,
++        "type": "package",
++        "full": 1,
++        "signed": 0 if use_unsigned_zip else 1
++    })
 +    manifest_data["packages"].append({
 +        "filename": zip_filename,
 +        "type": "package",
 +        "full": 1,
-+        "signed": 1 if use_signed_zip else 0
++        "signed": 0 if use_unsigned_zip else 1
 +    })
 +    manifest_data["packages"].append({
 +        "filename": "j6b-gpt.json",
@@ -328,8 +414,8 @@ index 0000000000..49a0e6742a
 +    with open(manifest_path, 'w') as f:
 +        json.dump(manifest_data, f, indent=4)
 +
-+    # Create artefact_0 (temp in base_dir to avoid collision)
-+    artefact_0_zip = os.path.join(base_dir, "artefact_0_temp")
++    # Create artefact_0 (temp in bosch_plaintext_dir to avoid collision)
++    artefact_0_zip = os.path.join(bosch_plaintext_dir, "artefact_0_temp")
 +    files_to_include = [f for f in files_to_copy] + ["j6b-gpt.json", "manifest.json"]
 +
 +    with zipfile.ZipFile(artefact_0_zip, 'w', zipfile.ZIP_DEFLATED) as zipf:
@@ -360,7 +446,7 @@ index 0000000000..49a0e6742a
 +        }
 +    }
 +
-+    outer_manifest_path = os.path.join(base_dir, "app1_outer_manifest_temp.json")
++    outer_manifest_path = os.path.join(bosch_plaintext_dir, "app1_outer_manifest_temp.json")
 +    with open(outer_manifest_path, 'w') as f:
 +        json.dump(outer_manifest_data, f, indent=4)
 +
@@ -430,11 +516,11 @@ index 0000000000..49a0e6742a
 +        }]
 +    }
 +
-+    temp_manifest = os.path.join(base_dir, "vehicle_package_manifest_temp.json")
++    temp_manifest = os.path.join(bosch_plaintext_dir, "vehicle_package_manifest_temp.json")
 +    with open(temp_manifest, 'w') as f:
 +        json.dump(vehicle_package_manifest_data, f, indent=4)
 +
-+    signedcontainer = os.path.join(base_dir, "signedcontainer_temp")
++    signedcontainer = os.path.join(bosch_plaintext_dir, "signedcontainer_temp")
 +    with zipfile.ZipFile(signedcontainer + ".zip", 'w') as zf:
 +        zf.write(temp_manifest, "vehicle_package_manifest.json")
 +    os.rename(signedcontainer + ".zip", signedcontainer)
@@ -517,97 +603,428 @@ index 0000000000..49a0e6742a
 +    print(f"{update_zip} generated")
 +
 +
-+def create_signature_for_dir(output_dir):
-+    update_zip = os.path.join(output_dir, "update.zip")
-+    if not os.path.exists(update_zip):
-+        raise FileNotFoundError(f"update.zip not found in {output_dir}")
-+
-+    script_dir = os.path.dirname(os.path.abspath(__file__))
-+    key_dir = os.path.join(script_dir, "keys")
-+    private_key_file = os.path.join(key_dir, "private_key.pem")
-+    public_key_file = os.path.join(key_dir, "public_key.pem")
-+
-+    if not os.path.exists(private_key_file) or not os.path.exists(public_key_file):
-+        print(f"No RSA keys in {key_dir}, skip signing.")
-+        return
-+
-+    private_key = load_private_key(private_key_file)
-+    public_key = load_public_key(public_key_file)
-+    hash_val = calculate_sha256(update_zip)
-+    signature = sign_data(private_key, hash_val)
-+    verify_signature(public_key, hash_val, signature, output_dir)
-+
-+def create_bosch_ota_package(out_dir, use_signed_zip):
++def create_bosch_ota_plaintext_package(out_dir, use_unsigned_zip):
 +    
-+    create_app_1_package(out_dir, use_signed_zip)
++    create_app_1_package(out_dir, use_unsigned_zip)
 +    create_vehiclepkg_for_dir(out_dir)
 +    create_manifest_for_dir(out_dir)
 +    create_update_zip_for_dir(out_dir)
-+    create_signature_for_dir(out_dir)
-+    if use_signed_zip:
-+        print(f"Signed Bosch OTA packages generate in {out_dir}")
++
++    print(f"Bosch OTA plaintext package generated in {out_dir}")
++
++# =================== MAIN ===================
++if __name__ == "__main__":
++    try:
++        # Custom help formatter
++        class CustomHelpFormatter(argparse.HelpFormatter):
++            def format_help(self):
++                return """
++========================================================================
++                Bosch OTA plaintext package Generation Tool - User Guide
++========================================================================
++
++Function Description:
++    Generate Bosch OTA plaintext package, supporting both signed and unsigned versions.
++    The script will automatically detect specific files in the designated directory 
++    And generate corresponding Bosch OTA plaintext package.
++
++Basic grammar:
++    python mk_bosch_plaintext_otapkg.py -d <base directory path>
++    Note: <base directory path> must include the img_packages folder and ota_hr_packages folder for package creation
++
++Mandatory parameters:
++    -d, --directory    Base directory path
++
++=========================== Usage Example ================================
++Usage Example:
++    python mk_bosch_plaintext_otapkg.py -d /home/user/ota_pack_out
++    python mk_bosch_plaintext_otapkg.py --directory ./ota_pack_out
++
++    Get Help: python mk_bosch_plaintext_otapkg.py -h
++
++==========================================================================
++                           End of User Guide
++==========================================================================
++"""
++        
++        parser = argparse.ArgumentParser(
++            description="Script for generate Bosch OTA plaintext package",
++            formatter_class=CustomHelpFormatter,
++            add_help=True
++        )
++        
++        parser.add_argument('-d', '--directory', type=str, required=True,
++                          help='Basic directory path for OTA package generation')
++        
++        args = parser.parse_args()
++        
++        base_dir = os.path.abspath(args.directory)
++
++        # Validate base directory
++        if not os.path.exists(base_dir):
++            print(f"Error: Directory does not exist - {base_dir}")
++            sys.exit(1)
++
++        # Define paths
++        hr_dir = os.path.join(base_dir, "ota_hr_packages")
++        bosch_plaintext_dir = os.path.join(base_dir, "ota_bosch_plaintext_packages")
++
++        output_dirs = {
++            'bosch_unsigned': os.path.join(bosch_plaintext_dir, "unsigned"),
++            'bosch_signed': os.path.join(bosch_plaintext_dir, "signed"),
++            'bosch_unsigned_inc': os.path.join(bosch_plaintext_dir, "unsigned_inc"),
++            'bosch_signed_inc': os.path.join(bosch_plaintext_dir, "signed_inc"),
++        }
++
++        # Check HR packages directory
++        if not os.path.exists(hr_dir):
++            print(f"Error: Directory ota_hr_packages does not exist - {hr_dir}")
++            sys.exit(1)
++
++        # Define required files
++        required_files = {
++            'unsigned': ['all_in_one.zip', 'all_in_one_full.zip'],
++            'signed': ['all_in_one_signed.zip', 'all_in_one_full_signed.zip'],
++            'unsigned_inc': ['all_in_one_inc.zip'],
++            'signed_inc': ['all_in_one_signed_inc.zip', 'all_in_one_full_signed_inc.zip'],
++            'clone': ['clone.zip'],
++        }
++
++        # Check file existence
++        hr_files_exist = {}
++        for key, filenames in required_files.items():
++            hr_files_exist[key] = any(os.path.exists(os.path.join(hr_dir, f)) for f in filenames)
++
++        # Validate required files
++        if not hr_files_exist['clone']:
++            print(f"Error: No clone.zip found in {hr_dir}")
++            sys.exit(1)
++
++        if not any(hr_files_exist[k] for k in ['unsigned', 'signed', 'unsigned_inc', 'signed_inc']):
++            print(f"Error: No required zip files found in {hr_dir}")
++            print("Required: all_in_one*.zip files")
++            sys.exit(1)
++
++        OTA_CONFIG = load_ota_config()
++
++        # Define generation rules: (has_file, output_dir, message)
++        generation_rules = [
++            # Normal packages
++            (hr_files_exist['unsigned'], output_dirs['bosch_unsigned'], "unsigned Bosch plaintext package"),
++            (hr_files_exist['signed'], output_dirs['bosch_signed'], "signed Bosch plaintext package"),
++            # Incremental packages
++            (hr_files_exist['unsigned_inc'], output_dirs['bosch_unsigned_inc'], "unsigned Bosch incremental plaintext package"),
++            (hr_files_exist['signed_inc'], output_dirs['bosch_signed_inc'], "signed Bosch incremental plaintext package"),
++        ]
++
++        generated = []
++        for has_file, out_dir, msg in generation_rules:
++            if has_file:
++                print(f"\n{'=' * 10} Start generating {msg} {'=' * 10}")
++                unsigned_zip_exist = 'unsigned' in msg
++                create_bosch_ota_plaintext_package(out_dir, use_unsigned_zip=unsigned_zip_exist)
++                print(f"Exit {msg} generation!")
++                generated.append((out_dir, msg))
++
++        # Print summary
++        if generated:
++            print(f"\n{'=' * 10} Generation Complete {'=' * 10}")
++            print(f"Base directory: {base_dir}")
++            for out_dir, msg in generated:
++                print(f"{msg} directory: {out_dir}")
++        else:
++            print("No packages generated - no matching files found!")
++
++    except SystemExit:
++        raise
++    except KeyboardInterrupt:
++        print("\n\nOperation interrupted by user")
++        sys.exit(1)
++    except Exception as e:
++        print(f"\nError: {e}", file=sys.stderr)
++        print("\nPlease check:")
++        print("1. Is the specified directory path correct")
++        print("2. Does the directory contain the required files")
++        print("3. Do you have sufficient permissions")
++        print("\nGet help: python3 mk_bosch_plaintext_otapkg.py -h")
++        sys.exit(1)
+\ No newline at end of file
+diff --git a/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/mk_bosch_secure_ota_container.py b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/mk_bosch_secure_ota_container.py
+new file mode 100644
+index 0000000000..7aed2bbb36
+--- /dev/null
++++ b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/mk_bosch_secure_ota_container.py
+@@ -0,0 +1,335 @@
++#!/usr/bin/env python3
++import os
++import sys
++import argparse
++import hashlib
++from datetime import datetime
++
++from cryptography.hazmat.primitives.asymmetric import rsa, padding, ec
++from cryptography.hazmat.primitives import serialization, hashes
++from cryptography.exceptions import InvalidSignature
++
++
++#Default global variables for KMS wrapper - will be updated during runtime init via -w/--wrapper-dir
++WRAPPER_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../../../system/security/kms/script'))
++KMS_AVAILABLE = False
++encrypt_update_zip = None
++get_ota_signing = None
++SigKey_use_case_id = None
++#End of global variables
++
++# Update WRAPPER_DIR value during runtime init via -w/--wrapper-dir
++def init_kms_modules(wrapper_dir):
++    global WRAPPER_DIR, KMS_AVAILABLE, encrypt_update_zip, get_ota_signing, SigKey_use_case_id
++
++    WRAPPER_DIR = os.path.abspath(wrapper_dir)
++    if WRAPPER_DIR not in sys.path:
++        sys.path.insert(0, WRAPPER_DIR)
++    
++    try:
++        from wrapper.encrypt_update_zip import encrypt_update_zip
++        from wrapper.kms_ota_wrapper import get_ota_signing
++        from kms_sign_mcu import SigKey_use_case_id
++        KMS_AVAILABLE = True
++    except ImportError as e:
++        print(f"[WARNING] KMS modules not available: {e}")
++        print(f"[DEBUG] sys.path: {sys.path}")
++        print(f"[DEBUG] WRAPPER_DIR: {WRAPPER_DIR}")
++        print("[INFO] Falling back to local key signing")
++        KMS_AVAILABLE = False
++        encrypt_update_zip = None
++        get_ota_signing = None
++
++
++# update_enc_signed.zip structure:
++# |--update.header (4096 bytes, with CRC32 of first 4092 bytes patched in last 4 bytes)
++# |--update_encrypted.zip (AES-CTR encrypted update.zip, encrypted with KMS key, must be exactly the same as the file used for signature generation)
++
++
++def calculate_sha256(file_path):
++    sha256_hash = hashlib.sha256()
++    with open(file_path, "rb") as f:
++        for byte_block in iter(lambda: f.read(4096), b""):
++            sha256_hash.update(byte_block)
++    return sha256_hash.hexdigest()
++
++def create_encryption_for_dir(output_dir):
++    """Encrypt update.zip in output_dir using AES-CTR and write update_encrypted.zip"""
++    update_zip = os.path.join(output_dir, "update.zip")
++    update_encrypted_zip = get_update_encrypted_zip_path(output_dir)
++    if KMS_AVAILABLE and encrypt_update_zip is not None:
++        try:
++            # Run encryption ONCE and cache result.
++            # AES-CTR uses a random IV each call, so re-calling would produce a different
++            # ciphertext/file, causing a hash mismatch between signing and verification.
++            encrypted_data, iv = encrypt_update_zip(update_zip, update_encrypted_zip)
++            print(f"[INFO] Encrypted OTA zip written to: {update_encrypted_zip}")
++            # Return cached lambda - same (encrypted_data, iv) every call, no re-encryption
++            def cached_encrypt_func(_ed=encrypted_data, _iv=iv):
++                return (_ed, _iv)
++            return cached_encrypt_func
++        except Exception as e:
++            print(f"[ERROR] AES-CTR encryption failed: {e}")
++            import traceback
++            traceback.print_exc()
++            # Fallback to dummy function
++    # Fallback: return dummy function that raises clear error
++    def dummy_encrypt_update_zip_func(*args, **kwargs):
++        raise RuntimeError("KMS encryption is not available in this environment.")
++    return dummy_encrypt_update_zip_func
++
++
++def create_signature_for_dir(output_dir):
++    if not KMS_AVAILABLE or encrypt_update_zip is None or get_ota_signing is None:
++        print("[ERROR] KMS modules are not available. Encryption and signing cannot proceed.")
++        print("[INFO] Skipping OTA container signing and encryption. No update_encrypted.zip will be created.")
++        return
++    update_encrypted_zip = get_update_encrypted_zip_path(output_dir)
++    # Calculate hash of update.zip (not update_encrypted.zip!)
++    update_zip = os.path.join(output_dir, "update.zip")
++    update_zip_hash_hex = calculate_sha256(update_zip)
++    update_zip_hash = bytes.fromhex(update_zip_hash_hex)
++    print(f"SHA256 hash of update.zip: {update_zip_hash_hex}")
++    if len(update_zip_hash) != 32:
++        raise ValueError("SHA256 hash of update.zip must be 32 bytes")
++    # Prepare encryption callback for IV and encrypted data
++    # Encrypt the update.zip
++    encryption_status = False
++    signing_status = False
++    try:
++        # Encryption runs exactly once inside create_encryption_for_dir.
++        # The returned function is cached - calling it again returns the same
++        # (encrypted_data, iv) without re-encrypting (no new random IV).
++        encrypt_update_zip_func = create_encryption_for_dir(output_dir)
++        encryption_status = True
++        print(f"[INFO] Encryption succeeded for update.zip")
++    except Exception as e:
++        print(f"[ERROR] Encryption setup failed: {e}")
++        encryption_status = False
++
++    if not encryption_status:
++        print("[INFO] Skipping signing due to encryption failure.")
++        signing_status = False
++        print(f"[STATUS] Encryption: {'Success' if encryption_status else 'Failed'}, Signing: {'Success' if signing_status else 'Skipped'}")
++        return
++
++    # Calculate the hash of encrypted update.zip
++    update_encrypted_zip = get_update_encrypted_zip_path(output_dir)
++    encrypt_update_zip_hash_hex = calculate_sha256(update_encrypted_zip)
++    encrypt_update_zip_hash = bytes.fromhex(encrypt_update_zip_hash_hex)
++    print(f"SHA256 hash of update_encrypted.zip: {encrypt_update_zip_hash_hex}")
++    output_header_path = os.path.join(output_dir, "update.header")
++    # Sign the hash of encrypted update.zip
++    # Use string fallback if enum is missing or KMS is not available
++    OTA_SIGN_KEY_STR = "ota_container_sign"
++    if not KMS_AVAILABLE:
++        key_use_case_id = OTA_SIGN_KEY_STR
 +    else:
-+        print(f"Unsigned Bosch OTA packages generate in {out_dir}")
++        # Always pass Enum to KMS logic
++        try:
++            key_use_case_id = SigKey_use_case_id.OTA_SIGN_KEY
++        except AttributeError:
++            key_use_case_id = SigKey_use_case_id(OTA_SIGN_KEY_STR)
++
++    try:
++        get_ota_signing(
++            data=encrypt_update_zip_hash,
++            key_use_case_id=key_use_case_id,
++            mechanism="ECDSA",
++            output_path=output_header_path,
++            update_zip_hash=update_zip_hash,
++            encrypt_update_zip_func=encrypt_update_zip_func
++        )
++        signing_status = True
++        print(f"[INFO] update.header generated at {output_header_path}")
++    except Exception as e:
++        print(f"[ERROR] Signing failed: {e}")
++        signing_status = False
++
++    print(f"[STATUS] Encryption: {'Success' if encryption_status else 'Failed'}, Signing: {'Success' if signing_status else 'Failed'}")
++def get_update_encrypted_zip_path(output_dir):
++    return os.path.join(output_dir, "update_encrypted.zip")
++
++
++    # # Check if KMS signing is enabled via environment variable
++    # use_kms = os.getenv("PART_BUILD_WITH_KMS_KEYS", "n").lower() in ["y", "yes", "1", "true"]
++    
++    # # KMS signing is mandatory when PART_BUILD_WITH_KMS_KEYS is enabled
++    # if use_kms:
++    #     if not KMS_AVAILABLE:
++    #         raise RuntimeError(
++    #             "[ERROR] KMS signing is enabled (PART_BUILD_WITH_KMS_KEYS=y) but KMS modules are not available.\n"
++    #             "Please ensure KMS dependencies are installed and accessible."
++    #         )
++        
++    #     print("[INFO] Using KMS for OTA container signing")
++    #     try:
++    #         # Calculate SHA256 hash of update_encrypted.zip
++    #         hash_val = calculate_sha256(update_encrypted_zip)
++            
++    #         # Use KMS OTA signing - directly write to output directory
++    #         output_signature_path = os.path.join(output_dir, "update.ecdsa")
++    #         get_ota_signing(
++    #             data=hash_val,
++    #             key_use_case_id=SigKey_use_case_id.OTA_SIGN_KEY,
++    #             mechanism="ECDSA",
++    #             output_path=output_signature_path
++    #         )
++    #         print(f"[INFO] KMS signature generated at {output_signature_path}")
++    #     except Exception as e:
++    #         print(f"[ERROR] KMS signing failed: {e}")
++    #         raise
++    # else:
++    #     # When KMS is disabled, signing is not allowed
++    #     raise RuntimeError(
++    #         "[ERROR] OTA container signing requires KMS (PART_BUILD_WITH_KMS_KEYS=y).\n"
++    #         "Please enable KMS by setting PART_BUILD_WITH_KMS_KEYS=y environment variable."
++    #     )
++
++def create_signed_container(out_dir):
++    """
++    Create a update_enc_signed.zip file based on the input update.header file and update_encrypted.zip file
++    The size of the header file must be strictly equal to 4096 bytes
++    The output update_enc_signed.zip file is saved by default in the out_dir directory
++    """
++    update_header_file = os.path.join(out_dir, "update.header")
++    update_encrypted_zip_file = os.path.join(out_dir, "update_encrypted.zip")
++    update_enc_signed_file = os.path.join(out_dir, "update_enc_signed.zip")
++   
++    try:
++        if not os.path.isfile(update_header_file):
++            print(f"Error: header file not exist - {update_header_file}")
++            return False
++       
++        if not os.path.isfile(update_encrypted_zip_file):
++            print(f"Error: zip file not exist - {update_encrypted_zip_file}")
++            return False
++       
++        with open(update_header_file, 'rb') as f:
++            header_content = f.read()
++       
++        if len(header_content) != 4096:
++            print(f"Error: header file size({len(header_content)}byte) must equal to 4096 bytes")
++            return False
++       
++        with open(update_encrypted_zip_file, 'rb') as f:
++            zip_content = f.read()
++       
++        # Create container file
++        with open(update_enc_signed_file, 'wb') as f:
++            f.write(header_content)  # Directly write the original header content (4096 bytes)
++            f.write(zip_content)    # Write into zip file
++ 
++        os.remove(update_header_file)
++        os.remove(update_encrypted_zip_file)
++       
++        print(f"Successfully created the container file: {update_enc_signed_file}")
++       
++        return True
++       
++    except Exception as e:
++        print(f"Error when creating container file: {e}")
++        return False
++ 
++def create_bosch_signed_ota_container(out_dir):
++    
++    create_signature_for_dir(out_dir)
++    create_signed_container(out_dir)
 +
 +
 +# =================== MAIN ===================
 +if __name__ == "__main__":
 +    try:
-+        # Create a custom help formatter to completely rewrite help output```
 +        class CustomHelpFormatter(argparse.HelpFormatter):
 +            def format_help(self):
 +                help_text = """
 +========================================================================
-+                Bosch OTA Package Generation Tool - User Guide
++                Bosch Secure OTA container Generation Tool - User Guide
 +========================================================================
 +
 +Function Description:
-+    Generate Bosch OTA packages, supporting both signed and unsigned versions.
-+    The script will automatically detect specific files in the designated directory 
-+    And generate corresponding OTA packages.
++    Generate Bosch OTA secure containers, using KMS to generate signatures and encrypt the plaintext container based on the input file,
++    and generate corresponding OTA secure containers.
 +
 +Basic grammar:
-+    python mk_bosch_otapkg.py -d <base directory path>
-+    Note: <base directory path> must include the img_packages folder and ota_hr_packages folder for package creation
++    python mk_bosch_secure_ota_container.py -d <base directory path> -w <kms wrapper absolute path>
++    Note: <base directory path> must include the plaintext OTA package name with update.zip file, for example: /home/user/ota_pack_out/signed
 +
 +Mandatory parameters:
-+    -d, --directory  
++    -d, --directory
++    -w, --wrapper_dir
 +    
 +=========================== Usage Example ================================
 +Usage Example:
 +    1. Use absolute or relative paths:
-+       python mk_bosch_otapkg.py -d /home/user/ota_pack_out
-+       python mk_bosch_otapkg.py --directory ./ota_pack_out
++    python mk_bosch_secure_ota_container.py -d /home/user/ota_pack_out/signed -w /home/user/ws/system/security/kms/script
++    python mk_bosch_secure_ota_container.py --directory ./ota_pack_out/signed --wrapper-dir /home/user/ws/system/security/kms/script
 +
 +    2. Get Help:
-+       python mk_bosch_otapkg.py -h
-+       python mk_bosch_otapkg.py --help
-+
-+================== Bosch OTA package generation logic ====================
-+:
-+    - When the following input files are detected, will generate unsigned Bosch OTA package:
-+        ota_hr_packages/all_in_one.zip
-+        ota_hr_packages/all_in_one_full.zip
-+
-+    - When the following input files are detected, will generate signed Bosch OTA package:
-+        ota_hr_packages/all_in_one_signed.zip
-+        ota_hr_packages/all_in_one_signed.signature
-+        ota_hr_packages/all_in_one_full_signed.zip
-+        ota_hr_packages/all_in_one_full_signed.signature
-+
-+======================= Generated directory structure ====================
-+
-+    <Base directory>/
-+    ├── img_packages/               # Original image package (pre existing required)
-+    ├── ota_bosch_package/          # Generated unsigned Bosch OTA package
-+    ├── ota_bosch_package_signed/   # Generated signed Bosch OTA package
-+    └── ota_hr_packages/            # Horizon OTA package source files (pre existing required)
-+
-+================================= Notes ==================================
-+
-+1. Ensure that there are img_packages and ota_hr_packages folders in the base directory
-+2. Ensure that the ota_hr_packages folder contains the required standard named zip and signature files
-+3. The script will automatically create the output directory, no need to pre-create
++       python mk_bosch_secure_ota_container.py -h
++       python mk_bosch_secure_ota_container.py --help
 +
 +=============================== Exit code ================================
 +Exit code:
@@ -622,7 +1039,7 @@ index 0000000000..49a0e6742a
 +        
 +        # Using a custom help formatting tool
 +        parser = argparse.ArgumentParser(
-+            description="Script for generate Bosch OTA package",
++            description="Script for generate Bosch OTA secure container",
 +            formatter_class=CustomHelpFormatter,
 +            add_help=True  # Use the default -h parameter for processing
 +        )
@@ -631,96 +1048,32 @@ index 0000000000..49a0e6742a
 +            '-d', '--directory',
 +            type=str,
 +            required=True,
-+            help='Basic directory path for OTA package generation (required)'
++            help='Basic directory path for OTA secure container generation (required)'
++        )
++
++        parser.add_argument(
++            '-w', '--wrapper_dir',
++            type=str,
++            required=True,
++            help='KMS wrapper directory path, e.g. /home/user/ws/system/security/kms/script (required)'
 +        )
 +        
 +        args = parser.parse_args()
-+        
-+        base_dir = os.path.abspath(args.directory)
 +
-+        # Check if the base_dir exists
-+        if not os.path.exists(base_dir):
-+            print(f"Error: Directory does not exist - {base_dir}")
++        init_kms_modules(args.wrapper_dir)
++        
++        ota_bosch_plaintext_package = os.path.abspath(args.directory)
++
++        # Check if the ota_bosch_plaintext_package exists
++        if not os.path.exists(ota_bosch_plaintext_package):
++            print(f"Error: Directory does not exist - {ota_bosch_plaintext_package}")
 +            print("Please check if the specified directory path is correct")
 +            sys.exit(1)
 +
-+        OTA_CONFIG = load_ota_config()
-+        ota_bosch_package_unsigned_dir = os.path.join(base_dir, "ota_bosch_package")
-+        ota_bosch_package_signed_dir = os.path.join(base_dir, "ota_bosch_package_signed")
-+        ota_inc_bosch_package_dir = os.path.join(base_dir, "ota_inc_bosch_package")
-+        ota_inc_bosch_package_signed_dir = os.path.join(base_dir, "ota_inc_bosch_package_signed")
-+
-+        ota_hr_packages_dir = os.path.join(base_dir, "ota_hr_packages")
 +        
-+        # Check if the ota_hr_packages_dir exists
-+        if not os.path.exists(ota_hr_packages_dir):
-+            print(f"Error: Directory ota_hr_packages does not exist - {ota_hr_packages_dir}")
-+            print("Please create the ota_hr_packages folder and make sure it contains standard zip & signature file name")
-+            print("standard name: all_in_one, all_in_one_full, all_in_one_signed, all_in_one_full_signed")
-+            sys.exit(1)
-+        
-+        all_in_one_dir = os.path.join(ota_hr_packages_dir, "all_in_one.zip")
-+        all_in_one_full_dir = os.path.join(ota_hr_packages_dir, "all_in_one_full.zip")
-+        all_in_one_signed_dir = os.path.join(ota_hr_packages_dir, "all_in_one_signed.zip")
-+        all_in_one_full_signed_dir = os.path.join(ota_hr_packages_dir, "all_in_one_full_signed.zip")
-+        all_in_one_inc_dir = os.path.join(ota_hr_packages_dir, "all_in_one_inc.zip")
-+        all_in_one_signed_inc_dir = os.path.join(ota_hr_packages_dir, "all_in_one_signed_inc.zip")
-+        all_in_one_full_signed_inc_dir = os.path.join(ota_hr_packages_dir, "all_in_one_full_signed_inc.zip")
-+
-+        # Check if at least one required file exists
-+        has_unsigned = os.path.exists(all_in_one_dir) or os.path.exists(all_in_one_full_dir)
-+        has_signed = os.path.exists(all_in_one_signed_dir) or os.path.exists(all_in_one_full_signed_dir)
-+        has_inc = os.path.exists(all_in_one_inc_dir)
-+        has_signed_inc = os.path.exists(all_in_one_signed_inc_dir) or os.path.exists(all_in_one_full_signed_inc_dir)
-+        
-+        if not has_unsigned and not has_signed and not has_inc and not has_signed_inc:
-+            print(f"Error: No required zip files were found in {ota_hr_packages_dir}")
-+            print("Required file name:")
-+            print("  - all_in_one.zip (Used to generate unsigned bosch OTA package)")
-+            print("  - all_in_one_full.zip (Used to generate unsigned bosch OTA package)")
-+            print("  - all_in_one_signed.zip and all_in_one_signed.signature (Used to generate signed bosch OTA package)")
-+            print("  - all_in_one_full_signed.zip and all_in_one_full_signed.signature (Used to generate signed bosch OTA package)")
-+            print("  - all_in_one_inc.zip (Used to generate unsigned bosch inc OTA package)")
-+            print("  - all_in_one_signed_inc.zip and all_in_one_signed_inc.signature (Used to generate signed bosch inc OTA package)")
-+            print("  - all_in_one_full_signed_inc.zip and all_in_one_full_signed_inc.signature (Used to generate signed bosch inc OTA package)")
-+            sys.exit(0)
-+
-+        if has_unsigned:
-+            print("==============  Start generating unsigned Bosch OTA package ==============")
-+            create_bosch_ota_package(ota_bosch_package_unsigned_dir, use_signed_zip=False)
-+            print("Done unsigned Bosch OTA package generation!")
-+        
-+        if has_signed:
-+            print("==============  Start generating signed Bosch OTA package  ==============")
-+            create_bosch_ota_package(ota_bosch_package_signed_dir, use_signed_zip=True)
-+            print("Done signed Bosch OTA package generation!")
-+
-+        if has_inc:
-+            print("==============  Start generating Bosch OTA inc package  ==============")
-+            create_bosch_ota_package(ota_inc_bosch_package_dir, use_signed_zip=False)
-+            print("Done signed Bosch inc OTA package generation!")
-+
-+        if has_signed_inc:
-+            print("==============  Start generating signed Bosch OTA inc package  ==============")
-+            create_bosch_ota_package(ota_inc_bosch_package_signed_dir, use_signed_zip=True)
-+            print("Done signed Bosch inc OTA package generation!")
-+
-+        if has_unsigned or has_signed:
-+            print("\n=============== Bosch OTA package generation done! ===============")
-+            print(f"base directlory: {base_dir}")
-+            if has_unsigned:
-+                print(f"unsigned Bosch OTA package directory: {ota_bosch_package_unsigned_dir}")
-+            if has_signed:
-+                print(f"signed Bosch OTA package directory: {ota_bosch_package_signed_dir}")
-+        elif has_inc or has_signed_inc:
-+            print("\n=============== Bosch OTA inc package generation done! ===============")
-+            print(f"base directlory: {base_dir}")
-+            if has_inc:
-+                print(f"unsigned Bosch inc OTA package directory: {ota_inc_bosch_package_dir}")
-+            if has_signed_inc:
-+                print(f"signed Bosch inc OTA package directory: {ota_inc_bosch_package_signed_dir}")
-+        else:
-+            print("No available Horizon package files found, no any Bosch OTA package generated")
++        print("==============  Start generating Bosch OTA Secured Container ==============")
++        create_bosch_signed_ota_container(ota_bosch_plaintext_package)
++        print("Done Bosch OTA secure container generation!")
 +
 +    except SystemExit:
 +        #Argparse calls SystemExit when displaying help or parsing errors
@@ -735,15 +1088,15 @@ index 0000000000..49a0e6742a
 +        print("1. Is the specified directory path correct")
 +        print("2. Does the directory contain the required files")
 +        print("3. Does the sufficient permissions available to access the directory")
-+        print("\nGet more help information using python3 mk_bosch_otapkg.py -h")
-+        exit(1)
++        print("\nGet more help information using python3 mk_bosch_secure_ota_container -h")
++        sys.exit(1)
 \ No newline at end of file
 diff --git a/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/ota_bosch_pack.sh b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/ota_bosch_pack.sh
-new file mode 100755
-index 0000000000..c3b452d246
+new file mode 100644
+index 0000000000..4fd8f4f227
 --- /dev/null
 +++ b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/ota_bosch_pack.sh
-@@ -0,0 +1,266 @@
+@@ -0,0 +1,460 @@
 +#!/bin/bash
 +OTAPKG_TYPE="full"
 +WAS_O_PROVIDED=false
@@ -753,7 +1106,8 @@ index 0000000000..c3b452d246
 +Usage: bash ota_bosch_pack.sh [OPTIONS]
 +
 +DESCRIPTION:
-+    OTA package build script for generating HR and Bosch OTA packages
++    OTA package build script for generating HR packages, Bosch plaintext OTA packages and Bosch secure OTA packages. 
++    This script is designed to be executed in the img_packages/ota_tools/ota_bosch_pack_tool directory.
 +
 +Environment: 
 +    LINUX is recommended
@@ -763,24 +1117,44 @@ index 0000000000..c3b452d246
 +    2. Create a temp work folder (example: test)
 +    3. Put the downloaded img_packages folder under this path: test/
 +    4. cd to the path: test/img_packages/ota_tools/ota_bosch_pack_tool
-+    5. Then start to execute the ota_inc_bosch_pack.sh script
++    5. Then start to execute the ota_bosch_pack.sh script with below options
 +
 +OPTIONS:
 +    -O OTAPKG_TYPE    Specify the HR OTA Package types to be generated.
-+                      Optional value: full, sys, asw, bsw, asw_bsw, mcu, mcu_signed
-+                      Default value: full (When the -O option is not specified)
++                      Optional value: full, full_signed, sys, sys_signed, asw, bsw, asw_bsw, dataset, mcu, mcu_signed
++    -S SEC_TYPE       Specify the Bosch OTA Container Security types to be generated.
++                      Optional value: true, false, dummy
 +    -h, --help        Display this help message and exit
 +
 +EXAMPLES:
-+    bash ota_bosch_pack.sh                # Generate HR OTA packages as (all_in_one_full.zip, all_in_one_full_signed.zip) and pack as Bosch OTA package (Update.zip)
-+    bash ota_bosch_pack.sh -O full        # Generate HR OTA packages as (all_in_one_full.zip, all_in_one_full_signed.zip) and pack as Bosch OTA package (Update.zip)
-+    bash ota_bosch_pack.sh -O sys         # Generate HR OTA packages as (all_in_one.zip, all_in_one_signed.zip) and pack as Bosch OTA package (Update.zip)
-+    bash ota_bosch_pack.sh -O asw         # Generate HR OTA packages as (asw.zip), then renamed with (all_in_one.zip) and pack as Bosch OTA package (Update.zip)
-+    bash ota_bosch_pack.sh -O bsw         # Generate HR OTA packages as (bsw.zip), then renamed with (all_in_one.zip) and pack as Bosch OTA package (Update.zip)
-+    bash ota_bosch_pack.sh -O asw_bsw     # Generate HR OTA packages as (asw_bsw.zip), then renamed with (all_in_one.zip) and pack as Bosch OTA package (Update.zip)
-+    bash ota_bosch_pack.sh -O asw         # Generate HR OTA packages as (asw.zip), then renamed with (all_in_one.zip) and pack as Bosch OTA package (Update.zip)
-+    bash ota_bosch_pack.sh -O mcu         # Generate HR OTA packages as (mcu.zip), then renamed with (all_in_one.zip) and pack as Bosch OTA package (Update.zip)
-+    bash ota_bosch_pack.sh -O mcu_signed  # Generate HR OTA packages as (mcu_signed.zip), then renamed with (all_in_one_signed.zip) and pack as Bosch OTA package (Update.zip)
++    bash ota_bosch_pack.sh -O full -S false         # Generate HR OTA package(all_in_one_full.zip) and pack as Bosch Non-Secure OTA Container (update.zip)
++    bash ota_bosch_pack.sh -O full_signed -S true   # Generate HR OTA package(all_in_one_full_signed.zip) and pack as Bosch Secure OTA Container (update_enc_signed.zip)
++    bash ota_bosch_pack.sh -O full_signed -S dummy  # Generate HR OTA package(all_in_one_full_signed.zip) and pack as Bosch Dummy-Secure OTA Container (update_enc_signed.zip)
++    bash ota_bosch_pack.sh -O sys -S false          # Generate HR OTA package(all_in_one.zip) and pack as Bosch Non-Secure OTA Container (update.zip)
++    bash ota_bosch_pack.sh -O sys_signed -S true    # Generate HR OTA package(all_in_one_signed.zip) and pack as Bosch Secure OTA Container (update_enc_signed.zip)
++    bash ota_bosch_pack.sh -O sys_signed -S dummy   # Generate HR OTA package(all_in_one_signed.zip) and pack as Bosch Dummy-Secure OTA Container (update_enc_signed.zip)
++    bash ota_bosch_pack.sh -O bsw -S true           # Generate HR OTA package(bsw.zip), then renamed with (all_in_one.zip) and pack as Bosch Secure OTA Container (update_enc_signed.zip)
++    bash ota_bosch_pack.sh -O bsw -S false          # Generate HR OTA package(bsw.zip), then renamed with (all_in_one.zip) and pack as Bosch Non-Secure OTA Container (update.zip)
++    bash ota_bosch_pack.sh -O bsw -S dummy          # Generate HR OTA package(bsw.zip), then renamed with (all_in_one.zip) and pack as Bosch Dummy-Secure OTA Container (update_enc_signed.zip)
++    bash ota_bosch_pack.sh -O mcu -S false          # Generate HR OTA package(mcu_all_in_one.zip), then renamed with (all_in_one.zip) and pack as Bosch Non-Secure OTA Container (update.zip)
++    bash ota_bosch_pack.sh -O mcu_signed -S true    # Generate HR OTA package(mcu_all_in_one_signed.zip), then renamed with (all_in_one_signed.zip) and pack as Bosch Secure OTA Container (update_enc_signed.zip)
++    bash ota_bosch_pack.sh -O mcu_signed -S dummy   # Generate HR OTA package(mcu_all_in_one_signed.zip, then renamed with (all_in_one_signed.zip)) and pack as Bosch Dummy-Secure OTA Container (update_enc_signed.zip)
++
++ Table of Parameter Combination:
++    # +----------------+-----------------------------+
++    # | -O param value | -S param value              |
++    # +----------------+-----------------------------+
++    # | full           | false                       |
++    # | full_signed    | true, dummy                 |
++    # | sys            | false,                      |
++    # | sys_signed     | true, dummy                 |
++    # | asw            | true, false, dummy          |
++    # | bsw            | true, false, dummy          |
++    # | asw_bsw        | true, false, dummy          |
++    # | dataset        | true, false, dummy          |
++    # | mcu            | false                       |
++    # | mcu_signed     | true, dummy                 |
++    # +----------------+-----------------------------+
 +
 +Trouble shooting:
 +    1. ImportError: No module named 'zstandard' -> Try to install the missing module by command like 'pip install zstandard'
@@ -790,28 +1164,41 @@ index 0000000000..c3b452d246
 +EOF
 +    exit 1
 +}
-+
 +show_usage_and_exit() {
 +    echo "==========================================================" >&2
-+    echo "Correct format: $0 -O OTAPKG_TYPE" >&2
++    echo "Correct format: $0 -O OTAPKG_TYPE -S SEC_TYPE" >&2
++    echo "" >&2
++    echo "Options:" >&2
++    echo "  -O OTAPKG_TYPE    Specify OTA package type (full, full_signed, sys, sys_signed, asw, bsw, asw_bsw, dataset, mcu, mcu_signed)" >&2
++    echo "  -S SEC_TYPE       Specify Secure container type (true, false, dummy)" >&2
 +    echo "" >&2
 +    echo "Examples:" >&2
-+    echo "  $0 -O full" >&2
-+    echo "  $0 -O sys" >&2
-+    echo "  $0 -O asw" >&2
-+    echo "  $0 -O bsw" >&2
-+    echo "  $0 -O asw_bsw" >&2
-+    echo "  $0 -O mcu" >&2
-+    echo "  $0 -O mcu_signed" >&2
++    echo "  $0 -O full -S true" >&2
++    echo "  $0 -O full -S false" >&2
++    echo "  $0 -O full -S dummy" >&2
++    echo "  $0 -O full_signed -S true" >&2
++    echo "  $0 -O full_signed -S dummy" >&2
++    echo "  $0 -O bsw -S true" >&2
++    echo "  $0 -O bsw -S false" >&2
++    echo "  $0 -O bsw -S dummy" >&2
 +    echo "" >&2
 +    exit 0
 +}
 +
-+while getopts "O:h-:" opt; do
++WAS_O_PROVIDED=false
++WAS_S_PROVIDED=false
++OTAPKG_TYPE=""
++SEC_TYPE=""
++
++while getopts "O:S:h-:" opt; do
 +    case $opt in
 +        O)
 +            OTAPKG_TYPE="$OPTARG"
 +            WAS_O_PROVIDED=true
++            ;;
++        S)
++            SEC_TYPE="$OPTARG"
++            WAS_S_PROVIDED=true
 +            ;;
 +        h)
 +            show_help
@@ -846,23 +1233,65 @@ index 0000000000..c3b452d246
 +fi
 +
 +if [ "$WAS_O_PROVIDED" = false ]; then
-+    echo "NOTICE: -O option was not given, using default type: $OTAPKG_TYPE"
++    echo "ERROR: -O option is required" >&2
++    show_usage_and_exit
++fi
++
++if [ "$WAS_S_PROVIDED" = false ]; then
++    echo "ERROR: -S option is required" >&2
++    show_usage_and_exit
 +fi
 +
 +validate_otapkg_type() {
 +    case "$OTAPKG_TYPE" in
-+        full|sys|asw|bsw|asw_bsw|mcu|mcu_signed)
-+            echo "Start building OTA package with option: $OTAPKG_TYPE"
++        full|full_signed|sys|sys_signed|asw|bsw|asw_bsw|dataset|mcu|mcu_signed)
++            echo "Building OTA package with option: $OTAPKG_TYPE"
 +            ;;
 +        *)
 +            echo "Error: Invalid OTAPKG TYPE value '$OTAPKG_TYPE'" >&2
-+            echo "Valid values are: full, sys, asw, bsw, asw_bsw, mcu, mcu_signed" >&2
++            echo "Valid values are: full, full_signed, sys, sys_signed, asw, bsw, asw_bsw, dataset, mcu, mcu_signed" >&2
 +            exit 1
 +            ;;
 +    esac
 +}
 +
++validate_sec_type() {
++    case "$SEC_TYPE" in
++        true|false|dummy)
++            echo "Security Container type: $SEC_TYPE"
++            ;;
++        *)
++            echo "Error: Invalid -S value '$SEC_TYPE'" >&2
++            echo "Valid values are: true, false, dummy" >&2
++            exit 1
++            ;;
++    esac
++}
++
++validate_option_combination() {
++     case "$OTAPKG_TYPE" in
++        full_signed|sys_signed|mcu_signed)
++            if [[ "$SEC_TYPE" == "false" ]]; then
++                echo "Error: Invalid combination: OTAPKG_TYPE '$OTAPKG_TYPE' cannot be combined with SEC_TYPE 'false'" >&2
++                echo "OTAPKG_TYPE with _signed can only be combined with SEC_TYPE 'true' or 'dummy'" >&2
++                exit 1
++            fi
++        ;;
++    esac
++    case "$OTAPKG_TYPE" in
++        full|sys|mcu)
++            if [[ "$SEC_TYPE" != "false" ]]; then
++                echo "Error: Invalid combination: OTAPKG_TYPE '$OTAPKG_TYPE' cannot be combined with SEC_TYPE 'true' or 'dummy'" >&2
++                echo "OTAPKG_TYPE without _signed can only be combined with SEC_TYPE 'false'" >&2
++                exit 1
++            fi
++        ;;
++    esac
++}
++
 +validate_otapkg_type
++validate_sec_type
++validate_option_combination
 +
 +##Get the script directory and set the root directory
 +ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
@@ -871,6 +1300,9 @@ index 0000000000..c3b452d246
 +WORK_IMG_PACKAGES_DIR="$OTA_PACK_OUT_DIR/img_packages"
 +WORK_OTA_PACK_TOOL_DIR="$OTA_PACK_OUT_DIR/ota_tools/ota_pack_tool.sh"
 +WORK_OTA_BOSCH_PACK_TOOL_DIR="$OTA_PACK_OUT_DIR/ota_tools/ota_bosch_pack_tool"
++WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR="$OTA_PACK_OUT_DIR/ota_bosch_plaintext_packages"
++WORK_OTA_BOSCH_CONTAINER_DIR="$OTA_PACK_OUT_DIR/ota_bosch_containers"
++export OTA_COMPRESS_TYPE=zip
 +
 +echo "══════════════════════════════════════════════════════════════════"
 +echo "                        Setting Variables"
@@ -881,6 +1313,10 @@ index 0000000000..c3b452d246
 +echo "Set WORK_IMG_PACKAGES_DIR: $WORK_IMG_PACKAGES_DIR"
 +echo "Set WORK_OTA_PACK_TOOL_DIR: $WORK_OTA_PACK_TOOL_DIR"
 +echo "Set WORK_OTA_BOSCH_PACK_TOOL_DIR: $WORK_OTA_BOSCH_PACK_TOOL_DIR"
++echo "Set WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR: $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR"
++echo "Set WORK_OTA_BOSCH_CONTAINER_DIR: $WORK_OTA_BOSCH_CONTAINER_DIR"
++echo "Set OTA_COMPRESS_TYPE: $OTA_COMPRESS_TYPE"
++
 +
 +echo "══════════════════════════════════════════════════════════════════"
 +echo "                        Pre-processing"
@@ -900,37 +1336,63 @@ index 0000000000..c3b452d246
 +cp -r "$SRC_IMG_PACKAGES_DIR" "$OTA_PACK_OUT_DIR"
 +
 +
-+echo "Step 3: Copy ota_tools from source to ota_pack_out directory, and grant access..."
++echo "Step 3: Copy ota_tools from source to ota_pack_out directory"
 +cp -r "$SRC_IMG_PACKAGES_DIR/ota_tools" "$OTA_PACK_OUT_DIR"
++
++echo "Step 4: Grant access to ota_tools folder"
 +chmod -R 777 $OTA_PACK_OUT_DIR/ota_tools
 +
-+echo "Step 4: Set OTA_COMPRESS_TYPE as zip"
-+export OTA_COMPRESS_TYPE=zip
++
++echo "Step 5: Check if ab_sync flag needs change to true"
++if [[ "$OTAPKG_TYPE" == "dataset" ]]; then
++    # replace the ab_sync value with sed
++    cp $OTA_PACK_OUT_DIR/ota_tools/ota_info.json $OTA_PACK_OUT_DIR/ota_tools/ota_info.json.bak
++    sed -i 's/"ab_sync"[[:space:]]*:[[:space:]]*false/"ab_sync": true/g' $OTA_PACK_OUT_DIR/ota_tools/ota_info.json
++    
++    # Check if the modification was successful
++    if [ $? -eq 0 ]; then
++        echo "OTAPKG_TYPE is dataset, set the value of global.ab_sync in ota_info.json from false to true, to avoid ab sync"
++        echo "The original ota_info.json file has been backed up as ota_info.json.bak"
++    else
++        echo "Error: Failed to modify the json file"
++        # Restore original files
++        mv $OTA_PACK_OUT_DIR/ota_tools/ota_info.json.bak $OTA_PACK_OUT_DIR/ota_tools/ota_info.json
++        exit 1
++    fi
++else
++    echo "OTAPKG_TYPE is not dataset, keep the value of global.ab_sync in ota_info.json as false"
++fi
 +
 +echo "══════════════════════════════════════════════════════════════════"
 +echo "                 Generating Horizon OTA Package"
 +echo "══════════════════════════════════════════════════════════════════"
 +
-+echo "Step 5: Run ota_pack_tool.sh from ota_tools"
++echo "Step 6: Run ota_pack_tool.sh from ota_tools"
 +if [ ! -f "$OTA_PACK_OUT_DIR/ota_tools/ota_pack_tool.sh" ]; then
 +    echo "Error: ota_pack_tool.sh not found!"
 +    exit 1
 +fi
-+echo "Execute ota_pack_tool.sh with type: $OTAPKG_TYPE and work img_packages directory"
-+echo "Command: bash [WORK_OTA_PACK_TOOL_DIR] -c [OTAPKG_TYPE] -d [WORK_IMG_PACKAGES_DIR]"
-+    bash "$WORK_OTA_PACK_TOOL_DIR" -c $OTAPKG_TYPE -d "${WORK_IMG_PACKAGES_DIR}"
++echo "Execute ota_pack_tool.sh with type: $OTAPKG_TYPE based on work img_packages directory"
++echo "Command: bash [$WORK_OTA_PACK_TOOL_DIR] -c [$OTAPKG_TYPE] -d [$WORK_IMG_PACKAGES_DIR]"
++bash "$WORK_OTA_PACK_TOOL_DIR" -c $OTAPKG_TYPE -d "${WORK_IMG_PACKAGES_DIR}"
 +
-+echo "Step 6: Copy ota_packages to ota_pack_out folder"
++echo "Execute ota_pack_tool.sh with type: clone based on work img_packages directory"
++echo "Command: bash [$WORK_OTA_PACK_TOOL_DIR] -c [clone] -d [$WORK_IMG_PACKAGES_DIR]"
++bash "$WORK_OTA_PACK_TOOL_DIR" -c clone -d "${WORK_IMG_PACKAGES_DIR}"
++    
++echo "Step 7: Copy zip files from ota_packages to ota_pack_out folder"
 +if [ -d "$OTA_PACK_OUT_DIR/ota_tools/out/ota_packages" ]; then
-+    cp -r "$OTA_PACK_OUT_DIR/ota_tools/out/ota_packages" "$OTA_PACK_OUT_DIR"
++    mkdir -p "$OTA_PACK_OUT_DIR/ota_packages"
++    cp "$OTA_PACK_OUT_DIR/ota_tools/out/ota_packages"/*.zip "$OTA_PACK_OUT_DIR/ota_packages/" 2>/dev/null || echo "No zip files found"
++    echo "Zip files copied successfully"
 +else
-+    echo "Warning: $OTA_PACK_OUT_DIR/ota_tools/out/ota_packages does not exist!"
++    echo "Warning: Source directory not exists, skipping copy"
 +fi
 +
 +echo "══════════════════════════════════════════════════════════════════"
 +echo "                 Renaming Horizon OTA Package"
 +echo "══════════════════════════════════════════════════════════════════"
-+echo "Step 7: Rename folder: ota_packages -> ota_hr_packages..."
++echo "Step 8: Rename folder: ota_packages -> ota_hr_packages..."
 +if [ -d "$OTA_PACK_OUT_DIR/ota_packages" ]; then
 +    if mv "$OTA_PACK_OUT_DIR/ota_packages" "$OTA_PACK_OUT_DIR/ota_hr_packages"; then
 +        echo "Rename success"
@@ -943,14 +1405,14 @@ index 0000000000..c3b452d246
 +    exit 1
 +fi
 +
-+echo "Step 8: Rename zip and signature file name if it's not a standard name"
++echo "Step 9: Rename zip file name if it's not a standard name"
 +ota_hr_packages_folder="$OTA_PACK_OUT_DIR/ota_hr_packages"
 +for zip in "$ota_hr_packages_folder"/*.zip; do
 +    [ ! -f "$zip" ] && continue
 +    name=$(basename "$zip" .zip)
 +    
 +    case "$name" in
-+        all_in_one|all_in_one_full|all_in_one_signed|all_in_one_full_signed)
++        all_in_one|all_in_one_full|all_in_one_signed|all_in_one_full_signed|clone)
 +            echo "Skip rename of $name.zip (It is already a standard file name)"
 +            continue
 +            ;;
@@ -975,36 +1437,121 @@ index 0000000000..c3b452d246
 +    fi
 +done
 +
-+for signature in "$ota_hr_packages_folder"/*.signature; do
-+    [ ! -f "$signature" ] && continue
-+    name=$(basename "$signature" .signature)
-+    
-+    case "$name" in
-+        all_in_one_signed|all_in_one_full_signed)
-+            echo "Skip rename of $name.signature (It is already a standard file name)"
-+            continue
-+            ;;
-+    esac
-+
-+    if [[ "$name" == *_signed* ]]; then
-+        echo "Rename: $name.signature -> all_in_one_signed.signature"
-+        [ ! -f "$ota_hr_packages_folder/all_in_one_signed.signature" ] && mv "$signature" "$ota_hr_packages_folder/all_in_one_signed.signature"
-+    fi
-+done
-+
 +echo "══════════════════════════════════════════════════════════════════"
-+echo "                 Generating Bosch OTA Package"
++echo "                 Generating Bosch Plaintext OTA Package"
 +echo "══════════════════════════════════════════════════════════════════"
 +
-+echo "Step 9: Run command: python3 mk_bosch_otapkg.py -d [OTA_PACK_OUT_DIR]"
-+if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_otapkg.py" ]; then
-+    echo "Error: mk_bosch_otapkg.py not found!"
++echo "Step 10: Run command: python3 mk_bosch_plaintext_otapkg.py -d [$OTA_PACK_OUT_DIR]"
++if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_plaintext_otapkg.py" ]; then
++    echo "Error: mk_bosch_plaintext_otapkg.py not found!"
 +    exit 1
 +fi
-+python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_otapkg.py -d $OTA_PACK_OUT_DIR
++python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_plaintext_otapkg.py -d $OTA_PACK_OUT_DIR
 +if [ $? -ne 0 ]; then
-+    echo "Error: mk_bosch_otapkg.py run failed!"
++    echo "Error: mk_bosch_plaintext_otapkg.py run failed!"
 +    exit 1
++fi
++
++if [[ "$SEC_TYPE" == "false" ]]; then
++
++    echo "══════════════════════════════════════════════════════════════════"
++    echo "                 Generating Bosch Non-Secure OTA Container"
++    echo "══════════════════════════════════════════════════════════════════"
++    echo "Step 11: Copy zip files from ota_packages to ota_pack_out folder"
++    if [ -d "$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned" ]; then
++        mkdir -p "$WORK_OTA_BOSCH_CONTAINER_DIR/non_sec"
++        cp "$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned"/*.zip "$WORK_OTA_BOSCH_CONTAINER_DIR/non_sec/" 2>/dev/null || echo "No zip files found"
++        echo "Zip files copied successfully"
++    else
++        echo "Warning: unsigned plaintext package not exists, skipping copy for non-secure container"
++    fi
++fi
++
++if [[ "$SEC_TYPE" == "dummy" ]]; then
++
++    echo "══════════════════════════════════════════════════════════════════"
++    echo "                 Generating Bosch Dummy Secure OTA Container"
++    echo "══════════════════════════════════════════════════════════════════"
++    
++    if [[ "$OTAPKG_TYPE" == "full_signed" ]] || [[ "$OTAPKG_TYPE" == "sys_signed" ]] || [[ "$OTAPKG_TYPE" == "mcu_signed" ]]; then
++        echo "create Bosch Dummy Secure OTA Container based on signed plaintext package, since the OTAPKG_TYPE is $OTAPKG_TYPE"
++        echo "Step 11: Run command: python3 mk_bosch_dummy_ota_container.py -i [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed] -dh [$WORK_OTA_BOSCH_PACK_TOOL_DIR] -o [$WORK_OTA_BOSCH_CONTAINER_DIR/dummy_sec]"
++        if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_dummy_ota_container.py" ]; then
++            echo "Error: mk_bosch_dummy_ota_container.py not found!"
++            exit 1
++        fi
++        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_dummy_ota_container.py -i $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed -dh $WORK_OTA_BOSCH_PACK_TOOL_DIR -o $WORK_OTA_BOSCH_CONTAINER_DIR/dummy_sec
++        if [ $? -ne 0 ]; then
++            echo "Error: mk_bosch_dummy_ota_container.py run failed!"
++            exit 1
++        fi
++    else
++        echo "create Bosch Dummy Secure OTA Container based on unsigned plaintext package, since the OTAPKG_TYPE is $OTAPKG_TYPE"
++        echo "Step 11: Run command: python3 mk_bosch_dummy_ota_container.py -i [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned] -dh [$WORK_OTA_BOSCH_PACK_TOOL_DIR] -o [$WORK_OTA_BOSCH_CONTAINER_DIR/dummy_sec]"
++        if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_dummy_ota_container.py" ]; then
++            echo "Error: mk_bosch_dummy_ota_container.py not found!"
++            exit 1
++        fi
++        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_dummy_ota_container.py -i $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned -dh $WORK_OTA_BOSCH_PACK_TOOL_DIR -o $WORK_OTA_BOSCH_CONTAINER_DIR/dummy_sec
++        if [ $? -ne 0 ]; then
++            echo "Error: mk_bosch_dummy_ota_container.py run failed!"
++            exit 1
++        fi
++    fi
++fi
++
++if [[ "$SEC_TYPE" == "true" ]]; then
++
++    echo "══════════════════════════════════════════════════════════════════"
++    echo "                 Searching KMS script (WRAPPER) absolute path "
++    echo "══════════════════════════════════════════════════════════════════"
++    # Set the starting directory (the directory where the current script is located)
++    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE}")" && pwd)"
++    SEARCH_ROOT="$SCRIPT_DIR"
++    
++    # Search upward for a specified number of levels (e.g., 4 or 6 levels)
++    LAYERS=4 
++    
++    # Recursively move up
++    for ((i=0; i<LAYERS; i++)); do
++        SEARCH_ROOT="$(dirname "$SEARCH_ROOT")"
++    done
++    
++    # Search for the target path
++    FOUND_PATH=$(find "$SEARCH_ROOT" -type d -path "*/system/security/kms/script" 2>/dev/null | head -n 1)
++    
++    if [[ -z "$FOUND_PATH" ]]; then
++        echo "[ERROR] system/security/kms/script directory not found under $SEARCH_ROOT!"
++        exit 1
++    fi
++    
++    WRAPPER_DIR_ABSOLUTE_PATH=$(realpath "$FOUND_PATH")
++    echo "[SUCCESS] Found KMS script (WRAPPER) directory: $WRAPPER_DIR_ABSOLUTE_PATH"
++
++    echo "══════════════════════════════════════════════════════════════════"
++    echo "                 Generating Bosch Secure OTA Container"
++    echo "══════════════════════════════════════════════════════════════════"
++    
++    if [ -d "$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed" ]; then
++        mkdir -p "$WORK_OTA_BOSCH_CONTAINER_DIR/sec"
++        echo "Step 11: Run command: python3 mk_bosch_secure_ota_container.py -d [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed] -w [$WRAPPER_DIR_ABSOLUTE_PATH]"
++        if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py" ]; then
++            echo "Error: mk_bosch_secure_ota_container.py not found!"
++            exit 1
++        fi
++        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py -d $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed -w $WRAPPER_DIR_ABSOLUTE_PATH
++        if [ $? -ne 0 ]; then
++            echo "Error: mk_bosch_secure_ota_container.py run failed!"
++            exit 1
++        fi
++        
++        mv $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed/update_enc_signed.zip $WORK_OTA_BOSCH_CONTAINER_DIR/sec/update_enc_signed.zip
++        exit 1
++        echo "Secure container file copied from $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed to $WORK_OTA_BOSCH_CONTAINER_DIR/sec"
++    else
++        echo "Warning: signed plaintext package not exists, skipping creating secure container"
++    fi   
++    
 +fi
 +
 +echo "══════════════════════════════════════════════════════════════════"
@@ -1012,13 +1559,13 @@ index 0000000000..c3b452d246
 +echo "══════════════════════════════════════════════════════════════════"
 \ No newline at end of file
 diff --git a/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/ota_inc_bosch_pack.sh b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/ota_inc_bosch_pack.sh
-new file mode 100755
-index 0000000000..ef9727ef26
+new file mode 100644
+index 0000000000..43c1f7f373
 --- /dev/null
 +++ b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_bosch_pack_tool/ota_inc_bosch_pack.sh
-@@ -0,0 +1,332 @@
+@@ -0,0 +1,551 @@
 +#!/bin/bash
-+OTAPKG_TYPE="full"
++OTAPKG_TYPE="full_signed"
 +WAS_O_PROVIDED=false
 +
 +show_help() {
@@ -1038,17 +1585,32 @@ index 0000000000..ef9727ef26
 +
 +OPTIONS:
 +    -O OTAPKG_TYPE    Specify the HR OTA inc Package types to be generated.
-+                      Optional value: full, sys, asw, bsw, asw_bsw
-+                      Default value: full (When the -O option is not specified)
++                      Optional value: full_signed, sys_signed, asw, bsw, asw_bsw, dataset
++    -S SEC_TYPE       Specify the Bosch OTA Inc Container Security types to be generated.
++                      Optional value: true, dummy
 +    -h, --help        Display this help message and exit
 +
 +EXAMPLES:
-+    bash ota_inc_bosch_pack.sh                # Generate HR inc OTA packages as (all_in_one_full_signed_inc.zip) and pack as Bosch OTA package (Update.zip)
-+    bash ota_inc_bosch_pack.sh -O full        # Generate HR inc OTA packages as (all_in_one_full_signed_inc.zip) and pack as Bosch OTA package (Update.zip)
-+    bash ota_inc_bosch_pack.sh -O sys         # Generate HR inc OTA packages as (all_in_one_signed_inc.zip) and pack as Bosch OTA package (Update.zip)
-+    bash ota_inc_bosch_pack.sh -O asw         # Generate HR inc OTA packages as (asw_inc.zip), then renamed with (all_in_one_inc.zip) and pack as Bosch OTA package (Update.zip)
-+    bash ota_inc_bosch_pack.sh -O bsw         # Generate HR inc OTA packages as (bsw_inc.zip), then renamed with (all_in_one_inc.zip) and pack as Bosch OTA package (Update.zip)
-+    bash ota_inc_bosch_pack.sh -O asw_bsw     # Generate HR inc OTA packages as (asw_bsw_inc.zip), then renamed with (all_in_one_inc.zip) and pack as Bosch OTA package (Update.zip)
++    bash ota_inc_bosch_pack.sh -O full_signed -S true   # Generate HR inc OTA packages(all_in_one_full_signed_inc.zip) and pack as Bosch Secure OTA Inc Container (update_enc_sign.zip)
++    bash ota_inc_bosch_pack.sh -O full_signed -S dummy  # Generate HR inc OTA packages(all_in_one_full_signed_inc.zip) and pack as Bosch Dummy-secure OTA Inc Container (update_enc_sign.zip)
++    bash ota_inc_bosch_pack.sh -O sys_signed -S true    # Generate HR inc OTA packages(all_in_one_signed_inc.zip) and pack as Bosch Secure OTA Inc Container (update_enc_sign.zip)
++    bash ota_inc_bosch_pack.sh -O sys_signed -S dummy   # Generate HR inc OTA packages(all_in_one_signed_inc.zip) and pack as Bosch Dummy-secure OTA Inc Container (update_enc_sign.zip)
++    bash ota_inc_bosch_pack.sh -O bsw -S true           # Generate HR inc OTA package(bsw_inc.zip), then renamed with (all_in_one_inc.zip) and pack as Bosch Secure OTA Inc Container (update_enc_signed.zip)
++    bash ota_inc_bosch_pack.sh -O bsw -S dummy          # Generate HR inc OTA package(bsw_inc.zip), then renamed with (all_in_one_inc.zip) and pack as Bosch Dummy-secure OTA Inc Container (update_enc_sign.zip)
++    bash ota_inc_bosch_pack.sh -O dataset -S true       # Generate HR inc OTA package(dataset_inc.zip), then renamed with (all_in_one_inc.zip) and pack as Bosch Secure OTA Inc Container (update_enc_signed.zip)
++    bash ota_inc_bosch_pack.sh -O dataset -S dummy      # Generate HR inc OTA package(dataset_inc.zip), then renamed with (all_in_one_inc.zip) and pack as Bosch Dummy-secure OTA Inc Container (update_enc_sign.zip)
++
++ Table of Parameter Combination:
++    # +----------------+-----------------------+
++    # | -O param value | -S param value        |
++    # +----------------+-----------------------+
++    # | full_signed    | true, dummy           |
++    # | sys_signed     | true, dummy           |
++    # | asw            | true, dummy           |
++    # | bsw            | true, dummy           |
++    # | asw_bsw        | true, dummy           |
++    # | dataset        | true, dummy           |
++    # +----------------+-----------------------+
 +
 +Trouble shooting:
 +    1. ImportError: No module named 'zstandard' -> Try to install the missing module by command like 'pip install zstandard'
@@ -1061,23 +1623,39 @@ index 0000000000..ef9727ef26
 +
 +show_usage_and_exit() {
 +    echo "==========================================================" >&2
-+    echo "Correct format: $0 -O OTAPKG_TYPE" >&2
++    echo "Correct format: $0 -O OTAPKG_TYPE -S SEC_TYPE" >&2
++    echo "" >&2
++    echo "Options:" >&2
++    echo "  -O OTAPKG_TYPE    Specify OTA Inc Container type (full_signed, sys_signed, asw, bsw, asw_bsw, dataset)" >&2
++    echo "  -S SEC_TYPE       Specify Secure container type (true, dummy)" >&2
 +    echo "" >&2
 +    echo "Examples:" >&2
-+    echo "  $0 -O full" >&2
-+    echo "  $0 -O sys" >&2
-+    echo "  $0 -O asw" >&2
-+    echo "  $0 -O bsw" >&2
-+    echo "  $0 -O asw_bsw" >&2
++    echo "  $0 -O full_signed -S true" >&2
++    echo "  $0 -O full_signed -S dummy" >&2
++    echo "  $0 -O sys_signed -S true" >&2
++    echo "  $0 -O sys_signed -S dummy" >&2
++    echo "  $0 -O bsw -S true" >&2
++    echo "  $0 -O bsw -S dummy" >&2
++    echo "  $0 -O dataset -S true" >&2
++    echo "  $0 -O dataset -S dummy" >&2
 +    echo "" >&2
 +    exit 0
 +}
 +
-+while getopts "O:h-:" opt; do
++WAS_O_PROVIDED=false
++WAS_S_PROVIDED=false
++OTAPKG_TYPE=""
++SEC_TYPE=""
++
++while getopts "O:S:h-:" opt; do
 +    case $opt in
 +        O)
 +            OTAPKG_TYPE="$OPTARG"
 +            WAS_O_PROVIDED=true
++            ;;
++        S)
++            SEC_TYPE="$OPTARG"
++            WAS_S_PROVIDED=true
 +            ;;
 +        h)
 +            show_help
@@ -1112,27 +1690,51 @@ index 0000000000..ef9727ef26
 +fi
 +
 +if [ "$WAS_O_PROVIDED" = false ]; then
-+    echo "NOTICE: -O option was not given, using default type: $OTAPKG_TYPE"
++    echo "ERROR: -O option is required" >&2
++    show_usage_and_exit
++fi
++
++if [ "$WAS_S_PROVIDED" = false ]; then
++    echo "ERROR: -S option is required" >&2
++    show_usage_and_exit
 +fi
 +
 +validate_otapkg_type() {
 +    case "$OTAPKG_TYPE" in
-+        full|sys|asw|bsw|asw_bsw)
-+            echo "Start building OTA package with option: $OTAPKG_TYPE"
++        full_signed|sys_signed|asw|bsw|asw_bsw|dataset)
++            if [[ "$OTAPKG_TYPE" == *_signed ]]; then
++                INC_OPTION_TYPE="${OTAPKG_TYPE%_signed}" # -i option only allow 'full, sys', need to trim the _signed suffix
++            else
++                INC_OPTION_TYPE="$OTAPKG_TYPE"
++            fi
++            echo "Building OTA Inc Container with option: $OTAPKG_TYPE"
 +            ;;
 +        *)
 +            echo "Error: Invalid OTAPKG TYPE value '$OTAPKG_TYPE'" >&2
-+            echo "Valid values are: full, sys, asw, bsw, asw_bsw" >&2
++            echo "Valid values are: full_signed, sys_signed, asw, bsw, asw_bsw, dataset" >&2
++            exit 1
++            ;;
++    esac
++}
++
++validate_sec_type() {
++    case "$SEC_TYPE" in
++        true|dummy)
++            echo "Security Container type: $SEC_TYPE"
++            ;;
++        *)
++            echo "Error: Invalid -S value '$SEC_TYPE'" >&2
++            echo "Valid values are: true, dummy" >&2
 +            exit 1
 +            ;;
 +    esac
 +}
 +
 +set_hr_pkg_name(){
-+    if [ "$OTAPKG_TYPE" = "full" ]; then
++    if [ "$OTAPKG_TYPE" = "full_signed" ]; then
 +        HR_OTA_PKG_NAME="all_in_one_full_signed.zip"
 +        HR_INC_OTA_PKG_NAME="all_in_one_full_signed_inc.zip"
-+    elif [ "$OTAPKG_TYPE" = "sys" ]; then
++    elif [ "$OTAPKG_TYPE" = "sys_signed" ]; then
 +        HR_OTA_PKG_NAME="all_in_one_signed.zip"
 +        HR_INC_OTA_PKG_NAME="all_in_one_signed_inc.zip"
 +    else
@@ -1142,6 +1744,7 @@ index 0000000000..ef9727ef26
 +}
 +
 +validate_otapkg_type
++validate_sec_type
 +set_hr_pkg_name
 +
 +##Get the script directory and set the root directory
@@ -1153,12 +1756,13 @@ index 0000000000..ef9727ef26
 +WORK_NEW_DIR="$OTA_INC_PACK_OUT_DIR/work_new"
 +WORK_INC_DIR="$OTA_INC_PACK_OUT_DIR/work_inc"
 +WORK_OTA_BOSCH_PACK_TOOL_DIR="$WORK_INC_DIR/ota_tools/ota_bosch_pack_tool"
++WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR="$WORK_INC_DIR/ota_bosch_plaintext_packages"
++WORK_OTA_BOSCH_CONTAINER_DIR="$WORK_INC_DIR/ota_bosch_containers"
 +export OTA_COMPRESS_TYPE=zip
 +
 +echo "══════════════════════════════════════════════════════════════════"
 +echo "                        Setting Variables"
 +echo "══════════════════════════════════════════════════════════════════"
-+echo "OTA_COMPRESS_TYPE=zip"
 +echo "HR_OTA_PKG_NAME: $HR_OTA_PKG_NAME"
 +echo "HR_INC_OTA_PKG_NAME: $HR_INC_OTA_PKG_NAME"
 +echo "Set ROOT_DIR: $ROOT_DIR"
@@ -1169,6 +1773,9 @@ index 0000000000..ef9727ef26
 +echo "WORK_NEW_DIR: $WORK_NEW_DIR"
 +echo "WORK_INC_DIR: $WORK_INC_DIR"
 +echo "WORK_OTA_BOSCH_PACK_TOOL_DIR: $WORK_OTA_BOSCH_PACK_TOOL_DIR"
++echo "WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR: $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR"
++echo "WORK_OTA_BOSCH_CONTAINER_DIR: $WORK_OTA_BOSCH_CONTAINER_DIR"
++echo "OTA_COMPRESS_TYPE: $OTA_COMPRESS_TYPE"
 +
 +
 +echo "══════════════════════════════════════════════════════════════════"
@@ -1191,56 +1798,117 @@ index 0000000000..ef9727ef26
 +cp -r "$SRC_IMG_PACKAGES_OLD_DIR/ota_tools" "$WORK_OLD_DIR"
 +chmod -R 777 $WORK_OLD_DIR/ota_tools
 +
++if [[ "$OTAPKG_TYPE" == "dataset" ]]; then
++    # replace the ab_sync value with sed
++    cp $WORK_OLD_DIR/ota_tools/ota_info.json $WORK_OLD_DIR/ota_tools/ota_info.json.bak
++    sed -i 's/"ab_sync"[[:space:]]*:[[:space:]]*false/"ab_sync": true/g' $WORK_OLD_DIR/ota_tools/ota_info.json
++    
++    # Check if the modification was successful
++    if [ $? -eq 0 ]; then
++        echo "OTAPKG_TYPE is dataset, set the value of global.ab_sync in $WORK_OLD_DIR/ota_tools/ota_info.json from false to true, to avoid ab sync"
++        echo "The original $WORK_OLD_DIR/ota_tools/ota_info.json file has been backed up as $WORK_OLD_DIR/ota_tools/ota_info.json.bak"
++    else
++        echo "Error: Failed to modify the $WORK_OLD_DIR/ota_tools/ota_info.json file"
++        # Restore original files
++        mv $WORK_OLD_DIR/ota_tools/ota_info.json.bak $WORK_OLD_DIR/ota_tools/ota_info.json
++        exit 1
++    fi
++fi
++
 +echo "Step 3: Copy new img_packages and ota_tools from img_packages_new to ota_inc_pack_out/work_new directory..."
 +mkdir -p $WORK_NEW_DIR
 +cp -r "$SRC_IMG_PACKAGES_NEW_DIR" "$WORK_NEW_DIR"
 +cp -r "$SRC_IMG_PACKAGES_NEW_DIR/ota_tools" "$WORK_NEW_DIR"
 +chmod -R 777 $WORK_NEW_DIR/ota_tools
 +
++if [[ "$OTAPKG_TYPE" == "dataset" ]]; then
++    # replace the ab_sync value with sed
++    cp $WORK_NEW_DIR/ota_tools/ota_info.json $WORK_NEW_DIR/ota_tools/ota_info.json.bak
++    sed -i 's/"ab_sync"[[:space:]]*:[[:space:]]*false/"ab_sync": true/g' $WORK_NEW_DIR/ota_tools/ota_info.json
++    
++    # Check if the modification was successful
++    if [ $? -eq 0 ]; then
++        echo "OTAPKG_TYPE is dataset, set the value of global.ab_sync in $WORK_NEW_DIR/ota_tools/ota_info.json from false to true, to avoid ab sync"
++        echo "The original $WORK_NEW_DIR/ota_tools/ota_info.json file has been backed up as $WORK_NEW_DIR/ota_tools/ota_info.json.bak"
++    else
++        echo "Error: Failed to modify the $WORK_NEW_DIR/ota_tools/ota_info.json file"
++        # Restore original files
++        mv $WORK_NEW_DIR/ota_tools/ota_info.json.bak $WORK_NEW_DIR/ota_tools/ota_info.json
++        exit 1
++    fi
++fi
++
++echo "Step 4: Copy img_packages and ota_tools from img_packages_new to ota_inc_pack_out/work_inc directory..."
++mkdir -p $WORK_INC_DIR
++cp -r "$SRC_IMG_PACKAGES_NEW_DIR" "$WORK_INC_DIR"
++cp -r "$SRC_IMG_PACKAGES_NEW_DIR/ota_tools" "$WORK_INC_DIR"
++chmod -R 777 $WORK_INC_DIR/ota_tools
++
++if [[ "$OTAPKG_TYPE" == "dataset" ]]; then
++    # replace the ab_sync value with sed
++    cp $WORK_INC_DIR/ota_tools/ota_info.json $WORK_INC_DIR/ota_tools/ota_info.json.bak
++    sed -i 's/"ab_sync"[[:space:]]*:[[:space:]]*false/"ab_sync": true/g' $WORK_INC_DIR/ota_tools/ota_info.json
++    
++    # Check if the modification was successful
++    if [ $? -eq 0 ]; then
++        echo "OTAPKG_TYPE is dataset, set the value of global.ab_sync in $WORK_INC_DIR/ota_tools/ota_info.json from false to true, to avoid ab sync"
++        echo "The original $WORK_INC_DIR/ota_tools/ota_info.json file has been backed up as $WORK_INC_DIR/ota_tools/ota_info.json.bak"
++    else
++        echo "Error: Failed to modify the $WORK_INC_DIR/ota_tools/ota_info.json file"
++        # Restore original files
++        mv $WORK_INC_DIR/ota_tools/ota_info.json.bak $WORK_INC_DIR/ota_tools/ota_info.json
++        exit 1
++    fi
++fi
++
 +echo "══════════════════════════════════════════════════════════════════"
 +echo "                 Generating Old Horizon OTA Package"
 +echo "══════════════════════════════════════════════════════════════════"
 +
-+echo "Step 4: Run ota_pack_tool.sh from work_old/ota_tools"
++echo "Step 5: Run ota_pack_tool.sh from work_old/ota_tools"
 +if [ ! -f "$WORK_OLD_DIR/ota_tools/ota_pack_tool.sh" ]; then
 +    echo "Error: ota_pack_tool.sh not found in $WORK_OLD_DIR/ota_tools folder!"
 +    exit 1
 +fi
 +echo "Execute ota_pack_tool.sh with type: $OTAPKG_TYPE based on work_old/img_packages directory"
-+echo "Command: bash [work_old/ota_tools/ota_pack_tool.sh] -c [$OTAPKG_TYPE] -d [work_old/img_packages]"
-+    bash "$WORK_OLD_DIR/ota_tools/ota_pack_tool.sh" -c $OTAPKG_TYPE -d "$WORK_OLD_DIR/img_packages"
++echo "Command: bash [$WORK_OLD_DIR/ota_tools/ota_pack_tool.sh] -c [$OTAPKG_TYPE] -d [$WORK_OLD_DIR/img_packages]"
++bash "$WORK_OLD_DIR/ota_tools/ota_pack_tool.sh" -c $OTAPKG_TYPE -d "$WORK_OLD_DIR/img_packages"
 +
-+echo "Step 5: Copy ota_packages from work_old/tools/out to work_old folder"
++echo "Step 6: Copy zip files from work_old/tools/out/ota_packages to work_old folder"
 +if [ -d "$WORK_OLD_DIR/ota_tools/out/ota_packages" ]; then
-+    cp -r "$WORK_OLD_DIR/ota_tools/out/ota_packages" "$WORK_OLD_DIR"
++    mkdir -p "$WORK_OLD_DIR/ota_packages"
++    cp "$WORK_OLD_DIR/ota_tools/out/ota_packages"/*.zip "$WORK_OLD_DIR/ota_packages/" 2>/dev/null || echo "No zip files found"
++    echo "Zip files copied successfully"
 +else
-+    echo "Warning: $WORK_OLD_DIR/ota_tools/out/ota_packages does not exist!"
++    echo "Warning: $WORK_OLD_DIR/ota_tools/out/ota_packages does not exist, skipping copy"
 +fi
 +
 +echo "══════════════════════════════════════════════════════════════════"
 +echo "                 Generating New Horizon OTA Package"
 +echo "══════════════════════════════════════════════════════════════════"
 +
-+echo "Step 6: Run ota_pack_tool.sh from work_new/ota_tools"
++echo "Step 7: Run ota_pack_tool.sh from work_new/ota_tools"
 +if [ ! -f "$WORK_NEW_DIR/ota_tools/ota_pack_tool.sh" ]; then
 +    echo "Error: ota_pack_tool.sh not found in $WORK_NEW_DIR/ota_tools folder!"
 +    exit 1
 +fi
 +echo "Execute ota_pack_tool.sh with type: $OTAPKG_TYPE based on work_new/img_packages directory"
-+echo "Command: bash [work_new/ota_tools/ota_pack_tool.sh] -c [$OTAPKG_TYPE] -d [work_new/img_packages]"
-+    bash "$WORK_NEW_DIR/ota_tools/ota_pack_tool.sh" -c $OTAPKG_TYPE -d "$WORK_NEW_DIR/img_packages"
++echo "Command: bash [$WORK_NEW_DIR/ota_tools/ota_pack_tool.sh] -c [$OTAPKG_TYPE] -d [$WORK_NEW_DIR/img_packages]"
++bash "$WORK_NEW_DIR/ota_tools/ota_pack_tool.sh" -c $OTAPKG_TYPE -d "$WORK_NEW_DIR/img_packages"
 +
-+echo "Step 7: Copy ota_packages from work_new/tools/out to work_new folder"
++echo "Step 8: Copy zip files from work_new/tools/out/ota_packages to work_new folder"
 +if [ -d "$WORK_NEW_DIR/ota_tools/out/ota_packages" ]; then
-+    cp -r "$WORK_NEW_DIR/ota_tools/out/ota_packages" "$WORK_NEW_DIR"
++    mkdir -p "$WORK_NEW_DIR/ota_packages"
++    cp "$WORK_NEW_DIR/ota_tools/out/ota_packages"/*.zip "$WORK_NEW_DIR/ota_packages/" 2>/dev/null || echo "No zip files found"
++    echo "Zip files copied successfully"
 +else
-+    echo "Warning: $WORK_NEW_DIR/ota_tools/out/ota_packages does not exist!"
++    echo "Warning: $WORK_NEW_DIR/ota_tools/out/ota_packages does not exist, skipping copy"
 +fi
 +
 +echo "══════════════════════════════════════════════════════════════════"
-+echo "      Renaming Horizon OTA Package in work_old and work_new"
++echo "      Renaming Horizon OTA Inc Container in work_old and work_new"
 +echo "══════════════════════════════════════════════════════════════════"
-+echo "Step 8: Rename folder in work_old..."
++echo "Step 9: Rename folder in work_old..."
 +if [ -d "$WORK_OLD_DIR/ota_packages" ]; then
 +    if mv "$WORK_OLD_DIR/ota_packages" "$WORK_OLD_DIR/ota_hr_packages"; then
 +        echo "Rename ota_packages -> ota_hr_packages"
@@ -1253,7 +1921,7 @@ index 0000000000..ef9727ef26
 +    exit 1
 +fi
 +
-+echo "Step 9: Rename folder in work_new..."
++echo "Step 10: Rename folder in work_new..."
 +if [ -d "$WORK_NEW_DIR/ota_packages" ]; then
 +    if mv "$WORK_NEW_DIR/ota_packages" "$WORK_NEW_DIR/ota_hr_packages"; then
 +        echo "Rename ota_packages -> ota_hr_packages"
@@ -1271,12 +1939,6 @@ index 0000000000..ef9727ef26
 +echo "                 Generating Horizon OTA inc Package"
 +echo "══════════════════════════════════════════════════════════════════"
 +
-+echo "Step 10: Copy img_packages and ota_tools from img_packages_new to ota_inc_pack_out/work_inc directory..."
-+mkdir -p $WORK_INC_DIR
-+cp -r "$SRC_IMG_PACKAGES_NEW_DIR" "$WORK_INC_DIR"
-+cp -r "$SRC_IMG_PACKAGES_NEW_DIR/ota_tools" "$WORK_INC_DIR"
-+chmod -R 777 $WORK_INC_DIR/ota_tools
-+
 +echo "Step 11: Run ota_pack_tool.sh from work_inc/ota_tools"
 +if [ ! -f "$WORK_INC_DIR/ota_tools/ota_pack_tool.sh" ]; then
 +    echo "Error: ota_pack_tool.sh not found in $WORK_INC_DIR/ota_tools folder!"
@@ -1284,18 +1946,23 @@ index 0000000000..ef9727ef26
 +fi
 +
 +if [ -f "$WORK_OLD_DIR/ota_hr_packages/$HR_OTA_PKG_NAME" ] && [ -f "$WORK_NEW_DIR/ota_hr_packages/$HR_OTA_PKG_NAME" ]; then
-+echo "Execute command: bash [work_inc/ota_tools/ota_pack_tool.sh] -i [$OTAPKG_TYPE] -old [work_old/ota_hr_packages/$HR_OTA_PKG_NAME] -new [work_new/ota_hr_packages/$HR_OTA_PKG_NAME]"
-+    bash "$WORK_INC_DIR/ota_tools/ota_pack_tool.sh" -i $OTAPKG_TYPE -old $WORK_OLD_DIR/ota_hr_packages/$HR_OTA_PKG_NAME -new $WORK_NEW_DIR/ota_hr_packages/$HR_OTA_PKG_NAME
++echo "Execute command: bash [work_inc/ota_tools/ota_pack_tool.sh] -i [$INC_OPTION_TYPE] -old [work_old/ota_hr_packages/$HR_OTA_PKG_NAME] -new [work_new/ota_hr_packages/$HR_OTA_PKG_NAME]"
++bash "$WORK_INC_DIR/ota_tools/ota_pack_tool.sh" -i $INC_OPTION_TYPE -old $WORK_OLD_DIR/ota_hr_packages/$HR_OTA_PKG_NAME -new $WORK_NEW_DIR/ota_hr_packages/$HR_OTA_PKG_NAME
++
++echo "Execute command: bash [work_inc/ota_tools/ota_pack_tool.sh] -c clone -d [$WORK_INC_DIR/img_packages]"
++bash "$WORK_INC_DIR/ota_tools/ota_pack_tool.sh" -c clone -d $WORK_INC_DIR/img_packages
 +fi
 +
 +echo "══════════════════════════════════════════════════════════════════"
 +echo "          Renaming Horizon OTA inc Package in work_inc"
 +echo "══════════════════════════════════════════════════════════════════"
-+echo "Step 12: Copy ota_packages from work_inc/tools/out to work_inc folder"
++echo "Step 12: Copy zip files from work_inc/tools/out/ota_packages to work_inc folder"
 +if [ -d "$WORK_INC_DIR/ota_tools/out/ota_packages" ]; then
-+    cp -r "$WORK_INC_DIR/ota_tools/out/ota_packages" "$WORK_INC_DIR"
++    mkdir -p "$WORK_INC_DIR/ota_packages"
++    cp "$WORK_INC_DIR/ota_tools/out/ota_packages"/*.zip "$WORK_INC_DIR/ota_packages/" 2>/dev/null || echo "No zip files found"
++    echo "Zip files copied successfully"
 +else
-+    echo "Warning: $WORK_INC_DIR/ota_tools/out/ota_packages does not exist!"
++    echo "Warning: $WORK_INC_DIR/ota_tools/out/ota_packages does not exist, skipping copy"
 +fi
 +
 +echo "Step 13: Rename folder in work_inc..."
@@ -1318,11 +1985,11 @@ index 0000000000..ef9727ef26
 +    name=$(basename "$zip" .zip)
 +    
 +    case "$name" in
-+        all_in_one_signed_inc|all_in_one_full_signed_inc)
++        all_in_one_signed_inc|all_in_one_full_signed_inc|clone)
 +            echo "Skip rename of $name.zip (It is already a standard file name)"
 +            continue
 +            ;;
-+        asw_inc|bsw_inc|asw_bsw_inc)
++        asw_inc|bsw_inc|asw_bsw_inc|dataset_inc)
 +            echo "Rename: $name.zip -> all_in_one_inc.zip"
 +            [ ! -f "$inc_ota_hr_packages_folder/all_in_one_inc.zip" ] && mv "$zip" "$inc_ota_hr_packages_folder/all_in_one_inc.zip"
 +            continue
@@ -1330,20 +1997,119 @@ index 0000000000..ef9727ef26
 +    esac
 +done
 +
-+
 +echo "══════════════════════════════════════════════════════════════════"
-+echo "                 Generating Bosch OTA Package"
++echo "                 Generating Bosch Plaintext OTA Inc Package"
 +echo "══════════════════════════════════════════════════════════════════"
 +
-+echo "Step 15: Run command: python3 mk_bosch_otapkg.py -d [WORK_INC_DIR]"
-+if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_otapkg.py" ]; then
-+    echo "Error: $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_otapkg.py not found!"
++echo "Step 15: Run command: python3 mk_bosch_plaintext_otapkg.py -d [$WORK_INC_DIR]"
++if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_plaintext_otapkg.py" ]; then
++    echo "Error: mk_bosch_plaintext_otapkg.py not found!"
 +    exit 1
 +fi
-+python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_otapkg.py -d $WORK_INC_DIR
++python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_plaintext_otapkg.py -d $WORK_INC_DIR
 +if [ $? -ne 0 ]; then
-+    echo "Error: $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_otapkg.py run failed!"
++    echo "Error: mk_bosch_plaintext_otapkg.py run failed!"
 +    exit 1
++fi
++
++if [[ "$SEC_TYPE" == "dummy" ]]; then
++
++    echo "══════════════════════════════════════════════════════════════════"
++    echo "                 Generating Bosch Dummy Secure OTA Inc Container"
++    echo "══════════════════════════════════════════════════════════════════"
++    
++    if [[ "$OTAPKG_TYPE" == "full_signed" ]] || [[ "$OTAPKG_TYPE" == "sys_signed" ]]; then
++        echo "create Bosch Dummy Secure OTA Inc Container based on signed plaintext package, since the OTAPKG_TYPE is $OTAPKG_TYPE"
++        echo "Step 16: Run command: python3 mk_bosch_dummy_ota_container.py -i [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc] -dh [$WORK_OTA_BOSCH_PACK_TOOL_DIR] -o [$WORK_OTA_BOSCH_CONTAINER_DIR/dummy_sec]"
++        if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_dummy_ota_container.py" ]; then
++            echo "Error: mk_bosch_dummy_ota_container.py not found!"
++            exit 1
++        fi
++        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_dummy_ota_container.py -i $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc -dh $WORK_OTA_BOSCH_PACK_TOOL_DIR -o $WORK_OTA_BOSCH_CONTAINER_DIR/dummy_sec
++        if [ $? -ne 0 ]; then
++            echo "Error: mk_bosch_dummy_ota_container.py run failed!"
++            exit 1
++        fi
++    else
++        echo "create Bosch Dummy Secure OTA Inc Container based on unsigned plaintext package, since the OTAPKG_TYPE is $OTAPKG_TYPE"
++        echo "Step 16: Run command: python3 mk_bosch_dummy_ota_container.py -i [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc] -dh [$WORK_OTA_BOSCH_PACK_TOOL_DIR] -o [$WORK_OTA_BOSCH_CONTAINER_DIR/dummy_sec]"
++        if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_dummy_ota_container.py" ]; then
++            echo "Error: mk_bosch_dummy_ota_container.py not found!"
++            exit 1
++        fi
++        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_dummy_ota_container.py -i $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc -dh $WORK_OTA_BOSCH_PACK_TOOL_DIR -o $WORK_OTA_BOSCH_CONTAINER_DIR/dummy_sec
++        if [ $? -ne 0 ]; then
++            echo "Error: mk_bosch_dummy_ota_container.py run failed!"
++            exit 1
++        fi
++    fi
++fi
++
++if [[ "$SEC_TYPE" == "true" ]]; then
++
++    echo "══════════════════════════════════════════════════════════════════"
++    echo "                Searching KMS script (WRAPPER) absolute path "
++    echo "══════════════════════════════════════════════════════════════════"
++    # Set the starting directory (the directory where the current script is located)
++    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE}")" && pwd)"
++    SEARCH_ROOT="$SCRIPT_DIR"
++    
++    # Search upward for a specified number of levels (e.g., 4 or 6 levels)
++    LAYERS=6 
++    
++    # Recursively move up
++    for ((i=0; i<LAYERS; i++)); do
++        SEARCH_ROOT="$(dirname "$SEARCH_ROOT")"
++    done
++    
++    # Search for the target path
++    FOUND_PATH=$(find "$SEARCH_ROOT" -type d -path "*/system/security/kms/script" 2>/dev/null | head -n 1)
++    
++    if [[ -z "$FOUND_PATH" ]]; then
++        echo "[ERROR] system/security/kms/script directory not found under $SEARCH_ROOT!"
++        exit 1
++    fi
++    
++    WRAPPER_DIR_ABSOLUTE_PATH=$(realpath "$FOUND_PATH")
++    echo "[SUCCESS] Found KMS script (WRAPPER) directory: $WRAPPER_DIR_ABSOLUTE_PATH"
++
++    echo "══════════════════════════════════════════════════════════════════"
++    echo "                 Generating Bosch Secure OTA Inc Container"
++    echo "══════════════════════════════════════════════════════════════════"
++
++    mkdir -p "$WORK_OTA_BOSCH_CONTAINER_DIR/sec"
++    
++    if [[ "$OTAPKG_TYPE" == "full_signed" ]] || [[ "$OTAPKG_TYPE" == "sys_signed" ]]; then
++        echo "create Bosch Secure OTA Inc Container based on signed plaintext package, since the OTAPKG_TYPE is $OTAPKG_TYPE"
++        echo "Step 16: Run command: python3 mk_bosch_secure_ota_container.py -d [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc] -w [$WRAPPER_DIR_ABSOLUTE_PATH]"
++        if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py" ]; then
++            echo "Error: mk_bosch_secure_ota_container.py not found!"
++            exit 1
++        fi
++        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py -d $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc -w $WRAPPER_DIR_ABSOLUTE_PATH
++        if [ $? -ne 0 ]; then
++            echo "Error: mk_bosch_secure_ota_container.py run failed!"
++            exit 1
++        fi
++        mv $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc/update_enc_signed.zip $WORK_OTA_BOSCH_CONTAINER_DIR/sec/update_enc_signed.zip
++        exit 1
++        echo "Secure container file copied from $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc to $WORK_OTA_BOSCH_CONTAINER_DIR/sec"
++    else
++        echo "create Bosch Secure OTA Inc Container based on unsigned plaintext package, since the OTAPKG_TYPE is $OTAPKG_TYPE"
++        echo "Step 16: Run command: python3 mk_bosch_secure_ota_container.py -d [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc] -w [$WRAPPER_DIR_ABSOLUTE_PATH]"
++        if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py" ]; then
++            echo "Error: mk_bosch_secure_ota_container.py not found!"
++            exit 1
++        fi
++        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py -d $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc -w $WRAPPER_DIR_ABSOLUTE_PATH
++        if [ $? -ne 0 ]; then
++            echo "Error: mk_bosch_secure_ota_container.py run failed!"
++            exit 1
++        fi
++        mv $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc/update_enc_signed.zip $WORK_OTA_BOSCH_CONTAINER_DIR/sec/update_enc_signed.zip
++        exit 1
++        echo "Secure container file copied from $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc to $WORK_OTA_BOSCH_CONTAINER_DIR/sec"
++    fi
 +fi
 +
 +echo "══════════════════════════════════════════════════════════════════"
@@ -1353,24 +2119,31 @@ index 0000000000..ef9727ef26
 diff --git a/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_pack_tool.sh b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_pack_tool.sh
 old mode 100755
 new mode 100644
-index eb9766226e..da8033ab8d
+index eb9766226e..bc6e275472
 --- a/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_pack_tool.sh
 +++ b/chipcode/j6b_sdk/build_tools/hobot_tools/ota_tools/ota_pack_tool.sh
-@@ -75,9 +75,12 @@ function mk_ota_pack()
- 
-     case "$pack_type" in
-         "sys")
--            echo "create all_in_one"
-+            echo "create all_in_one and all_in_one_signed"
+@@ -79,11 +79,18 @@ function mk_ota_pack()
              ${SCRIPT_DIR}/mk_otapackage.py sys_pkg \
                  --image_dir ${source_dir}
-+            
+             ;;
++        "sys_signed")
++            echo "create all_in_one_signed"
 +            ${SCRIPT_DIR}/mk_otapackage.py sys_pkg_signed \
 +                --image_dir ${source_dir}
-             ;;
++            ;;
          "full")
-             echo "create all_in_one_full and all_in_one_full_signed"
-@@ -92,6 +95,21 @@ function mk_ota_pack()
+-            echo "create all_in_one_full and all_in_one_full_signed"
++            echo "create all_in_one_full"
+             ${SCRIPT_DIR}/mk_otapackage.py full_pkg \
+                 --image_dir ${source_dir}
+-
++            ;;
++        "full_signed")
++            echo "create all_in_one_full_signed"
+             ${SCRIPT_DIR}/mk_otapackage.py full_pkg_signed \
+                 --image_dir ${source_dir}
+             ;;
+@@ -92,6 +99,26 @@ function mk_ota_pack()
              ${SCRIPT_DIR}/mk_otapackage.py app_pkg \
                  --image_dir ${source_dir}
              ;;
@@ -1389,10 +2162,26 @@ index eb9766226e..da8033ab8d
 +            ${SCRIPT_DIR}/mk_otapackage.py asw_bsw_pkg \
 +                --image_dir ${source_dir}
 +            ;;
++        "dataset")
++            echo "create dataset "
++            ${SCRIPT_DIR}/mk_otapackage.py dataset_pkg \
++                --image_dir ${source_dir}
++            ;;
          "middleware")
              echo "create middleware "
              ${SCRIPT_DIR}/mk_otapackage.py middleware_pkg \
-@@ -186,6 +204,24 @@ function mk_inc_pack()
+@@ -99,8 +126,8 @@ function mk_ota_pack()
+             ;;
+         "clone")
+             echo "create clone.zip "
+-            mk_otapackage.py clone_pkg_signed \
+-                --image_dir "${PRODUCT_IMAGE_DIR}/"
++            ${SCRIPT_DIR}/mk_otapackage.py clone_pkg_signed \
++                --image_dir ${source_dir}
+             ;;
+         "mcu")
+             echo "create mcu_all_in_one"
+@@ -186,6 +213,30 @@ function mk_inc_pack()
                  --old_pkg "$old_pkg" \
                  --ota_pkg "$new_pkg"
              ;;
@@ -1414,6 +2203,12 @@ index eb9766226e..da8033ab8d
 +                --old_pkg "$old_pkg" \
 +                --ota_pkg "$new_pkg"
 +            ;;
++        "dataset")
++            echo "create dataset_inc"
++            ${SCRIPT_DIR}/mk_otapackage.py dataset_pkg_inc \
++                --old_pkg "$old_pkg" \
++                --ota_pkg "$new_pkg"
++            ;;
          "middleware")
              echo "create middleware_inc"
              ${SCRIPT_DIR}/mk_otapackage.py middleware_pkg_inc \
@@ -1430,57 +2225,55 @@ index d09aaaf452..a2ea506f0f 100644
  			"${SRC_OTA_TOOLS_DIR}/zstd.py",
  			"${PART_CRYPT_KEY_PATH}/ota/private_key.pem",
 diff --git a/chipcode/j6b_sdk/device/horizon/j6/partition_config_files/part_ota_cmd.json b/chipcode/j6b_sdk/device/horizon/j6/partition_config_files/part_ota_cmd.json
-index 852c75392f..4fab16bc08 100644
+index 852c75392f..c3bddc38ea 100644
 --- a/chipcode/j6b_sdk/device/horizon/j6/partition_config_files/part_ota_cmd.json
 +++ b/chipcode/j6b_sdk/device/horizon/j6/partition_config_files/part_ota_cmd.json
-@@ -46,11 +46,16 @@
- 			"full_pkg",
+@@ -47,10 +47,11 @@
  			"full_pkg_signed"
  		],
--		"sys": ["sys_pkg"],
-+		"sys": [
-+			"sys_pkg",
-+			"sys_pkg_signed"
-+		],
- 		"full": [
- 			"full_pkg",
- 			"full_pkg_signed"
- 		],
+ 		"sys": ["sys_pkg"],
+-		"full": [
+-			"full_pkg",
+-			"full_pkg_signed"
+-		],
++		"sys_signed": ["sys_pkg_signed"],
++		"full": ["full_pkg"],
++		"full_signed": ["full_pkg_signed"],
 +		"asw_bsw": ["asw_bsw_pkg"],
 +		"asw_bsw_inc": ["asw_bsw_pkg_inc"],
  		"sys_inc": ["sys_pkg_inc"],
  		"non_pcv": ["mcu_pkg_non_pcv", "full_pkg_non_pcv"],
  		"non_pcv_signed": ["mcu_pkg_signed_non_pcv", "full_pkg_signed_non_pcv"]
-@@ -69,7 +74,7 @@
+@@ -69,7 +70,7 @@
  		"sys_pkg": {
  			"prepare_dir": "all_in_one",
  			"out": "all_in_one",
 -			"black_list": ["middleware", "app", "app_param", "HSM_FW", "HSM_RCA", "keyimage"]
-+			"black_list": ["middleware", "asw", "bsw", "app_param", "HSM_FW", "HSM_RCA", "keyimage"]
++			"black_list": ["middleware", "asw", "bsw", "dataset", "app_param", "HSM_FW", "HSM_RCA", "keyimage"]
  		},
  		"sys_pkg_signed": {
  			"is_secure": true,
-@@ -77,7 +82,13 @@
+@@ -77,7 +78,13 @@
  			"medium_dir": {"nor": "ota_signed_img", "emmc": ""},
  			"out": "all_in_one_signed",
  			"post_cmd": [ "ota_sign.py -f {out_img}" ],
 -			"black_list": ["middleware", "app", "app_param"]
-+			"black_list": ["middleware", "asw", "bsw", "app_param"]
++			"black_list": ["middleware", "asw", "bsw", "dataset", "app_param"]
 +		},
 +		"asw_bsw_pkg": {
 +			"prepare_dir": "asw_bsw",
 +			"black_medium": ["nor"],
 +			"out": "asw_bsw",
-+			"black_list": ["acore_cfg", "bl31", "optee", "uboot", "vbmeta", "boot", "system", "basesystem"]
++			"black_list": ["acore_cfg", "bl31", "optee", "uboot", "vbmeta", "boot", "system", "dataset", "basesystem"]
  		},
  		"mcu_pkg": {
  			"prepare_dir": "mcu_all_in_one",
-@@ -117,7 +128,16 @@
+@@ -117,7 +124,16 @@
  			"prepare_dir": "all_in_one_signed_inc",
  			"out": "all_in_one_signed_inc",
  			"post_cmd": [ "ota_sign.py -f {out_img}" ],
 -			"black_list": ["middleware", "app", "app_param"]
-+			"black_list": ["middleware", "asw", "bsw", "app_param"]
++			"black_list": ["middleware", "asw", "bsw", "dataset", "app_param"]
 +		},
 +		"asw_bsw_pkg_inc": {
 +			"inc": true,
@@ -1489,7 +2282,16 @@ index 852c75392f..4fab16bc08 100644
 +			"old_dir": "asw_bsw_old",
 +			"prepare_dir": "asw_bsw_inc",
 +			"out": "asw_bsw_inc",
-+			"black_list": ["acore_cfg", "bl31", "optee", "uboot", "vbmeta", "boot", "system", "basesystem"]
++			"black_list": ["acore_cfg", "bl31", "optee", "uboot", "vbmeta", "boot", "system", "dataset", "basesystem"]
  		},
  		"full_pkg": {
  			"prepare_dir": "all_in_one_full",
+@@ -141,7 +157,7 @@
+ 			"post_cmd": [ "ota_sign.py -f {out_img}" ],
+ 			"gpt_baclk_list": ["spl"],
+ 			"black_medium": ["nor"],
+-			"black_list": ["uboot", "boot", "vbmeta", "system", "basesystem", "system_verity", "middleware", "app_param"]
++			"black_list": ["system_verity", "middleware", "app_param"]
+ 		},
+ 		"full_pkg_signed": {
+ 			"is_secure": true,
