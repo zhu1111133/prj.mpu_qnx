@@ -41,7 +41,7 @@ parameters:
   displayName: Stage Configuration of Variants
   type: object
   default:
-    - name: cpj_BYD
+    - name: cpj_byd
       build:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
