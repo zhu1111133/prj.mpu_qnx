@@ -1,3 +1,4 @@
+
 #!/bin/bash
 
 # Copyright (C) 2025 Robert Bosch GmbH.
@@ -10,29 +11,71 @@
 git config --global --add safe.directory /workspaces
 
 REPO_ROOT=$(git rev-parse --show-toplevel)
-if [ -z $REPO_ROOT ]; then
+if [ -z "$REPO_ROOT" ]; then
     REPO_ROOT=$PWD
 fi
 
-if [ -z "$BUILD_DIR" ]; then
-    BUILD_DIR="$REPO_ROOT/.build"
-fi
+echo "Repository root: $REPO_ROOT"
 
-SPHINX_DOC_PATH=$REPO_ROOT/tools/docs
+# Default config and build paths
+SPHINX_DOC_PATH="$REPO_ROOT/tools/docs/source"
+BUILD_DIR="${BUILD_DIR:-$REPO_ROOT/.build/html}"
 
-echo "Changing directory to $SPHINX_DOC_PATH"
-cd $SPHINX_DOC_PATH
 
-echo "Invoking doc gen script."
-SPHINX_DOC_PATH=$REPO_ROOT/tools/docs/source
+case "$1" in
+    --ppj_fvg4)
+        CHANGE_DIR="$REPO_ROOT/customers/ppj_fvg4"
+        SPHINX_DOC_PATH="doc"
+        BUILD_DIR=".build"
+        ;;
+    --isuzu)
+        CHANGE_DIR="$REPO_ROOT/customers/isuzu"
+        SPHINX_DOC_PATH="doc"
+        BUILD_DIR=".build
+        ;;
+    --nissan)
+        CHANGE_DIR="$REPO_ROOT/customers/nissan"
+        SPHINX_DOC_PATH="doc"
+        BUILD_DIR=".build
+        ;;
+    --msil)
+        CHANGE_DIR="$REPO_ROOT/customers/msil"
+        SPHINX_DOC_PATH="doc"
+        BUILD_DIR=".build
+        ;;
+    --byd)
+        CHANGE_DIR="$REPO_ROOT/customers/byd"
+        SPHINX_DOC_PATH="doc"
+        BUILD_DIR=".build
+        ;;
+    --gwm)
+        CHANGE_DIR="$REPO_ROOT/customers/gwm"
+        SPHINX_DOC_PATH="doc"
+        BUILD_DIR=".build
+        ;;
+    --chery)
+        CHANGE_DIR="$REPO_ROOT/customers/chery"
+        SPHINX_DOC_PATH="doc"
+        BUILD_DIR=".build
+        ;;
+    ""|*)
+        # default: project-wide docs from tools/docs/source
+        ;;
+esac
+
+cd "$CHANGE_DIR" || exit 1
+
+echo "Using Sphinx config path: $SPHINX_DOC_PATH"
+echo "Sourcedir: $CHANGE_DIR"
+echo "HTML will be built in: $BUILD_DIR"
 
 echo "Starting Sphinx documentation generation process..."
-cd $REPO_ROOT
-sphinx-build -c $SPHINX_DOC_PATH . $BUILD_DIR
+sphinx-build -c "$SPHINX_DOC_PATH" "$CHANGE_DIR" "$BUILD_DIR"
 DOCS_EXIT_CODE=$?
 if [ $DOCS_EXIT_CODE -ne 0 ]; then
     exit 1
 fi
+
 # Ensure build directory exists before setting permissions
 if [ -d "$BUILD_DIR" ]; then
     echo "Setting read and write permissions for other users..."
@@ -41,4 +84,5 @@ else
     echo "Build directory not found: $BUILD_DIR"
     exit 1
 fi
+
 echo "HTML build path: $BUILD_DIR"

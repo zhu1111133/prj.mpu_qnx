@@ -1,0 +1,3 @@
+Merge pull request #59 from mpc4/feature/MPCGIV-2960-downgrade-conan-1-skd-generation
+
+MPCGIV-2960 Use Conan 1 to generate J6B SDK
