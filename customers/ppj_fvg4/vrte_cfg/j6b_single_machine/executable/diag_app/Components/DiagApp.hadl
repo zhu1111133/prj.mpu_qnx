@@ -14,6 +14,7 @@ package RB.DiagApp namespace DiagApp {
     component DiagApp {
 
         provide pMyPort for DataIdentifier_MyPort
+        provide PPortPrototype_OTA_Mode_0459_data for DataIdentifier_MyPort
 	    provide PPortPrototype_EcuHardReset for DiagnosticEcuResetInterface
         provide PPortPrototype_EcuSoftReset for DiagnosticEcuResetInterface
         provide PPortPrototype_SecaLvl1 for DiagnosticSecurityLevelInterface
