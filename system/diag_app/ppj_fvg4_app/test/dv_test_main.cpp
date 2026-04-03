@@ -61,6 +61,10 @@ bool g_reset_flag = false;
 #pragma clang diagnostic push             //PRQA S 1040
 #pragma clang diagnostic ignored "-Wconversion"  //PRQA S 1040
 
+// definition for the global IPC status flag.
+// It is declared with 'extern' in diag_app_ipc.h to be made visible to other source files.
+std::atomic<bool> g_ipc_is_ready{false};
+
 // Define the custom ioctl commands
 #define DWCEQOS_CMD_TESTMODE1       1000  // write command
 #define DWCEQOS_CMD_TESTMODE2       1001
