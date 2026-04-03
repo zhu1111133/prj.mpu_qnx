@@ -584,9 +584,9 @@ class RID_02A4_StartAck : public RID_MessageBaseStartAck
 public:
     enum class IndicatesType : UInt8
     {
-        Successful = 0x20,
-        Failure = 0x21,
-        Inprogress = 0x22,
+        Successful = 0x10,
+        Failure = 0x11,
+        Inprogress = 0x12,
     };
 
     explicit RID_02A4_StartAck(IndicatesType indicates)
