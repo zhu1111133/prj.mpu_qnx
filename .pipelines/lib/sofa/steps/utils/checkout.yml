@@ -66,13 +66,13 @@ steps:
       path: "$(Build.Repository.LocalPath)" # TODO: should we change this back to "${{ parameters.path }}"
       cacheHitVar: GIT_CHECKOUT_RESTORED
     continueOnError: true
-    condition: and(eq(${{ parameters.use_cache }}, true), eq('${{ parameters.repo }}', 'self'), ne(variables['Build.Reason'], 'PullRequest'))
+    condition: and(eq(${{ parameters.use_cache }}, true), eq('${{ parameters.repo }}', 'self'))
 
   # TEMPORARY WORKAROUND! We want to replace the azure checkout with the more efficient custom treeless checkout
   # for this first we need to roll out a version without using $(code_repo_name) to have a clean setup as agents internally remember the path
   # TODO: Remove workaround and uncomment checkout below -- also remove TODO in issue checker
 
-  #- ${{ if ne(variables['Build.Reason'], 'PullRequest') }}:
+
   - checkout: ${{ parameters.repo }}
     clean: ${{ parameters.clean }}
     lfs: ${{ parameters.lfs }}
