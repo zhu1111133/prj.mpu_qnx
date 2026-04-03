@@ -107,3 +107,4 @@ services:
             - PASSWORD=${PASSWORD:-}
             - TERM=xterm-256color
             - QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm.de.bosch.com
+
