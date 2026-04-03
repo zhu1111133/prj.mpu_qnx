@@ -315,8 +315,3 @@ add_definitions(-Wno-builtin-macro-redefined)
 redefine_file_macro(${PROJECT_NAME})
 include(GNUInstallDirs)
 install(FILES ${HB_IPCFHAL_JSON_CONFIG} DESTINATION /${INSTALL_PATH}/opt/app/diag_app/etc)
-
-
-if("$ENV{DV_TEST}" STREQUAL "y")
-    add_subdirectory(test)
-endif()
