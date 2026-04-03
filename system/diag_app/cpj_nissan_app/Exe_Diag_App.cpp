@@ -1,5 +1,4 @@
 #include <cstring>
-#include <cstdio>          // Added for printf
 #include <ara/core/initialization.h>
 #include <ara/exec/execution_client.h>
 #include <ara/log/logger.h>
@@ -29,23 +28,22 @@
 #include <sys/socket.h>
 
 // Define logging macros if not already defined
-#ifndef pr_debug_with_tag
-#define pr_debug_with_tag(tag, fmt, ...) printf("[DEBUG] " tag ": " fmt, ##__VA_ARGS__)
+#ifndef PR_DEBUG_WITH_TAG
+#define PR_DEBUG_WITH_TAG(tag, fmt, ...) slogf(_SLOG_SETCODE(1, 0), _SLOG_DEBUG1, "[DEBUG] " tag ": " fmt, ##__VA_ARGS__)
 #endif
 
-#ifndef pr_info_with_tag
-#define pr_info_with_tag(tag, fmt, ...) printf("[INFO] " tag ": " fmt, ##__VA_ARGS__)
+#ifndef PR_INFO_WITH_TAG
+#define PR_INFO_WITH_TAG(tag, fmt, ...) slogf(_SLOG_SETCODE(1, 0), _SLOG_INFO, "[INFO] " tag ": " fmt, ##__VA_ARGS__)
 #endif
 
-#ifndef pr_err_with_tag
-#define pr_err_with_tag(tag, fmt, ...) fprintf(stderr, "[ERROR] " tag ": " fmt, ##__VA_ARGS__)
+#ifndef PR_ERR_WITH_TAG
+#define PR_ERR_WITH_TAG(tag, fmt, ...) slogf(_SLOG_SETCODE(1, 0), _SLOG_ERROR, "[ERROR] " tag ": " fmt, ##__VA_ARGS__)
 #endif
 
 #define MODULE_NAME         "Exe_Diag_App"
-#define SMP_SLEEP_1S		(1u)/**< sample sleep 1s*/
-
-#define RES_TIMEOUT_VAL      (1800)/**< recv timeout value*/
-#define SMP_4KB_LEN         (1024*4)/**< sample send and recv data length*/
+constexpr std::uint32_t SMP_SLEEP_1S    {1U};      /**< sample sleep 1s */
+constexpr std::int32_t  RES_TIMEOUT_VAL {1800};    /**< recv timeout value */
+constexpr std::size_t   SMP_4KB_LEN     {1024U * 4U}; /**< sample send and recv data length */
 
 #define SMP_CFG_FILE        "/opt/app/diag_app/etc/EvM_ipcfhal_config.json" 
 
@@ -62,27 +60,32 @@ struct service_context_t {
 };
 
 static struct service_context_t g_ctx {
-    SMP_4KB_LEN,
+    static_cast<uint32_t>(SMP_4KB_LEN),
     SMP_CFG_FILE
 };
 
 static bool flag_initialized_tx = false;
 static bool flag_initialized = false;
-static ipcfhal_chan_t ipcf_generic_ch;
-static ipcfhal_chan_t ipcf_generic_ch_tx;
+static ipcfhal_chan_t ipcf_generic_ch{};
+static ipcfhal_chan_t ipcf_generic_ch_tx{};
 
 static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, uint32_t len)
 {
     int retry_count = 5;
 
-    while((hb_ipcfhal_send(data, len, channel) != static_cast<int32_t>(len)) && (retry_count-- > 0))
+    while (retry_count > 0)
     {
+        if (hb_ipcfhal_send(data, len, channel) == static_cast<int32_t>(len))
+        {
+            break;
+        }
+        retry_count--;
         sleep(SMP_SLEEP_1S);
     }
 
     if (retry_count == 0)
     {
-        printf("ipcfhal_send fail!\n");
+        std::cerr << "ipcfhal_send fail!\n";
         return -1;
     }
 
@@ -99,12 +102,12 @@ namespace Executable
     public:
         explicit App(const ara::core::StringView& root_ctx) : mDid2700{root_ctx},mDidF011{root_ctx},mDidF012{root_ctx},mDidF062{root_ctx},mDidF18C{root_ctx},mDidF194{root_ctx},mDidF195{root_ctx},mEcuResetHandlerHard{root_ctx},mEcuResetHandlerKeyOffOn{root_ctx},mSecurityAccessAppl{ara::core::String{root_ctx}}
         {
-            printf("[INFO] App constructor called\n");   
+            std::cout << "[INFO] App constructor called\n";
         }
 
         void Init() const
         {
-            printf("[INFO] Initializing application\n");
+            std::cout << "[INFO] Initializing application\n";
             static_cast<void>(mDid2700.Offer());
             static_cast<void>(mDidF011.Offer());
             static_cast<void>(mDidF012.Offer());
@@ -115,7 +118,7 @@ namespace Executable
             static_cast<void>(mEcuResetHandlerHard.Offer());
             static_cast<void>(mEcuResetHandlerKeyOffOn.Offer());
             static_cast<void>(mSecurityAccessAppl.Offer());
-            printf("[INFO] Service offered\n");
+            std::cout << "[INFO] Service offered\n";
         }
 
         void Run()
@@ -132,21 +135,21 @@ namespace Executable
         diagapp::DID_F195 mDidF195;
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         diagapp::EcuResetKeyOffOnResetHandler mEcuResetHandlerKeyOffOn;
-		ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
+        ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
     };
 
-    static void signalHandler(std::int32_t signal)
+    static void signalHandler(std::int32_t sig) noexcept
     {
-        static_cast<void>(signal);
-        printf("[INFO] Received signal, shutting down...\n");
+        static_cast<void>(sig);
+        std::cout << "[INFO] Received signal, shutting down...\n";
         Executable::stopMain = true;
     }
 } // namespace Executable
 
 bool initialize_ipc()
 {
-    bool is_ok = true; 
-    const char *json_path = g_ctx.ipcfhal_config;
+    bool is_ok = true;
+    const char* const json_path = g_ctx.ipcfhal_config;
     int32_t ret = 0;
 
     // --- Initialize RX channel ---
@@ -155,7 +158,7 @@ bool initialize_ipc()
         ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch2", &ipcf_generic_ch, json_path);
         if (ret < 0)
         {
-            printf("[ERROR] RX channel getchan failed!\n");
+            std::cerr << "[ERROR] RX channel getchan failed!\n";
             is_ok = false; // On failure, set the flag to false.
         }
 
@@ -163,21 +166,21 @@ bool initialize_ipc()
         {
             ret = hb_ipcfhal_init(&ipcf_generic_ch);
             if (ret < 0) {
-                printf("[ERROR] RX channel init failed!\n");
+                std::cerr << "[ERROR] RX channel init failed!\n";
                 is_ok = false;
             }
         }
 
         if (is_ok)
         {
-           ret = hb_ipcfhal_config(&ipcf_generic_ch);
-           if (ret < 0) {
-                printf("[ERROR] RX channel config failed!\n");
+            ret = hb_ipcfhal_config(&ipcf_generic_ch);
+            if (ret < 0) {
+                std::cerr << "[ERROR] RX channel config failed!\n";
                 is_ok = false;
-           }
+            }
         }
 
-        if(is_ok) {
+        if (is_ok) {
             flag_initialized = true;
         }
     }
@@ -188,86 +191,81 @@ bool initialize_ipc()
         ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins4ch3", &ipcf_generic_ch_tx, json_path);
         if (ret < 0)
         {
-            printf("[ERROR] TX channel getchan failed!\n");
+            std::cerr << "[ERROR] TX channel getchan failed!\n";
             is_ok = false;
         }
 
-        if (is_ok) 
+        if (is_ok)
         {
-             ret = hb_ipcfhal_init(&ipcf_generic_ch_tx);
-            if (ret < 0) { 
-            printf(" Channel[] failed with hb_ipcfhal_init!\n"); 
-             is_ok = false;
+            ret = hb_ipcfhal_init(&ipcf_generic_ch_tx);
+            if (ret < 0) {
+                std::cerr << " Channel[] failed with hb_ipcfhal_init!\n";
+                is_ok = false;
             }
         }
 
-        if(is_ok)
+        if (is_ok)
         {
-          ret = hb_ipcfhal_config(&ipcf_generic_ch_tx);
-          if (ret < 0)
-          {
-            printf("Channel failed with hb_ipcfhal_config!\n");
-             is_ok = false;
-           
-           }  
+            ret = hb_ipcfhal_config(&ipcf_generic_ch_tx);
+            if (ret < 0)
+            {
+                std::cerr << "Channel failed with hb_ipcfhal_config!\n";
+                is_ok = false;
+            }
         }
 
-        if(is_ok) {
+        if (is_ok) {
             flag_initialized_tx = true;
         }
     }
 
     if (is_ok) {
-        printf("[INFO] IPC channels initialized successfully.\n");
+        std::cout << "[INFO] IPC channels initialized successfully.\n";
     }
 
-    return is_ok; 
+    return is_ok;
 }
-
- 
 
 // Implementation of the general request/response function
 int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
-    
+
     // 1. Send the request to MCU
-    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), static_cast<uint32_t>(request_msg.size()));
+    const int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), static_cast<uint32_t>(request_msg.size()));
     if (send_ret < 0) {
-        printf(" send to MCU failed!\n");
-        return -1; 
+        std::cerr << " send to MCU failed!\n";
+        return -1;
     }
 
     // 2. Wait for the response from MCU
-    int32_t timeout_ms = RES_TIMEOUT_VAL;
-    int recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<uint32_t>(response_msg.size()), timeout_ms, &ipcf_generic_ch);
-  
-    if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
-     {
-             printf("Recv failed: ret=%d\n",recv_ret);
+    const int32_t timeout_ms = RES_TIMEOUT_VAL;
+    const int recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<uint32_t>(response_msg.size()), timeout_ms, &ipcf_generic_ch);
 
-    } 
+    if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
+    {
+        std::cerr << "Recv failed: ret=" << recv_ret << '\n';
+    }
     else if (recv_ret == -IPCF_HAL_E_TIMEOUT)
     {
-            printf("Recv timeout: ret=%d\n", recv_ret);
-
+        std::cerr << "Recv timeout: ret=" << recv_ret << '\n';
     }
-    else 
+    else
     {
-        response_msg.resize(recv_ret); 
+        response_msg.resize(static_cast<std::size_t>(recv_ret));
     }
 
-    return recv_ret; // Return the result 
+    return recv_ret; // Return the result
 }
 
 // Generic IPC send helper
-int ipc_send_msg(const std::vector<uint8_t>& transmit_msg) 
+int ipc_send_msg(const std::vector<uint8_t>& transmit_msg)
 {
     // Send the message to MCU
-    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), static_cast<uint32_t>(transmit_msg.size()));
+    const int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), static_cast<uint32_t>(transmit_msg.size()));
     if (send_ret < 0) {
-        printf(" send to MCU failed!\n");
-        return -1; 
+        std::cerr << " send to MCU failed!\n";
+        return -1;
     }
-    return send_ret; // Return the result 
+    return send_ret; // Return the result
 }
 
 // Generic IPC receive helper
@@ -280,31 +278,32 @@ int ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_ms)
     // Ensure buffer has the requested capacity
     buf.resize(max_len);
 
-    int recv_ret = hb_ipcfhal_recv(buf.data(), static_cast<uint32_t>(max_len), timeout_ms, &ipcf_generic_ch);
+    const int recv_ret = hb_ipcfhal_recv(buf.data(), static_cast<uint32_t>(max_len), timeout_ms, &ipcf_generic_ch);
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0) {
-        printf("ipc_receive_msg: recv failed: %d\n", recv_ret);
-       
+        std::cerr << "ipc_receive_msg: recv failed: " << recv_ret << '\n';
     }
 
     if (recv_ret == -IPCF_HAL_E_TIMEOUT) {
-        printf("ipc_receive_msg: recv timeout\n");
-        
+        std::cerr << "ipc_receive_msg: recv timeout\n";
     }
 
     // Success: resize buffer to actual received length
-    buf.resize(recv_ret);
+    if (recv_ret > 0) {
+        buf.resize(static_cast<std::size_t>(recv_ret));
+    }
     return recv_ret;
 }
-void cleanup_ipc()
+
+static void cleanup_ipc()
 {
-    printf("Cleaning up IPC channels.\n");
+    std::cout << "Cleaning up IPC channels.\n";
     if (flag_initialized)
     {
-        hb_ipcfhal_deinit(&ipcf_generic_ch);
+        static_cast<void>(hb_ipcfhal_deinit(&ipcf_generic_ch));
     }
     if (flag_initialized_tx)
     {
-        hb_ipcfhal_deinit(&ipcf_generic_ch_tx);
+        static_cast<void>(hb_ipcfhal_deinit(&ipcf_generic_ch_tx));
     }
 }
 
@@ -314,69 +313,75 @@ int main(int argc, char **argv)
     std::ignore = argc;
     std::ignore = argv;
 
-    ara::core::Result<void> rt{ara::core::Initialize()};
-    if (rt.HasValue() == false)
+    try
     {
-        fprintf(stderr, "[ERROR] Failed to initialize AUTOSAR middleware\n");
-        ara::core::ErrorCode ec{rt.Error()}; //PRQA S 4038,3803,4117  # Behavior is intended and safe 
-        return EXIT_FAILURE;
+        ara::core::Result<void> rt{ara::core::Initialize()};
+        if (rt.HasValue() == false)
+        {
+            std::cerr << "[ERROR] Failed to initialize AUTOSAR middleware\n";
+            ara::core::ErrorCode ec{rt.Error()}; //PRQA S 4038,3803,4117  # Behavior is intended and safe
+            static_cast<void>(ec);
+            return EXIT_FAILURE;
+        }
+
+        if (initialize_ipc())
+        {
+            // Set the global flag to true only on complete success.
+            g_ipc_is_ready = true;
+            std::cout << " IPC channels initialized successfully at startup.\n";
+        }
+        else
+        {
+            // If initialization fails, the application exits.
+            std::cerr << "[ERROR] IPC initialization failed. Application exits.\n";
+            return EXIT_FAILURE; // Exit immediately.
+        }
+
+        auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
+        if (signal_ret == SIG_ERR)
+        {
+            std::cerr << "[ERROR] Failed to register SIGINT handler\n";
+            return EXIT_FAILURE;
+        }
+        signal_ret = std::signal(SIGTERM, &Executable::signalHandler);
+        if (signal_ret == SIG_ERR)
+        {
+            std::cerr << "[ERROR] Failed to register SIGTERM handler\n";
+            return EXIT_FAILURE;
+        }
+
+        Executable::App app(Executable::COMPONENT_CONTEXT);
+        app.Init();
+
+        ara::exec::ExecutionClient exec_client;
+        const auto ret = exec_client.ReportExecutionState(ara::exec::ExecutionState::kRunning);
+        if (!ret)
+        {
+            std::cerr << "[ERROR] Failed to report running state\n";
+            ara::core::Deinitialize();
+            return EXIT_FAILURE;
+        }
+
+        while (Executable::stopMain == false)
+        {
+            app.Run();
+            std::this_thread::sleep_for(std::chrono::seconds(5));
+        }
+
+        std::cout << "[INFO] Application shutting down\n";
+
+        // Call cleanup function
+        cleanup_ipc();
+        const auto deinit_ret = ara::core::Deinitialize();
+        if (deinit_ret.HasValue() == false)
+        {
+            std::cerr << "[ERROR] Failed to Deinitialize\n";
+            return EXIT_FAILURE;
+        }
     }
-
-    
-     if (initialize_ipc())
+    catch (const std::exception& e)
     {
-        // Set the global flag to true only on complete success.
-        g_ipc_is_ready = true;
-        printf(" IPC channels initialized successfully at startup.\n");
-    }
-    else
-    {
-        // If initialization fails, the application exits.
-        fprintf(stderr, "[ERROR] IPC initialization failed. Application exits.\n");
-         return EXIT_FAILURE; // Exit immediately.
-    }
-    
-
-
-    auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
-    if (signal_ret == SIG_ERR)
-    {
-        fprintf(stderr, "[ERROR] Failed to register SIGINT handler\n");
-        return EXIT_FAILURE;
-    }
-    signal_ret = std::signal(SIGTERM, &Executable::signalHandler);
-    if (signal_ret == SIG_ERR)
-    {
-        fprintf(stderr, "[ERROR] Failed to register SIGTERM handler\n");
-        return EXIT_FAILURE;
-    }
-
-    Executable::App app(Executable::COMPONENT_CONTEXT);
-    app.Init();
-
-    ara::exec::ExecutionClient exec_client;
-    auto ret = exec_client.ReportExecutionState(ara::exec::ExecutionState::kRunning);
-    if (!ret)
-    {
-        fprintf(stderr, "[ERROR] Failed to report running state\n");
-        ara::core::Deinitialize();
-        return EXIT_FAILURE;
-    }
-
-    while (Executable::stopMain == false)
-    {
-        app.Run();
-        std::this_thread::sleep_for(std::chrono::seconds(5));
-    }
-
-    printf("[INFO] Application shutting down\n");
-
-    // Call cleanup function 
-    cleanup_ipc();
-    auto deinit_ret = ara::core::Deinitialize();
-    if (deinit_ret.HasValue() == false)
-    {
-        fprintf(stderr, "[ERROR] Failed to Deinitialize\n");
+        std::cerr << "[FATAL] Unhandled exception: " << e.what() << '\n';
         return EXIT_FAILURE;
     }
 

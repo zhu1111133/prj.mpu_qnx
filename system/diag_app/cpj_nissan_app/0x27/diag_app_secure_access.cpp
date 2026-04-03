@@ -13,13 +13,12 @@ namespace diag {
 namespace swc1 {
 
 SecurityAccessAppl::SecurityAccessAppl( ara::core::String context )
-   : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl1"))
+   : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl1")),
+     m_OEMSeed{},
+     m_OEMKey{}
 {
 }
 
-SecurityAccessAppl::~SecurityAccessAppl()
-{
-}
 
 // PRQA S 2008  3 # this function parameter (cancellationHandler) is defined by VRTE code gen, can't modify
 ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ara::core::Span<const std::uint8_t> security_access_data_record,

@@ -223,7 +223,7 @@ ara::core::Future<void> DID_2700::Write(
     request_msg.push_back(static_cast<uint8_t>(did_to_write & G_CONST_MASK_VALUE));
     // PRQA S 5017 1 # there is no padding in structure hence copying from struct to array is OK
     const uint8_t* data_ptr = reinterpret_cast<const uint8_t*>(&value1);
-    request_msg.insert(request_msg.end(), data_ptr, data_ptr + MCU_DID_2700_SIZE);
+    request_msg.insert(request_msg.cend(), data_ptr, data_ptr + MCU_DID_2700_SIZE);
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
     const int32_t result = ipc_request_response(request_msg, response_msg);
@@ -295,7 +295,7 @@ ara::core::Future<void> DID_F062::Write(
     request_msg.push_back(SID_WRITE_DID);
     request_msg.push_back(static_cast<uint8_t>(did_to_write >> BITS_PER_BYTE));
     request_msg.push_back(static_cast<uint8_t>(did_to_write & G_CONST_MASK_VALUE));
-    request_msg.insert(request_msg.end(), &value[0], &value[MCU_DID_F062_SIZE]);
+    request_msg.insert(request_msg.cend(), &value[0], &value[MCU_DID_F062_SIZE]);
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
     const int32_t result = ipc_request_response(request_msg, response_msg);
