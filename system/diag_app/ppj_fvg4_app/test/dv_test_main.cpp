@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <iostream>
 
+
 // QNX logging includes
 #include <sys/slog.h>
 #include <sys/slogcodes.h>
@@ -22,6 +23,7 @@
 #include <net/if.h>
 #include <unistd.h>
 #include <sys/socket.h>
+bool g_reset_flag = false;
 
 // Define logging macros if not already defined
 #ifndef pr_debug_with_tag
@@ -80,6 +82,16 @@ static std::atomic<std::uint8_t> g_send_requested{0};
 
 // De-initializes the global IPC channels(Rx and Tx) before the application exits.
 static void cleanup_ipc();
+static ipcfhal_chan_t ipcf_generic_ch;
+static bool flag_initialized = false;
+static ipcfhal_chan_t ipcf_generic_ch_tx;
+static bool flag_initialized_tx = false;
+
+// Implementation of the general request/response function
+int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
+    
+
+}
 
 /*thread arg*/
 struct th_arg_t {
@@ -100,8 +112,6 @@ static struct service_dvcontext_t g_dvctx {
 
 static th_arg_t g_thread_arg[SMP_THREAD_NUM_MAX];
 static pthread_t g_thread_tid[SMP_THREAD_NUM_IPC];
-static bool flag_initialized = false;
-static bool flag_initialized_tx = false;
 
 
 static int ipcfhal_sendDiag(ipcfhal_chan_t* channel, const uint8_t* data, int len)
@@ -120,6 +130,11 @@ static int ipcfhal_sendDiag(ipcfhal_chan_t* channel, const uint8_t* data, int le
     }
 
     return 0;
+}
+
+int ipc_send_msg(const std::vector<uint8_t>& transmit_msg) 
+{
+
 }
 
 // Function to set test mode

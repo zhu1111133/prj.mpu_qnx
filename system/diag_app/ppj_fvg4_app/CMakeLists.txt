@@ -169,9 +169,14 @@ target_link_libraries(diag_app_stm_aracom PUBLIC
     ${com-communication-manager_LIBRARIES}
 )
 
-# Main application
+set(MAIN_SOURCE ${EXE_APP_NAME}.cpp)
+
+if("$ENV{DV_TEST}" STREQUAL "y")
+    set(MAIN_SOURCE ${CMAKE_CURRENT_SOURCE_DIR}/test/dv_test_main.cpp)
+endif()
+
 add_executable(${PROJECT_NAME}
-    ${EXE_APP_NAME}.cpp
+    ${MAIN_SOURCE}
     diag_app_read.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/test/dv_test_main.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_myport.cpp
