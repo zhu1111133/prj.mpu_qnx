@@ -71,10 +71,13 @@ constexpr int RES_TIMEOUT_VAL = 1000; /**< recv timeout value */
 enum class McuDiagHanderRequestSequence : UInt8
 {
     kStateInit = 0x00,             // initial state
-    kStateReqTrasferFile = 0x01,   // sid38
+    kStateReqTrasferFile = 0x01,   // sid34/sid38
     kStateTransferData = 0x02,     // sid36
     kStateReqExitDownload = 0x03,  // sid37
     kStateUnkown = 0x04,
+    kStateReqUpload = 0x05,        // sid35
+    kStateTransferUploadData = 0x06,
+    kStateReqExitUpload = 0x07,
 };
     using McuDiagGetResultDef = enum class McuDiagGetResultDef : uint8_t  /// install status
     {
@@ -107,6 +110,20 @@ class Service34_res{
     uint8_t sid_resp =0x74;
     uint8_t nrc;    
 };
+
+class Service35_req{
+    public:
+    uint8_t sid;
+    uint32_t FileSize;
+};
+
+class Service35_res{
+    public:
+    uint8_t sid_resp =0x75;
+    uint32_t FileSize;
+    uint8_t nrc;
+};
+
 class Service36_req{
     public:
 	uint8_t sid;
@@ -135,6 +152,19 @@ class Service37_res{
     uint8_t nrc;     
 /* PRQA S 1800 ++ */ // QAC suppression: see line 144
 };
+
+class Service38_req{
+    public:
+    uint8_t sid;
+    uint32_t FileSize;
+};
+
+class Service38_res{
+    public:
+    uint8_t sid_resp =0x78;
+    uint8_t nrc;
+};
+
 class Service22_req{
     public:
     uint8_t sid;
@@ -238,22 +268,30 @@ private:
     static constexpr size_t MCU_UDS_PAYLOAD_SIZE = 4096;
     uint8_t McuUDSpayload[MCU_UDS_PAYLOAD_SIZE];
     void McuSendUDSMsg(Message& msg);
-    Int32 ipc_Mcu_response(UInt8*request_msg , uint8_t size);
+    Int32 ipc_Mcu_response(UInt8*request_msg , uint32_t size);
     void stopQueryThread();
     void McudiagRequestingtoDownloadRes( Message& msg);
+    void McudiagRequestingtoUploadRes( Message& msg);
+    void McudiagRequestingtoTransferFileRes( Message& msg);
     void McudiagTransmittingDataRes(Message& msg);
+    void McudiagUploadDataRes(Message& msg);
+    void McudiagRequestingtoExitUploadModeRes(Message& msg);
     void McudiagRequestingtoExitDownloadingModeRes( Message& msg);
     void McuProcessRID(void);
     void McuResponseRID(Message& msg);
     uint16_t IPCRecivedDataLength;
+    void processService35(void);
     void processService34(void);
+    void processService38(void);
     void processService36(void);
     void processService37(void);
     void McuProcessDID(void);
     void McuResponseDID(Message& msg);
     uint32_t Ser34_request_size;
     uint32_t Total_Size_recived;
+    Service35_res m_Service35_res;
     Service34_res m_Service34_res;
+    Service38_res m_Service38_res;
     Service36_res m_Service36_res;
     Service37_res m_Service37_res;
     Service31_res m_Service31_res;
@@ -262,6 +300,7 @@ private:
     McuDiagGetResultDef m_installStatus{McuDiagGetResultDef::kInstalling};
     ErrorCode m_errorIntsallation;
     uint8_t m_installProgress{0};
+    bool m_isUploadFlow{false};
     Vector<UInt8> data;
     uint8_t ConvertToCustomerError(ErrorCode errorCode);
     void reset();
