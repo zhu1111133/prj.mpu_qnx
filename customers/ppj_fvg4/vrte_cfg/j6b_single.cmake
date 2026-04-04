@@ -71,7 +71,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         "${VRTE_SDK_ROOT}/share/arxml_integration/nm-network-manager/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/Persistency/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/*.arxml"
-        "${VRTE_SDK_ROOT}/share/arxml_integration/sec-aap-crypto/*.arxml"
+        # "${VRTE_SDK_ROOT}/share/arxml_integration/sec-aap-crypto/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/ServiceInstanceManifest/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/*.arxml"
         #"${VRTE_SDK_ROOT}/share/arxml_integration/ucm-vpkgmanager/*.arxml"  # not used with ETAS delivery 20.1.0 
@@ -158,8 +158,8 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     set(COMCLIENT_STM_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_rb_stm__${SWCL2_NAME}_flatcfg.bin")
 
     # LOG
-    set(DLT_CFG_FILE_PRP "${FLATCFG_DIR}/log_dltd__${SWCL2_NAME}_flatcfg.bin")
-    set(DLTD_FLEXSAFETY_CFG_FILE "${ARXML_PATH_FOR_PRP}/flatcfg/flexiblesafety/dltd__FlexibleSafety_flatcfg.bin")
+    # set(DLT_CFG_FILE_PRP "${FLATCFG_DIR}/log_dltd__${SWCL2_NAME}_flatcfg.bin")
+    # set(DLTD_FLEXSAFETY_CFG_FILE "${ARXML_PATH_FOR_PRP}/flatcfg/flexiblesafety/dltd__FlexibleSafety_flatcfg.bin")
 
     # IDSM
     set(IDSM_CFG_FILE_PRP "${FLATCFG_DIR}/idsm__${SWCL2_NAME}_flatcfg.bin")
@@ -178,7 +178,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     set(PHMCORE_CFG_FILE_PRP "${FLATCFG_DIR}/phmcore__${SWCL2_NAME}_flatcfg.bin")
 
     # CRYPTO
-    set(CRYPTO_CFG_FILE_PRP "${FLATCFG_DIR}/crypto__${SWCL2_NAME}_flatcfg.bin")
+    # set(CRYPTO_CFG_FILE_PRP "${FLATCFG_DIR}/crypto__${SWCL2_NAME}_flatcfg.bin")
 
     # UCMS
     set(UCMS_CFG_FILE_PRP "${FLATCFG_DIR}/ucms__${SWCL2_NAME}_flatcfg.bin")
@@ -239,12 +239,12 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ================================
     # LOG (DLT)
     # ================================
-    install(FILES
-        ${DLTD_FLEXSAFETY_CFG_FILE}
-        ${DLT_CFG_FILE_PRP}
-        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/dev-aap-dlt/etc/ecu-cfg"
-        OPTIONAL
-    )
+    # install(FILES
+    #     ${DLTD_FLEXSAFETY_CFG_FILE}
+    #     ${DLT_CFG_FILE_PRP}
+    #     DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/dev-aap-dlt/etc/ecu-cfg"
+    #     OPTIONAL
+    # )
 
     # ================================
     # IDSM
@@ -282,11 +282,11 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ================================
     # CRYPTO
     # ================================
-    install(FILES
-        ${CRYPTO_CFG_FILE_PRP}
-        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/crypto_daemon/etc/ecu-cfg"
-        OPTIONAL
-    )
+    # install(FILES
+    #     ${CRYPTO_CFG_FILE_PRP}
+    #     DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/crypto_daemon/etc/ecu-cfg"
+    #     OPTIONAL
+    # )
 
     # ================================
     # UCMS
