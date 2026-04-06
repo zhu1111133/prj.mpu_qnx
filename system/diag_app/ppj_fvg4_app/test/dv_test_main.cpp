@@ -1,0 +1,678 @@
+#include <cstring>
+#include <cstdio>          // Added for printf
+#include <ara/core/initialization.h>
+#include <ara/exec/execution_client.h>
+#include <ara/log/logger.h>
+#include <csignal>
+#include <thread>
+#include <atomic>
+#include <cstdint>
+#include <iostream>
+// QNX logging includes
+#include <sys/slog.h>
+#include <sys/slogcodes.h>
+
+//ipc header files 
+#include "hb_ipcf_hal.h"
+#include "ipcf_hal_errno.h"
+
+// Socket and network includes for Ethernet register access
+#include <sys/ioctl.h>
+#include <net/if.h>
+#include <unistd.h>
+#include <sys/socket.h>
+bool g_reset_flag = false;
+
+// Define logging macros if not already defined
+#ifndef pr_debug_with_tag
+#define pr_debug_with_tag(tag, fmt, ...) printf("[DEBUG] " tag ": " fmt, ##__VA_ARGS__)
+#endif
+
+#ifndef pr_info_with_tag
+#define pr_info_with_tag(tag, fmt, ...) printf("[INFO] " tag ": " fmt, ##__VA_ARGS__)
+#endif
+
+#ifndef pr_err_with_tag
+#define pr_err_with_tag(tag, fmt, ...) fprintf(stderr, "[ERROR] " tag ": " fmt, ##__VA_ARGS__)
+#endif
+
+#define MODULE_NAME         "Exe_Diag_App"
+
+//#define SMP_1KB_LEN		    (1024)/**< sample send and recv data length*/
+#define SMP_4KB_DVLEN         (1024*4)/**< sample send and recv data length*/
+#define PAYLOAD_LENGTH      4
+#define SMP_TIMEOUT_VAL		(1000)/**< sample recv timeout value*/
+#define SMP_SLEEPDV_1S		(1u)/**< sample sleep 1s*/
+#define SMP_SLEEP_10S       (10u)/**< sample sleep 10s*/
+#define SMP_100CNT          (100u)/**< sample 100 counts*/
+#define SMP_CHAN_NUM        (2)/**< sample channel number*/
+#define SMP_THREAD_NUM_IPC   (2)/**< sample thread number*/
+#define SMP_THREAD_NUM_MAX   (2)/**< sample thread number*/
+#define SMP_ROLL_POS		(4)/**< sample rolling count position*/
+#define SMP_DVCFG_FILE        "/opt/app/diag_app/etc/EvM_ipcfhal_config.json"  // need to be checked 
+#define DATA_HEADER         "Exe_Diag_App"
+#define CONTROL_MSG_START   "start"
+#define CONTROL_MSG_STOP    "stop"
+#define SMP_RUN_TIME        (600u)/**< sample run time, unit: s*/
+#define RES_TIMEOUT_VAL      (1800)/**< recv timeout value*/
+
+#pragma clang diagnostic push             //PRQA S 1040
+#pragma clang diagnostic ignored "-Wconversion"  //PRQA S 1040
+
+// definition for the global IPC status flag.
+// It is declared with 'extern' in diag_app_ipc.h to be made visible to other source files.
+std::atomic<bool> g_ipc_is_ready{false};
+
+// Define the custom ioctl commands
+#define DWCEQOS_CMD_TESTMODE1       1000  // write command
+#define DWCEQOS_CMD_TESTMODE2       1001
+#define DWCEQOS_CMD_TESTMODE4       1003
+#define DWCEQOS_CMD_TESTMODE5       1004
+#define DWCEQOS_CMD_EXITTESTMODE    1005
+#define DWCEQOS_CMD_LINKSTATUS      1006  // write command
+#define DWCEQOS_CMD_TESTMODE6_1120  1125
+#define DWCEQOS_CMD_TESTMODE7_1120  1126
+#define DWCEQOS_CMD_SQI             1007 // write command
+#define DWCEQOS_CMD_CABLE_TEST      1011
+
+static bool g_thread_running = false;
+static char g_link_status;    //PRQA S 2300,2313 //Dv test
+static char g_cable_diag;     //PRQA S 2300,2313 //Dv test
+static char g_SQI_status;     //PRQA S 2300,2313 //Dv test
+static uint32_t g_test_mode_value;  //PRQA S 2300,2313 //Dv test
+static std::atomic<std::uint8_t> g_send_requested{0};
+
+// De-initializes the global IPC channels(Rx and Tx) before the application exits.
+static void cleanup_ipc();
+static ipcfhal_chan_t ipcf_generic_ch;
+static bool flag_initialized = false;
+static ipcfhal_chan_t ipcf_generic_ch_tx;
+static bool flag_initialized_tx = false;
+
+// Implementation of the general request/response function
+int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
+}
+
+/*thread arg*/
+struct th_arg_t {
+    int num; // thread number
+    bool is_running; // running status
+	const char *device; // ShareMeM or IPC device name
+};
+
+struct service_dvcontext_t {
+    uint32_t package_dvsize; /* Max package size*/
+    const char* ipcfhal_dvconfig; /* ipcfhal json config file */
+};
+
+static struct service_dvcontext_t g_dvctx {
+    .package_dvsize=SMP_4KB_DVLEN,
+    .ipcfhal_dvconfig=SMP_DVCFG_FILE,
+};
+
+static th_arg_t g_thread_arg[SMP_THREAD_NUM_MAX];
+static pthread_t g_thread_tid[SMP_THREAD_NUM_IPC];
+
+
+static int ipcfhal_sendDiag(ipcfhal_chan_t* channel, const uint8_t* data, int len)
+{
+    int retry_count = 5;
+
+    while((hb_ipcfhal_send(data, len, channel) != len) && (retry_count-- > 0))
+    {
+        sleep(SMP_SLEEPDV_1S);
+    }
+
+    if (retry_count == 0)
+    {
+        printf("ipcfhal_send fail!\n");
+        return -1;
+    }
+
+    return 0;
+}
+
+int ipc_send_msg(const std::vector<uint8_t>& transmit_msg) 
+{
+
+}
+
+// Function to set test mode
+//PRQA S 2000,2314,2427 ++ 
+static int set_test_mode(int fd, uint8_t current_request) 
+{
+    struct ifdrv ifd;
+    memset(&ifd, 0, sizeof(ifd));
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
+    switch(current_request)
+    {
+        case 2:
+        case 4:  
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE1;
+            break;
+        case 5:
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE2;
+            break;
+        case 6:  {
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE4;
+            break;
+        }
+        case 7: {
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE5;
+            break;
+        }
+        case 8: {
+            ifd.ifd_cmd = DWCEQOS_CMD_EXITTESTMODE;
+            break;
+        }
+        case 9:  {
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE6_1120;
+            break;
+        }
+        case 10: {
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE7_1120;
+            break;
+        }
+        case 11: {
+            ifd.ifd_cmd = DWCEQOS_CMD_CABLE_TEST;
+            break;
+        }
+        default: {
+            ifd.ifd_cmd = DWCEQOS_CMD_EXITTESTMODE;
+            break;
+        }
+    }
+    ifd.ifd_len = sizeof(uint32_t);
+    ifd.ifd_data = &g_test_mode_value;
+
+    // Use SIOCSDRVSPEC for SET operations
+    return ioctl(fd, SIOCSDRVSPEC, &ifd);
+	// PRQA S 2000,2314,2427,4066,4068 --
+}
+
+// Function to enable cable diagnostics
+// PRQA S 2000,2314,2427,4102,3803,5017,5223,2845,3840,2855,3080,3135 ++ 
+static int enable_cable_diagnostics(int fd)
+{
+    struct ifdrv ifd;
+    memset(&ifd, 0, sizeof(ifd));
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
+
+    ifd.ifd_cmd = DWCEQOS_CMD_CABLE_TEST;
+    ifd.ifd_len = sizeof(char);
+    ifd.ifd_data = &g_cable_diag;
+
+    // Use SIOCSDRVSPEC for SET operations
+    return ioctl(fd, SIOCSDRVSPEC, &ifd);
+	//PRQA S 2000,2314,2427,4102,3803,5017,5223,2845,3840,2855,3080,3135 --
+}
+
+// Function to read link status
+//PRQA S 2000,2314,2427 ++ 
+static int read_link_status(int fd)
+{
+    struct ifdrv ifd;
+    memset(&ifd, 0, sizeof(ifd));
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
+    ifd.ifd_cmd = DWCEQOS_CMD_LINKSTATUS;
+    ifd.ifd_len = sizeof(char);
+    ifd.ifd_data = &g_link_status;
+
+    // Use SIOCSDRVSPEC for SET operations
+    return ioctl(fd, SIOCSDRVSPEC, &ifd);
+	//PRQA S 2000,2314,2427 --
+}
+
+// Function to read SQI status
+//PRQA S 2000,2314,2427 ++ 
+static int read_SQI_status(int fd)
+{
+    struct ifdrv ifd;
+    memset(&ifd, 0, sizeof(ifd));
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
+    ifd.ifd_cmd = DWCEQOS_CMD_SQI;
+    ifd.ifd_len = sizeof(char);
+    ifd.ifd_data = &g_SQI_status;
+
+    // Use SIOCSDRVSPEC for SET operations
+    return ioctl(fd, SIOCSDRVSPEC, &ifd);
+	//PRQA S 2000,2314,2427 --
+}
+
+
+static void *ipc_rx_pthread(void *argv)
+{
+    int ret;
+    ipcfhal_chan_t ipcf_ch;
+    const char *json_path = g_dvctx.ipcfhal_dvconfig;
+    th_arg_t* arg = (th_arg_t*)argv;
+    int32_t timeout = SMP_TIMEOUT_VAL;
+    uint32_t rx_cnt = 0u;
+    //const size_t RX_STRING_LEN = 100;
+    uint8_t mcu_flag; //flag from MCU
+    printf("[%s:%d] diag_start_ipc_send successfully!\n", __func__, __LINE__);
+    printf("Thread[%d] started\n", arg->num);
+
+    ret = hb_ipcfhal_getchan_byjson(arg->device, &ipcf_ch, json_path);
+    if (ret < 0) {
+        printf("Thread[%d] Channel[%s] failed with hb_ipcfhal_getchan_byjson!\n", arg->num, arg->device);
+        arg->is_running = false;
+        return NULL;
+    }
+
+    ret = hb_ipcfhal_init(&ipcf_ch);
+    if (ret < 0) {
+        printf("Thread[%d] Channel[%s] failed with hb_ipcfhal_init!\n", arg->num, arg->device);
+        hb_ipcfhal_deinit(&ipcf_ch);
+        arg->is_running = false;
+        return NULL;
+    }
+
+    ret = hb_ipcfhal_config(&ipcf_ch);
+    if (ret < 0) {
+        printf("Thread[%d] Channel[%s] failed with hb_ipcfhal_config!\n", arg->num, arg->device);
+        hb_ipcfhal_deinit(&ipcf_ch);
+        arg->is_running = false;
+        return NULL;
+    }
+
+    //uint8_t data[RX_STRING_LEN] = {0};
+
+    if (ipcfhal_sendDiag(&ipcf_ch, (const uint8_t*)CONTROL_MSG_START, strlen(CONTROL_MSG_START)) != 0)
+    {
+        hb_ipcfhal_deinit(&ipcf_ch);
+        arg->is_running = false;
+        return NULL;
+    }
+
+    pr_info_with_tag(MODULE_NAME,"Thread[%d] Ins[%u]Ch[%u] recv start!\n",arg->num, ipcf_ch.instance, ipcf_ch.id);
+
+    while (g_thread_running) {
+
+        //memset(data, 0, RX_STRING_LEN);
+        //ret = hb_ipcfhal_recv(data, RX_STRING_LEN, timeout, &ipcf_ch);
+        ret = hb_ipcfhal_recv(&mcu_flag, sizeof(mcu_flag), timeout, &ipcf_ch);
+        
+        if (ret != -IPCF_HAL_E_TIMEOUT && ret < 0) {
+            printf("Thread[%d] Ins[%u]Ch[%u] recv failed: %d\n", arg->num, ipcf_ch.instance, ipcf_ch.id, ret);
+            g_thread_running = false;
+            break;
+        }
+
+        if (ret == -IPCF_HAL_E_TIMEOUT)
+        {
+            printf("Thread[%d] Ins[%u]Ch[%u] recv timeout\n", arg->num, ipcf_ch.instance, ipcf_ch.id);
+            continue;
+        }
+
+        if (ret == sizeof(mcu_flag)) 
+        {
+            printf("Thread[%d] Received flag from MCU: 0x%02X\n", arg->num, mcu_flag);
+            
+            // set the global flag to trigger TX thread to send data to MPU
+            if (mcu_flag == 0x01) { 
+                g_send_requested = 0x01;
+                printf("Thread[%d] Send request triggered to read link status\n", arg->num);
+            }
+            else if (mcu_flag == 0x02){
+                g_send_requested = 0x02;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+            }
+            else if (mcu_flag == 0x03){
+                g_send_requested = 0x03;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+            }
+            else if (mcu_flag == 0x04){
+                g_send_requested = 0x04;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+            }
+            else if (mcu_flag == 0x05){
+                g_send_requested = 0x05;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+            }
+            else if (mcu_flag == 0x06){
+                g_send_requested = 0x06;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+            }
+            else if (mcu_flag == 0x07){
+                g_send_requested = 0x07;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+            }
+            else if (mcu_flag == 0x08){
+                g_send_requested = 0x08;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num); //PRQA S 3804,5228
+            }
+            else if (mcu_flag == 0x09){
+                g_send_requested = 0x09;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num); //PRQA S 3804, 5228
+            }
+            else if (mcu_flag == 0x0A){
+                g_send_requested = 0x0A;
+                printf("Thread[%d] Send request triggered to write test mode value\n", arg->num);
+            }
+            else if (mcu_flag == 0x0B){
+                g_send_requested = 0x0B;
+                printf("Thread[%d] Send request triggered to enable cable diagnostics\n", arg->num); //PRQA S 3804,5228
+            }
+            else
+            {
+                //nothing
+            }
+        }
+
+        if (rx_cnt <= 100)
+        {
+            printf("Thread[%d] receving payload length:%d\n", arg->num, ret);
+            //printf("Thread[%d] received: %s\n", arg->num, reinterpret_cast<char*>(data));
+        }
+        if (rx_cnt % SMP_100CNT == 1u)
+        {
+            printf("Thread[%d] \tIns[%u]Ch[%u]\t-------\tRxCnt[%u]\n", arg->num, ipcf_ch.instance, ipcf_ch.id, rx_cnt);
+        }
+        rx_cnt++;
+
+        //memset(data, 0u, RX_STRING_LEN); 
+    }
+
+    if (ipcfhal_sendDiag(&ipcf_ch, (const uint8_t*)CONTROL_MSG_STOP, strlen(CONTROL_MSG_START)) != 0)
+    {
+        printf("Thread[%d] Channel[%s] failed with ipcfhal_send!\n", arg->num, arg->device);
+        pr_err_with_tag(MODULE_NAME,"Thread[%d] Channel[%s] failed with ipcfhal_send!\n",arg->num, arg->device);
+    }
+    printf("Thread[%d] Ins[%u] Ch[%u] RxCnt[%u]\n", arg->num, ipcf_ch.instance, ipcf_ch.id, rx_cnt);
+
+    arg->is_running = false;
+    (void)hb_ipcfhal_deinit(&ipcf_ch);
+    return NULL;
+}
+
+static void *ipc_tx_pthread(void *argv)
+{
+    int ret;
+    ipcfhal_chan_t ipcf_ch;
+    const char *json_path = g_dvctx.ipcfhal_dvconfig;
+    th_arg_t* arg = (th_arg_t*)argv;
+    uint8_t tx_data[30] = {0};
+    uint32_t fail_cnt = 0u;
+    
+    // Timeout configuration
+    const uint32_t timeout_ms = 5000; //5 second timeout
+    const uint32_t sleep_interval_ms = 100; //Check every 100ms
+    uint32_t elapsed_time_ms = 0;
+    uint8_t current_request;
+    printf("Thread[%d] Processing request: 0x%02X\n", arg->num, current_request);
+
+    printf("Thread[%d] TX thread started on channel: %s\n", arg->num, arg->device);
+
+    // Initialize socket for ioctl
+    int fd = socket(AF_INET, SOCK_DGRAM, 0);
+    if (fd < 0) {
+        perror("socket");
+        printf("Thread[%d] Failed to create socket for ioctl\n", arg->num);
+        arg->is_running = false;
+        return NULL;
+    }
+
+    ret = hb_ipcfhal_getchan_byjson(arg->device, &ipcf_ch, json_path);
+    if (ret < 0) {
+        printf("Thread[%d] Channel[%s] failed with hb_ipcfhal_getchan_byjson!\n", arg->num, arg->device);
+        close(fd);
+        arg->is_running = false;
+        return NULL;
+    }
+
+    ret = hb_ipcfhal_init(&ipcf_ch);
+    if (ret < 0) {
+        printf("Thread[%d] Channel[%s] failed with hb_ipcfhal_init!\n", arg->num, arg->device);
+        hb_ipcfhal_deinit(&ipcf_ch);
+        close(fd);
+        arg->is_running = false;
+        return NULL;
+    }
+
+    ret = hb_ipcfhal_config(&ipcf_ch);
+    if (ret < 0) {
+        printf("Thread[%d] Channel[%s] failed with hb_ipcfhal_config!\n", arg->num, arg->device);
+        hb_ipcfhal_deinit(&ipcf_ch);
+        close(fd);
+        arg->is_running = false;
+        return NULL;
+    }
+
+    printf("Thread[%d] TX thread initialized. Waiting for requests (timeout: %ums)...\n", 
+           arg->num, timeout_ms);
+
+    while (g_thread_running) {
+        elapsed_time_ms = 0; //reset timeout for each requested cycle
+        
+        // waiting for send request from RX thread with timeout instead of continuous while loop
+        while (g_thread_running && g_send_requested == 0 && elapsed_time_ms < timeout_ms) {
+            usleep(sleep_interval_ms * 1000); //converting  ms to microseconds
+            elapsed_time_ms += sleep_interval_ms;
+            
+            if (elapsed_time_ms % 1000 == 0) { //Printing every second
+                printf("Thread[%d] Waiting for request... (%ums/%ums elapsed)\n", 
+                       arg->num, elapsed_time_ms, timeout_ms);
+            }
+        }
+
+        // Check if timeout occurred
+        if (elapsed_time_ms >= timeout_ms && g_send_requested == 0) {
+            printf("Thread[%d] Timeout waiting for request after %ums\n", 
+                   arg->num, timeout_ms);
+            continue; //waiting for next request from MCU
+        }
+
+        if (!g_thread_running) {
+            break;
+        }
+
+        uint8_t current_request = g_send_requested.load();
+        printf("Thread[%d] Processing request: 0x%02X\n", arg->num, current_request);
+
+        memset(tx_data, 0, sizeof(tx_data));
+
+        if (current_request == 0x01) {
+            //link status
+            uint8_t link_status_ret = read_link_status(fd); //PRQA S 4117,3000,3010   //DV test
+            if (link_status_ret < 0) {
+                snprintf((char*)tx_data, sizeof(tx_data), "LF:%d", link_status_ret);
+                printf("Thread[%d] Link status read failed: %d\n", arg->num, link_status_ret);
+            } else {
+                snprintf((char*)tx_data, sizeof(tx_data), "LP:%u", g_link_status);  //PRQA S 3803,3030,3080   //DV test
+                printf("Thread[%d] Link status read successfully: %u\n", arg->num, g_link_status); //PRQA S 5228,3804   //DV test
+            }
+            
+        } else if (current_request == 0x02) {
+            //test mode
+            int set_ret = set_test_mode(fd, current_request); //PRQA S 2427,4117   //DV test
+            if (set_ret < 0) {
+                snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);
+                printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
+            } else {
+                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", g_test_mode_value); //PRQA S 3803,3030,3080   //DV test
+                printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, g_test_mode_value); //PRQA S 5228,3804   //DV test
+            }
+        }else if (current_request == 0x03) {
+            //SQI mode
+            uint8_t set_ret = read_SQI_status(fd); //PRQA S 4117,3000,3010   //DV test
+            if (set_ret < 0) {
+                snprintf((char*)tx_data, sizeof(tx_data), "SF:%d", set_ret);
+                printf("Thread[%d] Failed to set SQI_status mode: %d\n", arg->num, set_ret);
+            } else {
+                snprintf((char*)tx_data, sizeof(tx_data), "SP:%u", g_SQI_status);  //PRQA S 3803,3030,3080   //DV test
+                printf("Thread[%d] SQI_status mode set successfully to: %u\n", arg->num, g_SQI_status);   //PRQA S 5228,3804   //DV test
+            }
+        }else if (current_request == 0x0B) {
+            //cable diagnostics
+            int set_ret = enable_cable_diagnostics(fd); //PRQA S 4117,3000,3010,2427   //DV test
+            if (set_ret < 0) {
+                snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);// PRQA S 3803,3030,3080
+                printf("Thread[%d] Failed to enable cable diagnostics: %d\n", arg->num, set_ret);// PRQA S 3804,5228
+            } else {
+                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", g_cable_diag); //PRQA S 3803,3030,3080   //DV test
+                printf("Thread[%d] cable diag successfully enabled to: %u\n", arg->num, g_cable_diag); //PRQA S 5228,3804   //DV test
+            }
+        }else if (current_request >= 0x04) {
+            //test mode
+            int set_ret = set_test_mode(fd, current_request); //PRQA S 4117,3000,3010,2427   //DV test
+            if (set_ret < 0) {
+                snprintf((char*)tx_data, sizeof(tx_data), "TF:%d", set_ret);
+                printf("Thread[%d] Failed to set test mode: %d\n", arg->num, set_ret);
+            } else {
+                snprintf((char*)tx_data, sizeof(tx_data), "TP:%u", g_test_mode_value); //PRQA S 3803,3030,3080   //DV test
+                printf("Thread[%d] Test mode set successfully to: %u\n", arg->num, g_test_mode_value); //PRQA S 5228,3804   //DV test
+            }
+        }
+        else{
+            //nothing
+        }
+
+        // Send the response
+        if (strlen((char*)tx_data) > 0) {
+            ret = hb_ipcfhal_send(tx_data, strlen((char*)tx_data), &ipcf_ch);
+            if (ret < 0) {
+                printf("Thread[%d] TX send failed, ret = %d\n", arg->num, ret);
+                fail_cnt++;
+            } else {
+                printf("Thread[%d] Sent: %s\n", arg->num, tx_data);
+            }
+        }
+
+        //resetting the flag to 0 for next request
+        g_send_requested = 0;
+        
+        //small delay to prevent busy waiting
+        usleep(10000);
+    }
+
+    printf("Thread[%d] TX thread shutting down\n", arg->num);
+    close(fd);
+    hb_ipcfhal_deinit(&ipcf_ch);
+    arg->is_running = false;
+    
+    printf("Thread[%d] TX thread finished, total fail_cnt=%u\n", arg->num, fail_cnt);
+    return NULL;
+}
+
+static void start_rx()
+{
+    const char *chan_name[SMP_CHAN_NUM] = {
+        "cpu2mcu_ins4ch2", // MCU to MPU --> Rx 
+        "cpu2mcu_ins4ch3", // MPU to MCU --> Tx
+    };
+    printf("Hello, world!\n");
+    g_thread_running = true;
+    
+    // RX thread for "cpu2mcu_ins4ch2"
+    g_thread_arg[0].num = 0;
+    g_thread_arg[0].is_running = true;
+    g_thread_arg[0].device = chan_name[0];
+    int ret1 = pthread_create(&g_thread_tid[0], NULL, ipc_rx_pthread, &g_thread_arg[0]);
+
+    if (ret1 != 0) {
+        printf("RX thread creation failed! Error: %d\n", ret1);
+    } else {
+        printf("RX thread created successfully with ID: %lu\n", g_thread_tid[0]);
+    }
+
+    // TX thread for "cpu2mcu_ins4ch3"
+    g_thread_arg[1].num = 1;
+    g_thread_arg[1].is_running = true;
+    g_thread_arg[1].device = chan_name[1];
+    int ret2 = pthread_create(&g_thread_tid[1], NULL, ipc_tx_pthread, &g_thread_arg[1]);
+
+    if (ret2 != 0) {
+        printf("TX thread creation failed! Error: %d\n", ret2);
+    } else {
+        printf("TX thread created successfully with ID: %lu\n", g_thread_tid[1]);
+    }
+}
+
+namespace Executable {
+    static const ara::core::StringView COMPONENT_CONTEXT{"Exe_Diag_App/Exe_Diag_App_RootSwComponent"};
+    static volatile std::atomic<bool> stopMain{false};
+
+    class App {
+    public:
+        App(const ara::core::StringView& /*root_ctx*/) {
+            printf("[DV_TEST] App constructor\n");
+        }
+        void Init() const {
+            printf("[DV_TEST] Initializing application \n");
+        }
+        void Run() {
+            
+        }
+    };
+
+    static void signalHandler(std::int32_t /*signal*/) {
+        printf("[DV_TEST] Received signal, shutting down...\n");
+        stopMain = true;
+    }
+}
+
+#ifdef DV_TEST
+int main(int argc, char **argv)
+{
+    std::ignore = argc;
+    std::ignore = argv;
+
+    ara::core::Result<void> rt{ara::core::Initialize()};
+    if (rt.HasValue() == false)
+    {
+        fprintf(stderr, "[ERROR] Failed to initialize AUTOSAR middleware\n");
+        ara::core::ErrorCode ec{rt.Error()};
+        return EXIT_FAILURE;
+    }
+    start_rx();
+    
+    auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
+    if (signal_ret == SIG_ERR)
+    {
+        fprintf(stderr, "[ERROR] Failed to register SIGINT handler\n");
+        return EXIT_FAILURE;
+    }
+    signal_ret = std::signal(SIGTERM, &Executable::signalHandler);
+    if (signal_ret == SIG_ERR)
+    {
+        fprintf(stderr, "[ERROR] Failed to register SIGTERM handler\n");
+        return EXIT_FAILURE;
+    }
+    
+    Executable::App app(Executable::COMPONENT_CONTEXT);
+    app.Init();
+
+    ara::exec::ExecutionClient exec_client;
+    auto ret = exec_client.ReportExecutionState(ara::exec::ExecutionState::kRunning);
+    if (!ret)
+    {
+        fprintf(stderr, "[ERROR] Failed to report running state\n");
+        ara::core::Deinitialize();
+        return EXIT_FAILURE;
+    }
+
+    while (Executable::stopMain == false)
+    {
+        app.Run();
+        std::this_thread::sleep_for(std::chrono::seconds(5));
+    }
+
+    for (int32_t i = 0; i < SMP_THREAD_NUM_IPC; i++)
+    {
+        pthread_join(g_thread_tid[i], NULL);
+    }
+
+    printf("[INFO] Application shutting down\n");
+    auto deinit_ret = ara::core::Deinitialize();
+    if (deinit_ret.HasValue() == false)
+    {
+        fprintf(stderr, "[ERROR] Failed to Deinitialize\n");
+        return EXIT_FAILURE;
+    }
+
+    return EXIT_SUCCESS;
+}
+#endif
+
+#pragma clang diagnostic pop //PRQA S 1040
