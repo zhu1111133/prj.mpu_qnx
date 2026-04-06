@@ -238,14 +238,14 @@ std::atomic<bool> g_ipc_is_ready{false};
 // De-initializes the global IPC channels(Rx and Tx) before the application exits.
 static void cleanup_ipc(); //PRQA S 2000
 
-// PRQA S 2000, 4290, 3000, 3230, 4074, 3363 ++
+// PRQA S 2000, 4290, 3000, 3230, 4074, 3363, 3803 ++
 static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 {
     int retry_count = 5;
 
     while((hb_ipcfhal_send(data, len, channel) != len) && (retry_count-- > 0))
     {
-        sleep(kSmpSleep1s); //PRQA S 3803 return value only for timeout
+        sleep(kSmpSleep1s); 
     }
 
     if (retry_count == 0)
@@ -256,7 +256,7 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 
     return 0;
 }
-//PRQA S 2000, 4290, 3000, 3230, 4074, 3363 --
+//PRQA S 2000, 4290, 3000, 3230, 4074, 3363, 3803 --
 
 namespace Executable
 {
