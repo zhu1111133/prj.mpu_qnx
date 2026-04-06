@@ -61,6 +61,10 @@ steps:
       # Find all compile_commands*.json files and process each one
       find $(Build.Repository.LocalPath)/build/${{ parameters.VARIANT.name }} -name "compile_commands*.json" -type f | while read -r file; do
         echo "Processing file: $file"
+        # Normalize known CI workspace roots to the current checkout path.
+        # This keeps compile databases reusable across different agents.
+        sed -E -i "s|/__w/[0-9]+/s|$(Build.Repository.LocalPath)|g" "$file"
+        sed -E -i "s|/home/vsts/work/[0-9]+/s|$(Build.Repository.LocalPath)|g" "$file"
         sed -i "s|AGENT_LOCALPATH|$(Build.Repository.LocalPath)|g" "$file"
         sed -i "s|AGENT_CONTAINER_HOME|$HOME|g" "$file"
       done
