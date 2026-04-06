@@ -21,7 +21,6 @@
 // Network includes for Ethernet register access
 #include <net/if.h>
 #include <unistd.h>
-#include <sys/socket.h>
 
 // Add for STM state request
 #include "sm_manager.hpp"
@@ -246,7 +245,7 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 
     while((hb_ipcfhal_send(data, len, channel) != len) && (retry_count-- > 0))
     {
-        sleep(kSmpSleep1s);
+        sleep(kSmpSleep1s); //PRQA S 3803 return value only for timeout
     }
 
     if (retry_count == 0)
