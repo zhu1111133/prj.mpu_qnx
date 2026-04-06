@@ -22,5 +22,5 @@ Software Requirements Summary
     03_secure_boot.rst
     04_Security_Ota.rst
     05_Security_Keyinjection_RPMB.rst
-    06_File_Access_Control.rst
+    06_DAC.rst
     07_ASLR.rst

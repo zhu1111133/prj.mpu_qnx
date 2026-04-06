@@ -1,12 +1,12 @@
-.. _05_File_Access_Control:
+.. _05_DAC:
 
-05. File Access Control
+05. DAC (Discretionary Access Control)
 =======================
 
 The following chapter describes file access control requirements for `system security`.
 
 .. req-sw:: Rootless Application Execution.
-   :id: REQ_SW_SYSTEM_SECURITY_FAC_01
+   :id: REQ_SW_SYSTEM_SECURITY_DAC_01
    :da_safety_integrity: ASIL B
    :derives: CB_732511
    :da_general_comment: No
@@ -26,7 +26,7 @@ The following chapter describes file access control requirements for `system sec
    access to system resources, enhancing the overall security posture of the ECU.
 
 .. req-sw:: UID and GID Assignment for Kernel, Drivers and BSP Applications.
-   :id: REQ_SW_SYSTEM_SECURITY_FAC_02
+   :id: REQ_SW_SYSTEM_SECURITY_DAC_02
    :da_safety_integrity: ASIL B
    :derives: CB_732511
    :da_general_comment: No
@@ -46,8 +46,8 @@ The following chapter describes file access control requirements for `system sec
    auditable separation of system-level processes from higher-layer software components, supporting
    the principle of least privilege.
 
-.. req-sw:: UID and GID Assignment for VRTE Middleware Applications.
-   :id: REQ_SW_SYSTEM_SECURITY_FAC_03
+.. req-sw:: UID and GID Assignment for VRTE Middleware and Platform Applications.
+   :id: REQ_SW_SYSTEM_SECURITY_DAC_03
    :da_safety_integrity: ASIL B
    :derives: CB_732511
    :da_general_comment: No
@@ -67,8 +67,8 @@ The following chapter describes file access control requirements for `system sec
    clear process identity separation between middleware components and other software layers,
    enabling fine-grained access control enforcement.
 
-.. req-sw:: UID and GID Assignment for Platform Applications.
-   :id: REQ_SW_SYSTEM_SECURITY_FAC_04
+.. req-sw:: UID and GID Assignment for Platform Applications (Non VRTE).
+   :id: REQ_SW_SYSTEM_SECURITY_DAC_04
    :da_safety_integrity: ASIL B
    :derives: CB_732511
    :da_general_comment: No
@@ -88,7 +88,7 @@ The following chapter describes file access control requirements for `system sec
    boundary for platform-level software, supporting access control policies and system auditability.
 
 .. req-sw:: UID and GID Assignment for AOS and ASW Applications.
-   :id: REQ_SW_SYSTEM_SECURITY_FAC_05
+   :id: REQ_SW_SYSTEM_SECURITY_DAC_05
    :da_safety_integrity: ASIL B
    :derives: CB_732511
    :da_general_comment: No
@@ -109,7 +109,7 @@ The following chapter describes file access control requirements for `system sec
    software layers, enabling targeted access control and privilege management.
 
 .. req-sw:: UID and GID Assignment for Customer Project Applications.
-   :id: REQ_SW_SYSTEM_SECURITY_FAC_06
+   :id: REQ_SW_SYSTEM_SECURITY_DAC_06
    :da_safety_integrity: ASIL B
    :derives: CB_732511
    :da_general_comment: No
