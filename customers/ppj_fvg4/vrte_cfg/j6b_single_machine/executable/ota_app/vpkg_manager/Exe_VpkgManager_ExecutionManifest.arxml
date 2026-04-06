@@ -86,11 +86,7 @@
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>MALLOC_LOCK_RETRY</KEY>
                           <VALUE>0</VALUE>
-                        </TAG-WITH-OPTIONAL-VALUE>
-                        <!-- <TAG-WITH-OPTIONAL-VALUE>
-                          <KEY>DLT_PIPE_DIR</KEY>
-                          <VALUE>/data/vrte_dlt</VALUE>
-                        </TAG-WITH-OPTIONAL-VALUE> -->
+                        </TAG-WITH-OPTIONAL-VALUE>                        
                       </ENVIRONMENT-VARIABLES>
                       <PROCESS-ARGUMENTS>
                         <PROCESS-ARGUMENT>
