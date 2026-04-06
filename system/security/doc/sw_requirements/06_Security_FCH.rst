@@ -75,12 +75,17 @@ Security Assurance:
    :da_safety_integrity: QM
    :da_test_platform: BSW_HoL, Review
    :da_general_comment: Reviewed with DBE6KOR and KAK8KOR
-   :derives:
+   :derives: CB_599348, CB_507450
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_verification_criteria: 
+   :da_verification_criteria: Method 1: Power cycle the ECU with a valid OmniVision sensor connected. Verify in security manager
+      logs that the sensor certificate is read from sensor OTP and verified using the OmniVision
+      global public key fetched at runtime from the keyimage partition.
+      Method 2: Trigger an ECU reset and confirm certificate verification is re-executed on every
+      power-up/reset cycle before SSK generation proceeds.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    The security manager shall verify the sensor certificate.
 
@@ -93,8 +98,12 @@ Security Assurance:
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: draft
-   :da_verification_criteria:
+   :da_verification_criteria: Method 1: Supply a sensor with a tampered certificate. Verify the security manager logs
+      SA_FCH_ERR_CERT_INVALID, aborts the authentication sequence, and streaming is not started.
+      Method 2: Remove the OmniVision CA key from keyimage and run the authentication sequence.
+      Verify SA_FCH_ERR_KEYIMAGE_FAILED is logged and SSK generation is not initiated.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    If sensor certificate verification fails (invalid signature, DER parse error, or CA key
    unavailable), the security manager shall abort the authentication sequence, log the failure
@@ -134,8 +143,12 @@ After successful certificate verification, the host shall securely store securit
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_verification_criteria: 
+   :da_verification_criteria: Method 1: After successful certificate verification, read RPMB contents and confirm the sensor
+      certificate (X.509v3 DER, max 344 bytes) and 48-bit UID are stored correctly.
+      Method 2: Verify via security manager logs that RPMB write operations for both the certificate
+      and UID complete successfully during the authentication sequence.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    The security manager shall securely store sensor certificate and UID in RPMB memory.
 
@@ -148,8 +161,11 @@ After successful certificate verification, the host shall securely store securit
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: draft
-   :da_verification_criteria:
+   :da_verification_criteria: Method 1: Simulate an RPMB write failure during the key store operation. Verify the security
+      manager logs the error, confirms no keys are cached in unprotected memory, aborts the
+      authentication sequence, and reports the failure to the camera application.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    If the security manager fails to write the sensor certificate or UID to RPMB (e.g., RPMB
    write error or authentication failure), it shall log the error, shall not cache the keys
@@ -176,8 +192,12 @@ sensor/host together with its corresponding signature.
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_verification_criteria: 
+   :da_verification_criteria: Method 1: Run the FCH authentication sequence and verify through security manager logs that
+      a 256-bit SECP256R1 ECDH key pair is generated per power cycle via HSM or OP-TEE.
+      Method 2: Confirm the ECDH private key is not exposed outside HSM and the generated public
+      key is shared with the sensor during the key exchange phase.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    The security manager shall generate ECDH key pair for secure communication.
 
@@ -190,8 +210,11 @@ sensor/host together with its corresponding signature.
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: draft
-   :da_verification_criteria:
+   :da_verification_criteria: Method 1: Simulate an HSM failure during ECDH key pair generation. Verify SA_FCH_ERR_HSM_FAILED
+      is logged, no public key is shared with the sensor, the partial HSM key handle is invalidated,
+      and the authentication sequence is aborted.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    If the HSM fails to generate the ECDH key pair (``SA_FCH_ERR_HSM_FAILED``), the security
    manager shall not proceed to share any public key with the sensor, shall invalidate any
@@ -229,8 +252,12 @@ from the authenticated certificate to ensure the ECDH public key has not been ta
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_verification_criteria: 
+   :da_verification_criteria: Method 1: Run the FCH authentication sequence and verify in security manager logs that the
+      sensor ECDH public key signature is verified using the certificate public key retrieved from RPMB.
+      Method 2: Supply a tampered sensor ECDH public key and confirm the verification failure is
+      detected, logged, and the sequence is aborted before SSK computation.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    The security manager shall verify sensor ECDH public key signature using sensor certificate public key.
 
@@ -243,8 +270,11 @@ from the authenticated certificate to ensure the ECDH public key has not been ta
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: draft
-   :da_verification_criteria:
+   :da_verification_criteria: Method 1: Inject a tampered sensor ECDH public key during authentication. Verify
+      SA_FCH_ERR_ECDH_VERIFY_FAILED is logged, the unverified key is discarded and zeroed internally,
+      SSK generation is aborted, and streaming is not started.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    If the sensor ECDH public key signature verification fails (``SA_FCH_ERR_ECDH_VERIFY_FAILED``),
    indicating a possible man-in-the-middle attack or sensor tampering, the security manager
@@ -275,8 +305,12 @@ Before SSK generation, the host shall generate cryptographic random values using
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
-   :da_verification_criteria: 
+   :da_verification_criteria: Method 1: Run the FCH authentication sequence and verify in security manager logs that a
+      128-bit NONCE and 96-bit IV are generated via hardware TRNG (hb_get_hwrng()) before streaming.
+      Method 2: Execute the sequence across two separate power cycles and confirm the generated
+      NONCE and IV values differ, demonstrating true randomness.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    The security manager shall generate 128-bit NONCE and 96-bit IV using TRNG.
 
@@ -289,8 +323,12 @@ Before SSK generation, the host shall generate cryptographic random values using
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: draft
-   :da_verification_criteria:
+   :da_verification_criteria: Method 1: Simulate a TRNG hardware failure. Verify SA_FCH_ERR_TRNG_FAILED is logged, output
+      buffers are zeroed, the authentication sequence is aborted, and streaming is not started.
+      Method 2: Confirm no partial or previously generated random value is reused as a substitute
+      for the failed TRNG output.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    If the hardware TRNG fails to generate the NONCE or IV (``SA_FCH_ERR_TRNG_FAILED``), the
    security manager shall not use any partial or previously generated random value as a
@@ -319,8 +357,12 @@ The SSK is then used to derive authentication keys (AKEY and RSKEY) required for
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: draft
-   :da_verification_criteria: 
+   :da_verification_criteria: Method 1: Complete the ECDH key exchange and verify in security manager logs that the SSK
+      is computed and AKEY and RSKEY are derived using SHA-256 KDF from the shared secret.
+      Method 2: Confirm the derived AKEY and RSKEY match expected values computed from the SSK,
+      sensor UID, and NONCE per the formulas defined in the Glossary.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    The security manager shall compute Shared Secret Key (SSK) for secure communication.
 
@@ -333,8 +375,12 @@ The SSK is then used to derive authentication keys (AKEY and RSKEY) required for
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: draft
-   :da_verification_criteria:
+   :da_verification_criteria: Method 1: Simulate a failure during ECDH shared secret computation. Verify
+      SA_FCH_ERR_SSK_COMPUTE_FAILED or SA_FCH_ERR_HSM_FAILED is logged, all intermediate key
+      material (SSK, KDF input buffer) is zeroed, no partial key is imported into HSM,
+      and streaming is not started.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    If the ECDH shared secret computation or the SHA-256 KDF derivation of AKEY/RSKEY fails
    (``SA_FCH_ERR_SSK_COMPUTE_FAILED`` or ``SA_FCH_ERR_HSM_FAILED``), the security manager
@@ -395,8 +441,12 @@ The sensor embeds a 128-bit GMAC tag in the column ID row of each frame.
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: draft
-   :da_verification_criteria: 
+   :da_verification_criteria: Method 1: Start video streaming and verify in security manager logs that a 128-bit GMAC tag
+      is calculated and matched for each frame using AKEY and geometry parameters (GEOM).
+      Method 2: Inject a frame with a valid GMAC tag and confirm authentication passes. Inject a
+      frame with a corrupted GMAC tag and confirm authentication failure is detected and logged.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    The security manager shall authenticate each video frame by calculating and verifying 128-bit GMAC tag.
 
@@ -409,8 +459,15 @@ The sensor embeds a 128-bit GMAC tag in the column ID row of each frame.
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: draft
-   :da_verification_criteria:
+   :da_verification_criteria: Method 1: Inject a video frame with an invalid GMAC tag during streaming. Verify
+      SA_FCH_ERR_FRAME_AUTH_FAILED is logged with the current frame number, the frame is discarded,
+      and the camera application is notified.
+      Method 2: Simulate consecutive GMAC failures and confirm SSK rotation or streaming halt
+      is triggered as configured by the camera application policy.
+      Method 3: Advance the frame counter to approach the ssk_fc limit and verify proactive SSK
+      rotation is initiated before the limit is reached (SA_FCH_ERR_SSK_ROTATION_NEEDED).
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    If the GMAC tag of a received video frame does not match the locally computed tag
    (``SA_FCH_ERR_FRAME_AUTH_FAILED``), the security manager shall discard the
