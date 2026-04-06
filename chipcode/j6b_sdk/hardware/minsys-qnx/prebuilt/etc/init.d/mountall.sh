@@ -159,16 +159,15 @@ function mount_all
 		mount_part bsw"$slot_suffix" qtd
 		mount_part basesystem"$slot_suffix" qtd
 		mount_part dataset"$slot_suffix" qtd
-		mount_part asw"$slot_suffix" qtd
 	else
 		mount_part system"$slot_suffix"
 		mount_part bsw"$slot_suffix"
 		mount_part basesystem"$slot_suffix"
 		mount_part dataset"$slot_suffix"
-		mount_part asw"$slot_suffix" qtd
 	fi
 	mount_part log
 	record_timestamp mount
+	mount_part asw"$slot_suffix"
 	mount_part ota
 	mount_part userdata
 	mount_part calib	
