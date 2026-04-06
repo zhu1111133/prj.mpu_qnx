@@ -17,7 +17,7 @@ fi
 
 echo "Repository root: $REPO_ROOT"
 
-# Default config and build paths
+# Default config and build paths (platform build)
 SPHINX_DOC_PATH="$REPO_ROOT/tools/docs/source"
 BUILD_DIR="${BUILD_DIR:-$REPO_ROOT/.build/html}"
 
@@ -60,13 +60,17 @@ case "$1" in
         SPHINX_DOC_PATH="doc"
         BUILD_DIR=".build"
         ;;
-        --jetour)
-            CHANGE_DIR="$REPO_ROOT/customers/cpj_jetour"
-            SPHINX_DOC_PATH="doc"
-            BUILD_DIR=".build"
-            ;;
-    ""|*)
-        echo "Please specify a supported project (e.g., --ppj_fvg4, --isuzu, --nissan, --msil, --byd, --gwm, --chery). Default command is disabled."
+    --jetour)
+        CHANGE_DIR="$REPO_ROOT/customers/cpj_jetour"
+        SPHINX_DOC_PATH="doc"
+        BUILD_DIR=".build"
+        ;;
+    "")
+        echo "Please specify a supported project (e.g., --ppj_fvg4, --isuzu, --nissan, --msil, --byd, --gwm, --chery, --jetour). Default command is disabled."
+        exit 1
+        ;;
+    *)
+        echo "Unknown project flag '$1'. Supported: --ppj_fvg4, --isuzu, --nissan, --msil, --byd, --gwm, --chery, --jetour."
         exit 1
         ;;
 esac
