@@ -472,7 +472,7 @@ void StmRequester::funcSystemRebootReq(const Message& msg)
     Log_Info(m_paraRef.log) << "Sleep 5s and request reset.";
     std::this_thread::sleep_for(std::chrono::seconds(5));
     const Int32 ret = system("reboot"); // PRQA S 5031, 5368, 5024 EOF
-    static_cast<void>(ret);
+    static_cast<void>(ret); /* PRQA S 3242 # Intentionally discard return value to suppress warn_unused_result */
 }
 // coco end
 
