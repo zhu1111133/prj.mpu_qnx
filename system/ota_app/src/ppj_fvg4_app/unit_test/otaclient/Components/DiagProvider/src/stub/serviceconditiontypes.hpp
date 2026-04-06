@@ -1,28 +1,7 @@
 #ifndef SERVICECONDDITIONTYPE_HPP
 #define SERVICECONDDITIONTYPE_HPP
 
-#include <cstddef>
-#include <cstdint>
-#include <functional>
-#include <string>
-#include <unordered_map>
-#include <vector>
-
-namespace ara
-{
-namespace diag
-{
-enum class DiagUdsNrcErrc : std::uint8_t
-{
-    kServiceNotSupportedInActiveSession = 0x7F,
-    kSecurityAccessDenied = 0x33,
-    kIncorrectMessageLengthOrInvalidFormat = 0x13,
-    kConditionsNotCorrect = 0x22,
-    kSubfunctionNotSupported = 0x12,
-    kRequestOutOfRange = 0x31,
-};
-}  // namespace diag
-}  // namespace ara
+#include "ota_ut_types.hpp"
 
 namespace bosch {
 namespace bsw {

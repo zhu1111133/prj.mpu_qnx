@@ -577,8 +577,8 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
 // PRQA S 5003    ++ // Auto-added QAC suppression
 
     const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
-    auto msgPtr = (SecureBootMode == 0U) ? std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH):
-                                           std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SECURE_DECRYPT_CONTAINER_PATH);
+    auto msgPtr = (SecureBootMode == 0U) ? std::make_unique<DiagUpgradeStartReq>(true, true, true, false, true, ota_paths::SW_PACKAGE_PATH):
+                                           std::make_unique<DiagUpgradeStartReq>(true, true, true, false, true, ota_paths::SECURE_DECRYPT_CONTAINER_PATH);
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/

@@ -128,7 +128,7 @@ stages:
     jobs:
       - job: archive_tag
         displayName: 'Archive Release Version Info'
-        pool: mdp-mpc4-ubuntu-small
+        pool: $(small_pool)
         container: default_image
         steps:
           - checkout: none

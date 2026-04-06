@@ -1,0 +1,6 @@
+#ifndef UCMM_VSM_PROVIDER_TYPESCONVERT_STUB_HPP
+#define UCMM_VSM_PROVIDER_TYPESCONVERT_STUB_HPP
+
+#include "typesdefine.hpp"
+
+#endif
