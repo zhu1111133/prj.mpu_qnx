@@ -175,7 +175,8 @@ stages:
               git add mcubin/ppj_fvg4/
               git status
               git diff --cached
-              git commit -m "MPCGIV-3738 Sync new binaries for nightly build mcu ${{ parameters.conan_registry }} / ${{ parameters.conan_channel }}"
+              git commit -m "MPCGIV-3738 Sync new MCU bins ${{ parameters.conan_registry }} / ${{ parameters.conan_channel }} / ${{ parameters.conan_version }}" \
+               -m "  - MCU branch: ${{ parameters.upstream_branch_name }}"
               
               git push origin "HEAD:$DOWNSTREAM_BRANCH"
             displayName: 'Checkout develop branch and prepare PR for mcu changes'
