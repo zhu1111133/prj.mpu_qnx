@@ -1,13 +1,9 @@
-//#include <cstring>
-//#include <cstdio>          // Added for printf
 #include <ara/core/initialization.h>
 #include <ara/exec/execution_client.h>
 #include <ara/log/logger.h>
 #include <csignal>
 #include <thread>
 #include <atomic>
-//#include <cstdint>
-//#include <iostream>
 #include "diag_app_read.h"
 #include "diag_app_ipc.h"
 #include "diag_app_hard_reset.h"
@@ -18,10 +14,6 @@
 #include "diag_app_communicationcontrol.h"
 #include "diag_app_controldtcsetting.h"
 
-// QNX logging includes
-//#include <sys/slog.h>
-//#include <sys/slogcodes.h>
-
 //ipc header files 
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
@@ -29,6 +21,7 @@
 // Network includes for Ethernet register access
 #include <net/if.h>
 #include <unistd.h>
+#include <sys/socket.h>
 
 // Add for STM state request
 #include "sm_manager.hpp"
@@ -66,7 +59,6 @@ void RewriteOtaFile(void)
 // - Detects the first transition into Programming Session and sets a one-shot flag
 //   (g_enteredProgrammingSession) so the rest of the system can react (e.g., enter OTA Mode,
 //   restrict services, enable special flows, etc.).
-
 namespace
 {
 void RegisterSessionChangeNotifiers()
@@ -103,8 +95,6 @@ void RegisterSessionChangeNotifiers()
 }
 } // anonymous namespace
 
-
-
 namespace
 {
 void EnableOTA(void)
@@ -114,7 +104,6 @@ void EnableOTA(void)
     // if S_On  -> trigger S_On -> S_Ota
     // if S_Ota -> do nothing
     // ============================================================
-
     if (SMManager::Instance().IsReady() == true)
     {
         // 1. Get current state
@@ -218,28 +207,15 @@ void CyclicCheckAndSetFlag()
 
 } // unnamed namespace
 
+namespace
+{
+constexpr std::uint32_t kSmp4KbLen{1024U * 4U};
+constexpr unsigned int kSmpSleep1s{1U};
+constexpr const char* kSmpCfgFile{"/opt/app/diag_app/etc/EvM_ipcfhal_config.json"};
+constexpr std::int32_t kResTimeoutVal{1800};
+
+}
 #define MODULE_NAME         "Exe_Diag_App"
-
-//#define SMP_1KB_LEN		    (1024)/**< sample send and recv data length*/
-constexpr uint32_t kSmp4KbLen{1024U * 4U}; //PRQA S 2300 /**< sample send and recv data length*/
-//#define PAYLOAD_LENGTH      4
-//#define SMP_TIMEOUT_VAL		(1000)/**< sample recv timeout value*/
-constexpr unsigned int kSmpSleep1S{1U}; //PRQA S 2300 /**< sample sleep 1s*/
-//#define SMP_SLEEP_10S       (10u)/**< sample sleep 10s*/
-//#define SMP_100CNT          (100u)/**< sample 100 counts*/
-//#define SMP_CHAN_NUM        (2)/**< sample channel number*/
-//#define SMP_THREAD_NUM_IPC   (2)/**< sample thread number*/
-//#define SMP_THREAD_NUM_MAX   (2)/**< sample thread number*/
-//#define SMP_ROLL_POS		(4)/**< sample rolling count position*/
-#define SMP_CFG_FILE        "/opt/app/diag_app/etc/EvM_ipcfhal_config.json"  // need to be checked 
-//#define DATA_HEADER         "Exe_Diag_App"
-//#define CONTROL_MSG_START   "start"
-//#define CONTROL_MSG_STOP    "stop"
-//#define SMP_RUN_TIME        (600u)/**< sample run time, unit: s*/
-constexpr int32_t kResTimeoutVal{1800}; //PRQA S 2300 /**< recv timeout value*/
-
-#pragma clang diagnostic push                    //PRQA S 1040
-#pragma clang diagnostic ignored "-Wconversion"  //PRQA S 1040
 
 // definition for the global IPC status flag.
 // It is declared with 'extern' in diag_app_ipc.h to be made visible to other source files.
@@ -248,22 +224,19 @@ std::atomic<bool> g_ipc_is_ready{false};
 // De-initializes the global IPC channels(Rx and Tx) before the application exits.
 static void cleanup_ipc(); //PRQA S 2000
 
-/*thread arg*/
-/*struct th_arg_t {
-    int num; // thread number
-    bool is_running; // running status
-	const char *device; // ShareMeM or IPC device name
-};*/
 //PRQA S 2400, 2300, 2313, 4102 ++
 struct service_context_t {
     uint32_t package_size; /* Max package size*/
     const char* ipcfhal_config; /* ipcfhal json config file */
 };
 
-static struct service_context_t g_ctx {
-    .package_size=kSmp4KbLen,
-    .ipcfhal_config=SMP_CFG_FILE,
-};
+static struct service_context_t g_ctx;
+
+static void InitServiceContext()
+{
+    g_ctx.package_size = kSmp4KbLen;
+    g_ctx.ipcfhal_config = kSmpCfgFile;
+}
 
 static ipcfhal_chan_t ipcf_generic_ch;
 static bool flag_initialized = false;
@@ -278,12 +251,12 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 
     while((hb_ipcfhal_send(data, len, channel) != len) && (retry_count-- > 0))
     {
-        (void)sleep(kSmpSleep1S);
+        sleep(kSmpSleep1s);
     }
 
     if (retry_count == 0)
     {
-        (void)printf("ipcfhal_send fail!\n");
+        printf("ipcfhal_send fail!\n");
         return -1;
     }
 
@@ -322,7 +295,6 @@ namespace Executable
 
         void Run()
         {
-            
             // Check whether a system reset has been requested.
             // If so, clear the reset flag to avoid repeated resets
             // and trigger a system reboot
@@ -440,13 +412,15 @@ bool initialize_ipc()
     return is_ok; 
 }
 
- 
-
 // Implementation of the general request/response function
 int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
     
     // 1. Send the request to MCU
-    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), request_msg.size());
+    int send_ret = ipcfhal_send(
+        &ipcf_generic_ch_tx,
+        request_msg.data(),
+        static_cast<int>(request_msg.size())
+        );
     if (send_ret < 0) {
         printf(" send to MCU failed!\n");
         return -1; 
@@ -524,7 +498,6 @@ void cleanup_ipc()
     }
 }
 
-#pragma clang diagnostic pop //PRQA S 1040
 
 #ifndef DV_TEST
 int main(int argc, char **argv)
@@ -540,7 +513,7 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
-    
+    InitServiceContext();
      if (initialize_ipc())
     {
         // Set the global flag to true only on complete success.
@@ -553,8 +526,6 @@ int main(int argc, char **argv)
         fprintf(stderr, "[ERROR] IPC initialization failed. Application exits.\n");
          return EXIT_FAILURE; // Exit immediately.
     }
-    
-
 
     auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
     if (signal_ret == SIG_ERR)
@@ -573,12 +544,7 @@ int main(int argc, char **argv)
     SMManager::Instance().Initialize(); // PRQA S 4038
     
     if (!SMManager::Instance().IsReady()) {
-       // (void)std::fprintf(
-           // stderr,
-           // "[MAIN] WARNING: State Machine Manager failed to connect! "
-          //  "Diag will log errors.\n");
     } else {
-       // printf("[MAIN] State Machine Manager is READY.\n");
     }
 
     Executable::App app(Executable::COMPONENT_CONTEXT);

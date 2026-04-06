@@ -8,8 +8,6 @@
 #include <atomic>
 #include <cstdint>
 #include <iostream>
-
-
 // QNX logging includes
 #include <sys/slog.h>
 #include <sys/slogcodes.h>
@@ -93,8 +91,6 @@ static bool flag_initialized_tx = false;
 
 // Implementation of the general request/response function
 int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
-    
-
 }
 
 /*thread arg*/
@@ -397,9 +393,6 @@ static void *ipc_tx_pthread(void *argv)
     const char *json_path = g_dvctx.ipcfhal_dvconfig;
     th_arg_t* arg = (th_arg_t*)argv;
     uint8_t tx_data[30] = {0};
-    // uint32_t test_mode_value = 1; // test mode value
-    // char link_status;
-    // char SQI_status;
     uint32_t fail_cnt = 0u;
     
     // Timeout configuration
