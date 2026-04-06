@@ -471,7 +471,8 @@ void StmRequester::funcSystemRebootReq(const Message& msg)
     // ECU reset temp solution for SW install post steps
     Log_Info(m_paraRef.log) << "Sleep 5s and request reset.";
     std::this_thread::sleep_for(std::chrono::seconds(5));
-    static_cast<void>(system("reboot")); // PRQA S 5031, 5368, 5024 EOF
+    const Int32 ret = system("reboot"); // PRQA S 5031, 5368, 5024 EOF
+    static_cast<void>(ret);
 }
 // coco end
 

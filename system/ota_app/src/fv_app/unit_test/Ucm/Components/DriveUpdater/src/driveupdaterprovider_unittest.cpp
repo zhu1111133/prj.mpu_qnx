@@ -374,7 +374,7 @@ TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertSucceeds)
     auto* res = dynamic_cast<bosch::bsw::ucm::FuncCancelAsRevertRes*>(event->sentEvents.front().message.get());
     ASSERT_NE(res, nullptr);
     EXPECT_EQ(res->revertResult, bosch::bsw::ucm::FuncCancelAsRevertRes::RevertResultType::kSucceed);
-    provider->stop();
+    provider->m_endPercent = true;
 }
 
 TEST_F(DriveUpdaterProviderTest, FmRollbackNullMessage)
@@ -499,7 +499,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeploySucceeds)
     auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
     ASSERT_NE(res, nullptr);
     EXPECT_TRUE(res->success);
-    provider->stop();
+    provider->m_endPercent = true;
 }
 
 TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailed)
@@ -520,7 +520,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailed)
     ASSERT_NE(res, nullptr);
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::DeployFailed);
-    provider->stop();
+    provider->m_endPercent = true;
 }
 
 TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailedForTestFlag)
@@ -541,7 +541,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailedForTestFlag)
     ASSERT_NE(res, nullptr);
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::DeployFailed);
-    provider->stop();
+    provider->m_endPercent = true;
 }
 
 TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailed)
@@ -563,7 +563,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailed)
     ASSERT_NE(res, nullptr);
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::SetNextBootChainFailed);
-    provider->stop();
+    provider->m_endPercent = true;
 }
 
 TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailedForTestFlag)
@@ -585,7 +585,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailedForTest
     ASSERT_NE(res, nullptr);
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::SetNextBootChainFailed);
-    provider->stop();
+    provider->m_endPercent = true;
 }
 
 TEST_F(DriveUpdaterProviderTest, CreateInactiveBootChainFileWritesAWhenActiveIsB)
@@ -685,7 +685,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageProgressThreadBreaksAt100)
     auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
     ASSERT_NE(res, nullptr);
     EXPECT_TRUE(res->success);
-    provider->stop();
+    provider->m_endPercent = true;
 }
 
 TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertFails)
@@ -715,7 +715,7 @@ TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertFails)
     ASSERT_NE(found, nullptr);
     EXPECT_EQ(found->revertResult, bosch::bsw::ucm::FuncCancelAsRevertRes::RevertResultType::kCloneError);
     std::remove(bosch::bsw::ucm::ota_paths::CLONE_ZIP.c_str());
-    provider->stop();
+    provider->m_endPercent = true;
 }
 
 }  // namespace
