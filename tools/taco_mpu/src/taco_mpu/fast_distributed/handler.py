@@ -17,10 +17,16 @@ import lxml.etree
 import taco
 from junitparser import JUnitXml, TestCase
 
-from ..fast_ado.handler import FAST_Payload
 
 _logger = logging.getLogger(__name__)
 
+
+class FAST_Payload:
+    """FAST Payload class."""
+
+    def __init__(self) -> None:
+        """Initialize the FASTPayload class."""
+        self.tests: dict[str, str] = {}
 
 class FAST_Distributed_Handler(taco.JobHandlerABC):
     """FASTHandler class."""
@@ -102,38 +108,41 @@ class FAST_Distributed_Handler(taco.JobHandlerABC):
         _logger.info("")
         _logger.info("Fetching results...")
         _logger.info("")
-        artifact_url = f"https://artifactory-02.boschdevcloud.com/artifactory/api/archive/download/mpc4-generic-develop-local/poc-taco/azure/{job.handle}"
-        _logger.info(f"Downloading file from {artifact_url}")
-        _logger.info("")
-        curl_proc = await asyncio.create_subprocess_shell(
-            f"curl -n -X GET '{artifact_url}?archiveType=zip' -o report.zip",
-        )
-        await asyncio.sleep(5)
-        _logger.info("")
-        if curl_proc.returncode != 0:
-            _logger.info(curl_proc.communicate())
-            raise RuntimeError(f"Error downloading artifact: {curl_proc.returncode}")
-        artifact_path = self._get_repo_root() / "report.zip"
-        if not artifact_path.exists():
-            _logger.info(f"Artifact file {artifact_path} does not exist.")
-            job.results = set_not_executed(fast_tests=fast_tests, needs_dict=needs_dict)
-            return job
-        _logger.info("Download successful.")
-        _logger.info("")
-
         report_folder = self._get_repo_root() / "taco_output"
+        for af_url in job.handle:
+            _logger.info(f"Downloading file from {af_url}")
+            config = af_url.split("/")[-1]
+            (self._get_repo_root() / f"{config})").mkdir(exist_ok=True)
+            _logger.info("")
+            curl_proc = await asyncio.create_subprocess_shell(
+                f"curl -n -X GET '{af_url}?archiveType=zip' -o report.zip",
+            )
+            await asyncio.sleep(5)
+            _logger.info("")
+            if curl_proc.returncode != 0:
+                _logger.info(await curl_proc.communicate())
+                raise RuntimeError(f"Error downloading artifact: {curl_proc.returncode}")
 
-        try:
-            zip = zipfile.ZipFile(artifact_path)
-        except zipfile.BadZipFile:
-            _logger.info(f"Artifact file {artifact_path} is not a zip file or it is corrupted.")
-            job.results = set_not_executed(fast_tests=fast_tests, needs_dict=needs_dict)
-            return job
+            artifact_path = self._get_repo_root() / f"report.zip"
+            if not artifact_path.exists():
+                _logger.info(f"Artifact file {artifact_path} does not exist.")
+                job.results = set_not_executed(fast_tests=fast_tests, needs_dict=needs_dict)
+                return job
+            _logger.info("Download successful.")
+            _logger.info("")
 
-        for info in zip.infolist():
-            if re.match(r".*_junit.xml$", info.filename):
-                zip.extract(member=info, path=report_folder)
-        await asyncio.sleep(5)
+            try:
+                zip = zipfile.ZipFile(artifact_path)
+            except zipfile.BadZipFile:
+                _logger.info(f"Artifact file {artifact_path} is not a zip file or it is corrupted.")
+                job.results = set_not_executed(fast_tests=fast_tests, needs_dict=needs_dict)
+                return job
+
+            for info in zip.infolist():
+                if re.match(r".*_junit.xml$", info.filename):
+                    zip.extract(member=info, path=report_folder / config)
+            await asyncio.sleep(5)
+            artifact_path.unlink()
 
         for file in report_folder.glob("**/*_junit.xml"):
             try:
@@ -166,8 +175,10 @@ class FAST_Distributed_Handler(taco.JobHandlerABC):
 
         for file in report_folder.glob("**/*.*"):
             file.unlink()
+        for p in reversed(list(report_folder.rglob("*"))):
+            if p.is_dir():
+                p.rmdir()
         report_folder.rmdir()
-        artifact_path.unlink()
 
         # Check if any test results are missing
         if fast_tests:

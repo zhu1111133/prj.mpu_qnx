@@ -38,7 +38,7 @@ steps:
 - ${{ if eq(parameters.VARIANT.build.smt, true) }}:
   - bash: |
       echo "Applying SDK patch for variant: ${{ parameters.VARIANT.name }}"
-      git apply --directory=chipcode/j6b_sdk chipcode/j6b_sdk/boschadpter/packages/emmcdvtestapp/patches/supplier_memory_changes.patch --whitespace=nowarn
+      git apply --directory=boschadpter/packages/emmcdvtestapp/patches/supplier_memory_changes.patch --whitespace=nowarn
       echo "Patch applied successfully."
     displayName: "Apply PDM Patch"
   - bash: |

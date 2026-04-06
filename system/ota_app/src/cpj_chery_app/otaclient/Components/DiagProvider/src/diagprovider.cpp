@@ -126,7 +126,7 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
     m_installStatus = upgradeResultType2DiagResult(static_cast<swupdate::com::UpgradeResultType>(otaState), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false), OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false));
     if (m_installStatus == DiagGetResultInd::DiagGetResultDef::kInstallSucceed) {
-        m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifying;
+        m_installProgress = 100u;
     }
     Log_Info(m_paraRef.log) << "sync update state to --> " << static_cast<UInt32>(m_installStatus) << " " << DiagGetResultInd::str(m_installStatus);
 

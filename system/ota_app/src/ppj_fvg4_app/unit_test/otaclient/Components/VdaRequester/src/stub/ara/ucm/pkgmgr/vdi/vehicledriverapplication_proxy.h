@@ -1,0 +1,4 @@
+#ifndef VEHICLEDRIVERAPPLICATION_PROXY_H_STUB
+#define VEHICLEDRIVERAPPLICATION_PROXY_H_STUB
+#include "vdarequester.hpp"
+#endif
