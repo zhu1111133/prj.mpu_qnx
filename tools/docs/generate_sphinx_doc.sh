@@ -66,8 +66,8 @@ case "$1" in
         BUILD_DIR=".build"
         ;;
     "")
-        echo "Please specify a supported project (e.g., --ppj_fvg4, --isuzu, --nissan, --msil, --byd, --gwm, --chery, --jetour). Default command is disabled."
-        exit 1
+        # Platform build: use repository-level Sphinx configuration and defaults
+        echo "No project flag specified. Running platform documentation build using tools/docs/source."
         ;;
     *)
         echo "Unknown project flag '$1'. Supported: --ppj_fvg4, --isuzu, --nissan, --msil, --byd, --gwm, --chery, --jetour."
