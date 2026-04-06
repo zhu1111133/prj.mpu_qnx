@@ -87,9 +87,9 @@ if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
     # ---------------------------------------------------------------------------
     # AVB_KEY_FOR_VBMETA: RSA public key embedded in every vbmeta auth block.
     #
-    # This MUST match avb_root_pub defined in:
-    #   uboot/include/avb_keys/avb_root_pub_kms.h
-    # which is the per-customer file each team maintains independently.
+    # This MUST match avb_root_pub defined in the per-project header:
+    #   uboot/include/avb_keys/<OEM_NAME>/avb_root_pub_kms.h
+    # (e.g. avb_keys/ppj_fvg4/avb_root_pub_kms.h for ppj_fvg4)
     #
     # Lookup order (first match wins):
     #   1. system/security/keyimage/customer/<OEM_NAME>/keys/rsa/RSA_4096_pub_for_kms.pem
@@ -119,7 +119,7 @@ if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
         echo "    ${_cust_key}"
         echo "    ${_oem_key}"
         echo "    ${_platform_key}"
-        echo "  Create the PEM and update uboot/include/avb_keys/avb_root_pub_kms.h to match."
+        echo "  Create the PEM and update uboot/include/avb_keys/${OEM_NAME}/avb_root_pub_kms.h to match."
         exit 1
     fi
 
