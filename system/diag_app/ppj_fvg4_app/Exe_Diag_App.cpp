@@ -205,16 +205,31 @@ void CyclicCheckAndSetFlag()
     }
 }
 
-} // unnamed namespace
-
-namespace
-{
 constexpr std::uint32_t kSmp4KbLen{1024U * 4U};
-constexpr unsigned int kSmpSleep1s{1U};
+constexpr std::uint32_t kSmpSleep1s{1U};
 constexpr const char* kSmpCfgFile{"/opt/app/diag_app/etc/EvM_ipcfhal_config.json"};
 constexpr std::int32_t kResTimeoutVal{1800};
 
-}
+struct service_context_t {
+    uint32_t package_size; /* Max package size*/
+    const char* ipcfhal_config; /* ipcfhal json config file */
+};
+
+ipcfhal_chan_t ipcf_generic_ch{};        
+bool flag_initialized{false};            
+ipcfhal_chan_t ipcf_generic_ch_tx{};     
+bool flag_initialized_tx{false}; 
+
+struct service_context_t g_ctx {0}; 
+
+void InitServiceContext()
+    {
+        g_ctx.package_size = kSmp4KbLen;
+        g_ctx.ipcfhal_config = kSmpCfgFile;
+    }
+
+} // unnamed namespace
+
 #define MODULE_NAME         "Exe_Diag_App"
 
 // definition for the global IPC status flag.
@@ -223,26 +238,6 @@ std::atomic<bool> g_ipc_is_ready{false};
 
 // De-initializes the global IPC channels(Rx and Tx) before the application exits.
 static void cleanup_ipc(); //PRQA S 2000
-
-//PRQA S 2400, 2300, 2313, 4102 ++
-struct service_context_t {
-    uint32_t package_size; /* Max package size*/
-    const char* ipcfhal_config; /* ipcfhal json config file */
-};
-
-static struct service_context_t g_ctx;
-
-static void InitServiceContext()
-{
-    g_ctx.package_size = kSmp4KbLen;
-    g_ctx.ipcfhal_config = kSmpCfgFile;
-}
-
-static ipcfhal_chan_t ipcf_generic_ch;
-static bool flag_initialized = false;
-static ipcfhal_chan_t ipcf_generic_ch_tx;
-static bool flag_initialized_tx = false;
-//PRQA S 2400, 2300, 2313, 4102 --
 
 // PRQA S 2000, 4290, 3000, 3230, 4074, 3363 ++
 static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
