@@ -106,7 +106,6 @@ class Mpc4MpuConanfile(ConanFile):
                 f.write(f"sed -i '/if \\[ -f \"\\${{SCRIPT_DIR}}\\/license-env.sh\" \\]; then/,/fi/{{s/^/#/}}' {qnxsdp_env_path}\n")
                 f.write(f"# Source QNX SDP environment\n")
                 f.write(f"source {qnxsdp_env_path}\n")
-                f.write(f"unset QNXLM_LICENSE_FILE QNX_SHARED_LICENSE_FILE \n")
                 f.write(f"export QNX_LICENSE_QUEUE_TIMEOUT=1800\n")
 
             ### VRTE integration ###
