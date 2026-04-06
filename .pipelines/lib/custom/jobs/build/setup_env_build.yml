@@ -19,6 +19,7 @@ steps:
       touch ~/.flexlmrc
       echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech" > ~/.flexlmrc
       echo "##vso[task.setvariable variable=QNX_SHARED_LICENSE_FILE]$HOME/.qnx/license/licenses"
+      echo "##vso[task.setvariable variable=QNXLM_LICENSE_FILE]6287@rb-lic-qnxlm-xc-cloud.bosch.tech"
     displayName: 'Download QNX license'
 
   - ${{ if eq(parameters.USE_ONPREM_AGENT, true) }}:
@@ -26,6 +27,8 @@ steps:
         rm -rf ~/.flexlmrc
         touch ~/.flexlmrc
         echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-cap.de.bosch.com" > ~/.flexlmrc
+        echo "##vso[task.setvariable variable=QNX_SHARED_LICENSE_FILE]$HOME/.qnx/license/licenses"
+        echo "##vso[task.setvariable variable=QNXLM_LICENSE_FILE]6287@rb-lic-qnxlm-cap.de.bosch.com"
       displayName: 'Setup QNX license server for onpremise machine'
 
   - bash: |
