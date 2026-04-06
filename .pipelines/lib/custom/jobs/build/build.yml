@@ -26,115 +26,26 @@ parameters:
 - name: PUBLISH
   type: boolean
   default: True
-- name: SW_RELEASE_VERSION
-  type: string
-  default: ""
 
 steps:
 - ${{ if ne(parameters.VARIANT.build.setup_env, 'none') }}:
   - template: ${{ parameters.VARIANT.build.setup_env }}
 
-
-- ${{ if eq(parameters.VARIANT.build.smt, true) }}:
-  - bash: |
-      echo "Applying SDK patch for variant: ${{ parameters.VARIANT.name }}"
-      git apply --directory=boschadpter/packages/emmcdvtestapp/patches/supplier_memory_changes.patch --whitespace=nowarn
-      echo "Patch applied successfully."
-    displayName: "Apply PDM Patch"
-  - bash: |
-      echo "Patch verification: Checking modified files..."
-      git status --short
-    displayName: "Verify Patch Applied"
-
-
 - bash: |
     set -exo pipefail
-    DV_VARIANT=$(echo "${{ coalesce(parameters.VARIANT.build.dv, 'false') }}" | tr '[:upper:]' '[:lower:]')
-    SMT_VARIANT=$(echo "${{ coalesce(parameters.VARIANT.build.smt, 'false') }}" | tr '[:upper:]' '[:lower:]')
-    SERIES=$(echo "${{ coalesce(parameters.VARIANT.build.series, 'false') }}" | tr '[:upper:]' '[:lower:]')
-
-    # Use parameter if provided, otherwise use Build.BuildNumber
-    SW_RELEASE_VERSION="${{ coalesce(parameters.SW_RELEASE_VERSION, '') }}"
-    
-    if [ -z "$SW_RELEASE_VERSION" ]; then
-      SW_RELEASE_VERSION="$(Build.BuildNumber)"
-      echo "SW_RELEASE_VERSION not provided, using Build.BuildNumber: $SW_RELEASE_VERSION"
-    fi
-
-    if [ "$DV_VARIANT" = "true" ]; then
-      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true -s $SW_RELEASE_VERSION
-      
-      echo "Removing files containing b0, b1, B0, B1 from img_packages..."
-      find "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages" \
-        -maxdepth 1 -type f \( -iname "*b0*" -o -iname "*b1*" \) \
-        -exec echo "Deleting: {}" \; -delete
-      echo "Removal complete."
-
-    elif [ "$SERIES" = "true" ]; then
-      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -b true -s $SW_RELEASE_VERSION
-
-    else
-      VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
-      VARIANT_name_suffix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f3)
-      if [ -n "${VARIANT_name_suffix}" ]; then
-        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -v ${VARIANT_name_suffix} -s $SW_RELEASE_VERSION
-      else
-        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -s $SW_RELEASE_VERSION
-      fi
-    fi
+    source $(Build.Repository.LocalPath)/build_tools/Compiler/qnx800/qnxsdp-env.sh
+    echo "1" | make lunch
+    source $(Build.Repository.LocalPath)/envsetup.sh full
+    export JLEVEL=15
+    $(Build.Repository.LocalPath)/build.sh all
   displayName: Build ${{ parameters.VARIANT.name }}
   env:
     TERM: xterm-256color
     TERMINFO: /etc/terminfo
 
-- bash: |
-    set -exo pipefail
-    # Search and replace in all compile_commands.json files in the chipcode directory
-    container_user=$(whoami)
-    find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
-      echo "Processing: $file"
-      sed -i "s|.dir/*$(Build.Repository.LocalPath)|###TEMP###|g; s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g; s|###TEMP###|.dir$(Build.Repository.LocalPath)|g" "$file"
-      sed -i "s|/home/${container_user}|AGENT_CONTAINER_HOME|g" "$file"
-    done
-  displayName: Replace current agent directory in compile_commands.json boschadpter components with placeholder
-  continueOnError: true
-
-- bash: |
-    set -exo pipefail
-    # Combine all compile_commands.json files into one using the script
-    $(COMPILE_COMMANDS_COMBINE_SCRIPT) '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages' '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json'
-  displayName: Combine all compile_commands.json files inside boschadpter into one for archiving
-  continueOnError: true
-
-- bash: |
-    set -exo pipefail
-    # Combine all build log files using the script
-
-    # Find the oldest datetime folder in log directory, in a build it usually have 2 logs folder, the build log and packing image log.
-    # The build log has older timestamp than the packing image log folder, that why we find the oldest one.
-    LOG_BASE_DIR="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/log"
-    BUILD_LOG_DIR=$(find "$LOG_BASE_DIR" -maxdepth 1 -type d -name "[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]" | sort | head -1)
-
-    if [ -n "$BUILD_LOG_DIR" ]; then
-      echo "Found build log directory: $BUILD_LOG_DIR"
-      INPUT_DIR="$BUILD_LOG_DIR/boschadpter/packages"
-      if [ -d "$INPUT_DIR" ]; then
-        echo "Using input directory: $INPUT_DIR"
-        $(LOG_COMBINE_SCRIPT) "$INPUT_DIR" "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compiler_warning_boschadpter.log"
-      else
-        echo "Warning: Directory $INPUT_DIR does not exist"
-        exit 1
-      fi
-    else
-      echo "Warning: No datetime folders found in $LOG_BASE_DIR"
-      exit 1
-    fi
-  displayName: Combine all boschadpter build log files
-  continueOnError: true
-
 - script: |
-    if [ -f $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compiler_warning_boschadpter.log ]; then
-      echo "Build log file exists"
+    if [ -d $(Build.Repository.LocalPath)/out/debug-qnx-64/log ]; then
+      echo "Build log folder exists"
       echo "##vso[task.setvariable variable=BUILD_LOG_EXISTS]true"
     else
       echo "Build log file does not exist"
@@ -145,7 +56,7 @@ steps:
 - task: ArchiveFiles@2
   displayName: Archive img_packages
   inputs:
-    rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages'
+    rootFolderOrFile: '$(Build.Repository.LocalPath)/out/debug-qnx-64/target/product/img_packages'
     archiveType: 'tar'
     tarCompression: 'gz'
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/img_packages.tar.gz'
@@ -154,188 +65,25 @@ steps:
 - task: ArchiveFiles@2
   displayName: Archive xmodem_tools
   inputs:
-    rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/xmodem_tools'
+    rootFolderOrFile: '$(Build.Repository.LocalPath)/out/debug-qnx-64/target/product/xmodem_tools'
     archiveType: 'tar'
     tarCompression: 'gz'
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/xmodem_tools.tar.gz'
     replaceExistingArchive: true
 
-- bash: |
-    set -exo pipefail
-    rsync -av \
-      --include='*/' \
-      --include='*.h' \
-      --include='*.hpp' \
-      --include='*.c' \
-      --include='*.cpp' \
-      --include='*.inl' \
-      --exclude='*' \
-      "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/" \
-      "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out/"
-  displayName: Copy out folder structure with source files only
-
-- bash: |
-    set -exo pipefail
-    rsync -av \
-      --include='*/' \
-      --include='*.h' \
-      --include='*.hpp' \
-      --include='*.c' \
-      --include='*.cpp' \
-      --include='*.inl' \
-      --exclude='*' \
-      "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/install/" \
-      "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/install/"
-  displayName: Copy install folder structure with source files only
-
-- bash: |
-    set -exo pipefail
-    rsync -av \
-      --include='*/' \
-      --include='*.h' \
-      --include='*.hpp' \
-      --include='*.c' \
-      --include='*.cpp' \
-      --include='*.inl' \
-      --include='*.S' \
-      --include='*.s' \
-      --exclude='*' \
-      "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/hardware/minsys-qnx/startup/" \
-      "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup/"
-  displayName: Copy startup folder structure with source files only
-
-- task: ArchiveFiles@2
-  displayName: Archive out folder with source files
-  inputs:
-    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out'
-    archiveType: 'zip'
-    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out.zip'
-    replaceExistingArchive: true
-
-- task: ArchiveFiles@2
-  displayName: Archive install folder with source files
-  inputs:
-    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/install'
-    archiveType: 'zip'
-    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/install.zip'
-    replaceExistingArchive: true
-
-- task: ArchiveFiles@2
-  displayName: Archive startup folder with source files
-  inputs:
-    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup'
-    archiveType: 'zip'
-    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup.zip'
-    replaceExistingArchive: true
-
-- bash: |
-    set -exo pipefail
-    rm -rf "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out"
-  displayName: Remove temporary out folder
-
-- bash: |
-    set -exo pipefail
-    rm -rf "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/install"
-  displayName: Remove temporary install folder
-
-- bash: |
-    set -exo pipefail
-    rm -rf "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup"
-  displayName: Remove temporary startup folder
 
 - task: CopyFiles@2
   displayName: Copy build artifacts
   inputs:
-    SourceFolder: $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64
+    SourceFolder: $(Build.Repository.LocalPath)/out/debug-qnx-64
     Contents: |
       log/**/*
-      build/boschadpter/packages/**/*.json
-      build/boschadpter/packages/**/*.log
-      target/deploy/opt/version
     TargetFolder: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
     preserveTimestamp: true
   condition: eq(variables.BUILD_LOG_EXISTS, 'true')
 
-- template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
+- template: ../../../sofa/jobs/utils/publish_artifacts.yml
   parameters:
     artifact_name: BUILD_${{ parameters.VARIANT.name }}
     path: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
     publish_on_fail: true
-
-# upload build artifacts to artifactory for ppj_fvg4 variant.
-- ${{ if eq(parameters.VARIANT.name, 'ppj_fvg4') }}:
-  - bash: |
-      set -euo pipefail
-
-      STAGING_DIR="$(Build.ArtifactStagingDirectory)"
-      VARIANT="${{ parameters.VARIANT.name }}"
-      TAR_NAME="${VARIANT}_build_artifact.tar.gz"
-      OUTPUT_DIR="$STAGING_DIR/$VARIANT"
-      TAR_PATH="$STAGING_DIR/$TAR_NAME"
-
-      echo "Staging dir : $STAGING_DIR"
-      echo "Output dir  : $OUTPUT_DIR"
-      echo "Tar name    : $TAR_NAME"
-
-      if [ ! -d "$OUTPUT_DIR" ]; then
-        echo "##vso[task.logissue type=error]Output directory not found: $OUTPUT_DIR"
-        exit 1
-      fi
-
-      tar --warning=no-file-changed -czf "$TAR_PATH" -C "$OUTPUT_DIR" .
-
-      if [ ! -f "$TAR_PATH" ]; then
-        echo "##vso[task.logissue type=error]Failed to create archive: $TAR_PATH"
-        exit 1
-      fi
-
-      echo "Archive created successfully: $TAR_PATH"
-    displayName: Archive full artifact staging directory
-    condition: |
-      and(
-        succeeded(),
-        eq(variables['Build.SourceBranch'], 'refs/heads/develop'),
-        or(
-          eq(variables['Build.Reason'], 'Manual'),
-          eq(variables['Build.Reason'], 'Schedule')
-        )
-      )
-
-  - bash: |
-      set -euo pipefail
-
-      export CI=true   # disables interactive prompt
-
-      STAGING_DIR="$(Build.ArtifactStagingDirectory)"
-      VARIANT="${{ parameters.VARIANT.name }}"
-      TAR_NAME="${VARIANT}_build_artifact.tar.gz"
-      TAR_PATH="$STAGING_DIR/$TAR_NAME"
-
-      ARTIFACTORY_SERVER_URL="$(artifactory_server_url)"
-      ARTIFACT_PATH="$(artifactory_temp_base_path)/nightly/$TAR_NAME"
-
-      if [ ! -f "$TAR_PATH" ]; then
-        echo "##vso[task.logissue type=error]Artifact not found: $TAR_PATH"
-        exit 1
-      fi
-
-      echo "Uploading artifact to: $ARTIFACT_PATH"
-
-      jf rt upload "$TAR_PATH" "$ARTIFACT_PATH" \
-        --url="$ARTIFACTORY_SERVER_URL" \
-        --user="$(technical-user-name-artifactory-02)" \
-        --password="$(technical-user-token-bdc-artifactory-02)" \
-        --flat=true \
-        --fail-no-op=true
-
-      echo "Upload completed successfully."
-    displayName: Publish artifacts to Artifactory
-    condition: |
-      and(
-        succeeded(),
-        eq(variables['Build.SourceBranch'], 'refs/heads/develop'),
-        or(
-          eq(variables['Build.Reason'], 'Manual'),
-          eq(variables['Build.Reason'], 'Schedule')
-        )
-      )
