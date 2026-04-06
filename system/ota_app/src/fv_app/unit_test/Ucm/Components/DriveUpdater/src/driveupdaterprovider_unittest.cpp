@@ -11,6 +11,16 @@
 #include "stub/driveupdate_c_api_stubs.hpp"
 #include "gtest/gtest.h"
 
+class DetachedThreadGuard : public ::testing::Environment
+{
+public:
+    void TearDown() override
+    {
+        std::this_thread::sleep_for(std::chrono::milliseconds(500));
+    }
+};
+static auto* const g_guard = ::testing::AddGlobalTestEnvironment(new DetachedThreadGuard);
+
 namespace {
 
 using bosch::bsw::ucm::BOOTCHAIN_A;
@@ -375,7 +385,7 @@ TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertSucceeds)
     ASSERT_NE(res, nullptr);
     EXPECT_EQ(res->revertResult, bosch::bsw::ucm::FuncCancelAsRevertRes::RevertResultType::kSucceed);
     provider->m_endPercent = true;
-    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
 }
 
 TEST_F(DriveUpdaterProviderTest, FmRollbackNullMessage)
@@ -501,7 +511,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeploySucceeds)
     ASSERT_NE(res, nullptr);
     EXPECT_TRUE(res->success);
     provider->m_endPercent = true;
-    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
 }
 
 TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailed)
@@ -523,7 +533,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailed)
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::DeployFailed);
     provider->m_endPercent = true;
-    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
 }
 
 TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailedForTestFlag)
@@ -545,7 +555,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailedForTestFlag)
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::DeployFailed);
     provider->m_endPercent = true;
-    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
 }
 
 TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailed)
@@ -568,7 +578,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailed)
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::SetNextBootChainFailed);
     provider->m_endPercent = true;
-    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
 }
 
 TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailedForTestFlag)
@@ -591,7 +601,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailedForTest
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::SetNextBootChainFailed);
     provider->m_endPercent = true;
-    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
 }
 
 TEST_F(DriveUpdaterProviderTest, CreateInactiveBootChainFileWritesAWhenActiveIsB)
@@ -692,7 +702,7 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageProgressThreadBreaksAt100)
     ASSERT_NE(res, nullptr);
     EXPECT_TRUE(res->success);
     provider->m_endPercent = true;
-    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
 }
 
 TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertFails)
@@ -723,7 +733,7 @@ TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertFails)
     EXPECT_EQ(found->revertResult, bosch::bsw::ucm::FuncCancelAsRevertRes::RevertResultType::kCloneError);
     std::remove(bosch::bsw::ucm::ota_paths::CLONE_ZIP.c_str());
     provider->m_endPercent = true;
-    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+    std::this_thread::sleep_for(std::chrono::milliseconds(200));
 }
 
 }  // namespace
