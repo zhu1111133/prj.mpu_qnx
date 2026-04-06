@@ -49,7 +49,7 @@ extern "C" {
  * @return SA_FCH_SUCCESS           (0)  UID stored successfully.
  * @return SA_FCH_ERR_INVALID_PARAM (-1) uid is NULL or uid_size != SA_FCH_UID_SIZE.
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_02
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_02
  */
 int32_t SA_FCH_SetSensorUID(const uint8_t *uid, size_t uid_size);
 
@@ -64,7 +64,7 @@ int32_t SA_FCH_SetSensorUID(const uint8_t *uid, size_t uid_size);
  * @return SA_FCH_SUCCESS           (0)  UID copied to uid_out.
  * @return SA_FCH_ERR_INVALID_PARAM (-1) uid_out is NULL or UID not yet set.
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_02
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_02
  */
 int32_t SA_FCH_GetStoredUID(uint8_t *uid_out);
 

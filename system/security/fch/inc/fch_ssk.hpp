@@ -42,7 +42,7 @@ extern "C" {
  * @return SA_FCH_ERR_SSK_COMPUTE_FAILED (-7)  ECDH compute failed.
  * @return SA_FCH_ERR_HSM_FAILED      (-3)  HSM key storage failed.
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_07
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_07
  */
 int32_t SA_FCH_TriggerSSKGeneration(void);
 

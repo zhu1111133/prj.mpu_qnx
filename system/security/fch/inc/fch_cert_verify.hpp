@@ -46,7 +46,7 @@ extern "C" {
  * @return SA_FCH_ERR_CERT_INVALID on parse error or signature mismatch.
  * @return SA_FCH_ERR_KEYIMAGE_FAILED if the OmniVision CA cert cannot be fetched.
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_01
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_01
  */
 int32_t fch_verify_sensor_certificate_from_buffer(const uint8_t *cert_der,
                                                    size_t cert_der_len);

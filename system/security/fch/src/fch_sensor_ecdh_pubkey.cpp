@@ -177,7 +177,7 @@ cleanup:
  * @return SA_FCH_ERR_INVALID_PARAM   any pointer NULL or wrong size.
  * @return SA_FCH_ERR_ECDH_VERIFY_FAILED signature verification failed.
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_04
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_04
  */
 extern "C" int32_t SA_FCH_SetSensorECDHPubKey(const uint8_t *sensor_ecdh_pubkey,
                                                 size_t         pubkey_size,

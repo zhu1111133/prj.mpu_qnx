@@ -126,7 +126,7 @@ extern "C" {
  * @param[out] iv_buffer     Caller-allocated buffer of >= SA_FCH_IV_SIZE    (12) bytes.
  * @return SA_FCH_SUCCESS on success, SA_FCH_ERR_* on failure.
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_05
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_05
  */
 int32_t SA_FCH_GenerateNonceAndIV(uint8_t *nonce_buffer, uint8_t *iv_buffer);
 
@@ -143,7 +143,7 @@ int32_t SA_FCH_GenerateNonceAndIV(uint8_t *nonce_buffer, uint8_t *iv_buffer);
  * @param[out] pubkey_out  Caller-allocated buffer of >= SA_FCH_ECDH_PUBKEY_SIZE (64) bytes.
  * @return SA_FCH_SUCCESS on success, SA_FCH_ERR_HSM_FAILED on failure.
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_04
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_04
  */
 int32_t SA_FCH_GenerateECDHKeypair(uint8_t *pubkey_out);
 
@@ -162,7 +162,7 @@ int32_t SA_FCH_GenerateECDHKeypair(uint8_t *pubkey_out);
  * @return SA_FCH_SUCCESS on success, SA_FCH_ERR_CERT_INVALID or
  *         SA_FCH_ERR_KEYIMAGE_FAILED on failure.
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_01
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_01
  */
 int32_t fch_verify_sensor_certificate_from_buffer(const uint8_t *cert_der,
                                                    size_t cert_der_len);
@@ -178,7 +178,7 @@ int32_t fch_verify_sensor_certificate_from_buffer(const uint8_t *cert_der,
  * @param[in] uid_size  Must equal SA_FCH_UID_SIZE (6).
  * @return SA_FCH_SUCCESS on success, SA_FCH_ERR_INVALID_PARAM on failure.
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_02
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_02
  */
 int32_t SA_FCH_SetSensorUID(const uint8_t *uid, size_t uid_size);
 
@@ -200,7 +200,7 @@ int32_t SA_FCH_SetSensorUID(const uint8_t *uid, size_t uid_size);
  * @return SA_FCH_ERR_INVALID_PARAM if any pointer is NULL or size is wrong.
  * @return SA_FCH_ERR_ECDH_VERIFY_FAILED if signature verification fails.
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_04
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_04
  */
 int32_t SA_FCH_SetSensorECDHPubKey(const uint8_t *sensor_ecdh_pubkey, size_t pubkey_size,
                                     const uint8_t *signature,          size_t sig_size,
@@ -230,7 +230,7 @@ int32_t SA_FCH_SetSensorECDHPubKey(const uint8_t *sensor_ecdh_pubkey, size_t pub
  * @return SA_FCH_ERR_SSK_COMPUTE_FAILED if the ECDH or KDF computation fails.
  * @return SA_FCH_ERR_HSM_FAILED    if key storage in HSM fails.
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_07
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_07
  */
 int32_t SA_FCH_TriggerSSKGeneration(void);
 

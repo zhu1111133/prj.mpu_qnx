@@ -103,7 +103,7 @@ static void fch_print_privkey(const uint8_t *privkey)
  * @return SA_FCH_SUCCESS       on success.
  * @return SA_FCH_ERR_HSM_FAILED on null input or any HSM operation failure.
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_04
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_04
  */
 extern "C" int32_t SA_FCH_GenerateECDHKeypair(uint8_t *pubkey_out)
 {

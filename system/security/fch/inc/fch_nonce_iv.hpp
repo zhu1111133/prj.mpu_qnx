@@ -39,7 +39,7 @@ extern "C" {
  * @return SA_FCH_ERR_INVALID_PARAM (-1)  if either pointer is NULL
  * @return SA_FCH_ERR_TRNG_FAILED   (-2)  if the hardware TRNG call fails
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_05
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_05
  */
 int32_t SA_FCH_GenerateNonceAndIV(uint8_t *nonce_buffer, uint8_t *iv_buffer);
 

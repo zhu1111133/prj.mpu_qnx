@@ -124,7 +124,7 @@ static int32_t fch_trng_fill(uint8_t *buf, size_t len)
  * @return SA_FCH_ERR_INVALID_PARAM if nonce_buffer or iv_buffer is NULL
  * @return SA_FCH_ERR_TRNG_FAILED   if the hardware TRNG call fails
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_05
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_05
  */
 extern "C" int32_t SA_FCH_GenerateNonceAndIV(uint8_t *nonce_buffer, uint8_t *iv_buffer)
 {

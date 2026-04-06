@@ -67,12 +67,8 @@ static int32_t fch_load_ov_ca_cert_from_keyimage(unsigned char **ca_der_out, siz
 {
 #ifdef HAVE_KEYIMAGE_API
     /* Production path: fetch from keyimage partition.
-     * keyimage_get_entry() is provided by the platform BSP.
-     * Wrap its return into SA_FCH_* codes — BSP convention may differ. */
-    {
-        int32_t ki_rc = keyimage_get_entry(KEYIMAGE_OV_CA_SLOT, ca_der_out, ca_der_len);
-        return (ki_rc == 0) ? SA_FCH_SUCCESS : SA_FCH_ERR_KEYIMAGE_FAILED;
-    }
+     * keyimage_get_entry() is provided by the platform BSP. */
+    return keyimage_get_entry(KEYIMAGE_OV_CA_SLOT, ca_der_out, ca_der_len);
 #else
     /*
      * Fallback for builds where the keyimage API is not yet integrated
@@ -422,7 +418,7 @@ cleanup:
  *         parse or signature failure, SA_FCH_ERR_KEYIMAGE_FAILED if the CA
  *         certificate cannot be fetched from keyimage.
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_01
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_01
  */
 extern "C" int32_t fch_verify_sensor_certificate_from_buffer(const uint8_t *cert_der,
                                                               size_t cert_der_len)

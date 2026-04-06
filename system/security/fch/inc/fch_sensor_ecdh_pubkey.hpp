@@ -6,7 +6,7 @@
  * after reading the sensor's ECDH public key and its ECDSA-SHA256 signature.
  * The Security Component:
  *   1. Verifies the signature using the cert public key from the authenticated
- *      sensor certificate (REQ_SW_SECMANAGER_SECURITY_FCH_04).
+ *      sensor certificate (REQ_SW_SYSTEM_SECURITY_FCH_04).
  *   2. Stores the verified sensor ECDH public key for later use in
  *      SA_FCH_TriggerSSKGeneration().
  *
@@ -63,7 +63,7 @@ extern "C" {
  * @return SA_FCH_ERR_ECDH_VERIFY_FAILED (-6) signature verification failed —
  *                                    sensor pubkey must not be trusted.
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_04
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_04
  */
 int32_t SA_FCH_SetSensorECDHPubKey(const uint8_t *sensor_ecdh_pubkey, size_t pubkey_size,
                                     const uint8_t *signature,          size_t sig_size,

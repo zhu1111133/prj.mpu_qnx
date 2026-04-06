@@ -48,7 +48,7 @@ static bool g_uid_valid = false;
  * @return SA_FCH_SUCCESS           on success.
  * @return SA_FCH_ERR_INVALID_PARAM if uid is NULL or uid_size != SA_FCH_UID_SIZE.
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_02
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_02
  */
 extern "C" int32_t SA_FCH_SetSensorUID(const uint8_t *uid, size_t uid_size)
 {
@@ -88,7 +88,7 @@ done:
  * @return SA_FCH_SUCCESS           if UID is available and copied to uid_out.
  * @return SA_FCH_ERR_INVALID_PARAM if uid_out is NULL or UID not yet set.
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_02
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_02
  */
 extern "C" int32_t SA_FCH_GetStoredUID(uint8_t *uid_out)
 {

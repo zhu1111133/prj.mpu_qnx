@@ -32,7 +32,7 @@ extern "C" {
  * @param[out] pubkey_out  Caller-allocated buffer >= SA_FCH_ECDH_PUBKEY_SIZE (64) bytes.
  * @return SA_FCH_SUCCESS on success, SA_FCH_ERR_HSM_FAILED on failure.
  *
- * @req REQ_SW_SECMANAGER_SECURITY_FCH_04
+ * @req REQ_SW_SYSTEM_SECURITY_FCH_04
  */
 int32_t SA_FCH_GenerateECDHKeypair(uint8_t *pubkey_out);
 
