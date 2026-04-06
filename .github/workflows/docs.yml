@@ -159,9 +159,14 @@ jobs:
           # 1. Define the flag to pass to the script (e.g., "isuzu" -> "--isuzu")
           # 2. Define the unique build directory (e.g., "customers/cpj_isuzu/.build")
 
+
           REPO_ROOT="${{ github.workspace }}"
           VARIANT_NAME="${{ matrix.variant_name }}"
-          BUILD_FLAG="--${VARIANT_NAME}"
+          if [ "$VARIANT_NAME" = "platform" ]; then
+            BUILD_FLAG=""
+          else
+            BUILD_FLAG="--${VARIANT_NAME}"
+          fi
 
           case "$VARIANT_NAME" in
             nissan|msil|isuzu|byd|gwm|chery|jetour)
