@@ -1,0 +1,43 @@
+# Copyright (C) 2026 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+parameters:
+  - name: VARIANT
+    type: object
+    default: ''
+
+jobs:
+  - job: download_rbadas_stil_${{ parameters.VARIANT.name }}_job
+    pool:
+      name: $(default_pool)
+    workspace:
+      clean: all
+    container: default_image
+    steps:
+      - bash: |
+          set -e
+          ARTIFACTORY_WILDCARD_PATH=${{ parameters.VARIANT.et_container_generation.download.stil_img_path }}
+          DOWNLOAD_DIR="$(Build.ArtifactStagingDirectory)/downloaded_artifacts/${{ parameters.VARIANT.name }}_stil"
+          mkdir -p "$DOWNLOAD_DIR"
+          export CI=true
+          jf rt download \
+            --url="$ARTIFACTORY02_SERVER_URL" \
+            --user="$ARTIFACTORY02_USER" \
+            --password="$ARTIFACTORY02_TOKEN" \
+            --flat=true \
+            "$ARTIFACTORY_WILDCARD_PATH" "$DOWNLOAD_DIR/"
+          echo "✅ STIL artifacts prepared successfully!"
+        env:
+          ARTIFACTORY02_SERVER_URL: https://artifactory-02.boschdevcloud.com/artifactory/
+          ARTIFACTORY02_USER: $(technical-user-name-artifactory-02)
+          ARTIFACTORY02_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        displayName: 'Download STIL artifacts from Artifactory'
+      - task: Cache@2
+        inputs:
+          key: 'rbadas_stil_${{ parameters.VARIANT.name }}_v$(Build.BuildId)'
+          path: $(Build.ArtifactStagingDirectory)/downloaded_artifacts/${{ parameters.VARIANT.name }}_stil
+          cacheHitVar: 'CACHE_HIT_STIL'
