@@ -1100,7 +1100,18 @@ static int32_t max96722_pipe_config(deserial_info_t *deserial_if, pipe_info_t *p
 					deserial_if->index, deserial_if->deserial_name);
 				return -RET_ERROR;
 			}
-			pdata_pipe_copy[3] = PIPE_MAP_TO_CSI1;
+			if(i < 2)
+			{
+				pdata_pipe_copy[3] = PIPE_MAP_TO_CSI1;
+			}
+			else if((i < 4) && (i >= 2))
+			{
+				pdata_pipe_copy[3] = PIPE_MAP_TO_CSI2;
+			}
+			else
+			{
+				vin_err("cannot find pipe:%d \n", i);
+			}
 			ret = vin_write_array(deserial_if->bus_num, deserial_if->deserial_addr,
 							REG16_VAL8, setting_size, pdata_pipe_copy);
 			if (ret < 0) {
@@ -1144,14 +1155,14 @@ static int32_t max96722_pipe_config(deserial_info_t *deserial_if, pipe_info_t *p
 		}
 	}
 	/* superframe if 4a_2x2/4b_2x2 */
-	if (phy_mode >= 2U) {
-		ret = max96722_pipe_con_config(deserial_if);
-		if (ret < 0) {
-			vin_err("deserial%d %s pipe con config fail\n",
-				deserial_if->index, deserial_if->deserial_name);
-			return ret;
-		}
-	}
+	// if (phy_mode >= 2U) {
+	// 	ret = max96722_pipe_con_config(deserial_if);
+	// 	if (ret < 0) {
+	// 		vin_err("deserial%d %s pipe con config fail\n",
+	// 			deserial_if->index, deserial_if->deserial_name);
+	// 		return ret;
+	// 	}
+	// }
 	ret = hb_vin_i2c_write_reg16_data8(deserial_if->bus_num, deserial_if->deserial_addr,
 					   PIPE_ENABLE_REG, val);
 	if (ret < 0)
