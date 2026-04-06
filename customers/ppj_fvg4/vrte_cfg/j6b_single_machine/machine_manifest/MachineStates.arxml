@@ -51,7 +51,7 @@
                     </MODE-DECLARATION>
                   </MODE-DECLARATIONS>
                 </MODE-DECLARATION-GROUP>
-                <MODE-DECLARATION-GROUP>
+                <!-- <MODE-DECLARATION-GROUP>
                   <SHORT-NAME>PlatformFG</SHORT-NAME>
                   <ADMIN-DATA>
                     <SDGS>
@@ -72,7 +72,7 @@
                       <SHORT-NAME>Verify</SHORT-NAME>
                     </MODE-DECLARATION>
                   </MODE-DECLARATIONS>
-                </MODE-DECLARATION-GROUP>
+                </MODE-DECLARATION-GROUP> -->
                 <MODE-DECLARATION-GROUP>
                   <SHORT-NAME>UpdateFG</SHORT-NAME>
                   <ADMIN-DATA>

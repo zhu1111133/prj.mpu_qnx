@@ -37,10 +37,10 @@
                       <SHORT-NAME>RP_DiagnosticMonitor_CM</SHORT-NAME>
                       <REQUIRED-INTERFACE-TREF DEST="DIAGNOSTIC-MONITOR-INTERFACE">/RB/VRTE/StateManagement/DiagnosticMonitor</REQUIRED-INTERFACE-TREF>
                     </R-PORT-PROTOTYPE>
-                    <R-PORT-PROTOTYPE>
+                    <!-- <R-PORT-PROTOTYPE>
                       <SHORT-NAME>RP_DiagnosticMonitor_PlatformFG</SHORT-NAME>
                       <REQUIRED-INTERFACE-TREF DEST="DIAGNOSTIC-MONITOR-INTERFACE">/RB/VRTE/StateManagement/DiagnosticMonitor</REQUIRED-INTERFACE-TREF>
-                    </R-PORT-PROTOTYPE>
+                    </R-PORT-PROTOTYPE> -->
                   </PORTS>
                   <INTERNAL-BEHAVIORS>
                     <ADAPTIVE-SWC-INTERNAL-BEHAVIOR>
@@ -88,7 +88,7 @@
                             </DIAGNOSTIC-EVENT-NEEDS>
                           </SERVICE-NEEDS>
                         </SWC-SERVICE-DEPENDENCY>
-                        <SWC-SERVICE-DEPENDENCY>
+                        <!-- <SWC-SERVICE-DEPENDENCY>
                           <SHORT-NAME>SwcServiceDependency_3</SHORT-NAME>
                           <ASSIGNED-PORTS>
                             <ROLE-BASED-PORT-ASSIGNMENT>
@@ -101,7 +101,7 @@
                               <SHORT-NAME>DiagnosticEventNeeds</SHORT-NAME>
                             </DIAGNOSTIC-EVENT-NEEDS>
                           </SERVICE-NEEDS>
-                        </SWC-SERVICE-DEPENDENCY>
+                        </SWC-SERVICE-DEPENDENCY> -->
                       </SERVICE-DEPENDENCYS>
                     </ADAPTIVE-SWC-INTERNAL-BEHAVIOR>
                   </INTERNAL-BEHAVIORS>
