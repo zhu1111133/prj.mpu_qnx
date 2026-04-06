@@ -34,8 +34,8 @@ Authentication Workflow
 The authentication process is divided into phases:
 
 **PART 1: One-Time Provisioning**
-   * OmniVision global public key is hardcoded in the ECU software
-   * No runtime provisioning required for global public key
+   * OmniVision global public key is stored in the platform keyimage and fetched at runtime
+   * No compile-time embedding of the CA key in ECU software
 
 **PART 2: Sensor Authentication (Every Power Cycle)**
    1. Read and verify sensor certificate from sensor OTP
@@ -62,15 +62,16 @@ After power up or reset, host CPU (MPC4 ECU) shall read and verify the sensor ce
 
 Sensor Certificate Authentication:
     The sensor certificate is signed using OmniVision's global Private Key.
-    The host CPU must authenticate the sensor certificate by verifying it using OmniVision's global Public Key.
+    The host CPU must authenticate the sensor certificate by verifying it using OmniVision's global Public Key,
+    which is fetched at runtime from the platform keyimage partition.
     The sensor certificate contains a **public key unique to the individual device**, which will be used for key exchange authentication.
 
 Security Assurance:
-    This authentication mechanism ensures that only sensors with valid, OmniVision-signed certificates are trusted, 
+    This authentication mechanism ensures that only sensors with valid, OmniVision-signed certificates are trusted,
     preventing the use of unauthorized or counterfeit sensors.
 
 .. req-sw:: Sensor Certificate Verification on Power-Up or Reset.
-   :id: REQ_SW_SECMANAGER_SECURITY_FCH_01
+   :id: REQ_SW_SYSTEM_SECURITY_FCH_01
    :da_safety_integrity: QM
    :da_test_platform: BSW_HoL, Review
    :da_general_comment: Reviewed with DBE6KOR and KAK8KOR
@@ -83,26 +84,49 @@ Security Assurance:
 
    The security manager shall verify the sensor certificate.
 
+.. req-sw:: Sensor Certificate Verification Failure Handling.
+   :id: REQ_SW_SYSTEM_SECURITY_FCH_09
+   :da_safety_integrity: QM
+   :da_test_platform: BSW_HoL, Review
+   :da_general_comment:
+   :derives: REQ_SW_SYSTEM_SECURITY_FCH_01
+   :da_safety_relevance: No
+   :da_security_relevance: Yes
+   :da_status: draft
+   :da_verification_criteria:
+   :da_cfr_index: Low
+
+   If sensor certificate verification fails (invalid signature, DER parse error, or CA key
+   unavailable), the security manager shall abort the authentication sequence, log the failure
+   with error code ``SA_FCH_ERR_CERT_INVALID`` or ``SA_FCH_ERR_KEYIMAGE_FAILED``, and shall
+   not proceed to SSK generation. The camera application shall be notified so that streaming
+   is not started.
+
 Secure Key Storage
 ----------------------------------------------------------------------------------------
     After successful certificate verification, the host shall securely store security keys in RPMB (Replay Protected Memory Block).
+
+    **Keys stored in keyimage (fetched at runtime):**
+
+    * **OmniVision Global Public Key**: Stored in the platform keyimage partition and
+      fetched at runtime by the Security Component via ``fch_load_ov_ca_cert_from_keyimage()``.
+      This eliminates the need to rebuild ECU firmware when the CA certificate is updated
+      and isolates the CA key from the application binary.
+      The keyimage is a secure, integrity-protected firmware partition managed by the BSP.
 
     **Keys to be stored in RPMB:**
 
     * **Sensor Certificate** (X.509v3 DER encoded, max 344 bytes): Contains SECP256R1 public key unique per device
     * **Sensor UID** (48-bit): Used for AKEY and RSKEY generation
 
-    **Keys hardcoded in software:**
-
-    * **OmniVision Global Public Key**: Hardcoded in ECU software (obtained from OmniVision FAE during development)
-
     .. note::
-       OmniVision global public key is hardcoded in the software as it is a static value obtained from supplier.
-       Sensor-specific keys (certificate and UID) are stored in RPMB after runtime verification by calling the injection APIs internally.
+       OmniVision global public key is stored in and fetched from the platform keyimage at runtime.
+       This replaces the previous design where the key was hardcoded in ECU software source code.
+       Sensor-specific keys (certificate and UID) continue to be stored in RPMB after runtime verification.
        A-core to HSM communication via OP-TEE for certificate verification.
 
 .. req-sw:: Store verified security keys in RPMB.
-   :id: REQ_SW_SECMANAGER_SECURITY_FCH_02
+   :id: REQ_SW_SYSTEM_SECURITY_FCH_02
    :da_safety_integrity: QM
    :derives:
    :da_test_platform: Review
@@ -114,6 +138,23 @@ Secure Key Storage
    :da_cfr_index: Low
 
    The security manager shall securely store sensor certificate and UID in RPMB memory.
+
+.. req-sw:: RPMB Key Storage Failure Handling.
+   :id: REQ_SW_SYSTEM_SECURITY_FCH_10
+   :da_safety_integrity: QM
+   :derives: REQ_SW_SYSTEM_SECURITY_FCH_02
+   :da_test_platform: Review
+   :da_general_comment:
+   :da_safety_relevance: No
+   :da_security_relevance: Yes
+   :da_status: draft
+   :da_verification_criteria:
+   :da_cfr_index: Low
+
+   If the security manager fails to write the sensor certificate or UID to RPMB (e.g., RPMB
+   write error or authentication failure), it shall log the error, shall not cache the keys
+   in unprotected memory, and shall abort the current authentication sequence. The failure
+   shall be reported to the camera application.
 
 ECDH Key Pair Generation
 ----------------------------------------------------------------------------------------
@@ -127,7 +168,7 @@ ECDH Key Pair Generation
        Implementation may use HSM or OP-TEE for secure key generation.
 
 .. req-sw:: Generate ECDH key pair.
-   :id: REQ_SW_SECMANAGER_SECURITY_FCH_03
+   :id: REQ_SW_SYSTEM_SECURITY_FCH_03
    :da_safety_integrity: QM
    :derives:
    :da_test_platform: Review
@@ -140,6 +181,23 @@ ECDH Key Pair Generation
 
    The security manager shall generate ECDH key pair for secure communication.
 
+.. req-sw:: ECDH Key Pair Generation Failure Handling.
+   :id: REQ_SW_SYSTEM_SECURITY_FCH_11
+   :da_safety_integrity: QM
+   :derives: REQ_SW_SYSTEM_SECURITY_FCH_03
+   :da_test_platform: Review
+   :da_general_comment:
+   :da_safety_relevance: No
+   :da_security_relevance: Yes
+   :da_status: draft
+   :da_verification_criteria:
+   :da_cfr_index: Low
+
+   If the HSM fails to generate the ECDH key pair (``SA_FCH_ERR_HSM_FAILED``), the security
+   manager shall not proceed to share any public key with the sensor, shall invalidate any
+   partial HSM key handle, and shall report the failure to the camera application. The
+   authentication sequence shall be aborted.
+
 Sensor ECDH Public Key Verification
 ----------------------------------------------------------------------------------------
     The host shall verify the sensor's ECDH public key signature using the sensor's public key 
@@ -147,7 +205,7 @@ Sensor ECDH Public Key Verification
 
     **Verification Process:**
 
-    1. Retrieve sensor's certificate public key (stored in RPMB as per REQ_SW_SECMANAGER_SECURITY_FCH_02)
+    1. Retrieve sensor's certificate public key (stored in RPMB as per REQ_SW_SYSTEM_SECURITY_FCH_02)
     2. Read sensor's ECDH public key and its signature from sensor
     3. Verify the signature using the certificate public key
     4. Validate the ECDH public key is a valid point on SECP256R1 curve
@@ -163,7 +221,7 @@ Sensor ECDH Public Key Verification
        This ensures the sensor's identity cannot be cloned or transferred.
 
 .. req-sw:: Verify sensor ECDH public key signature.
-   :id: REQ_SW_SECMANAGER_SECURITY_FCH_04
+   :id: REQ_SW_SYSTEM_SECURITY_FCH_04
    :da_safety_integrity: QM
    :derives:
    :da_test_platform: Review
@@ -175,6 +233,23 @@ Sensor ECDH Public Key Verification
    :da_cfr_index: Low
 
    The security manager shall verify sensor ECDH public key signature using sensor certificate public key.
+
+.. req-sw:: Sensor ECDH Public Key Signature Verification Failure Handling.
+   :id: REQ_SW_SYSTEM_SECURITY_FCH_12
+   :da_safety_integrity: QM
+   :derives: REQ_SW_SYSTEM_SECURITY_FCH_04
+   :da_test_platform: Review
+   :da_general_comment:
+   :da_safety_relevance: No
+   :da_security_relevance: Yes
+   :da_status: draft
+   :da_verification_criteria:
+   :da_cfr_index: Low
+
+   If the sensor ECDH public key signature verification fails (``SA_FCH_ERR_ECDH_VERIFY_FAILED``),
+   indicating a possible man-in-the-middle attack or sensor tampering, the security manager
+   shall discard the unverified public key, zero any internal copy, abort the SSK generation
+   sequence, and report the failure to the camera application. Streaming shall not be started.
 
 Random Parameters Generation
 ----------------------------------------------------------------------------------------
@@ -193,7 +268,7 @@ Generate NONCE and IV using TRNG:
        Implementation may use ``hb_get_hwrng()`` for hardware random number generation.
 
 .. req-sw:: Generate NONCE and IV using TRNG.
-   :id: REQ_SW_SECMANAGER_SECURITY_FCH_05
+   :id: REQ_SW_SYSTEM_SECURITY_FCH_05
    :da_safety_integrity: QM
    :derives:
    :da_test_platform: Review
@@ -206,11 +281,28 @@ Generate NONCE and IV using TRNG:
 
    The security manager shall generate 128-bit NONCE and 96-bit IV using TRNG.
 
+.. req-sw:: TRNG Generation Failure Handling.
+   :id: REQ_SW_SYSTEM_SECURITY_FCH_13
+   :da_safety_integrity: QM
+   :derives: REQ_SW_SYSTEM_SECURITY_FCH_05
+   :da_test_platform: Review
+   :da_general_comment:
+   :da_safety_relevance: No
+   :da_security_relevance: Yes
+   :da_status: draft
+   :da_verification_criteria:
+   :da_cfr_index: Low
+
+   If the hardware TRNG fails to generate the NONCE or IV (``SA_FCH_ERR_TRNG_FAILED``), the
+   security manager shall not use any partial or previously generated random value as a
+   substitute, shall zero the output buffers, abort the authentication sequence, and report
+   the failure to the camera application. Streaming shall not be started.
+
 Shared Secret Computation
 ----------------------------------------------------------------------------------------
    Using the ECDH key exchange mechanism, both the host and sensor shall compute a shared secret using their private key and the other's public key.
     The shared SSK (Secret Session Key) is calculated as follows:
-        1. Host and sensor generate their own ECDH key pair (private and public keys) as per REQ_SW_SECMANAGER_SECURITY_FCH_03.
+        1. Host and sensor generate their own ECDH key pair (private and public keys) as per REQ_SW_SYSTEM_SECURITY_FCH_03.
         2. The host and sensor exchange their ECDH public keys securely.
         3. The host computes the shared secret using its private key and the sensor's public key; the sensor computes the shared secret using its private key and the host's public key.
         4. The resulting shared secret is then passed through a Key Derivation Function (KDF) to derive the final SSK used for symmetric encryption(GMAC Authentication).
@@ -220,7 +312,7 @@ Shared Secret Computation
     (AKEY and RSKEY) required for GMAC frame authentication.
 
 .. req-sw:: Compute Shared Secret Key (SSK).
-   :id: REQ_SW_SECMANAGER_SECURITY_FCH_07
+   :id: REQ_SW_SYSTEM_SECURITY_FCH_07
    :da_safety_integrity: QM
    :derives:
    :da_test_platform: Review
@@ -232,6 +324,24 @@ Shared Secret Computation
    :da_cfr_index: Low
 
    The security manager shall compute Shared Secret Key (SSK) for secure communication.
+
+.. req-sw:: SSK Computation Failure Handling.
+   :id: REQ_SW_SYSTEM_SECURITY_FCH_14
+   :da_safety_integrity: QM
+   :derives: REQ_SW_SYSTEM_SECURITY_FCH_07
+   :da_test_platform: Review
+   :da_general_comment:
+   :da_safety_relevance: No
+   :da_security_relevance: Yes
+   :da_status: draft
+   :da_verification_criteria:
+   :da_cfr_index: Low
+
+   If the ECDH shared secret computation or the SHA-256 KDF derivation of AKEY/RSKEY fails
+   (``SA_FCH_ERR_SSK_COMPUTE_FAILED`` or ``SA_FCH_ERR_HSM_FAILED``), the security manager
+   shall zero all intermediate secret material (SSK, KDF input buffer), shall not import any
+   partial key into the HSM, abort the SSK generation sequence, and report the failure to
+   the camera application. Streaming shall not be started.
 
 Frame Authentication with GMAC
 ----------------------------------------------------------------------------------------
@@ -278,7 +388,7 @@ Frame Authentication with GMAC
     (``ROWS - [BYTES_TO_GMAC / BPR]``) is first computed and used if calculated SR2G exceeds it.
 
 .. req-sw:: Authenticate video frames using GMAC.
-   :id: REQ_SW_SECMANAGER_SECURITY_FCH_08
+   :id: REQ_SW_SYSTEM_SECURITY_FCH_08
    :da_safety_integrity: QM
    :derives:
    :da_test_platform: Review
@@ -290,6 +400,27 @@ Frame Authentication with GMAC
    :da_cfr_index: Low
 
    The security manager shall authenticate each video frame by calculating and verifying 128-bit GMAC tag.
+
+.. req-sw:: Frame Authentication Failure Handling.
+   :id: REQ_SW_SYSTEM_SECURITY_FCH_15
+   :da_safety_integrity: QM
+   :derives: REQ_SW_SYSTEM_SECURITY_FCH_08
+   :da_test_platform: Review
+   :da_general_comment:
+   :da_safety_relevance: No
+   :da_security_relevance: Yes
+   :da_status: draft
+   :da_verification_criteria:
+   :da_cfr_index: Low
+
+   If the GMAC tag of a received video frame does not match the locally computed tag
+   (``SA_FCH_ERR_FRAME_AUTH_FAILED``), the security manager shall discard the
+   unauthenticated frame, log the failure with the current frame number, and notify the
+   camera application. On repeated consecutive failures, the security manager shall trigger
+   SSK rotation or halt streaming as configured by the camera application policy.
+   Additionally, if the frame counter approaches the ``ssk_fc`` limit
+   (``SA_FCH_ERR_SSK_ROTATION_NEEDED``), the security manager shall proactively initiate
+   SSK update before the limit is reached to avoid an SSK expiry condition.
 
 
 Glossary
