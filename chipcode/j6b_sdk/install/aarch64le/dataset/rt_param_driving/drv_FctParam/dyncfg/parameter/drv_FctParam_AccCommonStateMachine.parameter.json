@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AccCommonStateMachine Configuration values",
+  "description": "Configuration values for drv_FctParam_AccCommonStateMachine",
+  "package": "drv_FctParam_AccCommonStateMachine",
+  "required": [
+    "conditionEscActiveBypass",
+    "conditionEscTimerBypass",
+    "conditionReversibleFailureBypass",
+    "accMode",
+    "accStandStillActivationMode",
+    "timeAbsDeactivationACC",
+    "timeEscDeactivationAcc",
+    "timeAsrDeactivationACC",
+    "timeInBrakeOnlyModeMaxACC",
+    "timeInStandSecureMaxACC",
+    "timeInInitACC",
+    "gasPedalPressedDetectionThresholdACC",
+    "timeInFadeout",
+    "roadSlopeTooHighActivationACC",
+    "roadSlopeTooLowActivationACC",
+    "timeRoadSlopeTooHighActivationACC",
+    "timeRoadSlopeTooLowActivationACC",
+    "vehicleSpeedThresholdRoadSlopeActivationACC",
+    "roadSlopeTooHighDeactivationACC",
+    "roadSlopeTooLowDeactivationACC",
+    "timeRoadSlopeTooHighDeactivationACC",
+    "timeRoadSlopeTooLowDeactivationACC",
+    "vehicleSpeedRoadSlopeDeactivationACC"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "conditionEscActiveBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_conditionEscActiveBypass 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "conditionEscTimerBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_conditionEscTimerBypass 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "conditionReversibleFailureBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_conditionReversibleFailureBypass 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "accMode": {
+      "enum": [
+        "base",
+        "stopAndGo"
+      ],
+      "description": "@Class(A) #P_accMode 0: base, 1: stopAndGo"
+    },
+    "accStandStillActivationMode": {
+      "enum": [
+        "singleActivationStrategy",
+        "doubleActivationStrategy"
+      ],
+      "description": "@Class(A) #P_accStandStillActivationMode 0: singleActivationStrategy, 1: doubleActivationStrategy"
+    },
+    "timeAbsDeactivationACC": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_timeAbsDeactivationACC Duration of an ABS event that will lead ACC deactivation"
+    },
+    "timeEscDeactivationAcc": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_timeEscDeactivationAcc Duration of an ESC event that will lead ACC deactivation"
+    },
+    "timeAsrDeactivationACC": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_timeAsrDeactivationACC Duration of an ASR event that will lead ACC deactivation"
+    },
+    "timeInBrakeOnlyModeMaxACC": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_timeInBrakeOnlyModeMaxACC Duration in Brake-Only mode"
+    },
+    "timeInStandSecureMaxACC": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_timeInStandSecureMaxACC Duration in Brake-Only mode"
+    },
+    "timeInInitACC": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_timeInInitACC Minimum duration the state machine will remain in init state"
+    },
+    "gasPedalPressedDetectionThresholdACC": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "percent",
+      "description": "@Class(A) #P_gasPedalPressedDetectionThresholdACC The parameter defines a minimum threshold for the gas pedal to be recognised as depressed."
+    },
+    "timeInFadeout": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_timeInFadeout time spent in fadeout until it is finished"
+    },
+    "roadSlopeTooHighActivationACC": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "percent",
+      "description": "@Class(A) #P_roadSlopeTooHighActivationACC too high road slope that will lead ACC activation prevention"
+    },
+    "roadSlopeTooLowActivationACC": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "percent",
+      "description": "@Class(A) #P_roadSlopeTooLowActivationACC too low road slope that will lead ACC activation prevention"
+    },
+    "timeRoadSlopeTooHighActivationACC": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_timeRoadSlopeTooHighActivationACC time for which the road slope is too high road slope that will lead ACC activation prevention"
+    },
+    "timeRoadSlopeTooLowActivationACC": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_timeRoadSlopeTooLowActivationACC time for which the road slope is too low road slope that will lead ACC activation prevention"
+    },
+    "vehicleSpeedThresholdRoadSlopeActivationACC": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) #P_vehicleSpeedThresholdRoadSlopeActivationACC lower speed limit that will lead ACC activation prevention in combination with road slope"
+    },
+    "roadSlopeTooHighDeactivationACC": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "percent",
+      "description": "@Class(A) #P_roadSlopeTooHighDeactivationACC too high road slope that will lead ACC brake only mode"
+    },
+    "roadSlopeTooLowDeactivationACC": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "percent",
+      "description": "@Class(A) #P_roadSlopeTooLowDeactivationACC too low road slope that will lead ACC brake only mode"
+    },
+    "timeRoadSlopeTooHighDeactivationACC": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_timeRoadSlopeTooHighDeactivationACC time for which the road slope is too high road slope that will lead ACC brake only mode"
+    },
+    "timeRoadSlopeTooLowDeactivationACC": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_timeRoadSlopeTooLowDeactivationACC time for which the road slope is too low road slope that will lead ACC brake only mode"
+    },
+    "vehicleSpeedRoadSlopeDeactivationACC": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) #P_vehicleSpeedRoadSlopeDeactivationACC lower speed limit that will lead ACC brake only mode in combination with road slope"
+    }
+  }
+}

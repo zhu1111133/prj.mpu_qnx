@@ -1,0 +1,706 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AlcLcr Configuration values",
+  "description": "Configuration values for drv_FctParam_AlcLcr",
+  "package": "drv_FctParam_AlcLcr",
+  "required": [
+    "highwayEntryPriority",
+    "highwayExitPriority",
+    "tadPriority",
+    "starPriority",
+    "olaPriority",
+    "basePriority",
+    "roarPriority",
+    "rtlPriority",
+    "liladPriority",
+    "rtlPremiumPriority",
+    "highwayEntryEnabled",
+    "highwayExitEnabled",
+    "tadEnabled",
+    "starEnabled",
+    "olaEnabled",
+    "baseEnabled",
+    "roarEnabled",
+    "rtlEnabled",
+    "liladEnabled",
+    "rtlPremiumEnabled",
+    "lcrToOuterLaneAllowed",
+    "lcrToInnerLaneAllowed",
+    "lcrDrivingSenseLeftMax",
+    "lcrTimeout",
+    "lcrLockoutStandard",
+    "lcrLockoutLost",
+    "lcrLockoutManoueuvre",
+    "lcrLockoutOverridden",
+    "lcrOverridesEnabled",
+    "lcrSuppressionEnabled",
+    "lcrSuppressionDebounceTrue",
+    "lcrSuppressionDebounceFalse",
+    "lcrLockoutEnabled",
+    "lcrDebounce",
+    "lcrMinDuration",
+    "lcrLockoutAlcAbort",
+    "lcrAlcPremiumWithGaze",
+    "driverGazingDebounceTime",
+    "lcrFrontAndEgoTimeGapThreshold",
+    "lcrFrontAndEgoTtcThreshold",
+    "lcrFrontObjectSpeedDiffThreshold",
+    "lcrEarlyRecommendLookahead",
+    "lcrAlcTrafficHandedness",
+    "lcrLaneFeasibleSelector",
+    "lcrCollisionProbabilityThreshold",
+    "baseMaxAccObjectRange",
+    "baseVHystOuter_StartLCR",
+    "baseVHystInner_StartLCR",
+    "baseVHystOuter_ContinueLCR",
+    "baseVHystInner_ContinueLCR",
+    "baseVLaneChangeDeltaMin",
+    "roarEgoVelocityScalingFactor",
+    "roarEgoVelocityDeltaThreshold",
+    "roarPo0RelativeVelocity",
+    "roarOuterLaneRelativeVelocity",
+    "roarMinTtcThreshold",
+    "roarOuterLaneMinDx",
+    "starWaitTimer",
+    "starLineTypeDashedValidityDuration",
+    "starLineTypeSolidValidityDuration",
+    "starRecommendedDebouncedTimer",
+    "starNotRecommendedDebouncedTimer",
+    "rtlOvertakeWaitTimeMax",
+    "rtlOvertakeSuggestionTime",
+    "rtlAcceptanceTimerMax",
+    "liladDistanceDrivenMin",
+    "liladDistanceDrivenMax",
+    "tadGapSearchWindowLength",
+    "tadGapSearchWindowLengthNonHighway",
+    "tadDebounceToFalse",
+    "tadRecommendationCountMax",
+    "rtlPremiumOvertakeWaitTimeMax",
+    "rtlPremiumOvertakeSuggestionTime",
+    "rtlPremiumOvertakeDistance",
+    "rtlPremiumDxGate",
+    "rtlPremiumOvertakeStartDxMin",
+    "highwayExitBypass",
+    "highwayExitZone1DistanceRange",
+    "highwayExitZone2DistanceRange",
+    "highwayExitZone3DistanceRange",
+    "highwayExitZone4DistanceRange",
+    "highwayExitZone1WaitDuration",
+    "highwayExitZone2WaitDuration",
+    "highwayExitZone3WaitDuration",
+    "highwayExitTtcUpperThreshold",
+    "highwayExitResumeButtonTimer",
+    "highwayExitAgaZone",
+    "highwayExitCrossedDebounce",
+    "olaWaitTimer",
+    "olaLineTypeSolidValidityDuration",
+    "olaLineTypeDashedValidityDuration",
+    "olaFrontAndEgoTtcUpperThreshold",
+    "olaRecommendedDebouncedTimer",
+    "olaNotRecommendedDebouncedTimer"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "highwayEntryPriority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) How urgent is the highwayEntry request, between [0, 100]. Higher is more urgent"
+    },
+    "highwayExitPriority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) How urgent is the highway exit request, between [0, 100]. Higher is more urgent"
+    },
+    "tadPriority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) How urgent is the tad request, between [0, 100]. Higher is more urgent"
+    },
+    "starPriority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) How urgent is the star request, between [0, 100]. Higher is more urgent"
+    },
+    "olaPriority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) How urgent is the outerLaneAdherence request, between [0, 100]. Higher is more urgent"
+    },
+    "basePriority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) How urgent is the Base request, between [0, 100]. Higher is more urgent"
+    },
+    "roarPriority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) How urgent is the roar request, between [0, 100]. Higher is more urgent"
+    },
+    "rtlPriority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) How urgent is the rtl request, between [0, 100]. Higher is more urgent"
+    },
+    "liladPriority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) How urgent is the lilad request, between [0, 100]. Higher is more urgent"
+    },
+    "rtlPremiumPriority": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) How urgent is the RTL premium request, between [0, 100]. Higher is more urgent"
+    },
+    "highwayEntryEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Enable or disable the highway entry recommendation"
+    },
+    "highwayExitEnabled": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) highway exit enable 0 : Disabled 1 : take left highway exit 2 : take right highway exit"
+    },
+    "tadEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Enable or disable Try Again Driver Recommendation"
+    },
+    "starEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Parameter for the minimum distance to Outer Lane ACC target object to allow lane change suggestion"
+    },
+    "olaEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) enable OuterLaneAdherence"
+    },
+    "baseEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Enable or disable Base LCR"
+    },
+    "roarEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Parameter for the minimum distance to Outer Lane ACC target object to allow lane change suggestion"
+    },
+    "rtlEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Enable or disable RTL overtake"
+    },
+    "liladEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Enable or disable Leave Innermost Lane After Distance (LILAD)"
+    },
+    "rtlPremiumEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Enable or disable RTL premium"
+    },
+    "lcrToOuterLaneAllowed": {
+      "type": "boolean",
+      "description": "@Class(A) Selects whether an LCR is allowed to the outer lane or not"
+    },
+    "lcrToInnerLaneAllowed": {
+      "type": "boolean",
+      "description": "@Class(A) Selects whether an LCR is allowed to the inner lane or not"
+    },
+    "lcrDrivingSenseLeftMax": {
+      "type": "integer",
+      "minimum": -128,
+      "maximum": 127,
+      "description": "@Class(A) Upper threshold for driving sense in left handed traffic"
+    },
+    "lcrTimeout": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum time for a single LCR to be shown"
+    },
+    "lcrLockoutStandard": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Lockout when LCR is normally ended by timeout"
+    },
+    "lcrLockoutLost": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Lockout when LCR suggestion direction changed, so the current accepted LCR is lost"
+    },
+    "lcrLockoutManoueuvre": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Lockout LCR when ALC is completed or driver override"
+    },
+    "lcrLockoutOverridden": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Lockout LCR when ALC is overridden"
+    },
+    "lcrOverridesEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Enable or disable LCR overrides"
+    },
+    "lcrSuppressionEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Enable or disable the LCR suppression algorithm output to HMI"
+    },
+    "lcrSuppressionDebounceTrue": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Time to debounce a suppression from false to true"
+    },
+    "lcrSuppressionDebounceFalse": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Time to debounce a suppression from true to false"
+    },
+    "lcrLockoutEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Enable or disable the LCR lockout algorithm output to HMI"
+    },
+    "lcrDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) How long a recommendation must be requested before being output"
+    },
+    "lcrMinDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Minimum duration a recommendation shall be requested for"
+    },
+    "lcrLockoutAlcAbort": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Lockout LCR when ALC is overridden"
+    },
+    "lcrAlcPremiumWithGaze": {
+      "type": "boolean",
+      "description": "@Class(A) Selects whether an alc premium is with gaze or without gaze"
+    },
+    "driverGazingDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Safety reset debounce timer for driver gazing"
+    },
+    "lcrFrontAndEgoTimeGapThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Star/OuterLaneAdherence Time gap threshold between ego and front object"
+    },
+    "lcrFrontAndEgoTtcThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Star/OuterLaneAdherence TTC threshold for front object"
+    },
+    "lcrFrontObjectSpeedDiffThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Star/OuterLaneAdherence delta speed between set speed and front vehicle speed"
+    },
+    "lcrEarlyRecommendLookahead": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) LCR considers the time ego away from the entry, begin the recommendation"
+    },
+    "lcrAlcTrafficHandedness": {
+      "enum": [
+        "leftHandTraffic",
+        "rightHandTraffic",
+        "sitTrafficHandedness"
+      ],
+      "description": "@Class(A) This is a Calibration Parameter to configure the traffic handedness for ALC, (0: Left traffic Hand, 1: Right traffic hand, 255: Traffic handedness from SIT TrafficContext)"
+    },
+    "lcrLaneFeasibleSelector": {
+      "enum": [
+        "laneFeasibility",
+        "alcCollisionProbability",
+        "predictedCollisionProbability",
+        "lateralCollisionProbability"
+      ],
+      "description": "@Class(A) This is a Calibration Parameter to configure the lcr feasibility selector (0: lane feasible, 1: alc collision probability, 2: predicted collision probability, 3: lateral collision probability)"
+    },
+    "lcrCollisionProbabilityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Lcr collision probability threshold"
+    },
+    "baseMaxAccObjectRange": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Parameter for the minimum distance to ACC target object to suggest lane change"
+    },
+    "baseVHystOuter_StartLCR": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Velocity hysteresis for outer lane when starting LCR"
+    },
+    "baseVHystInner_StartLCR": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Velocity hysteresis for inner lane when starting LCR"
+    },
+    "baseVHystOuter_ContinueLCR": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Velocity hysteresis for outer lane when continuing LCR"
+    },
+    "baseVHystInner_ContinueLCR": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Velocity hysteresis for inner lane when continuing LCR"
+    },
+    "baseVLaneChangeDeltaMin": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Velocity hysteresis for lane change to inner lane"
+    },
+    "roarEgoVelocityScalingFactor": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "@Class(A) Parameter for scaling the TTC threshold for Rear LCR against Ego Velocity"
+    },
+    "roarEgoVelocityDeltaThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Parameter for minimum difference between ACC set and ego velocities for LCR ROAR"
+    },
+    "roarPo0RelativeVelocity": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Parameter for minimum Po0 relative velocity for ROAR"
+    },
+    "roarOuterLaneRelativeVelocity": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Parameter for minimum relative velocity in outer lane for LCR ROAR"
+    },
+    "roarMinTtcThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Parameter for minimum TTC threshold for LCR ROAR"
+    },
+    "roarOuterLaneMinDx": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Parameter for the minimum distance to Outer Lane ACC target object to allow lane change suggestion"
+    },
+    "starWaitTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Parameter for star lane jump wait timer"
+    },
+    "starLineTypeDashedValidityDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Parameter for star line type dashed debounce time"
+    },
+    "starLineTypeSolidValidityDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Parameter for star line type solid debounce time"
+    },
+    "starRecommendedDebouncedTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) LCR considers the star debounced timer value"
+    },
+    "starNotRecommendedDebouncedTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) LCR considers the star debounced timer value"
+    },
+    "rtlOvertakeWaitTimeMax": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Maximum time RTL overtake will wait before outputting suggestion"
+    },
+    "rtlOvertakeSuggestionTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Time RTL Overtake will be output for"
+    },
+    "rtlAcceptanceTimerMax": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Time RTL will store the accepted LCR state"
+    },
+    "liladDistanceDrivenMin": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) ego vehicle traveled for minimum distance in innermost lane"
+    },
+    "liladDistanceDrivenMax": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) ego vehicle traveled for maximum distance in innermost lane"
+    },
+    "tadGapSearchWindowLength": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum time for Try Again Driver Recommendation to gap search"
+    },
+    "tadGapSearchWindowLengthNonHighway": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum time for Try Again Driver Recommendation to gap search for urban scenario"
+    },
+    "tadDebounceToFalse": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce time to allow TAD to persist through intermittent feasibility"
+    },
+    "tadRecommendationCountMax": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Maximum times TAD should recommend to the driver"
+    },
+    "rtlPremiumOvertakeWaitTimeMax": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Maximum time RTL premium will wait before checking for a gap"
+    },
+    "rtlPremiumOvertakeSuggestionTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Time RTL Premium will wait for a gap to return to"
+    },
+    "rtlPremiumOvertakeDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Distance within which ego is expected to overtake the origin lane ACC target"
+    },
+    "rtlPremiumDxGate": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) The distance between objects for a new object to be considered present for overtaking"
+    },
+    "rtlPremiumOvertakeStartDxMin": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) The distance at which an object loss is treated as the start of an overtake"
+    },
+    "highwayExitBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) highway exit Bypass 0 : Disabled 1 : Enabled 255 : take right highway exit based on the ACC resume button"
+    },
+    "highwayExitZone1DistanceRange": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Distance range for highway exit Zone 1. Zone 1 is the farthest from the highway exit, typically used for early detection or preparation."
+    },
+    "highwayExitZone2DistanceRange": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Distance range for highway exit Zone 2. Zone 2 is closer than Zone 1 and may be used for intermediate decision-making."
+    },
+    "highwayExitZone3DistanceRange": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Distance range for highway exit Zone 3. Zone 3 is near the exit and used for final preparations or confirmations."
+    },
+    "highwayExitZone4DistanceRange": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Distance range for highway exit Zone 4. Zone 4 is near the immediate pre-exit zone, just before the actual exit ramp or lane."
+    },
+    "highwayExitZone1WaitDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Wait duration for highway exit Zone 1. Time to wait before taking action when in Zone 1."
+    },
+    "highwayExitZone2WaitDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Wait duration for highway exit Zone 2. Time to wait before taking action when in Zone 2."
+    },
+    "highwayExitZone3WaitDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Wait duration for highway exit Zone 3. Time to wait before taking action when in Zone 3."
+    },
+    "highwayExitTtcUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Time-To-Collision (TTC) upper threshold for highway exit logic. If TTC exceeds this value, exit maneuvers may be considered safe."
+    },
+    "highwayExitResumeButtonTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Timer for resume button after highway exit is triggered. Minimum time to wait before allowing resume action."
+    },
+    "highwayExitAgaZone": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) AGA (Active Gap Approach) request trigger based on highway exit zones. Zones are defined by their distance from the highway exit: 0: No AGA request 1: AGA triggered from Zone 1 2: AGA triggered from Zone 2 3: AGA triggered from Zone 3"
+    },
+    "highwayExitCrossedDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce timer to highway exit crossed"
+    },
+    "olaWaitTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) OuterLaneAdherence wait timer duration"
+    },
+    "olaLineTypeSolidValidityDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) LCR considers a line to be solid after it's been consistently solid for this duration"
+    },
+    "olaLineTypeDashedValidityDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) LCR considers a line to be dashed after it's been consistently dashed for this duration"
+    },
+    "olaFrontAndEgoTtcUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) LCR considers maximum threshold TTC value between ego and front vehicle is non-critical."
+    },
+    "olaRecommendedDebouncedTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) LCR considers the ola debounced timer value"
+    },
+    "olaNotRecommendedDebouncedTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) LCR considers the ola debounced timer value"
+    }
+  }
+}

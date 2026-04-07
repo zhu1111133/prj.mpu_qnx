@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_McamParam_TrajCtrlReqSel Configuration values",
+  "description": "Configuration values for drv_McamParam_TrajCtrlReqSel",
+  "package": "drv_McamParam_TrajCtrlReqSel",
+  "required": [
+    "doForwardODEmgTargetComfort",
+    "doForward1PTarget",
+    "doForwardODEmgLimitEmergency",
+    "doForwardODEmgComfortLimit",
+    "doForward1PLimit",
+    "is1PAssistedAccelerationLimiterPowertrainControlDisabled",
+    "isDrivingAEBPowertrainControlDisabled"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "doForwardODEmgTargetComfort": {
+      "type": "boolean",
+      "description": "trajectory controller request selection output consider one driving emg target commands (ACF) unit: bool @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "doForward1PTarget": {
+      "type": "boolean",
+      "description": "trajectory controller request selection output consider one parking target commands unit: bool @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "doForwardODEmgLimitEmergency": {
+      "type": "boolean",
+      "description": "trajectory controller request selection output consider one driving emg limit emergency commands (AEB) unit: bool @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "doForwardODEmgComfortLimit": {
+      "type": "boolean",
+      "description": "trajectory controller request selection output consider one driving emg limit comfort commands (EST, speed limiter) unit: bool @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "doForward1PLimit": {
+      "type": "boolean",
+      "description": "trajectory controller request selection output consider one parking limit commands unit: bool @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "is1PAssistedAccelerationLimiterPowertrainControlDisabled": {
+      "type": "boolean",
+      "description": "trajectory controller request selection flag to decide whether 1P AssistedAccelerationLimiter has powertrain control unit: bool @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "isDrivingAEBPowertrainControlDisabled": {
+      "type": "boolean",
+      "description": "trajectory controller request selection flag to decide whether driving AEB has disabled powertrain control (independent of actuator constraint interface) unit: bool @Min( 0 ) @Max( 1 ) @Class(A)"
+    }
+  }
+}

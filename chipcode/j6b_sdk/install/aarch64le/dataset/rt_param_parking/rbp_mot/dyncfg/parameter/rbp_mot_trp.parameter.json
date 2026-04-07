@@ -1,0 +1,787 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values for motion control trp",
+  "description": "Configuration values for motion control trp",
+  "package": "rbp_mot_trp",
+  "required": [
+    "driveOffSxMinStopDistHysteresis",
+    "driveOffVxUpperLimitToDeactivate",
+    "driveOffAxTarByStopDistXValue",
+    "driveOffAxTarByStopDistYValue",
+    "driveOffAxTarByMaxVelocityXValue",
+    "driveOffAxTarByMaxVelocityYValue",
+    "standstillAxTar",
+    "driverBrakingAxTarOffset",
+    "controlDelayTime",
+    "controlDelayJxBlendFactor",
+    "controlDelayAxActGradientLowerLimFreezeTime",
+    "controlDelayAxActGradientLowerLim",
+    "controlDelayAxActGradient2ndOrderLowerLim",
+    "controlDelayTimeToStartFadeOut",
+    "controlDelayUseAxActFromVTarGradientPT1",
+    "controlDelayObserverModelTimeConstant",
+    "distPlanNumberJxMeanValue",
+    "axEnforcingOffsetForJerkCalcToAvoidStandstill",
+    "speedPlanJx1",
+    "speedPlanAx2",
+    "speedPlanJx3",
+    "speedPlanJx4",
+    "speedPlanAx5",
+    "speedPlanJx6",
+    "speedPlanJx1Omp",
+    "speedPlanAx2Omp",
+    "speedPlanJx3DynEscalLim",
+    "speedPlanJx6DynEscalLim",
+    "speedPlanJx6DynEscalLimGradeBasedDeceleration",
+    "speedPlanDeadZoneSmoothenFactorXValue",
+    "speedPlanDeadZoneSmoothenFactorYValue",
+    "speedPlanGrade1DecelerationJx4",
+    "speedPlanGrade1DecelerationAx5",
+    "speedPlanGrade1DecelerationJx6",
+    "speedPlanGrade1DecelerationAx7",
+    "speedPlanGrade2DecelerationJx4",
+    "speedPlanGrade2DecelerationAx5",
+    "speedPlanGrade2DecelerationJx6",
+    "speedPlanGrade2DecelerationAx7",
+    "speedPlanGrade3DecelerationJx4",
+    "speedPlanGrade3DecelerationAx5",
+    "speedPlanGrade3DecelerationJx6",
+    "speedPlanGrade3DecelerationAx7",
+    "speedPlanGrade4DecelerationJx4",
+    "speedPlanGrade4DecelerationAx5",
+    "speedPlanGrade4DecelerationJx6",
+    "speedPlanGrade4DecelerationAx7",
+    "speedPlanGrade5DecelerationJx4",
+    "speedPlanGrade5DecelerationAx5",
+    "speedPlanGrade5DecelerationJx6",
+    "speedPlanGrade5DecelerationAx7",
+    "distPlanSxMaxStopDistToReleaseXValue",
+    "distPlanSxMaxStopDistToReleaseYValue",
+    "distPlanModelOutOfRangeTimeOut",
+    "distPlanAxEmergencyStop",
+    "stopDistFilterTimeConstant",
+    "stopDistFilterSxDeltaToResetFilter",
+    "distPlanTpsSxStopDistShiftedTargetPoint",
+    "distPlanTpsSxStopDistBuffer",
+    "distPlanTpsSxStopDistToStartFadingBuffer",
+    "distPlanTpsSxStopDistToFinishFadingBuffer",
+    "distPlanJx1",
+    "distPlanAx2",
+    "distPlanJx3",
+    "distPlanAx4",
+    "distPlanT4",
+    "distPlanJx1EscalLim",
+    "distPlanAx2EscalLim",
+    "distPlanJx3EscalLim",
+    "distPlanT4EscalLim",
+    "distPlanJx1DeEscalLim",
+    "distPlanAx2DeEscalLim",
+    "distPlanJx3DeEscalLim",
+    "distPlanAx4DeEscalLim",
+    "distPlanT4DeEscalLim",
+    "distPlanJxForDeEscalAx2",
+    "distPlanRatioS12toS3ThrsForEscalJx3",
+    "distPlanRatioS123toS4ThrsForEscalT4",
+    "distPlanJx1EscalFactorPerCycle",
+    "distPlanAx2EscalFactorPerCycle",
+    "distPlanJx3EscalFactorPerCycle",
+    "distPlanT4EscalFactorPerCycle",
+    "distPlanCountEscalLimPerCycle",
+    "distPlanCountDeEscalLimPerCycle",
+    "distPlanSxStopDistModelToleranceAbsolute",
+    "distPlanSxStopDistModelTolerancePercentage",
+    "safetyLimiterVxMaxExceedTolerance",
+    "axBoosterIsEnabled",
+    "axBoosterAxMemoryCutOffThreshold",
+    "axBoosterAxMemoryStorageLimit",
+    "axBoosterAxMemoryReleaseRate",
+    "axBoosterInvPT1FilterTimeXValue",
+    "axBoosterInvPT1FilterTimeYValue"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "driveOffSxMinStopDistHysteresis": {
+      "description": "Drive State Manager (DriveOff): Hysteresis for minimum driven distance to finish drive off. (Hint: The corresponding hysteresis base parameter is called 'minMoveLength'=system-wide parameter)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "driveOffVxUpperLimitToDeactivate": {
+      "description": "Drive State Manager (DriveOff): Minimum vehicle velocity to finish driveoff.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_second"
+    },
+    "driveOffAxTarByStopDistXValue": {
+      "description": "Drive State Manager (DriveOff): Target acceleration for drive off based on remaining distance - X Axis (Remaining Distance).",
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "unit": "metre"
+    },
+    "driveOffAxTarByStopDistYValue": {
+      "description": "Drive State Manager (DriveOff): Target acceleration for drive off based on remaining distance - Y Axis (Target Acceleration).",
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "unit": "metre_per_square_second"
+    },
+    "driveOffAxTarByMaxVelocityXValue": {
+      "description": "Drive State Manager (DriveOff): Target acceleration for drive off based on maximum allowed velocity - X Axis (Max Velocity).",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "unit": "metre_per_second"
+    },
+    "driveOffAxTarByMaxVelocityYValue": {
+      "description": "Drive State Manager (DriveOff): Target acceleration for drive off based on maximum allowed velocity - Y Axis (Target Acceleration).",
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "unit": "metre_per_square_second"
+    },
+    "standstillAxTar": {
+      "description": "Drive State Manager (Standstill): Target acceleration during standstill.",
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "driverBrakingAxTarOffset": {
+      "description": "Drive State Manager (Driver Pressing Brake Pedal): offset to apply in target acceleration when driver is pressing the brake pedal.",
+      "type": "number",
+      "minimum": -10,
+      "maximum": 10,
+      "unit": "second"
+    },
+    "controlDelayTime": {
+      "description": "Control Delay: Control delay time for distance planning.",
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "unit": "second"
+    },
+    "controlDelayJxBlendFactor": {
+      "description": "Control Delay: Blending factor for jerk in calculating the control delay.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "controlDelayAxActGradientLowerLimFreezeTime": {
+      "description": "Control Delay: Time to freeze the gradient limitation of aActual for control delay.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5000,
+      "unit": "milli_second"
+    },
+    "controlDelayAxActGradientLowerLim": {
+      "description": "Control Delay: Lower gradient limit for aActual used in control delay.",
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "controlDelayAxActGradient2ndOrderLowerLim": {
+      "description": "Control Delay: 2nd order lower of gradient limit for aActual used in control delay.",
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "controlDelayTimeToStartFadeOut": {
+      "description": "Control Delay: Time to start fading out the control delay.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "controlDelayUseAxActFromVTarGradientPT1": {
+      "description": "Control Delay:  Switch to enable controlDelay to use AxActual from PT1-filtered vTarGradient.",
+      "type": "boolean"
+    },
+    "controlDelayObserverModelTimeConstant": {
+      "description": "Control Delay ObserverModel: Time constant for the PT1 filter applied to vTarGradient (PT1-filtered vTarGradient is used as aActual in Control Delay calculation).",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "second"
+    },
+    "distPlanNumberJxMeanValue": {
+      "description": "Control Delay (Jerk Mean Value): Number of previous jerk values to be considered for calculating mean value.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "axEnforcingOffsetForJerkCalcToAvoidStandstill": {
+      "description": "(Common for Speed- and Distance Planing): Acceleration Offset [m/s2] to enforce the resulting calculated jerk (used to calculate the necessary jerk to avoid standstill)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second"
+    },
+    "speedPlanJx1": {
+      "description": "Speed Planning (Transition Trajectory): jx1 value for speed planning.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "speedPlanAx2": {
+      "description": "Speed Planning (Transition Trajectory): ax2 value for speed planning.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second"
+    },
+    "speedPlanJx3": {
+      "description": "Speed Planning (Transition Trajectory): jx3 value for speed planning.",
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "speedPlanJx4": {
+      "description": "Speed Planning (Transition Trajectory): jx4 value for speed planning.",
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "speedPlanAx5": {
+      "description": "Speed Planning (Transition Trajectory): ax5 value for speed planning.",
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "speedPlanJx6": {
+      "description": "Speed Planning (Transition Trajectory): jx6 value for speed planning.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "speedPlanJx1Omp": {
+      "description": "Speed Planning (Transition Trajectory): jx1 value for speed planning when OMP trigger is active.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "speedPlanAx2Omp": {
+      "description": "Speed Planning (Transition Trajectory): ax2 value for speed planning when OMP trigger is active.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second"
+    },
+    "speedPlanJx3DynEscalLim": {
+      "description": "Speed Planning (Escalation Limits):Escalation limit for jerk 3 which would be used to reach the max velocity.",
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "speedPlanJx6DynEscalLim": {
+      "description": "Speed Planning (Escalation Limits):Escalation limit for jerk 6 which would be used to reach the max velocity.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "speedPlanJx6DynEscalLimGradeBasedDeceleration": {
+      "description": "Speed Planning (Escalation Limits):Escalation limit for jerk 6 which would be used to reach the max velocity.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "speedPlanDeadZoneSmoothenFactorXValue": {
+      "description": "Speed Planning (Smoothening close to Target): Smoothening factor for speed planning inside the deadzone lookup table X Axis (Difference between max velocity and vehicle velocity)",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": -2.0,
+        "maximum": 2.0
+      }
+    },
+    "speedPlanDeadZoneSmoothenFactorYValue": {
+      "description": "Speed Planning (Smoothening close to Target): Smoothening factor for speed planning inside the deadzone lookup table Y Axis (Smoothening factor)",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    "speedPlanGrade1DecelerationJx4": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): jx4 value used to shape the speed planning trajectory in phase 4 for grade based deceleration.",
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "speedPlanGrade1DecelerationAx5": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): ax5 value used to shape the speed planning trajectory in phase 5 for grade based deceleration.",
+      "type": "number",
+      "minimum": -15.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "speedPlanGrade1DecelerationJx6": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): jx6 value used to shape the speed planning trajectory in phase 6 for grade based deceleration.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "speedPlanGrade1DecelerationAx7": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): ax7 value used to shape the speed planning trajectory in phase 5 for grade based deceleration.",
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "speedPlanGrade2DecelerationJx4": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): jx4 value used to shape the speed planning trajectory in phase 4 for grade based deceleration.",
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "speedPlanGrade2DecelerationAx5": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): ax5 value used to shape the speed planning trajectory in phase 5 for grade based deceleration.",
+      "type": "number",
+      "minimum": -15.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "speedPlanGrade2DecelerationJx6": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): jx6 value used to shape the speed planning trajectory in phase 6 for grade based deceleration.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "speedPlanGrade2DecelerationAx7": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): ax7 value used to shape the speed planning trajectory in phase 5 for grade based deceleration.",
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "speedPlanGrade3DecelerationJx4": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): jx4 value used to shape the speed planning trajectory in phase 4 for grade based deceleration.",
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "speedPlanGrade3DecelerationAx5": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): ax5 value used to shape the speed planning trajectory in phase 5 for grade based deceleration.",
+      "type": "number",
+      "minimum": -15.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "speedPlanGrade3DecelerationJx6": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): jx6 value used to shape the speed planning trajectory in phase 6 for grade based deceleration.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "speedPlanGrade3DecelerationAx7": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): ax7 value used to shape the speed planning trajectory in phase 5 for grade based deceleration.",
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "speedPlanGrade4DecelerationJx4": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): jx4 value used to shape the speed planning trajectory in phase 4 for grade based deceleration.",
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "speedPlanGrade4DecelerationAx5": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): ax5 value used to shape the speed planning trajectory in phase 5 for grade based deceleration.",
+      "type": "number",
+      "minimum": -15.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "speedPlanGrade4DecelerationJx6": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): jx6 value used to shape the speed planning trajectory in phase 6 for grade based deceleration.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "speedPlanGrade4DecelerationAx7": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): ax7 value used to shape the speed planning trajectory in phase 5 for grade based deceleration.",
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "speedPlanGrade5DecelerationJx4": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): jx4 value used to shape the speed planning trajectory in phase 4 for grade based deceleration.",
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "speedPlanGrade5DecelerationAx5": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): ax5 value used to shape the speed planning trajectory in phase 5 for grade based deceleration.",
+      "type": "number",
+      "minimum": -15.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "speedPlanGrade5DecelerationJx6": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): jx6 value used to shape the speed planning trajectory in phase 6 for grade based deceleration.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "speedPlanGrade5DecelerationAx7": {
+      "description": "Speed Planning (Deceleration to Standstill Requested): ax7 value used to shape the speed planning trajectory in phase 5 for grade based deceleration.",
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "distPlanSxMaxStopDistToReleaseXValue": {
+      "description": "Distance Planning (Activation Precondition): Stop distance release threshold lookup table X Axis (Vehicle velocity)",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "unit": "metre_per_second"
+    },
+    "distPlanSxMaxStopDistToReleaseYValue": {
+      "description": "Distance Planning (Activation Precondition): Stop distance release threshold lookup table Y Axis (stop distance release threshold)",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "unit": "metre"
+    },
+    "distPlanModelOutOfRangeTimeOut": {
+      "description": "Distance Planning (Out-Of-range Treatment): Timeout time for T13 model.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000,
+      "unit": "milli_second"
+    },
+    "distPlanAxEmergencyStop": {
+      "description": "Distance Planning (Out-Of-range Treatment): Emergency deceleration to apply as velocity gradient.",
+      "type": "number",
+      "minimum": -20.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "stopDistFilterTimeConstant": {
+      "description": "Distance Planning (Stop Distance Filter): Filter time constant for stop distance filtering.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.01,
+      "unit": "second"
+    },
+    "stopDistFilterSxDeltaToResetFilter": {
+      "description": "Distance Planning (Stop Distance Filter): Minimum stop distance delta to reset the stop distance filter.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.05,
+      "unit": "metre"
+    },
+    "distPlanTpsSxStopDistShiftedTargetPoint": {
+      "description": "Distance Planning (Target Point Strategy): Re-defined/shifted target point position (offset to stop distance point '0m').",
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "distPlanTpsSxStopDistBuffer": {
+      "description": "Distance Planning (Target Point Strategy): Distance Buffer at target point.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "distPlanTpsSxStopDistToStartFadingBuffer": {
+      "description": "Distance Planning (Target Point Strategy): Distance to start fading out the buffer.",
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "distPlanTpsSxStopDistToFinishFadingBuffer": {
+      "description": "Distance Planning (Target Point Strategy): Distance to finish fading out the buffer.",
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "distPlanJx1": {
+      "description": "Distance Planning (Default Values): Jerk 1 value to shape the distance planning trajectory in phase 1.",
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "distPlanAx2": {
+      "description": "Distance Planning (Default Values): Acceleration 2 value to shape the distance planning trajectory in phase 2.",
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "distPlanJx3": {
+      "description": "Distance Planning (Default Values): Jerk 3 value to shape the distance planning trajectory in phase 3.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "distPlanAx4": {
+      "description": "Distance Planning (Default Values): Acceleration 4 value to end the distance planning trajectory.",
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "distPlanT4": {
+      "description": "Distance Planning (Default Values): Time 4 value for the 4th phase of the distance planning trajectory.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "second"
+    },
+    "distPlanJx1EscalLim": {
+      "description": "Distance Planning (De-/Escalation Limits): Jerk 1 escalation limit.",
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "distPlanAx2EscalLim": {
+      "description": "Distance Planning (De-/Escalation Limits): Acceleration 2 escalation limit.",
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "distPlanJx3EscalLim": {
+      "description": "Distance Planning (De-/Escalation Limits): Jerk 3 escalation limit.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "distPlanT4EscalLim": {
+      "description": "Distance Planning (De-/Escalation Limits): Time 4 escalation limit.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "distPlanJx1DeEscalLim": {
+      "description": "Distance Planning (De-/Escalation Limits): Jerk 1 De-escalation limit.",
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "distPlanAx2DeEscalLim": {
+      "description": "Distance Planning (De-/Escalation Limits): Acceleration 2 De-escalation limit.",
+      "type": "number",
+      "minimum": -0.5,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "distPlanJx3DeEscalLim": {
+      "description": "Distance Planning (De-/Escalation Limits): Jerk 3 De-escalation limit.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "unit": "metre_per_cubic_second"
+    },
+    "distPlanAx4DeEscalLim": {
+      "description": "Distance Planning (De-/Escalation Limits): Acceleration 4 De-escalation limit.",
+      "type": "number",
+      "minimum": -0.1,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "distPlanT4DeEscalLim": {
+      "description": "Distance Planning (De-/Escalation Limits): Time 4 De-escalation limit.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "distPlanJxForDeEscalAx2": {
+      "description": "Distance Planning (De-/Escalation Limits): Jerk to de-escalate the escalated acceleration a2.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "distPlanRatioS12toS3ThrsForEscalJx3": {
+      "description": "Distance Planning (De-/Escalation Priority and per Cycle): Ratio between S12 to S3 to escalate jerk 3.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "distPlanRatioS123toS4ThrsForEscalT4": {
+      "description": "Distance Planning (De-/Escalation Priority and per Cycle): Ratio between S1+S2+S3 to S4 to escalate Time Duration T4.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "distPlanJx1EscalFactorPerCycle": {
+      "description": "Distance Planning (De-/Escalation Priority and per Cycle): Jerk 1 escalation factor per cycle.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0
+    },
+    "distPlanAx2EscalFactorPerCycle": {
+      "description": "Distance Planning (De-/Escalation Priority and per Cycle): Acceleration 2 escalation factor per cycle.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0
+    },
+    "distPlanJx3EscalFactorPerCycle": {
+      "description": "Distance Planning (De-/Escalation Priority and per Cycle): Jerk 3 escalation factor per cycle.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0
+    },
+    "distPlanT4EscalFactorPerCycle": {
+      "description": "Distance Planning (De-/Escalation Priority and per Cycle): Time Duration T4 escalation factor per cycle.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0
+    },
+    "distPlanCountEscalLimPerCycle": {
+      "description": "Distance Planning (De-/Escalation Priority and per Cycle): Number of escalation allowed per cycle.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 300
+    },
+    "distPlanCountDeEscalLimPerCycle": {
+      "description": "Distance Planning (De-/Escalation Priority and per Cycle): Number of De-escalation allowed per cycle.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 300
+    },
+    "distPlanSxStopDistModelToleranceAbsolute": {
+      "description": "Distance Planning (Model Iteration Accuracy): Model stop distance tolerance for matching the actual stop distance (in absolute value)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "distPlanSxStopDistModelTolerancePercentage": {
+      "description": "Distance Planning (Model Iteration Accuracy): Model stop distance tolerance for matching the actual stop distance (in percentage)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "percentage"
+    },
+    "safetyLimiterVxMaxExceedTolerance": {
+      "description": "Safety Limiter: Tolerance for vehicle velocity to exceed maximum velocity.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    },
+    "axBoosterIsEnabled": {
+      "description": "Ax Booster: Switch to enable ax booster.",
+      "type": "boolean"
+    },
+    "axBoosterAxMemoryCutOffThreshold": {
+      "description": "Ax Booster: Cutoff threshold of the planned target acceleration (Values above this threshold will be stored in the ax memory).",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_square_second"
+    },
+    "axBoosterAxMemoryStorageLimit": {
+      "description": "Ax Booster: Maximum storage limit of the ax memory function.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second"
+    },
+    "axBoosterAxMemoryReleaseRate": {
+      "description": "Ax Booster: Stored target acceleration release rate per cycle.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_square_second"
+    },
+    "axBoosterInvPT1FilterTimeXValue": {
+      "description": "Ax Booster: Inverse PT1 filter lookup table X Axis (Delta Velocity).",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0
+      },
+      "unit": "metre_per_second"
+    },
+    "axBoosterInvPT1FilterTimeYValue": {
+      "description": "Ax Booster: Inverse PT1 filter lookup table Y Axis (Filter Time) - Index 1.",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 5.0
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "modules": {
+    "application_param": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_ApplicationParam:default/drv_ApplicationParam_Postprocessing.default.value.json",
+            "drv_ApplicationParam:default/drv_ApplicationParam_PreProc.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    },
+    "vehicle": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_ApplicationParam:default/drv_ApplicationParam_FunctionCoding.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    }
+  }
+}

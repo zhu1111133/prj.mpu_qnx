@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_SitParam_TiplBehaviorLaneKeepingAssisting Configuration values",
+  "description": "Configuration values for drv_SitParam_TiplBehaviorLaneKeepingAssisting",
+  "package": "drv_SitParam_TiplBehaviorLaneKeepingAssisting",
+  "required": [
+    "comfortOffsetTruck",
+    "comfortOffsetGuardrail",
+    "velocityEgoVehicleLowerThreshold",
+    "velocityEgoVehicleUpperThreshold",
+    "lookAheadDistance",
+    "startOffsetDrivingDebounceTime",
+    "maximumLaneWidth",
+    "vehicleDetectedProbabilityThreshold",
+    "minimumDistanceRoadEdgeToEgoLine",
+    "cancelMinimumDistanceRoadEdgeToEgoLine",
+    "vehicleLaneWidthRatioLimit",
+    "truckDetectedProbabilityThreshold",
+    "truckAbsoluteVelocityThreshold",
+    "truckMinRelativeVelocity",
+    "truckMaxRelativeVelocity",
+    "truckDetectedDebounceTime",
+    "truckNextLongitudinalDistanceLower",
+    "truckNextLongitudinalDistanceUpper",
+    "truckRelativeVelocityThresholds",
+    "truckLongitudinalDistanceThresholds",
+    "truckRelativeVelocityForPositionalError",
+    "truckPositionalErrorLowRange",
+    "truckPositionalErrorMidRange",
+    "truckPositionalErrorHighRange",
+    "guardrailLookAheadDistance",
+    "guardrailCurvatureThresholdLow",
+    "guardrailCurvatureThresholdHigh",
+    "guardrailDistanceToRoadEdgeThresholdLow",
+    "guardrailDistanceToRoadEdgeThresholdHigh",
+    "distanceLowerThresholdRoadEdgeOnBothSides",
+    "parametersOffsetDriving_parking_maxLateralSpaceForParkingObjectRatio",
+    "selfAssessorLateralLaneDriving_laneModelStabilityDebounceTime",
+    "selfAssessorLateralLaneDriving_laneModelInstabilityDebounceTime",
+    "stationaryObjectSelectionEgoMoving_vxEgoMax"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "comfortOffsetTruck": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.5,
+      "unit": "metre",
+      "description": "@Class(A) Offset which should get applied to the middle of the lane for truck scenario @Min(0.1) @Max(0.5)"
+    },
+    "comfortOffsetGuardrail": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 0.5,
+      "unit": "metre",
+      "description": "@Class(A) Offset which should get applied to the middle of the lane for guardrail scenario @Min(0.1) @Max(0.5)"
+    },
+    "velocityEgoVehicleLowerThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 300.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Minimum ego velocity threshold for variable offset driving @Min(0.0) @Max(300.0)"
+    },
+    "velocityEgoVehicleUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 180.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Maximum ego velocity threshold for variable offset driving @Min(0.0) @Max(180.0)"
+    },
+    "lookAheadDistance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "second",
+      "description": "@Class(A) Time which is used as look ahead distance as for example for curvature and lane width @Min(0.0) @Max(1.0)"
+    },
+    "startOffsetDrivingDebounceTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "second",
+      "description": "@Class(A) Debounce time during which all conditions must be fulfilled before offset driving will be started @Min(0.0) @Max(1.0)"
+    },
+    "maximumLaneWidth": {
+      "type": "number",
+      "minimum": 4.0,
+      "maximum": 5.0,
+      "unit": "metre",
+      "description": "@Class(A) Maximum lane width which must be fulfilled during offset driving @Min(4.0) @Max(5.0)"
+    },
+    "vehicleDetectedProbabilityThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) Probability threshold at which a detected object is classified and considered as a vehicle @Min(0.0) @Max(1.0)"
+    },
+    "minimumDistanceRoadEdgeToEgoLine": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre",
+      "description": "@Class(A) Minimum distance between ego line and road edge below which offset driving should get applied @Min(0.0) @Max(2.0)"
+    },
+    "cancelMinimumDistanceRoadEdgeToEgoLine": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre",
+      "description": "@Class(A) Minimum distance between ego line and road edge below which offset driving should be kept active @Min(0.0) @Max(2.0)"
+    },
+    "vehicleLaneWidthRatioLimit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "scalar",
+      "description": "@Class(A) Vehicle lane width ratio below which an offset driving is requested if at one side a line and at the other one only a road edge is detected @Min(0.0) @Max(2.0)"
+    },
+    "truckDetectedProbabilityThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) Probability threshold at which a detected object is classified and considered as a truck @Min(0.0) @Max(1.0)"
+    },
+    "truckAbsoluteVelocityThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 180.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Absolute velocity a detected truck must exceed in order to be classified as relevant for offset driving @Min(0.0) @Max(180.0)"
+    },
+    "truckMinRelativeVelocity": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 0.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Minimum relative velocity of a detected truck @Min(-100.0) @Max(0.0)"
+    },
+    "truckMaxRelativeVelocity": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 0.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Maximum relative velocity of a detected truck @Min(-100.0) @Max(0.0)"
+    },
+    "truckDetectedDebounceTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "@Class(A) Minimum debounce time during which a detected truck has to fulfill the conditions @Min(0.0) @Max(5.0)"
+    },
+    "truckNextLongitudinalDistanceLower": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 800.0,
+      "unit": "metre",
+      "description": "@Class(A) Truck longitudinal distance to next truck at lower ego velocity limit @Min(0.0) @Max(800.0)"
+    },
+    "truckNextLongitudinalDistanceUpper": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 800.0,
+      "unit": "metre",
+      "description": "@Class(A) Truck longitudinal distance to next truck at upper ego velocity limit @Min(0.0) @Max(800.0)"
+    },
+    "truckRelativeVelocityThresholds": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "kilometre_per_hour"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Class(A) Truck relative velocity thresholds in order to determine dynamically the longitudinal distance threshold via a curved interpolation @Min(0.0) @Max(100.0)"
+    },
+    "truckLongitudinalDistanceThresholds": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Class(A) Truck longitudinal distance thresholds to be used with regard to the relative velocity thresholds @Min(0.0) @Max(100.0)"
+    },
+    "truckRelativeVelocityForPositionalError": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "kilometre_per_hour"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Class(A) Truck relative velocity thresholds in order to determine dynamically the positional error threshold via a curved interpolation @Min(0.0) @Max(100.0)"
+    },
+    "truckPositionalErrorLowRange": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1.0,
+        "maximum": 1.0,
+        "unit": "metre"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Class(A) Truck lower positional error thresholds to be used with regard to the lower ego velocity threshold @Min(-1.0) @Max(1.0)"
+    },
+    "truckPositionalErrorMidRange": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1.0,
+        "maximum": 1.0,
+        "unit": "metre"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Class(A) Truck mid positional error thresholds to be used with regard to the lower ego velocity threshold @Min(-1.0) @Max(1.0)"
+    },
+    "truckPositionalErrorHighRange": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1.0,
+        "maximum": 1.0,
+        "unit": "metre"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Class(A) Truck high positional error thresholds to be used with regard to the lower ego velocity threshold @Min(-1.0) @Max(1.0)"
+    },
+    "guardrailLookAheadDistance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre",
+      "description": "@Class(A) Longitudinal lookahead distance to search relevant road edge @Min(0.0) @Max(20.0)"
+    },
+    "guardrailCurvatureThresholdLow": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.1,
+      "unit": "per_metre",
+      "description": "@Class(A) Lower curvature threshold to calculate the lateral distance threshold to road edge by interpolation @Min(0.0) @Max(0.1)"
+    },
+    "guardrailCurvatureThresholdHigh": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.1,
+      "unit": "per_metre",
+      "description": "@Class(A) Upper curvature threshold to calculate the lateral distance threshold to road edge by interpolation @Min(0.0) @Max(0.1)"
+    },
+    "guardrailDistanceToRoadEdgeThresholdLow": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre",
+      "description": "@Class(A) Lower lateral distance threshold from ref path to relevant road edge depending on curvature by interpolation @Min(0.0) @Max(20.0)"
+    },
+    "guardrailDistanceToRoadEdgeThresholdHigh": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre",
+      "description": "@Class(A) Upper lateral distance threshold from ref path to relevant road edge depending on curvature by interpolation @Min(0.0) @Max(20.0)"
+    },
+    "distanceLowerThresholdRoadEdgeOnBothSides": {
+      "type": "number",
+      "minimum": 4.5,
+      "maximum": 8.0,
+      "unit": "metre",
+      "description": "@Class(A) Lower distance threshold, upon which one road edge is not considered for offset driving @Min(4.5) @Max(8.0)"
+    },
+    "parametersOffsetDriving_parking_maxLateralSpaceForParkingObjectRatio": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) This parameter defines the maximum allowed ratio of the remaining lateral space between a parked object on the ego lane and the closest lane boundary, relative to the lane width, for the object to be considered relevant for offset driving. If the ratio of the lateral distance to the closest boundary over the lane width is less than this threshold, the object is treated as occupying the lane and will trigger offset driving logic. @Min(0.05) @Max(1.0)"
+    },
+    "selfAssessorLateralLaneDriving_laneModelStabilityDebounceTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Parameter to consider for the lateral lane driving self-assessor, The parameter plays a crucial role in initiating the debounce timer to start the self assessment in lateral lane driving. It is responsible for estimating and triggering the self assessment process in lateral lane driving. This parameter is necessary to address and resolve the toggling issue related to the reference path of the lane model. @Min(0.0) @Max(86400.0)"
+    },
+    "selfAssessorLateralLaneDriving_laneModelInstabilityDebounceTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Parameter to consider for the lateral lane driving self-assessor, The parameter plays a crucial role in initiating the debounce timer to stop the self assessment in lateral lane driving. It is responsible for estimating and triggering the self assessment process in lateral lane driving. This parameter is necessary to address and resolve the toggling issue related to the reference path of the lane model. @Min(0.0) @Max(86400.0)"
+    },
+    "stationaryObjectSelectionEgoMoving_vxEgoMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 22.22,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Threshold on ego vehicle velocity for selection of stationary objects. Maximum ego vehicle velocity for selection of stationary object as relevant when the ego vehicle is moving @Min(0.0) @Max(22.22)"
+    }
+  }
+}

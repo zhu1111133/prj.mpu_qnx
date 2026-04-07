@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_Sif Configuration values",
+  "description": "Configuration values for drv_FctParam_Sif",
+  "package": "drv_FctParam_Sif",
+  "required": [
+    "timeToDriveOffSif",
+    "driveOffSifMaximumDuration",
+    "driveOffSifMinimumDuration",
+    "targetObjectMinimalDriveOffDistanceForSIFFast",
+    "targetObjectMinimalDriveOffDistanceForSIFStandard",
+    "targetObjectMinimalDriveOffDistanceForSIFSlow",
+    "targetVelocityStoppedThreshold",
+    "targetObjectTooFarLimit",
+    "minimumVehicleSpeedForSifReactivation"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "timeToDriveOffSif": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_timeToDriveOffSif time to trigger drive off SIF"
+    },
+    "driveOffSifMaximumDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_driveOffSifMaximumDuration maximum duration for SIF"
+    },
+    "driveOffSifMinimumDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_driveOffSifMinimumDuration minimum duration for SIF"
+    },
+    "targetObjectMinimalDriveOffDistanceForSIFFast": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) #P_targetObjectMinimalDriveOffDistanceForSIFFast Target Object Minimal DriveOff Distance For SIF Fast"
+    },
+    "targetObjectMinimalDriveOffDistanceForSIFStandard": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) #P_targetObjectMinimalDriveOffDistanceForSIFStandard Target Object Minimal DriveOff Distance For SIF Standard"
+    },
+    "targetObjectMinimalDriveOffDistanceForSIFSlow": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) #P_targetObjectMinimalDriveOffDistanceForSIFSlow Target Object Minimal DriveOff Distance For SIF Slow"
+    },
+    "targetVelocityStoppedThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_targetVelocityStoppedThreshold Maximum TO velocity to be recognized as stationary for SIF"
+    },
+    "targetObjectTooFarLimit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) #P_targetObjectTooFarLimit Target Object Too Far Limit"
+    },
+    "minimumVehicleSpeedForSifReactivation": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) #P_minimumVehicleSpeedForSifReactivation Minimum Ego vehicle Speed for SIF Reactivation"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_uss3mp_config",
+  "required": [
+    "shootingPattern"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "shootingPattern": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    }
+  }
+}

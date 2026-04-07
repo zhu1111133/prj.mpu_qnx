@@ -1,0 +1,14 @@
+{
+  "suspension_type": "suspension_undefined",
+  "vehicle_height_in_meter": 0.0,
+  "wheel_radius_in_meter": 0.0,
+  "length_rear_axle_to_nose_in_meter": 0.0,
+  "length_rear_axle_to_tail_in_meter": 0.0,
+  "wheel_base_in_meter": 0.0,
+  "track_width_front_in_meter": 0.0,
+  "track_width_rear_in_meter": 0.0,
+  "curb_weight_in_kg": 0.0,
+  "max_weight_in_kg": 0.0,
+  "wheel_arch_height_front": 0.0,
+  "wheel_arch_height_rear": 0.0
+}

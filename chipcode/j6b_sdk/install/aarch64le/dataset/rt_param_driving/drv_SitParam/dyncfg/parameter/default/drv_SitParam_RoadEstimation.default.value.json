@@ -1,0 +1,21 @@
+{
+  "clearLineExistProbability_clearEgoLeftLine": false,
+  "clearLineExistProbability_clearEgoRightLine": false,
+  "clearLineExistProbability_clearNeighborLeftLine": false,
+  "clearLineExistProbability_clearNeighborRightLine": false,
+  "clearLineExistProbability_clearRoadEdgeLeftLine": false,
+  "clearLineExistProbability_clearRoadEdgeRightLine": false,
+  "fallbackCascadeParameters_cascadePriorityMap": 3,
+  "fallbackCascadeParameters_cascadePriorityHolisticEgoLine": 2,
+  "fallbackCascadeParameters_cascadePriorityObjectTrajectories": 1,
+  "fallbackCascadeParameters_cascadePriorityVideoLaneBoundaries": 0,
+  "maximumDistForPassedSl": 35,
+  "minDistXBetweenPassedAndCurrentSl": 5,
+  "minDistYBetweenPassedAndCurrentSl": 10,
+  "m_minNumberOfStreetLightsToBeDetectedLow": 2,
+  "m_minNumberOfStreetLightsToBeDetectedMid": 3,
+  "m_minNumberOfStreetLightsToBeDetectedHigh": 3,
+  "m_minNumberOfStreetLightsToStayInRL": 1,
+  "m_lowerVelocityThresholdForSlToBeDetected": 70.0,
+  "m_upperVelocityThresholdForSlToBeDetected": 250.0
+}

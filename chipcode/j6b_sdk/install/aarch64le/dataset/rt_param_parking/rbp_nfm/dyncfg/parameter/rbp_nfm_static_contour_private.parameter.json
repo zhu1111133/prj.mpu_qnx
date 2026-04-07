@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for nfm static contour component. Internal tuning parameters, should only be changed by NFM developers",
+  "package": "rbp_nfm_static_contour_private",
+  "required": [
+    "enablePoleAlgo",
+    "poleClusterSeedMinWeight",
+    "hullAlphaConstant",
+    "hullMinPcaWeight"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "enablePoleAlgo": {
+      "type": "boolean"
+    },
+    "poleClusterSeedMinWeight": {
+      "description": "Minimum weight of the pca for a pole cluster seed",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "hullAlphaConstant": {
+      "description": "Alpha-constant for the alpha shape. Two positions can not be connected if they are further away than 2*hullAlphaConstant",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "hullMinPcaWeight": {
+      "description": "Minimum weight of a pca to be considered for the alpha shape",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "HandsOnDetectionTorque_HysteresisThreshold_Lower": 0.36,
+  "HandsOnDetectionTorque_HysteresisThreshold_Upper": 0.41,
+  "HandsOnDetectionTorque_Filter_Constant": 0.04,
+  "HandsOnDetectionTorque_DebounceThreshold": 0.1,
+  "DriverIntendedSteeringDirection_Filter_Constant": 0.04,
+  "DriverIntendedSteeringDirection_TorqueThreshold": 0.36,
+  "DriverIntendedSteeringDirection_HysteresisThreshold": 0.41,
+  "DrivePedalPressedThreshold": 10.0,
+  "DrivePedalPressedInKickDownModeThreshold": 90.0,
+  "trafficDirectionProbabilityThreshold": 0,
+  "enableFeatureSif": false,
+  "setSifState": "standard",
+  "setSpeedLimitControlMode": "off",
+  "slEnabled": false
+}

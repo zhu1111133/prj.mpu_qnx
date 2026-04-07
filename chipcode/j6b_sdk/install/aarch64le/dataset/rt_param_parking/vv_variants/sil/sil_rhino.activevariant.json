@@ -1,0 +1,97 @@
+{
+  "modules": {
+    "nfm_height_model_uss": {
+      "options": "rbp_nfm:nfm_height_model_uss_without_rdc"
+    },
+    "uss7mpb_ecuasic": {
+      "options": "rbp_uss7mpb:tb193bb"
+    },
+    "uss7mpb_outmod": {
+      "options": "rbp_uss7mpb:echo_gen6"
+    },
+    "uss7mpb_sensasic": {
+      "options": "rbp_uss7mpb:tb293ba"
+    },
+    "uss7mpb_system_cfg": {
+      "options": "rbp_uss7mpb:12ch"
+    },
+    "vehicle": {
+      "options": "rbp_sys_oneparking:sil_rhino"
+    },
+    "ccp": {
+      "options": "rbp_ccp:default"
+    },
+    "mca": {
+      "options": "rbp_mca:default"
+    },
+    "mot": {
+      "options": "rbp_mot:default"
+    },
+    "mot_vehicle": {
+      "options": "rbp_mot:jlr_l460_qc_fusion_high"
+    },
+    "motactitf": {
+      "options": "rbp_configmaster:default"
+    },
+    "mtp": {
+      "options": "rbp_mtp:default"
+    },
+    "mtp_loc": {
+      "options": "rbp_mtp:default"
+    },
+    "nfm": {
+      "options": "rbp_nfm:default"
+    },
+    "park_core_pmp": {
+      "options": "rbp_park_core:default"
+    },
+    "park_core_psd": {
+      "options": "rbp_park_core:default"
+    },
+    "park_core_vehicle": {
+      "options": "rbp_park_core:jlr_l460_qc_fusion_high"
+    },
+    "parking_style": {
+      "options": "rbp_park_core:default"
+    },
+    "pdc": {
+      "options": "rbp_pdc:default"
+    },
+    "pfc": {
+      "options": "rbp_ref:default"
+    },
+    "pgd": {
+      "options": "rbp_ref:default"
+    },
+    "pmphmi": {
+      "options": "rbp_ref:default"
+    },
+    "ref_vehicle": {
+      "options": "rbp_ref:jlr_l460_qc_fusion_high"
+    },
+    "steeringwheelside": {
+      "options": "rbp_configmaster:default"
+    },
+    "trx": {
+      "options": "rbp_trx:default"
+    },
+    "uss3mp": {
+      "options": "rbp_uss3mp:default"
+    },
+    "uss6mp": {
+      "options": "rbp_uss6mp:default"
+    },
+    "uss6mp_sensortype": {
+      "options": "rbp_uss6mp:uss6_5"
+    },
+    "uss7mpb": {
+      "options": "rbp_uss7mpb:default"
+    },
+    "ussper": {
+      "options": "rbp_ussper:default"
+    },
+    "vme": {
+      "options": "rbp_vme:jlr_l460_qc_fusion_high"
+    }
+  }
+}

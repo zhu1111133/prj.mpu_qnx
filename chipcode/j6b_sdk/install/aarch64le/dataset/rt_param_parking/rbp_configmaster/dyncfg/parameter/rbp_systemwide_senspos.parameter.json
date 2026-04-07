@@ -1,0 +1,1188 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_systemwide_senspos",
+  "required": [
+    "sens01DirAlpha",
+    "sens01DirBeta",
+    "sens01DirBetaloaded",
+    "sens01PosX",
+    "sens01PosY",
+    "sens01PosZ",
+    "sens01PosZloaded",
+    "sens02DirAlpha",
+    "sens02DirBeta",
+    "sens02DirBetaloaded",
+    "sens02PosX",
+    "sens02PosY",
+    "sens02PosZ",
+    "sens02PosZloaded",
+    "sens03DirAlpha",
+    "sens03DirBeta",
+    "sens03DirBetaloaded",
+    "sens03PosX",
+    "sens03PosY",
+    "sens03PosZ",
+    "sens03PosZloaded",
+    "sens04DirAlpha",
+    "sens04DirBeta",
+    "sens04DirBetaloaded",
+    "sens04PosX",
+    "sens04PosY",
+    "sens04PosZ",
+    "sens04PosZloaded",
+    "sens05DirAlpha",
+    "sens05DirBeta",
+    "sens05DirBetaloaded",
+    "sens05PosX",
+    "sens05PosY",
+    "sens05PosZ",
+    "sens05PosZloaded",
+    "sens06DirAlpha",
+    "sens06DirBeta",
+    "sens06DirBetaloaded",
+    "sens06PosX",
+    "sens06PosY",
+    "sens06PosZ",
+    "sens06PosZloaded",
+    "sens07DirAlpha",
+    "sens07DirBeta",
+    "sens07DirBetaloaded",
+    "sens07PosX",
+    "sens07PosY",
+    "sens07PosZ",
+    "sens07PosZloaded",
+    "sens08DirAlpha",
+    "sens08DirBeta",
+    "sens08DirBetaloaded",
+    "sens08PosX",
+    "sens08PosY",
+    "sens08PosZ",
+    "sens08PosZloaded",
+    "sens09DirAlpha",
+    "sens09DirBeta",
+    "sens09DirBetaloaded",
+    "sens09PosX",
+    "sens09PosY",
+    "sens09PosZ",
+    "sens09PosZloaded",
+    "sens10DirAlpha",
+    "sens10DirBeta",
+    "sens10DirBetaloaded",
+    "sens10PosX",
+    "sens10PosY",
+    "sens10PosZ",
+    "sens10PosZloaded",
+    "sens11DirAlpha",
+    "sens11DirBeta",
+    "sens11DirBetaloaded",
+    "sens11PosX",
+    "sens11PosY",
+    "sens11PosZ",
+    "sens11PosZloaded",
+    "sens12DirAlpha",
+    "sens12DirBeta",
+    "sens12DirBetaloaded",
+    "sens12PosX",
+    "sens12PosY",
+    "sens12PosZ",
+    "sens12PosZloaded",
+    "sens13DirAlpha",
+    "sens13DirBeta",
+    "sens13DirBetaloaded",
+    "sens13PosX",
+    "sens13PosY",
+    "sens13PosZ",
+    "sens13PosZloaded",
+    "sens14DirAlpha",
+    "sens14DirBeta",
+    "sens14DirBetaloaded",
+    "sens14PosX",
+    "sens14PosY",
+    "sens14PosZ",
+    "sens14PosZloaded",
+    "sens15DirAlpha",
+    "sens15DirBeta",
+    "sens15DirBetaloaded",
+    "sens15PosX",
+    "sens15PosY",
+    "sens15PosZ",
+    "sens15PosZloaded",
+    "sens16DirAlpha",
+    "sens16DirBeta",
+    "sens16DirBetaloaded",
+    "sens16PosX",
+    "sens16PosY",
+    "sens16PosZ",
+    "sens16PosZloaded",
+    "sens17DirAlpha",
+    "sens17DirBeta",
+    "sens17DirBetaloaded",
+    "sens17PosX",
+    "sens17PosY",
+    "sens17PosZ",
+    "sens17PosZloaded",
+    "sens18DirAlpha",
+    "sens18DirBeta",
+    "sens18DirBetaloaded",
+    "sens18PosX",
+    "sens18PosY",
+    "sens18PosZ",
+    "sens18PosZloaded",
+    "sens19DirAlpha",
+    "sens19DirBeta",
+    "sens19DirBetaloaded",
+    "sens19PosX",
+    "sens19PosY",
+    "sens19PosZ",
+    "sens19PosZloaded",
+    "sens20DirAlpha",
+    "sens20DirBeta",
+    "sens20DirBetaloaded",
+    "sens20PosX",
+    "sens20PosY",
+    "sens20PosZ",
+    "sens20PosZloaded",
+    "sens21DirAlpha",
+    "sens21DirBeta",
+    "sens21DirBetaloaded",
+    "sens21PosX",
+    "sens21PosY",
+    "sens21PosZ",
+    "sens21PosZloaded",
+    "sens22DirAlpha",
+    "sens22DirBeta",
+    "sens22DirBetaloaded",
+    "sens22PosX",
+    "sens22PosY",
+    "sens22PosZ",
+    "sens22PosZloaded",
+    "sens23DirAlpha",
+    "sens23DirBeta",
+    "sens23DirBetaloaded",
+    "sens23PosX",
+    "sens23PosY",
+    "sens23PosZ",
+    "sens23PosZloaded",
+    "sens24DirAlpha",
+    "sens24DirBeta",
+    "sens24DirBetaloaded",
+    "sens24PosX",
+    "sens24PosY",
+    "sens24PosZ",
+    "sens24PosZloaded"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sens01DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens01DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens01DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens01PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens01PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens01PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens01PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens02DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens02DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens02DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens02PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens02PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens02PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens02PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens03DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens03DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens03DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens03PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens03PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens03PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens03PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens04DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens04DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens04DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens04PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens04PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens04PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens04PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens05DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens05DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens05DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens05PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens05PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens05PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens05PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens06DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens06DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens06DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens06PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens06PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens06PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens06PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens07DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens07DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens07DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens07PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens07PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens07PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens07PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens08DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens08DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens08DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens08PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens08PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens08PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens08PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens09DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens09DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens09DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens09PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens09PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens09PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens09PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens10DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens10DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens10DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens10PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens10PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens10PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens10PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens11DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens11DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens11DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens11PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens11PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens11PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens11PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens12DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens12DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens12DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens12PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens12PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens12PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens12PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens13DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens13DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens13DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens13PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens13PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens13PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens13PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens14DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens14DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens14DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens14PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens14PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens14PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens14PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens15DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens15DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens15DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens15PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens15PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens15PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens15PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens16DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens16DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens16DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens16PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens16PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens16PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens16PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens17DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens17DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens17DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens17PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens17PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens17PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens17PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens18DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens18DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens18DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens18PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens18PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens18PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens18PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens19DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens19DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens19DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens19PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens19PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens19PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens19PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens20DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens20DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens20DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens20PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens20PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens20PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens20PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens21DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens21DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens21DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens21PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens21PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens21PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens21PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens22DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens22DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens22DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens22PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens22PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens22PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens22PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens23DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens23DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens23DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens23PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens23PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens23PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens23PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens24DirAlpha": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens24DirBeta": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens24DirBetaloaded": {
+      "type": "number",
+      "minimum": -360.0,
+      "maximum": 360.0,
+      "unit": "degree"
+    },
+    "sens24PosX": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens24PosY": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens24PosZ": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "sens24PosZloaded": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    }
+  }
+}

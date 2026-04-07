@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_systemwide_vehpara",
+  "required": [
+    "cornerRadiusFront",
+    "cornerRadiusRear",
+    "halfWidth",
+    "hitchHalfWidth",
+    "hitchLength",
+    "lengthFront",
+    "lengthRear",
+    "rWheel",
+    "wheelbase",
+    "wheelHalfWidth",
+    "trackWidthFront",
+    "trackWidthRear",
+    "overhangRear",
+    "overhangFront",
+    "xCoordinateRefPoint"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "cornerRadiusFront": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "cornerRadiusRear": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "halfWidth": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "hitchHalfWidth": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "hitchLength": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "lengthFront": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "lengthRear": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "rWheel": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "wheelbase": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "wheelHalfWidth": {
+      "type": "number",
+      "minimum": -32.7,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "trackWidthFront": {
+      "description": "Defines the width between the center lines of front wheels.",
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 3.0,
+      "unit": "metre"
+    },
+    "trackWidthRear": {
+      "description": "Defines the width between the center lines of rear wheels.",
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 3.0,
+      "unit": "metre"
+    },
+    "overhangRear": {
+      "description": "Defines the distance between the rear axle and the rear end of the vehicle",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "overhangFront": {
+      "description": "Defines the distance between the front axle and the front end of the vehicle",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 32.7,
+      "unit": "metre"
+    },
+    "xCoordinateRefPoint": {
+      "description": "Defines the reference point for the x-coordinate",
+      "enum": [
+        "REAR_AXLE",
+        "BUMPER"
+      ]
+    }
+  }
+}

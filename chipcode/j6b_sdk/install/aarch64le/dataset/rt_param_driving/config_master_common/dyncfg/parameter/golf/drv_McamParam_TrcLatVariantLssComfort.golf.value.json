@@ -1,0 +1,112 @@
+{
+  "trcLatDDGainRelVel_axis_x": [
+    0.0,
+    0.5,
+    3.0,
+    5.5,
+    10.0,
+    15.0,
+    30.0,
+    60.0
+  ],
+  "trcLatDDGainRelVel_axis_y": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "trcLatDGainRelVel_axis_x": [
+    0.0,
+    0.5,
+    3.0,
+    5.5,
+    10.0,
+    15.0,
+    30.0,
+    60.0
+  ],
+  "trcLatDGainRelVel_axis_y": [
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65,
+    0.65
+  ],
+  "trcLatIGainRelVel_axis_x": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    30.0,
+    60.0
+  ],
+  "trcLatIGainRelVel_axis_y": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "trcLatInvDynPt2Omega0_axis_x": [
+    15.0,
+    25.0,
+    35.0,
+    60.0
+  ],
+  "trcLatInvDynPt2Omega0_axis_y": [
+    6.25,
+    6.25,
+    6.25,
+    6.25
+  ],
+  "trcLatPGainRelVel_axis_x": [
+    0.0,
+    0.5,
+    3.0,
+    5.5,
+    10.0,
+    15.0,
+    30.0,
+    60.0
+  ],
+  "trcLatPGainRelVel_axis_y": [
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35
+  ],
+  "trcLatFBPreviewDistance_axis_x": [
+    0.0,
+    15.0,
+    30.0,
+    50.0
+  ],
+  "trcLatFBPreviewDistance_axis_y": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "trcLatIPartLim_axis_y": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

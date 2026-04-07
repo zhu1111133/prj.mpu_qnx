@@ -1,0 +1,67 @@
+{
+  "modules": {
+    "ccp": {
+      "options": "rbp_ccp:default"
+    },
+    "mca": {
+      "options": "rbp_mca:default"
+    },
+    "mot": {
+      "options": "rbp_mot:default"
+    },
+    "motactitf": {
+      "options": "rbp_configmaster:default"
+    },
+    "mtp": {
+      "options": "rbp_mtp:default"
+    },
+    "mot_vehicle": {
+      "options": "rbp_mot:default"
+    },
+    "nfm": {
+      "options": "rbp_nfm:default"
+    },
+    "parking_style": {
+      "options": "rbp_park_core:default"
+    },
+    "pdc": {
+      "options": "rbp_pdc:default"
+    },
+    "pfc": {
+      "options": "rbp_ref:default"
+    },
+    "pgd": {
+      "options": "rbp_ref:default"
+    },
+    "pmphmi": {
+      "options": "rbp_ref:default"
+    },
+    "park_core_pmp": {
+      "options": "rbp_park_core:default"
+    },
+    "park_core_psd": {
+      "options": "rbp_park_core:default"
+    },
+    "park_core_vehicle": {
+      "options": "rbp_park_core:default"
+    },
+    "trx": {
+      "options": "rbp_trx:default"
+    },
+    "uss6mp": {
+      "options": "rbp_uss6mp:12ch"
+    },
+    "ussper": {
+      "options": "rbp_ussper:default"
+    },
+    "vehicle": {
+      "options": "rbp_oneparking:default"
+    },
+    "vme": {
+      "options": "rbp_vme:default"
+    },
+    "steeringwheelside": {
+      "options": "rbp_configmaster:default"
+    }
+  }
+}

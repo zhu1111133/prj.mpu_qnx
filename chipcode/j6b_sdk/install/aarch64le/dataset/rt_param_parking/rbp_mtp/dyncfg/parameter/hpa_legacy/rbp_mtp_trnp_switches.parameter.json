@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "TRNP switches configuration values",
+  "description": "Configuration values for TRNP subsystem related to function switches",
+  "package": "rbp_mtp_trnp_switches",
+  "required": [
+    "enableControllingLocSmoothing"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "enableControllingLocSmoothing": {
+      "description": "Defines a flag for enabling/disabling the LOC input smoothing for controlling runnable.",
+      "type": "boolean"
+    }
+  }
+}

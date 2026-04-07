@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values motion control localizer",
+  "description": "Configuration values for motion control localizer",
+  "package": "rbp_mot_localizer",
+  "required": [
+    "localizerMaxDeviationPerCycle",
+    "enablePathChangeInformationInLocalizer",
+    "enableResetIfPathOriginChanged",
+    "localizerMinAcceptedDeviation"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "localizerMaxDeviationPerCycle": {
+      "description": "Maximum distance by which the localizer is allowed to change the currentVehicleSPos in each cycle (to avoid jumps / spikes in currentSPos and thus stopDist)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "enablePathChangeInformationInLocalizer": {
+      "description": "enable or disable the reaction on a majorReplanningId in Localizer",
+      "type": "boolean"
+    },
+    "enableResetIfPathOriginChanged": {
+      "description": "enable or disable resetting the sPosDelta when the path origin changes",
+      "type": "boolean"
+    },
+    "localizerMinAcceptedDeviation": {
+      "description": "Minimum calculated deviation that shall be used to update the current sPos (smaller values are ignored). Used to avoid very small changes during standstill, which can lead to toggling behavior of several outputs at maneuver end",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.01,
+      "unit": "metre"
+    }
+  }
+}

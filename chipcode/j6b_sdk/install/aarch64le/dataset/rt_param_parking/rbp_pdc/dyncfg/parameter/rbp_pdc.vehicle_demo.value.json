@@ -1,0 +1,44 @@
+{
+  "roiSpanX": 3.5,
+  "roiSpanY": 3.5,
+  "rayNumParamsSideNumRays": 40,
+  "rayNumParamsFrontNumRays": 60,
+  "rayNumParamsRearNumRays": 60,
+  "highObjectThreshold": 60.0,
+  "lowObjectThreshold": 50.0,
+  "frontLeftHingePositionXY": [
+    2.30722,
+    0.911987
+  ],
+  "frontLeftEndPositionXY": [
+    1.14422,
+    0.911987
+  ],
+  "RearLeftHingePositionXY": [
+    1.22814,
+    0.911987
+  ],
+  "RearLeftEndPositionXY": [
+    0.12814,
+    0.911987
+  ],
+  "maxOpenAngle": 67.0,
+  "intervalWarnDistLimit": 0.6,
+  "continuousWarnDistLimit": 0.3,
+  "warnDistThreshold": 0.05,
+  "warnDeactivationTimeThresholdBeforeFadeOut": 30,
+  "warnReactivationDistThresholdAfterFadeOut": 0.03,
+  "rayNumParamsRearLeftNumRays": 20,
+  "rayNumParamsRearMidNumRays": 20,
+  "rayNumParamsRearRightNumRays": 20,
+  "rayNumParamsSideRightNumRays": 40,
+  "rayNumParamsFrontRightNumRays": 20,
+  "rayNumParamsFrontMidNumRays": 20,
+  "rayNumParamsFrontLeftNumRays": 20,
+  "rayNumParamsSideLeftNumRays": 40,
+  "pdcMapSegmentKeepTime": 3000,
+  "drivingTubeSafetyWidthExtension": 0.0,
+  "obstacleApproachWarnDistLimit": 0.6,
+  "obstacleApproachWarnDistDiffThreshold": 0.05,
+  "obstacleApproachWarnCycleCheck": 3000
+}

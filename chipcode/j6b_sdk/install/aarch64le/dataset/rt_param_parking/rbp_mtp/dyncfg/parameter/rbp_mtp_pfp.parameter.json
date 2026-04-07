@@ -1,0 +1,535 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "MTP PFP configuration values",
+  "description": "Configuration values for MTP subsystem related to the parking facility planner",
+  "package": "rbp_mtp_pfp",
+  "required": [
+    "overPlanningDistance",
+    "curveWeight",
+    "minDistanceToLaneBoundary",
+    "distanceBetweenPoints",
+    "distanceBetweenCollisionChecks",
+    "lengthSampling",
+    "acceptableGoalDistance",
+    "heuristicWeight",
+    "maxIterations",
+    "useRoadOrientation",
+    "sCurveCurvature",
+    "sCurve1SteeringAngleVelocity",
+    "sCurve2SteeringAngleVelocity",
+    "sCurve3SteeringAngleVelocity",
+    "sCurve4SteeringAngleVelocity",
+    "sCurve5SteeringAngleVelocity",
+    "minRadius",
+    "maxSteeringAngleVelocity",
+    "pruningAccumulateNodesOverNLevls",
+    "pruningEveryNthIteration",
+    "pruningMaxChildNodes",
+    "pruningActive",
+    "targetReachedDistance",
+    "pathPlannerReplanDeviationDistanceGuidance",
+    "pathPlannerReplanDeviationDistanceNavigation",
+    "pathPlannerReplanSpeedThresholdNavigation",
+    "useReplanNavigationStandstill",
+    "useReplanNavigationShiftedPosition",
+    "pathPlannerReplanPositionShift",
+    "useEarlyAbort",
+    "earlyAbortDistanceThreshold",
+    "earlyAbortMaxIterations",
+    "pathPlannerVersion",
+    "pathPlannerVisualizationHorizon",
+    "pathPlannerAllowFullWidthPlanningInTheFirstXMeters",
+    "pathPlannerCostMultiplierForCurves",
+    "pathPlannerCostMultiplierForStraights",
+    "pathPlannerCostMultiplierForSCurves",
+    "pathPlannerLookAheadDistance",
+    "pathPlannerLowYawDiffThreshold",
+    "pathPlannerCostFunctionDistanceToCenterlineWeight",
+    "pathPlannerUsePedestrianBraking",
+    "pathPlannerUseEvasion",
+    "pathPlannerEvasionMinDistanceToLaneBoundary",
+    "pathPlannerEvasionCurvature",
+    "pathPlannerEvasionSCurve1SAVel",
+    "pathPlannerEvasionSCurve2SAVel",
+    "pathPlannerEvasionSCurve3SAVel",
+    "pathPlannerEvasionSCurve4SAVel",
+    "pathPlannerEvasionSCurve5SAVel",
+    "pathPlannerEvasionSCurve6SAVel",
+    "pathPlannerEvasionSCurve7SAVel",
+    "pathPlannerEvasionSCurve8SAVel",
+    "pathPlannerEvasionSCurve9SAVel",
+    "pathPlannerEvasionSCurve10SAVel",
+    "pathPlannerEvasionSCurve11SAVel",
+    "pathPlannerEvasionSCurve12SAVel",
+    "pathPlannerEvasionSCurve13SAVel",
+    "pathPlannerEvasionSCurve14SAVel",
+    "pathPlannerEvasionSCurve15SAVel",
+    "pathPlannerEvasionSCurve16SAVel",
+    "pathPlannerEvasionSCurve17SAVel",
+    "useTspPathPlanning",
+    "tspMinPathLength",
+    "routePlannerReplanDeviationDistance",
+    "routePlannerVisualizationHorizon",
+    "routePlannerSegmentationStraightThreshold",
+    "routePlannerSegmentationCurveThreshold",
+    "routePlannerSegmentationCurveIsStraightThreshold",
+    "routePlannerSegmentationMaxDepth"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "overPlanningDistance": {
+      "description": "Rough distance the planner will plan ahead of the target parking space",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre"
+    },
+    "curveWeight": {
+      "description": "How much more expensive is it to take a curve instead of driving straight",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0
+    },
+    "minDistanceToLaneBoundary": {
+      "description": "Minimum distance to lane boundary",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "distanceBetweenPoints": {
+      "description": "Distance between two points on the trajectory",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "distanceBetweenCollisionChecks": {
+      "description": "Distance between two collision checks (smaller values increase the accuracy of the collision check, but reduce the performance)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "lengthSampling": {
+      "description": "Length of primitives during planning, which support the length (straight driving)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "acceptableGoalDistance": {
+      "description": "Distance to the goal point, which is acceptable",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "heuristicWeight": {
+      "description": "Weight of the heuristic in the search algorithm",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0
+    },
+    "maxIterations": {
+      "description": "Number of iterations for the trajectory planner",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 50000
+    },
+    "useRoadOrientation": {
+      "description": "Use road orientation for the trajectory planner instead of vehicle orientation",
+      "type": "boolean"
+    },
+    "sCurveCurvature": {
+      "description": "Curvature of the S-curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "1/metre"
+    },
+    "sCurve1SteeringAngleVelocity": {
+      "description": "Steering angle velocity for the first s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "sCurve2SteeringAngleVelocity": {
+      "description": "Steering angle velocity for the second s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "sCurve3SteeringAngleVelocity": {
+      "description": "Steering angle velocity for the third s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "sCurve4SteeringAngleVelocity": {
+      "description": "Steering angle velocity for the third s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "sCurve5SteeringAngleVelocity": {
+      "description": "Steering angle velocity for the fourth s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "minRadius": {
+      "description": "Minimum vehicle turning radius",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 15.0,
+      "unit": "metre"
+    },
+    "maxSteeringAngleVelocity": {
+      "description": "Maximum steering angle velocity",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "pruningAccumulateNodesOverNLevls": {
+      "description": "Accumulate number of child nodes over N levels",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "pruningEveryNthIteration": {
+      "description": "Prune every Nth iteration",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "pruningMaxChildNodes": {
+      "description": "Maximum number of child nodes within the N levels",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000
+    },
+    "pruningActive": {
+      "description": "Activate pruning",
+      "type": "boolean"
+    },
+    "targetReachedDistance": {
+      "description": "Distance threshold which is used to determine if the vehicle has reached the target position",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "pathPlannerReplanDeviationDistanceGuidance": {
+      "description": "deviation distance to the path before a replanning is triggered during guidance",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "pathPlannerReplanDeviationDistanceNavigation": {
+      "description": "deviation distance to the path before a replanning is triggered during navigation",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "pathPlannerReplanSpeedThresholdNavigation": {
+      "description": "path replanning during navigation can only be triggered below this velocity",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    },
+    "useReplanNavigationStandstill": {
+      "description": "whether or not to use dedicated replanning during navigation when vehicle reaches standstill.",
+      "type": "boolean"
+    },
+    "useReplanNavigationShiftedPosition": {
+      "description": "whether or not to use a shifted position if replanning in standstill failed. useReplanNavigationStandstill needs to be true in order to use this feature.",
+      "type": "boolean"
+    },
+    "pathPlannerReplanPositionShift": {
+      "description": "amount of position shift in x-direction (driving direction) of ego position used for path planning. This is only considered if useReplanNavigationShiftedPosition is true.",
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "useEarlyAbort": {
+      "description": "whether or not to use the early abort feature in the path planner. Idea: If the planner doesn't get any closer to the goal for a certain amount of iterations, we abort the search.",
+      "type": "boolean"
+    },
+    "earlyAbortDistanceThreshold": {
+      "description": "used to compute the number of iterations without any progress to the goal",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "earlyAbortMaxIterations": {
+      "description": "max number of iterations without any progress to the goal which lead to an abort of the search",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10000
+    },
+    "pathPlannerVersion": {
+      "description": "path planner version: 1 -> only straight, s-curves + 90\u00b0, 2 -> dynamic",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "pathPlannerVisualizationHorizon": {
+      "description": "path length, which will be sent to visualization, 0 -> sent full path",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "metre"
+    },
+    "pathPlannerAllowFullWidthPlanningInTheFirstXMeters": {
+      "description": "This parameter allows to plan with full lane width in the first x meters of the path. This allows to start on the left or right of the road. After x meters, the minDistanceToLaneBoundary parameter is used for the remainder of the path.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre"
+    },
+    "pathPlannerCostMultiplierForCurves": {
+      "description": "cost multiplier for curves",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0
+    },
+    "pathPlannerCostMultiplierForStraights": {
+      "description": "cost multiplier for straights",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0
+    },
+    "pathPlannerCostMultiplierForSCurves": {
+      "description": "cost multiplier for s-curves",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0
+    },
+    "pathPlannerLookAheadDistance": {
+      "description": "look ahead distance for the path planner to check curves ahead on the route",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "pathPlannerLowYawDiffThreshold": {
+      "description": "low yaw diff threshold for the path planner: if the yaw difference between the current yaw and the route is smaller than the threshold, we assume that MOT can control this change without an explicit curve.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad"
+    },
+    "pathPlannerCostFunctionDistanceToCenterlineWeight": {
+      "description": "cost function weight for the distance to the centerline",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0
+    },
+    "pathPlannerUsePedestrianBraking": {
+      "description": "whether or not to use pedestrian braking in the path planner.",
+      "type": "boolean"
+    },
+    "pathPlannerUseEvasion": {
+      "description": "whether or not to use evasion feature in the path planner.",
+      "type": "boolean"
+    },
+    "pathPlannerEvasionMinDistanceToLaneBoundary": {
+      "description": "Minimum distance to lane boundary used during evasion maneuvers",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "pathPlannerEvasionCurvature": {
+      "description": "Minimum curvature used during evasion maneuvers",
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "per_metre"
+    },
+    "pathPlannerEvasionSCurve1SAVel": {
+      "description": "Steering angle velocity for the first evasion s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "pathPlannerEvasionSCurve2SAVel": {
+      "description": "Steering angle velocity for the second evasion s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "pathPlannerEvasionSCurve3SAVel": {
+      "description": "Steering angle velocity for the third evasion s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "pathPlannerEvasionSCurve4SAVel": {
+      "description": "Steering angle velocity for the fourth evasion s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "pathPlannerEvasionSCurve5SAVel": {
+      "description": "Steering angle velocity for the fifth evasion s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "pathPlannerEvasionSCurve6SAVel": {
+      "description": "Steering angle velocity for the sixth evasion s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "pathPlannerEvasionSCurve7SAVel": {
+      "description": "Steering angle velocity for the seventh evasion s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "pathPlannerEvasionSCurve8SAVel": {
+      "description": "Steering angle velocity for the eighth evasion s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "pathPlannerEvasionSCurve9SAVel": {
+      "description": "Steering angle velocity for the ninth evasion s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "pathPlannerEvasionSCurve10SAVel": {
+      "description": "Steering angle velocity for the tenth evasion s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "pathPlannerEvasionSCurve11SAVel": {
+      "description": "Steering angle velocity for the eleventh evasion s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "pathPlannerEvasionSCurve12SAVel": {
+      "description": "Steering angle velocity for the twelfth evasion s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "pathPlannerEvasionSCurve13SAVel": {
+      "description": "Steering angle velocity for the thirteenth evasion s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "pathPlannerEvasionSCurve14SAVel": {
+      "description": "Steering angle velocity for the fourteenth evasion s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "pathPlannerEvasionSCurve15SAVel": {
+      "description": "Steering angle velocity for the fifteenth evasion s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "pathPlannerEvasionSCurve16SAVel": {
+      "description": "Steering angle velocity for the sixteenth evasion s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "pathPlannerEvasionSCurve17SAVel": {
+      "description": "Steering angle velocity for the seventeenth evasion s curve",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "rad/s"
+    },
+    "useTspPathPlanning": {
+      "description": "Enable TSP path planning instead of regular path planning",
+      "type": "boolean"
+    },
+    "tspMinPathLength": {
+      "description": "Minimum length for TSP paths to be sent to mot.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "routePlannerReplanDeviationDistance": {
+      "description": "deviation distance to the route before a replanning is triggered",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "routePlannerVisualizationHorizon": {
+      "description": "route length, which will be sent to visualization, 0 -> sent full route",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "metre"
+    },
+    "routePlannerSegmentationStraightThreshold": {
+      "description": "Threshold for straight segments: max deviation of the route segment to a line.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "routePlannerSegmentationCurveThreshold": {
+      "description": "Threshold for curve segments: max deviation of the route segment to a circle.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "routePlannerSegmentationCurveIsStraightThreshold": {
+      "description": "Threshold for curves which are treated as straight segments (radius > x).",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "metre"
+    },
+    "routePlannerSegmentationMaxDepth": {
+      "description": "Max depth of the route segmentation algorithm",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20
+    }
+  }
+}

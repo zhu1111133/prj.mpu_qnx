@@ -1,0 +1,12 @@
+{
+  "enablePredictiveSteeringAtPathChange": true,
+  "finalSteeringOvershootAngleSecondMove": 0.2,
+  "finalSteeringInitialTolerance": 0.1,
+  "biquadCoefficientsInLatDev": [
+    0.05912,
+    -0.9409,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

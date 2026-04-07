@@ -1,0 +1,39 @@
+{
+  "modules": {
+    "sit": {
+      "persistent": false,
+      "options": {
+        "default": {
+          "base": [
+            "drv_SitParam:default/drv_SitParam_CfmBehaviorFrontTrafficCoDriverLon.default.value.json",
+            "drv_SitParam:default/drv_SitParam_Loca.default.value.json",
+            "drv_SitParam:default/drv_SitParam_ReactionPatternParameters.default.value.json",
+            "drv_SitParam:default/drv_SitParam_RoadEstimation.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehaviorLaneChangeAssisting.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehaviorLaneChangeWarning.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehaviorLaneKeepingAssisting.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehaviorLaneKeepingCoDriverLat.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehLKCoDriverLatRtlElkDtlcDNecessity.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehLKCoDriverLatRtlElkOtvDtlcDNecessity.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehLKCoDriverLatRtlHedgeBehaviorSpecificParams.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehLKCoDriverLatRtlHedgeDtlcDNecessity.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehLKCoDriverLatRtlLdwBehaviorSpecificParams.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehLKCoDriverLatRtlLdwDtlcDNecessity.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehLKCoDriverLatRtlLkaBehaviorSpecificParams.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehLKCoDriverLatRtlOcvFcwBehaviorSpecificParams.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehLKCoDriverLatRtlOncBehaviorSpecificParams.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehLKCoDriverLatRtlOncDtlcDNecessity.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehLKCoDriverLatRtlOtvBehaviorSpecificParams.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehLKCoDriverLatRtlPedBehaviorSpecificParams.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehLKCoDriverLatRtlSolidBehaviorSpecificParams.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehLKCoDriverLatRtlSolidDtlcDNecessity.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehLKCoDriverLatRtlVedgeBehaviorSpecificParams.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplBehLKCoDriverLatRtlVedgeDtlcDNecessity.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TiplForwardCollisionAvoidance.default.value.json",
+            "drv_SitParam:default/drv_SitParam_TrafficRulesAnnotatedLanes.default.value.json"
+          ]
+        }
+      }
+    }
+  }
+}

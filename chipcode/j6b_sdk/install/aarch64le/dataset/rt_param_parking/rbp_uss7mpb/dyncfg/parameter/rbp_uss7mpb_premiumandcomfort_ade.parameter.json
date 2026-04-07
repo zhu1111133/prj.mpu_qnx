@@ -1,0 +1,107 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_uss7mpb_premiumandcomfort_ade",
+  "required": [
+    "viasBus1TxBaudRate",
+    "viasBus2TxBaudRate",
+    "viasBus1SelectionMode",
+    "viasBus2SelectionMode",
+    "viasBus1SignalSlLimit",
+    "viasBus2SignalSlLimit",
+    "viasBus1RxDataRate",
+    "viasBus2RxDataRate",
+    "viasBus1RxModFormat",
+    "viasBus2RxModFormat",
+    "bus1NumberOfNodes",
+    "bus2NumberOfNodes",
+    "viasSignalQualLimit"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "viasBus1TxBaudRate": {
+      "enum": [
+        "80kbps",
+        "125kbps"
+      ]
+    },
+    "viasBus2TxBaudRate": {
+      "enum": [
+        "80kbps",
+        "125kbps"
+      ]
+    },
+    "viasBus1SelectionMode": {
+      "enum": [
+        "two_wire",
+        "three_wire"
+      ]
+    },
+    "viasBus2SelectionMode": {
+      "enum": [
+        "two_wire",
+        "three_wire"
+      ]
+    },
+    "viasBus1SignalSlLimit": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535,
+      "unit": null
+    },
+    "viasBus2SignalSlLimit": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535,
+      "unit": null
+    },
+    "viasBus1RxDataRate": {
+      "enum": [
+        "290kbps",
+        "258kbps",
+        "213kbps",
+        "178kbps"
+      ]
+    },
+    "viasBus2RxDataRate": {
+      "enum": [
+        "290kbps",
+        "258kbps",
+        "213kbps",
+        "178kbps"
+      ]
+    },
+    "viasBus1RxModFormat": {
+      "enum": [
+        "dqpsk",
+        "qam16"
+      ]
+    },
+    "viasBus2RxModFormat": {
+      "enum": [
+        "dqpsk",
+        "qam16"
+      ]
+    },
+    "viasSignalQualLimit": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 65535,
+      "unit": null
+    },
+    "bus1NumberOfNodes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "unit": null
+    },
+    "bus2NumberOfNodes": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 7,
+      "unit": null
+    }
+  }
+}

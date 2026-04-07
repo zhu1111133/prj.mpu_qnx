@@ -1,0 +1,71 @@
+{
+  "modules": {
+    "acf": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_EmgParam:default/drv_EmgParam_acf_abd.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_acf_adc.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_acf_adcDDesired.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_acf_curveSpeedControl.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_acf_din.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_acf_followControlADC.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_acf_mix.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_acf_postproc.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_acf_psc.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_acf_setSpeedControl.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_acf_stopDistancePlanner.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    },
+    "acf_drive_mode": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_EmgParam:default/drv_EmgParam_acf_variant.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    },
+    "long_target": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_EmgParam:default/drv_EmgParam_LongTarget.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    },
+    "trp_lat": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_EmgParam:default/drv_EmgParam_TrpLatVariant.default.value.json"
+          ]
+        }
+      }
+    },
+    "vehicle": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_EmgParam:default/drv_EmgParam_TrpLat.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_TrpLatVariantAes.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_TrpLatVariantAlc.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_TrpLatVariantEss.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_TrpLatVariantLks.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_TrpLatVariantLssComfort.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_TrpLatVariantLssEmergency.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_acf_brakeDistanceControl.default.value.json",
+            "drv_EmgParam:default/drv_EmgParam_acf_followControl.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    }
+  }
+}

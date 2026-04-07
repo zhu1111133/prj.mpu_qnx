@@ -1,0 +1,18 @@
+{
+  "vehicleAverageExpectedDeceleration": -0.15,
+  "vehicleAverageExpectedAcceleration": 0.3,
+  "maxLateralAcceleration": 0.2,
+  "sPosAnalysisStepSize": 0.05,
+  "minDistBetweenSegmentsWithSameVelocity": 1.0,
+  "sPosLookaheadDistanceBuffer": 2.0,
+  "maxVelocity": 10.0,
+  "roundingStep": 0.5,
+  "additionalVelocityForCriticalityCalculation": 0.5,
+  "estimatedVehicleAccelerationDeadTime": 1.0,
+  "enablePathChangeInformationInPathVelocityLimitation": true,
+  "scalingFactorToAvoidOvershootFromStandstill": 2.0,
+  "vMaxModificationStrategy": "ramp",
+  "enableVMaxReductionMoveEnd": false,
+  "targetVelocityAtMoveEnd": 1.0,
+  "enableReactionOnPathVelocityLimits": true
+}

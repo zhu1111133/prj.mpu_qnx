@@ -1,0 +1,22 @@
+{
+  "enableConditionAutoResumeTimer": 255,
+  "enableConditionDriveOffConfirmed": 255,
+  "enableConditionDriveOffAutomatic": 255,
+  "enableConditionNoTargetInCloseDistance": 255,
+  "enableConditionTargetObjectLossInClose": 255,
+  "enableConditionVehicleSpeedDriveOff": 255,
+  "enableConditionTimeInDriveOff": 255,
+  "enableConditionStandstill": 255,
+  "enableConditionStandStillTimeInDriveOff": 255,
+  "enableConditionVehicleWasMovingAfterDriveOff": 255,
+  "enableConditionVehicleWasNOTMovingAfterDriveOff": true,
+  "enableConditionBrakePedalNotPressedAndStandstill": 255,
+  "enableConditionAutoResumeTimerElapsed": 255,
+  "standStillTimeInDriveOff": 5000,
+  "autoResumeDurationACC": 3000,
+  "timeStandstillDeactivationACC": 3000,
+  "driveOffVehicleSpeedLimitAcc": 1.0,
+  "vehicleSpeedThresholdBackwardsDrivingActivationACC": 1.5,
+  "vMaxRollBack": 0.83,
+  "maxDistanceToTargetObjectForAutoResume": 20.0
+}

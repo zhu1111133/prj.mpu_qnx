@@ -1,0 +1,509 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_ElkReH Configuration values",
+  "description": "Configuration values for drv_FctParam_ElkReH",
+  "package": "drv_FctParam_ElkReH",
+  "required": [
+    "lateralButtonEnabledConditionBypass",
+    "featureEnabledProcessorSource",
+    "displaySpeedConditionBypass",
+    "displaySpeedStartUpperThreshold",
+    "displaySpeedEndUpperThreshold",
+    "displaySpeedEndLowerThreshold",
+    "displaySpeedStartLowerThreshold",
+    "displaySpeedStartDebounce",
+    "displaySpeedEndDebounce",
+    "hazardLightsOnConditionBypass",
+    "hazardLightsOnDebouncer",
+    "driveModeConditionBypass",
+    "driverSteeringActivityTooMuchConditionBypass",
+    "driverSteeringTorqueStartUpperThreshold",
+    "driverSteeringTorqueEndUpperThreshold",
+    "driverSteeringTorqueEndLowerThreshold",
+    "driverSteeringTorqueStartLowerThreshold",
+    "driverSteeringTorqueTooMuchStartDebounce",
+    "driverSteeringTorqueTooMuchEndDebounce",
+    "pt1FilterRateDriverAppliedTorqueAtSteeringWheel",
+    "laneRadius_x_vEgo",
+    "laneRadiusMinUpperThreshold",
+    "laneRadiusMinLowerThreshold",
+    "laneRadiusStartDebounce",
+    "laneRadiusEndDebounce",
+    "laneRadiusConditionBypass",
+    "laneWidthConditionBypass",
+    "laneWidthBufferStartUpperThreshold",
+    "laneWidthBufferEndUpperThreshold",
+    "laneWidthBufferEndLowerThreshold",
+    "laneWidthBufferStartLowerThreshold",
+    "laneWidthStartDebounce",
+    "laneWidthEndDebounce",
+    "laneExceedanceConditionBypass",
+    "laneExceedanceMinUpperThreshold",
+    "laneExceedanceMinLowerThreshold",
+    "laneBorderRestrictionConditionBypass",
+    "lateralVelocityTooHighConditionBypass",
+    "lateralVelocityTooHighMaxLowerThreshold",
+    "lateralVelocityTooHighMaxUpperThreshold",
+    "lateralVelocityTooHighDebounce",
+    "maxActiveTimeExceeded",
+    "maxActiveTimeLocked",
+    "maxActiveTimeConditionBypass",
+    "maxHandsoffReachedConditionBypass",
+    "maxHandsoffDuration",
+    "necessityMaxUpperThreshold",
+    "necessityMaxLowerThreshold",
+    "collisionProbabilityMinLowerThreshold",
+    "collisionProbabilityMinUpperThreshold",
+    "collisionProbabilityStartDebounce",
+    "selfAssessmentMaxUpperThreshold",
+    "selfAssessmentMaxLowerThreshold",
+    "fadeInStrategy",
+    "fadeOutStrategy",
+    "vmcMotionTypeRequest",
+    "vmcLateralModifierId",
+    "directionIndicatorConditionBypass",
+    "directionIndicatorMinimalDuration",
+    "lateralVelocityMinimumReachedConditionBypass",
+    "lateralVelocityMinimumReachedMaxLowerThreshold",
+    "lateralVelocityMinimumReachedMaxUpperThreshold",
+    "overrideDriverSensitivityWhenDrowsy"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "lateralButtonEnabledConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "featureEnabledProcessorSource": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Feature enabled processor input source. 0: Own, 1: Common"
+    },
+    "displaySpeedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated."
+    },
+    "displaySpeedStartUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) ElkReH upper threshold at which the function gets suppressed."
+    },
+    "displaySpeedEndUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) ElkReH upper threshold at which the function is not any more suppressed after being suppressed."
+    },
+    "displaySpeedEndLowerThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) ElkReH lower threshold at which the function is not suppressed any more."
+    },
+    "displaySpeedStartLowerThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) ElkReH lower threshold till which the function is not suppressed."
+    },
+    "displaySpeedStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) ElkReH debounce time for the lower threshold."
+    },
+    "displaySpeedEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) ElkReH debounce time for the upper threshold."
+    },
+    "hazardLightsOnConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of hazardLightOnCondition 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "hazardLightsOnDebouncer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Min time condition stays fulfilled when switching from fulfilled to not fulfilled."
+    },
+    "driveModeConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "driverSteeringActivityTooMuchConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of driver steering activity too much condition for elkReH 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "driverSteeringTorqueStartUpperThreshold": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) start upper threshold of driver steering activity too much suppression,"
+    },
+    "driverSteeringTorqueEndUpperThreshold": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) end upper threshold of driver steering activity too much suppression,"
+    },
+    "driverSteeringTorqueEndLowerThreshold": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) end lower threshold of driver steering activity too much suppression,"
+    },
+    "driverSteeringTorqueStartLowerThreshold": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) start lower threshold of driver steering activity too much suppression,"
+    },
+    "driverSteeringTorqueTooMuchStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce starting suppression time for driver steering activity too much condition,"
+    },
+    "driverSteeringTorqueTooMuchEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce ending suppression time for driver steering activity too much condition,"
+    },
+    "pt1FilterRateDriverAppliedTorqueAtSteeringWheel": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Filter rate for driver applied torque on steering wheel,"
+    },
+    "laneRadius_x_vEgo": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 310.0,
+        "unit": "kilometre_per_hour"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "@Class(A) X array of Lane radius within range condition: contains the vehicle speed x coordinates in kph"
+    },
+    "laneRadiusMinUpperThreshold": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10000.0,
+        "maximum": 10000.0,
+        "unit": "metre"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "@Class(A) Lane radius suppression will end if lane radius is above this threshold,"
+    },
+    "laneRadiusMinLowerThreshold": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10000.0,
+        "maximum": 10000.0,
+        "unit": "metre"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "@Class(A) Lane radius too small suppression will be triggered if lane radius is below this threshold,"
+    },
+    "laneRadiusStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce starting suppression time for the lane radius suppression."
+    },
+    "laneRadiusEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce end suppression time for the lane radius suppression."
+    },
+    "laneRadiusConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Bypass of lane radius condition for elkReH 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "laneWidthConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of lane width out of range condition for elkReH 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "laneWidthBufferStartUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Lane width too big suppression will be triggered if lane width buffer is above this threshold, where buffer is the remaining space in lane after accounting for the vehicle's width."
+    },
+    "laneWidthBufferEndUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Lane width too big suppression will end if lane width buffer is below this threshold, where buffer is the remaining space in lane after accounting for the vehicle's width."
+    },
+    "laneWidthBufferEndLowerThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Lane width too small suppression will end if lane width buffer is above this threshold, where buffer is the remaining space in lane after accounting for the vehicle's width."
+    },
+    "laneWidthBufferStartLowerThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Lane width too small suppression will be triggered if lane width buffer is below this threshold, where buffer is the remaining space in lane after accounting for the vehicle's width."
+    },
+    "laneWidthStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce starting suppression time for lane width out of range condition"
+    },
+    "laneWidthEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce ending suppression time for lane width out of range condition"
+    },
+    "laneExceedanceConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Lane exceedance suppression condition bypass."
+    },
+    "laneExceedanceMinUpperThreshold": {
+      "type": "number",
+      "minimum": -10000.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Lane exeedance suppression will end above this value."
+    },
+    "laneExceedanceMinLowerThreshold": {
+      "type": "number",
+      "minimum": -10000.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Lane exeedance suppression will start below this value."
+    },
+    "laneBorderRestrictionConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Lane border restriction suppression condition bypass. 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "lateralVelocityTooHighConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "lateralVelocityTooHighMaxLowerThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) ElkReH lateral velocity lower threshold. Maximum lateral velocity below which the feature activation is allowed."
+    },
+    "lateralVelocityTooHighMaxUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) ElkReH lateral velocity upper threshold. Maximum lateral velocity above which the feature is deactivated."
+    },
+    "lateralVelocityTooHighDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) ElkReH lateral velocity debounce time."
+    },
+    "maxActiveTimeExceeded": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 30000,
+      "unit": "milli_second",
+      "description": "@Class(A) ElkReH maximum time that the function is allowed to be continuously active."
+    },
+    "maxActiveTimeLocked": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) ElkReH release time during which the function is prevented from being active after exceeding the maximum active time."
+    },
+    "maxActiveTimeConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Bypass of maximum active time suppression condition. 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "maxHandsoffReachedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "maxHandsoffDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 70000,
+      "unit": "milli_second",
+      "description": "@Class(A) ElkReH Max hands-off duration threshold. Maximum duration above which the feature is suppressed."
+    },
+    "necessityMaxUpperThreshold": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) ElkReH necessity hysteresis upper threshold. Request arbitration above this value."
+    },
+    "necessityMaxLowerThreshold": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) ElkReH necessity hysteresis lower threshold. Do not request arbitration below this value."
+    },
+    "collisionProbabilityMinLowerThreshold": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) ElkReH collision probability hysteresis lower threshold. Request arbitration below this value."
+    },
+    "collisionProbabilityMinUpperThreshold": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) ElkReH collision probability hysteresis upper threshold. Do not request arbitration above this value."
+    },
+    "collisionProbabilityStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) ElkReH collision probability hysteresis start debounce time."
+    },
+    "selfAssessmentMaxUpperThreshold": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) ElkReH necessity hysteresis upper threshold. Request arbitration above this value."
+    },
+    "selfAssessmentMaxLowerThreshold": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) ElkReH necessity hysteresis lower threshold. Do not request arbitration below this value."
+    },
+    "fadeInStrategy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "description": "@Class(A) configure of fade in strategy for ElkReH 0: none, 1: fast, 2: soft"
+    },
+    "fadeOutStrategy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "description": "@Class(A) configure of fade out strategy for ElkReH 0: none, 1: fast, 2: soft"
+    },
+    "vmcMotionTypeRequest": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "description": "@Class(A) configure of motion type for ElkReH 0: none, 1: comfort 2: emergency"
+    },
+    "vmcLateralModifierId": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2,
+      "description": "@Class(A) configure of LateralModifierId 0: immediateReturnToLane (emergency), 1: returnToLane (comfort) 2: driveInLane"
+    },
+    "directionIndicatorConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Bypass of direction indicator activation condition. 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "directionIndicatorMinimalDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) elkReH direction indicator activation condition minimum duration. If indicator is active on one side the signal will be considered for this duration."
+    },
+    "lateralVelocityMinimumReachedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "lateralVelocityMinimumReachedMaxLowerThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) ElkReH lateral velocity Max lower threshold. Minimum lateral velocity below which the feature is deactivated."
+    },
+    "lateralVelocityMinimumReachedMaxUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) ElkReH lateral velocity Max upper threshold. Minimum lateral velocity above which the feature is activated."
+    },
+    "overrideDriverSensitivityWhenDrowsy": {
+      "type": "boolean",
+      "description": "@Class(A) Enable that overrides the lane sensitivity selected by the driver when driver drowsiness is detected"
+    }
+  }
+}

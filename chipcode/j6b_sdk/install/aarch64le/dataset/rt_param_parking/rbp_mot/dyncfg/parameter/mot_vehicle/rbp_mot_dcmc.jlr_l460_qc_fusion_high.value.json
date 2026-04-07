@@ -1,0 +1,4 @@
+{
+  "enablePredictiveSteeringAtPathChange": true,
+  "maneuverSteeringSupportEnabled": true
+}

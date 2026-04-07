@@ -1,0 +1,45 @@
+{
+  "postHcUseClassifier": false,
+  "hcModelType": 1,
+  "rspSearchRadius": 0.3,
+  "rspHeightToHeightConfidencePartition": [
+    0.0,
+    0.5
+  ],
+  "rspHeightToHeightConfidenceData": [
+    0.0,
+    1.0
+  ],
+  "maximumVideoHeightLowObject": 0.25,
+  "ussSearchRadius": 0.3,
+  "ussInnerSearchRadius": 0.1,
+  "ussDdBinningDistancesCentral": [
+    3.4,
+    3.0,
+    2.6,
+    2.2,
+    1.8,
+    1.4,
+    1.0,
+    0.8,
+    0.6,
+    0.4
+  ],
+  "ussDdBinningDistancesSide": [
+    8.0,
+    7.0,
+    6.0,
+    5.0,
+    4.0,
+    3.0,
+    2.0,
+    1.0,
+    0.6,
+    0.4
+  ],
+  "ussClutterLowThreshold": 36,
+  "ussCorrelationHighThreshold": 12,
+  "ussInterruptedTraceMaxDetections": 3,
+  "radarSearchRadius": 0.2,
+  "radarDefaultHeight": 0.0
+}

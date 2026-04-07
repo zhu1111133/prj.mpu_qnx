@@ -1,0 +1,11 @@
+{
+  "steeringAngleDeviationLimitStandstillFront": 0.1,
+  "steeringAngleDeviationLimitDrivingFront": 0.1,
+  "biquadCoefficientsInOrientDev": [
+    0.05912,
+    -0.9409,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

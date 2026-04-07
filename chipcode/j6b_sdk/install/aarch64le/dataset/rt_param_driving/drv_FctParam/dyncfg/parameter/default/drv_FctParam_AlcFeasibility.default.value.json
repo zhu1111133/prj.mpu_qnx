@@ -1,0 +1,20 @@
+{
+  "criticalDistanceRear_reactionTime": 0.4,
+  "criticalDistanceRear_timeGap": 1.0,
+  "criticalDistanceRear_decelerationTarget": 3.0,
+  "criticalDistanceRear_vApp": 36.1111,
+  "criticalDistanceRear_sRear": 73.0,
+  "vsminMode": "SpeedAndObjectCheck",
+  "rearObjectObservedAfterIgnitionOnConditionBypass": 255,
+  "laneFeasibilitySource": "fctFeasibility",
+  "laneFeasibleCondDeactivationDebounceTime": 300,
+  "laneFeasibleCondCollisionProbabilityThreshold": 0.3,
+  "laneChangeNotFeasibleCondBypass": 255,
+  "rearObjectDetectedAfterIgnitionOnDebounceTime": 1500,
+  "condCollisionProbabilityUpperThreshold": 0.7,
+  "condCollisionProbabilityLowerThreshold": 0.3,
+  "objectLossCollisionProbabilityThreshold": 0.4,
+  "objectLossCollisionProbabilityDebounce": 2000,
+  "objectLossCollisionProbabilityDebounceBlindSpot": 500,
+  "leaCollisionProbabilityThreshold": 0.9
+}

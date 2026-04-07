@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "",
+  "description": "",
+  "package": "oneviper_view_occlusion_tv_front_parameter",
+  "required": [
+    "inside_point_x",
+    "inside_point_y",
+    "inside_point_z",
+    "view_occlusion_points_x",
+    "view_occlusion_points_y",
+    "view_occlusion_points_z",
+    "reference_to_vehicle_rotation_quaternion_a",
+    "reference_to_vehicle_rotation_quaternion_b",
+    "reference_to_vehicle_rotation_quaternion_c",
+    "reference_to_vehicle_rotation_quaternion_d"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "inside_point_x": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "pixel"
+    },
+    "inside_point_y": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "pixel"
+    },
+    "inside_point_z": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "pixel"
+    },
+    "view_occlusion_points_x": {
+      "type": "array",
+      "minItems": 755,
+      "maxItems": 755,
+      "items": {
+        "type": "number",
+        "minimum": -1.0,
+        "maximum": 1.0,
+        "unit": "pixel"
+      }
+    },
+    "view_occlusion_points_y": {
+      "type": "array",
+      "minItems": 755,
+      "maxItems": 755,
+      "items": {
+        "type": "number",
+        "minimum": -1.0,
+        "maximum": 1.0,
+        "unit": "pixel"
+      }
+    },
+    "view_occlusion_points_z": {
+      "type": "array",
+      "minItems": 755,
+      "maxItems": 755,
+      "items": {
+        "type": "number",
+        "minimum": -1.0,
+        "maximum": 1.0,
+        "unit": "pixel"
+      }
+    },
+    "reference_to_vehicle_rotation_quaternion_a": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "quaternion"
+    },
+    "reference_to_vehicle_rotation_quaternion_b": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "quaternion"
+    },
+    "reference_to_vehicle_rotation_quaternion_c": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "quaternion"
+    },
+    "reference_to_vehicle_rotation_quaternion_d": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "quaternion"
+    }
+  }
+}

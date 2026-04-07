@@ -1,0 +1,28 @@
+{
+  "modules": {
+    "vehicle": {
+      "options": "rbp_ref:re_peugeot_508_whitelion"
+    },
+    "aci": {
+      "options": "rbp_ref:default"
+    },
+    "motactitf": {
+      "options": "rbp_configmaster:default"
+    },
+    "pfc": {
+      "options": "rbp_ref:default"
+    },
+    "pgd": {
+      "options": "rbp_ref:default"
+    },
+    "pmphmi": {
+      "options": "rbp_ref:default"
+    },
+    "ref_vehicle": {
+      "options": "rbp_ref:default"
+    },
+    "steeringwheelside": {
+      "options": "rbp_configmaster:default"
+    }
+  }
+}

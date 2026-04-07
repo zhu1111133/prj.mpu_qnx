@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_uss7mpb_premiumandcomfort_ecuasic",
+  "required": [
+    "ecuAsicVersion"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ecuAsicVersion": {
+      "enum": [
+        "UNKNOWN",
+        "TB193BB"
+      ]
+    }
+  }
+}

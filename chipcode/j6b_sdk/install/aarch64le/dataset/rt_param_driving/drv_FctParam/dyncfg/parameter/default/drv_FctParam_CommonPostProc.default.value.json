@@ -1,0 +1,8 @@
+{
+  "queueOutputDurationHmiPopupHandler": 0,
+  "muteAudioNotification": false,
+  "hmi_calc_debounceTimeNeighborLaneDetection": 2.0,
+  "hmiVehicleDxFilterRate": 1.0,
+  "hmiVehicleDyFilterRate": 1.0,
+  "hmiEnableNeighborObjects": false
+}

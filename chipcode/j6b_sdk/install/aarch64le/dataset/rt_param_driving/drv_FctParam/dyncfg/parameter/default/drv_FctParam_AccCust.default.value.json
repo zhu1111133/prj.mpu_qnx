@@ -1,0 +1,4 @@
+{
+  "hmiAccFailureWarningMinDuration": 1000,
+  "hmiAccFailureWarningMaxDuration": 3000
+}

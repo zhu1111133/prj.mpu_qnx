@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_LongComfSetSpeed Configuration values",
+  "description": "Configuration values for drv_FctParam_LongComfSetSpeed",
+  "package": "drv_FctParam_LongComfSetSpeed",
+  "required": [
+    "vSetSpeedMinKmhAcc",
+    "vSetSpeedMinMphAcc",
+    "vSetSpeedMaxKmhAcc",
+    "vSetSpeedMaxMphAcc",
+    "setSpeedBaseResolutionKmhAcc",
+    "setSpeedBaseResolutionMphAcc",
+    "setSpeedSmallStepSizeKphACC",
+    "setSpeedSmallStepSizeMphACC",
+    "setSpeedLargeStepSizeKphACC",
+    "setSpeedLargeStepSizeMphACC",
+    "vSetBelowVSetMinRequested_b",
+    "setSpeedRoundingStrategy"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "vSetSpeedMinKmhAcc": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) #P_vSetSpeedMinKmhAcc Minimum allowed SetSpeed in km/h"
+    },
+    "vSetSpeedMinMphAcc": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 190.0,
+      "unit": "miles_per_hour",
+      "description": "@Class(A) #P_vSetSpeedMinMphAcc Minimum allowed SetSpeed in Miles/h"
+    },
+    "vSetSpeedMaxKmhAcc": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) #P_vSetSpeedMaxKmhAcc Maximum allowed SetSpeed in Km/h"
+    },
+    "vSetSpeedMaxMphAcc": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 190.0,
+      "unit": "miles_per_hour",
+      "description": "@Class(A) #P_vSetSpeedMaxMphAcc Maximum allowed SetSpeed in Miles/h"
+    },
+    "setSpeedBaseResolutionKmhAcc": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) #P_setSpeedBaseResolutionKmhAcc Base resolution for setSpeed operations when speed unit is km/h"
+    },
+    "setSpeedBaseResolutionMphAcc": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 190.0,
+      "unit": "miles_per_hour",
+      "description": "@Class(A) #P_setSpeedBaseResolutionMphAcc Base resolution for setSpeed operations when speed unit is Miles/h"
+    },
+    "setSpeedSmallStepSizeKphACC": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) #P_setSpeedSmallStepSizeKphACC Small increment/decrement step size of current SetSpeed in km/h in case the driver presses the SET-Plus Button only for a short time"
+    },
+    "setSpeedSmallStepSizeMphACC": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 190.0,
+      "unit": "miles_per_hour",
+      "description": "@Class(A) #P_setSpeedSmallStepSizeMphACC Small increment/decrement step size of current SetSpeed in Miles/h in case the driver presses the SET-Plus Button only for a short time"
+    },
+    "setSpeedLargeStepSizeKphACC": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) #P_setSpeedLargeStepSizeKphACC Large increment/decrement step size of current SetSpeed in km/h in case the driver presses the SET-Plus Button for a long time"
+    },
+    "setSpeedLargeStepSizeMphACC": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 190.0,
+      "unit": "miles_per_hour",
+      "description": "@Class(A) #P_setSpeedLargeStepSizeMphACC Large increment/decrement step size of current SetSpeed in Miles/h in case the driver presses the SET-Plus Button for a long time"
+    },
+    "vSetBelowVSetMinRequested_b": {
+      "type": "boolean",
+      "description": "@Class(A) #P_vSetBelowVSetMinRequested_b"
+    },
+    "setSpeedRoundingStrategy": {
+      "enum": [
+        "roundingDown",
+        "roundingUp",
+        "roundingNearest"
+      ],
+      "description": "@Class(A) #P_setSpeedRoundingStrategy The parameter configures the rounding strategy when setSpeed is captured."
+    }
+  }
+}

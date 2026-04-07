@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "AOD parameter configuration values",
+  "description": "Configuration values for attached object detection component",
+  "package": "rbp_ussper_aod",
+  "required": [
+    "minDetectionDistance",
+    "maxDetectionDistance",
+    "minEchoesForSelection",
+    "maxVerificationCycles",
+    "minDrivenDistance",
+    "evaluatedSensors",
+    "minCertaintyForAoPresence",
+    "hysteresisForAoCertainty"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "minDetectionDistance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "milli_metre"
+    },
+    "maxDetectionDistance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "milli_metre"
+    },
+    "minEchoesForSelection": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 9,
+      "unit": null
+    },
+    "maxVerificationCycles": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 127,
+      "unit": null
+    },
+    "minDrivenDistance": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 20.0,
+      "unit": "metre"
+    },
+    "evaluatedSensors": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 14
+      }
+    },
+    "minCertaintyForAoPresence": {
+      "type": "number",
+      "minimum": 50.0,
+      "maximum": 100.0,
+      "unit": "percent"
+    },
+    "hysteresisForAoCertainty": {
+      "type": "number",
+      "minimum": 20.0,
+      "maximum": 100.0,
+      "unit": "percent"
+    }
+  }
+}

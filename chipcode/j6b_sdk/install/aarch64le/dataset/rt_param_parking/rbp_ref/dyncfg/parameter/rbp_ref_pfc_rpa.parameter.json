@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_ref_pfc_rpa",
+  "required": [
+    "parRpaAvailable",
+    "parRpaTakeoverFromApaAvailable",
+    "parRpaReversierenAvailable",
+    "parRpaCustomDriveAvailable",
+    "parRpaAbortTimerMaxInterruption",
+    "parRpaAbortTimerMaxTargetPose",
+    "parRpaAbortTimerMaxDurationActiveParking"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "parRpaAvailable": {
+      "description": "Availability of Feature: RPA. FALSE: NotAvailable / TRUE: Available",
+      "type": "boolean"
+    },
+    "parRpaTakeoverFromApaAvailable": {
+      "description": "Availability of Feature: Takeover from APA to RPA. FALSE: NotAvailable / TRUE: Available",
+      "type": "boolean"
+    },
+    "parRpaReversierenAvailable": {
+      "description": "Availability of Feature: Reversieren. FALSE: NotAvailable / TRUE: Available",
+      "type": "boolean"
+    },
+    "parRpaCustomDriveAvailable": {
+      "description": "Availability of Feature: Custom Drive. FALSE: NotAvailable / TRUE: Available",
+      "type": "boolean"
+    },
+    "parRpaAbortTimerMaxInterruption": {
+      "description": "The maximum duration a interruptions (ERpaCtlState::controlHold) is allowed before transition to abort.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 240.0,
+      "unit": "second"
+    },
+    "parRpaAbortTimerMaxTargetPose": {
+      "description": "The maximum duration until termination is initiated after the target pose is reached (ERpaCtlState::targetPosition) and no user interaction is detected.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 240.0,
+      "unit": "second"
+    },
+    "parRpaAbortTimerMaxDurationActiveParking": {
+      "description": "The maximum parking duration allowed (ERpaCtlState::prepare && ERpaCtlSuperstates::control). As soon as the maximum is reached the currently running parking function is aborted.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 600.0,
+      "unit": "second"
+    }
+  }
+}

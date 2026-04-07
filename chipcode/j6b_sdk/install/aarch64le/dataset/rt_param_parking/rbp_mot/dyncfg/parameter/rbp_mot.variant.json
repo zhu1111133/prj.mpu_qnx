@@ -1,0 +1,496 @@
+{
+  "modules": {
+    "vehicle": {
+      "persistent": true,
+      "options": {
+        "default": {
+          "base": [
+            "rbp_configmaster:rbp_systemwide_guidance.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_steering.defaults.value.json",
+            "rbp_configmaster:rbp_systemwide_vehpara.defaults.value.json"
+          ]
+        },
+        "rbp_mot_unit_test": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_mot:unit_test/rbp_systemwide_guidance.unit_test.value.json",
+            "rbp_mot:unit_test/rbp_systemwide_steering.unit_test.value.json",
+            "rbp_mot:unit_test/rbp_systemwide_vehpara.unit_test.value.json"
+          ]
+        },
+        "re_aion_a18y": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/aion/re_aion_a18y/rbp_systemwide_steering.re_aion_a18y.value.json",
+            "rbp_configmaster:re/aion/re_aion_a18y/rbp_systemwide_vehpara.re_aion_a18y.value.json"
+          ]
+        },
+        "re_au_au401_0_eu_basis": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/audi/re_au_au401_0_eu_basis/rbp_systemwide_steering.re_au_au401_0_eu_basis.value.json",
+            "rbp_configmaster:re/audi/re_au_au401_0_eu_basis/rbp_systemwide_vehpara.re_au_au401_0_eu_basis.value.json"
+          ]
+        },
+        "re_au_au401_0_eu_sline": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/audi/re_au_au401_0_eu_sline/rbp_systemwide_steering.re_au_au401_0_eu_sline.value.json",
+            "rbp_configmaster:re/audi/re_au_au401_0_eu_sline/rbp_systemwide_vehpara.re_au_au401_0_eu_sline.value.json"
+          ]
+        },
+        "re_au_au436_0_eu_sline": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/audi/re_au_au436_0_eu_sline/rbp_systemwide_steering.re_au_au436_0_eu_sline.value.json",
+            "rbp_configmaster:re/audi/re_au_au436_0_eu_sline/rbp_systemwide_vehpara.re_au_au436_0_eu_sline.value.json"
+          ]
+        },
+        "re_audi_au370": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/audi/re_audi_au370/rbp_systemwide_steering.re_audi_au370.value.json",
+            "rbp_configmaster:re/audi/re_audi_au370/rbp_systemwide_vehpara.re_audi_au370.value.json"
+          ]
+        },
+        "re_audi_au416_2_eu_basis": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/audi/re_audi_au416_2_eu_basis/rbp_systemwide_steering.re_audi_au416_2_eu_basis.value.json",
+            "rbp_configmaster:re/audi/re_audi_au416_2_eu_basis/rbp_systemwide_vehpara.re_audi_au416_2_eu_basis.value.json"
+          ]
+        },
+        "re_audi_au592_ell": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/audi/re_audi_au592_ell/rbp_systemwide_guidance.re_audi_au592_ell.value.json",
+            "rbp_configmaster:re/audi/re_audi_au592_ell/rbp_systemwide_steering.re_audi_au592_ell.value.json",
+            "rbp_configmaster:re/audi/re_audi_au592_ell/rbp_systemwide_vehpara.re_audi_au592_ell.value.json"
+          ]
+        },
+        "re_dai_br246mopf": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_dai_br246mopf/rbp_systemwide_steering.re_dai_br246mopf.value.json",
+            "rbp_configmaster:re/daimler/re_dai_br246mopf/rbp_systemwide_vehpara.re_dai_br246mopf.value.json"
+          ]
+        },
+        "re_dai_s213_baracuda_dsi3": {
+          "base": "&rbp_mot:re_dai_s213_eisbaer"
+        },
+        "re_dai_s213_baracuda_uss7": {
+          "base": "&rbp_mot:re_dai_s213_eisbaer"
+        },
+        "re_dai_s213_bp": {
+          "base": "&rbp_mot:re_dai_s213_eisbaer"
+        },
+        "re_dai_s213_bp_nfov": {
+          "base": "&rbp_mot:re_dai_s213_eisbaer"
+        },
+        "re_dai_s213_bp_wfov": {
+          "base": "&rbp_mot:re_dai_s213_eisbaer"
+        },
+        "re_dai_s213_braunbaer": {
+          "base": "&rbp_mot:re_dai_s213_eisbaer"
+        },
+        "re_dai_s213_eisbaer": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_dai_s213_eisbaer/rbp_systemwide_steering.re_dai_s213_eisbaer.value.json",
+            "rbp_configmaster:re/daimler/re_dai_s213_eisbaer/rbp_systemwide_vehpara.re_dai_s213_eisbaer.value.json"
+          ]
+        },
+        "re_dai_s213_zeus": {
+          "base": "&rbp_mot:re_dai_s213_eisbaer"
+        },
+        "re_dai_w213_60_61": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_dai_w213_60_61/rbp_systemwide_steering.re_dai_w213_60_61.value.json",
+            "rbp_configmaster:re/daimler/re_dai_w213_60_61/rbp_systemwide_vehpara.re_dai_w213_60_61.value.json"
+          ]
+        },
+        "re_e_class_mb_s213": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_e_class_mb_s213/rbp_systemwide_steering.re_e_class_mb_s213.value.json",
+            "rbp_configmaster:re/daimler/re_e_class_mb_s213/rbp_systemwide_vehpara.re_e_class_mb_s213.value.json"
+          ]
+        },
+        "re_ford_cx482_corsair": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_ford_cx482_corsair/rbp_systemwide_steering.re_ford_cx482_corsair.value.json",
+            "rbp_configmaster:re/ford/re_ford_cx482_corsair/rbp_systemwide_vehpara.re_ford_cx482_corsair.value.json"
+          ]
+        },
+        "re_ford_cx483_corsair": {
+          "base": "&rbp_mot:re_ford_cx482_corsair"
+        },
+        "re_ford_cx727_mache": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_ford_cx727_mache/rbp_systemwide_steering.re_ford_cx727_mache.value.json",
+            "rbp_configmaster:re/ford/re_ford_cx727_mache/rbp_systemwide_vehpara.re_ford_cx727_mache.value.json"
+          ]
+        },
+        "re_ford_my21_f_150_limited": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_ford_my21_f_150_limited/rbp_systemwide_steering.re_ford_my21_f_150_limited.value.json",
+            "rbp_configmaster:re/ford/re_ford_my21_f_150_limited/rbp_systemwide_vehpara.re_ford_my21_f_150_limited.value.json"
+          ]
+        },
+        "re_ford_p702_f150_bev": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_ford_p702_f150_bev/rbp_systemwide_steering.re_ford_p702_f150_bev.value.json",
+            "rbp_configmaster:re/ford/re_ford_p702_f150_bev/rbp_systemwide_vehpara.re_ford_p702_f150_bev.value.json"
+          ]
+        },
+        "re_ford_p702_f150_lwb": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_ford_p702_f150_lwb/rbp_systemwide_steering.re_ford_p702_f150_lwb.value.json",
+            "rbp_configmaster:re/ford/re_ford_p702_f150_lwb/rbp_systemwide_vehpara.re_ford_p702_f150_lwb.value.json"
+          ]
+        },
+        "re_ford_p702_f150_swb": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_ford_p702_f150_swb/rbp_systemwide_steering.re_ford_p702_f150_swb.value.json",
+            "rbp_configmaster:re/ford/re_ford_p702_f150_swb/rbp_systemwide_vehpara.re_ford_p702_f150_swb.value.json"
+          ]
+        },
+        "re_ford_v363_transit_h3l4": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_ford_v363_transit_h3l4/rbp_systemwide_steering.re_ford_v363_transit_h3l4.value.json",
+            "rbp_configmaster:re/ford/re_ford_v363_transit_h3l4/rbp_systemwide_vehpara.re_ford_v363_transit_h3l4.value.json"
+          ]
+        },
+        "re_ford_v710_transitcustom_lwb": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_ford_v710_transitcustom_lwb/rbp_systemwide_steering.re_ford_v710_transitcustom_lwb.value.json",
+            "rbp_configmaster:re/ford/re_ford_v710_transitcustom_lwb/rbp_systemwide_vehpara.re_ford_v710_transitcustom_lwb.value.json"
+          ]
+        },
+        "re_ford_v710_transitcustom_swb": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_ford_v710_transitcustom_swb/rbp_systemwide_steering.re_ford_v710_transitcustom_swb.value.json",
+            "rbp_configmaster:re/ford/re_ford_v710_transitcustom_swb/rbp_systemwide_vehpara.re_ford_v710_transitcustom_swb.value.json"
+          ]
+        },
+        "re_gen6_dai_s213": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_gen6_dai_s213/rbp_systemwide_steering.re_gen6_dai_s213.value.json",
+            "rbp_configmaster:re/daimler/re_gen6_dai_s213/rbp_systemwide_vehpara.re_gen6_dai_s213.value.json"
+          ]
+        },
+        "re_gen6_dai_s213_bp": {
+          "base": "&rbp_mot:re_gen6_dai_s213"
+        },
+        "re_gen6_dai_s213_braunbaer": {
+          "base": "&rbp_mot:re_gen6_dai_s213"
+        },
+        "re_gm_malibu": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/gm/re_gm_malibu/rbp_systemwide_steering.re_gm_malibu.value.json",
+            "rbp_configmaster:re/gm/re_gm_malibu/rbp_systemwide_vehpara.re_gm_malibu.value.json"
+          ]
+        },
+        "re_gm_malibu_upper_row": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/gm/re_gm_malibu_upper_row/rbp_systemwide_steering.re_gm_malibu_upper_row.value.json",
+            "rbp_configmaster:re/gm/re_gm_malibu_upper_row/rbp_systemwide_vehpara.re_gm_malibu_upper_row.value.json"
+          ]
+        },
+        "re_gwm_b01": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/gwm/re_gwm_b01/rbp_systemwide_steering.re_gwm_b01.value.json",
+            "rbp_configmaster:re/gwm/re_gwm_b01/rbp_systemwide_vehpara.re_gwm_b01.value.json"
+          ]
+        },
+        "re_jeep_grand_cherokee": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/jeep/re_jeep_grand_cherokee/rbp_systemwide_steering.re_jeep_grand_cherokee.value.json",
+            "rbp_configmaster:re/jeep/re_jeep_grand_cherokee/rbp_systemwide_vehpara.re_jeep_grand_cherokee.value.json"
+          ]
+        },
+        "re_jeep_grand_wagoneer": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/jeep/re_jeep_grand_wagoneer/rbp_systemwide_guidance.re_jeep_grand_wagoneer.value.json",
+            "rbp_configmaster:re/jeep/re_jeep_grand_wagoneer/rbp_systemwide_steering.re_jeep_grand_wagoneer.value.json",
+            "rbp_configmaster:re/jeep/re_jeep_grand_wagoneer/rbp_systemwide_vehpara.re_jeep_grand_wagoneer.value.json"
+          ]
+        },
+        "re_jetour_e0y": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/jetour/re_jetour_e0y/rbp_systemwide_steering.re_jetour_e0y.value.json",
+            "rbp_configmaster:re/jetour/re_jetour_e0y/rbp_systemwide_vehpara.re_jetour_e0y.value.json"
+          ]
+        },
+        "re_jlr_l460_qc_fusion_high": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/jlr/re_jlr_l460_qc_fusion_high/rbp_systemwide_steering.re_jlr_l460_qc_fusion_high.value.json",
+            "rbp_configmaster:re/jlr/re_jlr_l460_qc_fusion_high/rbp_systemwide_vehpara.re_jlr_l460_qc_fusion_high.value.json"
+          ]
+        },
+        "re_jlr_l663_110": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/jlr/re_jlr_l663_110/rbp_systemwide_steering.re_jlr_l663_110.value.json",
+            "rbp_configmaster:re/jlr/re_jlr_l663_110/rbp_systemwide_vehpara.re_jlr_l663_110.value.json"
+          ]
+        },
+        "re_mb_dai_w213": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_mb_dai_w213/rbp_systemwide_steering.re_mb_dai_w213.value.json",
+            "rbp_configmaster:re/daimler/re_mb_dai_w213/rbp_systemwide_vehpara.re_mb_dai_w213.value.json"
+          ]
+        },
+        "re_mb_dai_w213_bison": {
+          "base": "&rbp_mot:re_mb_dai_w213"
+        },
+        "re_mmc_outlander_samurai": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/mmc/re_mmc_outlander_samurai/rbp_systemwide_steering.re_mmc_outlander_samurai.value.json",
+            "rbp_configmaster:re/mmc/re_mmc_outlander_samurai/rbp_systemwide_vehpara.re_mmc_outlander_samurai.value.json"
+          ]
+        },
+        "re_mustang_mach_e": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/ford/re_mustang_mach_e/rbp_systemwide_steering.re_mustang_mach_e.value.json",
+            "rbp_configmaster:re/ford/re_mustang_mach_e/rbp_systemwide_vehpara.re_mustang_mach_e.value.json"
+          ]
+        },
+        "re_nio_force_12ch": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/nio/re_nio_force_12ch/rbp_systemwide_steering.re_nio_force_12ch.value.json",
+            "rbp_configmaster:re/nio/re_nio_force_12ch/rbp_systemwide_vehpara.re_nio_force_12ch.value.json"
+          ]
+        },
+        "re_opel_bumpers_e2sb_base_marco_pelle": {
+          "base": "&rbp_mot:re_dai_s213_eisbaer",
+          "patches": [
+            "rbp_configmaster:re/opel/re_opel_bumpers_e2sb_base_marco_pelle/rbp_systemwide_vehpara.re_opel_bumpers_e2sb_base_marco_pelle.value.json"
+          ]
+        },
+        "re_peugeot_508_blacklion": {
+          "base": "&rbp_mot:re_peugeot_508_redlion"
+        },
+        "re_peugeot_508_nessy2_ussonly": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/peugeot/re_peugeot_508_nessy2_ussonly/rbp_systemwide_steering.re_peugeot_508_nessy2_ussonly.value.json",
+            "rbp_configmaster:re/peugeot/re_peugeot_508_nessy2_ussonly/rbp_systemwide_vehpara.re_peugeot_508_nessy2_ussonly.value.json"
+          ]
+        },
+        "re_peugeot_508_redlion": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/peugeot/re_peugeot_508_redlion/rbp_systemwide_guidance.re_peugeot_508_redlion.value.json",
+            "rbp_configmaster:re/peugeot/re_peugeot_508_redlion/rbp_systemwide_steering.re_peugeot_508_redlion.value.json",
+            "rbp_configmaster:re/peugeot/re_peugeot_508_redlion/rbp_systemwide_vehpara.re_peugeot_508_redlion.value.json"
+          ]
+        },
+        "re_peugeot_508_whitelion": {
+          "base": "&rbp_mot:re_peugeot_508_redlion"
+        },
+        "re_po_po426_basis": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/porsche/re_po_po426_basis/rbp_systemwide_steering.re_po_po426_basis.value.json",
+            "rbp_configmaster:re/porsche/re_po_po426_basis/rbp_systemwide_vehpara.re_po_po426_basis.value.json"
+          ]
+        },
+        "re_po_po426_top": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/porsche/re_po_po426_top/rbp_systemwide_steering.re_po_po426_top.value.json",
+            "rbp_configmaster:re/porsche/re_po_po426_top/rbp_systemwide_vehpara.re_po_po426_top.value.json"
+          ]
+        },
+        "re_po_po983_turbo": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/porsche/re_po_po983_turbo/rbp_systemwide_steering.re_po_po983_turbo.value.json",
+            "rbp_configmaster:re/porsche/re_po_po983_turbo/rbp_systemwide_vehpara.re_po_po983_turbo.value.json"
+          ]
+        },
+        "re_s_class_mb_v223": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/daimler/re_s_class_mb_v223/rbp_systemwide_steering.re_s_class_mb_v223.value.json",
+            "rbp_configmaster:re/daimler/re_s_class_mb_v223/rbp_systemwide_vehpara.re_s_class_mb_v223.value.json"
+          ]
+        },
+        "re_tata_nexon_adas_fusion": {
+          "base": "&rbp_mot:re_tata_nexon_red_nexon"
+        },
+        "re_tata_nexon_red_nexon": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/tata/re_tata_nexon_red_nexon/rbp_systemwide_steering.re_tata_nexon_red_nexon.value.json",
+            "rbp_configmaster:re/tata/re_tata_nexon_red_nexon/rbp_systemwide_vehpara.re_tata_nexon_red_nexon.value.json"
+          ]
+        },
+        "re_tata_nexon_system_hil": {
+          "base": "&rbp_mot:re_tata_nexon_red_nexon"
+        },
+        "re_vw_arteon": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/vw/re_vw_arteon/rbp_systemwide_steering.re_vw_arteon.value.json",
+            "rbp_configmaster:re/vw/re_vw_arteon/rbp_systemwide_vehpara.re_vw_arteon.value.json"
+          ]
+        },
+        "re_vw_vn41s_0": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/vw/re_vw_vn41s_0/rbp_systemwide_steering.re_vw_vn41s_0.value.json",
+            "rbp_configmaster:re/vw/re_vw_vn41s_0/rbp_systemwide_vehpara.re_vw_vn41s_0.value.json"
+          ]
+        },
+        "re_vw_vn41s_0_green_mamba": {
+          "base": "&rbp_mot:re_vw_vn41s_0"
+        },
+        "re_vw_vw310_eu_high": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/vw/re_vw_vw310_eu_high/rbp_systemwide_steering.re_vw_vw310_eu_high.value.json",
+            "rbp_configmaster:re/vw/re_vw_vw310_eu_high/rbp_systemwide_vehpara.re_vw_vw310_eu_high.value.json"
+          ]
+        },
+        "re_vw_vw380_basis": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/vw/re_vw_vw380_basis/rbp_systemwide_steering.re_vw_vw380_basis.value.json",
+            "rbp_configmaster:re/vw/re_vw_vw380_basis/rbp_systemwide_vehpara.re_vw_vw380_basis.value.json"
+          ]
+        },
+        "re_vw_vw380_phev": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_configmaster:re/vw/re_vw_vw380_phev/rbp_systemwide_steering.re_vw_vw380_phev.value.json",
+            "rbp_configmaster:re/vw/re_vw_vw380_phev/rbp_systemwide_vehpara.re_vw_vw380_phev.value.json"
+          ]
+        }
+      }
+    },
+    "mot": {
+      "options": {
+        "default": {
+          "base": [
+            "rbp_mot:rbp_mot_common.defaults.value.json",
+            "rbp_mot:rbp_mot_localizer.defaults.value.json",
+            "rbp_mot:rbp_mot_tar_sx_ax_manager.defaults.value.json",
+            "rbp_mot:rbp_mot_trp.defaults.value.json"
+          ]
+        },
+        "rbp_mot_unit_test": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_mot:unit_test/rbp_mot_common.unit_test.value.json",
+            "rbp_mot:unit_test/rbp_mot_localizer.unit_test.value.json",
+            "rbp_mot:unit_test/rbp_mot_tar_sx_ax_manager.unit_test.value.json",
+            "rbp_mot:unit_test/rbp_mot_trp.unit_test.value.json"
+          ]
+        }
+      }
+    },
+    "mot_vehicle": {
+      "options": {
+        "default": {
+          "base": [
+            "rbp_mot:rbp_mot_dcmc.defaults.value.json",
+            "rbp_mot:rbp_mot_dcmc_mss.defaults.value.json",
+            "rbp_mot:rbp_mot_path_index_counter.defaults.value.json",
+            "rbp_mot:rbp_mot_path_velocity_limitation.defaults.value.json",
+            "rbp_mot:rbp_mot_ppt.defaults.value.json",
+            "rbp_mot:rbp_mot_project_settings.defaults.value.json",
+            "rbp_mot:rbp_mot_tar_steering_angle_manager.defaults.value.json"
+          ]
+        },
+        "audi_au592_ell": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_mot:mot_vehicle/rbp_mot_dcmc.audi_au592_ell.value.json",
+            "rbp_mot:mot_vehicle/rbp_mot_path_index_counter.audi_au592_ell.value.json",
+            "rbp_mot:mot_vehicle/rbp_mot_path_velocity_limitation.audi_au592_ell.value.json",
+            "rbp_mot:mot_vehicle/rbp_mot_ppt.audi_au592_ell.value.json"
+          ]
+        },
+        "dai_s213_braunbaer": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_mot:mot_vehicle/rbp_mot_dcmc.dai_s213_braunbaer.value.json",
+            "rbp_mot:mot_vehicle/rbp_mot_project_settings.dai_s213_braunbaer.value.json"
+          ]
+        },
+        "jeep_grand_wagoneer": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_mot:mot_vehicle/rbp_mot_dcmc.jeep_grand_wagoneer.value.json"
+          ]
+        },
+        "jlr_l460_qc_fusion_high": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_mot:mot_vehicle/rbp_mot_dcmc.jlr_l460_qc_fusion_high.value.json",
+            "rbp_mot:mot_vehicle/rbp_mot_path_index_counter.jlr_l460_qc_fusion_high.value.json",
+            "rbp_mot:mot_vehicle/rbp_mot_path_velocity_limitation.jlr_l460_qc_fusion_high.value.json",
+            "rbp_mot:mot_vehicle/rbp_mot_ppt.jlr_l460_qc_fusion_high.value.json",
+            "rbp_mot:mot_vehicle/rbp_mot_tar_steering_angle_manager.jlr_l460_qc_fusion_high.value.json"
+          ]
+        },
+        "jlr_l663_110": {
+          "base": "&rbp_mot:default"
+        },
+        "peugeot_508_redlion": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_mot:mot_vehicle/rbp_mot_dcmc.peugeot_508_redlion.value.json",
+            "rbp_mot:mot_vehicle/rbp_mot_path_index_counter.peugeot_508_redlion.value.json",
+            "rbp_mot:mot_vehicle/rbp_mot_path_velocity_limitation.peugeot_508_redlion.value.json"
+          ]
+        },
+        "rbp_mot_unit_test": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_mot:unit_test/rbp_mot_dcmc.unit_test.value.json",
+            "rbp_mot:unit_test/rbp_mot_dcmc_mss.unit_test.value.json",
+            "rbp_mot:unit_test/rbp_mot_path_index_counter.unit_test.value.json",
+            "rbp_mot:unit_test/rbp_mot_path_velocity_limitation.unit_test.value.json",
+            "rbp_mot:unit_test/rbp_mot_ppt.unit_test.value.json",
+            "rbp_mot:unit_test/rbp_mot_project_settings.unit_test.value.json",
+            "rbp_mot:unit_test/rbp_mot_tar_steering_angle_manager.unit_test.value.json"
+          ]
+        },
+        "vw_vn41s_0": {
+          "base": "&rbp_mot:default",
+          "patches": [
+            "rbp_mot:mot_vehicle/rbp_mot_dcmc.vw_vn41s_0.value.json"
+          ]
+        }
+      }
+    },
+    "motactitf": {
+      "options": {}
+    }
+  }
+}

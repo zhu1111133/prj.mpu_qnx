@@ -1,0 +1,10 @@
+{
+  "modules": {
+    "vehicle": {
+      "options": "rbp_trx:default"
+    },
+    "trx": {
+      "options": "rbp_trx:default"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "enableConditionPlannedTrajectoryFree": 255,
+  "enableConditionDriverAttentionOnRoad": 255,
+  "enableConditionStandstillTimer": 255,
+  "enableConditionDriveOffDelayTimer": 255,
+  "autoResumePlusHmiWarningDelay": 10000,
+  "autoResumePlusWarningTimeBeforeDriveOff": 500,
+  "extendedAutoResumeDurationACC": 300000,
+  "enableExtendedAutoResumeTimer": false
+}

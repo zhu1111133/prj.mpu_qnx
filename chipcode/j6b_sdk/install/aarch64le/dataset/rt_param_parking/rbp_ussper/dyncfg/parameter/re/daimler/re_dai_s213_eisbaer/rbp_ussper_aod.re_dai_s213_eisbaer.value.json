@@ -1,0 +1,13 @@
+{
+  "minDetectionDistance": 0.0,
+  "maxDetectionDistance": 1000.0,
+  "minEchoesForSelection": 8,
+  "maxVerificationCycles": 15,
+  "minDrivenDistance": 1.0,
+  "evaluatedSensors": [
+    3,
+    4,
+    9,
+    10
+  ]
+}

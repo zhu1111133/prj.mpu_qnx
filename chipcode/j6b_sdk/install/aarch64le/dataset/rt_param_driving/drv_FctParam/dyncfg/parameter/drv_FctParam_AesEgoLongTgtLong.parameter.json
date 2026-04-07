@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AesEgoLongTgtLong Configuration values",
+  "description": "Configuration values for drv_FctParam_AesEgoLongTgtLong",
+  "package": "drv_FctParam_AesEgoLongTgtLong",
+  "required": [
+    "necessityActivationThdEgoLongTgtLongAutomaticEvasiveSteering",
+    "necessityAbortionThdEgoLongTgtLongAutomaticEvasiveSteering",
+    "collisionProbabilityActivationThdEgoLongTgtLongAutomaticEvasiveSteering",
+    "collisionProbabilityAbortionThdEgoLongTgtLongAutomaticEvasiveSteering",
+    "driverIntentionMatchActivationThdEgoLongTgtLongAutomaticEvasiveSteering",
+    "driverIntentionMatchAbortionThdEgoLongTgtLongAutomaticEvasiveSteering",
+    "selfAssessmentActivationThdEgoLongTgtLongAutomaticEvasiveSteering",
+    "selfAssessmentAbortionThdEgoLongTgtLongAutomaticEvasiveSteering",
+    "timeTtbBasedTriggerEgoLongTgtLongAutomaticEvasiveSteering",
+    "necessityActivationThdEgoLongTgtLongEvasiveSteeringSupport",
+    "necessityAbortionThdEgoLongTgtLongEvasiveSteeringSupport",
+    "collisionProbabilityActivationThdEgoLongTgtLongEvasiveSteeringSupport",
+    "collisionProbabilityAbortionThdEgoLongTgtLongEvasiveSteeringSupport",
+    "driverIntentionMatchActivationThdEgoLongTgtLongEvasiveSteeringSupport",
+    "driverIntentionMatchAbortionThdEgoLongTgtLongEvasiveSteeringSupport",
+    "selfAssessmentActivationThdEgoLongTgtLongEvasiveSteeringSupport",
+    "selfAssessmentAbortionThdEgoLongTgtLongEvasiveSteeringSupport",
+    "timeTtbBasedTriggerEgoLongTgtLongEvasiveSteeringSupport",
+    "velocityEgoAboveThdEgoLongTgtLongAutomaticEvasiveSteering",
+    "velocityEgoBelowThdEgoLongTgtLongAutomaticEvasiveSteering",
+    "velocityEgoAboveThdEgoLongTgtLongEvasiveSteeringSupport",
+    "velocityEgoBelowThdEgoLongTgtLongEvasiveSteeringSupport"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "necessityActivationThdEgoLongTgtLongAutomaticEvasiveSteering": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal steering function to activate on a longitudinal target #P_NecessityActivationThdEgoLongTgtLongAutomaticEvasiveSteering"
+    },
+    "necessityAbortionThdEgoLongTgtLongAutomaticEvasiveSteering": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for longitudinal steering function to abort on a longitudinal target #P_NecessityAbortionThdEgoLongTgtLongAutomaticEvasiveSteering"
+    },
+    "collisionProbabilityActivationThdEgoLongTgtLongAutomaticEvasiveSteering": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal steering function to activate on a longitudinal target #P_CollisionProbabilityActivationThdEgoLongTgtLongAutomaticEvasiveSteering"
+    },
+    "collisionProbabilityAbortionThdEgoLongTgtLongAutomaticEvasiveSteering": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability abortion threshold for longitudinal steering function to activate on a longitudinal target #P_CollisionProbabilityAbortionThdEgoLongTgtLongAutomaticEvasiveSteering"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtLongAutomaticEvasiveSteering": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal steering function to activate on a longitudinal target #P_DriverIntentionMatchActivationThdEgoLongTgtLongAutomaticEvasiveSteering"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtLongAutomaticEvasiveSteering": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal steering function to abort on a longitudinal target #P_DriverIntentionMatchAbortionThdEgoLongTgtLongAutomaticEvasiveSteering"
+    },
+    "selfAssessmentActivationThdEgoLongTgtLongAutomaticEvasiveSteering": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal steering function to activate on a longitudinal target #P_SelfAssessmentActivationThdEgoLongTgtLongAutomaticEvasiveSteering"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtLongAutomaticEvasiveSteering": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for longitudinal steering function to abort on a longitudinal target #P_SelfAssessmentAbortionThdEgoLongTgtLongAutomaticEvasiveSteering"
+    },
+    "timeTtbBasedTriggerEgoLongTgtLongAutomaticEvasiveSteering": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake threshold for longitudinal steering function on a longitudinal target #P_TimeTtbBasedTriggerEgoLongTgtLongAutomaticEvasiveSteering"
+    },
+    "necessityActivationThdEgoLongTgtLongEvasiveSteeringSupport": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal steering support function to activate on a longitudinal target #P_NecessityActivationThdEgoLongTgtLongEvasiveSteeringSupport"
+    },
+    "necessityAbortionThdEgoLongTgtLongEvasiveSteeringSupport": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for longitudinal steering support function to abort on a longitudinal target #P_NecessityAbortionThdEgoLongTgtLongEvasiveSteeringSupport"
+    },
+    "collisionProbabilityActivationThdEgoLongTgtLongEvasiveSteeringSupport": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal steering support function to activate on a longitudinal target #P_CollisionProbabilityActivationThdEgoLongTgtLongEvasiveSteeringSupport"
+    },
+    "collisionProbabilityAbortionThdEgoLongTgtLongEvasiveSteeringSupport": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability abortion threshold for longitudinal steering support function to activate on a longitudinal target #P_CollisionProbabilityAbortionThdEgoLongTgtLongEvasiveSteeringSupport"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtLongEvasiveSteeringSupport": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal steering support function to activate on a longitudinal target #P_DriverIntentionMatchActivationThdEgoLongTgtLongEvasiveSteeringSupport"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtLongEvasiveSteeringSupport": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal steering support function to abort on a longitudinal target #P_DriverIntentionMatchAbortionThdEgoLongTgtLongEvasiveSteeringSupport"
+    },
+    "selfAssessmentActivationThdEgoLongTgtLongEvasiveSteeringSupport": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal steering support function to activate on a longitudinal target #P_SelfAssessmentActivationThdEgoLongTgtLongEvasiveSteeringSupport"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtLongEvasiveSteeringSupport": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for longitudinal steering support function to abort on a longitudinal target #P_SelfAssessmentAbortionThdEgoLongTgtLongEvasiveSteeringSupport"
+    },
+    "timeTtbBasedTriggerEgoLongTgtLongEvasiveSteeringSupport": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake threshold for longitudinal steering support function on a longitudinal target #P_TimeTtbBasedTriggerEgoLongTgtLongEvasiveSteeringSupport"
+    },
+    "velocityEgoAboveThdEgoLongTgtLongAutomaticEvasiveSteering": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for an automatic evasive steering (AES) function to activate on a longitudinal target #P_VelocityEgoAboveThdEgoLongTgtLongAutomaticEvasiveSteering"
+    },
+    "velocityEgoBelowThdEgoLongTgtLongAutomaticEvasiveSteering": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for an automatic evasive steering (AES) function to activate on a longitudinal target #P_VelocityEgoBelowThdEgoLongTgtLongAutomaticEvasiveSteering"
+    },
+    "velocityEgoAboveThdEgoLongTgtLongEvasiveSteeringSupport": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for an evasive steering support (ESS) function to activate on a longitudinal target #P_VelocityEgoAboveThdEgoLongTgtLongEvasiveSteeringSupport"
+    },
+    "velocityEgoBelowThdEgoLongTgtLongEvasiveSteeringSupport": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for an evasive steering support (ESS) function to activate on a longitudinal target #P_VelocityEgoBelowThdEgoLongTgtLongEvasiveSteeringSupport"
+    }
+  }
+}

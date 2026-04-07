@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_SitParam_TiplBehaviorLaneKeepingCoDriverLat Configuration values",
+  "description": "Configuration values for drv_SitParam_TiplBehaviorLaneKeepingCoDriverLat",
+  "package": "drv_SitParam_TiplBehaviorLaneKeepingCoDriverLat",
+  "required": [
+    "tiplReturnToLane_necessity_oncomingDtlcThreshold",
+    "tiplReturnToLane_necessity_oncomingDtlcThreshold_hasValue",
+    "tiplReturnToLane_necessity_overtakeDtlcThreshold",
+    "tiplReturnToLane_necessity_overtakeDtlcThreshold_hasValue",
+    "tiplReturnToLane_necessity_laneMarkingsDtlcThreshold",
+    "tiplReturnToLane_necessity_laneMarkingsDtlcThreshold_hasValue",
+    "tiplReturnToLane_necessity_horizontalEdgeDtlcThreshold",
+    "tiplReturnToLane_necessity_horizontalEdgeDtlcThreshold_hasValue",
+    "tiplReturnToLane_necessity_verticalEdgeDtlcThreshold",
+    "tiplReturnToLane_necessity_verticalEdgeDtlcThreshold_hasValue",
+    "tiplReturnToLane_necessity_laneDepartureWarningDtlcThreshold",
+    "tiplReturnToLane_necessity_laneDepartureWarningDtlcThreshold_hasValue",
+    "tiplReturnToLane_necessity_solidLineDtlcThreshold",
+    "tiplReturnToLane_necessity_solidLineDtlcThreshold_hasValue",
+    "tiplReturnToLane_necessity_pedestrianDtlcThreshold",
+    "tiplReturnToLane_necessity_pedestrianDtlcThreshold_hasValue"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "tiplReturnToLane_necessity_oncomingDtlcThreshold": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1,
+      "unit": "metre",
+      "description": "@Class(A) Optional value to apply on the DTLC threshold values towards a valid lane boundary of the RTL oncoming behavior If this threshold is set then it will be applied to the predicted and shifted dtlc so that the necessity itself will contain 0.0F or 1.0F @Min(-1) @Max(1)"
+    },
+    "tiplReturnToLane_necessity_oncomingDtlcThreshold_hasValue": {
+      "type": "boolean",
+      "description": "@Class(A) Tells if the optional tiplReturnToLane_necessity_oncomingDtlcThreshold holds a value."
+    },
+    "tiplReturnToLane_necessity_overtakeDtlcThreshold": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1,
+      "unit": "metre",
+      "description": "@Class(A) Optional value to apply on the DTLC threshold values towards a valid lane boundary of the RTL Overtake behavior If this threshold is set then it will be applied to the predicted and shifted dtlc so that the necessity itself will contain 0.0F or 1.0F @Min(-1) @Max(1)"
+    },
+    "tiplReturnToLane_necessity_overtakeDtlcThreshold_hasValue": {
+      "type": "boolean",
+      "description": "@Class(A) Tells if the optional tiplReturnToLane_necessity_overtakeDtlcThreshold holds a value."
+    },
+    "tiplReturnToLane_necessity_laneMarkingsDtlcThreshold": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1,
+      "unit": "metre",
+      "description": "@Class(A) Optional value to apply on the laneMarkings dtlc value, If this threshold is set then it will be applied to the predicted and shifted dtlc so that the necessity itself will contain 0.0F or 1.0F @Min(-1) @Max(1)"
+    },
+    "tiplReturnToLane_necessity_laneMarkingsDtlcThreshold_hasValue": {
+      "type": "boolean",
+      "description": "@Class(A) Tells if the optional tiplReturnToLane_necessity_laneMarkingsDtlcThreshold holds a value."
+    },
+    "tiplReturnToLane_necessity_horizontalEdgeDtlcThreshold": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1,
+      "unit": "metre",
+      "description": "@Class(A) Optional value to apply on the DTLC threshold values towards a valid lane boundary of the RTL horizontal edge behavior If this threshold is set then it will be applied to the predicted and shifted dtlc so that the necessity itself will contain 0.0F or 1.0F @Min(-1) @Max(1)"
+    },
+    "tiplReturnToLane_necessity_horizontalEdgeDtlcThreshold_hasValue": {
+      "type": "boolean",
+      "description": "@Class(A) Tells if the optional tiplReturnToLane_necessity_horizontalEdgeDtlcThreshold holds a value."
+    },
+    "tiplReturnToLane_necessity_verticalEdgeDtlcThreshold": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1,
+      "unit": "metre",
+      "description": "@Class(A) Optional value to apply on the DTLC threshold values towards a valid lane boundary of the RTL vertical edge behavior If this threshold is set then it will be applied to the predicted and shifted dtlc so that the necessity itself will contain 0.0F or 1.0F @Min(-1) @Max(1)"
+    },
+    "tiplReturnToLane_necessity_verticalEdgeDtlcThreshold_hasValue": {
+      "type": "boolean",
+      "description": "@Class(A) Tells if the optional tiplReturnToLane_necessity_verticalEdgeDtlcThreshold holds a value."
+    },
+    "tiplReturnToLane_necessity_laneDepartureWarningDtlcThreshold": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1,
+      "unit": "metre",
+      "description": "@Class(A) Optional value to apply on the DTLC threshold values towards a valid lane boundary of the RTL ldw behavior If this threshold is set then it will be applied to the predicted and shifted dtlc so that the necessity itself will contain 0.0F or 1.0F @Min(-1) @Max(1)"
+    },
+    "tiplReturnToLane_necessity_laneDepartureWarningDtlcThreshold_hasValue": {
+      "type": "boolean",
+      "description": "@Class(A) Tells if the optional tiplReturnToLane_necessity_laneDepartureWarningDtlcThreshold holds a value."
+    },
+    "tiplReturnToLane_necessity_solidLineDtlcThreshold": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1,
+      "unit": "metre",
+      "description": "@Class(A) Optional value to apply on the DTLC threshold values towards a valid lane boundary of the RTL solid line behavior If this threshold is set then it will be applied to the predicted and shifted dtlc so that the necessity itself will contain 0.0F or 1.0F @Min(-1) @Max(1)"
+    },
+    "tiplReturnToLane_necessity_solidLineDtlcThreshold_hasValue": {
+      "type": "boolean",
+      "description": "@Class(A) Tells if the optional tiplReturnToLane_necessity_solidLineDtlcThreshold holds a value."
+    },
+    "tiplReturnToLane_necessity_pedestrianDtlcThreshold": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 1,
+      "unit": "metre",
+      "description": "@Class(A) Optional value to apply on the DTLC threshold values towards a valid lane boundary of the RTL pedestrian behavior If this threshold is set then it will be applied to the predicted and shifted dtlc so that the necessity itself will contain 0.0F or 1.0F @Min(-1) @Max(1)"
+    },
+    "tiplReturnToLane_necessity_pedestrianDtlcThreshold_hasValue": {
+      "type": "boolean",
+      "description": "@Class(A) Tells if the optional tiplReturnToLane_necessity_pedestrianDtlcThreshold holds a value."
+    }
+  }
+}

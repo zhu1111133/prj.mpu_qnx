@@ -1,0 +1,21 @@
+{
+  "brakeSuppressTime": 20.0,
+  "brakeSuppressDistance": 2.0,
+  "timeThresholdStandstillReached": 3.0,
+  "requireHeadUnitActivation": false,
+  "mebActiveForward": true,
+  "mebActiveBackward": true,
+  "deactivationSpeedForward": 12.0,
+  "activationSpeedForward": 11.5,
+  "deactivationSpeedBackward": 12.0,
+  "activationSpeedBackward": 11.5,
+  "minimumActivationSpeed": 0.7,
+  "relevantObjFwdContour": true,
+  "relevantObjFwdPedestrian": true,
+  "relevantObjFwdCyclist": true,
+  "relevantObjBwdContour": true,
+  "relevantObjBwdPedestrian": true,
+  "relevantObjBwdCyclist": true,
+  "brakeOverwriteAcceleratorPedalThreshold": 50.0,
+  "brakeReleaseAcceleratorPedalThreshold": 50.0
+}

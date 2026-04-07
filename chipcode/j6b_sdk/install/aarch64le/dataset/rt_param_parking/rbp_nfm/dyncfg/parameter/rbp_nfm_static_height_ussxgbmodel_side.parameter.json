@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_nfm_static_height_ussxgbmodel_side",
+  "required": [
+    "modelIdentifier",
+    "modelLink",
+    "numTrees",
+    "depthTrees",
+    "treesLeafSumAdd",
+    "treesNodeFeature",
+    "treesNodeInvalidDirectionIsYes",
+    "treesNodeThreshold"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "modelIdentifier": {
+      "type": "string"
+    },
+    "modelLink": {
+      "type": "string"
+    },
+    "numTrees": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "depthTrees": {
+      "type": "integer",
+      "minimum": 4,
+      "maximum": 4
+    },
+    "treesLeafSumAdd": {
+      "type": "array",
+      "minItems": 16,
+      "maxItems": 800,
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38
+      }
+    },
+    "treesNodeInvalidDirectionIsYes": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 750,
+      "items": {
+        "type": "boolean"
+      }
+    },
+    "treesNodeFeature": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 750,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 2147483647
+      }
+    },
+    "treesNodeThreshold": {
+      "type": "array",
+      "minItems": 15,
+      "maxItems": 750,
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38
+      }
+    }
+  }
+}

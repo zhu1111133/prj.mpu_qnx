@@ -1,0 +1,6 @@
+{
+  "estimatedVehicleAccelerationDeadTime": 0.4,
+  "maxLateralAcceleration": 0.4,
+  "vehicleAverageExpectedAcceleration": 0.6,
+  "vehicleAverageExpectedDeceleration": -0.2
+}

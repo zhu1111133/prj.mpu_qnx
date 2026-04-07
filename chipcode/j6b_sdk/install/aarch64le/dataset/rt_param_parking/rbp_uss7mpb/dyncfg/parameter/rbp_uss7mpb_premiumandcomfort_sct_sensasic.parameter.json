@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_uss7mpb_premiumandcomfort_sct_sensasic",
+  "required": [
+    "sensAsicVer"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sensAsicVer": {
+      "enum": [
+        "UNKNOWN",
+        "BA_SI"
+      ]
+    }
+  }
+}

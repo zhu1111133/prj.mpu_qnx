@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for nfm static input component",
+  "package": "rbp_nfm_static_input_public",
+  "required": [
+    "statInputMaxMapHalfWidth",
+    "statInputTlsMinSlackDistanceOutlierMedianFilter",
+
+    "statInputEnableRadarStaticDetectionsFrontLeft",
+    "statInputEnableRadarStaticDetectionsFrontRight",
+    "statInputEnableRadarStaticDetectionsRearLeft",
+    "statInputEnableRadarStaticDetectionsRearRight",
+
+    "statInputEnableUssDegradation",
+    "statInputEnableUssFeatures",
+    "statInputEnableUssDetections",
+    "statInputEnableUssFreespace",
+    "statInputEnableUssRawDataClassifications",
+    "statInputUssMinExistenceProbability",
+    "statInputUssMaxEchoDistance",
+    "statInputUssMaxEchoDistanceSide",
+    "statInputUssFeatureDistanceCeilingSeenCutoff",
+    "statInputUssLowObjectOffset",
+    "statInputUssPointLength",
+
+    "statInputEnableVideoRspFront",
+    "statInputEnableVideoRspLeft",
+    "statInputEnableVideoRspRear",
+    "statInputEnableVideoRspRight",
+    "statInputRspMaxSigmaDistanceForSegments",
+    "statInputRspInputWeight",
+    "statInputRspCentralInputWeight",
+    "statInputRspMinVelocity",
+
+    "statInputEnableVideoStaticDetectionsFront",
+    "statInputEnableVideoStaticDetectionsLeft",
+    "statInputEnableVideoStaticDetectionsRear",
+    "statInputEnableVideoStaticDetectionsRight",
+    "statInputVideoClusterMaxDistanceBetweenStixels",
+
+    "statInputEnableVideoFreespaceDetectionsFront",
+    "statInputEnableVideoFreespaceDetectionsLeft",
+    "statInputEnableVideoFreespaceDetectionsRear",
+    "statInputEnableVideoFreespaceDetectionsRight"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "statInputMaxMapHalfWidth": {
+      "description": "Defines a square around the current vehicle position with side length 2*statInputMaxMapHalfWidth. Cells that are outside of this square get deleted",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "statInputTlsMinSlackDistanceOutlierMedianFilter": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+
+    "statInputEnableRadarStaticDetectionsFrontLeft": {
+      "type": "boolean"
+    },
+    "statInputEnableRadarStaticDetectionsFrontRight": {
+      "type": "boolean"
+    },
+    "statInputEnableRadarStaticDetectionsRearLeft": {
+      "type": "boolean"
+    },
+    "statInputEnableRadarStaticDetectionsRearRight": {
+      "type": "boolean"
+    },
+
+    "statInputEnableUssDegradation": {
+      "type": "boolean"
+    },
+    "statInputEnableUssFeatures": {
+      "type": "boolean"
+    },
+    "statInputEnableUssDetections": {
+      "type": "boolean"
+    },
+    "statInputEnableUssFreespace": {
+      "type": "boolean"
+    },
+    "statInputEnableUssRawDataClassifications": {
+      "type": "boolean"
+    },
+    "statInputUssMinExistenceProbability": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "%"
+    },
+    "statInputUssMaxEchoDistance": {
+      "description": "Upper threshold for echo distance of an uss detection",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "statInputUssMaxEchoDistanceSide": {
+      "description": "Upper threshold for echo distance of an uss detection for side features",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "statInputUssFeatureDistanceCeilingSeenCutoff": {
+      "description": "Defines a cutoff value for uss features that are saved in the freespace feature vector as a histogram by distance to sensor",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "statInputUssLowObjectOffset": {
+      "description": "Height of low objects that the car can still drive over. This height is taken into account so small objects like curbstones do not trigger a close detection that is interpreted as high.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "statInputUssPointLength": {
+      "description": "If segment is < threshold, then the uss reflection point is set to the center of the segment. Otherwise the reflection point is calculated geometrically on the segment.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+
+    "statInputEnableVideoRspFront": {
+      "type": "boolean"
+    },
+    "statInputEnableVideoRspLeft": {
+      "type": "boolean"
+    },
+    "statInputEnableVideoRspRear": {
+      "type": "boolean"
+    },
+    "statInputEnableVideoRspRight": {
+      "type": "boolean"
+    },
+    "statInputRspMaxSigmaDistanceForSegments": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 12.0,
+      "unit": "metre"
+    },
+    "statInputRspInputWeight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "statInputRspCentralInputWeight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "statInputRspMinVelocity": {
+      "type": "number",
+      "minimum": 0.0,
+      "unit": "metre_per_second"
+    },
+
+    "statInputEnableVideoStaticDetectionsFront": {
+      "type": "boolean"
+    },
+    "statInputEnableVideoStaticDetectionsLeft": {
+      "type": "boolean"
+    },
+    "statInputEnableVideoStaticDetectionsRear": {
+      "type": "boolean"
+    },
+    "statInputEnableVideoStaticDetectionsRight": {
+      "type": "boolean"
+    },
+    "statInputVideoClusterMaxDistanceBetweenStixels": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6.0,
+      "unit": "metre"
+    },
+
+    "statInputEnableVideoFreespaceDetectionsFront": {
+      "type": "boolean"
+    },
+    "statInputEnableVideoFreespaceDetectionsLeft": {
+      "type": "boolean"
+    },
+    "statInputEnableVideoFreespaceDetectionsRear": {
+      "type": "boolean"
+    },
+    "statInputEnableVideoFreespaceDetectionsRight": {
+      "type": "boolean"
+    }
+  }
+}

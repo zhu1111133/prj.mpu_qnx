@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_LongComfTimeGap Configuration values",
+  "description": "Configuration values for drv_FctParam_LongComfTimeGap",
+  "package": "drv_FctParam_LongComfTimeGap",
+  "required": [
+    "timeGapBehaviorACC",
+    "timeGapLevelValuesACC",
+    "timeGapProcessingStrategy"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "timeGapBehaviorACC": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_timeGapBehaviorACC The parameter defines the looping behavior when the maximum/minimum time gap is reached. Possible values are 0 (loopAround) and 1 (limitToRange)."
+    },
+    "timeGapLevelValuesACC": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 86400.0,
+        "unit": "second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Class(A) #P_timeGapLevelValuesACC The parameter array defines the time gap in seconds. The array size defines the number of timeGap available to the driver."
+    },
+    "timeGapProcessingStrategy": {
+      "enum": [
+        "readTimeGapIndex",
+        "calculateTimeGapIndex"
+      ],
+      "description": "@Class(A) #P_timeGapProcessingStrategy The parameter configures the processing strategy of the time gap"
+    }
+  }
+}

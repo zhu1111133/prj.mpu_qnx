@@ -1,0 +1,396 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_trx_strpara",
+  "required": [
+    "trajectoryLength",
+    "trajectoryMaxLength90Deg",
+    "trajectoryMaxIterations90Deg",
+    "rampDegPerMeter",
+    "rampStartOffset",
+    "trailerLengthOverride",
+    "trailerLengthOverrideEnabled",
+    "hitchballOverride",
+    "hitchballOverrideEnabled",
+    "ttaUserCtrlKTA",
+    "ttaStraightReverseKTA",
+    "ttaStraightReverseKYAW",
+    "ttaStraightReverseKPOS",
+    "ttaNinetyDegKTA",
+    "ttaNinetyDegKYAW",
+    "ttcUserCtrlKTA",
+    "ttcStraightReverseKTA",
+    "ttcStraightReverseKYAW",
+    "ttcStraightReverseKPOS",
+    "ttcNinetyDegKTA",
+    "ttcNinetyDegKYAW",
+    "steadyStateFactorKtaP",
+    "straightReverseKinematicKyawP",
+    "trailerLengthOffsetJK",
+    "trailerLengthFactorFF",
+    "ttaSteeringOutputFilterLength",
+    "ttcSteeringOutputFilterLength",
+    "stopDistance",
+    "userCtrlVelocityAngleRange",
+    "userCtrlVelocityValues",
+    "straightReverseVelocityAngleRange",
+    "straightReverseVelocityValues",
+    "ninetyDegVelocityAngleRange",
+    "ninetyDegVelocityValues",
+    "ttaMaxSetTrailerAngleScalar",
+    "ttaMaxSetTrailerAngleOffset",
+    "ttaCancellationTrailerAngleScalar",
+    "ttaCancellationTrailerAngleOffset",
+    "ttcMaxSetTrailerAngleScalar",
+    "ttcMaxSetTrailerAngleOffset",
+    "ttcCancellationTrailerAngleScalar",
+    "ttcCancellationTrailerAngleOffset",
+    "injectedThgViperDetectionPosition",
+    "injectedThgViperDetectionOrientation",
+    "injectedThgViperDetectionEnabled"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "trajectoryLength": {
+      "type": "number",
+      "minimum": 0.35,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "trajectoryMaxLength90Deg": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 30.0,
+      "unit": "metre"
+    },
+    "trajectoryMaxIterations90Deg": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200
+    },
+    "rampDegPerMeter": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "degree"
+    },
+    "rampStartOffset": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "degree"
+    },
+    "trailerLengthOverride": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre"
+    },
+    "trailerLengthOverrideEnabled": {
+      "type": "boolean"
+    },
+    "hitchballOverride": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      }
+    },
+    "hitchballOverrideEnabled": {
+      "type": "boolean"
+    },
+    "ttaUserCtrlKTA": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      }
+    },
+    "ttaStraightReverseKTA": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      }
+    },
+    "ttaStraightReverseKYAW": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      }
+    },
+    "ttaStraightReverseKPOS": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      }
+    },
+    "ttaNinetyDegKTA": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      }
+    },
+    "ttaNinetyDegKYAW": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      }
+    },
+    "ttcUserCtrlKTA": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      }
+    },
+    "ttcStraightReverseKTA": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      }
+    },
+    "ttcStraightReverseKYAW": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      }
+    },
+    "ttcStraightReverseKPOS": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      }
+    },
+    "ttcNinetyDegKTA": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      }
+    },
+    "ttcNinetyDegKYAW": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      }
+    },
+    "steadyStateFactorKtaP": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0
+    },
+    "straightReverseKinematicKyawP": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0
+    },
+    "trailerLengthOffsetJK": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "trailerLengthFactorFF": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0
+    },
+    "ttaSteeringOutputFilterLength": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "ttcSteeringOutputFilterLength": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "stopDistance": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 0.0,
+      "unit": "metre"
+    },
+    "userCtrlVelocityAngleRange": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 90.0,
+        "unit": "degree"
+      }
+    },
+    "userCtrlVelocityValues": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0,
+        "unit": "metre_per_second"
+      }
+    },
+    "straightReverseVelocityAngleRange": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 90.0,
+        "unit": "degree"
+      }
+    },
+    "straightReverseVelocityValues": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0,
+        "unit": "metre_per_second"
+      }
+    },
+    "ninetyDegVelocityAngleRange": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 90.0,
+        "unit": "degree"
+      }
+    },
+    "ninetyDegVelocityValues": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 24,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0,
+        "unit": "metre_per_second"
+      }
+    },
+    "ttaMaxSetTrailerAngleScalar": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "ttaMaxSetTrailerAngleOffset": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "degree"
+    },
+    "ttaCancellationTrailerAngleScalar": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "ttaCancellationTrailerAngleOffset": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "degree"
+    },
+    "ttcMaxSetTrailerAngleScalar": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "ttcMaxSetTrailerAngleOffset": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "degree"
+    },
+    "ttcCancellationTrailerAngleScalar": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "ttcCancellationTrailerAngleOffset": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "degree"
+    },
+    "injectedThgViperDetectionPosition": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "number",
+        "minimum": -15.0,
+        "maximum": 15.0,
+        "unit": "metre"
+      }
+    },
+    "injectedThgViperDetectionOrientation": {
+      "type": "number",
+      "minimum": -90.0,
+      "maximum": 90.0,
+      "unit": "degree"
+    },
+    "injectedThgViperDetectionEnabled": {
+      "type": "boolean"
+    }
+  }
+}

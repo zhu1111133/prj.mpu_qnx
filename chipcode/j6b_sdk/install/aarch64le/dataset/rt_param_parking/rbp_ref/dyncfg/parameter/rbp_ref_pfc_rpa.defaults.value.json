@@ -1,0 +1,9 @@
+{
+  "parRpaAvailable": false,
+  "parRpaTakeoverFromApaAvailable": false,
+  "parRpaReversierenAvailable": false,
+  "parRpaCustomDriveAvailable": false,
+  "parRpaAbortTimerMaxInterruption": 45.0,
+  "parRpaAbortTimerMaxTargetPose": 45.0,
+  "parRpaAbortTimerMaxDurationActiveParking": 300.0
+}

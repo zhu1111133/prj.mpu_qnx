@@ -1,0 +1,22 @@
+{
+  "statFreespaceEnableUssFeatureTypeLayer": false,
+  "statFreespaceMlLayerBias": 0.1,
+  "statFreespaceSemiStaticLayerBias": 0.1,
+  "statFreespacePerspectiveCountLayerBias": 0.1,
+  "statFreespaceEnableXgboostLayer": true,
+  "statFreespaceEnablePerspectiveLayer": true,
+  "statFreespaceEnableSemistaticLayer": true,
+  "statFreespaceEnableOloBehindInfrontLayer": true,
+  "statFreespaceEnableTlsLayer": true,
+  "statFreespaceEnableUssFreespaceLayer": true,
+  "statFreespaceEnableUssCeilingLayer": true,
+  "statFreespaceEnableDminTimeLayer": true,
+  "statFreespaceEnableVideoBehindInfrontLayer": true,
+  "statFreespaceEnableVideoFovDecayLayer": true,
+  "statFreespaceEnableVideoLastReceivedLayer": true,
+  "statFreespaceEnableRadarBehindInfrontLayer": true,
+  "statFreespaceEnableRadarDynamicSuppressionLayer": true,
+  "statFreespaceEnableRadarDistanceLayer": true,
+  "statFreespaceEnablePgaLayer": false,
+  "statFreespaceSemiStaticMaxTimeDelta": 1.0
+}

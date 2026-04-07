@@ -1,0 +1,9 @@
+{
+  "imuAnglePitch": 0.3,
+  "imuAngleRoll": 0.41,
+  "imuAngleYaw": 0.0,
+  "imuPosX": 0.05,
+  "imuPosY": 0.0,
+  "imuPosZ": 0.81,
+  "write6DofResultToVhmAbstItf": false
+}

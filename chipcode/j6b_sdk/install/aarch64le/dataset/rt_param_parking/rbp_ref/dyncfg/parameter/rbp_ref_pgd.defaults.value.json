@@ -1,0 +1,17 @@
+{
+  "maxDistDetectionUpdate": 3.0,
+  "deleteDistThreshold": 16.0,
+  "originUpdateDistanceThreshold": 16.0,
+  "maxDistToAssociatePallet": 4.0,
+  "pgdCnnErrorMax": 8.0,
+  "pgdOdoErrorMax": 0.01,
+  "pgdMaxDetectionSpeed": 2.8,
+  "injectedPoseSafetyDistanceSides": 0.33,
+  "injectedPoseSafetyDistanceFront": 0.2,
+  "injectedPoseSafetyDistanceRear": 0.5,
+  "palletSafetyDistanceSides": 0.33,
+  "palletSafetyDistanceFront": 1.0,
+  "palletSafetyDistanceRear": 1.0,
+  "offsetTargetPoseIntoPallet": 0.1,
+  "updateResultWhenInsidePallet": false
+}

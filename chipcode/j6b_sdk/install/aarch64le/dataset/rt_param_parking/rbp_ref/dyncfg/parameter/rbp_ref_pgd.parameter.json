@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_ref_pgd",
+  "required": [
+    "maxDistDetectionUpdate",
+    "deleteDistThreshold",
+    "originUpdateDistanceThreshold",
+    "maxDistToAssociatePallet",
+    "pgdCnnErrorMax",
+    "pgdOdoErrorMax",
+    "pgdMaxDetectionSpeed",
+    "injectedPoseSafetyDistanceSides",
+    "injectedPoseSafetyDistanceFront",
+    "injectedPoseSafetyDistanceRear",
+    "palletSafetyDistanceSides",
+    "palletSafetyDistanceFront",
+    "palletSafetyDistanceRear",
+    "offsetTargetPoseIntoPallet",
+    "updateResultWhenInsidePallet"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "maxDistDetectionUpdate": {
+      "description": "Value added to the car's dimension to check if the new detection is in the ROI.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre"
+    },
+    "deleteDistThreshold": {
+      "description": "Value used to delete the pallet if it is too far away.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre"
+    },
+    "originUpdateDistanceThreshold": {
+      "description": "Threshold used to update the origin when the car has moved enough.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre"
+    },
+    "maxDistToAssociatePallet": {
+      "description": "Threshold used to associate a new detection to an existing pallet. If it is above that, we consider the detection to be a new pallet",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre"
+    },
+    "pgdCnnErrorMax": {
+      "description": "Maximum error for the CNN noise used when calculating the projection to real world coordinates",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "pixel"
+    },
+    "pgdOdoErrorMax": {
+      "description": "Maximum error for the odometry noise used when updating the Kalman filter",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "scalar"
+    },
+    "pgdMaxDetectionSpeed": {
+      "description": "Threshold above which we do not update the pallet detection (to avoid bad detections at high speed)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre_per_second"
+    },
+    "injectedPoseSafetyDistanceSides": {
+      "description": "Used to increase the size of the pallet to avoid aborting because of detected objects",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre"
+    },
+    "injectedPoseSafetyDistanceFront": {
+      "description": "Used to increase the size of the pallet to avoid aborting because of detected objects",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre"
+    },
+    "injectedPoseSafetyDistanceRear": {
+      "description": "Used to increase the size of the pallet to avoid aborting because of detected objects",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre"
+    },
+    "palletSafetyDistanceSides": {
+      "description": "Used to ignore detected objects within the pallet area (and therefore aborting)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre"
+    },
+    "palletSafetyDistanceFront": {
+      "description": "Used to ignore detected objects within the pallet area (and therefore aborting)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre"
+    },
+    "palletSafetyDistanceRear": {
+      "description": "Used to ignore detected objects within the pallet area (and therefore aborting)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre"
+    },
+    "offsetTargetPoseIntoPallet": {
+      "description": "Offset the front of the car to push the car more into the pallet instead of being closer to the limit",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre"
+    },
+    "updateResultWhenInsidePallet": {
+      "description": "Boolean used to decide if we update the detection once we are inside the pallet. in most cases, being off improves stability.",
+      "type": "boolean"
+    }
+  }
+}

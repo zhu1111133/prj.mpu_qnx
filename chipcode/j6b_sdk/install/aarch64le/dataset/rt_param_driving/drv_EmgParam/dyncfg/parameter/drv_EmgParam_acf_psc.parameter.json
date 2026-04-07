@@ -1,0 +1,214 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_EmgParam_acf_psc Configuration values",
+  "description": "Configuration values for drv_EmgParam_acf_psc",
+  "package": "drv_EmgParam_acf_psc",
+  "required": [
+    "PscTGainDecreaseCorr",
+    "PscAHoldLowerLim",
+    "PscSEndDevMaxForActivation",
+    "PscSEndDevTolerance",
+    "PscTimeTolerance",
+    "PscDeadTime",
+    "SdpJBrakeDecreaseToHold",
+    "PscAMinFaktorAHoldActivation",
+    "PscAMin",
+    "PscJBrakeDecreaseAHolds",
+    "PscJBrakeDecreaseJerks",
+    "PscJBrakeIncreaseAHolds",
+    "PscJBrakeIncreaseJerks",
+    "PscAHoldDeactivation",
+    "PscAPrebraking",
+    "PscADtPrebraking",
+    "PscPrebrakingDeltaVelocityPercentage",
+    "PscVActivationTolerance",
+    "PscDistanceTriggerRounaboutLogic",
+    "PscUseAMinFaktorAHoldActivation",
+    "PscActive",
+    "PscUseJerkLimitedOutput",
+    "PscUseJerkLimitedForComparison",
+    "PscReevaluatePrebrakingWhenOtherControllerInCommand",
+    "PscRoundaboutSmoothTransitionEnabled"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "PscTGainDecreaseCorr": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 1.6,
+      "unit": "second",
+      "description": "Gain (1/PscTGainDecreaseCorr) for deviation to aHold, if a<aHold. @Min(0.8) @Max(1.6)"
+    },
+    "PscAHoldLowerLim": {
+      "type": "number",
+      "minimum": -5,
+      "maximum": -0.05,
+      "unit": "metre_per_square_second",
+      "description": "Minimum allowed value for aHold @Min(-5) @Max(-0.05) @Class(A)"
+    },
+    "PscSEndDevMaxForActivation": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "metre",
+      "description": "Maximum deviation from the target point to switch to phase brakeDecrease @Min(0) @Max(100) @Class(A)"
+    },
+    "PscSEndDevTolerance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "Distance tolerance within which the target speed shall be reached. Complete tolerance zone is PscSEndDevTolerance + PscTimeTolerance * targetVelocity. @Min(0.0) @Max(1.0) @Class(A)"
+    },
+    "PscTimeTolerance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "Time tolerance used as additional allowed tolerance (PscTimeTolerance * targetVelocity = tolerance) for distance, where target velocity needs to be reached. Complete tolerance zone is PscSEndDevTolerance + PscTimeTolerance * targetVelocity. @Min(0.0) @Max(5.0) @Class(A)"
+    },
+    "PscDeadTime": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": 2.0,
+      "unit": "second",
+      "description": "Dead time due to actuator delay. Used to predict ego movement that cannot be influenced by target acceleration, which will be sent out in the current cycle. @Min(-2.0) @Max(2.0) @Class(A)"
+    },
+    "SdpJBrakeDecreaseToHold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Parameter: SdpJBrakeDecreaseToHold: Maximum jerk for brake decrease @Min(0.1) @Max(5.0) @Class(A)"
+    },
+    "PscAMinFaktorAHoldActivation": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 5.0,
+      "unit": "scalar",
+      "description": "Weighting factor for aMin (aMin = Factor * PscAHoldActivation). @Min(1.0) @Max(5.0)"
+    },
+    "PscAMin": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimum allowed acceleration for Psc. @Min(-5.0) @Max(0.0) @Class(A)"
+    },
+    "PscJBrakeDecreaseAHolds": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -5,
+        "maximum": -0.05,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "aHold values for PscJBrakeDecrease @Min(-5) @Max(-0.05) @Class(A) @Axis"
+    },
+    "PscJBrakeDecreaseJerks": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 5.0,
+        "unit": "metre_per_cubic_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "jerk for Psc pressure decrease. Corresponding aHold values for linear interpolation from axis PscAHoldBrakeDecrease. @Min(0.0) @Max(5.0) @Axis @Class(A)"
+    },
+    "PscJBrakeIncreaseAHolds": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -5,
+        "maximum": -0.05,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "aHold values for PscJBrakeIncrease @Min(-5) @Max(-0.05) @Axis @Class(A)"
+    },
+    "PscJBrakeIncreaseJerks": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -5,
+        "maximum": -0.05,
+        "unit": "metre_per_cubic_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "jerk for Psc pressure build up. Corresponding aHold values for linear interpolation from axis PscAHoldBrakeIncrease. @Min(-5) @Max(-0.05) @Axis @Class(A)"
+    },
+    "PscAHoldDeactivation": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "If we would brake with aHold = this value and the braking ends before the target point and the braking duration is exceeding tMaxDeactivation (hardcoded to 1 s), then braking is stopped. @Min(-5.0) @Max(0.0) @Class(A)"
+    },
+    "PscAPrebraking": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": -0.01,
+      "unit": "metre_per_square_second",
+      "description": "Target deceleration for prebrakingPhase. @Min(-1.0) @Max(-0.01) @Class(A)"
+    },
+    "PscADtPrebraking": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": -0.01,
+      "unit": "metre_per_cubic_second",
+      "description": "Jerk for reaching prebrakingPhase. @Min(-1.0) @Max(-0.01) @Class(A)"
+    },
+    "PscPrebrakingDeltaVelocityPercentage": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 30.0,
+      "unit": "percent",
+      "description": "Percentage of the complete Delta velocity between max(currentVelocity & v when a=0 in case currently accelerating) and vTarget that should be handled in the prebraking phase. E.g. currently driving 100kph, target velocity is 50 kph and this parameter is 10%, then 5 kph speed reduction shall take place during prebraking and the normal braking phase shall start at 95 kph. @Min(1.0) @Max(30.0) @Class(A)"
+    },
+    "PscVActivationTolerance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre_per_second",
+      "description": "Tolerance for velocity: If target velocity is not more than this tolerance below the current vehicle speed, the braking is not triggered. @Min(0.0) @Max(3.0) @Class(A)"
+    },
+    "PscDistanceTriggerRounaboutLogic": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 200.0,
+      "unit": "metre",
+      "description": "Distance, below which the distance of a roundabout restriction triggers the roundabout logic of csc @Min(-100.0) @Max(200.0) @Class(A)"
+    },
+    "PscUseAMinFaktorAHoldActivation": {
+      "type": "boolean",
+      "description": "If set to true, the lower Limit for Psc is max(PscaHoldLowerLim, PscAMinFaktorAHoldActivation * PscAHoldActivation), otherwise just PscaHoldLowerLim. @Class(A)"
+    },
+    "PscActive": {
+      "type": "boolean",
+      "description": "True = active, false = inactive @Class(A)"
+    },
+    "PscUseJerkLimitedOutput": {
+      "type": "boolean",
+      "description": "True = axvCvAim of psc is written out already jerk limited, false = not jerk limited @Class(A)"
+    },
+    "PscUseJerkLimitedForComparison": {
+      "type": "boolean",
+      "description": "True = jerk limited psc target acceleration used for mixer comparison @Class(A)"
+    },
+    "PscReevaluatePrebrakingWhenOtherControllerInCommand": {
+      "type": "boolean",
+      "description": "shall the prebraking start condition need to be fulfilled again, if in between another controller was active? @Class(A)"
+    },
+    "PscRoundaboutSmoothTransitionEnabled": {
+      "type": "boolean",
+      "description": "shall target velocity of roundabout be used for proportional control during roundaboutState 1 (rbt_entry) in case controlling towards roundabout was active before (to suppress short acceleration phase till we recognize roundabout inflection point) @Class(A)"
+    }
+  }
+}

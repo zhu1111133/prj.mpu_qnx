@@ -1,0 +1,388 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_EmgParam_acf_curveSpeedControl Configuration values",
+  "description": "Configuration values for drv_EmgParam_acf_curveSpeedControl",
+  "package": "drv_EmgParam_acf_curveSpeedControl",
+  "required": [
+    "CSCDynPOFollowingEnable",
+    "CSCRoundaboutTesting",
+    "CSCayAdaptionForLateralSlopeEnable",
+    "CSCADeltaAbsAxvCvLowerBandMin",
+    "CSCADeltaAbsAxvCvUpperBandMin",
+    "CSCa32VdtDesMinRbtInflectPt",
+    "CSCaDtCvArbitRbtExit",
+    "CSCaDtLowerLimitAxvCv",
+    "CSCaDtUpperLimitAxvCv",
+    "CSCalp8PsiMinRbt",
+    "CSCalpDtSteeringWheelMinRbtInflPt",
+    "CSCalpWheelAngleMinRbtCircle",
+    "CSCalpWheelAngleMinRbtInflPt",
+    "CSCayMaxPO",
+    "CSCfak16uTauPropCtrlMaxRedAccRbt",
+    "CSCfak2uAyReductionTrailer",
+    "CSCfak2uUseEVICurvature",
+    "CSCfak4uAyMaxPO",
+    "CSCfakMaxAyAdaption",
+    "CSCkapMinCSCAyAdaption",
+    "CSCtMaxRedAccRbt",
+    "CSCtNoRedAccRbt",
+    "CSCtProlongRbtFlagCleared",
+    "CSCtRbtBlocked",
+    "CSCtRbtExitPhaseMax",
+    "CSCtRbtExitPhaseMin",
+    "CSCtRbtInflectPt",
+    "CSCtauFiltAyAdaption",
+    "CSCtauLowPassKapTrajDt",
+    "CSCtauLowPassKapTrajVHigh",
+    "CSCtauLowPassKapTrajVLow",
+    "CSCtauPropCtrlVDiffHighSpeed",
+    "CSCtauPropCtrlVDiffLowSpeed",
+    "CSCtauPropCtrlVDiffPO",
+    "CSCvDiffMinRedAccRbt",
+    "CSCvMaxUseEVIAckermann",
+    "CSCvMinUseEVICurvature",
+    "CSCvRefTauHighSpeed",
+    "CSCvRefTauLowSpeed",
+    "CSCCSCmReductionPayloadXAxis",
+    "CSCCSCfak2uReductionPayloadYAxis",
+    "CSCCSCvXAxisFortauKapPredictXAxis",
+    "CSCCSCtauKapPredictYAxisYAxis",
+    "CSCvAxisForAyMaxAssistedXAxis",
+    "CSCayMaxAssistedYAxis"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "CSCDynPOFollowingEnable": {
+      "type": "boolean",
+      "description": "If this flag is enabled, the CSC becomes more dynamic, if a fast preceding object is detected."
+    },
+    "CSCRoundaboutTesting": {
+      "type": "boolean",
+      "description": "Trigger Roundabout flag, for testing only"
+    },
+    "CSCayAdaptionForLateralSlopeEnable": {
+      "type": "boolean",
+      "description": "Adapt the speed with respect to the lateral road slope, 0:disabled 1: enabled"
+    },
+    "CSCADeltaAbsAxvCvLowerBandMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimum absolute value the lower border of the comfort band has to lie below the command acceleration in default situations. @Min(0.0) @Max(1.0)"
+    },
+    "CSCADeltaAbsAxvCvUpperBandMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimum absolute value the upper border of the comfort band has to lie above the command acceleration in default situations. @Min(0.0) @Max(1.0)"
+    },
+    "CSCa32VdtDesMinRbtInflectPt": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 31.9,
+      "unit": "metre_per_square_second",
+      "description": "the minimum slope of vxvCSCDesired for detection of the first inflection point in a roundabout @Min(0.0) @Max(31.9)"
+    },
+    "CSCaDtCvArbitRbtExit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.5,
+      "unit": "metre_per_cubic_second",
+      "description": "gradient of acceleration at the exit of a roundabout @Min(0.0) @Max(2.5)"
+    },
+    "CSCaDtLowerLimitAxvCv": {
+      "type": "number",
+      "minimum": -5,
+      "maximum": -0.1,
+      "unit": "metre_per_cubic_second",
+      "description": "Limit of the negative jerk allowed by the CSC @Min(-5) @Max(-0.1)"
+    },
+    "CSCaDtUpperLimitAxvCv": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Limit of the positive jerk allowed by the CSC @Min(0.0) @Max(3.0)"
+    },
+    "CSCalp8PsiMinRbt": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14,
+      "unit": "radian",
+      "description": "minimum arc driven in circle of roundabout (to detect the rbt) @Min(0.0) @Max(3.14)"
+    },
+    "CSCalpDtSteeringWheelMinRbtInflPt": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "radian_per_second",
+      "description": "Minimum absolute steering wheel angular velocity for detection of an inflection point of the trajectory in a roundabout @Min(0.0) @Max(2.0)"
+    },
+    "CSCalpWheelAngleMinRbtCircle": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.2,
+      "unit": "radian",
+      "description": "Minimum wheel angle for detection of an roundabout circle during inflection point entry of the trajectory in a roundabout @Min(0.0) @Max(0.2)"
+    },
+    "CSCalpWheelAngleMinRbtInflPt": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.2,
+      "unit": "radian",
+      "description": "Minimum absolute wheel angle for detection of an inflection point of the trajectory in a roundabout @Min(0.0) @Max(0.2)"
+    },
+    "CSCayMaxPO": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 15.9,
+      "unit": "metre_per_square_second",
+      "description": "Maximum lateral acceleration allowed by the CSC if a fast preceding object is detected. @Min(2.0) @Max(15.9)"
+    },
+    "CSCfak16uTauPropCtrlMaxRedAccRbt": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 15.9,
+      "description": "factor which increases the time constant of the proportional controller in CSC. This factor is used in roundabouts to reduce the acceleration in the inflection points @Min(1.0) @Max(15.9)"
+    },
+    "CSCfak2uAyReductionTrailer": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Reduction factor for the maximum allowed lateral acceleration in case of detected trailer. @Min(0.0) @Max(1.0)"
+    },
+    "CSCfak2uUseEVICurvature": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.9999,
+      "description": "Reduction amount of usage of EVI curvature at ego velocities > CSCvMinUseEviCurvature @Min(0.0) @Max(0.9999)"
+    },
+    "CSCfak4uAyMaxPO": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 3.9,
+      "description": "factor increases maximal lateral acceleration in case of existing target object @Min(1.0) @Max(3.9)"
+    },
+    "CSCfakMaxAyAdaption": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.8,
+      "description": "Percentage of the modeled lateral acceleration ayvref that can be used as additional acceleration in curves with lateral slope. @Min(0.0) @Max(0.8)"
+    },
+    "CSCkapMinCSCAyAdaption": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.1,
+      "unit": "per_metre",
+      "description": "Minmimal absolute curvature at which a correction for the lateral road slope takes place in the curve speed controller. @Min(0.0) @Max(0.1)"
+    },
+    "CSCtMaxRedAccRbt": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "second",
+      "description": "within this time, the maximum factor for reduced dynamic in roundabouts CSCfak16uTauPropCtrlMaxRedDynRbt is kept before the factor will be reduced linearly @Min(0.0) @Max(3.0)"
+    },
+    "CSCtNoRedAccRbt": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 10.0,
+      "unit": "second",
+      "description": "within this time, the factor for reduced dynamics in roundabouts will be reduced to 1.0. this value has to be larger than tMaxRedAccRbt. @Min(0.01) @Max(10.0)"
+    },
+    "CSCtProlongRbtFlagCleared": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second",
+      "description": "debounce time for falling edge of roundabout flag @Min(0.0) @Max(10.0)"
+    },
+    "CSCtRbtBlocked": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 15.0,
+      "unit": "second",
+      "description": "when the roundabout flag is cleared before the exit of the roundabout, the roundabout logic is blocked for this duration @Min(0.0) @Max(15.0)"
+    },
+    "CSCtRbtExitPhaseMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "the maximum allowed duration of the exit phase of a roundabout @Min(0.0) @Max(5.0)"
+    },
+    "CSCtRbtExitPhaseMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "second",
+      "description": "the minimum allowed duration of the exit phase of a roundabout @Min(0.0) @Max(1.0)"
+    },
+    "CSCtRbtInflectPt": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "maximum allowed duration of roundabout inflection point entry @Min(0.0) @Max(5.0)"
+    },
+    "CSCtauFiltAyAdaption": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5,
+      "unit": "second",
+      "description": "Filter time constant for the measured signal aySensor. @Min(0.1) @Max(5)"
+    },
+    "CSCtauLowPassKapTrajDt": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 10.0,
+      "unit": "second",
+      "description": "Value for the low pass filter used for the KapTrejDt determination. @Min(0.2) @Max(10.0)"
+    },
+    "CSCtauLowPassKapTrajVHigh": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "Value for the low pass filter used for the KapTraj pre-filtering. Please do not use too large values. Large values could discriminate the prediction! @Min(0) @Max(5.0)"
+    },
+    "CSCtauLowPassKapTrajVLow": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 31.9,
+      "unit": "second",
+      "description": "Time constant for curvature low-pass filter at low velocity. @Min(0.1) @Max(31.9)"
+    },
+    "CSCtauPropCtrlVDiffHighSpeed": {
+      "type": "number",
+      "minimum": 2.0,
+      "maximum": 15.0,
+      "unit": "second",
+      "description": "curve speed control, control time constant for proportional control (for vxvRef > P_CSCvRefTauHighSpeed). Larger value results in smaller control gain. @Min(2.0) @Max(15.0)"
+    },
+    "CSCtauPropCtrlVDiffLowSpeed": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 31.9,
+      "unit": "second",
+      "description": "curve speed control, control time constant for proportional control (for vxvRef < P_CSCvRefTauLowSpeed). Larger value results in smaller control gain. @Min(0.0) @Max(31.9)"
+    },
+    "CSCtauPropCtrlVDiffPO": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 31.9,
+      "unit": "second",
+      "description": "curve speed control, control time constant for proportional control in case of existing PO. Larger value results in smaller control gain. @Min(0.0) @Max(31.9)"
+    },
+    "CSCvDiffMinRedAccRbt": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre_per_second",
+      "description": "minimum difference between vxvRef and vxvCSCDesired for reduced acceleration in roundabouts @Min(0.0) @Max(20.0)"
+    },
+    "CSCvMaxUseEVIAckermann": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 40.0,
+      "unit": "metre_per_second",
+      "description": "Maximum ego velocity to use alpWheel for calculation of CSC. @Min(0.0) @Max(40.0)"
+    },
+    "CSCvMinUseEVICurvature": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre_per_second",
+      "description": "Minimum ego velocity to use curvature by EVI for calculation of CSC. @Min(0.0) @Max(50.0)"
+    },
+    "CSCvRefTauHighSpeed": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60,
+      "unit": "metre_per_second",
+      "description": "Vehicle velocity above which P_CSCtauPropCtrlVDiffHighSpeed is used as the controller time constant @Min(0.0) @Max(60)"
+    },
+    "CSCvRefTauLowSpeed": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 60,
+      "unit": "metre_per_second",
+      "description": "Vehicle velocity below which P_CSCtauPropCtrlVDiffLowSpeed is used as the controller time constant @Min(0.0) @Max(60)"
+    },
+    "CSCCSCmReductionPayloadXAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 400,
+        "maximum": 3000,
+        "unit": "kilo_gram"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Payload mass axis of Characteristic curve for determining the reduction factor for maximum allowed lateral acceleration based on the vehicle payload mass. @Min(400) @Max(3000) @Axis"
+    },
+    "CSCCSCfak2uReductionPayloadYAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.5,
+        "maximum": 1.0,
+        "unit": "slope"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Reduction factor axis of Characteristic curve for determining the reduction factor for maximum allowed lateral acceleration based on the vehicle payload mass. @Min(0.5) @Max(1.0) @Axis"
+    },
+    "CSCCSCvXAxisFortauKapPredictXAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 70.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "Velocity axis of characteristic curve of tauKapCSCPredict (prediction time of curve speed control) @Min(0.0) @Max(70.0) @Axis"
+    },
+    "CSCCSCtauKapPredictYAxisYAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0,
+        "unit": "second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "prediction time of characteristic curve of tauKapCSCPredict (prediction time of curve speed control) @Min(0.0) @Max(2.0) @Axis"
+    },
+    "CSCvAxisForAyMaxAssistedXAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Class(A) vxvRef axis for ayMax characteristic curve. @Min(0.0) @Max(100.0)"
+    },
+    "CSCayMaxAssistedYAxis": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 10.0,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Class(A) maximal lateral acceleration based on ego vehicle speed when driving laterally assisted @Min(0.1) @Max(10.0)"
+    }
+  }
+}

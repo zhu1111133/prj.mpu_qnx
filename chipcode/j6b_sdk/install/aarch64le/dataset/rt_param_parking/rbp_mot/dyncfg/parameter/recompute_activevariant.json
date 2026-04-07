@@ -1,0 +1,16 @@
+{
+  "modules": {
+    "vehicle": {
+      "options": "rbp_mot:default"
+    },
+    "mot": {
+      "options": "rbp_mot:default"
+    },
+    "mot_vehicle": {
+      "options": "rbp_mot:default"
+    },
+    "motactitf": {
+      "options": "rbp_configmaster:default"
+    }
+  }
+}

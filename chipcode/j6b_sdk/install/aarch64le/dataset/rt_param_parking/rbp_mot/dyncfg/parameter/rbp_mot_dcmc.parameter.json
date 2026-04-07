@@ -1,0 +1,748 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values motion control dcmc",
+  "description": "Configuration values for motion control dcmc",
+  "package": "rbp_mot_dcmc",
+  "required": [
+    "steeringAngleDeviationLimitStandstillFront",
+    "steeringAngleDeviationLimitDrivingFront",
+    "steeringAngleGradLimitStandstillFront",
+    "steeringAngleGradLimitDriveOffFront",
+    "steeringAngleAccelLimitStandstillFront",
+    "steeringAngleAccelLimitDrivingFront",
+    "steeringAngleAccelLimitDeactivationVelocityFront",
+    "steeringAngleDeviationLimitStandstillRear",
+    "steeringAngleDeviationLimitDrivingRear",
+    "steeringAngleGradLimitStandstillRear",
+    "steeringAngleGradLimitDriveOffRear",
+    "steeringAngleAccelLimitStandstillRear",
+    "steeringAngleAccelLimitDrivingRear",
+    "steeringAngleAccelLimitDeactivationVelocityRear",
+    "steeringAngleAccelLimitGlobalActivation",
+    "lateralPIDderivatorConst",
+    "oriPIDderivatorConst",
+    "prescalingLateral",
+    "prescalingOri",
+    "lateralBackCalculationCoefficient",
+    "orientationBackCalculationCoefficient",
+    "backCalculationActive",
+    "feedforwardScaling",
+    "targetSteeringAngleReachedInStandstillLimit",
+    "minimumRealizableStAngDeltaAtStandstill",
+    "steeringInStandstillTimeoutLimit",
+    "smoothingAmountPrecontrolKappa",
+    "smoothingDistStepPrecontrolKappa",
+    "lateralDeviationLimitUnexpectedEvent",
+    "orientationDeviationLimitUnexpectedEvent",
+    "lateralDeviationLimitReplanning",
+    "orientationDeviationLimitReplanning",
+    "lateralDeviationLimitUnexpectedEventOneMoveParking",
+    "orientationDeviationLimitUnexpectedEventOneMoveParking",
+    "lateralDeviationLimitReplanningOneMoveParking",
+    "orientationDeviationLimitReplanningOneMoveParking",
+    "activateDPartLowPassFilter",
+    "factorDPartLowPassFilter",
+    "sPosPreviewPIDDeadtimeSteeringActuator",
+    "sPosPreviewPIDStaticPreview",
+    "enablePathChangeInformationInDcmcLat",
+    "biquadCoefficientsInDeltaS",
+    "biquadCoefficientsInLatDev",
+    "biquadCoefficientsInStAgFront",
+    "biquadCoefficientsInStAgRear",
+    "biquadCoefficientsInOrientDev",
+    "enablePredictiveSteeringAtPathChange",
+    "maneuverSteeringSupportEnabled",
+    "predictiveSteeringStoppingDistanceTolerance",
+    "vxLowerLimitToAppendSteeringAngleBuffer",
+    "detectEndOfManeuverInMotForFinalSteering",
+    "finalSteeringInitialTolerance",
+    "finalSteeringOvershootAngleFirstMove",
+    "finalSteeringOvershootAngleSecondMove",
+    "finalSteeringInitialDeviationLimitForSecondMove",
+    "targetSteeringAngleReachedInFinalSteeringLimit",
+    "finalSteeringTimeoutLimit",
+    "biquadCoefficientsForFinalSteering",
+    "velocityArrayForPIDGains",
+    "velocityBasedLatPropGainFront",
+    "velocityBasedLatIntGainFront",
+    "velocityBasedLatDiffGainFront",
+    "velocityBasedOriPropGainFront",
+    "velocityBasedOriIntGainFront",
+    "velocityBasedOriDiffGainFront",
+    "velocityBasedLatPropGainRear",
+    "velocityBasedLatIntGainRear",
+    "velocityBasedLatDiffGainRear",
+    "velocityBasedOriPropGainRear",
+    "velocityBasedOriIntGainRear",
+    "velocityBasedOriDiffGainRear",
+    "velocityBasedKappaFeedfwdPreviewScalingFactor",
+    "curvatureBasedFeedForwardGainXValue",
+    "curvatureBasedFeedForwardGainYValue",
+    "biquadCoefficientsInFeedforward",
+    "steeringAngleAccelTimeoutLimit",
+    "referenceVelocityLQRFront",
+    "q00ForwardFront",
+    "q01ForwardFront",
+    "q10ForwardFront",
+    "q11ForwardFront",
+    "q00BackwardFront",
+    "q01BackwardFront",
+    "q10BackwardFront",
+    "q11BackwardFront",
+    "r00ForwardFront",
+    "r00BackwardFront",
+    "driveOffDetectionMode",
+    "driveOffDetectionDebouncementTime",
+    "driveOffDetectionVelocityUpperLimit"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "steeringAngleDeviationLimitStandstillFront": {
+      "description": "Maximum allowed deviation between the requested target road wheel steering angle front and the current road wheel steering angle front during standstill",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "radian"
+    },
+    "steeringAngleDeviationLimitDrivingFront": {
+      "description": "Maximum allowed deviation between the requested target road wheel steering angle front and the current road wheel steering angle front during vehicle movement",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "radian"
+    },
+    "steeringAngleGradLimitStandstillFront": {
+      "description": "Gradient limit of the steering angle front target value in standstill situations. Reference for the gradient limitation is the last requested target steering angle front on road wheel level",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "radian_per_second"
+    },
+    "steeringAngleGradLimitDriveOffFront": {
+      "description": "Gradient limit of the steering angle front target value in drive off situations. Reference for the gradient limitation is the last requested target steering angle front on road wheel level",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "radian_per_second"
+    },
+    "steeringAngleAccelLimitStandstillFront": {
+      "description": "Maximum allowed acceleration of the steering angle front during standstill",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "radian_per_second_squared"
+    },
+    "steeringAngleAccelLimitDrivingFront": {
+      "description": "Maximum allowed acceleration of the steering angle front during driving",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "radian_per_second_squared"
+    },
+    "steeringAngleAccelLimitGlobalActivation": {
+      "description": "Global activation of steering angle acceleration limit",
+      "type": "boolean"
+    },
+    "steeringAngleAccelLimitDeactivationVelocityFront": {
+      "description": "Velocity threshold for deactivation of the steering angle front acceleration limit",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.33,
+      "unit": "metre_per_second"
+    },
+    "steeringAngleDeviationLimitStandstillRear": {
+      "description": "Maximum allowed deviation between the requested target road wheel steering angle rear and the current road wheel steering angle rear during standstill",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "radian"
+    },
+    "steeringAngleDeviationLimitDrivingRear": {
+      "description": "Maximum allowed deviation between the requested target road wheel steering angle rear and the current road wheel steering angle rear during vehicle movement",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "radian"
+    },
+    "steeringAngleGradLimitStandstillRear": {
+      "description": "Gradient limit of the steering angle rear target value in standstill situations. Reference for the gradient limitation is the last requested target steering angle rear on road wheel level",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "radian_per_second"
+    },
+    "steeringAngleGradLimitDriveOffRear": {
+      "description": "Gradient limit of the steering angle rear target value in drive off situations. Reference for the gradient limitation is the last requested target steering angle rear on road wheel level",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "radian_per_second"
+    },
+    "steeringAngleAccelLimitStandstillRear": {
+      "description": "Maximum allowed acceleration of the steering angle rear during standstill",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "radian_per_second_squared"
+    },
+    "steeringAngleAccelLimitDrivingRear": {
+      "description": "Maximum allowed acceleration of the steering angle rear during driving",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "radian_per_second_squared"
+    },
+    "steeringAngleAccelLimitDeactivationVelocityRear": {
+      "description": "Velocity threshold for deactivation of the steering angle rear acceleration limit",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.33,
+      "unit": "metre_per_second"
+    },
+    "lateralPIDderivatorConst": {
+      "description": "Derivator constant of the PID controller for lateral deviation",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "oriPIDderivatorConst": {
+      "description": "Derivator constant of the PID controller for orientation deviation",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "prescalingLateral": {
+      "description": "Weighting factor for the output of the PID controller for lateral deviation",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "prescalingOri": {
+      "description": "Weighting factor for the output of the PID controller for orientation deviation",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "lateralBackCalculationCoefficient": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "orientationBackCalculationCoefficient": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "backCalculationActive": {
+      "type": "boolean"
+    },
+    "feedforwardScaling": {
+      "description": "Scaling factor for the feedforward control",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "targetSteeringAngleReachedInStandstillLimit": {
+      "description": "Target steering angle tolerance on road wheel level for the steering in standstill logic. This tolerance value is considered below and above the target steering angle value.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "radian"
+    },
+    "minimumRealizableStAngDeltaAtStandstill": {
+      "description": "Minimum steering angle delta which can be realized in standstill.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "degree"
+    },
+    "steeringInStandstillTimeoutLimit": {
+      "description": "Timeout duration of steering in standstill flag. After this duration, the steering in standstill flag is set back to false, even if the target steering angle (considering tolerance, see m_targetSteeringAngleReachedInStandstillLimit) is not yet reached. This timeout duration prevents a deadlock if the target steering angle in standstill can\u2019t be reached due to e.g. external factors.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20000,
+      "unit": "milli_second"
+    },
+    "smoothingAmountPrecontrolKappa": {
+      "description": "Amount of feedforward curvature values used for smoothing of the feedforward curvature value. For smoothing of the feedforward curvature value, this parameter and m_smoothingDistStepPrecontrolKappa needs to be set.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "smoothingDistStepPrecontrolKappa": {
+      "description": "Resolution of the additional feedforward curvature value request for smoothing of the feedforward curvature value. For smoothing of the feedforward curvature value, this parameter and m_smoothingAmountPrecontrolKappa needs to be set.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.2,
+      "unit": "metre"
+    },
+    "lateralDeviationLimitUnexpectedEvent": {
+      "description": "Maximum lateral deviation that will lead to an unexpected event feedback (to PFC, which will likely trigger an abort)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre"
+    },
+    "orientationDeviationLimitUnexpectedEvent": {
+      "description": "Maximum orientation deviation that will lead to an unexpected event feedback (to PFC, which will likely trigger an abort)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 45.0,
+      "unit": "degree"
+    },
+    "lateralDeviationLimitReplanning": {
+      "description": "Maximum lateral deviation that will lead to a replan request feedback (to the path provider)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre"
+    },
+    "orientationDeviationLimitReplanning": {
+      "description": "Maximum orientation deviation that will lead to a replan request feedback (to the path provider)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 45.0,
+      "unit": "degree"
+    },
+    "lateralDeviationLimitUnexpectedEventOneMoveParking": {
+      "description": "Maximum lateral deviation that will lead to an unexpected event feedback (to PFC, which will likely trigger an abort) if OneMoveParking is enabled",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre"
+    },
+    "orientationDeviationLimitUnexpectedEventOneMoveParking": {
+      "description": "Maximum orientation deviation that will lead to an unexpected event feedback (to PFC, which will likely trigger an abort) if OneMoveParking is enabled",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 45.0,
+      "unit": "degree"
+    },
+    "lateralDeviationLimitReplanningOneMoveParking": {
+      "description": "Maximum lateral deviation that will lead to a replan request feedback (to the path provider) if OneMoveParking is enabled",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre"
+    },
+    "orientationDeviationLimitReplanningOneMoveParking": {
+      "description": "Maximum orientation deviation that will lead to a replan request feedback (to the path provider) if OneMoveParking is enabled",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 45.0,
+      "unit": "degree"
+    },
+    "activateDPartLowPassFilter": {
+      "type": "boolean"
+    },
+    "factorDPartLowPassFilter": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0
+    },
+    "sPosPreviewPIDDeadtimeSteeringActuator": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000,
+      "unit": "milli_second"
+    },
+    "sPosPreviewPIDStaticPreview": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "enablePathChangeInformationInDcmcLat": {
+      "type": "boolean"
+    },
+    "biquadCoefficientsInDeltaS": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": -2.0,
+        "maximum": 2.0
+      }
+    },
+    "biquadCoefficientsInLatDev": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": -2.0,
+        "maximum": 2.0
+      }
+    },
+    "biquadCoefficientsInStAgFront": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": -2.0,
+        "maximum": 2.0
+      }
+    },
+    "biquadCoefficientsInStAgRear": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": -2.0,
+        "maximum": 2.0
+      }
+    },
+    "biquadCoefficientsInOrientDev": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": -2.0,
+        "maximum": 2.0
+      }
+    },
+    "enablePredictiveSteeringAtPathChange": {
+      "description": "Enable predictive steering at path change (PC 12 Hackathon topic)",
+      "type": "boolean"
+    },
+    "maneuverSteeringSupportEnabled": {
+      "description": "Function switch to enable MSS",
+      "type": "boolean"
+    },
+    "predictiveSteeringStoppingDistanceTolerance": {
+      "description": "Defines the stopping distance (before the path switch point) at which the predictive steering is triggered, if enabled.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "vxLowerLimitToAppendSteeringAngleBuffer": {
+      "description": "Defines the velocity limit until which the steering angle will be added to the ring buffer.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_second"
+    },
+    "detectEndOfManeuverInMotForFinalSteering": {
+      "description": "detect end of maneuver to trigger final steering",
+      "type": "boolean"
+    },
+    "finalSteeringInitialTolerance": {
+      "description": "Defines the initial tolerance angle within which the final steering will not be triggered.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "degree"
+    },
+    "finalSteeringOvershootAngleFirstMove": {
+      "description": "Defines the overshoot angle which will be reached for the first move of final steering.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "degree"
+    },
+    "finalSteeringOvershootAngleSecondMove": {
+      "description": "Defines the overshoot angle which will be reached for the second move of final steering.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "degree"
+    },
+    "finalSteeringInitialDeviationLimitForSecondMove": {
+      "description": "Defines the initial steering deviation below which the second move of final steering will not be triggered.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "degree"
+    },
+    "targetSteeringAngleReachedInFinalSteeringLimit": {
+      "description": "Target steering angle tolerance on road wheel level for the final steering logic. This tolerance value is considered below and above the target steering angle value.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "degree"
+    },
+    "finalSteeringTimeoutLimit": {
+      "description": "Defines the timeout limit for final steering.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "unit": "milli_second"
+    },
+    "biquadCoefficientsForFinalSteering": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": -2.0,
+        "maximum": 2.0
+      }
+    },
+    "velocityArrayForPIDGains": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 3.4028234663852886e+38
+      }
+    },
+    "velocityBasedLatPropGainFront": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0
+      }
+    },
+    "velocityBasedLatIntGainFront": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0
+      }
+    },
+    "velocityBasedLatDiffGainFront": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0
+      }
+    },
+    "velocityBasedOriPropGainFront": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0
+      }
+    },
+    "velocityBasedOriIntGainFront": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0
+      }
+    },
+    "velocityBasedOriDiffGainFront": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0
+      }
+    },
+    "velocityBasedLatPropGainRear": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0
+      }
+    },
+    "velocityBasedLatIntGainRear": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0
+      }
+    },
+    "velocityBasedLatDiffGainRear": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0
+      }
+    },
+    "velocityBasedOriPropGainRear": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0
+      }
+    },
+    "velocityBasedOriIntGainRear": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0
+      }
+    },
+    "velocityBasedOriDiffGainRear": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0
+      }
+    },
+    "velocityBasedKappaFeedfwdPreviewScalingFactor": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    "curvatureBasedFeedForwardGainXValue": {
+      "description": "Curvature based feed forward gain X Value : Curvature",
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    "curvatureBasedFeedForwardGainYValue": {
+      "description": "Curvature based feed forward gain Y Value : Gain",
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      }
+    },
+    "biquadCoefficientsInFeedforward": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "number",
+        "minimum": -2.0,
+        "maximum": 2.0
+      }
+    },
+    "steeringAngleAccelTimeoutLimit": {
+      "description": "Duration of steering angle acceleration limitation triggered due to major replanning ID increment.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20000,
+      "unit": "milli_second"
+    },
+    "referenceVelocityLQRFront": {
+      "description": "Reference velocity for the LQR controller",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 33.33,
+      "unit": "metre_per_second"
+    },
+    "q00ForwardFront": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0
+    },
+    "q01ForwardFront": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0
+    },
+    "q10ForwardFront": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0
+    },
+    "q11ForwardFront": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0
+    },
+    "q00BackwardFront": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0
+    },
+    "q01BackwardFront": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0
+    },
+    "q10BackwardFront": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0
+    },
+    "q11BackwardFront": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0
+    },
+    "r00ForwardFront": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0
+    },
+    "r00BackwardFront": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100000.0
+    },
+    "driveOffDetectionMode": {
+      "description": "drive off detection mode to apply gradient limiter during drive off",
+      "enum": [
+        "none",
+        "firstDriveOff",
+        "allDriveOff"
+      ]
+    },
+    "driveOffDetectionDebouncementTime": {
+      "description": "drive off detection debouncement time to delay switching off the drive off detection ",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "unit": "milli_second"
+    },
+    "driveOffDetectionVelocityUpperLimit": {
+      "description": "drive off detection velocity upper limit to override debouncement ",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "kilometre_per_hour"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "enableConditionVehicleSpeedInvalidDeactivationCC": 255,
+  "displaySpeedLowerThresholdDeactivationKmhCC": 20.0,
+  "displaySpeedLowerThresholdDeactivationMphCC": 15.0,
+  "displaySpeedLowerThresholdActivationKmhCC": 30.0,
+  "displaySpeedLowerThresholdActivationMphCC": 18.0,
+  "enableConditionSpeedInvalidCC": 255
+}

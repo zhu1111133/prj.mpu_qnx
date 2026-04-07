@@ -1,0 +1,17 @@
+{
+  "objectFilterLowConfidenceLevel": 40,
+  "objectFilterHighConfidenceLevel": 60,
+  "decelerationInROI": 0.0625,
+  "stoppingDistanceInROI": 2.0,
+  "safetyDistanceForStaticObjects": 0.0,
+  "safetyDistanceForDynamicObjects": 0.2,
+  "ebBaseSafetyDistancesFront": 0.15,
+  "ebBaseSafetyDistancesRear": 0.15,
+  "ebBaseSafetyDistancesLeft": 0.15,
+  "ebBaseSafetyDistancesRight": 0.15,
+  "pathPointBasedCollisionCheckSampleRate": 5,
+  "additionalSafetyDistancesSides": 0.05,
+  "comfortBrakeLatDevReductionRate": 0.002,
+  "comfortBrakeOriDevReductionRate": 0.1,
+  "emergencyBrakeHoldTime": 40
+}

@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values for motion control ppt",
+  "description": "Configuration values for motion control ppt",
+  "package": "rbp_mot_ppt",
+  "required": [
+    "sPosStartToleranceUnexpectedEvent",
+    "sPosEndToleranceUnexpectedEvent",
+    "sPosToleranceUnexpectedEventOneMoveParking",
+    "sPosStartToleranceReplanRequest",
+    "sPosEndToleranceReplanRequest",
+    "sPosToleranceReplanRequestOneMoveParking",
+    "maxVelocityReplanRequest",
+    "oneMoveParkingSuppressSteeringInStandstill",
+    "oneMoveParkingAdditionalStopDistAllMoves",
+    "oneMoveParkingAdditionalStopDistNonLastMoves",
+    "oneMoveParkingUpdateDesiredDirectionRequest",
+    "oneMoveParkingUpdateStopDistOnPowertrainDirectionChange",
+    "oneMoveParkingStopDistUpperThresholdToUpdateStopDist",
+    "oneMoveParkingVelocityUpperThresholdToUpdateStopDist",
+    "oneMoveParkingEmergencyStopOvershootDistance",
+    "powertrainDrivingDirectionUnknownDebouncementDuration",
+    "sPosToleranceCurrentVelocityLimitSegment",
+    "minVelocityLatControllerLimited",
+    "maxVelocityLatControllerAbsoluteLimited",
+    "maxVelocityLatControllerGradientLimited",
+    "maxVelocityGradientLatControllerAbsoluteLimited",
+    "maxVelocityGradientLatControllerGradientLimited",
+    "resetMaxVelocityToCurrentVehicleVelocityOnLateralLimitations",
+    "lateralControllerGradientLimitedDebouncementDuration",
+    "oneMoveParkingCancelIfVehicleStopsEarly",
+    "oneMoveParkingEarlyStoppingTolerance",
+    "oneMoveParkingCancelIfPathIsShortened",
+    "oneMoveParkingObstacleShiftCancelTolerance",
+    "oneMoveParkingCancelIfPathIsOvershot",
+    "oneMoveParkingKeepDrivingDirectionRequestUntilPathIndexIncrement"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sPosStartToleranceUnexpectedEvent": {
+      "description": "Defines the tolerance before sPosStart where an UnexpectedEvent feedback is sent",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "sPosEndToleranceUnexpectedEvent": {
+      "description": "Defines the tolerance behind sPosEnd where an UnexpectedEvent feedback is sent",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "sPosToleranceUnexpectedEventOneMoveParking": {
+      "description": "Defines the sPos tolerance where an UnexpectedEvent feedback is sent if OneMoveParking is enabled",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "sPosStartToleranceReplanRequest": {
+      "description": "Defines the tolerance before sPosStart where a ReplanRequest is sent",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "sPosEndToleranceReplanRequest": {
+      "description": "Defines the tolerance behind sPosEnd where a ReplanRequest is sent",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "sPosToleranceReplanRequestOneMoveParking": {
+      "description": "Defines the sPos tolerance where a ReplanRequest is sent if OneMoveParking is enabled",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "maxVelocityReplanRequest": {
+      "description": "Defines the velocity to which the maximum velocity output is limited when the range of sPos<Start/End>ToleranceReplanRequest is exceeded",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "kilometre_per_hour"
+    },
+    "oneMoveParkingSuppressSteeringInStandstill": {
+      "description": "Enables the steering-in-standstill suppression after a \"OneMoveParking\" gear shift.",
+      "type": "boolean"
+    },
+    "oneMoveParkingAdditionalStopDistAllMoves": {
+      "description": "Additional stopping distance for OMP (for all moves)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.25,
+      "unit": "metre"
+    },
+    "oneMoveParkingAdditionalStopDistNonLastMoves": {
+      "description": "Additional stopping distance for OMP (if the current move is not the last one)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "oneMoveParkingUpdateDesiredDirectionRequest": {
+      "description": "Decides if the Desired Driving Direction Request shall be updated to the next path during active OMP trigger",
+      "type": "boolean"
+    },
+    "oneMoveParkingUpdateStopDistOnPowertrainDirectionChange": {
+      "description": "Decides if the Stopping Distance shall be updated to the next path during active OMP trigger already when the current powertrain direction is changed",
+      "type": "boolean"
+    },
+    "oneMoveParkingStopDistUpperThresholdToUpdateStopDist": {
+      "description": "Maximum stopping distance to update the stopping distance during active OMP direction change. Only relevant if 'oneMoveParkingUpdateStopDistOnPowertrainDirectionChange' is set to true.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "oneMoveParkingVelocityUpperThresholdToUpdateStopDist": {
+      "description": "Maximum velocity to update the stopping distance during active OMP direction change. Only relevant if 'oneMoveParkingUpdateStopDistOnPowertrainDirectionChange' is set to true.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "kilometre_per_hour"
+    },
+    "oneMoveParkingEmergencyStopOvershootDistance": {
+      "description": "Overshoot distance behind the intended move end point at which the vehicle is stopped during an OMP direction change",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "powertrainDrivingDirectionUnknownDebouncementDuration": {
+      "description": "Duration for the debouncement of the powertrain driving direction unknown state",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "unit": "milli_second"
+    },
+    "sPosToleranceCurrentVelocityLimitSegment": {
+      "description": "sPos tolerance to determine if the vehicle is within the current velocity limit segment to avoid toggling of vMax",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "minVelocityLatControllerLimited": {
+      "description": "Minimum velocity when lateral controller limitations are active",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "kilometre_per_hour"
+    },
+    "maxVelocityLatControllerAbsoluteLimited": {
+      "description": "Maximum velocity for lateral controller when absolute limited",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "kilometre_per_hour"
+    },
+    "maxVelocityLatControllerGradientLimited": {
+      "description": "Maximum velocity for lateral controller when gradient limited",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "kilometre_per_hour"
+    },
+    "maxVelocityGradientLatControllerAbsoluteLimited": {
+      "description": "Maximum velocity gradient for lateral controller when absolute limited",
+      "type": "number",
+      "minimum": -50.0,
+      "maximum": 50.0,
+      "unit": "metre_per_square_second"
+    },
+    "maxVelocityGradientLatControllerGradientLimited": {
+      "description": "Maximum velocity gradient for lateral controller when gradient limited",
+      "type": "number",
+      "minimum": -50.0,
+      "maximum": 50.0,
+      "unit": "metre_per_square_second"
+    },
+    "resetMaxVelocityToCurrentVehicleVelocityOnLateralLimitations": {
+      "description": "Enable resetting the maximum velocity to current vehicle velocity when lateral limitations are active",
+      "type": "boolean"
+    },
+    "lateralControllerGradientLimitedDebouncementDuration": {
+      "description": "Duration for the debouncement of the lateral controller gradient limited state",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "milli_second"
+    },
+    "oneMoveParkingCancelIfVehicleStopsEarly": {
+      "description": "Enable or disable the cancellation of OneMoveParking if the vehicle stops early during active OMP",
+      "type": "boolean"
+    },
+    "oneMoveParkingEarlyStoppingTolerance": {
+      "description": "Tolerance distance for determining if the vehicle has stopped too early during OMP",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "oneMoveParkingCancelIfPathIsShortened": {
+      "description": "Enable or disable the cancellation of OneMoveParking if the current path is shortened during active OMP",
+      "type": "boolean"
+    },
+    "oneMoveParkingObstacleShiftCancelTolerance": {
+      "description": "Tolerance for obstacle shift to trigger cancellation of OneMoveParking when the current path is shortened",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "oneMoveParkingCancelIfPathIsOvershot": {
+      "description": "Enable or disable the cancellation of OneMoveParking if the current path is overshot during active OMP",
+      "type": "boolean"
+    },
+    "oneMoveParkingKeepDrivingDirectionRequestUntilPathIndexIncrement": {
+      "description": "Decides if the Desired Driving Direction Request shall be kept until the path index is incremented (e.g. if OMP was deactivated externally)",
+      "type": "boolean"
+    }
+  }
+}

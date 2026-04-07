@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values to enable or disable features in USS Perception",
+  "package": "rbp_ussper_feature_switches",
+  "required": [
+    "enableDebugOutput",
+    "enableRDC",
+    "enableMAD",
+    "enableWRD",
+    "enableLinFilter",
+    "enableAOD"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "enableDebugOutput": {
+      "type": "boolean",
+      "description": "Enable debug output"
+    },
+    "enableRDC": {
+      "type": "boolean",
+      "description": "Enable RDC (Raw Data Classifier)"
+    },
+    "enableMAD": {
+      "type": "boolean",
+      "description": "Enable MAD (Misalignment Detection)"
+    },
+    "enableWRD": {
+      "type": "boolean",
+      "description": "Enable WRD (Wet Road Detection)"
+    },
+    "enableLinFilter": {
+      "type": "boolean",
+      "description": "Enable LIN disturbance filter function"
+    },
+    "enableAOD": {
+      "type": "boolean",
+      "description": "Enable AOD (Attached Object Detection)"
+    }
+  }
+}

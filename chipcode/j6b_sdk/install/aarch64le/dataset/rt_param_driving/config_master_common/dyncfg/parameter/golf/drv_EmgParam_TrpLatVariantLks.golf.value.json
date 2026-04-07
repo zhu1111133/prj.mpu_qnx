@@ -1,0 +1,31 @@
+{
+  "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_y": [
+    1.0,
+    1.0,
+    1.5,
+    1.0,
+    1.0
+  ],
+  "trpLatSafetyDistancePositionConstraint": 0.7,
+  "trpLatCostWeightPositionViolation": 225.0,
+  "trpLatVegoMinTrajCalc": 15.0,
+  "trpLatCostWeightFrenetPositionConsistency_axis_y": [
+    200.0,
+    400.0,
+    500.0,
+    1500.0,
+    1500.0,
+    1000.0
+  ],
+  "trpLatCostWeightJerkViolation": 10000.0,
+  "trpLatConsistencyScalingViaRoadDynamic_axis_y": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "trpLatConstraintScalingViaRoadDynamic_axis_y": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}

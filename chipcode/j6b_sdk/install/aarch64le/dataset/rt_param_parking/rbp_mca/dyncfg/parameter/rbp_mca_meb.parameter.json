@@ -1,0 +1,155 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem mca",
+  "package": "rbp_mca_meb",
+  "required": [
+    "contourLowConfidenceThreshold",
+    "contourHighConfidenceThreshold",
+    "ebTargetDeceleration",
+    "ebBrakeJerk",
+    "ebHoldTime",
+    "ebDelayTime",
+    "safetyDistBackwardContourSpeedValues",
+    "safetyDistBackwardContourDistanceValues",
+    "safetyDistForwardContourSpeedValues",
+    "safetyDistForwardContourDistanceValues",
+    "safetyDistBackwardVruSpeedValues",
+    "safetyDistBackwardVruDistanceValues",
+    "safetyDistForwardVruSpeedValues",
+    "safetyDistForwardVruDistanceValues",
+    "disableBrakeRequestOutput"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "contourLowConfidenceThreshold": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100.0,
+      "unit": "percent"
+    },
+    "contourHighConfidenceThreshold": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100.0,
+      "unit": "percent"
+    },
+    "ebTargetDeceleration": {
+      "type": "number",
+      "minimum": -20.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second"
+    },
+    "ebBrakeJerk": {
+      "type": "number",
+      "minimum": -30.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second"
+    },
+    "ebHoldTime": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1.0,
+      "unit": "second"
+    },
+    "ebDelayTime": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1.0,
+      "unit": "second"
+    },
+    "safetyDistBackwardContourSpeedValues": {
+      "type": "array",
+      "description": "Lookup table for speed values corresponding to safety distances. Values must be in ascending order. If no speed thresholds are provided, the distance list must contain exactly one value used for all speeds.",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 17.0,
+        "unit": "kilometre_per_hour"
+      },
+      "maxItems": 15
+    },
+    "safetyDistBackwardContourDistanceValues": {
+      "type": "array",
+      "description": "This array defines the backward contour safety distance values, serving as a lookup table in conjunction with `safetyDistBackwardContourSpeedValues`. It is required to contain one additional element compared to the speed values array; this supplementary element specifies the safety distance for all speeds greater than the maximum speed listed in `safetyDistBackwardContourSpeedValues`.",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0,
+        "unit": "metre"
+      },
+      "maxItems": 16
+    },
+    "safetyDistForwardContourSpeedValues": {
+      "type": "array",
+      "description": "Lookup table for speed values corresponding to safety distances. Values must be in ascending order. Corresponds to distance values in safetyDistBackwardContourDistanceValues. If no speed thresholds are provided, the distance list must contain exactly one value used for all speeds.",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 17.0,
+        "unit": "kilometre_per_hour"
+      },
+      "maxItems": 15
+    },
+    "safetyDistForwardContourDistanceValues": {
+      "type": "array",
+      "description": "This array defines the backward contour safety distance values, serving as a lookup table in conjunction with `safetyDistBackwardContourSpeedValues`. It is required to contain one additional element compared to the speed values array; this supplementary element specifies the safety distance for all speeds greater than the maximum speed listed in `safetyDistBackwardContourSpeedValues`.",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0,
+        "unit": "metre"
+      },
+      "maxItems": 16
+    },
+    "safetyDistBackwardVruSpeedValues": {
+      "type": "array",
+      "description": "Lookup table for speed values corresponding to safety distances. Values must be in ascending order. Corresponds to distance values in safetyDistBackwardContourDistanceValues. If no speed thresholds are provided, the distance list must contain exactly one value used for all speeds.",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 17.0,
+        "unit": "kilometre_per_hour"
+      },
+      "maxItems": 15
+    },
+    "safetyDistBackwardVruDistanceValues": {
+      "type": "array",
+      "description": "This array defines the backward contour safety distance values, serving as a lookup table in conjunction with `safetyDistBackwardContourSpeedValues`. It is required to contain one additional element compared to the speed values array; this supplementary element specifies the safety distance for all speeds greater than the maximum speed listed in `safetyDistBackwardContourSpeedValues`.",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0,
+        "unit": "metre"
+      },
+      "maxItems": 16
+    },
+    "safetyDistForwardVruSpeedValues": {
+      "type": "array",
+      "description": "Lookup table for speed values corresponding to safety distances. Values must be in ascending order. Corresponds to distance values in safetyDistBackwardContourDistanceValues. If no speed thresholds are provided, the distance list must contain exactly one value used for all speeds.",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 17.0,
+        "unit": "kilometre_per_hour"
+      },
+      "maxItems": 15
+    },
+    "safetyDistForwardVruDistanceValues": {
+      "type": "array",
+      "description": "This array defines the backward contour safety distance values, serving as a lookup table in conjunction with `safetyDistBackwardContourSpeedValues`. It is required to contain one additional element compared to the speed values array; this supplementary element specifies the safety distance for all speeds greater than the maximum speed listed in `safetyDistBackwardContourSpeedValues`.",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0,
+        "unit": "metre"
+      },
+      "maxItems": 16
+    },
+    "disableBrakeRequestOutput": {
+      "type": "boolean",
+      "description": "If set to true, the MCA will be active but will not request brake applications. This can be useful for testing or simulation purposes where actual braking is not desired."
+    }
+  }
+}

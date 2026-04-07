@@ -1,0 +1,13 @@
+{
+  "modules": {
+    "vehicle": {
+      "options": "rbp_mtp:default"
+    },
+    "mtp": {
+      "options": "rbp_mtp:default"
+    },
+    "mtp_loc": {
+      "options": "rbp_mtp:default"
+    }
+  }
+}

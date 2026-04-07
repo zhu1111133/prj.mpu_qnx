@@ -1,0 +1,7 @@
+{
+    "modules": {
+        "oneviper": {
+            "options": "oneviper:default"
+        }
+    }
+}

@@ -1,0 +1,19 @@
+{
+  "EnableWsosClosest": false,
+  "EnableWsosSecondClosest": false,
+  "FOC_SO_Enable": false,
+  "FOCdPOMinStartUpCond": 2.5,
+  "FOCtADtLowerLimit": 1.2,
+  "FOCtAxPOReactFull": 4.0,
+  "FOCvMaxVrApp": 6.0,
+  "FOCvMinVrApp": 3.0,
+  "FOCdImmerseMinYAxis": [
+    3.0,
+    3.0,
+    6.0,
+    12.0,
+    15.0
+  ],
+  "FOCswitchAxFilterStrategy_vAccAx": 0,
+  "FOCFarRangePartialBrake_Enable": true
+}

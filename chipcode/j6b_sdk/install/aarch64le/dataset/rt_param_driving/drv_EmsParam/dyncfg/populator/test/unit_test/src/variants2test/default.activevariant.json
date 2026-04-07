@@ -1,0 +1,7 @@
+{
+  "modules": {
+    "vehicle": {
+      "options": "drv_EmsParam:default"
+    }
+  }
+}

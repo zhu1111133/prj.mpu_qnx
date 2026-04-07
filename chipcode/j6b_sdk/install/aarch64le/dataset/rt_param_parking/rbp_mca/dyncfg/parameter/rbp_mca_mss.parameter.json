@@ -1,0 +1,1698 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem mca",
+  "package": "rbp_mca_mss",
+  "required": [
+    "observe2ActivationTransitionBufferSize",
+    "monitorSteeringWheelBufferSize",
+    "monitorCurvatureBufferSize",
+    "monitorCurvLimBufferSize",
+    "minSteeringInterventionDuration",
+    "minSteeringInterventionDurationUX",
+    "maxSteeringInterventionDuration",
+    "muteAfterAbortDuration",
+    "muteAfterAbortDistance",
+    "maxDurationSteeringMomentIsGreaterThanThreshold",
+    "constSteeringMomentThreshold",
+    "peakSteeringMomentThreshold",
+    "fwdDSC_CriticalityCheckThreshold",
+    "fwdDSC_CriticalityCheckHysteresisThreshold",
+    "bwdDSC_CriticalityCheckThreshold",
+    "bwdDSC_CriticalityCheckHysteresisThreshold",
+    "fwdEVA_CriticalityCheckThreshold",
+    "fwdEVA_CriticalityCheckHysteresisThreshold",
+    "bwdEVA_CriticalityCheckThreshold",
+    "bwdEVA_CriticalityCheckHysteresisThreshold",
+    "fwdDSC_TTCThreshold",
+    "fwdEVA_TTCThreshold",
+    "fwdEVA_minTTCThreshold",
+    "bwdDSC_TTCThreshold",
+    "bwdEVA_TTCThreshold",
+    "bwdEVA_minTTCThreshold",
+    "fwdDSC_TTCHysteresisThreshold",
+    "fwdEVA_TTCHysteresisThreshold",
+    "bwdDSC_TTCHysteresisThreshold",
+    "bwdEVA_TTCHysteresisThreshold",
+    "fwdDSC_DTCThreshold",
+    "fwdEVA_DTCThreshold",
+    "fwdEVA_minDTCThreshold",
+    "bwdDSC_DTCThreshold",
+    "bwdEVA_DTCThreshold",
+    "bwdEVA_minDTCThreshold",
+    "fwdDSC_DTCHysteresisThreshold",
+    "fwdEVA_DTCHysteresisThreshold",
+    "bwdDSC_DTCHysteresisThreshold",
+    "bwdEVA_DTCHysteresisThreshold",
+    "fwdDSC_TTC_DTCThreshold",
+    "fwdEVA_TTC_DTCThreshold",
+    "bwdDSC_TTC_DTCThreshold",
+    "bwdEVA_TTC_DTCThreshold",
+    "dtcPercentageFactor",
+    "ttcPercentageFactor",
+    "thresholdPercentageFactor",
+    "mssMinDurationDynObjSuppression",
+    "mssMinDurationDSCSideSuppression",
+    "mssNarrowDistanceFwdDTCHighRange",
+    "mssNarrowDistanceFwdDTCHysteresis",
+    "mssNarrowDistanceFwdDTCMediumRange",
+    "mssNarrowDistanceFwdDTCLowRange",
+    "mssNarrowDistanceFwdTTCHighRange",
+    "mssNarrowDistanceFwdTTCHysteresis",
+    "mssNarrowDistanceFwdTTCMediumRange",
+    "mssNarrowDistanceFwdTTCLowRange",
+    "mssNarrowDistanceBwdDTCHighRange",
+    "mssNarrowDistanceBwdDTCHysteresis",
+    "mssNarrowDistanceBwdDTCMediumRange",
+    "mssNarrowDistanceBwdDTCLowRange",
+    "mssNarrowDistanceBwdTTCHighRange",
+    "mssNarrowDistanceBwdTTCHysteresis",
+    "mssNarrowDistanceBwdTTCMediumRange",
+    "mssNarrowDistanceBwdTTCLowRange",
+    "dtcThreshold4BTurningOFFWakeUp4BwdIntervention",
+    "dtcHysteresis4BTurningOFFWakeUp4BwdIntervention",
+    "driverIntentionToEvadeObj_BufferSize",
+    "maxKappaTolerance",
+    "holdLastInterventionTimer",
+    "maxJitterRadiusThreshold",
+    "minKappaOffset",
+    "minKappaOffset4DriverIntModel",
+    "ttcSteerIntIdentifier",
+    "dtcSteerIntIdentifier",
+    "considerTTCSteerIntIdentifier",
+    "nfmHighConfidenceFilterValue",
+    "dscZoneKappaOffset",
+    "dscZoneKappaMin",
+    "dscZoneMinOffset",
+    "dscZoneMaxOffset",
+    "dscZoneTimeToContact",
+    "dscZoneWidth",
+    "dscZoneLongSafetyOffset",
+    "dscZoneLatSafetyOffset",
+    "dscSideSuppressionZoneLongSafetyOffset",
+    "dscSideSuppressionZoneWidth",
+    "dscRearSideSuppressionZoneHysteresis",
+    "evaZoneKappaOffset",
+    "evaZoneKappaMin",
+    "evaZoneMinOffset",
+    "evaZoneMaxOffset",
+    "evaZoneTimeToContact",
+    "evaZoneLongSafetyOffset",
+    "evaZoneLatSafetyOffset",
+    "evaZoneLongSafetyOffset4FrontWall",
+    "evaZoneLatSafetyOffset4FrontWall",
+    "evaZoneLength4FrontWall",
+    "evaZoneLength4FrontCloseBox",
+    "evaZoneWidth",
+    "evaSuppressionZoneLengthOffset",
+    "noEVAZoneLengthOffset",
+    "noEVAZoneWidth",
+    "dynZoneLongSafetyOffset",
+    "dynZoneLatSafetyOffset",
+    "dynZoneWidth",
+    "dynZoneFrontOffset",
+    "dynZoneRearOffsetLeft",
+    "dynZoneRearOffsetRight",
+    "dynZoneRearOffset_Backwards",
+    "dynZoneRearOffsetSide_Backwards",
+    "dynZoneFrontOffsetLeft_Backwards",
+    "dynZoneFrontOffsetRight_Backwards",
+    "dynZoneRearOffsetLeft_Backwards",
+    "dynZoneRearOffsetRight_Backwards",
+    "1_minSteeringSpeed",
+    "1_minSteeringSpeed_2move",
+    "curvatureLimitMaximumIntern",
+    "curvatureLimitLeft",
+    "curvatureLimitRight",
+    "radiusCurvatureLimitLeft",
+    "radiusCurvatureLimitRight",
+    "vehVeloMinThreshold",
+    "vehVeloMaxThreshold",
+    "1_fwdDSC_mainZone_maxSteeringSpeed",
+    "1_fwdDSC_subZone_maxSteeringSpeed",
+    "1_bwdDSC_mainZone_maxSteeringSpeed",
+    "1_bwdDSC_subZone_maxSteeringSpeed",
+    "1_fwdEVA_maxSteeringSpeed_2move",
+    "1_bwdEVA_maxSteeringSpeed_2move",
+    "boxWidth4SafetyViolationCheck",
+    "fwdDSC_CriticalityCheckThresholdMin",
+    "fwdDSC_CriticalityCheckHysteresisThresholdMin",
+    "bwdDSC_CriticalityCheckThresholdMin",
+    "bwdDSC_CriticalityCheckHysteresisThresholdMin",
+    "fwdEVA_CriticalityCheckThresholdMin",
+    "fwdEVA_CriticalityCheckHysteresisThresholdMin",
+    "bwdEVA_CriticalityCheckThresholdMin",
+    "bwdEVA_CriticalityCheckHysteresisThresholdMin",
+    "fwdDSC_TTCThresholdMin",
+    "fwdEVA_TTCThresholdMin",
+    "fwdEVA_minTTCThresholdMin",
+    "bwdDSC_TTCThresholdMin",
+    "bwdEVA_TTCThresholdMin",
+    "bwdEVA_minTTCThresholdMin",
+    "fwdDSC_TTCHysteresisThresholdMin",
+    "fwdEVA_TTCHysteresisThresholdMin",
+    "bwdDSC_TTCHysteresisThresholdMin",
+    "bwdEVA_TTCHysteresisThresholdMin",
+    "fwdDSC_DTCThresholdMin",
+    "fwdEVA_DTCThresholdMin",
+    "fwdEVA_minDTCThresholdMin",
+    "bwdDSC_DTCThresholdMin",
+    "bwdEVA_DTCThresholdMin",
+    "bwdEVA_minDTCThresholdMin",
+    "fwdDSC_DTCHysteresisThresholdMin",
+    "fwdEVA_DTCHysteresisThresholdMin",
+    "bwdDSC_DTCHysteresisThresholdMin",
+    "bwdEVA_DTCHysteresisThresholdMin",
+    "fwdDSC_TTC_DTCThresholdMin",
+    "fwdEVA_TTC_DTCThresholdMin",
+    "bwdDSC_TTC_DTCThresholdMin",
+    "bwdEVA_TTC_DTCThresholdMin",
+    "dtcPercentageFactorMin",
+    "ttcPercentageFactorMin",
+    "thresholdPercentageFactorMin",
+    "1_minSteeringSpeedMin",
+    "1_minSteeringSpeed_2moveMin",
+    "1_fwdDSC_mainZone_maxSteeringSpeedMin",
+    "1_fwdDSC_subZone_maxSteeringSpeedMin",
+    "1_bwdDSC_mainZone_maxSteeringSpeedMin",
+    "1_bwdDSC_subZone_maxSteeringSpeedMin",
+    "1_fwdEVA_maxSteeringSpeed_2moveMin",
+    "1_bwdEVA_maxSteeringSpeed_2moveMin",
+    "fwdDSC_CriticalityCheckThresholdMax",
+    "fwdDSC_CriticalityCheckHysteresisThresholdMax",
+    "bwdDSC_CriticalityCheckThresholdMax",
+    "bwdDSC_CriticalityCheckHysteresisThresholdMax",
+    "fwdEVA_CriticalityCheckThresholdMax",
+    "fwdEVA_CriticalityCheckHysteresisThresholdMax",
+    "bwdEVA_CriticalityCheckThresholdMax",
+    "bwdEVA_CriticalityCheckHysteresisThresholdMax",
+    "fwdDSC_TTCThresholdMax",
+    "fwdEVA_TTCThresholdMax",
+    "fwdEVA_minTTCThresholdMax",
+    "bwdDSC_TTCThresholdMax",
+    "bwdEVA_TTCThresholdMax",
+    "bwdEVA_minTTCThresholdMax",
+    "fwdDSC_TTCHysteresisThresholdMax",
+    "fwdEVA_TTCHysteresisThresholdMax",
+    "bwdDSC_TTCHysteresisThresholdMax",
+    "bwdEVA_TTCHysteresisThresholdMax",
+    "fwdDSC_DTCThresholdMax",
+    "fwdEVA_DTCThresholdMax",
+    "fwdEVA_minDTCThresholdMax",
+    "bwdDSC_DTCThresholdMax",
+    "bwdEVA_DTCThresholdMax",
+    "bwdEVA_minDTCThresholdMax",
+    "fwdDSC_DTCHysteresisThresholdMax",
+    "fwdEVA_DTCHysteresisThresholdMax",
+    "bwdDSC_DTCHysteresisThresholdMax",
+    "bwdEVA_DTCHysteresisThresholdMax",
+    "fwdDSC_TTC_DTCThresholdMax",
+    "fwdEVA_TTC_DTCThresholdMax",
+    "bwdDSC_TTC_DTCThresholdMax",
+    "bwdEVA_TTC_DTCThresholdMax",
+    "dtcPercentageFactorMax",
+    "ttcPercentageFactorMax",
+    "thresholdPercentageFactorMax",
+    "1_minSteeringSpeedMax",
+    "1_minSteeringSpeed_2moveMax",
+    "1_fwdDSC_mainZone_maxSteeringSpeedMax",
+    "1_fwdDSC_subZone_maxSteeringSpeedMax",
+    "1_bwdDSC_mainZone_maxSteeringSpeedMax",
+    "1_bwdDSC_subZone_maxSteeringSpeedMax",
+    "1_fwdEVA_maxSteeringSpeed_2moveMax",
+    "1_bwdEVA_maxSteeringSpeed_2moveMax",
+    "useSliderAfterOptimizationInMss"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "observe2ActivationTransitionBufferSize": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100,
+      "unit": "dimensionless"
+    },
+    "monitorSteeringWheelBufferSize": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 200,
+      "unit": "dimensionless"
+    },
+    "monitorCurvatureBufferSize": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 200,
+      "unit": "dimensionless"
+    },
+    "monitorCurvLimBufferSize": {
+      "type": "integer",
+      "minimum": 10,
+      "maximum": 200,
+      "unit": "dimensionless"
+    },
+    "minSteeringInterventionDuration": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5000.0,
+      "unit": "millisecond"
+    },
+    "minSteeringInterventionDurationUX": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5000.0,
+      "unit": "millisecond"
+    },
+    "maxSteeringInterventionDuration": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "muteAfterAbortDuration": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "millisecond"
+    },
+    "muteAfterAbortDistance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "maxDurationSteeringMomentIsGreaterThanThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "millisecond"
+    },
+    "constSteeringMomentThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "newton_metre"
+    },
+    "peakSteeringMomentThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "newton_metre"
+    },
+    "fwdDSC_CriticalityCheckThreshold": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.1,
+      "unit": "per_metre"
+    },
+    "fwdDSC_CriticalityCheckHysteresisThreshold": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.1,
+      "unit": "per_metre"
+    },
+    "bwdDSC_CriticalityCheckThreshold": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.1,
+      "unit": "per_metre"
+    },
+    "bwdDSC_CriticalityCheckHysteresisThreshold": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.1,
+      "unit": "per_metre"
+    },
+    "fwdEVA_CriticalityCheckThreshold": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.1,
+      "unit": "per_metre"
+    },
+    "fwdEVA_CriticalityCheckHysteresisThreshold": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.1,
+      "unit": "per_metre"
+    },
+    "bwdEVA_CriticalityCheckThreshold": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.1,
+      "unit": "per_metre"
+    },
+    "bwdEVA_CriticalityCheckHysteresisThreshold": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.1,
+      "unit": "per_metre"
+    },
+    "fwdDSC_TTCThreshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5.0,
+      "unit": "second"
+    },
+    "fwdEVA_TTCThreshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "fwdEVA_minTTCThreshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5.0,
+      "unit": "second"
+    },
+    "bwdDSC_TTCThreshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "bwdEVA_TTCThreshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "bwdEVA_minTTCThreshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5.0,
+      "unit": "second"
+    },
+    "fwdDSC_TTCHysteresisThreshold": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "unit": "second"
+    },
+    "fwdEVA_TTCHysteresisThreshold": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "unit": "second"
+    },
+    "bwdDSC_TTCHysteresisThreshold": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "unit": "second"
+    },
+    "bwdEVA_TTCHysteresisThreshold": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "unit": "second"
+    },
+    "fwdDSC_DTCThreshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "fwdEVA_DTCThreshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "fwdEVA_minDTCThreshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "bwdDSC_DTCThreshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "bwdEVA_DTCThreshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "bwdEVA_minDTCThreshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "fwdDSC_DTCHysteresisThreshold": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "fwdEVA_DTCHysteresisThreshold": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "bwdDSC_DTCHysteresisThreshold": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "bwdEVA_DTCHysteresisThreshold": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "fwdDSC_TTC_DTCThreshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5.0,
+      "unit": "metre"
+    },
+    "fwdEVA_TTC_DTCThreshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "bwdDSC_TTC_DTCThreshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "bwdEVA_TTC_DTCThreshold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "dtcPercentageFactor": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 5.0,
+      "unit": "dimensionless"
+    },
+    "ttcPercentageFactor": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 5.0,
+      "unit": "dimensionless"
+    },
+    "thresholdPercentageFactor": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 5.0,
+      "unit": "dimensionless"
+    },
+    "mssMinDurationDynObjSuppression": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "millisecond"
+    },
+    "mssMinDurationDSCSideSuppression": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "millisecond"
+    },
+    "mssNarrowDistanceFwdDTCHighRange": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "mssNarrowDistanceFwdDTCHysteresis": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "unit": "metre"
+    },
+    "mssNarrowDistanceFwdDTCMediumRange": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "mssNarrowDistanceFwdDTCLowRange": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "mssNarrowDistanceFwdTTCHighRange": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5000.0,
+      "unit": "millisecond"
+    },
+    "mssNarrowDistanceFwdTTCHysteresis": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "unit": "millisecond"
+    },
+    "mssNarrowDistanceFwdTTCMediumRange": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5000.0,
+      "unit": "millisecond"
+    },
+    "mssNarrowDistanceFwdTTCLowRange": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5000.0,
+      "unit": "millisecond"
+    },
+    "mssNarrowDistanceBwdDTCHighRange": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "mssNarrowDistanceBwdDTCHysteresis": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "unit": "metre"
+    },
+    "mssNarrowDistanceBwdDTCMediumRange": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "mssNarrowDistanceBwdDTCLowRange": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "mssNarrowDistanceBwdTTCHighRange": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5000.0,
+      "unit": "millisecond"
+    },
+    "mssNarrowDistanceBwdTTCHysteresis": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "unit": "millisecond"
+    },
+    "mssNarrowDistanceBwdTTCMediumRange": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5000.0,
+      "unit": "millisecond"
+    },
+    "mssNarrowDistanceBwdTTCLowRange": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5000.0,
+      "unit": "millisecond"
+    },
+    "dtcThreshold4BTurningOFFWakeUp4BwdIntervention": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "dtcHysteresis4BTurningOFFWakeUp4BwdIntervention": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "unit": "metre"
+    },
+    "driverIntentionToEvadeObj_BufferSize": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 100.0,
+      "unit": "dimensionless"
+    },
+    "maxKappaTolerance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.05,
+      "unit": "dimensionless"
+    },
+    "holdLastInterventionTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "default": 500,
+      "unit": "millisecond"
+    },
+    "maxJitterRadiusThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0625,
+      "unit": "metre"
+    },
+    "_comment5": {
+      "type": "string",
+      "default": "Steering Intervention Identifier"
+    },
+    "minKappaOffset": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0056,
+      "unit": "dimensionless"
+    },
+    "minKappaOffset4DriverIntModel": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0056,
+      "unit": "dimensionless"
+    },
+    "ttcSteerIntIdentifier": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 2.0,
+      "unit": "dimensionless"
+    },
+    "dtcSteerIntIdentifier": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 3.0,
+      "unit": "dimensionless"
+    },
+    "considerTTCSteerIntIdentifier": {
+      "type": "boolean",
+      "default": false
+    },
+    "_comment6": {
+      "type": "string",
+      "default": "Object handling"
+    },
+    "nfmHighConfidenceFilterValue": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "default": 60.0,
+      "unit": "dimensionless"
+    },
+    "dscZoneKappaOffset": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.1,
+      "unit": "dimensionless"
+    },
+    "dscZoneKappaMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0001,
+      "unit": "dimensionless"
+    },
+    "dscZoneMinOffset": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "default": [
+        2.5,
+        2.5
+      ],
+      "unit": "metre"
+    },
+    "dscZoneMaxOffset": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "default": [
+        5.0,
+        5.0
+      ],
+      "unit": "metre"
+    },
+    "dscZoneTimeToContact": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 3.0,
+      "unit": "second"
+    },
+    "dscZoneWidth": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.8,
+      "unit": "metre"
+    },
+    "dscZoneLongSafetyOffset": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "default": 0.4,
+      "unit": "metre"
+    },
+    "dscZoneLatSafetyOffset": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "default": 0.4,
+      "unit": "metre"
+    },
+    "dscSideSuppressionZoneLongSafetyOffset": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "default": -0.1,
+      "unit": "metre"
+    },
+    "dscSideSuppressionZoneWidth": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.3,
+      "unit": "metre"
+    },
+    "dscRearSideSuppressionZoneHysteresis": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.1,
+      "unit": "dimensionless"
+    },
+    "evaZoneKappaOffset": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.005,
+      "unit": "dimensionless"
+    },
+    "evaZoneKappaMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "default": 0.0001,
+      "unit": "dimensionless"
+    },
+    "evaZoneMinOffset": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "default": [
+        2.5,
+        2.5
+      ],
+      "unit": "metre"
+    },
+    "evaZoneMaxOffset": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "default": [
+        5.0,
+        5.0
+      ],
+      "unit": "metre"
+    },
+    "evaZoneTimeToContact": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 3.0,
+      "unit": "second"
+    },
+    "evaZoneLongSafetyOffset": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "default": 0.0,
+      "unit": "metre"
+    },
+    "evaZoneLatSafetyOffset": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "default": 0.48,
+      "unit": "metre"
+    },
+    "evaZoneLongSafetyOffset4FrontWall": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "default": 0.2,
+      "unit": "metre"
+    },
+    "evaZoneLatSafetyOffset4FrontWall": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "default": 0.2,
+      "unit": "metre"
+    },
+    "evaZoneLength4FrontWall": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 1.2,
+      "unit": "metre"
+    },
+    "evaZoneLength4FrontCloseBox": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.5,
+      "unit": "metre"
+    },
+    "evaZoneWidth": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.2,
+      "unit": "metre"
+    },
+    "evaSuppressionZoneLengthOffset": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 2.0,
+      "unit": "metre"
+    },
+    "noEVAZoneLengthOffset": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 4.0,
+      "unit": "metre"
+    },
+    "noEVAZoneWidth": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.25,
+      "unit": "metre"
+    },
+    "dynZoneLongSafetyOffset": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "default": 0.4,
+      "unit": "metre"
+    },
+    "dynZoneLatSafetyOffset": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "default": 0.1,
+      "unit": "metre"
+    },
+    "dynZoneWidth": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.5,
+      "unit": "metre"
+    },
+    "dynZoneFrontOffset": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "default": [
+        5.5,
+        0.0
+      ],
+      "unit": "metre"
+    },
+    "dynZoneRearOffsetLeft": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "default": [
+        3.5,
+        4.0
+      ],
+      "unit": "metre"
+    },
+    "dynZoneRearOffsetRight": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "default": [
+        3.5,
+        -4.0
+      ],
+      "unit": "metre"
+    },
+    "dynZoneRearOffset_Backwards": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "default": [
+        -6.5,
+        0.0
+      ],
+      "unit": "metre"
+    },
+    "dynZoneRearOffsetSide_Backwards": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "default": [
+        0.0,
+        0.8
+      ],
+      "unit": "metre"
+    },
+    "dynZoneFrontOffsetLeft_Backwards": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "default": [
+        -2.5,
+        2.0
+      ],
+      "unit": "metre"
+    },
+    "dynZoneFrontOffsetRight_Backwards": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "default": [
+        -2.5,
+        -2.0
+      ],
+      "unit": "metre"
+    },
+    "dynZoneRearOffsetLeft_Backwards": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "default": [
+        -2.0,
+        4.0
+      ],
+      "unit": "metre"
+    },
+    "dynZoneRearOffsetRight_Backwards": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -10.0,
+        "maximum": 10.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "default": [
+        -2.0,
+        -4.0
+      ],
+      "unit": "metre"
+    },
+    "1_minSteeringSpeed": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.0,
+      "unit": "metre_per_second"
+    },
+    "1_minSteeringSpeed_2move": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.0,
+      "unit": "metre_per_second"
+    },
+    "curvatureLimitMaximumIntern": {
+      "type": "number",
+      "default": 0.28,
+      "unit": "per_metre"
+    },
+    "curvatureLimitLeft": {
+      "type": "number",
+      "default": 0.28,
+      "unit": "per_metre"
+    },
+    "curvatureLimitRight": {
+      "type": "number",
+      "default": -0.28,
+      "unit": "per_metre"
+    },
+    "radiusCurvatureLimitLeft": {
+      "type": "number",
+      "default": 0.0357,
+      "unit": "metre"
+    },
+    "radiusCurvatureLimitRight": {
+      "type": "number",
+      "default": -0.0357,
+      "unit": "metre"
+    },
+    "vehVeloMinThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.3,
+      "unit": "metre_per_second"
+    },
+    "vehVeloMaxThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 2.5,
+      "unit": "metre_per_second"
+    },
+    "1_fwdDSC_mainZone_maxSteeringSpeed": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.06,
+      "unit": "metre_per_second"
+    },
+    "1_fwdDSC_subZone_maxSteeringSpeed": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.06,
+      "unit": "metre_per_second"
+    },
+    "1_bwdDSC_mainZone_maxSteeringSpeed": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.09,
+      "unit": "metre_per_second"
+    },
+    "1_bwdDSC_subZone_maxSteeringSpeed": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.06,
+      "unit": "metre_per_second"
+    },
+    "1_fwdEVA_maxSteeringSpeed_2move": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.06,
+      "unit": "metre_per_second"
+    },
+    "1_bwdEVA_maxSteeringSpeed_2move": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.06,
+      "unit": "metre_per_second"
+    },
+    "boxWidth4SafetyViolationCheck": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "default": 0.25,
+      "unit": "metre"
+    },
+    "fwdDSC_CriticalityCheckThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "per_metre"
+    },
+    "fwdDSC_CriticalityCheckHysteresisThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "per_metre"
+    },
+    "bwdDSC_CriticalityCheckThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "per_metre"
+    },
+    "bwdDSC_CriticalityCheckHysteresisThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "per_metre"
+    },
+    "fwdEVA_CriticalityCheckThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "per_metre"
+    },
+    "fwdEVA_CriticalityCheckHysteresisThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "per_metre"
+    },
+    "bwdEVA_CriticalityCheckThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "per_metre"
+    },
+    "bwdEVA_CriticalityCheckHysteresisThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "per_metre"
+    },
+    "fwdDSC_TTCThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "fwdEVA_TTCThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "fwdEVA_minTTCThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "bwdDSC_TTCThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "bwdEVA_TTCThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "bwdEVA_minTTCThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "fwdDSC_TTCHysteresisThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "fwdEVA_TTCHysteresisThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "bwdDSC_TTCHysteresisThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "bwdEVA_TTCHysteresisThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "fwdDSC_DTCThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "fwdEVA_DTCThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "fwdEVA_minDTCThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "bwdDSC_DTCThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "bwdEVA_DTCThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "bwdEVA_minDTCThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "fwdDSC_DTCHysteresisThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "fwdEVA_DTCHysteresisThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "bwdDSC_DTCHysteresisThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "bwdEVA_DTCHysteresisThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "fwdDSC_TTC_DTCThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "fwdEVA_TTC_DTCThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "bwdDSC_TTC_DTCThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "bwdEVA_TTC_DTCThresholdMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "dtcPercentageFactorMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "dimensionless"
+    },
+    "ttcPercentageFactorMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "dimensionless"
+    },
+    "thresholdPercentageFactorMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "dimensionless"
+    },
+    "1_minSteeringSpeedMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    },
+    "1_minSteeringSpeed_2moveMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    },
+    "1_fwdDSC_mainZone_maxSteeringSpeedMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    },
+    "1_fwdDSC_subZone_maxSteeringSpeedMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    },
+    "1_bwdDSC_mainZone_maxSteeringSpeedMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    },
+    "1_bwdDSC_subZone_maxSteeringSpeedMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    },
+    "1_fwdEVA_maxSteeringSpeed_2moveMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    },
+    "1_bwdEVA_maxSteeringSpeed_2moveMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    },
+    "fwdDSC_CriticalityCheckThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "per_metre"
+    },
+    "fwdDSC_CriticalityCheckHysteresisThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "per_metre"
+    },
+    "bwdDSC_CriticalityCheckThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "per_metre"
+    },
+    "bwdDSC_CriticalityCheckHysteresisThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "per_metre"
+    },
+    "fwdEVA_CriticalityCheckThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "per_metre"
+    },
+    "fwdEVA_CriticalityCheckHysteresisThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "per_metre"
+    },
+    "bwdEVA_CriticalityCheckThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "per_metre"
+    },
+    "bwdEVA_CriticalityCheckHysteresisThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "per_metre"
+    },
+    "fwdDSC_TTCThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "fwdEVA_TTCThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "fwdEVA_minTTCThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "bwdDSC_TTCThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "bwdEVA_TTCThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "bwdEVA_minTTCThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "fwdDSC_TTCHysteresisThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "fwdEVA_TTCHysteresisThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "bwdDSC_TTCHysteresisThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "bwdEVA_TTCHysteresisThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second"
+    },
+    "fwdDSC_DTCThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "fwdEVA_DTCThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "fwdEVA_minDTCThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "bwdDSC_DTCThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "bwdEVA_DTCThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "bwdEVA_minDTCThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "fwdDSC_DTCHysteresisThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "fwdEVA_DTCHysteresisThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "bwdDSC_DTCHysteresisThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "bwdEVA_DTCHysteresisThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "fwdDSC_TTC_DTCThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "fwdEVA_TTC_DTCThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "bwdDSC_TTC_DTCThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "bwdEVA_TTC_DTCThresholdMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "dtcPercentageFactorMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "dimensionless"
+    },
+    "ttcPercentageFactorMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "dimensionless"
+    },
+    "thresholdPercentageFactorMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "dimensionless"
+    },
+    "1_minSteeringSpeedMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    },
+    "1_minSteeringSpeed_2moveMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    },
+    "1_fwdDSC_mainZone_maxSteeringSpeedMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    },
+    "1_fwdDSC_subZone_maxSteeringSpeedMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    },
+    "1_bwdDSC_mainZone_maxSteeringSpeedMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    },
+    "1_bwdDSC_subZone_maxSteeringSpeedMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    },
+    "1_fwdEVA_maxSteeringSpeed_2moveMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    },
+    "1_bwdEVA_maxSteeringSpeed_2moveMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    },
+    "useSliderAfterOptimizationInMss": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

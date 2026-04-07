@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "MTP env model configuration values",
+  "description": "Configuration values for MTP subsystem related to the env model",
+  "package": "rbp_mtp_envmodel",
+  "required": [
+    "dotProductLimitForHandover",
+    "distanceLimitForHandover"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "dotProductLimitForHandover": {
+      "description": "Dot product value of vehicle orientation vector and vehicle -> target pose vector for handover",
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0
+    },
+    "distanceLimitForHandover": {
+      "description": "Distance limit for handover",
+      "type": "number",
+      "minimum": -20.0,
+      "maximum": 20.0,
+      "unit": "metre"
+    }
+  }
+}

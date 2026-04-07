@@ -1,0 +1,25 @@
+{
+  "modules": {
+    "per": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_PerParam:default/drv_PerParam_ComfortChainSelection.default.value.json",
+            "drv_PerParam:default/drv_PerParam_Spp.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    },
+    "vehicle": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_PerParam:default/drv_PerParam_HostVehicleParameters.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    }
+  }
+}

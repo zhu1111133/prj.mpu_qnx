@@ -1,0 +1,7 @@
+{
+  "hullMapRefinementCloseDist": 4.0,
+  "hullSegmentAssociationClose": 0.025,
+  "hullSegmentAssociationFar": 0.1,
+  "hullMaxLengthClose": 0.3,
+  "hullMaxLengthFar": 0.3
+}

@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "vehicle": {
+      "options": "rbp_park_core:default"
+    },
+    "park_core_pmp": {
+      "options": "rbp_park_core:default"
+    },
+    "park_core_psd": {
+      "options": "rbp_park_core:default"
+    },
+    "park_core_vehicle": {
+      "options": "rbp_park_core:default"
+    },
+    "parking_style": {
+      "options": "rbp_park_core:default"
+    }
+  }
+}

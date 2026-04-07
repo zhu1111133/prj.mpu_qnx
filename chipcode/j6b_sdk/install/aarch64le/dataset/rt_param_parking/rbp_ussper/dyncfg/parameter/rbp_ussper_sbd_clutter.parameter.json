@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_ussper_sbd_clutter",
+  "required": [
+    "echoAlgoDistThr",
+    "bigDiffThr",
+    "clutterLimit",
+    "constReferenceClutter",
+    "clutterTimeout",
+    "maxClutterDiffFromSide",
+    "maxClutterDiffFromMiddle",
+    "noiseOffset",
+    "sumOfClutterHighThr_4CH",
+    "sumOfClutterHighThr_6CH",
+    "sumOfClutterLowThr_4CH",
+    "sumOfClutterLowThr_6CH",
+    "clBlindReportTriggerDist",
+    "stepOfBlindThr",
+    "defaultBlindThr",
+    "echoWindowStart",
+    "echoWindowEnd",
+    "echoSignThr"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "echoAlgoDistThr": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "m"
+    },
+    "bigDiffThr": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20,
+      "unit": null
+    },
+    "clutterLimit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 64.0,
+      "unit": null
+    },
+    "constReferenceClutter": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 64.0,
+      "unit": null
+    },
+    "clutterTimeout": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "maxClutterDiffFromSide": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": null
+    },
+    "maxClutterDiffFromMiddle": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": null
+    },
+    "noiseOffset": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20,
+      "unit": null
+    },
+    "stepOfBlindThr": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": null
+    },
+    "sumOfClutterHighThr_4CH": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "sumOfClutterHighThr_6CH": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "sumOfClutterLowThr_4CH": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "sumOfClutterLowThr_6CH": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "clBlindReportTriggerDist": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "m"
+    },
+    "defaultBlindThr": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": null
+    },
+    "echoWindowStart": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2000,
+      "unit": "mm"
+    },
+    "echoWindowEnd": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "unit": "mm"
+    },
+    "echoSignThr": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "percent"
+    }
+  }
+}

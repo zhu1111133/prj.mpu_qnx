@@ -1,0 +1,8 @@
+{
+  "featureDisabledConditionBypass": 255,
+  "lksActiveDebounceTimeForLldwReadiness": 0,
+  "lksInactiveBypass": 255,
+  "warningNotAllowedBypass": 255,
+  "maxWarningDuration": 2000,
+  "minWarningPause": 3000
+}

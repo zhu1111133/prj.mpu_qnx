@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Basic configuration values for the MPB subsystem",
+  "package": "rbp_uss7mpb_premiumandcomfort_system_config",
+  "required": [
+    "Bus1Pos1",
+    "Bus1Pos2",
+    "Bus1Pos3",
+    "Bus1Pos4",
+    "Bus1Pos5",
+    "Bus1Pos6",
+    "Bus2Pos1",
+    "Bus2Pos2",
+    "Bus2Pos3",
+    "Bus2Pos4",
+    "Bus2Pos5",
+    "Bus2Pos6"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "Bus1Pos1": {
+      "enum": [
+        "SENS_POS_INVALID",
+        "SENS_POS_FRONT_LEFT",
+        "SENS_POS_2",
+        "SENS_POS_3",
+        "SENS_POS_4",
+        "SENS_POS_5",
+        "SENS_POS_FRONT_RIGHT",
+        "SENS_POS_REAR_RIGHT",
+        "SENS_POS_8",
+        "SENS_POS_9",
+        "SENS_POS_10",
+        "SENS_POS_11",
+        "SENS_POS_REAR_LEFT"
+      ]
+    },
+    "Bus1Pos2": {
+      "enum": [
+        "SENS_POS_INVALID",
+        "SENS_POS_FRONT_LEFT",
+        "SENS_POS_2",
+        "SENS_POS_3",
+        "SENS_POS_4",
+        "SENS_POS_5",
+        "SENS_POS_FRONT_RIGHT",
+        "SENS_POS_REAR_RIGHT",
+        "SENS_POS_8",
+        "SENS_POS_9",
+        "SENS_POS_10",
+        "SENS_POS_11",
+        "SENS_POS_REAR_LEFT"
+      ]
+    },
+    "Bus1Pos3": {
+      "enum": [
+        "SENS_POS_INVALID",
+        "SENS_POS_FRONT_LEFT",
+        "SENS_POS_2",
+        "SENS_POS_3",
+        "SENS_POS_4",
+        "SENS_POS_5",
+        "SENS_POS_FRONT_RIGHT",
+        "SENS_POS_REAR_RIGHT",
+        "SENS_POS_8",
+        "SENS_POS_9",
+        "SENS_POS_10",
+        "SENS_POS_11",
+        "SENS_POS_REAR_LEFT"
+      ]
+    },
+    "Bus1Pos4": {
+      "enum": [
+        "SENS_POS_INVALID",
+        "SENS_POS_FRONT_LEFT",
+        "SENS_POS_2",
+        "SENS_POS_3",
+        "SENS_POS_4",
+        "SENS_POS_5",
+        "SENS_POS_FRONT_RIGHT",
+        "SENS_POS_REAR_RIGHT",
+        "SENS_POS_8",
+        "SENS_POS_9",
+        "SENS_POS_10",
+        "SENS_POS_11",
+        "SENS_POS_REAR_LEFT"
+      ]
+    },
+    "Bus1Pos5": {
+      "enum": [
+        "SENS_POS_INVALID",
+        "SENS_POS_FRONT_LEFT",
+        "SENS_POS_2",
+        "SENS_POS_3",
+        "SENS_POS_4",
+        "SENS_POS_5",
+        "SENS_POS_FRONT_RIGHT",
+        "SENS_POS_REAR_RIGHT",
+        "SENS_POS_8",
+        "SENS_POS_9",
+        "SENS_POS_10",
+        "SENS_POS_11",
+        "SENS_POS_REAR_LEFT"
+      ]
+    },
+    "Bus1Pos6": {
+      "enum": [
+        "SENS_POS_INVALID",
+        "SENS_POS_FRONT_LEFT",
+        "SENS_POS_2",
+        "SENS_POS_3",
+        "SENS_POS_4",
+        "SENS_POS_5",
+        "SENS_POS_FRONT_RIGHT",
+        "SENS_POS_REAR_RIGHT",
+        "SENS_POS_8",
+        "SENS_POS_9",
+        "SENS_POS_10",
+        "SENS_POS_11",
+        "SENS_POS_REAR_LEFT"
+      ]
+    },
+    "Bus2Pos1": {
+      "enum": [
+        "SENS_POS_INVALID",
+        "SENS_POS_FRONT_LEFT",
+        "SENS_POS_2",
+        "SENS_POS_3",
+        "SENS_POS_4",
+        "SENS_POS_5",
+        "SENS_POS_FRONT_RIGHT",
+        "SENS_POS_REAR_RIGHT",
+        "SENS_POS_8",
+        "SENS_POS_9",
+        "SENS_POS_10",
+        "SENS_POS_11",
+        "SENS_POS_REAR_LEFT"
+      ]
+    },
+    "Bus2Pos2": {
+      "enum": [
+        "SENS_POS_INVALID",
+        "SENS_POS_FRONT_LEFT",
+        "SENS_POS_2",
+        "SENS_POS_3",
+        "SENS_POS_4",
+        "SENS_POS_5",
+        "SENS_POS_FRONT_RIGHT",
+        "SENS_POS_REAR_RIGHT",
+        "SENS_POS_8",
+        "SENS_POS_9",
+        "SENS_POS_10",
+        "SENS_POS_11",
+        "SENS_POS_REAR_LEFT"
+      ]
+    },
+    "Bus2Pos3": {
+      "enum": [
+        "SENS_POS_INVALID",
+        "SENS_POS_FRONT_LEFT",
+        "SENS_POS_2",
+        "SENS_POS_3",
+        "SENS_POS_4",
+        "SENS_POS_5",
+        "SENS_POS_FRONT_RIGHT",
+        "SENS_POS_REAR_RIGHT",
+        "SENS_POS_8",
+        "SENS_POS_9",
+        "SENS_POS_10",
+        "SENS_POS_11",
+        "SENS_POS_REAR_LEFT"
+      ]
+    },
+    "Bus2Pos4": {
+      "enum": [
+        "SENS_POS_INVALID",
+        "SENS_POS_FRONT_LEFT",
+        "SENS_POS_2",
+        "SENS_POS_3",
+        "SENS_POS_4",
+        "SENS_POS_5",
+        "SENS_POS_FRONT_RIGHT",
+        "SENS_POS_REAR_RIGHT",
+        "SENS_POS_8",
+        "SENS_POS_9",
+        "SENS_POS_10",
+        "SENS_POS_11",
+        "SENS_POS_REAR_LEFT"
+      ]
+    },
+    "Bus2Pos5": {
+      "enum": [
+        "SENS_POS_INVALID",
+        "SENS_POS_FRONT_LEFT",
+        "SENS_POS_2",
+        "SENS_POS_3",
+        "SENS_POS_4",
+        "SENS_POS_5",
+        "SENS_POS_FRONT_RIGHT",
+        "SENS_POS_REAR_RIGHT",
+        "SENS_POS_8",
+        "SENS_POS_9",
+        "SENS_POS_10",
+        "SENS_POS_11",
+        "SENS_POS_REAR_LEFT"
+      ]
+    },
+    "Bus2Pos6": {
+      "enum": [
+        "SENS_POS_INVALID",
+        "SENS_POS_FRONT_LEFT",
+        "SENS_POS_2",
+        "SENS_POS_3",
+        "SENS_POS_4",
+        "SENS_POS_5",
+        "SENS_POS_FRONT_RIGHT",
+        "SENS_POS_REAR_RIGHT",
+        "SENS_POS_8",
+        "SENS_POS_9",
+        "SENS_POS_10",
+        "SENS_POS_11",
+        "SENS_POS_REAR_LEFT"
+      ]
+    }
+  }
+}

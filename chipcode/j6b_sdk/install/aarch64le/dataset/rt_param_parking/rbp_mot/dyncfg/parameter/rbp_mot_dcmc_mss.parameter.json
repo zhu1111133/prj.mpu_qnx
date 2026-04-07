@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values motion control dcmc MSS Lateral Control",
+  "description": "Configuration values for motion control dcmc MSS Lateral Control",
+  "package": "rbp_mot_dcmc_mss",
+  "required": [
+    "ctrlPGain",
+    "ctrlDGain",
+    "ctrlGain",
+    "wakeUpSensitivityValue",
+    "criticalModeTuning",
+    "criticalModeMinSens",
+    "ctrlActivationThreshold",
+    "minSteeringRecommendationSensitivity",
+    "maxSteeringRecommendationSensitivity",
+    "sensRateActivation",
+    "sensRateDeactivation",
+    "sensitivity2TorqueFactor",
+    "maxKappaOffset",
+    "maxKappa",
+    "safetyMargin",
+    "forwardCriticalModeThresholdBothSides",
+    "forwardCriticalModeHysteresisBothSides",
+    "backwardCriticalModeThresholdBothSides",
+    "backwardCriticalModeHysteresisBothSides",
+    "wakeUpSensitivityDuration",
+    "reg79MaxFrontVelocityWithTolerance"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ctrlPGain": {
+      "description": "Proportional gain for the mss lateral controller",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0
+    },
+    "ctrlDGain": {
+      "description": "Derivative Gain for the mss lateral controller",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0
+    },
+    "ctrlGain": {
+      "description": "Collective Gain for the mss lateral controller",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0
+    },
+    "wakeUpSensitivityValue": {
+      "description": "Sensitivity value for the wakeup functionality. The value is used to determine the sensitivity of the wakeup functionality.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "percentage"
+    },
+    "criticalModeTuning": {
+      "description": "Tuning parameter for the critical mode. This value is used to adjust the sensitivity of the critical mode.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0
+    },
+    "criticalModeMinSens": {
+      "description": "Minimum sensitivity for the critical mode. This value is used to ensure that the critical mode is activated only when necessary.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "percentage"
+    },
+    "ctrlActivationThreshold": {
+      "description": "Threshold for the controller activation. If the lateral deviation is greater than this value, the controller is activated.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "percentage"
+    },
+    "minSteeringRecommendationSensitivity": {
+      "description": "Minimum sensitivity for the steering recommendation. This value is used to ensure that the steering recommendation is activated only when necessary.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "percentage"
+    },
+    "maxSteeringRecommendationSensitivity": {
+      "description": "Maximum sensitivity for the steering recommendation. This value is used to ensure that the steering recommendation does not become too sensitive.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "percentage"
+    },
+    "sensRateActivation": {
+      "description": "Sensitivity rate for the activation of the steering recommendation. This value is used to adjust how quickly the steering recommendation is activated.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "sensRateDeactivation": {
+      "description": "Sensitivity rate for the deactivation of the steering recommendation. This value is used to adjust how quickly the steering recommendation is deactivated.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0
+    },
+    "sensitivity2TorqueFactor": {
+      "description": "Factor to convert sensitivity to torque. This value is used to adjust the sensitivity of the steering recommendation to the torque applied on the steering wheel.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "newton_metre"
+    },
+    "maxKappaOffset": {
+      "description": "Maximum allowed offset for the curvature value. This value is used to limit the curvature value to a certain range.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "per_metre"
+    },
+    "maxKappa": {
+      "description": "Maximum allowed curvature value. This value is used to limit the curvature value to a certain range.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "per_metre"
+    },
+    "safetyMargin": {
+      "description": "Safety margin for the curvature value. This value is used to ensure that the curvature value does not exceed a certain limit.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "per_metre"
+    },
+    "forwardCriticalModeThresholdBothSides": {
+      "description": "Forward critical mode threshold for both sides. This value is used to determine the threshold for the forward critical mode.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "per_metre"
+    },
+    "forwardCriticalModeHysteresisBothSides": {
+      "description": "Forward critical mode hysteresis for both sides. This value is used to determine the hysteresis for the forward critical mode.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "per_metre"
+    },
+    "backwardCriticalModeThresholdBothSides": {
+      "description": "Backward critical mode threshold for both sides. This value is used to determine the threshold for the backward critical mode.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "per_metre"
+    },
+    "backwardCriticalModeHysteresisBothSides": {
+      "description": "Backward critical mode hysteresis for both sides. This value is used to determine the hysteresis for the backward critical mode.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "per_metre"
+    },
+    "wakeUpSensitivityDuration": {
+      "description": "Duration for the wakeup sensitivity. This value is used to determine how long the wakeup sensitivity is active.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20000,
+      "unit": "milli_second"
+    },
+    "reg79MaxFrontVelocityWithTolerance": {
+      "description": "Maximum allowed forward velocity at the vehicle front, ensuring compliance with UNECE Regulation 79 (steering equipment)",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre_per_second"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "nominal_raw_extrinsic_roll_in_degree": 0.0,
+  "nominal_raw_extrinsic_pitch_in_degree": 0.0,
+  "nominal_raw_extrinsic_yaw_in_degree": 0.0,
+  "nominal_raw_extrinsic_tx_in_meter": 0.0,
+  "nominal_raw_extrinsic_ty_in_meter": 0.0,
+  "nominal_raw_extrinsic_tz_in_meter": 0.0,
+  "nominal_virtual_extrinsic_roll_in_degree": 0.0,
+  "nominal_virtual_extrinsic_pitch_in_degree": 0.0,
+  "nominal_virtual_extrinsic_yaw_in_degree": 0.0,
+  "nominal_virtual_extrinsic_tx_in_meter": 0.0,
+  "nominal_virtual_extrinsic_ty_in_meter": 0.0,
+  "nominal_virtual_extrinsic_tz_in_meter": 0.0
+}

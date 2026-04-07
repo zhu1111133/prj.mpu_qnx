@@ -1,0 +1,19 @@
+{
+  "modules": {
+    "acf": {
+      "options": "drv_EmgParam:default"
+    },
+    "acf_drive_mode": {
+      "options": "drv_EmgParam:default"
+    },
+    "long_target": {
+      "options": "drv_EmgParam:default"
+    },
+    "trp_lat": {
+      "options": "drv_EmgParam:default"
+    },
+    "vehicle": {
+      "options": "drv_EmgParam:default"
+    }
+  }
+}

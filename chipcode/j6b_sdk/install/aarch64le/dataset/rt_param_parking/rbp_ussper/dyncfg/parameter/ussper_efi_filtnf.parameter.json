@@ -1,0 +1,1188 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "ussper_efi_filtnf",
+  "required": [
+    "ce_01_02_Dummy",
+    "ce_01_02_efiNearFieldBox1_Amp",
+    "ce_01_02_efiNearFieldBox1_End",
+    "ce_01_02_efiNearFieldBox1_Start",
+    "ce_01_02_efiNearFieldBox2_Amp",
+    "ce_01_02_efiNearFieldBox2_End",
+    "ce_01_02_efiNearFieldBox2_Start",
+    "ce_01_03_Dummy",
+    "ce_01_03_efiNearFieldBox1_Amp",
+    "ce_01_03_efiNearFieldBox1_End",
+    "ce_01_03_efiNearFieldBox1_Start",
+    "ce_01_03_efiNearFieldBox2_Amp",
+    "ce_01_03_efiNearFieldBox2_End",
+    "ce_01_03_efiNearFieldBox2_Start",
+    "ce_02_03_Dummy",
+    "ce_02_03_efiNearFieldBox1_Amp",
+    "ce_02_03_efiNearFieldBox1_End",
+    "ce_02_03_efiNearFieldBox1_Start",
+    "ce_02_03_efiNearFieldBox2_Amp",
+    "ce_02_03_efiNearFieldBox2_End",
+    "ce_02_03_efiNearFieldBox2_Start",
+    "ce_02_04_Dummy",
+    "ce_02_04_efiNearFieldBox1_Amp",
+    "ce_02_04_efiNearFieldBox1_End",
+    "ce_02_04_efiNearFieldBox1_Start",
+    "ce_02_04_efiNearFieldBox2_Amp",
+    "ce_02_04_efiNearFieldBox2_End",
+    "ce_02_04_efiNearFieldBox2_Start",
+    "ce_03_04_Dummy",
+    "ce_03_04_efiNearFieldBox1_Amp",
+    "ce_03_04_efiNearFieldBox1_End",
+    "ce_03_04_efiNearFieldBox1_Start",
+    "ce_03_04_efiNearFieldBox2_Amp",
+    "ce_03_04_efiNearFieldBox2_End",
+    "ce_03_04_efiNearFieldBox2_Start",
+    "ce_07_08_thp0_Dummy",
+    "ce_07_08_thp0_efiNearFieldBox1_Amp",
+    "ce_07_08_thp0_efiNearFieldBox1_End",
+    "ce_07_08_thp0_efiNearFieldBox1_Start",
+    "ce_07_08_thp0_efiNearFieldBox2_Amp",
+    "ce_07_08_thp0_efiNearFieldBox2_End",
+    "ce_07_08_thp0_efiNearFieldBox2_Start",
+    "ce_07_08_thp1_Dummy",
+    "ce_07_08_thp1_efiNearFieldBox1_Amp",
+    "ce_07_08_thp1_efiNearFieldBox1_End",
+    "ce_07_08_thp1_efiNearFieldBox1_Start",
+    "ce_07_08_thp1_efiNearFieldBox2_Amp",
+    "ce_07_08_thp1_efiNearFieldBox2_End",
+    "ce_07_08_thp1_efiNearFieldBox2_Start",
+    "ce_07_09_thp0_Dummy",
+    "ce_07_09_thp0_efiNearFieldBox1_Amp",
+    "ce_07_09_thp0_efiNearFieldBox1_End",
+    "ce_07_09_thp0_efiNearFieldBox1_Start",
+    "ce_07_09_thp0_efiNearFieldBox2_Amp",
+    "ce_07_09_thp0_efiNearFieldBox2_End",
+    "ce_07_09_thp0_efiNearFieldBox2_Start",
+    "ce_07_09_thp1_Dummy",
+    "ce_07_09_thp1_efiNearFieldBox1_Amp",
+    "ce_07_09_thp1_efiNearFieldBox1_End",
+    "ce_07_09_thp1_efiNearFieldBox1_Start",
+    "ce_07_09_thp1_efiNearFieldBox2_Amp",
+    "ce_07_09_thp1_efiNearFieldBox2_End",
+    "ce_07_09_thp1_efiNearFieldBox2_Start",
+    "ce_08_09_thp0_Dummy",
+    "ce_08_09_thp0_efiNearFieldBox1_Amp",
+    "ce_08_09_thp0_efiNearFieldBox1_End",
+    "ce_08_09_thp0_efiNearFieldBox1_Start",
+    "ce_08_09_thp0_efiNearFieldBox2_Amp",
+    "ce_08_09_thp0_efiNearFieldBox2_End",
+    "ce_08_09_thp0_efiNearFieldBox2_Start",
+    "ce_08_09_thp1_Dummy",
+    "ce_08_09_thp1_efiNearFieldBox1_Amp",
+    "ce_08_09_thp1_efiNearFieldBox1_End",
+    "ce_08_09_thp1_efiNearFieldBox1_Start",
+    "ce_08_09_thp1_efiNearFieldBox2_Amp",
+    "ce_08_09_thp1_efiNearFieldBox2_End",
+    "ce_08_09_thp1_efiNearFieldBox2_Start",
+    "ce_08_10_thp0_Dummy",
+    "ce_08_10_thp0_efiNearFieldBox1_Amp",
+    "ce_08_10_thp0_efiNearFieldBox1_End",
+    "ce_08_10_thp0_efiNearFieldBox1_Start",
+    "ce_08_10_thp0_efiNearFieldBox2_Amp",
+    "ce_08_10_thp0_efiNearFieldBox2_End",
+    "ce_08_10_thp0_efiNearFieldBox2_Start",
+    "ce_08_10_thp1_Dummy",
+    "ce_08_10_thp1_efiNearFieldBox1_Amp",
+    "ce_08_10_thp1_efiNearFieldBox1_End",
+    "ce_08_10_thp1_efiNearFieldBox1_Start",
+    "ce_08_10_thp1_efiNearFieldBox2_Amp",
+    "ce_08_10_thp1_efiNearFieldBox2_End",
+    "ce_08_10_thp1_efiNearFieldBox2_Start",
+    "ce_09_10_thp0_Dummy",
+    "ce_09_10_thp0_efiNearFieldBox1_Amp",
+    "ce_09_10_thp0_efiNearFieldBox1_End",
+    "ce_09_10_thp0_efiNearFieldBox1_Start",
+    "ce_09_10_thp0_efiNearFieldBox2_Amp",
+    "ce_09_10_thp0_efiNearFieldBox2_End",
+    "ce_09_10_thp0_efiNearFieldBox2_Start",
+    "ce_09_10_thp1_Dummy",
+    "ce_09_10_thp1_efiNearFieldBox1_Amp",
+    "ce_09_10_thp1_efiNearFieldBox1_End",
+    "ce_09_10_thp1_efiNearFieldBox1_Start",
+    "ce_09_10_thp1_efiNearFieldBox2_Amp",
+    "ce_09_10_thp1_efiNearFieldBox2_End",
+    "ce_09_10_thp1_efiNearFieldBox2_Start",
+    "de_01_06_Dummy",
+    "de_01_06_efiNearFieldBox1_Amp",
+    "de_01_06_efiNearFieldBox1_End",
+    "de_01_06_efiNearFieldBox1_Start",
+    "de_01_06_efiNearFieldBox2_Amp",
+    "de_01_06_efiNearFieldBox2_End",
+    "de_01_06_efiNearFieldBox2_Start",
+    "de_02_05_Dummy",
+    "de_02_05_efiNearFieldBox1_Amp",
+    "de_02_05_efiNearFieldBox1_End",
+    "de_02_05_efiNearFieldBox1_Start",
+    "de_02_05_efiNearFieldBox2_Amp",
+    "de_02_05_efiNearFieldBox2_End",
+    "de_02_05_efiNearFieldBox2_Start",
+    "de_03_04_Dummy",
+    "de_03_04_efiNearFieldBox1_Amp",
+    "de_03_04_efiNearFieldBox1_End",
+    "de_03_04_efiNearFieldBox1_Start",
+    "de_03_04_efiNearFieldBox2_Amp",
+    "de_03_04_efiNearFieldBox2_End",
+    "de_03_04_efiNearFieldBox2_Start",
+    "de_07_12_thp0_Dummy",
+    "de_07_12_thp0_efiNearFieldBox1_Amp",
+    "de_07_12_thp0_efiNearFieldBox1_End",
+    "de_07_12_thp0_efiNearFieldBox1_Start",
+    "de_07_12_thp0_efiNearFieldBox2_Amp",
+    "de_07_12_thp0_efiNearFieldBox2_End",
+    "de_07_12_thp0_efiNearFieldBox2_Start",
+    "de_07_12_thp1_Dummy",
+    "de_07_12_thp1_efiNearFieldBox1_Amp",
+    "de_07_12_thp1_efiNearFieldBox1_End",
+    "de_07_12_thp1_efiNearFieldBox1_Start",
+    "de_07_12_thp1_efiNearFieldBox2_Amp",
+    "de_07_12_thp1_efiNearFieldBox2_End",
+    "de_07_12_thp1_efiNearFieldBox2_Start",
+    "de_08_11_thp0_Dummy",
+    "de_08_11_thp0_efiNearFieldBox1_Amp",
+    "de_08_11_thp0_efiNearFieldBox1_End",
+    "de_08_11_thp0_efiNearFieldBox1_Start",
+    "de_08_11_thp0_efiNearFieldBox2_Amp",
+    "de_08_11_thp0_efiNearFieldBox2_End",
+    "de_08_11_thp0_efiNearFieldBox2_Start",
+    "de_08_11_thp1_Dummy",
+    "de_08_11_thp1_efiNearFieldBox1_Amp",
+    "de_08_11_thp1_efiNearFieldBox1_End",
+    "de_08_11_thp1_efiNearFieldBox1_Start",
+    "de_08_11_thp1_efiNearFieldBox2_Amp",
+    "de_08_11_thp1_efiNearFieldBox2_End",
+    "de_08_11_thp1_efiNearFieldBox2_Start",
+    "de_09_10_thp0_Dummy",
+    "de_09_10_thp0_efiNearFieldBox1_Amp",
+    "de_09_10_thp0_efiNearFieldBox1_End",
+    "de_09_10_thp0_efiNearFieldBox1_Start",
+    "de_09_10_thp0_efiNearFieldBox2_Amp",
+    "de_09_10_thp0_efiNearFieldBox2_End",
+    "de_09_10_thp0_efiNearFieldBox2_Start",
+    "de_09_10_thp1_Dummy",
+    "de_09_10_thp1_efiNearFieldBox1_Amp",
+    "de_09_10_thp1_efiNearFieldBox1_End",
+    "de_09_10_thp1_efiNearFieldBox1_Start",
+    "de_09_10_thp1_efiNearFieldBox2_Amp",
+    "de_09_10_thp1_efiNearFieldBox2_End",
+    "de_09_10_thp1_efiNearFieldBox2_Start"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ce_01_02_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "ce_01_02_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_01_02_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_01_02_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_01_02_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_01_02_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_01_02_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_01_03_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "ce_01_03_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_01_03_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_01_03_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_01_03_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_01_03_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_01_03_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_02_03_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "ce_02_03_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_02_03_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_02_03_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_02_03_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_02_03_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_02_03_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_02_04_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "ce_02_04_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_02_04_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_02_04_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_02_04_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_02_04_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_02_04_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_03_04_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "ce_03_04_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_03_04_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_03_04_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_03_04_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_03_04_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_03_04_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_07_08_thp0_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "ce_07_08_thp0_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_07_08_thp0_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_07_08_thp0_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_07_08_thp0_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_07_08_thp0_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_07_08_thp0_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_07_08_thp1_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "ce_07_08_thp1_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_07_08_thp1_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_07_08_thp1_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_07_08_thp1_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_07_08_thp1_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_07_08_thp1_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_07_09_thp0_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "ce_07_09_thp0_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_07_09_thp0_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_07_09_thp0_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_07_09_thp0_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_07_09_thp0_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_07_09_thp0_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_07_09_thp1_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "ce_07_09_thp1_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_07_09_thp1_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_07_09_thp1_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_07_09_thp1_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_07_09_thp1_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_07_09_thp1_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_08_09_thp0_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "ce_08_09_thp0_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_08_09_thp0_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_08_09_thp0_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_08_09_thp0_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_08_09_thp0_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_08_09_thp0_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_08_09_thp1_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "ce_08_09_thp1_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_08_09_thp1_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_08_09_thp1_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_08_09_thp1_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_08_09_thp1_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_08_09_thp1_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_08_10_thp0_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "ce_08_10_thp0_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_08_10_thp0_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_08_10_thp0_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_08_10_thp0_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_08_10_thp0_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_08_10_thp0_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_08_10_thp1_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "ce_08_10_thp1_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_08_10_thp1_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_08_10_thp1_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_08_10_thp1_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_08_10_thp1_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_08_10_thp1_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_09_10_thp0_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "ce_09_10_thp0_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_09_10_thp0_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_09_10_thp0_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_09_10_thp0_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_09_10_thp0_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_09_10_thp0_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_09_10_thp1_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "ce_09_10_thp1_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_09_10_thp1_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_09_10_thp1_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_09_10_thp1_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "ce_09_10_thp1_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "ce_09_10_thp1_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_01_06_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "de_01_06_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "de_01_06_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_01_06_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_01_06_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "de_01_06_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_01_06_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_02_05_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "de_02_05_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "de_02_05_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_02_05_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_02_05_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "de_02_05_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_02_05_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_03_04_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "de_03_04_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "de_03_04_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_03_04_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_03_04_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "de_03_04_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_03_04_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_07_12_thp0_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "de_07_12_thp0_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "de_07_12_thp0_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_07_12_thp0_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_07_12_thp0_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "de_07_12_thp0_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_07_12_thp0_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_07_12_thp1_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "de_07_12_thp1_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "de_07_12_thp1_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_07_12_thp1_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_07_12_thp1_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "de_07_12_thp1_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_07_12_thp1_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_08_11_thp0_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "de_08_11_thp0_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "de_08_11_thp0_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_08_11_thp0_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_08_11_thp0_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "de_08_11_thp0_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_08_11_thp0_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_08_11_thp1_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "de_08_11_thp1_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "de_08_11_thp1_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_08_11_thp1_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_08_11_thp1_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "de_08_11_thp1_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_08_11_thp1_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_09_10_thp0_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "de_09_10_thp0_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "de_09_10_thp0_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_09_10_thp0_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_09_10_thp0_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "de_09_10_thp0_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_09_10_thp0_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_09_10_thp1_Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "de_09_10_thp1_efiNearFieldBox1_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "de_09_10_thp1_efiNearFieldBox1_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_09_10_thp1_efiNearFieldBox1_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_09_10_thp1_efiNearFieldBox2_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "de_09_10_thp1_efiNearFieldBox2_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "de_09_10_thp1_efiNearFieldBox2_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    }
+  }
+}

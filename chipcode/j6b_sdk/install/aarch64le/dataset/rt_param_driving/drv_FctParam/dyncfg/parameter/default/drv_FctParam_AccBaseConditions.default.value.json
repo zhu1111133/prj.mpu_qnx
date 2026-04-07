@@ -1,0 +1,8 @@
+{
+  "enableConditionVehicleSpeedInvalidDeactivationAccBase": 255,
+  "displaySpeedLowerThresholdDeactivationKmhACC": 20.0,
+  "displaySpeedLowerThresholdDeactivationMphACC": 15.0,
+  "displaySpeedLowerThresholdActivationKmhACC": 25.0,
+  "displaySpeedLowerThresholdActivationMphACC": 18.0,
+  "enableConditionSpeedInvalidAccBase": 255
+}

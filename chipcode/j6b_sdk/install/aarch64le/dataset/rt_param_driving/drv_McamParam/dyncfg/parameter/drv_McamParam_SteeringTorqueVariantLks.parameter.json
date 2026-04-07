@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_McamParam_SteeringTorqueVariantLks Configuration values",
+  "description": "Configuration values for drv_McamParam_SteeringTorqueVariantLks",
+  "package": "drv_McamParam_SteeringTorqueVariantLks",
+  "required": [
+    "sacSteerTqGrdtMaxTran",
+    "sacSteerTqGrdtMax_axis_x",
+    "sacSteerTqGrdtMax_axis_y",
+    "sacV2FfGainAxle_axis_x",
+    "sacV2FfGainAxle_axis_y",
+    "sacV2FfGainSteerAngleCtrl_axis_x",
+    "sacV2FfGainSteerAngleCtrl_axis_y",
+    "sacRlsV2FfGain_axis_x",
+    "sacRlsV2FfGain_axis_y"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sacSteerTqGrdtMaxTran": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10000,
+      "unit": "scalar",
+      "description": "Parameter for absolute maximum steering torque gradient at TBT level during usecase transitions Unit: newton metre per second @Min( 0 ) @Max( 10000 ) @Class(A)"
+    },
+    "sacSteerTqGrdtMax_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 128,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "@Axis @Min( 0 ) @Max( 128 ) @Class(A)"
+    },
+    "sacSteerTqGrdtMax_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10000,
+        "unit": "scalar"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "Unit: newton metre per second @Axis @Min( 0 ) @Max( 10000 ) @Class(A)"
+    },
+    "sacV2FfGainAxle_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 128,
+        "unit": "metre_per_second"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "@Axis @Min( 0 ) @Max( 128 ) @Class(A)"
+    },
+    "sacV2FfGainAxle_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 4,
+        "unit": "scalar"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 4 ) @Class(A)"
+    },
+    "sacV2FfGainSteerAngleCtrl_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 128,
+        "unit": "metre_per_second"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "@Axis @Min( 0 ) @Max( 128 ) @Class(A)"
+    },
+    "sacV2FfGainSteerAngleCtrl_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 4,
+        "unit": "scalar"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 4 ) @Class(A)"
+    },
+    "sacRlsV2FfGain_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 128,
+        "unit": "metre_per_second"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "@Axis @Min( 0 ) @Max( 128 ) @Class(A)"
+    },
+    "sacRlsV2FfGain_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 4,
+        "unit": "scalar"
+      },
+      "minItems": 10,
+      "maxItems": 10,
+      "description": "Unit: none @Axis @Min( 0 ) @Max( 4 ) @Class(A)"
+    }
+  }
+}

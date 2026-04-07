@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_ussper_sbd_impedance",
+  "required": [
+    "dzmin_Lower_Impedance1",
+    "dzmin_Lower_Impedance2",
+    "dzmin_Lower_Temp1",
+    "dzmin_Lower_Temp2",
+    "dzmin_Upper_Impedance1",
+    "dzmin_Upper_Impedance2",
+    "dzmin_Upper_Temp1",
+    "dzmin_Upper_Temp2",
+    "dfmin_Lower_Frequency1",
+    "dfmin_Lower_Frequency2",
+    "dfmin_Lower_Temp1",
+    "dfmin_Lower_Temp2",
+    "dfmin_Upper_Frequency1",
+    "dfmin_Upper_Frequency2",
+    "dfmin_Upper_Temp1",
+    "dfmin_Upper_Temp2"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "dzmin_Lower_Impedance1": {
+      "type": "number",
+      "minimum": -200.0,
+      "maximum": 200.0,
+      "unit": null
+    },
+    "dzmin_Lower_Impedance2": {
+      "type": "number",
+      "minimum": -200.0,
+      "maximum": 200.0,
+      "unit": null
+    },
+    "dzmin_Lower_Temp1": {
+      "type": "number",
+      "minimum": -200.0,
+      "maximum": 200.0,
+      "unit": "celsius"
+    },
+    "dzmin_Lower_Temp2": {
+      "type": "number",
+      "minimum": -200.0,
+      "maximum": 200.0,
+      "unit": "celsius"
+    },
+    "dzmin_Upper_Impedance1": {
+      "type": "number",
+      "minimum": -200.0,
+      "maximum": 200.0,
+      "unit": null
+    },
+    "dzmin_Upper_Impedance2": {
+      "type": "number",
+      "minimum": -200.0,
+      "maximum": 200.0,
+      "unit": null
+    },
+    "dzmin_Upper_Temp1": {
+      "type": "number",
+      "minimum": -200.0,
+      "maximum": 200.0,
+      "unit": "celsius"
+    },
+    "dzmin_Upper_Temp2": {
+      "type": "number",
+      "minimum": -200.0,
+      "maximum": 200.0,
+      "unit": "celsius"
+    },
+    "dfmin_Lower_Frequency1": {
+      "type": "number",
+      "minimum": -200.0,
+      "maximum": 200.0,
+      "unit": null
+    },
+    "dfmin_Lower_Frequency2": {
+      "type": "number",
+      "minimum": -200.0,
+      "maximum": 200.0,
+      "unit": null
+    },
+    "dfmin_Lower_Temp1": {
+      "type": "number",
+      "minimum": -200.0,
+      "maximum": 200.0,
+      "unit": "celsius"
+    },
+    "dfmin_Lower_Temp2": {
+      "type": "number",
+      "minimum": -200.0,
+      "maximum": 200.0,
+      "unit": "celsius"
+    },
+    "dfmin_Upper_Frequency1": {
+      "type": "number",
+      "minimum": -200.0,
+      "maximum": 200.0,
+      "unit": null
+    },
+    "dfmin_Upper_Frequency2": {
+      "type": "number",
+      "minimum": -200.0,
+      "maximum": 200.0,
+      "unit": null
+    },
+    "dfmin_Upper_Temp1": {
+      "type": "number",
+      "minimum": -200.0,
+      "maximum": 200.0,
+      "unit": "celsius"
+    },
+    "dfmin_Upper_Temp2": {
+      "type": "number",
+      "minimum": -200.0,
+      "maximum": 200.0,
+      "unit": "celsius"
+    }
+  }
+}

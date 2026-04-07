@@ -1,0 +1,894 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_systemwide_uss7_adaptlim",
+  "required": [
+    "sensPair34AdaptLim0",
+    "sensPair34AdaptLim1",
+    "sensPair34AdaptLim2",
+    "sensPair34AdaptLim3",
+    "sensPair34AdaptLim4",
+    "sensPair34AdaptLim5",
+    "sensPair34AdaptLim6",
+    "sensPair34AdaptLim7",
+    "sensPair34AdaptLim8",
+    "sensPair34AdaptLim9",
+    "sensPair34AdaptLim10",
+    "sensPair34AdaptLimT1",
+    "sensPair34AdaptLimT12",
+    "sensPair34AdaptLimT23",
+    "sensPair34AdaptLimT34",
+    "sensPair34AdaptLimT45",
+    "sensPair34AdaptLimT56",
+    "sensPair34AdaptLimT67",
+    "sensPair34AdaptLimT78",
+    "sensPair34AdaptLimT89",
+    "sensPair34AdaptLimT910",
+    "sensPair25AdaptLim0",
+    "sensPair25AdaptLim1",
+    "sensPair25AdaptLim2",
+    "sensPair25AdaptLim3",
+    "sensPair25AdaptLim4",
+    "sensPair25AdaptLim5",
+    "sensPair25AdaptLim6",
+    "sensPair25AdaptLim7",
+    "sensPair25AdaptLim8",
+    "sensPair25AdaptLim9",
+    "sensPair25AdaptLim10",
+    "sensPair25AdaptLimT1",
+    "sensPair25AdaptLimT12",
+    "sensPair25AdaptLimT23",
+    "sensPair25AdaptLimT34",
+    "sensPair25AdaptLimT45",
+    "sensPair25AdaptLimT56",
+    "sensPair25AdaptLimT67",
+    "sensPair25AdaptLimT78",
+    "sensPair25AdaptLimT89",
+    "sensPair25AdaptLimT910",
+    "sensPair16AdaptLim0",
+    "sensPair16AdaptLim1",
+    "sensPair16AdaptLim2",
+    "sensPair16AdaptLim3",
+    "sensPair16AdaptLim4",
+    "sensPair16AdaptLim5",
+    "sensPair16AdaptLim6",
+    "sensPair16AdaptLim7",
+    "sensPair16AdaptLim8",
+    "sensPair16AdaptLim9",
+    "sensPair16AdaptLim10",
+    "sensPair16AdaptLimT1",
+    "sensPair16AdaptLimT12",
+    "sensPair16AdaptLimT23",
+    "sensPair16AdaptLimT34",
+    "sensPair16AdaptLimT45",
+    "sensPair16AdaptLimT56",
+    "sensPair16AdaptLimT67",
+    "sensPair16AdaptLimT78",
+    "sensPair16AdaptLimT89",
+    "sensPair16AdaptLimT910",
+    "sensPair712AdaptLim0",
+    "sensPair712AdaptLim1",
+    "sensPair712AdaptLim2",
+    "sensPair712AdaptLim3",
+    "sensPair712AdaptLim4",
+    "sensPair712AdaptLim5",
+    "sensPair712AdaptLim6",
+    "sensPair712AdaptLim7",
+    "sensPair712AdaptLim8",
+    "sensPair712AdaptLim9",
+    "sensPair712AdaptLim10",
+    "sensPair712AdaptLimT1",
+    "sensPair712AdaptLimT12",
+    "sensPair712AdaptLimT23",
+    "sensPair712AdaptLimT34",
+    "sensPair712AdaptLimT45",
+    "sensPair712AdaptLimT56",
+    "sensPair712AdaptLimT67",
+    "sensPair712AdaptLimT78",
+    "sensPair712AdaptLimT89",
+    "sensPair712AdaptLimT910",
+    "sensPair811AdaptLim0",
+    "sensPair811AdaptLim1",
+    "sensPair811AdaptLim2",
+    "sensPair811AdaptLim3",
+    "sensPair811AdaptLim4",
+    "sensPair811AdaptLim5",
+    "sensPair811AdaptLim6",
+    "sensPair811AdaptLim7",
+    "sensPair811AdaptLim8",
+    "sensPair811AdaptLim9",
+    "sensPair811AdaptLim10",
+    "sensPair811AdaptLimT1",
+    "sensPair811AdaptLimT12",
+    "sensPair811AdaptLimT23",
+    "sensPair811AdaptLimT34",
+    "sensPair811AdaptLimT45",
+    "sensPair811AdaptLimT56",
+    "sensPair811AdaptLimT67",
+    "sensPair811AdaptLimT78",
+    "sensPair811AdaptLimT89",
+    "sensPair811AdaptLimT910",
+    "sensPair910AdaptLim0",
+    "sensPair910AdaptLim1",
+    "sensPair910AdaptLim2",
+    "sensPair910AdaptLim3",
+    "sensPair910AdaptLim4",
+    "sensPair910AdaptLim5",
+    "sensPair910AdaptLim6",
+    "sensPair910AdaptLim7",
+    "sensPair910AdaptLim8",
+    "sensPair910AdaptLim9",
+    "sensPair910AdaptLim10",
+    "sensPair910AdaptLimT1",
+    "sensPair910AdaptLimT12",
+    "sensPair910AdaptLimT23",
+    "sensPair910AdaptLimT34",
+    "sensPair910AdaptLimT45",
+    "sensPair910AdaptLimT56",
+    "sensPair910AdaptLimT67",
+    "sensPair910AdaptLimT78",
+    "sensPair910AdaptLimT89",
+    "sensPair910AdaptLimT910"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sensPair34AdaptLim0": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair34AdaptLim1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair34AdaptLim2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair34AdaptLim3": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair34AdaptLim4": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair34AdaptLim5": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair34AdaptLim6": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair34AdaptLim7": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair34AdaptLim8": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair34AdaptLim9": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair34AdaptLim10": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair34AdaptLimT1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair34AdaptLimT12": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair34AdaptLimT23": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair34AdaptLimT34": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair34AdaptLimT45": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair34AdaptLimT56": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair34AdaptLimT67": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair34AdaptLimT78": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair34AdaptLimT89": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair34AdaptLimT910": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair25AdaptLim0": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair25AdaptLim1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair25AdaptLim2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair25AdaptLim3": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair25AdaptLim4": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair25AdaptLim5": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair25AdaptLim6": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair25AdaptLim7": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair25AdaptLim8": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair25AdaptLim9": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair25AdaptLim10": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair25AdaptLimT1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair25AdaptLimT12": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair25AdaptLimT23": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair25AdaptLimT34": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair25AdaptLimT45": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair25AdaptLimT56": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair25AdaptLimT67": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair25AdaptLimT78": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair25AdaptLimT89": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair25AdaptLimT910": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair16AdaptLim0": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair16AdaptLim1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair16AdaptLim2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair16AdaptLim3": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair16AdaptLim4": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair16AdaptLim5": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair16AdaptLim6": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair16AdaptLim7": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair16AdaptLim8": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair16AdaptLim9": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair16AdaptLim10": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair16AdaptLimT1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair16AdaptLimT12": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair16AdaptLimT23": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair16AdaptLimT34": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair16AdaptLimT45": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair16AdaptLimT56": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair16AdaptLimT67": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair16AdaptLimT78": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair16AdaptLimT89": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair16AdaptLimT910": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair712AdaptLim0": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair712AdaptLim1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair712AdaptLim2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair712AdaptLim3": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair712AdaptLim4": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair712AdaptLim5": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair712AdaptLim6": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair712AdaptLim7": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair712AdaptLim8": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair712AdaptLim9": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair712AdaptLim10": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair712AdaptLimT1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair712AdaptLimT12": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair712AdaptLimT23": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair712AdaptLimT34": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair712AdaptLimT45": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair712AdaptLimT56": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair712AdaptLimT67": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair712AdaptLimT78": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair712AdaptLimT89": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair712AdaptLimT910": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair811AdaptLim0": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair811AdaptLim1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair811AdaptLim2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair811AdaptLim3": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair811AdaptLim4": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair811AdaptLim5": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair811AdaptLim6": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair811AdaptLim7": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair811AdaptLim8": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair811AdaptLim9": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair811AdaptLim10": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair811AdaptLimT1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair811AdaptLimT12": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair811AdaptLimT23": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair811AdaptLimT34": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair811AdaptLimT45": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair811AdaptLimT56": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair811AdaptLimT67": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair811AdaptLimT78": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair811AdaptLimT89": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair811AdaptLimT910": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair910AdaptLim0": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair910AdaptLim1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair910AdaptLim2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair910AdaptLim3": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair910AdaptLim4": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair910AdaptLim5": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair910AdaptLim6": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair910AdaptLim7": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair910AdaptLim8": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair910AdaptLim9": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair910AdaptLim10": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 127,
+      "unit": null
+    },
+    "sensPair910AdaptLimT1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair910AdaptLimT12": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair910AdaptLimT23": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair910AdaptLimT34": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair910AdaptLimT45": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair910AdaptLimT56": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair910AdaptLimT67": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair910AdaptLimT78": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair910AdaptLimT89": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    },
+    "sensPair910AdaptLimT910": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 63,
+      "unit": null
+    }
+  }
+}

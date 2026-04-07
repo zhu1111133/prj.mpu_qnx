@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_SitParam_RoadEstimation Configuration values",
+  "description": "Configuration values for drv_SitParam_RoadEstimation",
+  "package": "drv_SitParam_RoadEstimation",
+  "required": [
+    "clearLineExistProbability_clearEgoLeftLine",
+    "clearLineExistProbability_clearEgoRightLine",
+    "clearLineExistProbability_clearNeighborLeftLine",
+    "clearLineExistProbability_clearNeighborRightLine",
+    "clearLineExistProbability_clearRoadEdgeLeftLine",
+    "clearLineExistProbability_clearRoadEdgeRightLine",
+    "fallbackCascadeParameters_cascadePriorityMap",
+    "fallbackCascadeParameters_cascadePriorityHolisticEgoLine",
+    "fallbackCascadeParameters_cascadePriorityObjectTrajectories",
+    "fallbackCascadeParameters_cascadePriorityVideoLaneBoundaries",
+    "maximumDistForPassedSl",
+    "minDistXBetweenPassedAndCurrentSl",
+    "minDistYBetweenPassedAndCurrentSl",
+    "m_minNumberOfStreetLightsToBeDetectedLow",
+    "m_minNumberOfStreetLightsToBeDetectedMid",
+    "m_minNumberOfStreetLightsToBeDetectedHigh",
+    "m_minNumberOfStreetLightsToStayInRL",
+    "m_lowerVelocityThresholdForSlToBeDetected",
+    "m_upperVelocityThresholdForSlToBeDetected"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "clearLineExistProbability_clearEgoLeftLine": {
+      "type": "boolean",
+      "description": "@Class(A) Switch to remove ego left line input in road estimation true: set ego left line exist probability to 0, false: ego left line exist probability is unchanged Only to be used for special test drive needs"
+    },
+    "clearLineExistProbability_clearEgoRightLine": {
+      "type": "boolean",
+      "description": "@Class(A) Switch to remove ego right line input in road estimation true: set ego right line exist probability to 0, false: ego right line exist probability is unchanged Only to be used for special test drive needs"
+    },
+    "clearLineExistProbability_clearNeighborLeftLine": {
+      "type": "boolean",
+      "description": "@Class(A) Switch to remove neighbor left line input in road estimation true: set neighbor left line exist probability to 0, false: neighbor left line exist probability is unchanged Only to be used for special test drive needs"
+    },
+    "clearLineExistProbability_clearNeighborRightLine": {
+      "type": "boolean",
+      "description": "@Class(A) Switch to remove neighbor right line input in road estimation true: set neighbor right line exist probability to 0, false: neighbor right line exist probability is unchanged Only to be used for special test drive needs"
+    },
+    "clearLineExistProbability_clearRoadEdgeLeftLine": {
+      "type": "boolean",
+      "description": "@Class(A) Switch to remove left road edge line input in road estimation true: set left road edge line exist probability to 0, false: left road edge line exist probability is unchanged Only to be used for special test drive needs"
+    },
+    "clearLineExistProbability_clearRoadEdgeRightLine": {
+      "type": "boolean",
+      "description": "@Class(A) Switch to remove right road edge line input in road estimation true: set right road edge line exist probability to 0, false: right road edge line exist probability is unchanged Only to be used for special test drive needs"
+    },
+    "fallbackCascadeParameters_cascadePriorityMap": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Order assigned to Map in FallbackMode and Crossing situation 255 means that Map will not be used/skipped, 0-254 means that it will be used in the order of priority (lower number first)"
+    },
+    "fallbackCascadeParameters_cascadePriorityHolisticEgoLine": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Order assigned to HEL in FallbackMode and Crossing situation 255 means that HEL will not be used/skipped, 0-254 means that it will be used in the order of priority (lower number first)"
+    },
+    "fallbackCascadeParameters_cascadePriorityObjectTrajectories": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Order assigned to lock-on-target in FallbackMode and Crossing situation 255 means that lock-on-target will not be used/skipped, 0-254 means that it will be used in the order of priority (lower number first)"
+    },
+    "fallbackCascadeParameters_cascadePriorityVideoLaneBoundaries": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Order assigned to video lines in Crossing situation 255 means that video lines will not be used/skipped, 0-254 means that it will be used in the order of priority (lower number first)"
+    },
+    "maximumDistForPassedSl": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": "metre",
+      "description": "@Class(A) Maximum longitudinal distance to consider a street light as passed"
+    },
+    "minDistXBetweenPassedAndCurrentSl": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": "metre",
+      "description": "@Class(A) Minimum longitudinal distance between a valid street light and the passed street light"
+    },
+    "minDistYBetweenPassedAndCurrentSl": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": "metre",
+      "description": "@Class(A) Minimum lateral distance between a valid street light and the passed street light"
+    },
+    "m_minNumberOfStreetLightsToBeDetectedLow": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Minimum Number of Street Light to be detected below lower velocity threshold"
+    },
+    "m_minNumberOfStreetLightsToBeDetectedMid": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Minimum Number of Street Light to be detected when velocity is within upper and lower threshold"
+    },
+    "m_minNumberOfStreetLightsToBeDetectedHigh": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Minimum Number of Street Light to be detected when velocity is above upper threshold"
+    },
+    "m_minNumberOfStreetLightsToStayInRL": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Minimum number of Street Light to be detected to stay in roadLighting state"
+    },
+    "m_lowerVelocityThresholdForSlToBeDetected": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Lower velocity threshold to determine num of street lights be detected"
+    },
+    "m_upperVelocityThresholdForSlToBeDetected": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Upper velocity threshold to determine num of street lights be detected"
+    }
+  }
+}

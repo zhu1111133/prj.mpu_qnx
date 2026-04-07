@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AccPlusPredictorControlUnit Configuration values",
+  "description": "Configuration values for drv_FctParam_AccPlusPredictorControlUnit",
+  "package": "drv_FctParam_AccPlusPredictorControlUnit",
+  "required": [
+    "velocityToleranceHigherLimit",
+    "speedDeviationPercentageForCSA",
+    "speedDeviationPercentageForSLAExit",
+    "speedDeviationPercentageForSLAEntry",
+    "timeDelayBrakeActuator",
+    "kappaMin",
+    "velocityMin",
+    "timeOffsetForSpeedProfileOnlyMode",
+    "maxRelevantSpInterpolationDistance",
+    "maxRelevantCsaInterpolationDistance",
+    "TLD_exclusionRange",
+    "TLD_slaReasonPointDeviation",
+    "TLD_csaReasonPointDeviation",
+    "TLD_spReasonPointDeviation",
+    "TLD_preTrafficLightZoneTime",
+    "TLD_postTrafficLightZoneTime",
+    "TLD_maxExpectedSpeed",
+    "FM_maxAcceptedTime",
+    "RA_slaUpperLimit",
+    "RA_spMaxDeviation",
+    "RA_spTimeShift",
+    "generalTimeShift",
+    "preBrakingDelataVelocityTargetPercent",
+    "aMinLowerLimitPercentage",
+    "aMinMaxLimitDeltaSpeed",
+    "preBrakingUsageDeltaSpeedThreshold",
+    "preBrakingaDtLowerLimitLowerLimit",
+    "preBrakingaLowerLimitAxvCv",
+    "preBrakingEnabled",
+    "aMinDeltaVelocityDependentEnabled",
+    "dynamicPredictionConfigEnabled"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "velocityToleranceHigherLimit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) @Min(0.0) @Max(1.0) #P_velocityToleranceHigherLimit"
+    },
+    "speedDeviationPercentageForCSA": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "@Class(A) @Min(0.0) @Max(1.0) #P_speedDeviationPercentageForCSA"
+    },
+    "speedDeviationPercentageForSLAExit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "@Class(A) @Min(0.0) @Max(1.0) #P_speedDeviationPercentageForSLAExit"
+    },
+    "speedDeviationPercentageForSLAEntry": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "@Class(A) @Min(0.0) @Max(1.0) #P_speedDeviationPercentageForSLAEntry"
+    },
+    "timeDelayBrakeActuator": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "second",
+      "description": "@Class(A) @Min(0.0) @Max(1.0) #P_timeDelayBrakeActuator"
+    },
+    "kappaMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.01,
+      "unit": "per_metre",
+      "description": "@Class(A) @Min(0.0) @Max(0.01) #P_kappaMin"
+    },
+    "velocityMin": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 10.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) @Min(0.1) @Max(10.0) #P_velocityMin"
+    },
+    "timeOffsetForSpeedProfileOnlyMode": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "@Class(A) @Min(0.0) @Max(5.0) #P_timeOffsetForSpeedProfileOnlyMode"
+    },
+    "maxRelevantSpInterpolationDistance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "unit": "metre",
+      "description": "@Class(A) @Min(0.0) @Max(500.0) #P_maxRelevantSpInterpolationDistance"
+    },
+    "maxRelevantCsaInterpolationDistance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "unit": "metre",
+      "description": "@Class(A) @Min(0.0) @Max(500.0) #P_maxRelevantCsaInterpolationDistance"
+    },
+    "TLD_exclusionRange": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre",
+      "description": "@Class(A) @Min(0.0) @Max(100.0) #P_TLD_exclusionRange"
+    },
+    "TLD_slaReasonPointDeviation": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "description": "@Class(A) @Min(0.0) @Max(100.0) #P_TLD_slaReasonPointDeviation"
+    },
+    "TLD_csaReasonPointDeviation": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "description": "@Class(A) @Min(0.0) @Max(100.0) #P_TLD_csaReasonPointDeviation"
+    },
+    "TLD_spReasonPointDeviation": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "description": "@Class(A) @Min(0.0) @Max(100.0) #P_TLD_spReasonPointDeviation"
+    },
+    "TLD_preTrafficLightZoneTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second",
+      "description": "@Class(A) @Min(0.0) @Max(10.0) #P_TLD_preTrafficLightZoneTime"
+    },
+    "TLD_postTrafficLightZoneTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second",
+      "description": "@Class(A) @Min(0.0) @Max(10.0) #P_TLD_postTrafficLightZoneTime"
+    },
+    "TLD_maxExpectedSpeed": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 36.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) @Min(0.0) @Max(36.0) #P_TLD_maxExpectedSpeed"
+    },
+    "FM_maxAcceptedTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "@Class(A) @Min(0.0) @Max(5.0) #P_FM_maxAcceptedTime"
+    },
+    "RA_slaUpperLimit": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 15.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) @Min(0.0) @Max(15.0) #P_RA_slaUpperLimit"
+    },
+    "RA_spMaxDeviation": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "description": "@Class(A) @Min(0.0) @Max(100.0) #P_RA_spMaxDeviation"
+    },
+    "RA_spTimeShift": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "@Class(A) @Min(-5.0) @Max(5.0) #P_RA_spTimeShift"
+    },
+    "generalTimeShift": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "@Class(A) @Min(-5.0) @Max(5.0) #P_generalTimeShift"
+    },
+    "preBrakingDelataVelocityTargetPercent": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_preBrakingDelataVelocityTargetPercent"
+    },
+    "aMinLowerLimitPercentage": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_aMinLowerLimitPercentage"
+    },
+    "aMinMaxLimitDeltaSpeed": {
+      "type": "number",
+      "minimum": -50.0,
+      "maximum": 50.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) @Min(-50.0) @Max(50.0) #P_aMinMaxLimitDeltaSpeed"
+    },
+    "preBrakingUsageDeltaSpeedThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 15.0,
+      "unit": "metre_per_second",
+      "description": "@Class(A) @Min(0.0) @Max(15.0) #P_preBrakingUsageDeltaSpeedThreshold"
+    },
+    "preBrakingaDtLowerLimitLowerLimit": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 5.0,
+      "unit": "metre_per_cubic_second",
+      "description": "@Class(A) @Min(-5.0) @Max(5.0) #P_preBrakingaDtLowerLimitLowerLimit"
+    },
+    "preBrakingaLowerLimitAxvCv": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 5.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) @Min(-5.0) @Max(5.0) #P_preBrakingaLowerLimitAxvCv"
+    },
+    "preBrakingEnabled": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_preBrakingEnabled"
+    },
+    "aMinDeltaVelocityDependentEnabled": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_aMinDeltaVelocityDependentEnabled"
+    },
+    "dynamicPredictionConfigEnabled": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_dynamicPredictionConfigEnabled"
+    }
+  }
+}

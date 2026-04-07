@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_CcConditions Configuration values",
+  "description": "Configuration values for drv_FctParam_CcConditions",
+  "package": "drv_FctParam_CcConditions",
+  "required": [
+    "enableConditionVehicleSpeedInvalidDeactivationCC",
+    "displaySpeedLowerThresholdDeactivationKmhCC",
+    "displaySpeedLowerThresholdDeactivationMphCC",
+    "displaySpeedLowerThresholdActivationKmhCC",
+    "displaySpeedLowerThresholdActivationMphCC",
+    "enableConditionSpeedInvalidCC"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "enableConditionVehicleSpeedInvalidDeactivationCC": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_VehicleSpeedInvalidDeactivationCC 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "displaySpeedLowerThresholdDeactivationKmhCC": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) #P_displaySpeedLowerThresholdDeactivationKmhCC minimum velocity in km/h for CC to operate"
+    },
+    "displaySpeedLowerThresholdDeactivationMphCC": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 190.0,
+      "unit": "miles_per_hour",
+      "description": "@Class(A) #P_displaySpeedLowerThresholdDeactivationMphCC minimum velocity in mp/h for CC to operate"
+    },
+    "displaySpeedLowerThresholdActivationKmhCC": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 310.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) #P_displaySpeedLowerThresholdActivationKmhCC Minimum velocity in km/h for CC to operate"
+    },
+    "displaySpeedLowerThresholdActivationMphCC": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 190.0,
+      "unit": "miles_per_hour",
+      "description": "@Class(A) #P_displaySpeedLowerThresholdActivationMphCC Minimum velocity in mp/h for CC to operate"
+    },
+    "enableConditionSpeedInvalidCC": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionSpeedInvalidCC 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    }
+  }
+}

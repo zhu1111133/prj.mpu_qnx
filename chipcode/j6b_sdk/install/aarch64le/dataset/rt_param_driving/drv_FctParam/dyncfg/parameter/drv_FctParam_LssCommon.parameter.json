@@ -1,0 +1,429 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_LssCommon Configuration values",
+  "description": "Configuration values for drv_FctParam_LssCommon",
+  "package": "drv_FctParam_LssCommon",
+  "required": [
+    "pt1FilterRateLaneRadius",
+    "lookAheadTime",
+    "rollingIntervalTimer",
+    "rollingAdditionalAcousticWarning",
+    "enableIgnitionOn",
+    "enabledInFactoryMode",
+    "enableResetConditionCommon",
+    "ignitionOnConditionBypass",
+    "failureDetectedConditionBypass",
+    "blindnessDetectedConditionBypass",
+    "brakePedalPressureConditionBypass",
+    "brakePedalPressureMaxUpperThreshold",
+    "brakePedalPressureMaxLowerThreshold",
+    "brakePedalPressureStartDebounce",
+    "brakePedalPressureEndDebounce",
+    "driveModeConditionBypass",
+    "driverSteeringOverrideAngleVelocityConditionBypass",
+    "driverSteeringOverrideAngleVelocityUpperThreshold",
+    "driverSteeringOverrideAngleVelocityTrqUpperThreshold",
+    "driverSteeringOverrideAngleVelocityStartDebounce",
+    "driverSteeringOverrideAngleVelocityEndDebounce",
+    "driverSteeringOverrideTrqVelocityConditionBypass",
+    "driverSteeringOverrideTrqVelocityUpperThreshold",
+    "driverSteeringOverrideTrqVelocityTrqTowardsRelevantSideUpperThreshold",
+    "driverSteeringOverrideTrqVelocityTrqAwayRelevantSideUpperThreshold",
+    "driverSteeringOverrideTrqVelocityStartDebounce",
+    "driverSteeringOverrideTrqVelocityEndDebounce",
+    "driverSteeringOverrideTrqPt1FilterRate",
+    "endOfLaneThreshold",
+    "endOfLaneStartDebounce",
+    "endOfLaneEndDebounce",
+    "endOfLaneConditionBypass",
+    "axEgoPT1FilterRate",
+    "axEgoDecelerationStartThreshold",
+    "axEgoDecelerationEndThreshold",
+    "axEgoDecelerationStartDebounce",
+    "axEgoDecelerationEndDebounce",
+    "decelerationConditionBypass",
+    "axEgoAccelerationStartThreshold",
+    "axEgoAccelerationEndThreshold",
+    "axEgoAccelerationStartDebounce",
+    "axEgoAccelerationEndDebounce",
+    "accelerationConditionBypass",
+    "espActiveConditionBypass",
+    "espActiveDebouncer",
+    "absActiveConditionBypass",
+    "absActiveDebouncer",
+    "snowDetectionBypass",
+    "espDisabledConditionBypass",
+    "shortOffRoadGlanceEndDebounce",
+    "lksActiveDebounceDuration",
+    "lksActiveConditionBypass",
+    "warningAllowedConditionBypass",
+    "maxWarningDuration",
+    "minWarningPause",
+    "isImmediateWarningOnActivationEnabled"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "pt1FilterRateLaneRadius": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Filter rate for lane radius."
+    },
+    "lookAheadTime": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Time to compensate the complete system delay."
+    },
+    "rollingIntervalTimer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000,
+      "unit": "second",
+      "description": "@class(A) Rolling interval timer for CSF handsoff intervention."
+    },
+    "rollingAdditionalAcousticWarning": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000,
+      "unit": "second",
+      "description": "@class(A) Additional warning time for acoustic warning."
+    },
+    "enableIgnitionOn": {
+      "type": "boolean",
+      "description": "@Class(A) Enable that features, which are enabled by elkButtonStatus, are activated on each ignition cycle"
+    },
+    "enabledInFactoryMode": {
+      "type": "boolean",
+      "description": "@Class(A) Default activation state for when a factory reset request is received."
+    },
+    "enableResetConditionCommon": {
+      "type": "boolean",
+      "description": "@Class(A) Enable reset conditions for common feature enabled processor"
+    },
+    "ignitionOnConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of ignition on condition for lss common 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "failureDetectedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of failure detected condition for lss common 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "blindnessDetectedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of blindness detected condition for lss common 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "brakePedalPressureConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "brakePedalPressureMaxUpperThreshold": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "description": "@Class(A) Upper Threshold of brake pedal pressure hysteresis, above this value in unit Bar the functions will be suppressed."
+    },
+    "brakePedalPressureMaxLowerThreshold": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "description": "@Class(A) Lower Threshold of brake pedal pressure hysteresis, below this value in unit Bar the functions will be available."
+    },
+    "brakePedalPressureStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Brake pedal pressure start debounce duration in milli seconds."
+    },
+    "brakePedalPressureEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Brake pedal pressure end debounce duration in milli seconds."
+    },
+    "driveModeConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "driverSteeringOverrideAngleVelocityConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "driverSteeringOverrideAngleVelocityUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 250.0,
+      "unit": "degree_per_second",
+      "description": "@Class(A) Threshold of steering angle velocity."
+    },
+    "driverSteeringOverrideAngleVelocityTrqUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) Threshold of driver torque too high (steering override angle velocity)."
+    },
+    "driverSteeringOverrideAngleVelocityStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Driver steering override angle velocity start debounce duration in milli seconds."
+    },
+    "driverSteeringOverrideAngleVelocityEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Driver steering override angle velocity end debounce duration in milli seconds."
+    },
+    "driverSteeringOverrideTrqVelocityConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "driverSteeringOverrideTrqVelocityUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 250.0,
+      "description": "@Class(A) Threshold of steering torque velocity."
+    },
+    "driverSteeringOverrideTrqVelocityTrqTowardsRelevantSideUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) Threshold of driver torque too high when steering towards the side currently relevant for the function (steering override torque velocity)."
+    },
+    "driverSteeringOverrideTrqVelocityTrqAwayRelevantSideUpperThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) Threshold of driver torque too high when steering away from the side currently relevant for the function (steering override torque velocity)."
+    },
+    "driverSteeringOverrideTrqVelocityStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Driver steering override angle velocity start debounce duration in milli seconds."
+    },
+    "driverSteeringOverrideTrqVelocityEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Driver steering override angle velocity end debounce duration in milli seconds."
+    },
+    "driverSteeringOverrideTrqPt1FilterRate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Filter rate driver applied steering wheel torque (steering override)."
+    },
+    "endOfLaneThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) Threshold when the end of lane suppression is fulfilled."
+    },
+    "endOfLaneStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce starting suppression time for the end of lane suppression."
+    },
+    "endOfLaneEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce end suppression time for the end of lane suppression."
+    },
+    "endOfLaneConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Bypass of end of lane condition 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "axEgoPT1FilterRate": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) Low pass filter rate for filtering axEgo"
+    },
+    "axEgoDecelerationStartThreshold": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) AxEgo start threshold of deceleration hysteresis"
+    },
+    "axEgoDecelerationEndThreshold": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) AxEgo end threshold of deceleration hysteresis"
+    },
+    "axEgoDecelerationStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) AxEgo start debounce of deceleration hysteresis"
+    },
+    "axEgoDecelerationEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) AxEgo end debounce of deceleration hysteresis"
+    },
+    "decelerationConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "axEgoAccelerationStartThreshold": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) AxEgo start threshold of acceleration hysteresis"
+    },
+    "axEgoAccelerationEndThreshold": {
+      "type": "number",
+      "minimum": -100.0,
+      "maximum": 100.0,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) AxEgo end threshold of acceleration hysteresis"
+    },
+    "axEgoAccelerationStartDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) AxEgo start debounce of acceleration hysteresis"
+    },
+    "axEgoAccelerationEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) AxEgo end debounce of acceleration hysteresis."
+    },
+    "accelerationConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "espActiveConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "espActiveDebouncer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) When there is a falling edge keeps condition fulfilled for debouncer time."
+    },
+    "absActiveConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "absActiveDebouncer": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) When there is a falling edge keeps condition fulfilled for debouncer time."
+    },
+    "snowDetectionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "espDisabledConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass of esp disabled condition for lks 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "shortOffRoadGlanceEndDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Debounce end suppression time short off road glances while approaching a lane"
+    },
+    "lksActiveDebounceDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Lka and Ldw debounce duration threshold for the Lks active condition. Duration that Lka and Ldw cannot be activated after Lks was active."
+    },
+    "lksActiveConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Bypass of Lks active condition. 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "warningAllowedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Ldw warning allowed condition. If the warning is not allowed the condition is fulfilled. 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "maxWarningDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Maximum continuous warning duration in milli seconds."
+    },
+    "minWarningPause": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 60000,
+      "unit": "milli_second",
+      "description": "@Class(A) Minimum pause between warnings in milli seconds."
+    },
+    "isImmediateWarningOnActivationEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Controls whether immediate warning is enabled upon feature activation."
+    }
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_EstAgs Configuration values",
+  "description": "Configuration values for drv_FctParam_EstAgs",
+  "package": "drv_FctParam_EstAgs",
+  "required": [
+    "paramDisplaySpeedForActiveGapSearchStart",
+    "paramDecelerationConstantBeforeActiveGapSearch",
+    "paramSetSpeedGapInFrontOfTarget",
+    "paramSetSpeedGapBehindTarget",
+    "paramVelocityTargetGapSearchThd",
+    "paramVelocityTargetGapSearchUpperThd",
+    "paramVelocityTargetGapSearchLowerThd",
+    "paramDistancePredictedMinusCriticalUpperThd",
+    "paramDistancePredictedMinusCriticalLowerThd",
+    "paramGapSizeUpperThd",
+    "paramGapSizeLowerThd",
+    "paramTimePrediction",
+    "paramTimeActiveGapSearchMaximum",
+    "paramActiveGapSearchVersion",
+    "paramTimeTargetReachedVelocityUpperThd",
+    "paramTimeTargetReachedVelocityLowerThd",
+    "paramActiveGapSearchEnabled",
+    "paramSetSpeedTargetCloseRange",
+    "paramPaddingTargetCloseRange",
+    "paramDisplaySpeedMaxForEstMultiLaneChange",
+    "paramDisplaySpeedMinForEstMultiLaneChange",
+    "paramSetSpeedGapInFrontOfTargetMultiLaneChange",
+    "paramSetSpeedGapBehindTargetMultiLaneChange",
+    "paramSetSpeedTargetCloseRangeMultiLaneChange",
+    "paramDisplaySpeedDeltaForActiveGapSearchStartMultiLaneChange",
+    "paramDisplaySpeedDeltaForActiveGapSearchStartSingleLaneChange",
+    "criticalDistance_isoType2TgEndFront"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "paramDisplaySpeedForActiveGapSearchStart": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Display speed at which the active gap search starts"
+    },
+    "paramDecelerationConstantBeforeActiveGapSearch": {
+      "type": "boolean",
+      "description": "@Class(A) Enables constant deceleration before the active gap search (true: constant deceleration before AGS, false: deceleration via set speed before AGS)"
+    },
+    "paramSetSpeedGapInFrontOfTarget": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Set Speed for overtaking target object"
+    },
+    "paramSetSpeedGapBehindTarget": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Set speed for changing lanes behind target object"
+    },
+    "paramVelocityTargetGapSearchThd": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Target object velocity threshold for overtake"
+    },
+    "paramVelocityTargetGapSearchUpperThd": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Target object velocity upper hysteresis threshold for overtake"
+    },
+    "paramVelocityTargetGapSearchLowerThd": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Target object velocity lower hysteresis threshold for overtake"
+    },
+    "paramDistancePredictedMinusCriticalUpperThd": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Distance difference between predicted and critical distance upper hysteresis threshold"
+    },
+    "paramDistancePredictedMinusCriticalLowerThd": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Distance difference between predicted and critical distance lower hysteresis threshold"
+    },
+    "paramGapSizeUpperThd": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Distance gap size upper hysteresis threshold"
+    },
+    "paramGapSizeLowerThd": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Distance gap size lower hysteresis threshold"
+    },
+    "paramTimePrediction": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Prediction time"
+    },
+    "paramTimeActiveGapSearchMaximum": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Maximum time of the active gap search"
+    },
+    "paramActiveGapSearchVersion": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) 0: invalid, 1: absoluteVelocity, 2: predictionOneTarget, 3: predictionTwoTargets"
+    },
+    "paramTimeTargetReachedVelocityUpperThd": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Time that is used as start debounce for the hysteresis upper threshold"
+    },
+    "paramTimeTargetReachedVelocityLowerThd": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Time that is used as end debounce for the hysteresis lower threshold"
+    },
+    "paramActiveGapSearchEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Enables active gap search. (true: Gap search is enabled, false: Gap Search is disabled)"
+    },
+    "paramSetSpeedTargetCloseRange": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Set speed for feasible lane change and close range target"
+    },
+    "paramPaddingTargetCloseRange": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Close range target padding factor"
+    },
+    "paramDisplaySpeedMaxForEstMultiLaneChange": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Maximum allowed display speed to perform a lane change in EST Enhanced for multi lane change"
+    },
+    "paramDisplaySpeedMinForEstMultiLaneChange": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Minimum allowed display speed to perform a lane change in EST Enhanced for multi lane change"
+    },
+    "paramSetSpeedGapInFrontOfTargetMultiLaneChange": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Set Speed for overtaking target object for multi lane change"
+    },
+    "paramSetSpeedGapBehindTargetMultiLaneChange": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Set speed for changing lanes behind target object"
+    },
+    "paramSetSpeedTargetCloseRangeMultiLaneChange": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Set speed for feasible lane change and close range target for multi lane change"
+    },
+    "paramDisplaySpeedDeltaForActiveGapSearchStartMultiLaneChange": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Display speed delta at which the active gap search starts (multi lane change)"
+    },
+    "paramDisplaySpeedDeltaForActiveGapSearchStartSingleLaneChange": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) Display speed delta at which the active gap search starts (single lane change)"
+    },
+    "criticalDistance_isoType2TgEndFront": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Ensure this time-gap to a forward vehicle at LCM end (when ego fully enters target lane). Must be >= 0.8s to be ISO21202 Type 2 compliant."
+    }
+  }
+}

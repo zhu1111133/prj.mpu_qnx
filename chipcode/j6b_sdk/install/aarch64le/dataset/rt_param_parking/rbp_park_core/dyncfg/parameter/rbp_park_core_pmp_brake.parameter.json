@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "PMP brake configuration values",
+  "description": "Configuration values for PMP subsystem used for emergency brake",
+  "package": "rbp_park_core_pmp_brake",
+  "required": [
+    "objectFilterLowConfidenceLevel",
+    "objectFilterHighConfidenceLevel",
+    "decelerationInROI",
+    "stoppingDistanceInROI",
+    "safetyDistanceForStaticObjects",
+    "safetyDistanceForDynamicObjects",
+    "ebBaseSafetyDistancesFront",
+    "ebBaseSafetyDistancesRear",
+    "ebBaseSafetyDistancesLeft",
+    "ebBaseSafetyDistancesRight",
+    "pathPointBasedCollisionCheckSampleRate",
+    "additionalSafetyDistancesSides",
+    "comfortBrakeLatDevReductionRate",
+    "comfortBrakeOriDevReductionRate",
+    "emergencyBrakeHoldTime"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "objectFilterLowConfidenceLevel": {
+      "description": "Defines the confidence that the object is considered low, ranging from 0 (the object is most probably not low) to 100 (the object is most probably low)",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "percent"
+    },
+    "objectFilterHighConfidenceLevel": {
+      "description": "Defines the confidence that the object is considered high, ranging from 0 (the object is most probably not high) to 100 (the object is most probably high)",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "unit": "percent"
+    },
+    "decelerationInROI": {
+      "description": "Defines the deceleration used to calculate the theoretical stop posture that the vehicle can be reached from its current posture and current velocity. This is then used to define the region of interest (ROI) which shall be searched for collision relevant objects",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre_per_square_second"
+    },
+    "stoppingDistanceInROI": {
+      "description": "Defines the minimal stopping distance in direction of current vehicle direction used to calculate the theoretical stop posture. This is then used to define the region of interest (ROI) which shall be searched for collision relevant objects",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre"
+    },
+    "safetyDistanceForStaticObjects": {
+      "description": "Defines the additional safety distance to keep from static objects in case of an emergency brake",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.5,
+      "unit": "metre"
+    },
+    "safetyDistanceForDynamicObjects": {
+      "description": "Defines the additional safety distance to keep from dynamic objects in case of an emergency brake",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "ebBaseSafetyDistancesFront": {
+      "description": "Defines the safety distance of the safety contour in front of the vehicle for the emergency brake calculation",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "ebBaseSafetyDistancesRear": {
+      "description": "Defines the safety distance of the safety contour on the rear side of the vehicle for the emergency brake calculation",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "ebBaseSafetyDistancesLeft": {
+      "description": "Defines the safety distance of the safety contour on the left side of the vehicle for the emergency brake calculation",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "ebBaseSafetyDistancesRight": {
+      "description": "Defines the safety distance of the safety contour on the right side of the vehicle for the emergency brake calculation",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "pathPointBasedCollisionCheckSampleRate": {
+      "description": "Path point sample rate to check for collision along the path",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "additionalSafetyDistancesSides": {
+      "description": "Defines the additional safety distance for left and right of the vehicle during comfort brake for non last moves",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "comfortBrakeLatDevReductionRate": {
+      "description": "Defines the reduction step in lateral deviation over every sample along the path",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "comfortBrakeOriDevReductionRate": {
+      "description": "Defines the reduction step in orientation deviation over every sample along the path",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "degree"
+    },
+    "emergencyBrakeHoldTime": {
+      "description": "Defines the time for which emergency deceleration request should be frozen after coming to standstill",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "milli_second"
+    }
+  }
+}

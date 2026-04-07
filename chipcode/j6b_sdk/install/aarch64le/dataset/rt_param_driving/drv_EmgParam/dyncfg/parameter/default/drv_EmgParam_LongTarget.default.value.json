@@ -1,0 +1,13 @@
+{
+  "accelerationFilterTimeConstantInc_axis_x": [
+    -16.0,
+    -1.0
+  ],
+  "accelerationFilterTimeConstantInc_axis_y": [
+    2.0,
+    0.05
+  ],
+  "accelerationFilterTimeConstantDec": 0.0,
+  "timeDelayInActuation": 0.0,
+  "distanceFreezeOffset": 0.13
+}

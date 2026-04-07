@@ -1,0 +1,77 @@
+{
+  "CSCDynPOFollowingEnable": true,
+  "CSCRoundaboutTesting": false,
+  "CSCayAdaptionForLateralSlopeEnable": true,
+  "CSCADeltaAbsAxvCvLowerBandMin": 0.3,
+  "CSCADeltaAbsAxvCvUpperBandMin": 0.2,
+  "CSCa32VdtDesMinRbtInflectPt": 10.0,
+  "CSCaDtCvArbitRbtExit": 0.2,
+  "CSCaDtLowerLimitAxvCv": -1.5,
+  "CSCaDtUpperLimitAxvCv": 1.0,
+  "CSCalp8PsiMinRbt": 0.5,
+  "CSCalpDtSteeringWheelMinRbtInflPt": 0.45,
+  "CSCalpWheelAngleMinRbtCircle": 0.05,
+  "CSCalpWheelAngleMinRbtInflPt": 0.02,
+  "CSCayMaxPO": 15.9,
+  "CSCfak16uTauPropCtrlMaxRedAccRbt": 10.0,
+  "CSCfak2uAyReductionTrailer": 0.95,
+  "CSCfak2uUseEVICurvature": 0.7,
+  "CSCfak4uAyMaxPO": 1.2,
+  "CSCfakMaxAyAdaption": 0.25,
+  "CSCkapMinCSCAyAdaption": 0.001,
+  "CSCtMaxRedAccRbt": 0.0,
+  "CSCtNoRedAccRbt": 3.0,
+  "CSCtProlongRbtFlagCleared": 3.0,
+  "CSCtRbtBlocked": 8.0,
+  "CSCtRbtExitPhaseMax": 2.0,
+  "CSCtRbtExitPhaseMin": 0.5,
+  "CSCtRbtInflectPt": 2.0,
+  "CSCtauFiltAyAdaption": 0.5,
+  "CSCtauLowPassKapTrajDt": 0.22,
+  "CSCtauLowPassKapTrajVHigh": 2.5,
+  "CSCtauLowPassKapTrajVLow": 0.1,
+  "CSCtauPropCtrlVDiffHighSpeed": 15.0,
+  "CSCtauPropCtrlVDiffLowSpeed": 3.2,
+  "CSCtauPropCtrlVDiffPO": 2.8,
+  "CSCvDiffMinRedAccRbt": 1.0,
+  "CSCvMaxUseEVIAckermann": 30.0,
+  "CSCvMinUseEVICurvature": 40.0,
+  "CSCvRefTauHighSpeed": 40.0,
+  "CSCvRefTauLowSpeed": 15.0,
+  "CSCCSCmReductionPayloadXAxis": [
+    400.0,
+    800.0,
+    3000.0
+  ],
+  "CSCCSCfak2uReductionPayloadYAxis": [
+    1.0,
+    0.9,
+    0.83
+  ],
+  "CSCCSCvXAxisFortauKapPredictXAxis": [
+    5.0,
+    11.0,
+    18.0,
+    33.3,
+    55.5
+  ],
+  "CSCCSCtauKapPredictYAxisYAxis": [
+    0.2,
+    0.6,
+    0.5,
+    0.0,
+    0.0
+  ],
+  "CSCvAxisForAyMaxAssistedXAxis": [
+    6.0,
+    12.0,
+    30.0,
+    55.0
+  ],
+  "CSCayMaxAssistedYAxis": [
+    2.9,
+    2.6,
+    2.2,
+    2.0
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "dxvMountPosAxSensor": 1.579,
+  "dVehicleWidthMin_sw": 1.996,
+  "dVehicleWidthMax_sw": 2.105,
+  "dxvFrontBumper_sw": 3.883,
+  "dxvRearBumper_sw": -1.152,
+  "lWheelBase_sw": 3.022,
+  "lWheelTrack_sw": 1.69,
+  "vCh_sw": 30.0,
+  "curbVehMass": 2541.0,
+  "grossVehMass": 3165.0,
+  "maxTowableMass": 3500.0
+}

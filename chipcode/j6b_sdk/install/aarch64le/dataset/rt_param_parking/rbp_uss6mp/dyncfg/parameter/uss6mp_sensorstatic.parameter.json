@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "uss6mp_sensorstatic",
+  "required": [
+    "sens_01_mpSensorType",
+    "sens_02_mpSensorType",
+    "sens_03_mpSensorType",
+    "sens_04_mpSensorType",
+    "sens_05_mpSensorType",
+    "sens_06_mpSensorType",
+    "sens_07_mpSensorType",
+    "sens_08_mpSensorType",
+    "sens_09_mpSensorType",
+    "sens_10_mpSensorType",
+    "sens_11_mpSensorType",
+    "sens_12_mpSensorType",
+    "sens_13_mpSensorType",
+    "sens_14_mpSensorType",
+    "sens_15_mpSensorType",
+    "sens_16_mpSensorType",
+    "sens_17_mpSensorType",
+    "sens_18_mpSensorType",
+    "sens_19_mpSensorType",
+    "sens_20_mpSensorType",
+    "sens_21_mpSensorType",
+    "sens_22_mpSensorType",
+    "sens_23_mpSensorType",
+    "sens_24_mpSensorType"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "sens_01_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_02_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_03_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_04_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_05_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_06_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_07_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_08_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_09_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_10_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_11_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_12_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_13_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_14_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_15_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_16_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_17_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_18_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_19_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_20_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_21_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_22_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_23_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    },
+    "sens_24_mpSensorType": {
+      "enum": [
+        "mp_SensType_USS6_5",
+        "mp_SensType_USS6_0",
+        "mp_SensType_USS6_1",
+        "mp_SensType_USS6_3",
+        "mp_SensType_invalid"
+      ]
+    }
+  }
+}

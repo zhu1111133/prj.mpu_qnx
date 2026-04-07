@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_nfm_dynamic",
+  "required": [
+    "enableDynamicNfm",
+    "pmoiConverterMode",
+    "inputEnableUssDegradation",
+    "inputEnableUssFeatures",
+    "inputEnableUssDetections",
+    "inputEnableVideoRspFront",
+    "inputEnableVideoRspLeft",
+    "inputEnableVideoRspRear",
+    "inputEnableVideoRspRight",
+    "inputEnableVideoDynamicDetectionsFront",
+    "inputEnableVideoDynamicDetectionsLeft",
+    "inputEnableVideoDynamicDetectionsRear",
+    "inputEnableVideoDynamicDetectionsRight",
+    "usePdetNearRangePolygon",
+    "pdetNearRangePolygonX",
+    "pdetNearRangePolygonY"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "enableDynamicNfm": {
+      "type": "boolean"
+    },
+    "pmoiConverterMode": {
+      "type": "boolean"
+    },
+    "inputEnableUssDegradation": {
+      "type": "boolean"
+    },
+    "inputEnableUssFeatures": {
+      "type": "boolean"
+    },
+    "inputEnableUssDetections": {
+      "type": "boolean"
+    },
+    "inputEnableVideoRspFront": {
+      "type": "boolean"
+    },
+    "inputEnableVideoRspLeft": {
+      "type": "boolean"
+    },
+    "inputEnableVideoRspRear": {
+      "type": "boolean"
+    },
+    "inputEnableVideoRspRight": {
+      "type": "boolean"
+    },
+    "inputEnableVideoDynamicDetectionsFront": {
+      "type": "boolean"
+    },
+    "inputEnableVideoDynamicDetectionsLeft": {
+      "type": "boolean"
+    },
+    "inputEnableVideoDynamicDetectionsRear": {
+      "type": "boolean"
+    },
+    "inputEnableVideoDynamicDetectionsRight": {
+      "type": "boolean"
+    },
+    "usePdetNearRangePolygon": {
+      "type": "boolean"
+    },
+    "pdetNearRangePolygonX": {
+      "description": "X coordinates of the polygon vertices",
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      },
+      "maxItems": 12
+    },
+    "pdetNearRangePolygonY": {
+      "description": "Y coordinates of the polygon vertices (Requires same length as pdetNearRangePolygonX)",
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -32.7,
+        "maximum": 32.7,
+        "unit": "metre"
+      },
+      "maxItems": 12
+    }
+  }
+}

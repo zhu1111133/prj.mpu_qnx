@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_ApplicationParam_PreProc Configuration values",
+  "description": "Configuration values for drv_ApplicationParam_PreProc",
+  "package": "drv_ApplicationParam_PreProc",
+  "required": [
+    "HandsOnDetectionTorque_HysteresisThreshold_Lower",
+    "HandsOnDetectionTorque_HysteresisThreshold_Upper",
+    "HandsOnDetectionTorque_Filter_Constant",
+    "HandsOnDetectionTorque_DebounceThreshold",
+    "DriverIntendedSteeringDirection_Filter_Constant",
+    "DriverIntendedSteeringDirection_TorqueThreshold",
+    "DriverIntendedSteeringDirection_HysteresisThreshold",
+    "DrivePedalPressedThreshold",
+    "DrivePedalPressedInKickDownModeThreshold",
+    "trafficDirectionProbabilityThreshold",
+    "enableFeatureSif",
+    "setSifState",
+    "setSpeedLimitControlMode",
+    "slEnabled"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "HandsOnDetectionTorque_HysteresisThreshold_Lower": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) #P_HandsOnDetectionTorque_HysteresisThreshold_Lower The torque below which the hands on detection is NOT ON wheel."
+    },
+    "HandsOnDetectionTorque_HysteresisThreshold_Upper": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) #P_HandsOnDetectionTorque_HysteresisThreshold_Upper The torque above which the hands on detection is ON wheel."
+    },
+    "HandsOnDetectionTorque_Filter_Constant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) #P_HandsOnDetectionTorque_Filter_Constant The filter rate for the hands on detection."
+    },
+    "HandsOnDetectionTorque_DebounceThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) #P_HandsOnDetectionTorque_DebounceThreshold The filter rate for the hands on detection."
+    },
+    "DriverIntendedSteeringDirection_Filter_Constant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 86400.0,
+      "unit": "second",
+      "description": "@Class(A) #P_DriverIntendedSteeringDirection_Filter_Constant The torque below which the hands on detection is NOT ON wheel."
+    },
+    "DriverIntendedSteeringDirection_TorqueThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) #P_DriverIntendedSteeringDirection_TorqueThreshold The Threshold above which the intended steering direction is toLeft and below the negative value of which the intended steering direction is toRight."
+    },
+    "DriverIntendedSteeringDirection_HysteresisThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "newton_metre",
+      "description": "@Class(A) #P_DriverIntendedSteeringDirection_HysteresisThreshold The torque within its +- value, the intended steering direction will be none."
+    },
+    "DrivePedalPressedThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "percent",
+      "description": "@Class(A) #P_DrivePedalPressedThreshold The percentage of depression above which m_isDrivePedalPressed is set to true"
+    },
+    "DrivePedalPressedInKickDownModeThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "percent",
+      "description": "@Class(A) #P_DrivePedalPressedInKickDownModeThreshold The percentage of depression above which m_isDrivePedalPressedInKickDownMode is set to true."
+    },
+    "trafficDirectionProbabilityThreshold": {
+      "type": "integer",
+      "minimum": -128,
+      "maximum": 127,
+      "description": "@Class(A) #P_TrafficDirectionProbabilityThreshold Traffic Direction Probability"
+    },
+    "enableFeatureSif": {
+      "type": "boolean",
+      "description": "@Class(A) #P_enableFeatureSif The parameter configures the feature SIF is enabled or disabled."
+    },
+    "setSifState": {
+      "enum": [
+        "standard",
+        "fast",
+        "slow"
+      ],
+      "description": "@Class(A) #P_setSifState The parameter configures the SIF States."
+    },
+    "setSpeedLimitControlMode": {
+      "enum": [
+        "off",
+        "manualSpeedLimitControl",
+        "automaticSpeedLimitControl"
+      ],
+      "description": "@Class(A) #P_setSpeedLimitControlMode The parameter configures the Speed Limit Control(SLC) Mode."
+    },
+    "slEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_slEnabled Enable SpeedLimiter feature"
+    }
+  }
+}

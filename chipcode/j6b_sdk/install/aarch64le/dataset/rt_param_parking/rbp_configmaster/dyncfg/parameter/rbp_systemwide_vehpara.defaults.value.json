@@ -1,0 +1,17 @@
+{
+  "cornerRadiusFront": 0.4,
+  "cornerRadiusRear": 0.2,
+  "halfWidth": 0.91,
+  "hitchHalfWidth": 0.03,
+  "hitchLength": 0.1,
+  "lengthFront": 3.52,
+  "lengthRear": 1.01,
+  "rWheel": 0.23,
+  "wheelbase": 2.76,
+  "wheelHalfWidth": 0.11,
+  "trackWidthFront": 1.5,
+  "trackWidthRear": 1.5,
+  "overhangRear": 0.0,
+  "overhangFront": 0.0,
+  "xCoordinateRefPoint": "REAR_AXLE"
+}

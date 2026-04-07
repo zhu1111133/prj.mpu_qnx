@@ -1,0 +1,10 @@
+{
+  "modules": {
+    "vehicle": {
+      "options": "rbp_pdc:default"
+    },
+    "pdc": {
+      "options": "rbp_pdc:default"
+    }
+  }
+}

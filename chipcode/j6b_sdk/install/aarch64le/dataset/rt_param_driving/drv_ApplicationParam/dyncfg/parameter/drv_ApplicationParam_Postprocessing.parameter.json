@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_ApplicationParam_Postprocessing Configuration values",
+  "description": "Configuration values for drv_ApplicationParam_Postprocessing",
+  "package": "drv_ApplicationParam_Postprocessing",
+  "required": [
+    "SteeringInterfaceType",
+    "SteerTqDrvOvrdThreshold"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "SteeringInterfaceType": {
+      "enum": [
+        "Angle",
+        "Torque"
+      ],
+      "description": "@Class(A) #P_SteeringInterfaceType The parameter configures the EPS interface to Torque or Angle"
+    },
+    "SteerTqDrvOvrdThreshold": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "newton_metre",
+      "description": "the threshold of steering torque driver override @Min( 0 ) @Max( 10 ) @Class(A)"
+    }
+  }
+}

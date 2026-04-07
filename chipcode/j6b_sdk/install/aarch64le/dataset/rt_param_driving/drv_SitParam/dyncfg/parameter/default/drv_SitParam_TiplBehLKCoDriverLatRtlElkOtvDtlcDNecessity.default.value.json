@@ -1,0 +1,42 @@
+{
+  "maxCurvature": 0.002,
+  "minCurvature": 0.0004,
+  "shiftMaxCurvatureInnerSide": -0.2,
+  "shiftMinCurvatureInnerSide": 0.0,
+  "shiftMaxCurvatureOuterSide": -0.05,
+  "shiftMinCurvatureOuterSide": 0.0,
+  "maxRemainingSpace": 0.4,
+  "minRemainingSpace": 0.2,
+  "shiftMaxRemSpace": 0.0,
+  "shiftMinRemSpace": -0.3,
+  "maxLongSpeed": 50.0,
+  "minLongSpeed": 25.0,
+  "shiftMaxLongSpeed": 0.0,
+  "shiftMinLongSpeed": 0.0,
+  "lateralVelocities": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9,
+    1.0
+  ],
+  "shiftLateralVelocities": [
+    0.0,
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4
+  ],
+  "minShiftAllowed": -1.0,
+  "maxShiftAllowed": 1.0
+}

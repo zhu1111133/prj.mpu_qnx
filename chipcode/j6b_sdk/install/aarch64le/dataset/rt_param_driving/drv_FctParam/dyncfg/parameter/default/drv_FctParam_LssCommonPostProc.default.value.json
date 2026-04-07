@@ -1,0 +1,4 @@
+{
+  "elkMinimumActivationHmiDisplayTime": 1000,
+  "isImmediateWarningOnActivationEnabled": false
+}

@@ -1,0 +1,5 @@
+{
+  "waitingTimerDuration": 1000,
+  "remindingTimerDuration": 3000,
+  "exitTimerDuration": 5000
+}

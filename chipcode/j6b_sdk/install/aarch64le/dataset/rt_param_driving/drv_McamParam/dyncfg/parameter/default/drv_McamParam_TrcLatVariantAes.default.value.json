@@ -1,0 +1,126 @@
+{
+  "trcLatDDGainRelVel_axis_x": [
+    0.0,
+    0.5,
+    3.0,
+    5.5,
+    10.0,
+    15.0,
+    30.0,
+    60.0
+  ],
+  "trcLatDDGainRelVel_axis_y": [
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35,
+    0.35
+  ],
+  "trcLatDGainRelVel_axis_x": [
+    0.0,
+    0.5,
+    3.0,
+    5.5,
+    10.0,
+    15.0,
+    30.0,
+    60.0
+  ],
+  "trcLatDGainRelVel_axis_y": [
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5,
+    2.5
+  ],
+  "trcLatIGainRelVel_axis_x": [
+    0.0,
+    0.5,
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    30.0,
+    60.0
+  ],
+  "trcLatIGainRelVel_axis_y": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "trcLatInvDynPt2Omega0_axis_x": [
+    15.0,
+    25.0,
+    35.0,
+    60.0
+  ],
+  "trcLatInvDynPt2Omega0_axis_y": [
+    8.75,
+    8.75,
+    8.75,
+    8.75
+  ],
+  "trcLatInvDynPt2Omega0FactorTurnIn": 1.0,
+  "trcLatInvDynPt2Omega0FactorTurnOut": 1.0,
+  "trcLatLimitJerkFeedForwardTurnIn": 1000.0,
+  "trcLatLimitJerkFeedForwardTurnOut": 1000.0,
+  "trcLatLimitJerkTotal": 1000.0,
+  "trcLatLimitTargetCurvatureGradient": 100.0,
+  "trcLatPGainRelVel_axis_x": [
+    0.0,
+    0.5,
+    3.0,
+    5.5,
+    10.0,
+    15.0,
+    30.0,
+    60.0
+  ],
+  "trcLatPGainRelVel_axis_y": [
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0,
+    2.0
+  ],
+  "trcLatTimeDelay": 0.05,
+  "trcLatSideSlipAngleGradient": 0.004,
+  "trcLatFBPreviewDistance_axis_x": [
+    0.0,
+    15.0,
+    30.0,
+    50.0
+  ],
+  "trcLatFBPreviewDistance_axis_y": [
+    0.0,
+    1.5,
+    3.0,
+    5.0
+  ],
+  "trcLatIPartLim_axis_x": [
+    0.0,
+    15.0,
+    30.0,
+    50.0
+  ],
+  "trcLatIPartLim_axis_y": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

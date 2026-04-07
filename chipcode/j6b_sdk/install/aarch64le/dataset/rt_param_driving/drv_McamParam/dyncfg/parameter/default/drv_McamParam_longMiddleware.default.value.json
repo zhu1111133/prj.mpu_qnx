@@ -1,0 +1,5 @@
+{
+  "immediateAxBrakeShutdownForFxAxVariant": true,
+  "actualAxVehiclePT1FilterTimeConstant": 0.1,
+  "useAxAimInternalAsExternalBrakeTargetAccelerationWhenInactive": true
+}

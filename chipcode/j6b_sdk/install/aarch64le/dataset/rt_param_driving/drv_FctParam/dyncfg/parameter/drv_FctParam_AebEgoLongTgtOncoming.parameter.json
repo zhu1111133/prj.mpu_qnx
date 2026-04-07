@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AebEgoLongTgtOncoming Configuration values",
+  "description": "Configuration values for drv_FctParam_AebEgoLongTgtOncoming",
+  "package": "drv_FctParam_AebEgoLongTgtOncoming",
+  "required": [
+    "necessityActivationThdEgoLongTgtOncomingEmergencyBrakeAssist",
+    "necessityAbortionThdEgoLongTgtOncomingEmergencyBrakeAssist",
+    "collisionProbabilityActivationThdEgoLongTgtOncomingEmergencyBrakeAssist",
+    "driverIntentionMatchActivationThdEgoLongTgtOncomingEmergencyBrakeAssist",
+    "driverIntentionMatchAbortionThdEgoLongTgtOncomingEmergencyBrakeAssist",
+    "selfAssessmentActivationThdEgoLongTgtOncomingEmergencyBrakeAssist",
+    "selfAssessmentAbortionThdEgoLongTgtOncomingEmergencyBrakeAssist",
+    "necessityActivationThdEgoLongTgtOncomingFullBrake",
+    "necessityAbortionThdEgoLongTgtOncomingFullBrake",
+    "collisionProbabilityActivationThdEgoLongTgtOncomingFullBrake",
+    "driverIntentionMatchActivationThdEgoLongTgtOncomingFullBrake",
+    "driverIntentionMatchAbortionThdEgoLongTgtOncomingFullBrake",
+    "selfAssessmentActivationThdEgoLongTgtOncomingFullBrake",
+    "selfAssessmentAbortionThdEgoLongTgtOncomingFullBrake",
+    "timeTtbBasedTriggerEgoLongTgtOncomingFullBrake",
+    "necessityActivationThdEgoLongTgtOncomingPrefill",
+    "necessityAbortionThdEgoLongTgtOncomingPrefill",
+    "collisionProbabilityActivationThdEgoLongTgtOncomingPrefill",
+    "driverIntentionMatchActivationThdEgoLongTgtOncomingPrefill",
+    "driverIntentionMatchAbortionThdEgoLongTgtOncomingPrefill",
+    "selfAssessmentActivationThdEgoLongTgtOncomingPrefill",
+    "selfAssessmentAbortionThdEgoLongTgtOncomingPrefill",
+    "timeTtbBasedTriggerEgoLongTgtOncomingPrefill",
+    "velocityEgoAboveThdEgoLongTgtOncomingFullBrake",
+    "velocityEgoBelowThdEgoLongTgtOncomingFullBrake",
+    "velocityEgoAboveThdEgoLongTgtOncomingEmergencyBrakeAssist",
+    "velocityEgoBelowThdEgoLongTgtOncomingEmergencyBrakeAssist",
+    "velocityEgoAboveThdEgoLongTgtOncomingPrefill",
+    "velocityEgoBelowThdEgoLongTgtOncomingPrefill",
+    "velocityObjLongAboveThdEgoLongTgtOncoming",
+    "velocityObjLongBelowThdEgoLongTgtOncoming"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "necessityActivationThdEgoLongTgtOncomingEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal braking (EBA) function to activate on a longitudinal oncoming target #P_NecessityActivationThdEgoLongTgtOncomingEmergencyBrakeAssist"
+    },
+    "necessityAbortionThdEgoLongTgtOncomingEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for longitudinal braking (EBA) function to abort on a longitudinal oncoming target #P_NecessityAbortionThdEgoLongTgtOncomingEmergencyBrakeAssist"
+    },
+    "collisionProbabilityActivationThdEgoLongTgtOncomingEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal braking (EBA) function to activate on a longitudinal oncoming target #P_CollisionProbabilityActivationThdEgoLongTgtOncomingEmergencyBrakeAssist"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtOncomingEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal braking (EBA) function to activate on a longitudinal oncoming target #P_DriverIntentionMatchActivationThdEgoLongTgtOncomingEmergencyBrakeAssist"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtOncomingEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal braking (EBA) function to abort on a longitudinal oncoming target #P_DriverIntentionMatchAbortionThdEgoLongTgtOncomingEmergencyBrakeAssist"
+    },
+    "selfAssessmentActivationThdEgoLongTgtOncomingEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal braking (EBA) function to activate on a longitudinal oncoming target #P_SelfAssessmentActivationThdEgoLongTgtOncomingEmergencyBrakeAssist"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtOncomingEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for longitudinal braking (EBA) function to abort on a longitudinal oncoming target #P_SelfAssessmentAbortionThdEgoLongTgtOncomingEmergencyBrakeAssist"
+    },
+    "necessityActivationThdEgoLongTgtOncomingFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal full brake function to activate on a longitudinal oncoming target #P_NecessityActivationThdEgoLongTgtOncomingFullBrake"
+    },
+    "necessityAbortionThdEgoLongTgtOncomingFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for longitudinal full brake function to abort on a longitudinal oncoming target #P_NecessityAbortionThdEgoLongTgtOncomingFullBrake"
+    },
+    "collisionProbabilityActivationThdEgoLongTgtOncomingFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal full brake function to activate on a longitudinal oncoming target #P_CollisionProbabilityActivationThdEgoLongTgtOncomingFullBrake"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtOncomingFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal full brake function to activate on a longitudinal oncoming target #P_DriverIntentionMatchActivationThdEgoLongTgtOncomingFullBrake"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtOncomingFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal full brake function to abort on a longitudinal oncoming target #P_DriverIntentionMatchAbortionThdEgoLongTgtOncomingFullBrake"
+    },
+    "selfAssessmentActivationThdEgoLongTgtOncomingFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal full brake function to activate on a longitudinal oncoming target #P_SelfAssessmentActivationThdEgoLongTgtOncomingFullBrake"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtOncomingFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for longitudinal full brake function to abort on a longitudinal oncoming target #P_SelfAssessmentAbortionThdEgoLongTgtOncomingFullBrake"
+    },
+    "timeTtbBasedTriggerEgoLongTgtOncomingFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for longitudinal full brake function to activate on a oncoming target #P_TimeTtbBasedTriggerEgoLongTgtOncomingFullBrake"
+    },
+    "necessityActivationThdEgoLongTgtOncomingPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal prefill function to activate on a longitudinal oncoming target #P_NecessityActivationThdEgoLongTgtOncomingPrefill"
+    },
+    "necessityAbortionThdEgoLongTgtOncomingPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for longitudinal prefill function to abort on a longitudinal oncoming target #P_NecessityAbortionThdEgoLongTgtOncomingPrefill"
+    },
+    "collisionProbabilityActivationThdEgoLongTgtOncomingPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal prefill function to activate on a longitudinal oncoming target #P_CollisionProbabilityActivationThdEgoLongTgtOncomingPrefill"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtOncomingPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal prefill function to activate on a longitudinal oncoming target #P_DriverIntentionMatchActivationThdEgoLongTgtOncomingPrefill"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtOncomingPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal prefill function to abort on a longitudinal oncoming target #P_DriverIntentionMatchAbortionThdEgoLongTgtOncomingPrefill"
+    },
+    "selfAssessmentActivationThdEgoLongTgtOncomingPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal prefill function to activate on a longitudinal oncoming target #P_SelfAssessmentActivationThdEgoLongTgtOncomingPrefill"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtOncomingPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for longitudinal prefill function to abort on a longitudinal oncoming target #P_SelfAssessmentAbortionThdEgoLongTgtOncomingPrefill"
+    },
+    "timeTtbBasedTriggerEgoLongTgtOncomingPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for longitudinal prefill function to activate on a oncoming target #P_TimeTtbBasedTriggerEgoLongTgtOncomingPrefill"
+    },
+    "velocityEgoAboveThdEgoLongTgtOncomingFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a longitudinal braking (AEB) function to activate on a longitudinal oncoming target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoLongTgtOncomingFullBrake"
+    },
+    "velocityEgoBelowThdEgoLongTgtOncomingFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a longitudinal braking (AEB) function to activate on a longitudinal oncoming target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoLongTgtOncomingFullBrake"
+    },
+    "velocityEgoAboveThdEgoLongTgtOncomingEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for an emergency brake assist (EBA) function to activate on a longitudinal oncoming target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoLongTgtOncomingEmergencyBrakeAssist"
+    },
+    "velocityEgoBelowThdEgoLongTgtOncomingEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for an emergency brake assist (EBA) function to activate on a longitudinal oncoming target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoLongTgtOncomingEmergencyBrakeAssist"
+    },
+    "velocityEgoAboveThdEgoLongTgtOncomingPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a longitudinal prefill function to activate on a longitudinal oncoming target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoLongTgtOncomingPrefill"
+    },
+    "velocityEgoBelowThdEgoLongTgtOncomingPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a longitudinal prefill function to activate on a longitudinal oncoming target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoLongTgtOncomingPrefill"
+    },
+    "velocityObjLongAboveThdEgoLongTgtOncoming": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Maximum object velocity for a longitudinal oncoming object to be considered as a critical object. Associated codex concern #816389 #P_VelocityObjLongAboveThdEgoLongTgtOncoming"
+    },
+    "velocityObjLongBelowThdEgoLongTgtOncoming": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Minimum object velocity for a longitudinal Oncoming object to be considered as a critical object. Associated codex concern #816389 #P_VelocityObjLongBelowThdEgoLongTgtOncoming"
+    }
+  }
+}

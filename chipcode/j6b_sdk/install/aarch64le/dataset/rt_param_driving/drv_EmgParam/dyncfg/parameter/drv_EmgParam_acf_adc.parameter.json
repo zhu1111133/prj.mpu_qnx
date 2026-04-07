@@ -1,0 +1,223 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_EmgParam_acf_adc Configuration values",
+  "description": "Configuration values for drv_EmgParam_acf_adc",
+  "package": "drv_EmgParam_acf_adc",
+  "required": [
+    "axvCvOffset4JerkLimit",
+    "fak1uMCloseRecalcLwrGrdt",
+    "aDtUpperLimitVelocity4JerkLimitation1D_axis_x",
+    "aDtUpperLimitVelocity4JerkLimitation1D_axis_y",
+    "aDtUpperLimitCurve4JerkLimitation1D_axis_x",
+    "aDtUpperLimitCurve4JerkLimitation1D_axis_y",
+    "aDtUpperLimitSteeringAngle4JerkLimitation1D_axis_x",
+    "aDtUpperLimitSteeringAngle4JerkLimitation1D_axis_y",
+    "aDtUpperLimitAccelerationAndAPPos4JerkLimitation2D_axis_x",
+    "aDtUpperLimitAccelerationAndAPPos4JerkLimitation2D_axis_y",
+    "aDtUpperLimitAccelerationAndAPPos4JerkLimitation2D_axis_z",
+    "acceleratorPedalDependentParamFOCaApproachActivation1D_axis_x",
+    "acceleratorPedalDependentParamFOCaApproachActivation1D_axis_y",
+    "acceleratorPedalDependentParamFOCaApproachEnsured1D_axis_x",
+    "acceleratorPedalDependentParamFOCaApproachEnsured1D_axis_y",
+    "acceleratorPedalDependentParamMClose1D_axis_x",
+    "acceleratorPedalDependentParamMClose1D_axis_y"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "axvCvOffset4JerkLimit": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second",
+      "description": "Acceleration offset for jerk limitation for ADC @Min(0) @Max(10.0)"
+    },
+    "fak1uMCloseRecalcLwrGrdt": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "per_second",
+      "description": "Lower Gradient for mClose Recalculation @Min(0.0) @Max(1.0)"
+    },
+    "aDtUpperLimitVelocity4JerkLimitation1D_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 50.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "velocity axis of characteristic curve for maximum jerk depending on the velocity of the ego vehicle @Min(0.0) @Max(50.0) @Axis"
+    },
+    "aDtUpperLimitVelocity4JerkLimitation1D_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 15.99,
+        "unit": "metre_per_cubic_second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "maximum jerk axis of characteristic curve for maximum jerk depending on the velocity of the ego vehicle @Min(0.0) @Max(15.99) @Axis"
+    },
+    "aDtUpperLimitCurve4JerkLimitation1D_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 3.0,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "lateral acceleration axis of characteristic curve for upper maximum depending on the lateral acceleration of the ego vehicle @Min(0.0) @Max(3.0) @Axis"
+    },
+    "aDtUpperLimitCurve4JerkLimitation1D_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 15.99,
+        "unit": "metre_per_cubic_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "maximum jerk axis of characteristic curve for maximum jerk depending on the lateral acceleration of the ego vehicle @Min(0.0) @Max(15.99) @Axis"
+    },
+    "aDtUpperLimitSteeringAngle4JerkLimitation1D_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 31.0,
+        "unit": "radian"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "steering angle axis of characteristic curve for maximum jerk depending on the steering angle of the ego vehicle. @Min(0.0) @Max(31.0) @Axis"
+    },
+    "aDtUpperLimitSteeringAngle4JerkLimitation1D_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 15.99,
+        "unit": "metre_per_cubic_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "maximum jerk axis of characteristic curve for maximum jerk depending on the steering angle of the ego vehicle. @Min(0.0) @Max(15.99) @Axis"
+    },
+    "aDtUpperLimitAccelerationAndAPPos4JerkLimitation2D_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "percent"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "Accel pedal position axis of characteristic curve for maximum jerk depending on the accel pedal position and acceleration of the ego vehicle @Min(0.0) @Max(100.0) @Axis"
+    },
+    "aDtUpperLimitAccelerationAndAPPos4JerkLimitation2D_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -6.0,
+        "maximum": 6.0,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "Acceleration axis of characteristic curve for maximum jerk depending on the accel pedal position and acceleration of the ego vehicle @Min(-6.0) @Max(6.0) @Axis"
+    },
+    "aDtUpperLimitAccelerationAndAPPos4JerkLimitation2D_axis_z": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 15.99,
+        "unit": "metre_per_cubic_second"
+      },
+      "minItems": 36,
+      "maxItems": 36,
+      "description": "maximum jerk axis of characteristic curve for maximum jerk depending on the accel pedal position and acceleration of the ego vehicle @Min(0.0) @Max(15.99) @Axis"
+    },
+    "acceleratorPedalDependentParamFOCaApproachActivation1D_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "percent"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Accel pedal position axis of characteristic curve for FOCaApproachActivation depending on the accel pedal position of the ego vehicle @Min(0.0) @Max(100.0) @Axis"
+    },
+    "acceleratorPedalDependentParamFOCaApproachActivation1D_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -4.0,
+        "maximum": 0.0,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Acceleration axis of characteristic curve for FOCaApproachActivation depending on the accel pedal position of the ego vehicle @Min(-4.0) @Max(0.0) @Axis"
+    },
+    "acceleratorPedalDependentParamFOCaApproachEnsured1D_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "percent"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Accel pedal position axis of characteristic curve for FOCaApproachEnsured depending on the accel pedal position of the ego vehicle @Min(0.0) @Max(100.0) @Axis"
+    },
+    "acceleratorPedalDependentParamFOCaApproachEnsured1D_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -4.0,
+        "maximum": 0.0,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Acceleration axis of characteristic curve for FOCaApproachEnsured depending on the accel pedal position of the ego vehicle @Min(-4.0) @Max(0.0) @Axis"
+    },
+    "acceleratorPedalDependentParamMClose1D_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "percent"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Accel pedal position axis of characteristic curve for fak1uMCloseHigh depending on the accel pedal position of the ego vehicle @Min(0.0) @Max(100.0) @Axis"
+    },
+    "acceleratorPedalDependentParamMClose1D_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0,
+        "unit": "per_second"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "fak1uMCloseHigh axis of characteristic curve for fak1uMCloseHigh depending on the accel pedal position of the ego vehicle @Min(0.0) @Max(1.0) @Axis"
+    }
+  }
+}

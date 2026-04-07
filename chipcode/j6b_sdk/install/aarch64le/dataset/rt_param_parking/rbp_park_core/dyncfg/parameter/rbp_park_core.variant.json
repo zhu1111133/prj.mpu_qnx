@@ -1,0 +1,143 @@
+{
+  "modules": {
+    "vehicle": {
+      "persistent": true,
+      "options": {
+        "default": {
+          "base": "&rbp_configmaster:default"
+        },
+        "rbp_park_core_unit_test": {
+          "base": "&rbp_configmaster:default",
+          "patches": [
+            "rbp_park_core:unit_test/rbp_systemwide_vehcontour.unit_test.value.json",
+            "rbp_park_core:unit_test/rbp_systemwide_vehpara.unit_test.value.json",
+            "rbp_park_core:unit_test/rbp_systemwide_steering.unit_test.value.json",
+            "rbp_park_core:unit_test/rbp_systemwide_guidance.unit_test.value.json"
+          ]
+        },
+        "re_audi_au592_ell": {
+          "base": "&rbp_configmaster:re_audi_au592_ell"
+        },
+        "re_dai_s213_braunbaer": {
+          "base": "&rbp_configmaster:re_dai_s213_braunbaer"
+        },
+        "re_dai_s213_eisbaer": {
+          "base": "&rbp_configmaster:re_dai_s213_eisbaer"
+        },
+        "re_jlr_l460_qc_fusion_high": {
+          "base": "&rbp_configmaster:re_jlr_l460_qc_fusion_high"
+        },
+        "re_jlr_l663_110": {
+          "base": "&rbp_configmaster:re_jlr_l663_110"
+        },
+        "re_peugeot_508_blacklion": {
+          "base": "&rbp_configmaster:re_peugeot_508_blacklion"
+        },
+        "re_peugeot_508_nessy2_ussonly": {
+          "base": "&rbp_configmaster:re_peugeot_508_nessy2_ussonly"
+        }
+      }
+    },
+    "park_core_pmp": {
+      "options": {
+        "default": {
+          "base": [
+            "rbp_park_core:subsys-pmp/rbp_park_core_pmp_brake.defaults.value.json",
+            "rbp_park_core:subsys-pmp/rbp_park_core_pmp_project_settings.defaults.value.json",
+            "rbp_park_core:subsys-pmp/rbp_park_core_pmp_tpv_alignment.defaults.value.json"
+          ]
+        },
+        "rbp_park_core_unit_test": {
+          "base": "&rbp_park_core:default",
+          "patches": [
+            "rbp_park_core:unit_test/subsys-pmp/rbp_park_core_pmp_brake.unit_test.value.json",
+            "rbp_park_core:unit_test/subsys-pmp/rbp_park_core_pmp_tpv_alignment.unit_test.value.json",
+            "rbp_park_core:unit_test/subsys-pmp/rbp_park_core_pmp_project_settings.unit_test.value.json"
+          ]
+        }
+      }
+    },
+    "park_core_psd": {
+      "options": {
+        "default": {
+          "base": [
+            "rbp_park_core:subsys-psd/rbp_park_core_psd.defaults.value.json"
+          ]
+        }
+      }
+    },
+    "park_core_vehicle": {
+      "options": {
+        "default": {
+          "base": [
+            "rbp_park_core:subsys-pmp/rbp_park_core_pmp_common.defaults.value.json",
+            "rbp_park_core:subsys-pmp/rbp_park_core_pmp_guidance.defaults.value.json"
+          ]
+        },
+        "audi_au592_ell": {
+          "base": "&rbp_park_core:default",
+          "patches": [
+            "rbp_park_core:subsys-pmp/pmp_vehicle/rbp_park_core_pmp_common.audi_au592_ell.value.json"
+          ]
+        },
+        "dai_s213_braunbaer": {
+          "base": "&rbp_park_core:default",
+          "patches": [
+            "rbp_park_core:subsys-pmp/pmp_vehicle/rbp_park_core_pmp_common.dai_s213_braunbaer.value.json",
+            "rbp_park_core:subsys-pmp/pmp_vehicle/rbp_park_core_pmp_guidance.dai_s213_braunbaer.value.json"
+          ]
+        },
+        "jlr_l460_qc_fusion_high": {
+          "base": "&rbp_park_core:default",
+          "patches": [
+            "rbp_park_core:subsys-pmp/pmp_vehicle/rbp_park_core_pmp_common.jlr_l460_qc_fusion_high.value.json",
+            "rbp_park_core:subsys-pmp/pmp_vehicle/rbp_park_core_pmp_guidance.jlr_l460_qc_fusion_high.value.json"
+          ]
+        },
+        "jlr_l663_110": {
+          "base": "&rbp_park_core:default"
+        },
+        "peugeot_508_whitelion": {
+          "base": "&rbp_park_core:default",
+          "patches": [
+            "rbp_park_core:subsys-pmp/pmp_vehicle/rbp_park_core_pmp_common.peugeot_508_whitelion.value.json"
+          ]
+        },
+        "rbp_park_core_unit_test": {
+          "base": "&rbp_park_core:default",
+          "patches": [
+            "rbp_park_core:unit_test/subsys-pmp/rbp_park_core_pmp_common.unit_test.value.json",
+            "rbp_park_core:unit_test/subsys-pmp/rbp_park_core_pmp_guidance.unit_test.value.json"
+          ]
+        },
+        "rbp_park_core_unit_test_duplicates": {
+          "base": "&rbp_park_core:rbp_park_core_unit_test",
+          "patches": [
+            "rbp_park_core:unit_test/subsys-pmp/rbp_park_core_pmp_guidance.unit_test_duplicates.value.json"
+          ]
+        }
+      }
+    },
+    "parking_style": {
+      "options": {
+        "default": {
+          "base": [
+            "rbp_park_core:subsys-pmp/rbp_park_core_pmp_planning.defaults.value.json"
+          ]
+        },
+        "one_move_parking": {
+          "base": "&rbp_park_core:default",
+          "patches": [
+            "rbp_park_core:subsys-pmp/one_move_parking/rbp_park_core_pmp_planning.one_move_parking.value.json"
+          ]
+        },
+        "rbp_park_core_unit_test": {
+          "base": "&rbp_park_core:default",
+          "patches": [
+            "rbp_park_core:unit_test/subsys-pmp/rbp_park_core_pmp_planning.unit_test.value.json"
+          ]
+        }
+      }
+    }
+  }
+}

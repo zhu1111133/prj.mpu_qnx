@@ -1,0 +1,13 @@
+{
+  "maxMaaTriggerDtc": 2.0,
+  "pedalPosDiffThreshold": 70.0,
+  "pedalPosEndPositionThreshold": 90.0,
+  "pedalPosHoldingThreshold": 20.0,
+  "pedalPressSpeedThreshold": 400.0,
+  "pedalLongPressThreshold": 1.0,
+  "enablePreActivation": true,
+  "enablePedalPosCusThreshold": false,
+  "pedalPosCusThreshold": 40.0,
+  "maaRoiOffsetFrontRear": 3.0,
+  "maaRoiOffsetSide": 1.0
+}

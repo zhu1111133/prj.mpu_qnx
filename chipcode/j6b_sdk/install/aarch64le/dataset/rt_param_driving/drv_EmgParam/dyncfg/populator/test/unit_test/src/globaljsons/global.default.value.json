@@ -1,0 +1,3719 @@
+{
+    "$ACTIVE_VARIANT": "default",
+    "$ACTIVE_VARIANT_CONTENTS": {
+        "modules": {
+            "drv_EmgParam": {
+                "options": "drv_EmgParam:default"
+            }
+        }
+    },
+    "drv_EmgParam_LongTarget": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "accelerationFilterTimeConstantDec": 0.0,
+        "accelerationFilterTimeConstantInc_axis_x": [
+            -16.0,
+            -1.0
+        ],
+        "accelerationFilterTimeConstantInc_axis_y": [
+            2.0,
+            0.05
+        ],
+        "distanceFreezeOffset": 0.13,
+        "timeDelayInActuation": 0.0
+    },
+    "drv_EmgParam_TrpLat": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "trpLatBodySlipScaling": 1.0,
+        "trpLatCostWeightFrenetPositionConsistencyScaling_axis_x": [
+            0.4,
+            1.2,
+            1.6
+        ],
+        "trpLatCostWeightFrenetPositionConsistencyScaling_axis_y": [
+            0.5,
+            0.75,
+            1.0
+        ],
+        "trpLatCostWeightVehicleJerkConsistencyScaling2_axis_x": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0
+        ],
+        "trpLatCostWeightVehicleJerkConsistencyScaling2_axis_y": [
+            1.0,
+            5.0,
+            10.0,
+            1.0,
+            1.0
+        ],
+        "trpLatCostWeightVehicleJerkConsistencyScaling_axis_x": [
+            0.0,
+            0.4,
+            0.8
+        ],
+        "trpLatCostWeightVehicleJerkConsistencyScaling_axis_y": [
+            1.0,
+            0.2,
+            0.0
+        ],
+        "trpLatCurveCuttingMax": 0.2,
+        "trpLatDriverInteractionLevelFiltTime": 0.3,
+        "trpLatDriverInteractionLevelFromDriverTorque_axis_x": [
+            0.5,
+            0.7,
+            6.0
+        ],
+        "trpLatDriverInteractionLevelFromDriverTorque_axis_y": [
+            0.0,
+            1.0,
+            2.0
+        ],
+        "trpLatDt": 0.02,
+        "trpLatFilTiConLateralAccelerationLimitDec": 0.5,
+        "trpLatFilTiConLateralAccelerationLimitInc": 0.1,
+        "trpLatLateralJerkConstraintScaling_axis_x": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0
+        ],
+        "trpLatLateralJerkConstraintScaling_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatQPIterations": 10,
+        "trpLatRoadDynamicAccelerationGain": 1.0,
+        "trpLatRoadDynamicFilterDown": 0.8,
+        "trpLatRoadDynamicFilterUp": 0.2,
+        "trpLatRoadDynamicJerkGain": 4.0,
+        "trpLatTimeHorizon": 2.0,
+        "trpLattPredDistToPosConstraint": 0.5
+    },
+    "drv_EmgParam_TrpLatVariant": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "trpLatActiveStaticPositionConstraintWithoutExtraSafetyOffsetDelta": 0.0,
+        "trpLatAyConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatAyConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatAyDiffMax_axis_x": [
+            0.0,
+            0.7,
+            1.0
+        ],
+        "trpLatAyDiffMax_axis_y": [
+            0.7,
+            2.0,
+            2.0
+        ],
+        "trpLatAyLimitEnableDriverContribution": true,
+        "trpLatConsistencyScalingViaRoadDynamic_axis_x": [
+            0.3,
+            1.0,
+            2.0
+        ],
+        "trpLatConsistencyScalingViaRoadDynamic_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatConstraintScalingViaRoadDynamic_axis_x": [
+            0.3,
+            1.0,
+            2.0
+        ],
+        "trpLatConstraintScalingViaRoadDynamic_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatCostWeightAccelerationViolation": 10000.0,
+        "trpLatCostWeightFrenetPositionConsistency_axis_x": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            40.0
+        ],
+        "trpLatCostWeightFrenetPositionConsistency_axis_y": [
+            200.0,
+            400.0,
+            500.0,
+            1500.0,
+            1500.0,
+            1000.0
+        ],
+        "trpLatCostWeightJerkViolation": 10000.0,
+        "trpLatCostWeightJerk_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightJerk_axis_y": [
+            0.8,
+            1.0,
+            1.4,
+            1.6,
+            2.4
+        ],
+        "trpLatCostWeightPositionViolation": 100.0,
+        "trpLatCostWeightPositionViolationScaling_axis_x": [
+            -0.2,
+            -0.1,
+            0.0,
+            0.1,
+            0.2
+        ],
+        "trpLatCostWeightPositionViolationScaling_axis_y": [
+            0.2,
+            0.3,
+            0.7,
+            0.95,
+            1.0
+        ],
+        "trpLatCostWeightPosition_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightPosition_axis_y": [
+            10.0,
+            9.5,
+            8.0,
+            6.0,
+            4.0
+        ],
+        "trpLatCostWeightVehicleJerkConsistency_axis_x": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            40.0
+        ],
+        "trpLatCostWeightVehicleJerkConsistency_axis_y": [
+            120.0,
+            100.0,
+            60.0,
+            50.0,
+            75.0,
+            80.0
+        ],
+        "trpLatCostWeightVelocity_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightVelocity_axis_y": [
+            7.0,
+            8.0,
+            10.0,
+            12.0,
+            14.0
+        ],
+        "trpLatCurveCuttingAccelerationGain": 0.075,
+        "trpLatDetectDrivingTaskChangeVelocityLimit": 5.0,
+        "trpLatDisConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatDisConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatDriverInteractionRampDown": 2.0,
+        "trpLatDriverInteractionRampUp": 0.5,
+        "trpLatJerkConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatJerkConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatLateralAccelerationConstraintVx_axis_x": [
+            15.67,
+            17.67,
+            26.78,
+            28.78,
+            35.11,
+            37.11
+        ],
+        "trpLatLateralAccelerationConstraintVx_axis_y": [
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0
+        ],
+        "trpLatLateralJerkConstraint": 1.8,
+        "trpLatLimitedRefLineJerkReduction": 1.0,
+        "trpLatMaxAllowedDeviationDriverInteraction_axis_x": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+        ],
+        "trpLatMaxAllowedDeviationDriverInteraction_axis_y": [
+            1.0,
+            1.0,
+            0.7,
+            0.5,
+            0.0
+        ],
+        "trpLatMaxAllowedDeviationFactorRateLimDown": 10.0,
+        "trpLatMaxAllowedDeviationFactorRateLimUp": 10.0,
+        "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_x": [
+            -0.3,
+            -0.15,
+            0.0,
+            0.15,
+            0.3
+        ],
+        "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_y": [
+            0.0,
+            0.0,
+            0.5,
+            1.0,
+            1.0
+        ],
+        "trpLatMaxAllowedDeviationVehicleSpeed_axis_x": [
+            0.0,
+            3.0,
+            5.0,
+            15.0,
+            50.0
+        ],
+        "trpLatMaxAllowedDeviationVehicleSpeed_axis_y": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatMaxUnlimitedRefLineJerk": 100.0,
+        "trpLatObstacleAdditionalSafetyDistanceLat": 0.0,
+        "trpLatObstacleAdditionalSafetyDistanceLong": 0.0,
+        "trpLatPositionScalingViaDriverInteraction_axis_x": [
+            0.1,
+            1.0
+        ],
+        "trpLatPositionScalingViaDriverInteraction_axis_y": [
+            1.0,
+            0.5
+        ],
+        "trpLatRefLineJerkThreshold": 10.0,
+        "trpLatRefLineLateralJumpThreshold": 0.1,
+        "trpLatSafetyDistancePositionConstraint": 0.7,
+        "trpLatSmoothFadeIn": true,
+        "trpLatTargetPathAngleDiscontinuityThreshold": 0.05,
+        "trpLatTargetPathCurvatureDiscontinuityThreshold": 0.01,
+        "trpLatTargetPathDeltaPositionDiscontinuityThreshold": 0.1,
+        "trpLatTargetPathLateralAccelerationDiscontinuityThreshold": 0.5,
+        "trpLatTargetPathLateralJerkDiscontinuityThreshold": 1.0,
+        "trpLatVegoMinTrajCalc": 12.0,
+        "trpLatVelocityScalingViaDriverInteraction_axis_x": [
+            0.1,
+            1.0
+        ],
+        "trpLatVelocityScalingViaDriverInteraction_axis_y": [
+            1.0,
+            1.5
+        ],
+        "trpLatVyDiffMax_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "trpLatVyDiffMax_axis_y": [
+            0.0,
+            0.2,
+            0.4
+        ],
+        "trpLatWeightC0_axis_x": [
+            5.0,
+            10.0,
+            15.0
+        ],
+        "trpLatWeightC0_axis_y": [
+            0.6,
+            0.3,
+            0.3
+        ],
+        "trpLatWeightC1_axis_x": [
+            5.0,
+            10.0,
+            15.0
+        ],
+        "trpLatWeightC1_axis_y": [
+            1.2,
+            0.75,
+            0.85
+        ],
+        "trpLatWeightC2_axis_x": [
+            1.0,
+            2.0,
+            5.0
+        ],
+        "trpLatWeightC2_axis_y": [
+            5.0,
+            1.0,
+            1.0
+        ],
+        "trpLatYDiffMaxFromAcceleration_axis_x": [
+            0.2,
+            1.0
+        ],
+        "trpLatYDiffMaxFromAcceleration_axis_y": [
+            10.0,
+            10.0
+        ],
+        "trpLatYDiffMax_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "trpLatYDiffMax_axis_y": [
+            0.0,
+            0.2,
+            0.3
+        ]
+    },
+    "drv_EmgParam_TrpLatVariantAes": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "trpLatActiveStaticPositionConstraintWithoutExtraSafetyOffsetDelta": 0.0,
+        "trpLatAyConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatAyConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatAyDiffMax_axis_x": [
+            0.0,
+            0.7,
+            1.0
+        ],
+        "trpLatAyDiffMax_axis_y": [
+            16.0,
+            16.0,
+            16.0
+        ],
+        "trpLatAyLimitEnableDriverContribution": true,
+        "trpLatConsistencyScalingViaRoadDynamic_axis_x": [
+            0.3,
+            1.0,
+            2.0
+        ],
+        "trpLatConsistencyScalingViaRoadDynamic_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatConstraintScalingViaRoadDynamic_axis_x": [
+            0.3,
+            1.0,
+            2.0
+        ],
+        "trpLatConstraintScalingViaRoadDynamic_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatCostWeightAccelerationViolation": 0.0,
+        "trpLatCostWeightFrenetPositionConsistency_axis_x": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            40.0
+        ],
+        "trpLatCostWeightFrenetPositionConsistency_axis_y": [
+            200.0,
+            400.0,
+            500.0,
+            1500.0,
+            1500.0,
+            500.0
+        ],
+        "trpLatCostWeightJerkViolation": 0.0,
+        "trpLatCostWeightJerk_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightJerk_axis_y": [
+            0.8,
+            1.0,
+            1.4,
+            1.6,
+            2.4
+        ],
+        "trpLatCostWeightPositionViolation": 10000.0,
+        "trpLatCostWeightPositionViolationScaling_axis_x": [
+            -0.2,
+            -0.1,
+            0.0,
+            0.1,
+            0.2
+        ],
+        "trpLatCostWeightPositionViolationScaling_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatCostWeightPosition_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightPosition_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "trpLatCostWeightVehicleJerkConsistency_axis_x": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            40.0
+        ],
+        "trpLatCostWeightVehicleJerkConsistency_axis_y": [
+            120.0,
+            100.0,
+            60.0,
+            50.0,
+            75.0,
+            80.0
+        ],
+        "trpLatCostWeightVelocity_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightVelocity_axis_y": [
+            20.0,
+            20.0,
+            20.0,
+            20.0,
+            20.0
+        ],
+        "trpLatCurveCuttingAccelerationGain": 0.15,
+        "trpLatDetectDrivingTaskChangeVelocityLimit": 5.0,
+        "trpLatDisConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatDisConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatDriverInteractionRampDown": 2.0,
+        "trpLatDriverInteractionRampUp": 0.5,
+        "trpLatJerkConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatJerkConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatLateralAccelerationConstraintVx_axis_x": [
+            15.67,
+            17.67,
+            26.78,
+            28.78,
+            35.11,
+            37.11
+        ],
+        "trpLatLateralAccelerationConstraintVx_axis_y": [
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0
+        ],
+        "trpLatLateralJerkConstraint": 1.8,
+        "trpLatLimitedRefLineJerkReduction": 1.0,
+        "trpLatMaxAllowedDeviationDriverInteraction_axis_x": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+        ],
+        "trpLatMaxAllowedDeviationDriverInteraction_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatMaxAllowedDeviationFactorRateLimDown": 10.0,
+        "trpLatMaxAllowedDeviationFactorRateLimUp": 10.0,
+        "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_x": [
+            -0.3,
+            -0.15,
+            0.0,
+            0.15,
+            0.3
+        ],
+        "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_y": [
+            0.0,
+            0.0,
+            0.5,
+            1.0,
+            1.0
+        ],
+        "trpLatMaxAllowedDeviationVehicleSpeed_axis_x": [
+            0.0,
+            3.0,
+            5.0,
+            15.0,
+            50.0
+        ],
+        "trpLatMaxAllowedDeviationVehicleSpeed_axis_y": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatMaxUnlimitedRefLineJerk": 100.0,
+        "trpLatObstacleAdditionalSafetyDistanceLat": 0.0,
+        "trpLatObstacleAdditionalSafetyDistanceLong": 0.0,
+        "trpLatPositionScalingViaDriverInteraction_axis_x": [
+            0.1,
+            1.0
+        ],
+        "trpLatPositionScalingViaDriverInteraction_axis_y": [
+            1.0,
+            0.5
+        ],
+        "trpLatRefLineJerkThreshold": 10.0,
+        "trpLatRefLineLateralJumpThreshold": 0.1,
+        "trpLatSafetyDistancePositionConstraint": 0.05,
+        "trpLatSmoothFadeIn": false,
+        "trpLatTargetPathAngleDiscontinuityThreshold": 0.05,
+        "trpLatTargetPathCurvatureDiscontinuityThreshold": 0.01,
+        "trpLatTargetPathDeltaPositionDiscontinuityThreshold": 0.1,
+        "trpLatTargetPathLateralAccelerationDiscontinuityThreshold": 0.5,
+        "trpLatTargetPathLateralJerkDiscontinuityThreshold": 1.0,
+        "trpLatVegoMinTrajCalc": 1.0,
+        "trpLatVelocityScalingViaDriverInteraction_axis_x": [
+            0.1,
+            1.0
+        ],
+        "trpLatVelocityScalingViaDriverInteraction_axis_y": [
+            1.0,
+            1.5
+        ],
+        "trpLatVyDiffMax_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "trpLatVyDiffMax_axis_y": [
+            2.0,
+            2.0,
+            2.0
+        ],
+        "trpLatWeightC0_axis_x": [
+            5.0,
+            10.0,
+            15.0
+        ],
+        "trpLatWeightC0_axis_y": [
+            0.6,
+            0.3,
+            0.3
+        ],
+        "trpLatWeightC1_axis_x": [
+            5.0,
+            10.0,
+            15.0
+        ],
+        "trpLatWeightC1_axis_y": [
+            1.2,
+            0.75,
+            0.85
+        ],
+        "trpLatWeightC2_axis_x": [
+            1.0,
+            2.0,
+            5.0
+        ],
+        "trpLatWeightC2_axis_y": [
+            5.0,
+            1.0,
+            1.0
+        ],
+        "trpLatYDiffMaxFromAcceleration_axis_x": [
+            0.2,
+            10.0
+        ],
+        "trpLatYDiffMaxFromAcceleration_axis_y": [
+            10.0,
+            10.0
+        ],
+        "trpLatYDiffMax_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "trpLatYDiffMax_axis_y": [
+            2.0,
+            2.0,
+            2.0
+        ]
+    },
+    "drv_EmgParam_TrpLatVariantAlc": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "trpLatActiveStaticPositionConstraintWithoutExtraSafetyOffsetDelta": 0.0,
+        "trpLatAyConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatAyConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatAyDiffMax_axis_x": [
+            0.0,
+            0.7,
+            1.0
+        ],
+        "trpLatAyDiffMax_axis_y": [
+            0.5,
+            2.0,
+            2.0
+        ],
+        "trpLatAyLimitEnableDriverContribution": true,
+        "trpLatConsistencyScalingViaRoadDynamic_axis_x": [
+            0.3,
+            1.0,
+            2.0
+        ],
+        "trpLatConsistencyScalingViaRoadDynamic_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatConstraintScalingViaRoadDynamic_axis_x": [
+            0.3,
+            1.0,
+            2.0
+        ],
+        "trpLatConstraintScalingViaRoadDynamic_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatCostWeightAccelerationViolation": 0.0,
+        "trpLatCostWeightFrenetPositionConsistency_axis_x": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            40.0
+        ],
+        "trpLatCostWeightFrenetPositionConsistency_axis_y": [
+            200.0,
+            400.0,
+            500.0,
+            1500.0,
+            1500.0,
+            500.0
+        ],
+        "trpLatCostWeightJerkViolation": 0.0,
+        "trpLatCostWeightJerk_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightJerk_axis_y": [
+            0.8,
+            1.0,
+            1.2,
+            1.5,
+            7.0
+        ],
+        "trpLatCostWeightPositionViolation": 225.0,
+        "trpLatCostWeightPositionViolationScaling_axis_x": [
+            -0.2,
+            -0.1,
+            0.0,
+            0.1,
+            0.2
+        ],
+        "trpLatCostWeightPositionViolationScaling_axis_y": [
+            0.2,
+            0.3,
+            0.7,
+            0.95,
+            1.0
+        ],
+        "trpLatCostWeightPosition_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightPosition_axis_y": [
+            10.0,
+            10.0,
+            10.0,
+            8.0,
+            5.0
+        ],
+        "trpLatCostWeightVehicleJerkConsistency_axis_x": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            40.0
+        ],
+        "trpLatCostWeightVehicleJerkConsistency_axis_y": [
+            120.0,
+            100.0,
+            60.0,
+            120.0,
+            120.0,
+            100.0
+        ],
+        "trpLatCostWeightVelocity_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightVelocity_axis_y": [
+            7.0,
+            7.0,
+            7.0,
+            8.0,
+            9.0
+        ],
+        "trpLatCurveCuttingAccelerationGain": 0.03,
+        "trpLatDetectDrivingTaskChangeVelocityLimit": 5.0,
+        "trpLatDisConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatDisConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatDriverInteractionRampDown": 2.0,
+        "trpLatDriverInteractionRampUp": 0.5,
+        "trpLatJerkConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatJerkConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatLateralAccelerationConstraintVx_axis_x": [
+            15.67,
+            17.67,
+            26.78,
+            28.78,
+            35.11,
+            37.11
+        ],
+        "trpLatLateralAccelerationConstraintVx_axis_y": [
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0
+        ],
+        "trpLatLateralJerkConstraint": 1.8,
+        "trpLatLimitedRefLineJerkReduction": 1.0,
+        "trpLatMaxAllowedDeviationDriverInteraction_axis_x": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+        ],
+        "trpLatMaxAllowedDeviationDriverInteraction_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatMaxAllowedDeviationFactorRateLimDown": 10.0,
+        "trpLatMaxAllowedDeviationFactorRateLimUp": 0.01,
+        "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_x": [
+            -0.3,
+            -0.15,
+            0.0,
+            0.15,
+            0.3
+        ],
+        "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_y": [
+            0.0,
+            0.0,
+            0.5,
+            1.0,
+            1.0
+        ],
+        "trpLatMaxAllowedDeviationVehicleSpeed_axis_x": [
+            0.0,
+            3.0,
+            5.0,
+            15.0,
+            50.0
+        ],
+        "trpLatMaxAllowedDeviationVehicleSpeed_axis_y": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatMaxUnlimitedRefLineJerk": 100.0,
+        "trpLatObstacleAdditionalSafetyDistanceLat": 0.0,
+        "trpLatObstacleAdditionalSafetyDistanceLong": 0.0,
+        "trpLatPositionScalingViaDriverInteraction_axis_x": [
+            0.1,
+            1.0
+        ],
+        "trpLatPositionScalingViaDriverInteraction_axis_y": [
+            1.0,
+            0.5
+        ],
+        "trpLatRefLineJerkThreshold": 10.0,
+        "trpLatRefLineLateralJumpThreshold": 0.1,
+        "trpLatSafetyDistancePositionConstraint": 0.7,
+        "trpLatSmoothFadeIn": true,
+        "trpLatTargetPathAngleDiscontinuityThreshold": 0.05,
+        "trpLatTargetPathCurvatureDiscontinuityThreshold": 0.01,
+        "trpLatTargetPathDeltaPositionDiscontinuityThreshold": 0.1,
+        "trpLatTargetPathLateralAccelerationDiscontinuityThreshold": 0.5,
+        "trpLatTargetPathLateralJerkDiscontinuityThreshold": 1.0,
+        "trpLatVegoMinTrajCalc": 15.0,
+        "trpLatVelocityScalingViaDriverInteraction_axis_x": [
+            0.1,
+            1.0
+        ],
+        "trpLatVelocityScalingViaDriverInteraction_axis_y": [
+            1.0,
+            1.5
+        ],
+        "trpLatVyDiffMax_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "trpLatVyDiffMax_axis_y": [
+            0.05,
+            0.2,
+            1.5
+        ],
+        "trpLatWeightC0_axis_x": [
+            5.0,
+            10.0,
+            15.0
+        ],
+        "trpLatWeightC0_axis_y": [
+            0.6,
+            0.3,
+            0.3
+        ],
+        "trpLatWeightC1_axis_x": [
+            5.0,
+            10.0,
+            15.0
+        ],
+        "trpLatWeightC1_axis_y": [
+            1.2,
+            0.75,
+            0.85
+        ],
+        "trpLatWeightC2_axis_x": [
+            1.0,
+            2.0,
+            5.0
+        ],
+        "trpLatWeightC2_axis_y": [
+            5.0,
+            1.0,
+            1.0
+        ],
+        "trpLatYDiffMaxFromAcceleration_axis_x": [
+            0.2,
+            10.0
+        ],
+        "trpLatYDiffMaxFromAcceleration_axis_y": [
+            10.0,
+            10.0
+        ],
+        "trpLatYDiffMax_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "trpLatYDiffMax_axis_y": [
+            0.05,
+            0.2,
+            1.5
+        ]
+    },
+    "drv_EmgParam_TrpLatVariantEss": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "trpLatActiveStaticPositionConstraintWithoutExtraSafetyOffsetDelta": 0.0,
+        "trpLatAyConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatAyConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatAyDiffMax_axis_x": [
+            0.0,
+            0.7,
+            1.0
+        ],
+        "trpLatAyDiffMax_axis_y": [
+            0.1,
+            0.1,
+            0.1
+        ],
+        "trpLatAyLimitEnableDriverContribution": true,
+        "trpLatConsistencyScalingViaRoadDynamic_axis_x": [
+            0.3,
+            1.0,
+            2.0
+        ],
+        "trpLatConsistencyScalingViaRoadDynamic_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatConstraintScalingViaRoadDynamic_axis_x": [
+            0.3,
+            1.0,
+            2.0
+        ],
+        "trpLatConstraintScalingViaRoadDynamic_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatCostWeightAccelerationViolation": 0.0,
+        "trpLatCostWeightFrenetPositionConsistency_axis_x": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            40.0
+        ],
+        "trpLatCostWeightFrenetPositionConsistency_axis_y": [
+            200.0,
+            400.0,
+            500.0,
+            1500.0,
+            1500.0,
+            1000.0
+        ],
+        "trpLatCostWeightJerkViolation": 0.0,
+        "trpLatCostWeightJerk_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightJerk_axis_y": [
+            0.8,
+            1.0,
+            1.4,
+            1.6,
+            2.4
+        ],
+        "trpLatCostWeightPositionViolation": 10000.0,
+        "trpLatCostWeightPositionViolationScaling_axis_x": [
+            -0.2,
+            -0.1,
+            0.0,
+            0.1,
+            0.2
+        ],
+        "trpLatCostWeightPositionViolationScaling_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatCostWeightPosition_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightPosition_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "trpLatCostWeightVehicleJerkConsistency_axis_x": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            40.0
+        ],
+        "trpLatCostWeightVehicleJerkConsistency_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "trpLatCostWeightVelocity_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightVelocity_axis_y": [
+            10.0,
+            10.0,
+            10.0,
+            10.0,
+            10.0
+        ],
+        "trpLatCurveCuttingAccelerationGain": 0.0,
+        "trpLatDetectDrivingTaskChangeVelocityLimit": 5.0,
+        "trpLatDisConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatDisConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatDriverInteractionRampDown": 2.0,
+        "trpLatDriverInteractionRampUp": 0.5,
+        "trpLatJerkConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatJerkConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatLateralAccelerationConstraintVx_axis_x": [
+            15.67,
+            17.67,
+            26.78,
+            28.78,
+            35.11,
+            37.11
+        ],
+        "trpLatLateralAccelerationConstraintVx_axis_y": [
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0
+        ],
+        "trpLatLateralJerkConstraint": 1.8,
+        "trpLatLimitedRefLineJerkReduction": 1.0,
+        "trpLatMaxAllowedDeviationDriverInteraction_axis_x": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+        ],
+        "trpLatMaxAllowedDeviationDriverInteraction_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatMaxAllowedDeviationFactorRateLimDown": 10.0,
+        "trpLatMaxAllowedDeviationFactorRateLimUp": 10.0,
+        "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_x": [
+            -0.3,
+            -0.15,
+            0.0,
+            0.15,
+            0.3
+        ],
+        "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_y": [
+            0.0,
+            0.0,
+            0.5,
+            1.0,
+            1.0
+        ],
+        "trpLatMaxAllowedDeviationVehicleSpeed_axis_x": [
+            0.0,
+            3.0,
+            5.0,
+            15.0,
+            50.0
+        ],
+        "trpLatMaxAllowedDeviationVehicleSpeed_axis_y": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatMaxUnlimitedRefLineJerk": 100.0,
+        "trpLatObstacleAdditionalSafetyDistanceLat": 0.0,
+        "trpLatObstacleAdditionalSafetyDistanceLong": 0.0,
+        "trpLatPositionScalingViaDriverInteraction_axis_x": [
+            0.1,
+            1.0
+        ],
+        "trpLatPositionScalingViaDriverInteraction_axis_y": [
+            1.0,
+            0.5
+        ],
+        "trpLatRefLineJerkThreshold": 10.0,
+        "trpLatRefLineLateralJumpThreshold": 0.1,
+        "trpLatSafetyDistancePositionConstraint": 0.05,
+        "trpLatSmoothFadeIn": false,
+        "trpLatTargetPathAngleDiscontinuityThreshold": 0.05,
+        "trpLatTargetPathCurvatureDiscontinuityThreshold": 0.01,
+        "trpLatTargetPathDeltaPositionDiscontinuityThreshold": 0.1,
+        "trpLatTargetPathLateralAccelerationDiscontinuityThreshold": 0.5,
+        "trpLatTargetPathLateralJerkDiscontinuityThreshold": 1.0,
+        "trpLatVegoMinTrajCalc": 1.0,
+        "trpLatVelocityScalingViaDriverInteraction_axis_x": [
+            0.1,
+            1.0
+        ],
+        "trpLatVelocityScalingViaDriverInteraction_axis_y": [
+            1.0,
+            1.5
+        ],
+        "trpLatVyDiffMax_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "trpLatVyDiffMax_axis_y": [
+            0.1,
+            0.1,
+            0.1
+        ],
+        "trpLatWeightC0_axis_x": [
+            5.0,
+            10.0,
+            15.0
+        ],
+        "trpLatWeightC0_axis_y": [
+            0.6,
+            0.3,
+            0.3
+        ],
+        "trpLatWeightC1_axis_x": [
+            5.0,
+            10.0,
+            15.0
+        ],
+        "trpLatWeightC1_axis_y": [
+            1.2,
+            0.75,
+            0.85
+        ],
+        "trpLatWeightC2_axis_x": [
+            1.0,
+            2.0,
+            5.0
+        ],
+        "trpLatWeightC2_axis_y": [
+            5.0,
+            1.0,
+            1.0
+        ],
+        "trpLatYDiffMaxFromAcceleration_axis_x": [
+            0.2,
+            10.0
+        ],
+        "trpLatYDiffMaxFromAcceleration_axis_y": [
+            10.0,
+            10.0
+        ],
+        "trpLatYDiffMax_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "trpLatYDiffMax_axis_y": [
+            0.1,
+            0.1,
+            0.1
+        ]
+    },
+    "drv_EmgParam_TrpLatVariantLks": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "trpLatActiveStaticPositionConstraintWithoutExtraSafetyOffsetDelta": 0.0,
+        "trpLatAyConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatAyConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatAyDiffMax_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "trpLatAyDiffMax_axis_y": [
+            0.05,
+            0.2,
+            1.0
+        ],
+        "trpLatAyLimitEnableDriverContribution": true,
+        "trpLatConsistencyScalingViaRoadDynamic_axis_x": [
+            0.3,
+            1.0,
+            2.0
+        ],
+        "trpLatConsistencyScalingViaRoadDynamic_axis_y": [
+            0.3,
+            1.0,
+            3.0
+        ],
+        "trpLatConstraintScalingViaRoadDynamic_axis_x": [
+            0.3,
+            1.0,
+            2.0
+        ],
+        "trpLatConstraintScalingViaRoadDynamic_axis_y": [
+            0.3,
+            1.0,
+            1.5
+        ],
+        "trpLatCostWeightAccelerationViolation": 10000.0,
+        "trpLatCostWeightFrenetPositionConsistency_axis_x": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            40.0
+        ],
+        "trpLatCostWeightFrenetPositionConsistency_axis_y": [
+            200.0,
+            400.0,
+            500.0,
+            800.0,
+            800.0,
+            500.0
+        ],
+        "trpLatCostWeightJerkViolation": 0.0,
+        "trpLatCostWeightJerk_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightJerk_axis_y": [
+            0.8,
+            1.0,
+            1.4,
+            1.6,
+            2.4
+        ],
+        "trpLatCostWeightPositionViolation": 450.0,
+        "trpLatCostWeightPositionViolationScaling_axis_x": [
+            -0.2,
+            -0.1,
+            0.0,
+            0.1,
+            0.2
+        ],
+        "trpLatCostWeightPositionViolationScaling_axis_y": [
+            0.2,
+            0.3,
+            0.7,
+            0.95,
+            1.0
+        ],
+        "trpLatCostWeightPosition_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightPosition_axis_y": [
+            10.0,
+            9.5,
+            8.0,
+            6.0,
+            4.0
+        ],
+        "trpLatCostWeightVehicleJerkConsistency_axis_x": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            40.0
+        ],
+        "trpLatCostWeightVehicleJerkConsistency_axis_y": [
+            120.0,
+            100.0,
+            75.0,
+            75.0,
+            100.0,
+            100.0
+        ],
+        "trpLatCostWeightVelocity_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightVelocity_axis_y": [
+            8.0,
+            10.0,
+            11.0,
+            12.0,
+            14.0
+        ],
+        "trpLatCurveCuttingAccelerationGain": 0.03,
+        "trpLatDetectDrivingTaskChangeVelocityLimit": 5.0,
+        "trpLatDisConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatDisConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatDriverInteractionRampDown": 2.0,
+        "trpLatDriverInteractionRampUp": 0.5,
+        "trpLatJerkConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatJerkConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatLateralAccelerationConstraintVx_axis_x": [
+            15.67,
+            17.67,
+            26.78,
+            28.78,
+            35.11,
+            37.11
+        ],
+        "trpLatLateralAccelerationConstraintVx_axis_y": [
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0
+        ],
+        "trpLatLateralJerkConstraint": 1.8,
+        "trpLatLimitedRefLineJerkReduction": 1.0,
+        "trpLatMaxAllowedDeviationDriverInteraction_axis_x": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+        ],
+        "trpLatMaxAllowedDeviationDriverInteraction_axis_y": [
+            1.0,
+            1.0,
+            0.7,
+            0.5,
+            0.0
+        ],
+        "trpLatMaxAllowedDeviationFactorRateLimDown": 10.0,
+        "trpLatMaxAllowedDeviationFactorRateLimUp": 0.1,
+        "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_x": [
+            -0.3,
+            -0.15,
+            0.0,
+            0.15,
+            0.3
+        ],
+        "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatMaxAllowedDeviationVehicleSpeed_axis_x": [
+            0.0,
+            3.0,
+            5.0,
+            15.0,
+            50.0
+        ],
+        "trpLatMaxAllowedDeviationVehicleSpeed_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatMaxUnlimitedRefLineJerk": 100.0,
+        "trpLatObstacleAdditionalSafetyDistanceLat": 0.0,
+        "trpLatObstacleAdditionalSafetyDistanceLong": 0.0,
+        "trpLatPositionScalingViaDriverInteraction_axis_x": [
+            0.1,
+            1.0
+        ],
+        "trpLatPositionScalingViaDriverInteraction_axis_y": [
+            1.0,
+            0.5
+        ],
+        "trpLatRefLineJerkThreshold": 10.0,
+        "trpLatRefLineLateralJumpThreshold": 0.1,
+        "trpLatSafetyDistancePositionConstraint": 0.65,
+        "trpLatSmoothFadeIn": true,
+        "trpLatTargetPathAngleDiscontinuityThreshold": 0.05,
+        "trpLatTargetPathCurvatureDiscontinuityThreshold": 0.01,
+        "trpLatTargetPathDeltaPositionDiscontinuityThreshold": 0.1,
+        "trpLatTargetPathLateralAccelerationDiscontinuityThreshold": 0.5,
+        "trpLatTargetPathLateralJerkDiscontinuityThreshold": 1.0,
+        "trpLatVegoMinTrajCalc": 12.0,
+        "trpLatVelocityScalingViaDriverInteraction_axis_x": [
+            0.1,
+            1.0
+        ],
+        "trpLatVelocityScalingViaDriverInteraction_axis_y": [
+            1.0,
+            1.5
+        ],
+        "trpLatVyDiffMax_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "trpLatVyDiffMax_axis_y": [
+            0.02,
+            0.2,
+            1.0
+        ],
+        "trpLatWeightC0_axis_x": [
+            5.0,
+            10.0,
+            15.0
+        ],
+        "trpLatWeightC0_axis_y": [
+            0.6,
+            0.3,
+            0.3
+        ],
+        "trpLatWeightC1_axis_x": [
+            5.0,
+            10.0,
+            15.0
+        ],
+        "trpLatWeightC1_axis_y": [
+            1.2,
+            0.75,
+            0.85
+        ],
+        "trpLatWeightC2_axis_x": [
+            1.0,
+            2.0,
+            5.0
+        ],
+        "trpLatWeightC2_axis_y": [
+            5.0,
+            1.0,
+            1.0
+        ],
+        "trpLatYDiffMaxFromAcceleration_axis_x": [
+            0.2,
+            10.0
+        ],
+        "trpLatYDiffMaxFromAcceleration_axis_y": [
+            10.0,
+            10.0
+        ],
+        "trpLatYDiffMax_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "trpLatYDiffMax_axis_y": [
+            0.02,
+            0.2,
+            1.0
+        ]
+    },
+    "drv_EmgParam_TrpLatVariantLssComfort": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "trpLatActiveStaticPositionConstraintWithoutExtraSafetyOffsetDelta": 0.0,
+        "trpLatAyConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatAyConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatAyDiffMax_axis_x": [
+            0.0,
+            0.7,
+            1.0
+        ],
+        "trpLatAyDiffMax_axis_y": [
+            0.75,
+            2.0,
+            2.0
+        ],
+        "trpLatAyLimitEnableDriverContribution": true,
+        "trpLatConsistencyScalingViaRoadDynamic_axis_x": [
+            0.3,
+            1.0,
+            2.0
+        ],
+        "trpLatConsistencyScalingViaRoadDynamic_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatConstraintScalingViaRoadDynamic_axis_x": [
+            0.3,
+            1.0,
+            2.0
+        ],
+        "trpLatConstraintScalingViaRoadDynamic_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatCostWeightAccelerationViolation": 0.0,
+        "trpLatCostWeightFrenetPositionConsistency_axis_x": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            40.0
+        ],
+        "trpLatCostWeightFrenetPositionConsistency_axis_y": [
+            200.0,
+            400.0,
+            500.0,
+            1500.0,
+            1500.0,
+            500.0
+        ],
+        "trpLatCostWeightJerkViolation": 0.0,
+        "trpLatCostWeightJerk_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightJerk_axis_y": [
+            0.8,
+            1.0,
+            1.4,
+            1.6,
+            2.4
+        ],
+        "trpLatCostWeightPositionViolation": 225.0,
+        "trpLatCostWeightPositionViolationScaling_axis_x": [
+            -0.2,
+            -0.1,
+            0.0,
+            0.1,
+            0.2
+        ],
+        "trpLatCostWeightPositionViolationScaling_axis_y": [
+            0.2,
+            0.3,
+            0.7,
+            0.95,
+            1.0
+        ],
+        "trpLatCostWeightPosition_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightPosition_axis_y": [
+            10.0,
+            9.5,
+            8.0,
+            6.0,
+            4.0
+        ],
+        "trpLatCostWeightVehicleJerkConsistency_axis_x": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            40.0
+        ],
+        "trpLatCostWeightVehicleJerkConsistency_axis_y": [
+            120.0,
+            100.0,
+            60.0,
+            50.0,
+            75.0,
+            80.0
+        ],
+        "trpLatCostWeightVelocity_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightVelocity_axis_y": [
+            7.0,
+            8.0,
+            10.0,
+            12.0,
+            14.0
+        ],
+        "trpLatCurveCuttingAccelerationGain": 0.03,
+        "trpLatDetectDrivingTaskChangeVelocityLimit": 5.0,
+        "trpLatDisConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatDisConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatDriverInteractionRampDown": 2.0,
+        "trpLatDriverInteractionRampUp": 0.5,
+        "trpLatJerkConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatJerkConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatLateralAccelerationConstraintVx_axis_x": [
+            15.67,
+            17.67,
+            26.78,
+            28.78,
+            35.11,
+            37.11
+        ],
+        "trpLatLateralAccelerationConstraintVx_axis_y": [
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0
+        ],
+        "trpLatLateralJerkConstraint": 1.8,
+        "trpLatLimitedRefLineJerkReduction": 1.0,
+        "trpLatMaxAllowedDeviationDriverInteraction_axis_x": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+        ],
+        "trpLatMaxAllowedDeviationDriverInteraction_axis_y": [
+            1.0,
+            1.0,
+            0.7,
+            0.5,
+            0.0
+        ],
+        "trpLatMaxAllowedDeviationFactorRateLimDown": 10.0,
+        "trpLatMaxAllowedDeviationFactorRateLimUp": 10.0,
+        "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_x": [
+            -0.3,
+            -0.15,
+            0.0,
+            0.15,
+            0.3
+        ],
+        "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_y": [
+            0.0,
+            0.0,
+            0.5,
+            1.0,
+            1.0
+        ],
+        "trpLatMaxAllowedDeviationVehicleSpeed_axis_x": [
+            0.0,
+            3.0,
+            5.0,
+            15.0,
+            50.0
+        ],
+        "trpLatMaxAllowedDeviationVehicleSpeed_axis_y": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatMaxUnlimitedRefLineJerk": 100.0,
+        "trpLatObstacleAdditionalSafetyDistanceLat": 0.0,
+        "trpLatObstacleAdditionalSafetyDistanceLong": 0.0,
+        "trpLatPositionScalingViaDriverInteraction_axis_x": [
+            0.1,
+            1.0
+        ],
+        "trpLatPositionScalingViaDriverInteraction_axis_y": [
+            1.0,
+            0.5
+        ],
+        "trpLatRefLineJerkThreshold": 10.0,
+        "trpLatRefLineLateralJumpThreshold": 0.1,
+        "trpLatSafetyDistancePositionConstraint": 0.7,
+        "trpLatSmoothFadeIn": true,
+        "trpLatTargetPathAngleDiscontinuityThreshold": 0.05,
+        "trpLatTargetPathCurvatureDiscontinuityThreshold": 0.01,
+        "trpLatTargetPathDeltaPositionDiscontinuityThreshold": 0.1,
+        "trpLatTargetPathLateralAccelerationDiscontinuityThreshold": 0.5,
+        "trpLatTargetPathLateralJerkDiscontinuityThreshold": 1.0,
+        "trpLatVegoMinTrajCalc": 15.0,
+        "trpLatVelocityScalingViaDriverInteraction_axis_x": [
+            0.1,
+            1.0
+        ],
+        "trpLatVelocityScalingViaDriverInteraction_axis_y": [
+            1.0,
+            1.5
+        ],
+        "trpLatVyDiffMax_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "trpLatVyDiffMax_axis_y": [
+            0.05,
+            0.2,
+            0.5
+        ],
+        "trpLatWeightC0_axis_x": [
+            5.0,
+            10.0,
+            15.0
+        ],
+        "trpLatWeightC0_axis_y": [
+            0.6,
+            0.3,
+            0.3
+        ],
+        "trpLatWeightC1_axis_x": [
+            5.0,
+            10.0,
+            15.0
+        ],
+        "trpLatWeightC1_axis_y": [
+            1.2,
+            0.75,
+            0.85
+        ],
+        "trpLatWeightC2_axis_x": [
+            1.0,
+            2.0,
+            5.0
+        ],
+        "trpLatWeightC2_axis_y": [
+            5.0,
+            1.0,
+            1.0
+        ],
+        "trpLatYDiffMaxFromAcceleration_axis_x": [
+            0.2,
+            10.0
+        ],
+        "trpLatYDiffMaxFromAcceleration_axis_y": [
+            10.0,
+            10.0
+        ],
+        "trpLatYDiffMax_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "trpLatYDiffMax_axis_y": [
+            0.05,
+            0.2,
+            0.5
+        ]
+    },
+    "drv_EmgParam_TrpLatVariantLssEmergency": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "trpLatActiveStaticPositionConstraintWithoutExtraSafetyOffsetDelta": 0.0,
+        "trpLatAyConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatAyConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatAyDiffMax_axis_x": [
+            0.0,
+            0.7,
+            1.0
+        ],
+        "trpLatAyDiffMax_axis_y": [
+            0.75,
+            2.0,
+            2.0
+        ],
+        "trpLatAyLimitEnableDriverContribution": true,
+        "trpLatConsistencyScalingViaRoadDynamic_axis_x": [
+            0.3,
+            1.0,
+            2.0
+        ],
+        "trpLatConsistencyScalingViaRoadDynamic_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatConstraintScalingViaRoadDynamic_axis_x": [
+            0.3,
+            1.0,
+            2.0
+        ],
+        "trpLatConstraintScalingViaRoadDynamic_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatCostWeightAccelerationViolation": 0.0,
+        "trpLatCostWeightFrenetPositionConsistency_axis_x": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            40.0
+        ],
+        "trpLatCostWeightFrenetPositionConsistency_axis_y": [
+            200.0,
+            400.0,
+            500.0,
+            1500.0,
+            1500.0,
+            500.0
+        ],
+        "trpLatCostWeightJerkViolation": 0.0,
+        "trpLatCostWeightJerk_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightJerk_axis_y": [
+            0.8,
+            1.0,
+            1.4,
+            1.6,
+            2.4
+        ],
+        "trpLatCostWeightPositionViolation": 225.0,
+        "trpLatCostWeightPositionViolationScaling_axis_x": [
+            -0.2,
+            -0.1,
+            0.0,
+            0.1,
+            0.2
+        ],
+        "trpLatCostWeightPositionViolationScaling_axis_y": [
+            0.2,
+            0.3,
+            0.7,
+            0.95,
+            1.0
+        ],
+        "trpLatCostWeightPosition_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightPosition_axis_y": [
+            10.0,
+            9.5,
+            8.0,
+            6.0,
+            4.0
+        ],
+        "trpLatCostWeightVehicleJerkConsistency_axis_x": [
+            0.0,
+            5.0,
+            10.0,
+            20.0,
+            30.0,
+            40.0
+        ],
+        "trpLatCostWeightVehicleJerkConsistency_axis_y": [
+            120.0,
+            100.0,
+            60.0,
+            50.0,
+            75.0,
+            80.0
+        ],
+        "trpLatCostWeightVelocity_axis_x": [
+            0.0,
+            0.2,
+            0.5,
+            1.0,
+            5.0
+        ],
+        "trpLatCostWeightVelocity_axis_y": [
+            7.0,
+            8.0,
+            10.0,
+            12.0,
+            14.0
+        ],
+        "trpLatCurveCuttingAccelerationGain": 0.03,
+        "trpLatDetectDrivingTaskChangeVelocityLimit": 5.0,
+        "trpLatDisConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatDisConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatDriverInteractionRampDown": 2.0,
+        "trpLatDriverInteractionRampUp": 0.5,
+        "trpLatJerkConstrain_axis_x": [
+            0.0,
+            0.000001
+        ],
+        "trpLatJerkConstrain_axis_y": [
+            1.0,
+            0.0
+        ],
+        "trpLatLateralAccelerationConstraintVx_axis_x": [
+            15.67,
+            17.67,
+            26.78,
+            28.78,
+            35.11,
+            37.11
+        ],
+        "trpLatLateralAccelerationConstraintVx_axis_y": [
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0
+        ],
+        "trpLatLateralJerkConstraint": 1.8,
+        "trpLatLimitedRefLineJerkReduction": 1.0,
+        "trpLatMaxAllowedDeviationDriverInteraction_axis_x": [
+            0.0,
+            0.25,
+            0.5,
+            0.75,
+            1.0
+        ],
+        "trpLatMaxAllowedDeviationDriverInteraction_axis_y": [
+            1.0,
+            1.0,
+            0.7,
+            0.5,
+            0.0
+        ],
+        "trpLatMaxAllowedDeviationFactorRateLimDown": 10.0,
+        "trpLatMaxAllowedDeviationFactorRateLimUp": 10.0,
+        "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_x": [
+            -0.3,
+            -0.15,
+            0.0,
+            0.15,
+            0.3
+        ],
+        "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_y": [
+            0.0,
+            0.0,
+            0.5,
+            1.0,
+            1.0
+        ],
+        "trpLatMaxAllowedDeviationVehicleSpeed_axis_x": [
+            0.0,
+            3.0,
+            5.0,
+            15.0,
+            50.0
+        ],
+        "trpLatMaxAllowedDeviationVehicleSpeed_axis_y": [
+            0.0,
+            0.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trpLatMaxUnlimitedRefLineJerk": 100.0,
+        "trpLatObstacleAdditionalSafetyDistanceLat": 0.0,
+        "trpLatObstacleAdditionalSafetyDistanceLong": 0.0,
+        "trpLatPositionScalingViaDriverInteraction_axis_x": [
+            0.1,
+            1.0
+        ],
+        "trpLatPositionScalingViaDriverInteraction_axis_y": [
+            1.0,
+            0.5
+        ],
+        "trpLatRefLineJerkThreshold": 10.0,
+        "trpLatRefLineLateralJumpThreshold": 0.1,
+        "trpLatSafetyDistancePositionConstraint": 0.7,
+        "trpLatSmoothFadeIn": true,
+        "trpLatTargetPathAngleDiscontinuityThreshold": 0.05,
+        "trpLatTargetPathCurvatureDiscontinuityThreshold": 0.01,
+        "trpLatTargetPathDeltaPositionDiscontinuityThreshold": 0.1,
+        "trpLatTargetPathLateralAccelerationDiscontinuityThreshold": 0.5,
+        "trpLatTargetPathLateralJerkDiscontinuityThreshold": 1.0,
+        "trpLatVegoMinTrajCalc": 15.0,
+        "trpLatVelocityScalingViaDriverInteraction_axis_x": [
+            0.1,
+            1.0
+        ],
+        "trpLatVelocityScalingViaDriverInteraction_axis_y": [
+            1.0,
+            1.5
+        ],
+        "trpLatVyDiffMax_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "trpLatVyDiffMax_axis_y": [
+            0.05,
+            0.2,
+            0.5
+        ],
+        "trpLatWeightC0_axis_x": [
+            5.0,
+            10.0,
+            15.0
+        ],
+        "trpLatWeightC0_axis_y": [
+            0.6,
+            0.3,
+            0.3
+        ],
+        "trpLatWeightC1_axis_x": [
+            5.0,
+            10.0,
+            15.0
+        ],
+        "trpLatWeightC1_axis_y": [
+            1.2,
+            0.75,
+            0.85
+        ],
+        "trpLatWeightC2_axis_x": [
+            1.0,
+            2.0,
+            5.0
+        ],
+        "trpLatWeightC2_axis_y": [
+            5.0,
+            1.0,
+            1.0
+        ],
+        "trpLatYDiffMaxFromAcceleration_axis_x": [
+            0.2,
+            10.0
+        ],
+        "trpLatYDiffMaxFromAcceleration_axis_y": [
+            10.0,
+            10.0
+        ],
+        "trpLatYDiffMax_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "trpLatYDiffMax_axis_y": [
+            0.05,
+            0.2,
+            0.5
+        ]
+    },
+    "drv_EmgParam_acf_abd": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "ABDALowerComfBandMinForAcceleration": 0.1,
+        "ABDaDtLowerLimitAxvCv": -5.0,
+        "ABDaDtLowerLimitBrakeOnly": -1.5,
+        "ABDaDtUpperLimitAxvCv": 2.0,
+        "ABDaDtUpperLimitAxvCvVLow": 1.5,
+        "ABDaDtUpperLimitConst": 1.5,
+        "ABDaLowerLimitAxvCvHighSpeed": -3.5,
+        "ABDaLowerLimitAxvCvLowSpeed": -5.0,
+        "ABDaMinPropulsion": 0.35,
+        "ABDaUpLimMinValuePayload": 0.33,
+        "ABDaUpLimMinValueSlope": 0.15,
+        "ABDaUpperLimitAxvCvBrakeOnly": 0.0,
+        "ABDaxvReductionSlopeXAxis": [
+            -2.0,
+            -0.7,
+            -0.2,
+            0.0,
+            0.2,
+            1.0,
+            2.0
+        ],
+        "ABDfak1uAUpperLimitTrailer": 0.85,
+        "ABDfak1uMaxUtilizationProp": 0.65,
+        "ABDfak2uReductionPayloadYAxis": [
+            1.0,
+            0.75,
+            0.45
+        ],
+        "ABDfak2uReductionSlopeYAxis": [
+            0.2,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.5,
+            0.7
+        ],
+        "ABDmReductionPayloadXAxis": [
+            400.0,
+            800.0,
+            3000.0
+        ],
+        "ABDtDecRelADtUpperLimit": 0.55,
+        "ABDtMaxADtUpperLimitVLow": 1.2,
+        "ABDtReleaseDecelerationTo0XAxis": [
+            4.0,
+            6.0
+        ],
+        "ABDtReleaseDecelerationTo0YAxis": [
+            0.55,
+            0.55
+        ],
+        "ABDvADtLimitDriveOffActive": 4.0,
+        "ABDvADtLimitDriveOffInactive": 6.0,
+        "ABDvALowerLimitAxvCvHigh": 20.0,
+        "ABDvALowerLimitAxvCvLow": 10.0,
+        "ABDvMaxNoAReductionSlope": 0.0,
+        "ABDvMinFullAReductionSlope": 9.0,
+        "ABDvTMaxADtLimitActive": 20.0,
+        "ABDvTMaxADtLimitInactive": 27.0
+    },
+    "drv_EmgParam_acf_adc": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "aDtUpperLimitAccelerationAndAPPos4JerkLimitation2D_axis_x": [
+            0.0,
+            10.0,
+            30.0,
+            50.0,
+            70.0,
+            99.0
+        ],
+        "aDtUpperLimitAccelerationAndAPPos4JerkLimitation2D_axis_y": [
+            -4.0,
+            -3.0,
+            -2.0,
+            -0.7,
+            -0.2,
+            0.0
+        ],
+        "aDtUpperLimitAccelerationAndAPPos4JerkLimitation2D_axis_z": [
+            1.5,
+            1.5,
+            1.0,
+            0.5,
+            0.5,
+            0.5,
+            4.0,
+            4.0,
+            3.0,
+            3.0,
+            3.0,
+            2.0,
+            5.0,
+            5.0,
+            4.0,
+            4.0,
+            3.0,
+            2.5,
+            5.0,
+            5.0,
+            5.0,
+            4.0,
+            4.0,
+            3.0,
+            6.0,
+            6.0,
+            5.0,
+            4.0,
+            4.0,
+            4.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0,
+            5.0,
+            5.0
+        ],
+        "aDtUpperLimitCurve4JerkLimitation1D_axis_x": [
+            0.0,
+            1.3
+        ],
+        "aDtUpperLimitCurve4JerkLimitation1D_axis_y": [
+            12.0,
+            0.8
+        ],
+        "aDtUpperLimitSteeringAngle4JerkLimitation1D_axis_x": [
+            0.0,
+            0.3,
+            0.7,
+            2.0
+        ],
+        "aDtUpperLimitSteeringAngle4JerkLimitation1D_axis_y": [
+            12.0,
+            3.0,
+            1.2,
+            1.2
+        ],
+        "aDtUpperLimitVelocity4JerkLimitation1D_axis_x": [
+            0.0,
+            2.0,
+            7.5,
+            13.9,
+            22.2,
+            27.8
+        ],
+        "aDtUpperLimitVelocity4JerkLimitation1D_axis_y": [
+            12.0,
+            2.0,
+            2.5,
+            2.5,
+            3.0,
+            3.0
+        ],
+        "acceleratorPedalDependentParamFOCaApproachActivation1D_axis_x": [
+            10.0,
+            30.0
+        ],
+        "acceleratorPedalDependentParamFOCaApproachActivation1D_axis_y": [
+            -0.25,
+            -0.6
+        ],
+        "acceleratorPedalDependentParamFOCaApproachEnsured1D_axis_x": [
+            10.0,
+            30.0
+        ],
+        "acceleratorPedalDependentParamFOCaApproachEnsured1D_axis_y": [
+            -0.6,
+            -1.6
+        ],
+        "acceleratorPedalDependentParamMClose1D_axis_x": [
+            5.0,
+            40.0,
+            60.0,
+            75.0
+        ],
+        "acceleratorPedalDependentParamMClose1D_axis_y": [
+            0.25,
+            0.45,
+            0.55,
+            0.8
+        ],
+        "axvCvOffset4JerkLimit": 1.5,
+        "fak1uMCloseRecalcLwrGrdt": 0.015
+    },
+    "drv_EmgParam_acf_adcDDesired": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "FOCdDesiredSmoothingEnabled": true,
+        "FOCdDesiredSubtraction1D_axis_x": [
+            0.0,
+            1.4,
+            4.0,
+            11.0,
+            16.6,
+            60.0
+        ],
+        "FOCdDesiredSubtraction1D_axis_y": [
+            2.0,
+            4.2,
+            4.2,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "FOCdDesiredSubtractionDeltaMax": 0.2,
+        "FOCdDesiredSubtractionaxvFiltThreshold": -0.7,
+        "FOCdDesiredvxvRefThreshold": 0.5,
+        "FOCdImmerseMinCurve1D_axis_x": [
+            0.0,
+            1.3,
+            10.0,
+            23.0,
+            36.0
+        ],
+        "FOCdImmerseMinCurve1D_axis_y": [
+            1.8,
+            2.0,
+            5.3,
+            13.0,
+            19.5
+        ],
+        "FOCdImmerseSubtraction1DCurve_axis_x": [
+            0.0,
+            1.3,
+            11.0,
+            25.0,
+            35.0,
+            60.0
+        ],
+        "FOCdImmerseSubtraction1DCurve_axis_y": [
+            0.0,
+            0.3,
+            3.0,
+            18.1,
+            25.9,
+            40.0
+        ],
+        "FOCdImmerseSubtractionFactorCurveRampOutGrdt": 0.1,
+        "FOCdImmerseSubtractionFactorCutInMap2D_axis_x": [
+            20.0,
+            40.0,
+            60.0,
+            80.0,
+            100.0,
+            120.0,
+            140.0
+        ],
+        "FOCdImmerseSubtractionFactorCutInMap2D_axis_y": [
+            -16.0,
+            -14.0,
+            -12.0,
+            -10.0,
+            -8.0,
+            -6.0,
+            -4.0,
+            -2.0,
+            0.0
+        ],
+        "FOCdImmerseSubtractionFactorCutInMap2D_axis_z": [
+            0.9999,
+            0.9999,
+            0.8,
+            0.8,
+            0.4,
+            0.2,
+            0.2,
+            0.0,
+            0.0,
+            0.9999,
+            0.9999,
+            0.8,
+            0.8,
+            0.4,
+            0.2,
+            0.2,
+            0.0,
+            0.0,
+            0.8,
+            0.8,
+            0.6,
+            0.4,
+            0.2,
+            0.2,
+            0.0,
+            0.0,
+            0.0,
+            0.6,
+            0.6,
+            0.4,
+            0.2,
+            0.2,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.4,
+            0.4,
+            0.2,
+            0.2,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.2,
+            0.2,
+            0.2,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "FOCdImmerseSubtractionFactorGPPosCurve1D_axis_x": [
+            5.0,
+            20.0,
+            40.0,
+            70.0
+        ],
+        "FOCdImmerseSubtractionFactorGPPosCurve1D_axis_y": [
+            0.0,
+            0.5,
+            0.7,
+            0.9999
+        ],
+        "FOCdImmerseSubtractionFactorTOAcclCurve1D_axis_x": [
+            -1.0,
+            -0.3
+        ],
+        "FOCdImmerseSubtractionFactorTOAcclCurve1D_axis_y": [
+            0.9999,
+            0.0
+        ]
+    },
+    "drv_EmgParam_acf_brakeDistanceControl": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "BDCNoRoll": false,
+        "BDCSafetyStopEnable": false,
+        "BDCaConvlo": 0.18,
+        "BDCaDtLowerLimit": -3.0,
+        "BDCaDtLowerLimitDyn": -5.0,
+        "BDCaDynProf": 5.0,
+        "BDCaLargeDecRestriction": -5.0,
+        "BDCaMax2stand": -0.3,
+        "BDCaMaxZAxis": [
+            -0.1,
+            -0.4,
+            -2.0,
+            0.0,
+            -0.2,
+            -1.0,
+            0.0,
+            -0.1,
+            -0.5
+        ],
+        "BDCaxvConstForStopMinDeltaForProfileRecalc": 0.0,
+        "BDCaxvConstForStopMinDeltaForProfileRecalcSO": 0.2,
+        "BDCaxvConstForStopMinForProfileRecalc": 3.0,
+        "BDCaxvMaxSO": -0.5,
+        "BDCaxvMinSO": -5.0,
+        "BDCaxvProfileMin": -5.0,
+        "BDCaxvRoadRollMin": 0.0,
+        "BDCaxvRoadRollSlope": 0.5,
+        "BDCaxvRoadSlopeActive": -1.2,
+        "BDCaxvRoadSlopeInactive": -0.7,
+        "BDCdMin4ProfileRecalc": 5.0,
+        "BDCdOptProf": 7.0,
+        "BDCdRollMaxDecToStop": 2.0,
+        "BDCdStandSSR_axis_y": [
+            4.5,
+            20.0
+        ],
+        "BDCdStandTLR_axis_y": [
+            4.5,
+            20.0
+        ],
+        "BDCdStand_axis_x": [
+            6.0,
+            10.0
+        ],
+        "BDCdStand_axis_y": [
+            4.5,
+            6.5
+        ],
+        "BDCdStandstillExpansionRoadSlope": 1.0,
+        "BDCdStandstillExpansionTauMax": 1.8,
+        "BDCdStandstillProfAdd": 0.6,
+        "BDCdStandstillProfMax": 5.8,
+        "BDCdStandstillProfMaxSSR": 15.0,
+        "BDCdStandstillProfMaxTLR": 15.0,
+        "BDCdStandstillProfMin": 3.8,
+        "BDCdStandstillRoll": 3.2,
+        "BDCdStandstillRollNarrowCorridor": 1.5,
+        "BDCdStandstillTolerance": 0.8,
+        "BDCdStop4ConstDecel": 2.0,
+        "BDCdTol2": 1.0,
+        "BDCdTolProfCrit": 0.6,
+        "BDCdTolProfMax": 0.8,
+        "BDCdminStop": -1.5,
+        "BDCdresXAxis": [
+            -0.5,
+            0.0,
+            0.8
+        ],
+        "BDCf4tStop": 1.3,
+        "BDCfak2Roll": 0.3,
+        "BDCfak2RollTol": 0.5,
+        "BDCfak2stand": 1.3,
+        "BDCtInitMax": 10.0,
+        "BDCtMinJerkCalc": 0.12,
+        "BDCtRollMin": 0.8,
+        "BDCtStopCheckProfileSSR": 10.0,
+        "BDCtStopCheckProfileTLR": 10.0,
+        "BDCtStopHoldTO": 4.0,
+        "BDCtStopMaxTO": 2.5,
+        "BDCtStopMinTO": 1.0,
+        "BDCtauMaxExpansion": 3.6,
+        "BDCtauMinExpansion": 1.0,
+        "BDCtaxvZOpre": 0.2,
+        "BDCvActRollSSR": 2.2,
+        "BDCvActRollTLR": 2.2,
+        "BDCvDecToSoftStop": 0.8,
+        "BDCvDecToStopMax": 1.2,
+        "BDCvDecToStopMin": 0.4,
+        "BDCvMax": 8.33,
+        "BDCvMaxEarlyProfile": 5.0,
+        "BDCvRefYAxis": [
+            0.0,
+            0.7,
+            5.5
+        ],
+        "BDCvRollHiSSR": 2.0,
+        "BDCvRollHiTLR": 2.0,
+        "BDCvRollLim": 1.4,
+        "BDCvRollMin": 0.4,
+        "BDCvRollSlope": 0.7,
+        "BDCvStartStop": 1.6,
+        "dStandstillProfAddSSR": 10.0,
+        "dStandstillProfAddTLR": 10.0,
+        "dStandstillTruckExtension": 1.2,
+        "vRollMinSSR": 1.67,
+        "vRollMinTLR": 1.67
+    },
+    "drv_EmgParam_acf_curveSpeedControl": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "CSCADeltaAbsAxvCvLowerBandMin": 0.3,
+        "CSCADeltaAbsAxvCvUpperBandMin": 0.2,
+        "CSCCSCfak2uReductionPayloadYAxis": [
+            1.0,
+            0.9,
+            0.83
+        ],
+        "CSCCSCmReductionPayloadXAxis": [
+            400.0,
+            800.0,
+            3000.0
+        ],
+        "CSCCSCtauKapPredictYAxisYAxis": [
+            0.2,
+            0.6,
+            0.5,
+            0.0,
+            0.0
+        ],
+        "CSCCSCvXAxisFortauKapPredictXAxis": [
+            5.0,
+            11.0,
+            18.0,
+            33.3,
+            55.5
+        ],
+        "CSCDynPOFollowingEnable": true,
+        "CSCRoundaboutTesting": false,
+        "CSCa32VdtDesMinRbtInflectPt": 10.0,
+        "CSCaDtCvArbitRbtExit": 0.2,
+        "CSCaDtLowerLimitAxvCv": -1.5,
+        "CSCaDtUpperLimitAxvCv": 1.0,
+        "CSCalp8PsiMinRbt": 0.5,
+        "CSCalpDtSteeringWheelMinRbtInflPt": 0.45,
+        "CSCalpWheelAngleMinRbtCircle": 0.05,
+        "CSCalpWheelAngleMinRbtInflPt": 0.02,
+        "CSCayAdaptionForLateralSlopeEnable": true,
+        "CSCayMaxAssistedYAxis": [
+            2.9,
+            2.6,
+            2.2,
+            2.0
+        ],
+        "CSCayMaxPO": 15.9,
+        "CSCfak16uTauPropCtrlMaxRedAccRbt": 10.0,
+        "CSCfak2uAyReductionTrailer": 0.95,
+        "CSCfak2uUseEVICurvature": 0.7,
+        "CSCfak4uAyMaxPO": 1.2,
+        "CSCfakMaxAyAdaption": 0.25,
+        "CSCkapMinCSCAyAdaption": 0.001,
+        "CSCtMaxRedAccRbt": 0.0,
+        "CSCtNoRedAccRbt": 3.0,
+        "CSCtProlongRbtFlagCleared": 3.0,
+        "CSCtRbtBlocked": 8.0,
+        "CSCtRbtExitPhaseMax": 2.0,
+        "CSCtRbtExitPhaseMin": 0.5,
+        "CSCtRbtInflectPt": 2.0,
+        "CSCtauFiltAyAdaption": 0.5,
+        "CSCtauLowPassKapTrajDt": 0.22,
+        "CSCtauLowPassKapTrajVHigh": 2.5,
+        "CSCtauLowPassKapTrajVLow": 0.1,
+        "CSCtauPropCtrlVDiffHighSpeed": 15.0,
+        "CSCtauPropCtrlVDiffLowSpeed": 3.2,
+        "CSCtauPropCtrlVDiffPO": 2.8,
+        "CSCvAxisForAyMaxAssistedXAxis": [
+            6.0,
+            12.0,
+            30.0,
+            55.0
+        ],
+        "CSCvDiffMinRedAccRbt": 1.0,
+        "CSCvMaxUseEVIAckermann": 30.0,
+        "CSCvMinUseEVICurvature": 40.0,
+        "CSCvRefTauHighSpeed": 40.0,
+        "CSCvRefTauLowSpeed": 15.0
+    },
+    "drv_EmgParam_acf_din": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "DINvDiffEndComfortFlags": 0.5,
+        "DINvDiffMaxNoActuatorDiscomfort": 3.3
+    },
+    "drv_EmgParam_acf_followControl": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "BDCStandingObjectEnable": false,
+        "BDCaxvProfileArr": [
+            -7.0,
+            -7.0,
+            -7.0
+        ],
+        "EnableWsosClosest": true,
+        "EnableWsosSecondClosest": true,
+        "FOCADeltaAbsAxvCvLowerBandMin": 0.0,
+        "FOCAxLowerLimitBasedDxForPartialReaction": [
+            72.0,
+            80.0,
+            88.0,
+            95.0,
+            100.0,
+            110.0,
+            120.0,
+            130.0
+        ],
+        "FOCAxLowerLimitBasedVxForPartialReaction": [
+            16.66,
+            18.05,
+            23.61,
+            26.38,
+            30.56,
+            36.11
+        ],
+        "FOCAxLowerLimitFRBPartialReaction": [
+            -5.0,
+            -3.5,
+            -2.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -5.0,
+            -4.5,
+            -3.0,
+            -0.5,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -5.0,
+            -4.5,
+            -4.0,
+            -2.0,
+            -1.0,
+            -0.5,
+            0.0,
+            0.0,
+            -5.0,
+            -4.5,
+            -4.0,
+            -4.0,
+            -3.0,
+            -2.0,
+            -0.5,
+            0.0,
+            -5.0,
+            -4.5,
+            -4.0,
+            -4.0,
+            -4.0,
+            -3.0,
+            -2.0,
+            -1.0,
+            -5.0,
+            -4.5,
+            -4.0,
+            -4.0,
+            -4.0,
+            -3.0,
+            -2.0,
+            -1.0
+        ],
+        "FOCAxvCvDriveoffExtendedThreshold": 0.0,
+        "FOCCutInObjectReactionEnable": true,
+        "FOCDiffDImmActDImmCritXAxis": [
+            2.0,
+            8.0
+        ],
+        "FOCFOCdxAxisFadeLCAYAxis": [
+            5.0,
+            30.8
+        ],
+        "FOCFOCdxAxisFadeMinLCAYAxis": [
+            5.0,
+            30.8
+        ],
+        "FOCFOCvAxisForFadeLCAXAxis": [
+            7.0,
+            44.0
+        ],
+        "FOCFOCvAxisForFadeMinLCAXAxis": [
+            7.0,
+            44.0
+        ],
+        "FOCFarRangePartialBrake_Enable": false,
+        "FOCJerkLowerLimitBasedDxForPartialReactionXAxis": [
+            80.0,
+            90.0,
+            100.0,
+            110.0,
+            120.0,
+            130.0
+        ],
+        "FOCJerkLowerLimitBasedDxForPartialReactionYAxis": [
+            -3.0,
+            -3.0,
+            -2.0,
+            -1.5,
+            -1.0,
+            -0.5
+        ],
+        "FOCRSOSDeactAlwaysByClosePO0": false,
+        "FOCRSOSJerkIntpolOutInactState": true,
+        "FOCRSOSaxvCvArbitratedMaxInterpol": 0.3,
+        "FOC_SO_Enable": true,
+        "FOC_SO_aDtLowerLimitForPartialReaction": -2.0,
+        "FOC_SO_axvCvTargetForPartialReaction": -0.75,
+        "FOC_SO_dxvStoppingDistance": 3.0,
+        "FOC_SO_tPredict4vxvRefPredict": 0.5,
+        "FOCaApproachActivation": -0.25,
+        "FOCaApproachEnsured": -1.0,
+        "FOCaDeltaComfortBandLostTar": 0.5,
+        "FOCaDtAccVLo": -3.5,
+        "FOCaDtFadeIntCatchUp": -0.04,
+        "FOCaDtFastIntCatchUp": 0.05,
+        "FOCaDtHardJerk": -3.0,
+        "FOCaDtIntCatchUp": 0.03,
+        "FOCaDtIntCatchUpTauMin": 0.02,
+        "FOCaDtIntCrit": -0.08,
+        "FOCaDtIntPlusAdapt": 0.2,
+        "FOCaDtIntPlusDyn": 1.8,
+        "FOCaDtIntPlusFade": -0.15,
+        "FOCaDtIntPlusFall": -0.5,
+        "FOCaDtIntPlusRise": 0.4,
+        "FOCaDtIntRise": 0.03,
+        "FOCaDtIntegralFall": -0.05,
+        "FOCaDtIntegralFallComfort": -0.03,
+        "FOCaDtIntegralFallSlow": -0.015,
+        "FOCaDtIntegralRise": 0.04,
+        "FOCaDtIntegralRiseFast": 0.25,
+        "FOCaDtIntegralRiseSlow": 0.025,
+        "FOCaDtLowLimDynVHi": -1.2,
+        "FOCaDtLowLimDynVLo": -1.2,
+        "FOCaDtLowLimMaut": -2.5,
+        "FOCaDtLowLimMaxVHi": -0.6,
+        "FOCaDtLowLimMinVLo": -2.8,
+        "FOCaDtLowLimUpLimPO2": -0.6,
+        "FOCaDtLowerLimitAxvCvLostTar": -1.0,
+        "FOCaDtLowerLimitLowerLimit": -5.0,
+        "FOCaDtLowerLimitSSR": -2.0,
+        "FOCaDtLowerLimitTLR": -2.0,
+        "FOCaDtLowerLimitUpperLimit": -0.2,
+        "FOCaDtRSOSLowerJerkIntpolStart": -0.1,
+        "FOCaDtRSOSLowerJerkLimit": -0.5,
+        "FOCaDtRSOSUpperJerkInpolStart": 0.1,
+        "FOCaDtRSOSUpperJerkLimit": 0.5,
+        "FOCaDtSensObjMaut": -4.0,
+        "FOCaDtSoftJerk": -0.2,
+        "FOCaDtStartUp": 1.7,
+        "FOCaDtUpperLimitAxvCvLostTar": 2.0,
+        "FOCaDtUpperLimitLowerLimit": 0.6,
+        "FOCaDtUpperLimitSSR": 2.0,
+        "FOCaDtUpperLimitTLR": 2.0,
+        "FOCaDtUpperLimitUpperLimit": 1.0,
+        "FOCaDtsqrAccVLo": -5.0,
+        "FOCaLowerLimitAxvCvLostTarget": -3.5,
+        "FOCaLowerLimitFollow": -1.3,
+        "FOCaLowerLimitPO1DuringPO0CutOutvHigh": -1.0,
+        "FOCaLowerLimitPO1DuringPO0CutOutvLow": -2.0,
+        "FOCaLowerLimitPO2vHigh": -0.5,
+        "FOCaLowerLimitPO2vLow": -1.0,
+        "FOCaLowerLimitPartialReactionSSR": -1.0,
+        "FOCaLowerLimitPartialReactionTLR": -1.0,
+        "FOCaRefMaut": 0.4,
+        "FOCaRefNegJam": -1.3,
+        "FOCaRefPosJam": 0.5,
+        "FOCaSensObjMaut": 0.0,
+        "FOCaSensObjMautHi": -1.0,
+        "FOCaSensObjMautLo": -0.2,
+        "FOCaUpperLimitAxvCvLostTarget": 0.2,
+        "FOCaWidthComfortBandPO": 0.2,
+        "FOCaxvAccVLo": 0.3,
+        "FOCaxvBandGreen": 0.5,
+        "FOCaxvCvBandMax": -1.0,
+        "FOCaxvCvBandMin": -2.0,
+        "FOCaxvCvChangeForCIOMin": -0.5,
+        "FOCaxvCvEarlyInt": -0.08,
+        "FOCaxvCvInt": -0.2,
+        "FOCaxvCvInt0": -0.2,
+        "FOCaxvCvIntegral": -1.8,
+        "FOCaxvCvMinEarlyInt": -0.5,
+        "FOCaxvCvStartUp": 0.2,
+        "FOCaxvDelIntPlus": 0.8,
+        "FOCaxvDeltaFadeLCA": 1.2,
+        "FOCaxvDeltaFadeMinLCA": 0.3,
+        "FOCaxvDeltaFiltDyn": -1.0,
+        "FOCaxvDeltaFiltHys": 0.4,
+        "FOCaxvDeltaFiltMax": -0.5,
+        "FOCaxvDeltaTargetLCA": 0.5,
+        "FOCaxvDeltaTargetSpeedUpCutOut": 1.5,
+        "FOCaxvDeltaTargetSpeedUpLca": 0.5,
+        "FOCaxvDeltaTargetSpeedUpOvertake": 1.5,
+        "FOCaxvFadeMinLCA": -2.5,
+        "FOCaxvFadeThresholdCutOut": -2.8,
+        "FOCaxvFadeThresholdLca": -1.5,
+        "FOCaxvFadeThresholdOvertake": -2.5,
+        "FOCaxvFastIntPlus": 0.7,
+        "FOCaxvFiltHold": -0.9,
+        "FOCaxvFiltSensDyn": 0.5,
+        "FOCaxvFiltSensZero": 4.0,
+        "FOCaxvHardDec": -2.0,
+        "FOCaxvIntFast": 0.2,
+        "FOCaxvIntInitValue": 0.0,
+        "FOCaxvIntLowerLimit": -0.5,
+        "FOCaxvIntRise": -0.1,
+        "FOCaxvIntUpperLimit": 1.2,
+        "FOCaxvLowerLimitCutInObj": -0.5,
+        "FOCaxvLowerLimitRSOS": -3.0,
+        "FOCaxvMaxIntCatchUp": 0.4,
+        "FOCaxvMaxIntCatchUpJam": 0.2,
+        "FOCaxvMaxIntGreen": 0.5,
+        "FOCaxvMaxIntJam": 0.3,
+        "FOCaxvMaxIntLowSpeedJam": 0.1,
+        "FOCaxvNegIntCatchUp": -0.1,
+        "FOCaxvNegIntPlus": -0.5,
+        "FOCaxvPosIntDyn": 0.3,
+        "FOCaxvPosIntPlus": 0.5,
+        "FOCaxvReleaseIntPlus": 0.3,
+        "FOCaxvSoftDec": -0.8,
+        "FOCaxvTOInt": 0.2,
+        "FOCaxvTargetMaxSpeedUpCutOut": 0.7,
+        "FOCaxvTargetMaxSpeedUpLca": -0.3,
+        "FOCaxvTargetMaxSpeedUpOvertake": 1.6,
+        "FOCaxvTolaFiltMax": 0.2,
+        "FOCaxvTolaFiltZero": 0.7,
+        "FOCcutInImmerse_Enable": true,
+        "FOCcutInImmerse_fak2uDact2Dset": 1.0,
+        "FOCcutInImmerse_tPredVRel": 1.0,
+        "FOCcutInImmerse_vMinRel": 0.0,
+        "FOCcutInImmerse_vMinRelPred": 0.0,
+        "FOCdCalcMinYAxis": [
+            1.5,
+            3.5
+        ],
+        "FOCdDelIntCatchUp": 4.5,
+        "FOCdDelIntFast": 1.5,
+        "FOCdDelIntegralLowSpeed": -2.5,
+        "FOCdDesRSOS": 25.0,
+        "FOCdDesiredLowerLimit": 2.0,
+        "FOCdDesiredZAxis": [
+            5.0,
+            10.0,
+            18.0,
+            23.0,
+            29.0,
+            58.0,
+            6.0,
+            15.0,
+            42.0,
+            70.0,
+            126.0,
+            140.0
+        ],
+        "FOCdFilDyn": 6.0,
+        "FOCdImmerseCritMax": 30.0,
+        "FOCdImmerseCritMin": 7.0,
+        "FOCdImmerseMinYAxis": [
+            1.8,
+            2.0,
+            6.5,
+            13.0,
+            19.5
+        ],
+        "FOCdImmerseOffsetForTLRSSR": 0.0,
+        "FOCdImmerseZAxis": [
+            5.0,
+            8.5,
+            17.0,
+            22.0,
+            28.0,
+            38.0,
+            5.5,
+            12.5,
+            26.0,
+            40.0,
+            70.0,
+            75.0
+        ],
+        "FOCdIntegralInitOffset": 2.0,
+        "FOCdMaxPOSuppressRSOS": 0.0,
+        "FOCdMaxRSOS": 150.0,
+        "FOCdMinStartUp": 1.5,
+        "FOCdNoPosAcceleration": -512.0,
+        "FOCdOffNoJamGreen": 0.0,
+        "FOCdPOMinStartUpCond": 2.0,
+        "FOCdPOMinStartUpCondWithPo1": 1.5,
+        "FOCdPONoRollStartUpCond": 5.0,
+        "FOCdSDCalcLimit": 1.0,
+        "FOCdSensObjMautHi": 10.0,
+        "FOCdSensObjMautLo": 6.0,
+        "FOCdSensObjMautMax": 35.0,
+        "FOCdSetSmoothGradientNeg": -10.0,
+        "FOCdSetSmoothGradientPos": 10.0,
+        "FOCdStandstill": 3.2,
+        "FOCdTauVAcc": 3.0,
+        "FOCdThresClosestToSecondClosestObjectDriveOff": 3.0,
+        "FOCdTolAddGreen": 1.0,
+        "FOCdTolJamGreen": 6.0,
+        "FOCdTolMaxGreen": 50.0,
+        "FOCdTolOffGreen": 0.2,
+        "FOCfak16uTauVGap": 1.5,
+        "FOCfak1UWDDesiredCharARegardMax": 0.5,
+        "FOCfak1UWDDesiredCharARegardMin": 0.0,
+        "FOCfak1sAxvIntFullInitValue": 0.5,
+        "FOCfak1sDDesIntSlow": 0.8,
+        "FOCfak1sDDesiredIntegral": 0.85,
+        "FOCfak1uDImmerseComfort": 0.5,
+        "FOCfak1uDImmerseGreen": 0.5,
+        "FOCfak1uMOpenTauGapFactor": 0.0,
+        "FOCfak1uVrApp": 0.25,
+        "FOCfak2sDDesIntCatchUp": 1.2,
+        "FOCfak2sIntFast": 1.1,
+        "FOCfak2uFilt": 0.2,
+        "FOCfak2uIntCrit": 0.4,
+        "FOCfak2uIntegral": 0.2,
+        "FOCfak2uTolMin": 0.5,
+        "FOCfak4uApproachControlGain": 1.0,
+        "FOCfak4uAxvIntDyn": 0.1,
+        "FOCfak4uAxvIntGreen": 0.3,
+        "FOCfak4uAxvIntPlusvMax": 0.4,
+        "FOCfak4uAxvIntPlusvMin": 0.2,
+        "FOCfak4uMOpenMin": 0.06,
+        "FOCfak4uNegDeltaVSmoothZone": 0.99,
+        "FOCfak4uPosDeltaVSmoothZone": 0.99,
+        "FOCfak4uRSOSDisblDistTO": 1.2,
+        "FOCredLightDistanceAddOn": 0.0,
+        "FOCswitchAxFilterStrategy_vAccAx": 1,
+        "FOCtADtLowerLimit": 0.8,
+        "FOCtADtLowerLimitPO2": 1.0,
+        "FOCtAxPOReactFull": 3.0,
+        "FOCtAxPOReactNone": 0.7,
+        "FOCtBuildUpFak2uDact2Dset": 1.0,
+        "FOCtFadeLCA": 2.5,
+        "FOCtFilDyn": 0.3,
+        "FOCtFilHold": 1.5,
+        "FOCtFilNorm": 0.6,
+        "FOCtGapSetDDesXAxis": [
+            0.9,
+            3.6
+        ],
+        "FOCtGapSetDImmXAxis": [
+            0.9,
+            3.6
+        ],
+        "FOCtIntCatchUp": 5.0,
+        "FOCtIntpolRSOSJerkLim": 5.0,
+        "FOCtJamAdapt": 1.0,
+        "FOCtJamReset": 4.0,
+        "FOCtMaxADtLowerLimit": 0.6,
+        "FOCtMaxDeactRSOSByPO0IfAct": 1.5,
+        "FOCtMaxIntPlus": 1.5,
+        "FOCtMaxSpeedUpCutOut": 1.5,
+        "FOCtMaxSpeedUpLca": 15.0,
+        "FOCtMaxSpeedUpOvertake": 60.0,
+        "FOCtMinRedReactForFOCT": 0.7,
+        "FOCtRSOSPredictOvertake": 3.0,
+        "FOCtRSOSSuspend": 1.0,
+        "FOCtReleaseFak2uDact2Dset": 5.0,
+        "FOCtReleaseFak2uDact2DsetCloseRange": 2.0,
+        "FOCtTOlostReactionImplausibleLimit": 5.0,
+        "FOCtTauMin4aFilt": 0.6,
+        "FOCtTauMin4aFiltApp": 1.8,
+        "FOCtTauMin4aFiltMax": 1.2,
+        "FOCtTauMin4aFiltUp": 0.9,
+        "FOCtTol": 30.0,
+        "FOCtVVehPredict": 5.0,
+        "FOCtauBandLo": 2.5,
+        "FOCtauBandMin": 2.0,
+        "FOCtauBandZero": 1.8,
+        "FOCtauCrit": 1.0,
+        "FOCtauDynVHi": 1.3,
+        "FOCtauDynVLo": 1.5,
+        "FOCtauGapCloseRange": 0.7,
+        "FOCtauGapGreen": 1.0,
+        "FOCtauGapGreenAppr": 1.0,
+        "FOCtauGapGreenGain": 3.0,
+        "FOCtauImmerseCrit": 0.5,
+        "FOCtauMaxVHi": 1.9,
+        "FOCtauMaxVrApp": 1.2,
+        "FOCtauMinCatchUp": 1.3,
+        "FOCtauMinVLo": 0.9,
+        "FOCtauMinVrApp": 0.9,
+        "FOCtauPOReactFullvHi": 0.4,
+        "FOCtauPOReactFullvLo": 1.2,
+        "FOCtauPOReactNonevHi": 2.0,
+        "FOCtauPOReactNonevLo": 3.5,
+        "FOCtauPt1Slow_vAccAx": 0.2,
+        "FOCtauTolGreen": 0.7,
+        "FOCtauVAccMin": 3.0,
+        "FOCtauVAccMinGreen": 3.5,
+        "FOCtauVDecMax": 4.5,
+        "FOCtauVDecMin": 1.4,
+        "FOCtauVGreenVHi": 8.0,
+        "FOCtauVGreenVLo": 4.0,
+        "FOCtauVMaxOffset": 3.5,
+        "FOCtauVVRelPosDeltaSpeed": 7.0,
+        "FOCtauVVRelPosRSOSMin": 7.0,
+        "FOCvAbsNeighborObjectXAxis": [
+            0.0,
+            19.0,
+            22.2
+        ],
+        "FOCvBandLo": 20.0,
+        "FOCvDiffNegDeltaVSmoothZone": -1.0,
+        "FOCvDiffPosDeltaVSmoothZone": 1.0,
+        "FOCvEgoXAxis": [
+            0.0,
+            1.3,
+            10.0,
+            23.0,
+            36.0
+        ],
+        "FOCvHiPOReact": 33.0,
+        "FOCvHighADtLowLim": 27.0,
+        "FOCvHighALowerLimitPO2": 55.5555,
+        "FOCvHighMClose": 10.0,
+        "FOCvHighTauV": 26.0,
+        "FOCvHighvOpen": 26.0,
+        "FOCvHystFollowToPassRSOS": -2.0,
+        "FOCvImmerseComfort": 1.0,
+        "FOCvJamDelta": 1.2,
+        "FOCvJamIntPlus": 11.0,
+        "FOCvJamMin": 0.4,
+        "FOCvLimiterThreshold": 0.0,
+        "FOCvLoPOReact": 16.0,
+        "FOCvLowADtLowLim": 20.0,
+        "FOCvLowALowerLimitPO2": 13.889,
+        "FOCvLowMClose": 0.0,
+        "FOCvLowSpeedJam": 7.0,
+        "FOCvLowTauV": 16.0,
+        "FOCvLowvOpen": 16.0,
+        "FOCvMaxIntDyn": 22.22,
+        "FOCvMaxIntGrad": 1.0,
+        "FOCvMaxIntPlus": 16.0,
+        "FOCvMaxIntegralInit": 20.0,
+        "FOCvMaxStartUp": 4.0,
+        "FOCvMaxVrApp": 5.0,
+        "FOCvMinCalcTTC": 0.1,
+        "FOCvMinFilApp": 8.0,
+        "FOCvMinFilDyn": 5.0,
+        "FOCvMinImmerseComfort": 15.0,
+        "FOCvMinIntPlus": 4.0,
+        "FOCvMinIntegral": 1.0,
+        "FOCvMinIntegralInit": 5.0,
+        "FOCvMinRSOS": 16.0,
+        "FOCvMinVrApp": 2.5,
+        "FOCvObjMaxVClose": 15.0,
+        "FOCvObjMinVClose": 10.0,
+        "FOCvRefMinCalcTauV": 2.0,
+        "FOCvRelMinStartUpCond": 0.4,
+        "FOCvRelMinStartUpCondWithPo1": 0.3,
+        "FOCvRelRSOSPredAct": -1.0,
+        "FOCvRelRSOSYAxis": [
+            -20.0,
+            -3.0,
+            0.0
+        ],
+        "FOCvSensObjMaut": 22.0,
+        "FOCvTMaxADtLimitActive": 20.0,
+        "FOCvTMaxADtLimitInactive": 27.0,
+        "FOCvTolJamNeg": 0.04,
+        "FOCvTolJamPos": 0.1,
+        "FOCvTolMaxJam": 12.0,
+        "FOCvTolResJam": 17.0,
+        "FOCvrFiltApp": -5.0,
+        "FOCvrIntCatchUp": 0.0,
+        "FOCvrIntCrit": -1.5,
+        "FOCvrIntDyn": 0.6,
+        "FOCvrIntPlus": 1.4,
+        "FOCvrIntRise": 0.8,
+        "FOCvrIntegral": -0.6,
+        "FOCvrJamIntPlus": 4.5,
+        "FOCvrMaxIntInit": -0.2,
+        "FOCvrMaxIntegral": 0.3,
+        "FOCvrMaxSlowInt": -0.1,
+        "FOCvrMaxVrApp": 0.0,
+        "FOCvrMinVrApp": -2.0,
+        "FOCvrTol": 0.2,
+        "FOCvrTolAdd": 0.5,
+        "FOCvxvPOGreenFullTolerance": -2.0,
+        "FOCvxvPOGreenNoTolerance": -6.0,
+        "FOCvxvRefDDesYAxis": [
+            0.0,
+            5.0,
+            15.0,
+            23.0,
+            35.0,
+            70.0
+        ],
+        "FOCvxvRefYDImmYAxis": [
+            0.0,
+            5.0,
+            15.0,
+            23.0,
+            35.0,
+            70.0
+        ],
+        "FOCvxvStartUp": 0.1,
+        "aDtLowerJerkLimitDeltaSpeed": -1.5,
+        "aDtLowerJerkLimitNarrowingCorridor": -1.5,
+        "aDtLowerLimitLowerLimitNotOwnLaneObj": -5.0,
+        "axvDeltaTargetEsaSlow": 16.0,
+        "axvLowerLimitDeltaSpeed": -2.5,
+        "axvLowerLimitNarrowingCorridor": -2.5,
+        "dDesiredOffsetForDeltaSpeedControl": 10.0,
+        "dImmComfortDriverOverrideEnable": true,
+        "dImmerseOffsetForDeltaSpeedControl": -2.0,
+        "dSlowDownMinForDeltaSpeed": 5.0,
+        "dSlowDownMinTLRSSR": 2.0,
+        "deadTime": 0.5,
+        "distanceMinForEsaNlaObj": 8.0,
+        "enableRestrictionHandling": true,
+        "facVRelReductionForDeltaSpeedApproach": 0.033,
+        "speedUpAbortionDistFadeOutEnabled": false,
+        "speedUpEsaAtLaneChangeSlowEnabled": true,
+        "tADtLowerLimitNotOwnLaneObj": 0.8,
+        "tPredictDactForDeltaSpeedFollow": 2.0,
+        "tTauGapForSpeedUpAxvApproachFadeOut": -0.1,
+        "tauGapForDImmerseComfortSpeedUpReinit": 0.8,
+        "timeGapDesiredForTargetLaneReaction": -0.1,
+        "timeGapImmerseForEsaNlaObj": 0.4,
+        "vxMaxForUsingEgoDirection": 0.5,
+        "vxMinForUsingPODirection": 1.0,
+        "weightCentripetalTermForPoAxAbs": 1.0,
+        "weightDyForPoDistance": 0.0,
+        "weightManhattanAgainstEuclideanDistance": 0.5,
+        "weightPoAyForAAbs": 1.0,
+        "weightPsiDtForPoVRel": 1.0,
+        "weightVyForPoVRel": 1.0
+    },
+    "drv_EmgParam_acf_followControlADC": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "BDCdStandstillExpansionRoadSlope": 0.0,
+        "BDCdStandstillExpansionTauMax": 0.0,
+        "BDCdStandstillRoll": 3.6,
+        "BDCdStandstillTolerance": 0.5,
+        "BDCfak2Roll": 0.8,
+        "BDCtRollMin": 1.2,
+        "BDCvRollMin": 0.5,
+        "BDCvRollSlope": 0.9,
+        "FOCaCloseMin": -1.3,
+        "FOCaDtHardJerk": -3.5,
+        "FOCaDtLowLimDynVHi": -3.5,
+        "FOCaDtLowLimDynVLo": -3.5,
+        "FOCaDtLowLimMaxVHi": -1.3,
+        "FOCaDtLowLimMinVLo": -4.0,
+        "FOCaDtLowLimUpLimPO2": -1.2,
+        "FOCaDtLowerLimitLowerLimit": -4.5,
+        "FOCaDtSoftJerk": -1.0,
+        "FOCaDtUpperLimitUpperLimit": 2.0,
+        "FOCaLowerLimitFollow": -1.5,
+        "FOCaLowerLimitPO2vHigh": -0.3,
+        "FOCaLowerLimitPO2vLow": -0.5,
+        "FOCaxvCvStartUp": 0.25,
+        "FOCaxvDeltaTargetSpeedUpOvertake": 2.5,
+        "FOCaxvHardDec": -1.8,
+        "FOCaxvSoftDec": -0.3,
+        "FOCdDesiredZAxis": [
+            3.5,
+            5.0,
+            9.5,
+            12.0,
+            13.5,
+            18.0,
+            3.5,
+            6.5,
+            18.0,
+            30.5,
+            39.0,
+            60.0,
+            5.5,
+            10.0,
+            27.0,
+            69.0,
+            93.0,
+            145.0
+        ],
+        "FOCdImmerseMinYAxis": [
+            1.8,
+            2.0,
+            6.5,
+            13.0,
+            19.5
+        ],
+        "FOCdImmerseZAxis": [
+            3.0,
+            4.5,
+            9.0,
+            9.5,
+            10.5,
+            15.0,
+            4.0,
+            6.0,
+            21.0,
+            61.5,
+            84.0,
+            132.0
+        ],
+        "FOCfak16uTauVGap": 1.7,
+        "FOCfak1uMCloseHigh": 0.25,
+        "FOCfak1uMCloseLow": 0.45,
+        "FOCfak1uVrApp": 0.0,
+        "FOCfak4uApproachControlGain": 1.0,
+        "FOCfak4uNegDeltaVSmoothZone": 0.5,
+        "FOCfak4uPosDeltaVSmoothZone": 0.5,
+        "FOCtADtLowerLimit": 0.9,
+        "FOCtADtLowerLimitPO2": 1.5,
+        "FOCtADtUpperLimit": 0.9,
+        "FOCtAxPOReactFull": 2.5,
+        "FOCtAxPOReactNone": 0.8,
+        "FOCtGapSetDDesXAxis": [
+            0.25,
+            1.0,
+            2.6
+        ],
+        "FOCtGapSetDImmXAxis": [
+            0.25,
+            2.6
+        ],
+        "FOCtMaxADtLowerLimit": 1.1,
+        "FOCtMaxIntPlus": 0.25,
+        "FOCtauDynVHi": 1.0,
+        "FOCtauDynVLo": 2.0,
+        "FOCtauMaxVHi": 1.7,
+        "FOCtauMinVLo": 1.6,
+        "FOCtauPOReactFullvHi": 1.4,
+        "FOCtauPOReactFullvLo": 1.1,
+        "FOCtauPOReactNonevHi": 2.5,
+        "FOCtauPOReactNonevLo": 4.0,
+        "FOCtauVAccMin": 1.7,
+        "FOCtauVDecMin": 1.9,
+        "FOCtauVMaxOffset": 0.7,
+        "FOCtauVVHigh": 3.0,
+        "FOCvCloseVObjMax": -2.4,
+        "FOCvCloseVObjMin": -2.4,
+        "FOCvDiffNegDeltaVSmoothZone": -0.3,
+        "FOCvDiffPosDeltaVSmoothZone": 0.2,
+        "FOCvEgoXAxis": [
+            0.0,
+            1.3,
+            10.0,
+            23.0,
+            36.0
+        ],
+        "FOCvFactorFak4uMOpen": 3.0,
+        "FOCvHighADtLowLim": 25.0,
+        "FOCvHighMClose": 10.0,
+        "FOCvHighvOpen": 26.0,
+        "FOCvJamIntPlus": 7.5,
+        "FOCvLimiterThreshold": -0.6,
+        "FOCvLowADtLowLim": 16.5,
+        "FOCvLowMClose": 0.352,
+        "FOCvLowTauV": 20.0,
+        "FOCvLowvOpen": 16.0,
+        "FOCvMaxIntegralInit": 20.0,
+        "FOCvMaxVrApp": 5.0,
+        "FOCvObjMaxVClose": 20.0,
+        "FOCvObjMinVClose": 10.0,
+        "FOCvOpenvHigh": 1.8,
+        "FOCvOpenvLow": 2.0,
+        "FOCvrMinVrApp": -2.0,
+        "FOCvxvRefDDesYAxis": [
+            0.0,
+            1.3,
+            11.0,
+            25.0,
+            35.0,
+            60.0
+        ],
+        "FOCvxvRefYDImmYAxis": [
+            0.0,
+            1.3,
+            11.0,
+            25.0,
+            35.0,
+            60.0
+        ]
+    },
+    "drv_EmgParam_acf_mix": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "MIXaDeltaAbsTlrSsrInCommandHyst": 0.3,
+        "MIXaDeltaMaxOCT": 1.0,
+        "MIXaDeltaMinOCT": 1.7,
+        "MIXaxvOffsetActivation4aDtUpperLimit": 0.7,
+        "MIXaxvOffsetEnsured4aDtUpperLimit": 0.2
+    },
+    "drv_EmgParam_acf_postproc": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "ThresholdAcfAxvCvStandstill": -0.5
+    },
+    "drv_EmgParam_acf_psc": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "PscADtPrebraking": -0.4,
+        "PscAHoldDeactivation": -0.1,
+        "PscAHoldLowerLim": -3.0,
+        "PscAMin": -2.2,
+        "PscAMinFaktorAHoldActivation": 3.0,
+        "PscAPrebraking": -0.3,
+        "PscActive": true,
+        "PscDeadTime": 0.4,
+        "PscDistanceTriggerRounaboutLogic": 10.0,
+        "PscJBrakeDecreaseAHolds": [
+            -4.0,
+            -0.2
+        ],
+        "PscJBrakeDecreaseJerks": [
+            3.0,
+            0.25
+        ],
+        "PscJBrakeIncreaseAHolds": [
+            -3.0,
+            -0.4
+        ],
+        "PscJBrakeIncreaseJerks": [
+            -3.0,
+            -0.2
+        ],
+        "PscPrebrakingDeltaVelocityPercentage": 15.0,
+        "PscReevaluatePrebrakingWhenOtherControllerInCommand": true,
+        "PscRoundaboutSmoothTransitionEnabled": true,
+        "PscSEndDevMaxForActivation": 1.0,
+        "PscSEndDevTolerance": 0.1,
+        "PscTGainDecreaseCorr": 1.0,
+        "PscTimeTolerance": 0.3,
+        "PscUseAMinFaktorAHoldActivation": true,
+        "PscUseJerkLimitedForComparison": true,
+        "PscUseJerkLimitedOutput": false,
+        "PscVActivationTolerance": 0.8,
+        "SdpJBrakeDecreaseToHold": 3.0
+    },
+    "drv_EmgParam_acf_setSpeedControl": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "SLJMaxJMaxAxis": [
+            1.0,
+            1.0,
+            2.0,
+            4.0,
+            30.0,
+            30.0
+        ],
+        "SLJMaxVxRefAxis": [
+            0.0,
+            2.78,
+            5.56,
+            8.33,
+            30.0,
+            40.0
+        ],
+        "SLJMinCrit": -0.5,
+        "SLJMinJMinAxis": [
+            -1.0,
+            -3.0,
+            -4.0,
+            -6.0,
+            -8.0,
+            -10.0
+        ],
+        "SLJMinOffset": -0.5,
+        "SLJMinVxRefAxis": [
+            0.0,
+            0.5,
+            2.0,
+            3.0,
+            4.0,
+            5.0
+        ],
+        "SLVOffsetCrit": 0.5,
+        "SLaxTarLimMin": -3.0,
+        "SSCADeltaAbsAxvCvLowerBandMin": 0.2,
+        "SSCADeltaAbsAxvCvUpperBandMin": 0.2,
+        "SSCADtLowerLimitAxvCvComfortDeceleration": -0.3,
+        "SSCADtLowerLimitAxvCvResumeDelay": -3.5,
+        "SSCADtLowerLimitAxvCvSuspendDelay": -2.0,
+        "SSCADtLowerLimitUpperLimit": -0.4,
+        "SSCADtReleaseFreezed": 0.4,
+        "SSCADtReleaseFreezedMax": 0.7,
+        "SSCADtUpperLimitLowerLimit": 0.25,
+        "SSCResumeDelayEnable": true,
+        "SSCSuspendDelayEnable": true,
+        "SSCaDtReleaseFreezedMinVSetOffset": -0.7,
+        "SSCaDtReleaseFreezedVSetOffset": -0.4,
+        "SSCaLowBandUpLimComfortAccel": 0.15,
+        "SSCaUpBandLowLimComfortDecel": -0.2,
+        "SSCaUpperLimitAxvCv": 2.5,
+        "SSCaxvComfortDecelAllowed": 0.1,
+        "SSCaxvCvArbitratedNegativ": -0.3,
+        "SSCaxvCvArbitratedPositive": 0.3,
+        "SSCaxvcvAimAccelReleaseRampEnd": 0.1,
+        "SSCaxvcvAimDecelReleaseRampEnd": -0.1,
+        "SSCfak2UWAxvCvBandMaxAbsValue": 1.1,
+        "SSCfak2UWAxvCvBandMinAbsValue": 0.9,
+        "SSCtAdtaxvArbitratedNegativ": 1.5,
+        "SSCtAdtaxvArbitratedPositive": 0.5,
+        "SSCtauPosVDiffVSetOffset": 3.0,
+        "SSCvADtUpperLimit": 0.0,
+        "aDtReleaseFreezedDsetOffset": -0.4,
+        "aDtReleaseFreezedMinDsetOffset": -0.7,
+        "tauPosVDiffDsetOffset": 3.0
+    },
+    "drv_EmgParam_acf_stopDistancePlanner": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "SdpAHoldActivationThreshold": -0.3,
+        "SdpAHoldActivationThresholdLowSpeed": -0.3,
+        "SdpAHoldBrakeIncreaseLim": -0.2,
+        "SdpAHoldBrakeIncreaseLimRoll": -0.2,
+        "SdpAHoldBrakeIncreaseMin": -5.0,
+        "SdpAHoldBrakeIncreaseMin2": -4.0,
+        "SdpAHoldBrakeIncreaseMinRoll": -0.5,
+        "SdpAHoldInStandstill": -0.5,
+        "SdpAHoldMax": -0.2,
+        "SdpAHoldMin2BrakeDecrease": -1.9,
+        "SdpAHoldMinBrakeDecrease": -4.0,
+        "SdpAHoldToRollMin": -0.2,
+        "SdpAStop": 0.0,
+        "SdpAStopRoll": -0.3,
+        "SdpAxCreep": 0.0,
+        "SdpAxMaxRoll": 0.0,
+        "SdpAxvRoadSlopeActive": -1.2,
+        "SdpAxvRoadSlopeInactive": -0.7,
+        "SdpDStandstill": 3.2,
+        "SdpDStandstillExpansionRoadSlope": 1.0,
+        "SdpDStandstillExpansionTauMax": 1.8,
+        "SdpDStandstillMax": 5.8,
+        "SdpDStandstillNarrowCorridor": 1.5,
+        "SdpDStandstillTolerance": 0.1,
+        "SdpDeadTime": 0.4,
+        "SdpJBrakeDecreaseMax": 3.0,
+        "SdpJBrakeDecreaseMax2": 0.22,
+        "SdpJBrakeDecreaseMin": 0.1,
+        "SdpJBrakeDecreaseToHold": 3.0,
+        "SdpJBrakeDecreaseToRollLim": 0.2,
+        "SdpJBrakeDecreaseToRollMax": 0.5,
+        "SdpJBrakeDecreaseToRollTol": 0.4,
+        "SdpJBrakeIncreaseLim": -0.2,
+        "SdpJBrakeIncreaseLimRoll": -0.2,
+        "SdpJBrakeIncreaseMin": -5.0,
+        "SdpJBrakeIncreaseMin2": -3.0,
+        "SdpJBrakeIncreaseMinRoll": -1.0,
+        "SdpJSExceed1": -0.2,
+        "SdpJSExceed2": -3.0,
+        "SdpMaxStopDistance": 20.0,
+        "SdpSExceed1": -0.2,
+        "SdpSExceed2": -2.0,
+        "SdpSResAtAHoldToRollMin": 5.19,
+        "SdpSResTolActivate": 1.0,
+        "SdpSRollMax": 2.5,
+        "SdpSRollMaxSSR": 10.0,
+        "SdpSRollMaxTLR": 10.0,
+        "SdpSRollMin": 2.0,
+        "SdpSRollOffset": 0.2,
+        "SdpSRollTol": 0.2,
+        "SdpTGainDecreaseCorr": 1.0,
+        "SdpTMinJerkCalc": 0.0002,
+        "SdpTStopHoldTO": 4.0,
+        "SdpTStopMaxTO": 2.5,
+        "SdpTauMaxExpansion": 3.6,
+        "SdpTauMinExpansion": 1.0,
+        "SdpTimeDelay": 0.5,
+        "SdpVDecToStopMax": 1.2,
+        "SdpVDecToStopMin": 0.4,
+        "SdpVMax": 20.0,
+        "SdpVRoll": 0.0,
+        "SdpVRollMin": 0.4,
+        "SdpVRollOffset": 0.1,
+        "SdpVRollSSR": 2.0,
+        "SdpVRollTLR": 2.0,
+        "SdpVStop": 0.05,
+        "dStandstillProfAddSSR": 10.0,
+        "dStandstillProfAddTLR": 10.0,
+        "dStandstillTruckExtension": 1.2,
+        "vRollMinSSR": 1.67,
+        "vRollMinTLR": 0.4
+    },
+    "drv_EmgParam_acf_variant": {
+        "$CLUSTER_OWNER": "drv_EmgParam",
+        "ABDaCharFuncAUpperLimitYAxis": [
+            2.2,
+            1.5,
+            1.2,
+            0.9,
+            0.6,
+            0.5
+        ],
+        "ABDaDtUpperLimitAxvCvDriveOff": 1.8,
+        "ABDvCharFuncAUpperLimitXAxis": [
+            5.555,
+            11.111,
+            22.222,
+            33.333,
+            44.444,
+            55.555
+        ],
+        "CSCCSCayMaxYAxis": [
+            3.5,
+            3.0,
+            2.6,
+            2.1
+        ],
+        "CSCCSCvAxisForAyMaxXAxis": [
+            6.0,
+            12.0,
+            30.0,
+            55.0
+        ],
+        "CSCaCharFuncAxvCvMinValueYAxis": [
+            -0.5,
+            -1.5,
+            -1.2,
+            -0.5
+        ],
+        "CSCvCharFuncAxvCvMinValueXAxis": [
+            5.55,
+            8.33,
+            25.0,
+            33.33
+        ],
+        "DINselectedDriveMode": 0,
+        "FOCaCloseMin": -0.5,
+        "FOCfak1uMCloseHigh": 0.15,
+        "FOCfak1uMCloseLow": 0.5,
+        "FOCgreenAccEnable": false,
+        "FOCtADtUpperLimit": 0.9,
+        "FOCtauGapSetSmoothingEnable": true,
+        "FOCtauVVHigh": 5.0,
+        "FOCvCloseVObjMax": -2.0,
+        "FOCvCloseVObjMin": -1.0,
+        "FOCvFactorFak4uMOpen": 4.0,
+        "FOCvOpenvHigh": 2.3,
+        "FOCvOpenvLow": 2.0,
+        "PscAHoldActivationAccelerations": [
+            -0.25,
+            -1.8
+        ],
+        "PscAHoldActivationDeltaVelocities": [
+            0.0,
+            15.0
+        ],
+        "PscPreBrakingEnabled": true,
+        "SSCADtLowerLimitLowerLimit": -1.5,
+        "SSCADtUpperLimitUpperLimit": 2.0,
+        "SSCADtUpperLimitUpperLimitVLow": 1.0,
+        "SSCTauNegVDiff": 4.5,
+        "SSCTauPosVDiff": 4.8,
+        "SSCaLowerLimitAxvCv": -1.8,
+        "SSCtADtUpperLimit": 2.0
+    }
+}

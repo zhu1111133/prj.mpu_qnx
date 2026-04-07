@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_systemwide_camposrear",
+  "required": [
+    "camAnglePitch",
+    "camAngleRoll",
+    "camAngleYaw",
+    "camPosX",
+    "camPosY",
+    "camPosZ"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "camAnglePitch": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "degree"
+    },
+    "camAngleRoll": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "degree"
+    },
+    "camAngleYaw": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "degree"
+    },
+    "camPosX": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre"
+    },
+    "camPosY": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre"
+    },
+    "camPosZ": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre"
+    }
+  }
+}

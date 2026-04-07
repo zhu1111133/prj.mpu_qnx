@@ -1,0 +1,20 @@
+{
+  "trpLatCostWeightVelocity_axis_y": [
+    20.0,
+    20.0,
+    20.0,
+    20.0,
+    20.0
+  ],
+  "trpLatCostWeightVehicleJerkConsistency_axis_y": [
+    120.0,
+    100.0,
+    60.0,
+    50.0,
+    75.0,
+    80.0
+  ],
+  "trpLatCurveCuttingAccelerationGain": 0.15,
+  "trpLatCostWeightAccelerationViolation": 10000.0,
+  "trpLatCostWeightJerkViolation": 10000.0
+}

@@ -1,0 +1,784 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_EmgParam_TrpLatVariantLssComfort Configuration values",
+  "description": "Configuration values for drv_EmgParam_TrpLatVariantLssComfort",
+  "package": "drv_EmgParam_TrpLatVariantLssComfort",
+  "required": [
+    "trpLatAyDiffMax_axis_x",
+    "trpLatAyDiffMax_axis_y",
+    "trpLatMaxAllowedDeviationDriverInteraction_axis_x",
+    "trpLatMaxAllowedDeviationDriverInteraction_axis_y",
+    "trpLatMaxAllowedDeviationVehicleSpeed_axis_x",
+    "trpLatMaxAllowedDeviationVehicleSpeed_axis_y",
+    "trpLatYDiffMaxFromAcceleration_axis_x",
+    "trpLatYDiffMaxFromAcceleration_axis_y",
+    "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_x",
+    "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_y",
+    "trpLatMaxAllowedDeviationFactorRateLimDown",
+    "trpLatMaxAllowedDeviationFactorRateLimUp",
+    "trpLatVyDiffMax_axis_x",
+    "trpLatVyDiffMax_axis_y",
+    "trpLatYDiffMax_axis_x",
+    "trpLatYDiffMax_axis_y",
+    "trpLatSafetyDistancePositionConstraint",
+    "trpLatLateralAccelerationConstraintVx_axis_x",
+    "trpLatLateralAccelerationConstraintVx_axis_y",
+    "trpLatLateralJerkConstraint",
+    "trpLatCostWeightPositionViolation",
+    "trpLatCostWeightPositionViolationScaling_axis_x",
+    "trpLatCostWeightPositionViolationScaling_axis_y",
+    "trpLatCostWeightPosition_axis_x",
+    "trpLatCostWeightPosition_axis_y",
+    "trpLatCostWeightVelocity_axis_x",
+    "trpLatCostWeightVelocity_axis_y",
+    "trpLatCostWeightJerk_axis_x",
+    "trpLatCostWeightJerk_axis_y",
+    "trpLatCostWeightVehicleJerkConsistency_axis_x",
+    "trpLatCostWeightVehicleJerkConsistency_axis_y",
+    "trpLatVegoMinTrajCalc",
+    "trpLatCurveCuttingAccelerationGain",
+    "trpLatCostWeightFrenetPositionConsistency_axis_x",
+    "trpLatCostWeightFrenetPositionConsistency_axis_y",
+    "trpLatCostWeightAccelerationViolation",
+    "trpLatCostWeightJerkViolation",
+    "trpLatDriverInteractionRampDown",
+    "trpLatDriverInteractionRampUp",
+    "trpLatPositionScalingViaDriverInteraction_axis_x",
+    "trpLatPositionScalingViaDriverInteraction_axis_y",
+    "trpLatVelocityScalingViaDriverInteraction_axis_x",
+    "trpLatVelocityScalingViaDriverInteraction_axis_y",
+    "trpLatConsistencyScalingViaRoadDynamic_axis_x",
+    "trpLatConsistencyScalingViaRoadDynamic_axis_y",
+    "trpLatConstraintScalingViaRoadDynamic_axis_x",
+    "trpLatConstraintScalingViaRoadDynamic_axis_y",
+    "trpLatJerkConstrain_axis_x",
+    "trpLatJerkConstrain_axis_y",
+    "trpLatAyConstrain_axis_x",
+    "trpLatAyConstrain_axis_y",
+    "trpLatDisConstrain_axis_x",
+    "trpLatDisConstrain_axis_y",
+    "trpLatMaxUnlimitedRefLineJerk",
+    "trpLatLimitedRefLineJerkReduction",
+    "trpLatSmoothFadeIn",
+    "trpLatTargetPathDeltaPositionDiscontinuityThreshold",
+    "trpLatTargetPathAngleDiscontinuityThreshold",
+    "trpLatTargetPathCurvatureDiscontinuityThreshold",
+    "trpLatTargetPathLateralAccelerationDiscontinuityThreshold",
+    "trpLatTargetPathLateralJerkDiscontinuityThreshold",
+    "trpLatRefLineJerkThreshold",
+    "trpLatDetectDrivingTaskChangeVelocityLimit",
+    "trpLatRefLineLateralJumpThreshold",
+    "trpLatWeightC0_axis_x",
+    "trpLatWeightC0_axis_y",
+    "trpLatWeightC1_axis_x",
+    "trpLatWeightC1_axis_y",
+    "trpLatWeightC2_axis_x",
+    "trpLatWeightC2_axis_y",
+    "trpLatObstacleAdditionalSafetyDistanceLong",
+    "trpLatObstacleAdditionalSafetyDistanceLat",
+    "trpLatActiveStaticPositionConstraintWithoutExtraSafetyOffsetDelta",
+    "trpLatAyLimitEnableDriverContribution"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "trpLatAyDiffMax_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1000.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Max Difference between planned and actual vehicle lateral acceleration depending on maxAllowedDeviationFactor @Axis @Min(0.0) @Max(1000.0) @Class(A)"
+    },
+    "trpLatAyDiffMax_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 16.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Max Difference between planned and actual vehicle lateral acceleration depending on maxAllowedDeviationFactor @Axis @Min(0.0) @Max(16.0) @Class(A)"
+    },
+    "trpLatMaxAllowedDeviationDriverInteraction_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 5.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "max value of maxAllowedDeviationFactor depending on driver interaction level @Axis @Min(0.0) @Max(5.0) @Class(A)"
+    },
+    "trpLatMaxAllowedDeviationDriverInteraction_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1000.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "max value of maxAllowedDeviationFactor depending on driver interaction level @Axis @Min(0.0) @Max(1000.0) @Class(A)"
+    },
+    "trpLatMaxAllowedDeviationVehicleSpeed_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "max value of maxAllowedDeviationFactor depending on ego longitudinal vehicle velocity @Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatMaxAllowedDeviationVehicleSpeed_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1000.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "max value of maxAllowedDeviationFactor depending on ego longitudinal vehicle velocity @Axis @Min(0.0) @Max(1000.0) @Class(A)"
+    },
+    "trpLatYDiffMaxFromAcceleration_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1.0,
+        "maximum": 10.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "max allowed lateral deviation depending on how close the vehicle ay is to the ay constraint @Axis @Min(-1.0) @Max(10.0) @Class(A)"
+    },
+    "trpLatYDiffMaxFromAcceleration_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1000.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "max allowed lateral deviation depending on how close the vehicle ay is to the ay constraint @Axis @Min(0.0) @Max(1000.0) @Class(A)"
+    },
+    "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1.0,
+        "maximum": 10.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "max value of maxAllowedDeviationFactor depending on predicted distance to corridor constraint @Axis @Min(-1.0) @Max(10.0) @Class(A)"
+    },
+    "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1000.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "max value of maxAllowedDeviationFactor depending on predicted distance to corridor constraint @Axis @Min(0.0) @Max(1000.0) @Class(A)"
+    },
+    "trpLatMaxAllowedDeviationFactorRateLimDown": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "scalar",
+      "description": "Maximum rate of change of maxAllowedDeviationFactor in negative direction @Min(0.0) @Max(1000.0) @Class(A)"
+    },
+    "trpLatMaxAllowedDeviationFactorRateLimUp": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "scalar",
+      "description": "Maximum rate of change of maxAllowedDeviationFactor in positive direction @Min(0.0) @Max(1000.0) @Class(A)"
+    },
+    "trpLatVyDiffMax_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1000.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Max Difference between planned and actual vehicle lateral velocity depEnding on maxAllowedDeviationFactor @Axis @Min(0.0) @Max(1000.0) @Class(A)"
+    },
+    "trpLatVyDiffMax_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Max Difference between planned and actual vehicle lateral velocity depEnding on maxAllowedDeviationFactor @Axis @Min(0.0) @Max(2.0) @Class(A)"
+    },
+    "trpLatYDiffMax_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1000.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Max Difference between planned and actual vehicle position depEnding on maxAllowedDeviationFactor @Axis @Min(0.0) @Max(1000.0) @Class(A)"
+    },
+    "trpLatYDiffMax_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 2.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Max Difference between planned and actual vehicle position depEnding on maxAllowedDeviationFactor @Axis @Min(0.0) @Max(2.0) @Class(A)"
+    },
+    "trpLatSafetyDistancePositionConstraint": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "safety distance for violation of the position constraint @Min(-1.0) @Max(1.0) @Class(A)"
+    },
+    "trpLatLateralAccelerationConstraintVx_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "lateral acceleration constraint depending on longitudinal velocity @Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatLateralAccelerationConstraintVx_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "lateral acceleration constraint depending on longitudinal velocity @Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatLateralJerkConstraint": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "metre_per_cubic_second",
+      "description": "#P_GradientAccelerationLateralEvasiveMax lateral jerk constraint @Min(0.0) @Max(1000.0) @Class(A)"
+    },
+    "trpLatCostWeightPositionViolation": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000000000.0,
+      "description": "cost weight for violating the position constraint @Min(0.0) @Max(1e12) @Class(A)"
+    },
+    "trpLatCostWeightPositionViolationScaling_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -1.0,
+        "maximum": 10.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "weighting of the position violation depending on the lateral velocity, positive vy means violation increase, negative vy, violation decrease @Axis @Min(-1.0) @Max(10.0) @Class(A)"
+    },
+    "trpLatCostWeightPositionViolationScaling_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "weighting of the position violation depending on the lateral velocity, positive vy means violation increase, negative vy, violation decrease @Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatCostWeightPosition_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 5.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "cost weight for lateral position squared integrated depending on lateral frenet position @Axis @Min(0.0) @Max(5.0) @Class(A)"
+    },
+    "trpLatCostWeightPosition_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100000.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "cost weight for lateral position squared integrated depending on lateral frenet position @Axis @Min(0.0) @Max(1e5) @Class(A)"
+    },
+    "trpLatCostWeightVelocity_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 5.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "cost weight for lateral velocity squared integrated depending on lateral frenet position @Axis @Min(0.0) @Max(5.0) @Class(A)"
+    },
+    "trpLatCostWeightVelocity_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100000.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "cost weight for lateral velocity squared integrated depending on lateral frenet position @Axis @Min(0.0) @Max(1e5) @Class(A)"
+    },
+    "trpLatCostWeightJerk_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 5.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "cost weight for lateral jerk squared integrated depending on lateral frenet position @Axis @Min(0.0) @Max(5.0) @Class(A)"
+    },
+    "trpLatCostWeightJerk_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100000.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "cost weight for lateral jerk squared integrated depending on lateral frenet position @Axis @Min(0.0) @Max(1e5) @Class(A)"
+    },
+    "trpLatCostWeightVehicleJerkConsistency_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "cost weight for consistency in planned vehicle jerk depending on longitudinal velocity (can be used for filtering) @Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatCostWeightVehicleJerkConsistency_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100000.0
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "cost weight for consistency in planned vehicle jerk depending on longitudinal velocity (can be used for filtering) @Axis @Min(0.0) @Max(1e5) @Class(A)"
+    },
+    "trpLatVegoMinTrajCalc": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 200.0,
+      "unit": "metre_per_second",
+      "description": "Min velocity used for trajectory calculation; DO NOT SET TO ZERO because of possible division by zero @Min(0.001) @Max(200.0) @Class(A)"
+    },
+    "trpLatCurveCuttingAccelerationGain": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "description": "curve cutting depending on lateral acceleration m per m/s^2 @Min(-1.0) @Max(1.0) @Class(A)"
+    },
+    "trpLatCostWeightFrenetPositionConsistency_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "cost weight for consistency in planned frenet position depending on longitudinal velocity (can be used for perception errors) @Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatCostWeightFrenetPositionConsistency_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100000.0
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "cost weight for consistency in planned frenet position depending on longitudinal velocity (can be used for perception errors) @Axis @Min(0.0) @Max(1e5) @Class(A)"
+    },
+    "trpLatCostWeightAccelerationViolation": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000000000.0,
+      "description": "cost weight for violating the lateral acceleration constraint @Min(0.0) @Max(1e12) @Class(A)"
+    },
+    "trpLatCostWeightJerkViolation": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000000000000.0,
+      "description": "cost weight for violating the lateral jerk constraint @Min(0.0) @Max(1e12) @Class(A)"
+    },
+    "trpLatDriverInteractionRampDown": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "description": "DriverInteraction ramp down @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatDriverInteractionRampUp": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "description": "DriverInteraction ramp up @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatPositionScalingViaDriverInteraction_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 200.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Converts driver interaction level into scaling for lateral position cost weights @Axis @Min(0.0) @Max(200.0) @Class(A)"
+    },
+    "trpLatPositionScalingViaDriverInteraction_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 200.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Converts driver interaction level into scaling for lateral position cost weights @Axis @Min(0.0) @Max(200.0) @Class(A)"
+    },
+    "trpLatVelocityScalingViaDriverInteraction_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 200.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Converts driver interaction level into scaling for lateral velocity cost weights @Axis @Min(0.0) @Max(200.0) @Class(A)"
+    },
+    "trpLatVelocityScalingViaDriverInteraction_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 200.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Converts driver interaction level into scaling for lateral velocity cost weights @Axis @Min(0.0) @Max(200.0) @Class(A)"
+    },
+    "trpLatConsistencyScalingViaRoadDynamic_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Scaling factor for FrenetPositionConsistency depending on road dynamic factor @Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatConsistencyScalingViaRoadDynamic_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1000000.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Scaling factor for FrenetPositionConsistency depending on road dynamic factor @Axis @Min(0.0) @Max(1e6) @Class(A)"
+    },
+    "trpLatConstraintScalingViaRoadDynamic_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Scaling factor for position constraint violation depending on road dynamic factor @Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatConstraintScalingViaRoadDynamic_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1000000.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "Scaling factor for position constraint violation depending on road dynamic factor @Axis @Min(0.0) @Max(1e6) @Class(A)"
+    },
+    "trpLatJerkConstrain_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -200.0,
+        "maximum": 200.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "target path lateral jerk feasibility scalar @Axis @Min(-200.0) @Max(200.0) @Class(A)"
+    },
+    "trpLatJerkConstrain_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 200.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "target path lateral jerk feasibility scalar @Axis @Min(0.0) @Max(200.0) @Class(A)"
+    },
+    "trpLatAyConstrain_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -200.0,
+        "maximum": 200.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "target path lateral acceleration feasibility scalar @Axis @Min(-200.0) @Max(200.0) @Class(A)"
+    },
+    "trpLatAyConstrain_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 200.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "target path lateral acceleration feasibility scalar @Axis @Min(0.0) @Max(200.0) @Class(A)"
+    },
+    "trpLatDisConstrain_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -200.0,
+        "maximum": 200.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "target path distance feasibility scalar @Axis @Min(-200.0) @Max(200.0) @Class(A)"
+    },
+    "trpLatDisConstrain_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 200.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "target path distance feasibility scalar @Axis @Min(0.0) @Max(200.0) @Class(A)"
+    },
+    "trpLatMaxUnlimitedRefLineJerk": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "metre_per_cubic_second",
+      "description": "maximum unlimited reference line lateral jerk @Min(0.0) @Max(1000.0) @Class(A)"
+    },
+    "trpLatLimitedRefLineJerkReduction": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "unit": "scalar",
+      "description": "reduction of limited reference line lateral jerk (e.g. 0.2 means only 20% of the reference line curvature change above trpLatMaxUnlimitedRefLineJerk is taken) @Min(0.0) @Max(1000.0) @Class(A)"
+    },
+    "trpLatSmoothFadeIn": {
+      "type": "boolean",
+      "description": "switch for init: smooth fade in @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "trpLatTargetPathDeltaPositionDiscontinuityThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre",
+      "description": "target path delta position discontinuity threshold @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatTargetPathAngleDiscontinuityThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "scalar",
+      "description": "target path angle discontinuity threshold @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatTargetPathCurvatureDiscontinuityThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "per_metre",
+      "description": "target path curvature discontinuity threshold @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatTargetPathLateralAccelerationDiscontinuityThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre_per_square_second",
+      "description": "target path lateral acceleration discontinuity threshold @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatTargetPathLateralJerkDiscontinuityThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre_per_cubic_second",
+      "description": "target path lateral jerk discontinuity threshold @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatRefLineJerkThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_cubic_second",
+      "description": "estimated absolute jerk caused by changes in the reference line that will lead to a reinit @Class(A)"
+    },
+    "trpLatDetectDrivingTaskChangeVelocityLimit": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "Minimum velocity used in the driving task change detection to convert the change in the reference line coefficients to a lateral jerk @Class(A)"
+    },
+    "trpLatRefLineLateralJumpThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "jump in lateral position of the reference line between two cycles that will lead to a reinit @Class(A)"
+    },
+    "trpLatWeightC0_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "weight of change of c0 for the corridor jump detection depending on vehicle longitudinal velocity @Axis @Class(A)"
+    },
+    "trpLatWeightC0_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "weight of change of c0 for the corridor jump detection depending on vehicle longitudinal velocity @Axis @Class(A)"
+    },
+    "trpLatWeightC1_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "weight of change of C1 for the corridor jump detection depending on vehicle longitudinal velocity @Axis @Class(A)"
+    },
+    "trpLatWeightC1_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "weight of change of C1 for the corridor jump detection depending on vehicle longitudinal velocity @Axis @Class(A)"
+    },
+    "trpLatWeightC2_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "weight of change of C2 for the corridor jump detection depending on vehicle longitudinal velocity @Axis @Class(A)"
+    },
+    "trpLatWeightC2_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "weight of change of C2 for the corridor jump detection depending on vehicle longitudinal velocity @Axis @Class(A)"
+    },
+    "trpLatObstacleAdditionalSafetyDistanceLong": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "Longitudinal safety distance that is applied on top of hardcoded SIT safety distances for GCI obstacle. @Class(A)"
+    },
+    "trpLatObstacleAdditionalSafetyDistanceLat": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "Lateral safety distance that is applied on top of hardcoded SIT safety distances for GCI obstacle. @Class(A)"
+    },
+    "trpLatActiveStaticPositionConstraintWithoutExtraSafetyOffsetDelta": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "Additional offset by which the active static position constraint (without extra safety) is shifted. The active constraint integrates the obstacle. Positive values shift the position constraint to the outside (left to left side, right to right side) and vice versa. @Class(A)"
+    },
+    "trpLatAyLimitEnableDriverContribution": {
+      "type": "boolean",
+      "description": "switch for enabling Driver Contribution to max lateral acceleration limit. @Class(A)"
+    }
+  }
+}

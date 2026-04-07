@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AlcFeasibility Configuration values",
+  "description": "Configuration values for drv_FctParam_AlcFeasibility",
+  "package": "drv_FctParam_AlcFeasibility",
+  "required": [
+    "criticalDistanceRear_reactionTime",
+    "criticalDistanceRear_timeGap",
+    "criticalDistanceRear_decelerationTarget",
+    "criticalDistanceRear_vApp",
+    "criticalDistanceRear_sRear",
+    "vsminMode",
+    "rearObjectObservedAfterIgnitionOnConditionBypass",
+    "laneFeasibilitySource",
+    "laneFeasibleCondDeactivationDebounceTime",
+    "laneFeasibleCondCollisionProbabilityThreshold",
+    "laneChangeNotFeasibleCondBypass",
+    "rearObjectDetectedAfterIgnitionOnDebounceTime",
+    "condCollisionProbabilityUpperThreshold",
+    "condCollisionProbabilityLowerThreshold",
+    "objectLossCollisionProbabilityThreshold",
+    "objectLossCollisionProbabilityDebounce",
+    "objectLossCollisionProbabilityDebounceBlindSpot",
+    "leaCollisionProbabilityThreshold"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "criticalDistanceRear_reactionTime": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Expected reaction time of the driver, from UNECE R79. Must be >= 0.4s. Decrease to make more feasible."
+    },
+    "criticalDistanceRear_timeGap": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Minimum allowed time-gap to the rear, from UNECE R79. Must be >= 1.0s. Decrease to make more feasible."
+    },
+    "criticalDistanceRear_decelerationTarget": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) Minimum expected deceleration by vehicles to the rear, from UNECER79. Must be <= 3.0. Increase to make more feasible."
+    },
+    "criticalDistanceRear_vApp": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Maximum approaching vehicle speed. Must be >= 130kph. Increase to make more feasible."
+    },
+    "criticalDistanceRear_sRear": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Maximum detection distance to the rear. Increase to make more feasible."
+    },
+    "vsminMode": {
+      "enum": [
+        "Disabled",
+        "SpeedCheck",
+        "SpeedAndObjectCheck"
+      ],
+      "description": "@Class(A) parameter for choosing the mode for Vsmin feature. Disabled = 0, SpeedCheck = 1, SpeedAndObjectCheck = 2."
+    },
+    "rearObjectObservedAfterIgnitionOnConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Bypass rear object after ignition on check. 0=Never Allow, 1=Always Allow, 255=Dynamically calculated."
+    },
+    "laneFeasibilitySource": {
+      "enum": [
+        "fctFeasibility",
+        "predictedFeasibility",
+        "lateralFeasibility"
+      ],
+      "description": "@Class(A) #LaneFeasibilitySource (0: fctFeasibility, 1: predictedFeasibility, 2: lateralFeasibility)"
+    },
+    "laneFeasibleCondDeactivationDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) How many milliseconds the lane must be not feasible before the feasibility condition is not fulfilled"
+    },
+    "laneFeasibleCondCollisionProbabilityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) A collision probability less than (<) this threshold is considered safe, and hence the lane is feasible"
+    },
+    "laneChangeNotFeasibleCondBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Bypass lane not-feasible suppression check for ALC. 0=Always suppress, 1=Never Suppress, 255=Dynamically calculated"
+    },
+    "rearObjectDetectedAfterIgnitionOnDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) rearObjectDetectedAfterIgnitionOnDebounceTime"
+    },
+    "condCollisionProbabilityUpperThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision Probability Upper threshold"
+    },
+    "condCollisionProbabilityLowerThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision Probability Lower threshold"
+    },
+    "objectLossCollisionProbabilityThreshold": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "scalar",
+      "description": "@Class(A) Collision probability threshold, change collision probability more than this threshold considered as object loss or implausible change."
+    },
+    "objectLossCollisionProbabilityDebounce": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Object loss collision probability Debounce time"
+    },
+    "objectLossCollisionProbabilityDebounceBlindSpot": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) Object loss collision probability Debounce time"
+    },
+    "leaCollisionProbabilityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision Probability threshold for LEA"
+    }
+  }
+}

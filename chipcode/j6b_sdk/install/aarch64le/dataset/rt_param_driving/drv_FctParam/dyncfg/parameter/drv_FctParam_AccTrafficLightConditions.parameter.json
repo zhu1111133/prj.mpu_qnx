@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AccTrafficLightConditions Configuration values",
+  "description": "Configuration values for drv_FctParam_AccTrafficLightConditions",
+  "package": "drv_FctParam_AccTrafficLightConditions",
+  "required": [
+    "enableConditionTrafficLightStopFirstRow",
+    "maxDistanceToTargetObjectForTrafficLightStop"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "enableConditionTrafficLightStopFirstRow": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_enableConditionTrafficLightStopFirstRow 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "maxDistanceToTargetObjectForTrafficLightStop": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) #P_maxDistanceToTargetObjectForTrafficLightStop Maximum distance to target object in order to consider the target object as close to ego vehicle"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Vehicle specific values for subsys-vme",
+  "package": "rbp_vme_vehicle",
+  "required": [
+    "wicMaxF",
+    "wicMaxR",
+    "wicLengthF",
+    "wicLengthR",
+    "wicTickPerRevF",
+    "wicTickPerRevR",
+    "singleTrackCoeffFwdA",
+    "singleTrackCoeffFwdB",
+    "singleTrackCoeffFwdC",
+    "singleTrackCoeffBwdA",
+    "singleTrackCoeffBwdB",
+    "singleTrackCoeffBwdC",
+    "applicationType",
+    "lateralMoveAtFrontAxleSwaMaxToMax",
+    "wceIsEnabled",
+    "wreIsEnabled",
+    "maxUnknownDistInOneMove",
+    "maxSumAllowedUnknownDistance",
+    "wicCycleTime"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "wicMaxF": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 65535.0,
+      "unit": null
+    },
+    "wicMaxR": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 65535.0,
+      "unit": null
+    },
+    "wicLengthF": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100.0,
+      "unit": "milli_metre"
+    },
+    "wicLengthR": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100.0,
+      "unit": "milli_metre"
+    },
+    "wicTickPerRevF": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 65535.0,
+      "unit": null
+    },
+    "wicTickPerRevR": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 65535.0,
+      "unit": null
+    },
+    "singleTrackCoeffFwdA": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": null
+    },
+    "singleTrackCoeffFwdB": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": null
+    },
+    "singleTrackCoeffFwdC": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": null
+    },
+    "singleTrackCoeffBwdA": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": null
+    },
+    "singleTrackCoeffBwdB": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": null
+    },
+    "singleTrackCoeffBwdC": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": null
+    },
+    "applicationType": {
+      "enum": [
+        "swa_based",
+        "sa_based"
+      ]
+    },
+    "lateralMoveAtFrontAxleSwaMaxToMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 300.0,
+      "unit": "milli_metre"
+    },
+    "maxUnknownDistInOneMove": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 8000.0,
+      "unit": "milli_metre"
+    },
+    "maxSumAllowedUnknownDistance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "milli_metre"
+    },
+    "wicCycleTime": {
+      "type": "integer",
+      "minimum": 5,
+      "maximum": 200,
+      "unit": "milli_second"
+    },
+    "wceIsEnabled": {
+      "type": "boolean"
+    },
+    "wreIsEnabled": {
+      "type": "boolean"
+    }
+  }
+}

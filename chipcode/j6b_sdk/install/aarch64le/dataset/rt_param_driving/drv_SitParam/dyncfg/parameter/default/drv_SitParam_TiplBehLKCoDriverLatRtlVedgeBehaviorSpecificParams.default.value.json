@@ -1,0 +1,20 @@
+{
+  "targetCorridorParameters_isLaneCenteringRequired": false,
+  "targetCorridorParameters_offsetCorridorValues": [
+    0.3,
+    0.7,
+    0.3
+  ],
+  "targetCorridorParameters_offsetCorridorLaneWidthValues": [
+    2.5,
+    4.0,
+    4.1
+  ],
+  "targetCorridorParameters_dySafetyDistanceToActivationSide": 0.175,
+  "targetCorridorParameters_dySafetyDistanceToNonActivationSide": 0.175,
+  "targetCorridorParameters_xMinimumLineEnd": 5.0,
+  "stabilizationParameters_stabilizationScaleFactorForMaximumDistanceToleranceRelativeToVehicleWidth": 0.175,
+  "stabilizationParameters_maxLateralVelocityTowardsBorder": 0.09,
+  "stabilizationParameters_maxLateralVelocityTowardsOppositeBorder": 2.0,
+  "stabilizationParameters_stabilizationMinimumTimeForOrientation": 0.1
+}

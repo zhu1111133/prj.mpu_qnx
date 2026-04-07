@@ -1,0 +1,6 @@
+{
+  "deltaOrientationThresholdClassification": 0.35,
+  "targetHysteresisLongParallelParking": 0.3,
+  "targetHysteresisLatParallelParking": 1.0,
+  "targetHysteresisYawParallelParking": 0.8
+}

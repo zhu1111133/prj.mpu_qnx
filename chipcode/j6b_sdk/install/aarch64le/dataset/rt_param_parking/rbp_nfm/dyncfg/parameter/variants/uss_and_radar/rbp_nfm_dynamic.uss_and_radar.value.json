@@ -1,0 +1,10 @@
+{
+  "inputEnableVideoRspFront": false,
+  "inputEnableVideoRspLeft": false,
+  "inputEnableVideoRspRear": false,
+  "inputEnableVideoRspRight": false,
+  "inputEnableVideoDynamicDetectionsFront": false,
+  "inputEnableVideoDynamicDetectionsLeft": false,
+  "inputEnableVideoDynamicDetectionsRear": false,
+  "inputEnableVideoDynamicDetectionsRight": false
+}

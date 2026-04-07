@@ -1,0 +1,427 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AebEgoLongTgtCross Configuration values",
+  "description": "Configuration values for drv_FctParam_AebEgoLongTgtCross",
+  "package": "drv_FctParam_AebEgoLongTgtCross",
+  "required": [
+    "necessityActivationThdEgoLongTgtCrossEmergencyBrakeAssist",
+    "necessityAbortionThdEgoLongTgtCrossEmergencyBrakeAssist",
+    "collisionProbabilityActivationThdEgoLongTgtCrossEmergencyBrakeAssist",
+    "driverIntentionMatchActivationThdEgoLongTgtCrossEmergencyBrakeAssist",
+    "driverIntentionMatchAbortionThdEgoLongTgtCrossEmergencyBrakeAssist",
+    "selfAssessmentActivationThdEgoLongTgtCrossEmergencyBrakeAssist",
+    "selfAssessmentAbortionThdEgoLongTgtCrossEmergencyBrakeAssist",
+    "necessityActivationThdEgoLongTgtCrossFullBrake",
+    "necessityAbortionThdEgoLongTgtCrossFullBrake",
+    "collisionProbabilityActivationThdEgoLongTgtCrossFullBrake",
+    "driverIntentionMatchActivationThdEgoLongTgtCrossFullBrake",
+    "driverIntentionMatchAbortionThdEgoLongTgtCrossFullBrake",
+    "selfAssessmentActivationThdEgoLongTgtCrossFullBrake",
+    "selfAssessmentAbortionThdEgoLongTgtCrossFullBrake",
+    "timeTtbBasedTriggerEgoLongTgtCrossFullBrake",
+    "necessityActivationThdEgoLongTgtCrossLatentInfo",
+    "necessityAbortionThdEgoLongTgtCrossLatentInfo",
+    "collisionProbabilityActivationThdEgoLongTgtCrossLatentInfo",
+    "driverIntentionMatchActivationThdEgoLongTgtCrossLatentInfo",
+    "driverIntentionMatchAbortionThdEgoLongTgtCrossLatentInfo",
+    "selfAssessmentActivationThdEgoLongTgtCrossLatentInfo",
+    "selfAssessmentAbortionThdEgoLongTgtCrossLatentInfo",
+    "timeActivationMinEgoLonTgtCroLatentInfo",
+    "necessityActivationThdEgoLongTgtCrossPrefill",
+    "necessityAbortionThdEgoLongTgtCrossPrefill",
+    "collisionProbabilityActivationThdEgoLongTgtCrossPrefill",
+    "driverIntentionMatchActivationThdEgoLongTgtCrossPrefill",
+    "driverIntentionMatchAbortionThdEgoLongTgtCrossPrefill",
+    "selfAssessmentActivationThdEgoLongTgtCrossPrefill",
+    "selfAssessmentAbortionThdEgoLongTgtCrossPrefill",
+    "timeTtbBasedTriggerEgoLongTgtCrossPrefill",
+    "necessityActivationThdEarlyEgoLongTgtCrossWarnAcoustic",
+    "necessityActivationThdMediumEgoLongTgtCrossWarnAcoustic",
+    "necessityActivationThdLateEgoLongTgtCrossWarnAcoustic",
+    "necessityAbortionThdEgoLongTgtCrossWarnAcoustic",
+    "collisionProbabilityActivationThdEarlyEgoLongTgtCrossWarnAcoustic",
+    "collisionProbabilityActivationThdMediumEgoLongTgtCrossWarnAcoustic",
+    "collisionProbabilityActivationThdLateEgoLongTgtCrossWarnAcoustic",
+    "driverIntentionMatchActivationThdEgoLongTgtCrossWarnAcoustic",
+    "driverIntentionMatchAbortionThdEgoLongTgtCrossWarnAcoustic",
+    "selfAssessmentActivationThdEarlyEgoLongTgtCrossWarnAcoustic",
+    "selfAssessmentActivationThdMediumEgoLongTgtCrossWarnAcoustic",
+    "selfAssessmentActivationThdLateEgoLongTgtCrossWarnAcoustic",
+    "selfAssessmentAbortionThdEgoLongTgtCrossWarnAcoustic",
+    "timeTtbBasedTriggerEarlyEgoLongTgtCrossWarnAcoustic",
+    "timeTtbBasedTriggerMediumEgoLongTgtCrossWarnAcoustic",
+    "timeTtbBasedTriggerLateEgoLongTgtCrossWarnAcoustic",
+    "velocityEgoAboveThdEgoLongTgtCrossEmergencyBrakeAssist",
+    "velocityEgoBelowThdEgoLongTgtCrossEmergencyBrakeAssist",
+    "velocityEgoAboveThdEgoLongTgtCrossFullBrake",
+    "velocityEgoBelowThdEgoLongTgtCrossFullBrake",
+    "velocityEgoAboveThdEgoLongTgtCrossPrefill",
+    "velocityEgoBelowThdEgoLongTgtCrossPrefill",
+    "velocityEgoAboveThdEgoLongTgtCrossWarnAcoustic",
+    "velocityEgoBelowThdEgoLongTgtCrossWarnAcoustic",
+    "velocityEgoAboveThdEgoLongTgtCrossLatentInfo",
+    "velocityEgoBelowThdEgoLongTgtCrossLatentInfo"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "necessityActivationThdEgoLongTgtCrossEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal braking (EBA) function to activate on a crossing target #P_NecessityActivationThdEgoLongTgtCrossEmergencyBrakeAssist"
+    },
+    "necessityAbortionThdEgoLongTgtCrossEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for longitudinal braking (EBA) function to abort on a crossing target #P_NecessityAbortionThdEgoLongTgtCrossEmergencyBrakeAssist"
+    },
+    "collisionProbabilityActivationThdEgoLongTgtCrossEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal braking (EBA) function to activate on a crossing target #P_CollisionProbabilityActivationThdEgoLongTgtCrossEmergencyBrakeAssist"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtCrossEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal braking (EBA) function to activate on a crossing target #P_DriverIntentionMatchActivationThdEgoLongTgtCrossEmergencyBrakeAssist"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtCrossEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal braking (EBA) function to abort on a crossing target #P_DriverIntentionMatchAbortionThdEgoLongTgtCrossEmergencyBrakeAssist"
+    },
+    "selfAssessmentActivationThdEgoLongTgtCrossEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal braking (EBA) function to activate on a crossing target #P_SelfAssessmentActivationThdEgoLongTgtCrossEmergencyBrakeAssist"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtCrossEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for longitudinal braking (EBA) function to abort on a crossing target #P_SelfAssessmentAbortionThdEgoLongTgtCrossEmergencyBrakeAssist"
+    },
+    "necessityActivationThdEgoLongTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal full brake function to activate on a crossing target #P_NecessityActivationThdEgoLongTgtCrossFullBrake"
+    },
+    "necessityAbortionThdEgoLongTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for longitudinal full brake function to abort on a crossing target #P_NecessityAbortionThdEgoLongTgtCrossFullBrake"
+    },
+    "collisionProbabilityActivationThdEgoLongTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal full brake function to activate on a crossing target #P_CollisionProbabilityActivationThdEgoLongTgtCrossFullBrake"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal full brake function to activate on a crossing target #P_DriverIntentionMatchActivationThdEgoLongTgtCrossFullBrake"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal full brake function to abort on a crossing target #P_DriverIntentionMatchAbortionThdEgoLongTgtCrossFullBrake"
+    },
+    "selfAssessmentActivationThdEgoLongTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal full brake function to activate on a crossing target #P_SelfAssessmentActivationThdEgoLongTgtCrossFullBrake"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for longitudinal full brake function to abort on a crossing target #P_SelfAssessmentAbortionThdEgoLongTgtCrossFullBrake"
+    },
+    "timeTtbBasedTriggerEgoLongTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake threshold for longitudinal full brake function on a crossing target #P_TimeTtbBasedTriggerEgoLongTgtCrossFullBrake"
+    },
+    "necessityActivationThdEgoLongTgtCrossLatentInfo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal warning (LatentInfo) function to activate on a crossing target #P_NecessityActivationThdEgoLongTgtCrossLatentInfo"
+    },
+    "necessityAbortionThdEgoLongTgtCrossLatentInfo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity threshold for longitudinal warning (LatentInfo) function to abort the activation on a crossing target #P_NecessityAbortionThdEgoLongTgtCrossLatentInfo"
+    },
+    "collisionProbabilityActivationThdEgoLongTgtCrossLatentInfo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal warning (LatentInfo) function to activate on a crossing target #P_CollisionProbabilityActivationThdEgoLongTgtCrossLatentInfo"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtCrossLatentInfo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal warning (LatentInfo) function to activate on a crossing target #P_DriverIntentionMatchActivationThdEgoLongTgtCrossLatentInfo"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtCrossLatentInfo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal warning (LatentInfo) function to abort on a crossing target #P_DriverIntentionMatchAbortionThdEgoLongTgtCrossLatentInfo"
+    },
+    "selfAssessmentActivationThdEgoLongTgtCrossLatentInfo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal warning (LatentInfo) function to activate on a crossing target #P_SelfAssessmentActivationThdEgoLongTgtCrossLatentInfo"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtCrossLatentInfo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment threshold for longitudinal warning (LatentInfo) function to abort on a crossing target #P_SelfAssessmentAbortionThdEgoLongTgtCrossLatentInfo"
+    },
+    "timeActivationMinEgoLonTgtCroLatentInfo": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Minimum activation time for a information (LADI) function with a crossing target. #P_TimeActivationMinEgoLonTgtCroLatentInfo"
+    },
+    "necessityActivationThdEgoLongTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal prefill function to activate on a crossing target #P_NecessityActivationThdEgoLongTgtCrossPrefill"
+    },
+    "necessityAbortionThdEgoLongTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for longitudinal prefill function to abort on a crossing target #P_NecessityAbortionThdEgoLongTgtCrossPrefill"
+    },
+    "collisionProbabilityActivationThdEgoLongTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal prefill function to activate on a crossing target #P_CollisionProbabilityActivationThdEgoLongTgtCrossPrefill"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal prefill function to activate on a crossing target #P_DriverIntentionMatchActivationThdEgoLongTgtCrossPrefill"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal prefill function to abort on a crossing target #P_DriverIntentionMatchAbortionThdEgoLongTgtCrossPrefill"
+    },
+    "selfAssessmentActivationThdEgoLongTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal prefill function to activate on a crossing target #P_SelfAssessmentActivationThdEgoLongTgtCrossPrefill"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for longitudinal prefill function to abort on a crossing target #P_SelfAssessmentAbortionThdEgoLongTgtCrossPrefill"
+    },
+    "timeTtbBasedTriggerEgoLongTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for longitudinal prefill function to activate on a crossing target #P_TimeTtbBasedTriggerEgoLongTgtCrossPrefill"
+    },
+    "necessityActivationThdEarlyEgoLongTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal warning acoustic function to activate early on a crossing target #P_NecessityActivationThdEarlyEgoLongTgtCrossWarnAcoustic"
+    },
+    "necessityActivationThdMediumEgoLongTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal warning acoustic function to activate medium on a crossing target #P_NecessityActivationThdMediumEgoLongTgtCrossWarnAcoustic"
+    },
+    "necessityActivationThdLateEgoLongTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal warning acoustic function to activate late on a crossing target #P_NecessityActivationThdLateEgoLongTgtCrossWarnAcoustic"
+    },
+    "necessityAbortionThdEgoLongTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for longitudinal warning acoustic function to abort on a crossing target #P_NecessityAbortionThdEgoLongTgtCrossWarnAcoustic"
+    },
+    "collisionProbabilityActivationThdEarlyEgoLongTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal warning acoustic function to activate early on a crossing target #P_CollisionProbabilityActivationThdEarlyEgoLongTgtCrossWarnAcoustic"
+    },
+    "collisionProbabilityActivationThdMediumEgoLongTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal warning acoustic function to activate medium on a crossing target #P_CollisionProbabilityActivationThdMediumEgoLongTgtCrossWarnAcoustic"
+    },
+    "collisionProbabilityActivationThdLateEgoLongTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal warning acoustic function to activate late on a crossing target #P_CollisionProbabilityActivationThdLateEgoLongTgtCrossWarnAcoustic"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal warning acoustic function to activate on a crossing target #P_DriverIntentionMatchActivationThdEgoLongTgtCrossWarnAcoustic"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal warning acoustic function to abort on a crossing target #P_DriverIntentionMatchAbortionThdEgoLongTgtCrossWarnAcoustic"
+    },
+    "selfAssessmentActivationThdEarlyEgoLongTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal warning acoustic function to activate early on a crossing target #P_SelfAssessmentActivationThdEarlyEgoLongTgtCrossWarnAcoustic"
+    },
+    "selfAssessmentActivationThdMediumEgoLongTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal warning acoustic function to activate medium on a crossing target #P_SelfAssessmentActivationThdMediumEgoLongTgtCrossWarnAcoustic"
+    },
+    "selfAssessmentActivationThdLateEgoLongTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal warning acoustic function to activate late on a crossing target #P_SelfAssessmentActivationThdLateEgoLongTgtCrossWarnAcoustic"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for longitudinal warning acoustic function to abort on a crossing target #P_SelfAssessmentAbortionThdEgoLongTgtCrossWarnAcoustic"
+    },
+    "timeTtbBasedTriggerEarlyEgoLongTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for longitudinal acoustic warning function to activate early on a crossing target #P_TimeTtbBasedTriggerEarlyEgoLongTgtCrossWarnAcoustic"
+    },
+    "timeTtbBasedTriggerMediumEgoLongTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for longitudinal acoustic warning function to activate medium on a crossing target #P_TimeTtbBasedTriggerMediumEgoLongTgtCrossWarnAcoustic"
+    },
+    "timeTtbBasedTriggerLateEgoLongTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for longitudinal acoustic warning function to activate late on a crossing target #P_TimeTtbBasedTriggerLateEgoLongTgtCrossWarnAcoustic"
+    },
+    "velocityEgoAboveThdEgoLongTgtCrossEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a longitudinal braking (EBA) function to activate on a crossing target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoLongTgtCrossEmergencyBrakeAssist"
+    },
+    "velocityEgoBelowThdEgoLongTgtCrossEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a longitudinal braking (EBA) function to activate on a crossing target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoLongTgtCrossEmergencyBrakeAssist"
+    },
+    "velocityEgoAboveThdEgoLongTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a longitudinal braking (AEB) function to activate on a crossing target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoLongTgtCrossFullBrake"
+    },
+    "velocityEgoBelowThdEgoLongTgtCrossFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a longitudinal braking (AEB) function to activate on a crossing target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoLongTgtCrossFullBrake"
+    },
+    "velocityEgoAboveThdEgoLongTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a longitudinal prefill function to activate on a crossing target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoLongTgtCrossPrefill"
+    },
+    "velocityEgoBelowThdEgoLongTgtCrossPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a longitudinal prefill function to activate on a crossing target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoLongTgtCrossPrefill"
+    },
+    "velocityEgoAboveThdEgoLongTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a longitudinal warning acoustic function to activate on a crossing target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoLongTgtCrossWarnAcoustic"
+    },
+    "velocityEgoBelowThdEgoLongTgtCrossWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a longitudinal warning acoustic function to activate on a crossing target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoLongTgtCrossWarnAcoustic"
+    },
+    "velocityEgoAboveThdEgoLongTgtCrossLatentInfo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a informing function (LADI) to activate on a crossing target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoLongTgtCrossLatentInfo"
+    },
+    "velocityEgoBelowThdEgoLongTgtCrossLatentInfo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a informing function (LADI) to activate on a crossing target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoLongTgtCrossLatentInfo"
+    }
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "PMP path planning configuration values",
+  "description": "Configuration values for PMP subsystem used for path planning",
+  "package": "rbp_park_core_pmp_planning",
+  "required": [
+    "pathDiscretizationStepSize",
+    "frontSteeringAngleLimitUtilizationFactor",
+    "frontSteeringAngularVelocityUtilizationFactor",
+    "enablePlannerTargetVariation",
+    "plannerTargetVariationLongitudinalIncrement",
+    "plannerTargetVariationLateralIncrement",
+    "plannerTargetVariationNumVariations",
+    "enablePreviewPathGeneration",
+    "previewPathTargetUpdateThreshold",
+    "previewPathDiscardToleranceTargetPoseLat",
+    "previewPathDiscardToleranceTargetPoseLong",
+    "previewPathDiscardToleranceTargetPoseOri",
+    "previewPathDiscardDistanceFromEgoToPath",
+    "previewPathCuttingThreshold",
+    "maxReplanCountForOutdatedInput",
+    "filterHighConfidenceObjects",
+    "enableSceneBasedStartDirection",
+    "lateStartPoseThreshold",
+    "lateStartPoseOffset",
+    "postSmoothingVariant"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "pathDiscretizationStepSize": {
+      "description": "Defines the distance between two consecutive points in the path used for path planning",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.1,
+      "unit": "metre"
+    },
+    "frontSteeringAngleLimitUtilizationFactor": {
+      "description": "Defines how many percent of the physically possible front axle steering angle limit should be considered for path planning. This value shall be lower than the resp. value defined by MOT, as they need to be able to follow the planned path.",
+      "type": "integer",
+      "minimum": 50,
+      "maximum": 95,
+      "unit": "percent"
+    },
+    "frontSteeringAngularVelocityUtilizationFactor": {
+      "description": "Defines how many percent of the physically possible front axle steering angle velocity limit should be considered for path planning and smoothing. This value shall be lower than the resp. value defined by MOT, as they need to be able to follow the planned path.",
+      "type": "integer",
+      "minimum": 50,
+      "maximum": 95,
+      "unit": "percent"
+    },
+    "enablePlannerTargetVariation": {
+      "description": "Enables the variation of the target posture inside the planner in case the target from the path planning request is in collision",
+      "type": "boolean"
+    },
+    "plannerTargetVariationLongitudinalIncrement": {
+      "description": "Defines the magnitude of the increment in longitudinal direction of the variation of the target posture inside the planner",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "plannerTargetVariationLateralIncrement": {
+      "description": "Defines the magnitude of the increment in lateral direction of the variation of the target posture inside the planner",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "plannerTargetVariationNumVariations": {
+      "description": "Defines the number of variations of the target posture inside the planner. Each variation involves a series of individual variations in longitudinal and lateral direction as well as combined variations.",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20
+    },
+    "enablePreviewPathGeneration": {
+      "description": "Enables the calculation of preview paths during parking space search",
+      "type": "boolean"
+    },
+    "previewPathTargetUpdateThreshold": {
+      "description": "Defines the distance a target posture has to change from the last preview path planning to trigger a new one.",
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "previewPathDiscardToleranceTargetPoseLat": {
+      "description": "Defines the lateral tolerance that is used to check whether the preview path ends in the current target pose. If not, the preview path is outdated and therefore cleared.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "previewPathDiscardToleranceTargetPoseLong": {
+      "description": "Defines the longitudinal tolerance that is used to check whether the preview path ends in the current target pose. If not, the preview path is outdated and therefore cleared.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "previewPathDiscardToleranceTargetPoseOri": {
+      "description": "Defines the orientation tolerance that is used to check whether the preview path ends in the current target pose. If not, the preview path is outdated and therefore cleared.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.14159,
+      "unit": "radian"
+    },
+    "previewPathDiscardDistanceFromEgoToPath": {
+      "description": "If distance from ego to each path point is greater than this threshold, the preview path is discarded.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "previewPathCuttingThreshold": {
+      "description": "If the vehicle has advanced on the preview path further than this threshold, cut the outdated segment from the preview path.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "metre"
+    },
+    "maxReplanCountForOutdatedInput": {
+      "description": "Maximum number of times a replanning can be requested in case of an outdated input is received by the planner .",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": ""
+    },
+    "filterHighConfidenceObjects": {
+      "description": "If enabled, blocked zones will be created for the adjascent parking spaces and the low object confidence will be increased.",
+      "type": "boolean"
+    },
+    "enableSceneBasedStartDirection": {
+      "description": "If enabled, the initially planned path will be requested in the direction determined by scene interpretation.",
+      "type": "boolean"
+    },
+    "lateStartPoseThreshold": {
+      "description": "Defines the required distance to the target line for the system to suggest a start direction to the path planner.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "lateStartPoseOffset": {
+      "description": "Shifts the target line used for start direction calculation in the driving direction to influence more forwards or backwards starts.",
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    },
+    "postSmoothingVariant": {
+      "description": "Defines the algorithm variant that is used for post smoothing",
+      "enum": [
+        "filterBasedPostSmoothing",
+        "optimisationBasedPostSmoothing",
+        "sqpSolverBasedPostSmoothing"
+      ]
+    }
+  }
+}

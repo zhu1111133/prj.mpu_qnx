@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "uss6mp_switches",
+  "required": [
+    "LS_MP_CFG_FRONT_2_SENSORS",
+    "LS_MP_CFG_FRONT_3_SENSORS",
+    "LS_MP_CFG_FRONT_4_SENSORS",
+    "LS_MP_CFG_FRONT_5_SENSORS",
+    "LS_MP_CFG_FRONT_6_SENSORS",
+    "LS_MP_CFG_REAR_2_SENSORS",
+    "LS_MP_CFG_REAR_2E_SENSORS",
+    "LS_MP_CFG_REAR_3_SENSORS",
+    "LS_MP_CFG_REAR_4_SENSORS",
+    "LS_MP_CFG_REAR_5_SENSORS",
+    "LS_MP_CFG_REAR_6_SENSORS",
+    "LS_MP_LCAN_TEMPCORR_SW",
+    "LS_MP_SOD_SUPPORT",
+    "LS_MP_SVA_SUPPORT",
+    "LS_MP_USS_ASIC_VERSION",
+    "MP_MAX_USED_SENSORS",
+    "MP_NUMBER_OF_ECHOS_ON_ADI"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "LS_MP_CFG_FRONT_2_SENSORS": {
+      "enum": [
+        "MP_CFG_2CHAN_SENSOR_2_5",
+        "MP_CFG_2CHAN_SENSOR_3_4",
+        "MP_CFG_2CHAN_OFF",
+        "MP_CFG_2CHAN_SENSOR_1_6"
+      ]
+    },
+    "LS_MP_CFG_FRONT_3_SENSORS": {
+      "enum": [
+        "mp_SW_ON",
+        "mp_SW_OFF"
+      ]
+    },
+    "LS_MP_CFG_FRONT_4_SENSORS": {
+      "enum": [
+        "mp_SW_ON",
+        "mp_SW_OFF"
+      ]
+    },
+    "LS_MP_CFG_FRONT_5_SENSORS": {
+      "enum": [
+        "mp_SW_ON",
+        "mp_SW_OFF"
+      ]
+    },
+    "LS_MP_CFG_FRONT_6_SENSORS": {
+      "enum": [
+        "mp_SW_ON",
+        "mp_SW_OFF"
+      ]
+    },
+    "LS_MP_CFG_REAR_2_SENSORS": {
+      "enum": [
+        "mp_SW_ON",
+        "mp_SW_OFF"
+      ]
+    },
+    "LS_MP_CFG_REAR_2E_SENSORS": {
+      "enum": [
+        "mp_SW_ON",
+        "mp_SW_OFF"
+      ]
+    },
+    "LS_MP_CFG_REAR_3_SENSORS": {
+      "enum": [
+        "mp_SW_ON",
+        "mp_SW_OFF"
+      ]
+    },
+    "LS_MP_CFG_REAR_4_SENSORS": {
+      "enum": [
+        "mp_SW_ON",
+        "mp_SW_OFF"
+      ]
+    },
+    "LS_MP_CFG_REAR_5_SENSORS": {
+      "enum": [
+        "mp_SW_ON",
+        "mp_SW_OFF"
+      ]
+    },
+    "LS_MP_CFG_REAR_6_SENSORS": {
+      "enum": [
+        "mp_SW_ON",
+        "mp_SW_OFF"
+      ]
+    },
+    "LS_MP_LCAN_TEMPCORR_SW": {
+      "enum": [
+        "mp_SW_ON",
+        "mp_SW_OFF"
+      ]
+    },
+    "LS_MP_SOD_SUPPORT": {
+      "enum": [
+        "mp_SW_ON",
+        "mp_SW_OFF"
+      ]
+    },
+    "LS_MP_SVA_SUPPORT": {
+      "enum": [
+        "mp_SW_ON",
+        "mp_SW_OFF"
+      ]
+    },
+    "LS_MP_USS_ASIC_VERSION": {
+      "enum": [
+        "USS_ASIC_VERSION_TB285AB",
+        "USS_ASIC_VERSION_TB285BA",
+        "USS_ASIC_VERSION_TB285CA",
+        "USS_ASIC_VERSION_TB280AA",
+        "USS_ASIC_VERSION_TB280BA",
+        "USS_ASIC_VERSION_FINAL"
+      ]
+    },
+    "MP_MAX_USED_SENSORS": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 24,
+      "unit": null
+    },
+    "MP_NUMBER_OF_ECHOS_ON_ADI": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 20,
+      "unit": null
+    }
+  }
+}

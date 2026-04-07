@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "ussper_efi_filtnf_swa",
+  "required": [
+    "Dummy",
+    "efiNearFieldBox3_Amp",
+    "efiNearFieldBox3_End",
+    "efiNearFieldBox3_Start",
+    "efiNearFieldBox4_Amp",
+    "efiNearFieldBox4_End",
+    "efiNearFieldBox4_Start",
+    "efiNearFieldSteeringLim_RimMax_1",
+    "efiNearFieldSteeringLim_RimMax_2",
+    "efiNearFieldSteeringLim_RimMin_1",
+    "efiNearFieldSteeringLim_RimMin_2",
+    "efiNearFieldSteeringLim_TireMax_1",
+    "efiNearFieldSteeringLim_TireMax_2",
+    "efiNearFieldSteeringLim_TireMin_1",
+    "efiNearFieldSteeringLim_TireMin_2"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "Dummy": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "unit": null
+    },
+    "efiNearFieldBox3_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "efiNearFieldBox3_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "efiNearFieldBox3_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "efiNearFieldBox4_Amp": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "unit": "ASICAmpBinnedVal"
+    },
+    "efiNearFieldBox4_End": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "efiNearFieldBox4_Start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 6000,
+      "unit": "mm"
+    },
+    "efiNearFieldSteeringLim_RimMax_1": {
+      "type": "number",
+      "minimum": -1310.0,
+      "maximum": 1310.0,
+      "unit": null
+    },
+    "efiNearFieldSteeringLim_RimMax_2": {
+      "type": "number",
+      "minimum": -1310.0,
+      "maximum": 1310.0,
+      "unit": null
+    },
+    "efiNearFieldSteeringLim_RimMin_1": {
+      "type": "number",
+      "minimum": -1310.0,
+      "maximum": 1310.0,
+      "unit": null
+    },
+    "efiNearFieldSteeringLim_RimMin_2": {
+      "type": "number",
+      "minimum": -1310.0,
+      "maximum": 1310.0,
+      "unit": null
+    },
+    "efiNearFieldSteeringLim_TireMax_1": {
+      "type": "number",
+      "minimum": -1310.0,
+      "maximum": 1310.0,
+      "unit": null
+    },
+    "efiNearFieldSteeringLim_TireMax_2": {
+      "type": "number",
+      "minimum": -1310.0,
+      "maximum": 1310.0,
+      "unit": null
+    },
+    "efiNearFieldSteeringLim_TireMin_1": {
+      "type": "number",
+      "minimum": -1310.0,
+      "maximum": 1310.0,
+      "unit": null
+    },
+    "efiNearFieldSteeringLim_TireMin_2": {
+      "type": "number",
+      "minimum": -1310.0,
+      "maximum": 1310.0,
+      "unit": null
+    }
+  }
+}

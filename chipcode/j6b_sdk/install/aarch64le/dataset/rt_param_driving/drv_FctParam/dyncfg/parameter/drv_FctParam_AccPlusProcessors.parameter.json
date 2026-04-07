@@ -1,0 +1,269 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AccPlusProcessors Configuration values",
+  "description": "Configuration values for drv_FctParam_AccPlusProcessors",
+  "package": "drv_FctParam_AccPlusProcessors",
+  "required": [
+    "frictionLevelValuesACC",
+    "frictionProfileMode",
+    "speedProfileMode",
+    "slaMode",
+    "csaMode",
+    "driveMode",
+    "safeModeLevel",
+    "HMIPopUpDisplayTrigger_axis_x",
+    "HMIPopUpDisplayTrigger_axis_y",
+    "displayPopUpTextOnly",
+    "popUpSwitchStop",
+    "popUpSwitchSpeedBump",
+    "popUpSwitchTrafficLights",
+    "popUpSwitchRailwayCrossing",
+    "popUpSwitchYield",
+    "popUpSwitchRoundabout",
+    "popUpSwitchFriction",
+    "popUpSwitchNoCloudConnection",
+    "popUpSwitchIntersectionWithPriorityIssue",
+    "popUpSwitchUnknownWarning",
+    "popUpSwitchPedestrianCrossing",
+    "frictionAgeCheckActive",
+    "timeToBrakeImpossibleBrakingThreshold",
+    "RA_ExitTimeCorrection",
+    "roundaboutReactionEnabled",
+    "roundaboutReactionBlockageDistance",
+    "driveModeSpeedCorrectionPercentage",
+    "uPatternDeviationThreshold",
+    "uPatternDeviationMinPercentage",
+    "AccPlusTest1",
+    "AccPlusTest2",
+    "AccPlusTest3"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "frictionLevelValuesACC": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 255
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "@Class(A) #P_frictionLevelValuesACC The parameter array defines the friction ranges multiplied by 100. The array size defines the number of friction boundary available."
+    },
+    "frictionProfileMode": {
+      "enum": [
+        "frictionProfileOff",
+        "frictionProfileEnabled",
+        "frictionProfileStandby",
+        "frictionProfileFailure"
+      ],
+      "description": "@Class(A) #P_frictionProfileMode Parameter for enabling Friction Profile feature"
+    },
+    "speedProfileMode": {
+      "enum": [
+        "speedProfileOff",
+        "speedProfileEnabled",
+        "speedProfileStandby",
+        "speedProfileFailure"
+      ],
+      "description": "@Class(A) #P_speedProfileMode Parameter for enabling Speed Profile feature"
+    },
+    "slaMode": {
+      "enum": [
+        "slaOff",
+        "slaEnabledAutoAdaptation",
+        "slaEnabledPrompted",
+        "slaStandby",
+        "slaFailure"
+      ],
+      "description": "@Class(A) #P_slaMode Parameter for enabling SLA (Speed Limit Adaptation) feature"
+    },
+    "csaMode": {
+      "enum": [
+        "csaOff",
+        "csaEnabled",
+        "csaStandby",
+        "csaFailure"
+      ],
+      "description": "@Class(A) #P_csaMode Parameter for enabling CSA (Curve Speed Adaptation) feature"
+    },
+    "driveMode": {
+      "enum": [
+        "eco",
+        "normal",
+        "dynamic"
+      ],
+      "description": "@Class(A) #P_driveMode Parameter for choosing between the Drive Modes"
+    },
+    "safeModeLevel": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_safeModeLevel"
+    },
+    "HMIPopUpDisplayTrigger_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Class(A) @Min(0.0) @Max(100.0)"
+    },
+    "HMIPopUpDisplayTrigger_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 200.0
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis @Class(A) @Min(0.0) @Max(200.0)"
+    },
+    "displayPopUpTextOnly": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_displayPopUpTextOnly This parameter controls if only popup text shall be displayed (1) or text with icon and box (0)"
+    },
+    "popUpSwitchStop": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_popUpSwitchStop The parameter defines the status of ACC+ popup message stop (0: no display, 1: display)"
+    },
+    "popUpSwitchSpeedBump": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_popUpSwitchSpeedBump The parameter defines the status of ACC+ popup message speedBump (0: no display, 1: display)"
+    },
+    "popUpSwitchTrafficLights": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_popUpSwitchTrafficLights The parameter defines the status of ACC+ popup message trafficLights (0: no display, 1: display)"
+    },
+    "popUpSwitchRailwayCrossing": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_popUpSwitchRailwayCrossing The parameter defines the status of ACC+ popup message railwayCrossing (0: no display, 1: display)"
+    },
+    "popUpSwitchYield": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_popUpSwitchYield The parameter defines the status of ACC+ popup message yield (0: no display, 1: display)"
+    },
+    "popUpSwitchRoundabout": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_popUpSwitchRoundabout The parameter defines the status of ACC+ popup message roundabout (0: no display, 1: display)"
+    },
+    "popUpSwitchFriction": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_popUpSwitchFriction The parameter defines the status of ACC+ popup message friction (0: no display, 1: display)"
+    },
+    "popUpSwitchNoCloudConnection": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_popUpSwitchNoCloudConnection The parameter defines the status of ACC+ popup message noCloudConnection (0: no display, 1: display)"
+    },
+    "popUpSwitchIntersectionWithPriorityIssue": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_popUpSwitchIntersectionWithPriorityIssue The parameter defines the status of ACC+ popup message IntersectionWithPriorityIssue (0: no display, 1: display)"
+    },
+    "popUpSwitchUnknownWarning": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_popUpSwitchUnknownWarning The parameter defines the status of ACC+ popup message UnknownWarning (0: no display, 1: display)"
+    },
+    "popUpSwitchPedestrianCrossing": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_popUpSwitchPedestrianCrossing The parameter defines the status of ACC+ popup message popUpSwitchPedestrianCrossing (0: no display, 1: display)"
+    },
+    "frictionAgeCheckActive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_frictionAgeCheckActive The parameter defines if the friction data age check condition is applied in the calculation or not (0: deactivated, 1: activated)"
+    },
+    "timeToBrakeImpossibleBrakingThreshold": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "second",
+      "description": "@Class(A) @Min(-5.0) @Max(0.0) #P_timeToBrakeImpossibleBrakingThreshold The parameter defines if the calculated time to brake turns negative beyond a threshold so we can consider that ego vehicle cannot reach the target speed in time."
+    },
+    "RA_ExitTimeCorrection": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 5.0,
+      "unit": "second",
+      "description": "@Class(A) @Min(-5.0) @Max(5.0) #P_RA_ExitTimeCorrection"
+    },
+    "roundaboutReactionEnabled": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_roundaboutReactionEnabled The parameter defines if the reaction in roundabouts is enabled or not (0: disabled, 1: enabled)"
+    },
+    "roundaboutReactionBlockageDistance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "unit": "metre",
+      "description": "@Class(A) @Min(0.0) @Max(500.0) #P_roundaboutReactionBlockageDistance This parameter defines the distance during which SP and CSA reactions shall be blocked after exiting a roundabout."
+    },
+    "driveModeSpeedCorrectionPercentage": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_driveModeSpeedCorrectionPercentage The parameter defines the percentage of the DriveMode speed correction."
+    },
+    "uPatternDeviationThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "@Class(A) @Min(0.0) @Max(1.0) #P_uPatternDeviationThreshold"
+    },
+    "uPatternDeviationMinPercentage": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_uPatternDeviationMinPercentage"
+    },
+    "AccPlusTest1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_AccPlusTest1"
+    },
+    "AccPlusTest2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_AccPlusTest2"
+    },
+    "AccPlusTest3": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_AccPlusTest3"
+    }
+  }
+}

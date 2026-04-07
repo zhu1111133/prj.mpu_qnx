@@ -1,0 +1,15 @@
+{
+  "modules": {
+    "vehicle": {
+      "persistent": false,
+      "options": {
+        "default": {
+          "base": [
+            "drv_SppParam:default/drv_SppParam_SppTofuObjParam.default.value.json",
+            "drv_SppParam:default/drv_SppParam_SppVMopsObjParam.default.value.json"
+          ]
+        }
+      }
+    }
+  }
+}

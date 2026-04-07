@@ -1,0 +1,580 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_EmgParam_acf_stopDistancePlanner Configuration values",
+  "description": "Configuration values for drv_EmgParam_acf_stopDistancePlanner",
+  "package": "drv_EmgParam_acf_stopDistancePlanner",
+  "required": [
+    "SdpVMax",
+    "SdpTStopMaxTO",
+    "SdpTStopHoldTO",
+    "SdpVDecToStopMax",
+    "SdpVDecToStopMin",
+    "SdpVRollMin",
+    "vRollMinTLR",
+    "dStandstillProfAddTLR",
+    "dStandstillProfAddSSR",
+    "vRollMinSSR",
+    "SdpVRollOffset",
+    "SdpAxMaxRoll",
+    "SdpAxCreep",
+    "SdpJBrakeDecreaseToRollLim",
+    "SdpTGainDecreaseCorr",
+    "SdpAHoldMax",
+    "SdpAHoldMinBrakeDecrease",
+    "SdpAHoldMin2BrakeDecrease",
+    "SdpAHoldToRollMin",
+    "SdpSResAtAHoldToRollMin",
+    "SdpJBrakeDecreaseToRollTol",
+    "dStandstillTruckExtension",
+    "SdpVRoll",
+    "SdpVRollSSR",
+    "SdpVRollTLR",
+    "SdpVStop",
+    "SdpSRollMin",
+    "SdpSRollMax",
+    "SdpSRollMaxSSR",
+    "SdpSRollMaxTLR",
+    "SdpSRollOffset",
+    "SdpSRollTol",
+    "SdpSResTolActivate",
+    "SdpDStandstill",
+    "SdpDStandstillNarrowCorridor",
+    "SdpDStandstillMax",
+    "SdpTauMinExpansion",
+    "SdpTauMaxExpansion",
+    "SdpDStandstillExpansionTauMax",
+    "SdpAxvRoadSlopeActive",
+    "SdpAxvRoadSlopeInactive",
+    "SdpDStandstillExpansionRoadSlope",
+    "SdpDStandstillTolerance",
+    "SdpTimeDelay",
+    "SdpJBrakeIncreaseMin",
+    "SdpJBrakeIncreaseMin2",
+    "SdpJBrakeDecreaseMax",
+    "SdpJBrakeDecreaseMax2",
+    "SdpJBrakeDecreaseMin",
+    "SdpJBrakeDecreaseToRollMax",
+    "SdpJBrakeIncreaseLim",
+    "SdpJBrakeDecreaseToHold",
+    "SdpAHoldBrakeIncreaseLim",
+    "SdpAHoldBrakeIncreaseMin",
+    "SdpAHoldBrakeIncreaseMin2",
+    "SdpAStop",
+    "SdpJBrakeIncreaseMinRoll",
+    "SdpJBrakeIncreaseLimRoll",
+    "SdpAHoldBrakeIncreaseLimRoll",
+    "SdpAHoldBrakeIncreaseMinRoll",
+    "SdpAStopRoll",
+    "SdpAHoldInStandstill",
+    "SdpMaxStopDistance",
+    "SdpSExceed1",
+    "SdpSExceed2",
+    "SdpJSExceed1",
+    "SdpJSExceed2",
+    "SdpDeadTime",
+    "SdpTMinJerkCalc",
+    "SdpAHoldActivationThreshold",
+    "SdpAHoldActivationThresholdLowSpeed"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "SdpVMax": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 36,
+      "unit": "metre_per_second",
+      "description": "Maximum speed for SDP activation @Min(0) @Max(36) @Class(A)"
+    },
+    "SdpTStopMaxTO": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "Maximum PO-stopping time for activation of SDP @Min(0) @Max(10) @Class(A)"
+    },
+    "SdpTStopHoldTO": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "Maximum stopping time for keeping the SDP enable active @Min(0) @Max(10) @Class(A)"
+    },
+    "SdpVDecToStopMax": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 1.2,
+      "unit": "metre_per_second",
+      "description": "maximum activation speed of DecToStop command. @Min(0.4) @Max(1.2)"
+    },
+    "SdpVDecToStopMin": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 0.4,
+      "unit": "metre_per_second",
+      "description": "minimum activation speed of DecToStop command. @Min(0.4) @Max(0.4)"
+    },
+    "SdpVRollMin": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre_per_second",
+      "description": "Minimum rolling speed for SDP @Min(0) @Max(10) @Class(A)"
+    },
+    "vRollMinTLR": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 2.0,
+      "unit": "metre_per_second",
+      "description": "minimum TLR rolling speed at road slope smaller than BDCaxvRoadRollMin. Hint: no slope correction if value under BDCvRollSlope. @Min(0.4) @Max(2.0)"
+    },
+    "dStandstillProfAddTLR": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre",
+      "description": "additional profile standstill distance for TLR @Min(0.0) @Max(20.0)"
+    },
+    "dStandstillProfAddSSR": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre",
+      "description": "additional profile standstill distance FOR SSR @Min(0.0) @Max(20.0)"
+    },
+    "vRollMinSSR": {
+      "type": "number",
+      "minimum": 0.4,
+      "maximum": 2.0,
+      "unit": "metre_per_second",
+      "description": "minimum SSR rolling speed at road slope smaller than BDCaxvRoadRollMin. Hint: no slope correction if value under BDCvRollSlope. @Min(0.4) @Max(2.0)"
+    },
+    "SdpVRollOffset": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 10,
+      "unit": "metre_per_second",
+      "description": "Offset to vRoll to calculate the velocity threshold for starting the roll phase. @Min(-10) @Max(10) @Class(A)"
+    },
+    "SdpAxMaxRoll": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "metre_per_square_second",
+      "description": "Maximum acceleration during rolling for SDP @Min(0) @Max(1) @Class(A)"
+    },
+    "SdpAxCreep": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "unit": "metre_per_square_second",
+      "description": "Acceleration offset to keep vehicle creeping at roll speed. @Min(-1.0) @Max(1.0) @Class(A)"
+    },
+    "SdpJBrakeDecreaseToRollLim": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "metre_per_cubic_second",
+      "description": "Brake decrease to standstill depending on criticality indicated by aHold @Min(0) @Max(1) @Class(A)"
+    },
+    "SdpTGainDecreaseCorr": {
+      "type": "number",
+      "minimum": 0.8,
+      "maximum": 1.6,
+      "unit": "second",
+      "description": "Gain (1/SdpTGainDecreaseCorr) for deviation to aHold, if a<aHold. @Min(0.8) @Max(1.6)"
+    },
+    "SdpAHoldMax": {
+      "type": "number",
+      "minimum": -5,
+      "maximum": -0.05,
+      "unit": "metre_per_square_second",
+      "description": "Weakest value for aHold @Min(-5) @Max(-0.05) @Class(A)"
+    },
+    "SdpAHoldMinBrakeDecrease": {
+      "type": "number",
+      "minimum": -5,
+      "maximum": -0.05,
+      "unit": "metre_per_square_second",
+      "description": "Strongest deceleration, chosen at maximum brake decrease jerk. @Min(-5) @Max(-0.05) @Class(A)"
+    },
+    "SdpAHoldMin2BrakeDecrease": {
+      "type": "number",
+      "minimum": -5,
+      "maximum": -0.05,
+      "unit": "metre_per_square_second",
+      "description": "characteristic point for aHold(jBrakeDecrease) at SdpJBrakeDecreaseMax @Min(-5) @Max(-0.05) @Class(A)"
+    },
+    "SdpAHoldToRollMin": {
+      "type": "number",
+      "minimum": -5,
+      "maximum": -0.05,
+      "unit": "metre_per_square_second",
+      "description": "Minimum aHold-value below which rolling is not allowed. @Min(-5) @Max(-0.05) @Class(A)"
+    },
+    "SdpSResAtAHoldToRollMin": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 20,
+      "unit": "metre",
+      "description": "Reserve distance at SdpAHoldToRollMin. @Min(0) @Max(20) @Class(A)"
+    },
+    "SdpJBrakeDecreaseToRollTol": {
+      "type": "number",
+      "minimum": 0.01,
+      "maximum": 5,
+      "unit": "metre_per_cubic_second",
+      "description": "Brake decrease to standstill depending on criticality indicated by aHold @Min(0.01) @Max(5) @Class(A)"
+    },
+    "dStandstillTruckExtension": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 6.0,
+      "unit": "metre",
+      "description": "Minimum stopping distance extension in case of a preceding truck. @Min(0.0) @Max(6.0)"
+    },
+    "SdpVRoll": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre_per_second",
+      "description": "Sdp rolling velocity @Min(0) @Max(10) @Class(A)"
+    },
+    "SdpVRollSSR": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre_per_second",
+      "description": "Braking to stop sign restriction: Sdp rolling velocity @Min(0) @Max(10) @Class(A)"
+    },
+    "SdpVRollTLR": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre_per_second",
+      "description": "Braking to traffic light restriction: Sdp rolling velocity @Min(0) @Max(10) @Class(A)"
+    },
+    "SdpVStop": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre_per_second",
+      "description": "Velocity below which Sdp assumes standstill. @Min(0) @Max(10) @Class(A)"
+    },
+    "SdpSRollMin": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre",
+      "description": "Minimum distance to the stopping point to plan the deceleration decrease to the roll speed SdpVroll @Min(0) @Max(10) @Class(A)"
+    },
+    "SdpSRollMax": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre",
+      "description": "Maximum distance to the stopping point to plan the deceleration decrease to the roll speed SdpVroll @Min(0) @Max(10) @Class(A)"
+    },
+    "SdpSRollMaxSSR": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre",
+      "description": "Braking to stop sign restriction: Maximum distance to the stopping point to plan the deceleration decrease to the roll speed SdpVroll @Min(0) @Max(10) @Class(A)"
+    },
+    "SdpSRollMaxTLR": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre",
+      "description": "Braking to traffic light restriction: Maximum distance to the stopping point to plan the deceleration decrease to the roll speed SdpVroll @Min(0) @Max(10) @Class(A)"
+    },
+    "SdpSRollOffset": {
+      "type": "number",
+      "minimum": -10,
+      "maximum": 10,
+      "unit": "metre",
+      "description": "Offset to SdpSRollMax to activate the Sdp for the rolling phase. @Min(-10) @Max(10) @Class(A)"
+    },
+    "SdpSRollTol": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre",
+      "description": "Tolerance for the end position of the deceleration decrease ramp for rolling. @Min(0) @Max(10) @Class(A)"
+    },
+    "SdpSResTolActivate": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre",
+      "description": "Offset to the parametrized reserve distance above which Sdp does not start. @Min(0) @Max(10) @Class(A)"
+    },
+    "SdpDStandstill": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre",
+      "description": "Stopping distance @Min(0) @Max(10) @Class(A)"
+    },
+    "SdpDStandstillNarrowCorridor": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre",
+      "description": "Stopping distance @Min(0) @Max(10) @Class(A)"
+    },
+    "SdpDStandstillMax": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "metre",
+      "description": "minimum profile standstill distance. value has to be smaller than SdpDStandstillMax @Min(0) @Max(10) @Class(A)"
+    },
+    "SdpTauMinExpansion": {
+      "type": "number",
+      "minimum": 1.0,
+      "maximum": 1.0,
+      "unit": "second",
+      "description": "lower reference value of tauGapSet for standstill distance expansion. @Min(1.0) @Max(1.0)"
+    },
+    "SdpTauMaxExpansion": {
+      "type": "number",
+      "minimum": 3,
+      "maximum": 4.0,
+      "unit": "second",
+      "description": "upper reference value of tauGapSet for standstill distance expansion. @Min(3) @Max(4.0)"
+    },
+    "SdpDStandstillExpansionTauMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.3,
+      "unit": "metre",
+      "description": "maximum standstill distance expansion at chosen time gaps greater than BDCtauMaxExpansion. @Min(0.0) @Max(2.3)"
+    },
+    "SdpAxvRoadSlopeActive": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second",
+      "description": "road slope with full expansion of standstill distance. This neg. value (falling slope) has to be larger than SdpAxvRoadSlopeActive. @Min(-10.0) @Max(10.0) @Class(A)"
+    },
+    "SdpAxvRoadSlopeInactive": {
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre_per_square_second",
+      "description": "road slope with full expansion of standstill distance. This neg. value (falling slope) has to be smaller than SdpAxvRoadSlopeInactive. * Minimal value: -10.0f @Min(-10.0) @Max(10.0) @Class(A)"
+    },
+    "SdpDStandstillExpansionRoadSlope": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "Maximum increase of stopping distance at falling road slope. @Min(0.0) @Max(10.0) @Class(A)"
+    },
+    "SdpDStandstillTolerance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "Tolerance of standstill distance. @Min(0.0) @Max(1.0) @Class(A)"
+    },
+    "SdpTimeDelay": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "second",
+      "description": "Time delay due to cycle time and ax-activation. Relevant when braking to vEnd>0. @Min(0.0) @Max(2.0) @Class(A)"
+    },
+    "SdpJBrakeIncreaseMin": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Minimum acceleration gradient for Sdp pressure build up. @Min(-5.0) @Max(0.0) @Class(A)"
+    },
+    "SdpJBrakeIncreaseMin2": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Minimum acceleration gradient for Sdp pressure build up. @Min(-5.0) @Max(0.0) @Class(A)"
+    },
+    "SdpJBrakeDecreaseMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre_per_cubic_second",
+      "description": "characteristic point of aHold(jBrakeDecrease) at aHoldMinBrakeDecrease @Min(0.0) @Max(3.0) @Class(A)"
+    },
+    "SdpJBrakeDecreaseMax2": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre_per_cubic_second",
+      "description": "characteristic point of aHold(jBrakeDecrease) at aHoldMin2BrakeDecrease @Min(0.0) @Max(3.0) @Class(A)"
+    },
+    "SdpJBrakeDecreaseMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Minimum acceleration gradient for Psc pressure build up. @Min(0.0) @Max(3.0) @Class(A)"
+    },
+    "SdpJBrakeDecreaseToRollMax": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 3.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Minimum acceleration gradient for Sdp pressure build up. @Min(0.1) @Max(3.0) @Class(A)"
+    },
+    "SdpJBrakeIncreaseLim": {
+      "type": "number",
+      "minimum": -3.0,
+      "maximum": -0.05,
+      "unit": "metre_per_cubic_second",
+      "description": "Maximum acceleration gradient for Sdp pressure build up. @Min(-3.0) @Max(-0.05) @Class(A)"
+    },
+    "SdpJBrakeDecreaseToHold": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 5.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Parameter: SdpJBrakeDecreaseToHold @Min(0.1) @Max(5.0) @Class(A)"
+    },
+    "SdpAHoldBrakeIncreaseLim": {
+      "type": "number",
+      "minimum": -3,
+      "maximum": -0.05,
+      "unit": "metre_per_square_second",
+      "description": "Maximum allowed hold acceleration for Sdp. @Min(-3) @Max(-0.05) @Class(A)"
+    },
+    "SdpAHoldBrakeIncreaseMin": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimum allowed hold acceleration for Sdp. @Min(-5.0) @Max(0.0) @Class(A)"
+    },
+    "SdpAHoldBrakeIncreaseMin2": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Minimum allowed hold acceleration for Sdp. @Min(-5.0) @Max(0.0) @Class(A)"
+    },
+    "SdpAStop": {
+      "type": "number",
+      "minimum": -1.0,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Acceleration planned at the stopping point, when the roll phase is not reached yet. @Min(-1.0) @Max(0.0) @Class(A)"
+    },
+    "SdpJBrakeIncreaseMinRoll": {
+      "type": "number",
+      "minimum": -3,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Minimum acceleration gradient to aHold during the rolling phase. @Min(-3) @Max(0.0) @Class(A)"
+    },
+    "SdpJBrakeIncreaseLimRoll": {
+      "type": "number",
+      "minimum": -3,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "Minimum acceleration gradient to aHold during the rolling phase. @Min(-3) @Max(0.0) @Class(A)"
+    },
+    "SdpAHoldBrakeIncreaseLimRoll": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": -0.05,
+      "unit": "metre_per_square_second",
+      "description": "Maximum allowed hold acceleration for Sdp in rolling phase. @Min(-1) @Max(-0.05) @Class(A)"
+    },
+    "SdpAHoldBrakeIncreaseMinRoll": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": -0.05,
+      "unit": "metre_per_square_second",
+      "description": "Minimum allowed hold acceleration for Sdp in rolling phase. @Min(-1) @Max(-0.05) @Class(A)"
+    },
+    "SdpAStopRoll": {
+      "type": "number",
+      "minimum": -1,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Acceleration planned at the stopping point in rolling phase, when the roll phase is not reached yet. @Min(-1) @Max(0.0) @Class(A)"
+    },
+    "SdpAHoldInStandstill": {
+      "type": "number",
+      "minimum": -2,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Commanded target acceleration in Sdp, when standstill is assumed. @Min(-2) @Max(0.0) @Class(A)"
+    },
+    "SdpMaxStopDistance": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre",
+      "description": "Maximum stopping distance for Sdp-activation. @Min(0.0) @Max(20.0) @Class(A)"
+    },
+    "SdpSExceed1": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "If the end point of the trajectory exceeds the stopping point more than SdpSExceed1, the deceleration is increased with SdpJExceed1. @Min(-5.0) @Max(1.0) @Class(A)"
+    },
+    "SdpSExceed2": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": 1.0,
+      "unit": "metre",
+      "description": "If the end point of the trajectory exceeds the stopping point more than SdpSExceed2, the deceleration is increased with SdpJExceed2. @Min(-5.0) @Max(1.0) @Class(A)"
+    },
+    "SdpJSExceed1": {
+      "type": "number",
+      "minimum": -4.0,
+      "maximum": 0.0,
+      "unit": "metre_per_cubic_second",
+      "description": "If the end point of the trajectory exceeds the stopping point more than SdpSExceed1, the deceleration is increased with SdpJExceed1. @Min(-4.0) @Max(0.0) @Class(A)"
+    },
+    "SdpJSExceed2": {
+      "type": "number",
+      "minimum": -5.0,
+      "maximum": -0.2,
+      "unit": "metre_per_cubic_second",
+      "description": "If the end point of the trajectory exceeds the stopping point more than SdpSExceed2, the deceleration is increased with SdpJExceed2. @Min(-5.0) @Max(-0.2) @Class(A)"
+    },
+    "SdpDeadTime": {
+      "type": "number",
+      "minimum": -2.0,
+      "maximum": 2.0,
+      "unit": "second",
+      "description": "Dead time due to actuator delay. Used to predict ego movement that cannot be influenced by target acceleration, which will be sent out in the current cycle. @Min(-2.0) @Max(2.0) @Class(A)"
+    },
+    "SdpTMinJerkCalc": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.3,
+      "unit": "second",
+      "description": "Time parameter limit for calculating gradient. Needed for BDC and can be replaced, if BDC is replaced. @Min(0.0) @Max(0.3) @Class(A)"
+    },
+    "SdpAHoldActivationThreshold": {
+      "type": "number",
+      "minimum": -2,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Commanded target acceleration in Sdp, when standstill is assumed. @Min(-2) @Max(0.0) @Class(A)"
+    },
+    "SdpAHoldActivationThresholdLowSpeed": {
+      "type": "number",
+      "minimum": -2,
+      "maximum": 0.0,
+      "unit": "metre_per_square_second",
+      "description": "Commanded target acceleration in Sdp, when standstill is assumed. @Min(-2) @Max(0.0) @Class(A)"
+    }
+  }
+}

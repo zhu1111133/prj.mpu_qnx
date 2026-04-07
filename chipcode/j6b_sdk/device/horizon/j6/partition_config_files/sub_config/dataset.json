@@ -1,8 +1,9 @@
 {
 	"dataset_common": {
 		"pre_cmd": [
-			"[ -d ${TARGET_DEPLOY_DIR}/dataset ] || mkdir -p ${TARGET_DEPLOY_DIR}/dataset",
-			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/dataset.build ${TARGET_DEPLOY_DIR}/dataset ${PRODUCT_IMAGE_DIR}/dataset.img"
+			"[ -d ${DEPLOY_DATASET_DIR}/dataset ] || mkdir -p ${DEPLOY_DATASET_DIR}/dataset",
+			"[ ! -d ${SRC_INSTALL_DIR}/dataset ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/dataset/ ${DEPLOY_DATASET_DIR}",			
+			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/dataset.build ${DEPLOY_DATASET_DIR}/dataset ${PRODUCT_IMAGE_DIR}/dataset.img"
 		],
 		"depends": ["boot_a"],
 		"medium": "emmc",

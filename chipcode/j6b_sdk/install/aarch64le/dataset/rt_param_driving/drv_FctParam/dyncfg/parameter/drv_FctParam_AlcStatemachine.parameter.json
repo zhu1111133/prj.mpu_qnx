@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AlcStatemachine Configuration values",
+  "description": "Configuration values for drv_FctParam_AlcStatemachine",
+  "package": "drv_FctParam_AlcStatemachine",
+  "required": [
+    "bypassOff2Passive",
+    "bypassAny2Off",
+    "bypassAny2Failure",
+    "bypassPassive2ActiveOriginLaneKeeping",
+    "bypassPassive2ActiveLaneChangeToLeft",
+    "bypassPassive2ActiveLaneChangeToRight",
+    "bypassActiveOriginLaneKeeping2Passive",
+    "bypassActiveOriginLaneKeeping2ActiveLaneChangeToLeft",
+    "bypassActiveLaneChangeToLeft2ActiveTargetLaneKeeping",
+    "bypassActiveOriginLaneKeeping2ActiveLaneChangeToRight",
+    "bypassActiveLaneChangeToRight2ActiveTargetLaneKeeping",
+    "bypassActive2Fadeout",
+    "bypassFadeout2Passive",
+    "bypassActiveTargetLaneKeeping2Passive",
+    "bypassActiveLaneKeepingAny2Fadeout",
+    "bypassCurrentLaneInvalid",
+    "bypassActiveLaneChangeToLeft2ActiveLaneChangeToRight",
+    "bypassActiveLaneChangeToRight2ActiveLaneChangeToLeft",
+    "bypassOriginLaneCondition",
+    "bypassTargetLaneCondition",
+    "bypassActiveLaneChangeToLeft2Fadeout",
+    "bypassActiveLaneChangeToRight2Fadeout"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "bypassOff2Passive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition Off2Passive"
+    },
+    "bypassAny2Off": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition Any2Off"
+    },
+    "bypassAny2Failure": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition Any2Failure"
+    },
+    "bypassPassive2ActiveOriginLaneKeeping": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition Passive2ActiveOriginLaneKeeping"
+    },
+    "bypassPassive2ActiveLaneChangeToLeft": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition Passive2ActiveLaneChangeToLeft"
+    },
+    "bypassPassive2ActiveLaneChangeToRight": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition Passive2ActiveLaneChangeToRight"
+    },
+    "bypassActiveOriginLaneKeeping2Passive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition ActiveOriginLaneKeeping2Passive"
+    },
+    "bypassActiveOriginLaneKeeping2ActiveLaneChangeToLeft": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition ActiveOriginLaneKeeping2ActiveLaneChangeToLeft"
+    },
+    "bypassActiveLaneChangeToLeft2ActiveTargetLaneKeeping": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition ActiveLaneChangeToLeft2ActiveTargetLaneKeeping"
+    },
+    "bypassActiveOriginLaneKeeping2ActiveLaneChangeToRight": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition ActiveOriginLaneKeeping2ActiveLaneChangeToRight"
+    },
+    "bypassActiveLaneChangeToRight2ActiveTargetLaneKeeping": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition ActiveLaneChangeToRight2ActiveTargetLaneKeeping"
+    },
+    "bypassActive2Fadeout": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition Active2Fadeout"
+    },
+    "bypassFadeout2Passive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition Fadeout2Passive"
+    },
+    "bypassActiveTargetLaneKeeping2Passive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition ActiveTargetLaneKeeping2Passive"
+    },
+    "bypassActiveLaneKeepingAny2Fadeout": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition ActiveLaneKeepingAny2Fadout"
+    },
+    "bypassCurrentLaneInvalid": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) Bypass condition for the current lane 0: Bypass as never invalid, 1: Bypass as always invalid, 255: Dynamically Calculated"
+    },
+    "bypassActiveLaneChangeToLeft2ActiveLaneChangeToRight": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition condition from state ActiveLaneChangeToLeft to ActiveLaneChangeToRight"
+    },
+    "bypassActiveLaneChangeToRight2ActiveLaneChangeToLeft": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition condition from state ActiveLaneChangeToRight to ActiveLaneChangeToLeft"
+    },
+    "bypassOriginLaneCondition": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass condition for origin lane 0: Bypass as false, 1: Bypass as true, 255: Dynamically Calculated"
+    },
+    "bypassTargetLaneCondition": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass condition for target lane 0: Bypass as false, 1: Bypass as true, 255: Dynamically Calculated"
+    },
+    "bypassActiveLaneChangeToLeft2Fadeout": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition condition from state ActiveLaneChangeToLeft to Fadeout"
+    },
+    "bypassActiveLaneChangeToRight2Fadeout": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) bypass transition condition from state ActiveLaneChangeToRight to Fadeout"
+    }
+  }
+}

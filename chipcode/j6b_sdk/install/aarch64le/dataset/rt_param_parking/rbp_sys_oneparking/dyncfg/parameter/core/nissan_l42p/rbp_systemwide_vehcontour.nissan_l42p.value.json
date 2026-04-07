@@ -1,0 +1,107 @@
+{
+  "vehContourFrontX": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "vehContourFrontY": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "vehContourRearX": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "vehContourRearY": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "vehContourSideX": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "vehContourSideY": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mirrorContourFoldedOutX": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mirrorContourFoldedOutY": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mirrorContourFoldedInX": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mirrorContourFoldedInY": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "numberContourPntsFront": 6,
+  "numberContourPntsRear": 6,
+  "numberContourPntsSide": 5,
+  "carDoorContourFrontLeftXY": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "carDoorContourFrontLeftAngle": 0.0,
+  "carDoorContourFrontRightXY": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "carDoorContourFrontRightAngle": 0.0,
+  "carDoorContourRearLeftXY": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "carDoorContourRearLeftAngle": 0.0,
+  "carDoorContourRearRightXY": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "carDoorContourRearRightAngle": 0.0,
+  "trunkContourMostOuterOpeningPointXY": [
+    0.0,
+    0.0
+  ]
+}

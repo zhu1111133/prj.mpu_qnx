@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AccCust Configuration values",
+  "description": "Configuration values for drv_FctParam_AccCust",
+  "package": "drv_FctParam_AccCust",
+  "required": [
+    "hmiAccFailureWarningMinDuration",
+    "hmiAccFailureWarningMaxDuration"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "hmiAccFailureWarningMinDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_hmiAccFailureWarningMinDuration Minimum duration for audio warning notification if ACC is in failure state"
+    },
+    "hmiAccFailureWarningMaxDuration": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 86400000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_hmiAccFailureWarningMaxDuration Maximum duration for audio warning notification if ACC is in failure state"
+    }
+  }
+}

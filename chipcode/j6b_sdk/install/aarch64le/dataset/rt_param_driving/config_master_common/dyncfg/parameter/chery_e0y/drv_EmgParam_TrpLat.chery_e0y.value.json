@@ -1,0 +1,26 @@
+{
+  "trpLatDriverInteractionLevelFiltTime": 0.1,
+  "trpLatDriverInteractionLevelFromDriverTorque_axis_x": [
+    0.8,
+    1.2,
+    1.6
+  ],
+  "trpLatDriverInteractionLevelFromDriverTorque_axis_y": [
+    0.0,
+    0.7,
+    1.0
+  ],
+  "trpLatCurveCuttingMax": 0.5,
+  "trpLatCostWeightFrenetPositionConsistencyScaling_axis_y": [
+    0.2,
+    0.5,
+    1.0
+  ],
+  "trpLatCostWeightVehicleJerkConsistencyScaling2_axis_y": [
+    1.0,
+    5.0,
+    1.0,
+    1.0,
+    10.0
+  ]
+}

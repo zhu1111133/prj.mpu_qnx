@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "TRNP guidance configuration values",
+  "description": "Configuration values for TRNP subsystem related to path guidance",
+  "package": "rbp_mtp_trnp_guidance",
+  "required": [
+    "maxAllowedGuidanceDeviation",
+    "maxLocInaccuracy",
+    "locSmoothingAlpha",
+    "velocityThresholdForStandstill",
+    "maxGuidanceVelocity",
+    "motClosestPointInPathSequenceSearchWindowSize"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "maxAllowedGuidanceDeviation": {
+      "description": "Defines the maximum distance from the vehicle pose to the guidance trajectory to be executable by MOT",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "maxLocInaccuracy": {
+      "description": "Defines the maximum deviation between locPoses when in reality the vehicle is not moving",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre"
+    },
+    "locSmoothingAlpha": {
+      "description": "Defines a alpha factor for the LOC smoothing algo.",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "velocityThresholdForStandstill": {
+      "description": "Defines a velocity threshold for determining whether the vehicle is in standstill",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_second"
+    },
+    "maxGuidanceVelocity": {
+      "description": "Defines the maximum guidance velocity limit for the MOT path segment",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 20.0,
+      "unit": "metre_per_second"
+    },
+    "motClosestPointInPathSequenceSearchWindowSize": {
+      "description": "Defines the size of the search window (per direction) to find the index of the closest point within current driven path sequence",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 50
+    }
+  }
+}

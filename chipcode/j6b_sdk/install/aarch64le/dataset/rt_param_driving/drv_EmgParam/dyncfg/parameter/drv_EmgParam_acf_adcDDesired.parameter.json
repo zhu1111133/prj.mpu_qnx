@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_EmgParam_acf_adcDDesired Configuration values",
+  "description": "Configuration values for drv_EmgParam_acf_adcDDesired",
+  "package": "drv_EmgParam_acf_adcDDesired",
+  "required": [
+    "FOCdDesiredSubtraction1D_axis_x",
+    "FOCdDesiredSubtraction1D_axis_y",
+    "FOCdDesiredSubtractionDeltaMax",
+    "FOCdDesiredSubtractionaxvFiltThreshold",
+    "FOCdDesiredSmoothingEnabled",
+    "FOCdDesiredvxvRefThreshold",
+    "FOCdImmerseSubtractionFactorTOAcclCurve1D_axis_x",
+    "FOCdImmerseSubtractionFactorTOAcclCurve1D_axis_y",
+    "FOCdImmerseSubtractionFactorGPPosCurve1D_axis_x",
+    "FOCdImmerseSubtractionFactorGPPosCurve1D_axis_y",
+    "FOCdImmerseSubtractionFactorCutInMap2D_axis_x",
+    "FOCdImmerseSubtractionFactorCutInMap2D_axis_y",
+    "FOCdImmerseSubtractionFactorCutInMap2D_axis_z",
+    "FOCdImmerseSubtractionFactorCurveRampOutGrdt",
+    "FOCdImmerseMinCurve1D_axis_x",
+    "FOCdImmerseMinCurve1D_axis_y",
+    "FOCdImmerseSubtraction1DCurve_axis_x",
+    "FOCdImmerseSubtraction1DCurve_axis_y"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "FOCdDesiredSubtraction1D_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 255.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "velocity Axis of characteristic curve for the parameter to reduce the dDesired depending on the velocity of ego vehicle @Min(0.0) @Max(255.0) @Axis"
+    },
+    "FOCdDesiredSubtraction1D_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "Value to reduce dDesired Axis of characteristic curve for the parameter to reduce the dDesired depending on the velocity of ego vehicle @Min(0.0) @Max(10.0) @Axis"
+    },
+    "FOCdDesiredSubtractionDeltaMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre",
+      "description": "Maximum allowed delta of dDesiredSubtraction value @Min(0.0) @Max(3.0)"
+    },
+    "FOCdDesiredSubtractionaxvFiltThreshold": {
+      "type": "number",
+      "minimum": -3.0,
+      "maximum": 3.0,
+      "unit": "metre_per_square_second",
+      "description": "threshold of acceleration of PO0 or PO1 to determine if Fast Startup for dDesired reduction is satisfied. @Min(-3.0) @Max(3.0)"
+    },
+    "FOCdDesiredSmoothingEnabled": {
+      "type": "boolean",
+      "description": "Enable smoothing function to control how fast dDesired can change over cycles"
+    },
+    "FOCdDesiredvxvRefThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "unit": "metre_per_second",
+      "description": "vxvRef threshold to determine if we limit the delta dDesired value over cycles @Min(0.0) @Max(5.0)"
+    },
+    "FOCdImmerseSubtractionFactorTOAcclCurve1D_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -15.9,
+        "maximum": 15.9,
+        "unit": "metre_per_square_second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "Deceleration axis of characteristic curve for determination the factor that is multiplied with dImmerseSubtraction depending on the target object deceleration. @Min(-15.9) @Max(15.9) @Axis"
+    },
+    "FOCdImmerseSubtractionFactorTOAcclCurve1D_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "factor for dImmerseSubtraction axis of characteristic curve for determination the factor that is multiplied with dImmerseSubtraction depending on the target object deceleration. @Min(0.0) @Max(1.0) @Axis"
+    },
+    "FOCdImmerseSubtractionFactorGPPosCurve1D_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "percent"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "accept pedal position axis of characteristic curve for determination the factor that is multiplied with dImmerseSubtraction depending on the accel pedal position of ego vehicle. @Min(0.0) @Max(100.0) @Axis"
+    },
+    "FOCdImmerseSubtractionFactorGPPosCurve1D_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "factor for dImmerseSubtraction axis of characteristic curve for determination the factor that is multiplied with dImmerseSubtraction depending on the accel pedal position of ego vehicle. @Min(0.0) @Max(1.0) @Axis"
+    },
+    "FOCdImmerseSubtractionFactorCutInMap2D_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 140.0,
+        "unit": "metre"
+      },
+      "minItems": 7,
+      "maxItems": 7,
+      "description": "distance of Cutin object axis of characteristic curve for determination the factor that is multiplied with dImmerseSubtraction depending on the distance and velocity of Cutin object. @Min(0.0) @Max(140.0) @Axis"
+    },
+    "FOCdImmerseSubtractionFactorCutInMap2D_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -16.0,
+        "maximum": 0.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 9,
+      "maxItems": 9,
+      "description": "velocity of Cutin object axis of characteristic curve for determination the factor that is multiplied with dImmerseSubtraction depending on the distance and velocity of Cutin object. @Min(-16.0) @Max(0.0) @Axis"
+    },
+    "FOCdImmerseSubtractionFactorCutInMap2D_axis_z": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 1.0
+      },
+      "minItems": 63,
+      "maxItems": 63,
+      "description": "factor for dImmerseSubtraction axis of characteristic curve for determination the factor that is multiplied with dImmerseSubtraction depending on the distance and velocity of Cutin object. @Min(0.0) @Max(1.0) @Axis"
+    },
+    "FOCdImmerseSubtractionFactorCurveRampOutGrdt": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "per_second",
+      "description": "lower gradient limit for dImmerse subtraction factor @Min(0.0) @Max(1.0)"
+    },
+    "FOCdImmerseMinCurve1D_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 60.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "velocity axis of characteristic curve for The minimum dImmerse depending on the velocity of the ego vehicle @Min(0.0) @Max(60.0) @Axis"
+    },
+    "FOCdImmerseMinCurve1D_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre"
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "minimum dImmerse axis of characteristic curve for The minimum dImmerse depending on the velocity of the ego vehicle @Min(0.0) @Max(100.0) @Axis"
+    },
+    "FOCdImmerseSubtraction1DCurve_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0,
+        "unit": "metre_per_second"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "velocity of preceding vehicle axis of characteristic curve for the dImmerse subtraction value depending on the velocity of preceding vehicle @Min(0.0) @Max(100.0) @Axis"
+    },
+    "FOCdImmerseSubtraction1DCurve_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 50.0,
+        "unit": "metre"
+      },
+      "minItems": 6,
+      "maxItems": 6,
+      "description": "subtraction value axis of characteristic curve for the dImmerse subtraction value depending on the velocity of preceding vehicle @Min(0.0) @Max(50.0) @Axis"
+    }
+  }
+}

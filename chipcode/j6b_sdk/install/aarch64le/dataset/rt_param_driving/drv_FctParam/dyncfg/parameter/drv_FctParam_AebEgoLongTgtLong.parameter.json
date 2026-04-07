@@ -1,0 +1,977 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AebEgoLongTgtLong Configuration values",
+  "description": "Configuration values for drv_FctParam_AebEgoLongTgtLong",
+  "package": "drv_FctParam_AebEgoLongTgtLong",
+  "required": [
+    "necessityActivationThdEgoLongTgtLongEmergencyBrakeAssist",
+    "necessityAbortionThdEgoLongTgtLongEmergencyBrakeAssist",
+    "collisionProbabilityActivationThdEgoLongTgtLongEmergencyBrakeAssist",
+    "driverIntentionMatchActivationThdEgoLongTgtLongEmergencyBrakeAssist",
+    "driverIntentionMatchAbortionThdEgoLongTgtLongEmergencyBrakeAssist",
+    "selfAssessmentActivationThdEgoLongTgtLongEmergencyBrakeAssist",
+    "selfAssessmentAbortionThdEgoLongTgtLongEmergencyBrakeAssist",
+    "necessityActivationThdEgoLongTgtLongFullBrake",
+    "necessityActivationThdEgoLongTgtLongPartialBrake",
+    "paramNecessityActivationThdEgoLongTgtLongPedalErrorPartialBrake",
+    "necessityAbortionThdEgoLongTgtLongFullBrake",
+    "necessityAbortionThdEgoLongTgtLongPartialBrake",
+    "paramNecessityAbortionThdEgoLongTgtLongPedalErrorPartialBrake",
+    "collisionProbabilityActivationThdEgoLongTgtLongFullBrake",
+    "collisionProbabilityActivationThdEgoLongTgtLongPartialBrake",
+    "paramCollisionProbabilityActivationThdEgoLongTgtLongPedalErrorPartialBrake",
+    "driverIntentionMatchActivationThdEgoLongTgtLongFullBrake",
+    "driverIntentionMatchActivationThdEgoLongTgtLongPartialBrake",
+    "paramDriverIntentionMatchActivationThdEgoLongTgtLongPedalErrorPartialBrake",
+    "driverIntentionMatchAbortionThdEgoLongTgtLongFullBrake",
+    "driverIntentionMatchAbortionThdEgoLongTgtLongPartialBrake",
+    "paramDriverIntentionMatchAbortionThdEgoLongTgtLongPedalErrorPartialBrake",
+    "selfAssessmentActivationThdEgoLongTgtLongFullBrake",
+    "selfAssessmentActivationThdEgoLongTgtLongPartialBrake",
+    "paramSelfAssessmentActivationThdEgoLongTgtLongPedalErrorPartialBrake",
+    "selfAssessmentAbortionThdEgoLongTgtLongFullBrake",
+    "selfAssessmentAbortionThdEgoLongTgtLongPartialBrake",
+    "paramSelfAssessmentAbortionThdEgoLongTgtLongPedalErrorPartialBrake",
+    "timeTtbBasedTriggerEgoLongTgtLongFullBrake",
+    "timeTtbBasedTriggerEgoLongTgtLongPartialBrake",
+    "paramTimeTtbBasedTriggerEgoLongTgtLongPedalErrorPartialBrake",
+    "necessityActivationThdEgoLongTgtLongLatentInfo",
+    "necessityAbortionThdEgoLongTgtLongLatentInfo",
+    "collisionProbabilityActivationThdEgoLongTgtLongLatentInfo",
+    "driverIntentionMatchActivationThdEgoLongTgtLongLatentInfo",
+    "driverIntentionMatchAbortionThdEgoLongTgtLongLatentInfo",
+    "selfAssessmentActivationThdEgoLongTgtLongLatentInfo",
+    "selfAssessmentAbortionThdEgoLongTgtLongLatentInfo",
+    "necessityActivationThdEgoLongTgtLongPrefill",
+    "necessityAbortionThdEgoLongTgtLongPrefill",
+    "collisionProbabilityActivationThdEgoLongTgtLongPrefill",
+    "driverIntentionMatchActivationThdEgoLongTgtLongPrefill",
+    "driverIntentionMatchAbortionThdEgoLongTgtLongPrefill",
+    "selfAssessmentActivationThdEgoLongTgtLongPrefill",
+    "selfAssessmentAbortionThdEgoLongTgtLongPrefill",
+    "velocityEgoThresholdSwitchEgoLongTgtLongPrefill",
+    "timeTtbBasedTriggerEgoLongTgtLongPrefill",
+    "necessityActivationThdEarlyEgoLongTgtLongWarnAcoustic",
+    "necessityActivationThdMediumEgoLongTgtLongWarnAcoustic",
+    "necessityActivationThdLateEgoLongTgtLongWarnAcoustic",
+    "necessityAbortionThdEgoLongTgtLongWarnAcoustic",
+    "necessityAbortionThdEgoLongTgtLongHbas",
+    "collisionProbabilityActivationThdEarlyEgoLongTgtLongWarnAcoustic",
+    "collisionProbabilityActivationThdMediumEgoLongTgtLongWarnAcoustic",
+    "collisionProbabilityActivationThdLateEgoLongTgtLongWarnAcoustic",
+    "driverIntentionMatchActivationThdEgoLongTgtLongWarnAcoustic",
+    "driverIntentionMatchAbortionThdEgoLongTgtLongWarnAcoustic",
+    "driverIntentionMatchAbortionThdEgoLongTgtLongHbas",
+    "selfAssessmentActivationThdEarlyEgoLongTgtLongWarnAcoustic",
+    "selfAssessmentActivationThdMediumEgoLongTgtLongWarnAcoustic",
+    "selfAssessmentActivationThdLateEgoLongTgtLongWarnAcoustic",
+    "selfAssessmentAbortionThdEgoLongTgtLongWarnAcoustic",
+    "selfAssessmentAbortionThdEgoLongTgtLongHbas",
+    "timeTtbBasedTriggerEarlyEgoLongTgtLongWarnAcoustic",
+    "timeTtbBasedTriggerMediumEgoLongTgtLongWarnAcoustic",
+    "timeTtbBasedTriggerLateEgoLongTgtLongWarnAcoustic",
+    "necessityActivationThdEgoLongTgtPrePrecedingWarn",
+    "necessityAbortionThdEgoLongTgtPrePrecedingWarn",
+    "collisionProbabilityActivationThdEgoLongTgtPrePrecedingWarn",
+    "driverIntentionMatchActivationThdEgoLongTgtPrePrecedingWarn",
+    "driverIntentionMatchAbortionThdEgoLongTgtPrePrecedingWarn",
+    "selfAssessmentActivationThdEgoLongTgtPrePrecedingWarn",
+    "selfAssessmentAbortionThdEgoLongTgtPrePrecedingWarn",
+    "timeTtbBasedTriggerEgoLongTgtPrePrecedingWarn",
+    "necessityActivationThdEarlyEgoLongTgtLongWarnHaptic",
+    "necessityActivationThdMediumEgoLongTgtLongWarnHaptic",
+    "necessityActivationThdLateEgoLongTgtLongWarnHaptic",
+    "necessityAbortionThdEgoLongTgtLongWarnHaptic",
+    "collisionProbabilityActivationThdEgoLongTgtLongWarnHaptic",
+    "driverIntentionMatchActivationThdEgoLongTgtLongWarnHaptic",
+    "driverIntentionMatchAbortionThdEgoLongTgtLongWarnHaptic",
+    "selfAssessmentActivationThdEarlyEgoLongTgtLongWarnHaptic",
+    "selfAssessmentActivationThdMediumEgoLongTgtLongWarnHaptic",
+    "selfAssessmentActivationThdLateEgoLongTgtLongWarnHaptic",
+    "selfAssessmentAbortionThdEgoLongTgtLongWarnHaptic",
+    "timeTtbBasedTriggerEarlyEgoLongTgtLongWarnHaptic",
+    "timeTtbBasedTriggerMediumEgoLongTgtLongWarnHaptic",
+    "timeTtbBasedTriggerLateEgoLongTgtLongWarnHaptic",
+    "necessityActivationThdEarlyEgoLongTgtLongHbas",
+    "necessityActivationThdMediumEgoLongTgtLongHbas",
+    "necessityActivationThdLateEgoLongTgtLongHbas",
+    "collisionProbabilityActivationThdEgoLongTgtLongHbas",
+    "driverIntentionMatchActivationThdEgoLongTgtLongHbas",
+    "selfAssessmentActivationThdEarlyEgoLongTgtLongHbas",
+    "selfAssessmentActivationThdMediumEgoLongTgtLongHbas",
+    "selfAssessmentActivationThdLateEgoLongTgtLongHbas",
+    "timeTtbBasedTriggerEarlyEgoLongTgtLongHbas",
+    "timeTtbBasedTriggerMediumEgoLongTgtLongHbas",
+    "timeTtbBasedTriggerLateEgoLongTgtLongHbas",
+    "timeTtbBasedThdEgoLongTgtLongHbasLevel2",
+    "timeTtbBasedThdEgoLongTgtLongHbasLevel3",
+    "velocityEgoAboveThdEgoLongTgtLongFullBrake",
+    "velocityEgoAboveThdEgoLongTgtLongPartialBrake",
+    "velocityEgoBelowThdEgoLongTgtLongFullBrake",
+    "velocityEgoBelowThdEgoLongTgtLongPartialBrake",
+    "velocityEgoAboveThdEgoLongTgtLongEmergencyBrakeAssist",
+    "velocityEgoBelowThdEgoLongTgtLongEmergencyBrakeAssist",
+    "velocityEgoAboveThdEgoLongTgtLongLatentInfo",
+    "velocityEgoBelowThdEgoLongTgtLongLatentInfo",
+    "velocityEgoAboveThdEgoLongTgtLongPrefill",
+    "velocityEgoBelowThdEgoLongTgtLongPrefill",
+    "velocityEgoAboveThdEgoLongTgtLongWarnAcoustic",
+    "velocityEgoAboveThdEgoLongTgtLongHbas",
+    "velocityEgoAboveThdEgoLongTgtPrePrecedingWarn",
+    "velocityEgoBelowThdEgoLongTgtLongWarnAcoustic",
+    "velocityEgoBelowThdEgoLongTgtLongHbas",
+    "velocityEgoBelowThdEgoLongTgtPrePrecedingWarn",
+    "velocityEgoAboveThdEgoLongTgtLongWarnHaptic",
+    "velocityEgoBelowThdEgoLongTgtLongWarnHaptic",
+    "velocityObjLongBelowThdEgoLongTgtLong",
+    "velocityObjLongBelowThdEgoLongTgtLongLatentInformation",
+    "paramTimeActivationMinEgoLonTgtLonLatentInfo",
+    "paramTimeActivationMinEgoLonTgtLonWarnHaptic",
+    "paramPositionAcceleratorPedalBelowThdPedalError",
+    "paramGradientAcceleratorPedalBelowThdPedalError",
+    "paramDistanceObjLongAboveThdPedalError",
+    "velocityEgoBelowThdEgoLongTgtLongPedalErrorPartialBrake",
+    "velocityEgoAboveThdEgoLongTgtLongPedalErrorPartialBrake"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "necessityActivationThdEgoLongTgtLongEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal braking (EBA) function to activate on a longitudinal target #P_NecessityActivationThdEgoLongTgtLongEmergencyBrakeAssist"
+    },
+    "necessityAbortionThdEgoLongTgtLongEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for longitudinal braking (EBA) function to abort on a longitudinal target #P_NecessityAbortionThdEgoLongTgtLongEmergencyBrakeAssist"
+    },
+    "collisionProbabilityActivationThdEgoLongTgtLongEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal braking (EBA) function to activate on a longitudinal target #P_CollisionProbabilityActivationThdEgoLongTgtLongEmergencyBrakeAssist"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtLongEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal braking (EBA) function to activate on a longitudinal target #P_DriverIntentionMatchActivationThdEgoLongTgtLongEmergencyBrakeAssist"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtLongEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal braking (EBA) function to abort on a longitudinal target #P_DriverIntentionMatchAbortionThdEgoLongTgtLongEmergencyBrakeAssist"
+    },
+    "selfAssessmentActivationThdEgoLongTgtLongEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal braking (EBA) function to activate on a longitudinal target #P_SelfAssessmentActivationThdEgoLongTgtLongEmergencyBrakeAssist"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtLongEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for longitudinal braking (EBA) function to abort on a longitudinal target #P_SelfAssessmentAbortionThdEgoLongTgtLongEmergencyBrakeAssist"
+    },
+    "necessityActivationThdEgoLongTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal full brake function to activate on a longitudinal target #P_NecessityActivationThdEgoLongTgtLongFullBrake"
+    },
+    "necessityActivationThdEgoLongTgtLongPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal partial brake function to activate on a longitudinal target #P_NecessityActivationThdEgoLongTgtLongPartialBrake"
+    },
+    "paramNecessityActivationThdEgoLongTgtLongPedalErrorPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal pedal error partial brake function to activate on a longitudinal target #P_NecessityActivationThdEgoLongTgtLongPedalErrorPartialBrake"
+    },
+    "necessityAbortionThdEgoLongTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for longitudinal full brake function to abort on a longitudinal target #P_NecessityAbortionThdEgoLongTgtLongFullBrake"
+    },
+    "necessityAbortionThdEgoLongTgtLongPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for longitudinal partial brake function to abort on a longitudinal target #P_NecessityAbortionThdEgoLongTgtLongPartialBrake"
+    },
+    "paramNecessityAbortionThdEgoLongTgtLongPedalErrorPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for pedal error longitudinal partial brake function to abort on a longitudinal target #P_NecessityAbortionThdEgoLongTgtLongPedalErrorPartialBrake"
+    },
+    "collisionProbabilityActivationThdEgoLongTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal full brake function to activate on a longitudinal target #P_CollisionProbabilityActivationThdEgoLongTgtLongFullBrake"
+    },
+    "collisionProbabilityActivationThdEgoLongTgtLongPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal partial brake function to activate on a longitudinal target #P_CollisionProbabilityActivationThdEgoLongTgtLongPartialBrake"
+    },
+    "paramCollisionProbabilityActivationThdEgoLongTgtLongPedalErrorPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal pedal error partial brake function to activate on a longitudinal target #P_CollisionProbabilityActivationThdEgoLongTgtLongPedalErrorPartialBrake"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal full brake function to activate on a longitudinal target #P_DriverIntentionMatchActivationThdEgoLongTgtLongFullBrake"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtLongPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal partial brake function to activate on a longitudinal target #P_DriverIntentionMatchActivationThdEgoLongTgtLongPartialBrake"
+    },
+    "paramDriverIntentionMatchActivationThdEgoLongTgtLongPedalErrorPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal pedal error partial brake function to activate on a longitudinal target #P_DriverIntentionMatchActivationThdEgoLongTgtLongPedalErrorPartialBrake"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal full brake function to abort on a longitudinal target #P_DriverIntentionMatchAbortionThdEgoLongTgtLongFullBrake"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtLongPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal partial brake function to abort on a longitudinal target #P_DriverIntentionMatchAbortionThdEgoLongTgtLongPartialBrake"
+    },
+    "paramDriverIntentionMatchAbortionThdEgoLongTgtLongPedalErrorPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal pedal error partial brake function to abort on a longitudinal target #P_DriverIntentionMatchAbortionThdEgoLongTgtLongPedalErrroPartialBrake"
+    },
+    "selfAssessmentActivationThdEgoLongTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal full brake function to activate on a longitudinal target #P_SelfAssessmentActivationThdEgoLongTgtLongFullBrake"
+    },
+    "selfAssessmentActivationThdEgoLongTgtLongPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal partial brake function to activate on a longitudinal target #P_SelfAssessmentActivationThdEgoLongTgtLongPartialBrake"
+    },
+    "paramSelfAssessmentActivationThdEgoLongTgtLongPedalErrorPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal pedal error partial brake function to activate on a longitudinal target #P_SelfAssessmentActivationThdEgoLongTgtLongPedalErrorPartialBrake"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for longitudinal full brake function to abort on a longitudinal target #P_SelfAssessmentAbortionThdEgoLongTgtLongFullBrake"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtLongPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for longitudinal partial brake function to abort on a longitudinal target #P_SelfAssessmentAbortionThdEgoLongTgtLongPartialBrake"
+    },
+    "paramSelfAssessmentAbortionThdEgoLongTgtLongPedalErrorPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for longitudinal partial pedal error brake function to abort on a longitudinal target #P_SelfAssessmentAbortionThdEgoLongTgtLongPedalErrorPartialBrake"
+    },
+    "timeTtbBasedTriggerEgoLongTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for longitudinal full brake function to activate on a longitudinal target #P_TimeTtbBasedTriggerEgoLongTgtLongFullBrake"
+    },
+    "timeTtbBasedTriggerEgoLongTgtLongPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for longitudinal partial brake function to activate on a longitudinal target #P_TimeTtbBasedTriggerEgoLongTgtLongPartialBrake"
+    },
+    "paramTimeTtbBasedTriggerEgoLongTgtLongPedalErrorPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for longitudinal pedal error partial brake function to activate on a longitudinal target #P_TimeTtbBasedTriggerEgoLongTgtLongPedalErrorPartialBrake"
+    },
+    "necessityActivationThdEgoLongTgtLongLatentInfo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal warning (LatentInfo) function to activate on a longitudinal target #P_NecessityActivationThdEgoLongTgtLongLatentInfo"
+    },
+    "necessityAbortionThdEgoLongTgtLongLatentInfo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity threshold for longitudinal warning (LatentInfo) function to abort the activation on a longitudinal target #P_NecessityAbortionThdEgoLongTgtLongLatentInfo"
+    },
+    "collisionProbabilityActivationThdEgoLongTgtLongLatentInfo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal warning (LatentInfo) function to activate on a longitudinal target #P_CollisionProbabilityActivationThdEgoLongTgtLongLatentInfo"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtLongLatentInfo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal warning (LatentInfo) function to activate on a longitudinal target #P_DriverIntentionMatchActivationThdEgoLongTgtLongLatentInfo"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtLongLatentInfo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal warning (LatentInfo) function to abort on a longitudinal target #P_DriverIntentionMatchAbortionThdEgoLongTgtLongLatentInfo"
+    },
+    "selfAssessmentActivationThdEgoLongTgtLongLatentInfo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal warning (LatentInfo) function to activate on a longitudinal target #P_SelfAssessmentActivationThdEgoLongTgtLongLatentInfo"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtLongLatentInfo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment threshold for longitudinal warning (LatentInfo) function to abort on a longitudinal target #P_SelfAssessmentAbortionThdEgoLongTgtLongLatentInfo"
+    },
+    "necessityActivationThdEgoLongTgtLongPrefill": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Class(A) Necessity activation threshold for longitudinal prefill function to activate on a longitudinal target #P_NecessityActivationThdEgoLongTgtLongPrefill"
+    },
+    "necessityAbortionThdEgoLongTgtLongPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for longitudinal prefill function to abort on a longitudinal target #P_NecessityAbortionThdEgoLongTgtLongPrefill"
+    },
+    "collisionProbabilityActivationThdEgoLongTgtLongPrefill": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal prefill function to activate on a longitudinal target #P_CollisionProbabilityActivationThdEgoLongTgtLongPrefill"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtLongPrefill": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal prefill function to activate on a longitudinal target #P_DriverIntentionMatchActivationThdEgoLongTgtLongPrefill"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtLongPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal prefill function to abort on a longitudinal target #P_DriverIntentionMatchAbortionThdEgoLongTgtLongPrefill"
+    },
+    "selfAssessmentActivationThdEgoLongTgtLongPrefill": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal prefill function to activate on a longitudinal target #P_SelfAssessmentActivationThdEgoLongTgtLongPrefill"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtLongPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for longitudinal prefill function to abort on a longitudinal target #P_SelfAssessmentAbortionThdEgoLongTgtLongPrefill"
+    },
+    "velocityEgoThresholdSwitchEgoLongTgtLongPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Velocity ego threshold switch for the PartialBrake TTB. Underneath this threshold the timeTtbBasedTriggerEgoLongTgtLongPrefill[0] is active, above this threshold timeTtbBasedTriggerEgoLongTgtLongPrefill[1] #P_VelocityEgoThresholdSwitchEgoLongTgtLongPrefill"
+    },
+    "timeTtbBasedTriggerEgoLongTgtLongPrefill": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "second"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Class(A) Time to brake time threshold for longitudinal prefill function to activate on a longitudinal target #P_TimeTtbBasedTriggerEgoLongTgtLongPrefill"
+    },
+    "necessityActivationThdEarlyEgoLongTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal warning acoustic function to activate early on a longitudinal target #P_NecessityActivationThdEarlyEgoLongTgtLongWarnAcoustic"
+    },
+    "necessityActivationThdMediumEgoLongTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal warning acoustic function to activate medium on a longitudinal target #P_NecessityActivationThdMediumEgoLongTgtLongWarnAcoustic"
+    },
+    "necessityActivationThdLateEgoLongTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal warning acoustic function to activate late on a longitudinal target #P_NecessityActivationThdLateEgoLongTgtLongWarnAcoustic"
+    },
+    "necessityAbortionThdEgoLongTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for longitudinal warning acoustic function to abort on a longitudinal target #P_NecessityAbortionThdEgoLongTgtLongWarnAcoustic"
+    },
+    "necessityAbortionThdEgoLongTgtLongHbas": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for longitudinal Hbas function to abort on a longitudinal target #P_NecessityAbortionThdEgoLongTgtLongHbas"
+    },
+    "collisionProbabilityActivationThdEarlyEgoLongTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal warning acoustic function to activate early on a longitudinal target #P_CollisionProbabilityActivationThdEarlyEgoLongTgtLongWarnAcoustic"
+    },
+    "collisionProbabilityActivationThdMediumEgoLongTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal warning acoustic function to activate medium on a longitudinal target #P_CollisionProbabilityActivationThdMediumEgoLongTgtLongWarnAcoustic"
+    },
+    "collisionProbabilityActivationThdLateEgoLongTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal warning acoustic function to activate late on a longitudinal target #P_CollisionProbabilityActivationThdLateEgoLongTgtLongWarnAcoustic"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal warning acoustic function to activate on a longitudinal target #P_DriverIntentionMatchActivationThdEgoLongTgtLongWarnAcoustic"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal warning acoustic function to abort on a longitudinal target #P_DriverIntentionMatchAbortionThdEgoLongTgtLongWarnAcoustic"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtLongHbas": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal Hbas function to abort on a longitudinal target #P_DriverIntentionMatchAbortionThdEgoLongTgtLongHbas"
+    },
+    "selfAssessmentActivationThdEarlyEgoLongTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal warning acoustic function to activate early on a longitudinal target #P_SelfAssessmentActivationThdEarlyEgoLongTgtLongWarnAcoustic"
+    },
+    "selfAssessmentActivationThdMediumEgoLongTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal warning acoustic function to activate medium on a longitudinal target #P_SelfAssessmentActivationThdMediumEgoLongTgtLongWarnAcoustic"
+    },
+    "selfAssessmentActivationThdLateEgoLongTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal warning acoustic function to activate late on a longitudinal target #P_SelfAssessmentActivationThdLateEgoLongTgtLongWarnAcoustic"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for longitudinal warning acoustic function to abort on a longitudinal target #P_SelfAssessmentAbortionThdEgoLongTgtLongWarnAcoustic"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtLongHbas": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for longitudinal Hbas function to abort on a longitudinal target #P_SelfAssessmentAbortionThdEgoLongTgtLongHbas"
+    },
+    "timeTtbBasedTriggerEarlyEgoLongTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for longitudinal acoustic warning function to activate early on a longitudinal target #P_TimeTtbBasedTriggerEarlyEgoLongTgtLongWarnAcoustic"
+    },
+    "timeTtbBasedTriggerMediumEgoLongTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for longitudinal acoustic warning function to activate medium on a longitudinal target #P_TimeTtbBasedTriggerMediumEgoLongTgtLongWarnAcoustic"
+    },
+    "timeTtbBasedTriggerLateEgoLongTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for longitudinal acoustic warning function to activate late on a longitudinal target #P_TimeTtbBasedTriggerLateEgoLongTgtLongWarnAcoustic"
+    },
+    "necessityActivationThdEgoLongTgtPrePrecedingWarn": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal pre-preceding warning acoustic function to activate on a pre-preceding longitudinal target #P_NecessityActivationThdEgoLongTgtPrePrecedingWarn"
+    },
+    "necessityAbortionThdEgoLongTgtPrePrecedingWarn": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "/ @Class(A) Necessity abortion threshold for longitudinal pre-preceding warning acoustic function to abort on a pre-preceding longitudinal target #P_NecessityAbortionThdEgoLongTgtPrePrecedingWarn"
+    },
+    "collisionProbabilityActivationThdEgoLongTgtPrePrecedingWarn": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal pre-preceding warning acoustic function to activate on a pre-preceding longitudinal target #P_CollisionProbabilityActivationThdEgoLongTgtPrePrecedingWarn"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtPrePrecedingWarn": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "/ @Class(A) Driver intention match activation threshold for longitudinal pre-preceding warning acoustic function to activate on a pre-preceding longitudinal target #P_DriverIntentionMatchActivationThdEgoLongTgtPrePrecedingWarn"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtPrePrecedingWarn": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal pre-preceding warning acoustic function to abort on a pre-preceding longitudinal target #P_DriverIntentionMatchAbortionThdEgoLongTgtPrePrecedingWarn"
+    },
+    "selfAssessmentActivationThdEgoLongTgtPrePrecedingWarn": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal pre-preceding warning acoustic function to activate on a pre-preceding longitudinal target #P_SelfAssessmentActivationThdEgoLongTgtPrePrecedingWarn"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtPrePrecedingWarn": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for longitudinal pre-preceding warning acoustic function to abort on a pre-preceding longitudinal target #P_SelfAssessmentAbortionThdEgoLongTgtPrePrecedingWarn"
+    },
+    "timeTtbBasedTriggerEgoLongTgtPrePrecedingWarn": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for longitudinal pre-preceding acoustic warning function to activate on a pre-preceding longitudinal target #P_TimeTtbBasedTriggerEgoLongTgtPrePrecedingWarn"
+    },
+    "necessityActivationThdEarlyEgoLongTgtLongWarnHaptic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal warning haptic function to activate early on a longitudinal target #P_NecessityActivationThdEarlyEgoLongTgtLongWarnHaptic"
+    },
+    "necessityActivationThdMediumEgoLongTgtLongWarnHaptic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal warning haptic function to activate medium on a longitudinal target #P_NecessityActivationThdMediumEgoLongTgtLongWarnHaptic"
+    },
+    "necessityActivationThdLateEgoLongTgtLongWarnHaptic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal warning haptic function to activate late on a longitudinal target #P_NecessityActivationThdLateEgoLongTgtLongWarnHaptic"
+    },
+    "necessityAbortionThdEgoLongTgtLongWarnHaptic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for longitudinal warning haptic function to abort on a longitudinal target #P_NecessityAbortionThdEgoLongTgtLongWarnHaptic"
+    },
+    "collisionProbabilityActivationThdEgoLongTgtLongWarnHaptic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal warning haptic function to activate on a longitudinal target #P_CollisionProbabilityActivationThdEgoLongTgtLongWarnHaptic"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtLongWarnHaptic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal warning haptic function to activate on a longitudinal target #P_DriverIntentionMatchActivationThdEgoLongTgtLongWarnHaptic"
+    },
+    "driverIntentionMatchAbortionThdEgoLongTgtLongWarnHaptic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match abortion threshold for longitudinal warning haptic function to abort on a longitudinal target #P_DriverIntentionMatchAbortionThdEgoLongTgtLongWarnHaptic"
+    },
+    "selfAssessmentActivationThdEarlyEgoLongTgtLongWarnHaptic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal warning haptic function to early activate on a longitudinal target #P_SelfAssessmentActivationThdEarlyEgoLongTgtLongWarnHaptic"
+    },
+    "selfAssessmentActivationThdMediumEgoLongTgtLongWarnHaptic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal warning haptic function to medium activate on a longitudinal target #P_SelfAssessmentActivationThdMediumEgoLongTgtLongWarnHaptic"
+    },
+    "selfAssessmentActivationThdLateEgoLongTgtLongWarnHaptic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal warning haptic function to late activate on a longitudinal target #P_SelfAssessmentActivationThdLateEgoLongTgtLongWarnHaptic"
+    },
+    "selfAssessmentAbortionThdEgoLongTgtLongWarnHaptic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment abortion threshold for longitudinal warning haptic function to abort on a longitudinal target #P_SelfAssessmentAbortionThdEgoLongTgtLongWarnHaptic"
+    },
+    "timeTtbBasedTriggerEarlyEgoLongTgtLongWarnHaptic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for early longitudinal haptic warning function to activate on a longitudinal target #P_TimeTtbBasedTriggerEarlyEgoLongTgtLongWarnHaptic"
+    },
+    "timeTtbBasedTriggerMediumEgoLongTgtLongWarnHaptic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for medium longitudinal haptic warning function to activate on a longitudinal target #P_TimeTtbBasedTriggerMediumEgoLongTgtLongWarnHaptic"
+    },
+    "timeTtbBasedTriggerLateEgoLongTgtLongWarnHaptic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for late longitudinal haptic warning function to activate on a longitudinal target #P_TimeTtbBasedTriggerLateEgoLongTgtLongWarnHaptic"
+    },
+    "necessityActivationThdEarlyEgoLongTgtLongHbas": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal Hbas function to activate early on a longitudinal target #P_NecessityActivationThdEarlyEgoLongTgtLongHbas"
+    },
+    "necessityActivationThdMediumEgoLongTgtLongHbas": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal Hbas function to activate medium on a longitudinal target #P_NecessityActivationThdMediumEgoLongTgtLongHbas"
+    },
+    "necessityActivationThdLateEgoLongTgtLongHbas": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for longitudinal Hbas function to activate late on a longitudinal target #P_NecessityActivationThdLateEgoLongTgtLongHbas"
+    },
+    "collisionProbabilityActivationThdEgoLongTgtLongHbas": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for longitudinal Hbas function to activate on a longitudinal target #P_CollisionProbabilityActivationThdEgoLongTgtLongHbas"
+    },
+    "driverIntentionMatchActivationThdEgoLongTgtLongHbas": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for longitudinal Hbas function to activate on a longitudinal target #P_DriverIntentionMatchActivationThdEgoLongTgtLongHbas"
+    },
+    "selfAssessmentActivationThdEarlyEgoLongTgtLongHbas": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal Hbas function to early activate on a longitudinal target #P_SelfAssessmentActivationThdEarlyEgoLongTgtLongHbas"
+    },
+    "selfAssessmentActivationThdMediumEgoLongTgtLongHbas": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal Hbas function to medium activate on a longitudinal target #P_SelfAssessmentActivationThdMediumEgoLongTgtLongHbas"
+    },
+    "selfAssessmentActivationThdLateEgoLongTgtLongHbas": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment activation threshold for longitudinal Hbas function to late activate on a longitudinal target #P_SelfAssessmentActivationThdLateEgoLongTgtLongHbas"
+    },
+    "timeTtbBasedTriggerEarlyEgoLongTgtLongHbas": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for early longitudinal Hbas function to activate on a longitudinal target #P_TimeTtbBasedTriggerEarlyEgoLongTgtLongHbas"
+    },
+    "timeTtbBasedTriggerMediumEgoLongTgtLongHbas": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for medium longitudinal Hbas function to activate on a longitudinal target #P_TimeTtbBasedTriggerMediumEgoLongTgtLongHbas"
+    },
+    "timeTtbBasedTriggerLateEgoLongTgtLongHbas": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for late longitudinal Hbas function to activate on a longitudinal target #P_TimeTtbBasedTriggerLateEgoLongTgtLongHbas"
+    },
+    "timeTtbBasedThdEgoLongTgtLongHbasLevel2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for Hbas function to decide the Sensitivity levels #P_TimeTtbBasedThdEgoLongTgtLongHbasLevel2"
+    },
+    "timeTtbBasedThdEgoLongTgtLongHbasLevel3": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for Hbas function to decide the Sensitivity levels #P_TimeTtbBasedThdEgoLongTgtLongHbasLevel3"
+    },
+    "velocityEgoAboveThdEgoLongTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a longitudinal braking (AEB) function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoLongTgtLongFullBrake"
+    },
+    "velocityEgoAboveThdEgoLongTgtLongPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a longitudinal braking (AEB) function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoLongTgtLongPartialBrake"
+    },
+    "velocityEgoBelowThdEgoLongTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a longitudinal braking (AEB) function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoLongTgtLongFullBrake"
+    },
+    "velocityEgoBelowThdEgoLongTgtLongPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a longitudinal braking (AEB) function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoLongTgtLongPartialBrake"
+    },
+    "velocityEgoAboveThdEgoLongTgtLongEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for an emergency brake assist (EBA) function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoLongTgtLongEmergencyBrakeAssist"
+    },
+    "velocityEgoBelowThdEgoLongTgtLongEmergencyBrakeAssist": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for an emergency brake assist (EBA) function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoLongTgtLongEmergencyBrakeAssist"
+    },
+    "velocityEgoAboveThdEgoLongTgtLongLatentInfo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a warning (LADI) function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoLongTgtLongLatentInfo"
+    },
+    "velocityEgoBelowThdEgoLongTgtLongLatentInfo": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a warning (LADI) function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoLongTgtLongLatentInfo"
+    },
+    "velocityEgoAboveThdEgoLongTgtLongPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a longitudinal prefill function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoLongTgtLongPrefill"
+    },
+    "velocityEgoBelowThdEgoLongTgtLongPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a longitudinal prefill function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoLongTgtLongPrefill"
+    },
+    "velocityEgoAboveThdEgoLongTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a longitudinal warning acoustic function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoLongTgtLongWarnAcoustic"
+    },
+    "velocityEgoAboveThdEgoLongTgtLongHbas": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a longitudinal Hbas function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoLongTgtLongHbas"
+    },
+    "velocityEgoAboveThdEgoLongTgtPrePrecedingWarn": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a longitudinal pre-preceding warning function to activate on a longitudinal target #P_VelocityEgoAboveThdEgoLongTgtPrePrecedingWarn"
+    },
+    "velocityEgoBelowThdEgoLongTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a longitudinal warning acoustic function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoLongTgtLongWarnAcoustic"
+    },
+    "velocityEgoBelowThdEgoLongTgtLongHbas": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a longitudinal Hbasfunction to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoLongTgtLongHbas"
+    },
+    "velocityEgoBelowThdEgoLongTgtPrePrecedingWarn": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a longitudinal pre-preceding warning acoustic function to activate on a longitudinal target #P_VelocityEgoBelowThdEgoLongTgtPrePrecedingWarn"
+    },
+    "velocityEgoAboveThdEgoLongTgtLongWarnHaptic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a longitudinal warning haptic function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoLongTgtLongWarnHaptic"
+    },
+    "velocityEgoBelowThdEgoLongTgtLongWarnHaptic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a longitudinal warning haptic function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoLongTgtLongWarnHaptic"
+    },
+    "velocityObjLongBelowThdEgoLongTgtLong": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Minimum object velocity for a longitudinal object to be considered as a critical object. Associated codex concern #816389 #P_VelocityObjLongBelowThdEgoLongTgtLong"
+    },
+    "velocityObjLongBelowThdEgoLongTgtLongLatentInformation": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Minimum object velocity for a longitudinal latent information object to be considered as a critical object. Associated codex concern #816389 #P_VelocityObjLongBelowThdEgoLongTgtLongLatentInformation"
+    },
+    "paramTimeActivationMinEgoLonTgtLonLatentInfo": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Minimum activation time for a warning (LADI) function with a longitudinal target. #P_TimeActivationMinEgoLonTgtLonLatentInfo"
+    },
+    "paramTimeActivationMinEgoLonTgtLonWarnHaptic": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) Minimum activation time for a longitudinal warning haptic function with a longitudinal target. #P_TimeActivationMinEgoLonTgtLonWarnHaptic"
+    },
+    "paramPositionAcceleratorPedalBelowThdPedalError": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "percent",
+      "description": "@Class(A) Position of the accelerator pedal below which the pedal error function is suppressed. #P_PositionAcceleratorPedalBelowThdPedalError"
+    },
+    "paramGradientAcceleratorPedalBelowThdPedalError": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "percent_per_second",
+      "description": "@Class(A) Gradient of the accelerator pedal below which the pedal error function is suppressed. #P_GradientAcceleratorPedalBelowThdPedalError"
+    },
+    "paramDistanceObjLongAboveThdPedalError": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) Object distance of the longitudinal object above which the pedal error function is suppressed at standstill. Higher ego velocities increase the distance. #P_DistanceObjLongAboveThdPedalError"
+    },
+    "velocityEgoBelowThdEgoLongTgtLongPedalErrorPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a longitudinal pedal error function to activate. #P_VelocityEgoBelowThdEgoLongTgtLongPedalErrorPartialBrake"
+    },
+    "velocityEgoAboveThdEgoLongTgtLongPedalErrorPartialBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a longitudinal pedal error function to activate. #P_VelocityEgoAboveThdEgoLongTgtLongPedalErrorPartialBrake"
+    }
+  }
+}

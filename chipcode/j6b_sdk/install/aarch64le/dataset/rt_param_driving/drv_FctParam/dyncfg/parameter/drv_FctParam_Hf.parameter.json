@@ -1,0 +1,2601 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_Hf Configuration values",
+  "description": "Configuration values for drv_FctParam_Hf",
+  "package": "drv_FctParam_Hf",
+  "required": [
+    "apcDebounceTime",
+    "anyDoorOpenConditionBypass",
+    "dmsConditionBypass",
+    "freespaceCollisionCheckApcDebounceTime",
+    "freespaceCollisionCheckApcEnabled",
+    "freespaceCollisionCheckWarningCascadeTriggerDebounceTime",
+    "freespaceCollisionCheckWarningCascadeTriggerEnabled",
+    "freespaceCollisionCheckEgoVelocityThreshold",
+    "hazardCollisionCheckApcDebounceTime",
+    "hazardCollisionCheckApcEnabled",
+    "hazardCollisionCheckWarningCascadeTriggerDebounceTime",
+    "hazardCollisionCheckWarningCascadeTriggerEnabled",
+    "hazardCollisionCheckEgoVelocityThreshold",
+    "geofencingActivationDistanceThreshold",
+    "geofencingConditionBypass",
+    "geofencingHandsonRequestDistanceThreshold",
+    "geofencingPrewarningDistanceThreshold",
+    "emergencySafeStopAccelerationLimit",
+    "handsOffApcConditionBypass",
+    "handsOffDetectedConditionBypass",
+    "handsOnDetectedConditionBypass",
+    "interventionRequestTimeOut",
+    "lateralButtonEnabledConditionBypass",
+    "lateralFunctionConditionBypass",
+    "maximumDrivePedalOverrideTime",
+    "ssuConditionBypass",
+    "basicLineQualityMonitoringApcLinesMissingOneSideEnabled",
+    "basicLineQualityMonitoringApcLinesMissingOneSideDebounceDistance",
+    "basicLineQualityMonitoringApcLinesMissingBothSidesEnabled",
+    "basicLineQualityMonitoringApcLinesMissingBothSidesDebounceDistance",
+    "basicLineQualityMonitoringApcLinesMissingCenterPathEnabled",
+    "basicLineQualityMonitoringApcLinesMissingCenterPathDebounceDistance",
+    "basicLineQualityMonitoringApcStartingPointDistanceMaxEnabled",
+    "basicLineQualityMonitoringApcStartingPointDistanceMaxDebounceTime",
+    "basicLineQualityMonitoringApcStartingPointDistanceMaxThreshold1",
+    "basicLineQualityMonitoringApcStartingPointDistanceMaxThreshold2",
+    "basicLineQualityMonitoringApcLineLengthOneSideEnabled",
+    "basicLineQualityMonitoringApcLineLengthOneSideDebounceDistance",
+    "basicLineQualityMonitoringApcLineLengthOneSideThreshold1",
+    "basicLineQualityMonitoringApcLineLengthOneSideThreshold2",
+    "basicLineQualityMonitoringApcLineLengthBothSidesShortEnabled",
+    "basicLineQualityMonitoringApcLineLengthBothSidesShortDebounceDistance",
+    "basicLineQualityMonitoringApcLineLengthBothSidesShortThreshold1",
+    "basicLineQualityMonitoringApcLineLengthBothSidesShortThreshold2",
+    "basicLineQualityMonitoringApcLineLengthBothSidesLongEnabled",
+    "basicLineQualityMonitoringApcLineLengthBothSidesLongDebounceDistance",
+    "basicLineQualityMonitoringApcLineLengthBothSidesLongThreshold1",
+    "basicLineQualityMonitoringApcLineLengthBothSidesLongThreshold2",
+    "basicLineQualityMonitoringApcLineLengthCenterPathEnabled",
+    "basicLineQualityMonitoringApcLineLengthCenterPathDebounceDistance",
+    "basicLineQualityMonitoringApcLineLengthCenterPathThreshold1",
+    "basicLineQualityMonitoringApcLineLengthCenterPathThreshold2",
+    "basicLineQualityMonitoringApcLinesCrossingEnabled",
+    "basicLineQualityMonitoringApcLinesCrossingDebounceTime",
+    "basicLineQualityMonitoringApcLinesTwistedEnabled",
+    "basicLineQualityMonitoringApcLinesTwistedDebounceTime",
+    "basicLineQualityMonitoringApcCenterLineConfidenceHighEnabled",
+    "basicLineQualityMonitoringApcCenterLineConfidenceHighDebounceDistance",
+    "basicLineQualityMonitoringApcCenterLineConfidenceHighThreshold",
+    "basicLineQualityMonitoringApcCenterLineConfidenceLowEnabled",
+    "basicLineQualityMonitoringApcCenterLineConfidenceLowDebounceDistance",
+    "basicLineQualityMonitoringApcCenterLineConfidenceLowThreshold",
+    "basicLineQualityMonitoringWctLinesMissingOneSideEnabled",
+    "basicLineQualityMonitoringWctLinesMissingOneSideDebounceDistance",
+    "basicLineQualityMonitoringWctLinesMissingBothSidesEnabled",
+    "basicLineQualityMonitoringWctLinesMissingBothSidesDebounceDistance",
+    "basicLineQualityMonitoringWctLinesMissingCenterPathEnabled",
+    "basicLineQualityMonitoringWctLinesMissingCenterPathDebounceDistance",
+    "basicLineQualityMonitoringWctStartingPointDistanceMaxEnabled",
+    "basicLineQualityMonitoringWctStartingPointDistanceMaxDebounceTime",
+    "basicLineQualityMonitoringWctStartingPointDistanceMaxThreshold1",
+    "basicLineQualityMonitoringWctStartingPointDistanceMaxThreshold2",
+    "basicLineQualityMonitoringWctLineLengthOneSideEnabled",
+    "basicLineQualityMonitoringWctLineLengthOneSideDebounceDistance",
+    "basicLineQualityMonitoringWctLineLengthOneSideThreshold1",
+    "basicLineQualityMonitoringWctLineLengthOneSideThreshold2",
+    "basicLineQualityMonitoringWctLineLengthBothSidesShortEnabled",
+    "basicLineQualityMonitoringWctLineLengthBothSidesShortDebounceDistance",
+    "basicLineQualityMonitoringWctLineLengthBothSidesShortThreshold1",
+    "basicLineQualityMonitoringWctLineLengthBothSidesShortThreshold2",
+    "basicLineQualityMonitoringWctLineLengthBothSidesLongEnabled",
+    "basicLineQualityMonitoringWctLineLengthBothSidesLongDebounceDistance",
+    "basicLineQualityMonitoringWctLineLengthBothSidesLongThreshold1",
+    "basicLineQualityMonitoringWctLineLengthBothSidesLongThreshold2",
+    "basicLineQualityMonitoringWctLineLengthCenterPathEnabled",
+    "basicLineQualityMonitoringWctLineLengthCenterPathDebounceDistance",
+    "basicLineQualityMonitoringWctLineLengthCenterPathThreshold1",
+    "basicLineQualityMonitoringWctLineLengthCenterPathThreshold2",
+    "basicLineQualityMonitoringWctLinesCrossingEnabled",
+    "basicLineQualityMonitoringWctLinesCrossingDebounceTime",
+    "basicLineQualityMonitoringWctLinesTwistedEnabled",
+    "basicLineQualityMonitoringWctLinesTwistedDebounceTime",
+    "basicLineQualityMonitoringVelocityThreshold",
+    "basicLineQualityMonitoringWctCenterLineConfidenceHighEnabled",
+    "basicLineQualityMonitoringWctCenterLineConfidenceHighDebounceDistance",
+    "basicLineQualityMonitoringWctCenterLineConfidenceHighThreshold",
+    "basicLineQualityMonitoringWctCenterLineConfidenceLowEnabled",
+    "basicLineQualityMonitoringWctCenterLineConfidenceLowDebounceDistance",
+    "basicLineQualityMonitoringWctCenterLineConfidenceLowThreshold",
+    "corridorLaneConsistencyMonitoringApcDebounceTime",
+    "corridorLaneConsistencyMonitoringApcEnabled",
+    "corridorLaneConsistencyMonitoringWarningCascadeTriggerDebounceTime",
+    "corridorLaneConsistencyMonitoringEgoVelocityThreshold",
+    "corridorLaneConsistencyMonitoringWarningCascadeTriggerEnabled",
+    "geoCoordinateJumpMonitoringApcLateralEnabled",
+    "geoCoordinateJumpMonitoringApcMaxLateralJump",
+    "geoCoordinateJumpMonitoringWarningCascadeTriggerLateralEnabled",
+    "geoCoordinateJumpMonitoringWarningCascadeTriggerMaxLateralJump",
+    "geoCoordinateJumpMonitoringEgoVelocityThreshold",
+    "headingConsistencyMonitoringApcDebounceTime",
+    "headingConsistencyMonitoringApcEnabled",
+    "headingConsistencyMonitoringApcImmediateThreshold",
+    "headingConsistencyMonitoringApcDebouncedThreshold",
+    "headingConsistencyMonitoringInvalidYawAngleDebounceTime",
+    "headingConsistencyMonitoringWarningCascadeTriggerDebounceTime",
+    "headingConsistencyMonitoringWarningCascadeTriggerEnabled",
+    "headingConsistencyMonitoringWarningCascadeTriggerImmediateThreshold",
+    "headingConsistencyMonitoringWarningCascadeTriggerDebouncedThreshold",
+    "headingConsistencyMonitoringEgoVelocityThreshold",
+    "laneBorderDistanceMonitoringApcDebounceTime",
+    "laneBorderDistanceMonitoringApcEnabled",
+    "laneBorderDistanceMonitoringApcThreshold",
+    "laneBorderDistanceMonitoringApcDistToPseudoThreshold",
+    "laneBorderDistanceMonitoringWarningCascadeTriggerDebounceTime",
+    "laneBorderDistanceMonitoringWarningCascadeTriggerEnabled",
+    "laneBorderDistanceMonitoringWarningCascadeTriggerThreshold",
+    "laneBorderDistanceMonitoringWarningCascadeTriggerDistToPseudoThreshold",
+    "laneBorderDistanceMonitoringTriggerEgoVelocityThreshold",
+    "laneBorderVelocityMonitoringApcDebounceTime",
+    "laneBorderVelocityMonitoringApcTimeToLaneBorderEnabled",
+    "laneBorderVelocityMonitoringApcTimeToCriticalPointEnabled",
+    "laneBorderVelocityMonitoringApcLeakTime",
+    "laneBorderVelocityMonitoringApcFastTickFactor",
+    "laneBorderVelocityMonitoringApcTimeToLaneBorderThreshold",
+    "laneBorderVelocityMonitoringApcTimeToLaneBorderFastIncreaseThreshold",
+    "laneBorderVelocityMonitoringApcTimeToCriticalPointThreshold",
+    "laneBorderVelocityMonitoringApcTimeToCriticalPointFastIncreaseThreshold",
+    "laneBorderVelocityMonitoringWarningCascadeTriggerDebounceTime",
+    "laneBorderVelocityMonitoringWarningCascadeTriggerTimeToLaneBorderEnabled",
+    "laneBorderVelocityMonitoringWarningCascadeTriggerTimeToCriticalPointEnabled",
+    "laneBorderVelocityMonitoringWarningCascadeTriggerLeakTime",
+    "laneBorderVelocityMonitoringWarningCascadeTriggerFastTickFactor",
+    "laneBorderVelocityMonitoringWarningCascadeTriggerTimeToLaneBorderThreshold",
+    "laneBorderVelocityMonitoringWarningCascadeTriggerTimeToLaneBorderFastIncreaseThreshold",
+    "laneBorderVelocityMonitoringWarningCascadeTriggerTimeToCriticalPointThreshold",
+    "laneBorderVelocityMonitoringWarningCascadeTriggerTimeToCriticalPointFastIncreaseThreshold",
+    "laneBorderVelocityMonitoringEgoVelocityThreshold",
+    "laneWidthMonitoringNearRangeApcEnabled",
+    "laneWidthMonitoringNearRangeApcDebounceToTrueTime",
+    "laneWidthMonitoringNearRangeApcDebounceToFalseTime",
+    "laneWidthMonitoringNearRangeApcLeakTime",
+    "laneWidthMonitoringNearRangeApcFastTickFactor",
+    "laneWidthMonitoringNearRangeApcDebounceDistance",
+    "laneWidthMonitoringNearRangeWctEnabled",
+    "laneWidthMonitoringNearRangeWctDebounceToTrueTime",
+    "laneWidthMonitoringNearRangeWctDebounceToFalseTime",
+    "laneWidthMonitoringNearRangeWctLeakTime",
+    "laneWidthMonitoringNearRangeWctFastTickFactor",
+    "laneWidthMonitoringNearRangeWctDebounceDistance",
+    "laneWidthMonitoringMidRangeApcDebounceToTrueTime",
+    "laneWidthMonitoringMidRangeApcDebounceToFalseTime",
+    "laneWidthMonitoringMidRangeApcLeakTime",
+    "laneWidthMonitoringMidRangeApcFastTickFactor",
+    "laneWidthMonitoringMidRangeApcDebounceDistance",
+    "laneWidthMonitoringMidRangeNarrowApcEnabled",
+    "laneWidthMonitoringNearRangeWideApcEnabled",
+    "laneWidthMonitoringNearRangeApcMaximumThreshold",
+    "laneWidthMonitoringMidRangeWideApcEnabled",
+    "laneWidthMonitoringMidRangeApcMinimumThresholdVelocityDependentEnabled",
+    "laneWidthMonitoringMidRangeApcMaximumThreshold",
+    "laneWidthMonitoringNearRangeApcMinimumThreshold",
+    "laneWidthMonitoringNearRangeApcFastIncreaseMinimumThreshold",
+    "laneWidthMonitoringMidRangeApcMinimumThreshold",
+    "laneWidthMonitoringMidRangeApcFastIncreaseMinimumThreshold",
+    "laneWidthMonitoringMidRangeWctDebounceToTrueTime",
+    "laneWidthMonitoringMidRangeWctDebounceToFalseTime",
+    "laneWidthMonitoringMidRangeWctLeakTime",
+    "laneWidthMonitoringMidRangeWctFastTickFactor",
+    "laneWidthMonitoringMidRangeWctDebounceDistance",
+    "laneWidthMonitoringMidRangeNarrowWctEnabled",
+    "laneWidthMonitoringNearRangeWideWctEnabled",
+    "laneWidthMonitoringNearRangeWctMaximumThreshold",
+    "laneWidthMonitoringMidRangeWideWctEnabled",
+    "laneWidthMonitoringMidRangeWctMinimumThresholdVelocityDependentEnabled",
+    "laneWidthMonitoringMidRangeWctMaximumThreshold",
+    "laneWidthMonitoringNearRangeWctMinimumThreshold",
+    "laneWidthMonitoringNearRangeWctFastIncreaseMinimumThreshold",
+    "laneWidthMonitoringMidRangeWctMinimumThreshold",
+    "laneWidthMonitoringMidRangeWctFastIncreaseMinimumThreshold",
+    "laneWidthMonitoringFarRangeMapApcDebounceToTrueTime",
+    "laneWidthMonitoringFarRangeMapApcDebounceToFalseTime",
+    "laneWidthMonitoringFarRangeMapApcLeakTime",
+    "laneWidthMonitoringFarRangeMapApcFastTickFactor",
+    "laneWidthMonitoringFarRangeMapApcDebounceDistance",
+    "laneWidthMonitoringFarRangeMapNarrowApcEnabled",
+    "laneWidthMonitoringFarRangeMapWideApcEnabled",
+    "laneWidthMonitoringFarRangeMapApcMaximumThreshold",
+    "laneWidthMonitoringFarRangeMapApcMinimumThreshold",
+    "laneWidthMonitoringFarRangeMapApcFastIncreaseMinimumThreshold",
+    "laneWidthMonitoringFarRangeMapWctDebounceToTrueTime",
+    "laneWidthMonitoringFarRangeMapWctDebounceToFalseTime",
+    "laneWidthMonitoringFarRangeMapWctLeakTime",
+    "laneWidthMonitoringFarRangeMapWctFastTickFactor",
+    "laneWidthMonitoringFarRangeMapWctDebounceDistance",
+    "laneWidthMonitoringFarRangeMapNarrowWctEnabled",
+    "laneWidthMonitoringFarRangeMapWideWctEnabled",
+    "laneWidthMonitoringFarRangeMapWctMaximumThreshold",
+    "laneWidthMonitoringFarRangeMapWctMinimumThreshold",
+    "laneWidthMonitoringFarRangeMapWctFastIncreaseMinimumThreshold",
+    "laneWidthMonitoringVideoExceedingMapApcMapNarrow",
+    "laneWidthMonitoringVideoExceedingMapApcMapVeryNarrow",
+    "laneWidthMonitoringVideoExceedingMapApcDebounceToTrueTime",
+    "laneWidthMonitoringVideoExceedingMapApcDebounceToFalseTime",
+    "laneWidthMonitoringVideoExceedingMapApcLeakTime",
+    "laneWidthMonitoringVideoExceedingMapApcFastTickFactor",
+    "laneWidthMonitoringDeviationVideoExceedingMapApcEnabled",
+    "laneWidthMonitoringDeviationMapExceedingVideoApcEnabled",
+    "laneWidthMonitoringDeviationMapExceedingVideoApcThreshold",
+    "laneWidthMonitoringVideoExceedingMapApcMinimumThreshold",
+    "laneWidthMonitoringVideoExceedingMapApcFastIncreaseMinimumThreshold",
+    "laneWidthMonitoringVideoExceedingMapApcDebounceDistance",
+    "laneWidthMonitoringMapExceedingVideoApcDebounceDistance",
+    "laneWidthMonitoringVideoExceedingMapWctMapNarrow",
+    "laneWidthMonitoringVideoExceedingMapWctMapVeryNarrow",
+    "laneWidthMonitoringVideoExceedingMapWctDebounceToTrueTime",
+    "laneWidthMonitoringVideoExceedingMapWctDebounceToFalseTime",
+    "laneWidthMonitoringVideoExceedingMapWctLeakTime",
+    "laneWidthMonitoringVideoExceedingMapWctFastTickFactor",
+    "laneWidthMonitoringDeviationVideoExceedingMapWctEnabled",
+    "laneWidthMonitoringDeviationMapExceedingVideoWctEnabled",
+    "laneWidthMonitoringDeviationMapExceedingVideoWctThreshold",
+    "laneWidthMonitoringVideoExceedingMapWctMinimumThreshold",
+    "laneWidthMonitoringVideoExceedingMapWctFastIncreaseMinimumThreshold",
+    "laneWidthMonitoringVideoExceedingMapWctDebounceDistance",
+    "laneWidthMonitoringMapExceedingVideoWctDebounceDistance",
+    "laneWidthMonitoringEgoVelocityThreshold",
+    "oncomingTrafficMonitoringApcDebounceTime",
+    "oncomingTrafficMonitoringApcEnabled",
+    "oncomingTrafficMonitoringWarningCascadeTriggerDebounceTime",
+    "oncomingTrafficMonitoringWarningCascadeTriggerEnabled",
+    "oncomingTrafficMonitoringTriggerEgoVelocityThreshold",
+    "roadBoundaryConsiderTimeElapsed",
+    "roadBoundaryTraversableApcDebounceTime",
+    "roadBoundaryTraversableApcEnabled",
+    "roadBoundaryTraversableApcDistanceThreshold",
+    "roadBoundaryTraversableApcReactionTimeThreshold",
+    "roadBoundaryNonTraversableApcDebounceTime",
+    "roadBoundaryNonTraversableApcEnabled",
+    "roadBoundaryNonTraversableApcDistanceThreshold",
+    "roadBoundaryNonTraversableApcReactionTimeThreshold",
+    "roadBoundaryEgoVelocityThreshold",
+    "roadBoundaryTraversableWarningCascadeTriggerDebounceTime",
+    "roadBoundaryTraversableWarningCascadeTriggerEnabled",
+    "roadBoundaryTraversableWarningCascadeTriggerDistanceThreshold",
+    "roadBoundaryTraversableWarningCascadeTriggerReactionTimeThreshold",
+    "roadBoundaryNonTraversableWarningCascadeTriggerDebounceTime",
+    "roadBoundaryNonTraversableWarningCascadeTriggerEnabled",
+    "roadBoundaryNonTraversableWarningCascadeTriggerDistanceThreshold",
+    "roadBoundaryNonTraversableWarningCascadeTriggerReactionTimeThreshold",
+    "shapeComparisonMapVideoMonitoringApcEnabled",
+    "shapeComparisonMapVideoMonitoringApcThreshold",
+    "shapeComparisonMapVideoMonitoringApcTriggerMaxReactionTime",
+    "shapeComparisonMapVideoMonitoringApcHealingDebounceTime",
+    "shapeComparisonMapVideoMonitoringApcFastTickFactor",
+    "shapeComparisonMapVideoMonitoringApcFastIncreaseThreshold",
+    "shapeComparisonMapVideoMonitoringApcEgoVelocityThreshold",
+    "shapeComparisonMapVideoMonitoringWarningCascadeTriggerEnabled",
+    "shapeComparisonMapVideoMonitoringWarningCascadeTriggerThreshold",
+    "shapeComparisonMapVideoMonitoringWarningCascadeTriggerMaxReactionTime",
+    "shapeComparisonMapVideoMonitoringWarningCascadeHealingDebounceTime",
+    "shapeComparisonMapVideoMonitoringWarningCascadeFastTickFactor",
+    "shapeComparisonMapVideoMonitoringWarningCascadeFastIncreaseThreshold",
+    "shapeComparisonMapVideoMonitoringWarningCascadeTriggerEgoVelocityThreshold",
+    "shapeComparisonFusedMapMonitoringApcEnabled",
+    "shapeComparisonFusedMapMonitoringApcThreshold",
+    "shapeComparisonFusedMapMonitoringApcTriggerMaxReactionTime",
+    "shapeComparisonFusedMapMonitoringApcHealingDebounceTime",
+    "shapeComparisonFusedMapMonitoringApcFastTickFactor",
+    "shapeComparisonFusedMapMonitoringApcFastIncreaseThreshold",
+    "shapeComparisonFusedMapMonitoringApcEgoVelocityThreshold",
+    "shapeComparisonFusedMapMonitoringWarningCascadeTriggerEnabled",
+    "shapeComparisonFusedMapMonitoringWarningCascadeTriggerThreshold",
+    "shapeComparisonFusedMapMonitoringWarningCascadeTriggerMaxReactionTime",
+    "shapeComparisonFusedMapMonitoringWarningCascadeHealingDebounceTime",
+    "shapeComparisonFusedMapMonitoringWarningCascadeFastTickFactor",
+    "shapeComparisonFusedMapMonitoringWarningCascadeFastIncreaseThreshold",
+    "shapeComparisonFusedMapMonitoringWarningCascadeTriggerEgoVelocityThreshold",
+    "shapeComparisonFusedVideoMonitoringApcEnabled",
+    "shapeComparisonFusedVideoMonitoringApcThreshold",
+    "shapeComparisonFusedVideoMonitoringApcTriggerMaxReactionTime",
+    "shapeComparisonFusedVideoMonitoringApcHealingDebounceTime",
+    "shapeComparisonFusedVideoMonitoringApcFastTickFactor",
+    "shapeComparisonFusedVideoMonitoringApcFastIncreaseThreshold",
+    "shapeComparisonFusedVideoMonitoringApcEgoVelocityThreshold",
+    "shapeComparisonFusedVideoMonitoringWarningCascadeTriggerEnabled",
+    "shapeComparisonFusedVideoMonitoringWarningCascadeTriggerThreshold",
+    "shapeComparisonFusedVideoMonitoringWarningCascadeTriggerMaxReactionTime",
+    "shapeComparisonFusedVideoMonitoringWarningCascadeHealingDebounceTime",
+    "shapeComparisonFusedVideoMonitoringWarningCascadeFastTickFactor",
+    "shapeComparisonFusedVideoMonitoringWarningCascadeFastIncreaseThreshold",
+    "shapeComparisonFusedVideoMonitoringWarningCascadeTriggerEgoVelocityThreshold",
+    "shapeConsistencyMapPositionMonitoringApcEnabled",
+    "shapeConsistencyMapPositionMonitoringApcThreshold",
+    "shapeConsistencyMapPositionMonitoringWarningCascadeTriggerEnabled",
+    "shapeConsistencyMapPositionMonitoringWarningCascadeTriggerThreshold",
+    "shapeConsistencyMapPositionMonitoringEgoVelocityThreshold",
+    "neighboringLaneConsistencyMonitoringApcEnabled",
+    "neighboringLaneConsistencyMonitoringApcThreshold",
+    "neighboringLaneConsistencyMonitoringWarningCascadeTriggerEnabled",
+    "neighboringLaneConsistencyMonitoringWarningCascadeTriggerThreshold",
+    "neighboringLaneConsistencyMonitoringTriggerEgoVelocityThreshold",
+    "translationVectorMonitoringLateralApcDebounceTime",
+    "translationVectorMonitoringLateralApcEnabled",
+    "translationVectorMonitoringLateralApcThreshold",
+    "translationVectorMonitoringLongitudinalApcDebounceTime",
+    "translationVectorMonitoringLongitudinalApcEnabled",
+    "translationVectorMonitoringLongitudinalApcThreshold",
+    "translationVectorMonitoringQualityTriggerApcDebounceTime",
+    "translationVectorMonitoringQualityHealingApcDebounceTime",
+    "translationVectorMonitoringQualityApcEnabled",
+    "translationVectorMonitoringQualityTriggerApcThreshold",
+    "translationVectorMonitoringQualityHealingApcThreshold",
+    "translationVectorMonitoringLateralWarningCascadeTriggerDebounceTime",
+    "translationVectorMonitoringLateralWarningCascadeTriggerEnabled",
+    "translationVectorMonitoringLateralWarningCascadeTriggerThreshold",
+    "translationVectorMonitoringLongitudinalWarningCascadeTriggerDebounceTime",
+    "translationVectorMonitoringLongitudinalWarningCascadeTriggerEnabled",
+    "translationVectorMonitoringLongitudinalWarningCascadeTriggerThreshold",
+    "translationVectorMonitoringQualityWarningCascadeTriggerDebounceTime",
+    "translationVectorMonitoringQualityHealingWarningCascadeTriggerDebounceTime",
+    "translationVectorMonitoringQualityWarningCascadeTriggerEnabled",
+    "translationVectorMonitoringQualityWarningCascadeTriggerThreshold",
+    "translationVectorMonitoringQualityHealingWarningCascadeTriggerThreshold",
+    "translationVectorMonitoringQualityHealingTriggerEgoVelocityThreshold",
+    "vruDensityMonitoringApcEnabled",
+    "vruDensityMonitoringApcThreshold",
+    "vruDensityMonitoringWarningCascadeTriggerEnabled",
+    "vruDensityMonitoringWarningCascadeTriggerThreshold",
+    "vruEgoLaneMonitoringApcDebounceTime",
+    "vruEgoLaneMonitoringApcEnabled",
+    "vruEgoLaneMonitoringWarningCascadeTriggerDebounceTime",
+    "vruEgoLaneVectorMonitoringWarningCascadeTriggerEnabled",
+    "vruSideMonitoringApcDebounceTime",
+    "vruSideMonitoringApcEnabled",
+    "vruSideMonitoringApcThreshold",
+    "vruSideMonitoringWarningCascadeTriggerDebounceTime",
+    "vruSideMonitoringWarningCascadeTriggerEnabled",
+    "vruSideMonitoringWarningCascadeTriggerThreshold",
+    "vruMonitoringTriggerEgoVelocityThreshold",
+    "lanePreciseLocalizationWarningCascadeEnabled",
+    "lanePreciseLocalizationDebounceDistance",
+    "lanePreciseLocalizationApcEnabled",
+    "lanePreciseLocalizationEgoVelocityThreshold",
+    "laneChangeConsistencyMonitorApcEnabled",
+    "laneChangeConsistencyWarningCascadeEnabled",
+    "laneChangeConsistencyMonitorEgoVelocityThreshold",
+    "shapeComparisonApcThresholds",
+    "shapeComparisonWarningCascadeTriggerThresholds",
+    "shapeComparisonWarningCascadeTriggerLaneWidthThresholds",
+    "maximumCurvatureInOdd"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "apcDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_apcDebounceTime The time required that all APCs are not fulfilled before the function becomes available"
+    },
+    "anyDoorOpenConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "dmsConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_dmsConditionBypass 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "freespaceCollisionCheckApcDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_freespaceCollisionCheckApcDebounceTime Debounce timer for freespace collision check activation prevention condition"
+    },
+    "freespaceCollisionCheckApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_freespaceCollisionCheckApcEnabled Flag indicating if freespace intersection into the driving corridor should be considered as an activation prevention condition"
+    },
+    "freespaceCollisionCheckWarningCascadeTriggerDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_freespaceCollisionCheckWarningCascadeTriggerDebounceTime Debounce timer for corridor lane consistency warning cascade trigger"
+    },
+    "freespaceCollisionCheckWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_freespaceCollisionCheckWarningCascadeTriggerEnabled lag indicating if freespace intersection into the driving corridor should be considered as a warning cascade trigger"
+    },
+    "freespaceCollisionCheckEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_freespaceCollisionCheckEgoVelocityThreshold Velocity above which freespace collision check monitoring is considered for a warning cascade trigger"
+    },
+    "hazardCollisionCheckApcDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_hazardCollisionCheckApcDebounceTime Debounce timer for hazard collision check activation prevention condition"
+    },
+    "hazardCollisionCheckApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_hazardCollisionCheckApcEnabled Flag indicating if hazard intersection into the driving corridor should be considered as an activation prevention condition"
+    },
+    "hazardCollisionCheckWarningCascadeTriggerDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_hazardCollisionCheckWarningCascadeTriggerDebounceTime Debounce timer for hazard warning cascade trigger"
+    },
+    "hazardCollisionCheckWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_hazardCollisionCheckWarningCascadeTriggerEnabled lag indicating if hazard intersection into the driving corridor should be considered as a warning cascade trigger"
+    },
+    "hazardCollisionCheckEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_hazardCollisionCheckEgoVelocityThreshold Velocity above which hazard collision check monitoring Is considered for a warning cascade trigger"
+    },
+    "geofencingActivationDistanceThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_geofencingActivationDistanceThreshold Activation distance threshold of Geofencing element for BDAenhanced HF."
+    },
+    "geofencingConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_geofencingConditionBypass 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "geofencingHandsonRequestDistanceThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_geofencingHandsonRequestDistanceThreshold Hands-on Request distance threshold of Geofencing element for BDAenhanced HF."
+    },
+    "geofencingPrewarningDistanceThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_geofencingPrewarningDistanceThreshold Pre-warning distance threshold of Geofencing element for BDAenhanced HF."
+    },
+    "emergencySafeStopAccelerationLimit": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "@Class(A) #P_interventionRequestAccelerationLimit Specifies the maximum longitudinal acceleration request during Emergency Safe Stop."
+    },
+    "handsOffApcConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_handsOffApcConditionBypass 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "handsOffDetectedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "handsOnDetectedConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) ConditionBypassParameter: 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "interventionRequestTimeOut": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_interventionRequestTimeOut Determines how long Hands-on Request or Takeover Request can remain the current HF state."
+    },
+    "lateralButtonEnabledConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_lateralButtonEnabledConditionBypass 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "lateralFunctionConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_lateralFunctionConditionBypass 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "maximumDrivePedalOverrideTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_maximumDrivePedalOverrideTime The the maximum drive pedal override time before a takeover request is started."
+    },
+    "ssuConditionBypass": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_ssuConditionBypass 0: Bypass as false, 1: Bypass as true, 255: Dynamically calculated"
+    },
+    "basicLineQualityMonitoringApcLinesMissingOneSideEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLinesMissingOneSideEnabled Flag indicating if missing lines on one side should be considered as an activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcLinesMissingOneSideDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLinesMissingOneSideDebounceDistance Debounce distance for lines missing on one side activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcLinesMissingBothSidesEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLinesMissingBothSidesEnabled Flag indicating if lines missing on both sides should be considered as an activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcLinesMissingBothSidesDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLinesMissingBothSidesDebounceDistance Debounce distance for lines missing on both sides activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcLinesMissingCenterPathEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLinesMissingCenterPathEnabled Flag indicating if missing center path should be considered as an activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcLinesMissingCenterPathDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLinesMissingCenterPathDebounceDistance Debounce distance for missing center path activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcStartingPointDistanceMaxEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcStartingPointDistanceMaxEnabled Flag indicating if starting point distance should be considered as an activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcStartingPointDistanceMaxDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcStartingPointDistanceMaxDebounceTime Debounce timer for starting point distance activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcStartingPointDistanceMaxThreshold1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcStartingPointDistanceMaxThreshold1 Maximum starting point distance to ego vehicle above which activation is prevented"
+    },
+    "basicLineQualityMonitoringApcStartingPointDistanceMaxThreshold2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcStartingPointDistanceMaxThreshold2 Maximum starting point distance to ego vehicle above which activation is prevented"
+    },
+    "basicLineQualityMonitoringApcLineLengthOneSideEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLineLengthOneSideEnabled Flag indicating if one-sided line lengths should be considered as an activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcLineLengthOneSideDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLineLengthOneSideDebounceDistance Debounce distance for one-sided line length activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcLineLengthOneSideThreshold1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLineLengthOneSideThreshold1 Minimum time point below which the one-sided line length activation is prevented"
+    },
+    "basicLineQualityMonitoringApcLineLengthOneSideThreshold2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLineLengthOneSideThreshold2 Minimum line length below which the one-sided line length activation is prevented"
+    },
+    "basicLineQualityMonitoringApcLineLengthBothSidesShortEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLineLengthBothSidesShortEnabled Flag indicating if line lengths on both sides short should be considered as an activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcLineLengthBothSidesShortDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLineLengthBothSidesShortDebounceDistance Debounce distance for line length on both sides short activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcLineLengthBothSidesShortThreshold1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLineLengthBothSidesShortThreshold1 Minimum time point below which the line length on both sides short activation is prevented"
+    },
+    "basicLineQualityMonitoringApcLineLengthBothSidesShortThreshold2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLineLengthBothSidesShortThreshold2 Minimum line length below which the line length on both sides short activation is prevented"
+    },
+    "basicLineQualityMonitoringApcLineLengthBothSidesLongEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLineLengthBothSidesLongEnabled Flag indicating if line lengths on both sides long should be considered as an activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcLineLengthBothSidesLongDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLineLengthBothSidesLongDebounceDistance Debounce distance for line length on both sides long activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcLineLengthBothSidesLongThreshold1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLineLengthBothSidesLongThreshold1 Minimum time point below which the line length on both sides long activation is prevented"
+    },
+    "basicLineQualityMonitoringApcLineLengthBothSidesLongThreshold2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLineLengthBothSidesLongThreshold2 Minimum line length below which the line length on both sides long activation is prevented"
+    },
+    "basicLineQualityMonitoringApcLineLengthCenterPathEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLineLengthCenterPathEnabled Flag indicating if center path line length should be considered as an activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcLineLengthCenterPathDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLineLengthCenterPathDebounceDistance Debounce distance for center path line length activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcLineLengthCenterPathThreshold1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLineLengthCenterPathThreshold1 Minimum time point below which the center path line length activation is prevented"
+    },
+    "basicLineQualityMonitoringApcLineLengthCenterPathThreshold2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLineLengthCenterPathThreshold2 Minimum line length below which the line length on both sides activation is prevented"
+    },
+    "basicLineQualityMonitoringApcLinesCrossingEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLinesCrossingEnabled Flag indicating if crossing lines shall be considered as an activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcLinesCrossingDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLinesCrossingDebounceTime Debounce timer for crossing lines activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcLinesTwistedEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLinesTwistedEnabled Flag indicating if twisted lines shall be considered as an activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcLinesTwistedDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcLinesTwistedDebounceTime Debounce timer for twisted lines activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcCenterLineConfidenceHighEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcCenterLineConfidenceHighEnabled Flag indicating if center line confidence high should be considered as an activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcCenterLineConfidenceHighDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcCenterLineConfidenceHighDebounceDistance Debounce distance for center line monitoring with high threshold as an activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcCenterLineConfidenceHighThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcCenterLineConfidenceHighThreshold High threshold for center line monitoring to compare against the given confidence value as an activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcCenterLineConfidenceLowEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcCenterLineConfidenceLowEnabled Flag indicating if center line confidence low should be considered as an activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcCenterLineConfidenceLowDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcCenterLineConfidenceLowDebounceDistance Debounce distance for center line monitoring with low threshold as an activation prevention condition"
+    },
+    "basicLineQualityMonitoringApcCenterLineConfidenceLowThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) #P_basicLineQualityMonitoringApcCenterLineConfidenceLowThreshold Low threshold for center line monitoring to compare against the given confidence value as an activation prevention condition"
+    },
+    "basicLineQualityMonitoringWctLinesMissingOneSideEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLinesMissingOneSideEnabled Flag indicating if missing lines on one side should be considered as a warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctLinesMissingOneSideDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLinesMissingOneSideDebounceDistance Debounce distance for lines missing on one side warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctLinesMissingBothSidesEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLinesMissingBothSidesEnabled Flag indicating if lines missing on both sides should be considered as a warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctLinesMissingBothSidesDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLinesMissingBothSidesDebounceDistance Debounce distance for lines missing on both sides warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctLinesMissingCenterPathEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLinesMissingCenterPathEnabled Flag indicating if missing center path should be considered as a warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctLinesMissingCenterPathDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLinesMissingCenterPathDebounceDistance Debounce distance for missing center path warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctStartingPointDistanceMaxEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctStartingPointDistanceMaxEnabled Flag indicating if starting point distance should be considered as a warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctStartingPointDistanceMaxDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctStartingPointDistanceMaxDebounceTime Debounce timer for starting point distance warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctStartingPointDistanceMaxThreshold1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctStartingPointDistanceMaxThreshold1 Maximum starting point distance to ego vehicle above which the warning cascade is triggered"
+    },
+    "basicLineQualityMonitoringWctStartingPointDistanceMaxThreshold2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctStartingPointDistanceMaxThreshold2 Maximum starting point distance to ego vehicle above which the warning cascade is triggered"
+    },
+    "basicLineQualityMonitoringWctLineLengthOneSideEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLineLengthOneSideEnabled Flag indicating if one-sided line lengths should be considered as an warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctLineLengthOneSideDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLineLengthOneSideDebounceDistance Debounce distance for one-sided line length warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctLineLengthOneSideThreshold1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLineLengthOneSideThreshold1 Minimum time point below which the one-sided line length activation warning cascade is triggered"
+    },
+    "basicLineQualityMonitoringWctLineLengthOneSideThreshold2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLineLengthOneSideThreshold2 Minimum line length below which the one-sided line length activation warning cascade is triggered"
+    },
+    "basicLineQualityMonitoringWctLineLengthBothSidesShortEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLineLengthBothSidesShortEnabled Flag indicating if line lengths on both sides short should be considered as an warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctLineLengthBothSidesShortDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLineLengthBothSidesShortDebounceDistance Debounce distance for line length on both sides short warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctLineLengthBothSidesShortThreshold1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLineLengthBothSidesShortThreshold1 Minimum time point below which the line length on both sides short warning cascade is triggered"
+    },
+    "basicLineQualityMonitoringWctLineLengthBothSidesShortThreshold2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLineLengthBothSidesShortThreshold2 Minimum line length below which the line length on both sides short warning cascade is triggered"
+    },
+    "basicLineQualityMonitoringWctLineLengthBothSidesLongEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLineLengthBothSidesLongEnabled Flag indicating if line lengths on both sides long should be considered as an warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctLineLengthBothSidesLongDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLineLengthBothSidesLongDebounceDistance Debounce distance for line length on both sides long warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctLineLengthBothSidesLongThreshold1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLineLengthBothSidesLongThreshold1 Minimum time point below which the line length on both sides long warning cascade is triggered"
+    },
+    "basicLineQualityMonitoringWctLineLengthBothSidesLongThreshold2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLineLengthBothSidesLongThreshold2 Minimum line length below which the line length on both sides long warning cascade is triggered"
+    },
+    "basicLineQualityMonitoringWctLineLengthCenterPathEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLineLengthCenterPathEnabled Flag indicating if center path line length should be considered as an warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctLineLengthCenterPathDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLineLengthCenterPathDebounceDistance Debounce distance for center path line length warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctLineLengthCenterPathThreshold1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLineLengthCenterPathThreshold1 Minimum time point below which the center path line length warning cascade is triggered"
+    },
+    "basicLineQualityMonitoringWctLineLengthCenterPathThreshold2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLineLengthCenterPathThreshold2 Minimum line length below which the line length on both sides warning cascade is triggered"
+    },
+    "basicLineQualityMonitoringWctLinesCrossingEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLinesCrossingEnabled Flag indicating if crossing lines shall be considered as a warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctLinesCrossingDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLinesCrossingDebounceTime Debounce timer for crossing lines warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctLinesTwistedEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLinesTwistedEnabled Flag indicating if twisted lines shall be considered as a warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctLinesTwistedDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctLinesTwistedDebounceTime Debounce timer for twisted lines warning cascade trigger"
+    },
+    "basicLineQualityMonitoringVelocityThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 15.0,
+      "unit": "kilometre_per_hour",
+      "description": "@Class(A) #P_basicLineQualityMonitoringVelocityThreshold Velocity threshold below the basic line quality monitoring ego line submonitorings are not active @Min(0.0) @Max(15.0)"
+    },
+    "basicLineQualityMonitoringWctCenterLineConfidenceHighEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctCenterLineConfidenceHighEnabled Flag indicating if center line confidence high should be considered as an warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctCenterLineConfidenceHighDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctCenterLineConfidenceHighDebounceDistance Debounce distance for center line monitoring with high threshold as an warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctCenterLineConfidenceHighThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctCenterLineConfidenceHighThreshold High threshold for center line monitoring to compare against the given confidence value as an warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctCenterLineConfidenceLowEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctCenterLineConfidenceLowEnabled Flag indicating if center line confidence low should be considered as an warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctCenterLineConfidenceLowDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctCenterLineConfidenceLowDebounceDistance Debounce distance for center line monitoring with low threshold as an warning cascade trigger"
+    },
+    "basicLineQualityMonitoringWctCenterLineConfidenceLowThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) #P_basicLineQualityMonitoringWctCenterLineConfidenceLowThreshold Low threshold for center line monitoring to compare against the given confidence value as an warning cascade trigger"
+    },
+    "corridorLaneConsistencyMonitoringApcDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_corridorLaneConsistencyMonitoringApcDebounceTime Debounce timer for corridor lane consistency activation prevention condition"
+    },
+    "corridorLaneConsistencyMonitoringApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_corridorLaneConsistencyMonitoringApcEnabled Flag indicating if corridor lane consistency should be considered as an activation prevention condition"
+    },
+    "corridorLaneConsistencyMonitoringWarningCascadeTriggerDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_corridorLaneConsistencyMonitoringWarningCascadeTriggerDebounceTime Debounce timer for corridor lane consistency warning cascade trigger"
+    },
+    "corridorLaneConsistencyMonitoringEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_corridorLaneConsistencyMonitoringEgoVelocityThreshold Velocity above which corridor lane consistency monitoring are considered for a warning cascade trigger"
+    },
+    "corridorLaneConsistencyMonitoringWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_corridorLaneConsistencyMonitoringWarningCascadeTriggerEnabled Flag indicating if corridor lane consistency should be considered as a warning cascade trigger"
+    },
+    "geoCoordinateJumpMonitoringApcLateralEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_geoCoordinateJumpMonitoringApcLateralEnabled Flag indicating if a lateral geo coordinate jump should be considered as an activation prevention condition"
+    },
+    "geoCoordinateJumpMonitoringApcMaxLateralJump": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_geoCoordinateJumpMonitoringApcMaxLateralJump Maximum allowed lateral jump of geodesic coordinates in once cycle, above which an activation is prevented"
+    },
+    "geoCoordinateJumpMonitoringWarningCascadeTriggerLateralEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_geoCoordinateJumpMonitoringWarningCascadeTriggerLateralEnabled Flag indicating if a lateral geo coordinate jump should be considered as a warning cascade trigger"
+    },
+    "geoCoordinateJumpMonitoringWarningCascadeTriggerMaxLateralJump": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_geoCoordinateJumpMonitoringWarningCascadeTriggerMaxLateralJump Maximum allowed lateral jump of geodesic coordinates in once cycle, above which a warning cascade is triggered"
+    },
+    "geoCoordinateJumpMonitoringEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_geoCoordinateJumpMonitoringEgoVelocityThreshold Velocity above which geo coordinate jump Monitoring is considered for a warning cascade trigger"
+    },
+    "headingConsistencyMonitoringApcDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_headingConsistencyMonitoringApcDebounceTime Debounce timer for heading consistency monitoring activation prevention condition"
+    },
+    "headingConsistencyMonitoringApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_headingConsistencyMonitoringApcEnabled Flag indicating if heading consistency monitoring should be considered as an activation prevention condition"
+    },
+    "headingConsistencyMonitoringApcImmediateThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "degree",
+      "description": "@Class(A) #P_headingConsistencyMonitoringApcImmediateThreshold Maximum uncertainty for heading consistency monitoring above which activation is immediately prevented (without debouncing)"
+    },
+    "headingConsistencyMonitoringApcDebouncedThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "degree",
+      "description": "@Class(A) #P_headingConsistencyMonitoringApcThreshold Maximum uncertainty for heading consistency monitoring above which activation is prevented (after debouncing)"
+    },
+    "headingConsistencyMonitoringInvalidYawAngleDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_headingConsistencyMonitoringInvalidYawAngleDebounceTime Debounce timer for heading consistency monitoring for checking the ego deviation yaw having a plausible value which is not float max."
+    },
+    "headingConsistencyMonitoringWarningCascadeTriggerDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_headingConsistencyMonitoringWarningCascadeTriggerDebounceTime Debounce timer for heading consistency monitoring warning cascade trigger"
+    },
+    "headingConsistencyMonitoringWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_headingConsistencyMonitoringWarningCascadeTriggerEnabled Flag indicating if heading consistency monitoring should be considered as a warning cascade trigger"
+    },
+    "headingConsistencyMonitoringWarningCascadeTriggerImmediateThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "degree",
+      "description": "@Class(A) #P_headingConsistencyMonitoringWarningCascadeTriggerImmediateThreshold Maximum uncertainty for heading consistency monitoring above which the warning cascade is immediately triggered (without debouncing)"
+    },
+    "headingConsistencyMonitoringWarningCascadeTriggerDebouncedThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "degree",
+      "description": "@Class(A) #P_headingConsistencyMonitoringWarningCascadeTriggerThreshold Maximum uncertainty for heading consistency monitoring above which the warning cascade is triggered (after debouncing)"
+    },
+    "headingConsistencyMonitoringEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_headingConsistencyMonitoringEgoVelocityThreshold Velocity above which heading consistency monitoring is considered for a warning cascade trigger"
+    },
+    "laneBorderDistanceMonitoringApcDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneBorderDistanceMonitoringApcDebounceTime Debounce timer for distance to lane border activation prevention condition"
+    },
+    "laneBorderDistanceMonitoringApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneBorderDistanceMonitoringApcEnabled Flag indicating if distance to lane border should be considered as an activation prevention condition"
+    },
+    "laneBorderDistanceMonitoringApcThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneBorderDistanceMonitoringApcThreshold Minimum distance to lane border below which activation is prevented"
+    },
+    "laneBorderDistanceMonitoringApcDistToPseudoThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneBorderDistanceMonitoringApcDistToPseudoThreshold Maximum distance to the pseudo lane center above which activation is prevented Only applies in cases where only one lane border is available"
+    },
+    "laneBorderDistanceMonitoringWarningCascadeTriggerDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneBorderDistanceMonitoringWarningCascadeTriggerDebounceTime Debounce timer for distance to lane border warning cascade trigger"
+    },
+    "laneBorderDistanceMonitoringWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneBorderDistanceMonitoringWarningCascadeTriggerEnabled Flag indicating if distance to lane border should be considered as a warning cascade trigger"
+    },
+    "laneBorderDistanceMonitoringWarningCascadeTriggerThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneBorderDistanceMonitoringWarningCascadeTriggerThreshold Minimum distance to lane border below which warning cascade is triggered"
+    },
+    "laneBorderDistanceMonitoringWarningCascadeTriggerDistToPseudoThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneBorderDistanceMonitoringWarningCascadeTriggerDistToPseudoThreshold Maximum distance to the pseudo lane center above which warning cascade is triggered Only applies in cases where only one lane border is available"
+    },
+    "laneBorderDistanceMonitoringTriggerEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_laneBorderDistanceMonitoringTriggerEgoVelocityThreshold Velocity above which lane Border distance monitoring is considered for a warning cascade trigger"
+    },
+    "laneBorderVelocityMonitoringApcDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringApcDebounceTime Debounce timer for velocity to lane border activation prevention condition"
+    },
+    "laneBorderVelocityMonitoringApcTimeToLaneBorderEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringApcTimeToLaneBorderEnabled Flag indicating if time to lane border should be considered as an activation prevention condition"
+    },
+    "laneBorderVelocityMonitoringApcTimeToCriticalPointEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringApcTimeToCriticalPointEnabled Flag indicating if time to critical point should be considered as an activation prevention condition"
+    },
+    "laneBorderVelocityMonitoringApcLeakTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringApcLeakTime Leak time for lane border velocity activation prevention condition"
+    },
+    "laneBorderVelocityMonitoringApcFastTickFactor": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringApcFastTickFactor Fast tick factor for lane border velocity activation prevention condition"
+    },
+    "laneBorderVelocityMonitoringApcTimeToLaneBorderThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringApcTimeToLaneBorderThreshold Maximum time to lane border above which activation is prevented"
+    },
+    "laneBorderVelocityMonitoringApcTimeToLaneBorderFastIncreaseThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringApcTimeToLaneBorderFastIncreaseThreshold Maximum time to lane border above which activation is prevented with fast increase"
+    },
+    "laneBorderVelocityMonitoringApcTimeToCriticalPointThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringApcTimeToCriticalPointThreshold Maximum time to critical point above which activation is prevented"
+    },
+    "laneBorderVelocityMonitoringApcTimeToCriticalPointFastIncreaseThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringApcTimeToCriticalPointFastIncreaseThreshold Maximum time to critical point above which activation is prevented with fast increase"
+    },
+    "laneBorderVelocityMonitoringWarningCascadeTriggerDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringWarningCascadeTriggerDebounceTime Debounce timer for velocity to lane border warning cascade trigger"
+    },
+    "laneBorderVelocityMonitoringWarningCascadeTriggerTimeToLaneBorderEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringWarningCascadeTriggerTimeToLaneBorderEnabled Flag indicating if time to lane border should be considered as a warning cascade trigger"
+    },
+    "laneBorderVelocityMonitoringWarningCascadeTriggerTimeToCriticalPointEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringWarningCascadeTriggerTimeToCriticalPointEnabled Flag indicating if time to critical point should be considered as a warning cascade trigger"
+    },
+    "laneBorderVelocityMonitoringWarningCascadeTriggerLeakTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringWarningCascadeTriggerLeakTime Leak time for lane border velocity warning cascade trigger"
+    },
+    "laneBorderVelocityMonitoringWarningCascadeTriggerFastTickFactor": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringWarningCascadeTriggerFastTickFactor Fast tick factor for lane border velocity warning cascade trigger"
+    },
+    "laneBorderVelocityMonitoringWarningCascadeTriggerTimeToLaneBorderThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringWarningCascadeTriggerTimeToLaneBorderThreshold Maximum time to lane border above which warning cascade is triggered"
+    },
+    "laneBorderVelocityMonitoringWarningCascadeTriggerTimeToLaneBorderFastIncreaseThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringWarningCascadeTriggerTimeToLaneBorderFastIncreaseThreshold Maximum time to lane border above which warning cascade is triggered with fast increase"
+    },
+    "laneBorderVelocityMonitoringWarningCascadeTriggerTimeToCriticalPointThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringWarningCascadeTriggerTimeToCriticalPointThreshold Maximum time to critical point above which warning cascade is triggered"
+    },
+    "laneBorderVelocityMonitoringWarningCascadeTriggerTimeToCriticalPointFastIncreaseThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringWarningCascadeTriggerTimeToCriticalPointFastIncreaseThreshold Maximum time to critical point above which warning cascade is triggered with fast increase"
+    },
+    "laneBorderVelocityMonitoringEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_laneBorderVelocityMonitoringEgoVelocityThreshold Velocity above which lane border velocity monitoring is considered for a warning cascade trigger"
+    },
+    "laneWidthMonitoringNearRangeApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeApcEnabled Flag indicating if lane width in near range should be considered as an activation prevention condition"
+    },
+    "laneWidthMonitoringNearRangeApcDebounceToTrueTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeApcDebounceToTrueTime Debounce to true time for lane width in near range activation prevention condition"
+    },
+    "laneWidthMonitoringNearRangeApcDebounceToFalseTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeApcDebounceToFalseTime Debounce to false time for lane width in near range activation prevention condition"
+    },
+    "laneWidthMonitoringNearRangeApcLeakTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeApcLeakTime Leak time for lane width in near range activation prevention condition"
+    },
+    "laneWidthMonitoringNearRangeApcFastTickFactor": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeApcFastTickFactor Fast tick factor for lane width in near range activation prevention condition"
+    },
+    "laneWidthMonitoringNearRangeApcDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeApcDebounceDistance Debounce distance for lane width in near range warning cascade trigger"
+    },
+    "laneWidthMonitoringNearRangeWctEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeWctEnabled Flag indicating if lane width in near range should be considered as a warning cascade trigger"
+    },
+    "laneWidthMonitoringNearRangeWctDebounceToTrueTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeWctDebounceToTrueTime Debounce to true time for lane width in near range activation prevention condition"
+    },
+    "laneWidthMonitoringNearRangeWctDebounceToFalseTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeWctDebounceToFalseTime Debounce to false time for lane width in near range activation prevention condition"
+    },
+    "laneWidthMonitoringNearRangeWctLeakTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeWctLeakTime Leak time for lane width in near range activation prevention condition"
+    },
+    "laneWidthMonitoringNearRangeWctFastTickFactor": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeWctFastTickFactor Fast tick factor for lane width in near range activation prevention condition"
+    },
+    "laneWidthMonitoringNearRangeWctDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeWctDebounceDistance Debounce distance for lane width in near range warning cascade trigger"
+    },
+    "laneWidthMonitoringMidRangeApcDebounceToTrueTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeNearRangeApcDebounceToTrueTime Debounce to true time for lane width in mid range activation prevention condition"
+    },
+    "laneWidthMonitoringMidRangeApcDebounceToFalseTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeNearRangeApcDebounceToFalseTime Debounce to false time for lane width in mid range activation prevention condition"
+    },
+    "laneWidthMonitoringMidRangeApcLeakTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeApcLeakTime Leak time for lane width in mid range activation prevention condition"
+    },
+    "laneWidthMonitoringMidRangeApcFastTickFactor": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeApcFastTickFactor Fast tick factor for lane width in mid range activation prevention condition"
+    },
+    "laneWidthMonitoringMidRangeApcDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeApcDebounceDistance Debounce distance for lane width in mid range warning cascade trigger"
+    },
+    "laneWidthMonitoringMidRangeNarrowApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeNarrowApcEnabled Flag indicating if lane width in mid range too narrow should be considered as an activation prevention condition"
+    },
+    "laneWidthMonitoringNearRangeWideApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeWideApcEnabled Flag indicating if lane width in near range too wide should be considered as an activation prevention condition"
+    },
+    "laneWidthMonitoringNearRangeApcMaximumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeApcMaximumThreshold Maximum lane width in near range above which activation is prevented"
+    },
+    "laneWidthMonitoringMidRangeWideApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeWideApcEnabled Flag indicating if lane width in mid range too wide should be considered as an activation prevention condition"
+    },
+    "laneWidthMonitoringMidRangeApcMinimumThresholdVelocityDependentEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeApcMinimumThresholdVelocityDependentEnabled Flag indicating if lane width in mid range too narrow threshold should be velocity dependent as an activation prevention condition"
+    },
+    "laneWidthMonitoringMidRangeApcMaximumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeApcMaximumThreshold Maximum lane width in mid range above which activation is prevented"
+    },
+    "laneWidthMonitoringNearRangeApcMinimumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeApcMinimumThreshold Minimum lane width in near range below which activation is prevented"
+    },
+    "laneWidthMonitoringNearRangeApcFastIncreaseMinimumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #laneWidthMonitoringNearRangeApcFastIncreaseMinimumThreshold Minimum lane width in near range below which activation is prevented with fast increase"
+    },
+    "laneWidthMonitoringMidRangeApcMinimumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeApcMinimumThreshold Minimum lane width in mid range below which activation is prevented"
+    },
+    "laneWidthMonitoringMidRangeApcFastIncreaseMinimumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #laneWidthMonitoringMidRangeApcFastIncreaseMinimumThreshold Minimum lane width in mid range below which activation is prevented with fast increase"
+    },
+    "laneWidthMonitoringMidRangeWctDebounceToTrueTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeNearRangeWctDebounceToTrueTime Debounce to true time for lane width in mid range warning cascade trigger"
+    },
+    "laneWidthMonitoringMidRangeWctDebounceToFalseTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeNearRangeWctDebounceToFalseTime Debounce to false time for lane width in mid range warning cascade trigger"
+    },
+    "laneWidthMonitoringMidRangeWctLeakTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeWctLeakTime Leak time for lane width in mid range warning cascade trigger"
+    },
+    "laneWidthMonitoringMidRangeWctFastTickFactor": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeWctFastTickFactor Fast tick factor for lane width in mid range warning cascade trigger"
+    },
+    "laneWidthMonitoringMidRangeWctDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeWctDebounceDistance Debounce distance for lane width in mid range warning cascade trigger"
+    },
+    "laneWidthMonitoringMidRangeNarrowWctEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeNarrowWctEnabled Flag indicating if lane width in mid range too narrow should be considered as an warning cascade trigger"
+    },
+    "laneWidthMonitoringNearRangeWideWctEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeWideWctEnabled Flag indicating if lane width in near range too wide should be considered as an warning cascade trigger"
+    },
+    "laneWidthMonitoringNearRangeWctMaximumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeWctMaximumThreshold Maximum lane width in near range above which activation is prevented"
+    },
+    "laneWidthMonitoringMidRangeWideWctEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeWideWctEnabled Flag indicating if lane width in mid range too wide should be considered as an warning cascade trigger"
+    },
+    "laneWidthMonitoringMidRangeWctMinimumThresholdVelocityDependentEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeWctMinimumThresholdVelocityDependentEnabled Flag indicating if lane width in mid range too narrow threshold should be velocity dependent as an warning cascade trigger"
+    },
+    "laneWidthMonitoringMidRangeWctMaximumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeWctMaximumThreshold Maximum lane width in mid range above which warning cascade is triggered"
+    },
+    "laneWidthMonitoringNearRangeWctMinimumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeWctMinimumThreshold Minimum lane width in near range below which warning cascade is triggered"
+    },
+    "laneWidthMonitoringNearRangeWctFastIncreaseMinimumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringNearRangeWctFastIncreaseMinimumThreshold Minimum lane width in near range below which warning cascade is triggered with fast increase"
+    },
+    "laneWidthMonitoringMidRangeWctMinimumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeWctMinimumThreshold Minimum lane width in mid range below which warning cascade is triggered"
+    },
+    "laneWidthMonitoringMidRangeWctFastIncreaseMinimumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringMidRangeWctFastIncreaseMinimumThreshold Minimum lane width in mid range below which warning cascade is triggered with fast increase"
+    },
+    "laneWidthMonitoringFarRangeMapApcDebounceToTrueTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapNearRangeApcDebounceToTrueTime Debounce to true time for lane width in mid range activation prevention condition"
+    },
+    "laneWidthMonitoringFarRangeMapApcDebounceToFalseTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapNearRangeApcDebounceToFalseTime Debounce to false time for lane width in mid range activation prevention condition"
+    },
+    "laneWidthMonitoringFarRangeMapApcLeakTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapApcLeakTime Leak time for lane width in mid range activation prevention condition"
+    },
+    "laneWidthMonitoringFarRangeMapApcFastTickFactor": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapApcFastTickFactor Fast tick factor for lane width in mid range activation prevention condition"
+    },
+    "laneWidthMonitoringFarRangeMapApcDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapApcDebounceDistance Debounce distance for lane width in mid range warning cascade trigger"
+    },
+    "laneWidthMonitoringFarRangeMapNarrowApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapNarrowApcEnabled Flag indicating if lane width in mid range too narrow should be considered as an activation prevention condition"
+    },
+    "laneWidthMonitoringFarRangeMapWideApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapWideApcEnabled Flag indicating if lane width in mid range too wide should be considered as an activation prevention condition"
+    },
+    "laneWidthMonitoringFarRangeMapApcMaximumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapApcMaximumThreshold Maximum lane width in mid range above which activation is prevented"
+    },
+    "laneWidthMonitoringFarRangeMapApcMinimumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapApcMinimumThreshold Minimum lane width in mid range below which activation is prevented"
+    },
+    "laneWidthMonitoringFarRangeMapApcFastIncreaseMinimumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #laneWidthMonitoringFarRangeMapApcFastIncreaseMinimumThreshold Minimum lane width in mid range below which activation is prevented with fast increase"
+    },
+    "laneWidthMonitoringFarRangeMapWctDebounceToTrueTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapNearRangeWctDebounceToTrueTime Debounce to true time for lane width in mid range warning cascade trigger"
+    },
+    "laneWidthMonitoringFarRangeMapWctDebounceToFalseTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapNearRangeWctDebounceToFalseTime Debounce to false time for lane width in mid range warning cascade trigger"
+    },
+    "laneWidthMonitoringFarRangeMapWctLeakTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapWctLeakTime Leak time for lane width in mid range warning cascade trigger"
+    },
+    "laneWidthMonitoringFarRangeMapWctFastTickFactor": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapWctFastTickFactor Fast tick factor for lane width in mid range warning cascade trigger"
+    },
+    "laneWidthMonitoringFarRangeMapWctDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapWctDebounceDistance Debounce distance for lane width in mid range warning cascade trigger"
+    },
+    "laneWidthMonitoringFarRangeMapNarrowWctEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapNarrowWctEnabled Flag indicating if lane width in mid range too narrow should be considered as an warning cascade trigger"
+    },
+    "laneWidthMonitoringFarRangeMapWideWctEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapWideWctEnabled Flag indicating if lane width in mid range too wide should be considered as an warning cascade trigger"
+    },
+    "laneWidthMonitoringFarRangeMapWctMaximumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapWctMaximumThreshold Maximum lane width in mid range above which warning cascade is triggered"
+    },
+    "laneWidthMonitoringFarRangeMapWctMinimumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapWctMinimumThreshold Minimum lane width in mid range below which warning cascade is triggered"
+    },
+    "laneWidthMonitoringFarRangeMapWctFastIncreaseMinimumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringFarRangeMapWctFastIncreaseMinimumThreshold Minimum lane width in mid range below which warning cascade is triggered with fast increase"
+    },
+    "laneWidthMonitoringVideoExceedingMapApcMapNarrow": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringVideoExceedingMapApcMapNarrow Video exceeding map lane width monitoring narrow map lane width threshold activation prevention condition"
+    },
+    "laneWidthMonitoringVideoExceedingMapApcMapVeryNarrow": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringVideoExceedingMapApcMapVeryNarrow Video exceeding map lane width monitoring very narrow map lane width threshold activation prevention condition"
+    },
+    "laneWidthMonitoringVideoExceedingMapApcDebounceToTrueTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringVideoExceedingMapApcDebounceToTrueTime Debounce to true timer for video lane width exceeding map lane width activation prevention condition"
+    },
+    "laneWidthMonitoringVideoExceedingMapApcDebounceToFalseTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringVideoExceedingMapApcDebounceToFalseTime Debounce to false timer for video lane width exceeding map lane width activation prevention condition"
+    },
+    "laneWidthMonitoringVideoExceedingMapApcLeakTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringVideoExceedingMapApcLeakTime Leak time for video lane width exceeding map lane width activation prevention condition"
+    },
+    "laneWidthMonitoringVideoExceedingMapApcFastTickFactor": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_laneWidthMonitoringVideoExceedingMapApcFastTickFactor Fast tick factor for video lane width exceeding map lane width activation prevention condition"
+    },
+    "laneWidthMonitoringDeviationVideoExceedingMapApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #laneWidthMonitoringDeviationVideoExceedingMapApcEnabled Flag indicating if video exceeding map lane width should be considered as an activation prevention condition"
+    },
+    "laneWidthMonitoringDeviationMapExceedingVideoApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #laneWidthMonitoringDeviationMapExceedingVideoApcEnabled Flag indicating if map exceeding video lane width should be considered as an activation prevention condition"
+    },
+    "laneWidthMonitoringDeviationMapExceedingVideoApcThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringDeviationMapExceedingVideoApcThreshold Maximum lane width between map and video above which activation is prevented"
+    },
+    "laneWidthMonitoringVideoExceedingMapApcMinimumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringVideoExceedingMapApcMinimumThreshold Maximum lane width between map and video above which activation is prevented"
+    },
+    "laneWidthMonitoringVideoExceedingMapApcFastIncreaseMinimumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringVideoExceedingMapApcFastIncreaseMinimumThreshold Maximum lane width between map and video above which activation is prevented with fast increase"
+    },
+    "laneWidthMonitoringVideoExceedingMapApcDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringVideoExceedingMapApcDebounceDistance Debounce distance for video lane width exceeding map lane width activation prevention condition"
+    },
+    "laneWidthMonitoringMapExceedingVideoApcDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringDeviationMapVideoApcDebounceDistance Debounce distance for map lane width exceeding video lane width activation prevention condition"
+    },
+    "laneWidthMonitoringVideoExceedingMapWctMapNarrow": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringVideoExceedingMapWctMapNarrow Video exceeding map lane width monitoring narrow map lane width threshold warning cascade trigger"
+    },
+    "laneWidthMonitoringVideoExceedingMapWctMapVeryNarrow": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringVideoExceedingMapWctMapVeryNarrow Video exceeding map lane width monitoring very narrow map lane width threshold warning cascade trigger"
+    },
+    "laneWidthMonitoringVideoExceedingMapWctDebounceToTrueTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringVideoExceedingMapWctDebounceToTrueTime Debounce to true timer for video lane width exceeding map lane width warning cascade trigger"
+    },
+    "laneWidthMonitoringVideoExceedingMapWctDebounceToFalseTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringVideoExceedingMapWctDebounceToFalseTime Debounce to false timer for video lane width exceeding map lane width warning cascade trigger"
+    },
+    "laneWidthMonitoringVideoExceedingMapWctLeakTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_laneWidthMonitoringVideoExceedingMapWctLeakTime Leak time for video lane width exceeding map lane width warning cascade trigger"
+    },
+    "laneWidthMonitoringVideoExceedingMapWctFastTickFactor": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "@Class(A) #P_laneWidthMonitoringVideoExceedingMapWctFastTickFactor Fast tick factor for video lane width exceeding map lane width warning cascade trigger"
+    },
+    "laneWidthMonitoringDeviationVideoExceedingMapWctEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #laneWidthMonitoringDeviationVideoExceedingMapWctEnabled Flag indicating if video exceeding map lane width should be considered as an warning cascade trigger"
+    },
+    "laneWidthMonitoringDeviationMapExceedingVideoWctEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #laneWidthMonitoringDeviationMapExceedingVideoWctEnabled Flag indicating if map exceeding video lane width should be considered as an warning cascade trigger"
+    },
+    "laneWidthMonitoringDeviationMapExceedingVideoWctThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringDeviationMapExceedingVideoWctThreshold Maximum lane width between map and video above which warning cascade is triggered"
+    },
+    "laneWidthMonitoringVideoExceedingMapWctMinimumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringVideoExceedingMapWctMinimumThreshold Maximum lane width between map and video above which warning cascade is triggered"
+    },
+    "laneWidthMonitoringVideoExceedingMapWctFastIncreaseMinimumThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringVideoExceedingMapWctFastIncreaseMinimumThreshold Maximum lane width between map and video above which warning cascade is triggered with fast increase"
+    },
+    "laneWidthMonitoringVideoExceedingMapWctDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringVideoExceedingMapWctDebounceDistance Debounce distance for video lane width exceeding map lane width warning cascade trigger"
+    },
+    "laneWidthMonitoringMapExceedingVideoWctDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_laneWidthMonitoringMapExceedingVideoWctDebounceDistance Debounce distance for map lane width exceeding video lane width warning cascade trigger"
+    },
+    "laneWidthMonitoringEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_laneWidthMonitoringEgoVelocityThreshold Velocity above which lane border velocity monitoring is considered for a warning cascade trigger"
+    },
+    "oncomingTrafficMonitoringApcDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_oncomingTrafficMonitoringApcDebounceTime Debounce timer for oncoming traffic monitoring activation prevention condition"
+    },
+    "oncomingTrafficMonitoringApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_oncomingTrafficMonitoringApcEnabled Flag indicating if oncoming traffic monitoring should be considered as an activation prevention condition"
+    },
+    "oncomingTrafficMonitoringWarningCascadeTriggerDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_oncomingTrafficMonitoringWarningCascadeTriggerDebounceTime Debounce timer for oncoming traffic monitoring warning cascade trigger"
+    },
+    "oncomingTrafficMonitoringWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_oncomingTrafficMonitoringWarningCascadeTriggerEnabled Flag indicating if oncoming traffic monitoring should be considered as a warning cascade trigger"
+    },
+    "oncomingTrafficMonitoringTriggerEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_oncomingTrafficMonitoringTriggerEgoVelocityThreshold Velocity above which oncoming traffic monitoring is considered for a warning cascade trigger"
+    },
+    "roadBoundaryConsiderTimeElapsed": {
+      "type": "boolean",
+      "description": "@Class(A) #P_roadBoundaryConsiderTimeElapsed Flag indicating if the time elapsed since the timepoint for which the road boundary metric was calculated should be considered."
+    },
+    "roadBoundaryTraversableApcDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_roadBoundaryTraversableApcDebounceTime Debounce timer for traversable road boundary monitoring activation prevention condition"
+    },
+    "roadBoundaryTraversableApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_roadBoundaryTraversableApcEnabled Flag indicating if traversable road boundary monitoring should be considered as an activation prevention condition"
+    },
+    "roadBoundaryTraversableApcDistanceThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_roadBoundaryTraversableApcDistanceThreshold Minimum distance to a traversable road boundary below which activation is prevented"
+    },
+    "roadBoundaryTraversableApcReactionTimeThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_roadBoundaryTraversableApcReactionTimeThreshold Minimum time until crossing a traversable road boundary below which activation is prevented"
+    },
+    "roadBoundaryNonTraversableApcDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_roadBoundaryNonTraversableApcDebounceTime Debounce timer for non-traversable road boundary monitoring activation prevention condition"
+    },
+    "roadBoundaryNonTraversableApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_roadBoundaryNonTraversableApcEnabled Flag indicating if non-traversable road boundary monitoring should be considered as an activation prevention condition"
+    },
+    "roadBoundaryNonTraversableApcDistanceThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_roadBoundaryNonTraversableApcDistanceThreshold Minimum distance to a non-traversable road boundary below which activation is prevented"
+    },
+    "roadBoundaryNonTraversableApcReactionTimeThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_roadBoundaryNonTraversableApcReactionThreshold Minimum time until crossing a non-traversable road boundary below which activation is prevented"
+    },
+    "roadBoundaryEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_roadBoundaryEgoVelocityThreshold Velocity above which road boundary monitoring is considered for a warning cascade trigger"
+    },
+    "roadBoundaryTraversableWarningCascadeTriggerDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_roadBoundaryTraversableWarningCascadeTriggerDebounceTime Debounce timer for traversable road boundary monitoring warning cascade trigger"
+    },
+    "roadBoundaryTraversableWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_roadBoundaryTraversableWarningCascadeTriggerEnabled Flag indicating if traversable road boundary monitoring should be considered as a warning cascade trigger"
+    },
+    "roadBoundaryTraversableWarningCascadeTriggerDistanceThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_roadBoundaryTraversableWarningCascadeTriggerDistanceThreshold Minimum distance to a traversable road boundary below which the warning cascade is triggered"
+    },
+    "roadBoundaryTraversableWarningCascadeTriggerReactionTimeThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_roadBoundaryTraversableWarningCascadeTriggerReactionTimeThreshold Minimum time until crossing a traversable road boundary below which the warning cascade is triggered"
+    },
+    "roadBoundaryNonTraversableWarningCascadeTriggerDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_roadBoundaryNonTraversableWarningCascadeTriggerDebounceTime Debounce timer for non-traversable road boundary monitoring warning cascade trigger"
+    },
+    "roadBoundaryNonTraversableWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_roadBoundaryNonTraversableWarningCascadeTriggerEnabled Flag indicating if non-traversable road boundary monitoring should be considered as a warning cascade trigger"
+    },
+    "roadBoundaryNonTraversableWarningCascadeTriggerDistanceThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_roadBoundaryNonTraversableWarningCascadeTriggerDistanceThreshold Minimum distance to a non-traversable road boundary below which the warning cascade is triggered"
+    },
+    "roadBoundaryNonTraversableWarningCascadeTriggerReactionTimeThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) #P_roadBoundaryNonTraversableWarningCascadeTriggerReactionTimeThreshold Minimum time until crossing a non-traversable road boundary below which the warning cascade is triggered"
+    },
+    "shapeComparisonMapVideoMonitoringApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_shapeComparisonMapVideoMonitoringApcEnabled Flag indicating if shape comparison monitoring between map and video only lane model should be considered as an activation prevention condition"
+    },
+    "shapeComparisonMapVideoMonitoringApcThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_shapeComparisonMapVideoMonitoringApcThreshold Maximum deviation for shape comparison monitoring between map and video only lane model above which activation is prevented"
+    },
+    "shapeComparisonMapVideoMonitoringApcTriggerMaxReactionTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_shapeComparisonMapVideoMonitoringApcTriggerMaxReactionTime Maximum reaction time after which the activation prevention shall be triggered for shape comparison monitoring between map and video only lane model. Until this time is reached the comparison result shall be debounced."
+    },
+    "shapeComparisonMapVideoMonitoringApcHealingDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_shapeComparisonMapVideoMonitoringApcHealingDebounceTime Debounce time to heal from an activation prevention for shape comparison monitoring between map and video only lane model. An activation prevention is not healed until the debouncing timer reaches this debounce time."
+    },
+    "shapeComparisonMapVideoMonitoringApcFastTickFactor": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "@Class(A) #P_shapeComparisonMapVideoMonitoringApcFastTickFactor Factor to tick up the debouncing counter faster for triggering a shape comparison monitoring between map and video only lane model activation prevention. The debouncing counter is ticked up by this factor times faster."
+    },
+    "shapeComparisonMapVideoMonitoringApcFastIncreaseThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_shapeComparisonMapVideoMonitoringApcFastIncreaseThreshold Maximum deviation for shape comparison monitoring between map and video only lane model above which the activation prevention trigger debouncing is ticked up faster. This threshold determines when the debouncing counter is increased at a faster rate."
+    },
+    "shapeComparisonMapVideoMonitoringApcEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_shapeComparisonMapVideoMonitoringApcEgoVelocityThreshold Velocity above which shape comparison monitoring between map and video only lane model is considered as an activation prevention condition"
+    },
+    "shapeComparisonMapVideoMonitoringWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_shapeComparisonMapVideoMonitoringWarningCascadeTriggerEnabled Flag indicating if shape comparison monitoring between map and video only lane model should be considered as a warning cascade trigger"
+    },
+    "shapeComparisonMapVideoMonitoringWarningCascadeTriggerThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_shapeComparisonMapVideoMonitoringWarningCascadeTriggerThreshold Maximum deviation for shape comparison monitoring between map and video only lane model above which the warning cascade is triggered"
+    },
+    "shapeComparisonMapVideoMonitoringWarningCascadeTriggerMaxReactionTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_shapeComparisonMapVideoMonitoringWarningCascadeTriggerMaxReactionTime Maximum reaction time after which the warning cascade shall be triggered for shape comparison monitoring between map and video only lane model. Until this time is reached the comparison result shall be debounced."
+    },
+    "shapeComparisonMapVideoMonitoringWarningCascadeHealingDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_shapeComparisonMapVideoMonitoringWarningCascadeHealingDebounceTime Debounce time to heal from a warning cascade for shape comparison monitoring between map and video only lane model. A warning cascade is not healed until the debouncing timer reaches this debounce time."
+    },
+    "shapeComparisonMapVideoMonitoringWarningCascadeFastTickFactor": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "@Class(A) #P_shapeComparisonMapVideoMonitoringWarningCascadeFastTickFactor Factor to tick up the debouncing counter faster for triggering a shape comparison monitoring between map and video only lane model warning cascade. The debouncing counter is ticked up by this factor times faster."
+    },
+    "shapeComparisonMapVideoMonitoringWarningCascadeFastIncreaseThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_shapeComparisonMapVideoMonitoringWarningCascadeFastIncreaseThreshold Maximum deviation for shape comparison monitoring between map and video only lane model above which the warning cascade trigger debouncing is ticked up faster. This threshold determines when the debouncing counter is increased at a faster rate."
+    },
+    "shapeComparisonMapVideoMonitoringWarningCascadeTriggerEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_shapeComparisonMapVideoMonitoringWarningCascadeTriggerEgoVelocityThreshold Velocity above which shape comparison monitoring between map and video only lane model is considered as a warning cascade trigger"
+    },
+    "shapeComparisonFusedMapMonitoringApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_shapeComparisonFusedMapMonitoringApcEnabled Flag indicating if shape comparison monitoring between fused lane model and map only lane model should be considered as an activation prevention condition"
+    },
+    "shapeComparisonFusedMapMonitoringApcThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_shapeComparisonFusedMapMonitoringApcThreshold Maximum deviation for shape comparison monitoring between fused lane model and map only lane model above which activation is prevented"
+    },
+    "shapeComparisonFusedMapMonitoringApcTriggerMaxReactionTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_shapeComparisonFusedMapMonitoringApcTriggerMaxReactionTime Maximum reaction time after which the activation prevention shall be triggered for shape comparison monitoring between fused lane model and map only lane model. Until this time is reached the comparison result shall be debounced."
+    },
+    "shapeComparisonFusedMapMonitoringApcHealingDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_shapeComparisonFusedMapMonitoringApcHealingDebounceTime Debounce time to heal from an activation prevention for shape comparison monitoring between fused lane model and map only lane model. An activation prevention is not healed until the debouncing timer reaches this debounce time."
+    },
+    "shapeComparisonFusedMapMonitoringApcFastTickFactor": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "@Class(A) #P_shapeComparisonFusedMapMonitoringApcFastTickFactor Factor to tick up the debouncing counter faster for triggering a shape comparison monitoring between fused lane model and map only lane model activation prevention. The debouncing counter is ticked up by this factor times faster."
+    },
+    "shapeComparisonFusedMapMonitoringApcFastIncreaseThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_shapeComparisonFusedMapMonitoringApcFastIncreaseThreshold Maximum deviation for shape comparison monitoring between fused lane model and map only lane model above which the activation prevention trigger debouncing is ticked up faster. This threshold determines when the debouncing counter is increased at a faster rate."
+    },
+    "shapeComparisonFusedMapMonitoringApcEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_shapeComparisonFusedMapMonitoringApcEgoVelocityThreshold Velocity above which shape comparison monitoring between fused lane model and map only lane model is considered as an activation prevention condition"
+    },
+    "shapeComparisonFusedMapMonitoringWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_shapeComparisonFusedMapMonitoringWarningCascadeTriggerEnabled Flag indicating if shape comparison monitoring between fused lane model and map only lane model should be considered as a warning cascade trigger"
+    },
+    "shapeComparisonFusedMapMonitoringWarningCascadeTriggerThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_shapeComparisonFusedMapMonitoringWarningCascadeTriggerThreshold Maximum deviation for shape comparison monitoring between fused lane model and video only lane model above which the warning cascade is triggered"
+    },
+    "shapeComparisonFusedMapMonitoringWarningCascadeTriggerMaxReactionTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_shapeComparisonFusedMapMonitoringWarningCascadeTriggerMaxReactionTime Maximum reaction time after which the warning cascade shall be triggered for shape monitoring comparison between fused lane model and map only lane model. Until this time is reached the comparison result shall be debounced."
+    },
+    "shapeComparisonFusedMapMonitoringWarningCascadeHealingDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_shapeComparisonFusedMapMonitoringWarningCascadeHealingDebounceTime Debounce time to heal from a warning cascade for shape comparison monitoring between fused lane model and map only lane model. A warning cascade is not healed until the debouncing timer reaches this debounce time."
+    },
+    "shapeComparisonFusedMapMonitoringWarningCascadeFastTickFactor": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "@Class(A) #P_shapeComparisonFusedMapMonitoringWarningCascadeFastTickFactor Factor to tick up the debouncing counter faster for triggering a shape comparison monitoring between fused lane model and map only lane model warning cascade. The debouncing counter is ticked up by this factor times faster."
+    },
+    "shapeComparisonFusedMapMonitoringWarningCascadeFastIncreaseThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_shapeComparisonFusedMapMonitoringWarningCascadeFastIncreaseThreshold Maximum deviation for shape comparison monitoring between fused lane model and map only lane model above which the warning cascade trigger debouncing is ticked up faster. This threshold determines when the debouncing counter is increased at a faster rate."
+    },
+    "shapeComparisonFusedMapMonitoringWarningCascadeTriggerEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_shapeComparisonFusedMapMonitoringWarningCascadeTriggerEgoVelocityThreshold Velocity above which shape comparison monitoring between fused lane model and map is considered as a warning cascade trigger"
+    },
+    "shapeComparisonFusedVideoMonitoringApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_shapeComparisonFusedVideoMonitoringApcEnabled Flag indicating if shape comparison monitoring between fused lane model and video only lane model should be considered as an activation prevention condition"
+    },
+    "shapeComparisonFusedVideoMonitoringApcThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_shapeComparisonFusedVideoMonitoringApcThreshold Maximum deviation for shape comparison monitoring between fused lane model and video only lane model above which activation is prevented"
+    },
+    "shapeComparisonFusedVideoMonitoringApcTriggerMaxReactionTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_shapeComparisonFusedVideoMonitoringApcTriggerMaxReactionTime Maximum reaction time after which the activation prevention shall be triggered for shape comparison monitoring between fused lane model and video only lane model. Until this time is reached the comparison result shall be debounced."
+    },
+    "shapeComparisonFusedVideoMonitoringApcHealingDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_shapeComparisonFusedVideoMonitoringApcHealingDebounceTime Debounce time to heal from an activation prevention for shape comparison monitoring between fused lane model and video only lane model . An activation prevention is not healed until the debouncing timer reaches this debounce time."
+    },
+    "shapeComparisonFusedVideoMonitoringApcFastTickFactor": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "@Class(A) #P_shapeComparisonFusedVideoMonitoringApcFastTickFactor Factor to tick up the debouncing counter faster for triggering a shape comparison monitoring between fused lane model and video only lane model activation prevention. The debouncing counter is ticked up by this factor times faster."
+    },
+    "shapeComparisonFusedVideoMonitoringApcFastIncreaseThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_shapeComparisonFusedVideoMonitoringApcFastIncreaseThreshold Maximum deviation for shape comparison monitoring between fused lane model and video only lane model above which the activation prevention trigger debouncing is ticked up faster. This threshold determines when the debouncing counter is increased at a faster rate."
+    },
+    "shapeComparisonFusedVideoMonitoringApcEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_shapeComparisonFusedVideoMonitoringApcEgoVelocityThreshold Velocity above which shape comparison monitoring between fused lane model and video only lane model is considered as an activation prevention condition"
+    },
+    "shapeComparisonFusedVideoMonitoringWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_shapeComparisonFusedVideoMonitoringWarningCascadeTriggerEnabled Flag indicating if shape comparison monitoring between fused lane model and video only lane model should be considered as a warning cascade trigger"
+    },
+    "shapeComparisonFusedVideoMonitoringWarningCascadeTriggerThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_shapeComparisonFusedVideoMonitoringWarningCascadeTriggerThreshold Maximum deviation for shape comparison monitoring between fused lane model and video only lane model above which the warning cascade is triggered"
+    },
+    "shapeComparisonFusedVideoMonitoringWarningCascadeTriggerMaxReactionTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_shapeComparisonFusedVideoMonitoringWarningCascadeTriggerMaxReactionTime Maximum reaction time after which the warning cascade shall be triggered for shape comparison monitoring between fused lane model and video only lane model. Until this time is reached the comparison result shall be debounced."
+    },
+    "shapeComparisonFusedVideoMonitoringWarningCascadeHealingDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_shapeComparisonFusedVideoMonitoringWarningCascadeHealingDebounceTime Debounce time to heal from a warning cascade for shape comparison monitoring between fused lane model and video only lane model. A warning cascade is not healed until the debouncing timer reaches this debounce time."
+    },
+    "shapeComparisonFusedVideoMonitoringWarningCascadeFastTickFactor": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "@Class(A) #P_shapeComparisonFusedVideoMonitoringWarningCascadeFastTickFactor Factor to tick up the debouncing counter faster for triggering a shape comparison monitoring between fused lane model and video only lane model warning cascade. The debouncing counter is ticked up by this factor times faster."
+    },
+    "shapeComparisonFusedVideoMonitoringWarningCascadeFastIncreaseThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_shapeComparisonFusedVideoMonitoringWarningCascadeFastIncreaseThreshold Maximum deviation for shape comparison monitoring between fused lane model and video only lane model above which the warning cascade trigger debouncing is ticked up faster. This threshold determines when the debouncing counter is increased at a faster rate."
+    },
+    "shapeComparisonFusedVideoMonitoringWarningCascadeTriggerEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_shapeComparisonFusedVideoMonitoringWarningCascadeTriggerEgoVelocityThreshold Velocity above which shape comparison monitoring between fused lane model and video only lane model is considered as a warning cascade trigger"
+    },
+    "shapeConsistencyMapPositionMonitoringApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_shapeConsistencyMapPositionMonitoringApcEnabled Flag indicating if shape consistency position monitoring for map only lane model should be considered as an activation prevention condition"
+    },
+    "shapeConsistencyMapPositionMonitoringApcThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_shapeConsistencyMapPositionMonitoringApcThreshold Maximum deviation for shape consistency position monitoring for map only lane model above which activation is prevented"
+    },
+    "shapeConsistencyMapPositionMonitoringWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_shapeConsistencyMapPositionMonitoringWarningCascadeTriggerEnabled Flag indicating if shape consistency position monitoring for map only lane model should be considered as a warning cascade trigger"
+    },
+    "shapeConsistencyMapPositionMonitoringWarningCascadeTriggerThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_shapeConsistencyMapPositionMonitoringWarningCascadeTriggerThreshold Maximum deviation for shape consistency position monitoring for map only lane model above which the warning cascade is triggered"
+    },
+    "shapeConsistencyMapPositionMonitoringEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_shapeConsistencyMapPositionMonitoringEgoVelocityThreshold Velocity above which shape consistency position monitoring is considered a trigger"
+    },
+    "neighboringLaneConsistencyMonitoringApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_neighboringLaneConsistencyMonitoringApcEnabled Flag indicating if neighboring lane consistency monitoring should be considered as an activation prevention condition"
+    },
+    "neighboringLaneConsistencyMonitoringApcThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_neighboringLaneConsistencyMonitoringApcThreshold Maximum deviation for neighboring lane consistency monitoring above which activation is prevented"
+    },
+    "neighboringLaneConsistencyMonitoringWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_neighboringLaneConsistencyMonitoringWarningCascadeTriggerEnabled Flag indicating if neighboring lane consistency monitoring should be considered as a warning cascade trigger"
+    },
+    "neighboringLaneConsistencyMonitoringWarningCascadeTriggerThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_neighboringLaneConsistencyMonitoringWarningCascadeTriggerThreshold Maximum deviation for neighboring lane consistency monitoring above which the warning cascade is triggered"
+    },
+    "neighboringLaneConsistencyMonitoringTriggerEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_neighboringLaneConsistencyMonitoringTriggerEgoVelocityThreshold Velocity above which neighboring lane consistency monitoring is considered for a warning cascade trigger"
+    },
+    "translationVectorMonitoringLateralApcDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 800,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_translationVectorMonitoringLateralApcDebounceTime Debounce time for lateral direction translation vector monitoring activation prevention condition @Min(0) @Max(800)"
+    },
+    "translationVectorMonitoringLateralApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_translationVectorMonitoringLateralApcEnabled Flag indicating if translation vector monitoring in lateral direction should be considered as an activation prevention condition"
+    },
+    "translationVectorMonitoringLateralApcThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 25.0,
+      "unit": "metre",
+      "description": "@Class(A) #P_translationVectorMonitoringLateralApcThreshold Maximum lateral uncertainty for translation vector monitoring above which activation is prevented @Min(0.0) @Max(25.0)"
+    },
+    "translationVectorMonitoringLongitudinalApcDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 800,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_translationVectorMonitoringLongitudinalApcDebounceTime Debounce time for longitudinal translation vector monitoring activation prevention condition @Min(0) @Max(800)"
+    },
+    "translationVectorMonitoringLongitudinalApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_translationVectorMonitoringLongitudinalApcEnabled Flag indicating if translation vector monitoring in longitudinal direction should be considered as an activation prevention condition"
+    },
+    "translationVectorMonitoringLongitudinalApcThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 40.0,
+      "unit": "metre",
+      "description": "@Class(A) #P_translationVectorMonitoringLongitudinalApcThreshold Maximum longitudinal uncertainty for translation vector monitoring above which activation is prevented @Min(0.0) @Max(40.0)"
+    },
+    "translationVectorMonitoringQualityTriggerApcDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_translationVectorMonitoringQualityTriggerApcDebounceTime Trigger debounce timer for translation vector quality monitoring activation prevention condition @Min(0) @Max(10000)"
+    },
+    "translationVectorMonitoringQualityHealingApcDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_translationVectorMonitoringQualityHealingApcDebounceTime Healing debounce timer for translation vector quality monitoring activation prevention condition @Min(0) @Max(10000)"
+    },
+    "translationVectorMonitoringQualityApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_translationVectorMonitoringQualityApcEnabled Flag indicating if translation vector quality monitoring should be considered as an activation prevention condition"
+    },
+    "translationVectorMonitoringQualityTriggerApcThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) #P_translationVectorMonitoringQualityTriggerApcThreshold Minimum quality sigma value for translation vector monitoring above which activation is prevented @Min(0.0) @Max(10000.0)"
+    },
+    "translationVectorMonitoringQualityHealingApcThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) #P_translationVectorMonitoringQualityHealingApcThreshold Minimum quality sigma value for translation vector monitoring below which activation is not prevented @Min(0.0) @Max(10000.0)"
+    },
+    "translationVectorMonitoringLateralWarningCascadeTriggerDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 800,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_translationVectorMonitoringLateralWarningCascadeTriggerDebounceTime Debounce time for lateral direction translation vector monitoring warning cascade trigger @Min(0) @Max(800)"
+    },
+    "translationVectorMonitoringLateralWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_translationVectorMonitoringLateralWarningCascadeTriggerEnabled Flag indicating if translation vector monitoring in lateral direction should be considered as a warning cascade trigger"
+    },
+    "translationVectorMonitoringLateralWarningCascadeTriggerThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 25.0,
+      "unit": "metre",
+      "description": "@Class(A) #P_translationVectorMonitoringLateralWarningCascadeTriggerThreshold Maximum lateral uncertainty for translation vector monitoring above which the warning cascade is triggered @Min(0.0) @Max(25.0)"
+    },
+    "translationVectorMonitoringLongitudinalWarningCascadeTriggerDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 800,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_translationVectorMonitoringLongitudinalWarningCascadeTriggerDebounceTime Debounce time for longitudinal direction translation vector monitoring warning cascade trigger @Min(0) @Max(800)"
+    },
+    "translationVectorMonitoringLongitudinalWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_translationVectorMonitoringLongitudinalWarningCascadeTriggerEnabled Flag indicating if translation vector monitoring in longitudinal direction should be considered as a warning cascade trigger"
+    },
+    "translationVectorMonitoringLongitudinalWarningCascadeTriggerThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 40.0,
+      "unit": "metre",
+      "description": "@Class(A) #P_translationVectorMonitoringLongitudinalWarningCascadeTriggerThreshold Maximum longitudinal uncertainty for translation vector monitoring above which the warning cascade is triggered @Min(0.0) @Max(40.0)"
+    },
+    "translationVectorMonitoringQualityWarningCascadeTriggerDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_translationVectorMonitoringQualityWarningCascadeTriggerDebounceTime Debounce timer for translation vector quality monitoring warning cascade trigger @Min(0) @Max(10000)"
+    },
+    "translationVectorMonitoringQualityHealingWarningCascadeTriggerDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_translationVectorMonitoringQualityHealingWarningCascadeTriggerDebounceTime Healing debounce timer for translation vector quality monitoring warning cascade trigger @Min(0) @Max(10000)"
+    },
+    "translationVectorMonitoringQualityWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_translationVectorMonitoringQualityWarningCascadeTriggerEnabled Flag indicating if translation vector quality monitoring should be considered as the warning cascade trigger"
+    },
+    "translationVectorMonitoringQualityWarningCascadeTriggerThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) #P_translationVectorMonitoringQualityWarningCascadeTriggerThreshold Minimum quality sigma value for translation vector monitoring above which the warning cascade is triggered @Min(0.0) @Max(10000.0)"
+    },
+    "translationVectorMonitoringQualityHealingWarningCascadeTriggerThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10000.0,
+      "unit": "metre",
+      "description": "@Class(A) #P_translationVectorMonitoringQualityHealingWarningCascadeTriggerThreshold Minimum quality sigma value for translation vector monitoring below which Warning Cascade Trigger is reset @Min(0.0) @Max(10000.0)"
+    },
+    "translationVectorMonitoringQualityHealingTriggerEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_translationVectorMonitoringQualityHealingTriggerEgoVelocityThreshold Velocity above which translation vector monitoring is considered for a warning cascade trigger"
+    },
+    "vruDensityMonitoringApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_vruDensityMonitoringApcEnabled Flag indicating if VRU density monitoring should be considered as an activation prevention condition"
+    },
+    "vruDensityMonitoringApcThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "@Class(A) #P_vruDensityMonitoringApcThreshold Maximum value for VRU density monitoring above which activation is prevented"
+    },
+    "vruDensityMonitoringWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_vruDensityMonitoringWarningCascadeTriggerEnabled Flag indicating if VRU density monitoring should be considered as a warning cascade trigger"
+    },
+    "vruDensityMonitoringWarningCascadeTriggerThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "@Class(A) #P_vruDensityMonitoringWarningCascadeTriggerThreshold Maximum value for VRU density monitoring above which the warning cascade is triggered"
+    },
+    "vruEgoLaneMonitoringApcDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_vruEgoLaneMonitoringApcDebounceTime Debounce timer for VRU in ego lane monitoring activation prevention condition"
+    },
+    "vruEgoLaneMonitoringApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_vruEgoLaneMonitoringApcEnabled Flag indicating if VRU in ego lane monitoring should be considered as an activation prevention condition"
+    },
+    "vruEgoLaneMonitoringWarningCascadeTriggerDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_vruEgoLaneMonitoringWarningCascadeTriggerDebounceTime Debounce timer for VRU in ego lane monitoring warning cascade trigger"
+    },
+    "vruEgoLaneVectorMonitoringWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_vruEgoLaneVectorMonitoringWarningCascadeTriggerEnabled Flag indicating if VRU in ego lane monitoring should be considered as a warning cascade trigger"
+    },
+    "vruSideMonitoringApcDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_vruSideMonitoringApcDebounceTime Debounce timer for VRU to side of ego monitoring activation prevention condition"
+    },
+    "vruSideMonitoringApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_vruSideMonitoringApcEnabled Flag indicating if VRU to side of ego monitoring should be considered as an activation prevention condition"
+    },
+    "vruSideMonitoringApcThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_vruSideMonitoringApcThreshold Minimum lateral distance to VRUs below which activation is prevented"
+    },
+    "vruSideMonitoringWarningCascadeTriggerDebounceTime": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4294967295,
+      "unit": "milli_second",
+      "description": "@Class(A) #P_vruSideMonitoringWarningCascadeTriggerDebounceTime Debounce timer for VRU to side of ego monitoring warning cascade trigger"
+    },
+    "vruSideMonitoringWarningCascadeTriggerEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) #P_vruSideMonitoringWarningCascadeTriggerEnabled Flag indicating if VRU to side of ego monitoring should be considered as a warning cascade trigger"
+    },
+    "vruSideMonitoringWarningCascadeTriggerThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_vruSideMonitoringWarningCascadeTriggerThreshold Minimum lateral distance to VRUs below which the warning cascade is triggered"
+    },
+    "vruMonitoringTriggerEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_vruMonitoringTriggerEgoVelocityThreshold Velocity above which VRU monitoring is considered for a warning cascade trigger"
+    },
+    "lanePreciseLocalizationWarningCascadeEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Flag to enable (true) or disable (false) the usage of lane precise localization result in the warning cascade."
+    },
+    "lanePreciseLocalizationDebounceDistance": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 10000,
+      "unit": "metre",
+      "description": "@Class(A) #P_lanePreciseLocalizationDebounceDistance Debounce distance to hold localization confirmation if LPL is indecisive (noResult). Same value for triggering the warning cascade and for HF activation prevention. It is assumed that the debouncing should not take longer than 10km (=3.5 min at 120 km/h). @Max(10000)"
+    },
+    "lanePreciseLocalizationApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Flag to enable (true) or disable (false) the usage of lane precise localization result in the activation prevention condition (APC)."
+    },
+    "lanePreciseLocalizationEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_lanePreciseLocalizationEgoVelocityThreshold Velocity above which lane precise localization is considered for a warning cascade trigger"
+    },
+    "laneChangeConsistencyMonitorApcEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Flag to enable (true) or disable (false) the usage of lane change consistencty monitor result in the activation prevention condition (APC)."
+    },
+    "laneChangeConsistencyWarningCascadeEnabled": {
+      "type": "boolean",
+      "description": "@Class(A) Flag to enable (true) or disable (false) the usage of lane change consistency result in the warning cascade."
+    },
+    "laneChangeConsistencyMonitorEgoVelocityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) #P_laneChangeConsistencyMonitorEgoVelocityThreshold Velocity above which lane precise localization is considered for a warning cascade trigger"
+    },
+    "shapeComparisonApcThresholds": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_shapeComparisonApcThresholds Maximum deviation for shape comparison monitorings above which the warning cascade is triggered independent of the lane width"
+    },
+    "shapeComparisonWarningCascadeTriggerThresholds": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "metre"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Class(A) #P_shapeComparisonWarningCascadeTriggerThresholds Maximum deviations for shape comparison monitorings above which the warning cascade is triggered depending on the lane width"
+    },
+    "shapeComparisonWarningCascadeTriggerLaneWidthThresholds": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre",
+      "description": "@Class(A) #P_shapeComparisonWarningCascadeTriggerLaneWidthThresholds Lane widths for shape comparison monitorings that decide which threshold is used for which lane width"
+    },
+    "maximumCurvatureInOdd": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "unit": "per_metre",
+      "description": "@Class(A) #P_maximumCurvatureInOdd Maximum curvature allowed in ODD"
+    }
+  }
+}

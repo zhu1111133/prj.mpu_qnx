@@ -1,0 +1,9 @@
+{
+  "mpSensor_LengthFarRange": 16,
+  "mpSensor_LengthNearRange": 15,
+  "mpSensor_NumFar": 7,
+  "mpSensor_NumNear": 3,
+  "mpSensor_SleepOffTime": 8,
+  "mpSensor_StartMinRange": 17,
+  "mpSensor_UV2High": 1
+}

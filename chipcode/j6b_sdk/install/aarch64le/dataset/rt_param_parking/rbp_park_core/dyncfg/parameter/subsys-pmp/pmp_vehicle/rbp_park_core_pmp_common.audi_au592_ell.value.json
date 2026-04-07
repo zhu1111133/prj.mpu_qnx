@@ -1,0 +1,9 @@
+{
+  "baseSafetyDistancesFront": 0.3,
+  "baseSafetyDistancesLeft": 0.2,
+  "baseSafetyDistancesRear": 0.2,
+  "baseSafetyDistancesRight": 0.2,
+  "optimalTargetPoseLongTolerance": 0.15,
+  "awpTargetPoseLongTolerance": 0.15,
+  "pocUSOTargetPoseLongTolerance": 0.15
+}

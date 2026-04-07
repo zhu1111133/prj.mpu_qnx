@@ -1,0 +1,36 @@
+{
+  "ABDaCharFuncAUpperLimitYAxis": [
+    2.0,
+    1.1,
+    0.7,
+    0.5,
+    0.4,
+    0.3
+  ],
+  "ABDaDtUpperLimitAxvCvDriveOff": 1.0,
+  "CSCCSCayMaxYAxis": [
+    2.7,
+    2.3,
+    2.2,
+    2.1
+  ],
+  "DINselectedDriveMode": 1,
+  "FOCfak1uMCloseHigh": 0.12,
+  "FOCfak1uMCloseLow": 0.15,
+  "FOCvCloseVObjMax": -1.5,
+  "FOCvOpenvLow": 1.5,
+  "FOCvOpenvHigh": 2.0,
+  "FOCaCloseMin": -0.4,
+  "FOCtADtUpperLimit": 1.0,
+  "FOCtauVVHigh": 6.0,
+  "PscAHoldActivationAccelerations": [
+    -0.25,
+    -1.7
+  ],
+  "SSCaLowerLimitAxvCv": -1.7,
+  "SSCADtUpperLimitUpperLimit": 1.0,
+  "SSCADtLowerLimitLowerLimit": -1.0,
+  "SSCTauNegVDiff": 6.0,
+  "SSCtADtUpperLimit": 3.0,
+  "SSCTauPosVDiff": 6.0
+}

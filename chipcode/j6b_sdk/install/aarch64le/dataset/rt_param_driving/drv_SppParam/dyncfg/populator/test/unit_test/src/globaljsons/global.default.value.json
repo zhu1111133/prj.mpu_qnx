@@ -1,0 +1,22 @@
+{
+    "$ACTIVE_VARIANT": "default",
+    "$ACTIVE_VARIANT_CONTENTS": {
+        "modules": {
+            "drv_SppParam": {
+                "options": "drv_SppParam:default"
+            }
+        }
+    },
+    "drv_SppParam_SppTofuObjParam": {
+        "$CLUSTER_OWNER": "drv_SppParam",
+        "m_cam_dx": 2.149,
+        "m_cam_dy": 0.0,
+        "m_cam_dz": 1.625
+    },
+    "drv_SppParam_SppVMopsObjParam": {
+        "$CLUSTER_OWNER": "drv_SppParam",
+        "m_cam_dx": 2.149,
+        "m_cam_dy": 0.0,
+        "m_cam_dz": 1.625
+    }
+}

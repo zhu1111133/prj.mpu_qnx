@@ -1,0 +1,4 @@
+{
+  "enableConditionTrafficLightStopFirstRow": 255,
+  "maxDistanceToTargetObjectForTrafficLightStop": 20.0
+}

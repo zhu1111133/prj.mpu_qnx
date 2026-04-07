@@ -1,0 +1,7 @@
+{
+  "singleTrackWeight": 1.0,
+  "dualTrackWeight": 1.0,
+  "minWheelCountForDir": 2,
+  "timeBeforeStopDetection": 500,
+  "swaOffsetIsEnabled": false
+}

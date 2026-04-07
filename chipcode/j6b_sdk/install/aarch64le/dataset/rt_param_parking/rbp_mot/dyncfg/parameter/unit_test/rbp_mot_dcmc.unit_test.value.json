@@ -1,0 +1,232 @@
+{
+  "steeringAngleDeviationLimitStandstillFront": 0.3,
+  "steeringAngleDeviationLimitDrivingFront": 0.85,
+  "steeringAngleGradLimitStandstillFront": 0.25,
+  "steeringAngleGradLimitDriveOffFront": 0.5,
+  "steeringAngleAccelLimitStandstillFront": 3.0,
+  "steeringAngleAccelLimitDrivingFront": 3.0,
+  "steeringAngleAccelLimitDeactivationVelocityFront": 0.15,
+  "steeringAngleDeviationLimitStandstillRear": 0.3,
+  "steeringAngleDeviationLimitDrivingRear": 0.85,
+  "steeringAngleGradLimitStandstillRear": 0.25,
+  "steeringAngleGradLimitDriveOffRear": 0.5,
+  "steeringAngleAccelLimitStandstillRear": 3.0,
+  "steeringAngleAccelLimitDrivingRear": 3.0,
+  "steeringAngleAccelLimitDeactivationVelocityRear": 0.15,
+  "steeringAngleAccelLimitGlobalActivation": false,
+  "lateralPIDderivatorConst": 0.3,
+  "oriPIDderivatorConst": 0.1,
+  "prescalingLateral": 1.0,
+  "prescalingOri": 1.0,
+  "lateralBackCalculationCoefficient": 0.1,
+  "orientationBackCalculationCoefficient": 0.1,
+  "backCalculationActive": false,
+  "feedforwardScaling": 1.0,
+  "targetSteeringAngleReachedInStandstillLimit": 0.087,
+  "minimumRealizableStAngDeltaAtStandstill": 3.0,
+  "steeringInStandstillTimeoutLimit": 4000,
+  "smoothingAmountPrecontrolKappa": 9,
+  "smoothingDistStepPrecontrolKappa": 0.05,
+  "lateralDeviationLimitUnexpectedEvent": 1.0,
+  "orientationDeviationLimitUnexpectedEvent": 25.0,
+  "lateralDeviationLimitReplanning": 0.5,
+  "orientationDeviationLimitReplanning": 15.0,
+  "lateralDeviationLimitUnexpectedEventOneMoveParking": 2.0,
+  "orientationDeviationLimitUnexpectedEventOneMoveParking": 35.0,
+  "lateralDeviationLimitReplanningOneMoveParking": 0.5,
+  "orientationDeviationLimitReplanningOneMoveParking": 15.0,
+  "activateDPartLowPassFilter": false,
+  "factorDPartLowPassFilter": 0.3,
+  "sPosPreviewPIDDeadtimeSteeringActuator": 1,
+  "sPosPreviewPIDStaticPreview": 0.1,
+  "enablePathChangeInformationInDcmcLat": true,
+  "biquadCoefficientsInDeltaS": [
+    1.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "biquadCoefficientsInLatDev": [
+    1.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "biquadCoefficientsInStAgFront": [
+    1.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "biquadCoefficientsInStAgRear": [
+    1.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "biquadCoefficientsInOrientDev": [
+    1.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "enablePredictiveSteeringAtPathChange": false,
+  "maneuverSteeringSupportEnabled": true,
+  "predictiveSteeringStoppingDistanceTolerance": 0.2,
+  "vxLowerLimitToAppendSteeringAngleBuffer": 1.0,
+  "detectEndOfManeuverInMotForFinalSteering": true,
+  "finalSteeringInitialTolerance": 1.0,
+  "finalSteeringOvershootAngleFirstMove": 3.0,
+  "finalSteeringOvershootAngleSecondMove": 1.0,
+  "finalSteeringInitialDeviationLimitForSecondMove": 5.0,
+  "targetSteeringAngleReachedInFinalSteeringLimit": 0.5,
+  "finalSteeringTimeoutLimit": 5000,
+  "biquadCoefficientsForFinalSteering": [
+    1.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "velocityArrayForPIDGains": [
+    0.0,
+    0.44,
+    1.08,
+    1.71,
+    2.55
+  ],
+  "velocityBasedLatPropGainFront": [
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+  ],
+  "velocityBasedLatIntGainFront": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "velocityBasedLatDiffGainFront": [
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+  ],
+  "velocityBasedOriPropGainFront": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+  ],
+  "velocityBasedOriIntGainFront": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "velocityBasedOriDiffGainFront": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "velocityBasedLatPropGainRear": [
+    0.6,
+    0.6,
+    0.6,
+    0.6,
+    0.6
+  ],
+  "velocityBasedLatIntGainRear": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "velocityBasedLatDiffGainRear": [
+    0.3,
+    0.3,
+    0.3,
+    0.3,
+    0.3
+  ],
+  "velocityBasedOriPropGainRear": [
+    0.5,
+    0.5,
+    0.5,
+    0.5,
+    0.5
+  ],
+  "velocityBasedOriIntGainRear": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "velocityBasedOriDiffGainRear": [
+    0.1,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "velocityBasedKappaFeedfwdPreviewScalingFactor": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "curvatureBasedFeedForwardGainXValue": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "curvatureBasedFeedForwardGainYValue": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "biquadCoefficientsInFeedforward": [
+    1.0,
+    0.1,
+    0.1,
+    0.1,
+    0.1
+  ],
+  "steeringAngleAccelTimeoutLimit": 200,
+  "referenceVelocityLQRFront": 3.3333,
+  "q00ForwardFront": 6.0,
+  "q01ForwardFront": 0.0,
+  "q10ForwardFront": 0.0,
+  "q11ForwardFront": 1.0,
+  "q00BackwardFront": 6.0,
+  "q01BackwardFront": 0.0,
+  "q10BackwardFront": 0.0,
+  "q11BackwardFront": 1.0,
+  "r00ForwardFront": 1.0,
+  "r00BackwardFront": 1.0,
+  "driveOffDetectionMode": "allDriveOff",
+  "driveOffDetectionDebouncementTime": 1000,
+  "driveOffDetectionVelocityUpperLimit": 0.5
+}

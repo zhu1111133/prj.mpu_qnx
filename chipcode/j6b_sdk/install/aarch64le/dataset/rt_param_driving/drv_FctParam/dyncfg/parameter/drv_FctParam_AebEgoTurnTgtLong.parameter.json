@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_FctParam_AebEgoTurnTgtLong Configuration values",
+  "description": "Configuration values for drv_FctParam_AebEgoTurnTgtLong",
+  "package": "drv_FctParam_AebEgoTurnTgtLong",
+  "required": [
+    "necessityActivationThdEgoTurnTgtLongFullBrake",
+    "necessityAbortionThdEgoTurnTgtLongFullBrake",
+    "collisionProbabilityActivationThdEgoTurnTgtLongFullBrake",
+    "driverIntentionMatchActivationThdEgoTurnTgtLongFullBrake",
+    "driverIntentionMatchAbortionThdEgoTurnTgtLongFullBrake",
+    "selfAssessmentActivationThdEgoTurnTgtLongFullBrake",
+    "selfAssessmentAbortionThdEgoTurnTgtLongFullBrake",
+    "timeTtbBasedTriggerEgoTurnTgtLongFullBrake",
+    "necessityActivationThdEgoTurnTgtLongPrefill",
+    "necessityAbortionThdEgoTurnTgtLongPrefill",
+    "collisionProbabilityActivationThdEgoTurnTgtLongPrefill",
+    "driverIntentionMatchActivationThdEgoTurnTgtLongPrefill",
+    "driverIntentionMatchAbortionThdEgoTurnTgtLongPrefill",
+    "selfAssessmentActivationThdEgoTurnTgtLongPrefill",
+    "selfAssessmentAbortionThdEgoTurnTgtLongPrefill",
+    "timeTtbBasedTriggerEgoTurnTgtLongPrefill",
+    "necessityActivationThdEgoTurnTgtLongWarnAcoustic",
+    "necessityAbortionThdEgoTurnTgtLongWarnAcoustic",
+    "collisionProbabilityActivationThdEgoTurnTgtLongWarnAcoustic",
+    "driverIntentionMatchActivationThdEgoTurnTgtLongWarnAcoustic",
+    "driverIntentionMatchAbortionThdEgoTurnTgtLongWarnAcoustic",
+    "selfAssessmentActivationThdEgoTurnTgtLongWarnAcoustic",
+    "selfAssessmentAbortionThdEgoTurnTgtLongWarnAcoustic",
+    "timeTtbBasedTriggerEgoTurnTgtLongWarnAcoustic",
+    "velocityEgoAboveThdEgoTurnTgtLongFullBrake",
+    "velocityEgoBelowThdEgoTurnTgtLongFullBrake",
+    "velocityEgoAboveThdEgoTurnTgtLongPrefill",
+    "velocityEgoBelowThdEgoTurnTgtLongPrefill",
+    "velocityEgoAboveThdEgoTurnTgtLongWarnAcoustic",
+    "velocityEgoBelowThdEgoTurnTgtLongWarnAcoustic"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "necessityActivationThdEgoTurnTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for turning full brake function to activate on a longitudinal target #P_NecessityActivationThdEgoTurnTgtLongFullBrake"
+    },
+    "necessityAbortionThdEgoTurnTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for turning full brake function to abort on a longitudinal target #P_NecessityAbortionThdEgoTurnTgtLongFullBrake"
+    },
+    "collisionProbabilityActivationThdEgoTurnTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for turning full brake function to activate on a longitudinal target #P_CollisionProbabilityActivationThdEgoTurnTgtLongFullBrake"
+    },
+    "driverIntentionMatchActivationThdEgoTurnTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for turning full brake function to activate on a longitudinal target #P_DriverIntentionMatchActivationThdEgoTurnTgtLongFullBrake"
+    },
+    "driverIntentionMatchAbortionThdEgoTurnTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match threshold for turning full brake function to abort activation on a longitudinal target #P_DriverIntentionMatchAbortionThdEgoTurnTgtLongFullBrake"
+    },
+    "selfAssessmentActivationThdEgoTurnTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment threshold for turning full brake function to activate on a longitudinal target #P_SelfAssessmentActivationThdEgoTurnTgtLongFullBrake"
+    },
+    "selfAssessmentAbortionThdEgoTurnTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment threshold for turning full brake function to abort activation on a longitudinal target #P_SelfAssessmentAbortionThdEgoTurnTgtLongFullBrake"
+    },
+    "timeTtbBasedTriggerEgoTurnTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for turning full brake function on a longitudinal target #P_TimeTtbBasedTriggerEgoTurnTgtLongFullBrake"
+    },
+    "necessityActivationThdEgoTurnTgtLongPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for turning prefill function to activate on a longitudinal target #P_NecessityActivationThdEgoTurnTgtLongPrefill"
+    },
+    "necessityAbortionThdEgoTurnTgtLongPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for turning prefill function to abort on a longitudinal target #P_NecessityAbortionThdEgoTurnTgtLongPrefill"
+    },
+    "collisionProbabilityActivationThdEgoTurnTgtLongPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for turning prefill function to activate on a longitudinal target #P_CollisionProbabilityActivationThdEgoTurnTgtLongPrefill"
+    },
+    "driverIntentionMatchActivationThdEgoTurnTgtLongPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match activation threshold for turning prefill function on a longitudinal target #P_DriverIntentionMatchActivationThdEgoTurnTgtLongPrefill"
+    },
+    "driverIntentionMatchAbortionThdEgoTurnTgtLongPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match threshold for turning prefill function to abort activation on a longitudinal target #P_DriverIntentionMatchAbortionThdEgoTurnTgtLongPrefill"
+    },
+    "selfAssessmentActivationThdEgoTurnTgtLongPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment threshold for turning prefill function to activate on a longitudinal target #P_SelfAssessmentActivationThdEgoTurnTgtLongPrefill"
+    },
+    "selfAssessmentAbortionThdEgoTurnTgtLongPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment threshold for turning prefill function to abort activation on a longitudinal target #P_SelfAssessmentAbortionThdEgoTurnTgtLongPrefill"
+    },
+    "timeTtbBasedTriggerEgoTurnTgtLongPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for turning prefill function on a longitudinal target #P_TimeTtbBasedTriggerEgoTurnTgtLongPrefill"
+    },
+    "necessityActivationThdEgoTurnTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity activation threshold for turning warning acoustic function to activate on a longitudinal target #P_NecessityActivationThdEgoTurnTgtLongWarnAcoustic"
+    },
+    "necessityAbortionThdEgoTurnTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Necessity abortion threshold for turning warning acoustic function to abort on a longitudinal target #P_NecessityAbortionThdEgoTurnTgtLongWarnAcoustic"
+    },
+    "collisionProbabilityActivationThdEgoTurnTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Collision probability activation threshold for turning warning acoustic function to activate on a longitudinal target #P_CollisionProbabilityActivationThdEgoTurnTgtLongWarnAcoustic"
+    },
+    "driverIntentionMatchActivationThdEgoTurnTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match threshold for turning warning acoustic function to activate on a longitudinal target #P_DriverIntentionMatchActivationThdEgoTurnTgtLongWarnAcoustic"
+    },
+    "driverIntentionMatchAbortionThdEgoTurnTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Driver intention match threshold for turning warning acoustic function to abort on a longitudinal target #P_DriverIntentionMatchAbortionThdEgoTurnTgtLongWarnAcoustic"
+    },
+    "selfAssessmentActivationThdEgoTurnTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment threshold for turning warning acoustic function to activate on a longitudinal target #P_SelfAssessmentActivationThdEgoTurnTgtLongWarnAcoustic"
+    },
+    "selfAssessmentAbortionThdEgoTurnTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "description": "@Class(A) Self assessment threshold for turning warning acoustic function to abort activation on a longitudinal target #P_SelfAssessmentAbortionThdEgoTurnTgtLongWarnAcoustic"
+    },
+    "timeTtbBasedTriggerEgoTurnTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "@Class(A) Time to brake time threshold for turning acoustic warning function on a longitudinal target #P_TimeTtbBasedTriggerEgoTurnTgtLongWarnAcoustic"
+    },
+    "velocityEgoAboveThdEgoTurnTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a turning ego braking function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoTurnTgtLongFullBrake"
+    },
+    "velocityEgoBelowThdEgoTurnTgtLongFullBrake": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a turning ego braking function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoTurnTgtLongFullBrake"
+    },
+    "velocityEgoAboveThdEgoTurnTgtLongPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a turning ego prefill function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoTurnTgtLongPrefill"
+    },
+    "velocityEgoBelowThdEgoTurnTgtLongPrefill": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a turning ego prefill function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoTurnTgtLongPrefill"
+    },
+    "velocityEgoAboveThdEgoTurnTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Upper threshold for ego velocity for a turning ego warning acoustic function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoAboveThdEgoTurnTgtLongWarnAcoustic"
+    },
+    "velocityEgoBelowThdEgoTurnTgtLongWarnAcoustic": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_second",
+      "description": "@Class(A) Lower threshold for ego velocity for a turning ego warning acoustic function to activate on a longitudinal target Associated codex concern #816408 #P_VelocityEgoBelowThdEgoTurnTgtLongWarnAcoustic"
+    }
+  }
+}

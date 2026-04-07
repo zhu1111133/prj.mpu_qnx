@@ -1,0 +1,211 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_prmsit2d_AebOcaEval Configuration values",
+  "description": "Configuration values for drv_prmsit2d_AebOcaEval",
+  "package": "drv_prmsit2d_AebOcaEval",
+  "required": [
+    "minimumOverlapThresholdWithEgoLaneCorridorCiuBehaviors",
+    "minimumOverlapThresholdWithEgoLaneCorridorVruBehaviors",
+    "minimumOverlapThresholdWithEgoTrackCorridorVruBehaviors",
+    "minimumOverlapThresholdsWithRoadCorridorVruBehaviors",
+    "longitudinalDistancesForOverlapThresholdsWithRoadCorridorVru",
+    "minimumOverlapThresholdWithEgoLaneCorridorEftaBehaviors",
+    "minimumOverlapThresholdWithEgoLaneCorridorFctaBehaviors",
+    "minimumOverlapThresholdWithEgoLaneCorridorCiuOncomingBehaviors",
+    "longitudinalDistancesAtInitialDetectionForMinimalDistanceThresholds",
+    "minimalInitialDistancesBetweenObjectAndCorridorForTimeToEnterConsideration",
+    "minimalInitialDistancesBetweenObjectAndCorridorForTimeToEnterConsiderationForVruWarningBehaviors",
+    "egoVelocityMetrePerSecondForTimeToEnterCorridorThresholds_AebOcaEval",
+    "timeToEnterThresholdsToNotConsiderOcaEgoLaneCorridor",
+    "timeToEnterWarningThresholdsToNotConsiderOcaEgoLaneCorridor",
+    "timeToEnterThresholdsToNotConsiderOcaEgoLaneCorridorPoweredTwoWheeler",
+    "timeToEnterWarningThresholdsToNotConsiderOcaEgoLaneCorridorPoweredTwoWheeler",
+    "timeToEnterThresholdsToNotConsiderOcaRoadCorridor",
+    "maximumAbsoluteFrontWheelAngleToConsiderOca",
+    "minRequiredLineCounts",
+    "maxDistToCorridorToBeConsidered",
+    "maxObjectCrossingProbability"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "minimumOverlapThresholdWithEgoLaneCorridorCiuBehaviors": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar"
+    },
+    "minimumOverlapThresholdWithEgoLaneCorridorVruBehaviors": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar"
+    },
+    "minimumOverlapThresholdWithEgoTrackCorridorVruBehaviors": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar"
+    },
+    "minimumOverlapThresholdsWithRoadCorridorVruBehaviors": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "scalar"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "longitudinalDistancesForOverlapThresholdsWithRoadCorridorVru": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "metre"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "minimumOverlapThresholdWithEgoLaneCorridorEftaBehaviors": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar"
+    },
+    "minimumOverlapThresholdWithEgoLaneCorridorFctaBehaviors": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar"
+    },
+    "minimumOverlapThresholdWithEgoLaneCorridorCiuOncomingBehaviors": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar"
+    },
+    "longitudinalDistancesAtInitialDetectionForMinimalDistanceThresholds": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "metre"
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "minimalInitialDistancesBetweenObjectAndCorridorForTimeToEnterConsideration": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "metre"
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "minimalInitialDistancesBetweenObjectAndCorridorForTimeToEnterConsiderationForVruWarningBehaviors": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "metre"
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "egoVelocityMetrePerSecondForTimeToEnterCorridorThresholds_AebOcaEval": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "metre_per_second"
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "timeToEnterThresholdsToNotConsiderOcaEgoLaneCorridor": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "second"
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "timeToEnterWarningThresholdsToNotConsiderOcaEgoLaneCorridor": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "second"
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "timeToEnterThresholdsToNotConsiderOcaEgoLaneCorridorPoweredTwoWheeler": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "second"
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "timeToEnterWarningThresholdsToNotConsiderOcaEgoLaneCorridorPoweredTwoWheeler": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "second"
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "timeToEnterThresholdsToNotConsiderOcaRoadCorridor": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -3.4028234663852886e+38,
+        "maximum": 3.4028234663852886e+38,
+        "unit": "second"
+      },
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "maximumAbsoluteFrontWheelAngleToConsiderOca": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "degree"
+    },
+    "minRequiredLineCounts": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255
+    },
+    "maxDistToCorridorToBeConsidered": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38
+    },
+    "maxObjectCrossingProbability": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38
+    }
+  }
+}

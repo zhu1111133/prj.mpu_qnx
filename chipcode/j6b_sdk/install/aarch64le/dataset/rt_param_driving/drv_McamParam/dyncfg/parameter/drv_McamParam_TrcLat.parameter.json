@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_McamParam_TrcLat Configuration values",
+  "description": "Configuration values for drv_McamParam_TrcLat",
+  "package": "drv_McamParam_TrcLat",
+  "required": [
+    "trcLatCycleTime",
+    "trcLatDDGainRef",
+    "trcLatDeltaAyFreezeThreshold",
+    "trcLatDGainRef",
+    "trcLatIGainRef",
+    "trcLatInvDynPt2StationaryGain",
+    "trcLatIPartVegoMin",
+    "trcLatPGainRef",
+    "trcLatPGainReleLat_axis_x",
+    "trcLatPGainReleLat_axis_y",
+    "trcLatVegoMin"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "trcLatCycleTime": {
+      "type": "number",
+      "minimum": 0.001,
+      "maximum": 0.1,
+      "unit": "second",
+      "description": "TRC cycle time constant @Min(0.001) @Max(0.1) @Class(A)"
+    },
+    "trcLatDDGainRef": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "reference value for DD gain Unit: none @Min(0.0) @Max(10.0) @Class(A)"
+    },
+    "trcLatDeltaAyFreezeThreshold": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": "metre_per_square_second",
+      "description": "threshold for difference between target lateral acceleration and vehicle lateral acceleration above which I-Part is frozen @Min(0.0) @Max(1.0) @Class(A)"
+    },
+    "trcLatDGainRef": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "reference value for D gain Unit: none @Min(0.0) @Max(10.0) @Class(A)"
+    },
+    "trcLatIGainRef": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "reference value for I gain Unit: none @Min(0.0) @Max(1.0) @Class(A)"
+    },
+    "trcLatInvDynPt2StationaryGain": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1.5,
+      "description": "identified parameter K (stationary gain) of PT2 plant model from target yaw rate to actual yaw rate Unit: none @Min(0.5) @Max(1.5) @Class(A)"
+    },
+    "trcLatIPartVegoMin": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 50.0,
+      "unit": "metre_per_second",
+      "description": "Below this velocity the I-part integration is frozen @Min(0.0) @Max(50.0) @Class(A)"
+    },
+    "trcLatPGainRef": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "description": "reference value for P gain Unit: none @Min(0.0) @Max(10.0) @Class(A)"
+    },
+    "trcLatPGainReleLat_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 5.0,
+        "unit": "metre"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "lateral deviation dependent scaling of P gain in TRC @Axis @Min(0.0) @Max(5.0) @Class(A)"
+    },
+    "trcLatPGainReleLat_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 20.0,
+        "unit": "scalar"
+      },
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "@Axis Unit: none @Min(0.0) @Max(20.0) @Class(A)"
+    },
+    "trcLatVegoMin": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100.0,
+      "unit": "metre_per_second",
+      "description": "minimum vehicle velocity for useage within trajectory control @Min(0.1) @Max(100.0) @Class(A)"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "inputEnableUssDegradation": false,
+  "inputEnableUssFeatures": false,
+  "inputEnableUssDetections": false,
+  "inputEnableVideoDynamicDetectionsFront": false,
+  "inputEnableVideoDynamicDetectionsLeft": false,
+  "inputEnableVideoDynamicDetectionsRear": false,
+  "inputEnableVideoDynamicDetectionsRight": false
+}

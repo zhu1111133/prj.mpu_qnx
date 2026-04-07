@@ -1,0 +1,14 @@
+{
+  "objectTypeSafetyDistance_twoWheeler_ConstTerm": 0.6,
+  "objectTypeSafetyDistance_twoWheeler_TimeGap": 0.07,
+  "objectTypeSafetyDistance_twoWheeler_TargetTimeGap": -0.1,
+  "objectTypeSafetyDistance_twoWheeler_UpperLimit": 1.2,
+  "objectTypeSafetyDistance_pedestrian_ConstTerm": 0.6,
+  "objectTypeSafetyDistance_pedestrian_TimeGap": 0.07,
+  "objectTypeSafetyDistance_pedestrian_TargetTimeGap": -0.1,
+  "objectTypeSafetyDistance_pedestrian_UpperLimit": 1.2,
+  "objectTypeSafetyDistance_vehicle_ConstTerm": 0.6,
+  "objectTypeSafetyDistance_vehicle_TimeGap": 0.07,
+  "objectTypeSafetyDistance_vehicle_TargetTimeGap": 0.05,
+  "objectTypeSafetyDistance_vehicle_UpperLimit": 1.2
+}

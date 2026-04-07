@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Odometry specific values for subsys-vme",
+  "package": "rbp_vme_odo",
+  "required": [
+    "singleTrackWeight",
+    "dualTrackWeight",
+    "minWheelCountForDir",
+    "timeBeforeStopDetection",
+    "swaOffsetIsEnabled"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "singleTrackWeight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": null
+    },
+    "dualTrackWeight": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "unit": null
+    },
+    "minWheelCountForDir": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4,
+      "unit": null
+    },
+    "timeBeforeStopDetection": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 1000,
+      "unit": "milli_second"
+    },
+    "swaOffsetIsEnabled": {
+      "type": "boolean"
+    }
+  }
+}

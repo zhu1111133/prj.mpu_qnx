@@ -1,0 +1,10 @@
+{
+  "hbaFeatureCoded": true,
+  "minHbOnDuration": 20,
+  "minHbOffDuration": 20,
+  "minVelocityToSwitchToHighBeamHba": 40.0,
+  "minVelocityToStayInHighBeamHba": 28.0,
+  "debTimeExitFog": 5000,
+  "maxLatAcc": 3.0,
+  "maxYawRate": 0.19
+}

@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_EmgParam_LongTarget Configuration values",
+  "description": "Configuration values for drv_EmgParam_LongTarget",
+  "package": "drv_EmgParam_LongTarget",
+  "required": [
+    "accelerationFilterTimeConstantInc_axis_x",
+    "accelerationFilterTimeConstantInc_axis_y",
+    "accelerationFilterTimeConstantDec",
+    "timeDelayInActuation",
+    "distanceFreezeOffset"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "accelerationFilterTimeConstantInc_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": -16.0,
+        "maximum": 0.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Min(-16.0) @Max(0.0) @Axis @Class(A)"
+    },
+    "accelerationFilterTimeConstantInc_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "@Min(0.0) @Max(10.0) @Axis @Class(A)"
+    },
+    "accelerationFilterTimeConstantDec": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "second",
+      "description": "Time constant of PT1 filter applied to acceleration target during decreasing acceleration. https://rb-alm-13-p-dwa.de.bosch.com:8443/dwa/rm/urn:rational::1-4147106800294823-O-1223-00186f33 @Min(0.0) @Max(10.0) @Class(A)"
+    },
+    "timeDelayInActuation": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "second",
+      "description": "This parameter defines the delay time of the brake actuation. https://rb-alm-13-p-dwa.de.bosch.com:8443/dwa/rm/urn:rational::1-4147106800294823-O-1226-00186f33 @Min(0.0) @Max(2.0) @Class(A)"
+    },
+    "distanceFreezeOffset": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 3.0,
+      "unit": "metre",
+      "description": "This parameter define a offset for safety distance to be frozen. https://rb-alm-13-p-dwa.de.bosch.com:8443/dwa/rm/urn:rational::1-4147106800294823-O-1226-00186f33 @Min(0.0) @Max(3.0) @Class(A)"
+    }
+  }
+}

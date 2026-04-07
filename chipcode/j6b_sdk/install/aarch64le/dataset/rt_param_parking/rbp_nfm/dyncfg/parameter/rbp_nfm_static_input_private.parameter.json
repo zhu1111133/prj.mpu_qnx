@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for nfm static input component. Internal tuning parameters, should only be changed by NFM developers",
+  "package": "rbp_nfm_static_input_private",
+  "required": [
+    "statInputMaxPoseDistanceDifference",
+    "statInputMaxPoseAngleDifference"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "statInputMaxPoseDistanceDifference": {
+      "description": "Once the distance between a pose and the current pose is bigger than this number, the corresponding driven distance bins will be removed",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "statInputMaxPoseAngleDifference": {
+      "description": "Once the angle between a pose and the current pose is bigger than this angle, remove the corresponding driven distance bins",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 180.0,
+      "unit": "degree"
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "trpLatSafetyDistancePositionConstraint": 0.025,
+  "trpLatConstraintScalingViaRoadDynamic_axis_y": [
+    0.5,
+    0.5,
+    0.5
+  ]
+}

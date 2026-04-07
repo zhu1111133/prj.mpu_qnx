@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_EmgParam_TrpLat Configuration values",
+  "description": "Configuration values for drv_EmgParam_TrpLat",
+  "package": "drv_EmgParam_TrpLat",
+  "required": [
+    "trpLatDt",
+    "trpLatDriverInteractionLevelFiltTime",
+    "trpLatDriverInteractionLevelFromDriverTorque_axis_x",
+    "trpLatDriverInteractionLevelFromDriverTorque_axis_y",
+    "trpLattPredDistToPosConstraint",
+    "trpLatRoadDynamicAccelerationGain",
+    "trpLatRoadDynamicJerkGain",
+    "trpLatRoadDynamicFilterUp",
+    "trpLatRoadDynamicFilterDown",
+    "trpLatTimeHorizon",
+    "trpLatCurveCuttingMax",
+    "trpLatLateralJerkConstraintScaling_axis_x",
+    "trpLatLateralJerkConstraintScaling_axis_y",
+    "trpLatCostWeightFrenetPositionConsistencyScaling_axis_x",
+    "trpLatCostWeightFrenetPositionConsistencyScaling_axis_y",
+    "trpLatCostWeightVehicleJerkConsistencyScaling_axis_x",
+    "trpLatCostWeightVehicleJerkConsistencyScaling_axis_y",
+    "trpLatCostWeightVehicleJerkConsistencyScaling2_axis_x",
+    "trpLatCostWeightVehicleJerkConsistencyScaling2_axis_y",
+    "trpLatQPIterations",
+    "trpLatFilTiConLateralAccelerationLimitInc",
+    "trpLatFilTiConLateralAccelerationLimitDec",
+    "trpLatBodySlipScaling"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "trpLatDt": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 1.0,
+      "unit": "second",
+      "description": "cycle time of TRP Lat @Min(0.0001) @Max(1.0) @Class(A)"
+    },
+    "trpLatDriverInteractionLevelFiltTime": {
+      "type": "number",
+      "minimum": 0.0001,
+      "maximum": 10.0,
+      "unit": "second",
+      "description": "filter time of driver interaction level @Min(0.0001) @Max(10.0) @Class(A)"
+    },
+    "trpLatDriverInteractionLevelFromDriverTorque_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "normalized driver interaction level from driver steering torsion bar torque @Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatDriverInteractionLevelFromDriverTorque_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "normalized driver interaction level from driver steering torsion bar torque @Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLattPredDistToPosConstraint": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 2.0,
+      "unit": "second",
+      "description": "preview time for distance to position Constraint @Min(0.0) @Max(2.0) @Class(A)"
+    },
+    "trpLatRoadDynamicAccelerationGain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "description": "Lateral acceleration gain for road dynamic factor calculation @Min(0.0) @Max(1000.0) @Class(A)"
+    },
+    "trpLatRoadDynamicJerkGain": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1000.0,
+      "description": "Lateral jerk gain for road dynamic factor calculation @Min(0.0) @Max(1000.0) @Class(A)"
+    },
+    "trpLatRoadDynamicFilterUp": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "second",
+      "description": "filter time of increasing road dynamic factor @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatRoadDynamicFilterDown": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "second",
+      "description": "filter time of decreasing road dynamic factor @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatTimeHorizon": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 100.0,
+      "unit": "second",
+      "description": "time horizon of trpLat @Min(0.1) @Max(100.0) @Class(A)"
+    },
+    "trpLatCurveCuttingMax": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 10.0,
+      "unit": "metre",
+      "description": "maximum allowed curve cutting @Min(0.0) @Max(10.0) @Class(A)"
+    },
+    "trpLatLateralJerkConstraintScaling_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 7.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "scaling of lateral jerk constraint depending on FeatureContribution (0: Lines, 1: HEL, 4: LOT) @Axis @Min(0.0) @Max(7.0) @Class(A)"
+    },
+    "trpLatLateralJerkConstraintScaling_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "scaling of lateral jerk constraint depending on FeatureContribution (0: Lines, 1: HEL, 4: LOT) @Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatCostWeightFrenetPositionConsistencyScaling_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "scaling of cost weight for frenet position consistency depending on preview time (along the target path) @Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatCostWeightFrenetPositionConsistencyScaling_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "scaling of cost weight for frenet position consistency depending on preview time (along the target path) @Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatCostWeightVehicleJerkConsistencyScaling_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "scaling of cost weight for vehicle jerk consistency depending on preview time (along the target path) @Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatCostWeightVehicleJerkConsistencyScaling_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "scaling of cost weight for vehicle jerk consistency depending on preview time (along the target path) @Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatCostWeightVehicleJerkConsistencyScaling2_axis_x": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 7.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "scaling of cost weight for vehicle jerk consistency depending on FeatureContribution (0: Lines, 1: HEL, 4: LOT) @Axis @Min(0.0) @Max(7.0) @Class(A)"
+    },
+    "trpLatCostWeightVehicleJerkConsistencyScaling2_axis_y": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 100.0
+      },
+      "minItems": 5,
+      "maxItems": 5,
+      "description": "scaling of cost weight for vehicle jerk consistency depending on FeatureContribution (0: Lines, 1: HEL, 4: LOT) @Axis @Min(0.0) @Max(100.0) @Class(A)"
+    },
+    "trpLatQPIterations": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "description": "number of iterations to solve the constrained optimization problem @Min(0) @Max(1000) @Class(A)"
+    },
+    "trpLatFilTiConLateralAccelerationLimitInc": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "filter time constant for abs. increasing lateral acceleration limit @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "trpLatFilTiConLateralAccelerationLimitDec": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 10,
+      "unit": "second",
+      "description": "filter time constant for abs. decreasing lateral acceleration limit @Min( 0 ) @Max( 10 ) @Class(A)"
+    },
+    "trpLatBodySlipScaling": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 5.0,
+      "description": "Scaling factor for body slip angle @Min( 0.0 ) @Max( 5.0 ) @Class(A)"
+    }
+  }
+}

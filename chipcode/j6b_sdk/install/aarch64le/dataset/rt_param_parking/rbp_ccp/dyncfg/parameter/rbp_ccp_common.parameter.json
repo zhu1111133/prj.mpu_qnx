@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem ccp",
+  "package": "rbp_ccp_common",
+  "required": [
+    "pedestrianWidth",
+    "bicycleLength",
+    "bicycleWidth"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "pedestrianWidth": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 1,
+      "unit": "metre"
+    },
+    "bicycleLength": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 3,
+      "unit": "metre"
+    },
+    "bicycleWidth": {
+      "type": "number",
+      "minimum": 0.2,
+      "maximum": 1.5,
+      "unit": "metre"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_McamParam_longMiddleware Configuration values",
+  "description": "Configuration values for drv_McamParam_longMiddleware",
+  "package": "drv_McamParam_longMiddleware",
+  "required": [
+    "immediateAxBrakeShutdownForFxAxVariant",
+    "actualAxVehiclePT1FilterTimeConstant",
+    "useAxAimInternalAsExternalBrakeTargetAccelerationWhenInactive"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "immediateAxBrakeShutdownForFxAxVariant": {
+      "type": "boolean",
+      "description": "select for fxax variant how the shutdown of the ax brake external request shall be done: immediate or according to shutdown strategy unit: bool @Min( 0 ) @Max( 1 ) @Class(A)"
+    },
+    "actualAxVehiclePT1FilterTimeConstant": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 0.3,
+      "description": "PT1 filter time constant for the filtering of the ego vehicle acceleration. unit: second @Min( 0.0 ) @Max( 0.3 ) @Class(A)"
+    },
+    "useAxAimInternalAsExternalBrakeTargetAccelerationWhenInactive": {
+      "type": "boolean",
+      "description": "use ax aim shaped internal from target chain as output ax brake external when the actuation request is inactive unit: bool @Min( 0 ) @Max( 1 ) @Class(A)"
+    }
+  }
+}

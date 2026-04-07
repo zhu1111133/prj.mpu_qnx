@@ -1,0 +1,9 @@
+{
+  "extr_mode_for_pdm": "absolute",
+  "calib_enabling_mpc": "online",
+  "calib_enabling_rear": "disabled",
+  "calib_enabling_left": "disabled",
+  "calib_enabling_front": "disabled",
+  "calib_enabling_right": "disabled",
+  "calib_enabling_vehicle": "nominal"
+}

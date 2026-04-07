@@ -1,0 +1,14 @@
+{
+  "Bus1Pos1": "SENS_POS_5",
+  "Bus1Pos2": "SENS_POS_4",
+  "Bus1Pos3": "SENS_POS_3",
+  "Bus1Pos4": "SENS_POS_2",
+  "Bus1Pos5": "SENS_POS_INVALID",
+  "Bus1Pos6": "SENS_POS_INVALID",
+  "Bus2Pos1": "SENS_POS_8",
+  "Bus2Pos2": "SENS_POS_9",
+  "Bus2Pos3": "SENS_POS_10",
+  "Bus2Pos4": "SENS_POS_11",
+  "Bus2Pos5": "SENS_POS_INVALID",
+  "Bus2Pos6": "SENS_POS_INVALID"
+}

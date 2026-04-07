@@ -1,0 +1,8 @@
+{
+  "activationInProgressTimeOutThreshold": 3000,
+  "axLimitProfile1": 0.5,
+  "axLimitProfile2": 1.0,
+  "axLimitProfile3": 1.5,
+  "axLimitProfile4": 2.0,
+  "axLimitProfile5": 2.5
+}

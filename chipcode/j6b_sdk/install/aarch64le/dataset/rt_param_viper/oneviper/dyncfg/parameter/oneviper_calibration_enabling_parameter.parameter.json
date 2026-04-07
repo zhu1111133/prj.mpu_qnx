@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "",
+  "description": "",
+  "package": "oneviper_calibration_enabling_parameter",
+  "required": [
+    "extr_mode_for_pdm",
+    "calib_enabling_mpc",
+    "calib_enabling_rear",
+    "calib_enabling_left",
+    "calib_enabling_front",
+    "calib_enabling_right",
+    "calib_enabling_vehicle"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "extr_mode_for_pdm": {
+      "enum": [
+        "fresh",
+        "absolute",
+        "delta"
+      ]
+    },
+    "calib_enabling_mpc": {
+      "enum": [
+        "undefined",
+        "disabled",
+        "nominal",
+        "initial",
+        "online"
+      ]
+    },
+    "calib_enabling_rear": {
+      "enum": [
+        "undefined",
+        "disabled",
+        "nominal",
+        "initial",
+        "online"
+      ]
+    },
+    "calib_enabling_left": {
+      "enum": [
+        "undefined",
+        "disabled",
+        "nominal",
+        "initial",
+        "online"
+      ]
+    },
+    "calib_enabling_front": {
+      "enum": [
+        "undefined",
+        "disabled",
+        "nominal",
+        "initial",
+        "online"
+      ]
+    },
+    "calib_enabling_right": {
+      "enum": [
+        "undefined",
+        "disabled",
+        "nominal",
+        "initial",
+        "online"
+      ]
+    },
+    "calib_enabling_vehicle": {
+      "enum": [
+        "undefined",
+        "disabled",
+        "nominal",
+        "initial",
+        "online"
+      ]
+    }
+  }
+}

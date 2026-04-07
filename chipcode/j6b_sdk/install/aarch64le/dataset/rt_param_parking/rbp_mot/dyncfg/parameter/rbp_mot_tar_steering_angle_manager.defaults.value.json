@@ -1,0 +1,4 @@
+{
+  "activationInProgressTimeOutThreshold": 3000,
+  "activationDebouncementDuration": 0
+}

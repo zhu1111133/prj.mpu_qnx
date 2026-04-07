@@ -1,0 +1,296 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "drv_sitPostParam_SitPost Configuration values",
+  "description": "Configuration values for drv_sitPostParam_SitPost",
+  "package": "drv_sitPostParam_SitPost",
+  "required": [
+    "behaviorConfirmationTwoDImageBasedPrimary",
+    "isTruncatedViewFilterActive",
+    "aebSit2dCiuEmergencyBrakeNecessityThreshold",
+    "aebSit2dCiuEmergencyBrakeAssistNecessityThreshold",
+    "aebSit2dCiuWarningNecessityThreshold",
+    "aebSit2dCiuPrefillNecessityThreshold",
+    "aebSit2dCiuBrakeJerkNecessityThreshold",
+    "aebCiuOncomingMaxTgtOverGroundLateralVelocity",
+    "aebSit2dCiuOncomingEmergencyBrakeNecessityThreshold",
+    "aebSit2dCiuOncomingWarningNecessityThreshold",
+    "aebSit2dVruEmergencyBrakeNecessityThreshold",
+    "aebSit2dVruWarningNecessityThreshold",
+    "aebSit2dVruPrefillNecessityThreshold",
+    "aebSit2dVruBrakeJerkNecessityThreshold",
+    "aebSit2dEftaEmergencyBrakeLeftTurnNecessityThreshold",
+    "aebSit2dEftaEmergencyBrakeRightTurnNecessityThreshold",
+    "isSit3dConfirmationRequiredForEftaVideoOnly",
+    "aebSit2dFctaEmergencyBrakeNecessityThreshold",
+    "aebSit2dFctaEmergencyBrakeAssistNecessityThreshold",
+    "aebSit2dFctaWarningNecessityThreshold",
+    "sit2dRecommendedExecutionTimestampThresholdForSuccessfulBehaviorConfirmation",
+    "aebSit3dTiplEmergencyBrakeNecessityThreshold",
+    "aebSit3dTiplEmergencyBrakeAssistNecessityThreshold",
+    "aebSit3dTiplForwardCollisionWarningNecessityThreshold",
+    "aebSit3dTiplHapticWarningNecessityThreshold",
+    "aebSit3dCfmEmergencyBrakeNecessityThreshold",
+    "aebSit3dCfmEmergencyBrakeAssistNecessityThreshold",
+    "aebSit3dCfmForwardCollisionWarningNecessityThreshold",
+    "aebSit3dTiplTurnLeftEmergencyBrakeNecessityThreshold",
+    "aebSit3dTiplTurnRightEmergencyBrakeNecessityThreshold",
+    "aebSit3dTixlEmergencyBrakeNecessityThreshold",
+    "aebSit3dTixlForwardCollisionWarningNecessityThreshold",
+    "necessityThresholdStage1",
+    "necessityThresholdStage2",
+    "tteThresholdStage1",
+    "tteThresholdStage2"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "behaviorConfirmationTwoDImageBasedPrimary": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "Flag to control if SitPost Bs TwoD is the primary behavior strategy or not. #P_OD_Sit_Bs_BCon_TwoD_ImageBasedPrimary"
+    },
+    "isTruncatedViewFilterActive": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "Flag to control if SitPost shall check if the objects are truncated (not fully visible) in the camera field of view. Truncated objects will then not be accepted as AEB relevant objects. #P_SitPost_isTruncatedViewFilterActive"
+    },
+    "aebSit2dCiuEmergencyBrakeNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "sit2d necessity threshold for CIU full brake #P_aebSit2dCiuEmergencyBrakeNecessityThreshold"
+    },
+    "aebSit2dCiuEmergencyBrakeAssistNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "sit2d necessity threshold for CIU Eba #P_aebSit2dCiuEmergencyBrakeAssistNecessityThreshold"
+    },
+    "aebSit2dCiuWarningNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "sit2d necessity threshold for CIU acoustic warning #P_aebSit2dCiuWarningNecessityThreshold"
+    },
+    "aebSit2dCiuPrefillNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "sit2d necessity threshold for CIU prefill #P_aebSit2dCiuPrefillNecessityThreshold"
+    },
+    "aebSit2dCiuBrakeJerkNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "sit2d necessity threshold for CIU haptic warning #P_aebSit2dCiuBrakeJerkNecessityThreshold"
+    },
+    "aebCiuOncomingMaxTgtOverGroundLateralVelocity": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "metre_per_square_second",
+      "description": "SitPost overground lateral velocity threshold for ciu oncoming aeb #P_aebCiuOncomingMaxTgtOverGroundLateralVelocity"
+    },
+    "aebSit2dCiuOncomingEmergencyBrakeNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar"
+    },
+    "aebSit2dCiuOncomingWarningNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "sit2d necessity threshold for CIU acoustic warning #P_aebSit2dCiuOncomingWarningNecessityThreshold"
+    },
+    "aebSit2dVruEmergencyBrakeNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "sit2d necessity threshold for VRU full brake #P_aebSit2dVruEmergencyBrakeNecessityThreshold"
+    },
+    "aebSit2dVruWarningNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "sit2d necessity threshold for VRU acoustic warning #P_aebSit2dVruWarningNecessityThreshold"
+    },
+    "aebSit2dVruPrefillNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "sit2d necessity threshold for VRU prefill #P_aebSit2dVruPrefillNecessityThreshold"
+    },
+    "aebSit2dVruBrakeJerkNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "sit2d necessity threshold for VRU haptic warning #P_aebSit2dVruBrakeJerkNecessityThreshold"
+    },
+    "aebSit2dEftaEmergencyBrakeLeftTurnNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "sit2d necessity threshold for EFTA-L full brake #P_aebSit2dEftaEmergencyBrakeLeftTurnNecessityThreshold"
+    },
+    "aebSit2dEftaEmergencyBrakeRightTurnNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "sit2d necessity threshold for EFTA-R full brake #P_aebSit2dEftaEmergencyBrakeRightTurnNecessityThreshold"
+    },
+    "isSit3dConfirmationRequiredForEftaVideoOnly": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 255,
+      "description": "Flag to control if EFTA behaviors can be triggered without Sit3d confirmation for video-only #P_isSitBsConfirmationRequiredForEftaForVideoOnly"
+    },
+    "aebSit2dFctaEmergencyBrakeNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "sit2d necessity threshold for FCTA full brake #P_aebSit2dFctaEmergencyBrakeNecessityThreshold"
+    },
+    "aebSit2dFctaEmergencyBrakeAssistNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "sit2d necessity threshold for FCTA Emergency Brake Assist #P_aebSit2dFctaEmergencyBrakeAssistNecessityThreshold"
+    },
+    "aebSit2dFctaWarningNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "sit2d necessity threshold for FCTA FCW #P_aebSit2dFctaWarningNecessityThreshold"
+    },
+    "sit2dRecommendedExecutionTimestampThresholdForSuccessfulBehaviorConfirmation": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "Threshold for SIT-2D recommended execution timestamps of the behavior evaluations, below which behavior confirmation may be successful. #P_Sit2dRecommendedExecutionTimeStampThreshold"
+    },
+    "aebSit3dTiplEmergencyBrakeNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "SitBs necessity threshold for tipl full brake #P_aebSitBsTiplEmergencyBrakeNecessityThreshold"
+    },
+    "aebSit3dTiplEmergencyBrakeAssistNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "SitBs necessity threshold for tipl EBA #P_aebSitBsTiplEmergencyBrakeAssistNecessityThreshold"
+    },
+    "aebSit3dTiplForwardCollisionWarningNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "SitBs necessity threshold for tipl FCW #P_aebSitBsTiplForwardCollisionWarningNecessityThreshold"
+    },
+    "aebSit3dTiplHapticWarningNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "SitBs necessity threshold for tipl brake jerk #P_aebSitBsTiplHapticWarningNecessityThreshold"
+    },
+    "aebSit3dCfmEmergencyBrakeNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "SitBs necessity threshold for cfm full brake #P_aebSitBsCfmEmergencyBrakeNecessityThreshold"
+    },
+    "aebSit3dCfmEmergencyBrakeAssistNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "SitBs necessity threshold for cfm EBA #P_aebSitBsCfmEmergencyBrakeAssistNecessityThreshold"
+    },
+    "aebSit3dCfmForwardCollisionWarningNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "SitBs necessity threshold for cfm FCW #P_aebSitBsCfmForwardCollisionWarningNecessityThreshold"
+    },
+    "aebSit3dTiplTurnLeftEmergencyBrakeNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "SitBs necessity threshold for TiplTurn full brake left #P_aebSitBsTiplTurnLeftEmergencyBrakeNecessityThreshold"
+    },
+    "aebSit3dTiplTurnRightEmergencyBrakeNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "SitBs necessity threshold for TiplTurn full brake right #P_aebSitBsTiplTurnRightEmergencyBrakeNecessityThreshold"
+    },
+    "aebSit3dTixlEmergencyBrakeNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "SitBs necessity threshold for Tixl Full Brake #P_aebSitBsTixlEmergencyBrakeNecessityThreshold"
+    },
+    "aebSit3dTixlForwardCollisionWarningNecessityThreshold": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "scalar",
+      "description": "SitBs necessity threshold for Tixl Fcw #P_aebSitBsTixlForwardCollisionWarningNecessityThreshold"
+    },
+    "necessityThresholdStage1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "Threshold for first necessity cascade stage #P_necessityThresholdStage1"
+    },
+    "necessityThresholdStage2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "Threshold for second necessity cascade stage #P_necessityThresholdStage2"
+    },
+    "tteThresholdStage1": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "Threshold for first tte cascade stage #P_tteThresholdStage1"
+    },
+    "tteThresholdStage2": {
+      "type": "number",
+      "minimum": -3.4028234663852886e+38,
+      "maximum": 3.4028234663852886e+38,
+      "unit": "second",
+      "description": "Threshold for second tte cascade stage #P_tteThresholdStage2"
+    }
+  }
+}

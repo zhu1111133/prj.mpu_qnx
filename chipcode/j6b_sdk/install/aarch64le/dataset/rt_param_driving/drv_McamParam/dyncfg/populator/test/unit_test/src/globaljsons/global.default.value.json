@@ -1,0 +1,6134 @@
+{
+    "$ACTIVE_VARIANT": "default",
+    "$ACTIVE_VARIANT_CONTENTS": {
+        "modules": {
+            "drv_McamParam": {
+                "options": "drv_McamParam:default"
+            }
+        }
+    },
+    "drv_McamParam_MotionLongProc": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "wheelRadius": 0.4041
+    },
+    "drv_McamParam_MotionLongProcCust": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "cpValueCombined": 40.0,
+        "finalGearRatio": 3.583,
+        "powerPlantType": "none",
+        "torqueConverterRatio_axis_x": [
+            0.0,
+            0.2,
+            0.4,
+            0.62,
+            0.7,
+            0.8,
+            0.85,
+            0.9,
+            0.93,
+            0.93,
+            0.93
+        ],
+        "torqueConverterRatio_axis_y": [
+            2.15,
+            1.78,
+            1.48,
+            1.23,
+            1.14,
+            1.04,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "transmissionRatio": [
+            4.903,
+            3.12,
+            2.166,
+            1.597,
+            1.312,
+            1.0,
+            0.776,
+            0.651
+        ],
+        "transmissionType": "none"
+    },
+    "drv_McamParam_SteeringAngle": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "ayLimSteerTrqDrvDeadZone": 0.5,
+        "calibrationScalingFactor": 1.0,
+        "fadeInFilTiConAbsDecSteerTqDrvr": 0.1,
+        "fadeInFilTiConAbsIncSteerTqDrvr": 0.05,
+        "fadeOutAyTarDeadZone": 0.1,
+        "fadeOutFilTiConSteerTqDrvr": 0.05,
+        "fadeOutFilTiConSteerTqOffs": 0.0,
+        "fadeOutShutDwnGrdtDueToDrvrTqGrdt_axis_x": [
+            -50.0,
+            -1.0,
+            1.0,
+            50.0
+        ],
+        "fadeOutShutDwnGrdtDueToDrvrTqGrdt_axis_y": [
+            10.0,
+            0.0,
+            0.0,
+            30.0
+        ],
+        "fadeOutSignOpLimit": -1.0,
+        "mcamCalibrationParameterVariantId": 2,
+        "mdiCore_EpsPfArch": true,
+        "mdiInputCond_FilTiConLatA": 0.1,
+        "mdiInputCond_FilTiConSteerTqDrvrAbsInc": 0.0,
+        "mdiVehState_SignumGrdtLimDepOnRefLineStability_axis_x": [
+            0.05,
+            0.5
+        ],
+        "mdiVehState_SignumGrdtLimDepOnRefLineStability_axis_y": [
+            0.1,
+            100.0
+        ],
+        "perfEnvEnabled": false,
+        "perfEnvModelDampFast_SAC_RPC": 0.9,
+        "perfEnvModelDampFast_YRC": 0.7,
+        "perfEnvModelDampNom_SAC_RPC": 0.95,
+        "perfEnvModelDampNom_YRC": 0.8,
+        "perfEnvModelDampSlow_SAC_RPC": 1.0,
+        "perfEnvModelDampSlow_YRC": 0.9,
+        "perfEnvModelDeadTimeFast_SAC_RPC": 0.01,
+        "perfEnvModelDeadTimeFast_YRC": 0.02,
+        "perfEnvModelDeadTimeNom_SAC_RPC": 0.02,
+        "perfEnvModelDeadTimeNom_YRC": 0.06,
+        "perfEnvModelDeadTimeSlow_SAC_RPC": 0.05,
+        "perfEnvModelDeadTimeSlow_YRC": 0.15,
+        "perfEnvModelEigenFreqFast_SAC_RPC": 4.0,
+        "perfEnvModelEigenFreqFast_YRC": 1.2,
+        "perfEnvModelEigenFreqNom_SAC_RPC": 2.5,
+        "perfEnvModelEigenFreqNom_YRC": 1.0,
+        "perfEnvModelEigenFreqSlow_SAC_RPC": 2.0,
+        "perfEnvModelEigenFreqSlow_YRC": 0.8,
+        "perfEnvModelFilTiCon_YawRate": 0.3,
+        "perfEnvModelLeadDenom_YRC_axis_x": [
+            2.78125,
+            18.3281,
+            36.9531,
+            55.5625
+        ],
+        "perfEnvModelLeadDenom_YRC_axis_y": [
+            1.0,
+            0.15002,
+            0.30005,
+            0.40002
+        ],
+        "perfEnvModelLeadNum_YRC_axis_x": [
+            2.78125,
+            18.3281,
+            36.9531,
+            55.5625
+        ],
+        "perfEnvModelLeadNum_YRC_axis_y": [
+            1.0,
+            0.12,
+            0.15002,
+            0.18005
+        ],
+        "perfEnvModelOffs_SAC_RPC": 0.02,
+        "perfEnvModelOffs_YRC": 0.3,
+        "steeringAngleAddOffs": true,
+        "steeringAngleCalibrationProfile_axis_x": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0
+        ],
+        "steeringAngleCalibrationProfile_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "steeringAngleCalibrationSineAmp": 0.0,
+        "steeringAngleCalibrationSineFreq": 0.0,
+        "steeringAngleCalibrationType": "SteeringAngleCalibrationOff",
+        "steeringAngleCycleTime": 0.02,
+        "steeringAngleTqLimInit": 10.0,
+        "steeringAngleTqLimInitTime": 0.15,
+        "steeringAngle_UseYawrateBasedLatA": true,
+        "vscAdaptInManualDrv": false,
+        "vscAdaptThdLatA": 10.0,
+        "vscAdaptThdLgtV": 3.0,
+        "vscAdaptThdSteerAg": 0.2,
+        "vscAdaptThdSteerAgGrdt": 0.3,
+        "vscAdaptThdSteerTqDrvr": 10.0,
+        "vscCovEntryMax": 10000.0,
+        "vscEpsPfArch": true,
+        "vscFRackGradient": 700.0,
+        "vscFRackOffset": 0.0,
+        "vscFilTiConEstimrInp": 0.05,
+        "vscFilTiConSteerAgGrdtAbs": 0.1,
+        "vscGrdtMax": 1200.0,
+        "vscGrdtMin": 300.0,
+        "vscOffsMax": 300.0,
+        "vscOffsMin": -300.0,
+        "vscRLSForgettingFactor": 0.99985,
+        "vscWeighParamVsEstimr_axis_x": [
+            0.0,
+            0.05,
+            0.1,
+            1.0
+        ],
+        "vscWeighParamVsEstimr_axis_y": [
+            0.0,
+            0.5,
+            0.75,
+            1.0
+        ],
+        "yawRateCalibrationAyLim": 4.0,
+        "yawRateCalibrationProfile_axis_x": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0
+        ],
+        "yawRateCalibrationProfile_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yawRateCalibrationSineAmp": 0.0,
+        "yawRateCalibrationSineFreq": 0.0,
+        "yawRateCalibrationSteerTqMax": 6.0,
+        "yrcArbConsiderSafetyBalance": true,
+        "yrcArbFilTiConLatJDec": 1.0,
+        "yrcArbFilTiConLatJInc": 0.1,
+        "yrcBiquadA1SteerAgOffs": -0.9804,
+        "yrcBiquadA2SteerAgOffs": 0.0,
+        "yrcBiquadB1SteerAgOffs": 0.0,
+        "yrcBiquadB2SteerAgOffs": 0.0,
+        "yrcBiquadGainSteerAgOffs": 0.01961,
+        "yrcChartcVOffs": 0.0,
+        "yrcFfGainYawTorque_axis_x": [
+            0.1,
+            0.5,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcFfGainYawTorque_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcFilTiConChartcVSqd": 3.0,
+        "yrcFilTiConLatJ": 0.3,
+        "yrcFilTiConSteerAgForLim": 0.0,
+        "yrcFilTiConSteerAgForOffs": 0.1,
+        "yrcFilTiConTqUtilizationFac": 0.1,
+        "yrcFilTiConWheelBase": 3.0,
+        "yrcGainEstimnRngChartcV": 20.0,
+        "yrcGainEstimnRngFacChartcV": 1.0,
+        "yrcGainEstimnRngFacWheelBase": 1.0,
+        "yrcGainEstimnRngWheelBase": 20.0,
+        "yrcLatAMaxGainEstimn": 4.0,
+        "yrcLatAMinGainEstimn": 1.0,
+        "yrcLatJMaxGainEstimn": 0.5,
+        "yrcLgtAMaxGainEstimn": 2.0,
+        "yrcLgtVMinGainEstimnChartcV": 22.22,
+        "yrcLgtVMinGainEstimnWheelBase": 2.78,
+        "yrcLgtVMinSteerAgOffs": 0.5,
+        "yrcLgtVMinYawRate": 0.5,
+        "yrcLgtVMinYawRateHys": 0.0,
+        "yrcPropGainSteerAgOffs": 1.0,
+        "yrcSideSlipStiffnessFac": 1.6,
+        "yrcSteerAgGrdtMaxGainEstimn": 0.01,
+        "yrcSteerAgOffsMax_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcSteerAgOffsMax_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcSteerAgRearDeadZone": 0.01,
+        "yrcSteerAgTarDifMaxDyn_axis_x": [
+            0.0,
+            0.3,
+            0.6,
+            1.0
+        ],
+        "yrcSteerAgTarDifMaxDyn_axis_y": [
+            0.0,
+            0.001,
+            0.002,
+            0.003
+        ],
+        "yrcSteerAgTarDifMaxInit": 0.0,
+        "yrcSteerAgTarDifMaxMdl": 0.2,
+        "yrcSteerAgTarDifMaxStat": 0.2,
+        "yrcSteerAgTarDifMinMaxFac": 0.0,
+        "yrcSteerAgTarDifMin_axis_x": [
+            0.0,
+            1.0,
+            10.0,
+            15.0,
+            20.0,
+            40.0
+        ],
+        "yrcSteerAgTarDifMin_axis_y": [
+            0.05,
+            0.05,
+            0.015,
+            0.008,
+            0.0,
+            0.0
+        ],
+        "yrcYawRateTarDelayCycles": 10,
+        "yrcYawTorqueTarGrdtMax": 150000.0,
+        "yrcYawTorqueTarGrdtMaxShutDown": 5000.0,
+        "yrcYawTorqueTarMaxSafety_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcYawTorqueTarMaxSafety_axis_y": [
+            15000.0,
+            15000.0,
+            15000.0,
+            15000.0,
+            15000.0
+        ]
+    },
+    "drv_McamParam_SteeringAngleVariant": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "fadeInScalingFactorGradient": 0.5,
+        "fadeInScalingFactorInitial": 0.0,
+        "fadeInSteerTqGradient": 3.0,
+        "fadeInSteerTqGradientDueToDrvrTq_axis_x": [
+            0.0,
+            3.0
+        ],
+        "fadeInSteerTqGradientDueToDrvrTq_axis_y": [
+            3.0,
+            3.0
+        ],
+        "fadeInSteerTqOffsInitial": 0.5,
+        "fadeOutJerk": 0.1,
+        "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_x": [
+            -50.0,
+            -1.0,
+            1.0,
+            50.0
+        ],
+        "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_y": [
+            1.0,
+            0.7,
+            0.7,
+            3.0
+        ],
+        "fadeOutSteerTqGradient": 3.0,
+        "mdiCore_CoSteerTqCurveInsideOutside_axis_x": [
+            -4.0,
+            -1.75,
+            -1.0,
+            0.0,
+            0.01,
+            1.75,
+            2.0
+        ],
+        "mdiCore_CoSteerTqCurveInsideOutside_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.2,
+            1.2
+        ],
+        "mdiCore_CoSteerTqLgtV_axis_x": [
+            0.0,
+            10.0,
+            30.0,
+            50.0,
+            100.0
+        ],
+        "mdiCore_CoSteerTqLgtV_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "mdiCore_CoSteerTqVehStateScl_axis_x": [
+            0.0,
+            0.3,
+            0.5,
+            0.7,
+            1.0,
+            1.001,
+            1.002
+        ],
+        "mdiCore_CoSteerTqVehStateScl_axis_y": [
+            1.0,
+            1.5,
+            1.9,
+            2.2,
+            2.5,
+            2.5,
+            2.5
+        ],
+        "mdiCore_EnableDistComp": true,
+        "mdiCore_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_x": [
+            0.0,
+            0.5,
+            1.0,
+            2.0
+        ],
+        "mdiCore_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_x": [
+            0.1,
+            1.0
+        ],
+        "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_y": [
+            3.0,
+            100.0
+        ],
+        "mdiCore_LatAMod_axis_x": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "mdiCore_LatAMod_axis_y": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "mdiCore_LateralDeviationSignum_axis_x": [
+            -0.25,
+            0.25
+        ],
+        "mdiCore_LateralDeviationSignum_axis_y": [
+            -1.0,
+            1.0
+        ],
+        "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_x": [
+            0.4,
+            2.5
+        ],
+        "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_y": [
+            1.0,
+            1.0
+        ],
+        "mdiCore_SteerTqOffsLgtVLim_axis_x": [
+            0.1,
+            0.28,
+            0.5,
+            0.7,
+            0.9
+        ],
+        "mdiCore_SteerTqOffsLgtVLim_axis_y": [
+            0.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+        ],
+        "mdiCore_SteerTqOffsSatnLim": 0.0,
+        "mdiCore_VehStateSclGrdtDec": 3.0,
+        "mdiCore_VehStateSclGrdtInc": 1.5,
+        "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToLatA_axis_x": [
+            -5.0,
+            -1.0,
+            -0.4,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToLatA_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToLatA_axis_x": [
+            -5.0,
+            -1.0,
+            -0.4,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToLatA_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdt_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_x": [
+            0.0,
+            0.2,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdt_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "mdiInputCond_FilTiConSteerTqOfs": 0.0,
+        "mdiScalingFactor_MaxDecGradient": 5.0,
+        "mdiScalingFactor_MaxIncGradient": 5.0,
+        "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            3.0
+        ],
+        "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_y": [
+            3.5,
+            3.5,
+            1.0,
+            0.0
+        ],
+        "mdiVehStateScl_AccDe_axis_x": [
+            0.15,
+            0.8,
+            2.0
+        ],
+        "mdiVehStateScl_AccDe_axis_y": [
+            0.0,
+            0.5,
+            0.6
+        ],
+        "mdiVehStateScl_JerkDe_axis_x": [
+            0.2,
+            0.75,
+            1.0
+        ],
+        "mdiVehStateScl_JerkDe_axis_y": [
+            0.0,
+            0.6,
+            0.6
+        ],
+        "mdiVehStateScl_MinDst_axis_x": [
+            -1.0,
+            0.0,
+            0.5
+        ],
+        "mdiVehStateScl_MinDst_axis_y": [
+            0.4,
+            0.4,
+            0.1
+        ],
+        "mdiVehStateScl_PosnDe_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "mdiVehStateScl_PosnDe_axis_y": [
+            0.0,
+            0.5,
+            0.5
+        ],
+        "mdiVehStateScl_VDe_axis_x": [
+            0.0,
+            0.525,
+            5.0
+        ],
+        "mdiVehStateScl_VDe_axis_y": [
+            0.0,
+            0.65,
+            0.65
+        ],
+        "mdiVehState_FilTiConAccDeToRef": 0.3,
+        "mdiVehState_FilTiConJerkDeToRef": 0.15,
+        "mdiVehState_FilTiConMinDstToBorder": 0.1,
+        "mdiVehState_FilTiConPosnDeToRef": 0.1,
+        "mdiVehState_FilTiConVDeToRef": 0.1,
+        "mdiVehState_MaxNumberPosConstr": 1,
+        "mdiVehState_MinDstInitThd": 0.2,
+        "mdiVehState_PredictionTimeForPosnDe": 0.0,
+        "mdiVehState_WeighConstraintCenterDistanceInDeviationSignum": 0.0,
+        "mdiVehState_c0InitThd": 1.0,
+        "steeringAngleBrakeSystemStatusCycleThreshold": 25,
+        "vscSteerCharEstimr_axis_x": [
+            0.0,
+            54.5804,
+            94.241,
+            229.5439,
+            515.0774,
+            1008.3899,
+            1908.4351,
+            4047.3448,
+            8454.5199,
+            13314.3996
+        ],
+        "vscSteerCharEstimr_axis_y": [
+            0.0,
+            4.1667,
+            13.8889,
+            27.7778,
+            69.1667,
+            69.4444
+        ],
+        "vscSteerCharEstimr_axis_z": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.1,
+            0.11478,
+            0.12536,
+            0.16295,
+            0.2456,
+            0.24685000000000001,
+            0.17266,
+            0.19818,
+            0.21359,
+            0.26192,
+            0.35735,
+            0.36166,
+            0.29813,
+            0.34694,
+            0.46638,
+            0.56092,
+            0.73361,
+            0.74358,
+            0.51477,
+            0.67602,
+            0.99564,
+            1.1894,
+            1.4996,
+            1.5284,
+            0.88882,
+            1.1762,
+            1.7942,
+            2.1653,
+            2.8674,
+            2.9642,
+            1.5347,
+            2.1394,
+            2.7331,
+            3.5767,
+            5.0726,
+            5.1045,
+            2.6498,
+            3.3953,
+            4.2968,
+            5.1402,
+            6.5375,
+            6.6762,
+            4.5753,
+            5.2027,
+            6.2788,
+            7.6853,
+            7.9,
+            7.9,
+            7.9,
+            7.9,
+            7.9,
+            7.9,
+            7.9,
+            7.9
+        ],
+        "vscSteerCharPostSum_axis_x": [
+            0.0,
+            0.1,
+            0.1727,
+            0.2981,
+            0.5148,
+            0.8888,
+            1.5347,
+            2.6498,
+            4.5753,
+            7.9
+        ],
+        "vscSteerCharPostSum_axis_y": [
+            0.0,
+            4.1667,
+            13.8889,
+            27.7778,
+            69.1667,
+            69.4444
+        ],
+        "vscSteerCharPostSum_axis_z": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            54.580351,
+            47.5542,
+            43.53779,
+            33.49574,
+            19.43728,
+            19.43728,
+            94.240961,
+            82.10929,
+            75.17437,
+            57.8353,
+            33.56131,
+            33.56131,
+            229.54385,
+            176.1524,
+            138.7996,
+            110.1795,
+            72.67693,
+            71.77068,
+            515.07736,
+            365.2398,
+            255.6498,
+            208.5754,
+            151.6579,
+            148.4829,
+            1008.3899,
+            691.8795,
+            457.4489,
+            378.5163,
+            288.0957,
+            280.9992,
+            1908.43511,
+            1274.2823,
+            823.876775,
+            679.18821,
+            533.70505,
+            517.79251,
+            4047.34484,
+            2518.4752,
+            1644.74482,
+            1222.3222,
+            962.14392,
+            921.7622,
+            8454.51988,
+            5976.6775,
+            4504.04566,
+            2760.5817,
+            1811.2871,
+            1576.1085,
+            13314.3996,
+            13251.4499,
+            12991.909,
+            9116.3767,
+            7255.6597,
+            6620.9446
+        ],
+        "vscSteerCharPreSum_Drvr_axis_x": [
+            0.0,
+            0.125,
+            0.25,
+            0.375,
+            0.5953,
+            0.9451,
+            1.5005,
+            2.3821,
+            3.7817,
+            6.0037
+        ],
+        "vscSteerCharPreSum_Drvr_axis_y": [
+            0.0,
+            2.778,
+            6.944,
+            3.889,
+            22.222,
+            55.556
+        ],
+        "vscSteerCharPreSum_Drvr_axis_z": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            56.469,
+            45.714,
+            33.566,
+            26.741,
+            20.87,
+            14.444,
+            119.79,
+            94.23,
+            67.132,
+            53.481,
+            41.739,
+            28.888,
+            186.458,
+            147.742,
+            102.161,
+            81.151,
+            62.609,
+            43.332,
+            327.938,
+            249.631,
+            164.685,
+            136.66,
+            98.729,
+            68.528,
+            609.024,
+            445.69,
+            283.015,
+            232.371,
+            155.549,
+            109.307,
+            1308.009,
+            822.869,
+            547.682,
+            439.312,
+            284.856,
+            204.941,
+            8692.751,
+            2385.145,
+            1246.381,
+            902.748,
+            675.187,
+            459.743,
+            17622.673,
+            17622.673,
+            8821.303,
+            3296.425,
+            2281.304,
+            1422.112,
+            17622.673,
+            17622.673,
+            17622.673,
+            17622.673,
+            17622.673,
+            9289.098
+        ],
+        "vscSteerCharPreSum_Fctn_axis_x": [
+            0.0,
+            0.125,
+            0.25,
+            0.375,
+            0.5953,
+            0.9451,
+            1.5005,
+            2.3821,
+            3.7817,
+            6.0037
+        ],
+        "vscSteerCharPreSum_Fctn_axis_y": [
+            0.0,
+            2.778,
+            6.944,
+            3.889,
+            22.222,
+            55.556
+        ],
+        "vscSteerCharPreSum_Fctn_axis_z": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            56.469,
+            45.714,
+            33.566,
+            26.741,
+            20.87,
+            14.444,
+            119.79,
+            94.23,
+            67.132,
+            53.481,
+            41.739,
+            28.888,
+            186.458,
+            147.742,
+            102.161,
+            81.151,
+            62.609,
+            43.332,
+            327.938,
+            249.631,
+            164.685,
+            136.66,
+            98.729,
+            68.528,
+            609.024,
+            445.69,
+            283.015,
+            232.371,
+            155.549,
+            109.307,
+            1308.009,
+            822.869,
+            547.682,
+            439.312,
+            284.856,
+            204.941,
+            8692.751,
+            2385.145,
+            1246.381,
+            902.748,
+            675.187,
+            459.743,
+            17622.673,
+            17622.673,
+            8821.303,
+            3296.425,
+            2281.304,
+            1422.112,
+            17622.673,
+            17622.673,
+            17622.673,
+            17622.673,
+            17622.673,
+            9289.098
+        ],
+        "yrcArbSteerFacTime_axis_x": [
+            0.0,
+            5.0,
+            10.0
+        ],
+        "yrcArbSteerFacTime_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcArbSteerFac_axis_x": [
+            0.0,
+            5.0,
+            10.0
+        ],
+        "yrcArbSteerFac_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcArbYawTorqueGainAdditional": 0.0,
+        "yrcFfGain_axis_x": [
+            0.1,
+            0.5,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcFfGain_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcFilTiConVehCrvt": 0.1,
+        "yrcIntGain_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcIntGain_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcMdlFitEnableGainEst": true,
+        "yrcPropGain_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcPropGain_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcSteerAgTarGrdtMaxTran_axis_x": [
+            0.101562,
+            0.203125,
+            1.70312,
+            10.0,
+            13.0
+        ],
+        "yrcSteerAgTarGrdtMaxTran_axis_y": [
+            0.017929,
+            0.0022888,
+            0.017929,
+            0.017929,
+            5.9999
+        ],
+        "yrcSteerAgTarGrdtMax_axis_x": [
+            0.101562,
+            0.203125,
+            1.70312,
+            10.0,
+            13.0
+        ],
+        "yrcSteerAgTarGrdtMax_axis_y": [
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            5.9999
+        ],
+        "yrcSteerAgTarMaxInt_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcSteerAgTarMaxInt_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcSteerAgTarMax_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcSteerAgTarMax_axis_y": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "yrcYawTorqueTarMax_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcYawTorqueTarMax_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ]
+    },
+    "drv_McamParam_SteeringAngleVariantAes": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "fadeInScalingFactorGradient": 0.5,
+        "fadeInScalingFactorInitial": 1.0,
+        "fadeInSteerTqGradient": 100.0,
+        "fadeInSteerTqGradientDueToDrvrTq_axis_x": [
+            0.0,
+            3.0
+        ],
+        "fadeInSteerTqGradientDueToDrvrTq_axis_y": [
+            3.0,
+            3.0
+        ],
+        "fadeInSteerTqOffsInitial": 4.0,
+        "fadeOutJerk": 1.0,
+        "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_x": [
+            -50.0,
+            -1.0,
+            1.0,
+            50.0
+        ],
+        "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_y": [
+            1.0,
+            0.7,
+            0.7,
+            3.0
+        ],
+        "fadeOutSteerTqGradient": 20.0,
+        "mdiCore_CoSteerTqCurveInsideOutside_axis_x": [
+            -4.0,
+            -1.75,
+            -1.0,
+            0.0,
+            0.01,
+            1.75,
+            2.0
+        ],
+        "mdiCore_CoSteerTqCurveInsideOutside_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.2,
+            1.2
+        ],
+        "mdiCore_CoSteerTqLgtV_axis_x": [
+            0.0,
+            10.0,
+            30.0,
+            50.0,
+            100.0
+        ],
+        "mdiCore_CoSteerTqLgtV_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "mdiCore_CoSteerTqVehStateScl_axis_x": [
+            0.0,
+            0.3,
+            0.5,
+            0.7,
+            1.0,
+            1.001,
+            1.002
+        ],
+        "mdiCore_CoSteerTqVehStateScl_axis_y": [
+            1.0,
+            1.5,
+            1.9,
+            2.2,
+            2.5,
+            2.5,
+            2.5
+        ],
+        "mdiCore_EnableDistComp": true,
+        "mdiCore_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_x": [
+            0.0,
+            0.5,
+            1.0,
+            2.0
+        ],
+        "mdiCore_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_x": [
+            0.1,
+            1.0
+        ],
+        "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_y": [
+            3.0,
+            100.0
+        ],
+        "mdiCore_LatAMod_axis_x": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "mdiCore_LatAMod_axis_y": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "mdiCore_LateralDeviationSignum_axis_x": [
+            -0.25,
+            0.25
+        ],
+        "mdiCore_LateralDeviationSignum_axis_y": [
+            -1.0,
+            1.0
+        ],
+        "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_x": [
+            0.4,
+            2.5
+        ],
+        "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_y": [
+            1.0,
+            1.0
+        ],
+        "mdiCore_SteerTqOffsLgtVLim_axis_x": [
+            0.1,
+            0.28,
+            0.5,
+            0.7,
+            0.9
+        ],
+        "mdiCore_SteerTqOffsLgtVLim_axis_y": [
+            0.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+        ],
+        "mdiCore_SteerTqOffsSatnLim": 0.0,
+        "mdiCore_VehStateSclGrdtDec": 3.0,
+        "mdiCore_VehStateSclGrdtInc": 1.5,
+        "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToLatA_axis_x": [
+            -5.0,
+            -1.0,
+            -0.4,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToLatA_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToLatA_axis_x": [
+            -5.0,
+            -1.0,
+            -0.4,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToLatA_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdt_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_x": [
+            0.0,
+            0.2,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdt_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "mdiInputCond_FilTiConSteerTqOfs": 0.0,
+        "mdiScalingFactor_MaxDecGradient": 5.0,
+        "mdiScalingFactor_MaxIncGradient": 5.0,
+        "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            3.0
+        ],
+        "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_y": [
+            3.5,
+            3.5,
+            1.0,
+            0.0
+        ],
+        "mdiVehStateScl_AccDe_axis_x": [
+            0.15,
+            0.8,
+            2.0
+        ],
+        "mdiVehStateScl_AccDe_axis_y": [
+            0.0,
+            0.5,
+            0.6
+        ],
+        "mdiVehStateScl_JerkDe_axis_x": [
+            0.2,
+            0.75,
+            1.0
+        ],
+        "mdiVehStateScl_JerkDe_axis_y": [
+            0.0,
+            0.6,
+            0.6
+        ],
+        "mdiVehStateScl_MinDst_axis_x": [
+            -1.0,
+            0.0,
+            0.5
+        ],
+        "mdiVehStateScl_MinDst_axis_y": [
+            0.4,
+            0.4,
+            0.1
+        ],
+        "mdiVehStateScl_PosnDe_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "mdiVehStateScl_PosnDe_axis_y": [
+            0.0,
+            0.5,
+            0.5
+        ],
+        "mdiVehStateScl_VDe_axis_x": [
+            0.0,
+            0.525,
+            5.0
+        ],
+        "mdiVehStateScl_VDe_axis_y": [
+            0.0,
+            0.65,
+            0.65
+        ],
+        "mdiVehState_FilTiConAccDeToRef": 0.3,
+        "mdiVehState_FilTiConJerkDeToRef": 0.15,
+        "mdiVehState_FilTiConMinDstToBorder": 0.1,
+        "mdiVehState_FilTiConPosnDeToRef": 0.1,
+        "mdiVehState_FilTiConVDeToRef": 0.1,
+        "mdiVehState_MaxNumberPosConstr": 10,
+        "mdiVehState_MinDstInitThd": 0.2,
+        "mdiVehState_PredictionTimeForPosnDe": 1.7,
+        "mdiVehState_WeighConstraintCenterDistanceInDeviationSignum": 1.0,
+        "mdiVehState_c0InitThd": 1.0,
+        "yrcArbSteerFacTime_axis_x": [
+            0.0,
+            5.0,
+            10.0
+        ],
+        "yrcArbSteerFacTime_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcArbSteerFac_axis_x": [
+            0.0,
+            5.0,
+            10.0
+        ],
+        "yrcArbSteerFac_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcArbYawTorqueGainAdditional": 0.0,
+        "yrcFfGain_axis_x": [
+            0.1,
+            0.5,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcFfGain_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcFilTiConVehCrvt": 0.0,
+        "yrcIntGain_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcIntGain_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcMdlFitEnableGainEst": true,
+        "yrcPropGain_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcPropGain_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcSteerAgTarGrdtMaxTran_axis_x": [
+            0.101562,
+            0.203125,
+            1.70312,
+            10.0,
+            13.0
+        ],
+        "yrcSteerAgTarGrdtMaxTran_axis_y": [
+            0.017929,
+            0.0022888,
+            0.017929,
+            0.017929,
+            5.9999
+        ],
+        "yrcSteerAgTarGrdtMax_axis_x": [
+            0.101562,
+            0.203125,
+            1.70312,
+            10.0,
+            13.0
+        ],
+        "yrcSteerAgTarGrdtMax_axis_y": [
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            5.9999
+        ],
+        "yrcSteerAgTarMaxInt_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcSteerAgTarMaxInt_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcSteerAgTarMax_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcSteerAgTarMax_axis_y": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "yrcYawTorqueTarMax_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcYawTorqueTarMax_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ]
+    },
+    "drv_McamParam_SteeringAngleVariantAlc": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "fadeInScalingFactorGradient": 0.5,
+        "fadeInScalingFactorInitial": 1.0,
+        "fadeInSteerTqGradient": 10.0,
+        "fadeInSteerTqGradientDueToDrvrTq_axis_x": [
+            0.0,
+            3.0
+        ],
+        "fadeInSteerTqGradientDueToDrvrTq_axis_y": [
+            3.0,
+            3.0
+        ],
+        "fadeInSteerTqOffsInitial": 0.5,
+        "fadeOutJerk": 0.1,
+        "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_x": [
+            -50.0,
+            -1.0,
+            1.0,
+            50.0
+        ],
+        "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_y": [
+            1.0,
+            0.7,
+            0.7,
+            3.0
+        ],
+        "fadeOutSteerTqGradient": 3.0,
+        "mdiCore_CoSteerTqCurveInsideOutside_axis_x": [
+            -4.0,
+            -1.75,
+            -1.0,
+            0.0,
+            0.01,
+            1.75,
+            2.0
+        ],
+        "mdiCore_CoSteerTqCurveInsideOutside_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.2,
+            1.2
+        ],
+        "mdiCore_CoSteerTqLgtV_axis_x": [
+            0.0,
+            10.0,
+            30.0,
+            50.0,
+            100.0
+        ],
+        "mdiCore_CoSteerTqLgtV_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "mdiCore_CoSteerTqVehStateScl_axis_x": [
+            0.0,
+            0.3,
+            0.5,
+            0.7,
+            1.0,
+            1.001,
+            1.002
+        ],
+        "mdiCore_CoSteerTqVehStateScl_axis_y": [
+            1.0,
+            1.5,
+            1.9,
+            2.2,
+            2.5,
+            2.5,
+            2.5
+        ],
+        "mdiCore_EnableDistComp": true,
+        "mdiCore_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_x": [
+            0.0,
+            0.5,
+            1.0,
+            2.0
+        ],
+        "mdiCore_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_x": [
+            0.1,
+            1.0
+        ],
+        "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_y": [
+            3.0,
+            100.0
+        ],
+        "mdiCore_LatAMod_axis_x": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "mdiCore_LatAMod_axis_y": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "mdiCore_LateralDeviationSignum_axis_x": [
+            -0.25,
+            0.25
+        ],
+        "mdiCore_LateralDeviationSignum_axis_y": [
+            -1.0,
+            1.0
+        ],
+        "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_x": [
+            0.4,
+            2.5
+        ],
+        "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_y": [
+            1.0,
+            1.0
+        ],
+        "mdiCore_SteerTqOffsLgtVLim_axis_x": [
+            0.1,
+            0.28,
+            0.5,
+            0.7,
+            0.9
+        ],
+        "mdiCore_SteerTqOffsLgtVLim_axis_y": [
+            0.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+        ],
+        "mdiCore_SteerTqOffsSatnLim": 1.5,
+        "mdiCore_VehStateSclGrdtDec": 3.0,
+        "mdiCore_VehStateSclGrdtInc": 3.0,
+        "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToLatA_axis_x": [
+            -5.0,
+            -1.0,
+            -0.4,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToLatA_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToLatA_axis_x": [
+            -5.0,
+            -1.0,
+            -0.4,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToLatA_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdt_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_x": [
+            0.0,
+            0.2,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdt_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "mdiInputCond_FilTiConSteerTqOfs": 0.05,
+        "mdiScalingFactor_MaxDecGradient": 3.0,
+        "mdiScalingFactor_MaxIncGradient": 3.0,
+        "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            3.0
+        ],
+        "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_y": [
+            3.5,
+            3.5,
+            1.0,
+            0.0
+        ],
+        "mdiVehStateScl_AccDe_axis_x": [
+            0.15,
+            0.8,
+            2.0
+        ],
+        "mdiVehStateScl_AccDe_axis_y": [
+            0.0,
+            0.5,
+            0.6
+        ],
+        "mdiVehStateScl_JerkDe_axis_x": [
+            0.2,
+            0.75,
+            1.0
+        ],
+        "mdiVehStateScl_JerkDe_axis_y": [
+            0.0,
+            0.6,
+            0.6
+        ],
+        "mdiVehStateScl_MinDst_axis_x": [
+            -1.0,
+            0.0,
+            0.5
+        ],
+        "mdiVehStateScl_MinDst_axis_y": [
+            0.4,
+            0.4,
+            0.1
+        ],
+        "mdiVehStateScl_PosnDe_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "mdiVehStateScl_PosnDe_axis_y": [
+            0.0,
+            0.5,
+            0.5
+        ],
+        "mdiVehStateScl_VDe_axis_x": [
+            0.0,
+            0.525,
+            5.0
+        ],
+        "mdiVehStateScl_VDe_axis_y": [
+            0.0,
+            0.65,
+            0.65
+        ],
+        "mdiVehState_FilTiConAccDeToRef": 0.3,
+        "mdiVehState_FilTiConJerkDeToRef": 0.15,
+        "mdiVehState_FilTiConMinDstToBorder": 0.1,
+        "mdiVehState_FilTiConPosnDeToRef": 0.1,
+        "mdiVehState_FilTiConVDeToRef": 0.1,
+        "mdiVehState_MaxNumberPosConstr": 1,
+        "mdiVehState_MinDstInitThd": 0.2,
+        "mdiVehState_PredictionTimeForPosnDe": 1.5,
+        "mdiVehState_WeighConstraintCenterDistanceInDeviationSignum": 0.0,
+        "mdiVehState_c0InitThd": 1.0,
+        "yrcArbSteerFacTime_axis_x": [
+            0.0,
+            5.0,
+            10.0
+        ],
+        "yrcArbSteerFacTime_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcArbSteerFac_axis_x": [
+            0.0,
+            5.0,
+            10.0
+        ],
+        "yrcArbSteerFac_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcArbYawTorqueGainAdditional": 0.0,
+        "yrcFfGain_axis_x": [
+            0.1,
+            0.5,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcFfGain_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcFilTiConVehCrvt": 0.0,
+        "yrcIntGain_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcIntGain_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcMdlFitEnableGainEst": true,
+        "yrcPropGain_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcPropGain_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcSteerAgTarGrdtMaxTran_axis_x": [
+            0.101562,
+            0.203125,
+            1.70312,
+            10.0,
+            13.0
+        ],
+        "yrcSteerAgTarGrdtMaxTran_axis_y": [
+            0.017929,
+            0.0022888,
+            0.017929,
+            0.017929,
+            5.9999
+        ],
+        "yrcSteerAgTarGrdtMax_axis_x": [
+            0.101562,
+            0.203125,
+            1.70312,
+            10.0,
+            13.0
+        ],
+        "yrcSteerAgTarGrdtMax_axis_y": [
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            5.9999
+        ],
+        "yrcSteerAgTarMaxInt_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcSteerAgTarMaxInt_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcSteerAgTarMax_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcSteerAgTarMax_axis_y": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "yrcYawTorqueTarMax_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcYawTorqueTarMax_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ]
+    },
+    "drv_McamParam_SteeringAngleVariantEss": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "fadeInScalingFactorGradient": 0.5,
+        "fadeInScalingFactorInitial": 1.0,
+        "fadeInSteerTqGradient": 100.0,
+        "fadeInSteerTqGradientDueToDrvrTq_axis_x": [
+            0.0,
+            3.0
+        ],
+        "fadeInSteerTqGradientDueToDrvrTq_axis_y": [
+            3.0,
+            3.0
+        ],
+        "fadeInSteerTqOffsInitial": 4.0,
+        "fadeOutJerk": 1.0,
+        "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_x": [
+            -50.0,
+            -1.0,
+            1.0,
+            50.0
+        ],
+        "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_y": [
+            1.0,
+            0.7,
+            0.7,
+            3.0
+        ],
+        "fadeOutSteerTqGradient": 20.0,
+        "mdiCore_CoSteerTqCurveInsideOutside_axis_x": [
+            -4.0,
+            -1.75,
+            -1.0,
+            0.0,
+            0.01,
+            1.75,
+            2.0
+        ],
+        "mdiCore_CoSteerTqCurveInsideOutside_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.2,
+            1.2
+        ],
+        "mdiCore_CoSteerTqLgtV_axis_x": [
+            0.0,
+            10.0,
+            30.0,
+            50.0,
+            100.0
+        ],
+        "mdiCore_CoSteerTqLgtV_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "mdiCore_CoSteerTqVehStateScl_axis_x": [
+            0.0,
+            0.3,
+            0.5,
+            0.7,
+            1.0,
+            1.001,
+            1.002
+        ],
+        "mdiCore_CoSteerTqVehStateScl_axis_y": [
+            1.0,
+            1.5,
+            1.9,
+            2.2,
+            2.5,
+            2.5,
+            2.5
+        ],
+        "mdiCore_EnableDistComp": true,
+        "mdiCore_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_x": [
+            0.0,
+            0.5,
+            1.0,
+            2.0
+        ],
+        "mdiCore_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_x": [
+            0.1,
+            1.0
+        ],
+        "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_y": [
+            3.0,
+            100.0
+        ],
+        "mdiCore_LatAMod_axis_x": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "mdiCore_LatAMod_axis_y": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "mdiCore_LateralDeviationSignum_axis_x": [
+            -0.25,
+            0.25
+        ],
+        "mdiCore_LateralDeviationSignum_axis_y": [
+            -1.0,
+            1.0
+        ],
+        "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_x": [
+            0.4,
+            2.5
+        ],
+        "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_y": [
+            1.0,
+            1.0
+        ],
+        "mdiCore_SteerTqOffsLgtVLim_axis_x": [
+            0.1,
+            0.28,
+            0.5,
+            0.7,
+            0.9
+        ],
+        "mdiCore_SteerTqOffsLgtVLim_axis_y": [
+            0.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+        ],
+        "mdiCore_SteerTqOffsSatnLim": 0.0,
+        "mdiCore_VehStateSclGrdtDec": 3.0,
+        "mdiCore_VehStateSclGrdtInc": 1.5,
+        "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToLatA_axis_x": [
+            -5.0,
+            -1.0,
+            -0.4,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToLatA_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToLatA_axis_x": [
+            -5.0,
+            -1.0,
+            -0.4,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToLatA_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdt_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_x": [
+            0.0,
+            0.2,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdt_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "mdiInputCond_FilTiConSteerTqOfs": 0.0,
+        "mdiScalingFactor_MaxDecGradient": 5.0,
+        "mdiScalingFactor_MaxIncGradient": 5.0,
+        "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            3.0
+        ],
+        "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_y": [
+            3.5,
+            3.5,
+            1.0,
+            0.0
+        ],
+        "mdiVehStateScl_AccDe_axis_x": [
+            0.15,
+            0.8,
+            2.0
+        ],
+        "mdiVehStateScl_AccDe_axis_y": [
+            0.0,
+            0.5,
+            0.6
+        ],
+        "mdiVehStateScl_JerkDe_axis_x": [
+            0.2,
+            0.75,
+            1.0
+        ],
+        "mdiVehStateScl_JerkDe_axis_y": [
+            0.0,
+            0.6,
+            0.6
+        ],
+        "mdiVehStateScl_MinDst_axis_x": [
+            -1.0,
+            0.0,
+            0.5
+        ],
+        "mdiVehStateScl_MinDst_axis_y": [
+            0.4,
+            0.4,
+            0.1
+        ],
+        "mdiVehStateScl_PosnDe_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "mdiVehStateScl_PosnDe_axis_y": [
+            0.0,
+            0.5,
+            0.5
+        ],
+        "mdiVehStateScl_VDe_axis_x": [
+            0.0,
+            0.525,
+            5.0
+        ],
+        "mdiVehStateScl_VDe_axis_y": [
+            0.0,
+            0.65,
+            0.65
+        ],
+        "mdiVehState_FilTiConAccDeToRef": 0.3,
+        "mdiVehState_FilTiConJerkDeToRef": 0.15,
+        "mdiVehState_FilTiConMinDstToBorder": 0.1,
+        "mdiVehState_FilTiConPosnDeToRef": 0.1,
+        "mdiVehState_FilTiConVDeToRef": 0.1,
+        "mdiVehState_MaxNumberPosConstr": 10,
+        "mdiVehState_MinDstInitThd": 0.2,
+        "mdiVehState_PredictionTimeForPosnDe": 1.7,
+        "mdiVehState_WeighConstraintCenterDistanceInDeviationSignum": 1.0,
+        "mdiVehState_c0InitThd": 1.0,
+        "yrcArbSteerFacTime_axis_x": [
+            0.0,
+            5.0,
+            10.0
+        ],
+        "yrcArbSteerFacTime_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcArbSteerFac_axis_x": [
+            0.0,
+            5.0,
+            10.0
+        ],
+        "yrcArbSteerFac_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcArbYawTorqueGainAdditional": 0.0,
+        "yrcFfGain_axis_x": [
+            0.1,
+            0.5,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcFfGain_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcFilTiConVehCrvt": 0.0,
+        "yrcIntGain_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcIntGain_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcMdlFitEnableGainEst": true,
+        "yrcPropGain_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcPropGain_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcSteerAgTarGrdtMaxTran_axis_x": [
+            0.101562,
+            0.203125,
+            1.70312,
+            10.0,
+            13.0
+        ],
+        "yrcSteerAgTarGrdtMaxTran_axis_y": [
+            0.017929,
+            0.0022888,
+            0.017929,
+            0.017929,
+            5.9999
+        ],
+        "yrcSteerAgTarGrdtMax_axis_x": [
+            0.101562,
+            0.203125,
+            1.70312,
+            10.0,
+            13.0
+        ],
+        "yrcSteerAgTarGrdtMax_axis_y": [
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            5.9999
+        ],
+        "yrcSteerAgTarMaxInt_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcSteerAgTarMaxInt_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcSteerAgTarMax_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcSteerAgTarMax_axis_y": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "yrcYawTorqueTarMax_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcYawTorqueTarMax_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ]
+    },
+    "drv_McamParam_SteeringAngleVariantLks": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "fadeInScalingFactorGradient": 0.5,
+        "fadeInScalingFactorInitial": 0.0,
+        "fadeInSteerTqGradient": 3.0,
+        "fadeInSteerTqGradientDueToDrvrTq_axis_x": [
+            0.0,
+            3.0
+        ],
+        "fadeInSteerTqGradientDueToDrvrTq_axis_y": [
+            3.0,
+            3.0
+        ],
+        "fadeInSteerTqOffsInitial": 0.5,
+        "fadeOutJerk": 0.1,
+        "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_x": [
+            -50.0,
+            -1.0,
+            1.0,
+            50.0
+        ],
+        "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_y": [
+            1.0,
+            0.7,
+            0.7,
+            3.0
+        ],
+        "fadeOutSteerTqGradient": 3.0,
+        "mdiCore_CoSteerTqCurveInsideOutside_axis_x": [
+            -4.0,
+            -1.75,
+            -1.0,
+            0.0,
+            0.01,
+            1.75,
+            2.0
+        ],
+        "mdiCore_CoSteerTqCurveInsideOutside_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.2,
+            1.2
+        ],
+        "mdiCore_CoSteerTqLgtV_axis_x": [
+            0.0,
+            10.0,
+            30.0,
+            50.0,
+            100.0
+        ],
+        "mdiCore_CoSteerTqLgtV_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "mdiCore_CoSteerTqVehStateScl_axis_x": [
+            0.0,
+            0.3,
+            0.5,
+            0.7,
+            1.0,
+            1.001,
+            1.002
+        ],
+        "mdiCore_CoSteerTqVehStateScl_axis_y": [
+            1.0,
+            1.5,
+            1.9,
+            2.2,
+            2.5,
+            2.5,
+            2.5
+        ],
+        "mdiCore_EnableDistComp": true,
+        "mdiCore_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_x": [
+            0.0,
+            0.5,
+            1.0,
+            2.0
+        ],
+        "mdiCore_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_x": [
+            0.1,
+            1.0
+        ],
+        "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_y": [
+            3.0,
+            100.0
+        ],
+        "mdiCore_LatAMod_axis_x": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "mdiCore_LatAMod_axis_y": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "mdiCore_LateralDeviationSignum_axis_x": [
+            -0.25,
+            0.25
+        ],
+        "mdiCore_LateralDeviationSignum_axis_y": [
+            -1.0,
+            1.0
+        ],
+        "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_x": [
+            0.4,
+            2.5
+        ],
+        "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_y": [
+            1.0,
+            1.0
+        ],
+        "mdiCore_SteerTqOffsLgtVLim_axis_x": [
+            0.1,
+            0.28,
+            0.5,
+            0.7,
+            0.9
+        ],
+        "mdiCore_SteerTqOffsLgtVLim_axis_y": [
+            0.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+        ],
+        "mdiCore_SteerTqOffsSatnLim": 0.0,
+        "mdiCore_VehStateSclGrdtDec": 3.0,
+        "mdiCore_VehStateSclGrdtInc": 1.5,
+        "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToLatA_axis_x": [
+            -5.0,
+            -1.0,
+            -0.4,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToLatA_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToLatA_axis_x": [
+            -5.0,
+            -1.0,
+            -0.4,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToLatA_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdt_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_x": [
+            0.0,
+            0.2,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdt_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "mdiInputCond_FilTiConSteerTqOfs": 0.05,
+        "mdiScalingFactor_MaxDecGradient": 3.0,
+        "mdiScalingFactor_MaxIncGradient": 3.0,
+        "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            3.0
+        ],
+        "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_y": [
+            3.5,
+            3.5,
+            1.0,
+            0.0
+        ],
+        "mdiVehStateScl_AccDe_axis_x": [
+            0.15,
+            0.8,
+            2.0
+        ],
+        "mdiVehStateScl_AccDe_axis_y": [
+            0.0,
+            0.5,
+            0.6
+        ],
+        "mdiVehStateScl_JerkDe_axis_x": [
+            0.2,
+            0.75,
+            1.0
+        ],
+        "mdiVehStateScl_JerkDe_axis_y": [
+            0.0,
+            0.6,
+            0.6
+        ],
+        "mdiVehStateScl_MinDst_axis_x": [
+            -1.0,
+            0.0,
+            0.5
+        ],
+        "mdiVehStateScl_MinDst_axis_y": [
+            0.4,
+            0.4,
+            0.1
+        ],
+        "mdiVehStateScl_PosnDe_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "mdiVehStateScl_PosnDe_axis_y": [
+            0.0,
+            0.5,
+            0.5
+        ],
+        "mdiVehStateScl_VDe_axis_x": [
+            0.0,
+            0.525,
+            5.0
+        ],
+        "mdiVehStateScl_VDe_axis_y": [
+            0.0,
+            0.65,
+            0.65
+        ],
+        "mdiVehState_FilTiConAccDeToRef": 0.3,
+        "mdiVehState_FilTiConJerkDeToRef": 0.15,
+        "mdiVehState_FilTiConMinDstToBorder": 0.1,
+        "mdiVehState_FilTiConPosnDeToRef": 0.1,
+        "mdiVehState_FilTiConVDeToRef": 0.1,
+        "mdiVehState_MaxNumberPosConstr": 1,
+        "mdiVehState_MinDstInitThd": 0.2,
+        "mdiVehState_PredictionTimeForPosnDe": 0.7,
+        "mdiVehState_WeighConstraintCenterDistanceInDeviationSignum": 0.0,
+        "mdiVehState_c0InitThd": 1.0,
+        "yrcArbSteerFacTime_axis_x": [
+            0.0,
+            5.0,
+            10.0
+        ],
+        "yrcArbSteerFacTime_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcArbSteerFac_axis_x": [
+            0.0,
+            5.0,
+            10.0
+        ],
+        "yrcArbSteerFac_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcArbYawTorqueGainAdditional": 0.0,
+        "yrcFfGain_axis_x": [
+            0.1,
+            0.5,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcFfGain_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcFilTiConVehCrvt": 0.1,
+        "yrcIntGain_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcIntGain_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcMdlFitEnableGainEst": true,
+        "yrcPropGain_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcPropGain_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcSteerAgTarGrdtMaxTran_axis_x": [
+            0.101562,
+            0.203125,
+            1.70312,
+            10.0,
+            13.0
+        ],
+        "yrcSteerAgTarGrdtMaxTran_axis_y": [
+            0.017929,
+            0.0022888,
+            0.017929,
+            0.017929,
+            5.9999
+        ],
+        "yrcSteerAgTarGrdtMax_axis_x": [
+            0.101562,
+            0.203125,
+            1.70312,
+            10.0,
+            13.0
+        ],
+        "yrcSteerAgTarGrdtMax_axis_y": [
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            5.9999
+        ],
+        "yrcSteerAgTarMaxInt_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcSteerAgTarMaxInt_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcSteerAgTarMax_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcSteerAgTarMax_axis_y": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "yrcYawTorqueTarMax_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcYawTorqueTarMax_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ]
+    },
+    "drv_McamParam_SteeringAngleVariantLssComfort": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "fadeInScalingFactorGradient": 0.5,
+        "fadeInScalingFactorInitial": 1.0,
+        "fadeInSteerTqGradient": 5.0,
+        "fadeInSteerTqGradientDueToDrvrTq_axis_x": [
+            0.0,
+            3.0
+        ],
+        "fadeInSteerTqGradientDueToDrvrTq_axis_y": [
+            3.0,
+            3.0
+        ],
+        "fadeInSteerTqOffsInitial": 0.5,
+        "fadeOutJerk": 0.1,
+        "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_x": [
+            -50.0,
+            -1.0,
+            1.0,
+            50.0
+        ],
+        "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_y": [
+            1.0,
+            0.7,
+            0.7,
+            3.0
+        ],
+        "fadeOutSteerTqGradient": 3.5,
+        "mdiCore_CoSteerTqCurveInsideOutside_axis_x": [
+            -4.0,
+            -1.75,
+            -1.0,
+            0.0,
+            0.01,
+            1.75,
+            2.0
+        ],
+        "mdiCore_CoSteerTqCurveInsideOutside_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.2,
+            1.2
+        ],
+        "mdiCore_CoSteerTqLgtV_axis_x": [
+            0.0,
+            10.0,
+            30.0,
+            50.0,
+            100.0
+        ],
+        "mdiCore_CoSteerTqLgtV_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "mdiCore_CoSteerTqVehStateScl_axis_x": [
+            0.0,
+            0.3,
+            0.5,
+            0.7,
+            1.0,
+            1.001,
+            1.002
+        ],
+        "mdiCore_CoSteerTqVehStateScl_axis_y": [
+            1.0,
+            1.5,
+            1.9,
+            2.2,
+            2.5,
+            2.5,
+            2.5
+        ],
+        "mdiCore_EnableDistComp": false,
+        "mdiCore_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_x": [
+            0.0,
+            0.5,
+            1.0,
+            2.0
+        ],
+        "mdiCore_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_x": [
+            0.1,
+            1.0
+        ],
+        "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_y": [
+            3.0,
+            100.0
+        ],
+        "mdiCore_LatAMod_axis_x": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "mdiCore_LatAMod_axis_y": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "mdiCore_LateralDeviationSignum_axis_x": [
+            -0.25,
+            0.25
+        ],
+        "mdiCore_LateralDeviationSignum_axis_y": [
+            -1.0,
+            1.0
+        ],
+        "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_x": [
+            0.4,
+            2.5
+        ],
+        "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_y": [
+            1.0,
+            1.0
+        ],
+        "mdiCore_SteerTqOffsLgtVLim_axis_x": [
+            0.1,
+            0.28,
+            0.5,
+            0.7,
+            0.9
+        ],
+        "mdiCore_SteerTqOffsLgtVLim_axis_y": [
+            0.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+        ],
+        "mdiCore_SteerTqOffsSatnLim": 0.0,
+        "mdiCore_VehStateSclGrdtDec": 2.0,
+        "mdiCore_VehStateSclGrdtInc": 5.0,
+        "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToLatA_axis_x": [
+            -5.0,
+            -1.0,
+            -0.4,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToLatA_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToLatA_axis_x": [
+            -5.0,
+            -1.0,
+            -0.4,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToLatA_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdt_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_x": [
+            0.0,
+            0.2,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdt_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "mdiInputCond_FilTiConSteerTqOfs": 0.05,
+        "mdiScalingFactor_MaxDecGradient": 3.0,
+        "mdiScalingFactor_MaxIncGradient": 3.0,
+        "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            3.0
+        ],
+        "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_y": [
+            3.5,
+            3.5,
+            1.0,
+            0.0
+        ],
+        "mdiVehStateScl_AccDe_axis_x": [
+            0.15,
+            0.8,
+            2.0
+        ],
+        "mdiVehStateScl_AccDe_axis_y": [
+            0.0,
+            0.5,
+            0.6
+        ],
+        "mdiVehStateScl_JerkDe_axis_x": [
+            0.2,
+            0.75,
+            1.0
+        ],
+        "mdiVehStateScl_JerkDe_axis_y": [
+            0.0,
+            0.6,
+            0.6
+        ],
+        "mdiVehStateScl_MinDst_axis_x": [
+            -1.0,
+            0.0,
+            0.5
+        ],
+        "mdiVehStateScl_MinDst_axis_y": [
+            0.4,
+            0.4,
+            0.1
+        ],
+        "mdiVehStateScl_PosnDe_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "mdiVehStateScl_PosnDe_axis_y": [
+            0.0,
+            0.5,
+            0.5
+        ],
+        "mdiVehStateScl_VDe_axis_x": [
+            0.0,
+            0.525,
+            5.0
+        ],
+        "mdiVehStateScl_VDe_axis_y": [
+            0.0,
+            0.65,
+            0.65
+        ],
+        "mdiVehState_FilTiConAccDeToRef": 0.3,
+        "mdiVehState_FilTiConJerkDeToRef": 0.15,
+        "mdiVehState_FilTiConMinDstToBorder": 0.1,
+        "mdiVehState_FilTiConPosnDeToRef": 0.1,
+        "mdiVehState_FilTiConVDeToRef": 0.1,
+        "mdiVehState_MaxNumberPosConstr": 1,
+        "mdiVehState_MinDstInitThd": 0.2,
+        "mdiVehState_PredictionTimeForPosnDe": 0.0,
+        "mdiVehState_WeighConstraintCenterDistanceInDeviationSignum": 1.0,
+        "mdiVehState_c0InitThd": 1.0,
+        "yrcArbSteerFacTime_axis_x": [
+            0.0,
+            5.0,
+            10.0
+        ],
+        "yrcArbSteerFacTime_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcArbSteerFac_axis_x": [
+            0.0,
+            5.0,
+            10.0
+        ],
+        "yrcArbSteerFac_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcArbYawTorqueGainAdditional": 0.0,
+        "yrcFfGain_axis_x": [
+            0.1,
+            0.5,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcFfGain_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcFilTiConVehCrvt": 0.0,
+        "yrcIntGain_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcIntGain_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcMdlFitEnableGainEst": true,
+        "yrcPropGain_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcPropGain_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcSteerAgTarGrdtMaxTran_axis_x": [
+            0.101562,
+            0.203125,
+            1.70312,
+            10.0,
+            13.0
+        ],
+        "yrcSteerAgTarGrdtMaxTran_axis_y": [
+            0.017929,
+            0.0022888,
+            0.017929,
+            0.017929,
+            5.9999
+        ],
+        "yrcSteerAgTarGrdtMax_axis_x": [
+            0.101562,
+            0.203125,
+            1.70312,
+            10.0,
+            13.0
+        ],
+        "yrcSteerAgTarGrdtMax_axis_y": [
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            5.9999
+        ],
+        "yrcSteerAgTarMaxInt_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcSteerAgTarMaxInt_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcSteerAgTarMax_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcSteerAgTarMax_axis_y": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "yrcYawTorqueTarMax_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcYawTorqueTarMax_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ]
+    },
+    "drv_McamParam_SteeringAngleVariantLssEmergency": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "fadeInScalingFactorGradient": 0.5,
+        "fadeInScalingFactorInitial": 1.0,
+        "fadeInSteerTqGradient": 100.0,
+        "fadeInSteerTqGradientDueToDrvrTq_axis_x": [
+            0.0,
+            3.0
+        ],
+        "fadeInSteerTqGradientDueToDrvrTq_axis_y": [
+            3.0,
+            3.0
+        ],
+        "fadeInSteerTqOffsInitial": 0.5,
+        "fadeOutJerk": 0.1,
+        "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_x": [
+            -50.0,
+            -1.0,
+            1.0,
+            50.0
+        ],
+        "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_y": [
+            1.0,
+            0.7,
+            0.7,
+            3.0
+        ],
+        "fadeOutSteerTqGradient": 10.0,
+        "mdiCore_CoSteerTqCurveInsideOutside_axis_x": [
+            -4.0,
+            -1.75,
+            -1.0,
+            0.0,
+            0.01,
+            1.75,
+            2.0
+        ],
+        "mdiCore_CoSteerTqCurveInsideOutside_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.2,
+            1.2
+        ],
+        "mdiCore_CoSteerTqLgtV_axis_x": [
+            0.0,
+            10.0,
+            30.0,
+            50.0,
+            100.0
+        ],
+        "mdiCore_CoSteerTqLgtV_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "mdiCore_CoSteerTqVehStateScl_axis_x": [
+            0.0,
+            0.3,
+            0.5,
+            0.7,
+            1.0,
+            1.001,
+            1.002
+        ],
+        "mdiCore_CoSteerTqVehStateScl_axis_y": [
+            1.0,
+            1.5,
+            1.9,
+            2.2,
+            2.5,
+            2.5,
+            2.5
+        ],
+        "mdiCore_EnableDistComp": false,
+        "mdiCore_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_x": [
+            0.0,
+            0.5,
+            1.0,
+            2.0
+        ],
+        "mdiCore_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_x": [
+            0.1,
+            1.0
+        ],
+        "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_y": [
+            3.0,
+            100.0
+        ],
+        "mdiCore_LatAMod_axis_x": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "mdiCore_LatAMod_axis_y": [
+            -10.0,
+            0.0,
+            10.0
+        ],
+        "mdiCore_LateralDeviationSignum_axis_x": [
+            -0.25,
+            0.25
+        ],
+        "mdiCore_LateralDeviationSignum_axis_y": [
+            -1.0,
+            1.0
+        ],
+        "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_x": [
+            0.4,
+            2.5
+        ],
+        "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_y": [
+            1.0,
+            1.0
+        ],
+        "mdiCore_SteerTqOffsLgtVLim_axis_x": [
+            0.1,
+            0.28,
+            0.5,
+            0.7,
+            0.9
+        ],
+        "mdiCore_SteerTqOffsLgtVLim_axis_y": [
+            0.0,
+            6.0,
+            6.0,
+            6.0,
+            6.0
+        ],
+        "mdiCore_SteerTqOffsSatnLim": 1.0,
+        "mdiCore_VehStateSclGrdtDec": 2.0,
+        "mdiCore_VehStateSclGrdtInc": 5.0,
+        "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToLatA_axis_x": [
+            -5.0,
+            -1.0,
+            -0.4,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_CorridorDueToLatA_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToLatA_axis_x": [
+            -5.0,
+            -1.0,
+            -0.4,
+            0.4,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdtLim_GradientDueToLatA_axis_y": [
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+        ],
+        "mdiCorrGrdt_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_x": [
+            0.0,
+            0.2,
+            1.0,
+            5.0
+        ],
+        "mdiCorrGrdt_FilTiConSteerTqDrvrAbsDecDueToVDe_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "mdiInputCond_FilTiConSteerTqOfs": 0.0,
+        "mdiScalingFactor_MaxDecGradient": 3.0,
+        "mdiScalingFactor_MaxIncGradient": 3.0,
+        "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_x": [
+            0.0,
+            0.4,
+            1.0,
+            3.0
+        ],
+        "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_y": [
+            3.5,
+            3.5,
+            1.0,
+            0.0
+        ],
+        "mdiVehStateScl_AccDe_axis_x": [
+            0.15,
+            0.8,
+            2.0
+        ],
+        "mdiVehStateScl_AccDe_axis_y": [
+            0.0,
+            0.5,
+            0.6
+        ],
+        "mdiVehStateScl_JerkDe_axis_x": [
+            0.2,
+            0.75,
+            1.0
+        ],
+        "mdiVehStateScl_JerkDe_axis_y": [
+            0.0,
+            0.6,
+            0.6
+        ],
+        "mdiVehStateScl_MinDst_axis_x": [
+            -1.0,
+            0.0,
+            0.5
+        ],
+        "mdiVehStateScl_MinDst_axis_y": [
+            0.4,
+            0.4,
+            0.1
+        ],
+        "mdiVehStateScl_PosnDe_axis_x": [
+            0.0,
+            0.5,
+            1.0
+        ],
+        "mdiVehStateScl_PosnDe_axis_y": [
+            0.0,
+            0.5,
+            0.5
+        ],
+        "mdiVehStateScl_VDe_axis_x": [
+            0.0,
+            0.525,
+            5.0
+        ],
+        "mdiVehStateScl_VDe_axis_y": [
+            0.0,
+            0.65,
+            0.65
+        ],
+        "mdiVehState_FilTiConAccDeToRef": 0.3,
+        "mdiVehState_FilTiConJerkDeToRef": 0.15,
+        "mdiVehState_FilTiConMinDstToBorder": 0.1,
+        "mdiVehState_FilTiConPosnDeToRef": 0.1,
+        "mdiVehState_FilTiConVDeToRef": 0.1,
+        "mdiVehState_MaxNumberPosConstr": 1,
+        "mdiVehState_MinDstInitThd": 0.2,
+        "mdiVehState_PredictionTimeForPosnDe": 0.0,
+        "mdiVehState_WeighConstraintCenterDistanceInDeviationSignum": 0.0,
+        "mdiVehState_c0InitThd": 1.0,
+        "yrcArbSteerFacTime_axis_x": [
+            0.0,
+            5.0,
+            10.0
+        ],
+        "yrcArbSteerFacTime_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcArbSteerFac_axis_x": [
+            0.0,
+            5.0,
+            10.0
+        ],
+        "yrcArbSteerFac_axis_y": [
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcArbYawTorqueGainAdditional": 0.0,
+        "yrcFfGain_axis_x": [
+            0.1,
+            0.5,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcFfGain_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "yrcFilTiConVehCrvt": 0.0,
+        "yrcIntGain_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcIntGain_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcMdlFitEnableGainEst": true,
+        "yrcPropGain_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcPropGain_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcSteerAgTarGrdtMaxTran_axis_x": [
+            0.101562,
+            0.203125,
+            1.70312,
+            10.0,
+            13.0
+        ],
+        "yrcSteerAgTarGrdtMaxTran_axis_y": [
+            0.017929,
+            0.0022888,
+            0.017929,
+            0.017929,
+            5.9999
+        ],
+        "yrcSteerAgTarGrdtMax_axis_x": [
+            0.101562,
+            0.203125,
+            1.70312,
+            10.0,
+            13.0
+        ],
+        "yrcSteerAgTarGrdtMax_axis_y": [
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            5.9999
+        ],
+        "yrcSteerAgTarMaxInt_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcSteerAgTarMaxInt_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "yrcSteerAgTarMax_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcSteerAgTarMax_axis_y": [
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
+        ],
+        "yrcYawTorqueTarMax_axis_x": [
+            0.5,
+            1.0,
+            20.0,
+            30.0,
+            50.0
+        ],
+        "yrcYawTorqueTarMax_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ]
+    },
+    "drv_McamParam_SteeringTorque": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "sacAssistInvAssistMaxInaccuracy": 0.0,
+        "sacBiquadA1SteerAgGrdtInput": -1.307,
+        "sacBiquadA1SteerAgSpeedFfTarget": -1.647,
+        "sacBiquadA2SteerAgGrdtInput": 0.4918,
+        "sacBiquadA2SteerAgSpeedFfTarget": 0.7009,
+        "sacBiquadB1SteerAgGrdtInput": 2.0,
+        "sacBiquadB1SteerAgSpeedFfTarget": 2.0,
+        "sacBiquadB2SteerAgGrdtInput": 1.0,
+        "sacBiquadB2SteerAgSpeedFfTarget": 1.0,
+        "sacBiquadGainSteerAgGrdtInput": 0.04613,
+        "sacBiquadGainSteerAgSpeedFfTarget": 0.01336,
+        "sacDbndDampgSteerAgSpeed": 0.002,
+        "sacDbndFfSteerAgSpeed": 0.0,
+        "sacDbndFricSteerAgSpeed": 0.0003,
+        "sacDiffGainSteerAgSpeedCtrl": 0.0,
+        "sacDiffGainSteerAngleCtrl": 0.1125,
+        "sacDrvrSteerTqGrdtThd": 10.0,
+        "sacDrvrSteerTqThd": 0.5,
+        "sacEpsMotorGearRatio": 1.0,
+        "sacEpsPfArchType": "EpsTbtCoordination",
+        "sacFfGainAxle": 0.0,
+        "sacFfGainFricDrvrActv": 1.0,
+        "sacFfGainFricDrvrPas": 1.0,
+        "sacFfGainSteerAngleCtrl": 0.2,
+        "sacFfWhlAg2SteerTq_axis_x": [
+            -0.056,
+            -0.037,
+            -0.026,
+            -0.018,
+            -0.011,
+            -0.007,
+            -0.004,
+            0.0,
+            0.004,
+            0.007,
+            0.011,
+            0.018,
+            0.026,
+            0.037,
+            0.056
+        ],
+        "sacFfWhlAg2SteerTq_axis_y": [
+            8.33,
+            13.9,
+            27.8,
+            36.11
+        ],
+        "sacFfWhlAg2SteerTq_axis_z": [
+            -1.3485,
+            -2.0239,
+            -3.4798,
+            -5.5,
+            -1.0493,
+            -1.2154,
+            -1.8603,
+            -4.2847,
+            -0.8301,
+            -0.9771,
+            -1.3168,
+            -2.2049,
+            -0.664,
+            -0.7841,
+            -0.9357,
+            -1.4398,
+            -0.5619,
+            -0.6494,
+            -0.7301,
+            -0.9251,
+            -0.4873,
+            -0.5732,
+            -0.6364,
+            -0.6056,
+            -0.4254,
+            -0.4944,
+            -0.5007,
+            -0.3193,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.1452,
+            0.1993,
+            0.2253,
+            0.2767,
+            0.2002,
+            0.2825,
+            0.3001,
+            0.462,
+            0.3355,
+            0.4406,
+            0.4764,
+            0.6912,
+            0.4683,
+            0.6426,
+            0.8175,
+            0.9706,
+            0.7234,
+            0.9209,
+            1.3221,
+            1.4719,
+            0.8899,
+            1.1806,
+            2.1258,
+            2.3958,
+            1.0555,
+            2.0136,
+            5.4824,
+            5.4779
+        ],
+        "sacFilTiConDPartSteerAgSpeedCtrl": 0.03,
+        "sacFilTiConDPartSteerAngleCtrl": 0.03,
+        "sacFilTiConDampgTq": 0.1,
+        "sacFilTiConDrvrSteerTqGrdt": 0.1,
+        "sacGainDampgDrvrActv": 1.0,
+        "sacGainDampgDrvrPas": 0.0,
+        "sacIntGainSteerAgSpeedCtrl": 11.25,
+        "sacPropGainSteerAgSpeedCtrl": 1.5,
+        "sacPropGainSteerAngleCtrl": 15.0,
+        "sacRlsActiveDuringDriverInteraction": true,
+        "sacRlsDefaultSteerTorqueOffset": 0.0,
+        "sacRlsDefaultStiffness": 10.0,
+        "sacRlsFfGain": 1.0,
+        "sacRlsFilTiConSteerAgA": 0.01,
+        "sacRlsFilTiConSteerTqInput": 0.05,
+        "sacRlsForgettingFactor": 0.998888,
+        "sacRlsMaxDampingParameter": 1000.0,
+        "sacRlsMaxInertiaParameter": 1000.0,
+        "sacRlsMaxSteerTorqueOffsetParameter": 8.0,
+        "sacRlsMaxStiffnessParameter": 1000.0,
+        "sacRlsWeighParamVsEstimr_axis_x": [
+            0.0,
+            1.0,
+            5.0,
+            10000.0
+        ],
+        "sacRlsWeighParamVsEstimr_axis_y": [
+            0.0,
+            0.01,
+            0.98,
+            1.0
+        ],
+        "sacSclPreservedISteerAgSpeedCtrl": 0.0,
+        "sacSteerAgTarGrdtMax": 0.05,
+        "sacdebounceTimeDrvrActvThd": 0.1,
+        "sacdebounceTimeDrvrPasThd": 0.15,
+        "steeringTorqueCalibrationProfile_axis_x": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0
+        ],
+        "steeringTorqueCalibrationProfile_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "steeringTorqueCalibrationSineAmp": 0.0,
+        "steeringTorqueCalibrationSineFreq": 0.0,
+        "steeringTorqueCalibrationType": "SteeringTorqueCalibrationOff",
+        "steeringTorqueCycleTime": 0.01
+    },
+    "drv_McamParam_SteeringTorqueVariant": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "sacAssist_V0_axis_x": [
+            0.0,
+            0.21191,
+            1.4297,
+            2.2109,
+            2.8769,
+            4.4209,
+            5.7061,
+            6.6318,
+            7.2529,
+            7.999
+        ],
+        "sacAssist_V0_axis_y": [
+            0.0,
+            0.05308,
+            0.79014,
+            1.4278,
+            2.0797,
+            3.7247,
+            5.017,
+            5.6447,
+            5.919,
+            6.1399
+        ],
+        "sacAssist_V1_axis_x": [
+            0.0,
+            0.21191,
+            1.4297,
+            2.2109,
+            2.8769,
+            4.4209,
+            5.7061,
+            6.7695,
+            7.2529,
+            7.999
+        ],
+        "sacAssist_V1_axis_y": [
+            0.0,
+            0.046247,
+            0.53428,
+            0.91024,
+            1.2829,
+            2.5616,
+            4.0697,
+            5.3237,
+            5.7032,
+            6.1399
+        ],
+        "sacAssist_V2_axis_x": [
+            0.0,
+            0.21191,
+            1.4297,
+            2.2109,
+            2.8769,
+            4.4209,
+            5.7061,
+            7.2529,
+            7.6406,
+            7.999
+        ],
+        "sacAssist_V2_axis_y": [
+            0.0,
+            0.042341,
+            0.34385,
+            0.59872,
+            0.83559,
+            1.9454,
+            2.9574,
+            4.8917,
+            5.5018,
+            6.1399
+        ],
+        "sacAssist_V3_axis_x": [
+            0.0,
+            0.21191,
+            1.4277,
+            2.2109,
+            2.8769,
+            4.4209,
+            5.7061,
+            7.2529,
+            7.6406,
+            7.999
+        ],
+        "sacAssist_V3_axis_y": [
+            0.0,
+            0.032575,
+            0.28607,
+            0.47372,
+            0.60609,
+            1.2013,
+            1.7474,
+            3.2979,
+            3.8162,
+            4.3254
+        ],
+        "sacAssist_V4_axis_x": [
+            0.0,
+            0.21191,
+            1.4297,
+            2.2109,
+            2.8769,
+            4.4209,
+            5.7061,
+            7.2529,
+            7.6406,
+            7.999
+        ],
+        "sacAssist_V4_axis_y": [
+            0.0,
+            0.018903,
+            0.22275,
+            0.38778,
+            0.46938,
+            0.78721,
+            1.1537,
+            2.5157,
+            2.9891,
+            3.4612
+        ],
+        "sacAssist_V5_axis_x": [
+            0.0,
+            0.21191,
+            1.4297,
+            2.2109,
+            2.8769,
+            4.4209,
+            5.7061,
+            7.2529,
+            7.6406,
+            7.999
+        ],
+        "sacAssist_V5_axis_y": [
+            0.0,
+            0.018903,
+            0.2169,
+            0.37118,
+            0.44984,
+            0.67881,
+            1.0492,
+            2.338,
+            2.7781,
+            3.1389
+        ],
+        "sacAssist_VelocityPoints": [
+            0.0,
+            4.2,
+            13.99,
+            27.88,
+            69.2,
+            69.4
+        ],
+        "sacFfFrictionDynamicsScaling": 20.0,
+        "sacRlsV2FfGain_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacRlsV2FfGain_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "sacSteerTqGrdtMaxTran": 3.0,
+        "sacSteerTqGrdtMax_axis_x": [
+            0.0,
+            8.3,
+            13.9,
+            27.8,
+            36.1
+        ],
+        "sacSteerTqGrdtMax_axis_y": [
+            90.0,
+            90.0,
+            90.0,
+            90.0,
+            90.0
+        ],
+        "sacV2DampgCoeff_axis_x": [
+            0.0,
+            8.0,
+            18.0,
+            27.0,
+            35.0,
+            50.0
+        ],
+        "sacV2DampgCoeff_axis_y": [
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0,
+            5.0
+        ],
+        "sacV2DiffGainSteerAgSpeedCtrl_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            36.0,
+            46.0,
+            56.0,
+            66.0
+        ],
+        "sacV2DiffGainSteerAgSpeedCtrl_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "sacV2DiffGainSteerAngleCtrl_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacV2DiffGainSteerAngleCtrl_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "sacV2FfGainAxle_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacV2FfGainAxle_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "sacV2FfGainSteerAngleCtrl_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacV2FfGainSteerAngleCtrl_axis_y": [
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "sacV2IntGainSteerAgSpeedCtrl_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacV2IntGainSteerAgSpeedCtrl_axis_y": [
+            0.6,
+            0.8,
+            0.9,
+            1.0,
+            1.2,
+            1.3,
+            1.3,
+            1.3,
+            1.3,
+            1.3
+        ],
+        "sacV2MaxFfCoulombFricTq_axis_x": [
+            0.0,
+            8.0,
+            18.0,
+            27.0,
+            35.0,
+            50.0
+        ],
+        "sacV2MaxFfCoulombFricTq_axis_y": [
+            0.01001,
+            0.080078,
+            0.11011,
+            0.11011,
+            0.11011,
+            0.11011
+        ],
+        "sacV2MaxIntPartSteerAgSpeedCtrl_axis_x": [
+            0.0,
+            8.0,
+            18.0,
+            27.0,
+            35.0,
+            50.0
+        ],
+        "sacV2MaxIntPartSteerAgSpeedCtrl_axis_y": [
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4
+        ],
+        "sacV2PropGainSteerAgSpeedCtrl_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacV2PropGainSteerAgSpeedCtrl_axis_y": [
+            0.5,
+            0.6,
+            0.8,
+            0.8,
+            1.0,
+            1.4,
+            1.4,
+            1.4,
+            1.4,
+            1.4
+        ],
+        "sacV2PropGainSteerAngleCtrl_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacV2PropGainSteerAngleCtrl_axis_y": [
+            0.5,
+            0.5,
+            0.7,
+            0.8,
+            0.8,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "steeringTorqueBrakeSystemStatusCycleThreshold": 50
+    },
+    "drv_McamParam_SteeringTorqueVariantAes": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "sacRlsV2FfGain_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacRlsV2FfGain_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "sacSteerTqGrdtMaxTran": 10.0,
+        "sacSteerTqGrdtMax_axis_x": [
+            0.0,
+            8.3,
+            13.9,
+            27.8,
+            36.1
+        ],
+        "sacSteerTqGrdtMax_axis_y": [
+            90.0,
+            90.0,
+            90.0,
+            90.0,
+            90.0
+        ],
+        "sacV2FfGainAxle_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacV2FfGainAxle_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "sacV2FfGainSteerAngleCtrl_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacV2FfGainSteerAngleCtrl_axis_y": [
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "drv_McamParam_SteeringTorqueVariantAlc": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "sacRlsV2FfGain_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacRlsV2FfGain_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "sacSteerTqGrdtMaxTran": 3.0,
+        "sacSteerTqGrdtMax_axis_x": [
+            0.0,
+            8.3,
+            13.9,
+            27.8,
+            36.1
+        ],
+        "sacSteerTqGrdtMax_axis_y": [
+            90.0,
+            90.0,
+            90.0,
+            90.0,
+            90.0
+        ],
+        "sacV2FfGainAxle_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacV2FfGainAxle_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "sacV2FfGainSteerAngleCtrl_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacV2FfGainSteerAngleCtrl_axis_y": [
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "drv_McamParam_SteeringTorqueVariantEss": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "sacRlsV2FfGain_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacRlsV2FfGain_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "sacSteerTqGrdtMaxTran": 10.0,
+        "sacSteerTqGrdtMax_axis_x": [
+            0.0,
+            8.3,
+            13.9,
+            27.8,
+            36.1
+        ],
+        "sacSteerTqGrdtMax_axis_y": [
+            90.0,
+            90.0,
+            90.0,
+            90.0,
+            90.0
+        ],
+        "sacV2FfGainAxle_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacV2FfGainAxle_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "sacV2FfGainSteerAngleCtrl_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacV2FfGainSteerAngleCtrl_axis_y": [
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "drv_McamParam_SteeringTorqueVariantLks": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "sacRlsV2FfGain_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacRlsV2FfGain_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "sacSteerTqGrdtMaxTran": 3.0,
+        "sacSteerTqGrdtMax_axis_x": [
+            0.0,
+            8.3,
+            13.9,
+            27.8,
+            36.1
+        ],
+        "sacSteerTqGrdtMax_axis_y": [
+            90.0,
+            90.0,
+            90.0,
+            90.0,
+            90.0
+        ],
+        "sacV2FfGainAxle_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacV2FfGainAxle_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "sacV2FfGainSteerAngleCtrl_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacV2FfGainSteerAngleCtrl_axis_y": [
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "drv_McamParam_SteeringTorqueVariantLssComfort": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "sacRlsV2FfGain_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacRlsV2FfGain_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "sacSteerTqGrdtMaxTran": 7.0,
+        "sacSteerTqGrdtMax_axis_x": [
+            0.0,
+            8.3,
+            13.9,
+            27.8,
+            36.1
+        ],
+        "sacSteerTqGrdtMax_axis_y": [
+            90.0,
+            90.0,
+            90.0,
+            90.0,
+            90.0
+        ],
+        "sacV2FfGainAxle_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacV2FfGainAxle_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "sacV2FfGainSteerAngleCtrl_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacV2FfGainSteerAngleCtrl_axis_y": [
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "drv_McamParam_SteeringTorqueVariantLssEmergency": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "sacRlsV2FfGain_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacRlsV2FfGain_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "sacSteerTqGrdtMaxTran": 100.0,
+        "sacSteerTqGrdtMax_axis_x": [
+            0.0,
+            8.3,
+            13.9,
+            27.8,
+            36.1
+        ],
+        "sacSteerTqGrdtMax_axis_y": [
+            90.0,
+            90.0,
+            90.0,
+            90.0,
+            90.0
+        ],
+        "sacV2FfGainAxle_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacV2FfGainAxle_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "sacV2FfGainSteerAngleCtrl_axis_x": [
+            0.0,
+            4.16,
+            8.33,
+            13.88,
+            20.0,
+            26.0,
+            33.0,
+            38.0,
+            56.0,
+            66.0
+        ],
+        "sacV2FfGainSteerAngleCtrl_axis_y": [
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            0.9,
+            1.0,
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ]
+    },
+    "drv_McamParam_TrajCtrlReqSel": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "doForward1PLimit": true,
+        "doForward1PTarget": true,
+        "doForwardODEmgComfortLimit": true,
+        "doForwardODEmgLimitEmergency": true,
+        "doForwardODEmgTargetComfort": true,
+        "is1PAssistedAccelerationLimiterPowertrainControlDisabled": false,
+        "isDrivingAEBPowertrainControlDisabled": false
+    },
+    "drv_McamParam_TrcLat": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "trcLatCycleTime": 0.02,
+        "trcLatDDGainRef": 1.0,
+        "trcLatDGainRef": 1.0,
+        "trcLatDeltaAyFreezeThreshold": 1.0,
+        "trcLatIGainRef": 1.0,
+        "trcLatIPartVegoMin": 1.0,
+        "trcLatInvDynPt2StationaryGain": 1.0,
+        "trcLatPGainRef": 1.0,
+        "trcLatPGainReleLat_axis_x": [
+            0.0,
+            0.25,
+            0.5,
+            0.75
+        ],
+        "trcLatPGainReleLat_axis_y": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+        ],
+        "trcLatVegoMin": 10.0
+    },
+    "drv_McamParam_TrcLatVariant": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "trcLatDDGainRelVel_axis_x": [
+            0.0,
+            0.5,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            30.0,
+            60.0
+        ],
+        "trcLatDDGainRelVel_axis_y": [
+            0.01,
+            0.01,
+            0.01,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4
+        ],
+        "trcLatDGainRelVel_axis_x": [
+            0.0,
+            0.5,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            30.0,
+            50.0
+        ],
+        "trcLatDGainRelVel_axis_y": [
+            2.1,
+            2.1,
+            2.1,
+            2.1,
+            2.4,
+            2.4,
+            2.4,
+            2.1
+        ],
+        "trcLatFBPreviewDistance_axis_x": [
+            10.0,
+            15.0,
+            25.0,
+            35.0
+        ],
+        "trcLatFBPreviewDistance_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "trcLatIGainRelVel_axis_x": [
+            0.0,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            25.0,
+            33.0,
+            60.0
+        ],
+        "trcLatIGainRelVel_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.3,
+            0.3,
+            0.2,
+            0.2
+        ],
+        "trcLatIPartLim_axis_x": [
+            0.0,
+            15.0,
+            30.0,
+            50.0
+        ],
+        "trcLatIPartLim_axis_y": [
+            0.0,
+            0.3,
+            0.3,
+            0.3
+        ],
+        "trcLatInvDynPt2Omega0FactorTurnIn": 0.9,
+        "trcLatInvDynPt2Omega0FactorTurnOut": 1.1,
+        "trcLatInvDynPt2Omega0_axis_x": [
+            0.0,
+            15.0,
+            30.0,
+            40.0
+        ],
+        "trcLatInvDynPt2Omega0_axis_y": [
+            20.0,
+            7.0,
+            7.0,
+            7.0
+        ],
+        "trcLatLimitJerkFeedForwardTurnIn": 2.0,
+        "trcLatLimitJerkFeedForwardTurnOut": 2.0,
+        "trcLatLimitJerkTotal": 1000.0,
+        "trcLatLimitTargetCurvatureGradient": 0.02,
+        "trcLatPGainRelVel_axis_x": [
+            0.0,
+            0.5,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            30.0,
+            50.0
+        ],
+        "trcLatPGainRelVel_axis_y": [
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            2.0,
+            2.0,
+            2.0,
+            1.5
+        ],
+        "trcLatSideSlipAngleGradient": 0.004,
+        "trcLatTimeDelay": 0.05
+    },
+    "drv_McamParam_TrcLatVariantAes": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "trcLatDDGainRelVel_axis_x": [
+            0.0,
+            0.5,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            30.0,
+            60.0
+        ],
+        "trcLatDDGainRelVel_axis_y": [
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.35
+        ],
+        "trcLatDGainRelVel_axis_x": [
+            0.0,
+            0.5,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            30.0,
+            60.0
+        ],
+        "trcLatDGainRelVel_axis_y": [
+            2.5,
+            2.5,
+            2.5,
+            2.5,
+            2.5,
+            2.5,
+            2.5,
+            2.5
+        ],
+        "trcLatFBPreviewDistance_axis_x": [
+            0.0,
+            15.0,
+            30.0,
+            50.0
+        ],
+        "trcLatFBPreviewDistance_axis_y": [
+            0.0,
+            1.5,
+            3.0,
+            5.0
+        ],
+        "trcLatIGainRelVel_axis_x": [
+            0.0,
+            0.5,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            30.0,
+            60.0
+        ],
+        "trcLatIGainRelVel_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "trcLatIPartLim_axis_x": [
+            0.0,
+            15.0,
+            30.0,
+            50.0
+        ],
+        "trcLatIPartLim_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "trcLatInvDynPt2Omega0FactorTurnIn": 1.0,
+        "trcLatInvDynPt2Omega0FactorTurnOut": 1.0,
+        "trcLatInvDynPt2Omega0_axis_x": [
+            15.0,
+            25.0,
+            35.0,
+            60.0
+        ],
+        "trcLatInvDynPt2Omega0_axis_y": [
+            8.75,
+            8.75,
+            8.75,
+            8.75
+        ],
+        "trcLatLimitJerkFeedForwardTurnIn": 1000.0,
+        "trcLatLimitJerkFeedForwardTurnOut": 1000.0,
+        "trcLatLimitJerkTotal": 1000.0,
+        "trcLatLimitTargetCurvatureGradient": 100.0,
+        "trcLatPGainRelVel_axis_x": [
+            0.0,
+            0.5,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            30.0,
+            60.0
+        ],
+        "trcLatPGainRelVel_axis_y": [
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+        ],
+        "trcLatSideSlipAngleGradient": 0.004,
+        "trcLatTimeDelay": 0.05
+    },
+    "drv_McamParam_TrcLatVariantAlc": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "trcLatDDGainRelVel_axis_x": [
+            0.0,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            25.0,
+            33.0,
+            60.0
+        ],
+        "trcLatDDGainRelVel_axis_y": [
+            0.01,
+            0.01,
+            0.01,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4
+        ],
+        "trcLatDGainRelVel_axis_x": [
+            0.0,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            25.0,
+            33.0,
+            50.0
+        ],
+        "trcLatDGainRelVel_axis_y": [
+            2.1,
+            2.1,
+            2.1,
+            2.1,
+            2.4,
+            2.4,
+            2.4,
+            2.1
+        ],
+        "trcLatFBPreviewDistance_axis_x": [
+            10.0,
+            15.0,
+            25.0,
+            35.0
+        ],
+        "trcLatFBPreviewDistance_axis_y": [
+            0.5,
+            1.2,
+            2.5,
+            5.0
+        ],
+        "trcLatIGainRelVel_axis_x": [
+            0.0,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            25.0,
+            33.0,
+            60.0
+        ],
+        "trcLatIGainRelVel_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.3,
+            0.3,
+            0.2,
+            0.2
+        ],
+        "trcLatIPartLim_axis_x": [
+            0.0,
+            15.0,
+            30.0,
+            50.0
+        ],
+        "trcLatIPartLim_axis_y": [
+            0.0,
+            0.3,
+            0.3,
+            0.3
+        ],
+        "trcLatInvDynPt2Omega0FactorTurnIn": 0.9,
+        "trcLatInvDynPt2Omega0FactorTurnOut": 1.1,
+        "trcLatInvDynPt2Omega0_axis_x": [
+            0.0,
+            15.0,
+            30.0,
+            40.0
+        ],
+        "trcLatInvDynPt2Omega0_axis_y": [
+            20.0,
+            7.0,
+            7.0,
+            7.0
+        ],
+        "trcLatLimitJerkFeedForwardTurnIn": 1.25,
+        "trcLatLimitJerkFeedForwardTurnOut": 1.25,
+        "trcLatLimitJerkTotal": 4.0,
+        "trcLatLimitTargetCurvatureGradient": 0.02,
+        "trcLatPGainRelVel_axis_x": [
+            0.0,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            25.0,
+            33.0,
+            50.0
+        ],
+        "trcLatPGainRelVel_axis_y": [
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            2.0,
+            2.0,
+            2.0,
+            1.5
+        ],
+        "trcLatSideSlipAngleGradient": 0.004,
+        "trcLatTimeDelay": 0.05
+    },
+    "drv_McamParam_TrcLatVariantEss": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "trcLatDDGainRelVel_axis_x": [
+            0.0,
+            0.5,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            30.0,
+            60.0
+        ],
+        "trcLatDDGainRelVel_axis_y": [
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.35,
+            0.35
+        ],
+        "trcLatDGainRelVel_axis_x": [
+            0.0,
+            0.5,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            30.0,
+            60.0
+        ],
+        "trcLatDGainRelVel_axis_y": [
+            2.5,
+            2.5,
+            2.5,
+            2.5,
+            2.5,
+            2.5,
+            2.5,
+            2.5
+        ],
+        "trcLatFBPreviewDistance_axis_x": [
+            0.0,
+            15.0,
+            30.0,
+            50.0
+        ],
+        "trcLatFBPreviewDistance_axis_y": [
+            0.0,
+            1.5,
+            3.0,
+            5.0
+        ],
+        "trcLatIGainRelVel_axis_x": [
+            0.0,
+            0.5,
+            1.0,
+            2.0,
+            5.0,
+            10.0,
+            30.0,
+            60.0
+        ],
+        "trcLatIGainRelVel_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "trcLatIPartLim_axis_x": [
+            0.0,
+            15.0,
+            30.0,
+            50.0
+        ],
+        "trcLatIPartLim_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+        ],
+        "trcLatInvDynPt2Omega0FactorTurnIn": 0.9,
+        "trcLatInvDynPt2Omega0FactorTurnOut": 1.1,
+        "trcLatInvDynPt2Omega0_axis_x": [
+            10.0,
+            20.0,
+            35.0,
+            60.0
+        ],
+        "trcLatInvDynPt2Omega0_axis_y": [
+            12.0,
+            12.0,
+            12.0,
+            12.0
+        ],
+        "trcLatLimitJerkFeedForwardTurnIn": 1000.0,
+        "trcLatLimitJerkFeedForwardTurnOut": 1000.0,
+        "trcLatLimitJerkTotal": 1000.0,
+        "trcLatLimitTargetCurvatureGradient": 100.0,
+        "trcLatPGainRelVel_axis_x": [
+            0.0,
+            0.5,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            30.0,
+            60.0
+        ],
+        "trcLatPGainRelVel_axis_y": [
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0,
+            2.0
+        ],
+        "trcLatSideSlipAngleGradient": 0.004,
+        "trcLatTimeDelay": 0.05
+    },
+    "drv_McamParam_TrcLatVariantLks": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "trcLatDDGainRelVel_axis_x": [
+            0.0,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            25.0,
+            33.0,
+            60.0
+        ],
+        "trcLatDDGainRelVel_axis_y": [
+            0.01,
+            0.01,
+            0.01,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4
+        ],
+        "trcLatDGainRelVel_axis_x": [
+            0.0,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            25.0,
+            33.0,
+            50.0
+        ],
+        "trcLatDGainRelVel_axis_y": [
+            2.1,
+            2.1,
+            2.1,
+            2.1,
+            2.4,
+            2.4,
+            2.4,
+            2.1
+        ],
+        "trcLatFBPreviewDistance_axis_x": [
+            10.0,
+            15.0,
+            25.0,
+            35.0
+        ],
+        "trcLatFBPreviewDistance_axis_y": [
+            0.5,
+            1.2,
+            2.5,
+            5.0
+        ],
+        "trcLatIGainRelVel_axis_x": [
+            0.0,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            25.0,
+            33.0,
+            60.0
+        ],
+        "trcLatIGainRelVel_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.3,
+            0.3,
+            0.2,
+            0.2
+        ],
+        "trcLatIPartLim_axis_x": [
+            0.0,
+            15.0,
+            30.0,
+            50.0
+        ],
+        "trcLatIPartLim_axis_y": [
+            0.0,
+            0.3,
+            0.3,
+            0.3
+        ],
+        "trcLatInvDynPt2Omega0FactorTurnIn": 0.9,
+        "trcLatInvDynPt2Omega0FactorTurnOut": 1.1,
+        "trcLatInvDynPt2Omega0_axis_x": [
+            0.0,
+            15.0,
+            30.0,
+            40.0
+        ],
+        "trcLatInvDynPt2Omega0_axis_y": [
+            20.0,
+            7.0,
+            7.0,
+            7.0
+        ],
+        "trcLatLimitJerkFeedForwardTurnIn": 2.0,
+        "trcLatLimitJerkFeedForwardTurnOut": 2.0,
+        "trcLatLimitJerkTotal": 4.0,
+        "trcLatLimitTargetCurvatureGradient": 0.02,
+        "trcLatPGainRelVel_axis_x": [
+            0.0,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            25.0,
+            33.0,
+            50.0
+        ],
+        "trcLatPGainRelVel_axis_y": [
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            2.0,
+            2.0,
+            2.0,
+            1.5
+        ],
+        "trcLatSideSlipAngleGradient": 0.004,
+        "trcLatTimeDelay": 0.05
+    },
+    "drv_McamParam_TrcLatVariantLssComfort": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "trcLatDDGainRelVel_axis_x": [
+            0.0,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            25.0,
+            33.0,
+            60.0
+        ],
+        "trcLatDDGainRelVel_axis_y": [
+            0.01,
+            0.01,
+            0.01,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4
+        ],
+        "trcLatDGainRelVel_axis_x": [
+            0.0,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            25.0,
+            33.0,
+            50.0
+        ],
+        "trcLatDGainRelVel_axis_y": [
+            2.1,
+            2.1,
+            2.1,
+            2.1,
+            2.4,
+            2.4,
+            2.4,
+            2.1
+        ],
+        "trcLatFBPreviewDistance_axis_x": [
+            10.0,
+            15.0,
+            25.0,
+            35.0
+        ],
+        "trcLatFBPreviewDistance_axis_y": [
+            0.5,
+            1.2,
+            2.5,
+            5.0
+        ],
+        "trcLatIGainRelVel_axis_x": [
+            0.0,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            25.0,
+            33.0,
+            60.0
+        ],
+        "trcLatIGainRelVel_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.3,
+            0.3,
+            0.2,
+            0.2
+        ],
+        "trcLatIPartLim_axis_x": [
+            0.0,
+            15.0,
+            30.0,
+            50.0
+        ],
+        "trcLatIPartLim_axis_y": [
+            0.0,
+            0.3,
+            0.3,
+            0.3
+        ],
+        "trcLatInvDynPt2Omega0FactorTurnIn": 1.0,
+        "trcLatInvDynPt2Omega0FactorTurnOut": 1.0,
+        "trcLatInvDynPt2Omega0_axis_x": [
+            0.0,
+            15.0,
+            30.0,
+            40.0
+        ],
+        "trcLatInvDynPt2Omega0_axis_y": [
+            20.0,
+            7.0,
+            7.0,
+            7.0
+        ],
+        "trcLatLimitJerkFeedForwardTurnIn": 4.0,
+        "trcLatLimitJerkFeedForwardTurnOut": 4.5,
+        "trcLatLimitJerkTotal": 5.0,
+        "trcLatLimitTargetCurvatureGradient": 2.0,
+        "trcLatPGainRelVel_axis_x": [
+            0.0,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            25.0,
+            33.0,
+            50.0
+        ],
+        "trcLatPGainRelVel_axis_y": [
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            2.0,
+            2.0,
+            2.0,
+            1.5
+        ],
+        "trcLatSideSlipAngleGradient": 0.004,
+        "trcLatTimeDelay": 0.05
+    },
+    "drv_McamParam_TrcLatVariantLssEmergency": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "trcLatDDGainRelVel_axis_x": [
+            0.0,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            25.0,
+            33.0,
+            60.0
+        ],
+        "trcLatDDGainRelVel_axis_y": [
+            0.01,
+            0.01,
+            0.01,
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4
+        ],
+        "trcLatDGainRelVel_axis_x": [
+            0.0,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            25.0,
+            33.0,
+            50.0
+        ],
+        "trcLatDGainRelVel_axis_y": [
+            2.1,
+            2.1,
+            2.1,
+            2.1,
+            2.4,
+            2.4,
+            2.4,
+            2.1
+        ],
+        "trcLatFBPreviewDistance_axis_x": [
+            10.0,
+            15.0,
+            25.0,
+            35.0
+        ],
+        "trcLatFBPreviewDistance_axis_y": [
+            0.5,
+            1.2,
+            2.5,
+            5.0
+        ],
+        "trcLatIGainRelVel_axis_x": [
+            0.0,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            25.0,
+            33.0,
+            60.0
+        ],
+        "trcLatIGainRelVel_axis_y": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.3,
+            0.3,
+            0.2,
+            0.2
+        ],
+        "trcLatIPartLim_axis_x": [
+            0.0,
+            15.0,
+            30.0,
+            50.0
+        ],
+        "trcLatIPartLim_axis_y": [
+            0.0,
+            0.3,
+            0.3,
+            0.3
+        ],
+        "trcLatInvDynPt2Omega0FactorTurnIn": 1.0,
+        "trcLatInvDynPt2Omega0FactorTurnOut": 1.0,
+        "trcLatInvDynPt2Omega0_axis_x": [
+            0.0,
+            15.0,
+            30.0,
+            40.0
+        ],
+        "trcLatInvDynPt2Omega0_axis_y": [
+            20.0,
+            7.0,
+            7.0,
+            7.0
+        ],
+        "trcLatLimitJerkFeedForwardTurnIn": 4.0,
+        "trcLatLimitJerkFeedForwardTurnOut": 4.5,
+        "trcLatLimitJerkTotal": 5.0,
+        "trcLatLimitTargetCurvatureGradient": 2.0,
+        "trcLatPGainRelVel_axis_x": [
+            0.0,
+            3.0,
+            5.5,
+            10.0,
+            15.0,
+            25.0,
+            33.0,
+            50.0
+        ],
+        "trcLatPGainRelVel_axis_y": [
+            1.5,
+            1.5,
+            1.5,
+            1.5,
+            2.0,
+            2.0,
+            2.0,
+            1.5
+        ],
+        "trcLatSideSlipAngleGradient": 0.004,
+        "trcLatTimeDelay": 0.05
+    },
+    "drv_McamParam_longCommon": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "axmActrSelectionEmgyToBrakeAxAimBelowAxActrChangeOffset": 0.5,
+        "axmAddFxBrakeRequestOnFxPowertrainRequestEnable": false,
+        "axmAntiWindupAxAimGradientRelatedCoef": 0.05,
+        "axmAntiWindupAxDevRelatedCoeffComfort": 1.0,
+        "axmAntiWindupAxDevRelatedCoeffEmergency": 1.5,
+        "axmAntiWindupFxBiasPerVehicleMass": 0.2,
+        "axmAntiWindupScalingFactorDuringDecStabIntervention": 2.0,
+        "axmAxAimTurnOffThresholdDelayActuatorChangeForControlModeSelection": 0.3,
+        "axmAxComfortBandTurnOffThresholdDelayActuatorChangeForControlModeSelection": 0.1,
+        "axmAxCtrlDiffFFPortionGainBrakeComfortTimeConstant": 0.2,
+        "axmAxCtrlDiffFFPortionGainBrakeEmergencyTimeConstant": 0.2,
+        "axmAxCtrlDiffFFPortionGainPowertrainComfortTimeConstant": 0.2,
+        "axmAxCtrlDiffFFPortionGainPowertrainEmergencyTimeConstant": 0.2,
+        "axmAxCtrlDiffFFPortionPt2TimeConstantBrakeComfortTimeConstant": 0.2,
+        "axmAxCtrlDiffFFPortionPt2TimeConstantBrakeEmergencyTimeConstant": 0.2,
+        "axmAxCtrlDiffFFPortionPt2TimeConstantPowertrainComfortTimeConstant": 0.2,
+        "axmAxCtrlDiffFFPortionPt2TimeConstantPowertrainEmergencyTimeConstant": 0.2,
+        "axmAxCtrlDiffFFPortionRatioForPt2BrakeComfort": 5.0,
+        "axmAxCtrlDiffFFPortionRatioForPt2BrakeEmergency": 5.0,
+        "axmAxCtrlDiffFFPortionRatioForPt2PowertrainComfort": 5.0,
+        "axmAxCtrlDiffFFPortionRatioForPt2PowertrainEmergency": 5.0,
+        "axmAxCtrlFFPortionBaseGainBrakeComfort": 0.4,
+        "axmAxCtrlFFPortionBaseGainBrakeEmergency": 0.5,
+        "axmAxCtrlFFPortionBaseGainPowertrainComfort": 0.5,
+        "axmAxCtrlFFPortionBaseGainPowertrainEmergency": 0.6,
+        "axmAxCtrlFxPerMassPropDynLossIntegratedAbsLimit": 2.0,
+        "axmAxCtrlIntPortionAdjustByAxDevScalingByAxDevFirstDerivIfDampingBrakeComfort_axis_x": [
+            -5.0,
+            -1.5,
+            1.5,
+            5.0
+        ],
+        "axmAxCtrlIntPortionAdjustByAxDevScalingByAxDevFirstDerivIfDampingBrakeComfort_axis_y": [
+            0.0,
+            1.0,
+            1.0,
+            0.0
+        ],
+        "axmAxCtrlIntPortionAdjustByAxDevScalingByAxDevFirstDerivIfDampingBrakeEmergency_axis_x": [
+            -2.0,
+            -0.5,
+            0.5,
+            2.0
+        ],
+        "axmAxCtrlIntPortionAdjustByAxDevScalingByAxDevFirstDerivIfDampingBrakeEmergency_axis_y": [
+            0.0,
+            1.0,
+            1.0,
+            0.0
+        ],
+        "axmAxCtrlIntPortionAdjustByAxDevScalingByAxDevFirstDerivIfDampingPowertrain_axis_x": [
+            -5.0,
+            -1.5,
+            1.5,
+            5.0
+        ],
+        "axmAxCtrlIntPortionAdjustByAxDevScalingByAxDevFirstDerivIfDampingPowertrain_axis_y": [
+            0.0,
+            1.0,
+            1.0,
+            0.0
+        ],
+        "axmAxCtrlIntPortionAxDevDeadzone": 0.05,
+        "axmAxCtrlIntPortionBaseGainBrakeComfortTimeConstant": 0.3,
+        "axmAxCtrlIntPortionBaseGainBrakeEmergencyTimeConstant": 0.25,
+        "axmAxCtrlIntPortionBaseGainPowertrainComfortTimeConstant": 0.35,
+        "axmAxCtrlIntPortionBaseGainPowertrainEmergencyTimeConstant": 0.3,
+        "axmAxCtrlIntPortionScalingByAxDevBrakeComfort_axis_x": [
+            -3.0,
+            -0.5,
+            -0.3,
+            -0.15,
+            0.0,
+            0.15,
+            0.3,
+            0.5,
+            3.0
+        ],
+        "axmAxCtrlIntPortionScalingByAxDevBrakeComfort_axis_y": [
+            1.0,
+            0.9,
+            0.8,
+            0.65,
+            0.6,
+            0.65,
+            0.8,
+            0.9,
+            1.0
+        ],
+        "axmAxCtrlIntPortionScalingByAxDevBrakeEmergency_axis_x": [
+            -3.0,
+            -0.5,
+            -0.3,
+            -0.15,
+            0.0,
+            0.15,
+            0.3,
+            0.5,
+            3.0
+        ],
+        "axmAxCtrlIntPortionScalingByAxDevBrakeEmergency_axis_y": [
+            1.0,
+            0.9,
+            0.8,
+            0.65,
+            0.6,
+            0.65,
+            0.8,
+            0.9,
+            1.0
+        ],
+        "axmAxCtrlIntPortionScalingByAxDevFirstDerivBrakeComfort_axis_x": [
+            -6.0,
+            -1.5,
+            0.0,
+            0.3,
+            2.5,
+            15.0
+        ],
+        "axmAxCtrlIntPortionScalingByAxDevFirstDerivBrakeComfort_axis_y": [
+            0.3,
+            0.55,
+            1.0,
+            1.05,
+            1.15,
+            1.3
+        ],
+        "axmAxCtrlIntPortionScalingByAxDevFirstDerivBrakeEmergency_axis_x": [
+            -6.0,
+            -1.5,
+            0.0,
+            0.3,
+            2.5,
+            15.0
+        ],
+        "axmAxCtrlIntPortionScalingByAxDevFirstDerivBrakeEmergency_axis_y": [
+            0.3,
+            0.55,
+            1.0,
+            1.05,
+            1.15,
+            1.3
+        ],
+        "axmAxCtrlIntPortionScalingByAxDevFirstDerivPowertrain_axis_x": [
+            -6.0,
+            -1.5,
+            0.0,
+            0.3,
+            2.5,
+            15.0
+        ],
+        "axmAxCtrlIntPortionScalingByAxDevFirstDerivPowertrain_axis_y": [
+            0.3,
+            0.55,
+            1.0,
+            1.05,
+            1.15,
+            1.3
+        ],
+        "axmAxCtrlIntPortionScalingByAxDevPowertrain_axis_x": [
+            -3.0,
+            -0.5,
+            -0.3,
+            -0.15,
+            0.0,
+            0.15,
+            0.3,
+            0.5,
+            3.0
+        ],
+        "axmAxCtrlIntPortionScalingByAxDevPowertrain_axis_y": [
+            1.0,
+            0.9,
+            0.8,
+            0.65,
+            0.6,
+            0.65,
+            0.8,
+            0.9,
+            1.0
+        ],
+        "axmAxCtrlPropDynLossIntegratedDecreaseTimeConstant": 0.8,
+        "axmAxCtrlPropPortionAxDevDeadzone": 0.1,
+        "axmAxCtrlPropPortionBaseGainBrakeComfort": 0.55,
+        "axmAxCtrlPropPortionBaseGainBrakeEmergency": 0.65,
+        "axmAxCtrlPropPortionBaseGainPowertrainComfort": 0.5,
+        "axmAxCtrlPropPortionBaseGainPowertrainEmergency": 0.6,
+        "axmAxCtrlPropPortionScalingByAxDev_axis_x": [
+            -0.35,
+            0.0,
+            0.35
+        ],
+        "axmAxCtrlPropPortionScalingByAxDev_axis_y": [
+            1.0,
+            0.0,
+            1.0
+        ],
+        "axmAxCtrlRebalancePropPortionMaxFractionOfIntegratedDynLoss": 0.3,
+        "axmBadDisturbanceDeadZoneDimensionFxGradientPerMass": 0.1,
+        "axmBadDisturbanceFactor": 1.0,
+        "axmComfortBandDeactivationForChangingPtFxMinTimeHorizon": 0.5,
+        "axmControlModeSelectionDelayAxControlEnable": true,
+        "axmControlModeSelectionDelayAxControlFxThresholdActivationPerVehicleMass": 1.0,
+        "axmControlModeSelectionDelayAxControlFxThresholdDeactivationPerVehicleMass": 0.6,
+        "axmControlModeSelectionDelayAxControlMaxTime": 1.0,
+        "axmControlModeSelectionDelayAxControlPhaseCompensationPT1FilterTimeConstant": 0.03,
+        "axmDeltaForceControlFxOffsetMaximumRampOutTime": 1.0,
+        "axmDeltaForceFxRampOutGradientPerMass": 2.0,
+        "axmDisturbanceByStaticPropulsionFactor": 1.0,
+        "axmDisturbanceForceMaxGradientPerVehicleMass": 5.0,
+        "axmEmergencyFxBrakeBuildUpAxDeviation": -0.5,
+        "axmEmergencyFxBrakeBuildUpFxDeviationPerVehicleMass": 1.0,
+        "axmFxRampOutGradientBrakePerMass": 2.0,
+        "axmFxRampOutGradientPowertrainPerMass": 2.0,
+        "axmFxRampOutTimeBrake": 0.5,
+        "axmFxRampOutTimePowertrain": 0.5,
+        "axmGoodDisturbanceDeadZoneDimensionFxGradientPerMass": 0.3,
+        "axmGoodDisturbanceWithMonotonyChangeFactor": 0.5,
+        "axmGoodDisturbanceWithoutMonotonyChangeFactor": 1.0,
+        "axmMaxTimeExternalBrakeControlRampout": 2000,
+        "axmMonotonyFractionStaticPart": 0.25,
+        "axmMonotonyOffsetFxGradientPerMass": 0.5,
+        "axmStaticPropulsionAxSlopeActivationThreshold": 0.5,
+        "axmStaticPropulsionDownhillForceCompensationFactor": 0.5,
+        "axmStaticPropulsionDownhillForceDeadzonePerMass": 0.1,
+        "axmStaticPropulsionDownhillForcePT1FilterFrequency": 3.0,
+        "axmStaticPropulsionEnable": false,
+        "axmStaticPropulsionFxRequestBuildUpGradientPerMass": 2.25,
+        "axmStaticPropulsionFxSafetyLimitPerMass": 3.0,
+        "axmStaticPropulsionShutdownFxGradientPerMass": 1.0,
+        "axmStaticPropulsionSlowestExpectedPowertrainRampUpFxGradientPerMass": 1.5,
+        "axmTargetIsFxPowertrainRequestSetWhenInactive": false,
+        "lscAxAimShapedAxActOffsetBeforeActuatorChange": 0.3,
+        "lscAxAimShapedAxActOffsetPull": 0.3,
+        "lscAxAimShapedAxActPullMaxPt": -2.0,
+        "lscAxAimShapedAxActuatorChangeOffsetPull": 0.1,
+        "lscAxAimShapedFirstDerivativeK1FactorAfterInitializationComfort": 0.0,
+        "lscAxAimShapedJerkInternalAbsoluteLimitationComfort": 10.0,
+        "lscAxAimShapedJerkInternalAbsoluteLimitationEmergency": 100.0,
+        "lscAxAimShapedSecondDerivativePT1TimeConstant": 0.055,
+        "lscAxAimShapedSecondDerivativeWeightFactor": 0.5,
+        "lscFxActualBrakeAxmAsymmetricLowerFilterPT1TimeConstant": 0.7,
+        "lscFxActualBrakeAxmAsymmetricUpperFilterPT1TimeConstant": 0.7,
+        "lscFxActualBrakeAxmAxPhaseCompensationPT1FilterTimeConstant": 0.25,
+        "lscFxActualBrakeFilterFirstDerivativeForSecondDerivativePT1TimeConstant": 0.05,
+        "lscFxActualBrakeFilteredPT1FilterTimeConstant": 0.1,
+        "lscFxActualPowertrainAxmAsymmetricLowerFilterPT1TimeConstant": 0.7,
+        "lscFxActualPowertrainAxmAsymmetricUpperFilterPT1TimeConstant": 0.7,
+        "lscFxActualPowertrainAxmAxPhaseCompensationPT1FilterTimeConstant": 0.3,
+        "lscFxActualPowertrainAxmFxCompDeactivationOffsetPerVehicleMass": 0.5,
+        "lscFxActualPowertrainAxmFxCompPT1FilterTimeConstant": 0.5,
+        "lscFxActualPowertrainAxmFxCompPT1MinAbsGradientPerVehicleMass": 2.0,
+        "lscFxActualPowertrainAxmFxCompPtFxMinPT1SlowFilterTimeConstant": 1.0,
+        "lscFxActualPowertrainDeadzonePerVehicleMass": 0.025,
+        "lscFxActualPowertrainFilteredPT1FilterTimeConstant": 0.1,
+        "lscFxPtMinPT1FilterTimeConstant": 0.1,
+        "lscLowerComfortBandDuringActiveUpperComfortBandForControlInBrake": 0.2,
+        "lscMaximumShutdownTime": 3000,
+        "lscMinAxThrExpectedVehicleStop": -0.1,
+        "lscMinBrakeForceGradientAmplitudePerVehicleMassForActuatorConstraintsNotAllowedWithFadeOut": 2.0,
+        "lscMinTimeThrExpectedVehicleStop": 0.05,
+        "lscTimeSsmReleaseSafetyBoundary": 200,
+        "lscUpperComfortBandDuringActiveUpperComfortBandForControlInBrake": 0.0,
+        "lscVelocitySsmRelease": 1.388,
+        "lscVelocitySsmReleaseSafetyBoundary": 2.778,
+        "sdmMinBrakeForceGradientAmplitudePerVehicleMassForShutdownFast": 4.0,
+        "sdmMinBrakeForceGradientAmplitudePerVehicleMassForShutdownSoft": 1.5,
+        "sdmMinPowertrainForceGradientAmplitudePerVehicleMassForLimitShutdownFast": 5.0,
+        "sdmMinPowertrainForceGradientAmplitudePerVehicleMassForLimitShutdownSoft": 3.0,
+        "sdmMinPowertrainForceGradientAmplitudePerVehicleMassForTargetShutdownFast": 3.0,
+        "sdmMinPowertrainForceGradientAmplitudePerVehicleMassForTargetShutdownSoft": 0.75,
+        "sdmTimeForBrakeForceShutdownStandstillPassive": 1.0,
+        "sdmTimeForBrakeForceShutdownStandstillVehicleStartRoll": 0.5,
+        "sdmTimeForBrakeShutdownFast": 0.5,
+        "sdmTimeForBrakeShutdownSoft": 1.0,
+        "sdmTimeForPowertrainForceTargetShutdownFast": 0.5,
+        "sdmTimeForPowertrainForceTargetShutdownSoft": 1.0,
+        "ssmAxRoadSlopeLimit": 3.64,
+        "ssmDriveOffAxAimThreshold": 0.05,
+        "ssmDriveOffFxBrakeBufferUphillEstimatedVehicleMassCoeffOffset": 0.15,
+        "ssmDriveOffFxBrakeBufferUphillRoadSlopeOffset": 0.1,
+        "ssmDriveOffFxBrakeEnforceMovementOffset_axis_x": [
+            0.0,
+            1.0,
+            5.0
+        ],
+        "ssmDriveOffFxBrakeEnforceMovementOffset_axis_y": [
+            0.1,
+            0.5,
+            3.0
+        ],
+        "ssmDriveOffFxBrakeGradientMinimalAmplitudePerVehicleMass": 0.1,
+        "ssmDriveOffFxBrakeGradientUpperBoundPerVehicleMass_axis_x": [
+            -4.0,
+            -2.0,
+            0.0,
+            0.1
+        ],
+        "ssmDriveOffFxBrakeGradientUpperBoundPerVehicleMass_axis_y": [
+            30.0,
+            30.0,
+            30.0,
+            30.0
+        ],
+        "ssmDriveOffFxBrakeLowPassFilterTimeConstantFast": 0.04,
+        "ssmDriveOffFxBrakeLowPassFilterTimeConstantStandard": 0.1,
+        "ssmDriveOffFxBrakeTimeConstantWeightingCoefficientBrakeModeAvoidRollback_axis_x": [
+            -1.1,
+            -1.0,
+            -0.4,
+            -0.3,
+            0.5
+        ],
+        "ssmDriveOffFxBrakeTimeConstantWeightingCoefficientBrakeModeAvoidRollback_axis_y": [
+            1.0,
+            0.6,
+            0.6,
+            1.0,
+            2.0
+        ],
+        "ssmDriveOffFxBrakeTimeConstantWeightingCoefficientBrakeModeControlledAcceleration_axis_x": [
+            -1.1,
+            -1.0,
+            -0.4,
+            0.0,
+            0.5
+        ],
+        "ssmDriveOffFxBrakeTimeConstantWeightingCoefficientBrakeModeControlledAcceleration_axis_y": [
+            1.0,
+            0.1,
+            0.1,
+            1.0,
+            2.0
+        ],
+        "ssmDriveOffFxBrakeWrongVehicleMovingDirectionGradientCoefficient_axis_x": [
+            0.0,
+            1.0,
+            10.0
+        ],
+        "ssmDriveOffFxBrakeWrongVehicleMovingDirectionGradientCoefficient_axis_y": [
+            0.0,
+            1.0,
+            10.0
+        ],
+        "ssmDriveOffFxGradientPowertrainFadeOutPerVehicleMass": -5.0,
+        "ssmDriveOffFxGradientPowertrainInterruptedPerVehicleMass": -12.7,
+        "ssmDriveOffFxGradientPowertrainMinimumActivePhasePerVehicleMass": 0.3,
+        "ssmDriveOffFxGravityOffsetOptimizedEnforcedFxGradientPerVehicleMass": 3.0,
+        "ssmDriveOffFxPowertrainActiveNoBrakeActuationTimerThreshold": 300,
+        "ssmDriveOffFxPowertrainAllowedDeviationPerVehicleMass": 0.5,
+        "ssmDriveOffFxPowertrainIncrementAxAimMaximum": 3.0,
+        "ssmDriveOffFxPowertrainIncrementAxAimProportionalGain": 0.2,
+        "ssmDriveOffFxPowertrainIncrementBasedOnMassDeviationProportionalGain_axis_x": [
+            0.0,
+            0.3,
+            1.0,
+            2.0,
+            3.0
+        ],
+        "ssmDriveOffFxPowertrainIncrementBasedOnMassDeviationProportionalGain_axis_y": [
+            0.0,
+            0.1,
+            1.0,
+            4.0,
+            12.0
+        ],
+        "ssmDriveOffFxPowertrainProportionalAllowedDeviation": 0.15,
+        "ssmDriveOffFxPowertrainWrongVehicleMovingDirectionBasedOnMassDeviationProportionalGain_axis_x": [
+            0.0,
+            0.5,
+            1.0,
+            3.0
+        ],
+        "ssmDriveOffFxPowertrainWrongVehicleMovingDirectionBasedOnMassDeviationProportionalGain_axis_y": [
+            0.1,
+            1.0,
+            2.0,
+            12.0
+        ],
+        "ssmDriveOffLimiterFxBrakeAndPowertrainEnforceMovementOffsetBasedOnMassDeviationProportionalGain_axis_x": [
+            0.0,
+            0.5,
+            1.0,
+            3.0
+        ],
+        "ssmDriveOffLimiterFxBrakeAndPowertrainEnforceMovementOffsetBasedOnMassDeviationProportionalGain_axis_y": [
+            0.3,
+            1.0,
+            2.0,
+            12.0
+        ],
+        "ssmDriveOffLimiterLowPassRapidPerTimeConstant": 0.04,
+        "ssmDriveOffLimiterMinimumForceGradientPerVehicleMass": 0.3,
+        "ssmDriveOffPowertrainTransitionToWorkingPointLowPassFastTimeConstant": 0.08,
+        "ssmDriveOffPowertrainTransitionToWorkingPointLowPassRapidTimeConstant": 0.03,
+        "ssmDriveOffPowertrainTransitionToWorkingPointLowPassStandardTimeConstant": 0.1,
+        "ssmDriveOffToHoldAxAimThreshold": -0.1,
+        "ssmFxPowertrainActualMaxUpperDeviationPerVehicleMass": 0.5,
+        "ssmHoldAxRoadSlopeOffsetBufferHighConfidence": 0.3,
+        "ssmHoldAxRoadSlopeOffsetBufferLowConfidence": 0.5,
+        "ssmHoldFxBrakeActiveDeltaVelocityToDetectVelocityIncrease": 0.3,
+        "ssmHoldFxBrakeActiveFxBrakeRequestTooHighThresholdOffsetPerVehicleMass": -0.5,
+        "ssmHoldFxBrakeActiveFxBrakeTargetTooHighThresholdReductionDelayTimerMaximum_axis_x": [
+            -9.0,
+            -3.0
+        ],
+        "ssmHoldFxBrakeActiveFxBrakeTargetTooHighThresholdReductionDelayTimerMaximum_axis_y": [
+            2.0,
+            0.0
+        ],
+        "ssmHoldFxBrakeActiveMinimumGradientForReductionPerVehicleMass": 5.0,
+        "ssmHoldFxBrakeActiveOffsetForceToCompensateForSensorAndActuatorUncertaintiesPerVehicleMass": -1.0,
+        "ssmHoldFxBrakeActivePowertrainCreepForceToCompensatePerVehicleMass": -1.0,
+        "ssmHoldFxBrakeActiveStandstillTimerMaximumThreshold": 1500,
+        "ssmHoldFxBrakeActiveStopVehicleRollingOffsetPerVehicleMass": -1.2,
+        "ssmHoldFxBrakeActiveTransitionToWorkingPointLowPassTimeConstant": 0.12,
+        "ssmHoldFxBrakeActiveWaitTimeMinimumAcceleration": 0.2,
+        "ssmHoldFxBrakeActiveWaitTimeOffsetForStandstillDetection": 1.5,
+        "ssmHoldFxBrakeActiveWaitTimerMaximumThresholdForStandstillDetection": 5.0,
+        "ssmHoldFxBrakeFadeInBufferFxPerVehicleMassGross": 1.0,
+        "ssmHoldFxBrakeFadeInBypassByCoefficientOfDriverBrakingMoreThanFxBrakeRequired": 1.0,
+        "ssmHoldFxBrakeFadeInBypassByFxBrakeActuatedLowerBandPerVehicleMassGross": -8.0,
+        "ssmHoldFxBrakeFadeInLowSpeedFxBrakeOffsetPerVehicleMass": -0.7,
+        "ssmHoldFxBrakeFadeInPowertrainCreepFxPerVehicleMass": 1.0,
+        "ssmHoldFxBrakeFadeInPowertrainFxActualBufferCoefficient": 1.0,
+        "ssmHoldFxBrakeFadeInVehicleMassCurbGrossRatio": 0.5,
+        "ssmHoldFxBrakeGradientUntilVehStopPerVehicleMass": -1.0,
+        "ssmHoldFxBrakeRequiredUpperLimit": 0.0,
+        "ssmHoldFxBrakeSecondDerivativeShapedEndCoefficient": 4.0,
+        "ssmHoldFxBrakeStopVehicleRollingBrakeForceBuildUpAboveMaximumThresholdEnable": true,
+        "ssmHoldFxBrakeStopVehicleRollingExtendedFxBrakeGradientPerVehicleMass_axis_x": [
+            600.0,
+            1200.0
+        ],
+        "ssmHoldFxBrakeStopVehicleRollingExtendedFxBrakeGradientPerVehicleMass_axis_y": [
+            -1.0,
+            -5.0
+        ],
+        "ssmHoldFxBrakeStopVehicleRollingGradientForBrakeForceBuildUpPerVehicleMass": -2.5,
+        "ssmHoldFxGradientPowertrainFadeOutPerVehicleMass": -5.0,
+        "ssmHoldFxMinimumGradientPowertrainActivePhasePerVehicleMass": 0.1,
+        "ssmHoldFxPowertrainBufferPerVehicleMass": 0.1,
+        "ssmHoldFxPowertrainFxBrakeFadeInDurationMax": 1000,
+        "ssmHoldFxTimeConstantPowertrainActivePhase": 0.15,
+        "ssmHoldTimeToBuildupFxBrakeBuffer": 0.2,
+        "ssmHoldTimeToReachFxBrakeRequired": 500,
+        "ssmHoldfxBrakeGradientShapedStartUpperLimitPerVehicleMass": -0.5,
+        "ssmSecureFxBrakeMinimumGradientForReductionPerVehicleMass": 5.0,
+        "ssmSecureFxBrakeStopVehicleRollFxBuildupToHoldDuration": 0.5,
+        "ssmSecureFxBrakeStoppingThresholdToHoldFxPerVehicleMass": -1.0,
+        "ssmSecureFxBrakeStoppingVehicleStopFxGradientPerVehicleMass": -5.0,
+        "ssmSecureFxBrakeStoppingVehicleStopFxPerVehicleMass": -1.0,
+        "ssmSecureFxBrakeTransitionToWorkingPointLowPassTimeConstant": 0.12,
+        "ssmSecureFxBrakeVehicleStopFxGradientPerVehicleMassBasedOnTimer_axis_x": [
+            0.6,
+            1.2
+        ],
+        "ssmSecureFxBrakeVehicleStopFxGradientPerVehicleMassBasedOnTimer_axis_y": [
+            -1.0,
+            -5.0
+        ],
+        "ssmSecureFxGradientPowertrainFadeOutPerVehicleMass": -5.0
+    },
+    "drv_McamParam_longMiddleware": {
+        "$CLUSTER_OWNER": "drv_McamParam",
+        "actualAxVehiclePT1FilterTimeConstant": 0.1,
+        "immediateAxBrakeShutdownForFxAxVariant": true,
+        "useAxAimInternalAsExternalBrakeTargetAccelerationWhenInactive": true
+    }
+}

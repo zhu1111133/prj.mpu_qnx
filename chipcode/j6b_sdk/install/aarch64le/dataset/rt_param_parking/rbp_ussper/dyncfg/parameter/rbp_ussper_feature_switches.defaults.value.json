@@ -1,0 +1,8 @@
+{
+  "enableDebugOutput": false,
+  "enableRDC": false,
+  "enableMAD": false,
+  "enableWRD": false,
+  "enableLinFilter": false,
+  "enableAOD": false
+}

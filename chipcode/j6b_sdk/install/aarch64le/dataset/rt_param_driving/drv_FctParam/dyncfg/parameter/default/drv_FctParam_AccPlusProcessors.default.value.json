@@ -1,0 +1,51 @@
+{
+  "frictionLevelValuesACC": [
+    0,
+    20,
+    40,
+    60,
+    80,
+    130
+  ],
+  "frictionProfileMode": "frictionProfileOff",
+  "speedProfileMode": "speedProfileOff",
+  "slaMode": "slaEnabledAutoAdaptation",
+  "csaMode": "csaEnabled",
+  "driveMode": "normal",
+  "safeModeLevel": 2,
+  "HMIPopUpDisplayTrigger_axis_x": [
+    8.33,
+    13.88,
+    19.44,
+    25.0
+  ],
+  "HMIPopUpDisplayTrigger_axis_y": [
+    41.66,
+    69.44,
+    97.22,
+    125.0
+  ],
+  "displayPopUpTextOnly": 0,
+  "popUpSwitchStop": 1,
+  "popUpSwitchSpeedBump": 1,
+  "popUpSwitchTrafficLights": 1,
+  "popUpSwitchRailwayCrossing": 1,
+  "popUpSwitchYield": 1,
+  "popUpSwitchRoundabout": 1,
+  "popUpSwitchFriction": 1,
+  "popUpSwitchNoCloudConnection": 1,
+  "popUpSwitchIntersectionWithPriorityIssue": 1,
+  "popUpSwitchUnknownWarning": 1,
+  "popUpSwitchPedestrianCrossing": 1,
+  "frictionAgeCheckActive": 0,
+  "timeToBrakeImpossibleBrakingThreshold": -2.0,
+  "RA_ExitTimeCorrection": -1.8,
+  "roundaboutReactionEnabled": 0,
+  "roundaboutReactionBlockageDistance": 30.0,
+  "driveModeSpeedCorrectionPercentage": 6,
+  "uPatternDeviationThreshold": 0.2,
+  "uPatternDeviationMinPercentage": 90,
+  "AccPlusTest1": 0,
+  "AccPlusTest2": 0,
+  "AccPlusTest3": 0
+}

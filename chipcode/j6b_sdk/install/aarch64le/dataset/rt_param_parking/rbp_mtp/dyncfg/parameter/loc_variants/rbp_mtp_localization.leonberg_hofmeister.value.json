@@ -1,0 +1,5 @@
+{
+  "variant_name": "leonberg_hofmeister",
+  "semantic_activateGnss": false,
+  "particlefilter_highNoise_prediction_noiseStdDevForward": 1.0
+}

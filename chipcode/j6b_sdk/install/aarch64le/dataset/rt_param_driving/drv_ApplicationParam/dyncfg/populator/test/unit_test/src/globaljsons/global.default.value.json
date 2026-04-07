@@ -1,0 +1,83 @@
+{
+    "$ACTIVE_VARIANT": "default",
+    "$ACTIVE_VARIANT_CONTENTS": {
+        "modules": {
+            "drv_ApplicationParam": {
+                "options": "drv_ApplicationParam:default"
+            }
+        }
+    },
+    "drv_ApplicationParam_FunctionCoding": {
+        "$CLUSTER_OWNER": "drv_ApplicationParam",
+        "aebEncodingBypass": 255,
+        "functionEncodedBkh": true,
+        "functionEncodedDmsWarningSetting": true,
+        "functionEncodedEgoLonTgtCroEba": true,
+        "functionEncodedEgoLonTgtCroFullBrake": true,
+        "functionEncodedEgoLonTgtCroLatentInfo": true,
+        "functionEncodedEgoLonTgtCroPrefill": true,
+        "functionEncodedEgoLonTgtCroStartPrevention": true,
+        "functionEncodedEgoLonTgtCroWarnAcoustic": true,
+        "functionEncodedEgoLonTgtLonAeml": true,
+        "functionEncodedEgoLonTgtLonAes": true,
+        "functionEncodedEgoLonTgtLonEba": true,
+        "functionEncodedEgoLonTgtLonEss": true,
+        "functionEncodedEgoLonTgtLonFullBrake": true,
+        "functionEncodedEgoLonTgtLonHbas": true,
+        "functionEncodedEgoLonTgtLonLatentInfo": true,
+        "functionEncodedEgoLonTgtLonPartialBrake": true,
+        "functionEncodedEgoLonTgtLonPedalErrorPartialBrake": true,
+        "functionEncodedEgoLonTgtLonPrefill": true,
+        "functionEncodedEgoLonTgtLonWarnAcoustic": true,
+        "functionEncodedEgoLonTgtLonWarnHaptic": true,
+        "functionEncodedEgoLonTgtOncAes": true,
+        "functionEncodedEgoLonTgtOncAeml": true,
+        "functionEncodedEgoLonTgtOncEba": true,
+        "functionEncodedEgoLonTgtOncEss": true,
+        "functionEncodedEgoLonTgtOncFullBrake": true,
+        "functionEncodedEgoLonTgtOncPrefill": true,
+        "functionEncodedEgoLonTgtPrePrecedingWarn": true,
+        "functionEncodedEgoTurTgtCroFullBrake": true,
+        "functionEncodedEgoTurTgtCroPrefill": true,
+        "functionEncodedEgoTurTgtCroWarnAcoustic": true,
+        "functionEncodedEgoTurTgtLonFullBrake": true,
+        "functionEncodedEgoTurTgtLonPrefill": true,
+        "functionEncodedEgoTurTgtLonWarnAcoustic": true,
+        "functionEncodedElkOcv": true,
+        "functionEncodedElkOt": true,
+        "functionEncodedElkPed": true,
+        "functionEncodedElkReH": true,
+        "functionEncodedElkReV": true,
+        "functionEncodedElkSolid": true,
+        "functionEncodedFriction": true,
+        "functionEncodedLdw": true,
+        "functionEncodedLka": true,
+        "functionEncodedLks": true,
+        "functionEncodedTlaTli": true,
+        "functionEncodedTlaTlsi": true,
+        "functionEncodedTlaTlw": true,
+        "hfEnabledCondition": true
+    },
+    "drv_ApplicationParam_Postprocessing": {
+        "$CLUSTER_OWNER": "drv_ApplicationParam",
+        "SteerTqDrvOvrdThreshold": 6.0,
+        "SteeringInterfaceType": "Angle"
+    },
+    "drv_ApplicationParam_PreProc": {
+        "$CLUSTER_OWNER": "drv_ApplicationParam",
+        "DrivePedalPressedInKickDownModeThreshold": 90.0,
+        "DrivePedalPressedThreshold": 10.0,
+        "DriverIntendedSteeringDirection_Filter_Constant": 0.04,
+        "DriverIntendedSteeringDirection_HysteresisThreshold": 0.41,
+        "DriverIntendedSteeringDirection_TorqueThreshold": 0.36,
+        "HandsOnDetectionTorque_DebounceThreshold": 0.1,
+        "HandsOnDetectionTorque_Filter_Constant": 0.04,
+        "HandsOnDetectionTorque_HysteresisThreshold_Lower": 0.36,
+        "HandsOnDetectionTorque_HysteresisThreshold_Upper": 0.41,
+        "enableFeatureSif": false,
+        "setSifState": "standard",
+        "setSpeedLimitControlMode": "off",
+        "slEnabled": false,
+        "trafficDirectionProbabilityThreshold": 0
+    }
+}

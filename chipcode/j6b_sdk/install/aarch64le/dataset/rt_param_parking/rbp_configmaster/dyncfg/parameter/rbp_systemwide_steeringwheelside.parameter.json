@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_systemwide_steeringwheelside",
+  "required": [
+    "steeringWheelSide"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "steeringWheelSide": {
+      "description": "Defines the steering wheel side of the vehicle.",
+      "enum": [
+        "LEFT",
+        "RIGHT"
+      ]
+    }
+  }
+}

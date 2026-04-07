@@ -1,0 +1,17 @@
+{
+  "defaultSelectionAreaPerpendicularFrontInParamA": 2.9,
+  "defaultSelectionAreaPerpendicularFrontInParamB": 6.0,
+  "defaultSelectionAreaPerpendicularFrontInParamC": 6.1,
+  "defaultSelectionAreaPerpendicularFrontInParamD": 1.0,
+  "defaultSelectionAreaPerpendicularBackInParamA": 0.2,
+  "defaultSelectionAreaPerpendicularBackInParamB": 4.0,
+  "defaultSelectionAreaPerpendicularBackInParamC": 6.1,
+  "defaultSelectionAreaPerpendicularBackInParamD": 4.0,
+  "defaultSelectionAreaParallelBackInParamA": 0.2,
+  "defaultSelectionAreaParallelBackInParamB": 8.0,
+  "defaultSelectionAreaParallelBackInParamC": 11.2,
+  "defaultSelectionAreaParallelBackInParamD": 1.0,
+  "remoteControllerLedBrightness": 24,
+  "remoteControllerLedMaximumBrightness": 127,
+  "isParkingViewEnabled": true
+}

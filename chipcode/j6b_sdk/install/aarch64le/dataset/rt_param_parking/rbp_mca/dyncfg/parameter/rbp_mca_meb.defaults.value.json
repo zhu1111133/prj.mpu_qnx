@@ -1,0 +1,25 @@
+{
+  "contourLowConfidenceThreshold": 50.0,
+  "contourHighConfidenceThreshold": 60.0,
+  "ebTargetDeceleration": -9.0,
+  "ebBrakeJerk": -18.0,
+  "ebHoldTime": 0.2,
+  "ebDelayTime": 0.25,
+  "safetyDistBackwardContourSpeedValues": [],
+  "safetyDistBackwardContourDistanceValues": [
+    0.15
+  ],
+  "safetyDistForwardContourSpeedValues": [],
+  "safetyDistForwardContourDistanceValues": [
+    0.15
+  ],
+  "safetyDistBackwardVruSpeedValues": [],
+  "safetyDistBackwardVruDistanceValues": [
+    0.6
+  ],
+  "safetyDistForwardVruSpeedValues": [],
+  "safetyDistForwardVruDistanceValues": [
+    0.6
+  ],
+  "disableBrakeRequestOutput": false
+}

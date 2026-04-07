@@ -1,0 +1,188 @@
+{
+  "modules": {
+    "fct_aex": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_FctParam:default/drv_FctParam_AebCommon.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AebEgoLongTgtCross.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AebEgoLongTgtLong.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AebEgoLongTgtOncoming.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AebEgoTurnTgtCross.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AebEgoTurnTgtLong.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AesCommon.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AesEgoLongTgtLong.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AesEgoLongTgtOncoming.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    },
+    "fct_aeb_cust": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_FctParam:default/drv_FctParam_AebCust.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    },
+    "fct_alc": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_FctParam:default/drv_FctParam_AlcFeasibility.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AlcLane.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AlcLcr.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AlcStatemachine.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    },
+    "fct_common": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_FctParam:default/drv_FctParam_Common.default.value.json",
+            "drv_FctParam:default/drv_FctParam_CommonPostProc.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    },
+    "fct_est": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_FctParam:default/drv_FctParam_EstAgs.default.value.json",
+            "drv_FctParam:default/drv_FctParam_EstEngineering.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    },
+    "fct_hf": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_FctParam:default/drv_FctParam_Hf.default.value.json",
+            "drv_FctParam:default/drv_FctParam_HfExt.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    },
+    "fct_lks": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_FctParam:default/drv_FctParam_Lldw.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    },
+    "fct_longcomf": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_FctParam:default/drv_FctParam_AccAutoResumePlusConditions.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AccBaseConditions.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AccCommonConditions.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AccCommonStateMachine.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AccCrossingObject.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AccCust.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AccPlusPredictorControlUnit.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AccPlusProcessors.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AccStopAndGoConditions.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AccTrafficLight.default.value.json",
+            "drv_FctParam:default/drv_FctParam_AccTrafficLightConditions.default.value.json",
+            "drv_FctParam:default/drv_FctParam_CcConditions.default.value.json",
+            "drv_FctParam:default/drv_FctParam_LongComfCust.default.value.json",
+            "drv_FctParam:default/drv_FctParam_LongComfDriverInputProvider.default.value.json",
+            "drv_FctParam:default/drv_FctParam_LongComfProcessorParameter.default.value.json",
+            "drv_FctParam:default/drv_FctParam_LongComfSetSpeed.default.value.json",
+            "drv_FctParam:default/drv_FctParam_LongComfTimeGap.default.value.json",
+            "drv_FctParam:default/drv_FctParam_Sif.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    },
+    "fct_lsa": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_FctParam:default/drv_FctParam_LsaCommon.default.value.json",
+            "drv_FctParam:default/drv_FctParam_LsaHba.default.value.json",
+            "drv_FctParam:default/drv_FctParam_LsaHcs.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    },
+    "fct_lss": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_FctParam:default/drv_FctParam_ElkOcv.default.value.json",
+            "drv_FctParam:default/drv_FctParam_ElkOt.default.value.json",
+            "drv_FctParam:default/drv_FctParam_ElkPed.default.value.json",
+            "drv_FctParam:default/drv_FctParam_ElkReH.default.value.json",
+            "drv_FctParam:default/drv_FctParam_ElkReHPostProc.default.value.json",
+            "drv_FctParam:default/drv_FctParam_ElkReV.default.value.json",
+            "drv_FctParam:default/drv_FctParam_ElkReVPostProc.default.value.json",
+            "drv_FctParam:default/drv_FctParam_ElkSolid.default.value.json",
+            "drv_FctParam:default/drv_FctParam_ElkSolidPostProc.default.value.json",
+            "drv_FctParam:default/drv_FctParam_LssCommon.default.value.json",
+            "drv_FctParam:default/drv_FctParam_LssCommonPostProc.default.value.json",
+            "drv_FctParam:default/drv_FctParam_Ldw.default.value.json",
+            "drv_FctParam:default/drv_FctParam_LdwPostProc.default.value.json",
+            "drv_FctParam:default/drv_FctParam_LdwReH.default.value.json",
+            "drv_FctParam:default/drv_FctParam_Lka.default.value.json",
+            "drv_FctParam:default/drv_FctParam_LkaPostProc.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    },
+    "fct_rsf": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_FctParam:default/drv_FctParam_RsfNonGsrSlwf.default.value.json",
+            "drv_FctParam:default/drv_FctParam_RsfSlwf.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    },
+    "fct_tla": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_FctParam:default/drv_FctParam_TlaCommon.default.value.json",
+            "drv_FctParam:default/drv_FctParam_TlaTlsi.default.value.json",
+            "drv_FctParam:default/drv_FctParam_TlaTlw.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    },
+    "vehicle": {
+      "options": {
+        "default": {
+          "base": [
+            "drv_FctParam:default/drv_FctParam_Lks.default.value.json",
+            "drv_FctParam:default/drv_FctParam_Rsf.default.value.json",
+            "drv_FctParam:default/drv_FctParam_Est.default.value.json",
+            "drv_FctParam:default/drv_FctParam_Alc.default.value.json"
+          ]
+        }
+      },
+      "persistent": false
+    }
+  }
+}

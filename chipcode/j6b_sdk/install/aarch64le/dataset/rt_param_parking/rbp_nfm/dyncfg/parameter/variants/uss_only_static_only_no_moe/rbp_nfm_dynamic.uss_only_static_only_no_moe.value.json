@@ -1,0 +1,6 @@
+{
+  "enableDynamicNfm": false,
+  "inputEnableUssDegradation": false,
+  "inputEnableUssFeatures": false,
+  "inputEnableUssDetections": false
+}

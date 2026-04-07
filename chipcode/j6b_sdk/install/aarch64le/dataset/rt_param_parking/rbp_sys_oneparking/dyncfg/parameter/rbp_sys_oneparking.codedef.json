@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master coderef file",
+  "description": "possible values for the 1p_codes",
+  "required": [
+    "1p_codes"
+  ],
+  "properties": {
+    "additionalProperties": false,
+    "1p_codes": {
+      "type": "object",
+      "description": "selected variant",
+      "required": [
+        "vehicle_nickname",
+        "uss_channels",
+        "uss7mpb_outmod",
+        "parking_style"
+      ],
+      "properties": {
+        "additionalProperties": false,
+        "vehicle_nickname": {
+          "enum": [
+            "default",
+            "aion_a18y",
+            "albert",
+            "albert_nfov",
+            "albert_wfov",
+            "baloo",
+            "baracuda_dsi3",
+            "baracuda_uss7",
+            "bison",
+            "blacklion",
+            "braunbaer",
+            "eisbaer",
+            "dai_s213",
+            "dai_w213",
+            "dearborn",
+            "eagle",
+            "green_mamba",
+            "freewilly",
+            "grand_rapids",
+            "redlion",
+            "jlr_l663_110",
+            "mackinac",
+            "rhino",
+            "samurai",
+            "tata_nexon_adas_fusion",
+            "tata_nexon_red_nexon",
+            "tata_nexon_system_hil",
+            "uss7_fov",
+            "uss7_hil_6sensors_asymmetric",
+            "uss7_hil_6sensors_symmetric",
+            "vw_arteon",
+            "whitelion",
+            "zeus",
+            "sil_blacklion",
+            "sil_eagle",
+            "sil_redlion",
+            "sil_rhino",
+            "sil_zeus",
+            "8ch",
+            "nfm_uss_only_static_only_no_moe",
+            "nfm_video_bring_up",
+            "nfm_video_only_rsp_and_iso",
+            "nfm_video_only_rsp_only",
+            "nfm_uss_only",
+            "one_move_parking",
+            "opel_bumpers",
+            "pga",
+            "steeringwheelside_left",
+            "steeringwheelside_right",
+            "apa_demo"
+          ]
+        },
+        "uss_channels": {
+          "enum": [
+            "12ch",
+            "08ch",
+            "06ch_front",
+            "06ch_rear"
+          ]
+        },
+        "uss7mpb_outmod": {
+          "enum": [
+            "echo_gen6",
+            "echo_gen7",
+            "tdcr_dqpsk",
+            "tdcr_16qam",
+            "none"
+          ]
+        },
+        "nfm_height_model_uss": {
+          "enum": [
+            "nfm_height_model_uss_with_rdc",
+            "nfm_height_model_uss_without_rdc"
+          ]
+        },
+        "sensorset": {
+          "enum": [
+            "uss",
+            "uss_camera",
+            "uss_radar",
+            "uss_radar_camera"
+          ]
+        },
+        "mtp_localization": {
+          "enum": [
+            "leonberg",
+            "yokohama",
+            "renningen"
+          ]
+        },
+        "parking_style": {
+          "enum": [
+            "default",
+            "one_move_parking"
+          ]
+        },
+        "imu_6dof": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

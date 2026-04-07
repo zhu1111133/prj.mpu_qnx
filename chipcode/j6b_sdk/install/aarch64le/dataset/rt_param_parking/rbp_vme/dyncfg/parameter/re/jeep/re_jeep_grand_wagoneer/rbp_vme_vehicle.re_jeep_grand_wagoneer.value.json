@@ -1,0 +1,18 @@
+{
+  "wicMaxF": 254.0,
+  "wicMaxR": 254.0,
+  "wicLengthF": 26.39583333,
+  "wicLengthR": 26.39583333,
+  "wicTickPerRevF": 96.0,
+  "wicTickPerRevR": 96.0,
+  "singleTrackCoeffFwdA": 0.09185436599999999,
+  "singleTrackCoeffFwdB": 0.0,
+  "singleTrackCoeffFwdC": 0.8173305,
+  "singleTrackCoeffBwdA": 0.09015963599999999,
+  "singleTrackCoeffBwdB": 0.0,
+  "singleTrackCoeffBwdC": 0.800226,
+  "applicationType": "swa_based",
+  "lateralMoveAtFrontAxleSwaMaxToMax": 0.0,
+  "wceIsEnabled": false,
+  "wreIsEnabled": true
+}

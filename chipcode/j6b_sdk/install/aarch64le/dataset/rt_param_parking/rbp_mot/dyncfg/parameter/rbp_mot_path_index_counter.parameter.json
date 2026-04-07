@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values motion control path index counter",
+  "description": "Configuration values for motion control path index counter",
+  "package": "rbp_mot_path_index_counter",
+  "required": [
+    "pathIndexCounterSteeringInStandstillDebounceTime",
+    "pathIndexCounterStandstillDebouncementDuration",
+    "oneMoveParkingEnabled",
+    "oneMoveParkingStoppingDistanceToleranceD2R",
+    "oneMoveParkingStoppingDistanceToleranceR2D",
+    "oneMoveParkingTriggerVelocityUpperThreshold",
+    "oneMoveParkingTriggerVelocityLowerThreshold",
+    "oneMoveParkingStrategy",
+    "oneMoveParkingSPosEndTolerance",
+    "oneMoveParkingStandstillTimeout",
+    "oneMoveParkingTriggerVelocityLowerThresholdByStopDistXValue",
+    "oneMoveParkingTriggerVelocityLowerThresholdByStopDistYValue",
+    "oneMoveParkingTriggerStopDistLowerThreshold"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "pathIndexCounterSteeringInStandstillDebounceTime": {
+      "description": "Debounce time of path index increment for standstill paths",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "milli_second"
+    },
+    "pathIndexCounterStandstillDebouncementDuration": {
+      "description": "Duration for the detection of standstill in the path_index_counter (to increment the path index)",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "milli_second"
+    },
+    "oneMoveParkingEnabled": {
+      "description": "Function switch to enable OneMoveParking",
+      "type": "boolean"
+    },
+    "oneMoveParkingStoppingDistanceToleranceD2R": {
+      "description": "Stopping distance tolerance to trigger OneMoveParking when switching from DRIVE to REVERSE",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "oneMoveParkingStoppingDistanceToleranceR2D": {
+      "description": "Stopping distance tolerance to trigger OneMoveParking when switching from REVERSE to DRIVE",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "oneMoveParkingTriggerVelocityUpperThreshold": {
+      "description": "Upper velocity limit to trigger OneMoveParking",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "kilometre_per_hour"
+    },
+    "oneMoveParkingTriggerVelocityLowerThreshold": {
+      "description": "Lower velocity limit to trigger OneMoveParking",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "kilometre_per_hour"
+    },
+    "oneMoveParkingStrategy": {
+      "description": "Strategy when the switch to the next path shall happen",
+      "enum": [
+        "nextPathOnPowertrainDirectionChange",
+        "nextPathOnMovingDirectionChange",
+        "nextPathOnControllerFeedback"
+      ]
+    },
+    "oneMoveParkingSPosEndTolerance": {
+      "description": "sPosEnd tolerance for the next path to trigger OneMoveParking",
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 100.0,
+      "unit": "metre"
+    },
+    "oneMoveParkingStandstillTimeout": {
+      "description": "Duration for standstill after which the path index is incremented in case of an unintended standstill",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "unit": "milli_second"
+    },
+    "oneMoveParkingTriggerVelocityLowerThresholdByStopDistXValue": {
+      "description": "Lower velocity limit to trigger OneMoveParking based on remaining distance - X Axis (Remaining Distance).",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0,
+        "unit": "metre"
+      },
+      "unit": "metre"
+    },
+    "oneMoveParkingTriggerVelocityLowerThresholdByStopDistYValue": {
+      "description": "Lower velocity limit to trigger OneMoveParking based on remaining distance - Y Axis (Velocity).",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": 0.0,
+        "maximum": 10.0,
+        "unit": "kilometre_per_hour"
+      }
+    },
+    "oneMoveParkingTriggerStopDistLowerThreshold": {
+      "description": "Minimum remaining stopping distance to trigger OneMoveParking (prevents activation too close to target)",
+      "type": "number",
+      "minimum": -10.0,
+      "maximum": 10.0,
+      "unit": "metre"
+    }
+  }
+}

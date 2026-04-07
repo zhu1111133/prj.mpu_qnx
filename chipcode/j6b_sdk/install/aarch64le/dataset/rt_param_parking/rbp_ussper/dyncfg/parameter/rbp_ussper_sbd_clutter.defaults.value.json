@@ -1,0 +1,20 @@
+{
+  "echoAlgoDistThr": 50.0,
+  "bigDiffThr": 7,
+  "clutterLimit": 39.0,
+  "constReferenceClutter": 35.0,
+  "clutterTimeout": 50,
+  "maxClutterDiffFromSide": 7.0,
+  "maxClutterDiffFromMiddle": 5.0,
+  "noiseOffset": 7,
+  "sumOfClutterHighThr_4CH": 156,
+  "sumOfClutterHighThr_6CH": 234,
+  "sumOfClutterLowThr_4CH": 120,
+  "sumOfClutterLowThr_6CH": 180,
+  "clBlindReportTriggerDist": 0.5,
+  "stepOfBlindThr": 1.0,
+  "defaultBlindThr": 6.0,
+  "echoWindowStart": 200,
+  "echoWindowEnd": 2500,
+  "echoSignThr": 75.0
+}

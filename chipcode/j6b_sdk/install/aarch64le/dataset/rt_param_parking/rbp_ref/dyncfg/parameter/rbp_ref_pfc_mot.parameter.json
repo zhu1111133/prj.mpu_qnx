@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_ref_pfc_mot",
+  "required": [
+    "motLatTemporaryDeactivationDebounceTime"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "motLatTemporaryDeactivationDebounceTime": {
+      "description": "Debounce time applied to the motion lateral feedback if a temporary deactivation happens during active control state, to not directly trigger an abort. ONLY TO BE USED IN DEVELOPMENT VEHICLES - not for series projects. The root cause for the temporary deactivation needs to be analyzed instead, e.g. why the steering actuator deactivates.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000,
+      "unit": "milli_second"
+    }
+  }
+}

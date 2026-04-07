@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema",
+  "title": "Config Master Configuration values",
+  "description": "Configuration values for subsystem",
+  "package": "rbp_vipers1_ti_ford_ldc_lut_dofspatial",
+  "required": [
+    "rear_left_ref",
+    "rear_right_ref",
+    "rear_left_side",
+    "front_left_side",
+    "front_right_ref",
+    "front_left_ref",
+    "rear_right_side",
+    "front_right_side"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "rear_left_ref": {
+      "type": "string"
+    },
+    "rear_right_ref": {
+      "type": "string"
+    },
+    "rear_left_side": {
+      "type": "string"
+    },
+    "front_left_side": {
+      "type": "string"
+    },
+    "front_right_ref": {
+      "type": "string"
+    },
+    "front_left_ref": {
+      "type": "string"
+    },
+    "rear_right_side": {
+      "type": "string"
+    },
+    "front_right_side": {
+      "type": "string"
+    }
+  }
+}
