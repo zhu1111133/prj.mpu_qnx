@@ -302,9 +302,9 @@ private:
     Service31_res m_Service31_res;
     Service22_res m_Service22_res;
     McuDiagHanderRequestSequence m_diagRequestSeq{McuDiagHanderRequestSequence::kStateInit};
-    McuDiagGetResultDef m_installStatus{McuDiagGetResultDef::kInstalling};
+    McuDiagGetResultDef m_installStatus{McuDiagGetResultDef::kInstallSucceed};
     ErrorCode m_errorInstallation;
-    uint8_t m_installProgress{0};
+    uint8_t m_installProgress{100};
     Vector<UInt8> data;
     Bool JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String data) const;
     uint8_t ConvertToCustomerError(ErrorCode errorCode);

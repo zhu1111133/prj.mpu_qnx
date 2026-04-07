@@ -268,6 +268,7 @@ void McuCanFlash::processService36(void){
         auto msgPtr = std::make_unique<DiagTransferDataReq>();
         msgPtr->setBlockCounter(req_data->blockSize);
         data.assign(req_data->data, req_data->data + (ipc_len - 2));
+        msgPtr->setData(data);
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
         m_diagRequestSeq = McuDiagHanderRequestSequence::kStateTransferData;
         Log_Debug(m_paraRef.log) << "transferData ::Correct sequence";
@@ -563,6 +564,9 @@ void McuCanFlash::McuProcessDIDResponse(void)
         if (m_mcuDidReqPending && (m_mcuDidReqDid == didResp.did)) {
             hasPending = true;
             pendingSeqId = m_mcuDidReqSeqId;
+            Log_Debug(m_paraRef.log) << "McuProcessDIDResponse matched pending SeqId(m_mcuDidReqSeqId): "
+                                     << static_cast<UInt32>(m_mcuDidReqSeqId)
+                                     << ", did: 0x" << std::hex << static_cast<UInt32>(didResp.did) << std::dec;
             m_mcuDidReqPending = false;
         }
     }
@@ -573,6 +577,8 @@ void McuCanFlash::McuProcessDIDResponse(void)
     }
 
     const UInt16 payloadLen = static_cast<UInt16>(IPCRecivedDataLength - sizeof(Service22_req));
+    Log_Debug(m_paraRef.log) << "McuProcessDIDResponse payloadLen: " << static_cast<UInt32>(payloadLen)
+                             << ", SeqId: " << static_cast<UInt32>(pendingSeqId);
     Vector<UInt8> payloadData{};
     payloadData.assign(&McuUDSpayload[sizeof(Service22_req)], &McuUDSpayload[sizeof(Service22_req) + payloadLen]);
 
@@ -677,6 +683,10 @@ void McuCanFlash::McuReadDidReqFromDiagProvider(Message& msg)
         return;
     }
 
+    Log_Debug(m_paraRef.log) << "McuReadDidReqFromDiagProvider request, did: 0x" << std::hex
+                             << static_cast<UInt32>(req->did()) << std::dec
+                             << ", SeqId: " << static_cast<UInt32>(msg.getSeqId());
+
     {
         const std::lock_guard<std::mutex> lock(m_mcuDidReqMutex);
 
@@ -690,7 +700,11 @@ void McuCanFlash::McuReadDidReqFromDiagProvider(Message& msg)
     didReq.sid = 0x22;
     didReq.did = req->did();
 
-    ipc_Mcu_response(reinterpret_cast<UInt8*>(&didReq), sizeof(didReq));
+    const Int32 ipcRet = ipc_Mcu_response(reinterpret_cast<UInt8*>(&didReq), sizeof(didReq));
+    Log_Debug(m_paraRef.log) << "McuReadDidReqFromDiagProvider ipc_Mcu_response ret: "
+                             << ipcRet
+                             << ", did: 0x" << std::hex << static_cast<UInt32>(didReq.did)
+                             << std::dec << ", SeqId: " << static_cast<UInt32>(msg.getSeqId());
 }
 
 void McuCanFlash:: McuResponseDID(Message& msg){
