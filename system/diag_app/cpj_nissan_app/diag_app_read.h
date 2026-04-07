@@ -61,7 +61,7 @@ public:
         ara::diag::CancellationHandler cancellation_handler) override;
 
     ara::core::Future<void> Write(
-        DFL_F062_DataType value,
+        std::uint8_t value,
         const ara::diag::MetaInfo& meta_info,
         ara::diag::CancellationHandler cancellation_handler) override;
 };

@@ -31,7 +31,7 @@
  constexpr uint16_t MCU_DID_2700_SIZE = 32;
  constexpr uint16_t MCU_DID_F011_SIZE = 10;
  constexpr uint16_t MCU_DID_F012_SIZE = 10;
- constexpr uint16_t MCU_DID_F062_SIZE = 256;
+ constexpr uint16_t MCU_DID_F062_SIZE = 1;
  constexpr uint16_t MCU_DID_F18C_SIZE = 20;
  constexpr uint16_t MCU_DID_F194_SIZE = 32;
  constexpr uint16_t MCU_DID_F195_SIZE = 32;

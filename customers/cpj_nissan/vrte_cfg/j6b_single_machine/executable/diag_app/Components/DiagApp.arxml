@@ -159,7 +159,7 @@
                 <ARGUMENTS>
                   <ARGUMENT-DATA-PROTOTYPE>
                     <SHORT-NAME>value</SHORT-NAME>
-                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/DFL_DataTypes/DFL_F062_DataType</TYPE-TREF>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
                     <DIRECTION>OUT</DIRECTION>
                   </ARGUMENT-DATA-PROTOTYPE>
                 </ARGUMENTS>
@@ -169,7 +169,7 @@
                 <ARGUMENTS>
                   <ARGUMENT-DATA-PROTOTYPE>
                     <SHORT-NAME>value</SHORT-NAME>
-                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/DFL_DataTypes/DFL_F062_DataType</TYPE-TREF>
+                    <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-TREF>
                     <DIRECTION>IN</DIRECTION>
                   </ARGUMENT-DATA-PROTOTYPE>
                 </ARGUMENTS>
@@ -261,16 +261,6 @@
               <SHORT-NAME>DFL_F012_DataType</SHORT-NAME>
               <CATEGORY>ARRAY</CATEGORY>
               <ARRAY-SIZE>10</ARRAY-SIZE>
-              <TEMPLATE-ARGUMENTS>
-                <CPP-TEMPLATE-ARGUMENT>
-                  <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>
-                </CPP-TEMPLATE-ARGUMENT>
-              </TEMPLATE-ARGUMENTS>
-            </STD-CPP-IMPLEMENTATION-DATA-TYPE>
-            <STD-CPP-IMPLEMENTATION-DATA-TYPE>
-              <SHORT-NAME>DFL_F062_DataType</SHORT-NAME>
-              <CATEGORY>ARRAY</CATEGORY>
-              <ARRAY-SIZE>256</ARRAY-SIZE>
               <TEMPLATE-ARGUMENTS>
                 <CPP-TEMPLATE-ARGUMENT>
                   <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TEMPLATE-TYPE-REF>

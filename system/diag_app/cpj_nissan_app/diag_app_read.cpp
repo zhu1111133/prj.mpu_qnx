@@ -276,7 +276,7 @@ ara::core::Future<DataIdentifier_F062::Output> DID_F062::Read(
 }
 
 ara::core::Future<void> DID_F062::Write(
-    DFL_F062_DataType value,
+    std::uint8_t value,
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler) // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
 {
@@ -295,7 +295,7 @@ ara::core::Future<void> DID_F062::Write(
     request_msg.push_back(SID_WRITE_DID);
     request_msg.push_back(static_cast<uint8_t>(did_to_write >> BITS_PER_BYTE));
     request_msg.push_back(static_cast<uint8_t>(did_to_write & G_CONST_MASK_VALUE));
-    request_msg.insert(request_msg.cend(), &value[0], &value[MCU_DID_F062_SIZE]);
+    request_msg.push_back(static_cast<uint8_t>(value));
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
     const int32_t result = ipc_request_response(request_msg, response_msg);
