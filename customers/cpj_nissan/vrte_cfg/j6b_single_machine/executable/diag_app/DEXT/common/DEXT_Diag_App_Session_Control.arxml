@@ -103,7 +103,7 @@
                   <SHORT-NAME>ServiceClasses</SHORT-NAME>
                   <ELEMENTS>
                     <DIAGNOSTIC-SESSION-CONTROL-CLASS>
-                        <SHORT-NAME>SessionControlClass</SHORT-NAME>
+                      <SHORT-NAME>SessionControlClass</SHORT-NAME>
                     </DIAGNOSTIC-SESSION-CONTROL-CLASS>
                   </ELEMENTS>
                 </AR-PACKAGE>
@@ -111,37 +111,6 @@
             </AR-PACKAGE>
             <AR-PACKAGE>
               <SHORT-NAME>AccessPermissions</SHORT-NAME>
-              <AR-PACKAGES>
-                <AR-PACKAGE>
-                  <SHORT-NAME>Sessions</SHORT-NAME>
-                  <ELEMENTS>
-                    <DIAGNOSTIC-SESSION>
-                      <SHORT-NAME>Default</SHORT-NAME>
-                      <ID>1</ID>
-                      <P-2-SERVER-MAX>0.05</P-2-SERVER-MAX>
-                      <P-2-STAR-SERVER-MAX>2.0</P-2-STAR-SERVER-MAX>
-                    </DIAGNOSTIC-SESSION>
-                    <DIAGNOSTIC-SESSION>
-                      <SHORT-NAME>Programming</SHORT-NAME>
-                      <ID>2</ID>
-                      <P-2-SERVER-MAX>0.05</P-2-SERVER-MAX>
-                      <P-2-STAR-SERVER-MAX>2.0</P-2-STAR-SERVER-MAX>
-                    </DIAGNOSTIC-SESSION>
-                    <DIAGNOSTIC-SESSION>
-                      <SHORT-NAME>Extended</SHORT-NAME>
-                      <ID>3</ID>
-                      <P-2-SERVER-MAX>0.05</P-2-SERVER-MAX>
-                      <P-2-STAR-SERVER-MAX>2.0</P-2-STAR-SERVER-MAX>
-                    </DIAGNOSTIC-SESSION>
-                    <DIAGNOSTIC-SESSION>
-                      <SHORT-NAME>FOTA</SHORT-NAME>
-                      <ID>66</ID>
-                      <P-2-SERVER-MAX>0.05</P-2-SERVER-MAX>
-                      <P-2-STAR-SERVER-MAX>2.0</P-2-STAR-SERVER-MAX>
-                    </DIAGNOSTIC-SESSION>
-                  </ELEMENTS>
-                </AR-PACKAGE>
-              </AR-PACKAGES>
               <ELEMENTS>
                 <DIAGNOSTIC-ACCESS-PERMISSION>
                   <SHORT-NAME>AP_All</SHORT-NAME>
@@ -269,6 +238,37 @@
                   </DIAGNOSTIC-SESSION-REFS>
                 </DIAGNOSTIC-ACCESS-PERMISSION>
               </ELEMENTS>
+              <AR-PACKAGES>
+                <AR-PACKAGE>
+                  <SHORT-NAME>Sessions</SHORT-NAME>
+                  <ELEMENTS>
+                    <DIAGNOSTIC-SESSION>
+                      <SHORT-NAME>Default</SHORT-NAME>
+                      <ID>1</ID>
+                      <P-2-SERVER-MAX>0.05</P-2-SERVER-MAX>
+                      <P-2-STAR-SERVER-MAX>5.0</P-2-STAR-SERVER-MAX>
+                    </DIAGNOSTIC-SESSION>
+                    <DIAGNOSTIC-SESSION>
+                      <SHORT-NAME>Programming</SHORT-NAME>
+                      <ID>2</ID>
+                      <P-2-SERVER-MAX>0.05</P-2-SERVER-MAX>
+                      <P-2-STAR-SERVER-MAX>5.0</P-2-STAR-SERVER-MAX>
+                    </DIAGNOSTIC-SESSION>
+                    <DIAGNOSTIC-SESSION>
+                      <SHORT-NAME>Extended</SHORT-NAME>
+                      <ID>3</ID>
+                      <P-2-SERVER-MAX>0.05</P-2-SERVER-MAX>
+                      <P-2-STAR-SERVER-MAX>5.0</P-2-STAR-SERVER-MAX>
+                    </DIAGNOSTIC-SESSION>
+                    <DIAGNOSTIC-SESSION>
+                      <SHORT-NAME>FOTA</SHORT-NAME>
+                      <ID>66</ID>
+                      <P-2-SERVER-MAX>0.05</P-2-SERVER-MAX>
+                      <P-2-STAR-SERVER-MAX>5.0</P-2-STAR-SERVER-MAX>
+                    </DIAGNOSTIC-SESSION>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+              </AR-PACKAGES>
             </AR-PACKAGE>
           </AR-PACKAGES>
         </AR-PACKAGE>
