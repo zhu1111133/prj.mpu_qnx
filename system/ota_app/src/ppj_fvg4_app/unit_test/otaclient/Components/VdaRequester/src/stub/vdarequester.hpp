@@ -429,9 +429,13 @@ protected:
 
 private:
     void approvalRequiredEventReceived();
+    void handleApprovalRequiredSample(bool value);
     void campaignStateEventReceived();
+    void handleCampaignStateSample(CampaignStateType value);
     void safetyConditionsEventReceived();
+    void handleSafetyConditionsSample(const SafetyConditionsVectorType& value);
     void safetyStateEventReceived();
+    void handleSafetyStateSample(const SafetyStatesVectorType& value);
 
     void sendDriverApproval() const;
     void getApprovalFromDriver();

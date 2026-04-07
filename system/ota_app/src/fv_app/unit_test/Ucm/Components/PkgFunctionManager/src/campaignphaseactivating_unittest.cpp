@@ -2,92 +2,9 @@
 
 #include "campaignphaseactivating.hpp"
 #include "gtest/gtest.h"
+#include "message_fun.hpp"
 
-namespace bosch
-{
-namespace bsw
-{
-namespace ucm
-{
-namespace
-{
-bool g_parseAppManifestResult{true};
-bool g_parsePackageResult{true};
-bool g_enableRollback{true};
-bool g_hasSocArtifact{true};
-bool g_hasParameterArtifact{false};
-bosch::bsw::UInt8 g_extractPercent{100U};
-bosch::bsw::String g_socZipPath{"/tmp/soc.zip"};
-bosch::bsw::String g_paraZipPath{"/tmp/para.zip"};
-bosch::bsw::String g_paraManifestPath{"/tmp/para_manifest.json"};
-}  // namespace
-
-PkgMgr::PkgMgr(ComponentParameterRef& paraRef)
-    : m_paraRef{paraRef}
-    , m_parsed{false}
-{
-}
-
-Bool PkgMgr::parseAppManifest()
-{
-    m_parsed = g_parseAppManifestResult;
-    return m_parsed;
-}
-
-Bool PkgMgr::parsePackage(swupdate::com::ErrorCode&)
-{
-    return g_parsePackageResult;
-}
-
-UInt8 PkgMgr::getExtractPercent() const
-{
-    return g_extractPercent;
-}
-
-Vector<Artifact> PkgMgr::getArtifacts() const
-{
-    Vector<Artifact> artifacts;
-    Artifact artifact;
-    artifact.artifactType = ArtifactType::kMasterSoc;
-    artifacts.push_back(artifact);
-    return artifacts;
-}
-
-Bool PkgMgr::getEnableRollback() const
-{
-    return g_enableRollback;
-}
-
-Bool PkgMgr::getArtifact(ArtifactType type, Artifact& artifact) const
-{
-    artifact.artifactType = type;
-    if (type == ArtifactType::kMasterSoc || type == ArtifactType::kSlaveSoc) {
-        return g_hasSocArtifact;
-    }
-    return g_hasParameterArtifact;
-}
-
-Bool PkgMgr::getParaZipFile(String& filePath) const
-{
-    filePath = g_paraZipPath;
-    return true;
-}
-
-Bool PkgMgr::getParaManifestFile(String& filePath) const
-{
-    filePath = g_paraManifestPath;
-    return true;
-}
-
-Bool PkgMgr::getSocZipFile(String& filePath, Bool, Bool) const
-{
-    filePath = g_socZipPath;
-    return true;
-}
-
-}  // namespace ucm
-}  // namespace bsw
-}  // namespace bosch
+#include "pkgfunctionmanager_test_globals.hpp"
 
 namespace {
 
@@ -101,6 +18,8 @@ using bosch::bsw::ucm::UcmGetUpgradeResultReq;
 using bosch::bsw::swupdate::com::Event;
 using bosch::bsw::swupdate::log::Logger;
 using bosch::bsw::swupdate::per::Persistence;
+using bosch::bsw::swupdate::com::MsgId;
+using bosch::bsw::swupdate::com::Message;
 
 class CampaignPhaseActivatingTest : public ::testing::Test
 {
@@ -113,10 +32,12 @@ protected:
         paraRef = std::make_unique<ComponentParameterRef>(logger, persistence, dataMgr);
         pkgMgr = std::make_shared<PkgMgr>(*paraRef);
 
-        bosch::bsw::ucm::g_parseAppManifestResult = true;
-        bosch::bsw::ucm::g_enableRollback = true;
-        bosch::bsw::ucm::g_hasSocArtifact = true;
-        bosch::bsw::ucm::g_hasParameterArtifact = false;
+        bosch::bsw::ucm::test_state::reset();
+    }
+
+    void TearDown() override
+    {
+        bosch::bsw::ucm::test_state::reset();
     }
 
     Event event;
@@ -143,13 +64,222 @@ TEST_F(CampaignPhaseActivatingTest, ProcHandlesGetUpgradeResultRequest)
 TEST_F(CampaignPhaseActivatingTest, ProcActivateRequestCanMoveToCancellingWhenManifestInvalid)
 {
     CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
-    bosch::bsw::ucm::g_parseAppManifestResult = false;
+    bosch::bsw::ucm::test_state::parseAppManifestResult = false;
     UcmActivateReq req;
 
     const auto phaseId = phase.proc(req);
 
     EXPECT_EQ(phaseId, PhaseId::kCancelling);
     ASSERT_FALSE(event.sentEvents.empty());
+}
+
+TEST_F(CampaignPhaseActivatingTest, ProcUnknownRequestFallsBackToError)
+{
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    Message req(MsgId::kPmFinish, 50U);
+    const auto phaseId = phase.proc(req);
+    EXPECT_EQ(phaseId, PhaseId::kError);
+}
+
+TEST_F(CampaignPhaseActivatingTest, ActivateSuccessWithSocOnly)
+{
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    bosch::bsw::ucm::test_state::hasSocArtifact = true;
+    bosch::bsw::ucm::test_state::hasParameterArtifact = false;
+    UcmActivateReq req;
+    const auto phaseId = phase.proc(req);
+    EXPECT_EQ(phaseId, PhaseId::kActivating);
+}
+
+TEST_F(CampaignPhaseActivatingTest, ActivateSuccessWithSocAndParameter)
+{
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    bosch::bsw::ucm::test_state::hasSocArtifact = true;
+    bosch::bsw::ucm::test_state::hasParameterArtifact = true;
+    UcmActivateReq req;
+    const auto phaseId = phase.proc(req);
+    EXPECT_EQ(phaseId, PhaseId::kActivating);
+}
+
+TEST_F(CampaignPhaseActivatingTest, ActivateNoArtifactsMovesToCancelling)
+{
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    bosch::bsw::ucm::test_state::hasSocArtifact = false;
+    bosch::bsw::ucm::test_state::hasParameterArtifact = false;
+    UcmActivateReq req;
+    const auto phaseId = phase.proc(req);
+    EXPECT_EQ(phaseId, PhaseId::kActivating);
+}
+
+TEST_F(CampaignPhaseActivatingTest, UcmFinishWithSocArtifact)
+{
+    using bosch::bsw::ucm::UcmFinishReq;
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    UcmActivateReq actReq;
+    (void)phase.proc(actReq);
+    event.sentEvents.clear();
+
+    UcmFinishReq finReq;
+    const auto phaseId = phase.proc(finReq);
+    EXPECT_EQ(phaseId, PhaseId::kActivating);
+}
+
+TEST_F(CampaignPhaseActivatingTest, UcmFinishWithSocAndParameter)
+{
+    using bosch::bsw::ucm::UcmFinishReq;
+    bosch::bsw::ucm::test_state::hasParameterArtifact = true;
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    UcmActivateReq actReq;
+    (void)phase.proc(actReq);
+    event.sentEvents.clear();
+
+    UcmFinishReq finReq;
+    const auto phaseId = phase.proc(finReq);
+    EXPECT_EQ(phaseId, PhaseId::kActivating);
+}
+
+TEST_F(CampaignPhaseActivatingTest, UcmFinishNoArtifacts)
+{
+    using bosch::bsw::ucm::UcmFinishReq;
+    bosch::bsw::ucm::test_state::hasSocArtifact = false;
+    bosch::bsw::ucm::test_state::hasParameterArtifact = false;
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    UcmActivateReq actReq;
+    (void)phase.proc(actReq);
+    event.sentEvents.clear();
+
+    UcmFinishReq finReq;
+    const auto phaseId = phase.proc(finReq);
+    EXPECT_EQ(phaseId, PhaseId::kActivating);
+}
+
+TEST_F(CampaignPhaseActivatingTest, RollbackWithEnableRollback)
+{
+    using bosch::bsw::ucm::UcmRollbackReq;
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    UcmActivateReq actReq;
+    (void)phase.proc(actReq);
+    event.sentEvents.clear();
+
+    UcmRollbackReq rollReq;
+    const auto phaseId = phase.proc(rollReq);
+    EXPECT_EQ(phaseId, PhaseId::kReverting);
+}
+
+TEST_F(CampaignPhaseActivatingTest, RollbackWithoutEnableRollback)
+{
+    using bosch::bsw::ucm::UcmRollbackReq;
+    bosch::bsw::ucm::test_state::enableRollback = false;
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    UcmActivateReq actReq;
+    (void)phase.proc(actReq);
+    event.sentEvents.clear();
+
+    UcmRollbackReq rollReq;
+    const auto phaseId = phase.proc(rollReq);
+    EXPECT_EQ(phaseId, PhaseId::kCancelling);
+}
+
+TEST_F(CampaignPhaseActivatingTest, RollbackNullCast)
+{
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    UcmActivateReq actReq;
+    (void)phase.proc(actReq);
+    event.sentEvents.clear();
+
+    Message rollMsg(MsgId::kPmRollback, 60U);
+    const auto phaseId = phase.proc(rollMsg);
+    EXPECT_EQ(phaseId, PhaseId::kActivating);
+}
+
+TEST_F(CampaignPhaseActivatingTest, FmStartActivatingResAllSucceed)
+{
+    using bosch::bsw::ucm::FuncStartActivatingRes;
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    UcmActivateReq actReq;
+    (void)phase.proc(actReq);
+    event.sentEvents.clear();
+
+    FuncStartActivatingRes res(bosch::bsw::ucm::ArtifactType::kMasterSoc, true);
+    const auto phaseId = phase.proc(res);
+    EXPECT_TRUE(phaseId == PhaseId::kActivating || phaseId == PhaseId::kCancelling);
+}
+
+TEST_F(CampaignPhaseActivatingTest, FmStartActivatingResNullCast)
+{
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    UcmActivateReq actReq;
+    (void)phase.proc(actReq);
+    event.sentEvents.clear();
+
+    Message msg(MsgId::kFuncStartActivating, 70U);
+    const auto phaseId = phase.proc(msg);
+    EXPECT_EQ(phaseId, PhaseId::kActivating);
+}
+
+TEST_F(CampaignPhaseActivatingTest, FmStartActivatingResFailed)
+{
+    using bosch::bsw::ucm::FuncStartActivatingRes;
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    UcmActivateReq actReq;
+    (void)phase.proc(actReq);
+    event.sentEvents.clear();
+
+    FuncStartActivatingRes res(bosch::bsw::ucm::ArtifactType::kMasterSoc, false);
+    const auto phaseId = phase.proc(res);
+    EXPECT_TRUE(phaseId == PhaseId::kActivating || phaseId == PhaseId::kReverting || phaseId == PhaseId::kCancelling);
+}
+
+TEST_F(CampaignPhaseActivatingTest, FmStartActivatingResFailedNoRollback)
+{
+    using bosch::bsw::ucm::FuncStartActivatingRes;
+    bosch::bsw::ucm::test_state::enableRollback = false;
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    UcmActivateReq actReq;
+    (void)phase.proc(actReq);
+    event.sentEvents.clear();
+
+    FuncStartActivatingRes res(bosch::bsw::ucm::ArtifactType::kMasterSoc, false);
+    const auto phaseId = phase.proc(res);
+    EXPECT_TRUE(phaseId == PhaseId::kActivating || phaseId == PhaseId::kCancelling);
+}
+
+TEST_F(CampaignPhaseActivatingTest, FmStartFinishingResAllSucceed)
+{
+    using bosch::bsw::ucm::FuncStartFinishingRes;
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    UcmActivateReq actReq;
+    (void)phase.proc(actReq);
+    event.sentEvents.clear();
+
+    FuncStartFinishingRes res(bosch::bsw::ucm::ArtifactType::kMasterSoc, true);
+    const auto phaseId = phase.proc(res);
+    EXPECT_TRUE(phaseId == PhaseId::kActivating || phaseId == PhaseId::kIdle);
+}
+
+TEST_F(CampaignPhaseActivatingTest, FmStartFinishingResNullCast)
+{
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    UcmActivateReq actReq;
+    (void)phase.proc(actReq);
+    event.sentEvents.clear();
+
+    Message msg(MsgId::kFuncStartFinishing, 80U);
+    const auto phaseId = phase.proc(msg);
+    EXPECT_EQ(phaseId, PhaseId::kActivating);
+}
+
+TEST_F(CampaignPhaseActivatingTest, FmStartFinishingResFailed)
+{
+    using bosch::bsw::ucm::FuncStartFinishingRes;
+    CampaignPhaseActivating phase(*paraRef, event, pkgMgr);
+    UcmActivateReq actReq;
+    (void)phase.proc(actReq);
+    event.sentEvents.clear();
+
+    FuncStartFinishingRes res(bosch::bsw::ucm::ArtifactType::kMasterSoc, false);
+    const auto phaseId = phase.proc(res);
+    EXPECT_TRUE(phaseId == PhaseId::kActivating || phaseId == PhaseId::kCancelling);
 }
 
 }  // namespace

@@ -62,7 +62,6 @@ public:
 
     void startFindService(UInt32 num) override;
 
-private:
     bool available(InstanceId sid, std::shared_ptr<Proxy> proxy) override;
     bool unavailable(InstanceId sid) override;
 
@@ -71,6 +70,10 @@ private:
 
     void currentStatusSubscription(const UcmId& uid, std::shared_ptr<::ara::ucm::pkgmgr::proxy::PackageManagementProxy> proxy);
     void CurrentStatusReceived(const UcmId& uid);
+
+    void setParallel(bool parallel) { m_parallel = parallel; }
+
+private:
     void reqGetSwClusterInfo(Message& msg);
     void reqGetSwClusterChangeInfo(Message& msg);
     void reqGetSwClusterDescription(Message& msg);
@@ -115,7 +118,7 @@ private:
 
     EventId getUcmEvent(const UcmId& uid);
 
-protected:
+public:
     std::shared_ptr<::ara::ucm::pkgmgr::proxy::PackageManagementProxy> getUcm(const UcmId& uid);
     std::unique_ptr<UcmIdList> getUcmIdList();
 
