@@ -33,6 +33,9 @@ protected:
         event = std::make_unique<StubEvent>();
         func = std::make_unique<TestFunction>(*paraRef, FuncId::kIdle, *event);
     }
+    void TearDown() override {
+        g_ota_reset_overrides();
+    }
     swupdate::log::Logger::Ptr logger;
     swupdate::per::Persistence::Ptr persist;
     DataMgr::Ptr dataMgr;
@@ -49,15 +52,23 @@ TEST_F(FunctionBaseTest, GetFuncId_ReturnsCorrectId) {
     EXPECT_EQ(func->getFuncId(), FuncId::kIdle);
 }
 
-TEST_F(FunctionBaseTest, Error_WithPrcReq_SendsResponse) {
+TEST_F(FunctionBaseTest, Error_SrcNotFM_PrcReq_SendsResponse) {
     Message msg(MessageInfo(MsgType::kPrcReq, MsgId::kDaGetInfo));
     msg.setSrcId(EventId::EventDaProvider);
     FuncId result = func->Error(msg);
     EXPECT_EQ(result, FuncId::kError);
-    EXPECT_FALSE(event->sentEvents.empty());
+    ASSERT_FALSE(event->sentEvents.empty());
+    EXPECT_EQ(event->sentEvents[0].eventId, EventId::EventDaProvider);
 }
 
-TEST_F(FunctionBaseTest, Error_WithNonPrcReq_DoesNotSend) {
+TEST_F(FunctionBaseTest, Error_SrcIsFM_DoesNotSend) {
+    Message msg;
+    FuncId result = func->Error(msg);
+    EXPECT_EQ(result, FuncId::kError);
+    EXPECT_TRUE(event->sentEvents.empty());
+}
+
+TEST_F(FunctionBaseTest, Error_MsgTypeNotPrcReq_DoesNotSend) {
     Message msg(MessageInfo(MsgType::kPrcRes, MsgId::kDaGetInfo));
     msg.setSrcId(EventId::EventDaProvider);
     FuncId result = func->Error(msg);
@@ -65,13 +76,10 @@ TEST_F(FunctionBaseTest, Error_WithNonPrcReq_DoesNotSend) {
     EXPECT_TRUE(event->sentEvents.empty());
 }
 
-TEST_F(FunctionBaseTest, Error_ReturnsKError) {
-    Message msg;
-    EXPECT_EQ(func->Error(msg), FuncId::kError);
-}
-
-TEST_F(FunctionBaseTest, NotifyProgress_SendsEvents) {
+TEST_F(FunctionBaseTest, NotifyProgress_SendsTwoEvents) {
     dataMgr->setUpgradeResult(UpgradeResultType::kInstalling);
     func->notifyProgress();
-    EXPECT_GE(event->sentEvents.size(), 2u);
+    EXPECT_EQ(event->sentEvents.size(), 2u);
+    EXPECT_EQ(event->sentEvents[0].eventId, EventId::EventDiagProvider);
+    EXPECT_EQ(event->sentEvents[1].eventId, EventId::EventMcuCanFlash);
 }

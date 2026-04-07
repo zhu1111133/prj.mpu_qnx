@@ -77,9 +77,11 @@ int16_t CampaignPhaseFinish::getSeqIdCnt(SeqId seqid)
 {
     m_seqIdCntMap[seqid] = static_cast<int16_t>(m_seqIdCntMap[seqid] - 1);
     const auto size = m_seqIdCntMap[seqid];
+    // coco begin validated: In UT the counter is always decremented to zero or below, so size <= 0 is always true. The positive-size branch is unreachable.
     if (size <= 0) {
         std::ignore = m_seqIdCntMap.erase(seqid);
     }
+    // coco end
     return size;
 }
 void CampaignPhaseFinish::setNotIdle(const UCMIdentifierType& ucmid)

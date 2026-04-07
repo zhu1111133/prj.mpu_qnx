@@ -126,3 +126,157 @@ TEST_F(JsonParseTypesTest, ParseObjectWithNegativeNumber)
     EXPECT_EQ(storer_.int_count, 1);
     EXPECT_EQ(storer_.last_int_value, -100);
 }
+
+TEST_F(JsonParseTypesTest, ParseObjectWithFalseValue)
+{
+    EXPECT_EQ(parse(R"({"flag":false})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.bool_count, 1);
+    EXPECT_FALSE(storer_.last_bool_value);
+}
+
+TEST_F(JsonParseTypesTest, ParseEmptyArray)
+{
+    EXPECT_EQ(parse(R"({"items":[]})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.array_enter_count, 1);
+}
+
+TEST_F(JsonParseTypesTest, ParseEmptyObject)
+{
+    EXPECT_EQ(parse(R"({})"), JSON_NO_ERROR);
+}
+
+TEST_F(JsonParseTypesTest, ParseArrayWithNull)
+{
+    EXPECT_EQ(parse(R"({"items":[null,null]})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.null_count, 2);
+}
+
+TEST_F(JsonParseTypesTest, ParseArrayWithDoubles)
+{
+    EXPECT_EQ(parse(R"({"nums":[1.5,2.5]})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.double_count, 2);
+}
+
+TEST_F(JsonParseTypesTest, ParseNumberWithExponent)
+{
+    EXPECT_EQ(parse(R"({"val":1e10})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.double_count, 1);
+}
+
+TEST_F(JsonParseTypesTest, ParseNumberWithPositiveExponent)
+{
+    EXPECT_EQ(parse(R"({"val":1E+5})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.double_count, 1);
+}
+
+TEST_F(JsonParseTypesTest, ParseNumberWithNegativeExponent)
+{
+    EXPECT_EQ(parse(R"({"val":1e-5})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.double_count, 1);
+}
+
+TEST_F(JsonParseTypesTest, ParseZeroNumber)
+{
+    EXPECT_EQ(parse(R"({"val":0})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.int_count, 1);
+    EXPECT_EQ(storer_.last_int_value, 0);
+}
+
+TEST_F(JsonParseTypesTest, ParseZeroWithDecimal)
+{
+    EXPECT_EQ(parse(R"({"val":0.5})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.double_count, 1);
+}
+
+TEST_F(JsonParseTypesTest, ParseLargeInteger)
+{
+    EXPECT_EQ(parse(R"({"val":2147483647})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.int_count, 1);
+    EXPECT_EQ(storer_.last_int_value, 2147483647);
+}
+
+TEST_F(JsonParseTypesTest, ParseTooLargeIntegerAsDouble)
+{
+    EXPECT_EQ(parse(R"({"val":2147483648})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.double_count, 1);
+}
+
+TEST_F(JsonParseTypesTest, ParseMinNegativeInteger)
+{
+    EXPECT_EQ(parse(R"({"val":-2147483648})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.int_count, 1);
+}
+
+TEST_F(JsonParseTypesTest, ParseEscapedBackslash)
+{
+    EXPECT_EQ(parse(R"({"path":"C:\\Users"})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.last_str_value, "C:\\Users");
+}
+
+TEST_F(JsonParseTypesTest, ParseEscapedSlash)
+{
+    EXPECT_EQ(parse(R"({"url":"http:\/\/example.com"})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.last_str_value, "http://example.com");
+}
+
+TEST_F(JsonParseTypesTest, ParseEscapedSpecialChars)
+{
+    EXPECT_EQ(parse(R"({"text":"a\tb\rc\fd\be"})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.last_str_value, "a\tb\rc\fd\be");
+}
+
+TEST_F(JsonParseTypesTest, ParseEscapedQuote)
+{
+    EXPECT_EQ(parse(R"({"text":"say \"hello\""})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.last_str_value, "say \"hello\"");
+}
+
+TEST_F(JsonParseTypesTest, ParseUnicodeEscapeAscii)
+{
+    EXPECT_EQ(parse(R"({"text":"\u0041"})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.last_str_value, "A");
+}
+
+TEST_F(JsonParseTypesTest, ParseUnicodeEscapeTwoByte)
+{
+    EXPECT_EQ(parse(R"({"text":"\u00E9"})"), JSON_NO_ERROR);
+}
+
+TEST_F(JsonParseTypesTest, ParseUnicodeEscapeThreeByte)
+{
+    EXPECT_EQ(parse(R"({"text":"\u4E2D"})"), JSON_NO_ERROR);
+}
+
+TEST_F(JsonParseTypesTest, ParseNestedArrayInArray)
+{
+    EXPECT_EQ(parse(R"({"data":[[1,2],[3,4]]})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.array_enter_count, 3);
+}
+
+TEST_F(JsonParseTypesTest, ParseObjectInArray)
+{
+    EXPECT_EQ(parse(R"({"items":[{"a":1},{"b":2}]})"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.object_enter_count, 2);
+}
+
+TEST_F(JsonParseTypesTest, ParseWhitespaceAroundValues)
+{
+    EXPECT_EQ(parse(R"({  "key"  :  "value"  })"), JSON_NO_ERROR);
+    EXPECT_EQ(storer_.string_count, 1);
+}
+
+TEST_F(JsonParseTypesTest, ParseMultilineJson)
+{
+    std::string json = "{\n  \"key\": \"value\"\n}";
+    EXPECT_EQ(parse(json), JSON_NO_ERROR);
+}
+
+TEST_F(JsonParseTypesTest, ParseUnicodeHexUpperCase)
+{
+    EXPECT_EQ(parse(R"({"text":"\u00AB"})"), JSON_NO_ERROR);
+}
+
+TEST_F(JsonParseTypesTest, ParseUnicodeHexLowerCase)
+{
+    EXPECT_EQ(parse(R"({"text":"\u00ab"})"), JSON_NO_ERROR);
+}

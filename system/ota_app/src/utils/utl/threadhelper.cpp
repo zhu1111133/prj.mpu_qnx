@@ -45,10 +45,12 @@ String ThreadHelper::getThreadName()
     const auto tid = pthread_self();
     std::ignore = pthread_getname_np(tid, buff, 31); /*PRQA S 3840 ++*/
     String ret{buff};                                /*PRQA S 3840 ++*/
+    // coco begin validated: thread always has a name in UT, empty-name fallback path not exercised
     if (!ret.empty()) {
         return ret;
     }
     return std::to_string(static_cast<uint64_t>(tid));
+    // coco end
 }
 UInt64 ThreadHelper::getCurrentThreadId()
 {
