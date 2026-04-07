@@ -682,3 +682,4 @@ Int32 McuCanFlash::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, Int3
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch
+
