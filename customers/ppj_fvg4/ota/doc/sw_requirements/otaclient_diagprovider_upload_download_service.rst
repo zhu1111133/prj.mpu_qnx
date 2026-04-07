@@ -417,3 +417,329 @@ The following chapter describes all requirements for `OTA dia upload download se
             FSL   - fileSizeParameterLength
             FSUC  - fileSizeUnCompressed
             FSC   - fileSizeCompressed
+
+.. req-sw:: Diagnostic Request file transfer service NRC - Invalid message length or format
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_09
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02
+                              c)Send RequestFileTransfer with truncated payload (e.g. omit the file path bytes)
+                              d)NRC 13(Response code : 7F 38 13) is expected.
+
+   The SW shall send NRC 13 when the RequestFileTransfer message does not contain all mandatory parameters or the payload length field is inconsistent with the actual payload.
+
+   .. code-block:: text
+
+      Example:
+      Send: 38 01 00
+      Recv: 7F 38 13
+
+.. req-sw:: Diagnostic Request file transfer service NRC - Conditions not correct
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_10
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02
+                              c)Invalidate file system preconditions (e.g. disk space not enough)
+                              d)Send 38 01 request
+                              e)NRC 22(Response code : 7F 38 22) is expected.
+
+   The SW shall send NRC 22 when RequestFileTransfer preconditions are not satisfied (for example insufficient free space).
+
+   .. code-block:: text
+
+      Example:
+      Send: 38 01 00 02 2F 6F (storage not ready)
+      Recv: 7F 38 22
+
+.. req-sw:: Diagnostic Request file transfer service NRC - Request out of range
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_11
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02
+                              c)Send 38 with unsupported modeOfOperation or an invalid combination of parameters
+                              d)NRC 31(Response code : 7F 38 31) is expected.
+
+   The SW shall send NRC 31 when the RequestFileTransfer contains an invalid mode value or when the requested file path violates configuration limits.
+
+   .. code-block:: text
+
+      Example:
+      Send: 38 09 00 01 2F
+      Recv: 7F 38 31
+
+.. req-sw:: Diagnostic Request file transfer service NRC - Security access denied
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_12
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02 without performing the required security access unlock
+                              c)Send 38 01 request
+                              d)NRC 33(Response code : 7F 38 33) is expected.
+
+   The SW shall send NRC 33 when security access is required for RequestFileTransfer and the tester has not unlocked the session.
+
+   .. code-block:: text
+
+      Example:
+      Send: 38 01 00 02 2F 6F
+      Recv: 7F 38 33
+
+.. req-sw:: Diagnostic Request file transfer service NRC - Service not supported in active session
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_13
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Stay in default diagnostic session (10 01)
+                              c)Send 38 01 request
+                              d)NRC 7F(Response code : 7F 38 7F) is expected.
+
+   The SW shall send NRC 7F when RequestFileTransfer is triggered outside of the supported diagnostic session.
+
+   .. code-block:: text
+
+      Example:
+      Send: 38 01 00 02 2F 6F (default session)
+      Recv: 7F 38 7F
+
+.. req-sw:: Diagnostic Transfer data service NRC - Invalid message length or format
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_17
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02
+                              c)Send 36 request without payload data
+                              d)NRC 13(Response code : 7F 36 13) is expected.
+
+   The SW shall send NRC 13 for TransferData requests with an invalid length or missing block data.
+
+   .. code-block:: text
+
+      Example:
+      Send: 36 01
+      Recv: 7F 36 13
+
+.. req-sw:: Diagnostic Transfer data service NRC - Request sequence error
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_18
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02
+                              c)Send 36 before a successful RequestDownload/RequestFileTransfer handshake
+                              d)NRC 24(Response code : 7F 36 24) is expected.
+
+   The SW shall send NRC 24 when TransferData is requested outside of an active transfer sequence.
+
+   .. code-block:: text
+
+      Example:
+      Send: 36 01 00
+      Recv: 7F 36 24
+
+.. req-sw:: Diagnostic Transfer data service NRC - Request out of range
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_19
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02
+                              c)Send 36 with block length exceeding the negotiated maxNumberOfBlockLength
+                              d)NRC 31(Response code : 7F 36 31) is expected.
+
+   The SW shall send NRC 31 when the TransferData payload size is outside the negotiated limits.
+
+   .. code-block:: text
+
+      Example:
+      Send: 36 01 <1024+ bytes>
+      Recv: 7F 36 31
+
+.. req-sw:: Diagnostic Transfer data service NRC - Wrong block sequence counter
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_22
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02
+                              c)Send TransferData with an unexpected block sequence counter
+                              d)NRC 73(Response code : 7F 36 73) is expected.
+
+   The SW shall send NRC 73 when the TransferData block sequence counter does not match the expected value.
+
+   .. code-block:: text
+
+      Example:
+      Send: 36 05 <payload> (duplicate counter)
+      Recv: 7F 36 73
+
+.. req-sw:: Diagnostic Transfer data service NRC - Service not supported in active session
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_23
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Stay in default diagnostic session (10 01)
+                              c)Send 36 01 00 payload
+                              d)NRC 7F(Response code : 7F 36 7F) is expected.
+
+   The SW shall send NRC 7F when TransferData is invoked outside of the supported diagnostic session.
+
+   .. code-block:: text
+
+      Example:
+      Send: 36 01 00 (default session)
+      Recv: 7F 36 7F
+
+.. req-sw:: Diagnostic Transfer exit service NRC - Invalid message length or format
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_24
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02
+                              c)Send RequestTransferExit with unexpected additional payload
+                              d)NRC 13(Response code : 7F 37 13) is expected.
+
+   The SW shall send NRC 13 when the RequestTransferExit message length does not match the service specification.
+
+   .. code-block:: text
+
+      Example:
+      Send: 37 00
+      Recv: 7F 37 13
+
+.. req-sw:: Diagnostic Transfer exit service NRC - Request sequence error
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_25
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02
+                              c)Send 37 without completing a preceding TransferData sequence
+                              d)NRC 24(Response code : 7F 37 24) is expected.
+
+   The SW shall send NRC 24 when RequestTransferExit is not aligned with the current transfer state.
+
+   .. code-block:: text
+
+      Example:
+      Send: 37
+      Recv: 7F 37 24
+
+.. req-sw:: Diagnostic Transfer exit service NRC - Service not supported in active session
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_26
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Stay in default diagnostic session (10 01)
+                              c)Send 37 request
+                              d)NRC 7F(Response code : 7F 37 7F) is expected.
+
+   The SW shall send NRC 7F when RequestTransferExit is triggered outside of the supported diagnostic session.
+
+   .. code-block:: text
+
+      Example:
+      Send: 37 (default session)
+      Recv: 7F 37 7F

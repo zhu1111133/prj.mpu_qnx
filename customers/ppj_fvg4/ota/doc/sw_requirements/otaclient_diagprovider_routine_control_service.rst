@@ -202,5 +202,155 @@ The following chapter describes all requirements for `OTA dia routine control se
    .. code-block:: text
    
       Example:
-      Send: 31 01 DD 04
+      Send: 31 01 11 22
       Recv: 7F 31 31
+
+.. req-sw:: RoutineControl service for diagnostics NRC - Security access denied
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_07
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Enter programming session by 10 02
+                              c)Send 31 01 + RID
+                              d)NRC 33(Response code : 7F 31 33) is expected
+
+   The SW shall send NRC 33 if current secure level not match the RID allowed secure level(s).
+
+   .. code-block:: text
+   
+      Example:
+      Send: 10 02
+      Recv: 50 02
+      Send: 31 01 DD 03
+      Recv: 7F 31 33
+
+.. req-sw:: RoutineControl service for diagnostics NRC - Service not supported in active session
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_08
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Send 31 01 + RID
+                              d)NRC 7F(Response code : 7F 31 7F) is expected
+
+   The SW shall send NRC 7F if current session not equal to RID allowed session(s).
+
+   .. code-block:: text
+   
+      Example:
+      Send: 10 01
+      Recv: 50 01
+      Send: 31 01 DD 03
+      Recv: 7F 31 7F
+
+.. req-sw:: RoutineControl service for partition switch
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_09
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up, establish DoIP connection and read current partition by DID 0xF0F0
+                              b)Enter programming session by 10 02
+                              c)Secure access unlock by 27
+                              d)Send 31 01 DD 04 to trigger partition switch
+                              e)Positive response is expected
+                              f)Send 31 03 DD 04 to get partition switch result
+                              g)Positive response is expected
+                              h)Send 11 03 trigger ECU request
+                              i)Read current partition by DID 0xF0F0, partition should change to opposite partition vaue
+
+   The SW shall send a positive response for the subfunction 01 (StartRoutine) and subfunction 03 (RequestResult) when a valid routine identifier is provided and the routine is successfully stopped.
+   This RID used to trigger the SW partition switch.
+
+   .. code-block:: text
+      
+      ECU power up
+      Send: 22 F0 F0
+      Recv: 62 F0 F0 + current partition value
+      Send: 10 02
+      Recv: 50 02
+      Send: 27 unlock
+      Recv: 67
+      Send: 31 01 DD 04
+      Recv: 71 01 DD 04 + response code
+         response code:
+            0x00 - indicate success
+            0x01 - indicate fail
+            0x02 - pending
+      Send: 31 03 DD 04
+      Recv: 71 03 DD 04 + response code
+         response code:
+            0x00 - switch success
+            0x01 - switch fail
+            0x02 - switch ongoing
+      Send: 11 03
+      Recv: 51 03
+      Send: 22 F0 F0
+      Recv: 62 F0 F0 + current partition value(0x41/0x42), should be opposite partition value.
+
+.. req-sw:: RoutineControl service for prevent partition switch after SW install
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_10
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_feature_name:
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_req_category: REQ
+   :da_verification_criteria: a)ECU power up, establish DoIP connection and read current partition by DID 0xF0F0
+                              b)Enter programming session by 10 02
+                              c)Secure access unlock
+                              d)download the software package by 34/36/37 or 38/36/37
+                              e)Send 31 01 DD 0F
+                              f)positive response is expected
+                              g)Send 31 01 DD 03 to trigger SW install
+                              h)positive response is expected
+                              i)SW install success and read current partition by DID 0xF0F0, partition should not changed
+
+   The SW shall send a positive response for the subfunction 01 (StartRoutine) when a valid routine identifier is provided and the routine is successfully stopped.
+
+   .. code-block:: text
+
+      Send: 22 F0 F0
+      Recv: 62 F0 F0 + current partition value
+      Send: 10 02
+      Recv: 50 02
+      Send: 27 unlock
+      Recv: 67
+      Download SW package
+      Send: 31 01 DD 0F
+      Recv: 71 01 DD 0F + response code
+         response code:
+            0x00 - indicate success
+            0x01 - indicate fail
+      Send: 31 03 DD 03
+      Recv: 71 03 DD 03 00
+      SW install success
+      Send: 11 03
+      Recv: 51 03
+      Send: 22 F0 F0
+      Recv: 62 F0 F0 + current partition value(0x41/0x42), partition value should not change
