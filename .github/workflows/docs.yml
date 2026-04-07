@@ -258,7 +258,7 @@ jobs:
           -e ELEFANTO_IS_GH_CI="true" \
           ${{ inputs.docker_image }} /bin/bash -c "\
           cd /workspaces &&\
-          elefanto-sn-connector --debug --topic service.elefanto.prod-write-triples --needs_path ${{ env.NEEDS_JSON_PATH }} --schema_path ./tools/docs/build/rdf/schema.ttl mpc4-mpu-qnx"
+          elefanto-sn-connector --debug --topic service.elefanto.prod-write-triples --needs_path /workspaces/${{ env.NEEDS_JSON_PATH }} --schema_path ./tools/docs/build/rdf/schema.ttl mpc4-mpu-qnx"
 
       - name: Setup Python
         uses: actions/setup-python@v5
