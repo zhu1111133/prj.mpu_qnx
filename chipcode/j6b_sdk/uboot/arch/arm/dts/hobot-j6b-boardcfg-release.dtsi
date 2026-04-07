@@ -1,0 +1,122 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Horizon Robotics J6B SOC board cfg include file
+ *
+ * Copyright (C) 2025 Horizon Robotics Co,.Ltd.
+ */
+
+/ {
+	board_cfg {
+		u-boot,dm-spl;
+		#address-cells = <2>;
+		#size-cells = <2>;
+		j6b_mpc4_1b_b0 {
+			u-boot,dm-spl;
+			boardid = <0x0000007>;            /* adc0 adc1 adc2 adc4 adc5 adc6 adc7 */
+			soc_name = "J6B";                 /* soc name: as <J6P>, limit no more than 7 character */
+			hw_name = "MPC4_1B_B0";               /* hw_name: board hardware name. limit no more than 15 character */
+			version = "V1.0";                 /* version: board version. limit no more than 15 character */
+			pcie_mode = "rc";                 /* pcie_mode: pcie mode <rc> <ep>. limit no more than 7 character */
+			fdt_feat = "hobot-j6b-mpc4-1b-b0-release";    /* fdt_feat: the selected uboot dtb. limit no more than 31 character */
+			pxe_label = "j6b-mpc4-1b-b0-kernel-release";  /* pxe_label: the kernel boot label in extlinux conf. limit no more than 31 character */
+			bootsrc = "emmc";             /* bootsrc: support <strappin> <ufs> <emmc>. limit no more than 15 character */
+		};
+
+		j6b_mpc4_1b_b2 {
+			u-boot,dm-spl;
+			boardid = <0x0000017>;
+			soc_name = "J6B";
+			hw_name = "MPC4_1BB_B2";
+			version = "V1.0";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6b-mpc4-1b-b0-release";
+			pxe_label = "j6b-mpc4-1b-b2-kernel-release";
+			bootsrc = "emmc";
+		};
+		
+		j6b_mpc4_2b_b0 {
+			u-boot,dm-spl;
+			boardid = <0x0000005>;
+			soc_name = "J6B";
+			hw_name = "MPC4_2B_B0";
+			version = "V1.0";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6b-mpc4-2b-b0-release";
+			pxe_label = "j6b-mpc4-2b-b0-kernel-release";
+			bootsrc = "emmc";
+		};
+
+		j6b_mpc4_2b_b1 {
+			u-boot,dm-spl;
+			boardid = <0x0000004>;
+			soc_name = "J6B";
+			hw_name = "MPC4_2B_B1";
+			version = "V1.0";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6b-mpc4-2b-b0-release";
+			pxe_label = "j6b-mpc4-2b-b1-kernel-release";
+			bootsrc = "emmc";
+		};
+
+		j6b_mpc4_2b_b2 {
+			u-boot,dm-spl;
+			boardid = <0x0000014>;
+			soc_name = "J6B";
+			hw_name = "MPC4_2BB_B2";
+			version = "V1.0";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6b-mpc4-2b-b0-release";
+			pxe_label = "j6b-mpc4-2b-b2-kernel-release";
+			bootsrc = "emmc";
+		};
+
+		j6b_mpc4_2bb1_4GB_svc {
+			u-boot,dm-spl;
+			boardid = <0x0000104>;
+			soc_name = "J6B";
+			hw_name = "MPC4_2B_B1";
+			version = "V1.0";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6b-mpc4-2b-b0-release";
+			pxe_label = "j6b-mpc4-2bb-svc-kernel";
+			bootsrc = "emmc";
+		};
+
+		j6b_mpc4_2bb2_4GB_svc {
+			u-boot,dm-spl;
+			boardid = <0x0000114>;
+			soc_name = "J6B";
+			hw_name = "MPC4_2BB_B2";
+			version = "V1.0";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6b-mpc4-2b-b0-release";
+			pxe_label = "j6b-mpc4-2bb-b2-svc-kernel";
+			bootsrc = "emmc";
+		};
+		
+		j6b_mpc4_2b_b2_chery1 {
+			u-boot,dm-spl;
+			boardid = <0x0000CC1>;
+			soc_name = "J6B";
+			hw_name = "MPC4_2BB_B2";
+			version = "V1.0";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6b-mpc4-2b-b0-release";
+			pxe_label = "j6b-mpc4-2b-b2-kernel-release";
+			bootsrc = "emmc";
+		};
+
+		j6b_mpc4_2b_b2_chery2 {
+			u-boot,dm-spl;
+			boardid = <0x0000CC2>;
+			soc_name = "J6B";
+			hw_name = "MPC4_2BB_B2";
+			version = "V1.0";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6b-mpc4-2b-b0-release";
+			pxe_label = "j6b-mpc4-2b-b2-kernel-release";
+			bootsrc = "emmc";
+		};
+	};
+};
+
