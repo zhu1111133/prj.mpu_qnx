@@ -226,6 +226,79 @@ bool initialize_ipc()
     return is_ok;
 }
 
+/**
+ * @brief Sends a diagnostic IPC request and retrieves the final response,
+ *        handling NRC 0x78 (ResponsePending) polling transparently.
+ *
+ * Transmits @p request_msg to the MCU via IPC and waits for the first response.
+ * If the MCU replies with NRC 0x7F / sub-code 0x78
+ * (RequestCorrectlyReceived-ResponsePending), the function enters a polling loop,
+ * re-sending the request every 10 ms until a definitive (non-pending) response
+ * is received or an IPC error occurs. The final payload is written into
+ * @p response_msg only on success.
+ *
+ * @param[in]  request_msg   Diagnostic request payload to send to the MCU.
+ * @param[out] response_msg  Populated with the final MCU response on success.
+ *                           Left unmodified on failure.
+ * @return Number of bytes in the final response (> 0) on success,
+ *         or a negative error code on failure.
+ */
+int32_t ipc_diag_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg)
+{
+    /// initial variable to hold the response from IPC, pre-allocated with max buffer size
+    std::vector<uint8_t> poll_response(MAX_RESP_BUFFER_SIZE);
+
+    /// Send the initial request and wait for the first response
+    int32_t result = ipc_request_response(request_msg, poll_response);
+
+    /// Check if the response indicates that the request is pending (NRC 0x7F with sub-code 0x78)
+    if ((result > 0) && (poll_response[0] == NRC_7F)  && (poll_response[2] == NRC_78))
+    {
+        /// The request is still pending, we need to poll for the response until it's ready
+        while (true) 
+        {
+            /// Clear the buffer and restore full capacity before the next receive attempt
+            poll_response.assign(MAX_RESP_BUFFER_SIZE, 0U);
+
+            /// Re-send the same request to poll for the response
+            result = ipc_request_response(request_msg, poll_response);
+
+            // Check the result of the polling attempt
+            if (result > 0)
+            {
+                /// Check if the response is still indicating pending status
+                if ((poll_response[0] == NRC_7F)  && (poll_response[2] == NRC_78)) 
+                {
+                    // Still pending, sleep and poll again later
+                    std::this_thread::sleep_for(std::chrono::milliseconds(10));
+                } else
+                {
+                    /// Received final response (not pending anymore), break the loop and return this response
+                    response_msg = poll_response;
+                    break;
+                }
+            }
+            else
+            {
+                std::cerr << "Error during polling for ipc response: " << result << '\n';
+                break;
+            }
+        }
+    }
+    /// If the initial response is not pending, return it directly
+    else if (result > 0)
+    {
+        /// Received final response directly, return it
+        response_msg = poll_response;
+    }
+    else
+    {
+        std::cerr << "Error sending ipc request: " << result << '\n';
+    }
+
+    return result;
+}
+
 // Implementation of the general request/response function
 int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
 

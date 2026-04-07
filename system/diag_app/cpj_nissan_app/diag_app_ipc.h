@@ -88,9 +88,27 @@ constexpr uint8_t SID_ACK = 0xA0u;
 
  constexpr uint8_t SEC_NRC_INVALID_KEY = 0x35;
 
+ // Error response code for pending request
+ constexpr uint8_t NRC_78 = 0x78U;
+ constexpr uint8_t NRC_7F = 0x7FU;
+
 // Initialize IPC channel
 bool initialize_ipc();
 
+
+/// @brief Sends a diagnostic IPC request and retrieves the final response, handling NRC 0x78 (response pending) polling.
+///
+/// Sends @p request_msg to the MCU via IPC and waits for a response. If the MCU returns a negative
+/// response code NRC 0x7F with sub-code NRC 0x78 (RequestCorrectlyReceivedResponsePending), the function
+/// enters a polling loop, re-sending the request and retrying until a final (non-pending) response is received
+/// or an error occurs. The final response is written into @p response_msg.
+///
+/// @param[in]  request_msg   The diagnostic request payload to send to the MCU.
+/// @param[out] response_msg  The buffer into which the final MCU response is written.
+///                           Populated only on success (result > 0).
+/// @return The number of bytes in the final response on success (> 0),
+///         or a negative error code on failure.
+int32_t ipc_diag_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg);
 
 int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg);
 

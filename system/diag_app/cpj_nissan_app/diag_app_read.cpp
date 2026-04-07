@@ -111,7 +111,7 @@ ara::core::Future<DataIdentifier_F011::Output> DID_F011::Read(
     request_msg.push_back(static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)); 
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-    const int32_t result = ipc_request_response(request_msg, response_msg);
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
 
     if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
         // PRQA S 5017 1 # there is no padding in structure hence copying from struct to array is OK
@@ -149,7 +149,7 @@ ara::core::Future<DataIdentifier_F012::Output> DID_F012::Read(
     request_msg.push_back(static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)); 
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-    const int32_t result = ipc_request_response(request_msg, response_msg);
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
 
     if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
         // PRQA S 5017 1 # there is no padding in structure hence copying from struct to array is OK
@@ -186,7 +186,7 @@ ara::core::Future<DataIdentifier_2700::Output> DID_2700::Read(
     request_msg.push_back(static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE));
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
-    const int32_t result = ipc_request_response(request_msg, response_msg);
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
 
     if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
         // PRQA S 5017 1 # there is no padding in structure hence copying from struct to array is OK
@@ -226,7 +226,7 @@ ara::core::Future<void> DID_2700::Write(
     request_msg.insert(request_msg.cend(), data_ptr, data_ptr + MCU_DID_2700_SIZE);
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
-    const int32_t result = ipc_request_response(request_msg, response_msg);
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
 
     if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_WRITE_DID) {
         promise.set_value();
@@ -261,7 +261,7 @@ ara::core::Future<DataIdentifier_F062::Output> DID_F062::Read(
     request_msg.push_back(static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE));
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-    const int32_t result = ipc_request_response(request_msg, response_msg);
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
 
     if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
         // PRQA S 5017 1 # there is no padding in structure hence copying from struct to array is OK
@@ -298,7 +298,7 @@ ara::core::Future<void> DID_F062::Write(
     request_msg.push_back(static_cast<uint8_t>(value));
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
-    const int32_t result = ipc_request_response(request_msg, response_msg);
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
 
     if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_WRITE_DID) {
         promise.set_value();
@@ -333,7 +333,7 @@ ara::core::Future<DataIdentifier_F18C::Output> DID_F18C::Read(
     request_msg.push_back(static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)); 
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-    const int32_t result = ipc_request_response(request_msg, response_msg);
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
 
     if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
         // PRQA S 5017 1 # there is no padding in structure hence copying from struct to array is OK
@@ -370,7 +370,7 @@ ara::core::Future<DataIdentifier_F194::Output> DID_F194::Read(
     request_msg.push_back(static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)); 
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-    const int32_t result = ipc_request_response(request_msg, response_msg);
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
 
     if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
         // PRQA S 5017 1 # there is no padding in structure hence copying from struct to array is OK
@@ -407,7 +407,7 @@ ara::core::Future<DataIdentifier_F195::Output> DID_F195::Read(
     request_msg.push_back(static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)); 
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-    const int32_t result = ipc_request_response(request_msg, response_msg);
+    const int32_t result = ipc_diag_request_response(request_msg, response_msg);
 
     if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
         // PRQA S 5017 1 # there is no padding in structure hence copying from struct to array is OK
