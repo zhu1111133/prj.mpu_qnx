@@ -26,12 +26,13 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
 .. req-sw:: Supported Key Types
    :id: REQ_SW_FV_IF_SEC_KEYIMG_01
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276402
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: REVIEW
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
+   :da_test_platform: Review
    :da_verification_criteria: Verify the generated content of key image binaries against algorithm types from ``key_image.json``.
    :da_cfr_index: Low
    :da_req_category: REQ
@@ -61,12 +62,13 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
 .. req-sw:: Host Key Access
    :id: REQ_SW_FV_IF_SEC_KEYIMG_02
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276402
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: REVIEW
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
+   :da_test_platform: Review
    :da_verification_criteria: Validate that KeyIDs are retrieved exclusively through the supplier-provided API using trace logs.
    :da_cfr_index: Low
    :da_req_category: REQ
@@ -76,12 +78,13 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
 .. req-sw:: Key Image Storage Location
    :id: REQ_SW_FV_IF_SEC_KEYIMG_03
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276402
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: REVIEW
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
+   :da_test_platform: Review
    :da_verification_criteria: Verify that Key Image is stored in 32 MB NOR Flash.
    :da_cfr_index: Low
    :da_req_category: REQ
@@ -91,12 +94,13 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
 .. req-sw:: Key Image Size
    :id: REQ_SW_FV_IF_SEC_KEYIMG_04
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276402
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: REVIEW
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
+   :da_test_platform: Review
    :da_verification_criteria: Verify that keys can be stored up to the 256 KB limit and the number corresponds correctly to their sizes.
    :da_cfr_index: Low
    :da_req_category: REQ
@@ -109,12 +113,13 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
 .. req-sw:: Configuration of Key Image
    :id: REQ_SW_FV_IF_SEC_KEYIMG_05
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276402
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: REVIEW
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
+   :da_test_platform: Review
    :da_verification_criteria: Successful generation of Key Image
    :da_cfr_index: Low
    :da_req_category: REQ
@@ -132,12 +137,13 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
 .. req-sw:: Key Image Header
    :id: REQ_SW_FV_IF_SEC_KEYIMG_06
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276402
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: REVIEW
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
+   :da_test_platform: Review
    :da_verification_criteria: Verify ``key_image.json`` and review generated Key Image Header
    :da_cfr_index: Low
    :da_req_category: REQ
@@ -176,12 +182,13 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
 .. req-sw:: Key Material Header
    :id: REQ_SW_FV_IF_SEC_KEYIMG_07
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276402
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: REVIEW
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
+   :da_test_platform: Review
    :da_verification_criteria: Verify ``key_image.json`` and review generated Key Material Header
    :da_cfr_index: Low
    :da_req_category: REQ
@@ -327,12 +334,13 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
 .. req-sw:: Generation of Key Image
    :id: REQ_SW_FV_IF_SEC_KEYIMG_08
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276402
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: REVIEW
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
+   :da_test_platform: Review
    :da_verification_criteria: Successful generation of Key Image
    :da_cfr_index: Low
    :da_req_category: REQ
@@ -348,7 +356,8 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: REVIEW
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
+   :da_test_platform: Review
    :da_verification_criteria: Positive response for ``0x2762`` Secure Access request
    :da_cfr_index: Low
    :da_req_category: REQ
@@ -361,12 +370,13 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
 .. req-sw:: Accessing Keys from Key Image
    :id: REQ_SW_FV_IF_SEC_KEYIMG_10
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276402
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
-   :da_test_platform: REVIEW
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
+   :da_test_platform: Review
    :da_verification_criteria: Print/trace logs shall confirm that the API Crypto_GetKeyIdInImage is invoked for retrieving the Key ID.
    :da_cfr_index: Low
    :da_req_category: REQ
