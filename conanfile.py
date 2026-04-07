@@ -102,11 +102,16 @@ class Mpc4MpuConanfile(ConanFile):
                 f.write(f"#!/bin/bash\n")
                 f.write(f"# QNX toolchain setup\n")
                 f.write(f"export QNX_TOOLCHAIN_PATH=\"{qnx_package_path}\"\n")
+                f.write(f"echo QNX_TOOLCHAIN_PATH=$QNX_TOOLCHAIN_PATH\n")
                 f.write(f"# Remove setup QNX license step out of SDP env script\n")
                 f.write(f"sed -i '/if \\[ -f \"\\${{SCRIPT_DIR}}\\/license-env.sh\" \\]; then/,/fi/{{s/^/#/}}' {qnxsdp_env_path}\n")
                 f.write(f"# Source QNX SDP environment\n")
                 f.write(f"source {qnxsdp_env_path}\n")
                 f.write(f"export QNX_LICENSE_QUEUE_TIMEOUT=1800\n")
+                f.write(f"echo QNX_LICENSE_QUEUE_TIMEOUT=$QNX_LICENSE_QUEUE_TIMEOUT\n")
+                f.write(f"export QNX_LICENSE_QUEUE_INFO=1\n")
+                f.write(f"echo QNX_LICENSE_QUEUE_INFO=$QNX_LICENSE_QUEUE_INFO\n")
+                
 
             ### VRTE integration ###
             vrte_tool_path = self.dependencies["vrteb-conan2"].package_folder + "/tools"
