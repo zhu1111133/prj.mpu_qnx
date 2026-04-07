@@ -22,7 +22,6 @@
                         "function": {
                             "enable_frame_id": 1,
                             "set_init_frame_id": 1,
-                            "sparate_frames_mode": 1,
                             "skip_frame": 2,
                             "input_fps": 30,
                             "output_fps": 15,
