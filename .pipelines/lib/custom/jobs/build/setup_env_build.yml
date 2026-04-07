@@ -12,6 +12,8 @@ parameters:
 
 steps:
 
+  - template: /.pipelines/lib/custom/jobs/utils/cache_conan2.yml
+
   - script: |
       echo "Download license file"
       curl -H "X-JFrog-Art-Api:$(technical-user-token-bdc-artifactory-02)" -O https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/qnx_license_file/licenses
@@ -56,12 +58,16 @@ steps:
 
   - bash: |
       set -eo pipefail
-      export CONAN_HOME=${HOME}/.conan2
+      export CONAN_HOME=$(CONAN_HOME_DIR)
       mkdir -p ${CONAN_HOME}
       mkdir -p $(CCACHE_DIR)
       mkdir -p $(CONAN_DOWNLOAD_CACHE_DIR)
       echo "[INFO] CCACHE_DIR: $(CCACHE_DIR)"
       echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
-      echo "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" >> ${HOME}/.conan2/global.conf
-      CONAN_HOME=${HOME}/.conan2 .devcontainer/setup_conan.sh
+      GLOBAL_CONF="${CONAN_HOME}/global.conf"
+      touch "${GLOBAL_CONF}"
+      if ! grep -qxF "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" "${GLOBAL_CONF}"; then
+        echo "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" >> "${GLOBAL_CONF}"
+      fi
+      CONAN_HOME=${CONAN_HOME} .devcontainer/setup_conan.sh
     displayName: Setup Conan environment

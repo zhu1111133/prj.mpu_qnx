@@ -1,0 +1,41 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+steps:
+  - bash: |
+      set -eo pipefail
+
+      mkdir -p "$(CONAN_CACHE_ROOT)"
+      mkdir -p "$(CONAN_HOME_DIR)"
+      mkdir -p "$(CONAN_DOWNLOAD_CACHE_DIR)"
+
+      if [ "$(CONAN_CACHE_SCOPE)" = "build" ]; then
+        CACHE_SCOPE_KEY="$(Build.BuildId)"
+      else
+        CACHE_SCOPE_KEY="$(date +%Y%m%d)"
+      fi
+
+      echo "##vso[task.setvariable variable=CONAN_CACHE_SCOPE_KEY]${CACHE_SCOPE_KEY}"
+      echo "[INFO] CONAN cache scope: $(CONAN_CACHE_SCOPE)"
+      echo "[INFO] CONAN cache scope key: ${CACHE_SCOPE_KEY}"
+      echo "[INFO] CONAN cache root: $(CONAN_CACHE_ROOT)"
+      echo "[INFO] CONAN home: $(CONAN_HOME_DIR)"
+      echo "[INFO] CONAN download cache: $(CONAN_DOWNLOAD_CACHE_DIR)"
+    displayName: Prepare Conan2 cache variables
+
+  - task: Cache@2
+    displayName: Cache - Conan2
+    inputs:
+      key: 'conan2 | "$(Agent.OS)" | $(source_branch) | $(CONAN_CACHE_SCOPE_KEY) | conanfile.py | tools/conan/profiles/neutrino_armv8_qcc122_debug | tools/conan/profiles/ppj_fvg4_neutrino_armv8_qcc122_debug | $(CACHE_VERSION)'
+      restoreKeys: |
+        conan2 | "$(Agent.OS)" | $(source_branch) | $(CONAN_CACHE_SCOPE_KEY)
+        conan2 | "$(Agent.OS)" | $(source_branch)
+        conan2 | "$(Agent.OS)"
+      path: $(CONAN_CACHE_ROOT)
+      cacheHitVar: CONAN_CACHE_RESTORED
+    condition: eq(variables.USE_CACHE, 'true')
+    continueOnError: true

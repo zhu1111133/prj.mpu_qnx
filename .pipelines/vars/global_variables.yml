@@ -90,10 +90,16 @@ variables:
     value: true
 
 # Variables for determining CONAN environment
+  - name: CONAN_CACHE_SCOPE
+    value: daily
+  - name: CONAN_CACHE_ROOT
+    value: $(Pipeline.Workspace)/.conan2_cache
+  - name: CONAN_HOME_DIR
+    value: $(CONAN_CACHE_ROOT)/home
   - name: CONAN_USER_HOME
-    value: $(containerCacheDirectory)/conan
+    value: $(CONAN_HOME_DIR)
   - name: CONAN_DOWNLOAD_CACHE_DIR
-    value: $(CONAN_USER_HOME)/conan_download_cache
+    value: $(CONAN_CACHE_ROOT)/download
 
 # Variables for release artifactory release information
   - name: artifactory_release_base_path

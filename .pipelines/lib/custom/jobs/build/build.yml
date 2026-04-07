@@ -34,6 +34,13 @@ steps:
 - ${{ if ne(parameters.VARIANT.build.setup_env, 'none') }}:
   - template: ${{ parameters.VARIANT.build.setup_env }}
 
+- ${{ if eq(parameters.VARIANT.name, 'ppj_fvg4') }}:
+  - bash: |
+      set -exo pipefail
+      conan install $(Build.Repository.LocalPath) -pr:h $(Build.Repository.LocalPath)/tools/conan/profiles/ppj_fvg4_neutrino_armv8_qcc122_debug -of $(Build.Repository.LocalPath)/_build_conan_cache_ppj_fvg4
+      conan install $(Build.Repository.LocalPath) -pr:h $(Build.Repository.LocalPath)/tools/conan/profiles/neutrino_armv8_qcc122_debug -of $(Build.Repository.LocalPath)/_build_conan_cache_neutrino
+    displayName: Prefetch Conan packages for ppj_fvg4 build
+
 
 - ${{ if eq(parameters.VARIANT.build.smt, true) }}:
   - bash: |
