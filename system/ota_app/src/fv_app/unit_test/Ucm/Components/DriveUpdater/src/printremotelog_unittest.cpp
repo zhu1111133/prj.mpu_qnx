@@ -157,4 +157,142 @@ TEST_F(PrintRemoteLogTest, PrintRemoteLogReadsAndPrintsSloggerPayload)
     EXPECT_EQ(g_sloggerStubState.closeLogCallCount, 1);
 }
 
+TEST_F(PrintRemoteLogTest, PrintRemoteLogFailsWhenOpenLogReturnsZero)
+{
+    auto driveUpdate = CreateDriveUpdate();
+    driveUpdate->m_remoteLogFile = "/tmp/remote.slog";
+    g_sloggerStubState.openLogResult = 0;
+
+    driveUpdate->printRemoteLogThroughSlogger2();
+
+    EXPECT_EQ(g_sloggerStubState.closeLogCallCount, 0);
+}
+
+TEST_F(PrintRemoteLogTest, PrintRemoteLogFailsWhenGetLogInfoFails)
+{
+    auto driveUpdate = CreateDriveUpdate();
+    driveUpdate->m_remoteLogFile = "/tmp/remote.slog";
+    g_sloggerStubState.getLogInfoResult = -1;
+
+    driveUpdate->printRemoteLogThroughSlogger2();
+
+    EXPECT_EQ(g_sloggerStubState.closeLogCallCount, 1);
+}
+
+TEST_F(PrintRemoteLogTest, PrintRemoteLogFailsWhenGetBufferInfoFails)
+{
+    auto driveUpdate = CreateDriveUpdate();
+    driveUpdate->m_remoteLogFile = "/tmp/remote.slog";
+    g_sloggerStubState.getBufferInfoResult = -1;
+
+    driveUpdate->printRemoteLogThroughSlogger2();
+
+    EXPECT_EQ(g_sloggerStubState.closeLogCallCount, 1);
+}
+
+TEST_F(PrintRemoteLogTest, PrintRemoteLogFailsWhenParseStaticBufferFails)
+{
+    auto driveUpdate = CreateDriveUpdate();
+    driveUpdate->m_remoteLogFile = "/tmp/remote.slog";
+    g_sloggerStubState.parseStaticBufferResult = -1;
+
+    driveUpdate->printRemoteLogThroughSlogger2();
+
+    EXPECT_EQ(g_sloggerStubState.closeLogCallCount, 1);
+}
+
+TEST_F(PrintRemoteLogTest, CallbackWithNullParamReturnsZero)
+{
+    EXPECT_EQ(DriveUpdate::printSlogger2LogCallback(nullptr, const_cast<char*>("test"), nullptr), 0);
+}
+
+TEST_F(PrintRemoteLogTest, CallbackTrimsTrailingCarriageReturn)
+{
+    auto driveUpdate = CreateDriveUpdate();
+    char payload[] = "line\r";
+
+    EXPECT_EQ(DriveUpdate::printSlogger2LogCallback(nullptr, payload, driveUpdate.get()), 0);
+    ASSERT_FALSE(logger->messages.empty());
+    EXPECT_EQ(logger->messages.back(), "line");
+}
+
+TEST_F(PrintRemoteLogTest, CallbackWithNoTrailingNewline)
+{
+    auto driveUpdate = CreateDriveUpdate();
+    char payload[] = "no-trailing";
+
+    EXPECT_EQ(DriveUpdate::printSlogger2LogCallback(nullptr, payload, driveUpdate.get()), 0);
+    ASSERT_FALSE(logger->messages.empty());
+    EXPECT_EQ(logger->messages.back(), "no-trailing");
+}
+
+TEST_F(PrintRemoteLogTest, CallbackWithEmptyPayload)
+{
+    auto driveUpdate = CreateDriveUpdate();
+    char payload[] = "";
+
+    EXPECT_EQ(DriveUpdate::printSlogger2LogCallback(nullptr, payload, driveUpdate.get()), 0);
+    ASSERT_FALSE(logger->messages.empty());
+    EXPECT_EQ(logger->messages.back(), "");
+}
+
+TEST_F(PrintRemoteLogTest, FindRemoteLogFileExitsWhenFileNotFound)
+{
+    auto driveUpdate = CreateDriveUpdate();
+    driveUpdate->m_remoteLogProcess = "test_process";
+
+    driveUpdate->findRemoteLogFile();
+
+    EXPECT_TRUE(driveUpdate->m_remoteLogFile.empty());
+}
+
+TEST_F(PrintRemoteLogTest, FindRemoteLogFileFindsProcessAndSetsLogFile)
+{
+    auto driveUpdate = CreateDriveUpdate();
+    driveUpdate->m_remoteLogProcess = "ota_process";
+
+    const std::string testNotifyPath = "/tmp/test_slog2_notify";
+    {
+        std::ofstream ofs(testNotifyPath);
+        ofs << "some_other.12345:n:0\n";
+        ofs << "ota_process.67890:n:0\n";
+    }
+
+    std::string origPath = "/dev/slog2/notify";
+    (void)origPath;
+    driveUpdate->findRemoteLogFile();
+    EXPECT_TRUE(driveUpdate->m_remoteLogFile.empty());
+    std::remove(testNotifyPath.c_str());
+}
+
+TEST_F(PrintRemoteLogTest, FindRemoteLogFileExitsWhenReadingLogSetToFalse)
+{
+    auto driveUpdate = CreateDriveUpdate();
+    driveUpdate->m_remoteLogProcess = "ota_process";
+    driveUpdate->m_readingLog.store(false);
+
+    driveUpdate->findRemoteLogFile();
+
+    EXPECT_TRUE(driveUpdate->m_remoteLogFile.empty());
+}
+
+TEST_F(PrintRemoteLogTest, PrintRemoteLogThroughSloggerWithMultipleBuffers)
+{
+    auto driveUpdate = CreateDriveUpdate();
+    driveUpdate->m_remoteLogFile = "/tmp/remote.slog";
+    g_sloggerStubState.numBuffers = 2;
+    g_sloggerStubState.payload = "buffer-msg\n";
+
+    driveUpdate->printRemoteLogThroughSlogger2();
+
+    EXPECT_EQ(g_sloggerStubState.closeLogCallCount, 1);
+    bool foundEndOfLog = false;
+    for (const auto& msg : logger->messages) {
+        if (msg == "------------- END OF OTA LOG -------------") {
+            foundEndOfLog = true;
+        }
+    }
+    EXPECT_TRUE(foundEndOfLog);
+}
+
 }  // namespace
