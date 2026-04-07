@@ -2299,7 +2299,7 @@ dwceqos_set_pinctrl(device_t dev)
 	OF_getencprop(node, "index", &index, sizeof(int));
 	device_printf(dev, "Eth index %d\n", index);
 	// dwceqos_gpio_rest_by_index(index);
-	// dwceqos_set_pinctrl_by_index(index);
+	dwceqos_set_pinctrl_by_index(index);
 }
 
 

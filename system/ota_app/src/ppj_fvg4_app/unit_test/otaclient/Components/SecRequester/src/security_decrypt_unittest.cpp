@@ -108,124 +108,71 @@ TEST_F(SecurityDecryptTest, ValidateInputs_ValidInputs) {
 
 TEST_F(SecurityDecryptTest, InitAndImportKey_KeyInitFail) {
     g_stub_key_init_ret = -1;
-    hb_key_meta_data* meta = nullptr;
     int64_t key_id = -1;
     char path[] = "/test/path";
-    char name[] = "test_name";
-    auto r = initAndImportKey(*paraRef, 32, path, name, meta, key_id);
+    auto r = initAndImportKey(*paraRef, path, key_id);
     EXPECT_EQ(r, AesDecryptResult::E_KEY_INIT_FAIL);
-}
-
-TEST_F(SecurityDecryptTest, InitAndImportKey_ZeroKeylen) {
-    hb_key_meta_data* meta = nullptr;
-    int64_t key_id = -1;
-    char path[] = "/test/path";
-    char name[] = "test_name";
-    auto r = initAndImportKey(*paraRef, 0, path, name, meta, key_id);
-    EXPECT_EQ(r, AesDecryptResult::E_KEY_INIT_FAIL);
-}
-
-TEST_F(SecurityDecryptTest, InitAndImportKey_KeyStoreFail) {
-    g_stub_key_store_ret = -1;
-    hb_key_meta_data* meta = nullptr;
-    int64_t key_id = -1;
-    char path[] = "/test/path";
-    char name[] = "test_name";
-    auto r = initAndImportKey(*paraRef, 32, path, name, meta, key_id);
-    EXPECT_EQ(r, AesDecryptResult::E_KEY_STORE_FAIL);
 }
 
 TEST_F(SecurityDecryptTest, InitAndImportKey_KeyImportFail) {
     g_stub_key_import_ret = -1;
-    hb_key_meta_data* meta = nullptr;
     int64_t key_id = -1;
     char path[] = "/test/path";
-    char name[] = "test_name";
-    auto r = initAndImportKey(*paraRef, 32, path, name, meta, key_id);
+    auto r = initAndImportKey(*paraRef, path, key_id);
     EXPECT_EQ(r, AesDecryptResult::E_KEY_IMPORT_FAIL);
 }
 
 TEST_F(SecurityDecryptTest, InitAndImportKey_Success) {
-    hb_key_meta_data* meta = nullptr;
     int64_t key_id = -1;
     char path[] = "/test/path";
-    char name[] = "test_name";
-    auto r = initAndImportKey(*paraRef, 32, path, name, meta, key_id);
+    auto r = initAndImportKey(*paraRef, path, key_id);
     EXPECT_EQ(r, AesDecryptResult::E_SUCCESS);
     EXPECT_GE(key_id, 0);
-    if (meta) { free(meta); }
 }
 
 // ── initCipher tests ────────────────────────────────────────────────────
 
-TEST_F(SecurityDecryptTest, InitCipher_NullKeyMetaData) {
-    int64_t key_id = 1;
-    struct hb_crypto_st context{};
-    hb_skcipher_config cfg{};
-    auto r = initCipher(*paraRef, iv_, 16, key_id, 32, nullptr, context, cfg);
-    EXPECT_EQ(r, AesDecryptResult::E_INVALID_PARAMETERS);
-}
-
 TEST_F(SecurityDecryptTest, InitCipher_SkcipherInitFail) {
     g_stub_skcipher_init_ret = TEEC_ERROR_BUSY;
-    hb_key_meta_data* meta = static_cast<hb_key_meta_data*>(malloc(sizeof(hb_key_meta_data) + 32));
-    memset(meta, 0, sizeof(hb_key_meta_data) + 32);
     int64_t key_id = 1;
     struct hb_crypto_st context{};
     hb_skcipher_config cfg{};
-    auto r = initCipher(*paraRef, iv_, 16, key_id, 32, meta, context, cfg);
+    auto r = initCipher(*paraRef, iv_, 16, key_id, context, cfg);
     EXPECT_EQ(r, AesDecryptResult::E_SKCIPHER_INIT_FAIL);
 }
 
 TEST_F(SecurityDecryptTest, InitCipher_Success) {
-    hb_key_meta_data* meta = static_cast<hb_key_meta_data*>(malloc(sizeof(hb_key_meta_data) + 32));
-    memset(meta, 0, sizeof(hb_key_meta_data) + 32);
     int64_t key_id = 1;
     struct hb_crypto_st context{};
     hb_skcipher_config cfg{};
-    auto r = initCipher(*paraRef, iv_, 16, key_id, 32, meta, context, cfg);
+    auto r = initCipher(*paraRef, iv_, 16, key_id, context, cfg);
     EXPECT_EQ(r, AesDecryptResult::E_SUCCESS);
-    free(meta);
 }
 
 // ── initHashContext tests ───────────────────────────────────────────────
 
-TEST_F(SecurityDecryptTest, InitHashContext_NullKeyMetaData) {
-    struct hb_crypto_st context{};
-    EVP_MD_CTX* hash_ctx = nullptr;
-    auto r = initHashContext(*paraRef, 32, nullptr, context, hash_ctx);
-    EXPECT_EQ(r, AesDecryptResult::E_INVALID_PARAMETERS);
-}
-
 TEST_F(SecurityDecryptTest, InitHashContext_EvpCtxNewFail) {
     g_stub_evp_ctx_new_ok = false;
-    hb_key_meta_data* meta = static_cast<hb_key_meta_data*>(malloc(sizeof(hb_key_meta_data) + 32));
-    memset(meta, 0, sizeof(hb_key_meta_data) + 32);
     struct hb_crypto_st context{};
     EVP_MD_CTX* hash_ctx = nullptr;
-    auto r = initHashContext(*paraRef, 32, meta, context, hash_ctx);
+    auto r = initHashContext(*paraRef, context, hash_ctx);
     EXPECT_EQ(r, AesDecryptResult::E_HASH_INIT_FAIL);
 }
 
 TEST_F(SecurityDecryptTest, InitHashContext_DigestInitFail) {
     g_stub_evp_digest_init_ret = 0;
-    hb_key_meta_data* meta = static_cast<hb_key_meta_data*>(malloc(sizeof(hb_key_meta_data) + 32));
-    memset(meta, 0, sizeof(hb_key_meta_data) + 32);
     struct hb_crypto_st context{};
     EVP_MD_CTX* hash_ctx = nullptr;
-    auto r = initHashContext(*paraRef, 32, meta, context, hash_ctx);
+    auto r = initHashContext(*paraRef, context, hash_ctx);
     EXPECT_EQ(r, AesDecryptResult::E_HASH_INIT_FAIL);
 }
 
 TEST_F(SecurityDecryptTest, InitHashContext_Success) {
-    hb_key_meta_data* meta = static_cast<hb_key_meta_data*>(malloc(sizeof(hb_key_meta_data) + 32));
-    memset(meta, 0, sizeof(hb_key_meta_data) + 32);
     struct hb_crypto_st context{};
     EVP_MD_CTX* hash_ctx = nullptr;
-    auto r = initHashContext(*paraRef, 32, meta, context, hash_ctx);
+    auto r = initHashContext(*paraRef, context, hash_ctx);
     EXPECT_EQ(r, AesDecryptResult::E_SUCCESS);
     EXPECT_NE(hash_ctx, nullptr);
-    free(meta);
 }
 
 // ── finalizeAndVerifyHash tests ─────────────────────────────────────────

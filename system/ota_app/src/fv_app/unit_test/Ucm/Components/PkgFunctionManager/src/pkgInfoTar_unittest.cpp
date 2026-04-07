@@ -116,4 +116,21 @@ TEST(PkgInfoTarTest, RemoveWorksOnOpenFile) {
     tar.remove();
 }
 
+TEST(PkgInfoTarTest, RemoveWorksOnUnopenedFile) {
+    const std::string path = "/tmp/pkginfo_tar_remove_unopened.bin";
+    {
+        std::ofstream out(path, std::ios::binary | std::ios::trunc);
+        out << "data";
+    }
+
+    auto logger = std::make_shared<Logger>();
+    auto persistence = std::make_shared<Persistence>();
+    auto dataMgr = std::make_shared<DataMgr>(logger, persistence);
+    ComponentParameterRef paraRef(logger, persistence, dataMgr);
+    PkgInfoTar tar(paraRef, path);
+
+    tar.remove();
+    std::remove(path.c_str());
+}
+
 }  // namespace
