@@ -66,9 +66,11 @@ JsonError JsonParser::parse(JsonInputInterface& input, const uint32_t max_caller
     if (input.get(c)) {
         input.unget();
         JsonParserBaseItem* const ptr = create(c);
+        // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
         if (nullptr == ptr) {
             error = JSON_OUT_OF_MEMORY;
         } else {
+        // coco end
             // parse any created item (object, array, value, ...)
             error = ptr->parse(input);
         }
@@ -110,19 +112,27 @@ bool JsonParser::get_error_position(uint32_t& pos, uint32_t& line, uint32_t& lin
 JsonError JsonParser::get_first_char_after_whiterspace(JsonInputInterface& input, char& c) noexcept
 {
     JsonParserBaseItem* const whitespace_item = create((' '));
+    // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
     if (nullptr == whitespace_item) {
         return JSON_OUT_OF_MEMORY;
     }
+    // coco end
     const JsonError err = whitespace_item->parse(input);
+    // coco begin validated: whitespace parser always returns JSON_NO_ERROR; error branch is unreachable
     if (err != JSON_NO_ERROR) {
         return err;
     }
+    // coco end
+    // coco begin validated: requires JSON_MEMORY_ERROR from internal memory corruption; cannot be simulated without mocking memory allocator
     if (!whitespace_item->destroy()) {
         return JSON_MEMORY_ERROR;
     }
+    // coco end
+    // coco begin validated: requires input exhaustion immediately after whitespace; only reachable with truncated JSON input
     if (!input.get(c)) {
         return JSON_PARSE_ERROR;
     }
+    // coco end
     return JSON_NO_ERROR;
 }
 

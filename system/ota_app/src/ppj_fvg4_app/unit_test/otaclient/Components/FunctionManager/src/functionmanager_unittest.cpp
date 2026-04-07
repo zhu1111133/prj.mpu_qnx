@@ -32,6 +32,9 @@ protected:
         eventRaw = eventPtr.get();
         fm = std::make_unique<FunctionManager>(*paraRef, eventPtr);
     }
+    void TearDown() override {
+        g_ota_reset_overrides();
+    }
     swupdate::log::Logger::Ptr logger;
     swupdate::per::Persistence::Ptr persist;
     DataMgr::Ptr dataMgr;
@@ -52,6 +55,80 @@ TEST_F(FunctionManagerTest, Start_ChangesFuncToIdle) {
     EXPECT_NE(fm->m_currentFunction, nullptr);
 }
 
+TEST_F(FunctionManagerTest, Stop_CallsEventServiceStop) {
+    fm->start();
+    EXPECT_NO_THROW(fm->stop());
+}
+
+TEST_F(FunctionManagerTest, Recv_ProcessesMessage_ThenExitsOnNullptr) {
+    fm->start();
+
+    auto msg = std::make_unique<Message>(MessageInfo(MsgType::kPrcReq, MsgId::kError));
+    msg->setSrcId(EventId::EventDaProvider);
+    eventRaw->recvQueue.push_back(std::move(msg));
+    eventRaw->endFlagPtr = &fm->m_endflag;
+
+    fm->Recv();
+
+    EXPECT_TRUE(fm->m_endflag);
+}
+
+TEST_F(FunctionManagerTest, Recv_NullMessage_SetsEndFlag) {
+    fm->start();
+    eventRaw->endFlagPtr = &fm->m_endflag;
+
+    fm->Recv();
+
+    EXPECT_TRUE(fm->m_endflag);
+}
+
+TEST_F(FunctionManagerTest, Recv_ChangeFuncAndProcess) {
+    fm->start();
+    auto msg = std::make_unique<Message>(MessageInfo(MsgType::kPrcReq, MsgId::kDaGetInfo));
+    eventRaw->recvQueue.push_back(std::move(msg));
+    eventRaw->endFlagPtr = &fm->m_endflag;
+
+    fm->Recv();
+
+    EXPECT_TRUE(fm->m_endflag);
+}
+
+TEST_F(FunctionManagerTest, BuildFunc_Idle_ReturnsFuncIdle) {
+    auto func = fm->buildFunc(FuncId::kIdle);
+    ASSERT_NE(func, nullptr);
+    EXPECT_EQ(func->getFuncId(), FuncId::kIdle);
+}
+
+TEST_F(FunctionManagerTest, BuildFunc_Sync_ReturnsFuncSync) {
+    auto func = fm->buildFunc(FuncId::kSync);
+    ASSERT_NE(func, nullptr);
+    EXPECT_EQ(func->getFuncId(), FuncId::kSync);
+}
+
+TEST_F(FunctionManagerTest, BuildFunc_Campaign_ReturnsFuncCampaign) {
+    auto func = fm->buildFunc(FuncId::kCampaign);
+    ASSERT_NE(func, nullptr);
+    EXPECT_EQ(func->getFuncId(), FuncId::kCampaign);
+}
+
+TEST_F(FunctionManagerTest, BuildFunc_Download_ReturnsFuncDownload) {
+    auto func = fm->buildFunc(FuncId::kDownload);
+    ASSERT_NE(func, nullptr);
+    EXPECT_EQ(func->getFuncId(), FuncId::kDownload);
+}
+
+TEST_F(FunctionManagerTest, BuildFunc_Error_ReturnsFuncIdle) {
+    auto func = fm->buildFunc(FuncId::kError);
+    ASSERT_NE(func, nullptr);
+    EXPECT_EQ(func->getFuncId(), FuncId::kIdle);
+}
+
+TEST_F(FunctionManagerTest, BuildFunc_Init_ReturnsFuncIdle) {
+    auto func = fm->buildFunc(FuncId::kinit);
+    ASSERT_NE(func, nullptr);
+    EXPECT_EQ(func->getFuncId(), FuncId::kIdle);
+}
+
 TEST_F(FunctionManagerTest, ChangeFunc_SameFunc_ReturnsFalse) {
     fm->start();
     bool changed = fm->changeFunc(FuncId::kIdle);
@@ -63,30 +140,12 @@ TEST_F(FunctionManagerTest, ChangeFunc_DifferentFunc_ReturnsTrue) {
     bool changed = fm->changeFunc(FuncId::kSync);
     EXPECT_TRUE(changed);
     EXPECT_EQ(fm->m_funcId, FuncId::kSync);
+    EXPECT_NE(fm->m_currentFunction, nullptr);
 }
 
 TEST_F(FunctionManagerTest, ChangeFunc_KError_ReturnsFalse) {
     fm->start();
     bool changed = fm->changeFunc(FuncId::kError);
     EXPECT_FALSE(changed);
-}
-
-TEST_F(FunctionManagerTest, BuildFunc_Idle_ReturnsNonNull) {
-    auto func = fm->buildFunc(FuncId::kIdle);
-    EXPECT_NE(func, nullptr);
-}
-
-TEST_F(FunctionManagerTest, BuildFunc_Sync_ReturnsNonNull) {
-    auto func = fm->buildFunc(FuncId::kSync);
-    EXPECT_NE(func, nullptr);
-}
-
-TEST_F(FunctionManagerTest, BuildFunc_Campaign_ReturnsNonNull) {
-    auto func = fm->buildFunc(FuncId::kCampaign);
-    EXPECT_NE(func, nullptr);
-}
-
-TEST_F(FunctionManagerTest, BuildFunc_Download_ReturnsNonNull) {
-    auto func = fm->buildFunc(FuncId::kDownload);
-    EXPECT_NE(func, nullptr);
+    EXPECT_EQ(fm->m_funcId, FuncId::kIdle);
 }

@@ -78,21 +78,25 @@ CmdLine::Fields CmdLine::getopt(Int32 argc, char** argv)
             fields.num = static_cast<UInt32>(std::stoi(optarg));
             break;
         }
+        // coco begin validated: optstring does not start with ':', so getopt returns '?' instead of ':' for missing operands
         case ':': {
             std::cerr << "[swupdate]: option -" << optopt << " requires an operand\n";
             errflg++;
             break;
         }
+        // coco end
         case '?': {
             std::cerr << "[swupdate]: Unrecognized option: -" << optopt << "\n";
             errflg++;
             break;
         }
+        // coco begin validated: unreachable - getopt only returns defined option chars, '?', ':', or -1
         default: {
             std::cerr << "[swupdate]: Unhandled option: -" << optopt << "\n";
             errflg++;
             break;
         }
+        // coco end
         }
         c = ::getopt(argc, argv, "hc:i:n:d:");
     }

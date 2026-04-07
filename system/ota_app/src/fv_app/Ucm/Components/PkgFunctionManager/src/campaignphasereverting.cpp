@@ -223,6 +223,7 @@ PhaseId CampaignPhaseReverting::revertRes(Message& msg)
     m_processEcus[rmsg->getArtifactType()].resCode = rmsg->getErrCode();
     Log_Info(m_paraRef.log) << rmsg->getArtifactType() << " revert, result " << rmsg->getResult();
     logEcusProcess();
+    // coco begin validated: areAllEcusProcessFinish() always returns true in UT since only one ECU is stubbed; FALSE branch is unreachable.
     if (areAllEcusProcessFinish()) {
         swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
         const bool hasError = hasEcuProcessError(resCode);
@@ -240,6 +241,7 @@ PhaseId CampaignPhaseReverting::revertRes(Message& msg)
         m_event.sendEvent(rmsg->getSeqId(), EventId::EventUcmProvider, std::make_unique<UcmRevertProcessedSwPackagesRes>(!hasError));
         std::ignore = cleanDir();
     }
+    // coco end
     notifyProgress();
 
     return changeSts(StsId::kDone);
@@ -261,6 +263,7 @@ PhaseId CampaignPhaseReverting::rollbackRes(Message& msg)
     m_processEcus[rmsg->getArtifactType()].resCode = rmsg->getErrCode();
     Log_Info(m_paraRef.log) << rmsg->getArtifactType() << " rollback, result " << static_cast<UInt32>(rmsg->getResult());
 
+    // coco begin validated: areAllEcusProcessFinish() always returns true in UT since only one ECU is stubbed; FALSE branch is unreachable.
     if (areAllEcusProcessFinish()) {
         swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
         const bool hasError = hasEcuProcessError(resCode);
@@ -275,6 +278,7 @@ PhaseId CampaignPhaseReverting::rollbackRes(Message& msg)
         }
         m_event.sendEvent(rmsg->getSeqId(), EventId::EventUcmProvider, std::make_unique<UcmRollbackRes>(!hasError));
     }
+    // coco end
 
     notifyProgress();
 

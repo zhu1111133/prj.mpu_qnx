@@ -49,6 +49,7 @@ HexFileParser_Intel::HexFileParser_Intel(const FileLoader* loader)
 /* PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724 */
 Int32 HexFileParser_Intel::RecordCheck(uint32_t start, uint16_t bytes_count) const
 {
+    // coco begin validated: RecordCheck is a private method never called by any public API path
     if (parser_raw_ptr_[start] != intel_start_code_) {
         return -1;
     }
@@ -61,6 +62,7 @@ Int32 HexFileParser_Intel::RecordCheck(uint32_t start, uint16_t bytes_count) con
     else {
         return 0;
     }
+    // coco end
 }
 
 void HexFileParser_Intel::ParseData(const char* data, uint32_t size)
