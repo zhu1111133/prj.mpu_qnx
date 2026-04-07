@@ -33,6 +33,9 @@ protected:
         event = std::make_unique<StubEvent>();
         phase = std::make_unique<TestPhase>(*paraRef, PhaseId::kCheck, *event);
     }
+    void TearDown() override {
+        g_ota_reset_overrides();
+    }
     swupdate::log::Logger::Ptr logger;
     swupdate::per::Persistence::Ptr persist;
     DataMgr::Ptr dataMgr;
@@ -57,22 +60,41 @@ TEST_F(CampaignPhaseBaseTest, Error_WithPrcReq_SendsResponse) {
     EXPECT_FALSE(event->sentEvents.empty());
 }
 
-TEST_F(CampaignPhaseBaseTest, Error_ReturnsKError) {
+TEST_F(CampaignPhaseBaseTest, Error_WithNonPrcReq_NoSend) {
+    size_t before = event->sentEvents.size();
     Message msg(MessageInfo(MsgType::kEvtInd, MsgId::kDaGetInfo));
-    EXPECT_EQ(phase->Error(msg), PhaseId::kError);
+    PhaseId result = phase->Error(msg);
+    EXPECT_EQ(result, PhaseId::kError);
+    EXPECT_EQ(event->sentEvents.size(), before);
 }
 
-TEST_F(CampaignPhaseBaseTest, NotifyProgress_SendsEvents) {
+TEST_F(CampaignPhaseBaseTest, NotifyProgress_SendsTwoEvents) {
     dataMgr->setUpgradeResult(UpgradeResultType::kInstalling);
     phase->notifyProgress();
     EXPECT_GE(event->sentEvents.size(), 2u);
 }
 
-TEST_F(CampaignPhaseBaseTest, GetCampaignHistoryRes_Success_ReturnsIdle) {
+TEST_F(CampaignPhaseBaseTest, GetCampaignHistoryRes_Success_ValidCast_ErrorCodeOk_ReturnsIdle) {
     FuncGetCampaignHistoryRes res;
     Message& msg = res;
     PhaseId result = phase->getCampaignHistoryRes(msg);
     EXPECT_EQ(result, PhaseId::kIdle);
+}
+
+TEST_F(CampaignPhaseBaseTest, GetCampaignHistoryRes_Success_NullCast_ReturnsPhaseId) {
+    Message msg(MessageInfo(MsgType::kPrcRes, MsgId::kFuncGetCampaignHistory));
+    PhaseId result = phase->getCampaignHistoryRes(msg);
+    EXPECT_EQ(result, PhaseId::kCheck);
+}
+
+TEST_F(CampaignPhaseBaseTest, GetCampaignHistoryRes_Success_ErrorCodeNotOk_SetsErrorAndNotifies) {
+    FuncGetCampaignHistoryRes res;
+    res.m_failureError = ErrorCode::ActivationFailed;
+    Message& msg = res;
+    size_t before = event->sentEvents.size();
+    PhaseId result = phase->getCampaignHistoryRes(msg);
+    EXPECT_EQ(result, PhaseId::kIdle);
+    EXPECT_GT(event->sentEvents.size(), before);
 }
 
 TEST_F(CampaignPhaseBaseTest, GetCampaignHistoryRes_Error_ReturnsIdle) {

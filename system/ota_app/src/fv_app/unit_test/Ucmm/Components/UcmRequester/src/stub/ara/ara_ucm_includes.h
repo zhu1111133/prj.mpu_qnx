@@ -144,6 +144,10 @@ namespace proxy
 class PackageManagementProxy
 {
 public:
+    static inline bool s_returnError{false};
+    static inline ApplicationErrorsType s_outputErrorCode{ApplicationErrorsType::Ok};
+    static inline std::string s_getIdValue{"ucm1"};
+
     struct HandleType
     {
         struct Instance
@@ -161,14 +165,19 @@ public:
     class CurrentStatusField
     {
     public:
+        static inline bool s_alreadySubscribed{false};
+        static inline bool s_getReturnError{false};
+
         ara::com::SubscriptionState GetSubscriptionState() const
         {
-            return ara::com::SubscriptionState::kNotSubscribed;
+            return s_alreadySubscribed ? ara::com::SubscriptionState::kSubscribed
+                                       : ara::com::SubscriptionState::kNotSubscribed;
         }
 
         template <typename F>
-        int SetReceiveHandler(F&&)
+        int SetReceiveHandler(F&& handler)
         {
+            handler();
             return 0;
         }
 
@@ -187,6 +196,10 @@ public:
 
         ara::core::Future<PackageManagerStatusType> Get()
         {
+            if (s_getReturnError) {
+                return ara::core::Future<PackageManagerStatusType>(
+                    ara::core::Result<PackageManagerStatusType, ara::core::ErrorCode>::FromError(ara::core::ErrorCode(1)));
+            }
             return ara::core::Future<PackageManagerStatusType>(ara::core::Result<PackageManagerStatusType>{PackageManagerStatusType::kIdle});
         }
     };
@@ -202,84 +215,122 @@ public:
     {
     }
 
+    template <typename T>
+    ara::core::Future<T> makeErrorFuture()
+    {
+        return ara::core::Future<T>(ara::core::Result<T, ara::core::ErrorCode>::FromError(ara::core::ErrorCode(1)));
+    }
+
+    template <typename T>
+    ara::core::Future<T> makeOutputFuture(T out)
+    {
+        return ara::core::Future<T>(ara::core::Result<T>{std::move(out)});
+    }
+
     ara::core::Future<OutputTransferStart> TransferStart(std::uint64_t)
     {
-        return ara::core::Future<OutputTransferStart>(ara::core::Result<OutputTransferStart>{OutputTransferStart{}});
+        if (s_returnError) { return makeErrorFuture<OutputTransferStart>(); }
+        return makeOutputFuture(OutputTransferStart{});
     }
 
     ara::core::Future<OutputTransferData> TransferData(const TransferIdType&, const ByteVectorType&, std::uint64_t)
     {
-        return ara::core::Future<OutputTransferData>(ara::core::Result<OutputTransferData>{OutputTransferData{}});
+        if (s_returnError) { return makeErrorFuture<OutputTransferData>(); }
+        OutputTransferData out{}; out.error_code = s_outputErrorCode;
+        return makeOutputFuture(std::move(out));
     }
 
     ara::core::Future<OutputTransferExit> TransferExit(const TransferIdType&)
     {
-        return ara::core::Future<OutputTransferExit>(ara::core::Result<OutputTransferExit>{OutputTransferExit{}});
+        if (s_returnError) { return makeErrorFuture<OutputTransferExit>(); }
+        OutputTransferExit out{}; out.error_code = s_outputErrorCode;
+        return makeOutputFuture(std::move(out));
     }
 
     ara::core::Future<OutputProcessSwPackage> ProcessSwPackage(const TransferIdType&)
     {
-        return ara::core::Future<OutputProcessSwPackage>(ara::core::Result<OutputProcessSwPackage>{OutputProcessSwPackage{}});
+        if (s_returnError) { return makeErrorFuture<OutputProcessSwPackage>(); }
+        OutputProcessSwPackage out{}; out.error_code = s_outputErrorCode;
+        return makeOutputFuture(std::move(out));
     }
 
     ara::core::Future<OutputRevertProcessedSwPackages> RevertProcessedSwPackages()
     {
-        return ara::core::Future<OutputRevertProcessedSwPackages>(ara::core::Result<OutputRevertProcessedSwPackages>{OutputRevertProcessedSwPackages{}});
+        if (s_returnError) { return makeErrorFuture<OutputRevertProcessedSwPackages>(); }
+        OutputRevertProcessedSwPackages out{}; out.error_code = s_outputErrorCode;
+        return makeOutputFuture(std::move(out));
     }
 
     ara::core::Future<OutputRollback> Rollback()
     {
-        return ara::core::Future<OutputRollback>(ara::core::Result<OutputRollback>{OutputRollback{}});
+        if (s_returnError) { return makeErrorFuture<OutputRollback>(); }
+        OutputRollback out{}; out.error_code = s_outputErrorCode;
+        return makeOutputFuture(std::move(out));
     }
 
     ara::core::Future<OutputActivate> Activate()
     {
-        return ara::core::Future<OutputActivate>(ara::core::Result<OutputActivate>{OutputActivate{}});
+        if (s_returnError) { return makeErrorFuture<OutputActivate>(); }
+        OutputActivate out{}; out.error_code = s_outputErrorCode;
+        return makeOutputFuture(std::move(out));
     }
 
     ara::core::Future<OutputFinish> Finish()
     {
-        return ara::core::Future<OutputFinish>(ara::core::Result<OutputFinish>{OutputFinish{}});
+        if (s_returnError) { return makeErrorFuture<OutputFinish>(); }
+        OutputFinish out{}; out.error_code = s_outputErrorCode;
+        return makeOutputFuture(std::move(out));
     }
 
     ara::core::Future<OutputGetId> GetId()
     {
-        return ara::core::Future<OutputGetId>(ara::core::Result<OutputGetId>{OutputGetId{}});
+        if (s_returnError) { return makeErrorFuture<OutputGetId>(); }
+        OutputGetId out{}; out.get_id = s_getIdValue;
+        return makeOutputFuture(std::move(out));
     }
 
     ara::core::Future<OutputGetSwClusterInfo> GetSwClusterInfo()
     {
-        return ara::core::Future<OutputGetSwClusterInfo>(ara::core::Result<OutputGetSwClusterInfo>{OutputGetSwClusterInfo{}});
+        if (s_returnError) { return makeErrorFuture<OutputGetSwClusterInfo>(); }
+        return makeOutputFuture(OutputGetSwClusterInfo{});
     }
 
     ara::core::Future<OutputGetSwClusterChangeInfo> GetSwClusterChangeInfo()
     {
-        return ara::core::Future<OutputGetSwClusterChangeInfo>(ara::core::Result<OutputGetSwClusterChangeInfo>{OutputGetSwClusterChangeInfo{}});
+        if (s_returnError) { return makeErrorFuture<OutputGetSwClusterChangeInfo>(); }
+        return makeOutputFuture(OutputGetSwClusterChangeInfo{});
     }
 
     ara::core::Future<OutputGetSwPackages> GetSwPackages()
     {
-        return ara::core::Future<OutputGetSwPackages>(ara::core::Result<OutputGetSwPackages>{OutputGetSwPackages{}});
+        if (s_returnError) { return makeErrorFuture<OutputGetSwPackages>(); }
+        return makeOutputFuture(OutputGetSwPackages{});
     }
 
     ara::core::Future<OutputDeleteTransfer> DeleteTransfer(const TransferIdType&)
     {
-        return ara::core::Future<OutputDeleteTransfer>(ara::core::Result<OutputDeleteTransfer>{OutputDeleteTransfer{}});
+        if (s_returnError) { return makeErrorFuture<OutputDeleteTransfer>(); }
+        OutputDeleteTransfer out{}; out.error_code = s_outputErrorCode;
+        return makeOutputFuture(std::move(out));
     }
 
     ara::core::Future<OutputGetSwProcessProgress> GetSwProcessProgress(const TransferIdType&)
     {
-        return ara::core::Future<OutputGetSwProcessProgress>(ara::core::Result<OutputGetSwProcessProgress>{OutputGetSwProcessProgress{}});
+        if (s_returnError) { return makeErrorFuture<OutputGetSwProcessProgress>(); }
+        return makeOutputFuture(OutputGetSwProcessProgress{});
     }
 
     ara::core::Future<OutputCancel> Cancel(const TransferIdType&)
     {
-        return ara::core::Future<OutputCancel>(ara::core::Result<OutputCancel>{OutputCancel{}});
+        if (s_returnError) { return makeErrorFuture<OutputCancel>(); }
+        OutputCancel out{}; out.error_code = s_outputErrorCode;
+        return makeOutputFuture(std::move(out));
     }
 
     ara::core::Future<OutputGetHistory> GetHistory(std::uint64_t, std::uint64_t)
     {
-        return ara::core::Future<OutputGetHistory>(ara::core::Result<OutputGetHistory>{OutputGetHistory{}});
+        if (s_returnError) { return makeErrorFuture<OutputGetHistory>(); }
+        return makeOutputFuture(OutputGetHistory{});
     }
 };
 

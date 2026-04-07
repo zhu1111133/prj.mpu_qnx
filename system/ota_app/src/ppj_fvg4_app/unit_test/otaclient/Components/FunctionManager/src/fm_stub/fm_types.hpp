@@ -356,6 +356,9 @@ private:
 
 inline bool& g_stub_file_exists_ref() { static bool v = true; return v; }
 inline UInt64& g_stub_disk_space_ref() { static UInt64 v = 1000000000ULL; return v; }
+inline bool& g_stub_create_dir_ref() { static bool v = true; return v; }
+inline bool& g_stub_decompress_ref() { static bool v = true; return v; }
+inline bool& g_stub_dir_exists_ref() { static bool v = true; return v; }
 
 class Event {
 public:
@@ -374,7 +377,18 @@ public:
         sentEvents.push_back({s, e});
         lastMsg = std::move(m);
     }
+    std::unique_ptr<Message> recv() override {
+        if (!recvQueue.empty()) {
+            auto msg = std::move(recvQueue.front());
+            recvQueue.erase(recvQueue.begin());
+            return msg;
+        }
+        if (endFlagPtr) *endFlagPtr = true;
+        return nullptr;
+    }
     std::unique_ptr<Message> lastMsg;
+    std::vector<std::unique_ptr<Message>> recvQueue;
+    std::atomic<bool>* endFlagPtr{nullptr};
 };
 
 }  // namespace com
@@ -409,9 +423,24 @@ public:
 
 namespace utl {
 
-inline bool fileExists(const std::string&) { return com::g_stub_file_exists_ref(); }
-inline bool dirExists(const std::string&) { return true; }
-inline bool createDir(const std::string&) { return true; }
+inline std::vector<bool>& g_stub_file_exists_seq() { static std::vector<bool> v; return v; }
+inline bool fileExists(const std::string&) {
+    auto& seq = g_stub_file_exists_seq();
+    if (!seq.empty()) { bool r = seq.front(); seq.erase(seq.begin()); return r; }
+    return com::g_stub_file_exists_ref();
+}
+inline std::vector<bool>& g_stub_dir_exists_seq() { static std::vector<bool> v; return v; }
+inline bool dirExists(const std::string&) {
+    auto& seq = g_stub_dir_exists_seq();
+    if (!seq.empty()) { bool r = seq.front(); seq.erase(seq.begin()); return r; }
+    return com::g_stub_dir_exists_ref();
+}
+inline std::vector<bool>& g_stub_create_dir_seq() { static std::vector<bool> v; return v; }
+inline bool createDir(const std::string&) {
+    auto& seq = g_stub_create_dir_seq();
+    if (!seq.empty()) { bool r = seq.front(); seq.erase(seq.begin()); return r; }
+    return com::g_stub_create_dir_ref();
+}
 inline void deleteFile(const std::string&) {}
 inline void deleteAllFiles(const std::string&) {}
 inline void renameFile(const std::string&, const std::string&) {}
@@ -439,7 +468,8 @@ struct File {
     std::string getPath() const { return path_; }
 };
 
-inline Vector<File> getAllFilesAndDirs(const std::string&) { return {}; }
+inline Vector<File>& g_stub_files_and_dirs_ref() { static Vector<File> v; return v; }
+inline Vector<File> getAllFilesAndDirs(const std::string&) { return g_stub_files_and_dirs_ref(); }
 
 class ThreadHelper {
 public:
@@ -467,7 +497,7 @@ namespace zip {
 class DecompressHandler {
 public:
     DecompressHandler(const std::string&, const std::string&) {}
-    bool decompress(const std::string& = "") { return true; }
+    bool decompress(const std::string& = "") { return com::g_stub_decompress_ref(); }
     std::string getInfo() const { return ""; }
 };
 }  // namespace zip
@@ -482,11 +512,15 @@ public:
 namespace util {
 namespace json {
 
-inline Poco::JSON::Object::Ptr parse(std::istream&) { return std::make_shared<Poco::JSON::Object>(); }
+inline bool& g_stub_json_null_ref() { static bool v = false; return v; }
+inline Poco::JSON::Object::Ptr parse(std::istream&) {
+    return g_stub_json_null_ref() ? Poco::JSON::Object::Ptr() : std::make_shared<Poco::JSON::Object>();
+}
 inline Poco::JSON::Object::Ptr parse(const char*) { return std::make_shared<Poco::JSON::Object>(); }
 inline Poco::JSON::Object::Ptr extract(Poco::JSON::Object::Ptr p) { return p; }
 inline std::string get(Poco::JSON::Object::Ptr, const std::string&) { return ""; }
-inline UInt64 getUInt64(Poco::JSON::Object::Ptr, const std::string&) { return 0; }
+inline UInt64& g_stub_json_uint64_ref() { static UInt64 v = 0; return v; }
+inline UInt64 getUInt64(Poco::JSON::Object::Ptr, const std::string&) { return g_stub_json_uint64_ref(); }
 inline Poco::JSON::Object::Ptr getObject(Poco::JSON::Object::Ptr, const std::string&) {
     return std::make_shared<Poco::JSON::Object>();
 }
@@ -530,48 +564,63 @@ namespace bosch {
 namespace bsw {
 namespace otaclient {
 
+inline std::map<std::string, bool>& g_ota_bool_overrides() { static std::map<std::string, bool> m; return m; }
+inline std::map<std::string, std::string>& g_ota_str_overrides() { static std::map<std::string, std::string> m; return m; }
+inline void g_ota_reset_overrides() { g_ota_bool_overrides().clear(); g_ota_str_overrides().clear(); }
+
+inline Bool g_ota_get_bool(const std::string& key, Bool def) {
+    auto& m = g_ota_bool_overrides();
+    auto it = m.find(key);
+    return it != m.end() ? it->second : def;
+}
+inline String g_ota_get_str(const std::string& key, const String& def) {
+    auto& m = g_ota_str_overrides();
+    auto it = m.find(key);
+    return it != m.end() ? it->second : def;
+}
+
 class OtaPersistence {
 public:
     static UInt16 getLogLevel(const swupdate::per::Persistence::Ptr&, UInt16 def) { return def; }
     static String getHost(const swupdate::per::Persistence::Ptr&, const String& def) { return def; }
     static UInt16 getPort(const swupdate::per::Persistence::Ptr&, UInt16 def) { return def; }
     static void setStartUpdateFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
-    static Bool getStartUpdateFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
+    static Bool getStartUpdateFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("startUpdate", def); }
     static void setStartRevertFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
-    static Bool getStartRevertFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
+    static Bool getStartRevertFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("startRevert", def); }
     static void setStartActivateFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
-    static Bool getStartActivateFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
+    static Bool getStartActivateFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("startActivate", def); }
     static void setActivatingFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
-    static Bool getActivatingFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
+    static Bool getActivatingFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("activating", def); }
     static void setOTAState(const swupdate::per::Persistence::Ptr&, UInt16) {}
     static UInt16 getOTAState(const swupdate::per::Persistence::Ptr&, UInt16 def) { return def; }
     static void setOTAErrorCode(const swupdate::per::Persistence::Ptr&, UInt16) {}
     static UInt16 getOTAErrorCode(const swupdate::per::Persistence::Ptr&, UInt16 def) { return def; }
     static void setDoingCampaignFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
-    static Bool getDoingCampaignFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
-    static String getPackagePath(const swupdate::per::Persistence::Ptr&, const String& def) { return def; }
+    static Bool getDoingCampaignFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("doingCampaign", def); }
+    static String getPackagePath(const swupdate::per::Persistence::Ptr&, const String& def) { return g_ota_get_str("packagePath", def); }
     static void setPackagePath(const swupdate::per::Persistence::Ptr&, const String&) {}
-    static Bool getSecurityCheckSwitchFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
+    static Bool getSecurityCheckSwitchFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("securityCheckSwitch", def); }
     static void setSecurityCheckSwitchFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
-    static Bool getVersionCheckSwitchFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
+    static Bool getVersionCheckSwitchFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("versionCheckSwitch", def); }
     static void setVersionCheckSwitchFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
-    static Bool getSkipCheckVehicleConditionForTestFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
-    static Bool getSkipUpdateModeCheckForTestFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
-    static Bool getCheckVehicleConditionIndependentlyFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
+    static Bool getSkipCheckVehicleConditionForTestFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("skipCheckVehicleCondition", def); }
+    static Bool getSkipUpdateModeCheckForTestFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("skipUpdateModeCheck", def); }
+    static Bool getCheckVehicleConditionIndependentlyFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("checkVehicleConditionIndependently", def); }
     static void setCheckVehicleConditionIndependentlyFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
-    static Bool getVerifySignIndependentlyFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
+    static Bool getVerifySignIndependentlyFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("verifySignIndependently", def); }
     static void setVerifySignIndependentlyFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
-    static Bool getRebootIndependentlyAfterUpdateFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
+    static Bool getRebootIndependentlyAfterUpdateFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("rebootIndependentlyAfterUpdate", def); }
     static void setRebootIndependentlyAfterUpdateFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
-    static Bool getRebootAfterActivateFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
+    static Bool getRebootAfterActivateFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("rebootAfterActivate", def); }
     static void setRebootAfterActivateFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
-    static Bool getAutoFinishFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
+    static Bool getAutoFinishFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("autoFinish", def); }
     static void setAutoFinishFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
-    static Bool getReportFinalSucceedFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
+    static Bool getReportFinalSucceedFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("reportFinalSucceed", def); }
     static void setReportFinalSucceedFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
-    static Bool getEnableRollbackFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
+    static Bool getEnableRollbackFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("enableRollback", def); }
     static void setEnableRollbackFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
-    static Bool getNeedNotifyResultFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
+    static Bool getNeedNotifyResultFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("needNotifyResult", def); }
     static void setNeedNotifyResultFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
     static void setProgrammingDependencyCheckCounter(const swupdate::per::Persistence::Ptr&, UInt32) {}
     static UInt32 getProgrammingDependencyCheckCounter(const swupdate::per::Persistence::Ptr&, UInt32 def) { return def; }
@@ -585,17 +634,17 @@ public:
     static UInt8 getFingerPrintDay(const swupdate::per::Persistence::Ptr&, UInt8 def) { return def; }
     static String getFingerprintData(const swupdate::per::Persistence::Ptr&, const String& def) { return def; }
     static void setFingerprintData(const swupdate::per::Persistence::Ptr&, const String&) {}
-    static String getPackageHashTemp(const swupdate::per::Persistence::Ptr&, const String& def) { return def; }
+    static String getPackageHashTemp(const swupdate::per::Persistence::Ptr&, const String& def) { return g_ota_get_str("packageHashTemp", def); }
     static void setPackageHashTemp(const swupdate::per::Persistence::Ptr&, const String&) {}
-    static String getPackageHashA(const swupdate::per::Persistence::Ptr&, const String& def) { return def; }
+    static String getPackageHashA(const swupdate::per::Persistence::Ptr&, const String& def) { return g_ota_get_str("packageHashA", def); }
     static void setPackageHashA(const swupdate::per::Persistence::Ptr&, const String&) {}
-    static String getPackageHashB(const swupdate::per::Persistence::Ptr&, const String& def) { return def; }
+    static String getPackageHashB(const swupdate::per::Persistence::Ptr&, const String& def) { return g_ota_get_str("packageHashB", def); }
     static void setPackageHashB(const swupdate::per::Persistence::Ptr&, const String&) {}
-    static Bool getEnableOTAAutoReset(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
+    static Bool getEnableOTAAutoReset(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("enableOTAAutoReset", def); }
     static void setEnableOTAAutoReset(const swupdate::per::Persistence::Ptr&, const Bool&) {}
-    static Bool getAutoDeletePackage(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
+    static Bool getAutoDeletePackage(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("autoDeletePackage", def); }
     static void setFileDownloadFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
-    static Bool getFileDownloadFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return def; }
+    static Bool getFileDownloadFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("fileDownload", def); }
     static void setFileDownloadedSize(const swupdate::per::Persistence::Ptr&, UInt64) {}
     static UInt64 getFileDownloadedSize(const swupdate::per::Persistence::Ptr&, UInt64 def) { return def; }
     static void setSystemMode(const swupdate::per::Persistence::Ptr&, UInt8) {}
@@ -1306,7 +1355,8 @@ public:
     FuncGetCampaignHistoryRes() : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncGetCampaignHistory)} {}
     explicit FuncGetCampaignHistoryRes(swupdate::com::OTACampaignHistoryType&&)
         : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncGetCampaignHistory)} {}
-    ErrorCode calculateFailureError() const { return ErrorCode::Ok; }
+    ErrorCode calculateFailureError() const { return m_failureError; }
+    ErrorCode m_failureError{ErrorCode::Ok};
 };
 
 class FuncChangeBootChainReq : public MessageFunc {
@@ -1434,8 +1484,12 @@ namespace otaclient {
 
 using namespace swupdate::com;
 
+inline DaGetResultInd::DaGetResultDef& g_stub_da_result_ref() {
+    static DaGetResultInd::DaGetResultDef v = DaGetResultInd::DaGetResultDef::kIdle;
+    return v;
+}
 inline DaGetResultInd::DaGetResultDef upgradeResultType2DaResult(UpgradeResultType, Bool) {
-    return DaGetResultInd::DaGetResultDef::kIdle;
+    return g_stub_da_result_ref();
 }
 
 inline DiagGetResultInd::DiagGetResultDef upgradeResultType2DiagResult(UpgradeResultType, Bool, Bool) {
