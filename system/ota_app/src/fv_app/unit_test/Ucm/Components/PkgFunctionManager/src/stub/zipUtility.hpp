@@ -11,6 +11,18 @@ namespace swupdate
 {
 namespace zip
 {
+namespace stub_state
+{
+inline bool decompressResult = true;
+inline bool decompressNameResult = true;
+
+inline void reset()
+{
+    decompressResult = true;
+    decompressNameResult = true;
+}
+}  // namespace stub_state
+
 class DecompressHandler
 {
 public:
@@ -20,12 +32,12 @@ public:
 
 	bool decompress() const
 	{
-		return true;
+		return stub_state::decompressResult;
 	}
 
 	bool decompress(const String&) const
 	{
-		return true;
+		return stub_state::decompressNameResult;
 	}
 
 	String getInfo() const

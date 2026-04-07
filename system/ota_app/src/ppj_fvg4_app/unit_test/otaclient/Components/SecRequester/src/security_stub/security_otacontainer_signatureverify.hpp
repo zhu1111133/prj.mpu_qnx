@@ -38,6 +38,7 @@ enum class EcdsaVerifyResult : uint8_t {
     E_KEY_INIT_FAIL,
     E_KEY_STORE_FAIL,
     E_KEY_IMPORT_FAIL,
+    E_KEY_ALLOC_FAIL,
     E_AKCIPHER_INIT_FAIL,
     E_VERIFY_FAIL
 };
@@ -48,12 +49,19 @@ std::vector<uint8_t> convert_raw_ecdsa_to_pem(ComponentParameterRef& m_paraRef,
 std::vector<uint8_t> read_file_data(ComponentParameterRef& m_paraRef,
                                     const std::string& file_path);
 
-EcdsaVerifyResult hsm_engine_pkey_ecdsa_verify(ComponentParameterRef& m_paraRef,
-                                               const uint8_t* sig, size_t siglen,
-                                               const uint8_t* tbs, size_t tbslen,
-                                               const uint8_t* key, size_t keylen,
-                                               const char* key_path,
-                                               const char* key_name);
+EcdsaVerifyResult init_ImportKey(ComponentParameterRef& m_paraRef,
+                                 const char* key_path,
+                                 int64_t& key_id);
+
+EcdsaVerifyResult import_ecdsa_key(ComponentParameterRef& m_paraRef,
+                                   const uint8_t* key, size_t keylen,
+                                   int64_t& out_key_id,
+                                   hb_key_meta_data*& out_key_meta_data);
+
+EcdsaVerifyResult hsm_akcipher_ecdsa_verify(ComponentParameterRef& m_paraRef,
+                                            const uint8_t* sig, size_t siglen,
+                                            const uint8_t* tbs, size_t tbslen,
+                                            int64_t key_id);
 
 uint8_t calculateHash(ComponentParameterRef& m_paraRef,
                       const std::string& file_path,
