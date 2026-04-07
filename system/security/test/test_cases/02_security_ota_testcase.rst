@@ -15,7 +15,7 @@ Review
    :verifies: REQ_SW_SYSTEM_SECURITY_OTA_01
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_OTA
+   :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -48,7 +48,7 @@ Review
    :verifies: REQ_SW_SYSTEM_SECURITY_OTA_02
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_OTA
+   :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -78,7 +78,7 @@ Review
    :verifies: REQ_SW_SYSTEM_SECURITY_OTA_03
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_OTA
+   :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -115,7 +115,7 @@ Review
    :verifies: REQ_SW_SYSTEM_SECURITY_OTA_09
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_OTA
+   :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -138,10 +138,6 @@ Review
      2. Verify that the public key for container signature verification is extracted from the verified certificate.
 
 
-
-
-
-
 .. test-case:: Key management for OTA container decryption - Review
    :id: TEST_CASE_SYSTEM_SECURITY_OTA_Key_Management_Decryption
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_OTA_Key_Management_Decryption
@@ -150,7 +146,7 @@ Review
    :verifies: REQ_SW_SYSTEM_SECURITY_OTA_14
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_OTA
+   :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -180,7 +176,7 @@ Review
    :verifies: REQ_SW_SYSTEM_SECURITY_OTA_17
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_OTA
+   :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -211,7 +207,7 @@ Review
    :verifies: REQ_SW_SYSTEM_SECURITY_OTA_18
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_OTA
+   :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -234,8 +230,6 @@ Review
      3. Confirm the signing step is performed by the OTA tool prior to deployment and not on the target ECU.
 
 
-
-
 .. test-case:: Key management for R-core image signature verification - Review
    :id: TEST_CASE_SYSTEM_SECURITY_OTA_Key_Management_RCore_Verification
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_OTA_Key_Management_RCore_Verification
@@ -244,7 +238,7 @@ Review
    :verifies: REQ_SW_SYSTEM_SECURITY_OTA_22
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_OTA
+   :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -276,7 +270,7 @@ Debugger_HoL
    :verifies: REQ_SW_SYSTEM_SECURITY_OTA_05
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_OTA
+   :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
    :test_level: Software qualification test level
    :test_category: Debugger_HoL
    :da_test_platform: Debugger_HoL
@@ -313,7 +307,7 @@ Debugger_HoL
    :verifies: REQ_SW_SYSTEM_SECURITY_OTA_13
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_OTA
+   :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
    :test_level: Software qualification test level
    :test_category: Debugger_HoL
    :da_test_platform: Debugger_Hol

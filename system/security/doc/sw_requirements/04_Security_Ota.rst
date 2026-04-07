@@ -28,6 +28,7 @@ General Description
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: Review
 	:da_verification_criteria: Confirm that all R-core images (HSM, key image, sbl, mcu and spl) shall be signed and the OTA container shall be encrypted and signed before deployment.
 	:da_cfr_index: Low
@@ -44,6 +45,7 @@ General Description
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: Review
 	:da_verification_criteria: Confirm that the usecase public key used to verify R-core images signature and root public key used to
 							   verify certificate in header of OTA container are different and stored at different places (FPT and RPMB respectively) securely.
@@ -61,6 +63,7 @@ General Description
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: Review
 	:da_verification_criteria: Confirm that the OTA header is created with 4kb size, which includes use case certificate, container signature, hash of plain container, iv and CRC for OTA header integrity check.
 	:da_cfr_index: Low
@@ -81,6 +84,7 @@ OTA Container Signing and verification
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: BSW_HoL
 	:da_verification_criteria: Confirm that the OTA container is signed using ECDSA SECP256 algorithm and that the certificate and signature are generated prior to deployment.
 							   1. Transfer the signed OTA container to the target ECU.
@@ -103,6 +107,7 @@ OTA Container Signing and verification
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: Debugger_HoL
 	:da_verification_criteria: Confirm that the target system first verifies the OTA container certificate using the root public key stored in RPMB.
 	                           Only if the certificate is valid, the signature of the OTA container is verified using the usecase public key extracted from the certificate, before processing the update.
@@ -120,6 +125,7 @@ OTA Container Signing and verification
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: BSW_HoL
 	:da_verification_criteria: Attempt to process an OTA container with an invalid or tampered certificate in the header and confirm that the target system rejects the update.
 							   1. Prepare a valid OTA container (correctly signed and encrypted).
@@ -143,6 +149,7 @@ OTA Container Signing and verification
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: BSW_HoL
 	:da_verification_criteria: Attempt to process an OTA container with an invalid or tampered signature in the header and confirm that the target system rejects the update.
 							   1. Prepare a valid OTA container (correctly signed and encrypted).
@@ -167,6 +174,7 @@ OTA Container Signing and verification
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: BSW_HoL
 	:da_verification_criteria: Attempt to process an OTA container with an invalid or corrupted data and confirm that the target system rejects the update.
 							   1. Prepare a valid OTA container (correctly signed and encrypted).
@@ -192,6 +200,7 @@ OTA Container Signing and verification
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: Review
 	:da_verification_criteria: Confirm that the public key used to verify the OTA container certificate is securely stored in the RPMB (Replay Protected Memory Block).
 	:da_cfr_index: Low
@@ -209,6 +218,7 @@ OTA Container Signing and verification
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: BSW_HoL
 	:da_verification_criteria: Inject an invalid public key used for certificate verification and confirm that the target system rejects the OTA update during signature verification.
 							   1. Provision a deliberately invalid root public key into the RPMB of a test ECU.
@@ -237,6 +247,7 @@ OTA Container Encryption and decryption
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: BSW_HoL
 	:da_verification_criteria: Confirm that the OTA container is encrypted using AES-CTR-256 algorithm prior to deployment.
 							   1. Transfer the encrypted OTA container to the target ECU.
@@ -259,6 +270,7 @@ OTA Container Encryption and decryption
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: BSW_HoL
 	:da_verification_criteria: Confirm that the target system decrypts the OTA container using the correct key and algorithm before processing the update.
 							   1. Transfer the encrypted OTA container to the target ECU.
@@ -280,6 +292,7 @@ OTA Container Encryption and decryption
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: Debugger_Hol
 	:da_verification_criteria: Confirm that the target system compares the hash of the decrypted plain container with the hash value in the OTA header to ensure integrity of the data after decryption.
 	:da_cfr_index: Low
@@ -296,6 +309,7 @@ OTA Container Encryption and decryption
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: Review
 	:da_verification_criteria: Confirm that the decryption key is securely stored in the RPMB, which is needed for decryption.
 	:da_cfr_index: Low
@@ -312,6 +326,7 @@ OTA Container Encryption and decryption
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: BSW_HoL
 	:da_verification_criteria: Inject invalid decryption key used for decryption and confirm that the target system rejects the OTA update during decryption.
 							   1. Provision a deliberately invalid AES-CTR-256 decryption key into the RPMB of a test ECU.
@@ -336,6 +351,7 @@ OTA Container Encryption and decryption
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: BSW_HoL
 	:da_verification_criteria: Attempt to process an OTA container with an invalid or tampered IV in the header and confirm that the target system rejects the update.
 							   1. Prepare a valid OTA container (correctly signed and encrypted).
@@ -365,6 +381,7 @@ OTA R-core Image Signing
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: Review
 	:da_verification_criteria: Confirm that if the lifecycle is greater than or equal to OHP, the *_ohp image is used; otherwise, the image without OHP is used.
 	:da_cfr_index: Low
@@ -381,6 +398,7 @@ OTA R-core Image Signing
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: Review
 	:da_verification_criteria: Confirm all R core images (HSM, key image, sbl, mcu and spl) are signed by the OTA tool using a single key before deployment.
 	:da_cfr_index: Low
@@ -397,6 +415,7 @@ OTA R-core Image Signing
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: BSW_HoL
 	:da_verification_criteria: Confirm that the target system verifies the signature of the R core images (HSM, key image, sbl, mcu and spl) using the public key before accepting and installing the update.
 							   1. Prepare a valid OTA container with correctly signed R core images.
@@ -418,6 +437,7 @@ OTA R-core Image Signing
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: BSW_HoL
 	:da_verification_criteria: Attempt to install an R core image with an invalid or tampered signature and confirm that the target system rejects the update.
 							   Signature of R-core images (HSM, key image, sbl, mcu and spl) to be individually corrupted and tested.
@@ -435,6 +455,7 @@ OTA R-core Image Signing
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: BSW_HoL
 	:da_verification_criteria: Attempt to install an R core image with an invalid or tampered data and confirm that the target system rejects the update.
 							   Data of R-core images (HSM, key image, sbl, mcu and spl) to be individually corrupted and tested.
@@ -452,6 +473,7 @@ OTA R-core Image Signing
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: Review
 	:da_verification_criteria: Confirm that the public key is securely stored in the FPT, which is needed for signature verification of R-core images.
 	:da_cfr_index: Low
@@ -468,6 +490,7 @@ OTA R-core Image Signing
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
+	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: BSW_HoL
 	:da_verification_criteria: Attempt to verify a R core image with an invalid usecase public key and confirm that the target system rejects the update during signature verification.
 	:da_cfr_index: Low
