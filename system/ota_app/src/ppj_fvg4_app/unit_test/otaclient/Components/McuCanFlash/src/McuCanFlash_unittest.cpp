@@ -599,4 +599,273 @@ TEST_F(McuCanFlashTest, FullDownloadSequence)
     EXPECT_EQ(flash->m_diagRequestSeq, McuDiagHanderRequestSequence::kStateReqExitDownload);
 }
 
+// ---------------------------------------------------------------------------
+// McudiagRequestingtoDownloadRes — null cast
+// ---------------------------------------------------------------------------
+TEST_F(McuCanFlashTest, McudiagRequestingtoDownloadRes_NullCast)
+{
+    Message plainMsg;
+    flash->McudiagRequestingtoDownloadRes(plainMsg);
+    EXPECT_EQ(flash->m_Service34_res.nrc,
+              static_cast<uint8_t>(McuDiagGetResultDef::kOtherFailures));
+}
+
+// ---------------------------------------------------------------------------
+// McudiagTransmittingDataRes — null cast
+// ---------------------------------------------------------------------------
+TEST_F(McuCanFlashTest, McudiagTransmittingDataRes_NullCast)
+{
+    Message plainMsg;
+    flash->McudiagTransmittingDataRes(plainMsg);
+    EXPECT_EQ(flash->m_Service36_res.nrc,
+              static_cast<uint8_t>(McuDiagGetResultDef::kOtherFailures));
+}
+
+// ---------------------------------------------------------------------------
+// McudiagRequestingtoExitDownloadingModeRes — null cast
+// ---------------------------------------------------------------------------
+TEST_F(McuCanFlashTest, McudiagRequestingtoExitDownloadingModeRes_NullCast)
+{
+    Message plainMsg;
+    flash->McudiagRequestingtoExitDownloadingModeRes(plainMsg);
+    EXPECT_EQ(flash->m_Service37_res.nrc,
+              static_cast<uint8_t>(McuDiagGetResultDef::kOtherFailures));
+}
+
+// ---------------------------------------------------------------------------
+// initialize_ipc — failure paths
+// ---------------------------------------------------------------------------
+TEST_F(McuCanFlashTest, InitializeIpc_RxGetChanFails)
+{
+    g_ipcf_stub_getchan_ret = -1;
+    Bool result = flash->initialize_ipc();
+    EXPECT_FALSE(result);
+    EXPECT_FALSE(flash->flag_initialized);
+}
+
+TEST_F(McuCanFlashTest, InitializeIpc_RxInitFails)
+{
+    g_ipcf_stub_getchan_ret = 0;
+    g_ipcf_stub_init_ret = -1;
+    Bool result = flash->initialize_ipc();
+    EXPECT_FALSE(result);
+    EXPECT_FALSE(flash->flag_initialized);
+}
+
+TEST_F(McuCanFlashTest, InitializeIpc_RxConfigFails)
+{
+    g_ipcf_stub_getchan_ret = 0;
+    g_ipcf_stub_init_ret = 0;
+    g_ipcf_stub_config_ret = -1;
+    Bool result = flash->initialize_ipc();
+    EXPECT_FALSE(result);
+    EXPECT_FALSE(flash->flag_initialized);
+}
+
+TEST_F(McuCanFlashTest, InitializeIpc_TxGetChanFails)
+{
+    flash->flag_initialized = true;
+    g_ipcf_stub_getchan_ret = -1;
+    Bool result = flash->initialize_ipc();
+    EXPECT_FALSE(result);
+    EXPECT_FALSE(flash->flag_initialized_tx);
+}
+
+TEST_F(McuCanFlashTest, InitializeIpc_TxInitFails)
+{
+    flash->flag_initialized = true;
+    g_ipcf_stub_getchan_ret = 0;
+    g_ipcf_stub_init_ret = -1;
+    Bool result = flash->initialize_ipc();
+    EXPECT_FALSE(result);
+    EXPECT_FALSE(flash->flag_initialized_tx);
+}
+
+TEST_F(McuCanFlashTest, InitializeIpc_TxConfigFails)
+{
+    flash->flag_initialized = true;
+    g_ipcf_stub_getchan_ret = 0;
+    g_ipcf_stub_init_ret = 0;
+    g_ipcf_stub_config_ret = -1;
+    Bool result = flash->initialize_ipc();
+    EXPECT_FALSE(result);
+    EXPECT_FALSE(flash->flag_initialized_tx);
+}
+
+TEST_F(McuCanFlashTest, InitializeIpc_AlreadyFullyInitialized)
+{
+    flash->flag_initialized = true;
+    flash->flag_initialized_tx = true;
+    Bool result = flash->initialize_ipc();
+    EXPECT_TRUE(result);
+}
+
+// ---------------------------------------------------------------------------
+// cleanup_ipc — with initialized flags
+// ---------------------------------------------------------------------------
+TEST_F(McuCanFlashTest, CleanupIpc_WithBothInitialized)
+{
+    flash->flag_initialized = true;
+    flash->flag_initialized_tx = true;
+    EXPECT_NO_THROW(flash->cleanup_ipc());
+}
+
+// ---------------------------------------------------------------------------
+// reset — direct test
+// ---------------------------------------------------------------------------
+TEST_F(McuCanFlashTest, Reset_ClearsAllState)
+{
+    flash->m_diagRequestSeq = McuDiagHanderRequestSequence::kStateTransferData;
+    flash->m_installStatus = McuDiagGetResultDef::kInstallFailed;
+    flash->m_errorIntsallation = ErrorCode::DeployFailed;
+    flash->m_installProgress = 80;
+    flash->Ser34_request_size = 1000;
+    flash->Total_Size_recived = 500;
+    flash->IPCRecivedDataLength = 42;
+    flash->data.push_back(0xAA);
+    flash->secRequesterResponseReceived = true;
+    flash->secResult = 1;
+
+    flash->reset();
+
+    EXPECT_EQ(flash->m_diagRequestSeq, McuDiagHanderRequestSequence::kStateInit);
+    EXPECT_EQ(flash->m_installStatus, McuDiagGetResultDef::kInstalling);
+    EXPECT_EQ(flash->m_errorIntsallation, ErrorCode::Ok);
+    EXPECT_EQ(flash->m_installProgress, 0);
+    EXPECT_EQ(flash->Ser34_request_size, 0u);
+    EXPECT_EQ(flash->Total_Size_recived, 0u);
+    EXPECT_EQ(flash->IPCRecivedDataLength, 0u);
+    EXPECT_TRUE(flash->data.empty());
+    EXPECT_FALSE(flash->secRequesterResponseReceived);
+    EXPECT_EQ(flash->secResult, 0);
+}
+
+// ---------------------------------------------------------------------------
+// McuDecodeUDSMsg — remaining dispatch paths
+// ---------------------------------------------------------------------------
+TEST_F(McuCanFlashTest, McuDecodeUDSMsg_Dispatches36)
+{
+    flash->m_diagRequestSeq = McuDiagHanderRequestSequence::kStateReqTrasferFile;
+    flash->Ser34_request_size = 10000;
+    flash->Total_Size_recived = 0;
+
+    Service36_req req{};
+    req.sid = 0x36;
+    req.blockSize = 1;
+    std::memcpy(flash->McuUDSpayload, &req, sizeof(req));
+    flash->IPCRecivedDataLength = 10;
+
+    flash->McuDecodeUDSMsg();
+
+    EXPECT_EQ(flash->m_diagRequestSeq, McuDiagHanderRequestSequence::kStateTransferData);
+}
+
+TEST_F(McuCanFlashTest, McuDecodeUDSMsg_Dispatches31)
+{
+    Service31_req req{};
+    req.sid = 0x31;
+    req.SubID = 0x01;
+    req.RID = 0xFF01;
+    std::memcpy(flash->McuUDSpayload, &req, sizeof(req));
+    flash->IPCRecivedDataLength = sizeof(req);
+
+    EXPECT_NO_THROW(flash->McuDecodeUDSMsg());
+}
+
+TEST_F(McuCanFlashTest, McuDecodeUDSMsg_Dispatches22)
+{
+    Service22_req req{};
+    req.sid = 0x22;
+    req.did = 0x1234;
+    std::memcpy(flash->McuUDSpayload, &req, sizeof(req));
+    flash->IPCRecivedDataLength = sizeof(req);
+
+    EXPECT_NO_THROW(flash->McuDecodeUDSMsg());
+}
+
+// ---------------------------------------------------------------------------
+// stopQueryThread — with joinable thread
+// ---------------------------------------------------------------------------
+TEST_F(McuCanFlashTest, StopQueryThread_WithActiveThread)
+{
+    flash->m_queryThread = std::thread([]{ });
+    std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    flash->stopQueryThread();
+    EXPECT_FALSE(flash->m_queryThread.joinable());
+}
+
+// ---------------------------------------------------------------------------
+// processService37 — correct sequence from kStateReqTrasferFile
+// ---------------------------------------------------------------------------
+TEST_F(McuCanFlashTest, ProcessService37_CorrectSequenceFromReqTransfer)
+{
+    flash->m_diagRequestSeq = McuDiagHanderRequestSequence::kStateReqTrasferFile;
+    flash->Ser34_request_size = 50;
+    flash->Total_Size_recived = 50;
+
+    flash->McuUDSpayload[0] = 0x37;
+    flash->IPCRecivedDataLength = 1;
+
+    flash->processService37();
+
+    EXPECT_EQ(flash->m_diagRequestSeq, McuDiagHanderRequestSequence::kStateReqExitDownload);
+}
+
+// ---------------------------------------------------------------------------
+// processService37 — MCDC: length != 1 but sizes match (TF)
+// ---------------------------------------------------------------------------
+TEST_F(McuCanFlashTest, ProcessService37_ExtraLengthButSizesMatch)
+{
+    flash->m_diagRequestSeq = McuDiagHanderRequestSequence::kStateTransferData;
+    flash->Ser34_request_size = 100;
+    flash->Total_Size_recived = 100;
+
+    flash->McuUDSpayload[0] = 0x37;
+    flash->IPCRecivedDataLength = 5;
+
+    flash->processService37();
+
+    EXPECT_EQ(flash->m_diagRequestSeq, McuDiagHanderRequestSequence::kStateReqExitDownload);
+}
+
+// ---------------------------------------------------------------------------
+// processService36 — MCDC: length < min but total <= request (TF)
+// ---------------------------------------------------------------------------
+TEST_F(McuCanFlashTest, ProcessService36_ShortLengthButTotalNotExceeded)
+{
+    flash->m_diagRequestSeq = McuDiagHanderRequestSequence::kStateReqTrasferFile;
+    flash->Ser34_request_size = 10000;
+    flash->Total_Size_recived = 0;
+
+    Service36_req req{};
+    req.sid = 0x36;
+    req.blockSize = 1;
+    std::memcpy(flash->McuUDSpayload, &req, sizeof(req));
+    flash->IPCRecivedDataLength = 2;
+
+    flash->processService36();
+
+    EXPECT_EQ(flash->m_diagRequestSeq, McuDiagHanderRequestSequence::kStateTransferData);
+}
+
+// ---------------------------------------------------------------------------
+// processService36 — MCDC: length >= min but total > request (FT)
+// ---------------------------------------------------------------------------
+TEST_F(McuCanFlashTest, ProcessService36_NormalLengthButTotalExceeded)
+{
+    flash->m_diagRequestSeq = McuDiagHanderRequestSequence::kStateReqTrasferFile;
+    flash->Ser34_request_size = 4;
+    flash->Total_Size_recived = 5;
+
+    Service36_req req{};
+    req.sid = 0x36;
+    req.blockSize = 1;
+    std::memcpy(flash->McuUDSpayload, &req, sizeof(req));
+    flash->IPCRecivedDataLength = 10;
+
+    flash->processService36();
+
+    EXPECT_EQ(flash->m_diagRequestSeq, McuDiagHanderRequestSequence::kStateTransferData);
+}
+
 }  // namespace
