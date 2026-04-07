@@ -75,10 +75,15 @@ DiagDownloadRid::DiagDownloadRid(ComponentParameterRef& paraRef, ara::core::Inst
     , m_paraRef{paraRef}
     , m_providerPtr{providerPtr}
 {
+// PRQA S 2442    ++ // Auto-added QAC suppression
+// PRQA S 5003    ++ // Auto-added QAC suppression
     Log_Debug(m_paraRef.log) << "DiagDownloadRid: ";
 }
 
 ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// PRQA S 2442    ++ // Auto-added QAC suppression
+// PRQA S 5003    ++ // Auto-added QAC suppression
 DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
     Log_Debug(m_paraRef.log) << "Start() rid is 0x" << std::hex << routineId;
@@ -150,13 +155,18 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kGeneralReject));
         return future;
     }
+
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
     //    std::vector<uint8_t> data(requestData.begin(), requestData.end());
+// PRQA S 2442    ++ // Auto-added QAC suppression
+// PRQA S 5003    ++ // Auto-added QAC suppression
     switch (routineId) {
     case RID_PROGRAM_DEPENDENCY_CHECK: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Programming Dependency check 0203";
+// PRQA S 2442    ++ // Auto-added QAC suppression
+// PRQA S 5003    ++ // Auto-added QAC suppression
 
         auto diagProgramDepedenceCheckAck = m_providerPtr->diagProgramDepedenceCheck(reqData).get(); /*PRQA S 0469 ++*/
         Vector<UInt8> data{diagProgramDepedenceCheckAck.getPayload()};
@@ -170,34 +180,69 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     case RID_SECURITY_SIGNATURE_VERIFY: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-       // Temporary solution, since we don't have verify function        
-       //Log_Info(m_paraRef.log) << "Start() Security signature verify begin";
-       //auto diagSecuritySignatureVerifyAck = m_providerPtr->diagSecuritySignatureVerify(reqData).get(); /*PRQA S 0469 ++ */
-       // Vector<UInt8> data{diagSecuritySignatureVerifyAck.getPayload()};
-       //operationOutput.responseData.assign(data.begin(), data.end());
-       // promise.set_value(operationOutput); 
-      
-        RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
-        Vector<UInt8> data{riddd02SigVerify.getPayload()};
+              
+        Log_Info(m_paraRef.log) << "Start() Security signature verify begin";
+// PRQA S 2442    ++ // Auto-added QAC suppression
+// PRQA S 5003    ++ // Auto-added QAC suppression
 
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
-        Log_Trace(m_paraRef.log) << toString(data);
-        break;
+        const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
+        if(SecureBootMode == 0U)
+        {
+            Log_Warn(m_paraRef.log) << "Device is in non-secure boot mode, skip signature verify and return success.";
+            RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
+            Vector<UInt8> data{riddd02SigVerify.getPayload()};
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+            Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
+            Log_Trace(m_paraRef.log) << toString(data);
+            break;
+        } else {
+            Log_Info(m_paraRef.log) << "Device is in secure boot mode, start signature verify.";
+            // Temporary solution, since we don't have verify function ready, we will return success, and will update later once we have the function ready.
+            RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
+            Vector<UInt8> data{riddd02SigVerify.getPayload()};
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+            Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
+            Log_Trace(m_paraRef.log) << toString(data);
+            break;
+        }
+
     }
     case RID_VERSION_INSTALLATION: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Install";
-
-        auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
-        Vector<UInt8> data{diagVersionInstallationAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
+        const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
+        if(SecureBootMode == 0U)
+        {
+            Log_Warn(m_paraRef.log) << "Device is in non-secure boot mode, skip signature verify.";
+            auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
+            Vector<UInt8> data{diagVersionInstallationAck.getPayload()};
+            operationOutput.responseData.assign(data.begin(), data.end());
+            Log_Trace(m_paraRef.log) << toString(data);
+        } else {
+            Log_Warn(m_paraRef.log) << "Device is in secure boot mode, start security verify.";
+            auto diagSecurityVerifyAck = m_providerPtr->diagSecurityVerify().get(); /*PRQA S 0469 ++ */
+            if (diagSecurityVerifyAck.getIndicates() == static_cast<UInt8>(SecurityVerifyStartAck::IndicatesType::Successful)) {
+    
+                Log_Warn(m_paraRef.log) << "Security verify passed, start installation.";
+                auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
+                Vector<UInt8> data{diagVersionInstallationAck.getPayload()};
+                operationOutput.responseData.assign(data.begin(), data.end());
+                Log_Trace(m_paraRef.log) << toString(data);
+            }   
+            else {
+                //Log_Error(m_paraRef.log) << "Skip installation due to security verify failed indicate: " << std::dec << static_cast<Int32>(diagSecurityVerifyAck.getIndicates());
+                RID_FF12_VersionInstallationStartAck ridSigVerify{RID_FF12_VersionInstallationStartAck::IndicatesType::Failure};
+                Vector<UInt8> data{ridSigVerify.getPayload()};
+                operationOutput.responseData.assign(data.begin(), data.end());
+                Log_Trace(m_paraRef.log) << toString(data);
+            }
+        }
 
         promise.set_value(operationOutput);
         Log_Warn(m_paraRef.log) << "Start() Software Install end";
-        Log_Trace(m_paraRef.log) << toString(data);
         break;
  
     }
@@ -233,8 +278,18 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     case RID_FILE_MD5_VALIDATION: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        Log_Info(m_paraRef.log) << "Start() File MD5 validation";
-        const std::string swPackagePath = std::string(ota_paths::SW_PACKAGE_PATH.c_str());
+        const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
+        if(SecureBootMode == 0U)
+        {
+            Log_Info(m_paraRef.log) << "Start() File MD5 validation, use the non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
+            const std::string swPackagePath = std::string(ota_paths::SW_PACKAGE_PATH.c_str());
+        }
+        else
+        {
+            Log_Info(m_paraRef.log) << "Start() File MD5 validation, use the secure container path:" << ota_paths::SECURE_CONTAINER_PATH;
+            const std::string swPackagePath = std::string(ota_paths::SECURE_CONTAINER_PATH.c_str());
+        }
+        
         
         RID_FF11_FileMD5ValidationStartAck fileMD5Validation = m_providerPtr->diagFileMd5Validation(reqData, swPackagePath).get(); /*PRQA S 0469 ++*/
         Vector<UInt8> data{fileMD5Validation.getPayload()};

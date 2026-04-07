@@ -63,6 +63,7 @@ public:
         Promise<DID_F0F2_InstallProgressObtainingReadAck>,
         Promise<RID_0203_ProgramDepedenceCheckStartAck>,
         Promise<RID_DD02_SecuritySignatureVerifyStartAck>,
+        Promise<SecurityVerifyStartAck>,
         Promise<RID_FF12_VersionInstallationStartAck>,
         Promise<DiagGetActiveBootChainOutput>,
         Promise<RID_FF11_FileMD5ValidationStartAck>,
@@ -107,6 +108,7 @@ public:
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
     void diagGetVehicleStatusRes(Message& msg);
+	Future<SecurityVerifyStartAck> diagSecurityVerify();
 
      /// @brief Callback function to handle the MD5 validation result.
      /// This function is called when an MD5 validation result message is received. It parses the message,
@@ -131,6 +133,7 @@ private:
     void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);
     DoPromiseType&& safeMapAt(SeqId seqId);
     void safeMapErase(SeqId seqId);
+    bool SigVerificationResult{false};
 
 private:
     Map<SeqId, DoPromiseType> m_promiseMap{};  /// promise map of SeqId and DoPromiseType
