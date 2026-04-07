@@ -72,6 +72,7 @@ bool SecRequester::ProcessSecureContainerHeader(const String& secureContainerPat
 {
     constexpr auto kHeaderSize = static_cast<std::streamsize>(kSecureHeaderSizeBytes);
     constexpr auto kCopyBufferSize = static_cast<std::streamsize>(kSecurePayloadCopyBufferSizeBytes);
+    /* coverity[uninit] FALSE_POSITIVE: std::ifstream constructor always initializes __rdstate_ */
     std::ifstream secureContainer(secureContainerPath.c_str(), std::ios::binary);
     if (!secureContainer.is_open())
     {
@@ -89,6 +90,7 @@ bool SecRequester::ProcessSecureContainerHeader(const String& secureContainerPat
         return false;
     }
 
+    /* coverity[uninit] FALSE_POSITIVE: std::ifstream constructor always initializes __rdstate_ */
     std::ofstream headerFile(headerPath.c_str(), std::ios::binary | std::ios::trunc);
     if (!headerFile.is_open())
     {
@@ -105,6 +107,7 @@ bool SecRequester::ProcessSecureContainerHeader(const String& secureContainerPat
     }
     // coco end
 
+    /* coverity[uninit] FALSE_POSITIVE: std::ifstream constructor always initializes __rdstate_ */
     std::ofstream encryptedContainerFile(encryptedContainerPath.c_str(), std::ios::binary | std::ios::trunc);
     if (!encryptedContainerFile.is_open())
     {
@@ -143,6 +146,7 @@ bool SecRequester::ProcessDummySecureContainerPayload(const String& containerFil
     constexpr auto kHeaderSize = static_cast<std::streamsize>(kSecureHeaderSizeBytes);
     constexpr auto kCopyBufferSize = static_cast<std::streamsize>(kSecurePayloadCopyBufferSizeBytes);
 
+    /* coverity[uninit] FALSE_POSITIVE: std::ifstream constructor always initializes __rdstate_ */
     std::ifstream secureContainer(containerFilePath.c_str(), std::ios::binary);
     if (!secureContainer.is_open())
     {
@@ -160,6 +164,7 @@ bool SecRequester::ProcessDummySecureContainerPayload(const String& containerFil
         return false;
     }
 
+    /* coverity[uninit] FALSE_POSITIVE: std::ifstream constructor always initializes __rdstate_ */
     std::ofstream decryptedFile(decryptedFilePath.c_str(), std::ios::binary | std::ios::trunc);
     if (!decryptedFile.is_open())
     {
@@ -278,6 +283,7 @@ bool SecRequester::ExtractSecureHeaderEcdsa(const String& headerPath, const Stri
         return false;
     }
 
+    /* coverity[uninit] FALSE_POSITIVE: std::ifstream constructor always initializes __rdstate_ */
     std::ofstream ecdsaFile(ecdsaPath.c_str(), std::ios::binary | std::ios::trunc);
     if (!ecdsaFile.is_open())
     {
@@ -304,6 +310,7 @@ bool SecRequester::ExtractIvFromSecureHeader(const String& headerPath,
     constexpr auto kIvOffset = static_cast<std::streamoff>(kSecureHeaderIvOffsetBytes);
     constexpr auto kIvSize = static_cast<std::streamsize>(kSecureHeaderIvSizeBytes);
 
+    /* coverity[uninit] FALSE_POSITIVE: std::ifstream constructor always initializes __rdstate_ */
     std::ifstream headerFile(headerPath.c_str(), std::ios::binary);
     if (!headerFile.is_open())
     {
@@ -340,6 +347,7 @@ bool SecRequester::ExtractContainerHashFromSecureHeader(const String& headerPath
     constexpr auto kContainerHashOffset = static_cast<std::streamoff>(kSecureHeaderContainerHashOffsetBytes);
     constexpr auto kContainerHashSize = static_cast<std::streamsize>(kSecureHeaderContainerHashSizeBytes);
 
+    /* coverity[uninit] FALSE_POSITIVE: std::ifstream constructor always initializes __rdstate_ */
     std::ifstream headerFile(headerPath.c_str(), std::ios::binary);
     if (!headerFile.is_open())
     {

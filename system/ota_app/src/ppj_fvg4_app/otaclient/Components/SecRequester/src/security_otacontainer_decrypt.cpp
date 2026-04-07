@@ -39,6 +39,7 @@ AesDecryptResult validateInputs(ComponentParameterRef& m_paraRef,
     }
 
     // Check if input file exists
+    /* coverity[uninit] FALSE_POSITIVE: std::ifstream constructor always initializes __rdstate_ */
     std::ifstream test_file(encrypted_file_path, std::ios::binary);
     if (!test_file.good()) {
         Log_Debug(m_paraRef.log) << "Input file does not exist or is not readable: " << encrypted_file_path << std::endl;
@@ -356,7 +357,9 @@ AesDecryptResult Otacontainer_Decrypt(ComponentParameterRef& m_paraRef,
     // Phase 5: Open files and process chunks
     Log_Debug(m_paraRef.log) << "Opening input file: " << encrypted_file_path << std::endl;
     Log_Debug(m_paraRef.log) << "Opening output file: " << decrypted_file_path << std::endl;
+    /* coverity[uninit] FALSE_POSITIVE: std::ifstream constructor always initializes __rdstate_ */
     std::ifstream input_file(encrypted_file_path, std::ios::binary);
+    /* coverity[uninit] FALSE_POSITIVE: std::ofstream constructor always initializes __rdstate_ */
     std::ofstream output_file(decrypted_file_path, std::ios::binary);
 
     // coco begin validated: file open failure after validateInputs confirmed accessibility cannot be triggered in UT; std::ifstream/std::ofstream stubs always succeed

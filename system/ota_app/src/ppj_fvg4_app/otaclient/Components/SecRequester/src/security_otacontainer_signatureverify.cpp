@@ -174,6 +174,7 @@ std::vector<uint8_t> read_file_data(ComponentParameterRef &m_paraRef, const std:
 {
     std::vector<uint8_t> buffer;
  
+    /* coverity[uninit] FALSE_POSITIVE: std::ifstream constructor always initializes __rdstate_ */
     std::ifstream fp(file_path, std::ios::binary);
     if (!fp.is_open()) {
         Log_Debug(m_paraRef.log) << "Cannot open file: " << file_path << " (check if file exists and is readable)" << std::endl;
@@ -411,6 +412,7 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
             return rv;
         }
        
+        /* coverity[uninit] FALSE_POSITIVE: std::ifstream constructor always initializes __rdstate_ */
         std::ifstream file{temp_file_path, std::ios::binary};
         // coco begin validated: file open cannot fail after access(F_OK) succeeds on temp files in UT; no race condition possible
         if (!(file.is_open())) {
