@@ -12,6 +12,9 @@ struct DriveUpdateCStubState
     int deinitLibResult{0};
     unsigned int progressValue{0U};
     int resultValue{UPGRADE_SUCCESS};
+    std::deque<int> resultSequence{};
+    std::deque<unsigned int> progressSequence{};
+    std::deque<std::string> imageNameSequence{};
     std::string updatingImageName{"ota-image"};
     int setOwnerResult{0};
     int partitionSyncResult{0};
@@ -19,7 +22,7 @@ struct DriveUpdateCStubState
     int requestStartResult{0};
     std::deque<int> setPartitionResults{};
     std::deque<int> getPartitionResults{};
-    std::deque<std::uint8_t> getPartitionValues{};
+    std::deque<int> getPartitionValues{};
     int getOwnerFlagResult{0};
     ota_update_owner ownerFlagValue{OTA_SERVICE};
     int checkUpdateResult{0};

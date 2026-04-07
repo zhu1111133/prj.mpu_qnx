@@ -311,10 +311,14 @@ fastboot_flash_calib() {
 	if [ x"${mode_calib}" == x"false" ];then
 		return
 	fi
-	echo "this will flash static configuration image"
+	echo "this will flash calibration and static configuration image"
 	fastboot oem interface:blk
 
-	fastboot flash -S 32M calib "${img_dir}/calib.img"
+	if [ "$board_type" = "MPC4_1B" ]; then
+		fastboot flash -S 32M calib "${img_dir}/calib_static.img"
+	else
+		fastboot flash -S 32M calib "${img_dir}/calib.img"
+	fi	
 }
 
 mode_disk=" "
@@ -332,7 +336,8 @@ flash_recovery_img=""
 bootintf=""
 secflag=""
 soc_name=""
-hw_name="MPC4_2B_B1"
+hw_name=""
+board_type=""
 version=""
 
 security_mode_force=""
@@ -378,7 +383,7 @@ case $flash_mode in
 		mode_mtd="true"
 		mode_blk="false"
 		mode_app="false"
-		mode_calib="false"		
+		mode_calib="false"
 		mode_recovery="false"
 		;;
 	"blk")
@@ -387,7 +392,7 @@ case $flash_mode in
 		mode_mtd="false"
 		mode_blk="blk"
 		mode_app="false"
-		mode_calib="false"		
+		mode_calib="false"
 		mode_recovery="false"
 		;;
 	"app")
@@ -396,7 +401,7 @@ case $flash_mode in
 		mode_mtd="false"
 		mode_blk="false"
 		mode_app="true"
-		mode_calib="false"		
+		mode_calib="false"
 		mode_recovery="false"
         ;;
 	"disk")
@@ -405,7 +410,16 @@ case $flash_mode in
 		mode_mtd="false"
 		mode_blk="true"
 		mode_app="false"
-		mode_calib="true"		
+		mode_calib="true"
+		mode_recovery="true"
+        ;;
+	"nball")
+		echo "fastboot flash mode [$flash_mode]"
+		mode_disk="true"
+		mode_mtd="false"
+		mode_blk="true"
+		mode_app="true"
+		mode_calib="true"
 		mode_recovery="true"
         ;;
 	*)
@@ -414,7 +428,7 @@ case $flash_mode in
 		mode_mtd="true"
 		mode_blk="true"
 		mode_app="false"
-		mode_calib="false"		
+		mode_calib="false"
 		mode_recovery="true"
         ;;
 esac
@@ -441,11 +455,12 @@ fastboot_get_board_env() {
 	bootintf=$(fastboot getvar bootintf 2>&1 | grep bootintf | cut -d' ' -f2)
 	secflag=$(fastboot getvar secflag 2>&1 | grep secflag | cut -d' ' -f2)
 	soc_name=$(fastboot getvar soc_name 2>&1 | grep soc_name | cut -d' ' -f2)
-	#hw_name=$(fastboot getvar hw_name 2>&1 | grep hw_name | cut -d' ' -f2)
+	hw_name=$(fastboot getvar hw_name 2>&1 | grep hw_name | cut -d' ' -f2)
+	board_type=${hw_name:0:7}
 	version=$(fastboot getvar version 2>&1 | grep version | cut -d' ' -f2)
 	lifecycle=$(fastboot getvar lifecycle 2>&1 | grep lifecycle | cut -d' ' -f2)
 	echo "fastboot get board env..."
-	echo "bootintf=[$bootintf], secflag=[$secflag], soc_name=[$soc_name], hw_name=[$hw_name], version=[$version], lifecycle=[$lifecycle]"
+	echo "bootintf=[$bootintf], secflag=[$secflag], soc_name=[$soc_name], hw_name=[$hw_name], board_type=[$board_type] version=[$version], lifecycle=[$lifecycle]"
 }
 
 fastboot_set_mode() {
@@ -470,10 +485,10 @@ fastboot_set_mode() {
 	else
 		if [[ -n $soc_name ]] && [[ -n $hw_name ]] && [[ -n $version ]];then
 			if [ x"${security_mode}" == x"true" ];then
-				mcu_img="MCU_${soc_name}_${hw_name}_SVC_${version}.img"
-				mcu_img_ohp="MCU_${soc_name}_${hw_name}_SVC_${version}_ohp.img"
+				mcu_img="MCU_${soc_name}_${hw_name}_${version}.img"
+				mcu_img_ohp="MCU_${soc_name}_${hw_name}_${version}_ohp.img"
 			else
-				mcu_img="MCU_${soc_name}_${hw_name}_SVC_${version}_nose.img"
+				mcu_img="MCU_${soc_name}_${hw_name}_${version}_nose.img"
 			fi
 		else
 			echo "warining: could not dectect board type!!!"
@@ -500,11 +515,11 @@ fastboot_set_mode() {
 	##set disk img ##
 	if [[ -n $soc_name ]] && [[ -n $hw_name ]] && [[ -n $version ]];then
 		if [ x"${security_mode}" == x"true" ];then
-			disk_img="flash_disk_${soc_name}_${hw_name}_SVC_${version}.img"
-			flash_recovery_img="flash_disk_recovery_${soc_name}_${hw_name}_SVC_${version}.img"
+			disk_img="flash_disk_${soc_name}_${hw_name}_${version}.img"
+			flash_recovery_img="flash_disk_recovery_${soc_name}_${hw_name}_${version}.img"
 		else
-			disk_img="flash_disk_${soc_name}_${hw_name}_SVC_${version}_nonsec.img"
-			flash_recovery_img="flash_disk_recovery_${soc_name}_${hw_name}_SVC_${version}_nonsec.img"
+			disk_img="flash_disk_${soc_name}_${hw_name}_${version}_nonsec.img"
+			flash_recovery_img="flash_disk_recovery_${soc_name}_${hw_name}_${version}_nonsec.img"
 		fi
 	else
 		echo "warining: could not dectect board type!!!"

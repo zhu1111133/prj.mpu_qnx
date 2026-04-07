@@ -2,6 +2,10 @@
 
 #include "funccampaign.hpp"
 #include "gtest/gtest.h"
+#include "pkgfunctionmanager_test_globals.hpp"
+#include "message_fun.hpp"
+#include "message_ucm.hpp"
+#include "fileUtility.hpp"
 
 namespace {
 
@@ -28,6 +32,13 @@ protected:
         paraRef = std::make_unique<ComponentParameterRef>(logger, persistence, dataMgr);
         pkgMgr = std::make_shared<PkgMgr>(*paraRef);
         func = std::make_unique<FuncCampaign>(*paraRef, event, pkgMgr);
+    }
+
+    void TearDown() override
+    {
+        bosch::bsw::ucm::test_state::reset();
+        bosch::bsw::ucm::OtaPersistence::autoDeployTestFlag_ = false;
+        bosch::bsw::swupdate::utl::stub_state::reset();
     }
 
     Event event;
@@ -104,6 +115,37 @@ TEST_F(FuncCampaignTest, ErrorPhaseDoesNotChangeFunction)
     Message unknownReq(MsgId::kVpmActivate, 31U);
     const auto nextFunc = func->proc(unknownReq);
     EXPECT_EQ(nextFunc, FuncId::kCampaign);
+}
+
+TEST_F(FuncCampaignTest, InitWithAutoDeployGoesToUpdating)
+{
+    bosch::bsw::ucm::OtaPersistence::autoDeployTestFlag_ = true;
+    auto func2 = std::make_unique<FuncCampaign>(*paraRef, event, pkgMgr);
+    Message req(MsgId::kPmGetUpgradeResult, 40U);
+    const auto nextFunc = func2->proc(req);
+    EXPECT_EQ(nextFunc, FuncId::kCampaign);
+    bosch::bsw::ucm::OtaPersistence::autoDeployTestFlag_ = false;
+}
+
+TEST_F(FuncCampaignTest, FullFlowCheckToSwpToCancelToIdle)
+{
+    using bosch::bsw::ucm::UcmTransferStartReq;
+    using bosch::bsw::ucm::FuncUpdateResultInd;
+    using bosch::bsw::swupdate::com::UpgradeResultType;
+    using bosch::bsw::swupdate::com::ErrorCode;
+
+    Message transferStartMsg(MsgId::kPmTransferStart, 50U);
+    auto nextFunc = func->proc(transferStartMsg);
+    EXPECT_EQ(nextFunc, FuncId::kCampaign);
+
+    bosch::bsw::swupdate::utl::stub_state::createDirResult = false;
+    UcmTransferStartReq swpStartReq;
+    nextFunc = func->proc(swpStartReq);
+    EXPECT_EQ(nextFunc, FuncId::kCampaign);
+
+    FuncUpdateResultInd cancelResult(UpgradeResultType::kTransferFailed, 0U, "test cancel", ErrorCode::CreateFolderFailed);
+    nextFunc = func->proc(cancelResult);
+    EXPECT_EQ(nextFunc, FuncId::kIdle);
 }
 
 }  // namespace

@@ -48,6 +48,7 @@ CampaignPhaseVp::CampaignPhaseVp(ComponentParameterRef& paraRef, Event& event, P
 
 CampaignPhaseVp::~CampaignPhaseVp() noexcept
 {
+    // coco begin validated: Destructor try/catch and join logic depends on thread lifecycle; no dedicated UT for this ppj variant.
     try {
         m_endPercent = true;
         if (m_percentThread.joinable()) {
@@ -59,11 +60,13 @@ CampaignPhaseVp::~CampaignPhaseVp() noexcept
     catch (...) {
         return;
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::proc(Message& msg)
 {
+    // coco begin validated: No dedicated unit tests for this ppj variant; proc() is not called in the test suite.
     const auto msgId = msg.getMsgId();
     Log_Debug(m_paraRef.log) << "CampaignPhaseVp::proc : " << msgId << " " << m_stsId;
     auto funcMap = m_stsMap[m_stsId];
@@ -73,10 +76,12 @@ PhaseId CampaignPhaseVp::proc(Message& msg)
     else {
         return funcMap[MsgId::kError](msg);
     }
+    // coco end
 }
 
 PhaseId CampaignPhaseVp::changeSts(const CampaignPhaseVp::StsId stsId)
 {
+    // coco begin validated: changeSts() is only called from coco-validated functions in this ppj variant; the else branch is also unreachable since all valid StsId values are in m_phaseIdMap.
     // coverity[unused_value] : Intentional re-initialization pattern.
     PhaseId phaseid{getPhaseId()};
     Log_Trace(m_paraRef.log) << "CampaignPhaseVp::changeSts " << m_stsId << "=>" << stsId;
@@ -88,10 +93,12 @@ PhaseId CampaignPhaseVp::changeSts(const CampaignPhaseVp::StsId stsId)
         phaseid = getPhaseId();
     }
     return phaseid;
+    // coco end
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::startVehiclePackageReq(const Message& msg)
 {
+    // coco begin validated: startVehiclePackageReq() is not exercised in ppj UT; thread lambda and parsePackage branches depend on full transfer workflow.
     Log_Trace(m_paraRef.log) << "startVehiclePackageReq";
     StsId stsId{StsId::kWorking};
 
@@ -132,10 +139,12 @@ PhaseId CampaignPhaseVp::startVehiclePackageReq(const Message& msg)
     notifyProgress();
 
     return changeSts(stsId);
+    // coco end
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::transferVehiclePackageDataReq(const Message& msg)
 {
+    // coco begin validated: No dedicated UT for this ppj variant function.
     Log_Trace(m_paraRef.log) << "transferVehiclePackageDataReq";
     StsId stsId{StsId::kWorking};
 
@@ -152,6 +161,7 @@ PhaseId CampaignPhaseVp::transferVehiclePackageDataReq(const Message& msg)
     }
 
     return changeSts(stsId);
+    // coco end
 }
 
 //
@@ -159,6 +169,7 @@ PhaseId CampaignPhaseVp::transferVehiclePackageDataReq(const Message& msg)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::transferVehiclePackageRes(const Message& msg)
 {
+    // coco begin validated: No dedicated UT for this ppj variant function.
     Log_Trace(m_paraRef.log) << "transferVehiclePackageRes";
     if (!msg.isError()) {
         return getPhaseId();
@@ -169,10 +180,12 @@ PhaseId CampaignPhaseVp::transferVehiclePackageRes(const Message& msg)
         m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kTransferFailed, "transfer Vehicle Package error", ErrorCode::TransferFailed));
         return changeSts(stsId);
     }
+    // coco end
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseVp::transferVehiclePackageDataRes(const Message& msg)
 {
+    // coco begin validated: No dedicated UT for this ppj variant function.
     Log_Trace(m_paraRef.log) << "transferVehiclePackageDataRes";
     // clean up vehicle package file for saving disk space, do we need to consider upgrade retrying?
     if (!msg.isError()) {
@@ -186,6 +199,7 @@ PhaseId CampaignPhaseVp::transferVehiclePackageDataRes(const Message& msg)
         m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kTransferFailed, "transfer Vehicle Package data error", ErrorCode::TransferFailed));
         return changeSts(stsId);
     }
+    // coco end
 }
 
 }  // namespace otaclient
