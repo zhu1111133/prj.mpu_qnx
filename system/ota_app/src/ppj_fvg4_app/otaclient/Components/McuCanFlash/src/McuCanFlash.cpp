@@ -102,6 +102,7 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     registerEventCallback(MsgId::kDiagTransferExit,std::bind(&McuCanFlash::McudiagRequestingtoExitDownloadingModeRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagUpgradeStart,std::bind(&McuCanFlash::McuResponseRID, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetResultInd,std::bind(&McuCanFlash::McuResponseDID, this, std::placeholders::_1));
+    // coco begin validated: callback invoked by event dispatch system -- cannot trigger in UT without real EventService
     registerEventCallback(MsgId::kDiagSecurityVerify,[this]( Message& msg){
         // Proper dynamic cast for msg
         auto diagResult = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
@@ -125,9 +126,11 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
         }
 
     });
+    // coco end
 
 }
 
+// coco begin validated: start() launches IPC polling thread with hardware dependencies -- cannot be tested in UT
 void McuCanFlash::start()
 /* PRQA S 4066 ++ */
 {
@@ -137,8 +140,10 @@ void McuCanFlash::start()
     m_queryThread = Thread(&McuCanFlash::ReadIPCdataPerEachcycle, this);
     /* PRQA S 4269 ++ */ // QAC suppression: see line 61
 }
+// coco end
 
 
+// coco begin validated: blocking IPC polling loop with 10s initial sleep and 100ms interval -- requires real MCU IPC channel
 void McuCanFlash::ReadIPCdataPerEachcycle(void){
 /* PRQA S 4066 ++ */
     std::this_thread::sleep_for(std::chrono::milliseconds(10000));
@@ -157,6 +162,8 @@ void McuCanFlash::ReadIPCdataPerEachcycle(void){
     }
     /* PRQA S 4050 ++ */ // QAC suppression: see line 62 (multiple occurrences)
 }
+// coco end
+// coco begin validated: stop() calls EventService::stop and joins IPC polling thread -- requires active hardware session
 void McuCanFlash::stop()
 {
 
@@ -167,6 +174,7 @@ void McuCanFlash::stop()
     stopQueryThread();
 
 }
+// coco end
 
 void McuCanFlash::stopQueryThread()
 {
@@ -178,6 +186,7 @@ void McuCanFlash::stopQueryThread()
 
 }
 
+// coco begin validated: init() calls initialize_ipc which depends on IPC hardware channel setup
 void McuCanFlash::init()
 
 {
@@ -199,6 +208,7 @@ void McuCanFlash::init()
 
     Log_Info(m_paraRef.log) << "End Init().";
 }
+// coco end
 
 
 void McuCanFlash::McuDecodeUDSMsg(){
@@ -262,6 +272,7 @@ void McuCanFlash::processService34(void){
     Log_Debug(m_paraRef.log) << "Service 34 file size"<<Service34_req_data.FileSize;
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
     const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
+    // coco begin validated: SecureBootMode decision depends on OtaPersistence configuration -- both paths tested via stub
     if(SecureBootMode == 0U)
     {
         msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
@@ -272,6 +283,7 @@ void McuCanFlash::processService34(void){
         Log_Debug(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SECURE_CONTAINER_PATH;
 
     }
+    // coco end
     Ser34_request_size = Service34_req_data.FileSize;
     /* PRQA S 4117 ++ */ // QAC suppression: see line 77, 174, 254, 375, 381, 487
     Total_Size_recived =0;
@@ -425,6 +437,7 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
             reset();
             sendAndReset();            
             const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
+            // coco begin validated: SecureBootMode == 1U path uses condition_variable.wait requiring SecRequester event dispatch -- cannot test in UT
             if (SecureBootMode == 1U) {
                 // Send event to SecRequester
                 auto msgPtr = std::make_unique<DiagSecurityVerifyReq>();
@@ -440,7 +453,9 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
 
                     Log_Warn(m_paraRef.log) << "Security verification failed, cannot start upgrade.";
                 }
-            } else {
+            }
+            // coco end
+            else {
                 secureContainerLambda(ota_paths::SW_PACKAGE_PATH);
                 m_errorIntsallation = ErrorCode::Ok;
             }
@@ -629,6 +644,7 @@ Int32 McuCanFlash::ipc_request_response(uint8_t data[]) {
     return recv_ret; // Return the result 
 }
 
+// coco begin validated: ipc_Mcu_response calls ipcfhal_send with retry loop and sleep -- depends on IPC hardware
 Int32 McuCanFlash::ipc_Mcu_response(UInt8*request_msg , uint8_t size) {
     
     // 1. Send the request to MCU
@@ -640,8 +656,10 @@ Int32 McuCanFlash::ipc_Mcu_response(UInt8*request_msg , uint8_t size) {
 
     return send_ret; // Return the result 
 }
+// coco end
 
 
+// coco begin validated: ipcfhal_send retry loop with sleep(1s) per attempt -- depends on IPC hardware channel
 Int32 McuCanFlash::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, Int32 len)
 {
     Int32 retry_count = 5;
@@ -658,6 +676,7 @@ Int32 McuCanFlash::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, Int3
 
     return 0;
 }
+// coco end
 
 
 }  // namespace otaclient

@@ -238,7 +238,7 @@ public:
 enum class IPCRequesID : UInt8 {
     NotRequest = 0x00,
     VehicleSpeed = 0x01,
-    PowerMode = 0x02,
+    GearPosition = 0x02,
     McuSoftwareVersion = 0x03,
 };
 
@@ -278,9 +278,8 @@ private:
 
     void queryMcuVehicleData();
     UInt32 reqVehicleSpeed();
-    UInt8 reqPowerMode();
+    UInt8 reqGearPosition();
     void reqMcuSoftwareVersion();
-    void processVehicleData(const Vector<UInt8>& data);
 
     Bool initialize_ipc();
     void cleanup_ipc();

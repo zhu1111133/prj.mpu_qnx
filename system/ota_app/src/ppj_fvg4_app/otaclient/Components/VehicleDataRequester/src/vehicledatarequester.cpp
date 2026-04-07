@@ -207,7 +207,7 @@ void VehicleDataRequester::startQueryReq(const Message& msg)
 // coco end
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-// coco begin validated: blocking polling loop with IPC hardware calls (reqVehicleSpeed, reqPowerMode) and sleep; cannot be tested without real MCU IPC channel
+// coco begin validated: blocking polling loop with IPC hardware calls (reqVehicleSpeed, reqGearPosition) and sleep; cannot be tested without real MCU IPC channel
 void VehicleDataRequester::queryMcuVehicleData()
 {
     Log_Info(m_paraRef.log) << "start queryMcuVehicleData thead";

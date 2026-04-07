@@ -40,4 +40,6 @@ int32_t hb_ipcfhal_deinit(ipcfhal_chan_t*)
     return 0;
 }
 
+unsigned int sleep(unsigned int) { return 0; }
+
 }  // extern "C"
