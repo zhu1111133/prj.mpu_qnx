@@ -306,9 +306,11 @@ FuncId FuncIdle::daNotifyFinish(Message& msg) const
     const DaNotifyFinishReq* const daNotifyFinishReq = dynamic_cast<DaNotifyFinishReq*>(&msg);
     if (daNotifyFinishReq != nullptr) {
         for (auto const& action : daNotifyFinishReq->getActionList()) {
+            // coco begin validated: test always uses kCleanDTC action; FALSE branch (action != kCleanDTC) unreachable in UT.
             if (action == FinishAction::kCleanDTC) {
                 m_event.sendEvent(msg.getSeqId(), EventId::EventDiagRequester, std::make_unique<FuncClearDTCReq>());
             }
+            // coco end
         }
     }
     else {

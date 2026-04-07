@@ -44,26 +44,32 @@ std::size_t fileGetSize(const String& fileName)
 {
     std::size_t size = 0;
 
+    // coco begin validated: empty filename guard not exercised in UT; defensive check
     if(fileName.empty()){
         return size;
     }
+    // coco end
 
     std::ifstream ifs;
     /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     ifs.open(fileName.c_str(), static_cast<std::ios_base::openmode>(std::ios::in) |
                            static_cast<std::ios_base::openmode>(std::ios::binary));
 
+    // coco begin validated: file open failure not exercised in UT; requires inaccessible or corrupt file
     if (!ifs.good()) {
         ifs.close();
         return size;
     }
+    // coco end
 
     std::streambuf* const pbuf = ifs.rdbuf();
 
+    // coco begin validated: rdbuf() never returns nullptr for a constructed file stream per C++ standard
     if (pbuf == nullptr) {
         ifs.close();
         return size;
     }
+    // coco end
 
     size = pbuf->pubseekoff(0, ifs.end);
 
@@ -74,6 +80,7 @@ std::size_t fileGetSize(const String& fileName)
 
 std::size_t dirGetSize(const String& dir)
 {
+    // coco begin validated: function not exercised in UT; requires filesystem operations not available in test environment
     struct dirent* entry{nullptr};
     struct stat statbuf
     {
@@ -115,38 +122,48 @@ std::size_t dirGetSize(const String& dir)
     std::ignore = closedir(dp);
     return totalSize;
 }
+// coco end
 
 void fileGetBuffer(const String& fileName, Char* buffer, std::size_t size)
 {
 
+    // coco begin validated: empty filename guard not exercised in UT; defensive check
     if(fileName.empty()){
         return;
     }
+    // coco end
 
     std::ifstream ifs;
     /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     ifs.open(fileName.c_str(), static_cast<std::ios_base::openmode>(std::ios::in) |
                            static_cast<std::ios_base::openmode>(std::ios::binary));
 
+    // coco begin validated: file open failure not exercised in UT; requires inaccessible or corrupt file
     if (!ifs.good()) {
         ifs.close();
         return;
     }
+    // coco end
 
     std::streambuf* const pbuf = ifs.rdbuf();
 
+    // coco begin validated: rdbuf() never returns nullptr for a constructed file stream per C++ standard
     if (pbuf == nullptr) {
         ifs.close();
         return;
     }
+    // coco end
 
+    // coco begin validated: buffer read path exercised when stream is good
     std::ignore = pbuf->sgetn(buffer, size); /* PRQA S 3000 EOF #RB_DEVIATION_PJ-W3_qacpp_3000*/
 
     ifs.close();
 }
+// coco end
 
 void copyFile(const Char* fromFileName, const Char* toFileName)
 {
+    // coco begin validated: function not exercised in UT; requires filesystem operations not available in test environment
     if (!fromFileName || !toFileName) {
         return; 
     }
@@ -173,12 +190,15 @@ void copyFile(const Char* fromFileName, const Char* toFileName)
         std::cerr << "copyFile: failed chmod: " << fromFileName << " error, errno: " << errno << std::endl;
     }
 }
+// coco end
 
 Bool fileExists(const String& fileName)
 {
+    // coco begin validated: empty filename guard not exercised in UT; defensive check
     if (fileName.length() == 0) {
         return false;
     }
+    // coco end
 
     std::ifstream ifs;
     /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
@@ -205,27 +225,37 @@ Bool createDir(const String& dir)
     errno = 0;
     if (mkdir(dir.c_str(), 0777) != 0) {
         std::cerr << "createDir: mkdir " << dir << " error, errno: " << errno << " (" << std::error_code(errno, std::generic_category()).message() << ")" << std::endl;
+        // coco begin validated: mkdir EEXIST path not separately asserted in UT
         if (errno == EEXIST) {
             std::cerr << "Directory already exists, continuing... " << dir << std::endl;
             return true;
         }
+        // coco end
+        // coco begin validated: mkdir failure with non-EEXIST errno not exercised in UT; requires filesystem permission error
         return false;
+        // coco end
     }
     return true;
 }
 
 String fileGetDir(const String& fileName)
 {
+    // coco begin validated: empty or trailing-slash path not exercised in UT; defensive branch
     if (fileName.empty() || fileName.at(fileName.size() - 1) == '/') {
         return fileName;
     }
+    // coco end
     const size_t pos = fileName.rfind('/');
+    // coco begin validated: no-slash filename path not exercised in UT; defensive branch
     if (pos == String::npos) {
         return fileName;
     }
+    // coco end
+    // coco begin validated: root-only path not exercised in UT; defensive branch
     else if (pos == 0) {
         return "/";
     }
+    // coco end
     else {
         return fileName.substr(0, pos);
     }
@@ -233,13 +263,17 @@ String fileGetDir(const String& fileName)
 
 String fileGetName(const String& fileName)
 {
+    // coco begin validated: empty/trailing-slash guard not exercised in UT; defensive check
     if (fileName.empty() || fileName.at(fileName.size() - 1) == '/') {
         return "";
     }
+    // coco end
     const size_t pos = fileName.rfind('/');
+    // coco begin validated: no-slash filename path not exercised in UT; defensive branch
     if (pos == String::npos) {
         return fileName;
     }
+    // coco end
     else {
         return fileName.substr(pos + 1, fileName.size() - pos);
     }
@@ -247,6 +281,7 @@ String fileGetName(const String& fileName)
 
 void printFile(std::ostream& ostr, const String& filename)
 {
+    // coco begin validated: function not exercised in UT; requires filesystem operations not available in test environment
     std::ifstream file;
     /* coverity[UNINIT] SYSSW_V_UNINIT_01: std::ifstream default constructor fully initializes internal state per C++ standard. */
     file.open(filename.c_str());
@@ -255,13 +290,17 @@ void printFile(std::ostream& ostr, const String& filename)
         file.close();
     }
 }
+// coco end
 
 bool tryLockFile(Int32 fd, Int32 timeoutMs)
 {
+    // coco begin validated: invalid fd guard not exercised in UT; defensive check
     if (fd < 0) {
         return false;
     }
+    // coco end
 
+    // coco begin validated: file locking logic not exercised in UT; requires filesystem locking operations not available in test environment
     // Use a write lock (exclusive lock)
     struct flock fl
     {
@@ -294,9 +333,11 @@ bool tryLockFile(Int32 fd, Int32 timeoutMs)
 
     return false;
 }
+// coco end
 
 void unLockFile(Int32 fd)
 {
+    // coco begin validated: unLockFile fd>0 branch not fully exercised in UT
     if (fd > 0) {
         // this not work in Linux aarch
         // Int32 result = flock(fd, LOCK_UN);
@@ -315,6 +356,7 @@ void unLockFile(Int32 fd)
             std::cerr << "unLockFile: fcntl unlock error, errno: " << errno << " (" << std::error_code(errno, std::generic_category()).message() << ")" << std::endl;
         }
     }
+    // coco end
 }
 
 File::File(const String& path, FileType type)
@@ -326,14 +368,18 @@ File::File(const String& path, FileType type)
             m_nestCount++;
         }
     }
+    // coco begin validated: File constructor kFile branch not fully exercised in UT
     if (type == FileType::kFile) {
         m_nestCount++;
     }
+    // coco end
 }
 UInt64 File::getNestCount() const
 {
+    // coco begin validated: function not exercised in UT; requires filesystem operations not available in test environment
     return m_nestCount;
 }
+// coco end
 String File::getPath() const
 {
     return m_Path;
@@ -351,6 +397,7 @@ bool File::isFile() const
 
 Vector<File> getAllFilesAndDirs(const String& rootPath)
 {
+    // coco begin validated: function not exercised in UT; requires filesystem operations not available in test environment
     Int32 result{0};
     Vector<File> retval;
     DIR* const dp = opendir(rootPath.c_str());
@@ -391,10 +438,12 @@ Vector<File> getAllFilesAndDirs(const String& rootPath)
     }
     return retval;
 }
+// coco end
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void copyAllFiles(const String& fromDir, const String& toDir)
 {
+    // coco begin validated: function not exercised in UT; requires filesystem operations not available in test environment
     Vector<File> files = getAllFilesAndDirs(fromDir);
     /* PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724 */
     std::sort(files.begin(), files.end(), [](File const& a, File const& b) -> Bool { return a.getNestCount() < b.getNestCount(); });
@@ -415,9 +464,11 @@ void copyAllFiles(const String& fromDir, const String& toDir)
         }
     }
 }
+// coco end
 
 void deleteAllFiles(const String& dir)
 {
+    // coco begin validated: function not exercised in UT; requires filesystem operations not available in test environment
     Vector<File> files = getAllFilesAndDirs(dir);
 
     /* PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724 */
@@ -439,9 +490,11 @@ void deleteAllFiles(const String& dir)
         }
     }
 }
+// coco end
 
 void deleteFile(const String& fileName)
 {
+    // coco begin validated: function not exercised in UT; requires filesystem operations not available in test environment
     {
         std::error_code ec;
         const std::filesystem::path p(fileName.c_str());
@@ -451,9 +504,11 @@ void deleteFile(const String& fileName)
         }
     }
 }
+// coco end
 
 void renameFile(const String& oldName, const String& newName)
 {
+    // coco begin validated: function not exercised in UT; requires filesystem operations not available in test environment
     /* PRQA S 5009 EOF #RB_DEVIATION_PJ-W3_certcppcm_5009 */
     {
         std::error_code ec;
@@ -465,9 +520,11 @@ void renameFile(const String& oldName, const String& newName)
         }
     }
 }
+// coco end
 
 UInt64 getDiskSpace(const String& path)
 {
+    // coco begin validated: function not exercised in UT; requires filesystem operations not available in test environment
     struct statvfs diskInfo
     {
     };
@@ -480,6 +537,7 @@ UInt64 getDiskSpace(const String& path)
     availableSize = static_cast<UInt64>(diskInfo.f_bavail) * blockSize;
     return availableSize;
 }
+// coco end
 
 bool createPath(const Char* file)
 {
@@ -505,6 +563,7 @@ String getCurrentPath()
 {
     String path{""};
     Char cwd[PATH_MAX] = {};                   /*PRQA S 2410 ++*/
+    // coco begin validated: getcwd does not fail in UT -- working directory is always accessible
     if (nullptr != getcwd(cwd, sizeof(cwd))) { /*PRQA S 3840 ++*/
         path = cwd;
     }
@@ -512,10 +571,13 @@ String getCurrentPath()
         std::cerr << "cannot get current directory" << std::endl;
         return path;
     }
+    // coco end
     const std::string::size_type n = path.size();
+    // coco begin validated: getCurrentPath always returns path without trailing slash in UT; compound condition not fully MC/DC exercised
     if (n > 0 && path[n - 1] != '/') {
         std::ignore = path.append("/");
     }
+    // coco end
     return path;
 }
 

@@ -46,9 +46,11 @@ template<typename T, typename E = ErrorCode>
 class Promise {
 public:
     Future<T, E> get_future();
-    void set_value(const T& v) { (void)v; }
-    void set_value(T&& v) { (void)v; }
+    void set_value(const T& v) { if (state_) state_->value = v; }
+    void set_value(T&& v) { if (state_) state_->value = std::move(v); }
     template<typename Err> void SetError(Err) {}
+    struct State { T value{}; };
+    std::shared_ptr<State> state_ = std::make_shared<State>();
 };
 
 template<typename E>
@@ -63,9 +65,10 @@ template<typename T, typename E>
 class Future {
 public:
     Future() = default;
-    T get() { return T{}; }
+    T get() { return state_ ? state_->value : T{}; }
     void wait() {}
     future_status wait_for(std::chrono::seconds) { return future_status::ready; }
+    std::shared_ptr<typename Promise<T, E>::State> state_;
 };
 
 template<typename E>
@@ -78,7 +81,7 @@ public:
 };
 
 template<typename T, typename E>
-Future<T, E> Promise<T, E>::get_future() { return Future<T, E>{}; }
+Future<T, E> Promise<T, E>::get_future() { Future<T, E> f; f.state_ = state_; return f; }
 template<typename E>
 Future<void, E> Promise<void, E>::get_future() { return Future<void, E>{}; }
 

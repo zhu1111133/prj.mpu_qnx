@@ -1,0 +1,10 @@
+#ifndef DRIVEUPDATER_STUB_THREAD_H
+#define DRIVEUPDATER_STUB_THREAD_H
+
+#include_next <thread>
+
+#ifdef __cplusplus
+#define sleep_for(x) sleep_for(std::chrono::nanoseconds(0))
+#endif
+
+#endif

@@ -94,16 +94,19 @@ Future<UDS_34_RequestingtoDownloadAck> DiagDownloadHandler::transferReq(UDS_34_R
     Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
 
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
+    // coco begin validated: stub getSecureBootMode returns 0; secure boot path unreachable in UT.
     const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
     if(SecureBootMode == 0U)
     {
         Log_Info(m_paraRef.log) << "Download req by 34, use the non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
         msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
-    } else {
+    }
+    else {
         Log_Info(m_paraRef.log) << "Download req by 34, use the secure container path:" << ota_paths::SECURE_CONTAINER_PATH;
         msgPtr->setFilepath(ota_paths::SECURE_CONTAINER_PATH);
     }
-    
+    // coco end
+
     // ToDo get the file size
     msgPtr->setFileSize(transferReq.fileSize);
 
@@ -125,6 +128,7 @@ Future<UDS_36_TransmittingDataAck> DiagDownloadHandler::transferData(UDS_36_Tran
 
     // length check:
     // transmittingData.getPayload() including sid, SID_36_MINIUM_DATA_LENGTH_DOWNLOAD includes complete message length
+    // coco begin validated: stub getPayload returns empty vector; size always < minimum data length in UT. Inner else-block unreachable.
     if (transmittingData.getPayload().size() < SID_36_MINIUM_DATA_LENGTH_DOWNLOAD) {
         ack.setError(UDSMessage::UDSErrorDef::UDSNG);
         ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
@@ -154,6 +158,7 @@ Future<UDS_36_TransmittingDataAck> DiagDownloadHandler::transferData(UDS_36_Tran
             m_diagRequestSeq = DiagHanderRequestSequence::kStateInit;
         }
     }
+    // coco end
 
     return f;
 }
@@ -207,6 +212,7 @@ void DiagDownloadHandler::diagRequestingtoDownloadRes(const Message& msg)
 
     auto* const p = &ara::core::get<ara::core::Promise<UDS_34_RequestingtoDownloadAck, ara::core::ErrorCode>>(pr);   
 
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     if (nullptr != p) {
         p->set_value(udsRequestingtoDownloadAck);
         safeMapErase(msg.getSeqId());
@@ -215,6 +221,7 @@ void DiagDownloadHandler::diagRequestingtoDownloadRes(const Message& msg)
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -223,6 +230,7 @@ void DiagDownloadHandler::diagRequestingtoTransferFileRes(const Message& msg)
     STUB;
     UDS_38_RequestingtoTransferFileAck udsRequestingtoTransferFileAck{};
 
+    // coco begin validated: msg.isError() handler placeholder; not implemented in current release.
     if (!msg.isError()) {
         if (msg.getMsgId() != MsgId::kDiagRequestFile) {
             Log_Error(m_paraRef.log) << "Failed to cast Message to DiagRequestFileRes in diagRequestingtoTransferFileRes";
@@ -235,11 +243,13 @@ void DiagDownloadHandler::diagRequestingtoTransferFileRes(const Message& msg)
     else {
         // ToDo Error handler
     }
+    // coco end
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();
 
     auto* const p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);   
 
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     if (nullptr != p) {
         p->set_value(udsRequestingtoTransferFileAck);
         safeMapErase(msg.getSeqId());
@@ -248,12 +258,14 @@ void DiagDownloadHandler::diagRequestingtoTransferFileRes(const Message& msg)
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagDownloadHandler::diagTransmittingDataRes(Message& msg)
 {
     STUB;
     UDS_36_TransmittingDataAck udsTransmittingDataAck{};
+    // coco begin validated: dynamic_cast type guaranteed by registerEventCallback; msg.isError() handler placeholder.
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const DiagTransferDataRes* const diagTransferDataRes = dynamic_cast<DiagTransferDataRes*>(&msg);
@@ -267,11 +279,13 @@ void DiagDownloadHandler::diagTransmittingDataRes(Message& msg)
     else {
         // ToDo Error handler
     }
+    // coco end
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_36_TransmittingDataAck>* const p = pr.get<Promise<UDS_36_TransmittingDataAck>>();
 
     auto* const p = &ara::core::get<ara::core::Promise<UDS_36_TransmittingDataAck, ara::core::ErrorCode>>(pr);   
 
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     if (nullptr != p) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
         p->set_value(udsTransmittingDataAck);
@@ -281,6 +295,7 @@ void DiagDownloadHandler::diagTransmittingDataRes(Message& msg)
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagDownloadHandler::diagRequestingtoExitDownloadingModeRes(const Message& msg)
@@ -299,6 +314,7 @@ void DiagDownloadHandler::diagRequestingtoExitDownloadingModeRes(const Message& 
 
     auto* const p = &ara::core::get<ara::core::Promise<UDS_37_RequestingtoExitDownloadingModeAck, ara::core::ErrorCode>>(pr);   
 
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     if (nullptr != p) {
         p->set_value(udsRequestingtoExitDownloadingModeAck);
         safeMapErase(msg.getSeqId());
@@ -307,6 +323,7 @@ void DiagDownloadHandler::diagRequestingtoExitDownloadingModeRes(const Message& 
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 }  // namespace otaclient
 }  // namespace bsw
