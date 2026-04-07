@@ -4,8 +4,8 @@ release_configuration:
   customer_release_category: N.A
   change_impact_category: Minor Release
   build_path: ".\\output\\downloaded_artifacts"
-  latest_release_tag: FVG4_2512.2.4
-  previous_release_tag: FVG4_2512.2.1
+  latest_release_tag: 4Y_V2.1.2
+  previous_release_tag: 4Y_V2.0.3
   project_space: G3N
   repository_name: fvg3_lfs
   foss: ''
