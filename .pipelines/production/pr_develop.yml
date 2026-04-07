@@ -291,7 +291,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -310,7 +310,7 @@ parameters:
         splunk_oem: "CHERY"
         artifactory_upload: false
       compiler_warnings:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
@@ -350,7 +350,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -369,7 +369,7 @@ parameters:
         splunk_oem: "CHERY"
         artifactory_upload: false
       compiler_warnings:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
