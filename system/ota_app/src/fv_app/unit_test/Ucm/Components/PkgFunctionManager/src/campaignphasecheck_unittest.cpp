@@ -121,4 +121,14 @@ TEST_F(CampaignPhaseCheckTest, ErrorOnNonRequestDoesNotSendResponse)
     EXPECT_EQ(nextPhase, PhaseId::kError);
 }
 
+TEST_F(CampaignPhaseCheckTest, ActivateMovesToActivating)
+{
+    CampaignPhaseCheck phase(*paraRef, event, pkgMgr);
+    UcmActivateReq req;
+
+    const auto nextPhase = phase.proc(req);
+
+    EXPECT_EQ(nextPhase, PhaseId::kActivating);
+}
+
 }  // namespace

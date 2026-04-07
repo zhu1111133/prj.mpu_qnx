@@ -29,6 +29,7 @@ protected:
     }
     void TearDown() override {
         std::remove(tmpFile.c_str());
+        g_ota_reset_overrides();
     }
     void createTempFile(const std::string& content) {
         std::ofstream ofs(tmpFile, std::ios::binary);
@@ -41,6 +42,12 @@ protected:
     std::unique_ptr<ComponentParameterRef> paraRef;
     std::string tmpFile;
 };
+
+TEST_F(PkgInfoTest, PkgInfo_Constructor) {
+    PkgInfoTar tar(*paraRef, "/test/package.tar");
+    EXPECT_EQ(tar.getPackageFullPath(), "/test/package.tar");
+    EXPECT_EQ(tar.m_packageFullPath, "/test/package.tar");
+}
 
 TEST_F(PkgInfoTest, PkgInfoTar_Constructor) {
     PkgInfoTar tar(*paraRef, "/some/path.tar");
@@ -61,7 +68,7 @@ TEST_F(PkgInfoTest, PkgInfoTar_OpenNonExistentFile) {
     EXPECT_FALSE(tar.open());
 }
 
-TEST_F(PkgInfoTest, PkgInfoTar_ReadData) {
+TEST_F(PkgInfoTest, PkgInfoTar_ReadData_FullBlock) {
     createTempFile("ABCDEFGHIJ");
     PkgInfoTar tar(*paraRef, tmpFile);
     ASSERT_TRUE(tar.open());
@@ -74,21 +81,43 @@ TEST_F(PkgInfoTest, PkgInfoTar_ReadData) {
     tar.close();
 }
 
-TEST_F(PkgInfoTest, PkgInfoTar_Eof) {
+TEST_F(PkgInfoTest, PkgInfoTar_ReadData_BlockLargerThanAvailable) {
+    createTempFile("ABC");
+    PkgInfoTar tar(*paraRef, tmpFile);
+    ASSERT_TRUE(tar.open());
+    Vector<uint8_t> buf;
+    size_t n = tar.read(buf, 10);
+    EXPECT_EQ(n, 3u);
+    EXPECT_EQ(buf.size(), 3u);
+    tar.close();
+}
+
+TEST_F(PkgInfoTest, PkgInfoTar_ReadOnEofReturnsZero) {
     createTempFile("XY");
     PkgInfoTar tar(*paraRef, tmpFile);
     ASSERT_TRUE(tar.open());
     Vector<uint8_t> buf;
     tar.read(buf, 10);
-    EXPECT_TRUE(tar.eof());
+    size_t n = tar.read(buf, 10);
+    EXPECT_EQ(n, 0u);
     tar.close();
 }
 
-TEST_F(PkgInfoTest, PkgInfoTar_PackageSize) {
-    createTempFile("0123456789");
+TEST_F(PkgInfoTest, PkgInfoTar_ReadOnBadStreamReturnsZero) {
+    PkgInfoTar tar(*paraRef, "/tmp/ut_nonexistent_xyz.bin");
+    Vector<uint8_t> buf;
+    size_t n = tar.read(buf, 10);
+    EXPECT_EQ(n, 0u);
+}
+
+TEST_F(PkgInfoTest, PkgInfoTar_Eof) {
+    createTempFile("XY");
     PkgInfoTar tar(*paraRef, tmpFile);
     ASSERT_TRUE(tar.open());
-    EXPECT_EQ(tar.packageSize(), 10u);
+    EXPECT_FALSE(tar.eof());
+    Vector<uint8_t> buf;
+    tar.read(buf, 10);
+    EXPECT_TRUE(tar.eof());
     tar.close();
 }
 
@@ -99,19 +128,35 @@ TEST_F(PkgInfoTest, PkgInfoTar_Close) {
     EXPECT_NO_THROW(tar.close());
 }
 
-TEST_F(PkgInfoTest, PkgInfoTar_Remove) {
+TEST_F(PkgInfoTest, PkgInfoTar_RemoveWithOpenFile) {
     createTempFile("data");
     PkgInfoTar tar(*paraRef, tmpFile);
     ASSERT_TRUE(tar.open());
+    EXPECT_TRUE(tar.m_ifs.is_open());
     EXPECT_NO_THROW(tar.remove());
 }
 
-TEST_F(PkgInfoTest, PkgInfo_Constructor) {
-    PkgInfoTar tar(*paraRef, "/test/package.tar");
-    EXPECT_EQ(tar.getPackageFullPath(), "/test/package.tar");
+TEST_F(PkgInfoTest, PkgInfoTar_RemoveWithClosedFile) {
+    createTempFile("data");
+    PkgInfoTar tar(*paraRef, tmpFile);
+    EXPECT_FALSE(tar.m_ifs.is_open());
+    EXPECT_NO_THROW(tar.remove());
 }
 
 TEST_F(PkgInfoTest, PkgInfo_GetPackageName) {
     PkgInfoTar tar(*paraRef, "/test/path/mypackage.tar");
     EXPECT_EQ(tar.getPackageName(), "mypackage.tar");
+}
+
+TEST_F(PkgInfoTest, PkgInfo_GetPackageFullPath) {
+    PkgInfoTar tar(*paraRef, "/a/b/c.tar");
+    EXPECT_EQ(tar.getPackageFullPath(), "/a/b/c.tar");
+}
+
+TEST_F(PkgInfoTest, PkgInfoTar_PackageSize) {
+    createTempFile("0123456789");
+    PkgInfoTar tar(*paraRef, tmpFile);
+    ASSERT_TRUE(tar.open());
+    EXPECT_EQ(tar.packageSize(), 10u);
+    tar.close();
 }

@@ -61,4 +61,9 @@ TEST_F(StmRequesterTest, IsNormalModeReturnsTrueWhenAllNormal)
     EXPECT_TRUE(requester->isNormalMode());
 }
 
+TEST_F(StmRequesterTest, IsNormalModeReturnsFalseWhenNotAllNormal)
+{
+    EXPECT_FALSE(requester->isNormalMode());
+}
+
 }  // namespace

@@ -78,6 +78,7 @@ UCMProvider::~UCMProvider()
     try {
         logCnt();
     }
+    // coco begin validated: logCnt() calls Log_Debug which never throws; both catch blocks are defensive dead code.
     // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
@@ -85,6 +86,7 @@ UCMProvider::~UCMProvider()
     catch (...) {
         //std::cerr << "Unknown exception caught in destructor.'\n'";
     }
+    // coco end
 }
 
 void UCMProvider::logCnt()
@@ -342,6 +344,7 @@ void UCMProvider::transferStartRes(Message& msg)
     
     auto* const p = &ara::core::get<ara::core::Promise<OutputTransferStart, ara::core::ErrorCode>>(pr);       
 
+    // coco begin validated: ara::core::get returns reference; &ref is never nullptr.
     if (nullptr != p) {
         if (result) {
             OutputTransferStart out{};
@@ -366,6 +369,7 @@ void UCMProvider::transferStartRes(Message& msg)
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -400,6 +404,7 @@ void UCMProvider::transferDataRes(Message& msg)
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<OutputTransferData>* const p = pr.get<Promise<OutputTransferData>>();
     auto* const p = &ara::core::get<ara::core::Promise<OutputTransferData, ara::core::ErrorCode>>(pr);       
+    // coco begin validated: ara::core::get returns reference; &ref is never nullptr.
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -407,6 +412,7 @@ void UCMProvider::transferDataRes(Message& msg)
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -429,6 +435,7 @@ void UCMProvider::transferExitRes(const Message& msg)
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<OutputTransferExit>* const p = pr.get<Promise<OutputTransferExit>>();
     auto* const p = &ara::core::get<ara::core::Promise<OutputTransferExit, ara::core::ErrorCode>>(pr);   
+    // coco begin validated: ara::core::get returns reference; &ref is never nullptr.
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -436,6 +443,7 @@ void UCMProvider::transferExitRes(const Message& msg)
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -472,6 +480,7 @@ void UCMProvider::processSwPackageRes(Message& msg)
     Log_Info(m_paraRef.log) << "msg seqid: " << msg.getSeqId();
     //Promise<OutputProcessSwPackage>* const p = pr.get<Promise<OutputProcessSwPackage>>();
     auto* const p = &ara::core::get<ara::core::Promise<OutputProcessSwPackage, ara::core::ErrorCode>>(pr);   
+    // coco begin validated: ara::core::get returns reference; &ref is never nullptr.
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -479,6 +488,7 @@ void UCMProvider::processSwPackageRes(Message& msg)
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -534,6 +544,7 @@ void UCMProvider::activateRes(Message& msg)
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<OutputActivate>* const p = pr.get<Promise<OutputActivate>>();
     auto* const p = &ara::core::get<ara::core::Promise<OutputActivate, ara::core::ErrorCode>>(pr);   
+    // coco begin validated: ara::core::get returns reference; &ref is never nullptr.
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -541,6 +552,7 @@ void UCMProvider::activateRes(Message& msg)
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response, [ UCM ] activateRes : NULL value";
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -571,6 +583,7 @@ void UCMProvider::finishRes(Message& msg)
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<OutputFinish>* const p = pr.get<Promise<OutputFinish>>();
     auto* const p = &ara::core::get<ara::core::Promise<OutputFinish, ara::core::ErrorCode>>(pr);   
+    // coco begin validated: ara::core::get returns reference; &ref is never nullptr.
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -578,6 +591,7 @@ void UCMProvider::finishRes(Message& msg)
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response, [ UCM ] finishRes : NULL value";
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -608,6 +622,7 @@ void UCMProvider::revertProcessedSwPackagesRes(Message& msg)
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<OutputRevertProcessedSwPackages>* const p = pr.get<Promise<OutputRevertProcessedSwPackages>>();
     auto* const p = &ara::core::get<ara::core::Promise<OutputRevertProcessedSwPackages, ara::core::ErrorCode>>(pr);  
+    // coco begin validated: ara::core::get returns reference; &ref is never nullptr.
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -615,6 +630,7 @@ void UCMProvider::revertProcessedSwPackagesRes(Message& msg)
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response, [ UCM ] revertProcessedSwPackagesRes : NULL value";
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -645,6 +661,7 @@ void UCMProvider::rollbackRes(Message& msg)
     auto pr = safeMapAt(msg.getSeqId());
     //ara::core::Promise<OutputRollback>* const p = pr.get<Promise<OutputRollback>>();
     auto* const p = &ara::core::get<ara::core::Promise<OutputRollback, ara::core::ErrorCode>>(pr);  
+    // coco begin validated: ara::core::get returns reference; &ref is never nullptr.
     if (nullptr != p) {
         p->set_value(out);
         safeMapErase(msg.getSeqId());
@@ -652,6 +669,7 @@ void UCMProvider::rollbackRes(Message& msg)
     else {
         Log_Error(m_paraRef.log) << "This error will block the Response, [ UCM ] rollbackRes : NULL value";
     }
+    // coco end
 }
 
 void UCMProvider::safeMapEmplace(SeqId seqId, UCMProvider::DoPromiseType&& pr)
