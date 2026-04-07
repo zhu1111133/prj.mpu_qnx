@@ -64,8 +64,7 @@ JsonError JsonParserObjectItem::parse(JsonInputInterface& input) noexcept
         return JSON_CALL_ERROR;
     }
     // coco end
-    JsonError error = JSON_PARSE_ERROR;
-    error = parse_char_no_store<'{'>(input);
+    JsonError error = parse_char_no_store<'{'>(input);
     // coco begin validated: object parser is only created when '{' is detected; condition always true
     if (JSON_NO_ERROR == error) {
         char c = '\0';

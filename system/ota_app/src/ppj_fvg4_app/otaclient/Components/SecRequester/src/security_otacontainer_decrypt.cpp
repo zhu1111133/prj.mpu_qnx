@@ -289,7 +289,7 @@ AesDecryptResult finalizeAndVerifyHash(ComponentParameterRef& m_paraRef,
     Log_Debug(m_paraRef.log) << "Hash computation completed successfully, hash length: " << hash_len << " bytes" << std::endl;
 
     //Compare the calculated hash with the expected container hash
-    AesDecryptResult result = AesDecryptResult::E_HASH_FINAL_FAIL; //initializing with an error code
+    AesDecryptResult result; /* PRQA S 4214 # always assigned in both branches below */
     if (hash_len != 32 || memcmp(&computed_hash[0], expected_hash, 32) != 0) {
         Log_Debug(m_paraRef.log) << "Decrypted file hash does not match expected container hash" << std::endl;
         result = AesDecryptResult::E_HASH_MISMATCH;

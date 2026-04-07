@@ -484,8 +484,7 @@ void SecRequester::SecureVerification([[maybe_unused]]const Message& msg) // PRQ
     } else {
         Log_Debug(m_paraRef.log) << "Starting Otacontainer_Signature_Verify";
         const auto startTime_sign = std::chrono::steady_clock::now();
-        SignatureVerifyResult sign_result = SignatureVerifyResult::E_CERT_SIGNATURE_VERIFY_FAIL;
-        sign_result = Otacontainer_Signature_Verify(m_paraRef,
+        const SignatureVerifyResult sign_result = Otacontainer_Signature_Verify(m_paraRef,
                                                     std::string{encrypted_file_path.c_str()},
                                                     std::string{ecdsa_file_path.c_str()});
         const auto endTime_sign = std::chrono::steady_clock::now();
@@ -503,8 +502,7 @@ void SecRequester::SecureVerification([[maybe_unused]]const Message& msg) // PRQ
     
         Log_Debug(m_paraRef.log) << "Starting Otacontainer_Decrypt";
         const auto startTime_decrypt = std::chrono::steady_clock::now();
-        AesDecryptResult decryptResult = AesDecryptResult::E_KEY_INIT_FAIL;
-        decryptResult = Otacontainer_Decrypt(m_paraRef,
+        const AesDecryptResult decryptResult = Otacontainer_Decrypt(m_paraRef,
                                              std::string{encrypted_file_path.c_str()},
                                              std::string{decrypted_file_path.c_str()},
                                              iv.data(),

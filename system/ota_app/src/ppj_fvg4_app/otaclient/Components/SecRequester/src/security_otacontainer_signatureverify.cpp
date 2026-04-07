@@ -294,12 +294,14 @@ EcdsaVerifyResult import_ecdsa_key(ComponentParameterRef& m_paraRef,
     if (out_key_id < 0) {
         Log_Debug(m_paraRef.log) << "Failed to import ECDSA key, error code: 0x" << std::hex << out_key_id << "\n";
         free(out_key_meta_data); // PRQA S 5259 # Freeing allocated memory on error path
+        out_key_meta_data = nullptr;
         hb_st_key_deinit();
         return EcdsaVerifyResult::E_KEY_IMPORT_FAIL;
     }
 
     Log_Debug(m_paraRef.log) << "Successfully imported ECDSA key with ID: " << std::dec << out_key_id << "\n";
     free(out_key_meta_data);
+    out_key_meta_data = nullptr;
 
     return EcdsaVerifyResult::E_SUCCESS;
 }
