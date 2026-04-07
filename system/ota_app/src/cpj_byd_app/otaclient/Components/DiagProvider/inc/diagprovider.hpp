@@ -109,6 +109,7 @@ public:
     void diagGetActiveBootChainRes(Message& msg);
     void diagGetVehicleStatusRes(Message& msg);
 	Future<SecurityVerifyStartAck> diagSecurityVerify();
+    void diagSecurityVerifyRes(Message& msg);
 
      /// @brief Callback function to handle the MD5 validation result.
      /// This function is called when an MD5 validation result message is received. It parses the message,

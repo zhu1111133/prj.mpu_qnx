@@ -332,7 +332,7 @@ UInt8 VehicleDataRequester::reqGearPosition()
     //Log_Debug(m_paraRef.log) << "[req] Gear Position from MCU";
     Vector<UInt8> request_msg;
     request_msg.push_back(static_cast<UInt8>(IPCRequesID::GearPosition));
-    Vector<UInt8> response_msg(MAX_RESP_BUFFER_SIZE); 
+    Vector<UInt8> response_msg(kVehicleDataMaxRespBufferSize); 
 
     Int32 result = ipc_request_response(request_msg, response_msg);
 
@@ -356,7 +356,7 @@ UInt16 VehicleDataRequester::reqVoltage()
     //Log_Debug(m_paraRef.log) << "[req] ECU Voltage from MCU";
     Vector<UInt8> request_msg;
     request_msg.push_back(static_cast<UInt8>(IPCRequesID::Voltage));
-    Vector<UInt8> response_msg(MAX_RESP_BUFFER_SIZE); 
+    Vector<UInt8> response_msg(kVehicleDataMaxRespBufferSize); 
 
     Int32 result = ipc_request_response(request_msg, response_msg);
 

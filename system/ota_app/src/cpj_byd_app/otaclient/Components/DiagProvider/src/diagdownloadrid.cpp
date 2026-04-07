@@ -279,15 +279,16 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
+        std::string swPackagePath;
         if(SecureBootMode == 0U)
         {
             Log_Info(m_paraRef.log) << "Start() File MD5 validation, use the non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
-            const std::string swPackagePath = std::string(ota_paths::SW_PACKAGE_PATH.c_str());
+            swPackagePath = std::string(ota_paths::SW_PACKAGE_PATH.c_str());
         }
         else
         {
             Log_Info(m_paraRef.log) << "Start() File MD5 validation, use the secure container path:" << ota_paths::SECURE_CONTAINER_PATH;
-            const std::string swPackagePath = std::string(ota_paths::SECURE_CONTAINER_PATH.c_str());
+            swPackagePath = std::string(ota_paths::SECURE_CONTAINER_PATH.c_str());
         }
         
         
