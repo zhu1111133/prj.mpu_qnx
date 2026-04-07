@@ -200,7 +200,41 @@ public:
 
 namespace utl
 {
-using Thread = std::thread;
+
+class Thread
+{
+public:
+    template<typename F, typename... Args>
+    explicit Thread(F&& f, Args&&... args)
+        : m_thread(std::forward<F>(f), std::forward<Args>(args)...) {}
+
+    Thread(Thread&& other) noexcept : m_thread(std::move(other.m_thread)) {}
+    Thread& operator=(Thread&& other) noexcept { m_thread = std::move(other.m_thread); return *this; }
+    ~Thread() = default;
+
+    Thread(const Thread&) = delete;
+    Thread& operator=(const Thread&) = delete;
+
+    void detach() { stored().push_back(std::move(m_thread)); }
+    void join()   { m_thread.join(); }
+    bool joinable() const { return m_thread.joinable(); }
+
+    static void join_all_detached()
+    {
+        for (auto& t : stored()) {
+            if (t.joinable()) { t.join(); }
+        }
+        stored().clear();
+    }
+
+private:
+    std::thread m_thread;
+    static std::vector<std::thread>& stored()
+    {
+        static std::vector<std::thread> threads;
+        return threads;
+    }
+};
 
 struct ThreadHelper
 {
