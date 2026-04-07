@@ -29,7 +29,7 @@ namespace security_app {
 // Global variables for key id, key length, and last RPMB response
 uint8_t keyid = 0;
 uint16_t key_len = 0;
-uint8_t g_respRPMB = 0x15;
+uint8_t g_respRPMB = static_cast<uint8_t>(KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RESP_PENDING);
 
 // Map result from key store API to internal return value
 KeyInjectHandle::E_rpmb_keyinject_ret_value KeyInjectHandle::InjectKeyResult(int64_t f_key_result)
@@ -143,7 +143,7 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
         }
 
         // Step 2: Read the device-KEK-encrypted out of TEE via hb_st_skey_read.
-        const uint16_t readbuf_len = 2048; //encrypted key length
+        const uint16_t readbuf_len = 2048u; //encrypted key length
         char read_buf[readbuf_len];
         int64_t enc_len = hb_st_skey_read(key_ser, read_buf, sizeof(read_buf));
         std::cout<<"encrypted key len is " <<enc_len<<std::endl;
