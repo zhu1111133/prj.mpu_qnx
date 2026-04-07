@@ -31,7 +31,7 @@ on:
       needs_json_path:
         type: string
         required: false
-        default: ".build/html/needs.json"
+        default: "build/html/needs.json"
       docker_image:
         type: string
         required: false
@@ -258,7 +258,7 @@ jobs:
           -e ELEFANTO_IS_GH_CI="true" \
           ${{ inputs.docker_image }} /bin/bash -c "\
           cd /workspaces &&\
-          elefanto-sn-connector --debug --topic service.elefanto.prod-write-triples --needs_path build/html/needs.json --schema_path ./tools/docs/build/rdf/schema.ttl mpc4-mpu-qnx"
+          elefanto-sn-connector --debug --topic service.elefanto.prod-write-triples --needs_path ${{ inputs.docs_build_dir }}/needs.json --schema_path ./tools/docs/build/rdf/schema.ttl mpc4-mpu-qnx"
 
       - name: Setup Python
         uses: actions/setup-python@v5
