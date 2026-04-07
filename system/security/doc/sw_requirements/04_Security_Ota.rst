@@ -81,8 +81,13 @@ OTA Container Signing and verification
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
-	:da_test_platform: Review
-	:da_verification_criteria: Confirm that the OTA container is signed using ECDSA SECP256 algorithm, certificate and signature are generated prior to deployment.
+	:da_test_platform: BSW_HoL
+	:da_verification_criteria: Confirm that the OTA container is signed using ECDSA SECP256 algorithm and that the certificate and signature are generated prior to deployment.
+							   1. Transfer the signed OTA container to the target ECU.
+							   2. Trigger the OTA update process on the target.
+							   3. Observe the OTA security module logs or return codes.
+							   4. Confirm that the certificate and signature verification steps pass successfully.
+							   5. Confirm that the target proceeds to decryption and image installation without errors.
 	:da_cfr_index: Low
 	:da_req_category: REQ
 
@@ -98,7 +103,7 @@ OTA Container Signing and verification
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
-	:da_test_platform: Debugger_Hol
+	:da_test_platform: Debugger_HoL
 	:da_verification_criteria: Confirm that the target system first verifies the OTA container certificate using the root public key stored in RPMB.
 	                           Only if the certificate is valid, the signature of the OTA container is verified using the usecase public key extracted from the certificate, before processing the update.
 	:da_cfr_index: Low
@@ -232,8 +237,14 @@ OTA Container Encryption and decryption
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
-	:da_test_platform: Review
-	:da_verification_criteria: Confirm that the OTA container is encrypted with AESCTR-256 before deployment.
+	:da_test_platform: BSW_HoL
+	:da_verification_criteria: Confirm that the OTA container is encrypted using AES-CTR-256 algorithm prior to deployment.
+							   1. Transfer the encrypted OTA container to the target ECU.
+							   2. Trigger the OTA update process on the target.
+							   3. Observe the OTA security module logs or return codes.
+							   4. Confirm that certificate and signature verifications pass successfully.
+							   5. Confirm that decryption succeeds and the subsequent hash comparison of the decrypted container matches the hash in the OTA header.
+							   6. Confirm that the target proceeds to image installation without errors.
 	:da_cfr_index: Low
 	:da_req_category: REQ
 
@@ -248,8 +259,14 @@ OTA Container Encryption and decryption
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
-	:da_test_platform: Review
+	:da_test_platform: BSW_HoL
 	:da_verification_criteria: Confirm that the target system decrypts the OTA container using the correct key and algorithm before processing the update.
+							   1. Transfer the encrypted OTA container to the target ECU.
+							   2. Trigger the OTA update process on the target.
+							   3. Observe the OTA security module logs or return codes.
+							   4. Confirm that certificate and signature verifications pass successfully.
+							   5. Confirm that decryption succeeds and the subsequent hash comparison of the decrypted container matches the hash in the OTA header.
+							   6. Confirm that the target proceeds to image installation without errors.
 	:da_cfr_index: Low
 	:da_req_category: REQ
 
@@ -380,8 +397,13 @@ OTA R-core Image Signing
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
-	:da_test_platform: Review
-	:da_verification_criteria: Confirm that the target system verifies the signature of the R core images (HSM, key image, sbl, mcu and spl) using the public key before accepting the update.
+	:da_test_platform: BSW_HoL
+	:da_verification_criteria: Confirm that the target system verifies the signature of the R core images (HSM, key image, sbl, mcu and spl) using the public key before accepting and installing the update.
+							   1. Prepare a valid OTA container with correctly signed R core images.
+							   2. Transfer the OTA container to the target ECU.
+							   3. Trigger the OTA update process on the target.
+							   4. Confirm that the signature verification for each R core image passes successfully and the update is accepted for installation.
+							   5. Confirm that the target proceeds to install the R core images without errors.
 	:da_cfr_index: Low
 	:da_req_category: REQ
 
