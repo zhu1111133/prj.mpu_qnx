@@ -22,6 +22,7 @@
 #include "stmrequester.hpp"
 #include "messageid.hpp"
 #include "message_fun.hpp"
+#include "typesdefine.hpp"
 
 /* PRQA S 2442,5003 EOF */
 // PRQA S 4211 EOF # 4211 inline function definition in header included here
@@ -232,8 +233,17 @@ void StmRequester::funcSystemModeChangeReq(Message& msg)
         OtaPersistence::setSystemMode(m_paraRef.persistence, 0);        
     }
     else if (reqmsg->getsysMode() == FuncSystemModeChangeReq::SystemModeType::kNormal) {
+        Log_Info(m_paraRef.log) << "set ota mode to DEFAULT";
+        const Int32 ret = system("echo 0000 > /ota/ota_mode_signature.txt"); //PRQA S 3160, 5024, 5031, 5368
+        if (ret != 0)
+        {
+            Log_Error(m_paraRef.log) << "Write 0000 to ota_mode_signature.txt failed!";
+        }
+
         Log_Info(m_paraRef.log) << "request stm to change system mode to nomal";
         OtaPersistence::setSystemMode(m_paraRef.persistence, 1);        
+        // Notify Function Manager to Normal mode
+        stmExitUpdateModeReq(StmSystemMode::kNormal);
     }
     else {
         Log_Error(m_paraRef.log) << "request stm to change to unknown system mode ";
@@ -442,8 +452,8 @@ void StmRequester::funcSystemRebootReq(const Message& msg)
     // std::ignore = m_ecu_resetProxy->CustomResetRequest.Set(set_SysMode);
     
     // ECU reset temp solution for SW install post steps
-    Log_Info(m_paraRef.log) << "Sleep 1s and request reset.";
-    std::this_thread::sleep_for(std::chrono::seconds(1));
+    Log_Info(m_paraRef.log) << "Sleep 5s and request reset.";
+    std::this_thread::sleep_for(std::chrono::seconds(5));
     static_cast<void>(system("reboot")); // PRQA S 5031, 5368, 5024 EOF
 }
 

@@ -58,3 +58,8 @@ Smoke test Features Details
     :id: FEATURE_Diagnostic_Release_ID_Verification
 
     Feature of Smoke test startup verification.
+
+.. feature:: FEATURE_UID_GID_Check
+    :id: FEATURE_UID_GID_Check
+
+    Feature of Smoke test startup verification.
