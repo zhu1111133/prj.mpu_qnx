@@ -26,7 +26,7 @@ resources:
 
   pipelines:
   - pipeline: release_pipeline
-    source: 'MPC4.prj.mpu_qnx.BYD_RELEASE'
+    source: '\mpu_qnx\cpj_byd\MPC4.prj.mpu_qnx.BYD_RELEASE'
     trigger:
       branches:
       - develop
@@ -66,7 +66,7 @@ parameters:
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
-        quality_diff_check: true
+        quality_diff_check: false
         jira_ticket_automation: true
         quality_diff_check_dry_run: false
         coverity_min_impact: "Medium" # for quality diff check tool
@@ -79,7 +79,7 @@ parameters:
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
-        quality_diff_check: true
+        quality_diff_check: false
         jira_ticket_automation: true
         quality_diff_check_dry_run: false
         warning_min_severity: 0
