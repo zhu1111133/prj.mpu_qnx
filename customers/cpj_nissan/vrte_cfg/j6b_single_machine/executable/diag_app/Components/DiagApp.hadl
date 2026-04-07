@@ -1,7 +1,7 @@
+import AUTOSAR.StdTypes.uint8_t
 import RB.DFL_DataTypes.DFL_2700_DataType
 import RB.DFL_DataTypes.DFL_F011_DataType
 import RB.DFL_DataTypes.DFL_F012_DataType
-import RB.DFL_DataTypes.DFL_F062_DataType
 import RB.DFL_DataTypes.DFL_F18C_DataType
 import RB.DFL_DataTypes.DFL_F194_DataType
 import RB.DFL_DataTypes.DFL_F195_DataType
@@ -29,9 +29,9 @@ package RB.DiagApp {
 
 	interface<DiagnosticDataIdentifierInterface> DataIdentifier_F062 namespace DiagApp {
 
-		read(value of DFL_F062_DataType)
+		read(value of uint8_t)
 
-		write(value of DFL_F062_DataType)
+		write(value of uint8_t)
 
 	}
 
