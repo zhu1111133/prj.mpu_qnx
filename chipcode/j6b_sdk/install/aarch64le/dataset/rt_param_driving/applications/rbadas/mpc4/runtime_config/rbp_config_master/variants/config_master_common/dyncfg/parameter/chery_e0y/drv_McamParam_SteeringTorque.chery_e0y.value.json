@@ -1,0 +1,6 @@
+{
+  "sacEpsPfArchType": "EpsMotorTorqueCoordinationJlr",
+  "sacDbndFricSteerAgSpeed": 0.0007,
+  "sacGainDampgDrvrActv": 0.0,
+  "sacIntGainSteerAgSpeedCtrl": 7.25
+}

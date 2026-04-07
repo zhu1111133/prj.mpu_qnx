@@ -1,0 +1,35 @@
+{
+  "trpLatCostWeightPosition_axis_x": [
+    0.0,
+    0.2,
+    0.5,
+    3.0,
+    5.0
+  ],
+  "trpLatCostWeightPosition_axis_y": [
+    12.0,
+    12.0,
+    12.0,
+    9.0,
+    9.0
+  ],
+  "trpLatCostWeightVelocity_axis_x": [
+    0.0,
+    0.2,
+    0.5,
+    3.0,
+    5.0
+  ],
+  "trpLatCostWeightVelocity_axis_y": [
+    5.0,
+    5.0,
+    5.0,
+    5.5,
+    6.5
+  ],
+  "trpLatConsistencyScalingViaRoadDynamic_axis_y": [
+    1.2,
+    1.0,
+    1.0
+  ]
+}

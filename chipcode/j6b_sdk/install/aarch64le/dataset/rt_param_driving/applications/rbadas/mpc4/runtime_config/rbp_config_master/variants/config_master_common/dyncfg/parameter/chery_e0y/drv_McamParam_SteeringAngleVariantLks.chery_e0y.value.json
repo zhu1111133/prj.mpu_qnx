@@ -1,0 +1,162 @@
+{
+  "fadeOutSteerTqGradient": 10000.0,
+  "fadeInSteerTqGradient": 0.05,
+  "fadeInSteerTqGradientDueToDrvrTq_axis_y": [
+    0.1,
+    0.01
+  ],
+  "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_y": [
+    10000.0,
+    10000.0,
+    10000.0,
+    10000.0
+  ],
+  "mdiVehStateScl_AccDe_axis_y": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mdiVehStateScl_JerkDe_axis_y": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mdiVehStateScl_MinDst_axis_x": [
+    -0.25,
+    0.0,
+    0.5
+  ],
+  "mdiVehStateScl_MinDst_axis_y": [
+    0.5,
+    0.5,
+    0.0
+  ],
+  "mdiVehStateScl_VDe_axis_y": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mdiCore_CoSteerTqLgtV_axis_x": [
+    0.0,
+    10.0,
+    20.0,
+    30.0,
+    40.0
+  ],
+  "mdiCore_CoSteerTqVehStateScl_axis_x": [
+    0.0,
+    0.3,
+    0.5,
+    0.7,
+    1.0,
+    1.2,
+    1.4
+  ],
+  "mdiCore_CoSteerTqVehStateScl_axis_y": [
+    1.2,
+    1.5,
+    1.7,
+    1.8,
+    1.9,
+    1.9,
+    1.9
+  ],
+  "mdiCore_CoSteerTqCurveInsideOutside_axis_x": [
+    -2.5,
+    -1.75,
+    -1.0,
+    0.0,
+    1.0,
+    1.75,
+    2.0
+  ],
+  "mdiCore_CoSteerTqCurveInsideOutside_axis_y": [
+    0.7,
+    0.8,
+    0.9,
+    1.0,
+    0.8,
+    0.7,
+    0.6
+  ],
+  "mdiCore_SteerTqOffsLgtVLim_axis_x": [
+    0.1,
+    0.5,
+    0.7,
+    1.0,
+    1.5
+  ],
+  "mdiCore_SteerTqOffsLgtVLim_axis_y": [
+    0.0,
+    0.3,
+    0.8,
+    1.7,
+    4.0
+  ],
+  "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_y": [
+    3.5,
+    3.5,
+    1.2,
+    0.2
+  ],
+  "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_x": [
+    0.4,
+    2.0
+  ],
+  "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_y": [
+    1.0,
+    0.0
+  ],
+  "mdiCorrGrdtLim_GradientDueToAbsSteerTqDrvr_axis_y": [
+    8.0,
+    5.0,
+    3.0,
+    3.0
+  ],
+  "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_x": [
+    0.0,
+    0.8,
+    1.0,
+    5.0
+  ],
+  "mdiCorrGrdtLim_CorridorDueToAbsSteerTqDrvr_axis_y": [
+    2.7,
+    1.3,
+    0.5,
+    0.5
+  ],
+  "mdiCorrGrdtLim_GradientDueToLatA_axis_x": [
+    -3.0,
+    -2.0,
+    -0.75,
+    0.75,
+    2.0,
+    3.0
+  ],
+  "mdiCorrGrdtLim_GradientDueToLatA_axis_y": [
+    20.0,
+    15.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0
+  ],
+  "mdiCorrGrdtLim_CorridorDueToLatA_axis_x": [
+    -3.0,
+    -2.0,
+    -0.75,
+    0.75,
+    2.0,
+    3.0
+  ],
+  "mdiCorrGrdtLim_CorridorDueToLatA_axis_y": [
+    1.5,
+    1.0,
+    0.0,
+    0.0,
+    1.0,
+    1.0
+  ],
+  "mdiScalingFactor_MaxIncGradient": 5.0,
+  "mdiScalingFactor_MaxDecGradient": 5.0
+}

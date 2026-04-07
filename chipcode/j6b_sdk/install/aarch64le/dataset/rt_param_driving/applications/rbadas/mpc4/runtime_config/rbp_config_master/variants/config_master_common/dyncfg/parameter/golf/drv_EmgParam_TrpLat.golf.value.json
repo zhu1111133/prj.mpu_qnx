@@ -1,0 +1,14 @@
+{
+  "trpLatDriverInteractionLevelFiltTime": 0.2,
+  "trpLatDriverInteractionLevelFromDriverTorque_axis_x": [
+    0.4,
+    0.8,
+    6.0
+  ],
+  "trpLatCurveCuttingMax": 0.5,
+  "trpLatCostWeightFrenetPositionConsistencyScaling_axis_y": [
+    0.2,
+    0.5,
+    1.0
+  ]
+}

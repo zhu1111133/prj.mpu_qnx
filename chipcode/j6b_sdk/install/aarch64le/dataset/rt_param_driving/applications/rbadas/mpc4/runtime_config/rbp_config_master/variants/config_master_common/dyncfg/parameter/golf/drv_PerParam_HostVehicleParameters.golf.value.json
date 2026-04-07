@@ -1,0 +1,8 @@
+{
+  "vCh_sw": 32.0,
+  "roadWheelAngleGainHvm": 1.05,
+  "curbVehMass": 1368.0,
+  "grossVehMass": 1900.0,
+  "maxTowableMass": 1500.0,
+  "driveTrainConfig": "fwd"
+}

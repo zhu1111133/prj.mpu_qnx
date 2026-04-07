@@ -1,0 +1,14 @@
+{
+  "driverSteeringTorqueStartUpperThreshold": 2.5,
+  "driverSteeringTorqueEndUpperThreshold": 2.0,
+  "driverSteeringTorqueEndLowerThreshold": -2.0,
+  "driverSteeringTorqueStartLowerThreshold": -2.5,
+  "driverSteeringTorqueTooMuchStartDebounce": 300,
+  "laneRadiusConditionBypass": 0,
+  "lksHandsOffStageConditionBypassParameter": 0,
+  "driveRestrictionModeVideoHolisticEgoLine": 2,
+  "driveRestrictionModeTrafficParticipantTrajectory": 2,
+  "laneCenterDriveConditionBypass": 0,
+  "failureDetectedConditionBypass": 0,
+  "driverSteeringTorqueTooMuchEndDebounce": 1900
+}

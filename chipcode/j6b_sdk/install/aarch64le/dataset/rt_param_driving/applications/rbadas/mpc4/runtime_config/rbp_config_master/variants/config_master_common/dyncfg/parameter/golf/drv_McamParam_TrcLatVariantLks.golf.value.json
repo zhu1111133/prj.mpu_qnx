@@ -1,0 +1,54 @@
+{
+  "trcLatDDGainRelVel_axis_y": [
+    0.01,
+    0.01,
+    0.01,
+    0.2,
+    0.2,
+    0.2,
+    0.2,
+    0.2
+  ],
+  "trcLatDGainRelVel_axis_y": [
+    0.4,
+    0.4,
+    0.8,
+    1.3,
+    1.5,
+    1.5,
+    1.7,
+    1.3
+  ],
+  "trcLatInvDynPt2Omega0_axis_x": [
+    10.0,
+    15.0,
+    30.0,
+    40.0
+  ],
+  "trcLatInvDynPt2Omega0_axis_y": [
+    8.0,
+    8.0,
+    8.0,
+    6.0
+  ],
+  "trcLatInvDynPt2Omega0FactorTurnIn": 0.7,
+  "trcLatInvDynPt2Omega0FactorTurnOut": 1.0,
+  "trcLatLimitJerkFeedForwardTurnIn": 1.4,
+  "trcLatLimitJerkFeedForwardTurnOut": 1.7,
+  "trcLatPGainRelVel_axis_y": [
+    0.06,
+    0.06,
+    0.25,
+    0.65,
+    0.88,
+    0.88,
+    0.76,
+    0.66
+  ],
+  "trcLatFBPreviewDistance_axis_y": [
+    1.0,
+    1.5,
+    2.5,
+    3.5
+  ]
+}

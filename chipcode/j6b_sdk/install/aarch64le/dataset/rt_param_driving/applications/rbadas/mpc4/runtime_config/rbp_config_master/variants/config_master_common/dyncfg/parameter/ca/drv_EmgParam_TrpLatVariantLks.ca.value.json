@@ -1,0 +1,88 @@
+{
+  "trpLatAyDiffMax_axis_x": [
+    0.0,
+    0.7,
+    1.0
+  ],
+  "trpLatAyDiffMax_axis_y": [
+    0.7,
+    2.0,
+    2.0
+  ],
+  "trpLatMaxAllowedDeviationVehicleSpeed_axis_y": [
+    0.0,
+    0.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "trpLatYDiffMaxFromAcceleration_axis_x": [
+    0.2,
+    1.0
+  ],
+  "trpLatMaxAllowedDeviationPredictedDistanceToConstraint_axis_y": [
+    0.0,
+    0.0,
+    0.5,
+    1.0,
+    1.0
+  ],
+  "trpLatMaxAllowedDeviationFactorRateLimUp": 10.0,
+  "trpLatVyDiffMax_axis_y": [
+    0.0,
+    0.2,
+    0.4
+  ],
+  "trpLatYDiffMax_axis_y": [
+    0.0,
+    0.2,
+    0.3
+  ],
+  "trpLatSafetyDistancePositionConstraint": 0.7,
+  "trpLatCostWeightPositionViolation": 100.0,
+  "trpLatCostWeightVelocity_axis_y": [
+    7.0,
+    8.0,
+    10.0,
+    12.0,
+    14.0
+  ],
+  "trpLatCostWeightVehicleJerkConsistency_axis_y": [
+    120.0,
+    100.0,
+    60.0,
+    50.0,
+    75.0,
+    80.0
+  ],
+  "trpLatCurveCuttingAccelerationGain": 0.075,
+  "trpLatCostWeightFrenetPositionConsistency_axis_y": [
+    200.0,
+    400.0,
+    500.0,
+    1500.0,
+    1500.0,
+    1000.0
+  ],
+  "trpLatCostWeightJerkViolation": 10000.0,
+  "trpLatDriverInteractionRampDown": 0.25,
+  "trpLatDriverInteractionRampUp": 2.0,
+  "trpLatPositionScalingViaDriverInteraction_axis_x": [
+    0.4,
+    1.0
+  ],
+  "trpLatPositionScalingViaDriverInteraction_axis_y": [
+    1.0,
+    0.05
+  ],
+  "trpLatConsistencyScalingViaRoadDynamic_axis_y": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "trpLatConstraintScalingViaRoadDynamic_axis_y": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}

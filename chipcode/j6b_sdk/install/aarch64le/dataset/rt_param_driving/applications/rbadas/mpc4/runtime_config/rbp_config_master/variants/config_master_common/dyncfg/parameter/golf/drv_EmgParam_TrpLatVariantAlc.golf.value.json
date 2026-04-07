@@ -1,0 +1,57 @@
+{
+  "trpLatAyDiffMax_axis_y": [
+    0.75,
+    2.0,
+    2.0
+  ],
+  "trpLatMaxAllowedDeviationDriverInteraction_axis_y": [
+    1.0,
+    1.0,
+    0.7,
+    0.5,
+    0.0
+  ],
+  "trpLatMaxAllowedDeviationFactorRateLimUp": 10.0,
+  "trpLatVyDiffMax_axis_y": [
+    0.0,
+    0.2,
+    0.4
+  ],
+  "trpLatYDiffMax_axis_y": [
+    0.0,
+    0.2,
+    0.3
+  ],
+  "trpLatCostWeightPosition_axis_y": [
+    10.0,
+    9.5,
+    8.0,
+    6.0,
+    4.0
+  ],
+  "trpLatCostWeightJerk_axis_y": [
+    0.8,
+    1.0,
+    1.4,
+    1.6,
+    2.4
+  ],
+  "trpLatCostWeightVehicleJerkConsistency_axis_y": [
+    120.0,
+    100.0,
+    60.0,
+    50.0,
+    75.0,
+    80.0
+  ],
+  "trpLatCostWeightFrenetPositionConsistency_axis_y": [
+    200.0,
+    400.0,
+    500.0,
+    1500.0,
+    1500.0,
+    1000.0
+  ],
+  "trpLatCostWeightAccelerationViolation": 10000.0,
+  "trpLatCostWeightJerkViolation": 10000.0
+}

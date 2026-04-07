@@ -1,0 +1,9 @@
+{
+  "vscAdaptThdSteerAg": 1.0,
+  "vscEpsPfArch": false,
+  "vscFRackGradient": 600.0,
+  "vscGrdtMax": 2000.0,
+  "vscGrdtMin": -2000.0,
+  "mdiCore_EpsPfArch": false,
+  "mdiInputCond_FilTiConSteerTqDrvrAbsInc": 0.1
+}

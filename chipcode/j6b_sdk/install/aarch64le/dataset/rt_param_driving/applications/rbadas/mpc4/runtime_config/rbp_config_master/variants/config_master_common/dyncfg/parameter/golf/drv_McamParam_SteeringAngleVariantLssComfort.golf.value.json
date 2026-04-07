@@ -1,0 +1,89 @@
+{
+  "fadeInSteerTqOffsInitial": 0.0,
+  "fadeOutScalingFactorGradientDueToDrvrTqGrdt_axis_y": [
+    1000.0,
+    1000.0,
+    1000.0,
+    1000.0
+  ],
+  "mdiVehStateScl_PosnDe_axis_y": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mdiVehStateScl_AccDe_axis_y": [
+    0.0,
+    0.3,
+    0.5
+  ],
+  "mdiVehStateScl_JerkDe_axis_x": [
+    0.3,
+    0.8,
+    1.0
+  ],
+  "mdiVehStateScl_JerkDe_axis_y": [
+    0.0,
+    0.3,
+    0.3
+  ],
+  "mdiVehStateScl_VDe_axis_x": [
+    0.05,
+    0.5,
+    1.0
+  ],
+  "mdiVehStateScl_VDe_axis_y": [
+    0.0,
+    0.5,
+    0.5
+  ],
+  "mdiCore_CoSteerTqVehStateScl_axis_y": [
+    1.0,
+    1.4,
+    1.65,
+    2.2,
+    3.0,
+    3.0,
+    3.0
+  ],
+  "mdiCore_LatAMod_axis_y": [
+    0.0,
+    0.0,
+    10.0
+  ],
+  "mdiCore_CoSteerTqCurveInsideOutside_axis_x": [
+    -4.0,
+    -1.75,
+    -1.0,
+    0.0,
+    1.0,
+    1.75,
+    2.0
+  ],
+  "mdiCore_CoSteerTqCurveInsideOutside_axis_y": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.4,
+    0.4,
+    0.4
+  ],
+  "mdiTqPot_ReqTorqueDueToAbsSteerTqDrvr_axis_y": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_x": [
+    0.25,
+    0.75
+  ],
+  "mdiCore_ScaleInboundDueToAbsSteerTqDrvr_axis_y": [
+    1.0,
+    0.15
+  ],
+  "mdiCore_GrdtLimDueToSteerTqOfsPotential_axis_y": [
+    4.0,
+    50.0
+  ]
+}
