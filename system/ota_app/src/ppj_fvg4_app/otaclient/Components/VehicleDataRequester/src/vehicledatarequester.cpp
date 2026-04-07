@@ -115,8 +115,14 @@ inline const char* gearToString(bosch::bsw::otaclient::ActualGearEnum gear)
     case bosch::bsw::otaclient::ActualGearEnum::GearD: {
         return "D";
     }
+    case bosch::bsw::otaclient::ActualGearEnum::GearE: {
+        return "E";
+    }
+    case bosch::bsw::otaclient::ActualGearEnum::GearS: {
+        return "S";
+    }
     default: {
-        return nullptr;
+        return "U";
     }
     }
 }
@@ -184,82 +190,6 @@ void VehicleDataRequester::init()
     Log_Info(m_paraRef.log) << "End Init().";
 }
 
-void VehicleDataRequester::processVehicleData(const Vector<UInt8>& data)
-{
-    std::ignore = data;
-//    if (data.size() < sizeof(st_McuVehicle_type)) {
-//        Log_Error(m_paraRef.log) << "invalid data size " << data.size();
-//        return;
-//    }
-//
-//    // little endian
-//    const ActualGearEnum actualGear = static_cast<ActualGearEnum>(data[0]);
-//    const ActualGearValidEnum actualGearValid = static_cast<ActualGearValidEnum>((data[2] << 8) | data[1]);
-//    const UInt16 vehicleSpeedVSOSig = static_cast<UInt16>((data[4] << 8) | data[3]);
-//    const VehicleSpeedVSOSigValidEnum vehicleSpeedVSOSigValid = static_cast<VehicleSpeedVSOSigValidEnum>((data[6] << 8) | data[5]);
-//
-//    VectorVehicleData out{};
-//
-//    if (vehicleSpeedVSOSigValid == VehicleSpeedVSOSigValidEnum::Vaild) {
-//        if (isPrintCycle()) {
-//            Log_Info(m_paraRef.log) << "origin speed " << vehicleSpeedVSOSig << ", real speed " << static_cast<Double>(vehicleSpeedVSOSig) * 0.0625;
-//        }
-//        out.push_back({"Speed", std::to_string(static_cast<Double>(vehicleSpeedVSOSig) * 0.0625)});
-//    }
-//    else {
-//        if (isPrintCycle()) {
-//            Log_Warn(m_paraRef.log) << "invalid speed";
-//        }
-//    }
-//    if (actualGearValid == ActualGearValidEnum::Vaild) {
-//        /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-//        static Map<ActualGearEnum, String> sActualGearMap{
-//            {ActualGearEnum::GearP, "P"},
-//            {ActualGearEnum::GearR, "R"},
-//            {ActualGearEnum::GearN, "N"},
-//            {ActualGearEnum::GearD, "D"},
-//        };
-//        if (isPrintCycle()) {
-//            Log_Info(m_paraRef.log) << "Gear " << static_cast<uint16_t>(actualGear);
-//        }
-//        if (sActualGearMap.count(actualGear) != 0) {
-//            if (isPrintCycle()) {
-//                Log_Info(m_paraRef.log) << "Gear " << sActualGearMap.at(actualGear);
-//            }
-//            out.push_back({"Gear", sActualGearMap.at(actualGear)});
-//        }
-//    }
-//    else {
-//        if (isPrintCycle()) {
-//            Log_Warn(m_paraRef.log) << "invalid gear";
-//        }
-//    }
-//
-//    // if the data is requested by otaclient msg
-//    if (m_promiseMap.count(m_outsideReqID.load()) > 0 && m_reqByOutside.load()) {
-//        auto pr = safeMapAt(m_outsideReqID.load());
-//        Promise<VectorVehicleData>* const p = pr.get<Promise<VectorVehicleData>>();
-//        if (nullptr != p) {
-//            p->set_value(out);
-//            safeMapErase(m_outsideReqID.load());
-//        }
-//        m_reqByOutside.store(false);
-//    }
-//    else if (m_promiseMap.count(m_reqID.load()) > 0) {  // requested by inside thread query
-//        auto pr = safeMapAt(m_reqID.load());
-//        Promise<VectorVehicleData>* const p = pr.get<Promise<VectorVehicleData>>();
-//        if (nullptr != p) {
-//            p->set_value(out);
-//            safeMapErase(m_reqID.load());
-//        }
-//    }
-//    else {
-//        // if the id is not in the map, it means this message is not otaclient requests.
-//        Log_Info(m_paraRef.log) << "there is event from MCU that not requested by otaclient ";
-//    }
-//
-}
-
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VehicleDataRequester::stopQueryReq(const Message& msg)
 {
@@ -296,8 +226,8 @@ void VehicleDataRequester::queryMcuVehicleData()
         //Log_Debug(m_paraRef.log) << "[resp] Vehicle Speed Raw = " << vehicleSpeed << ", Phy = " << static_cast<Double>((vehicleSpeed) * g_vehicleSpeed_factor_f32);
         vectorVehicleData.push_back({"Speed", std::to_string(static_cast<Double>(vehicleSpeed) * g_vehicleSpeed_factor_f32)});
         
-        const ActualGearEnum actualGear = static_cast<ActualGearEnum>(reqPowerMode());
-        //Log_Debug(m_paraRef.log) << "[resp] Power Mode: " << std::hex << static_cast<int>(actualGear) << std::dec;
+        const ActualGearEnum actualGear = static_cast<ActualGearEnum>(reqGearPosition());
+        //Log_Debug(m_paraRef.log) << "[resp] Gear Position: " << std::hex << static_cast<int>(actualGear) << std::dec;
         const char* gearText = gearToString(actualGear);
         if (gearText != nullptr) {
             vectorVehicleData.push_back({"Gear", gearText});
@@ -339,20 +269,20 @@ UInt32 VehicleDataRequester::reqVehicleSpeed()
     }
 }
 
-UInt8 VehicleDataRequester::reqPowerMode()
+UInt8 VehicleDataRequester::reqGearPosition()
 {
-    //Log_Debug(m_paraRef.log) << "[req] Power Mode from MCU";
+    //Log_Debug(m_paraRef.log) << "[req] Gear Position from MCU";
     Vector<UInt8> request_msg;
-    request_msg.push_back(static_cast<UInt8>(IPCRequesID::PowerMode));
+    request_msg.push_back(static_cast<UInt8>(IPCRequesID::GearPosition));
     Vector<UInt8> response_msg(kVehicleDataMaxRespBufferSize);
 
     Int32 result = ipc_request_response(request_msg, response_msg);
 
-    if (result > 0 && response_msg[0] == static_cast<UInt8>(IPCRequesID::PowerMode)) {
+    if (result > 0 && response_msg[0] == static_cast<UInt8>(IPCRequesID::GearPosition)) {
         UInt8 resp_length = response_msg[1];
         if(resp_length == 1) {
-            UInt8 l_PowerMode = static_cast<UInt8>(response_msg[2]);
-            return l_PowerMode;
+            UInt8 l_gearPosition = static_cast<UInt8>(response_msg[2]);
+            return l_gearPosition;
         } else {
             Log_Warn(m_paraRef.log) << "[resp] wrong Resp_size" << resp_length << "received from MCU";
             return g_signal_ErrorValue_u8;
@@ -398,7 +328,7 @@ void VehicleDataRequester::funcGetVehicleStatusReq(Message& msg)
     //    }
     //    else {
     //        reqVehicleSpeed();
-    //        reqPowerMode();
+    //        reqGearPosition();
     //    }
     //}
     //getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncGetVehicleStatusRes>(vectorVehicleData));
