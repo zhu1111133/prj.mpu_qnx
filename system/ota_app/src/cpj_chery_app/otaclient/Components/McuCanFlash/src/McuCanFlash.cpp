@@ -183,15 +183,6 @@ void McuCanFlash::init()
 
 
 void McuCanFlash::McuDecodeUDSMsg(){
-
-    // Lambda for sending default response
-    auto sendDefaultResponseLambda = [this](uint8_t sid, uint8_t result = 0) {
-          ServiceDefault_res l_ServiceDefault_res;
-          l_ServiceDefault_res.sid_res = sid;
-          l_ServiceDefault_res.results = result;
-          ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
-    };
-
     switch (McuUDSpayload[0]) {
      case 0x34 :
          processService34();
@@ -215,7 +206,6 @@ void McuCanFlash::McuDecodeUDSMsg(){
          McuProcessDIDResponse();
          break;
      default :
-         sendDefaultResponseLambda(McuUDSpayload[0]);
          break;
     }
     Log_Warn(m_paraRef.log) << "exit test_diag ";
