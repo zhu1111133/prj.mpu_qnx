@@ -36,7 +36,7 @@ extern void Exc_Dump_Regs(void);
  * @callergraph
  * @design
  */
-static void dafault_exchandler(XosExcFrame * frame)
+static void default_exchandler(XosExcFrame * frame)
 {
 	//FILE *fp;
 	//char filename[64];
@@ -162,6 +162,6 @@ void hb_enable_coredump()
 			||(EXCCAUSE_Reserved_27==i))
 			continue;
 #endif
-		xos_register_exception_handler(i, dafault_exchandler);
+		xos_register_exception_handler(i, default_exchandler);
 	}
 }

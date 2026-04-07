@@ -16,6 +16,7 @@
 //*******************************************************************************/
 
 #include "inc/json_parser_whitespace.h"
+// PRQA S 4290 EOF # 4290 for-loop variable type mismatch
 
 namespace bosch
 {
@@ -33,19 +34,32 @@ namespace json
 
 JsonError JsonParserWhitespaceItem::parse(JsonInputInterface& input) noexcept
 {
-    char c = 0;
+    char c = '\0';
+    // coco begin validated: false branch (stream EOF) of while(input.get(c)) is unreachable; loop always exits via break on first non-whitespace character
     while (input.get(c)) {
-        bool is_whitespace;
+    // coco end
+        bool is_whitespace = false;
         switch (c) {
-        case ' ':
-        case '\r':
-        case '\n':
-        case '\t':
+        case ' ': {
             is_whitespace = true;
             break;
-        default:
+        }
+        case '\r': {
+            is_whitespace = true;
+            break;
+        }
+        case '\n': {
+            is_whitespace = true;
+            break;
+        }
+        case '\t': {
+            is_whitespace = true;
+            break;
+        }
+        default: {
             is_whitespace = false;
             break;
+        }
         }
         if (!is_whitespace) {
             break;

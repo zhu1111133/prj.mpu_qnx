@@ -18,8 +18,6 @@ echo "[DEBUG] SRC_SECURE_TOOLS_DIR: ${SRC_SECURE_TOOLS_DIR}"
 echo "[DEBUG] PART_CRYPT_KEY_PATH: ${PART_CRYPT_KEY_PATH}"
 echo "[DEBUG] PART_BUILD_WITH_KMS_KEYS: ${PART_BUILD_WITH_KMS_KEYS}"
 echo "[DEBUG] PART_CRYPT_KEY_PATH: ${PART_CRYPT_KEY_PATH}"
-
-
 # If PART_CRYPT_KEY_PATH is not set, set it to default
 if [ -z "${PART_CRYPT_KEY_PATH}" ]; then
     if [ -n "${HR_TOP_DIR}" ]; then
@@ -31,7 +29,6 @@ if [ -z "${PART_CRYPT_KEY_PATH}" ]; then
     fi
 fi
 echo "[DEBUG] OEM: ${OEM}"
-
 # Always check for AVBTOOLS and SECURE_TOOLS
 if [ -z "${SRC_AVBTOOLS_DIR}" ]; then
     echo "[ERROR] SRC_AVBTOOLS_DIR is not set!"
@@ -49,7 +46,6 @@ if [ ! -d "${SRC_SECURE_TOOLS_DIR}" ]; then
     echo "[ERROR] SRC_SECURE_TOOLS_DIR does not exist: ${SRC_SECURE_TOOLS_DIR}"
     exit 2
 fi
-
 if [ -z "${PART_CRYPT_KEY_PATH}" ]; then
     echo "[ERROR] PART_CRYPT_KEY_PATH is not set!"
     exit 2
@@ -60,7 +56,6 @@ if [ ! -d "${PART_CRYPT_KEY_PATH}/avb" ]; then
 fi
 echo "[DEBUG] pack_avb_img.sh: Environment check passed."
 echo "[DEBUG] pack_avb_img.sh: Environment check passed."
-
 # --- DEBUG: Ensure j6b-gpt.json exists before any signing logic ---
 PRODUCT_IMAGE_DIR_ABS="${OUTPUT_BUILD_DIR}/../../target/product"
 GPT_JSON_PATH="${PRODUCT_IMAGE_DIR_ABS}/j6b-gpt.json"
@@ -78,7 +73,6 @@ if [ ! -f "$GPT_JSON_PATH" ]; then
 else
     echo "[DEBUG] pack_avb_img.sh: j6b-gpt.json found at $GPT_JSON_PATH"
 fi
-
 # --- DEBUG: Ensure j6b-gpt-recovery.json exists before any signing logic ---
 GPT_RECOVERY_JSON_PATH="${PRODUCT_IMAGE_DIR_ABS}/j6b-gpt-recovery.json"
 echo "[DEBUG] pack_avb_img.sh: Checking for directory: $(dirname \"$GPT_RECOVERY_JSON_PATH\")"
@@ -93,13 +87,11 @@ if [ ! -f "$GPT_RECOVERY_JSON_PATH" ]; then
 else
     echo "[DEBUG] pack_avb_img.sh: j6b-gpt-recovery.json found at $GPT_RECOVERY_JSON_PATH"
 fi
-
 # Validate SRC_TOP_DIR: ensure it actually contains system/security/kms (workspace root check)
 _validate_src_top_dir() {
     local candidate="$1"
     [ -n "$candidate" ] && [ -d "${candidate}/system/security/kms" ]
 }
-
 if ! _validate_src_top_dir "${SRC_TOP_DIR}"; then
     echo "[WARN] pack_avb_img.sh: SRC_TOP_DIR='${SRC_TOP_DIR}' is missing system/security/kms. Re-detecting..."
     # Strategy 1: Derive from HR_TOP_DIR (HR_TOP_DIR = <ws>/chipcode/j6b_sdk)
@@ -128,7 +120,6 @@ if ! _validate_src_top_dir "${SRC_TOP_DIR}"; then
     fi
 fi
 echo "[INFO] pack_avb_img.sh: Using SRC_TOP_DIR=${SRC_TOP_DIR}"
-
 # When unexpected situations occur during script execution, exit immediately to avoid errors being ignored and incorrect final results
 set -e
 set -x
@@ -137,14 +128,11 @@ exec 2>&1
 # start export core-utils functions for everyone project
 . core-utils.sh
 # end
-
 # Setup avbtool path and KMS parameters based on PART_BUILD_WITH_KMS_KEYS
 if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
     echo "[INFO] Using KMS-aware avbtool for AVB signing"
-
     KMS_SCRIPT_DIR="${SRC_TOP_DIR}/system/security/kms/script"
     AVBTOOL_CMD="python3 ${KMS_SCRIPT_DIR}/avbtool.py"
-
     # Auto-select KMS_KEY_CFG_PATH using env_bootstrap.py
     if [ -z "${KMS_KEY_CFG_PATH}" ]; then
         OEM_NAME="${OEM:-$P}"
@@ -195,7 +183,6 @@ if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
         export KMS_KEY_CFG_PATH
         echo "[INFO] Auto-selected KMS_KEY_CFG_PATH: $KMS_KEY_CFG_PATH (OEM=$OEM_NAME)"
     fi
-
     # Read SMARTCARD_PINCODE from kms_key.cfg if not set
     if [ -z "${SMARTCARD_PINCODE}" ]; then
         if [ -f "${KMS_KEY_CFG_PATH}" ]; then
@@ -207,15 +194,12 @@ if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
             exit 1
         fi
     fi
-
     # Extract AVB key ID from config (assuming it's in the ota_sign_keyinfo section)
     KMS_KEY_ID=$(grep -A 5 "\[boot_sign_keyinfo\]" "${KMS_KEY_CFG_PATH}" | grep "sec_boot_sign" | cut -d'=' -f2 | tr -d ' ')
-
     if [ -z "${KMS_KEY_ID}" ]; then
         echo "[ERROR] Failed to read KMS key ID from config"
         exit 1
     fi
-
     KMS_SIGNING_PARAMS="--pincode ${SMARTCARD_PINCODE} --key_id ${KMS_KEY_ID}"
     echo "[INFO] KMS signing enabled with key_id=${KMS_KEY_ID}"
 else
@@ -343,7 +327,7 @@ function pack_avb_system()
             echo "make ${part_name} vbmeta add footer failed!"
             exit 1
         }
-    fi
+	fi
 }
 ### DEBUG PATCH: Add step-by-step debug output for KMS_KEY_CFG_PATH auto-selection
 # Only run in KMS ON mode - KMS_KEY_CFG_PATH is intentionally empty in KMS OFF mode
@@ -398,7 +382,6 @@ function pack_avb_add_verifysetup()
     echo "[DEBUG] pack_avb_boot: avb_out_dir=${avb_out_dir}"
     echo "[DEBUG] pack_avb_boot: AVBTOOL_CMD=${AVBTOOL_CMD}"
     echo "[DEBUG] pack_avb_boot: PART_BUILD_WITH_KMS_KEYS=${PART_BUILD_WITH_KMS_KEYS}"
-
     # Check boot image existence
     if [ ! -f "${boot_img}" ]; then
         echo "[ERROR] pack_avb_boot: boot_img not found: ${boot_img}"
@@ -421,7 +404,6 @@ function pack_avb_add_verifysetup()
 
     echo "[DEBUG] Running avbtool command:"
     echo "${AVBTOOL_CMD} add_hash_footer --partition_name ${part_basename} --partition_size ${boot_size} --image ${boot_img} ${KMS_SIGNING_PARAMS} --output_vbmeta_image ${avb_out_dir}/vbmeta_${part_name}.img --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem --algorithm SHA256_RSA4096"
-
     # Run avbtool and capture output
     ${AVBTOOL_CMD} add_hash_footer \
         --partition_name ${part_basename} \
@@ -436,7 +418,7 @@ function pack_avb_add_verifysetup()
     if [ $avbtool_exit_code -ne 0 ]; then
         echo "[ERROR] pack_avb_boot: avbtool failed with exit code $avbtool_exit_code"
         exit $avbtool_exit_code
-    fi
+        fi
 
     if [ ! -f "${avb_out_dir}/vbmeta_${part_name}.img" ]; then
         echo "[ERROR] pack_avb_boot: vbmeta_${part_name}.img not generated!"
@@ -469,29 +451,24 @@ function pack_avb_add_verifysetup()
             }
     fi
 }
-
 function pack_avb_vbmeta()
 {
     local part_name=$1
     local vbmeta_img="${PRODUCT_IMAGE_DIR}/${part_name}.img"
     local avb_out_dir="${TARGET_DEPLOY_DIR}/vbmeta"
-
     echo "[DEBUG] pack_avb_vbmeta: part_name=${part_name}"
     echo "[DEBUG] pack_avb_vbmeta: vbmeta_img=${vbmeta_img}"
     echo "[DEBUG] pack_avb_vbmeta: PRODUCT_IMAGE_DIR=${PRODUCT_IMAGE_DIR}"
     echo "[DEBUG] pack_avb_vbmeta: TARGET_DEPLOY_DIR=${TARGET_DEPLOY_DIR}"
     echo "[DEBUG] pack_avb_vbmeta: AVBTOOL_CMD=${AVBTOOL_CMD}"
     echo "[DEBUG] pack_avb_vbmeta: PART_BUILD_WITH_KMS_KEYS=${PART_BUILD_WITH_KMS_KEYS}"
-
     # If vbmeta.img was already created by the KMS pre-signing step
     # (create_signed_images.py run before partitions.py), use that file directly.
     if [ -f "${vbmeta_img}" ]; then
         echo "[INFO] pack_avb_vbmeta: ${vbmeta_img} already exists (created by KMS pre-sign step). Skipping rebuild."
         return 0
     fi
-
     echo "[INFO] pack_avb_vbmeta: ${vbmeta_img} not found. Building from AVB descriptors."
-
     # Require vbmeta_boot.img (produced by pack_avb_img.sh boot boot)
     if [ ! -f "${avb_out_dir}/vbmeta_boot.img" ]; then
         echo "[ERROR] pack_avb_vbmeta: vbmeta_boot.img not found: ${avb_out_dir}/vbmeta_boot.img"
@@ -503,9 +480,7 @@ function pack_avb_vbmeta()
     if [ -f "${avb_out_dir}/vbmeta_system.img" ]; then
         include_system="--include_descriptors_from_image ${avb_out_dir}/vbmeta_system.img"
     fi
-
     mkdir -p "$(dirname "${vbmeta_img}")"
-
     echo "[DEBUG] pack_avb_vbmeta: Running make_vbmeta_image..."
     ${AVBTOOL_CMD} make_vbmeta_image \
         --output "${vbmeta_img}" \
@@ -517,7 +492,6 @@ function pack_avb_vbmeta()
             echo "[ERROR] pack_avb_vbmeta: make_vbmeta_image failed!"
             exit 1
         }
-
     if [ ! -f "${vbmeta_img}" ]; then
         echo "[ERROR] pack_avb_vbmeta: ${vbmeta_img} was not generated!"
         exit 1
@@ -654,7 +628,6 @@ cd "${SRC_AVBTOOLS_DIR}/"
 part_type=$1
 part_name=$2
 
-
 # Print summary of all critical environment variables and file existence before running
 echo "[SUMMARY] pack_avb_img.sh:"
 echo "  part_type: ${part_type}"
@@ -668,7 +641,6 @@ echo "  PRODUCT_IMAGE_DIR_ABS: ${PRODUCT_IMAGE_DIR_ABS}"
 echo "  GPT_JSON_PATH: ${GPT_JSON_PATH} (exists: $(if [ -f "${GPT_JSON_PATH}" ]; then echo yes; else echo no; fi))"
 echo "  GPT_RECOVERY_JSON_PATH: ${GPT_RECOVERY_JSON_PATH} (exists: $(if [ -f "${GPT_RECOVERY_JSON_PATH}" ]; then echo yes; else echo no; fi))"
 echo "  AVB key: ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem (exists: $(if [ -f "${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem" ]; then echo yes; else echo no; fi))"
-
 ret=0
 if [ "${part_type}" = "boot" ]; then
     pack_avb_boot "${part_name}" || ret=$?
@@ -686,7 +658,6 @@ else
     echo "[ERROR] Unknown part_type: ${part_type}"
     ret=99
 fi
-
 if [ $ret -ne 0 ]; then
     echo "[FATAL] pack_avb_img.sh failed for part_type=${part_type} part_name=${part_name} with exit code $ret"
     exit $ret

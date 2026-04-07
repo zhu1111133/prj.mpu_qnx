@@ -22,11 +22,6 @@
 #include <thread>
 #include <cstdlib>
 #include <iostream>
-/* PRQA S 1061 ++ */
-/* Reason: Header file 'thread' already included in this file. */
-/* PRQA S 1061 ++ */
-/* Reason: Header file 'thread' already included in this file. */
-#include <thread>
 /* PRQA S 1034 EOF #RB_DEVIATION_PJ-W3_qacpp_1034 */
 /* PRQA S 5187 EOF #RB_DEVIATION_PJ-W3_ascm_5187 */
 #include <csignal>
@@ -54,11 +49,18 @@
 #include "ucmmrequester.hpp"
 //#include "variantrequester.hpp"
 #include "vehicledatarequester.hpp"
+#ifdef Enable_CANFlash
 #include "McuCanFlash.hpp"
+#endif
 #include "vdarequester.hpp"
 #include "vsmrequester.hpp"
-#include "diagprovider.hpp"
 #include "SecRequester.hpp"
+
+/* PRQA S 2442,5003 EOF */
+
+#ifdef Enable_DoipFlash
+#include "diagprovider.hpp"
+#endif
 
 
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
@@ -75,7 +77,7 @@ extern "C" {
 /* Reason: This namespace function is declared with the static declaration specifier. */
 /* PRQA S 3854 EOF #RB_DEVIATION_PJ-W3_qacpp_3854 */
 /* PRQA S 3855 EOF #RB_DEVIATION_PJ-W3_qacpp_3855 */
-static void signalHandler(std::int32_t signal)
+void signalHandler(std::int32_t signal) noexcept
 {
     std::ignore = signal;
     Executable::stopMain.store(true);
@@ -88,7 +90,9 @@ using bosch::bsw::otaclient::ComponentParameterRef;
 using bosch::bsw::otaclient::ComponentsManager;
 //using bosch::bsw::otaclient::DaProvider;
 using bosch::bsw::otaclient::DataMgr;
+#ifdef Enable_DoipFlash
 using bosch::bsw::otaclient::DiagProvider;
+#endif
 //using bosch::bsw::otaclient::DiagRequester;
 using bosch::bsw::otaclient::FunctionManager;
 using bosch::bsw::otaclient::OtaPersistence;
@@ -99,7 +103,9 @@ using bosch::bsw::otaclient::UCMMRequester;
 using bosch::bsw::otaclient::VdaRequester;
 using bosch::bsw::otaclient::VehicleDataRequester;
 using bosch::bsw::otaclient::SecRequester;
+#ifdef Enable_CANFlash
 using bosch::bsw::otaclient::McuCanFlash;
+#endif
 
 using bosch::bsw::otaclient::VsmRequester;
 using bosch::bsw::swupdate::com::Event;
@@ -128,7 +134,7 @@ using bosch::bsw::UInt32;
 // PRQA S 1510 ++ // Auto-added QAC suppression
 // PRQA S 2427 ++ // Auto-added QAC suppression
 // PRQA S 1509 ++ // Auto-added QAC suppression
-int main(int argc, char* argv[]) // PRQA S 1509 ++ // Auto-added QAC suppression
+int main(int argc, char* argv[]) // PRQA S 1509 # Independent executable entry point by architecture design
 {
     try {
         bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("Main");
@@ -181,6 +187,7 @@ int main(int argc, char* argv[]) // PRQA S 1509 ++ // Auto-added QAC suppression
             logger->setLevel(level);
 
             // use error log for printing out these info in mpfileChannel
+            /* PRQA S 1723 ++ # Log_ macros use __func__ static context by design */
             Log_Error(logger) << "***********************************************************************";
             Log_Error(logger) << bosch::bsw::otaclient::project_buildid();
             Log_Error(logger) << "CommitID :" << bosch::bsw::otaclient::commitid_string();
@@ -211,7 +218,9 @@ int main(int argc, char* argv[]) // PRQA S 1509 ++ // Auto-added QAC suppression
             /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
             componentsManager->start(
                 std::make_unique<FunctionManager>(parameterRef, std::make_unique<Event>(EventId::EventFunctionManager)),
+                #ifdef Enable_DoipFlash
                 std::make_shared<DiagProvider>(parameterRef, std::make_unique<Event>(EventId::EventDiagProvider)),
+                #endif
                 //std::make_shared<DaProvider>(parameterRef, std::make_unique<Event>(EventId::EventDaProvider)),
                 std::make_unique<StmRequester>(parameterRef, std::make_unique<Event>(EventId::EventStmRequester)),
                 std::make_unique<UCMMRequester>(parameterRef, std::make_unique<Event>(EventId::EventUcmmRequester), payloadSize),
@@ -222,8 +231,10 @@ int main(int argc, char* argv[]) // PRQA S 1509 ++ // Auto-added QAC suppression
                 //std::make_unique<DiagRequester>(parameterRef, std::make_unique<Event>(EventId::EventDiagRequester)),
                 //std::make_unique<SecurityRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecurityRequester)),
                 std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider)),
-                std::make_unique<SecRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecRequester)),
-                std::make_unique<McuCanFlash>(parameterRef, std::make_unique<Event>(EventId::EventMcuCanFlash))
+                std::make_unique<SecRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecRequester))
+                #ifdef Enable_CANFlash
+                ,std::make_unique<McuCanFlash>(parameterRef, std::make_unique<Event>(EventId::EventMcuCanFlash))
+                #endif
 
                 );
 
@@ -239,6 +250,7 @@ int main(int argc, char* argv[]) // PRQA S 1509 ++ // Auto-added QAC suppression
 
             std::cout << "Main: Stopped!" << std::endl;
             componentsManager->stop();
+            /* PRQA S 1723 -- */
         }
 
         Log_Info(logger) << "Main: Return";

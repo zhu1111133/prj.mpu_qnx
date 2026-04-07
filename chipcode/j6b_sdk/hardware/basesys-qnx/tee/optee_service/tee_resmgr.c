@@ -147,13 +147,12 @@ static int tee_open(struct inode *inode_r, struct file *filp)
  * {
  *     struct tee_shm *shm;
  *     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
- *     shm = idr_find(&ctx->teedev->idr, ctx->shm_id);
+ *     shm = idr_find(&ctx->teedev->idr, ctx->peer_pid);
  *     if (NULL == shm) {
  *         osal_pr_info("[%s:%d] Share mem is freed\n", __func__, __LINE__);
  *         return 0;
  *     }
  *     tee_shm_put(shm);
- *     ctx->shm_id = -1;
  *     return 0;
  *
  * } */
@@ -161,7 +160,7 @@ static int tee_open(struct inode *inode_r, struct file *filp)
 static int tee_release(struct inode *inode_r, struct file *filp)
 {
     //coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-    /* tee_shm_release(filp->private_data); */
+	/* tee_shm_release(filp->private_data); */
 	teedev_close_context(filp->private_data);
 	return 0;
 }
@@ -851,7 +850,7 @@ static long tee_ioctl(struct file *filp, unsigned int cmd, unsigned long arg)
 	void __user *uarg = (void __user *)arg;
 
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01
-    ThreadCtl(_NTO_TCTL_IO_PRIV , 0);
+    /* ThreadCtl(_NTO_TCTL_IO_PRIV , 0); */
 
 	switch (cmd) {
     //coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_03
@@ -934,6 +933,7 @@ bool tee_device_get(struct tee_device *teedev)
     return true;
 }
 
+#if 0
 static int QNX_priv_enable()
 {
 	int ret;
@@ -951,6 +951,7 @@ static int QNX_priv_enable()
 	}
 	return ret;
 }
+#endif
 
 static void files_set_limit(void)
 {
@@ -984,10 +985,12 @@ int main(int argc, char **argv)
 
     files_set_limit();
 
+#if 0
 	if (QNX_priv_enable()) {
         osal_pr_err("[%s:%d] QNX_priv_enable failed!\n", __func__, __LINE__);
         return -EINVAL;
 	}
+#endif
 
     pdev = qnx_drv_register_device("optee", NULL, optee_probe);
     //coverity[misra_c_2012_rule_11_9_violation:SUPPRESS], ## violation reason SYSSW_V_11.9_01

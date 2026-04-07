@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /*
  * Horizon Robotics
  *
@@ -31,7 +32,7 @@
  * @ASIL{B}
  * @brief Report event
  *
- * @param[in] module_id: (QNX range: 0x1FFF - 0xFFFF, Linux range: 0x0FFF - 0xFFFF)
+ * @param[in] module_id: (range: 0x0FFF - 0xFFFF)
  * @param[in] event_id: (range: 1 - 0xFFFF)
  * @param[in] event_status; EventStaFixed : error recovery, EventStaFail : error happened
  * @param[out] None
@@ -54,7 +55,7 @@ int32_t hb_diag_send_event(uint16_t module_id, uint16_t event_id, uint8_t event_
  * @ASIL{B}
  * @brief Report event with payload
  *
- * @param[in] module_id: (QNX range: 0x1FFF - 0xFFFF, Linux range: 0x0FFF - 0xFFFF)
+ * @param[in] module_id: (range: 0x0FFF - 0xFFFF)
  * @param[in] event_id: (range: 1 - 0xFFFF)
  * @param[in] event_status; EventStaFixed : error recovery, EventStaFail : error happened
  * @param[in] payload: payload info

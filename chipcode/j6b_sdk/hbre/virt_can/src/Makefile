@@ -1,5 +1,10 @@
 OUT_DIR = ${MODULE_OUT_DIR}/src
 
+CXXLDFLAGS := ${LDFLAGS}
+ifneq (${ROOTFS_LIBCPP_MAKEFILE_PATH},)
+include ${ROOTFS_LIBCPP_MAKEFILE_PATH}/Makefile.libcpp
+endif
+
 .PHONY: build install clean
 
 USER_API_VERSION_MAJOR := 1
@@ -32,7 +37,6 @@ H_FILE += ../include/canhal/hobot_can_hal.h
 H_FILE += ../include/canhal/msg_type.h
 
 CXXFLAGS += -Wall $(DEFINEVER) $(DEFINEUIO) -D J6E -D linux -fPIC -Wall -Wextra -Wno-type-limits
-LDFLAGS := -L${OUT_DIR} -L${SRC_PATH}/third_party/json/lib ${LDFLAGS}
 LIBS += -lpthread -ldl
 INCS := -I${SRC_PATH}/include -I../include/canhal -I../src/basic_comp/channel_impl -I../src/basic_comp/protocol_impl -I../src/basic_comp -I../src/utils -I../src -I.. $(INCS)
 
@@ -42,14 +46,14 @@ build: ${OBJECT}
 
 $(OBJECT): $(OBJS)
 	$(Q)mkdir -p $(abspath $(dir $@))
-	$(Q)echo CC $@
-	$(CXX) $(CXXFLAGS) $(CFLAGS_DYNAMIC) $(INCS) $^ $(LDFLAGS) $(LIBS) -Wl,-soname,$(SONAME) -o $@
+	$(Q)echo CXX $@
+	$(CXX) $(CXXFLAGS) $(CFLAGS_DYNAMIC) $(INCS) $^ $(LIBS) -Wl,-soname,$(SONAME) -o $@ $(CXXLDFLAGS)
 	ln -rsf $@ ${OUT_DIR}/$(LINKNAME)
 
 ${OUT_DIR}/%.o: %.cpp
 	$(Q)mkdir -p $(abspath $(dir $@))
 	$(Q)echo CXX $@
-	${CXX} $(INCS) $(LDFLAGS) $(CXXFLAGS) -c $< -o $@
+	${CXX} $(CXXFLAGS) $(INCS) -c $< -o $@ $(CXXLDFLAGS)
 
 clean:
 	rm -rf $(OBJS)

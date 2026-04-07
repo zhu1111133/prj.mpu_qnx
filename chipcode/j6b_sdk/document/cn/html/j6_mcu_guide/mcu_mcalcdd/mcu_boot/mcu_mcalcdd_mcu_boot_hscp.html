@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.25. 电源管理用户手册" href="../power_management/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -513,6 +513,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -565,6 +572,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -596,11 +617,11 @@
             
   <section id="mcu-boot-hscp">
 <h1 id="j6-mcu-guide-mcu-mcalcdd-mcu-boot-mcu-mcalcdd-mcu-boot-hscp--page-root"><span class="section-number">3.24.9. </span>MCU Boot 配置HSCP说明<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-mcu-boot-mcu-mcalcdd-mcu-boot-hscp--page-root" title="Link to this heading">¶</a></h1>
-<p>J6B Evm的HSCP分区由SBL配置更新，HSCP分区为RomCode提供flash高速参数，当新增flash颗粒，需要在SBL同步更新HSCP参数。</p>
+<p>J6B HSCP分区由SBL配置更新，HSCP分区为RomCode提供flash高速参数，当新增flash颗粒，需要在SBL同步更新HSCP参数。</p>
 <section id="flashhscp">
 <h2 id="flashhscp"><span class="section-number">3.24.9.1. </span>新增FLASH配置HSCP步骤<a class="headerlink" href="#flashhscp" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
-<li><p>生成新增flash的hscp.pkg文件，生成方式参考 <a class="reference internal" href="../../../j6_security/ivt_xspicp/j6_ivt_xspicp_qnx.html"><span class="doc">IVT和HSCP打包工具使用步骤</span></a> 。</p></li>
+<li><p>生成新增flash的hscp.pkg文件，生成方式参考 <a class="reference internal" href="../../../j6_security/ivt_xspicp/j6_ivt_xspicp.html"><span class="doc">IVT和HSCP打包工具使用步骤</span></a> 。</p></li>
 <li><p>将生成hscp.pkg文件中HSCP Cfg Param 以及HSCP Pattern提取出来，可参考如下脚本。</p></li>
 </ol>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>

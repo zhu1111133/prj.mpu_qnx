@@ -1,11 +1,9 @@
-/*
- * Horizon Robotics
- *
- * Copyright (C) 2022 Horizon Robotics Inc.
- * All rights reserved.
- * Author:
- *
- */
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***
+ *                     COPYRIGHT NOTICE
+ *            Copyright (C) 2023 -2023 Horizon Robotics, Inc.
+ *                   All rights reserved.
+ ***/
 
 #ifndef HB_PERSIST_LIST_H__
 #define HB_PERSIST_LIST_H__

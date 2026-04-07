@@ -252,7 +252,7 @@
 #define SC_SERVICE_ACTION_OUT12         0xa9
 #define SC_SERVICE_ACTION_IN16          0x9e
 #define SC_SERVICE_ACTION_OUT16         0x9f
-	#define SAI_SERVICE_ACTION_MSK      0x1f
+	#define SAI_SERVICE_ACTION_MSK      0x1fU
 	#define SAI_READ_CAPACITY_16        0x10
 	#define SAI_READ_LONG_16            0x11
 	#define SAI_GET_LBA_STATUS          0x12
@@ -353,7 +353,7 @@ typedef union _cdb {
 
 	struct {
 		uchar_t		opcode;
-#define INQ_OPT_EVPD			0x01
+#define INQ_OPT_EVPD			0x01U
 		uchar_t		lun_opt;
 #define INQ_PC_VPD_SUPPORTED						0x00
 /* 0x1 - 0x7f ASCII Information */
@@ -412,10 +412,10 @@ typedef union _cdb {
         uchar_t         rsvd4[4];
 	} format_unit_old;
 
-#define RW_OPT_RELADR	0x01
-#define RW_OPT_CORRCT	0x02					// Disable Corrections
-#define RW_OPT_FUA		0x08					// Force Unit Access
-#define RW_OPT_DPO		0x10					// Disable Page Out
+#define RW_OPT_RELADR	0x01U
+#define RW_OPT_CORRCT	0x02U					// Disable Corrections
+#define RW_OPT_FUA		0x08U					// Force Unit Access
+#define RW_OPT_DPO		0x10U					// Disable Page Out
 	struct {
 		uchar_t		opcode;
 		uchar_t		lun_lba;
@@ -445,9 +445,9 @@ typedef union _cdb {
 
 	struct {
 		uchar_t		opcode;
-#define WS_OPT_UNMAP	0x08
-#define WS_OPT_PBDATA	0x04
-#define WS_OPT_LBDATA	0x02
+#define WS_OPT_UNMAP	0x08U
+#define WS_OPT_PBDATA	0x04U
+#define WS_OPT_LBDATA	0x02U
 		uchar_t		opt;
 		uchar_t		lba[4];
 		uchar_t		group;
@@ -457,12 +457,12 @@ typedef union _cdb {
 
 	struct {
 		uchar_t		opcode;
-#define WB_MODE_DNLD_MC		0x04	// Download microcode
-#define WB_MODE_DNLD_MCS	0x05	// Download microcode and save
-#define WB_MODE_DNLD_MC_O	0x06	// Download microcode with offsets
-#define WB_MODE_DNLD_MC_OS	0x07	// Download microcode with offsets and save
-#define WB_MODE_DNLD_MC_DA	0x0e	// Download microcode with offsets and defer activation
-#define WB_MODE_ACT_MC		0x0f	// Active deferred microcode
+#define WB_MODE_DNLD_MC		0x04U	// Download microcode
+#define WB_MODE_DNLD_MCS	0x05U	// Download microcode and save
+#define WB_MODE_DNLD_MC_O	0x06U	// Download microcode with offsets
+#define WB_MODE_DNLD_MC_OS	0x07U	// Download microcode with offsets and save
+#define WB_MODE_DNLD_MC_DA	0x0eU	// Download microcode with offsets and defer activation
+#define WB_MODE_ACT_MC		0x0fU	// Active deferred microcode
 		uchar_t		mode;
 		uchar_t		buffer_id;
 		uchar_t		buffer_offset[3];
@@ -480,10 +480,10 @@ typedef union _cdb {
 
 	struct {
 		uchar_t		opcode;
-#define WS_OPT_UNMAP	0x08
-#define WS_OPT_PBDATA	0x04
-#define WS_OPT_LBDATA	0x02
-#define WS_OPT_NDOB		0x01
+#define WS_OPT_UNMAP	0x08U
+#define WS_OPT_PBDATA	0x04U
+#define WS_OPT_LBDATA	0x02U
+#define WS_OPT_NDOB		0x01U
 		uchar_t		opt;
 		uchar_t		lba[8];
 		uchar_t		transfer_len[4];
@@ -894,13 +894,13 @@ typedef union _cdb {
 		uchar_t		opcode;
 		uchar_t		lun_stype;
 // expected sector type
-#define RDCD_EST_ANY_SECTOR				(0 << 2)
-#define RDCD_EST_CDDA_SECTOR			(1 << 2)
-#define RDCD_EST_YELLOW_MODE1_SECTOR	(2 << 2)
-#define RDCD_EST_YELLOW_MODE2_SECTOR	(3 << 2)
-#define RDCD_EST_XA_SECTOR				(4 << 2)
-#define RDCD_EST_XA_FORM2_SECTOR		(5 << 2)
-#define RDCD_EST_MSK					(7 << 2)
+#define RDCD_EST_ANY_SECTOR				(0U << 2)
+#define RDCD_EST_CDDA_SECTOR			(1U << 2)
+#define RDCD_EST_YELLOW_MODE1_SECTOR	(2U << 2)
+#define RDCD_EST_YELLOW_MODE2_SECTOR	(3U << 2)
+#define RDCD_EST_XA_SECTOR				(4U << 2)
+#define RDCD_EST_XA_FORM2_SECTOR		(5U << 2)
+#define RDCD_EST_MSK					(7U << 2)
 		uchar_t		lba[4];
 		uchar_t		transfer_len[3];
 		uchar_t		flags;
@@ -910,10 +910,10 @@ typedef union _cdb {
 #define RDCD_FLG_ECC			0x08
 #define RDCD_FLG_CD_ERR			0x02
 #define RDCD_FLG_CD_BLOCK_ERR	0x04
-#define RDCD_FLG_HC_NONE		( 0x00 << 5 )
-#define RDCD_FLG_HC_HDR			( 0x01 << 5 )
-#define RDCD_FLG_HC_SUBHEADER	( 0x02 << 5 )
-#define RDCD_FLG_HC_ALL_HEADERS	( 0x03 << 5 )
+#define RDCD_FLG_HC_NONE		( 0x00U << 5 )
+#define RDCD_FLG_HC_HDR			( 0x01U << 5 )
+#define RDCD_FLG_HC_SUBHEADER	( 0x02U << 5 )
+#define RDCD_FLG_HC_ALL_HEADERS	( 0x03U << 5 )
 		uchar_t		subch_selection;
 		uchar_t		rsvd3;
 	} read_cd;
@@ -953,19 +953,19 @@ typedef union _cdb {
 	struct _ata_pass_thru {
 		uchar_t		opcode;
 #define ATA_PROTO_MSK				0x1e
-#define ATA_PROTO_RESPONSE			(15 << 1)
-#define ATA_PROTO_FPDMA				(12 << 1)
-#define ATA_PROTO_UDMA_DATA_OUT		(11 << 1)
-#define ATA_PROTO_UDMA_DATA_IN		(10 << 1)
-#define ATA_PROTO_DEVICE_RESET		(9 << 1)
-#define ATA_PROTO_DEVICE_DIAGNOSTIC	(8 << 1)
-#define ATA_PROTO_DMA_QUEUED		(7 << 1)
-#define ATA_PROTO_DMA				(6 << 1)
-#define ATA_PROTO_PIO_DATA_OUT		(5 << 1)
-#define ATA_PROTO_PIO_DATA_IN		(4 << 1)
-#define ATA_PROTO_DATA_NONE			(3 << 1)
-#define ATA_PROTO_SRST				(1 << 1)
-#define ATA_PROTO_HRST				(0 << 1)
+#define ATA_PROTO_RESPONSE			(15U << 1)
+#define ATA_PROTO_FPDMA				(12U << 1)
+#define ATA_PROTO_UDMA_DATA_OUT		(11U << 1)
+#define ATA_PROTO_UDMA_DATA_IN		(10U << 1)
+#define ATA_PROTO_DEVICE_RESET		(9U << 1)
+#define ATA_PROTO_DEVICE_DIAGNOSTIC	(8U << 1)
+#define ATA_PROTO_DMA_QUEUED		(7U << 1)
+#define ATA_PROTO_DMA				(6U << 1)
+#define ATA_PROTO_PIO_DATA_OUT		(5U << 1)
+#define ATA_PROTO_PIO_DATA_IN		(4U << 1)
+#define ATA_PROTO_DATA_NONE			(3U << 1)
+#define ATA_PROTO_SRST				(1U << 1)
+#define ATA_PROTO_HRST				(0U << 1)
 #define ATA_PROTO_EXTEND			0x01
 		uchar_t		protocol;      // multiple count, protocol
 #define ATA_MCOUNT_MSK				0xe0
@@ -988,6 +988,7 @@ typedef union _cdb {
 		uchar_t		lba_mid;
 		uchar_t		elba_high;
 		uchar_t		lba_high;
+		//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7_01
 		uchar_t		device;
 		uchar_t		command;
 		uchar_t		control;
@@ -1548,7 +1549,7 @@ typedef struct _ata_information {
 #define MP_MEDIUM_PARTITION		0x11
 
 // Device Specific
-#define MP_DS_WP			0x80	// Write Protected
+#define MP_DS_WP			0x80U	// Write Protected
 #define MP_DS_DPOFUA		0x10	// Disable Page Out and Force Unit Access Support
 
 	// Sequential Access
@@ -1618,9 +1619,9 @@ typedef struct _mode_page_caching {
 	uchar_t		pc_page;
 	uchar_t		page_length;
 	uchar_t		flags;
-#define MP_CACHE_RCD	0x01		// Read Cache Disable
-#define MP_CACHE_MF		0x02		// Multiplication Factor
-#define MP_CACHE_WCE	0x04		// Write Cache Enable
+#define MP_CACHE_RCD	0x01U		// Read Cache Disable
+#define MP_CACHE_MF		0x02U		// Multiplication Factor
+#define MP_CACHE_WCE	0x04U		// Write Cache Enable
 	uchar_t		retension_prio;
 	uchar_t		disable_prefetch[2];
 	uchar_t		min_prefetch[2];
@@ -1950,10 +1951,10 @@ typedef struct _read_capacity16 {
 #define RD_CAP_PROT_EN		0x01
 	uint8_t		ptype_prot;
 #define RD_CAP_PI_EXP( _e )		( (_e) >> 4 )
-#define RD_CAP_LB_PB_EXP( _e )	( (_e) & 0xf )
+#define RD_CAP_LB_PB_EXP( _e )	( (_e) & 0xfU )
 	uint8_t		exponents;			// pi and logical blocks per physical block exponents
-#define RD_CAP_TPE	0x80			// Thin Provisioning enabled (aka TRIM)
-#define RD_CAP_TPRZ	0x40			// Thin Provisioning Read Zero
+#define RD_CAP_TPE	0x80U			// Thin Provisioning enabled (aka TRIM)
+#define RD_CAP_TPRZ	0x40U			// Thin Provisioning Read Zero
 	uint8_t		tp_lalba[2];		// TP flags and Lowest Aligned LBA
 	uchar_t		rsvd16_31[16];
 } READ_CAPACITY16;
@@ -1967,13 +1968,13 @@ typedef struct _read_header_data {
 typedef struct _disc_information_block {
 	ushort_t	disc_information_len;
 #define DIB_DS_ERASABLE				0x10
-#define DIB_DS_DISC_STATUS( _status )		( ( _status ) & 0x3 )
+#define DIB_DS_DISC_STATUS( _status )		( ( _status ) & 0x3U )
 #define DIB_DS_EMPTY_DISC			0x00
 #define DIB_DS_INCOMPLETE_DISC		0x01
 #define DIB_DS_FINALIZED_DISC		0x02
 #define DIB_DS_OTHERS_DISC			0x03
 
-#define DIB_DS_SESSION_STATE( _state )		( ( ( _state ) >> 2 ) & 0x3 )
+#define DIB_DS_SESSION_STATE( _state )		( ( ( _state ) >> 2 ) & 0x3U )
 #define DIB_DS_EMPTY_SESSION		0x00
 #define DIB_DS_INCOMPLETE_SESSION	0x01
 #define DIB_DS_DAMAGED_SESSION		0x02
@@ -2088,18 +2089,18 @@ typedef struct feature_header {
 } FEATURE_HEADER;
 
 // ATAPI changer
-#define MSH_CHANGER_FAULT			(0x1 << 7)
-#define MSH_CHANGER_READY			(0x0 << 5)
-#define MSH_CHANGER_LOADING			(0x1 << 5)
-#define MSH_CHANGER_UNLOADING		(0x2 << 5)
-#define MSH_CHANGER_INITIALIZING	(0x3 << 5)
+#define MSH_CHANGER_FAULT			(0x1U << 7)
+#define MSH_CHANGER_READY			(0x0U << 5)
+#define MSH_CHANGER_LOADING			(0x1U << 5)
+#define MSH_CHANGER_UNLOADING		(0x2U << 5)
+#define MSH_CHANGER_INITIALIZING	(0x3U << 5)
 
-#define MSH_MECHANISM_DOOR_OPEN		(0x1 << 4)
-#define MSH_MECHANISM_IDLE			(0x0 << 5)
-#define MSH_MECHANISM_AUDIO			(0x1 << 5)
-#define MSH_MECHANISM_AUDIO_SCAN	(0x2 << 5)
-#define MSH_MECHANISM_HOST			(0x3 << 5)
-#define MSH_MECHANISM_UNKNOWN		(0x7 << 5)
+#define MSH_MECHANISM_DOOR_OPEN		(0x1U << 4)
+#define MSH_MECHANISM_IDLE			(0x0U << 5)
+#define MSH_MECHANISM_AUDIO			(0x1U << 5)
+#define MSH_MECHANISM_AUDIO_SCAN	(0x2U << 5)
+#define MSH_MECHANISM_HOST			(0x3U << 5)
+#define MSH_MECHANISM_UNKNOWN		(0x7U << 5)
 typedef struct _mechanism_status_header {
 	uchar_t		changer_state_slot;
 	uchar_t		mech_state;

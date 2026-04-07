@@ -136,4 +136,7 @@ ln -sf /lib/systemd/system/hobot-reboot.service /etc/systemd/system/shutdown.tar
 #multiuser
 ln -sf /lib/systemd/system/hobot-multiuser.service /etc/systemd/system/basic.target.wants/hobot-multiuser.service
 
+#powman service
+ln -sf /lib/systemd/system/hb_powman_server.service /etc/systemd/system/basic.target.wants/hb_powman_server.service
+
 exit 0

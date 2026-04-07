@@ -229,6 +229,7 @@ static BOOL VideoDecPrepareFeeder(ComponentImpl * com, BOOL * done)
 	for (i = 0; i < ctx->numBuffers; i++) {
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 		out = (PortContainerES *) Queue_Dequeue(tempQ);
+		//coverity[cert_exp34_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_exp34_01
 		out->srcBsIndex = (Int32)i;
 		out->buf = bsBuffer[i];
 		Queue_Enqueue(srcQ, (void *)out);
@@ -237,7 +238,7 @@ static BOOL VideoDecPrepareFeeder(ComponentImpl * com, BOOL * done)
 	ctx->bsBuffer = bsBuffer;
 
 	if ((ctx->bitstreamFilePath != NULL) && (strcmp(ctx->bitstreamFilePath, "") != 0)) {
-		snprintf(ctx->bitstreamFileName, MAX_FILE_PATH, "%s_%d.stream",
+		(void)snprintf(ctx->bitstreamFileName, sizeof(ctx->bitstreamFileName), "%s_%d.stream",
 			ctx->bitstreamFilePath, ctx->instIdx);
 		ctx->fp = osal_fopen(ctx->bitstreamFileName, "wb");
 		if (ctx->fp == NULL) {
@@ -393,6 +394,7 @@ static Component VideoDecCreateFeeder(ComponentImpl * com,
 	ctx->debugLevel = componentParam->decOpenParam.debug;
 	ctx->instIdx = com->instIdx;
 	ctx->component = com;
+	//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 	ctx->bitstreamFilePath = osal_getenv(ENV_VPU_DEC_INPUT_FILE_PATH);
 
 	com->context = ctx;

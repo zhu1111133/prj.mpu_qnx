@@ -21,12 +21,12 @@ The I2C controller supports the following features:
 
 .. code:: text
 
-   hardware/basesys-qnx/i2c/devctl.c  #QNX i2c-master driver interface registration.
-   hardware/basesys-qnx/i2c/options.c #QNX i2c-master driver parameter parsing.
-   hardware/basesys-qnx/i2c/wait.c    #QNX i2c-master interrupt handling.
-   hardware/basesys-qnx/i2c/hobot-j6i2c.c        #I2C initialization and interface definitions.
-   hardware/basesys-qnx/i2c/hobot-j6i2c-common.c #Common I2C interfaces.
-   hardware/basesys-qnx/i2c/hobot-j6i2c-master.c #I2C master control code.
+   hardware/basesys-qnx/i2c/j6/devctl.c  #QNX i2c-master driver interface registration.
+   hardware/basesys-qnx/i2c/j6/options.c #QNX i2c-master driver parameter parsing.
+   hardware/basesys-qnx/i2c/j6/wait.c    #QNX i2c-master interrupt handling.
+   hardware/basesys-qnx/i2c/j6/hobot-j6i2c.c        #I2C initialization and interface definitions.
+   hardware/basesys-qnx/i2c/j6/hobot-j6i2c-common.c #Common I2C interfaces.
+   hardware/basesys-qnx/i2c/j6/hobot-j6i2c-master.c #I2C master control code.
 
 
 **DTS Device Node Configuration**
@@ -35,21 +35,22 @@ The I2C controller supports the following features:
 
    /*hbbin/qnxdts/hobot-j6b-soc.dtsi*/
       i2c0: i2c0 {
-         status = "okay";
+         status = "okay"; 
          compatible = "snps,designware-i2c";
          #address-cells = <1>;
          #size-cells = <0>;
          reg = <0x0 0x25001000 0x0 0x1000>;
-         interrupts = <0 94 4>;
-         clocks = <&clk_18m>, <&clk_18m>;
-         clock-names = "i2c", "pclk";
-         clock-frequency = <100000>;
+         interrupts = <GIC_SPI PERISYS_I2C_INTR_0 PERISYS_I2C_INTR_0_TRIG_TYPE>;
+         clocks = <&scmi_smc_clk CLK_IDX_I2C_CLK>;
+         clock-names = "apb_pclk";
+         clock-frequency = <400000>;
          pinctrl-names = "default", "gpio";
          pinctrl-0 = <&peri_i2c0>;
          pinctrl-1 = <&peri_i2c0_gpio>;
          scl-gpios = <&peri_gpio0 3 GPIO_ACTIVE_HIGH>;
          sda-gpios = <&peri_gpio0 4 GPIO_ACTIVE_HIGH>;
          i2c-gpios = <483 484>;
+         module-id = <ModuleId_I2c0>;
          //i2c-sda-hold-time-ns = <300>;
       };
 

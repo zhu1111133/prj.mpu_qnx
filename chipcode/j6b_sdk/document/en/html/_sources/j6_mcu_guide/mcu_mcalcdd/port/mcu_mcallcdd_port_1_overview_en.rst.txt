@@ -3,8 +3,8 @@ Overview
 
 Assumptions and Limitations
 ---------------------------------------------------------------------
-- Each pin of the MCU can be multiplexed for up to four functions. For detailed information, refer to the "intergration" section.
-- The PORT can only configure certain pins for functions such as working voltage, drive strength, schmitt enable, slew rate, etc.
+- Each pin of the MCU can be multiplexed for up to four functions. For detailed information, refer to the "integration" section.
+- The PORT can only configure certain pins for functions such as "Working Voltage", "Drive Strength", "Schmitt Enable", "Slew Rate", etc.
 
 Dependencies
 ---------------------------------------------------------------------
@@ -26,7 +26,7 @@ File List
 - McalCdd\\Common\\Register\\inc\\Port_Register.h
 - Config\\McalCdd\\gen\\Port\\inc\\Port_Cfg.h
 - Config\\McalCdd\\gen\\Port\\inc\\Port_PBcfg.h
-- Config\\McalCdd\\gen\\Port\\inc\\Port_PBcfg.c
+- Config\\McalCdd\\gen\\Port\\src\\Port_PBcfg.c
 
 The name of the "gen" directory will be adjusted according to the actual situation
 

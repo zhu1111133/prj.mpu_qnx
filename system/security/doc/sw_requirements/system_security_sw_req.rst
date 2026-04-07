@@ -20,3 +20,7 @@ Software Requirements Summary
     01_Firewall.rst
     02_Security_Policy.rst
     03_secure_boot.rst
+    04_Security_Ota.rst
+    05_Security_Keyinjection_RPMB.rst
+    06_DAC.rst
+    07_ASLR.rst

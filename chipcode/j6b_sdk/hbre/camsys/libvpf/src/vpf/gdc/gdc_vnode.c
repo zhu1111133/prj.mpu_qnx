@@ -1,3 +1,9 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***************************************************************************
+ *                      COPYRIGHT NOTICE
+ *             Copyright 2020 Horizon Robotics, Inc.
+ *                     All rights reserved.
+ ***************************************************************************/
 /**
  * @file: gdc_vnode.c
  * @
@@ -35,8 +41,8 @@ int32_t gdc_vnode_open(vnode_entity_t *vnode)
 	char name[60];
 	int32_t ret;
 
-	snprintf(vnode->name, sizeof(vnode->name), "gdc%d", vnode->hw_id);
-	snprintf(name, sizeof(name), "/dev/gdc%d_src", vnode->hw_id);
+	(void)snprintf(vnode->name, sizeof(vnode->name), "gdc%d", vnode->hw_id);
+	(void)snprintf(name, sizeof(name), "/dev/gdc%d_src", vnode->hw_id);
 	vnode->ichn_fd[0] = vpf_node_open(name);
 	if (vnode->ichn_fd[0] < 0) {
 		vpf_err("Can't open gdc src fd [file path = %s]\n", name);
@@ -46,7 +52,7 @@ int32_t gdc_vnode_open(vnode_entity_t *vnode)
 	}
 	vnode->ichn_active |= 1u << 0u;
 
-	snprintf(name, sizeof(name), "/dev/gdc%d_cap", vnode->hw_id);
+	(void)snprintf(name, sizeof(name), "/dev/gdc%d_cap", vnode->hw_id);
 	vnode->ochn_fd[0] = vpf_node_open(name);
 	if (vnode->ochn_fd[0] < 0) {
 		vpf_err("Can't open gdc cap fd [file path = %s]\n", name);

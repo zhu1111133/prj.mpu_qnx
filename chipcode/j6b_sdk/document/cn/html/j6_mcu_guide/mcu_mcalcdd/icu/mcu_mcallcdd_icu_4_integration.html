@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.10. MCU用户手册" href="../mcu/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -347,23 +347,41 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-icu-mcu-mcallcdd-icu-4-integration--page-root" class="md-nav__link">3.9.5. 集成指导</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.9.5.1. 时序图</a>
-        </li>
-        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.9.5.2. Memmap</a>
-        </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.9.5.3. 中断处理</a>
-        </li>
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.9.5.4. 多核支持</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#eb" class="md-nav__link">3.9.5.1. EB配置</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.9.5.4.1. 限制性说明</a>
+        <li class="md-nav__item"><a href="#icugeneral" class="md-nav__link">3.9.5.1.1. IcuGeneral</a>
         </li>
-        <li class="md-nav__item"><a href="#icu" class="md-nav__link">3.9.5.4.2. ICU相关中断绑核说明</a>
+        <li class="md-nav__item"><a href="#icuconfigset" class="md-nav__link">3.9.5.1.2. IcuConfigSet</a>
         </li>
-        <li class="md-nav__item"><a href="#icueb" class="md-nav__link">3.9.5.4.3. ICU多核EB配置方法</a>
+        <li class="md-nav__item"><a href="#icuoptionalapis" class="md-nav__link">3.9.5.1.3. IcuOptionalApis</a>
+        </li>
+        <li class="md-nav__item"><a href="#icuautosarext" class="md-nav__link">3.9.5.1.4. IcuAutosarExt</a>
+        </li>
+        <li class="md-nav__item"><a href="#icupwm" class="md-nav__link">3.9.5.1.5. IcuPwm</a>
+        </li>
+        <li class="md-nav__item"><a href="#icugpio" class="md-nav__link">3.9.5.1.6. IcuGpio</a>
+        </li>
+        <li class="md-nav__item"><a href="#icuchannel" class="md-nav__link">3.9.5.1.7. IcuChannel</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#other" class="md-nav__link">3.9.5.5. Other</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.9.5.2. 时序图</a>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.9.5.3. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.9.5.4. 中断处理</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.9.5.5. 多核支持</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.9.5.5.1. 限制性说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#icu" class="md-nav__link">3.9.5.5.2. ICU相关中断绑核说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#icueb" class="md-nav__link">3.9.5.5.3. ICU多核EB配置方法</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#other" class="md-nav__link">3.9.5.6. Other</a>
         </li></ul>
             </nav>
         </li>
@@ -501,6 +519,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -553,6 +578,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -569,23 +608,41 @@
   <ul class="md-nav__list" data-md-scrollfix="">
         <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-icu-mcu-mcallcdd-icu-4-integration--page-root" class="md-nav__link">3.9.5. 集成指导</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.9.5.1. 时序图</a>
-        </li>
-        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.9.5.2. Memmap</a>
-        </li>
-        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.9.5.3. 中断处理</a>
-        </li>
-        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.9.5.4. 多核支持</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#eb" class="md-nav__link">3.9.5.1. EB配置</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.9.5.4.1. 限制性说明</a>
+        <li class="md-nav__item"><a href="#icugeneral" class="md-nav__link">3.9.5.1.1. IcuGeneral</a>
         </li>
-        <li class="md-nav__item"><a href="#icu" class="md-nav__link">3.9.5.4.2. ICU相关中断绑核说明</a>
+        <li class="md-nav__item"><a href="#icuconfigset" class="md-nav__link">3.9.5.1.2. IcuConfigSet</a>
         </li>
-        <li class="md-nav__item"><a href="#icueb" class="md-nav__link">3.9.5.4.3. ICU多核EB配置方法</a>
+        <li class="md-nav__item"><a href="#icuoptionalapis" class="md-nav__link">3.9.5.1.3. IcuOptionalApis</a>
+        </li>
+        <li class="md-nav__item"><a href="#icuautosarext" class="md-nav__link">3.9.5.1.4. IcuAutosarExt</a>
+        </li>
+        <li class="md-nav__item"><a href="#icupwm" class="md-nav__link">3.9.5.1.5. IcuPwm</a>
+        </li>
+        <li class="md-nav__item"><a href="#icugpio" class="md-nav__link">3.9.5.1.6. IcuGpio</a>
+        </li>
+        <li class="md-nav__item"><a href="#icuchannel" class="md-nav__link">3.9.5.1.7. IcuChannel</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#other" class="md-nav__link">3.9.5.5. Other</a>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.9.5.2. 时序图</a>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.9.5.3. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.9.5.4. 中断处理</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.9.5.5. 多核支持</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.9.5.5.1. 限制性说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#icu" class="md-nav__link">3.9.5.5.2. ICU相关中断绑核说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#icueb" class="md-nav__link">3.9.5.5.3. ICU多核EB配置方法</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#other" class="md-nav__link">3.9.5.6. Other</a>
         </li></ul>
             </nav>
         </li>
@@ -614,23 +671,88 @@
 <li><p>PWM模式支持的场景如下:</p>
 <blockquote>
 <div><ul class="simple">
-<li><p>边沿时间戳测量 (dma模式需要保证buffer首地址64字节对齐)</p></li>
+<li><p>边沿时间戳测量 (DMA模式需要保证buffer首地址64字节对齐)</p></li>
 <li><p>占空比和周期测量</p></li>
 <li><p>边沿计数 (不需要中断, 计数值0-65535循环)</p></li>
 </ul>
 </div></blockquote>
 </li>
 <li><p>测量PWM 占空比需要在中断里读取电平状态, 从而判断边沿类型, 因此icu中断需要响应及时, 否则会导致边沿类型判断错误, 导致占空比测量反转。</p></li>
-<li><p>PWM测量周期、占空比和时间戳单位都是tick count。</p></li>
+<li><p>PWM测量周期、占空比和时间戳单位都是tick count，时钟频率可参考：<a class="reference internal" href="../mcu/mcu_mcallcdd_mcu_4_integration.html#clock-config"><span class="std std-ref">参考时钟频率</span></a>。</p></li>
 </ul>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">tick的频率</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">时钟源频率</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">分频系数</span>
-<span class="nl">j6b</span><span class="p">:</span><span class="w"> </span><span class="n">时钟源频率</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200</span><span class="n">M</span>
+<span class="nl">j6b</span><span class="p">:</span><span class="w"> </span><span class="n">默认时钟源频率</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200</span><span class="n">M</span>
 </pre></div>
 </div>
 <p>分频系数在eb中配置, 分频系数 = 配置的分频系数 + 1:</p>
 <img alt="../../../_images/clock_div.png" class="align-center" src="../../../_images/clock_div.png"/>
+<section id="eb">
+<h2 id="eb"><span class="section-number">3.9.5.1. </span>EB配置<a class="headerlink" href="#eb" title="Link to this heading">¶</a></h2>
+<section id="icugeneral">
+<h3 id="icugeneral"><span class="section-number">3.9.5.1.1. </span>IcuGeneral<a class="headerlink" href="#icugeneral" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/icu_eb_cfg_0.png" class="align-center" src="../../../_images/icu_eb_cfg_0.png"/>
+<p>IcuDevErrorDetect：是否打开Det Error Detect功能。</p>
+<p>IcuDebounceEnable： Gpio模式下，控制是否开启Debounce功能。</p>
+</section>
+<section id="icuconfigset">
+<h3 id="icuconfigset"><span class="section-number">3.9.5.1.2. </span>IcuConfigSet<a class="headerlink" href="#icuconfigset" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/icu_eb_cfg_1.png" class="align-center" src="../../../_images/icu_eb_cfg_1.png"/>
+<p>IcuMaxChannel：配置的最大channel数量，等于IcuChannel模块配置的Channel数量。</p>
+</section>
+<section id="icuoptionalapis">
+<h3 id="icuoptionalapis"><span class="section-number">3.9.5.1.3. </span>IcuOptionalApis<a class="headerlink" href="#icuoptionalapis" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/icu_eb_cfg_2.png" class="align-center" src="../../../_images/icu_eb_cfg_2.png"/>
+<p>AUTOSAR_ECUC标准配置，控制相关Api是否开启。</p>
+</section>
+<section id="icuautosarext">
+<h3 id="icuautosarext"><span class="section-number">3.9.5.1.4. </span>IcuAutosarExt<a class="headerlink" href="#icuautosarext" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/icu_eb_cfg_3.png" class="align-center" src="../../../_images/icu_eb_cfg_3.png"/>
+<p>IcuGetInputLevelApi ：是否开启获取输入的引脚Level相关的Api。</p>
+</section>
+<section id="icupwm">
+<h3 id="icupwm"><span class="section-number">3.9.5.1.5. </span>IcuPwm<a class="headerlink" href="#icupwm" title="Link to this heading">¶</a></h3>
+<p>用来配置pwm模式下的输入捕获功能。</p>
+<img alt="../../../_images/icu_eb_cfg_j6b_4.png" class="align-center" src="../../../_images/icu_eb_cfg_j6b_4.png"/>
+<p>Mcu Core Type ：选择芯片类型。</p>
+<p>Pwm Module Id：选择Pwm 模块Id，同一模块的Pwm Channel共用一个中断。</p>
+<p>Icu operation core Id： Pwm模块所在的核。</p>
+<img alt="../../../_images/icu_eb_cfg_5.png" class="align-center" src="../../../_images/icu_eb_cfg_5.png"/>
+<p>Pwm Channel ：选择channel通道号。</p>
+<p>Update Timestamp In Interrupt ：当捕获边沿时间戳时，选择是否通过中断方式读取时间戳。</p>
+<p>Channel Time Stamp buffer Type：当捕获边沿时间戳并且通过中断方式读取时间戳时，选择Buffer类型，ICU_LINEAR_BUFFER：BUffer满后停止采集，ICU_CIRCULAR_BUFFER：循环模式，Buffer满后，从开始位置重新写。</p>
+<p>Channel DMA Enable：当捕获边沿时间戳时，选择是否通过DMA方式读取时间戳。</p>
+<p>Channel Edge Mode：当捕获边沿时间戳或者捕获边沿数量后，选择边沿类型。</p>
+<p>Channel Interrupt：控制是否开启Channel中断。</p>
+<p>Channel Measure Type：当使用测量功能时，选择测量的参数，周期、占空比、或者高低电平持续时间。</p>
+<p>Channel Interrupt Notification Enable：控制中断模式回调函数是否使能。</p>
+<p>Interrupt Notification Callback function：中断模式回调函数。</p>
+<p>Channel DMA Cplt Notification Enable ：控制DMA模式回调函数是否使能。</p>
+<p>DMA complete Callback function：DMA模式回调函数。</p>
+<p>Channel Glitch Filter Threshold：控制硬件滤波阈值，单位为Pwm Tick。</p>
+<p>Glitch Filter Enable：控制硬件滤波是否开启。</p>
+<p>Channel Clock Div Ratio： Pwm通道时钟分频系数，分频系数 = 配置的分频系数 + 1，时钟源频率参考：<a class="reference internal" href="../mcu/mcu_mcallcdd_mcu_4_integration.html#clock-config"><span class="std std-ref">参考时钟频率</span></a>。</p>
+</section>
+<section id="icugpio">
+<h3 id="icugpio"><span class="section-number">3.9.5.1.6. </span>IcuGpio<a class="headerlink" href="#icugpio" title="Link to this heading">¶</a></h3>
+<p>用来配置Gpio模式下的输入捕获功能。</p>
+<img alt="../../../_images/icu_eb_cfg_j6b_6.png" class="align-center" src="../../../_images/icu_eb_cfg_j6b_6.png"/>
+<p>Mcu Core Type ：选择芯片类型。</p>
+<p>Gpio Module Id：选择Gpio 模块Id，同一模块的Gpio Channel共用一个中断。</p>
+<p>Gpio operation core Id： Gpio模块所在的核。</p>
+<img alt="../../../_images/icu_eb_cfg_7.png" class="align-center" src="../../../_images/icu_eb_cfg_7.png"/>
+<p>Gpio Edge Select: 捕获的边沿类型。</p>
+<p>Gpio Channel ID：选择当前Gpio Module下的Gpio通道。</p>
+<p>Gpio Notification InterruptEnable: 控制是否开启通道回调函数。</p>
+<p>Gpio Notification Callback function：配置通道回调函数名称。</p>
+</section>
+<section id="icuchannel">
+<h3 id="icuchannel"><span class="section-number">3.9.5.1.7. </span>IcuChannel<a class="headerlink" href="#icuchannel" title="Link to this heading">¶</a></h3>
+<p>配置IcuChannel，选择Channel对应的Pwm通道或者Gpio通道。</p>
+<img alt="../../../_images/icu_eb_cfg_8.png" class="align-center" src="../../../_images/icu_eb_cfg_8.png"/>
+</section>
+</section>
 <section id="id2">
-<h2 id="id2"><span class="section-number">3.9.5.1. </span>时序图<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<h2 id="id2"><span class="section-number">3.9.5.2. </span>时序图<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <p>下面显示了使用Icu模块的一些时序图:</p>
 <p>如下序列图来自 AUTOSAR_SWS_IcuDriver.pdf。</p>
 <p><strong>Icu_Init</strong></p>
@@ -657,7 +779,7 @@
 <p><img alt="gettimeelapsed1" src="../../../_images/gettimeelapsed1.png"/></p>
 </section>
 <section id="memmap">
-<h2 id="memmap"><span class="section-number">3.9.5.2. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>
+<h2 id="memmap"><span class="section-number">3.9.5.3. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>Section name</strong></p></td>
@@ -726,7 +848,7 @@ every reset.</p></td>
 </table>
 </section>
 <section id="id3">
-<h2 id="id3"><span class="section-number">3.9.5.3. </span>中断处理<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<h2 id="id3"><span class="section-number">3.9.5.4. </span>中断处理<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <table>
 <tbody>
 <tr class="row-odd"><td><p><strong>ISR Function</strong></p></td>
@@ -745,17 +867,23 @@ every reset.</p></td>
 <td><p>171</p></td>
 <td><p>Gpio Mode</p></td>
 </tr>
-<tr class="row-odd"><td><p>Icu_Lld_Pwm0Isr</p></td>
+<tr class="row-odd"><td><p>Icu_Pwm0Isr</p></td>
 <td><p>78</p></td>
 <td><p>Pwm Mode</p></td>
 </tr>
 </tbody>
 </table>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>Pwm模式下中断处理函数有两种: Icu_PwmxIsr和Icu_PwmxChIsr, 其中x代表Pwm Ip编号，Icu_PwmxIsr处理Ip所有channel的中断，Icu_PwmxChIsr处理指定通道的中断。</p>
+<p>如果同一Ip的Pwm所有通道不存在输出，只使用了输入功能，则Icu_PwmxIsr适用。</p>
+<p>如果同一IP的Pwm通道一部分用作Pwm输出，一部分用作Icu输入，则Icu_PwmxChIsr适用，避免和Pwm输出通道冲突，需要注意Icu_PwmxChIsr函数参数是硬件channel号。</p>
+</div>
 </section>
 <section id="id4">
-<h2 id="id4"><span class="section-number">3.9.5.4. </span>多核支持<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<h2 id="id4"><span class="section-number">3.9.5.5. </span>多核支持<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
 <section id="id5">
-<h3 id="id5"><span class="section-number">3.9.5.4.1. </span>限制性说明<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<h3 id="id5"><span class="section-number">3.9.5.5.1. </span>限制性说明<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>针对J6B，GPIO共三个IO组，分别为GPIO0，GPIO1，GPIO_AON，同一个GPIO组的IO引脚只能配置到一个核上，不可跨核使用。</p></li>
 <li><p>同一个PWM IP对应的PWM通道只可绑定在一个核上，不可跨核使用。</p></li>
@@ -765,12 +893,12 @@ every reset.</p></td>
 </ul>
 </section>
 <section id="icu">
-<h3 id="icu"><span class="section-number">3.9.5.4.2. </span>ICU相关中断绑核说明<a class="headerlink" href="#icu" title="Link to this heading">¶</a></h3>
+<h3 id="icu"><span class="section-number">3.9.5.5.2. </span>ICU相关中断绑核说明<a class="headerlink" href="#icu" title="Link to this heading">¶</a></h3>
 <p>下图介绍一种基于OS配置工具的ICU中断绑核方式，客户可以此做参考</p>
 <img alt="../../../_images/Icu_muticore1.png" class="align-center" src="../../../_images/Icu_muticore1.png"/>
 </section>
 <section id="icueb">
-<span id="id6"></span><h3 id="icueb"><span class="section-number">3.9.5.4.3. </span>ICU多核EB配置方法<a class="headerlink" href="#icueb" title="Link to this heading">¶</a></h3>
+<span id="id6"></span><h3 id="icueb"><span class="section-number">3.9.5.5.3. </span>ICU多核EB配置方法<a class="headerlink" href="#icueb" title="Link to this heading">¶</a></h3>
 <p>Icu支持EB工具配置不同的GPIO组或PWM IP于指定的核上，配置方式如下图</p>
 <img alt="../../../_images/Icu_muticore2.png" class="align-center" src="../../../_images/Icu_muticore2.png"/>
 <ul class="simple">
@@ -780,7 +908,7 @@ every reset.</p></td>
 </section>
 </section>
 <section id="other">
-<h2 id="other"><span class="section-number">3.9.5.5. </span>Other<a class="headerlink" href="#other" title="Link to this heading">¶</a></h2>
+<h2 id="other"><span class="section-number">3.9.5.6. </span>Other<a class="headerlink" href="#other" title="Link to this heading">¶</a></h2>
 <p>无。</p>
 </section>
 </section>

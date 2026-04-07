@@ -1,7 +1,7 @@
-log使用注意
+Log使用注意
 ==============
 
-log调试注意点
+Log调试注意点
 ----------------
 
 1. 调试时大量日志可以单独保存，防止丢失，方便查看
@@ -32,12 +32,12 @@ log调试注意点
    -  比如当 J6X 存储设备是 eMMC（64GB、MLC、3000次擦写）时，若每分钟写入
       10MB 日志，则连续工作十年消耗27%寿命，考虑写入放大，消耗更多。
 
-slog2info使用
+Slog2info使用
 -------------
 
 1. 参考QNX官方手册，或通过“use slog2info”命令查看使用说明：
 
-      .. code:: bash
+      .. code:: console
 
          root@hobot:/# use slog2info
          slog2info [options]
@@ -125,7 +125,7 @@ slog2info使用
                            In the case slogger2 runs with the -G flag, setting the
                            verbosity this way is subject to the same restrictions as
                            calling slog2_set_verbosity().
-                           See slogger2`s -G option for details.
+                           See slogger2's -G option for details.
 
          -f                  Format the timestamp as: epoch_seconds.milliseconds
 

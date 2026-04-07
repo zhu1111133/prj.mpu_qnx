@@ -9,11 +9,6 @@ import struct
 import binascii
 import logging
 
-# KMS integration note:
-# FPT encryption is handled by partitions.py / pack_flash_img.py
-# which will use KMS when PART_BUILD_WITH_KMS_KEYS=y
-# This script generates the FPT structure; encryption happens downstream
-
 
 def trans_size(str):
     if str.isdigit():

@@ -62,7 +62,7 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
     <link rel="next" title="2. 关键外部器件和接口的配置" href="../interface_configure/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -225,28 +225,28 @@
     <li class="md-nav__item">
     
     
-      <a href="board_id_config.html" class="md-nav__link">1.2. Board Id 定义和适配</a>
+      <a href="board_id_config.html" class="md-nav__link">1.2. Board ID 定义和适配</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="uboot_dts_config.html" class="md-nav__link">1.3. Uboot DTS的定义和适配</a>
+      <a href="uboot_dts_config.html" class="md-nav__link">1.3. U-Boot DTS的定义和适配</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="uboot_defconfig.html" class="md-nav__link">1.4. Uboot Config定义</a>
+      <a href="uboot_defconfig.html" class="md-nav__link">1.4. U-Boot Config定义</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="kernel_dts_config.html" class="md-nav__link">1.5. System DTS的定义和适配</a>
+      <a href="kernel_dts_config.html" class="md-nav__link">1.5. OS DTS的定义和适配</a>
       
     
     </li>
@@ -354,6 +354,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -378,17 +392,17 @@
             
   <section id="boot-strap">
 <h1 id="j6-bringup-board-configure-boot-strap-check--page-root"><span class="section-number">1.7. </span>Boot Strap检查<a class="headerlink" href="#j6-bringup-board-configure-boot-strap-check--page-root" title="Link to this heading">¶</a></h1>
-<p>J6B 的strap pin 引脚对应的功能定义如下：</p>
-<p>bit[11-13]:&lt;Reserved&gt;</p>
-<p>bit[10]:&lt;Log_Control&gt;: rom code 打印输出 [1’b0: Log info is on, 1’b1: Log info is off]</p>
-<p>bit[9]:&lt;Serial_Speed&gt;: rom code UART1/CAN1速度配置 [1’b0: UART1 115200, CAN1 500K, 1’b1: UART1 921600, CAN1 1M]</p>
-<p>bit[8]:&lt;CPU_Speed&gt;: rom code CPU以及NOC时钟配置 [1’b0: R52/NOC 40MHz APB 20MHz, 1’b1: R52/NOC 1GHz APB 500MHz]</p>
-<p>bit[7]:&lt;HSM_NS_Boot&gt;: hsm安全启动开关 [1’b0: HSM secure boot, 1’b1; HSM non-secure boot]</p>
-<p>bit[6]:&lt;Flash_Reset_Type&gt;: NOR flash 复位形式 [1’b0: Flash SW reset, 1’b1; Flash HW reset]</p>
-<p>bit[5]:&lt;Reserved&gt;</p>
-<p>bit[4-3]:&lt;Boot_Mode&gt;: 启动模式 [2’b00: Bootmode1.x, 2’b01: Bootmode1.x, 2’b10: Bootmode3.x, 2’b11: Bootmode0.x]</p>
-<p>bit[2:1]:&lt;Boot_Device&gt;: 启动介质 [2’b00: Nor Flash, 2’b01: Serial, 2’b10: eMMC, 2’b11: Nand Flash]</p>
-<p>bit[0]:&lt;Serial_Device&gt;: serial启动时的接口 [1’b0: UART1, 1’b1: CAN1]</p>
+<p>J6B 的Strap Pin 引脚对应的功能定义如下：</p>
+<p>bit[13-12]: &lt;reserved&gt;</p>
+<p>bit[11]: &lt;reserved&gt;，这个pin必须拉低。</p>
+<p>bit[10]: &lt;Log_Control&gt;: ROM code 打印输出 [1’b0: Log info is on, 1’b1: Log info is off]</p>
+<p>bit[9]: &lt;Serial_Speed&gt;: ROM code UART1/CAN1速度配置 [1’b0: UART1 115200, CAN1 500K, 1’b1: UART1 921600, CAN1 1M]</p>
+<p>bit[8-7]: &lt;reserved&gt;</p>
+<p>bit[6]: &lt;Flash_Reset_Type&gt;: NOR Flash 复位形式 [1’b0: Flash SW reset, 1’b1; Flash HW reset]</p>
+<p>bit[5]: &lt;reserved&gt;</p>
+<p>bit[4-3]: &lt;Boot_Mode&gt;: 启动模式 [2’b0x: Bootmode1.x, 2’b10: Bootmode3.x, 2’b11: invalid]</p>
+<p>bit[2:1]: &lt;Boot_Device&gt;: 启动介质 [2’b00: NOR Flash, 2’b01: Serial, 2’b10: eMMC, 2’b11: Nand Flash]</p>
+<p>bit[0]: &lt;Serial_Device&gt;: Serial启动时的接口 [1’b0: UART1, 1’b1: CAN1]</p>
 </section>
 
 

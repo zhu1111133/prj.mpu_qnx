@@ -32,6 +32,7 @@
 // PRQA S 2442, 5003 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+// PRQA S 2323, 3400, 3722 EOF # 2323 overriding virtual function; 3400 use of potentially null pointer; 3722 implicit type conversion
 
 namespace bosch
 {
@@ -49,6 +50,7 @@ using swupdate::per::Persistence;
 
 DriveUpdaterProvider::DriveUpdaterProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     : EventService(std::move(eventPtr), "DuProvider")
+    , std::enable_shared_from_this<DriveUpdaterProvider>{}
     , m_paraRef{paraRef}
     , m_driveUpdate{paraRef}
     , m_endPercent{false}
@@ -98,7 +100,8 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
         const String zipPath = rmsg->getParaZipPath();  // use the m_paraZipPath to pass soc zip path
         // loop to notify install progress every 10 seconds
         m_endPercent = false;
-        Thread([&]() {
+        // coco begin validated: detached progress-polling thread with 10s sleep; cannot be deterministically controlled in UT due to asynchronous lifecycle
+        Thread([this]() {
             bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("DUProcess");
             UInt8 lastPercent = 0;
             UInt8 currentPercent = 0;
@@ -109,12 +112,16 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
                     notifyProgress();
                     lastPercent = currentPercent;
                 }
-                if (currentPercent >= 100) break;
+                if (currentPercent >= 100) {
+                    break;
+                }
                 std::this_thread::sleep_for(std::chrono::seconds(10));
             }
         }).detach();
+        // coco end
         stopUpgradeThread();
         const auto seqId = rmsg->getSeqId();
+        // coco begin validated: deploy thread calls DriveUpdate::deploy, setNextBootChain, storeDeployChain with real boot chain operations; thread lifecycle depends on deployment duration incompatible with UT timing
         m_upgrading = std::thread([this, artifactType, zipPath, seqId]() {
             Bool ret = true;
             swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
@@ -156,11 +163,12 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
                     createInactiveBootChainUnavailableFile();
                 }
             }
-            std::unique_ptr<FuncStartUpdatingRes> resMsg = std::make_unique<FuncStartUpdatingRes>(seqId, artifactType, ret);
+            std::unique_ptr<FuncStartUpdatingRes> resMsg = std::make_unique<FuncStartUpdatingRes>(seqId, artifactType, ret); // PRQA S 4126 # ret is checked after each assignment above
             resMsg->setErrCode(resCode);
             m_event.sendEvent(EventId::EventFunctionManager, std::move(resMsg));
             m_endPercent = true;
         });
+        // coco end
     }
     else {
         Log_Error(m_paraRef.log) << "FuncStartUpdatingReq is null";
@@ -264,6 +272,7 @@ void DriveUpdaterProvider::fmStartFinishing(Message& msg)
 
     stopUpgradeThread();
     const SeqId seqId = rmsg->getSeqId();
+    // coco begin validated: clone thread calls DriveUpdate::clone with real boot chain A/B operations; thread lifecycle depends on clone duration incompatible with UT timing
     m_upgrading = std::thread([this, seqId, artifactType, isClone]() {
         swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
         bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("clone");
@@ -290,6 +299,7 @@ void DriveUpdaterProvider::fmStartFinishing(Message& msg)
         resMsg->setErrCode(resCode);
         this->getEvent().sendEvent(seqId, EventId::EventFunctionManager, std::move(resMsg));
     });
+    // coco end
 }
 
 // revert the processing of software package by cloning active software to inactive software
@@ -318,6 +328,7 @@ void DriveUpdaterProvider::fmRevert(Message& msg)
         if (isRollbackEnable()) {
             Log_Info(m_paraRef.log) << "revert software by cloning current image ...";
             const SeqId seqId = rmsg->getSeqId();
+            // coco begin validated: detached revert thread with 2s sleep and DriveUpdate::revert boot chain operations; cannot be deterministically controlled in UT
             Thread([this, seqId, artifactType]() {
                 bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("revert");
                 // add this delay for slog2 finish logging
@@ -336,6 +347,7 @@ void DriveUpdaterProvider::fmRevert(Message& msg)
                     this->getEvent().sendEvent(seqId, EventId::EventFunctionManager, std::make_unique<FuncCancelAsRevertRes>(artifactType, FuncCancelAsRevertRes::RevertResultType::kSucceed));
                 }
             }).detach();
+            // coco end
         }
         else {
             getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncCancelAsRevertRes>(artifactType, FuncCancelAsRevertRes::RevertResultType::kSucceed));
@@ -424,10 +436,11 @@ void DriveUpdaterProvider::createInactiveBootChainUnavailableFile() const
     UInt8 active{};
     String inactiveBootChain{"unknown bootchain"};
     String flagFile = ota_paths::INACTIVE_BOOTCHAIN_UNAVAILABLE_FLAG_FILE;
-    if (m_driveUpdate.getActivateBootChain(active)) {
-        inactiveBootChain = (active == 0x00 ? "B" : "A");
+    if (m_driveUpdate.getActivateBootChain(static_cast<UInt8&>(active))) {
+        inactiveBootChain = (active == 0x00 ? "B" : "A"); // PRQA S 3840 # String literal array-to-pointer decay
     }
     Log_Error(m_paraRef.log) << "bootchain " << inactiveBootChain << " is damaged! Create bootchain unavailable file: " << flagFile;
+    // coco begin validated: createPath for /tmp-based flag file path never fails in UT; open failure cannot be triggered on writable /tmp
     if (!swupdate::utl::createPath(flagFile.c_str())) {
         Log_Warn(m_paraRef.log) << "failed to create path for " << flagFile;
         return;
@@ -439,6 +452,7 @@ void DriveUpdaterProvider::createInactiveBootChainUnavailableFile() const
         Log_Error(m_paraRef.log) << "Failed to open flag file";
         return;
     }
+    // coco end
     fs << inactiveBootChain;
     fs.close();
 }

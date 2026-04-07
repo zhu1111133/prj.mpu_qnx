@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -33,7 +34,11 @@ extern "C" {
 #define MON_I2C_TH		"cam_i2c"
 
 #define MON_GPIO_MAX		128U
+#ifdef RLC_SERDES_SUPPORT
 #define MON_WAIT_TIME_US	1500U*1000U
+#else
+#define MON_WAIT_TIME_US	2500U*1000U
+#endif
 #define REG_ADDR_LEN(type) ((type) == REG8_VAL8 ? 8 : 16)
 #define REG_DATA_LEN(type) ((type) == REG16_VAL16 ? 2 : 1)
 #define DIAG_REG_ADDR_LEN(type) ((DIAG_REGLEN(type)) == REG8_VAL8 ? 8 : 16)

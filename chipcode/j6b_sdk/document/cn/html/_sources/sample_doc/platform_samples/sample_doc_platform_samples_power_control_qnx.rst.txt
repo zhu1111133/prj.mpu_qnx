@@ -1,4 +1,4 @@
-power management sample
+Power Management Sample
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 功能概述
@@ -42,13 +42,15 @@ main域上下电及状态查询示例代码
         uint32 mainstatus = 0;
         uint32 try_time = 0;
 
+
         if (onoff == 0) {
-            // main域下电
-            Pmu_PerformMainDomainOff();
+            // Power down main domain
+            hb_PM_RequestSt(MAINSTATE_OFF_ST);
         } else {
-            // main域上电
-            Pmu_PerformMainDomainOn();
+            // Power up main domain
+            hb_PM_RequestSt(MAINSTATE_ON_ST);
         }
+
 
         // main域下电
         // 做一段时间的状态查询
@@ -126,16 +128,19 @@ main域上下电及状态查询示例代码
 MCU对Acore进行上下电接口及命令说明
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+
 .. code:: c
 
     // 需要包含的头文件
-    #include "Pmu.h"
+    #include "Power_Manager_Cust.h"
 
-    // 对Acore进行下电
-    Std_ReturnType Pmu_PerformMainDomainOff(void);
+    // main域下电
+    hb_PM_RequestSt(MAINSTATE_OFF_ST);
 
-    // 对Acore进行上电
-    Std_ReturnType Pmu_PerformMainDomainOn(void);
+    // main域上电
+    hb_PM_RequestSt(MAINSTATE_ON_ST);
+
+
 
 地平线版本中可使用如下命令：
 
@@ -221,9 +226,11 @@ J6X全部下电示例
 全部下电接口说明
 ~~~~~~~~~~~~~~~~~~~~~
 
+
 .. code:: c
 
     // 需要包含的头文件
-    #include "SystemPower.h"
+    #include "Power_Manager_Cust.h"
 
-    Std_ReturnType SysPower_Shutdown(void);
+    hb_PM_RequestSt(SYSSTATE_SHUTDOWN_ST);
+

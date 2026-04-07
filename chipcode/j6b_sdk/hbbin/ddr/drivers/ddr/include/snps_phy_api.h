@@ -26,7 +26,9 @@
 /*********************************************************************
  ***************************** Structures  ***************************
  *********************************************************************/
+#if defined(CONFIG_IORETENTION)
 int8_t ddrphy_get_ioretention_phy_reg_list(struct ddr_para_input* input, struct ddr_phy_offset_value* config);
+#endif
 
 int8_t ddrphy_get_phyinit_imem(struct ddr_para_input* input, struct ddr_phy_offset_value* config);
 int8_t ddrphy_get_phyinit_dmem(struct ddr_para_input* input, struct ddr_phy_offset_value* config);
@@ -47,7 +49,9 @@ int8_t ddrphy_get_phyinit_config_pll_fstrlock(struct ddr_para_input* input, stru
 int8_t ddrphy_get_phyinit_config_optimal_pll(struct ddr_para_input* input, struct ddr_phy_offset_value* config);
 
 #if defined(CONFIG_QUICKBOOT)
+#if !(defined(CONFIG_SIGIB) && !defined(CONFIG_DIAGNOSTIC))
 int8_t ddrphy_get_quickboot_imem(struct ddr_para_input* input, struct ddr_phy_offset_value* config);
+#endif
 int8_t ddrphy_get_quickboot_dmem(struct ddr_para_input* input, struct ddr_phy_offset_value* config);
 int8_t ddrphy_get_quickboot_str(struct ddr_para_input* input, struct ddr_phy_offset_value* config);
 int8_t ddrphy_get_quickboot_pub_reg_list(struct ddr_para_input* input, struct ddr_phy_offset_value* config);
@@ -86,14 +90,18 @@ extern const struct ddr_phy_offset_value init_5_6400_single_pie;
 extern const struct ddr_phy_offset_value phyinit_config_pll_fstrlock_lpddr5;
 extern const struct ddr_phy_offset_value phyinit_config_optimal_pll_lpddr5;
 
+#if defined(CONFIG_IORETENTION)
 extern const struct ddr_phy_offset_value ioretention_save_reg_list_dual_5_pair;
 extern const struct ddr_phy_offset_value ioretention_save_reg_list_single_5_pair;
+#endif
 
 extern const struct ddr_phy_offset_value phyinit_dmem_lpddr5_pair;
 extern const struct ddr_phy_offset_value phyinit_imem_lpddr5_pair;
 extern const struct ddr_phy_offset_value phyinit_str_lpddr5_pair;
 
+#if !(defined(CONFIG_SIGIB) && !defined(CONFIG_DIAGNOSTIC))
 extern const struct ddr_phy_offset_value quickboot_imem_lpddr5_pair;
+#endif
 extern const struct ddr_phy_offset_value quickboot_pub_reg_list_lpddr5_pair;
 extern const struct ddr_phy_offset_value quickboot_str_lpddr5_pair;
 extern const struct ddr_phy_offset_value quickboot_dmem_lpddr5_pair;

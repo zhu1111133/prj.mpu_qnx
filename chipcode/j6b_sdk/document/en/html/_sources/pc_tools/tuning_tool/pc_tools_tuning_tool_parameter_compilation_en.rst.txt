@@ -11,12 +11,10 @@ Open the control-tool utility and click on save static/dynamic calibration param
 
 |image9|
 
-The saved json parameters are named by default as `static-calibrations.json` and `dynamic-calibrations.json`. 
-Since these names are difficult to identifiable, renaming is required.
-For example, you can name them based on the module name + pattern count + imaging mode + module manufacturer + dynamic/static.json. 
-Customers can also name them according to their preferences. However, it's important to note that the naming should follow the format \*\_dynamic.json and \*\_static.json.
+The saved json parameters are named static-calibrations.json and dynamic-calibrations.json by default. Since the default names are not easily recognizable, it is recommended to rename them in the format of module name + number of patterns + output mode + module manufacturer + dynamic/static.json.
+Customers can also name them according to their own preferences, but they must end with _dynamic.json or _static.json.
 
-Parameter Compilation
+Compilation Process
 ------------------------
 
 Each version of the SDK provides a complete compilation tool. Execute 'make' in the directory hbre/camsys/libcam/src/tools/host_calibration/json2c to compile the j2cf tool, and then copy it to the directory hbre/camsys/libcam/src/tools/host_calibration/generate_lib.
@@ -30,7 +28,8 @@ Illustration of Compiled Files
 Parameter Deployment
 -----------------------
 
-After compilation, place the dynamic link library \*.so into the development board. When calib\_lname is not set or is empty, the system defaults to the tuning parameter library. If the user needs to use a custom tuning parameter library, modify the calib_lname field as shown in the figure.
+After compilation, place the dynamic link library \*.so into the development board. When calib\_lname is not set or is empty, the system defaults to the tuning parameter library.
+If users need to use a custom tuning parameter library, modify the calib\_lname field in hb_j6dev.json, as shown in the figure.
 
 |image11|
 

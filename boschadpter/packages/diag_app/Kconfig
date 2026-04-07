@@ -1,0 +1,37 @@
+menu "diag-app"
+
+config HB_PKG_DIAG_APP
+    depends on HB_COMP_VRTES
+    bool "Build package diag app"
+    default y
+
+config HB_PKG_DIAG_APP_USE_REMOTE
+    depends on HB_PKG_DIAG_APP
+    bool "Using remote packages"
+    default n
+
+config HB_PKG_DIAG_APP_VERSION
+    depends on HB_PKG_DIAG_APP
+    string "deb version"
+    default "1.0.0"
+
+config HB_PKG_DIAG_APP_DEV_DEB
+    depends on HB_PKG_DIAG_APP && !HB_PKG_DIAG_APP_USE_REMOTE
+    bool "dev-deb"
+    default y
+
+config HB_PKG_DIAG_APP_RUNTIME_DEB
+    depends on HB_PKG_DIAG_APP && !HB_PKG_DIAG_APP_USE_REMOTE
+    bool "runtime-deb"
+    default y
+
+config HB_PKG_DIAG_APP_SRC_TAR
+    depends on HB_PKG_DIAG_APP && !HB_PKG_DIAG_APP_USE_REMOTE
+    bool "src-tar"
+
+config HB_PKG_DIAG_APP_PATH
+    depends on HB_PKG_DIAG_APP && !HB_PKG_DIAG_APP_USE_REMOTE
+    string "Path to package diag app"
+    default "../../boschadpter/packages/diag_app"
+
+endmenu

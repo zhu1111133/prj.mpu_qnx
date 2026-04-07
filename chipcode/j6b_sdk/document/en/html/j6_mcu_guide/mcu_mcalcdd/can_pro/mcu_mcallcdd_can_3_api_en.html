@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.2.5. Integration Guide" href="mcu_mcallcdd_can_4_integration_en.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -348,7 +348,7 @@
         </li>
         <li class="md-nav__item"><a href="#interrupt-handling" class="md-nav__link">3.2.4.5. Interrupt Handling</a>
         </li>
-        <li class="md-nav__item"><a href="#excusive-zones" class="md-nav__link">3.2.4.6. Excusive Zones</a>
+        <li class="md-nav__item"><a href="#exclusive-zones" class="md-nav__link">3.2.4.6. Exclusive Zones</a>
         </li>
         <li class="md-nav__item"><a href="#error-classifications" class="md-nav__link">3.2.4.7. Error Classifications</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -550,6 +550,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -563,7 +570,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -598,14 +605,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -683,7 +697,7 @@
         </li>
         <li class="md-nav__item"><a href="#interrupt-handling" class="md-nav__link">3.2.4.5. Interrupt Handling</a>
         </li>
-        <li class="md-nav__item"><a href="#excusive-zones" class="md-nav__link">3.2.4.6. Excusive Zones</a>
+        <li class="md-nav__item"><a href="#exclusive-zones" class="md-nav__link">3.2.4.6. Exclusive Zones</a>
         </li>
         <li class="md-nav__item"><a href="#error-classifications" class="md-nav__link">3.2.4.7. Error Classifications</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -724,7 +738,7 @@ File</strong></p></th>
 <td><p>Can_ControllerStateType</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p>Can_GenralTypes.h</p></td>
+<td><p>Can_GeneralTypes.h</p></td>
 <td><p>Can_ErrorStateType</p></td>
 </tr>
 <tr class="row-even"><td></td>
@@ -831,7 +845,7 @@ via:</strong></p></td>
 <td><p>–</p></td>
 </tr>
 <tr class="row-even"><td></td>
-<td><p>uint8*</p></td>
+<td><p>uint8 *</p></td>
 <td><p>sdu</p></td>
 <td><p>–</p></td>
 </tr>
@@ -1006,7 +1020,7 @@ L-PDU</p></td>
 Object Range</p></td>
 </tr>
 <tr class="row-odd"><td></td>
-<td><p>uint8*</p></td>
+<td><p>uint8 *</p></td>
 <td><p>Co
 ntrol
 lerId</p></td>
@@ -1023,7 +1037,7 @@ data
 structure
 which
 clearly
-provides an
+provides a
 Hardware
 Object
 Handle
@@ -1202,7 +1216,7 @@ Name</strong></p></th>
 <td colspan="2"><p>void
 Can_Init(
 const
-Can_ConfigType*
+Can_ConfigType *
 Config
 )</p></td>
 </tr>
@@ -1271,7 +1285,7 @@ Name</strong></p></th>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>void
 Can_GetVersionInfo(
-Std_VersionInfoType*
+Std_VersionInfoType *
 versioninfo
 )</p></td>
 </tr>
@@ -1638,7 +1652,7 @@ Name</strong></p></th>
 <td colspan="2"><p>Std_ReturnTypeCan_GetControllerErrorState(
 uint8
 ControllerId,
-Can_ErrorStateType*
+Can_ErrorStateType *
 ErrorStatePtr
 )</p></td>
 </tr>
@@ -1721,7 +1735,7 @@ Name</strong></p></th>
 Can_GetControllerMode(
 uint8
 Controller,
-Can_ControllerStateType*
+Can_ControllerStateType *
 ControllerModePtr
 )</p></td>
 </tr>
@@ -1805,7 +1819,7 @@ Name</strong></p></th>
 Can_GetControllerRxErrorCounter(
 uint8
 ControllerId,
-uint8*
+uint8 *
 RxErrorCounterPtr
 )</p></td>
 </tr>
@@ -1921,7 +1935,7 @@ Name</strong></p></th>
 Can_GetControllerTxErrorCounter(
 uint8
 ControllerId,
-uint8*
+uint8 *
 TxErrorCounterPtr
 )</p></td>
 </tr>
@@ -2037,7 +2051,7 @@ Name</strong></p></th>
 Can_HwHandleType
 Hth,
 const
-Can_PduType*
+Can_PduType *
 PduInfo
 )</p></td>
 </tr>
@@ -2106,8 +2120,7 @@ CAN
 message
 to CanDrv
 for
-tran
-smission.</p></td>
+transmission.</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Available
 via</strong></p></td>
@@ -2137,7 +2150,7 @@ Name</strong></p></th>
 uint8 Hrh,
 Can_IdType CanId,
 uint8 CanDataLegth,
-const uint8*
+const uint8 *
 CanSduPtr
 )</p></td>
 </tr>
@@ -2216,7 +2229,7 @@ Name</strong></p></th>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>void
 Can_MainFunction_Write(
-Void
+void
 )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service
@@ -2254,7 +2267,7 @@ Name</strong></p></th>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>void
 Can_MainFunction_Read(
-Void
+void
 )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service
@@ -2269,7 +2282,7 @@ Id[hex]</strong></p></td>
 <tr class="row-odd"><td><p><strong>Description</strong></p></td>
 <td colspan="2"><p>Returns the value of
 the specified CAN
-channel.This function
+channel. This function
 performs the polling
 of RX indications when
 CAN_RX_PROCESSING is
@@ -2294,7 +2307,7 @@ Name</strong></p></th>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>void
 Can_MainFunction_BusOff(
-Void
+void
 )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service
@@ -2332,7 +2345,7 @@ Name</strong></p></th>
 <tr class="row-even"><td><p><strong>Syntax</strong></p></td>
 <td colspan="2"><p>void
 Can_MainFunction_Mode(
-Void
+void
 )</p></td>
 </tr>
 <tr class="row-odd"><td><p><strong>Service
@@ -2432,16 +2445,16 @@ CAN5_ORED_8_127_MB_IRQHandler();</p></td>
 </tbody>
 </table>
 </section>
-<section id="excusive-zones">
-<h2 id="excusive-zones"><span class="section-number">3.2.4.6. </span>Excusive Zones<a class="headerlink" href="#excusive-zones" title="Link to this heading">¶</a></h2>
-<p>The CAN driver requires users to handle excusive zones based on the actual deployment scenario.
+<section id="exclusive-zones">
+<h2 id="exclusive-zones"><span class="section-number">3.2.4.6. </span>Exclusive Zones<a class="headerlink" href="#exclusive-zones" title="Link to this heading">¶</a></h2>
+<p>The CAN driver requires users to handle exclusive zones based on the actual deployment scenario.
 Functions for handling these sections are already called within the driver, but the handling mechanism needs to be defined by the user.</p>
 <p><strong>SchM_Enter_Can_ExclusiveZone_00</strong></p>
 <p><strong>SchM_Exit_Can_ExclusiveZone_00</strong></p>
-<p>In the function <cite>Can_DisableControllerInterrupts</cite>, excusive zones protect the variable <cite>Can_DisableInterruptLevel</cite>.</p>
+<p>In the function <cite>Can_DisableControllerInterrupts</cite>, exclusive zones protect the variable <cite>Can_DisableInterruptLevel</cite>.</p>
 <p><strong>SchM_Enter_Can_ExclusiveZone_01</strong></p>
 <p><strong>SchM_Exit_Can_ExclusiveZone_01</strong></p>
-<p>In the function <cite>Can_EnableControllerInterrupts</cite>, excusive zones protect the variable <cite>Can_DisableInterruptLevel</cite>.</p>
+<p>In the function <cite>Can_EnableControllerInterrupts</cite>, exclusive zones protect the variable <cite>Can_DisableInterruptLevel</cite>.</p>
 </section>
 <section id="error-classifications">
 <h2 id="error-classifications"><span class="section-number">3.2.4.7. </span>Error Classifications<a class="headerlink" href="#error-classifications" title="Link to this heading">¶</a></h2>
@@ -2566,7 +2579,7 @@ is lost</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

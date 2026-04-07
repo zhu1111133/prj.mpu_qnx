@@ -22,7 +22,6 @@ function selecte_config
 	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
 		export KCFLAGS="${KCFLAGS} -DPART_BUILD_WITH_KMS_KEYS"
 	fi
-
 	if [ "${HR_TARGET_MODE}" == "release" ]; then
 		if [ "$HR_BASE_BOARD_TYPE" = "mpc4" ]
 		then

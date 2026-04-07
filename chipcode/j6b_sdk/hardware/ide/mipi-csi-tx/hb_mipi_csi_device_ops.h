@@ -52,8 +52,8 @@ int32_t mipi_csi_dev_unregister(struct mipi_csi_dev_priv_s *priv);
 int32_t mipi_csi_clock_configure(struct mipi_csi_dev_priv_s *priv, struct clk* clk, uint64_t freq);
 uint32_t mipi_csi_dev_get_ipi_fifo_status(int32_t port, void *regbase);
 uint32_t mipi_csi_dev_get_idi_fifo_status(int32_t port, void *regbase);
-#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
-void mipi_csi_dev_cmm_ctrl(uint32_t id, uint32_t on_off);
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
+void mipi_csi_dev_cmm_assert_ctrl(uint32_t id, uint32_t on_off);
 #endif
 extern struct mipi_csi_device_ops mipi_csi_dev_ops;
 #endif //HB_MIPI_CSI_DEVICE_OPS_H

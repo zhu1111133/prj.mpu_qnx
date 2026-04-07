@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
 * COPYRIGHT NOTICE
 * Copyright 2019 Horizon Robotics.
@@ -1099,7 +1100,18 @@ static int32_t max96722_pipe_config(deserial_info_t *deserial_if, pipe_info_t *p
 					deserial_if->index, deserial_if->deserial_name);
 				return -RET_ERROR;
 			}
-			pdata_pipe_copy[3] = PIPE_MAP_TO_CSI1;
+			if(i < 2)
+			{
+				pdata_pipe_copy[3] = PIPE_MAP_TO_CSI1;
+			}
+			else if((i < 4) && (i >= 2))
+			{
+				pdata_pipe_copy[3] = PIPE_MAP_TO_CSI2;
+			}
+			else
+			{
+				vin_err("cannot find pipe:%d \n", i);
+			}
 			ret = vin_write_array(deserial_if->bus_num, deserial_if->deserial_addr,
 							REG16_VAL8, setting_size, pdata_pipe_copy);
 			if (ret < 0) {
@@ -1143,14 +1155,14 @@ static int32_t max96722_pipe_config(deserial_info_t *deserial_if, pipe_info_t *p
 		}
 	}
 	/* superframe if 4a_2x2/4b_2x2 */
-	if (phy_mode >= 2U) {
-		ret = max96722_pipe_con_config(deserial_if);
-		if (ret < 0) {
-			vin_err("deserial%d %s pipe con config fail\n",
-				deserial_if->index, deserial_if->deserial_name);
-			return ret;
-		}
-	}
+	// if (phy_mode >= 2U) {
+	// 	ret = max96722_pipe_con_config(deserial_if);
+	// 	if (ret < 0) {
+	// 		vin_err("deserial%d %s pipe con config fail\n",
+	// 			deserial_if->index, deserial_if->deserial_name);
+	// 		return ret;
+	// 	}
+	// }
 	ret = hb_vin_i2c_write_reg16_data8(deserial_if->bus_num, deserial_if->deserial_addr,
 					   PIPE_ENABLE_REG, val);
 	if (ret < 0)
@@ -1177,7 +1189,7 @@ static int32_t deserializer_stream_on(deserial_info_t *max96722_info, uint32_t p
 	int32_t ret = RET_OK;
 	int32_t setting_size;
 	uint32_t *pdata = NULL;
-	uint32_t phy_type;
+	uint32_t phy_type, phy_mode;
 
 	if (max96722_addr_check(max96722_info->deserial_addr) < 0) {
 		vin_dbg("deserial%d %s addr 0x%02x invalid\n",
@@ -1186,16 +1198,29 @@ static int32_t deserializer_stream_on(deserial_info_t *max96722_info, uint32_t p
 	}
 
 	phy_type = DES_LANE_MODE_CPHY(max96722_info->lane_mode);
-	if ((max96722_info->deserial_attr & DES_ATTR_FORCEON_DISABLE) || (phy_type != 0)) {
-		setting_size = sizeof(max96722_stream_on_setting) / sizeof(uint32_t) / 3;
-		pdata = max96722_stream_on_setting;
-	} else {
+	phy_mode = DES_LANE_MODE_MODE(max96722_info->lane_mode);
+	if(phy_mode >= 2) {
+		if (phy_type == 0)
+			max96722_info->deserial_attr &= ~(DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE);
+		else
+			max96722_info->deserial_attr |= DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE;
+	}
+	// 4+2x2 mode, deafult force enable
+	// dphy, DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE=0, set force streamon(default)
+	// cphy, DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE=1, set force streamon
+	// Otherwise, set normal streamon
+	if(((phy_type == 0) && ((max96722_info->deserial_attr & DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE) == 0)) ||
+		((phy_type != 0) && ((max96722_info->deserial_attr & DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE) != 0))) {
+
 		setting_size = sizeof(max96722_force_stream_on_setting) / sizeof(uint32_t) / 3;
 		pdata = max96722_force_stream_on_setting;
 		/* force only once */
 		ret = hb_vin_i2c_read_reg16_data8(max96722_info->bus_num, max96722_info->deserial_addr, pdata[0]);
 		if ((ret >= 0) && (ret & pdata[1]) == pdata[2])
 			return RET_OK;
+	} else {
+		setting_size = sizeof(max96722_stream_on_setting) / sizeof(uint32_t) / 3;
+		pdata = max96722_stream_on_setting;
 	}
 	ret = vin_i2c_bit_array_write8(max96722_info->bus_num, max96722_info->deserial_addr,
 			      REG_WIDTH_16bit, setting_size, pdata);
@@ -1219,7 +1244,8 @@ static int32_t deserializer_stream_off(deserial_info_t *max96722_info, uint32_t 
 	}
 
 	phy_type = DES_LANE_MODE_CPHY(max96722_info->lane_mode);
-	if ((max96722_info->deserial_attr & DES_ATTR_FORCEON_DISABLE) || (phy_type != 0)) {
+	if (((phy_type == 0) && ((max96722_info->deserial_attr & DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE) != 0)) ||
+		((phy_type != 0) && ((max96722_info->deserial_attr & DES_ATTR_FORCEON_DPHY_DISABLE_CPHY_ENABLE) == 0))) {
 		setting_size = sizeof(max96722_stream_off_setting) / sizeof(uint32_t) / 2;
 		pdata = max96722_stream_off_setting;
 	} else if (max96722_info->deserial_attr & DES_ATTR_FORCEOFF_ENABLE) {

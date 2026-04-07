@@ -706,7 +706,7 @@ void acamera_isp_ctx_process_interrupt(acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr
 			module_mcfe_usecase_check_out_buffer(&(acamera_isp_ctx_ptr->fsmgr.mcfe_fsm.usecase_cfg));
 		}
 
-		if (HB_TRUE == p_isp_ctx->isp_attr.isp_sw_ctrl.ctx_buf_en) {
+		if (HB_TRUE == (p_isp_ctx->isp_attr.isp_sw_ctrl.ctx_buf_en & 0xffffu)) {
 			isp_dump_context(acamera_isp_ctx_ptr->hw_id, acamera_isp_ctx_ptr->slot_id, ACAMERA_IRQ_BE_FRAME_START);
 		}
 	}
@@ -848,7 +848,7 @@ void acamera_isp_ctx_process_interrupt(acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr
 				acamera_isp_ctx_fsm_update_hw(acamera_isp_ctx_ptr);
 			}
 		} else if(SCHED_MODE_PASS_THRU == p_hw_ctx->sched_mode){
-			if (HB_TRUE == p_isp_ctx->isp_attr.isp_sw_ctrl.ctx_buf_en
+			if (HB_TRUE == (p_isp_ctx->isp_attr.isp_sw_ctrl.ctx_buf_en & 0xffffu)
 				&& SAFETY_STATUS_START != p_hw_ctx->runtime_bist_status) {
 				isp_dump_context(acamera_isp_ctx_ptr->hw_id, acamera_isp_ctx_ptr->slot_id, ACAMERA_IRQ_BE_FRAME_END);
 			}
@@ -872,7 +872,8 @@ void acamera_isp_ctx_process_interrupt(acamera_isp_ctx_ptr_t acamera_isp_ctx_ptr
 			}
 		}
 		#else
-		if (HB_TRUE == p_isp_ctx->isp_attr.isp_sw_ctrl.ctx_buf_en && p_hw_ctx->sched_mode == SCHED_MODE_PASS_THRU) {
+		if (HB_TRUE == (p_isp_ctx->isp_attr.isp_sw_ctrl.ctx_buf_en & 0xffffu)
+				&& p_hw_ctx->sched_mode == SCHED_MODE_PASS_THRU) {
 			isp_dump_context(acamera_isp_ctx_ptr->hw_id, acamera_isp_ctx_ptr->slot_id, ACAMERA_IRQ_BE_FRAME_END);
 		}
 		if (SCHED_MODE_PASS_THRU != p_hw_ctx->sched_mode) {

@@ -361,6 +361,10 @@ static int32_t ipc_channel_rx(int32_t instance, int32_t chan_id, int32_t budget)
 		pool = &chan->pools[bd.pool_id];
 		buf_addr = pool->data_remote_addr +
 				((uint64_t)bd.buf_id * (uint64_t)pool->buf_size);
+#if defined OPEN_INLINE_ECC
+		//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
+		xthal_dcache_region_invalidate((void *)buf_addr, bd.data_size);
+#endif
 		//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 		chan->recv_callback((uint8_t *)(chan->userdata), instance, chan->id,
 				(uint8_t *)buf_addr, bd.data_size);
@@ -486,6 +490,7 @@ static int32_t ipc_buf_pool_match(struct ipc_shm_pool *pool, int32_t pool_id)
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t ipc_buf_pool_init(int32_t instance, int32_t chan_id, int32_t pool_id,
 		uint64_t local_shm, uint64_t remote_shm,
 		uint64_t data_local_shm, uint64_t data_remote_shm,
@@ -654,6 +659,7 @@ static void ipc_buf_chan_match( struct ipc_ring *push_ring,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 static int32_t ipc_shm_channel_init(int32_t instance, int32_t chan_id,
 		uint64_t local_shm, uint64_t remote_shm,
 		uint64_t data_local_shm, uint64_t data_remote_shm,
@@ -804,6 +810,7 @@ static uint32_t get_chan_data_memmap_size(int32_t instance, int32_t chan_id)
 
 	return size;
 }
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 static int32_t init_instance_shm(int32_t instance,
 	struct ipc_instance_cfg *cfg)
@@ -965,6 +972,7 @@ static int32_t init_instance_shm(int32_t instance,
  * @callergraph
  * @design
  */
+//coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 int32_t ipc_shm_init_instance(int32_t instance,
 	const struct ipc_instance_cfg *cfg)
 {
@@ -1388,7 +1396,9 @@ int32_t ipc_shm_tx(int32_t instance, int32_t chan_id, void *buf, size_t size)
 		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
 		goto err2;
 	}
-
+#if defined OPEN_INLINE_ECC
+	xthal_dcache_region_writeback(buf, size);
+#endif
 	pool = &chan->pools[pool_id];
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
 	bd.buf_id = (uint16_t) (((uint64_t) buf - pool->data_local_addr) / pool->buf_size);

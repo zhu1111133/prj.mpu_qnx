@@ -50,6 +50,9 @@ parameters:
   #       fast_variants: ["nightly_1box", "nightly_2box"]
   - name: VARIANT
     type: object
+  - name: workflowExecutionDynamicJobs
+    type: object
+    default: ['workflowsDemandPoolOnly','workflowsDemandAgentName','workflowsDemandTbVariant','workflowsDemandAzureVm']
 
 stages:
 - ${{ if eq(parameters.VARIANT.taco.gtest.enabled, 'true') }}:
@@ -60,3 +63,4 @@ stages:
   - template: /.pipelines/lib/custom/stages/taco/taco_fast.yml
     parameters:
       VARIANT: ${{ parameters.VARIANT}}
+      workflowExecutionDynamicJobs: ${{ parameters.workflowExecutionDynamicJobs }}

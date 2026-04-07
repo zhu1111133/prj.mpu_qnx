@@ -41,6 +41,7 @@ static inline void os_write_register(uint8_t *addr, uint32_t val)
 
 int mbox_framework_api_init(void);
 int32_t mbox_chan_irq_register(uint32_t mbox_id, struct of_phandle_args *spec);
+int32_t mbox_chan_irq_unregister(struct mbox_chan *chan);
 int mbox_controller_register(struct mbox_controller *mbox);
 void mbox_chan_received_data(struct mbox_chan *chan, void *mssg);
 void mbox_chan_txdone(struct mbox_chan *chan, int r);
@@ -49,5 +50,6 @@ void mbox_free_channel(struct mbox_chan *chan);
 int mbox_send_message(struct mbox_chan *chan, void *mssg);
 int mbox_flush(struct mbox_chan *chan, unsigned long timeout);
 int32_t hb_pl320_probe(struct platform_device *pdev);
+int32_t hb_pl320_remove(struct platform_device *pdev);
 
 #endif /*MBOX_OS__H*/

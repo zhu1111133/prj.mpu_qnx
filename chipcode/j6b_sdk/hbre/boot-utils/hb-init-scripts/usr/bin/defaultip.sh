@@ -4,6 +4,8 @@ dec2hex(){
 	printf "0x%x" $1
 }
 
+update-alternatives --set iptables /usr/sbin/iptables-legacy
+
 netlist="eth0 eth1 eth2 eth3 eth4 eth5"
 for net in $netlist; do
 	if [ -e /sys/class/net/$net ]; then

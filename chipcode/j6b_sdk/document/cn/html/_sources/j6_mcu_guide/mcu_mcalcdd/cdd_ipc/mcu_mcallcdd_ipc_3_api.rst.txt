@@ -256,7 +256,7 @@ Ipc_CheckRemoteCoreReady
 +-----------------------+----------------------+--------------------------------+
 |                       |                      | IPC_E_INSTANCE_NOT_READY_ERROR |
 |                       |                      | : remote core                  |
-|                       |                      | is Not ready                   |
+|                       |                      | is not ready                   |
 +-----------------------+----------------------+--------------------------------+
 |                       |                      | IPC_E_CHANNEL_NOT_OPEN:        |
 |                       |                      | Instance is not open           |
@@ -364,8 +364,8 @@ Ipc_PollMsg
 |                       |                      | IPC_E_CHANNEL_NOT_OPEN:     |
 |                       |                      | Instance is not open        |
 +-----------------------+----------------------+-----------------------------+
-|                       |                      | IPC_E_NO_DATA_TO_RECEIVE_ER |
-|                       |                      | ROR:                        |
+|                       |                      | IPC_E_NO_DATA_TO_RECEIVE_E\ |
+|                       |                      | RROR:                       |
 |                       |                      | No data to be received      |
 +-----------------------+----------------------+-----------------------------+
 | **Description**       | poll message If the Instance does not              |
@@ -409,7 +409,7 @@ Ipc_OpenInstance
 |                       |                      | IPC_E_PARAM_ERROR           |
 |                       |                      | param is illegal            |
 +-----------------------+----------------------+-----------------------------+
-| **Description**       | Open a Instance pointed to by ID.                  |
+| **Description**       | Open an Instance pointed to by ID.                 |
 +-----------------------+----------------------+-----------------------------+
 | **Available via**     | Ipc.h                |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -449,7 +449,7 @@ Ipc_CloseInstance
 |                       |                      | IPC_E_PARAM_ERROR           |
 |                       |                      | param is illegal            |
 +-----------------------+----------------------+-----------------------------+
-| **Description**       | close a Instance pointed to by ID                  |
+| **Description**       | Close an Instance pointed to by ID                 |
 +-----------------------+----------------------+-----------------------------+
 | **Available via**     | Ipc.h                |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -475,9 +475,9 @@ Ipc_GetFreeBuffs
 +-----------------------+----------------------+-----------------------------+
 | **Reentrancy**        | Reentrant                                          |
 +-----------------------+----------------------+-----------------------------+
-| **Parameters(in)**    | InstanceId           | Instance id                 |
-|                       | ChanId               | Channel id                  |
-|                       | Size                 | buf size                    |
+| **Parameters(in)**    | InstanceId,          | Instance id,                |
+|                       | ChanId,              | Channel id,                 |
+|                       | Size                 | Buf size                    |
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(inout)** | None                 |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -532,7 +532,7 @@ Ipc_FreeRemoteBuffs
 | **Return value**      | Std_ReturnType       | E_OK: success               |
 +-----------------------+----------------------+-----------------------------+
 |                       |                      | IPC_E_NO_MEMORY_ERROR       |
-|                       |                      | mem poll is full            |
+|                       |                      | memory poll is full         |
 +-----------------------+----------------------+-----------------------------+
 |                       |                      | IPC_E_PARAM_ERROR:          |
 |                       |                      | param err.                  |

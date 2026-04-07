@@ -1491,7 +1491,7 @@ static s32 cim_stl_clear_cb(void *dev, struct diag_cb_info* cb_info)
 	vio_selfcheck_complete(&cim->stl, err_code);
 	vio_info("%s: cim%d ecode%d done\n", __func__, cim->hw_id, info.fchm_err_code);
 
-	return 0;
+	return ret;
 }
 
 /**

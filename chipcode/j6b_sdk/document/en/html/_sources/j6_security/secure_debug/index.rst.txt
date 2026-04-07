@@ -6,4 +6,4 @@ Secure Debug
 .. toctree::
    :caption: Contents:
 
-   ./j6_security_secure_debug_qnx_en.rst
+   ./j6_security_secure_debug_en.rst

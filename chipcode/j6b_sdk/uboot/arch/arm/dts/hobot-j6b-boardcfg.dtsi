@@ -30,7 +30,7 @@
 			version = "V1.0";
 			pcie_mode = "rc";
 			fdt_feat = "hobot-j6b-mpc4-1b-b0";
-			pxe_label = "j6b-mpc4-1b-b0-kernel";
+			pxe_label = "j6b-mpc4-1b-b2-kernel";
 			bootsrc = "emmc";
 		};
 		
@@ -54,7 +54,7 @@
 			version = "V1.0";
 			pcie_mode = "rc";
 			fdt_feat = "hobot-j6b-mpc4-2b-b0";
-			pxe_label = "j6b-mpc4-2b-b1-b2-kernel";
+			pxe_label = "j6b-mpc4-2b-b1-kernel";
 			bootsrc = "emmc";
 		};
 
@@ -66,7 +66,7 @@
 			version = "V1.0";
 			pcie_mode = "rc";
 			fdt_feat = "hobot-j6b-mpc4-2b-b0";
-			pxe_label = "j6b-mpc4-2b-b1-b2-kernel";
+			pxe_label = "j6b-mpc4-2b-b2-kernel";
 			bootsrc = "emmc";
 		};
 
@@ -90,10 +90,10 @@
 			version = "V1.0";
 			pcie_mode = "rc";
 			fdt_feat = "hobot-j6b-mpc4-2b-b0";
-			pxe_label = "j6b-mpc4-2bb-svc-kernel";
+			pxe_label = "j6b-mpc4-2bb-b2-svc-kernel";
 			bootsrc = "emmc";
 		};
-
+		
 		j6b_mpc4_2b_b2_chery1 {
 			u-boot,dm-spl;
 			boardid = <0x0000CC1>;
@@ -102,7 +102,7 @@
 			version = "V1.0";
 			pcie_mode = "rc";
 			fdt_feat = "hobot-j6b-mpc4-2b-b0";
-			pxe_label = "j6b-mpc4-2b-b1-b2-kernel";
+			pxe_label = "j6b-mpc4-2b-b2-kernel";
 			bootsrc = "emmc";
 		};
 
@@ -114,7 +114,7 @@
 			version = "V1.0";
 			pcie_mode = "rc";
 			fdt_feat = "hobot-j6b-mpc4-2b-b0";
-			pxe_label = "j6b-mpc4-2b-b1-b2-kernel";
+			pxe_label = "j6b-mpc4-2b-b2-kernel";
 			bootsrc = "emmc";
 		};
 	};

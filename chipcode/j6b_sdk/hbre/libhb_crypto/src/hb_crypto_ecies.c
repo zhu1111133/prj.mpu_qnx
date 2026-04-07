@@ -1,7 +1,9 @@
-// SPDX-License-Identifier: BSD-2-Clause
-/*
- * Copyright (c) 2023, Horizon.ai Limited
- */
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/*************************************************************************
+ *                     COPYRIGHT NOTICE
+ *            Copyright 2022-2023 Horizon Robotics, Inc.
+ *                   All rights reserved.
+ *************************************************************************/
 
 /**
  * @file hb_crypto_akcipher.c

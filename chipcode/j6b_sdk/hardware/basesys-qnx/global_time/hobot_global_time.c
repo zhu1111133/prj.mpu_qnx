@@ -268,6 +268,12 @@ static int32_t hb_globaltime_probe(struct platform_device *pdev)
 
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+	if (res == NULL) {
+		osal_pr_err("Failed to get io resource\n");
+		ret = -ENOMEM;;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto fail;
+	}
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 	hw_ts_sel_reg = (void *)mmap_device_io(res->end - res->start, (uint64_t)res->start);
 	if (IS_ERR(hw_ts_sel_reg)) {
@@ -277,6 +283,12 @@ static int32_t hb_globaltime_probe(struct platform_device *pdev)
 	}
 
 	res = platform_get_resource(pdev, IORESOURCE_MEM, 1);
+	if (res == NULL) {
+		osal_pr_err("Failed to get io resource\n");
+		ret = -ENOMEM;;
+		//coverity[misra_c_2012_rule_15_1_violation:SUPPRESS], ## violation reason SYSSW_V_15.1_01
+		goto fail;
+	}
 	//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_03
 	gmac_index_sel_reg = (void *)mmap_device_io(res->end - res->start, (uint64_t)res->start);
 	if (IS_ERR(gmac_index_sel_reg)) {
@@ -346,6 +358,7 @@ int main(int argc, char **argv)
 	char path[128];
 	struct platform_device *pdev = NULL;
 
+	//coverity[cert_err33_c_violation:SUPPRESS], ## violation reason SYSSW_V_CERTC_err33_01
 	snprintf(path, sizeof(path), "/sys/devices/platform/soc/soc:globaltime/");
 	pdev = qnx_drv_register_device_sysfs(NULL, "hobot,globaltime", hb_globaltime_probe, path);
 	if (pdev != NULL) {

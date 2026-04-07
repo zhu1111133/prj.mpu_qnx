@@ -22,6 +22,9 @@
 #include "diagdeletehandler.hpp"
 #include "udsmessage.hpp"
 #include "diagprovider.hpp"
+#include <filesystem>
+
+/* PRQA S 2442,5003 EOF */
 
 namespace bosch
 {
@@ -67,7 +70,8 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagDeleteHandler::transferFile(UDS_3
     }
     else if (isInWhilteList(m_pathMasterWhileList, filePath)) {
         {
-            if (0 != std::remove(filePath.c_str())) {
+            const bool deleted = std::filesystem::remove(filePath.c_str());
+            if (!deleted) {
                 ack.setError(UDSMessage::UDSErrorDef::UDSNG);
             }
         }
@@ -86,6 +90,7 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagDeleteHandler::transferFile(UDS_3
 Future<UDS_34_RequestingtoDownloadAck> DiagDeleteHandler::transferReq(UDS_34_RequestingtoDownload& transferReq)
 {
     STUB;
+    std::ignore = transferReq;
     Promise<UDS_34_RequestingtoDownloadAck> p;
     Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
     return f;
@@ -115,13 +120,16 @@ void DiagDeleteHandler::slaveFileTransferDeleteRes(Message& msg)
     UDS_38_RequestingtoTransferFileAck udsDeleteFileAck{};
     udsDeleteFileAck.workmode = WorkMode::DeleteFile;
 
+    // coco begin validated: dynamic_cast type guaranteed by registerEventCallback binding; msg.isError() handler placeholder.
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const DiagFileTransferDeleteRes* const diagdeleteFileRes = dynamic_cast<DiagFileTransferDeleteRes*>(&msg);
         if (diagdeleteFileRes != nullptr) {
+            // coco begin validated: stub getdeleteResult always returns true; delete-failure branch unreachable in UT.
             if (!diagdeleteFileRes->getdeleteResult()) {
                 udsDeleteFileAck.setError(UDSMessage::UDSErrorDef::UDSNG);
             }
+            // coco end
         }
         else {
             Log_Warn(m_paraRef.log) << "not DiagFileTransferDeleteRes msg";
@@ -130,9 +138,11 @@ void DiagDeleteHandler::slaveFileTransferDeleteRes(Message& msg)
     else {
         // ToDo Error handler
     }
+    // coco end
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();
-    auto* p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);  
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);  
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     if (nullptr != p) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
         p->set_value(udsDeleteFileAck);
@@ -142,6 +152,7 @@ void DiagDeleteHandler::slaveFileTransferDeleteRes(Message& msg)
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 
 /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */

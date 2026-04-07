@@ -61,11 +61,11 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="8.3. VPM Configuration" href="j6_media_debug_vio_config_video_scenario_vpm_en.html" />
-    <link rel="prev" title="8.1. Video Channel" href="j6_media_debug_vio_config_video_scenario_overview_en.html" />
+    <link rel="prev" title="8.1. Video Channel Overview" href="j6_media_debug_vio_config_video_scenario_overview_en.html" />
   
    
 
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -193,7 +193,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -273,7 +273,7 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_media_debug_vio_config_video_scenario_overview_en.html" class="md-nav__link">8.1. Video Channel</a>
+      <a href="j6_media_debug_vio_config_video_scenario_overview_en.html" class="md-nav__link">8.1. Video Channel Overview</a>
       
     
     </li>
@@ -425,7 +425,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -460,14 +460,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -540,7 +547,7 @@
 <p>This chapter provides a detailed introduction to the JSON configuration used by VIN, including the general configuration of each module in the framework and the customized configuration implemented in each Sensor library, to facilitate user configuration (all are explicit configurations by default).</p>
 <section id="overview">
 <h2 id="overview"><span class="section-number">8.2.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
-<p>The J6X platform has restructured the camera library to some extent and encapsulated support for the JSON configuration method used in the original VAPI.</p>
+<p>The J6X platform has restructured the camera library to some extent and encapsulated support for the JSON configuration method used in the original VAPI. The function <a class="reference internal" href="../../api/media_api/api_media_video_en.html#id3"><span class="std std-ref">hb_cam_init</span></a> remains available:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="nf">hb_cam_init</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">cfg_index</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">cfg_file</span><span class="p">);</span>
 </pre></div>
 </div>
@@ -558,7 +565,7 @@
 <h2 id="j5-vin-configuration"><span class="section-number">8.2.2. </span>J5 VIN Configuration<a class="headerlink" href="#j5-vin-configuration" title="Link to this heading">¶</a></h2>
 <p>The J5 VIN setup involves three JSON files with the following structure:</p>
 <blockquote>
-<div><p><a class="reference internal" href="../../_images/image410.png"><img alt="image3" src="../../_images/image410.png" style="width: 11.50394in; height: 7.74in;"/></a></p>
+<div><p><img alt="image3" src="../../_images/image43.png"/></p>
 </div></blockquote>
 <ul class="simple">
 <li><p>Camera Main Configuration: e.g., hb_j5dev.json.</p>
@@ -585,9 +592,9 @@ cfg_file specifies this JSON file. cfg_index specifies the config_# used.</p></l
 <h2 id="j6x-vin-configuration"><span class="section-number">8.2.3. </span>J6X VIN Configuration<a class="headerlink" href="#j6x-vin-configuration" title="Link to this heading">¶</a></h2>
 <p>Basic Structure: The main design inherits from J5 but with some modifications:</p>
 <blockquote>
-<div><p><a class="reference internal" href="../../_images/image510.png"><img alt="image4" src="../../_images/image510.png" style="width: 11.50394in; height: 6.559in;"/></a></p>
+<div><p><img alt="image4" src="../../_images/image53.png"/></p>
 </div></blockquote>
-<p>Configuration File Structure: All the main configuration supports direct text <cite>{}</cite> configurations or specifying a <code class="docutils literal notranslate"><span class="pre">.json</span> <span class="pre">path</span></code> .</p>
+<p>Configuration File Structure: All the main configuration supports direct text <cite>{}</cite> configurations or specifying a <cite>.json</cite> path.</p>
 <div class="highlight-JSON notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// "config_0" : {   // Optional, use of compatible</span>
 <span class="w">        </span><span class="nt">"global"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"global.json"</span><span class="w"> </span><span class="p">{</span>
@@ -899,7 +906,7 @@ settings, with additional environmental variable configuration under <cite>env</
 <span class="w">            </span><span class="nt">"CAM_DEBUG_LEVEL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">         </span><span class="c1">// DEBUG feature configuration: numeric, use bitwise switches (0 - disabled, 1 - enabled), default value 1.</span>
 <span class="w">            </span><span class="nt">"CAM_DIAG_DISABLE"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">        </span><span class="c1">// Diagnostic disable switch: numeric, similar to diag_disable configuration.</span>
 <span class="w">            </span><span class="nt">"CAM_DIAG_DEBUG"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">          </span><span class="c1">// Diagnostic log level (within diag): numeric, enables or disables diagnostic logging.</span>
-<span class="w">            </span><span class="nt">"CAM_DIAG_REPORT"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">         </span><span class="c1">// Diagnostic report mode: numeric. Default as 0 - no send but callback, 1 - send and callback, 2 - no send and no callback, 3 - send and callback.</span>
+<span class="w">            </span><span class="nt">"CAM_DIAG_REPORT"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">         </span><span class="c1">// Diagnostic report mode: numeric. Default as 0 - no send but callback, 1 - send and callback, 2 - no send and no callback, 3 - send and no callback.</span>
 <span class="w">            </span><span class="nt">"CAM_CONFIG_NOCHECK"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">      </span><span class="c1">// Skip configuration content check: boolean.</span>
 <span class="w">            </span><span class="nt">"CAM_MODULE_NOCHECK"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">      </span><span class="c1">// Skip so library match check: boolean.</span>
 <span class="w">            </span><span class="nt">"CAM_CALVER_NOCHECK"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">      </span><span class="c1">// Skip effect library version match check: boolean.</span>
@@ -995,7 +1002,7 @@ settings, with additional environmental variable configuration under <cite>env</
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"gpio_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span>
 </pre></div>
 </div>
-<p>also</p>
+<p>It can also be configured as:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"gpio_enable"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0xF"</span><span class="p">,</span>
 </pre></div>
 </div>
@@ -1048,7 +1055,7 @@ settings, with additional environmental variable configuration under <cite>env</
 <span class="w">        </span><span class="nt">"enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">                 </span><span class="c1">// 1 - enable, 0 - disable (ignored in operation. If 0, the following settings are ignored)</span>
 <span class="w">        </span><span class="nt">"phy"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// PHY mode: 0 - DPHY, 1 - CPHY</span>
 <span class="w">        </span><span class="nt">"lane"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">                   </span><span class="c1">// DPHY in 4-lane mode</span>
-<span class="w">        </span><span class="nt">"datatype"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x2c"</span><span class="p">,</span><span class="w">          </span><span class="c1">// MIPI data type: 0x2C-RAW12 (more types detailed below)</span>
+<span class="w">        </span><span class="nt">"datatype"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x2c"</span><span class="p">,</span><span class="w">          </span><span class="c1">// MIPI data type: 0x2C-RAW12</span>
 <span class="w">        </span><span class="nt">"mclk"</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span><span class="w">                  </span><span class="c1">// SENSOR_MCLK output: 24 - ignored ( useless on J6X, not necessary to configure)</span>
 <span class="w">        </span><span class="nt">"mipiclk"</span><span class="p">:</span><span class="w"> </span><span class="mi">4800</span><span class="p">,</span><span class="w">             </span><span class="c1">// Total MIPI transmission rate (all lanes): 4800Mbps -&gt; per lane rate is mipiclk/lane</span>
 <span class="w">        </span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w">                   </span><span class="c1">// Frames per second (for IPI configuration)</span>
@@ -1075,7 +1082,7 @@ settings, with additional environmental variable configuration under <cite>env</
 <span class="w">    </span><span class="nt">"dev"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">                 </span><span class="c1">// 0 - disable, 1 - enable TX0, 2 - enable TX1</span>
 <span class="w">        </span><span class="nt">"lane"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">                   </span><span class="c1">// DPHY in 4-lane mode</span>
-<span class="w">        </span><span class="nt">"datatype"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x2c"</span><span class="p">,</span><span class="w">          </span><span class="c1">// MIPI data type: 0x2C-RAW12 (more types detailed below)</span>
+<span class="w">        </span><span class="nt">"datatype"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x2c"</span><span class="p">,</span><span class="w">          </span><span class="c1">// MIPI data type: 0x2C-RAW12</span>
 <span class="w">        </span><span class="nt">"mclk"</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span><span class="w">                  </span><span class="c1">// SENSOR_MCLK output: 24 - ignored (useless on J6X, not necessary to configure)</span>
 <span class="w">        </span><span class="nt">"mipiclk"</span><span class="p">:</span><span class="w"> </span><span class="mi">4800</span><span class="p">,</span><span class="w">             </span><span class="c1">// Total MIPI transmission rate (all lanes): 4800Mbps -&gt; per lane rate is mipiclk/lane</span>
 <span class="w">        </span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w">                   </span><span class="c1">// Frames per second (for IPI configuration)</span>
@@ -1254,11 +1261,11 @@ settings, with additional environmental variable configuration under <cite>env</
 </section>
 <section id="camera-support-list">
 <h2 id="camera-support-list"><span class="section-number">8.2.7. </span>Camera Support List<a class="headerlink" href="#camera-support-list" title="Link to this heading">¶</a></h2>
-<p>See <a class="reference internal" href="../camera/j6_media_debug_camera_user_guide_sensor_support_list_en.html#hb-cam-list"><span class="std std-ref">supported modules list</span></a>。</p>
+<p>See <a class="reference internal" href="../camera/j6_media_debug_camera_user_guide_sensor_support_list_en.html#hb-cam-list"><span class="std std-ref">Module list</span></a>。</p>
 </section>
 <section id="appendix">
 <h2 id="appendix"><span class="section-number">8.2.8. </span>Appendix<a class="headerlink" href="#appendix" title="Link to this heading">¶</a></h2>
-<p>For reference on VPS-related configuration file parameters on J6X, see <a class="reference internal" href="j6_media_debug_vio_config_video_scenario_vpm_en.html#vps-config-description"><span class="std std-ref">VPM config description</span></a>.</p>
+<p>For reference on VPS-related configuration file parameters on J6X, see  <a class="reference internal" href="j6_media_debug_vio_config_video_scenario_vpm_en.html"><span class="doc">VPM Configuration</span></a>.</p>
 </section>
 </section>
 
@@ -1272,7 +1279,7 @@ settings, with additional environmental variable configuration under <cite>env</
     <div class="md-footer-nav">
       <nav class="md-footer-nav__inner md-grid">
           
-            <a href="j6_media_debug_vio_config_video_scenario_overview_en.html" title="8.1. Video Channel"
+            <a href="j6_media_debug_vio_config_video_scenario_overview_en.html" title="8.1. Video Channel Overview"
                class="md-flex md-footer-nav__link md-footer-nav__link--prev"
                rel="prev">
               <div class="md-flex__cell md-flex__cell--shrink">
@@ -1281,7 +1288,7 @@ settings, with additional environmental variable configuration under <cite>env</
               <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
                 <span class="md-flex__ellipsis">
                   <span
-                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">8.1. </span>Video Channel </span>
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">8.1. </span>Video Channel Overview </span>
               </div>
             </a>
           
@@ -1309,7 +1316,7 @@ settings, with additional environmental variable configuration under <cite>env</
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

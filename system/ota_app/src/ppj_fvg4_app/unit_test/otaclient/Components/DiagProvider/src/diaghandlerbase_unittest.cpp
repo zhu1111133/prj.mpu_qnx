@@ -8,10 +8,18 @@ namespace {
 
 using bosch::bsw::otaclient::ComponentParameterRef;
 using bosch::bsw::otaclient::DiagHandlerBase;
-using bosch::bsw::otaclient::DummyDataMgr;
-using bosch::bsw::otaclient::DummyPersistence;
 using bosch::bsw::otaclient::SeqId;
 using bosch::bsw::swupdate::log::Logger;
+using bosch::bsw::swupdate::per::Persistence;
+using bosch::bsw::otaclient::UDS_38_RequestingtoTransferFileAck;
+using bosch::bsw::otaclient::UDS_34_RequestingtoDownloadAck;
+using bosch::bsw::otaclient::UDS_36_TransmittingDataAck;
+using bosch::bsw::otaclient::UDS_37_RequestingtoExitDownloadingModeAck;
+using bosch::bsw::otaclient::UDS_38_RequestingtoTransferFile;
+using bosch::bsw::otaclient::UDS_34_RequestingtoDownload;
+using bosch::bsw::otaclient::UDS_36_TransmittingData;
+using bosch::bsw::Future;
+using bosch::bsw::Promise;
 
 class DiagHandlerBaseProbe final : public DiagHandlerBase
 {
@@ -20,6 +28,11 @@ public:
         : DiagHandlerBase(paraRef)
     {
     }
+
+    Future<UDS_38_RequestingtoTransferFileAck> transferFile(UDS_38_RequestingtoTransferFile&) override { return {}; }
+    Future<UDS_34_RequestingtoDownloadAck> transferReq(UDS_34_RequestingtoDownload&) override { return {}; }
+    Future<UDS_36_TransmittingDataAck> transferData(UDS_36_TransmittingData&) override { return {}; }
+    Future<UDS_37_RequestingtoExitDownloadingModeAck> transferExit(bosch::bsw::UInt64) override { return {}; }
 
     void Put(SeqId seqId, DiagHandlerBase::DoPromiseType value)
     {
@@ -35,6 +48,12 @@ public:
     {
         safeMapErase(seqId);
     }
+
+    bool HasKey(SeqId seqId)
+    {
+        const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
+        return m_promiseMap.count(seqId) > 0;
+    }
 };
 
 class DiagHandlerBaseTest : public ::testing::Test
@@ -43,45 +62,52 @@ protected:
     void SetUp() override
     {
         logger = std::make_shared<Logger>();
-        persistence = std::make_shared<DummyPersistence>();
-        dataMgr = std::make_shared<DummyDataMgr>();
+        persistence = std::make_shared<Persistence>();
+        dataMgr = std::make_shared<Persistence>();
         paraRef = std::make_unique<ComponentParameterRef>(logger, persistence, dataMgr);
         probe = std::make_unique<DiagHandlerBaseProbe>(*paraRef);
     }
 
     Logger::Ptr logger;
-    DummyPersistence::Ptr persistence;
-    DummyDataMgr::Ptr dataMgr;
+    Persistence::Ptr persistence;
+    Persistence::Ptr dataMgr;
     std::unique_ptr<ComponentParameterRef> paraRef;
     std::unique_ptr<DiagHandlerBaseProbe> probe;
 };
 
 TEST_F(DiagHandlerBaseTest, EmplaceThenGetReturnsStoredValue)
 {
-    probe->Put(101u, "value-101");
+    Promise<void> p;
+    probe->Put(101u, std::move(p));
 
-    EXPECT_EQ(probe->Get(101u), "value-101");
+    auto retrieved = probe->Get(101u);
+    EXPECT_TRUE(std::holds_alternative<Promise<void>>(retrieved));
 }
 
 TEST_F(DiagHandlerBaseTest, GetOnMissingKeyCreatesDefaultValue)
 {
-    EXPECT_EQ(probe->Get(202u), "");
+    auto retrieved = probe->Get(202u);
+    EXPECT_TRUE(std::holds_alternative<Promise<UDS_38_RequestingtoTransferFileAck>>(retrieved));
 }
 
 TEST_F(DiagHandlerBaseTest, EraseRemovesExistingValue)
 {
-    probe->Put(303u, "value-303");
+    Promise<void> p;
+    probe->Put(303u, std::move(p));
     probe->Erase(303u);
 
-    EXPECT_EQ(probe->Get(303u), "");
+    EXPECT_FALSE(probe->HasKey(303u));
 }
 
 TEST_F(DiagHandlerBaseTest, ReEmplaceKeepsFirstValueForSameKey)
 {
-    probe->Put(404u, "first");
-    probe->Put(404u, "second");
+    Promise<UDS_38_RequestingtoTransferFileAck> p1;
+    Promise<UDS_36_TransmittingDataAck> p2;
+    probe->Put(404u, std::move(p1));
+    probe->Put(404u, std::move(p2));
 
-    EXPECT_EQ(probe->Get(404u), "first");
+    auto retrieved = probe->Get(404u);
+    EXPECT_TRUE(std::holds_alternative<Promise<UDS_38_RequestingtoTransferFileAck>>(retrieved));
 }
 
 }  // namespace

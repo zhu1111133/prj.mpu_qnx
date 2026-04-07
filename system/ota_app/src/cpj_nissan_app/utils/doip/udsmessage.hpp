@@ -151,6 +151,7 @@ protected:
         bRet = bRet && getValue(memoryAddress,addrBytes);
         bRet = bRet && getValue(memorySize,lenBytes);
         bRet = bRet && convertFileSize(fileSize, memorySize);
+        bRet = bRet && convertFileSize(startAddress, memoryAddress);
         return bRet;
     }
 
@@ -183,6 +184,7 @@ public:
 
 public:
     UInt64 fileSize{0};
+    UInt64 startAddress{0};
 
 private:
     bool convertFileSize(UInt64& output, Vector<UInt8> data) /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
@@ -450,6 +452,7 @@ public:
 
     UInt8 lengthFormatIdentifier{0x40};                            // max number of block is 4Byte
     Vector<UInt8> maxNumberOfBlockLength{0x00, 0x01, 0x00, 0x02};  // max num current set to 64KB
+    UInt64 startAddress{0};                                        // start address for data append position
     ara::diag::DiagUdsNrcErrc m_udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
 };
 

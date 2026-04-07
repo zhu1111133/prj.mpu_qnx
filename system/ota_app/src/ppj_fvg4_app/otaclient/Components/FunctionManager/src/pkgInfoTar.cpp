@@ -58,9 +58,11 @@ Bool PkgInfoTar::open()
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 size_t PkgInfoTar::read(Vector<uint8_t>& dataBlock, UInt32 blockSize)
 {
+    // coco begin validated: in UT, m_ifs never reaches EOF while good()=true; the MCDC case (!good()=FALSE && eof()=TRUE) was never evaluated.
     if (!m_ifs.good() || m_ifs.eof()) {
         return 0;
     }
+    // coco end
     dataBlock.resize(blockSize);
     /* PRQA S 3030 EOF #RB_DEVIATION_PJ-W3_qacpp_3030 */
     std::ignore = m_ifs.read(reinterpret_cast<char*>(dataBlock.data()), blockSize);

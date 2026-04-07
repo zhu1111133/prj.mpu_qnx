@@ -51,7 +51,7 @@ static int32_t copy_part(char *part1, char *part2);
 
 
 void set_imgname(const char *imgname) {
-	snprintf(g_upgrade_info.part_name, sizeof(g_upgrade_info.part_name),
+	(void)snprintf(g_upgrade_info.part_name, sizeof(g_upgrade_info.part_name),
 		 "%s", imgname);
 	write(g_pipe_fd, &g_upgrade_info, sizeof(g_upgrade_info));
 }
@@ -132,7 +132,7 @@ static int32_t get_md5_from_string(const char *md5_str, unsigned char *md5_val)
 		//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
 		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
-		sscanf(memcpy(str_val, md5_str + i, 2), "%x", &hex_val);
+		(void)sscanf(memcpy(str_val, md5_str + i, 2), "%x", &hex_val);
 		md5_val[i / 2] = (unsigned char)hex_val;
 	}
 	return 0;
@@ -168,13 +168,13 @@ int32_t ota_dump_partition(const char *part, const char *backup_dir,
 	ota_file_info_t dest_file = { 0 };
 	char	       cmd[ARRAY_512] = { 0 };
 
-	snprintf(ori_file.path, ARRAY_128, "%s", dev_path);
+	(void)snprintf(ori_file.path, ARRAY_128, "%s", dev_path);
 	ori_file.offset = dev_offset;
 	ori_file.size = img_size;
 
-	sprintf(cmd, "mkdir -p %s && touch %s/%s.img", backup_dir, backup_dir, part);
+	(void)sprintf(cmd, "mkdir -p %s && touch %s/%s.img", backup_dir, backup_dir, part);
 	(void)ota_system_exe(cmd);
-	snprintf(dest_file.path, ARRAY_128, "%s/%s.img", backup_dir, part);
+	(void)snprintf(dest_file.path, ARRAY_128, "%s/%s.img", backup_dir, part);
 	dest_file.medium = OTA_NOR;
 
 	ret = ota_file_to_file(&ori_file, &dest_file, NULL);
@@ -321,7 +321,7 @@ static int32_t ota_update_image(partition_info_t *partition_info, int32_t nor_si
 		return -1;
 	}
 
-	snprintf(ori_file.path, sizeof(ori_file.path), "%s/%s", unzip_dir,
+	(void)snprintf(ori_file.path, sizeof(ori_file.path), "%s/%s", unzip_dir,
 		 partition_info->part_file);
 
 	if (0 == strcmp(partition_info->part_name, HSMFW_PART_NAME) ||
@@ -334,7 +334,7 @@ static int32_t ota_update_image(partition_info_t *partition_info, int32_t nor_si
 		#ifdef OTA_ZST_TAR
 		remove_zst_suffix(partition_info->part_file, img_name, ARRAY_64);
 		//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS], ## violation reason SYSSW_V_9.1_01
-		snprintf(ori_file.path, sizeof(ori_file.path), "%s/%s", unzip_dir,
+		(void)snprintf(ori_file.path, sizeof(ori_file.path), "%s/%s", unzip_dir,
 		 img_name);
 		#endif
 		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
@@ -365,7 +365,7 @@ static int32_t ota_update_image(partition_info_t *partition_info, int32_t nor_si
 		#ifdef OTA_ZST_TAR
 		//coverity[misra_c_2012_rule_9_1_violation:SUPPRESS], ## violation reason SYSSW_V_9.1_01
 		remove_zst_suffix(partition_info->part_file, img_name, ARRAY_64);
-		snprintf(ori_file.path, sizeof(ori_file.path), "%s/%s", unzip_dir,
+		(void)snprintf(ori_file.path, sizeof(ori_file.path), "%s/%s", unzip_dir,
 		 img_name);
 		#endif
 		if ((img_size = get_file_size(ori_file.path)) <= 0) {
@@ -440,7 +440,7 @@ static int32_t ota_update_image_inc(partition_info_t *partition_info,
 	long img_size;
 	char	     img_path[ARRAY_128];
 
-	snprintf(img_path, sizeof(img_path), "%s/%s", unzip_dir, partition_info->part_file);
+	(void)snprintf(img_path, sizeof(img_path), "%s/%s", unzip_dir, partition_info->part_file);
 	OTA_LOGINFO("uncompress %s\n", img_path);
 	if(0 != hb_uncompress_one(ota_pack_path, unzip_dir,
 		partition_info->part_file)){
@@ -466,7 +466,7 @@ static int32_t ota_update_image_inc(partition_info_t *partition_info,
 #ifdef OTA_ZST_TAR
 	remove_zst_suffix(img_path, img_file_path, ARRAY_128);
 #else
-	snprintf(img_file_path, sizeof(img_file_path), "%s/%s", unzip_dir,
+	(void)snprintf(img_file_path, sizeof(img_file_path), "%s/%s", unzip_dir,
 		 partition_info->part_file);
 #endif
 	if (ota_check_file(img_file_path, IMAGE_TYPE_FILE) != 0) {
@@ -518,11 +518,11 @@ static int32_t ota_update_image_clone(partition_info_t *partition_info)
 
 	OTA_LOGINFO("%s is cloned to the opposite slot\n", partition_info->part_name);
 	if (cur_slot == 1) {
-		snprintf(part1, sizeof(part1), "%s%s%s", BYNAME_PATH, partition_info->part_name, "_b");
-		snprintf(part2, sizeof(part2), "%s%s%s", BYNAME_PATH, partition_info->part_name, "_a");
+		(void)snprintf(part1, sizeof(part1), "%s%s%s", BYNAME_PATH, partition_info->part_name, "_b");
+		(void)snprintf(part2, sizeof(part2), "%s%s%s", BYNAME_PATH, partition_info->part_name, "_a");
 	} else {
-		snprintf(part1, sizeof(part1), "%s%s%s", BYNAME_PATH, partition_info->part_name, "_a");
-		snprintf(part2, sizeof(part2), "%s%s%s", BYNAME_PATH, partition_info->part_name, "_b");
+		(void)snprintf(part1, sizeof(part1), "%s%s%s", BYNAME_PATH, partition_info->part_name, "_a");
+		(void)snprintf(part2, sizeof(part2), "%s%s%s", BYNAME_PATH, partition_info->part_name, "_b");
 	}
 	if (copy_part(part1, part2) < 0) {
 		OTA_LOGERR("Failed to clone %s to the opposite\n", partition_info->part_name);
@@ -592,7 +592,7 @@ int32_t ota_update_partitions(const char *ota_pack_path ,const char *unzip_dir, 
 
 		switch (part_info->method) {
 		case IMAGE_UP:
-			snprintf(img_path, sizeof(img_path), "%s/%s", unzip_dir, part_info->part_file);
+			(void)snprintf(img_path, sizeof(img_path), "%s/%s", unzip_dir, part_info->part_file);
 			ret = ota_update_image(
 				part_info, update_info->nor_sign, update_info->backup_dir, unzip_dir, ota_pack_path);
 			break;
@@ -623,7 +623,7 @@ int32_t ota_update_partitions(const char *ota_pack_path ,const char *unzip_dir, 
 		}
 		update_part->medium[update_part->num] = part_info->medium;
 		update_part->type[update_part->num] = part_info->type;
-		snprintf(update_part->array[update_part->num],
+		(void)snprintf(update_part->array[update_part->num],
 			 sizeof(update_part->array[update_part->num]), "%s",
 			 part_name);
 		update_part->num++;
@@ -680,14 +680,14 @@ int32_t ota_update_param_part(const char *unzip_dir)
 	OTA_LOGINFO("CUR DEV:%s, opp dev:%s,type:AB\n", cur_dev_path,
 		    opp_dev_path);
 
-	snprintf(cmd, sizeof(cmd), "mkdir -p %s", APP_PARAM_UNZIP_DIR);
+	(void)snprintf(cmd, sizeof(cmd), "mkdir -p %s", APP_PARAM_UNZIP_DIR);
 	ret = ota_system_exe(cmd);
 	if (ret < 0) {
 		OTA_LOGERR("error: execute '%s' failed\n", cmd);
 		return ret;
 	}
 
-	snprintf(cmd, sizeof(cmd), "mount -t ext4 %s %s", opp_dev_path,
+	(void)snprintf(cmd, sizeof(cmd), "mount -t ext4 %s %s", opp_dev_path,
 		 APP_PARAM_UNZIP_DIR);
 	ret = ota_system_exe(cmd);
 	if (ret < 0) {
@@ -696,7 +696,7 @@ int32_t ota_update_param_part(const char *unzip_dir)
 	}
 
 	/* param_update.sh app_param mnt */
-	snprintf(cmd, sizeof(cmd),
+	(void)snprintf(cmd, sizeof(cmd),
 		 "sh %s/param_update.sh %s/app_param %s > /dev/console 2>&1",
 		 unzip_dir, unzip_dir, APP_PARAM_UNZIP_DIR);
 	ret = ota_system_exe(cmd);
@@ -705,7 +705,7 @@ int32_t ota_update_param_part(const char *unzip_dir)
 		return ret;
 	}
 
-	snprintf(cmd, sizeof(cmd), "umount %s", APP_PARAM_UNZIP_DIR);
+	(void)snprintf(cmd, sizeof(cmd), "umount %s", APP_PARAM_UNZIP_DIR);
 	ret = ota_system_exe(cmd);
 	if (ret < 0) {
 		OTA_LOGERR("error: execute '%s' failed\n", cmd);
@@ -714,7 +714,7 @@ int32_t ota_update_param_part(const char *unzip_dir)
 
 	update_part->medium[update_part->num] = OTA_EMMC;
 	update_part->type[update_part->num] = AB;
-	snprintf(update_part->array[update_part->num],
+	(void)snprintf(update_part->array[update_part->num],
 		 sizeof(update_part->array[update_part->num]), "%s",
 		 APP_PARAM_PART_NAME);
 	update_part->num++;
@@ -732,8 +732,8 @@ static int32_t copy_part(char *part1, char *part2) {
 	src.offset = dst.offset = 0;
 	src.size = dst.size = UINT64_MAX;
 	src.medium = dst.medium = OTA_EMMC;
-	snprintf(src.path, sizeof(src.path), "%s", part1);
-	snprintf(dst.path, sizeof(dst.path), "%s", part2);
+	(void)snprintf(src.path, sizeof(src.path), "%s", part1);
+	(void)snprintf(dst.path, sizeof(dst.path), "%s", part2);
 	if (ota_file_to_file(&src, &dst, NULL) < 0) {
 		return -1;
 	}
@@ -793,11 +793,11 @@ int32_t copy_unupgraded_ab_parts(void) {
 			}
 			#endif
 			if (update_slot == 0) {
-				snprintf(part1, sizeof(part1), "%s%s%s", BYNAME_PATH, abparts[i], "_b");
-				snprintf(part2, sizeof(part2), "%s%s%s", BYNAME_PATH, abparts[i], "_a");
+				(void)snprintf(part1, sizeof(part1), "%s%s%s", BYNAME_PATH, abparts[i], "_b");
+				(void)snprintf(part2, sizeof(part2), "%s%s%s", BYNAME_PATH, abparts[i], "_a");
 			} else {
-				snprintf(part1, sizeof(part1), "%s%s%s", BYNAME_PATH, abparts[i], "_a");
-				snprintf(part2, sizeof(part2), "%s%s%s", BYNAME_PATH, abparts[i], "_b");
+				(void)snprintf(part1, sizeof(part1), "%s%s%s", BYNAME_PATH, abparts[i], "_a");
+				(void)snprintf(part2, sizeof(part2), "%s%s%s", BYNAME_PATH, abparts[i], "_b");
 			}
 			if (copy_part(part1, part2) < 0) {
 				OTA_LOGERR("Failed to copy %s to the opposite\n", abparts[i]);

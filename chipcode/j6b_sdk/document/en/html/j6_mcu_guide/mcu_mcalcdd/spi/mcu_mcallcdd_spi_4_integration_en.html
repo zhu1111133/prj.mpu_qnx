@@ -61,7 +61,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="Index" href="../../../genindex.html" />
     <link rel="search" title="Search" href="../../../search.html" />
     <link rel="next" title="3.13. WDG User Manual" href="../wdg/index.html" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board System Software User Manual</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
       
     
     </li>
@@ -600,6 +600,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -613,7 +620,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_safety/index.html" class="md-nav__link">J6 SW Function Safety User Guide Manual</a>
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
       
     
     </li>
@@ -648,14 +655,21 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_analysis_en.html" class="md-nav__link">1. QNX Performance Analysis Methods</a>
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="../../../qnx_perf/QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
       
     
     </li>
@@ -808,7 +822,7 @@
 <h1 id="j6-mcu-guide-mcu-mcalcdd-spi-mcu-mcallcdd-spi-4-integration-en--page-root"><span class="section-number">3.12.5. </span>Integration Guidance<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-spi-mcu-mcallcdd-spi-4-integration-en--page-root" title="Link to this heading">¶</a></h1>
 <section id="eb-configurations">
 <h2 id="eb-configurations"><span class="section-number">3.12.5.1. </span>EB Configurations<a class="headerlink" href="#eb-configurations" title="Link to this heading">¶</a></h2>
-<p>The J6X SPI EB configuration only covers MCU SPI configuration (for J6B, spi2–spi3 are MCU SPI; only MCU SPI is included in EB configuration, i.e., EB spi0 → J6X spi2, and so on).</p>
+<p>The J6X SPI EB configuration only covers MCU SPI configuration (for J6B, SPI2–SPI3 are MCU SPI; only MCU SPI is included in EB configuration, i.e., EB SPI0 match J6B SPI2, and so on).</p>
 <section id="spi-page">
 <h3 id="spi-page"><span class="section-number">3.12.5.1.1. </span>SPI Page<a class="headerlink" href="#spi-page" title="Link to this heading">¶</a></h3>
 <section id="config-variant-post-build-variant-used">
@@ -835,7 +849,7 @@
 <section id="spidriver">
 <h4 id="spidriver"><span class="section-number">3.12.5.1.1.3. </span>SpiDriver<a class="headerlink" href="#spidriver" title="Link to this heading">¶</a></h4>
 <ul class="simple">
-<li><p>SpiMaxChannel, SpiMaxSequence, and SpiMaxJob indicate the largest channnel, the largest sequence and the largest job. Keep the default settings without changes.</p></li>
+<li><p>SpiMaxChannel, SpiMaxSequence, and SpiMaxJob indicate the largest channel, the largest sequence and the largest job. Keep the default settings without changes.</p></li>
 <li><p>Use the default configuration. As shown in the figure below:</p></li>
 </ul>
 <img alt="../../../_images/Spi_Driver.png" class="align-center" src="../../../_images/Spi_Driver.png"/>
@@ -897,13 +911,13 @@
 <li><p>SpiShiftClockIdleLevel: The initial level state of the SPI clock, CPOL (polarity)</p></li>
 <li><p>SpiDataShiftEdge: The edge on which SPI shifts data, CPHA (phase)</p></li>
 <li><p>SpiCsIdentifier: The CS used by SPI</p></li>
-<li><p>SpiBaudrate: SpiBaudrate: Configure the baud rate used for Spi transmission. The SPI clock source is 200 MHz. The SPI frequency divider coefficient must be an even number. Therefore, the result of 200 MHz / [Target Baud Rate] needs to be an even number. If it is not an even number, the system will round down to the nearest achievable baud rate that meets the condition. For example, if 11M is configured, the actual baud rate set will be 10M.</p></li>
+<li><p>SpiBaudrate: Configure the baud rate used for SPI transmission. The SPI default clock source is 200 MHz. The SPI frequency divider coefficient must be an even number. Therefore, the result of 200 MHz / [Target Baud Rate] needs to be an even number. If it is not an even number, the system will round down to the nearest achievable baud rate that meets the condition. For example, if 11M is configured, the actual baud rate set will be 10M. (The Spi module’s reference clock frequency is: <a class="reference internal" href="../mcu/mcu_mcallcdd_mcu_4_integration_en.html#clock-config"><span class="std std-ref">Reference Clock Frequency</span></a>)</p></li>
 <li><p>SpiHwUnit: The index number of the hardware SPI mapped</p></li>
 <li><p>SpiEnableCs: Whether changes to the CS configuration can be made (IP does not support this), not focused on</p></li>
 <li><p>SpiCsToggleEnable: After transmitting one frame, the CS pin is pulled high. Only TRAILING mode is supported and LEADING mode is not supported</p></li>
 <li><p>SpiCsPolarity: The default initial level of SPI CS (IP does not support configuration), not focused on</p></li>
 <li><p>SpiCsSelection: SPI CS selection (IP does not support configuration), not focused on</p></li>
-<li><p>SpiTimeClk2Cs (0 -&gt; 0.0001): Spi CS interval (IP does not support configuration), non-configurable, hardware fixed to 1.5 clock cycles.</p></li>
+<li><p>SpiTimeClk2Cs (0 -&gt; 0.0001): SPI CS interval (IP does not support configuration), non-configurable, hardware fixed to 1.5 clock cycles.</p></li>
 </ul>
 </section>
 <section id="spichannel-page">
@@ -1086,36 +1100,36 @@ every reset.</p></td>
 </tr>
 <tr class="row-even"><td><p>Spi_IrqHandler_0</p></td>
 <td><p>119</p></td>
-<td><p>Spi0 Irq</p></td>
+<td><p>SPI0 Irq</p></td>
 </tr>
 <tr class="row-odd"><td><p>Spi_IrqHandler_1</p></td>
 <td><p>120</p></td>
-<td><p>Spi1 Irq</p></td>
+<td><p>SPI1 Irq</p></td>
 </tr>
 <tr class="row-even"><td><p>Dma_IrqHandler(MCU_PDMA_SPIx)</p></td>
 <td><p>138</p></td>
-<td><p>Pdma Core0 Irq</p></td>
+<td><p>PDMA Core0 Irq</p></td>
 </tr>
 <tr class="row-odd"><td><p>Dma_IrqHandler(MCU_PDMA_SPIx)</p></td>
 <td><p>139</p></td>
-<td><p>Pdma Core1 Irq</p></td>
+<td><p>PDMA Core1 Irq</p></td>
 </tr>
 <tr class="row-even"><td><p>Dma_IrqHandler(MCU_PDMA_SPIx)</p></td>
 <td><p>140</p></td>
-<td><p>Pdma Core2 Irq</p></td>
+<td><p>PDMA Core2 Irq</p></td>
 </tr>
 <tr class="row-odd"><td><p>Dma_IrqHandler(MCU_PDMA_SPIx)</p></td>
 <td><p>141</p></td>
-<td><p>Pdma Core3 Irq</p></td>
+<td><p>PDMA Core3 Irq</p></td>
 </tr>
 <tr class="row-even"><td><p>Dma_IrqHandler(MCU_PDMA_SPIx)</p></td>
 <td><p>142</p></td>
-<td><p>Pdma Core4 Irq</p></td>
+<td><p>PDMA Core4 Irq</p></td>
 </tr>
 </tbody>
 </table>
-<p>Spi interrupt non-DMA mode: Only the Spi interrupt needs to be added.</p>
-<p>Spi interrupt DMA mode: Both the Spi interrupt and the Pdma interrupt need to be added.</p>
+<p>SPI interrupt non-DMA mode: Only the SPI interrupt needs to be added.</p>
+<p>SPI interrupt DMA mode: Both the SPI interrupt and the PDMA interrupt need to be added.</p>
 <p>Dma_IrqHandler(MCU_PDMA_SPIx) :Process the DMA interrupt for SPI peripheral x (e.g., SPI0, SPI1)</p>
 </section>
 <section id="multicore-support">
@@ -1123,7 +1137,7 @@ every reset.</p></td>
 <section id="restrictive-description">
 <h3 id="restrictive-description"><span class="section-number">3.12.5.6.1. </span>Restrictive Description<a class="headerlink" href="#restrictive-description" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>Core0 calls spi_init to complete all SPI initialization.</p></li>
+<li><p>Core0 calls Spi_Init to complete all SPI initialization.</p></li>
 <li><p>The same SPI IP cannot be used across cores. Different cores must use different SPI IPs.</p></li>
 <li><p>In asynchronous mode with multicore usage. SPI interrupts and SPI PDMA interrupts must be bound to the corresponding core.</p></li>
 <li><p>For other restrictive description, see: <a class="reference internal" href="mcu_mcallcdd_spi_1_overview_en.html#spilimit"><span class="std std-ref">Assumptions and Limitations</span></a>.</p></li>
@@ -1136,14 +1150,18 @@ every reset.</p></td>
 <section id="pdma-interrupt-number-allocation">
 <h5 id="pdma-interrupt-number-allocation"><span class="section-number">3.12.5.6.2.1.1. </span>PDMA Interrupt Number Allocation<a class="headerlink" href="#pdma-interrupt-number-allocation" title="Link to this heading">¶</a></h5>
 <ul class="simple">
-<li><p>SPI dma transmission on Core0 uses pdmach0_isr</p></li>
-<li><p>SPI dma transmission on Core1 uses pdmach1_isr</p></li>
-<li><p>SPI dma transmission on Core2 uses pdmach2_isr</p></li>
+<li><p>SPI DMA transmission on Core0 uses pdmach0_isr</p></li>
+<li><p>SPI DMA transmission on Core1 uses pdmach1_isr</p></li>
+<li><p>SPI DMA transmission on Core2 uses pdmach2_isr</p></li>
 </ul>
 <img alt="../../../_images/spi_muticore.png" class="align-center" src="../../../_images/spi_muticore.png"/>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
 <p>For other peripherals (PWM, UART, etc.), DMA transmission by default uses pdmach0_isr.</p>
+</div>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>The J6B supports only two SPI IPs and a maximum of two cores. The example below uses three SPIs and three cores solely to illustrate multi-core configuration; in actual applications, adjustments can be made by analogy according to the limitations on the number of cores and SPIs.</p>
 </div>
 </section>
 <section id="pdma-interrupt-number-core-binding">
@@ -1152,9 +1170,9 @@ every reset.</p></td>
 <img alt="../../../_images/spi_muticore1.png" class="align-center" src="../../../_images/spi_muticore1.png"/>
 <p>Example:</p>
 <ul class="simple">
-<li><p>core0 uses spi0 dma transmission</p></li>
-<li><p>core1 uses spi1 dma transmission</p></li>
-<li><p>core2 uses spi3 dma transmission</p></li>
+<li><p>core0 uses SPI0 DMA transmission</p></li>
+<li><p>core1 uses SPI1 DMA transmission</p></li>
+<li><p>core2 uses SPI3 DMA transmission</p></li>
 </ul>
 <img alt="../../../_images/spi_muticore2.png" class="align-center" src="../../../_images/spi_muticore2.png"/>
 </section>
@@ -1180,9 +1198,9 @@ every reset.</p></td>
 </div>
 <p>Example: HorizonISR.c:</p>
 <ul class="simple">
-<li><p>core0 uses spi0</p></li>
-<li><p>core1 uses spi1</p></li>
-<li><p>core2 uses spi3</p></li>
+<li><p>core0 uses SPI0</p></li>
+<li><p>core1 uses SPI1</p></li>
+<li><p>core2 uses SPI3</p></li>
 </ul>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">PDMA0_Ch0Isr</span><span class="p">)</span>
 <span class="p">{</span>
@@ -1213,9 +1231,9 @@ every reset.</p></td>
 <h5 id="spi-interrupt-number-core-binding"><span class="section-number">3.12.5.6.2.2.2. </span>SPI Interrupt Number Core Binding<a class="headerlink" href="#spi-interrupt-number-core-binding" title="Link to this heading">¶</a></h5>
 <p>Use the OS configuration tool to configure SPI interrupt core binding, for example:</p>
 <ul class="simple">
-<li><p>core0 uses spi0</p></li>
-<li><p>core1 uses spi1</p></li>
-<li><p>core2 uses spi3</p></li>
+<li><p>core0 uses SPI0</p></li>
+<li><p>core1 uses SPI1</p></li>
+<li><p>core2 uses SPI3</p></li>
 </ul>
 <img alt="../../../_images/spi_muticore4.png" class="align-center" src="../../../_images/spi_muticore4.png"/>
 <img alt="../../../_images/spi_muticore5.png" class="align-center" src="../../../_images/spi_muticore5.png"/>
@@ -1234,9 +1252,9 @@ every reset.</p></td>
 </div>
 <p>Example: HorizonISR.c: Implement the corresponding SPI interrupt handler function</p>
 <ul class="simple">
-<li><p>core0 uses spi0</p></li>
-<li><p>core1 uses spi1</p></li>
-<li><p>core2 uses spi3</p></li>
+<li><p>core0 uses SPI0</p></li>
+<li><p>core1 uses SPI1</p></li>
+<li><p>core2 uses SPI3</p></li>
 </ul>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">Spi0_Isr</span><span class="p">)</span>
 <span class="p">{</span>
@@ -1283,15 +1301,15 @@ every reset.</p></td>
 <h3 id="multicore-sample"><span class="section-number">3.12.5.6.4. </span>Multicore Sample<a class="headerlink" href="#multicore-sample" title="Link to this heading">¶</a></h3>
 <p>The sample content is as follows:</p>
 <ul class="simple">
-<li><p>Core0 does not need to handle SPI interrupts, but other peripherals default to using pdmach0_isr and are on Core0 by default. Therefore, pdmach0_isr need be bound to Core0.</p></li>
-<li><p>Core1 uses spi0 and spi1 with dma.</p></li>
-<li><p>Core2 uses spi3 with interrupt mode or synchronous mode.</p></li>
+<li><p>Core0 does not need to handle SPI interrupts, but other peripherals default to using pdmach0_isr and are on Core0 by default. Therefore, pdmach0_isr needs to be bound to Core0.</p></li>
+<li><p>Core1 uses SPI0 and SPI1 with DMA.</p></li>
+<li><p>Core2 uses SPI3 with interrupt mode or synchronous mode.</p></li>
 </ul>
 <p>Based on the above scenario, the interrupt allocation is as follows:</p>
 <ul class="simple">
 <li><p>Core0 does not need to handle SPI interrupts.</p></li>
-<li><p>Core1 needs to handle spi0 and spi interrupts, as well as pdmach1_isr.</p></li>
-<li><p>Core2 needs to handle the spi interrupt of spi3, but does not need to handle the dma interrupt, as dma is not used in this mode.</p></li>
+<li><p>Core1 needs to handle SPI0 and SPI interrupts, as well as pdmach1_isr.</p></li>
+<li><p>Core2 needs to handle the SPI interrupt of SPI3, but does not need to handle the DMA interrupt, as DMA is not used in this mode.</p></li>
 </ul>
 <section id="eb-configuration">
 <h4 id="eb-configuration"><span class="section-number">3.12.5.6.4.1. </span>EB Configuration<a class="headerlink" href="#eb-configuration" title="Link to this heading">¶</a></h4>
@@ -1384,8 +1402,8 @@ every reset.</p></td>
 <span class="w">    </span><span class="n">Spi_SetupEB</span><span class="p">(</span><span class="mi">1u</span><span class="p">,</span><span class="w"> </span><span class="n">TxChBuf1</span><span class="p">,</span><span class="w"> </span><span class="n">RxChBuf1</span><span class="p">,</span><span class="w"> </span><span class="mi">72</span><span class="p">);</span>
 
 <span class="w">    </span><span class="n">Spi_SetAsyncMode</span><span class="p">(</span><span class="n">SPI_INTERRUPT_MODE</span><span class="p">);</span>
-<span class="w">    </span><span class="n">Spi_AsyncTransmit</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_0</span><span class="p">);</span><span class="w">   </span><span class="cm">/*core1 seq0 -&gt; spi0 */</span>
-<span class="w">    </span><span class="n">Spi_AsyncTransmit</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_1</span><span class="p">);</span><span class="w">   </span><span class="cm">/*core1 seq1 -&gt; spi1 */</span>
+<span class="w">    </span><span class="n">Spi_AsyncTransmit</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_0</span><span class="p">);</span><span class="w">   </span><span class="cm">/*core1 seq0 -&gt; SPI0 */</span>
+<span class="w">    </span><span class="n">Spi_AsyncTransmit</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_1</span><span class="p">);</span><span class="w">   </span><span class="cm">/*core1 seq1 -&gt; SPI1 */</span>
 
 <span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">SPI_SEQ_OK</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Spi_GetSequenceResult</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_0</span><span class="p">))</span>
 <span class="w">    </span><span class="p">{</span>
@@ -1407,12 +1425,12 @@ every reset.</p></td>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">testmode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="n">Spi_SyncTransmit</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_2</span><span class="p">);</span><span class="w">   </span><span class="cm">/*core2 seq2 -&gt; spi3 */</span>
+<span class="w">            </span><span class="n">Spi_SyncTransmit</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_2</span><span class="p">);</span><span class="w">   </span><span class="cm">/*core2 seq2 -&gt; SPI3 */</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="k">else</span>
 <span class="w">        </span><span class="p">{</span>
 <span class="w">            </span><span class="n">Spi_SetAsyncMode</span><span class="p">(</span><span class="n">SPI_INTERRUPT_MODE</span><span class="p">);</span>
-<span class="w">            </span><span class="n">Spi_AsyncTransmit</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_2</span><span class="p">);</span><span class="w">   </span><span class="cm">/*core2 seq2 -&gt; spi3 */</span>
+<span class="w">            </span><span class="n">Spi_AsyncTransmit</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_2</span><span class="p">);</span><span class="w">   </span><span class="cm">/*core2 seq2 -&gt; SPI3 */</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">SPI_SEQ_OK</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Spi_GetSequenceResult</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_2</span><span class="p">))</span>
 <span class="w">        </span><span class="p">{</span>
@@ -1478,7 +1496,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Dec 02, 2025.
+              Feb 10, 2026.
             <br/>
         </div>
       </div>

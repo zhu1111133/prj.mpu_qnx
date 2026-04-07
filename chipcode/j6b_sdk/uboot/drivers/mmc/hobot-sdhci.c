@@ -548,17 +548,14 @@ static int sdhci_hobot_probe(struct udevice *dev)
 	{
 		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_4, ARRAY_SIZE(sdemmc_pins_DS_4), true, true);
 	}
-	else if ((boot_flags_p->boardid_adc_ch0 == 0x04)     // for 2B-B  [B1]
+	else if ((boot_flags_p->boardid_adc_ch0 == 0x17)     // for 1B-B  [B2]
+			|| (boot_flags_p->boardid_adc_ch0 == 0x04)   // for 2B-B  [B1]
 			|| (boot_flags_p->boardid_adc_ch0 == 0x14)   // for 2B-B  [B2]
 			|| (boot_flags_p->boardid_adc_ch0 == 0xCC1)  // for 2B-B  [B2] Chery
 			|| (boot_flags_p->boardid_adc_ch0 == 0xCC2)) // for 2B-B  [B2] Chery
 	{
 		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_5, ARRAY_SIZE(sdemmc_pins_DS_5), true, true);
-	}
-	else if (boot_flags_p->boardid_adc_ch0 == 0x17)   // for 1B-B0 [B2]
-	{
-		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_6, ARRAY_SIZE(sdemmc_pins_DS_6), true, true);
-	}
+	}	
 	else // for others
 	{
 		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_5, ARRAY_SIZE(sdemmc_pins_DS_5), true, true);

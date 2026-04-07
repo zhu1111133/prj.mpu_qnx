@@ -15,6 +15,7 @@ int32_t module_param_show_int(struct sysfs *sys, const char *name, char *buf, ui
 		if(strcmp((*attr)->name, name) == 0) {
 			if ((*attr)->perm  & 0x100U)
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_03
+			//coverity[cert_err33_c_violation:SUPPRESS]
 				ret = snprintf(buf, PAGE_SIZE, "%d\n", *(int*)((*attr)->arg));
 			else
 				ret = snprintf(buf, PAGE_SIZE, "read %s: Permission denied\n", name);
@@ -79,7 +80,7 @@ int32_t qnx_param_create_group(struct sysfs *sfs, struct qnx_param **grp, char *
 		(root_node + i)->func.store = (*attr)->store;
 	}
 
-	snprintf(sfs->path, sizeof(sfs->path), "/sys/module/%s/parameters/", module_name);
+	(void)snprintf(sfs->path, sizeof(sfs->path), "/sys/module/%s/parameters/", module_name);
 	sfs->nbytes = PAGE_SIZE;
 	sfs->isparam = 0;
 	sfs->exit = 0;

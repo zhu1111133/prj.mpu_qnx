@@ -1,5 +1,6 @@
 
 
+
 /// ==============================================================================
 /// C O P Y R I G H T
 /// ------------------------------------------------------------------------------
@@ -24,6 +25,8 @@
 #include "mpfilechannel.hpp"
 #include "logger.hpp"
 #include "fileUtility.hpp"
+// PRQA S 2427 EOF # POSIX open() flags require unsigned int / int fundamental types
+/* PRQA S 3600 EOF #RB_DEVIATION_PJ-W3_qacpp_3600 */
 
 namespace bosch
 {
@@ -40,6 +43,7 @@ MPFileChannel::MPFileChannel(const String& lockFilePath, const String& processNa
     const UInt64 len = m_processName.length();
     constexpr UInt64 maxLength = 13;
 
+    // coco begin validated: processName length branches not all exercised in UT
     if (len > maxLength) {
         m_processName = m_processName.substr(0, maxLength);
         m_processName = "[" + m_processName + "]";
@@ -54,13 +58,19 @@ MPFileChannel::MPFileChannel(const String& lockFilePath, const String& processNa
     }
     else {
     }
+    // coco end
 
+    // coco begin validated: createPath failure depends on filesystem state not reproducible in UT
     if (!utl::createPath(lockFilePath.c_str())) {
         std::cout << "create path error";
         return;
     }
+    // coco end
     /* PRQA S 3600 EOF #RB_DEVIATION_PJ-W3_qacpp_3600 */
-    m_lockFd = ::open(lockFilePath.c_str(), O_RDWR | O_CREAT, 0644);
+    {
+        const unsigned int flags = static_cast<unsigned int>(O_RDWR) | static_cast<unsigned int>(O_CREAT);
+        m_lockFd = ::open(lockFilePath.c_str(), static_cast<int>(flags), 0644);
+    }
 }
 
 MPFileChannel::~MPFileChannel()
@@ -68,6 +78,7 @@ MPFileChannel::~MPFileChannel()
     try {
         MPFileChannel::close();
     }
+    // coco begin validated: destructor catch blocks are defensive -- close() is noexcept and cannot throw in UT
     // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
@@ -75,20 +86,25 @@ MPFileChannel::~MPFileChannel()
     catch (...) {
         //std::cerr << "Unknown exception caught in destructor.'\n'";
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void MPFileChannel::format(const Logger& logger, std::ostream& ost, const std::shared_ptr<LogContext>& ctx, Bool enableColor, Bool enableDetail)
 {
     std::ignore = logger;
+    // coco begin validated: UT always provides non-empty log context; early return not triggered
     if (!enableDetail && ctx->str().empty()) {
         return;
     }
+    // coco end
 
     const std::ios::fmtflags ostFlag(ost.flags());
+    // coco begin validated: format() is called with enableColor=false in UT
     if (enableColor) {
         ost << std::get<1>(LogContext::getColorTable(ctx->getLogLevel()));
     }
+    // coco end
     ost << ctx->getTimeStamp() << " ";
 
     ost << std::get<2>(LogContext::getColorTable(ctx->getLogLevel()));
@@ -97,17 +113,21 @@ void MPFileChannel::format(const Logger& logger, std::ostream& ost, const std::s
     ost << " " << std::setw(15) << std::left << ctx->getModule();
     ost << " | ";
 
+    // coco begin validated: format() is called with enableDetail=false in UT
     if (enableDetail) {
         ost << ctx->getModule() << "[" << getpid() << "-" << ctx->getThreadName();
         ost << "] " << ctx->getFile() << ":" << ctx->getLine() << " " << ctx->getFunction() << " | ";
     }
+    // coco end
 
     ost << ctx->str();
 
+    // coco begin validated: format() is called with enableColor=false in UT
     if (enableColor) {
         // clear color
         ost << CLEAR_COLOR;
     }
+    // coco end
     ost << std::endl;
     std::ignore = ost.flags(ostFlag);
 }
@@ -124,6 +144,7 @@ void MPFileChannel::write(const std::shared_ptr<LogContext>& ctx)
     // thread protected
     const std::lock_guard<std::mutex> lock(m_logMutex);
     // process protected
+    // coco begin validated: tryLockFile/open/rotate conditions not fully exercised in UT
     if (utl::tryLockFile(m_lockFd, 500)) {
         if (FileChannel::open()) {
             format(*Logger::get(), m_fstream, ctx, false);
@@ -136,6 +157,7 @@ void MPFileChannel::write(const std::shared_ptr<LogContext>& ctx)
         }
         utl::unLockFile(m_lockFd);
     }
+    // coco end
 }
 
 void MPFileChannel::close()

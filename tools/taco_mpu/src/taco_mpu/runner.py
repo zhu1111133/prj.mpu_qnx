@@ -1,5 +1,5 @@
 """
-   Copyright (C) 2025 Robert Bosch GmbH.
+   Copyright (C) 2025-2026 Robert Bosch GmbH.
    The reproduction, distribution and utilization of this file as well
    as the communication of its contents to others without express
    authorization is prohibited. Offenders will be held liable for the
@@ -9,7 +9,7 @@
 import logging
 from pathlib import Path
 from typing import Any
-
+import yaml
 import taco
 
 from .output_converter import OutputConverter
@@ -25,7 +25,7 @@ class RunnerABC(taco.das.DASRunnerABC):
         """Set the attributes specific to the project."""
         # Input parameters
         self.needs_file_pipeline = Path(__file__).parents[4] / "needs.json"
-        self.needs_file_repo = Path(__file__).parents[4] / ".build" / "html" / "needs.json"
+        self.needs_file_repo = Path(__file__).parents[4] / ".build" / "needs.json"
         self.rst_directory = Path(__file__).parents[4] / "tools" / "taco_mpu" / "examples" / "rst"
         self.test_suite = Path(__file__).parents[4] / "test" / "test_management" / "test_suites"
 
@@ -38,6 +38,7 @@ class RunnerABC(taco.das.DASRunnerABC):
         self.namespace = "urn:mpc4-mpu-qnx:"
         self.kafka_topic = "service.elefanto.prod-write-triples"
         self.splunk = ""
+        self.project = ""
 
     def _common_setup(self) -> None:
         """Empty common_setup."""

@@ -159,24 +159,24 @@ typedef struct _xpt {
 // QNX specific cam_vuhba_flags in CCB_PATHINQ (14 bytes)
 #define CAM_VUHBA_MAX_VAL			0xff
 
-#define CAM_VUHBA_FLAGS				0		/* offset for flags */
-#define CAM_VUHBA_FLAG_PHYS			0x01	/* flag says physical address supported */
-#define CAM_VUHBA_FLAG_PTR			0x02	/* flag says ptr address is suported */
-#define CAM_VUHBA_FLAG_DMA			0x04	/* flag says HBA uses DMA for transfering */
-#define CAM_VUHBA_FLAG_DMA_LOW		0x08	/* flag says HBA uses ISA DMA for transfering */
-#define CAM_VUHBA_FLAG_DMA_NOX64K	0x10	/* flag says HBA can't handle X 64K buffers */
-#define CAM_VUHBA_FLAG_ATAPI		0x20	/* flag says HBA is an ATAPI device ( use 10 byte commands ) */
-#define CAM_VUHBA_FLAG_BMSTR		0x40	/* flag says HBA busmasters */
-#define CAM_VUHBA_FLAG_MLUN         0x80    /* flag says HBA can handle multi-lun devices */
-#define CAM_VUHBA_EFLAGS			1		/* offset for extended flags */
-#define CAM_VUHBA_EFLAG_PNP			0x01	/* flag says plug and play driver */
-#define CAM_VUHBA_EFLAG_DMA_20		0x02	/* flag says HBA supports 20 Bit physical addresses */
-#define CAM_VUHBA_EFLAG_DMA_24		0x04	/* flag says HBA supports 24 Bit physical addresses */
-#define CAM_VUHBA_EFLAG_DMA_32		0x08	/* flag says HBA supports 32 Bit physical addresses */
-#define CAM_VUHBA_EFLAG_DMA_64		0x10	/* flag says HBA supports 64 Bit physical addresses */
-#define CAM_VUHBA_EFLAG_DEVNAME		0x20	/* flag says set device name using INQ vend_spc */
-#define CAM_VUHBA_EFLAG_SG_2N		0x40	/* flag says MAX_SG in 2^N format */
-#define CAM_VUHBA_EFLAG_QD_2N		0x80	/* flag says QDEPTH field in 2^N format */
+#define CAM_VUHBA_FLAGS				0U		/* offset for flags */
+#define CAM_VUHBA_FLAG_PHYS			0x01U	/* flag says physical address supported */
+#define CAM_VUHBA_FLAG_PTR			0x02U	/* flag says ptr address is suported */
+#define CAM_VUHBA_FLAG_DMA			0x04U	/* flag says HBA uses DMA for transfering */
+#define CAM_VUHBA_FLAG_DMA_LOW		0x08U	/* flag says HBA uses ISA DMA for transfering */
+#define CAM_VUHBA_FLAG_DMA_NOX64K	0x10U	/* flag says HBA can't handle X 64K buffers */
+#define CAM_VUHBA_FLAG_ATAPI		0x20U	/* flag says HBA is an ATAPI device ( use 10 byte commands ) */
+#define CAM_VUHBA_FLAG_BMSTR		0x40U	/* flag says HBA busmasters */
+#define CAM_VUHBA_FLAG_MLUN         0x80U    /* flag says HBA can handle multi-lun devices */
+#define CAM_VUHBA_EFLAGS			1U		/* offset for extended flags */
+#define CAM_VUHBA_EFLAG_PNP			0x01U	/* flag says plug and play driver */
+#define CAM_VUHBA_EFLAG_DMA_20		0x02U	/* flag says HBA supports 20 Bit physical addresses */
+#define CAM_VUHBA_EFLAG_DMA_24		0x04U	/* flag says HBA supports 24 Bit physical addresses */
+#define CAM_VUHBA_EFLAG_DMA_32		0x08U	/* flag says HBA supports 32 Bit physical addresses */
+#define CAM_VUHBA_EFLAG_DMA_64		0x10U	/* flag says HBA supports 64 Bit physical addresses */
+#define CAM_VUHBA_EFLAG_DEVNAME		0x20U	/* flag says set device name using INQ vend_spc */
+#define CAM_VUHBA_EFLAG_SG_2N		0x40U	/* flag says MAX_SG in 2^N format */
+#define CAM_VUHBA_EFLAG_QD_2N		0x80U	/* flag says QDEPTH field in 2^N format */
 
 #define CAM_VUHBA_MAX_SG			2		/* Maximun # of sg elements on this path */
 #define CAM_VUHBA_MAX_LINKED		3		/* Maximun # of linked in a chain 0=unlimited */
@@ -290,8 +290,8 @@ int xpt_vtop_sg( SG_ELEM *vsg, SG_ELEM *psg, int nsg, CAM_VM_OFFSET cam_map );
 CAM_VM_OFFSET xpt_ptov( CAM_PM_OFFSET paddr, CAM_VM_OFFSET cam_map );
 int xpt_ptov_sg( SG_ELEM *psg, SG_ELEM *vsg, int nsg, CAM_VM_OFFSET cam_map );
 
-#define XPT_ALLOC_CONTIG		0x01
-#define XPT_ALLOC_NOCACHE		0x02
+#define XPT_ALLOC_CONTIG		0x01U
+#define XPT_ALLOC_NOCACHE		0x02U
 void *xpt_alloc( int aflg, size_t size, paddr64_t *paddr );
 int xpt_free( CAM_VM_OFFSET addr, size_t size );
 

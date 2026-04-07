@@ -41,7 +41,7 @@ group控制着一组pin脚。
 
 pinctrl-hobot.c文件中包含了所有J6X系列pinctrl的主逻辑代码，向pinctrl注册J6X的pinctrl设备，并向下提供J6X pinctrl设备的注册。
 
-.. code:: shell
+.. code:: text
 
     /* 路径 */
     hardware/basesys-qnx/pinctrl/resmgr/src/pinctrl-hobot.c     #pinctrl 驱动代码源文件
@@ -50,7 +50,7 @@ pinctrl-hobot.c文件中包含了所有J6X系列pinctrl的主逻辑代码，向p
 
 pinctrl-hobot-j6b.c文件中包含了所有J6B的pin，pin group，pin function信息。
 
-.. code:: shell
+.. code:: text
 
     /* 路径 */
     hardware/basesys-qnx/pinctrl/resmgr/src/pinctrl-hobot-j6b.c     # J6B 驱动数据代码
@@ -109,7 +109,7 @@ pinmux和pinconf一般是在设备dts里配置，如下图：
         };
     };
 
-**pinconf支持设置的属性与设置树中对应关键字**
+**pinconf支持设置的属性与设备树中对应关键字**
 
 ===================== ==================
 关键字                属性
@@ -130,7 +130,7 @@ input-schmitt-disable 施密特触发不使能
 ~~~~~~~~~~~~~~~~
 
 
-pin脚io-domain的设置，会直接影响到模块功能的正常运行，甚至电压域的设置错误，会元器件损坏，使电路板无法工作。
+pin脚io-domain的设置，会直接影响到模块功能的正常运行，甚至电压域的设置错误，会导致元器件损坏，使电路板无法工作。
 
 因此结合之前bringup支持经验，给出如下硬件电压值和软件io-domain设置一致性确认的实践经验：
 
@@ -218,10 +218,10 @@ pinctrl debugfs使用说明
 
 **pin信息查询**
 
-**/sys/kernel/debug//pinctrl-devices**
+**/sys/kernel/debug/pinctrl-devices**
 查看系统中都有哪些pinctrl设备，是否使用pinmux和pinconf模块。
 
-.. code:: shell
+.. code:: text
 
     root@hobot:~# cat /sys/kernel/debug/pinctrl/pinctrl-devices
     name [pinmux] [pinconf]
@@ -232,7 +232,7 @@ pinctrl debugfs使用说明
 
 查看已经被申请过的引脚配置映射。
 
-.. code:: shell
+.. code:: text
 
     root@hobot:~# cat /sys/kernel/debug/pinctrl/pinctrl-handles
     Requested pin control handlers their pinmux maps:
@@ -250,11 +250,11 @@ pinctrl debugfs使用说明
 
     ...
 
-**/sys/kernel/debug//pinctrl/pinctrl-maps**
+**/sys/kernel/debug/pinctrl/pinctrl-maps**
 
 查看被使用的引脚maps，包含每个被使用的引脚所在的控制器，哪些设备在使用，处于哪个pinctrl状态下，处于哪一组引脚，被复用为什么功能。
 
-.. code:: shell
+.. code:: text
 
 
     root@hobot:~# cat /sys/kernel/debug/pinctrl/pinctrl-maps
@@ -289,11 +289,11 @@ pinctrl debugfs使用说明
 
     ...
 
-**/sys/kernel/debug//<pinctrl_dev>/pinconf-pins**
+**/sys/kernel/debug/<pinctrl_dev>/pinconf-pins**
 
 查看每个引脚的信息，包含pinmux对应的寄存器地址和值和pinconf对应的寄存器地址和值，是否支持电压转换以及电压值。
 
-.. code:: shell
+.. code:: text
 
     root@hobot:/# cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins
     Pin config settings per pin
@@ -354,76 +354,25 @@ pinctrl debugfs使用说明
     pin 53 (PERI_RSTO): type 3, pwr 0, funs:(51,53,53,1,), mux(25009134: 3), cfg(250080e4: 52), pwr(25009040: 0)
     pin 54 (GNSS_INT): type 3, pwr 0, funs:(52,53,53,1,), mux(25009138: 3), cfg(250080e8: 32), pwr(25009040: 0)
 
-**/sys/kernel/debug//<pinctrl_dev>/pinconf-groups**
+**/sys/kernel/debug/<pinctrl_dev>/pinconf-groups**
 
 查看每个引脚的电气属性配置，上下拉，输入使能，施密特，压摆率等等。
 
-.. code:: shell
+例如：
+
+.. code:: text
 
     cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-groups
     Pin config settings per pin group
     Format: group (name): configs
-    0 (peri_cam_pint): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms), output drive strength (0 mA)ERROR READING CONFIG SETTING 12 ERROR READING CONFIG SETTING 14 ERROR READING CONF
-    1 (peri_sensor4_err): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    2 (peri_sensor5_err): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    3 (peri_i2c0_scl): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    4 (peri_i2c0_sda): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    5 (peri_i2c1_scl): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    6 (peri_i2c1_sda): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    7 (peri_spi0_csn0): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms), output drive strength (0 mA)ERROR READING CONFIG SETTING 12 ERROR READING CONFIG SETTING 14 ERROR READING CON
-    8 (peri_spi0_csn1): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    9 (peri_spi0_sclk): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms), output drive strength (0 mA)ERROR READING CONFIG SETTING 12 ERROR READING CONFIG SETTING 14 ERROR READING CON
-    10 (peri_spi0_mosi): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    11 (peri_spi0_miso): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    12 (peri_i2c3_scl): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms), output drive strength (0 mA)ERROR READING CONFIG SETTING 12 ERROR READING CONFIG SETTING 14 ERROR READING CON
-    13 (peri_i2c3_sda): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    14 (peri_spi1_csn0): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    15 (peri_spi1_csn1): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    16 (peri_spi1_sclk): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    17 (peri_spi1_mosi): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    18 (peri_spi1_miso): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    19 (peri_qspi_hold_io3): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms), output drive strength (3 mA)ERROR READING CONFIG SETTING 12 ERROR READING CONFIG SETTING 14 , pin low po)
-    20 (peri_qspi_sck): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms), output drive strength (3 mA)ERROR READING CONFIG SETTING 12 ERROR READING CONFIG SETTING 14 , pin low power ()
-    21 (peri_qspi_so_io1): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12 , pin low power (0 mode)
-    22 (peri_qspi_si_io0): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms), output drive strength (3 mA)ERROR READING CONFIG SETTING 12 ERROR READING CONFIG SETTING 14 , pin low powe)
-    23 (peri_qspi_csn): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12 , pin low power (0 mode)
-    24 (peri_qspi_wp_io2): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12 , pin low power (0 mode)
-    25 (peri_xtalo1_25m): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 9 ERROR READING CONFIG SETTING 12 ERROR READING CONFIG SETTING 14
-    26 (peri_emmc_data4): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 9 ERROR READING CONFIG SETTING 12 ERROR READING CONFIG SETTING 14
-    27 (peri_emmc_data5): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    28 (peri_emmc_data6): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    29 (peri_emmc_data7): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    30 (peri_emmc_strb): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 9 ERROR READING CONFIG SETTING 12 ERROR READING CONFIG SETTING 14
-    31 (peri_emmc_clk): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12 , pin low power (0 mode)
-    32 (peri_emmc_cmd): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 9 ERROR READING CONFIG SETTING 12 ERROR READING CONFIG SETTING 14 , pin low power )
-    33 (peri_emmc_data0): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12 , pin low power (0 mode)
-    34 (peri_emmc_data1): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12 , pin low power (0 mode)
-    35 (peri_emmc_data2): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12 , pin low power (0 mode)
-    36 (peri_emmc_data3): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12 , pin low power (0 mode)
-    37 (peri_emac0_tx_en): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 9 ERROR READING CONFIG SETTING 12 ERROR READING CONFIG SETTING 14
-    38 (peri_emac0_tx_d3): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    39 (peri_emac0_tx_d2): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    40 (peri_emac0_tx_clk): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 9 ERROR READING CONFIG SETTING 12 ERROR READING CONFIG SETTING 14
-    41 (peri_emac0_tx_d1): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    42 (peri_emac0_tx_d0): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    43 (peri_emac0_rx_clk): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    44 (peri_emac0_rx_dv): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms), output drive strength (0 mA)ERROR READING CONFIG SETTING 12 ERROR READING CONFIG SETTING 14 ERROR READING
-    45 (peri_emac0_rx_d3): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    46 (peri_emac0_rx_d2): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    47 (peri_emac0_rx_d1): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    48 (peri_emac0_rx_d0): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    49 (peri_emac0_mdc): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms), output drive strength (0 mA)ERROR READING CONFIG SETTING 12 ERROR READING CONFIG SETTING 14 ERROR READING CO
-    50 (peri_emac0_mdio): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    51 (peri_uart0_txd): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 9 ERROR READING CONFIG SETTING 12 ERROR READING CONFIG SETTING 14 ERROR READING C
-    52 (peri_uart0_rxd): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    53 (peri_peri_rsto): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
-    54 (peri_gnss_int): input bias disabled, input bias pull down (0 ohms), input bias pull up (0 ohms)ERROR READING CONFIG SETTING 12
+    0 (peri_cam_pint): input bias disabled, output drive strength (2 mA)
+    ...
 
-**/sys/kernel/debug//<pinctrl_dev>/pingroups**
+**/sys/kernel/debug/<pinctrl_dev>/pingroups**
 
 查看每个引脚组内引脚的配置，J6X是每个引脚是一个group。
 
-.. code:: shell
+.. code:: text
 
     root@hobot:/# cat /sys/kernel/debug/pinctrl@25009000-peri/pingroups
     registered pin groups:
@@ -593,146 +542,45 @@ pinctrl debugfs使用说明
     pin 54 (GNSS_INT)
 
 
-**/sys/kernel/debug//<pinctrl_dev>/pinmux-functions**
+**/sys/kernel/debug/<pinctrl_dev>/pinmux-functions**
 
-引脚按照function进行分组。
+引脚按照function进行分组。示例：
 
-.. code:: shell
+.. code:: text
 
     cat /sys/kernel/debug/pinctrl@25009000-peri/pinmux-functions
     function 0: peri_cam_pint, groups = [ peri_cam_pint ]
-    function 1: peri_gpio, groups = [ peri_cam_pint peri_sensor4_err peri_sensor5_err peri_i2c0_scl peri_i2c0_sda peri_i2c1_scl peri_i2c1_sda peri_spi0_csn0 peri_spi0_csn1 peri_spi0_sclk peri_spi0_mosi peri_spi0_mi]
-    function 2: peri_sensor4_err, groups = [ peri_sensor4_err ]
-    function 3: peri_i2c2_scl, groups = [ peri_sensor4_err ]
-    function 4: peri_sensor5_err, groups = [ peri_sensor5_err ]
-    function 5: peri_i2c2_sda, groups = [ peri_sensor5_err ]
-    function 6: peri_i2c0, groups = [ peri_i2c0_scl peri_i2c0_sda ]
-    function 7: peri_i2c1, groups = [ peri_i2c1_scl peri_i2c1_sda ]
-    function 8: peri_i2c2, groups = [ peri_sensor4_err peri_sensor5_err ]
-    function 9: peri_spi0_csn0_spi0_csn0, groups = [ peri_spi0_csn0 ]
-    function 10: peri_spi0_csn1_spi0_csn1, groups = [ peri_spi0_csn1 ]
-    function 11: peri_xtalo2_25m, groups = [ peri_spi0_csn1 ]
-    function 12: peri_spi0_sclk_spi0_sclk, groups = [ peri_spi0_sclk ]
-    function 13: peri_spi0_mosi_spi0_mosi, groups = [ peri_spi0_mosi ]
-    function 14: peri_spi0_miso_spi0_miso, groups = [ peri_spi0_miso ]
-    function 15: peri_i2c3, groups = [ peri_i2c3_scl peri_i2c3_sda ]
-    function 16: peri_xtalo4_25m, groups = [ peri_i2c3_scl ]
-    function 17: peri_emac1_o, groups = [ peri_i2c3_scl peri_emac0_mdio ]
-    function 18: peri_xtalo0_25m, groups = [ peri_i2c3_sda ]
-    function 19: peri_emac1_c, groups = [ peri_i2c3_sda peri_emac0_mdc ]
-    function 20: peri_spi1_csn0_spi1_csn0, groups = [ peri_spi1_csn0 ]
-    function 21: peri_emac1_3, groups = [ peri_spi1_csn0 peri_qspi_sck peri_emac0_tx_d3 peri_emac0_rx_d3 ]
-    function 22: peri_spi1_csn1_spi1_csn1, groups = [ peri_spi1_csn1 ]
-    function 23: peri_xtalo3_25m, groups = [ peri_spi1_csn1 ]
-    function 24: peri_emac1_2, groups = [ peri_spi1_csn1 peri_qspi_csn peri_emac0_tx_d2 peri_emac0_rx_d2 ]
-    function 25: peri_spi1_sclk_spi1_sclk, groups = [ peri_spi1_sclk ]
-    function 26: peri_emac1_v, groups = [ peri_spi1_sclk peri_emac0_rx_dv ]
-    function 27: peri_spi1_mosi_spi1_mosi, groups = [ peri_spi1_mosi ]
-    function 28: peri_emac1_1, groups = [ peri_spi1_mosi peri_qspi_so_io1 peri_emac0_tx_d1 peri_emac0_rx_d1 ]
-    function 29: peri_spi1_miso_spi1_miso, groups = [ peri_spi1_miso ]
-    function 30: peri_emac1_0, groups = [ peri_spi1_miso peri_qspi_wp_io2 peri_emac0_tx_d0 peri_emac0_rx_d0 ]
-    function 31: peri_qspi, groups = [ peri_qspi_hold_io3 peri_qspi_sck peri_qspi_so_io1 peri_qspi_si_io0 peri_qspi_csn peri_qspi_wp_io2 ]
-    function 32: peri_emac1_k, groups = [ peri_qspi_hold_io3 peri_qspi_si_io0 peri_emac0_tx_clk peri_emac0_rx_clk ]
-    function 33: peri_xtalo1_25m, groups = [ peri_xtalo1_25m ]
-    function 34: peri_emac1_n, groups = [ peri_xtalo1_25m peri_emac0_tx_en ]
-    function 35: peri_emmc, groups = [ peri_emmc_data4 peri_emmc_data5 peri_emmc_data6 peri_emmc_data7 peri_emmc_strb peri_emmc_clk peri_emmc_cmd peri_emmc_data0 peri_emmc_data1 peri_emmc_data2 peri_emmc_data3 ]
-    function 36: peri_sd_det_n, groups = [ peri_emmc_data4 ]
-    function 37: peri_sd_wprot, groups = [ peri_emmc_data5 ]
-    function 38: peri_sd_1v8, groups = [ peri_emmc_data6 ]
-    function 39: peri_sd_bus_pow, groups = [ peri_emmc_data7 ]
-    function 40: peri_emac0_n, groups = [ peri_emac0_tx_en ]
-    function 41: peri_emac0_3, groups = [ peri_emac0_tx_d3 peri_emac0_rx_d3 ]
-    function 42: peri_emac0_2, groups = [ peri_emac0_tx_d2 peri_emac0_rx_d2 ]
-    function 43: peri_emac0_k, groups = [ peri_emac0_tx_clk peri_emac0_rx_clk ]
-    function 44: peri_emac0_1, groups = [ peri_emac0_tx_d1 peri_emac0_rx_d1 ]
-    function 45: peri_emac0_0, groups = [ peri_emac0_tx_d0 peri_emac0_rx_d0 ]
-    function 46: peri_emac0_v, groups = [ peri_emac0_rx_dv ]
-    function 47: peri_emac0_c, groups = [ peri_emac0_mdc ]
-    function 48: peri_emac0_o, groups = [ peri_emac0_mdio ]
-    function 49: peri_uart0_txd_uart0_txd, groups = [ peri_uart0_txd ]
-    function 50: peri_uart0_rxd_uart0_rxd, groups = [ peri_uart0_rxd ]
-    function 51: peri_peri_rsto, groups = [ peri_peri_rsto ]
-    function 52: peri_gnssdetection, groups = [ peri_gnss_int ]
+    ...
 
-**/sys/kernel/debug//<pinctrl_dev>/pinmux-pins**
 
-查看哪些引脚被占用了，是MUX占用还是GPIO占用。
+**/sys/kernel/debug/<pinctrl_dev>/pinmux-pins**
+
+查看哪些引脚被占用了，是MUX占用还是GPIO占用。示例：
+
+.. code:: text
 
     cat /sys/kernel/debug/pinctrl@25009000-peri/pinmux-pins
     Pinmux settings per pin
     Format: pin (name): mux_owner gpio_owner hog?
     pin 0 (CAM_PINT): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 1 (SENSOR4_ERR): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 2 (SENSOR5_ERR): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 3 (I2C0_SCL): i2c0 (GPIO UNCLAIMED) function peri_i2c0 group peri_i2c0_scl
-    pin 4 (I2C0_SDA): i2c0 (GPIO UNCLAIMED) function peri_i2c0 group peri_i2c0_sda
-    pin 5 (I2C1_SCL): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 6 (I2C1_SDA): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 7 (SPI0_CSN0): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 8 (SPI0_CSN1): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 9 (SPI0_SCLK): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 10 (SPI0_MOSI): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 11 (SPI0_MISO): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 12 (I2C3_SCL): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 13 (I2C3_SDA): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 14 (SPI1_CSN0): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 15 (SPI1_CSN1): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 16 (SPI1_SCLK): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 17 (SPI1_MOSI): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 18 (SPI1_MISO): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 19 (QSPI_HOLD_IO3): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 20 (QSPI_SCK): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 21 (QSPI_SO_IO1): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 22 (QSPI_SI_IO0): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 23 (QSPI_CSN): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 24 (QSPI_WP_IO2): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 25 (XTALO1_25M): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 26 (EMMC_DATA4): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 27 (EMMC_DATA5): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 28 (EMMC_DATA6): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 29 (EMMC_DATA7): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 30 (EMMC_STRB): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 31 (EMMC_CLK): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 32 (EMMC_CMD): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 33 (EMMC_DATA0): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 34 (EMMC_DATA1): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 35 (EMMC_DATA2): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 36 (EMMC_DATA3): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 37 (EMAC0_TX_EN): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 38 (EMAC0_TX_D3): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 39 (EMAC0_TX_D2): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 40 (EMAC0_TX_CLK): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 41 (EMAC0_TX_D1): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 42 (EMAC0_TX_D0): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 43 (EMAC0_RX_CLK): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 44 (EMAC0_RX_DV): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 45 (EMAC0_RX_D3): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 46 (EMAC0_RX_D2): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 47 (EMAC0_RX_D1): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 48 (EMAC0_RX_D0): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 49 (EMAC0_MDC): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 50 (EMAC0_MDIO): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 51 (UART0_TXD): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 52 (UART0_RXD): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 53 (PERI_RSTO): (MUX UNCLAIMED) (GPIO UNCLAIMED)
-    pin 54 (GNSS_INT): (MUX UNCLAIMED) (GPIO UNCLAIMED)
+    ...
 
-**/sys/kernel/debug//<pinctrl_dev>/pinmux-select**
+**/sys/kernel/debug/<pinctrl_dev>/pinmux-select**
 
-可以通过节点pinmux-functions来查询需要每个pin的group和function，
-通过pinmux-select节点设置pinmux， 参数group name和func name。
+可以通过节点pinmux-functions来查询每个pin的group和function，
+通过pinmux-select节点设置pinmux， 参数group name和func name。示例：
 
-.. code:: shell
+.. code:: text
 
     echo  "peri_spi0_csn0  peri_gpio"  > pinmux-select
     echo  "peri_i2c0_scl peri_i2c0"  > pinmux-select
     echo  "peri_i2c0_sda peri_i2c0"  > pinmux-select
 
-**/sys/kernel/debug//<pinctrl_dev>/pins**
+**/sys/kernel/debug/<pinctrl_dev>/pins**
 
 查看每个引脚的信息，包含引脚名称和对应的gpio管脚。
 
-.. code:: shell
+.. code:: text
 
     root@hobot:/# cat /sys/kernel/debug/pinctrl@25009000-peri/pins
     registered pins: 55

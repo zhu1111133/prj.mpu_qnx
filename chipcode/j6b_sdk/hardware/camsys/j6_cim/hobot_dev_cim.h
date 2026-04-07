@@ -127,7 +127,12 @@
 #define CIM_RAWDS_WEIGHT_0_G3		0x9331u
 #define CIM_RAWDS_WEIGHT_1		0x4444u
 
+
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define RTC_CLK_CYCLE  		31250u  /* 1 / 32000Hz */
+#else
 #define RTC_CLK_CYCLE  		30518u  /* 1 / 32768Hz */
+#endif
 
 #define XGMAC_CLK_CYCLE  	16384u
 #define XGMAC_INDEX_BEGIN	3u

@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/ksh
 
 BOARD_NAME_FILE="/sys/class/boardinfo/board_name"
 TARGET_BOARD="J6B_EVM_PLUS_V1.0"
@@ -12,6 +12,11 @@ current_board=$(cat "$BOARD_NAME_FILE" | tr -d ' \n')
 
 if [ "$current_board" = "J6B_EVM_PLUS_V1.0" ]; then
     echo "J6B_EVM_PLUS_V1.0, Check eth ready"
+    exit 0
+fi
+
+if [ "$current_board" = "J6B_LEMON_V1.0" ]; then
+    echo "J6B_LEMON_V1.0, Check eth ready"
     exit 0
 fi
 

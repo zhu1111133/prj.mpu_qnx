@@ -98,6 +98,7 @@ static Component JpgDecCreateRenderer(ComponentImpl *com,
 
 	com->context = ctx;
 	com->numSinkPortQueue = ctx->decConfig.frameBufCount;
+	//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 	com->cache_invalid_en = osal_getenv(ENV_JPU_DEC_OUT_CACHE_NO_INVALIDATE);
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_03
 	com->debugLevel = componentParam->jpgDecOpenParam.debug;
@@ -159,7 +160,7 @@ static CNMComponentParamRet JpgDecGetParamRenderer(ComponentImpl *from,
 /* code review E1: No need to return value */
 static void freeFrameBuffer(Int32 coreIdx, Int32 idx, JpgDecSeqMemInfo * info)
 {
-	if ((info->pVbBase[idx].phys_addr != 0U) && (info->pVbBase[idx].size > 0U)) {
+	if ((idx >= 0) && (info->pVbBase[idx].phys_addr != 0U) && (info->pVbBase[idx].size > 0U)) {
 		jdi_free_dma_memory(coreIdx, &info->pVbBase[idx]);
 		osal_memset((void *)&info->pVbBase[idx], 0x00, sizeof(jpu_buffer_t));
 	}

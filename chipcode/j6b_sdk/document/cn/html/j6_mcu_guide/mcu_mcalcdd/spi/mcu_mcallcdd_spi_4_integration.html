@@ -62,7 +62,7 @@
     <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../../genindex.html" />
     <link rel="search" title="搜索" href="../../../search.html" />
     <link rel="next" title="3.13. WDG用户手册" href="../wdg/index.html" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -195,7 +195,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -370,7 +370,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#eb" class="md-nav__link">3.12.5.1. EB 配置</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#spi" class="md-nav__link">3.12.5.1.1. Spi 页面</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#spi" class="md-nav__link">3.12.5.1.1. SPI 页面</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#config-variant-post-build-variant-used" class="md-nav__link">3.12.5.1.1.1. Config Variant & Post Build Variant Used</a>
         </li>
@@ -436,21 +436,21 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#pdma" class="md-nav__link">3.12.5.6.2.1. PDMA中断绑核方法</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.12.5.6.2.1.1. Pdma中断号分配说明</a>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.12.5.6.2.1.1. PDMA中断号分配说明</a>
         </li>
-        <li class="md-nav__item"><a href="#id13" class="md-nav__link">3.12.5.6.2.1.2. Pdma中断号绑核</a>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">3.12.5.6.2.1.2. PDMA中断号绑核</a>
         </li>
-        <li class="md-nav__item"><a href="#id14" class="md-nav__link">3.12.5.6.2.1.3. Pdma中断处理函数</a>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">3.12.5.6.2.1.3. PDMA中断处理函数</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id15" class="md-nav__link">3.12.5.6.2.2. Spi中断绑核方法</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">3.12.5.6.2.2. SPI中断绑核方法</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id16" class="md-nav__link">3.12.5.6.2.2.1. Spi中断号分配</a>
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">3.12.5.6.2.2.1. SPI中断号分配</a>
         </li>
-        <li class="md-nav__item"><a href="#id17" class="md-nav__link">3.12.5.6.2.2.2. Spi中断号绑核</a>
+        <li class="md-nav__item"><a href="#id17" class="md-nav__link">3.12.5.6.2.2.2. SPI中断号绑核</a>
         </li>
-        <li class="md-nav__item"><a href="#id18" class="md-nav__link">3.12.5.6.2.2.3. Spi中断处理函数</a>
+        <li class="md-nav__item"><a href="#id18" class="md-nav__link">3.12.5.6.2.2.3. SPI中断处理函数</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -462,19 +462,19 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id20" class="md-nav__link">3.12.5.6.4.1. EB配置</a>
         </li>
-        <li class="md-nav__item"><a href="#id21" class="md-nav__link">3.12.5.6.4.2. Pdma中断绑核</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id21" class="md-nav__link">3.12.5.6.4.2. PDMA中断绑核</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id22" class="md-nav__link">3.12.5.6.4.2.1. Pdma中断绑核</a>
+        <li class="md-nav__item"><a href="#id22" class="md-nav__link">3.12.5.6.4.2.1. PDMA中断绑核</a>
         </li>
-        <li class="md-nav__item"><a href="#id23" class="md-nav__link">3.12.5.6.4.2.2. Pdma中断处理函数</a>
+        <li class="md-nav__item"><a href="#id23" class="md-nav__link">3.12.5.6.4.2.2. PDMA中断处理函数</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id24" class="md-nav__link">3.12.5.6.4.3. Spi中断绑核</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id24" class="md-nav__link">3.12.5.6.4.3. SPI中断绑核</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id25" class="md-nav__link">3.12.5.6.4.3.1. Spi中断绑核</a>
+        <li class="md-nav__item"><a href="#id25" class="md-nav__link">3.12.5.6.4.3.1. SPI中断绑核</a>
         </li>
-        <li class="md-nav__item"><a href="#id26" class="md-nav__link">3.12.5.6.4.3.2. Spi中断处理函数</a>
+        <li class="md-nav__item"><a href="#id26" class="md-nav__link">3.12.5.6.4.3.2. SPI中断处理函数</a>
         </li></ul>
             </nav>
         </li>
@@ -601,6 +601,13 @@
     
     </li></ul>
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
     </li></ul>
     
     </li>
@@ -653,6 +660,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -671,7 +692,7 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#eb" class="md-nav__link">3.12.5.1. EB 配置</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#spi" class="md-nav__link">3.12.5.1.1. Spi 页面</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#spi" class="md-nav__link">3.12.5.1.1. SPI 页面</a><nav class="md-nav">
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#config-variant-post-build-variant-used" class="md-nav__link">3.12.5.1.1.1. Config Variant & Post Build Variant Used</a>
         </li>
@@ -737,21 +758,21 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#pdma" class="md-nav__link">3.12.5.6.2.1. PDMA中断绑核方法</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.12.5.6.2.1.1. Pdma中断号分配说明</a>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.12.5.6.2.1.1. PDMA中断号分配说明</a>
         </li>
-        <li class="md-nav__item"><a href="#id13" class="md-nav__link">3.12.5.6.2.1.2. Pdma中断号绑核</a>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">3.12.5.6.2.1.2. PDMA中断号绑核</a>
         </li>
-        <li class="md-nav__item"><a href="#id14" class="md-nav__link">3.12.5.6.2.1.3. Pdma中断处理函数</a>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">3.12.5.6.2.1.3. PDMA中断处理函数</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id15" class="md-nav__link">3.12.5.6.2.2. Spi中断绑核方法</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">3.12.5.6.2.2. SPI中断绑核方法</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id16" class="md-nav__link">3.12.5.6.2.2.1. Spi中断号分配</a>
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">3.12.5.6.2.2.1. SPI中断号分配</a>
         </li>
-        <li class="md-nav__item"><a href="#id17" class="md-nav__link">3.12.5.6.2.2.2. Spi中断号绑核</a>
+        <li class="md-nav__item"><a href="#id17" class="md-nav__link">3.12.5.6.2.2.2. SPI中断号绑核</a>
         </li>
-        <li class="md-nav__item"><a href="#id18" class="md-nav__link">3.12.5.6.2.2.3. Spi中断处理函数</a>
+        <li class="md-nav__item"><a href="#id18" class="md-nav__link">3.12.5.6.2.2.3. SPI中断处理函数</a>
         </li></ul>
             </nav>
         </li></ul>
@@ -763,19 +784,19 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#id20" class="md-nav__link">3.12.5.6.4.1. EB配置</a>
         </li>
-        <li class="md-nav__item"><a href="#id21" class="md-nav__link">3.12.5.6.4.2. Pdma中断绑核</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id21" class="md-nav__link">3.12.5.6.4.2. PDMA中断绑核</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id22" class="md-nav__link">3.12.5.6.4.2.1. Pdma中断绑核</a>
+        <li class="md-nav__item"><a href="#id22" class="md-nav__link">3.12.5.6.4.2.1. PDMA中断绑核</a>
         </li>
-        <li class="md-nav__item"><a href="#id23" class="md-nav__link">3.12.5.6.4.2.2. Pdma中断处理函数</a>
+        <li class="md-nav__item"><a href="#id23" class="md-nav__link">3.12.5.6.4.2.2. PDMA中断处理函数</a>
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id24" class="md-nav__link">3.12.5.6.4.3. Spi中断绑核</a><nav class="md-nav">
+        <li class="md-nav__item"><a href="#id24" class="md-nav__link">3.12.5.6.4.3. SPI中断绑核</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id25" class="md-nav__link">3.12.5.6.4.3.1. Spi中断绑核</a>
+        <li class="md-nav__item"><a href="#id25" class="md-nav__link">3.12.5.6.4.3.1. SPI中断绑核</a>
         </li>
-        <li class="md-nav__item"><a href="#id26" class="md-nav__link">3.12.5.6.4.3.2. Spi中断处理函数</a>
+        <li class="md-nav__item"><a href="#id26" class="md-nav__link">3.12.5.6.4.3.2. SPI中断处理函数</a>
         </li></ul>
             </nav>
         </li>
@@ -802,9 +823,9 @@
 <h1 id="j6-mcu-guide-mcu-mcalcdd-spi-mcu-mcallcdd-spi-4-integration--page-root"><span class="section-number">3.12.5. </span>集成指导<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-spi-mcu-mcallcdd-spi-4-integration--page-root" title="Link to this heading">¶</a></h1>
 <section id="eb">
 <h2 id="eb"><span class="section-number">3.12.5.1. </span>EB 配置<a class="headerlink" href="#eb" title="Link to this heading">¶</a></h2>
-<p>J6X spi eb配置只包含mcu spi配置（对于J6B，spi2-spi3为mcu spi，eb配置只包含mcu spi，即eb spi0 –&gt; J6x spi2，以此类推）。</p>
+<p>J6X SPI EB配置只包含MCU SPI配置（对于J6B，SPI2-SPI3为MCU SPI，EB配置只包含MCU SPI，即EB SPI0 对应 J6B SPI2，以此类推）。</p>
 <section id="spi">
-<h3 id="spi"><span class="section-number">3.12.5.1.1. </span>Spi 页面<a class="headerlink" href="#spi" title="Link to this heading">¶</a></h3>
+<h3 id="spi"><span class="section-number">3.12.5.1.1. </span>SPI 页面<a class="headerlink" href="#spi" title="Link to this heading">¶</a></h3>
 <section id="config-variant-post-build-variant-used">
 <h4 id="config-variant-post-build-variant-used"><span class="section-number">3.12.5.1.1.1. </span>Config Variant &amp; Post Build Variant Used<a class="headerlink" href="#config-variant-post-build-variant-used" title="Link to this heading">¶</a></h4>
 <ul class="simple">
@@ -829,7 +850,7 @@
 <section id="spidriver">
 <h4 id="spidriver"><span class="section-number">3.12.5.1.1.3. </span>SpiDriver<a class="headerlink" href="#spidriver" title="Link to this heading">¶</a></h4>
 <ul class="simple">
-<li><p>SpiMaxChannel、SpiMaxSequence、SpiMaxJob表示最大的channnel、最大的sequence、最大的job；保持默认不更改。</p></li>
+<li><p>SpiMaxChannel、SpiMaxSequence、SpiMaxJob表示最大的channel、最大的sequence、最大的job；保持默认不更改。</p></li>
 <li><p>使用默认配置即可。如下图示例:</p></li>
 </ul>
 <img alt="../../../_images/Spi_Driver.png" class="align-center" src="../../../_images/Spi_Driver.png"/>
@@ -838,10 +859,10 @@
 <h4 id="spigeneral"><span class="section-number">3.12.5.1.1.4. </span>SpiGeneral<a class="headerlink" href="#spigeneral" title="Link to this heading">¶</a></h4>
 <img alt="../../../_images/Intergra-SpiGeneral-EB.png" class="align-center" src="../../../_images/Intergra-SpiGeneral-EB.png"/>
 <ul class="simple">
-<li><p>SpiDevErrorDetect：是否打开spi的dev error detect功能</p></li>
+<li><p>SpiDevErrorDetect：是否打开SPI的dev error detect功能</p></li>
 <li><p>SpiMulticore Support：是否打开多核支持</p></li>
 <li><p>SpiGlobalDmaEnable ：是否打开全局Dma功能</p></li>
-<li><p>SpiClockRef：Spi可以选择配置的时钟</p></li>
+<li><p>SpiClockRef：SPI可以选择配置的时钟</p></li>
 <li><p>Spi Kernel Ecuc Partition Ref ：暂时不关注</p></li>
 <li><p>SpiHwStatusApi：是否打开SpiHwStatusApi功能</p></li>
 <li><p>SpiCancelApi ：是否打开SpiCancelApi 功能</p></li>
@@ -849,10 +870,10 @@
 <li><p>SpiMainFunctionPeriod (0.0000001 -&gt; 1)  ：SpiMainFunctionPeriod调用周期，暂时不关注</p></li>
 <li><p>SpiTransmitTimeout (1 -&gt; 900000) ：同步传输超时时间</p></li>
 <li><p>Spi Timeout Method：超时计算用的方法</p></li>
-<li><p>SpiInterruptibleSeqAllowed：Spi sequence是否允许被中断</p></li>
-<li><p>SpiSupportConcurrentSyncTransmit ：Spi支持并发的同步传输</p></li>
-<li><p>SpiLevelDelivered (0 -&gt; 2) ：Spi传输Level等级选择（0：同步、1：异步、2：同步or异步）</p></li>
-<li><p>SpiChannelBuffersAllowed (0 -&gt; 2) ：Spi 通道buffer类型选择（0：IB、1：EB、2：IB or EB）</p></li>
+<li><p>SpiInterruptibleSeqAllowed：SPI sequence是否允许被中断</p></li>
+<li><p>SpiSupportConcurrentSyncTransmit ：SPI支持并发的同步传输</p></li>
+<li><p>SpiLevelDelivered (0 -&gt; 2) ：SPI传输Level等级选择（0：同步、1：异步、2：同步or异步）</p></li>
+<li><p>SpiChannelBuffersAllowed (0 -&gt; 2) ：SPI 通道buffer类型选择（0：IB、1：EB、2：IB or EB）</p></li>
 </ul>
 </section>
 <section id="spimaxhwunit">
@@ -867,54 +888,54 @@
 <h3 id="spiphyunit"><span class="section-number">3.12.5.1.2. </span>SpiPhyUnit 页面<a class="headerlink" href="#spiphyunit" title="Link to this heading">¶</a></h3>
 <img alt="../../../_images/Intergra-SpiPhyUnit01-EB.png" class="align-center" src="../../../_images/Intergra-SpiPhyUnit01-EB.png"/>
 <ul class="simple">
-<li><p>双击对应行的Index既可进入以下页面，以下页面主要描述Spi的配置信息</p></li>
+<li><p>双击对应行的Index既可进入以下页面，以下页面主要描述SPI的配置信息</p></li>
 </ul>
 <img alt="../../../_images/Intergra-SpiPhyUnit02-EB.png" class="align-center" src="../../../_images/Intergra-SpiPhyUnit02-EB.png"/>
 <ul class="simple">
-<li><p>SpiPhyUnitMapping：使用的Spi映射</p></li>
-<li><p>SpiPhyUnitMode ：Spi的工作模式（master or slave）</p></li>
-<li><p>SpiPhyUnitAsyncUseDma ：该路Spi是否使用dma功能，需要与General中全局dma配合使用</p></li>
-<li><p>SpiSamplePoint (0 -&gt; 255)  ：Spi Sample delay的值</p></li>
-<li><p>SpiTestModeEnable：Spi是否使用内部回环功能，用于前期debug</p></li>
-<li><p>SpiModifiedTransferFormatEnable：Spi 是否支持动态修改传输format，暂时不关注</p></li>
-<li><p>SpiPhyUnitSync  ：Spi采用同步传输</p></li>
+<li><p>SpiPhyUnitMapping：使用的SPI映射</p></li>
+<li><p>SpiPhyUnitMode ：SPI的工作模式（master or slave）</p></li>
+<li><p>SpiPhyUnitAsyncUseDma ：该路SPI是否使用dma功能，需要与General中全局dma配合使用</p></li>
+<li><p>SpiSamplePoint (0 -&gt; 255)  ：SPI Sample delay的值</p></li>
+<li><p>SpiTestModeEnable：SPI是否使用内部回环功能，用于前期debug</p></li>
+<li><p>SpiModifiedTransferFormatEnable：SPI 是否支持动态修改传输format，暂时不关注</p></li>
+<li><p>SpiPhyUnitSync  ：SPI采用同步传输</p></li>
 </ul>
 </section>
 <section id="spiexternaldevice">
 <h3 id="spiexternaldevice"><span class="section-number">3.12.5.1.3. </span>SpiExternalDevice<a class="headerlink" href="#spiexternaldevice" title="Link to this heading">¶</a></h3>
 <img alt="../../../_images/Intergra-SpiExternalDevice01-EB.png" class="align-center" src="../../../_images/Intergra-SpiExternalDevice01-EB.png"/>
 <ul class="simple">
-<li><p>双击对应行的Index既可进入以下页面，以下页面主要描述Spi与外部设备通信的配置信息</p></li>
+<li><p>双击对应行的Index既可进入以下页面，以下页面主要描述SPI与外部设备通信的配置信息</p></li>
 </ul>
 <img alt="../../../_images/Intergra-SpiExternalDevice02-EB.png" class="align-center" src="../../../_images/Intergra-SpiExternalDevice02-EB.png"/>
 <ul class="simple">
-<li><p>SpiShiftClockIdleLevel ：Spi Clock初始电平状态，CPOL，极性</p></li>
-<li><p>SpiDataShiftEdge ：Spi在第几个边沿移位，CPHA，相位</p></li>
-<li><p>SpiCsIdentifier ：Spi所用的cs</p></li>
-<li><p>SpiBaudrate ：配置Spi传输使用的波特率，spi时钟源为200M，spi分频系数只能为偶数，因此200M/波特率需要为偶数，如果不是偶数，则会向下取满足条件的波特率，例如如果配置的是11M，实际配置的则是10M。</p></li>
-<li><p>SpiHwUnit ：对应映射到的硬件Spi的Index号</p></li>
-<li><p>SpiEnableCs：是否是能对cs配置的修改（Ip不支持），不关注</p></li>
-<li><p>SpiCsToggleEnable：Spi传输完一个frame后，拉高CS引脚，仅支持TRAILING模式，LEADING模式不支持。</p></li>
-<li><p>SpiCsPolarity ：Spi cs的默认初始电平（Ip不支持配置），不关注</p></li>
+<li><p>SpiShiftClockIdleLevel ：SPI Clock初始电平状态，CPOL，极性</p></li>
+<li><p>SpiDataShiftEdge ：SPI在第几个边沿移位，CPHA，相位</p></li>
+<li><p>SpiCsIdentifier ：SPI所用的cs</p></li>
+<li><p>SpiBaudrate ：配置SPI传输使用的波特率，SPI时钟源默认为200M，（参考：<a class="reference internal" href="../mcu/mcu_mcallcdd_mcu_4_integration.html#clock-config"><span class="std std-ref">参考时钟频率</span></a>）SPI分频系数只能为偶数，因此200M/波特率需要为偶数，如果不是偶数，则会向下取满足条件的波特率，例如如果配置的是11M，实际配置的则是10M。</p></li>
+<li><p>SpiHwUnit ：对应映射到的硬件SPI的Index号</p></li>
+<li><p>SpiEnableCs：是否开启对cs配置的修改（Ip不支持），不关注</p></li>
+<li><p>SpiCsToggleEnable：SPI传输完一个frame后，拉高CS引脚，仅支持TRAILING模式，LEADING模式不支持。</p></li>
+<li><p>SpiCsPolarity ：SPI cs的默认初始电平（Ip不支持配置），不关注</p></li>
 <li><p>SpiCsSelection ：SpiCsSelection（Ip不支持配置），不关注</p></li>
-<li><p>SpiTimeClk2Cs (0 -&gt; 0.0001)：Spi CS间隔（Ip不支持配置），不可配置，硬件固定为1.5个时钟周期。</p></li>
+<li><p>SpiTimeClk2Cs (0 -&gt; 0.0001)：SPI CS间隔（Ip不支持配置），不可配置，硬件固定为1.5个时钟周期。</p></li>
 </ul>
 </section>
 <section id="spichannel">
 <h3 id="spichannel"><span class="section-number">3.12.5.1.4. </span>SpiChannel 页面<a class="headerlink" href="#spichannel" title="Link to this heading">¶</a></h3>
 <img alt="../../../_images/Intergra-SpiChannel01-EB.png" class="align-center" src="../../../_images/Intergra-SpiChannel01-EB.png"/>
 <ul class="simple">
-<li><p>双击对应行的Index既可进入以下页面，以下页面主要描述Spi各个Channel配置信息</p></li>
+<li><p>双击对应行的Index既可进入以下页面，以下页面主要描述SPI各个Channel配置信息</p></li>
 </ul>
 <img alt="../../../_images/Intergra-SpiChannel02-EB.png" class="align-center" src="../../../_images/Intergra-SpiChannel02-EB.png"/>
 <ul class="simple">
-<li><p>SpiDefaultData ：Spi默认传输数据的值</p></li>
-<li><p>SpiChannelId ：Spi Channel的Id</p></li>
-<li><p>SpiTransferStart：  Spi传输字序，目前芯片只支持MSB</p></li>
-<li><p>SpiDataWidth (4 -&gt; 32)：Spi传输数据的宽度（支持8、16、32）</p></li>
-<li><p>SpiChannelType：Spi Channel使用的buffer类型</p></li>
-<li><p>SpiEbMaxLength (0 -&gt; 65535) ：Spi使用EB buffer时的最大传输长度</p></li>
-<li><p>SpiIbNBuffers (0 -&gt; 65535) ：Spi使用IB buffer时的最大传输长度</p></li>
+<li><p>SpiDefaultData ：SPI默认传输数据的值</p></li>
+<li><p>SpiChannelId ：SPI Channel的Id</p></li>
+<li><p>SpiTransferStart：  SPI传输字序，目前芯片只支持MSB</p></li>
+<li><p>SpiDataWidth (4 -&gt; 32)：SPI传输数据的宽度（支持8、16、32）</p></li>
+<li><p>SpiChannelType：SPI Channel使用的buffer类型</p></li>
+<li><p>SpiEbMaxLength (0 -&gt; 65535) ：SPI使用EB buffer时的最大传输长度</p></li>
+<li><p>SpiIbNBuffers (0 -&gt; 65535) ：SPI使用IB buffer时的最大传输长度</p></li>
 </ul>
 </section>
 <section id="spijob">
@@ -927,8 +948,8 @@
 <h4 id="general"><span class="section-number">3.12.5.1.5.1. </span>General<a class="headerlink" href="#general" title="Link to this heading">¶</a></h4>
 <img alt="../../../_images/Intergra-SpiJob02-EB.png" class="align-center" src="../../../_images/Intergra-SpiJob02-EB.png"/>
 <ul class="simple">
-<li><p>SpiDeviceAssignment  :该Job所使用的Spi 对外通信配置信息</p></li>
-<li><p>SpiJobId：Spi Job的Id</p></li>
+<li><p>SpiDeviceAssignment  :该Job所使用的SPI 对外通信配置信息</p></li>
+<li><p>SpiJobId：SPI Job的Id</p></li>
 <li><p>SpiJobEndNotification：该Job传输完成的回调函数，可以为NULL or 回调函数名</p></li>
 <li><p>SpiJobPriority ：该Job的传输优先级</p></li>
 </ul>
@@ -950,7 +971,7 @@
 <h3 id="spisequence"><span class="section-number">3.12.5.1.6. </span>SpiSequence 页面<a class="headerlink" href="#spisequence" title="Link to this heading">¶</a></h3>
 <img alt="../../../_images/Intergra-SpiSequence01-EB.png" class="align-center" src="../../../_images/Intergra-SpiSequence01-EB.png"/>
 <ul class="simple">
-<li><p>双击对应行的Index既可进入以下页面，以下页面主要描述Spi各个Sequence配置信息</p></li>
+<li><p>双击对应行的Index既可进入以下页面，以下页面主要描述SPI各个Sequence配置信息</p></li>
 </ul>
 <section id="id2">
 <h4 id="id2"><span class="section-number">3.12.5.1.6.1. </span>General<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h4>
@@ -958,7 +979,7 @@
 <ul class="simple">
 <li><p>SpiSeqEndNotification：该Sequence传输完成的回调函数，可以为NULL or 回调函数名</p></li>
 <li><p>SpiInterruptibleSequence：该Sequence是否是可被中断的</p></li>
-<li><p>SpiSequenceId ：Spi sequence的Id</p></li>
+<li><p>SpiSequenceId ：SPI sequence的Id</p></li>
 </ul>
 </section>
 <section id="spijobassignment">
@@ -979,7 +1000,7 @@
 </section>
 <section id="id3">
 <h2 id="id3"><span class="section-number">3.12.5.2. </span>初始化和调度<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
-<p>通用I/O引脚的初始化不在SPI驱动程序的范围内，应由PORT驱动先完成IO初始化，然后使用SPI驱动。 SPI驱动初始化函数为Spi_Init(…)。 当Spi模块使用轮询模式时，需使用调度函数Spi_MainFunction_Handling完成Job的调度，使用Spi_GetSequenceResult查询Sequence是否完成。</p>
+<p>通用I/O引脚的初始化不在SPI驱动程序的范围内，应由PORT驱动先完成IO初始化，然后使用SPI驱动。 SPI驱动初始化函数为Spi_Init(…)。 当SPI模块使用轮询模式时，需使用调度函数Spi_MainFunction_Handling完成Job的调度，使用Spi_GetSequenceResult查询Sequence是否完成。</p>
 </section>
 <section id="id4">
 <h2 id="id4"><span class="section-number">3.12.5.3. </span>时序图<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
@@ -1080,46 +1101,46 @@ every reset.</p></td>
 </tr>
 <tr class="row-even"><td><p>Spi_IrqHandler_0</p></td>
 <td><p>119</p></td>
-<td><p>Spi0 Irq</p></td>
+<td><p>SPI0 Irq</p></td>
 </tr>
 <tr class="row-odd"><td><p>Spi_IrqHandler_1</p></td>
 <td><p>120</p></td>
-<td><p>Spi1 Irq</p></td>
+<td><p>SPI1 Irq</p></td>
 </tr>
 <tr class="row-even"><td><p>Dma_IrqHandler(MCU_PDMA_SPIx)</p></td>
 <td><p>138</p></td>
-<td><p>Pdma Core0 Irq</p></td>
+<td><p>PDMA Core0 Irq</p></td>
 </tr>
 <tr class="row-odd"><td><p>Dma_IrqHandler(MCU_PDMA_SPIx)</p></td>
 <td><p>139</p></td>
-<td><p>Pdma Core1 Irq</p></td>
+<td><p>PDMA Core1 Irq</p></td>
 </tr>
 <tr class="row-even"><td><p>Dma_IrqHandler(MCU_PDMA_SPIx)</p></td>
 <td><p>140</p></td>
-<td><p>Pdma Core2 Irq</p></td>
+<td><p>PDMA Core2 Irq</p></td>
 </tr>
 <tr class="row-odd"><td><p>Dma_IrqHandler(MCU_PDMA_SPIx)</p></td>
 <td><p>141</p></td>
-<td><p>Pdma Core3 Irq</p></td>
+<td><p>PDMA Core3 Irq</p></td>
 </tr>
 <tr class="row-even"><td><p>Dma_IrqHandler(MCU_PDMA_SPIx)</p></td>
 <td><p>142</p></td>
-<td><p>Pdma Core4 Irq</p></td>
+<td><p>PDMA Core4 Irq</p></td>
 </tr>
 </tbody>
 </table>
-<p>Spi中断非DMA模式: 只需添加Spi中断。</p>
-<p>Spi中断DMA模式: 需添加Spi中断和Pdma中断。</p>
-<p>Dma_IrqHandler(MCU_PDMA_SPIx): x对应Spix。</p>
+<p>SPI中断非DMA模式: 只需添加SPI中断。</p>
+<p>SPI中断DMA模式: 需添加SPI中断和PDMA中断。</p>
+<p>Dma_IrqHandler(MCU_PDMA_SPIx): x对应SPI实例序数。</p>
 </section>
 <section id="id9">
 <h2 id="id9"><span class="section-number">3.12.5.6. </span>多核支持<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
 <section id="id10">
 <h3 id="id10"><span class="section-number">3.12.5.6.1. </span>限制性说明<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>Core0调用spi_init，完成所有的spi初始化。</p></li>
-<li><p>同一个spi ip不能跨核使用，不同的核使用不同的spi ip。</p></li>
-<li><p>异步模式多核使用，需要把spi中断和spi pdma中断绑定到对应的核上去。</p></li>
+<li><p>Core0调用Spi_Init，完成所有的SPI初始化。</p></li>
+<li><p>同一个SPI IP不能跨核使用，不同的核使用不同的SPI IP。</p></li>
+<li><p>异步模式多核使用，需要把SPI中断和SPI PDMA中断绑定到对应的核上去。</p></li>
 <li><p>其余限制性说明请参考：<a class="reference internal" href="mcu_mcallcdd_spi_1_overview.html#spilimit"><span class="std std-ref">假设和限制</span></a></p></li>
 </ul>
 </section>
@@ -1128,11 +1149,11 @@ every reset.</p></td>
 <section id="pdma">
 <h4 id="pdma"><span class="section-number">3.12.5.6.2.1. </span>PDMA中断绑核方法<a class="headerlink" href="#pdma" title="Link to this heading">¶</a></h4>
 <section id="id12">
-<h5 id="id12"><span class="section-number">3.12.5.6.2.1.1. </span>Pdma中断号分配说明<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h5>
+<h5 id="id12"><span class="section-number">3.12.5.6.2.1.1. </span>PDMA中断号分配说明<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h5>
 <ul class="simple">
-<li><p>Core0上的Spi dma传输使用pdmach0_isr；</p></li>
-<li><p>Core1上的Spi dma传输使用pdmach1_isr；</p></li>
-<li><p>Core2上的Spi dma传输使用pdmach2_isr；</p></li>
+<li><p>Core0上的SPI DMA传输使用pdmach0_isr；</p></li>
+<li><p>Core1上的SPI DMA传输使用pdmach1_isr；</p></li>
+<li><p>Core2上的SPI DMA传输使用pdmach2_isr；</p></li>
 </ul>
 <img alt="../../../_images/spi_muticore.png" class="align-center" src="../../../_images/spi_muticore.png"/>
 <div class="admonition attention">
@@ -1141,42 +1162,42 @@ every reset.</p></td>
 </div>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
-<p>J6B只有两个Spi ip，下述举例三个spi是为了演示多核配置。</p>
+<p>J6B 仅支持两个 SPI IP 和最多两个核。以下示例中使用的三个 SPI 和三个核仅用于演示多核配置方法，实际应用中可依据核数和 SPI 数量限制类推调整。</p>
 </div>
 </section>
 <section id="id13">
-<h5 id="id13"><span class="section-number">3.12.5.6.2.1.2. </span>Pdma中断号绑核<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h5>
-<p>使用OS配置工具配置pdma中断绑核, 如下所示：</p>
+<h5 id="id13"><span class="section-number">3.12.5.6.2.1.2. </span>PDMA中断号绑核<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h5>
+<p>使用OS配置工具配置PDMA中断绑核, 如下所示：</p>
 <img alt="../../../_images/spi_muticore1.png" class="align-center" src="../../../_images/spi_muticore1.png"/>
 <p>举例：</p>
 <ul class="simple">
-<li><p>core0使用spi0 dma传输</p></li>
-<li><p>core1使用spi1 dma传输</p></li>
-<li><p>core2使用spi3 dma传输</p></li>
+<li><p>core0使用SPI0 DMA传输</p></li>
+<li><p>core1使用SPI1 DMA传输</p></li>
+<li><p>core2使用SPI3 DMA传输</p></li>
 </ul>
 <img alt="../../../_images/spi_muticore2.png" class="align-center" src="../../../_images/spi_muticore2.png"/>
 </section>
 <section id="id14">
-<h5 id="id14"><span class="section-number">3.12.5.6.2.1.3. </span>Pdma中断处理函数<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h5>
+<h5 id="id14"><span class="section-number">3.12.5.6.2.1.3. </span>PDMA中断处理函数<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h5>
 <p>在HorizonISR.c中实现对应的中断处理函数。</p>
-<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="nl">函数说明</span><span class="p">:</span><span class="w"> </span><span class="n">根据Handshake</span><span class="p">,</span><span class="w"> </span><span class="n">响应对应的pdma外设中断</span>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="nl">函数说明</span><span class="p">:</span><span class="w"> </span><span class="n">根据Handshake</span><span class="p">,</span><span class="w"> </span><span class="n">响应对应的PDMA外设中断</span>
 
 <span class="kt">void</span><span class="w"> </span><span class="n">Dma_IrqHandler</span><span class="p">(</span><span class="n">DmaHs_t</span><span class="w"> </span><span class="n">Handshake</span><span class="p">);</span>
 
 <span class="nl">Handshake</span><span class="p">:</span>
 
-<span class="w">    </span><span class="nl">Uart对应</span><span class="p">:</span><span class="w"> </span><span class="n">MCU_PDMA_UARTx</span><span class="p">,</span><span class="w"> </span><span class="n">x代表Uart编号</span>
-<span class="w">    </span><span class="nl">Spi对应</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MCU_PDMA_SPIx</span><span class="p">,</span><span class="w"> </span><span class="n">x代表Spi编号</span>
-<span class="w">    </span><span class="nl">I2c对应</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MCU_PDMA_I2Cx</span><span class="p">,</span><span class="w"> </span><span class="n">x代表I2c编号</span>
-<span class="w">    </span><span class="nl">Pwm对应</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MCU_PDMA_PWMx</span><span class="p">,</span><span class="w"> </span><span class="n">x代表Pwm通道编号</span>
-<span class="w">    </span><span class="nl">Adc对应</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MCU_PDMA_ADCx</span><span class="p">,</span><span class="w"> </span><span class="n">x代表Adc编号</span>
+<span class="w">    </span><span class="nl">UART对应</span><span class="p">:</span><span class="w"> </span><span class="n">MCU_PDMA_UARTx</span><span class="p">,</span><span class="w"> </span><span class="n">x代表UART编号</span>
+<span class="w">    </span><span class="nl">SPI对应</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MCU_PDMA_SPIx</span><span class="p">,</span><span class="w"> </span><span class="n">x代表SPI编号</span>
+<span class="w">    </span><span class="nl">I2C对应</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MCU_PDMA_I2Cx</span><span class="p">,</span><span class="w"> </span><span class="n">x代表I2C编号</span>
+<span class="w">    </span><span class="nl">PWM对应</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MCU_PDMA_PWMx</span><span class="p">,</span><span class="w"> </span><span class="n">x代表PWM通道编号</span>
+<span class="w">    </span><span class="nl">ADC对应</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="n">MCU_PDMA_ADCx</span><span class="p">,</span><span class="w"> </span><span class="n">x代表ADC编号</span>
 </pre></div>
 </div>
 <p>举例：HorizonISR.c：</p>
 <ul class="simple">
-<li><p>core0使用spi0</p></li>
-<li><p>core1使用spi1</p></li>
-<li><p>core2使用spi3</p></li>
+<li><p>core0使用SPI0</p></li>
+<li><p>core1使用SPI1</p></li>
+<li><p>core2使用SPI3</p></li>
 </ul>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">PDMA0_Ch0Isr</span><span class="p">)</span>
 <span class="p">{</span>
@@ -1197,27 +1218,27 @@ every reset.</p></td>
 </section>
 </section>
 <section id="id15">
-<h4 id="id15"><span class="section-number">3.12.5.6.2.2. </span>Spi中断绑核方法<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h4>
+<h4 id="id15"><span class="section-number">3.12.5.6.2.2. </span>SPI中断绑核方法<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h4>
 <section id="id16">
-<h5 id="id16"><span class="section-number">3.12.5.6.2.2.1. </span>Spi中断号分配<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h5>
-<p>默认每个spi ip都有一个中断号：</p>
+<h5 id="id16"><span class="section-number">3.12.5.6.2.2.1. </span>SPI中断号分配<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h5>
+<p>默认每个SPI IP都有一个中断号：</p>
 <img alt="../../../_images/spi_muticore3.png" class="align-center" src="../../../_images/spi_muticore3.png"/>
 </section>
 <section id="id17">
-<h5 id="id17"><span class="section-number">3.12.5.6.2.2.2. </span>Spi中断号绑核<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h5>
-<p>使用OS配置工具配置spi中断绑核，例如：</p>
+<h5 id="id17"><span class="section-number">3.12.5.6.2.2.2. </span>SPI中断号绑核<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h5>
+<p>使用OS配置工具配置SPI中断绑核，例如：</p>
 <ul class="simple">
-<li><p>core0使用spi0</p></li>
-<li><p>core1使用spi1</p></li>
-<li><p>core2使用spi3</p></li>
+<li><p>core0使用SPI0</p></li>
+<li><p>core1使用SPI1</p></li>
+<li><p>core2使用SPI3</p></li>
 </ul>
 <img alt="../../../_images/spi_muticore4.png" class="align-center" src="../../../_images/spi_muticore4.png"/>
 <img alt="../../../_images/spi_muticore5.png" class="align-center" src="../../../_images/spi_muticore5.png"/>
 </section>
 <section id="id18">
-<h5 id="id18"><span class="section-number">3.12.5.6.2.2.3. </span>Spi中断处理函数<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h5>
+<h5 id="id18"><span class="section-number">3.12.5.6.2.2.3. </span>SPI中断处理函数<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h5>
 <p>在HorizonISR.c实现对应SPI中断处理函数</p>
-<p>spi驱动提供了对应的spi ip的中断处理函数：</p>
+<p>SPI驱动提供了对应的SPI IP的中断处理函数：</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">Spi_IrqHandler_0</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">Spi_IrqHandler_1</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">Spi_IrqHandler_2</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
@@ -1228,9 +1249,9 @@ every reset.</p></td>
 </div>
 <p>举例：HorizonISR.c：实现对应SPI中断处理函数</p>
 <ul class="simple">
-<li><p>core0使用spi0</p></li>
-<li><p>core1使用spi1</p></li>
-<li><p>core2使用spi3</p></li>
+<li><p>core0使用SPI0</p></li>
+<li><p>core1使用SPI1</p></li>
+<li><p>core2使用SPI3</p></li>
 </ul>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">Spi0_Isr</span><span class="p">)</span>
 <span class="p">{</span>
@@ -1278,14 +1299,14 @@ every reset.</p></td>
 <p>sample内容如下：</p>
 <ul class="simple">
 <li><p>Core0不使用SPI通道。</p></li>
-<li><p>Core1用spi0 spi1 dma方式。</p></li>
-<li><p>Core2用spi3中断方式或者同步模式。</p></li>
+<li><p>Core1用SPI0 SPI1 DMA方式。</p></li>
+<li><p>Core2用SPI3中断方式或者同步模式。</p></li>
 </ul>
 <p>根据以上场景，中断分配情况如下：</p>
 <ul class="simple">
-<li><p>Core0不需要处理spi中断，但是其它外设默认使用pdmach0_isr，且默认在core0上，因此需要pdmach0_isr绑在core0。</p></li>
-<li><p>Core1需要处理spi0 spi1 spi中断和pdmach1_isr。</p></li>
-<li><p>Core2需要处理spi3的spi中断，dma中断无需处理，因为没有使用dma方式。</p></li>
+<li><p>Core0不需要处理SPI中断，但是其它外设默认使用pdmach0_isr，且默认在core0上，因此需要pdmach0_isr绑在core0。</p></li>
+<li><p>Core1需要处理SPI0 SPI1 SPI中断和pdmach1_isr。</p></li>
+<li><p>Core2需要处理SPI3的SPI中断，DMA中断无需处理，因为没有使用DMA方式。</p></li>
 </ul>
 <section id="id20">
 <h4 id="id20"><span class="section-number">3.12.5.6.4.1. </span>EB配置<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h4>
@@ -1294,25 +1315,25 @@ every reset.</p></td>
 </ul>
 <img alt="../../../_images/spi_muticore10.png" class="align-center" src="../../../_images/spi_muticore10.png"/>
 <ul class="simple">
-<li><p>添加需要使用spi的core。</p></li>
+<li><p>添加需要使用SPI的core。</p></li>
 </ul>
 <img alt="../../../_images/spi_muticore11.png" class="align-center" src="../../../_images/spi_muticore11.png"/>
 <ul class="simple">
-<li><p>SpiExternalDevic引用相应的core。</p></li>
+<li><p>SpiExternalDevice引用相应的core。</p></li>
 </ul>
 <img alt="../../../_images/spi_muticore12.png" class="align-center" src="../../../_images/spi_muticore12.png"/>
 </section>
 <section id="id21">
-<h4 id="id21"><span class="section-number">3.12.5.6.4.2. </span>Pdma中断绑核<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h4>
+<h4 id="id21"><span class="section-number">3.12.5.6.4.2. </span>PDMA中断绑核<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h4>
 <section id="id22">
-<h5 id="id22"><span class="section-number">3.12.5.6.4.2.1. </span>Pdma中断绑核<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h5>
-<p>使用OS配置工具配置pdma中断绑核，如下所示：</p>
+<h5 id="id22"><span class="section-number">3.12.5.6.4.2.1. </span>PDMA中断绑核<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h5>
+<p>使用OS配置工具配置PDMA中断绑核，如下所示：</p>
 <img alt="../../../_images/spi_muticore13.png" class="align-center" src="../../../_images/spi_muticore13.png"/>
 <p>配置完后如下所示：</p>
 <img alt="../../../_images/spi_muticore14.png" class="align-center" src="../../../_images/spi_muticore14.png"/>
 </section>
 <section id="id23">
-<h5 id="id23"><span class="section-number">3.12.5.6.4.2.2. </span>Pdma中断处理函数<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h5>
+<h5 id="id23"><span class="section-number">3.12.5.6.4.2.2. </span>PDMA中断处理函数<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h5>
 <p>HorizonISR.c：</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">PDMA0_Ch0Isr</span><span class="p">)</span>
 <span class="p">{</span>
@@ -1329,18 +1350,18 @@ every reset.</p></td>
 </section>
 </section>
 <section id="id24">
-<h4 id="id24"><span class="section-number">3.12.5.6.4.3. </span>Spi中断绑核<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h4>
+<h4 id="id24"><span class="section-number">3.12.5.6.4.3. </span>SPI中断绑核<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h4>
 <section id="id25">
-<h5 id="id25"><span class="section-number">3.12.5.6.4.3.1. </span>Spi中断绑核<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h5>
-<p>使用OS配置工具配置spi中断绑核：</p>
+<h5 id="id25"><span class="section-number">3.12.5.6.4.3.1. </span>SPI中断绑核<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h5>
+<p>使用OS配置工具配置SPI中断绑核：</p>
 <img alt="../../../_images/spi_muticore15.png" class="align-center" src="../../../_images/spi_muticore15.png"/>
 <p>配置后如下：</p>
 <img alt="../../../_images/spi_muticore16.png" class="align-center" src="../../../_images/spi_muticore16.png"/>
 </section>
 <section id="id26">
-<h5 id="id26"><span class="section-number">3.12.5.6.4.3.2. </span>Spi中断处理函数<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h5>
+<h5 id="id26"><span class="section-number">3.12.5.6.4.3.2. </span>SPI中断处理函数<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h5>
 <p>在HorizonISR.c实现对应SPI中断处理函数</p>
-<p>spi驱动提供了对应的spi ip的中断处理函数：</p>
+<p>SPI驱动提供了对应的SPI ip的中断处理函数：</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">Spi_IrqHandler_0</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">Spi_IrqHandler_1</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
 <span class="kt">void</span><span class="w"> </span><span class="nf">Spi_IrqHandler_2</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
@@ -1370,7 +1391,7 @@ every reset.</p></td>
 </section>
 <section id="id27">
 <h4 id="id27"><span class="section-number">3.12.5.6.4.4. </span>调用相关函数发送<a class="headerlink" href="#id27" title="Link to this heading">¶</a></h4>
-<p>core上调用相关spi Sequence传输，注意不要跨核使用</p>
+<p>core上调用相关SPI Sequence传输，注意不要跨核使用</p>
 <p>core1发送函数示例：</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">spi_core1_task_1ms</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
 <span class="p">{</span>
@@ -1378,8 +1399,8 @@ every reset.</p></td>
 <span class="w">    </span><span class="n">Spi_SetupEB</span><span class="p">(</span><span class="mi">1u</span><span class="p">,</span><span class="w"> </span><span class="n">TxChBuf1</span><span class="p">,</span><span class="w"> </span><span class="n">RxChBuf1</span><span class="p">,</span><span class="w"> </span><span class="mi">72</span><span class="p">);</span>
 
 <span class="w">    </span><span class="n">Spi_SetAsyncMode</span><span class="p">(</span><span class="n">SPI_INTERRUPT_MODE</span><span class="p">);</span>
-<span class="w">    </span><span class="n">Spi_AsyncTransmit</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_0</span><span class="p">);</span><span class="w">   </span><span class="cm">/*core1 seq0 -&gt; spi0 */</span>
-<span class="w">    </span><span class="n">Spi_AsyncTransmit</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_1</span><span class="p">);</span><span class="w">   </span><span class="cm">/*core1 seq1 -&gt; spi1 */</span>
+<span class="w">    </span><span class="n">Spi_AsyncTransmit</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_0</span><span class="p">);</span><span class="w">   </span><span class="cm">/*core1 seq0 -&gt; SPI0 */</span>
+<span class="w">    </span><span class="n">Spi_AsyncTransmit</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_1</span><span class="p">);</span><span class="w">   </span><span class="cm">/*core1 seq1 -&gt; SPI1 */</span>
 
 <span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">SPI_SEQ_OK</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Spi_GetSequenceResult</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_0</span><span class="p">))</span>
 <span class="w">    </span><span class="p">{</span>
@@ -1401,12 +1422,12 @@ every reset.</p></td>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">testmode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="n">Spi_SyncTransmit</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_2</span><span class="p">);</span><span class="w">   </span><span class="cm">/*core2 seq2 -&gt; spi3 */</span>
+<span class="w">            </span><span class="n">Spi_SyncTransmit</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_2</span><span class="p">);</span><span class="w">   </span><span class="cm">/*core2 seq2 -&gt; SPI3 */</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="k">else</span>
 <span class="w">        </span><span class="p">{</span>
 <span class="w">            </span><span class="n">Spi_SetAsyncMode</span><span class="p">(</span><span class="n">SPI_INTERRUPT_MODE</span><span class="p">);</span>
-<span class="w">            </span><span class="n">Spi_AsyncTransmit</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_2</span><span class="p">);</span><span class="w">   </span><span class="cm">/*core2 seq2 -&gt; spi3 */</span>
+<span class="w">            </span><span class="n">Spi_AsyncTransmit</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_2</span><span class="p">);</span><span class="w">   </span><span class="cm">/*core2 seq2 -&gt; SPI3 */</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">SPI_SEQ_OK</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Spi_GetSequenceResult</span><span class="p">(</span><span class="n">SpiConf_SpiSequence_2</span><span class="p">))</span>
 <span class="w">        </span><span class="p">{</span>

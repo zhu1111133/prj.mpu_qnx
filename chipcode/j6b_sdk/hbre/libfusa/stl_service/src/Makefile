@@ -18,7 +18,7 @@ OBJS     = $(addprefix ${OUT_DIR}/, $(patsubst %.c, %.o, ${SRCS}))
 LIB_SO = ${OUT_DIR}/$(RELNAME)
 OBJECT = $(LIB_SO)
 
-CFLAGS += -Wall
+CFLAGS += -Wall -D_GNU_SOURCE
 CXXFLAGS += -Wall
 CFLAGS_DYNAMIC += -fPIC -shared
 CFLAGS_STATIC += -rcs
@@ -68,17 +68,17 @@ ${OUT_DIR}/%.o: %.c
 
 install:
 ifeq ($(HB_PKG_STL_SERVICE_RUNTIME_DEB), y)
-	$(Q)install -d ${MODULE_RUNTIME_DIR}/usr/lib/aarch64-linux-gnu/
-	install $(LIB_SO) -m 644 ${MODULE_RUNTIME_DIR}/usr/lib/aarch64-linux-gnu/
-	ln -srf ${MODULE_RUNTIME_DIR}/usr/lib/aarch64-linux-gnu/$(RELNAME) \
-		${MODULE_RUNTIME_DIR}/usr/lib/aarch64-linux-gnu/$(SONAME)
+	$(Q)install -d ${MODULE_RUNTIME_DIR}/usr/hobot/lib/
+	install $(LIB_SO) -m 644 ${MODULE_RUNTIME_DIR}/usr/hobot/lib/
+	ln -srf ${MODULE_RUNTIME_DIR}/usr/hobot/lib/$(RELNAME) \
+		${MODULE_RUNTIME_DIR}/usr/hobot/lib/$(SONAME)
 endif
 
 ifeq ($(HB_PKG_STL_SERVICE_DEV_DEB), y)
-	$(Q)install -d ${MODULE_DEV_DIR}/usr/lib/aarch64-linux-gnu/
-	install $(LIB_SO) -m 644 ${MODULE_DEV_DIR}/usr/lib/aarch64-linux-gnu/
-	ln -srf ${MODULE_DEV_DIR}/usr/lib/aarch64-linux-gnu/$(RELNAME) ${MODULE_DEV_DIR}/usr/lib/aarch64-linux-gnu/$(SONAME)
-	ln -srf ${MODULE_DEV_DIR}/usr/lib/aarch64-linux-gnu/$(RELNAME) ${MODULE_DEV_DIR}/usr/lib/aarch64-linux-gnu/$(LINKNAME)
+	$(Q)install -d ${MODULE_DEV_DIR}/usr/hobot/lib/
+	install $(LIB_SO) -m 644 ${MODULE_DEV_DIR}/usr/hobot/lib/
+	ln -srf ${MODULE_DEV_DIR}/usr/hobot/lib/$(RELNAME) ${MODULE_DEV_DIR}/usr/hobot/lib/$(SONAME)
+	ln -srf ${MODULE_DEV_DIR}/usr/hobot/lib/$(RELNAME) ${MODULE_DEV_DIR}/usr/hobot/lib/$(LINKNAME)
 
 	$(Q)install -d ${MODULE_DEV_DIR}/usr/include/android/
 endif

@@ -65,11 +65,11 @@ function add_sign()
 	fi
 	signed_imgname=$signed_dir/`basename "$img_name" .img`_signed.img
 
-	    cp $img_name $signed_imgname
+	cp $img_name $signed_imgname
 	    echo "[DEBUG] pack_flash_img.sh: Executing add_sign with part_conf=$part_conf, signed_imgname=$signed_imgname"
-	    python3 ${SRC_SECURE_TOOLS_DIR}/pack_flash_img.py add_sign \
+	python3 ${SRC_SECURE_TOOLS_DIR}/pack_flash_img.py add_sign \
 		    --image ${signed_imgname} \
-		    --part_file ${part_conf}
+			--part_file ${part_conf}
 }
 
 function add_header()
@@ -77,9 +77,9 @@ function add_header()
 	local part_conf=$1
 	local img_name=$2
 	    echo "[DEBUG] pack_flash_img.sh: Executing add_header with part_conf=$part_conf, img_name=$img_name"
-	    python3 ${SRC_SECURE_TOOLS_DIR}/pack_flash_img.py add_header \
+	python3 ${SRC_SECURE_TOOLS_DIR}/pack_flash_img.py add_header \
 		    --image ${img_name} \
-		    --part_file ${part_conf}
+			--part_file ${part_conf}
 
 }
 
@@ -95,9 +95,9 @@ function add_align()
 	local align_size=$1
 
 	    echo "[DEBUG] pack_flash_img.sh: Executing add_align with img_name=$img_name, align_size=$align_size"
-	    python3 ${SRC_SECURE_TOOLS_DIR}/pack_flash_img.py align_img\
+	python3 ${SRC_SECURE_TOOLS_DIR}/pack_flash_img.py align_img\
 		    --image ${img_name} \
-		    --sign_size ${align_size}
+			--sign_size ${align_size}
 }
 
 if [[ $(type -t "$1") == function ]];then

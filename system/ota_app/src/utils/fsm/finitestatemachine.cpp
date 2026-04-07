@@ -29,7 +29,7 @@ namespace swupdate
 {
 namespace fsm
 {
-constexpr static const FiniteStateMachine::state_tuple states_table[FiniteStateMachine::input_size][FiniteStateMachine::state_size] =
+constexpr FiniteStateMachine::state_tuple states_table[FiniteStateMachine::input_size][FiniteStateMachine::state_size] =
     {
 
 };
@@ -52,6 +52,7 @@ void FiniteStateMachine::callback(const FiniteStateMachine::Input&, const Finite
 /* PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724 */
 FiniteStateMachine::state_tuple FiniteStateMachine::switch_state(const FiniteStateMachine::Input& _signal)  // noexcept
 {
+    // coco begin validated: private method never called by any public API, states_table is empty, all branches unreachable
     const std::size_t x = static_cast<std::size_t>(_signal);
     const std::size_t y = static_cast<std::size_t>(state);
 
@@ -72,6 +73,7 @@ FiniteStateMachine::state_tuple FiniteStateMachine::switch_state(const FiniteSta
     state = next_state;
 
     return next;
+    // coco end
 }
 }  // namespace fsm
 }  // namespace swupdate

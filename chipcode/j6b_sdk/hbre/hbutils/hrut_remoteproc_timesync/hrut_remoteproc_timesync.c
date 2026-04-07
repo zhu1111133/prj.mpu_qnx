@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /*************************************************************************
  *                     COPYRIGHT NOTICE
  *            Copyright (C) 2020-2025, Horizon Robotics Co., Ltd.
@@ -67,7 +68,7 @@ static void timesync_handler_type1(int fd, struct timesync_ts *ts)
 
 	ret = write(fd,  timestamp, (size_t)sizeof(timestamp));
 	if (ret < 0) {
-		pr_error("write fd(%d) node fail with ret:%ld\n", fd, ret);
+		(void)pr_error("write fd(%d) node fail with ret:%ld\n", fd, ret);
 	}
 }
 
@@ -116,7 +117,7 @@ static int32_t timesync_stoi(char *p)
 {
 	int32_t val = 0;
 	if (NULL != p) {
-		sscanf(p, "%d", &val);
+		(void)sscanf(p, "%d", &val);
 	}
 	return val;
 }
@@ -158,7 +159,7 @@ static int32_t timesync_get_tz_diff()
 	}
 	//coverity[misra_c_2012_rule_21_3_violation:SUPPRESS], ## violation reason SYSSW_V_21.3_01
 	free(line);
-	fclose(stream);
+	(void)fclose(stream);
 
 	return tz_diff;
 }

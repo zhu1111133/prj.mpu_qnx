@@ -90,6 +90,7 @@ struct bpu_stl {
 	uint16_t inited;
 	struct diag_fusa_register diag_info;
 	uint32_t index;
+	uint32_t inject_wdt_cnt;
 	struct tasklet_struct tasklet;
 	osal_complete_t selfcheck_comp;
 	struct fchm_info last_fchm_err;
@@ -3040,6 +3041,9 @@ static int32_t bpu_stl_fusa_handler_cb(void *data, struct diag_cb_info* cb_info)
 	int32_t i, ret = 0;
 	const bpu_fusa_err_range_t *err_range;
 	uint64_t syscount = 0;
+	uint64_t tmp_timpstamp = 0;
+	uint64_t tmp_fw_heartbeat_timestamp = 0;
+	int32_t real_wdt_alarm = -1;
 
 	if (stl == NULL) {
 		bpu_pr_err("BPU Stl err handler invalid device\n");
@@ -3167,10 +3171,31 @@ static int32_t bpu_stl_fusa_handler_cb(void *data, struct diag_cb_info* cb_info)
 		printf(" status val(0x%x), mask val(0x%x)\n", val, mask_val);
 #endif
 		if ((fchm_err.fchm_err_code == BPU_APM_WTD_ERRCODE) || (fchm_err.fchm_err_code == BPU_SPU_WTD_ERRCODE)) {
-			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] ## violation reason SYSSW_V_10.1_01
+			real_wdt_alarm = 0;
+			tmp_timpstamp = bpu_get_time_point();
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
-			//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] ## violation reason SYSSW_V_10.4_01
-			ret = diag_send_event_hardware_payload(bpu_stl_module_id_get(stl), EventId_WdtRstErr, (uint8_t)NCF_LEVEL, EventStaFail, &fchm_err, payload);
+			tmp_fw_heartbeat_timestamp = bpu_fw_heartbeat_timestamp(stl->index);
+			if (tmp_timpstamp >= tmp_fw_heartbeat_timestamp) {
+				//coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01
+				//coverity[misra_c_2012_rule_11_6_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_02
+				if (tmp_timpstamp - tmp_fw_heartbeat_timestamp > (uint64_t)(SECTONS * 2u)) {
+					real_wdt_alarm = 1;
+				}
+			}
+
+			if ((real_wdt_alarm <= 0) && (stl->inject_wdt_cnt == 0u)) {
+				osal_pr_info("False alarm wdt check fw alive \n");
+				c_level = BPU_NCF_LEVEL;
+			} else {
+				if (stl->inject_wdt_cnt > 0u){
+					stl->inject_wdt_cnt--;
+				}
+				real_wdt_alarm = 1;
+				//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] ## violation reason SYSSW_V_10.1_01
+				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+				//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] ## violation reason SYSSW_V_10.4_01
+				ret = diag_send_event_hardware_payload(bpu_stl_module_id_get(stl), EventId_WdtRstErr, (uint8_t)NCF_LEVEL, EventStaFail, &fchm_err, payload);
+			}
 		} else {
 			//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] ## violation reason SYSSW_V_10.1_01
 			//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
@@ -3202,10 +3227,12 @@ static int32_t bpu_stl_fusa_handler_cb(void *data, struct diag_cb_info* cb_info)
 				stl->last_fchm_err = fchm_err;
 				tasklet_schedule(&stl->tasklet);
 			} else if ((fchm_err.fchm_err_code == BPU_APM_WTD_ERRCODE) || (fchm_err.fchm_err_code == BPU_SPU_WTD_ERRCODE)) {
-				//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] ## violation reason SYSSW_V_10.1_01
-				//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
-				//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] ## violation reason SYSSW_V_10.4_01
-				(void)diag_send_event_hardware(bpu_stl_module_id_get(stl), EventId_WdtRstErr, (uint8_t)NCF_LEVEL, EventStaSuccess, &fchm_err);
+				if (real_wdt_alarm > 0) {
+					//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] ## violation reason SYSSW_V_10.1_01
+					//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
+					//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] ## violation reason SYSSW_V_10.4_01
+					(void)diag_send_event_hardware(bpu_stl_module_id_get(stl), EventId_WdtRstErr, (uint8_t)NCF_LEVEL, EventStaSuccess, &fchm_err);
+				}
 			} else {
 				if (c_level != BPU_IGNORE_LEVEL){
 					//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] ## violation reason SYSSW_V_10.1_01
@@ -3268,6 +3295,10 @@ static int32_t bpu_stl_inject_cb(void *data, struct diag_cb_info *cb_info)
 	fchm_err.fchm_err_code = cb_info->fchm_err.fchm_err_code ;
 	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS] ## violation reason SYSSW_V_2.2_01
 	fchm_err.fchm_fault_sequence = cb_info->fchm_err.fchm_fault_sequence;
+
+	if ((fchm_err.fchm_err_code == BPU_APM_WTD_ERRCODE) || (fchm_err.fchm_err_code == BPU_SPU_WTD_ERRCODE)) {
+		stl->inject_wdt_cnt++;
+	}
 
 	switch (fchm_err.fchm_id) {
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIP
@@ -3789,7 +3820,7 @@ static int32_t bpu_stl_probe(struct platform_device *pdev)
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS] ## violation reason SYSSW_V_10.4_01
 	(void)diag_set_stl_location(bpu_stl_module_id_get(stl), KERNEL_SPACE_STL);
-
+	stl->inject_wdt_cnt = 0; 
 	diag_info = &stl->diag_info;
 	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS] ## violation reason SYSSW_V_10.1_01
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_03

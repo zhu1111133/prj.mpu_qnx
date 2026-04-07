@@ -1,3 +1,4 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
 /***************************************************************************
  *                      COPYRIGHT NOTICE
  *             Copyright 2020 Horizon Robotics, Inc.
@@ -23,8 +24,6 @@
 #include "./cam_diag_list.h"
 #include "../legacy/inc/cam_common.h"
 #ifdef __QNX__
-#include "osal_debug.h"
-#include "osal_waitqueue.h"
 #include "sys/neutrino.h"
 #endif
 
@@ -133,6 +132,18 @@ enum cam_diag_ser_subtype {
 	SER_ERRB = 14,
 	SER_SUBTYPE_MAX
 };
+#ifdef RLC_SERDES_SUPPORT
+enum cam_diag_rlc_ser_subtype {
+	RLC_SER_MRC_CRC_MRX_ECC_ERR			= 4,
+	RLC_SER_MAC_OVERFLOW_ERR			= 5,
+	RLC_SER_SRAM_ECC_ERR				= 6,
+	RLC_SER_ADAPTOR_OVERFLOW_ERR		= 7,
+	RLC_SER_REVERSE_CHANNEL_ERR			= 8,
+	RLC_SER_ERRB						= 12,
+	RLC_SER_SUBTYPE_MAX					= 13,
+};
+#endif
+
 enum cam_diag_txs_subtype {
 	TXS_UNLOCK = 0,
 	TXS_MIPI_ERR_FLAG,
@@ -343,7 +354,8 @@ struct gpio_diag_info {
 	uint32_t gpio_nc;
 #ifdef __QNX__
 //coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
-	osal_waitqueue_t *waitqueue;
+	pthread_mutex_t *irq_lock;
+	pthread_cond_t *irq_cond;
 	uint8_t irq_index;
 	uint8_t *irq_state;
 #endif
@@ -420,6 +432,9 @@ typedef struct node_info_s {
 	uint8_t subevent_id;
 	uint8_t subtype;
 	uint16_t mask;
+#ifdef RLC_SERDES_SUPPORT
+	uint16_t reserve_param;
+#endif
 	int32_t reg_addr;
 	int32_t (*fault_judging)(struct diag_node_info_s *node);
 	int32_t (*fault_clear)(struct diag_node_info_s * node);
@@ -507,7 +522,8 @@ typedef struct cam_diag_mon {
 	struct cam_diag_mgr_s *mgr;
 	struct diag_mon_list dlist_nodes;
 #ifdef __QNX__
-	osal_waitqueue_t diag_wq;
+	pthread_mutex_t gpio_lock;
+	pthread_cond_t gpio_cond;
 	//coverity[misra_c_2012_rule_5_7_violation:SUPPRESS], ## violation reason SYSSW_V_5.7.01
 	uint8_t gpio_irq;
 #endif

@@ -205,9 +205,15 @@ static void hsm_skcipher_init_prepare(struct drvcrypt_cipher_init *dinit, Hsm_Ms
 
 static TEE_Result hsm_skcipher_init_key(struct drvcrypt_cipher_init *dinit, struct hsm_skcipher_ctx *c, Hsm_SkcipherInit *req)
 {
+	int64_t keyid;
 	if (dinit->key1.data != NULL && dinit->key1.length == HSM_KEY_ID_LENGTH) {	
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
-		req->KeyId = (uint32_t)hobot_km_trans_opteekeyid2hsmkeyid((uint32_t)*((int64_t *)(void *)dinit->key1.data));
+		keyid = hobot_km_trans_opteekeyid2hsmkeyidwithmagic((uint32_t)*((int64_t *)(void *)dinit->key1.data));
+		req->KeyId = (uint32_t)keyid;
+		if (keyid < 0) {
+			EMSG("bad key1 data");
+			return TEE_ERROR_ACCESS_DENIED;
+		}
 	} else {
 		EMSG("bad key1 data, hsm only support key id");
 		return TEE_ERROR_BAD_PARAMETERS;

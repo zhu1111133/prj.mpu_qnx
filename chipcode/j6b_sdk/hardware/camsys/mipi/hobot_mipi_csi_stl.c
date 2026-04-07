@@ -578,7 +578,9 @@ static int32_t mipi_csi_stl_info_call(struct mipi_csi_stl_priv *stl, char *buf)
 	}
 
 	if (osal_test_bit((uint32_t)CSI_STL_FLAGS_SETUP, &stl->flags) != false) {
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		l = sprintf(&s[l], "%-15s: port%d\n", "stl", stl->port);
+		//coverity[cert_err33_c_violation:SUPPRESS]
 		l += sprintf(&s[l], "%-15s: setuped%s%s%s\n", "flags",
 			(osal_test_bit((uint32_t)CSI_STL_FLAGS_REG, &stl->flags) != false) ? " reged": "",
 			(osal_test_bit((uint32_t)CSI_STL_FLAGS_INIT, &stl->flags) != false) ? " inited": "",

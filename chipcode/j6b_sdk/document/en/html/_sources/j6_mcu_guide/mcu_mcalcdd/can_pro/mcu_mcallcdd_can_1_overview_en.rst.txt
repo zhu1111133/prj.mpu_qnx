@@ -58,6 +58,7 @@ File List
 - Config\\McalCdd\\gen_xxx\\Can\\inc\\Can_PBcfg.h
 - Config\\McalCdd\\gen_xxx\\Can\\inc\\Can_Lld_Ip_Cfg.h
 - Config\\McalCdd\\gen_xxx\\Can\\inc\\Can_Lld_Ip_PBcfg.h
+- Config\\McalCdd\\gen_xxx\\Can\\inc\\Can_Externals.h
 
 File Diagram
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -71,7 +72,7 @@ Descriptions
 .. image:: media_en/image1.png
     :align: center
 
-The **S01E03 CAN subsystem**, referred to as the **CAN Driver**, consists of two layers:  
+The **CAN subsystem**, referred to as the **CAN Driver**, consists of two layers:  
 1. **Low-Level Driver Layer**: Interacts directly with the hardware, handling controller register operations.  
 2. **AUTOSAR MCAL Layer**: Provides standardized APIs for interaction with the AUTOSAR CanIf module. 
 

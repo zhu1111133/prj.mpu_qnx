@@ -162,7 +162,7 @@ function mount_all
 	mount_part ota
 	mount_part userdata
 	mount_part calib
-	mount_part dataset"$slot_suffix"	
+	mount_part dataset"$slot_suffix"
 	mount_part reserved
 	#mount -ur /app
 	mkdir -p /userdata/tmp
@@ -225,4 +225,5 @@ elif [ "$1" == "byname" ]; then
 	make_byname_links
 	cp -f /etc/version /userdata/version
 	secure_board_modify_vspi &
+	touch /tmp/byname_done
 fi

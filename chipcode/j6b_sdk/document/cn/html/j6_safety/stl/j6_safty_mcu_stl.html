@@ -62,10 +62,10 @@
     <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
     <script src="../../_static/js/custom.js?v=41abb715"></script>
     <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
-    <script src="../../_static/js/fix-scroll.js?v=359fccb0"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="搜索" href="../../search.html" />
-    <link rel="next" title="1.7. J6X FUSA错误集成策略" href="j6_safty_stl_handler_strategy.html" />
+    <link rel="next" title="1.7. J6X FuSa错误集成策略" href="j6_safty_stl_handler_strategy.html" />
     <link rel="prev" title="1.5. J6X Main域STL功能和集成介绍" href="j6_safty_main_stl.html" />
   
    
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v0.5.0" href="">v0.5.0</a>
+          <a title="v1.0.0" href="">v1.0.0</a>
       
     </div>
   </div>
@@ -194,7 +194,7 @@
     <li class="md-nav__item">
     
     
-      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板系统软件用户手册</a>
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
       
     
     </li>
@@ -314,7 +314,7 @@
         </li>
         <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.6.2. MCU SafetyLib故障注入测试示例</a>
         </li>
-        <li class="md-nav__item"><a href="#mcu-safetylib-sample" class="md-nav__link">1.6.3. MCU SafetyLib Sample示例</a>
+        <li class="md-nav__item"><a href="#mcu-safetylib-sample" class="md-nav__link">1.6.3. MCU SafetyLib Sample</a>
         </li>
         <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.6.4. MCU SafetyLib集成</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -370,7 +370,7 @@
     <li class="md-nav__item">
     
     
-      <a href="#mcu-safetylib-sample" class="md-nav__link">1.6.3. MCU SafetyLib Sample示例</a>
+      <a href="#mcu-safetylib-sample" class="md-nav__link">1.6.3. MCU SafetyLib Sample</a>
       
     
     </li>
@@ -386,14 +386,14 @@
     <li class="md-nav__item">
     
     
-      <a href="j6_safty_stl_handler_strategy.html" class="md-nav__link">1.7. J6X FUSA错误集成策略</a>
+      <a href="j6_safty_stl_handler_strategy.html" class="md-nav__link">1.7. J6X FuSa错误集成策略</a>
       
     
     </li>
     <li class="md-nav__item">
     
     
-      <a href="j6_safty_stl_monitor.html" class="md-nav__link">1.8. J6X SOC内外部监控机制</a>
+      <a href="j6_safty_stl_monitor.html" class="md-nav__link">1.8. J6X SoC内外部监控机制</a>
       
     
     </li></ul>
@@ -436,6 +436,20 @@
       
     
     </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
   </ul>
   
 
@@ -474,7 +488,7 @@
         </li>
         <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.6.2. MCU SafetyLib故障注入测试示例</a>
         </li>
-        <li class="md-nav__item"><a href="#mcu-safetylib-sample" class="md-nav__link">1.6.3. MCU SafetyLib Sample示例</a>
+        <li class="md-nav__item"><a href="#mcu-safetylib-sample" class="md-nav__link">1.6.3. MCU SafetyLib Sample</a>
         </li>
         <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.6.4. MCU SafetyLib集成</a><nav class="md-nav">
               <ul class="md-nav__list">
@@ -553,17 +567,17 @@
 <p>（3）中断处理函数从L2FCHM寄存器中读取ErrCode信息</p>
 <p>（4）根据前两步读取到的FchmId和ErrCode，结合SafetyLib对所有错误的配置信息，获取该错误所属的ModuleId</p>
 <p>（5）根据ModuleId，调用StlLib提供的CF中断处理函数</p>
-<p>（6）映射IP STL发送的Event信息，调用相应的CustomeHandle处理函数</p>
+<p>（6）映射IP STL发送的Event信息，调用相应的CustomHandle处理函数</p>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
-<p>对于Main域的CF，推荐采用SOC复位策略。如采用Main域复位策略，除底层软件需要适配外，上层软件也需要相应的适配，存在一定的风险。</p>
+<p>对于Main域的CF，推荐采用SoC复位策略。如采用Main域复位策略，除底层软件需要适配外，上层软件也需要相应的适配，存在一定的风险。</p>
 </div>
 <figure class="align-center">
 <img alt="" src="../../_images/Main_Domain_Cf_Process_Flow.png"/>
 </figure>
 <div class="admonition hint">
 <p class="admonition-title">提示</p>
-<p>客户可以根据自己的处理策略，修改相应的CustomeHandle处理函数，具体可参考 <a class="reference internal" href="j6_safty_stl_handler_strategy.html"><span class="doc">J6X FUSA错误集成策略</span></a> 相关章节内容。</p>
+<p>客户可以根据自己的处理策略，修改相应的CustomHandle处理函数，具体可参考 <a class="reference internal" href="j6_safty_stl_handler_strategy.html"><span class="doc">J6X FuSa错误集成策略</span></a> 相关章节内容。</p>
 </div>
 </section>
 <section id="mcucf">
@@ -571,14 +585,14 @@
 <p>MCU域的CF处理流程和Main域 CF处理流程基本一致，详细请参考上一节介绍的Main域 CF处理流程。</p>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
-<p>J6X MCU作为整个SOC的安全岛，因此MCU域的CF，推荐直接采用SOC复位策略。</p>
+<p>J6X MCU作为整个SoC的安全岛，因此MCU域的CF，推荐直接采用SoC复位策略。</p>
 </div>
 <figure class="align-center">
 <img alt="" src="../../_images/MCU_Domain_Cf_Process_Flow.png"/>
 </figure>
 <div class="admonition hint">
 <p class="admonition-title">提示</p>
-<p>客户可以根据自己的处理策略，修改相应的CustomeHandle处理函数，具体可参考 <a class="reference internal" href="j6_safty_stl_handler_strategy.html"><span class="doc">J6X FUSA错误集成策略</span></a> 相关章节内容。</p>
+<p>客户可以根据自己的处理策略，修改相应的CustomHandle处理函数，具体可参考 <a class="reference internal" href="j6_safty_stl_handler_strategy.html"><span class="doc">J6X FuSa错误集成策略</span></a> 相关章节内容。</p>
 </div>
 </section>
 <section id="mcuncf">
@@ -588,19 +602,19 @@
 <p>（3）中断处理函数从MCU域 L2FCHM寄存器中读取ErrCode信息</p>
 <p>（4）中断处理程序将读取到的FchmId和ErrCode发送到一个FIFO中，中断处理程序退出</p>
 <p>（5）Diag Task周期性从FIFO中获取FchmId和ErrCode，然后再调用相应IP的STL进行处理</p>
-<p>（6）映射IP STL发送的Event信息，调用相应的CustomeHandle处理函数</p>
+<p>（6）映射IP STL发送的Event信息，调用相应的CustomHandle处理函数</p>
 <figure class="align-center">
 <img alt="" src="../../_images/MCU_Domain_Ncf_Process_Flow.png"/>
 </figure>
 <div class="admonition hint">
 <p class="admonition-title">提示</p>
-<p>客户可以根据自己的处理策略，修改相应的CustomeHandle处理函数，具体可参考 <a class="reference internal" href="j6_safty_stl_handler_strategy.html"><span class="doc">FUSA错误集成策略</span></a> 相关章节内容。</p>
+<p>客户可以根据自己的处理策略，修改相应的CustomHandle处理函数，具体可参考 <a class="reference internal" href="j6_safty_stl_handler_strategy.html"><span class="doc">FuSa错误集成策略</span></a> 相关章节内容。</p>
 </div>
 </section>
 </section>
 <section id="id3">
 <h3 id="id3"><span class="section-number">1.6.1.4. </span>软件周期性安全检测机制<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
-<p>软件周期性安全检测机制目的是保障整个J6X上电周期内的功能安全。J6X SOC上电后，StlFramework提供周期检测函数，调用所有已上电的Module的周期检测函数。
+<p>软件周期性安全检测机制目的是保障整个J6X上电周期内的功能安全。J6X SoC上电后，StlFramework提供周期检测函数，调用所有已上电的Module的周期检测函数。
 OS集成时周期性调用StlFramework检测函数，当IP STL检测函数返回异常，即IP 周期自检失败，StlFramework会及时将该错误上报至上层。</p>
 <figure class="align-center">
 <img alt="" src="../../_images/MCU_PeriodCheck.png"/>
@@ -609,10 +623,10 @@ OS集成时周期性调用StlFramework检测函数，当IP STL检测函数返回
 </section>
 <section id="id4">
 <h2 id="id4"><span class="section-number">1.6.2. </span>MCU SafetyLib故障注入测试示例<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
-<p>J6X SOC对输出到FCHM的大多数FuSa错误提供模拟错误注入方法。</p>
+<p>J6X SoC对输出到FCHM的大多数FuSa错误提供模拟错误注入方法。</p>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
-<p>少量的FuSa错误，如NOC等无错误注入方法。</p>
+<p>少量的FuSa错误，无错误注入方法。</p>
 </div>
 <p>MCU SafetyLib提供故障注入函数，对支持模拟错误注入的FuSa错误进行模拟故障注入。</p>
 <figure class="align-center">
@@ -653,19 +667,19 @@ OS集成时周期性调用StlFramework检测函数，当IP STL检测函数返回
 </tbody>
 </table>
 <p>注入结果示例：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>horizon:/$ stl_faultinject 1 1 0 // Inject Main Domain CF example
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>horizon:/$ stl_faultinject 1 1 0 //注入Main Domain CF示例
 [010570.529467 0]Inject fault, FchmId:1, ErrCode:1, ErrSrc:0
-[010570.578461 0][M][time_1: 010570 s, 530 ms] Fchm Info occur (1, 1, 709, 96)
-[010570.579329 0][M][time_2: 010570 s, 530 ms] 96-1-CF Occur (1, 1, 709), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+[010570.578461 0][M][time_1: 010570 s, 530 ms] Fchm Info occur (1, 1, 100, 96)
+[010570.579329 0][M][time_2: 010570 s, 530 ms] 96-1-CF Occur (1, 1, 100), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
 [010570.580761 0]Customer handle(40, 1, 2)
 
-horizon:/$ stl_faultinject 12 1 0 // Inject MCU Domain CF example
+horizon:/$ stl_faultinject 12 1 0 //注入MCU Domain CF示例
 [010587.271448 0]Inject fault, FchmId:12, ErrCode:1, ErrSrc:0
 [010587.321478 0][M][time_1: 010587 s, 272 ms] Fchm Info occur (12, 1, 710, 108)
 [010587.322368 0][M][time_2: 010587 s, 272 ms] 108-1-CF Occur (12, 1, 710), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
 [010587.323823 0]Customer handle(57, 1, 2)
 
-horizon:/$ stl_faultinject 12 2 0 // Inject MCU Domain NCF example
+horizon:/$ stl_faultinject 12 2 0 //注入MCU Domain NCF示例
 [010593.557360 0]Inject fault, FchmId:12, ErrCode:2, ErrSrc:0
 [010593.587651 0][M][time_1: 010593 s, 558 ms] Fchm SxInfo occur (12, 2, 27)
 [010593.588497 0][M][time_2: 010593 s, 567 ms] 108-1-NCF Occur (12, 2, 27), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
@@ -673,13 +687,17 @@ horizon:/$ stl_faultinject 12 2 0 // Inject MCU Domain NCF example
 [010593.637724 0][M][time_3: 010593 s, 567 ms] 108-1-NCF Fixed (12, 2, 27), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
 [010593.639180 0]Customer handle(0, 65535, 1)
 
-In the fault-handling log:
-        (1, 1, 709, 96) correspond to FchmId, ErrCode, FaultSeq, and ModuleId respectively.
-        FaultSeq indicates the cumulative number of CFs triggered since system startup.
-        96-1-CF/108-1-NCF: 96 and 108 represent ModuleId, and 1 represents EventId.
+故障处理日志中：
+        CF错误码time_1日志中，字段(1, 1, 100, 96)依次表示FchmId、ErrCode、FaultSeq、ModuleId。
+
+        NCF错误码time_1日志中，字段(12, 2, 27)依次表示FchmId、ErrCode、FaultSeq。
+
+        FaultSeq表示当前系统自启动以来，累计触发CF或NCF的次数。
+
+        96-1-CF/108-1-NCF日志中，96和108表示ModuleId, 1表示EventId。
 </pre></div>
 </div>
-<p>CMD参数说明:</p>
+<p>CMD参数说明：</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>参数</p></th>
@@ -691,10 +709,10 @@ In the fault-handling log:
 <td><p>J6X 为MCU域提供的FuSa硬件错误注入工具示例</p></td>
 </tr>
 <tr class="row-odd"><td><p>第一个参数</p></td>
-<td><p>FchmId，错误连接的FCHM编号</p></td>
+<td><p>FchmId，l1_fchm错误码</p></td>
 </tr>
 <tr class="row-even"><td><p>第二个参数</p></td>
-<td><p>ErrCode，错误在FCHM内部的编号</p></td>
+<td><p>ErrCode，l2_fchm错误码</p></td>
 </tr>
 <tr class="row-odd"><td><p>第三个参数</p></td>
 <td><p>ErrSource，仅对有错误源合并或多种注入方式的错误有效，默认填写为0即可</p></td>
@@ -707,7 +725,7 @@ In the fault-handling log:
 </div>
 </section>
 <section id="mcu-safetylib-sample">
-<h2 id="mcu-safetylib-sample"><span class="section-number">1.6.3. </span>MCU SafetyLib Sample示例<a class="headerlink" href="#mcu-safetylib-sample" title="Link to this heading">¶</a></h2>
+<h2 id="mcu-safetylib-sample"><span class="section-number">1.6.3. </span>MCU SafetyLib Sample<a class="headerlink" href="#mcu-safetylib-sample" title="Link to this heading">¶</a></h2>
 <blockquote>
 <div><p><a class="reference internal" href="../../sample_doc/platform_samples/sample_doc_platform_samples_safetylib_sample_qnx.html"><span class="doc">MCU SafetyLib Sample</span></a></p>
 </div></blockquote>
@@ -731,11 +749,11 @@ In the fault-handling log:
 <span class="linenos"> 4</span><span class="k">extern</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">Safety_MonitorInit</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
 <span class="linenos"> 5</span>
 <span class="linenos"> 6</span>
-<span class="linenos"> 7</span><span class="cm">/*Interrupt: Interrupt handling function for serious faults inside SOC</span>
+<span class="linenos"> 7</span><span class="cm">/*Interrupt: Interrupt handling function for serious faults inside SoC</span>
 <span class="linenos"> 8</span><span class="cm"> *CF is a relatively urgent and serious problem and is handled directly in the interrupt.</span>
 <span class="linenos"> 9</span><span class="cm">*/</span>
 <span class="linenos">10</span><span class="k">extern</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">Safety_CfIsrFun</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
-<span class="linenos">11</span><span class="cm">/*Interrupt: Interrupt handling function for non-serious faults inside SOC.</span>
+<span class="linenos">11</span><span class="cm">/*Interrupt: Interrupt handling function for non-serious faults inside SoC.</span>
 <span class="linenos">12</span><span class="cm"> * Obtain Fault information from the hardware and place this information into fifo. This information is processed in the task.</span>
 <span class="linenos">13</span><span class="cm"> */</span>
 <span class="linenos">14</span><span class="k">extern</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">Safety_NcfIsrFun</span><span class="p">(</span><span class="kt">void</span><span class="p">);</span>
@@ -838,7 +856,7 @@ In the fault-handling log:
 </div>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
-<p>Safety_MonitorInit与main域状态强相关，为便于集成，MainDomainInit函数中已经替您调用执行，此处仅做示意，请勿重复调用。</p>
+<p>Safety_MonitorInit与Main域状态强相关，为便于集成，MainDomainInit函数中已经替您调用执行，此处仅做示意，请勿重复调用。</p>
 </div>
 </section>
 <section id="id9">
@@ -914,7 +932,7 @@ In the fault-handling log:
 </section>
 <section id="id10">
 <h4 id="id10"><span class="section-number">1.6.4.2.5. </span>电源管理相关集成<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h4>
-<p>参考FCHM初始化章节可知，Main域 FCHM的初始化受电源管理模块控制，因此SafetyLib提供了电源管理模块相关回调函数，供电源管理模块进行调用。</p>
+<p>Main域 FCHM的初始化受电源管理模块控制，因此SafetyLib提供了电源管理模块相关回调函数，供电源管理模块进行调用。</p>
 <div class="admonition hint">
 <p class="admonition-title">提示</p>
 <p>默认情况下，电源管理模块已集成这些回调函数，用户不用再做其它配置。</p>
@@ -1029,12 +1047,12 @@ In the fault-handling log:
             </a>
           
           
-            <a href="j6_safty_stl_handler_strategy.html" title="1.7. J6X FUSA错误集成策略"
+            <a href="j6_safty_stl_handler_strategy.html" title="1.7. J6X FuSa错误集成策略"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.7. </span>J6X FUSA错误集成策略 </span>
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.7. </span>J6X FuSa错误集成策略 </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

@@ -31,7 +31,7 @@ Spi_ConfigType
 | **Type**          | Structure                                                                   |
 +-------------------+---------------------------+-------------------------------------------------+
 | **Range**         | Implementation Specific   | The contents of the initialization data         |
-|                   |                           | structure are SPI specif-ic.                    |
+|                   |                           | structure are SPI specific.                     |
 +-------------------+---------------------------+-------------------------------------------------+
 | **Description**   | This type of the external data structure shall contain the initialization   |
 |                   | data for the SPI Handler/Driver.                                            |
@@ -48,9 +48,9 @@ Spi_StatusType
 +-------------------+--------------+----+-------+----------------------------------------------------------+
 | **Range**         | SPI_UNINIT   |0x00|The SPI Handler/Driver is not initialized or not usable.          |
 +                   +--------------+----+-------+----------------------------------------------------------+
-|                   | SPI_IDLE     |0x01|The SPI Handler/Driver is not currently transmitting any Job.     |
+|                   | SPI_IDLE     |0x01|The SPI Handler/Driver is not currently transmitting any job.     |
 +                   +--------------+----+-------+----------------------------------------------------------+
-|                   | SPI_BUSY     |0x02|The SPI Handler/Driver is performing a SPI Job (trans-mit).       |
+|                   | SPI_BUSY     |0x02|The SPI Handler/Driver is performing a SPI job (transmit).        |
 +-------------------+--------------+----+-------+----------------------------------------------------------+
 | **Description**   | This type of the external data structure shall contain the initialization            |
 |                   | data for the SPI Handler/Driver.                                                     |
@@ -65,15 +65,15 @@ Spi_JobResultType
 +===================+================================+================================================================================================================================+
 | **Type**          | Enumeration                                                                                                                                                     |
 +-------------------+-------------------+----+-------+--------------------------------------------------------------------------------------------------------------------------------+
-| **Range**         | SPI_JOB_OK        |--  |The last transmission of the Job has been finished success-fully.                                                                       |
+| **Range**         | SPI_JOB_OK        |--  |The last transmission of the job has been finished successfully.                                                                        |
 +                   +-------------------+----+-------+--------------------------------------------------------------------------------------------------------------------------------+
-|                   | SPI_JOB_PENDING   |--  |The SPI Handler/Driver is performing a SPI Job. The mean-ing of this status is equal to SPI_BUSY.                                       |
+|                   | SPI_JOB_PENDING   |--  |The SPI Handler/Driver is performing a SPI job. The meaning of this status is equal to SPI_BUSY.                                        |
 +                   +-------------------+----+-------+--------------------------------------------------------------------------------------------------------------------------------+
-|                   | SPI_JOB_FAILED    |--  |The last transmission of the Job has failed.                                                                                            |
+|                   | SPI_JOB_FAILED    |--  |The last transmission of the job has failed.                                                                                            |
 +                   +-------------------+----+-------+--------------------------------------------------------------------------------------------------------------------------------+
-|                   | SPI_JOB_QUEUED    |--  |An asynchronous transmit Job has been accepted, while actual transmission for this Job has not started yet.                             |
+|                   | SPI_JOB_QUEUED    |--  |An asynchronous transmit job has been accepted, while actual transmission for this job has not started yet.                             |
 +-------------------+-------------------+----+-------+--------------------------------------------------------------------------------------------------------------------------------+
-| **Description**   | This type defines a range of specific Jobs status for SPI Handler/Driver.                                                                                       |
+| **Description**   | This type defines a range of specific jobs status for SPI Handler/Driver.                                                                                       |
 |                   |                                                                                                                                                                 |
 +-------------------+--------------------------------+--------------------------------------------------------------------------------------------------------------------------------+
 | **Available via** | Spi.h                                                                                                                                                           |
@@ -86,15 +86,15 @@ Spi_SeqResultType
 +===================+===========================+=========================================================================================================+
 | **Type**          | Enumeration                                                                                                                         |
 +-------------------+----------------------+----+-------+-------------------------------------------------------------------------------------------------+
-| **Range**         | SPI_SEQ_OK           |--  |The last transmission of the Sequence has been finishedsuccessfully.                                     |
+| **Range**         | SPI_SEQ_OK           |--  |The last transmission of the sequence has been finished successfully.                                    |
 +                   +----------------------+----+-------+-------------------------------------------------------------------------------------------------+
-|                   | SPI_SEQ_PENDING      |--  |The SPI Handler/Driver is performing a SPI Sequence. The meaning of this status is equal to SPI_BUSY.    |
+|                   | SPI_SEQ_PENDING      |--  |The SPI Handler/Driver is performing a SPI sequence. The meaning of this status is equal to SPI_BUSY.    |
 +                   +----------------------+----+-------+-------------------------------------------------------------------------------------------------+
-|                   | SPI_SEQ_FAILED       |--  |The last transmission of the Sequence has failed.                                                        |
+|                   | SPI_SEQ_FAILED       |--  |The last transmission of the sequence has failed.                                                        |
 +                   +----------------------+----+-------+-------------------------------------------------------------------------------------------------+
-|                   | SPI_SEQ_CANCELED     |--  |The last transmission of the Sequence has been canceled by user.                                         |
+|                   | SPI_SEQ_CANCELED     |--  |The last transmission of the sequence has been canceled by user.                                         |
 +-------------------+----------------------+----+-------+-------------------------------------------------------------------------------------------------+
-| **Description**   | This type defines a range of specific Sequences status for SPI Handler/Driver.                                                      |
+| **Description**   | This type defines a range of specific sequences status for SPI Handler/Driver.                                                      |
 |                   |                                                                                                                                     |
 +-------------------+---------------------------+---------------------------------------------------------------------------------------------------------+
 | **Available via** | Spi.h                                                                                                                               |
@@ -107,7 +107,7 @@ Spi_DataBufferType
 +===================+===========================+==========================================================+
 | **Type**          | uint8                                                                                |
 +-------------------+--------------+----+-------+----------------------------------------------------------+
-| **Description**   | Type of application data buffer elements                                             |
+| **Description**   | Type of application data buffer elements.                                            |
 |                   |                                                                                      |
 +-------------------+---------------------------+----------------------------------------------------------+
 | **Available via** | Spi.h                                                                                |
@@ -121,7 +121,7 @@ Spi_NumberOfDataType
 | **Type**          | uint16                                                                               |
 +-------------------+--------------+----+-------+----------------------------------------------------------+
 | **Description**   | Type for defining the number of data elements of the type Spi_DataBufferType to      |
-|                   | send and / or receive by Channel                                                     |
+|                   | send or receive by channel.                                                          |
 +-------------------+---------------------------+----------------------------------------------------------+
 | **Available via** | Spi.h                                                                                |
 +-------------------+---------------------------+----------------------------------------------------------+
@@ -133,7 +133,7 @@ Spi_ChannelType
 +===================+===========================+==========================================================+
 | **Type**          | uint8                                                                                |
 +-------------------+--------------+----+-------+----------------------------------------------------------+
-| **Description**   | Specifies the identification (ID) for a Channel.                                     |
+| **Description**   | Specifies the identification (ID) for a channel.                                     |
 |                   |                                                                                      |
 +-------------------+---------------------------+----------------------------------------------------------+
 | **Available via** | Spi.h                                                                                |
@@ -146,7 +146,7 @@ Spi_JobType
 +===================+===========================+==========================================================+
 | **Type**          | uint16                                                                               |
 +-------------------+--------------+----+-------+----------------------------------------------------------+
-| **Description**   | Specifies the identification (ID) for a Job.                                         |
+| **Description**   | Specifies the identification (ID) for a job.                                         |
 |                   |                                                                                      |
 +-------------------+---------------------------+----------------------------------------------------------+
 | **Available via** | Spi.h                                                                                |
@@ -194,7 +194,7 @@ Spi_AsyncModeType
 |                   |                    |    | are enabled.                                                |
 +-------------------+--------------------+----+-------+-----------------------------------------------------+
 | **Description**   | Specifies the asynchronous mechanism mode for SPI busses handled asynchronously       |
-|                   | in LEVEL 2                                                                            |
+|                   | in LEVEL 2.                                                                           |
 +-------------------+---------------------------------+-----------------------------------------------------+
 | **Available via** | Spi.h                                                                                 |
 +-------------------+---------------------------------+-----------------------------------------------------+
@@ -221,7 +221,7 @@ Spi_Init
 | **Reentrancy**        | No Reentrant                                       |
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(in)**    | ConfigPtr            | Pointer to configuration    |
-|                       |                      | set                         |
+|                       |                      | set.                        |
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(inout)** | None                 |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -259,11 +259,11 @@ Spi_DeInit
 | **Parameters(out)**   | None                 |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Return value**      | Std_ReturnType       | E_OK: de-initialisation     |
-|                       |                      | command has been accepted   |
+|                       |                      | command has been accepted.  |
 +-----------------------+----------------------+-----------------------------+
 |                       |                      | E_NOT_OK: de-initialisation |
 |                       |                      | command has not been        |
-|                       |                      | accepted                    |
+|                       |                      | accepted.                   |
 +-----------------------+----------------------+-----------------------------+
 | **Description**       | Service for SPI de-initialization.                 |
 +-----------------------+----------------------+-----------------------------+
@@ -304,15 +304,14 @@ Spi_WriteIB
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(out)**   | None                 |                             |
 +-----------------------+----------------------+-----------------------------+
-| **Return value**      | Std_ReturnType       | E_OK: de-initialisation     |
-|                       |                      | command has been accepted   |
+| **Return value**      | Std_ReturnType       | E_OK: write command         |
+|                       |                      | has been accepted.          |
 +-----------------------+----------------------+-----------------------------+
-|                       |                      | E_NOT_OK: de-initialisation |
-|                       |                      | command has not been        |
-|                       |                      | accepted                    |
+|                       |                      | E_NOT_OK: write command     |
+|                       |                      | has not been accepted.      |
 +-----------------------+----------------------+-----------------------------+
 | **Description**       | Service for writing one or more data to an IB      |
-|                       | SPI Handler/Driver Channel specified by parameter. |
+|                       | SPI Handler/Driver channel specified by parameter. |
 +-----------------------+----------------------+-----------------------------+
 | **Available via**     | Spi.h                |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -342,11 +341,11 @@ Spi_AsyncTransmit
 | **Parameters(out)**   | None                 |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Return value**      | Std_ReturnType       | E_OK: Transmission command  |
-|                       |                      | has been accepted           |
+|                       |                      | has been accepted.          |
 +-----------------------+----------------------+-----------------------------+
 |                       |                      | E_NOT_OK: Transmission      |
 |                       |                      | command has not been        |
-|                       |                      | accepted                    |
+|                       |                      | accepted.                   |
 +-----------------------+----------------------+-----------------------------+
 | **Description**       | Service to transmit data on the SPI bus.           |
 +-----------------------+----------------------+-----------------------------+
@@ -377,17 +376,17 @@ Spi_ReadIB
 | **Parameters(inout)** | None                 |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(out)**   | DataBufferPtr        | Pointer to destination data |
-|                       |                      | buffer in RAM               |
+|                       |                      | buffer in RAM.              |
 +-----------------------+----------------------+-----------------------------+
 | **Return value**      | Std_ReturnType       | E_OK: read                  |
-|                       |                      | command has been accepted   |
+|                       |                      | command has been accepted.  |
 +-----------------------+----------------------+-----------------------------+
 |                       |                      | E_NOT_OK: read              |
 |                       |                      | command has not been        |
-|                       |                      | accepted                    |
+|                       |                      | accepted.                   |
 +-----------------------+----------------------+-----------------------------+
 | **Description**       | Service for reading synchronously one or more data |
-|                       | from an IB SPI Handler/Driver Channel              |
+|                       | from an IB SPI Handler/Driver channel              |
 |                       | specified by parameter.                            |
 +-----------------------+----------------------+-----------------------------+
 | **Available via**     | Spi.h                |                             |
@@ -427,7 +426,7 @@ Spi_SetupEB
 |                       |                      | DesDataBufferPtr. Min.: 1.  |
 |                       |                      | Max.: Max of data specified |
 |                       |                      | at configuration for        |
-|                       |                      | this channel                |
+|                       |                      | this channel.               |
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(inout)** | DesDataBufferPtr     | Pointer to destination      |
 |                       |                      | data buffer in RAM.         |
@@ -435,14 +434,14 @@ Spi_SetupEB
 | **Parameters(out)**   | None                 |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Return value**      | Std_ReturnType       | E_OK: Setup                 |
-|                       |                      | command has been accepted   |
+|                       |                      | command has been accepted.  |
 +-----------------------+----------------------+-----------------------------+
 |                       |                      | E_NOT_OK: Setup             |
 |                       |                      | command has not been        |
-|                       |                      | accepted                    |
+|                       |                      | accepted.                   |
 +-----------------------+----------------------+-----------------------------+
 | **Description**       | Service to setup the buffers and the length of     |
-|                       | data for the EB SPI Handler/Driver Channel         |
+|                       | data for the EB SPI Handler/Driver channel         |
 |                       | specified.                                         |
 +-----------------------+----------------------+-----------------------------+
 | **Available via**     | Spi.h                |                             |
@@ -455,8 +454,7 @@ Spi_GetStatus
 | Name**                |                                                    |
 +=======================+======================+=============================+
 | **Syntax**            | Spi_StatusType                                     |
-|                       | Spi_GetStatus (                                    |
-|                       | const Spi_ConfigType* ConfigPtr ）                 |
+|                       | Spi_GetStatus ( void )                             |
 +-----------------------+----------------------+-----------------------------+
 | **Service Id[hex]**   | 0x06                 |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -488,7 +486,7 @@ Spi_GetJobResult
 +=======================+======================+=============================+
 | **Syntax**            | Spi_JobResultType                                  |
 |                       | Spi_GetJobResult (                                 |
-|                       | Spi_JobType Job ）                                 |
+|                       | Spi_JobType Job )                                  |
 +-----------------------+----------------------+-----------------------------+
 | **Service Id[hex]**   | 0x07                 |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -509,7 +507,7 @@ Spi_GetJobResult
 | **Return value**      | Spi_JobResultType    | Spi_JobResultType           |
 +-----------------------+----------------------+-----------------------------+
 | **Description**       | This service returns the last transmission result  |
-|                       | of the specified Job.                              |
+|                       | of the specified job.                              |
 +-----------------------+----------------------+-----------------------------+
 | **Available via**     | Spi.h                |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -522,7 +520,7 @@ Spi_GetSequenceResult
 +=======================+======================+=============================+
 | **Syntax**            | Spi_SeqResultType                                  |
 |                       | Spi_GetSequenceResult (                            |
-|                       | Spi_SequenceType Sequence ）                       |
+|                       | Spi_SequenceType Sequence )                        |
 +-----------------------+----------------------+-----------------------------+
 | **Service Id[hex]**   | 0x08                 |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -543,7 +541,7 @@ Spi_GetSequenceResult
 | **Return value**      | Spi_SeqResultType    | Spi_SeqResultType           |
 +-----------------------+----------------------+-----------------------------+
 | **Description**       | This service returns the last transmission result  |
-|                       | of the specified Sequence.                         |
+|                       | of the specified sequence.                         |
 +-----------------------+----------------------+-----------------------------+
 | **Available via**     | Spi.h                |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -556,7 +554,7 @@ Spi_GetVersionInfo
 +=======================+======================+=============================+
 | **Syntax**            | void                                               |
 |                       | Spi_GetVersionInfo (                               |
-|                       | Std_VersionInfoType* versioninfo ）                |
+|                       | Std_VersionInfoType* versioninfo )                 |
 +-----------------------+----------------------+-----------------------------+
 | **Service Id[hex]**   | 0x09                 |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -607,11 +605,11 @@ Spi_SyncTransmit
 | **Parameters(out)**   | None                 |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Return value**      | Std_ReturnType       | E_OK: Transmission command  |
-|                       |                      | has been accepted           |
+|                       |                      | has been accepted.          |
 +-----------------------+----------------------+-----------------------------+
 |                       |                      | E_NOT_OK: Transmission      |
 |                       |                      | command has not been        |
-|                       |                      | accepted                    |
+|                       |                      | accepted.                   |
 +-----------------------+----------------------+-----------------------------+
 | **Description**       | Service to transmit data on the SPI bus.           |
 +-----------------------+----------------------+-----------------------------+
@@ -630,7 +628,7 @@ Spi_GetHWUnitStatus
 +-----------------------+----------------------+-----------------------------+
 | **Service Id[hex]**   | 0x0B                 |                             |
 +-----------------------+----------------------+-----------------------------+
-| **Source**            | AUTOSAR pecification                               |
+| **Source**            | AUTOSAR specification                              |
 +-----------------------+----------------------+-----------------------------+
 | **Sync/Async**        | Synchronous          |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -646,7 +644,7 @@ Spi_GetHWUnitStatus
 | **Return value**      | Spi_StatusType       | Spi_StatusType              |
 +-----------------------+----------------------+-----------------------------+
 | **Description**       | This service returns the status of the specified   |
-|                       | SPI Hardware microcontroller pe-ripheral.          |
+|                       | SPI Hardware microcontroller peripheral.           |
 +-----------------------+----------------------+-----------------------------+
 | **Available via**     | Spi.h                |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -699,7 +697,7 @@ Spi_SetAsyncMode
 +-----------------------+----------------------+-----------------------------+
 | **Sync/Async**        | Synchronous          |                             |
 +-----------------------+----------------------+-----------------------------+
-| **Reentrancy**        | Non Reentrant                                      |
+| **Reentrancy**        | No Reentrant                                       |
 +-----------------------+----------------------+-----------------------------+
 | **Parameters(in)**    | Mode                 | New mode required.          |
 +-----------------------+----------------------+-----------------------------+
@@ -708,14 +706,14 @@ Spi_SetAsyncMode
 | **Parameters(out)**   | None                 |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Return value**      | Std_ReturnType       | E_OK: Setting command       |
-|                       |                      | has been accepted           |
+|                       |                      | has been accepted.          |
 +-----------------------+----------------------+-----------------------------+
 |                       |                      | E_NOT_OK: Setting           |
 |                       |                      | command has not been        |
-|                       |                      | accepted                    |
+|                       |                      | accepted.                   |
 +-----------------------+----------------------+-----------------------------+
 | **Description**       | Service to set the asynchronous mechanism mode     |
-|                       | for SPI busses handled asyn-chronously.            |
+|                       | for SPI busses handled asynchronously.             |
 +-----------------------+----------------------+-----------------------------+
 | **Available via**     | Spi.h                |                             |
 +-----------------------+----------------------+-----------------------------+
@@ -730,7 +728,7 @@ Spi_MainFunction_Handling
 |                       | Spi_MainFunction_Handling (                        |
 |                       | void )                                             |
 +-----------------------+----------------------+-----------------------------+
-| **Service Id[hex]**   | 0x0c                 |                             |
+| **Service Id[hex]**   | 0x10                 |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Source**            | AUTOSAR specification                              |
 +-----------------------+----------------------+-----------------------------+
@@ -776,7 +774,7 @@ Spi_MainFunction_Handling
 |                       | Spi_MainFunction_Handling (                        |
 |                       | void )                                             |
 +-----------------------+----------------------+-----------------------------+
-| **Service Id[hex]**   | 0x0c                 |                             |
+| **Service Id[hex]**   | 0x10                 |                             |
 +-----------------------+----------------------+-----------------------------+
 | **Source**            | AUTOSAR specification                              |
 +-----------------------+----------------------+-----------------------------+

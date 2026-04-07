@@ -147,12 +147,12 @@ void LogMsg(Int32 level, const char *format, ...)
 
 	pid = (Int32)getpid();
 	tid =  (Uint64)gettid();
-	snprintf(secPrefix, MAX_PRINT_LENGTH, "[%.5lf][%d:%ld]",
+	(void)snprintf(secPrefix, sizeof(secPrefix), "[%.5lf][%d:%ld]",
 		(double)osal_gettime_us()/1000000.0, pid, tid);
 
 	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_start(ptr, format);
-	vsnprintf(logBuf, MAX_LARGE_PRINT_LENGTH, format, ptr);
+	(void)vsnprintf(logBuf, sizeof(logBuf), format, ptr);
 	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
 	va_end(ptr);
 
@@ -255,7 +255,7 @@ Int32 osal_getch()
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
 Int32 osal_flush_ch(void)
 {
-	fflush(stdout);
+	(void)fflush(stdout);
 	return 1;
 }
 
@@ -355,6 +355,7 @@ Int32 osal_fscanf(osal_file_t fp, const char * _Format, ...)
 	va_start(arglist, _Format);
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 	ret = vfscanf(fp, _Format, arglist);
 
 	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01
@@ -372,6 +373,7 @@ Int32 osal_fprintf(osal_file_t fp, const char * _Format, ...)
 	va_start(arglist, _Format);
 
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
+	//coverity[cert_err33_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_err33_01
 	ret = vfprintf(fp, _Format, arglist);
 
 	//coverity[misra_c_2012_rule_17_1_violation:SUPPRESS], ## violation reason SYSSW_V_17.1_01

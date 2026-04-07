@@ -18,12 +18,13 @@ Crc_PBcfg.h主要包括了所有功能的宏开关以及定义的符号名字
 |                  | data is added from other modules by the linker |
 |                  | during the linking phase                       |
 +------------------+------------------------------------------------+
-| Post-build time  | The data used in the code is not added to the  |
-|                  | code after the compilation and linking is      |
-|                  | completed, but the code point to a flash       |
-|                  | address by means of a pointer, and the data is |
-|                  | usually provide during the manufacture process |
-|                  | or at a later stage.                           |
+| Post-build time  | The data used in the code is not embedded into |
+|                  | the executable during compilation and linking. |
+|                  | Instead, the code contains a pointer that      |
+|                  | references a specific flash memory address,    |
+|                  | where the data is programmed—typically during  |
+|                  | the manufacturing process or at a later        |
+|                  | production stage.                              |
 +------------------+------------------------------------------------+
 
 变体
@@ -204,7 +205,7 @@ EB Tresos配置
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Name**          | CrcInitValue                                                                                     |
 +===================+==================================================================================================+
-| **Description**   | Described the initialization value of the algorithm at the beginning of the CRC calculation.     |
+| **Description**   | Describes the initialization value of the algorithm at the beginning of the CRC calculation.     |
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Source**        | Horizon Robotics specification                                                                   |
 +-------------------+--------------------------------------------------------------------------------------------------+
@@ -258,7 +259,7 @@ EB Tresos配置
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Name**          | CrcResultReflect                                                                                 |
 +===================+==================================================================================================+
-| **Description**   | Described the settings for reflection of Crc results.                                            |
+| **Description**   | Describes the settings for reflection of Crc results.                                            |
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Source**        | Horizon Robotics specification                                                                   |
 +-------------------+--------------------------------------------------------------------------------------------------+
@@ -276,7 +277,7 @@ EB Tresos配置
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Name**          | CrcPolynomialValue                                                                               |
 +===================+==================================================================================================+
-| **Description**   | Described the crc polynomial for calculate.                                                      |
+| **Description**   | Describes the CRC polynomial for calculation.                                                    |
 +-------------------+--------------------------------------------------------------------------------------------------+
 | **Source**        | Horizon Robotics specification                                                                   |
 +-------------------+--------------------------------------------------------------------------------------------------+
@@ -334,9 +335,9 @@ EB Tresos配置
 参数: Ar Release Minor Version
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 +-------------------+--------------------------------------------------------------------------------+
-| **Name**          | Ar Release Major Version                                                       |
+| **Name**          | Ar Release Minor Version                                                       |
 +===================+================================================================================+
-| **Description**   | Major version number of CDD specification on which the driver is based on.     |
+| **Description**   | Minor version number of CDD specification on which the driver is based on.     |
 +-------------------+--------------------------------------------------------------------------------+
 | **Source**        | Horizon Robotics specification                                                 |
 +-------------------+--------------------------------------------------------------------------------+
@@ -354,7 +355,7 @@ EB Tresos配置
 +-------------------+-----------------------------------------------------------------------------------+
 | **Name**          | Ar Release Revision Version                                                       |
 +===================+===================================================================================+
-| **Description**   | Major version number of CDD specification on which the driver is based on.        |
+| **Description**   | Revision version number of CDD specification on which the driver is based on.     |
 +-------------------+-----------------------------------------------------------------------------------+
 | **Source**        | Horizon Robotics specification                                                    |
 +-------------------+-----------------------------------------------------------------------------------+

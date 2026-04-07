@@ -94,7 +94,7 @@ share pool 使用流程图
 
         LIBS += hbmem alog socket
 
-编译命令
+编译命令:
 
 .. code:: bash
 
@@ -102,7 +102,7 @@ share pool 使用流程图
         # 编译本sample:
         bdm libhbmem-sample
         # 输出文件:
-        $(PROJECT_ROOT)/../../../../../../../install/aarch64le/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample
+        $(sdk_dir}/install/aarch64le/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample
 
 运行
 ~~~~~
@@ -120,139 +120,139 @@ share pool 使用流程图
 
 运行方法
 
-创建com buffer
+创建com buffer：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 1
 
-创建cache，noncached com buffer，赋值，比较耗时
+创建cache，noncached com buffer，赋值，比较耗时：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 2
 
-在各个heaps里，创建com buffer
+在各个heaps里，创建com buffer：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 3
 
-创建graph buffer
+创建graph buffer：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 4
 
-在各个heaps里，创建graph buffer
+在各个heaps里，创建graph buffer：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 5
 
-创建graph buffer group
+创建graph buffer group：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 6
 
-在各个heaps里，创建graph buffer group
+在各个heaps里，创建graph buffer group：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 7
 
-进程内common buffer共享
+进程内common buffer共享：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 8
 
-进程内common buffer共享，consume_cnt
+进程内common buffer共享，consume_cnt：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 9
 
-进程间common buffer共享
+进程间common buffer共享：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 10
 
-进程内graphic buffer共享
+进程内graphic buffer共享：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 11
 
-进程内graphic buffer共享，consume_cnt
+进程内graphic buffer共享，consume_cnt：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 12
 
-进程间graphic buffer共享
+进程间graphic buffer共享：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 13
 
-进程内graphic buffer group共享
+进程内graphic buffer group共享：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 14
 
-进程内graphic buffer group共享，consume_cnt
+进程内graphic buffer group共享，consume_cnt：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 15
 
-进程间graphic buffer group共享
+进程间graphic buffer group共享：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 16
 
-进程间share pool 共享
+进程间share pool 共享：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 17
 
-share pool使用
+share pool使用：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 18
 
-buffer queue 使用
+buffer queue 使用：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 19
 
-pool使用
+pool使用：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 20
 
-在graphic buffer与common buffer之间实现buffer转换
+在graphic buffer与common buffer之间实现buffer转换：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 21
 
-增加common buffer用户态引用计数
+增加common buffer用户态引用计数：
 
 .. code:: bash
 
         /app/sample/S83_Sample/S83E02_Communication/libhbmem_sample/bin/libhbmem_sample -m 22
 
-增加graphic buffer用户态引用计数
+增加graphic buffer用户态引用计数：
 
 .. code:: bash
 

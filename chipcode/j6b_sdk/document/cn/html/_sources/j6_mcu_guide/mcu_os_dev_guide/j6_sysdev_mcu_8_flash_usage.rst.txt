@@ -96,19 +96,8 @@ HSM部分代码是闭源管理的，只在启动阶段会从Flash中进行读操
 Main域相关
 ---------------
 
-Main域通过mtd文件节点进行Flash的读写操作，除了上面介绍的dd命令外，还有下面的几个常见命令：
+Main域通过mtd文件节点进行Flash的读写操作，除了上面介绍的dd命令外，还有下面的常见命令：
 
-hb_version
-~~~~~~~~~~~~~~~~~~~
-
-hb_version命令主要是获取各个镜像的版本信息，hb_version在查询spl镜像版本时会有读Flash镜像中spl分区的操作。
-
-.. code-block:: C
-
-    # get all version
-    ...
-    spl_ver=$(strings /dev/block/platform/by-name/spl_cur | grep -m 1 "U-Boot SPL")
-    ...
 
 ota_tool
 ~~~~~~~~~~~~~~~~~~~

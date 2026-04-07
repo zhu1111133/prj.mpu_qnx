@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/hbsh
 
 if [ -f /userdata/init.sh ]; then
 	grep -wq debug /etc/version && bash -x /userdata/init.sh &
