@@ -41,6 +41,7 @@ bool JsonParserBaseItem::destroy() noexcept { return m_parser.set_old_memory(rei
 
 bool JsonParserBaseItemWithString::push_back(const unsigned char c) noexcept
 {
+    // coco begin validated: requires memory pool exhaustion; cannot be simulated without mocking the memory allocator
     if (m_parser.add_extra_char()) {
         m_string[m_string_current_pos] = static_cast<char>(c); // PRQA S 3137 # Char storage for JSON string buffer
         ++m_string_current_pos;
@@ -48,6 +49,7 @@ bool JsonParserBaseItemWithString::push_back(const unsigned char c) noexcept
         return true;
     }
     return false;
+    // coco end
 }
 
 }  // namespace json

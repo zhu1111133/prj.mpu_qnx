@@ -88,6 +88,24 @@ TEST(ManifestParserTest, OpenCalledTwiceResetsAndReparses)
     EXPECT_TRUE(parser.loadConfigFile(bosch::bsw::ota_paths::MANIFEST_JSON));
 }
 
+TEST(ManifestParserTest, LoadConfigFileSucceedsThenSucceedsAgainAfterReopen)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    ManifestParser parser(paraRef, pkgMgr, stepMgr, subMgr);
+
+    ensureManifestFileExists(bosch::bsw::ota_paths::MANIFEST_JSON);
+    bosch::bsw::swupdate::json::g_jsonParseResult = bosch::bsw::swupdate::json::JSON_NO_ERROR;
+
+    EXPECT_TRUE(parser.loadConfigFile(bosch::bsw::ota_paths::MANIFEST_JSON));
+
+    ensureManifestFileExists(bosch::bsw::ota_paths::MANIFEST_JSON);
+    EXPECT_TRUE(parser.loadConfigFile(bosch::bsw::ota_paths::MANIFEST_JSON));
+}
+
 }  // namespace mnf_parser
 }  // namespace ucmm
 }  // namespace bsw

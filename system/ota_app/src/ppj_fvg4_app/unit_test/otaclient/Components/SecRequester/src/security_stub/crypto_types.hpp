@@ -79,6 +79,7 @@ int64_t hb_st_key_init(void* a, void* b);
 void    hb_st_key_deinit();
 int64_t hb_st_key_store(const char* path, hb_key_meta_data* meta);
 int64_t hb_st_keydesc_import(const char* path, hb_key_meta_data* meta, const char* name);
+int64_t hb_st_key_import(const char* path, hb_key_meta_data* meta);
 void    hb_st_key_invalidate(int64_t key_id);
 void    hb_st_key_delete(const char* path, hb_key_meta_data* meta);
 
