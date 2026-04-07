@@ -13,6 +13,7 @@ Review
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_REVIEW_01
    :da_status: approved
    :tags: SYSTEM_SECURITY_RPMB_KEY_INJECT
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :verifies: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_03
    :da_safety_integrity: QM
    :da_safety_relevance: No
@@ -45,6 +46,7 @@ Review
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_REVIEW_02
    :da_status: approved
    :tags: SYSTEM_SECURITY_RPMB_KEY_INJECT
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :verifies: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_04
    :da_safety_integrity: QM
    :da_safety_relevance: No
@@ -77,6 +79,7 @@ Review
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_REVIEW_03
    :da_status: approved
    :tags: SYSTEM_SECURITY_RPMB_KEY_INJECT
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :verifies: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_05
    :da_safety_integrity: QM
    :da_safety_relevance: No
@@ -115,6 +118,7 @@ Review
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_REVIEW_04
    :da_status: approved
    :tags: SYSTEM_SECURITY_RPMB_KEY_INJECT
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :verifies: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_09
    :da_safety_integrity: QM
    :da_safety_relevance: No
@@ -161,6 +165,7 @@ Debugger_HoL
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_DEBUGGER_HOL_01
    :da_status: approved
    :tags: SYSTEM_SECURITY_RPMB_KEY_INJECT
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :verifies: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_06
    :da_safety_integrity: QM
    :da_safety_relevance: No
@@ -203,6 +208,7 @@ Debugger_HoL
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_DEBUGGER_HOL_02
    :da_status: approved
    :tags: SYSTEM_SECURITY_RPMB_KEY_INJECT
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :verifies: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_07
    :da_safety_integrity: QM
    :da_safety_relevance: No
@@ -248,6 +254,7 @@ Debugger_HoL
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_DEBUGGER_HOL_03
    :da_status: approved
    :tags: SYSTEM_SECURITY_RPMB_KEY_INJECT
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :verifies: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_14
    :da_safety_integrity: QM
    :da_safety_relevance: No
@@ -298,6 +305,7 @@ Debugger_HoL
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_RPMB_KEY_INJECT_DEBUGGER_HOL_04
    :da_status: approved
    :tags: SYSTEM_SECURITY_RPMB_KEY_INJECT
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :verifies: REQ_SW_FV_SEC_RPMB_KEY_INJECTION_17
    :da_safety_integrity: QM
    :da_safety_relevance: No
