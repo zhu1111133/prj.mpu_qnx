@@ -13,7 +13,7 @@ Review
    :testcase_name: TEST_CASE_KEYIMAGE_REVIEW_01
    :da_status: Approved
    :tags: SYSTEM_SECURITY_KEYIMAGE
-   :verifies: REQ_SW_FV_IF_SEC_KEYIMG_01
+   :verifies: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_01
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
@@ -52,7 +52,7 @@ Review
    :testcase_name: TEST_CASE_KEYIMAGE_REVIEW_02
    :da_status: Approved
    :tags: SYSTEM_SECURITY_KEYIMAGE
-   :verifies: REQ_SW_FV_IF_SEC_KEYIMG_02, REQ_SW_FV_IF_SEC_KEYIMG_10
+   :verifies: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_02, REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_10
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
@@ -95,7 +95,7 @@ Review
    :testcase_name: TEST_CASE_KEYIMAGE_REVIEW_03
    :da_status: Approved
    :tags: SYSTEM_SECURITY_KEYIMAGE
-   :verifies: REQ_SW_FV_IF_SEC_KEYIMG_03, REQ_SW_FV_IF_SEC_KEYIMG_04
+   :verifies: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_03, REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_04
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
@@ -135,7 +135,7 @@ Review
    :testcase_name: TEST_CASE_KEYIMAGE_REVIEW_04
    :da_status: Approved
    :tags: SYSTEM_SECURITY_KEYIMAGE
-   :verifies: REQ_SW_FV_IF_SEC_KEYIMG_05, REQ_SW_FV_IF_SEC_KEYIMG_06, REQ_SW_FV_IF_SEC_KEYIMG_07
+   :verifies: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_05, REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_06, REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_07
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
@@ -198,7 +198,7 @@ Review
    :testcase_name: TEST_CASE_KEYIMAGE_REVIEW_05
    :da_status: Approved
    :tags: SYSTEM_SECURITY_KEYIMAGE
-   :verifies: REQ_SW_FV_IF_SEC_KEYIMG_08
+   :verifies: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_08
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
@@ -241,7 +241,7 @@ Review
    :testcase_name: TEST_CASE_KEYIMAGE_REVIEW_06
    :da_status: Approved
    :tags: SYSTEM_SECURITY_KEYIMAGE
-   :verifies: REQ_SW_FV_IF_SEC_KEYIMG_09
+   :verifies: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_09
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283

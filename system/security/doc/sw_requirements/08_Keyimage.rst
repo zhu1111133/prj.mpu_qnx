@@ -24,7 +24,7 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
 -------------------------
 
 .. req-sw:: Supported Key Types
-   :id: REQ_SW_FV_IF_SEC_KEYIMG_01
+   :id: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_01
    :da_safety_integrity: QM
    :derives: CB_276402
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
@@ -60,7 +60,7 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
         - AES_128, AES_256, SM4_128
 
 .. req-sw:: Host Key Access
-   :id: REQ_SW_FV_IF_SEC_KEYIMG_02
+   :id: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_02
    :da_safety_integrity: QM
    :derives: CB_276402
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
@@ -76,7 +76,7 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
    Keys from the Key Image shall remain inaccessible to the host; only the corresponding KeyIDs shall be retrieved.
 
 .. req-sw:: Key Image Storage Location
-   :id: REQ_SW_FV_IF_SEC_KEYIMG_03
+   :id: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_03
    :da_safety_integrity: QM
    :derives: CB_276402
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
@@ -92,7 +92,7 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
    The Key Image shall be stored in 32 MB NOR Flash.
 
 .. req-sw:: Key Image Size
-   :id: REQ_SW_FV_IF_SEC_KEYIMG_04
+   :id: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_04
    :da_safety_integrity: QM
    :derives: CB_276402
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
@@ -111,7 +111,7 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
 ------------------------------
 
 .. req-sw:: Configuration of Key Image
-   :id: REQ_SW_FV_IF_SEC_KEYIMG_05
+   :id: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_05
    :da_safety_integrity: QM
    :derives: CB_276402
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
@@ -135,7 +135,7 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
 --------------------------
 
 .. req-sw:: Key Image Header
-   :id: REQ_SW_FV_IF_SEC_KEYIMG_06
+   :id: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_06
    :da_safety_integrity: QM
    :derives: CB_276402
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
@@ -180,7 +180,7 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
         - –
 
 .. req-sw:: Key Material Header
-   :id: REQ_SW_FV_IF_SEC_KEYIMG_07
+   :id: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_07
    :da_safety_integrity: QM
    :derives: CB_276402
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
@@ -332,7 +332,7 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
 ---------------------------
 
 .. req-sw:: Generation of Key Image
-   :id: REQ_SW_FV_IF_SEC_KEYIMG_08
+   :id: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_08
    :da_safety_integrity: QM
    :derives: CB_276402
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
@@ -349,7 +349,7 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
    The binaries are generated through the build process using command ``bdm hbbin``.
 
 .. req-sw:: Key Image Root Public Key Support for Secure Access
-   :id: REQ_SW_FV_IF_SEC_KEYIMG_09
+   :id: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_09
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
@@ -368,7 +368,7 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
 ------------------------------------------------------------
 
 .. req-sw:: Accessing Keys from Key Image
-   :id: REQ_SW_FV_IF_SEC_KEYIMG_10
+   :id: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_10
    :da_safety_integrity: QM
    :derives: CB_276402
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
