@@ -346,6 +346,26 @@ TEST(CampaignPhaseCancelTest, PmCurrentStatusIdleInRollbackState)
     EXPECT_EQ(phaseId, PhaseId::kCancelling);
 }
 
+TEST(CampaignPhaseCancelTest, PmFinishResInRollbackStateStaysInCurrentState)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+
+    swupdate::com::Event event;
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    subMgr.regSub("UCM_A");
+    CampaignPhaseCancel phase(paraRef, event, stepMgr, subMgr);
+
+    CancelAsRollbackInd ind(true);
+    ind.setSeqId(908U);
+    (void)phase.proc(ind);
+
+    swupdate::com::Message finishMsg(swupdate::com::MsgId::kPmFinish, 909U);
+    const auto phaseId = phase.proc(finishMsg);
+    EXPECT_EQ(phaseId, PhaseId::kCancelling);
+}
+
 }  // namespace ucmm
 }  // namespace bsw
 }  // namespace bosch

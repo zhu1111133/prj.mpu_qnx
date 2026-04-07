@@ -3,6 +3,9 @@
 #include "campaignphaseswp.hpp"
 #include "message_ucm.hpp"
 #include "gtest/gtest.h"
+#include "pkgfunctionmanager_test_globals.hpp"
+#include "fileUtility.hpp"
+#include "ucmpath.hpp"
 
 namespace {
 
@@ -30,6 +33,12 @@ protected:
         dataMgr = std::make_shared<DataMgr>(logger, persistence);
         paraRef = std::make_unique<ComponentParameterRef>(logger, persistence, dataMgr);
         pkgMgr = std::make_shared<PkgMgr>(*paraRef);
+    }
+
+    void TearDown() override
+    {
+        bosch::bsw::swupdate::utl::stub_state::reset();
+        bosch::bsw::ucm::ota_paths::UPDATE_FILE = "/tmp/update.zip";
     }
 
     Event event;
@@ -168,6 +177,81 @@ TEST_F(CampaignPhaseSwpTest, TransferDataDuplicateBlockCounterSucceeds)
     bosch::bsw::ucm::UcmTransferDataReq dataReq2({0x01}, 0U);
     const auto nextPhase = phase.proc(dataReq2);
     EXPECT_EQ(nextPhase, PhaseId::kSwp);
+}
+
+TEST_F(CampaignPhaseSwpTest, TransferDataNotContinuousBlock)
+{
+    CampaignPhaseSwp phase(*paraRef, event, pkgMgr);
+    UcmTransferStartReq startReq;
+    (void)phase.proc(startReq);
+
+    bosch::bsw::ucm::UcmTransferDataReq dataReq1({0x01}, 0U);
+    (void)phase.proc(dataReq1);
+
+    bosch::bsw::ucm::UcmTransferDataReq dataReq2({0x02}, 5U);
+    const auto nextPhase = phase.proc(dataReq2);
+    EXPECT_EQ(nextPhase, PhaseId::kCancelling);
+}
+
+TEST_F(CampaignPhaseSwpTest, TransferStartPrepareDirFails)
+{
+    bosch::bsw::swupdate::utl::stub_state::createDirResult = false;
+    CampaignPhaseSwp phase(*paraRef, event, pkgMgr);
+    UcmTransferStartReq startReq;
+    const auto nextPhase = phase.proc(startReq);
+    EXPECT_EQ(nextPhase, PhaseId::kCancelling);
+}
+
+TEST_F(CampaignPhaseSwpTest, PrepareDirWhenUcmDirExists)
+{
+    bosch::bsw::swupdate::utl::stub_state::existingDirs.insert("/tmp/ucm");
+    CampaignPhaseSwp phase(*paraRef, event, pkgMgr);
+    UcmTransferStartReq startReq;
+    const auto nextPhase = phase.proc(startReq);
+    EXPECT_EQ(nextPhase, PhaseId::kSwp);
+}
+
+TEST_F(CampaignPhaseSwpTest, PrepareDirUcmCreateFails)
+{
+    bosch::bsw::swupdate::utl::stub_state::existingDirs.insert("/tmp");
+    bosch::bsw::swupdate::utl::stub_state::createDirFailAfterN = 0;
+    CampaignPhaseSwp phase(*paraRef, event, pkgMgr);
+    UcmTransferStartReq startReq;
+    const auto nextPhase = phase.proc(startReq);
+    EXPECT_EQ(nextPhase, PhaseId::kCancelling);
+}
+
+TEST_F(CampaignPhaseSwpTest, PrepareDirWorkDirCreateFails)
+{
+    bosch::bsw::swupdate::utl::stub_state::existingDirs.insert("/tmp");
+    bosch::bsw::swupdate::utl::stub_state::createDirFailAfterN = 1;
+    CampaignPhaseSwp phase(*paraRef, event, pkgMgr);
+    UcmTransferStartReq startReq;
+    const auto nextPhase = phase.proc(startReq);
+    EXPECT_EQ(nextPhase, PhaseId::kCancelling);
+}
+
+TEST_F(CampaignPhaseSwpTest, TransferStartFileOpenFails)
+{
+    bosch::bsw::ucm::ota_paths::UPDATE_FILE = "/nonexistent_dir_xyz/update.zip";
+    CampaignPhaseSwp phase(*paraRef, event, pkgMgr);
+    UcmTransferStartReq startReq;
+    const auto nextPhase = phase.proc(startReq);
+    EXPECT_EQ(nextPhase, PhaseId::kCancelling);
+}
+
+TEST_F(CampaignPhaseSwpTest, TransferDataStreamWriteFails)
+{
+    bosch::bsw::ucm::ota_paths::UPDATE_FILE = "/dev/full";
+    CampaignPhaseSwp phase(*paraRef, event, pkgMgr);
+    UcmTransferStartReq startReq;
+    const auto startResult = phase.proc(startReq);
+    EXPECT_EQ(startResult, PhaseId::kSwp);
+
+    std::vector<bosch::bsw::UInt8> largeData(65536, 0xFFU);
+    bosch::bsw::ucm::UcmTransferDataReq dataReq(largeData, 0U);
+    const auto nextPhase = phase.proc(dataReq);
+    EXPECT_EQ(nextPhase, PhaseId::kCancelling);
 }
 
 }  // namespace

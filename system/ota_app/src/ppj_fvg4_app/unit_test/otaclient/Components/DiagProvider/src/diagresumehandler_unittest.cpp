@@ -1,146 +1,227 @@
+#include <string>
+#include <vector>
 #include <cstdint>
+#include <sstream>
+#include <iomanip>
+
+#define private public
+#define protected public
+#include "diagresumehandler.hpp"
+#include "diagprovider.hpp"
+#undef protected
+#undef private
 
 #include "gtest/gtest.h"
 
-namespace {
+using namespace bosch::bsw;
+using namespace bosch::bsw::otaclient;
 
-enum class DiagHanderRequestSequence : uint8_t
-{
-    kStateInit = 0x00,
-    kStateReqTrasferFile = 0x01,
-    kStateTransferData = 0x02,
-    kStateReqExitDownload = 0x03,
-    kStateUnkown = 0x04,
-};
-
-constexpr size_t SID_36_MINIUM_DATA_LENGTH_DOWNLOAD = 3;
-
-class DiagResumeHandlerStateTest : public ::testing::Test
-{
+class DiagResumeHandlerTest : public ::testing::Test {
 protected:
-    DiagHanderRequestSequence m_diagRequestSeq{DiagHanderRequestSequence::kStateInit};
-
-    struct TransferDataInput {
-        size_t payloadSize;
-        uint8_t blockSequenceCounter;
-    };
-
-    enum class TransferDataResult {
-        kOk,
-        kLengthError,
-        kSequenceError,
-    };
-
-    TransferDataResult simulateTransferData(const TransferDataInput& input)
-    {
-        if (input.payloadSize < SID_36_MINIUM_DATA_LENGTH_DOWNLOAD) {
-            return TransferDataResult::kLengthError;
-        }
-
-        if (m_diagRequestSeq == DiagHanderRequestSequence::kStateReqTrasferFile ||
-            m_diagRequestSeq == DiagHanderRequestSequence::kStateTransferData) {
-            m_diagRequestSeq = DiagHanderRequestSequence::kStateTransferData;
-            return TransferDataResult::kOk;
-        }
-
-        m_diagRequestSeq = DiagHanderRequestSequence::kStateInit;
-        return TransferDataResult::kSequenceError;
+    void SetUp() override {
+        m_log = std::make_shared<swupdate::log::Logger>();
+        m_per = std::make_shared<swupdate::per::Persistence>();
+        m_per2 = std::make_shared<swupdate::per::Persistence>();
+        m_paraRef = std::make_unique<ComponentParameterRef>(m_log, m_per, m_per2);
+        m_event = std::make_shared<swupdate::com::Event>();
+        m_provider = std::make_shared<DiagProvider>(*m_paraRef, m_event);
+        m_handler = std::make_shared<DiagResumeHandler>(*m_paraRef, m_provider);
     }
 
-    enum class TransferExitResult {
-        kOk,
-        kLengthError,
-        kSequenceError,
-    };
-
-    TransferExitResult simulateTransferExit(uint64_t size)
-    {
-        if (m_diagRequestSeq == DiagHanderRequestSequence::kStateReqTrasferFile ||
-            m_diagRequestSeq == DiagHanderRequestSequence::kStateTransferData) {
-            if (size != 0) {
-                return TransferExitResult::kLengthError;
-            }
-            m_diagRequestSeq = DiagHanderRequestSequence::kStateReqExitDownload;
-            return TransferExitResult::kOk;
-        }
-        return TransferExitResult::kSequenceError;
-    }
+    swupdate::log::Logger::Ptr m_log;
+    swupdate::per::Persistence::Ptr m_per;
+    swupdate::per::Persistence::Ptr m_per2;
+    std::unique_ptr<ComponentParameterRef> m_paraRef;
+    swupdate::com::Event::Ptr m_event;
+    DiagProvider::Ptr m_provider;
+    DiagResumeHandler::Ptr m_handler;
 };
 
-// --- Resume handler state flow tests (same state machine as download handler) ---
+// ── Constructor ──
 
-TEST_F(DiagResumeHandlerStateTest, TransferDataRejectsAtInitState)
-{
-    TransferDataInput input{10, 1};
-    EXPECT_EQ(simulateTransferData(input), TransferDataResult::kSequenceError);
+TEST_F(DiagResumeHandlerTest, ConstructorCreatesValidHandler) {
+    EXPECT_NE(m_handler, nullptr);
 }
 
-TEST_F(DiagResumeHandlerStateTest, TransferDataAcceptsAfterResumeFile)
-{
-    m_diagRequestSeq = DiagHanderRequestSequence::kStateReqTrasferFile;
-    TransferDataInput input{10, 1};
-    EXPECT_EQ(simulateTransferData(input), TransferDataResult::kOk);
-    EXPECT_EQ(m_diagRequestSeq, DiagHanderRequestSequence::kStateTransferData);
+// ── transferFile ──
+
+TEST_F(DiagResumeHandlerTest, TransferFile_ReturnsValidFuture) {
+    UDS_38_RequestingtoTransferFile req;
+    const std::string path = "/tmp/resume_test.bin";
+    req.filePath.assign(path.begin(), path.end());
+    req.fileSize = 1024;
+    req.dataForamt = 0;
+    auto f = m_handler->transferFile(req);
+    EXPECT_NO_THROW(f.get());
 }
 
-TEST_F(DiagResumeHandlerStateTest, TransferDataRejectsShortPayload)
-{
-    m_diagRequestSeq = DiagHanderRequestSequence::kStateReqTrasferFile;
-    TransferDataInput input{1, 1};
-    EXPECT_EQ(simulateTransferData(input), TransferDataResult::kLengthError);
+TEST_F(DiagResumeHandlerTest, TransferFile_SetsStateToReqTransferFile) {
+    UDS_38_RequestingtoTransferFile req;
+    const std::string path = "/tmp/resume_state.bin";
+    req.filePath.assign(path.begin(), path.end());
+    m_handler->transferFile(req);
+    EXPECT_EQ(m_handler->m_diagRequestSeq, DiagHanderRequestSequence::kStateReqTrasferFile);
 }
 
-TEST_F(DiagResumeHandlerStateTest, ConsecutiveTransferDataSucceeds)
-{
-    m_diagRequestSeq = DiagHanderRequestSequence::kStateReqTrasferFile;
-    for (uint8_t i = 1; i <= 5; ++i) {
-        TransferDataInput input{100, i};
-        EXPECT_EQ(simulateTransferData(input), TransferDataResult::kOk);
-    }
-    EXPECT_EQ(m_diagRequestSeq, DiagHanderRequestSequence::kStateTransferData);
+// ── transferReq ──
+
+TEST_F(DiagResumeHandlerTest, TransferReq_SecureBootMode0_ReturnsValidFuture) {
+    UDS_34_RequestingtoDownload req;
+    req.fileSize = 2048;
+    auto f = m_handler->transferReq(req);
+    EXPECT_NO_THROW(f.get());
 }
 
-TEST_F(DiagResumeHandlerStateTest, TransferExitAfterDataSucceeds)
-{
-    m_diagRequestSeq = DiagHanderRequestSequence::kStateTransferData;
-    EXPECT_EQ(simulateTransferExit(0), TransferExitResult::kOk);
-    EXPECT_EQ(m_diagRequestSeq, DiagHanderRequestSequence::kStateReqExitDownload);
+TEST_F(DiagResumeHandlerTest, TransferReq_SetsStateToReqTransferFile) {
+    UDS_34_RequestingtoDownload req;
+    m_handler->transferReq(req);
+    EXPECT_EQ(m_handler->m_diagRequestSeq, DiagHanderRequestSequence::kStateReqTrasferFile);
 }
 
-TEST_F(DiagResumeHandlerStateTest, TransferExitRejectsNonZeroSizeAfterTransfer)
-{
-    m_diagRequestSeq = DiagHanderRequestSequence::kStateTransferData;
-    EXPECT_EQ(simulateTransferExit(42), TransferExitResult::kLengthError);
+// ── transferData ──
+
+TEST_F(DiagResumeHandlerTest, TransferData_ShortPayload_ReturnsValidFuture) {
+    UDS_36_TransmittingData data;
+    auto f = m_handler->transferData(data);
+    EXPECT_NO_THROW(f.get());
 }
 
-TEST_F(DiagResumeHandlerStateTest, TransferExitRejectsAtInit)
-{
-    EXPECT_EQ(simulateTransferExit(0), TransferExitResult::kSequenceError);
+TEST_F(DiagResumeHandlerTest, TransferData_ShortPayloadAtCorrectState) {
+    m_handler->m_diagRequestSeq = DiagHanderRequestSequence::kStateReqTrasferFile;
+    UDS_36_TransmittingData data;
+    auto f = m_handler->transferData(data);
+    EXPECT_NO_THROW(f.get());
 }
 
-TEST_F(DiagResumeHandlerStateTest, FullResumeFlowSucceeds)
-{
-    m_diagRequestSeq = DiagHanderRequestSequence::kStateReqTrasferFile;
-
-    TransferDataInput data{200, 1};
-    EXPECT_EQ(simulateTransferData(data), TransferDataResult::kOk);
-
-    EXPECT_EQ(simulateTransferExit(0), TransferExitResult::kOk);
-    EXPECT_EQ(m_diagRequestSeq, DiagHanderRequestSequence::kStateReqExitDownload);
+TEST_F(DiagResumeHandlerTest, TransferData_ShortPayloadAtWrongState) {
+    m_handler->m_diagRequestSeq = DiagHanderRequestSequence::kStateInit;
+    UDS_36_TransmittingData data;
+    auto f = m_handler->transferData(data);
+    EXPECT_NO_THROW(f.get());
 }
 
-TEST_F(DiagResumeHandlerStateTest, TransferExitDirectlyAfterResumeFileSucceeds)
-{
-    m_diagRequestSeq = DiagHanderRequestSequence::kStateReqTrasferFile;
-    EXPECT_EQ(simulateTransferExit(0), TransferExitResult::kOk);
-    EXPECT_EQ(m_diagRequestSeq, DiagHanderRequestSequence::kStateReqExitDownload);
+// ── transferExit ──
+
+TEST_F(DiagResumeHandlerTest, TransferExit_CorrectStateZeroSize) {
+    m_handler->m_diagRequestSeq = DiagHanderRequestSequence::kStateReqTrasferFile;
+    auto f = m_handler->transferExit(0);
+    EXPECT_NO_THROW(f.get());
+    EXPECT_EQ(m_handler->m_diagRequestSeq, DiagHanderRequestSequence::kStateReqExitDownload);
 }
 
-TEST_F(DiagResumeHandlerStateTest, TransferDataAfterExitRejected)
-{
-    m_diagRequestSeq = DiagHanderRequestSequence::kStateReqExitDownload;
-    TransferDataInput input{10, 1};
-    EXPECT_EQ(simulateTransferData(input), TransferDataResult::kSequenceError);
+TEST_F(DiagResumeHandlerTest, TransferExit_TransferDataStateZeroSize) {
+    m_handler->m_diagRequestSeq = DiagHanderRequestSequence::kStateTransferData;
+    auto f = m_handler->transferExit(0);
+    EXPECT_NO_THROW(f.get());
+    EXPECT_EQ(m_handler->m_diagRequestSeq, DiagHanderRequestSequence::kStateReqExitDownload);
 }
 
-}  // namespace
+TEST_F(DiagResumeHandlerTest, TransferExit_WrongState) {
+    m_handler->m_diagRequestSeq = DiagHanderRequestSequence::kStateInit;
+    auto f = m_handler->transferExit(0);
+    EXPECT_NO_THROW(f.get());
+}
+
+TEST_F(DiagResumeHandlerTest, TransferExit_NonZeroSizeCorrectState) {
+    m_handler->m_diagRequestSeq = DiagHanderRequestSequence::kStateReqTrasferFile;
+    auto f = m_handler->transferExit(100);
+    EXPECT_NO_THROW(f.get());
+}
+
+// ── diagRequestingtoFileResumeRes ──
+
+TEST_F(DiagResumeHandlerTest, DiagRequestingtoFileResumeRes_Success) {
+    Promise<UDS_38_RequestingtoTransferFileAck> p;
+    auto f = p.get_future();
+    m_handler->safeMapEmplace(42, std::move(p));
+
+    DiagRequestFileResumeRes res;
+    res.seqId_ = 42;
+    res.error_ = false;
+    res.msgId_ = swupdate::com::MsgId::kDiagRequestFileResume;
+    m_handler->diagRequestingtoFileResumeRes(res);
+}
+
+TEST_F(DiagResumeHandlerTest, DiagRequestingtoFileResumeRes_Error) {
+    Promise<UDS_38_RequestingtoTransferFileAck> p;
+    auto f = p.get_future();
+    m_handler->safeMapEmplace(43, std::move(p));
+
+    DiagRequestFileResumeRes res;
+    res.seqId_ = 43;
+    res.error_ = true;
+    m_handler->diagRequestingtoFileResumeRes(res);
+}
+
+TEST_F(DiagResumeHandlerTest, DiagRequestingtoFileResumeRes_WrongMsgId) {
+    Promise<UDS_38_RequestingtoTransferFileAck> p;
+    auto f = p.get_future();
+    m_handler->safeMapEmplace(44, std::move(p));
+
+    DiagRequestFileResumeRes res;
+    res.seqId_ = 44;
+    res.error_ = false;
+    res.msgId_ = swupdate::com::MsgId::kDiagRequestDownload;
+    m_handler->diagRequestingtoFileResumeRes(res);
+}
+
+// ── diagRequestingtoDownloadRes ──
+
+TEST_F(DiagResumeHandlerTest, DiagRequestingtoDownloadRes_Success) {
+    Promise<UDS_34_RequestingtoDownloadAck> p;
+    auto f = p.get_future();
+    m_handler->safeMapEmplace(45, std::move(p));
+
+    swupdate::com::Message msg;
+    msg.seqId_ = 45;
+    msg.error_ = false;
+    m_handler->diagRequestingtoDownloadRes(msg);
+}
+
+// ── diagTransmittingDataRes ──
+
+TEST_F(DiagResumeHandlerTest, DiagTransmittingDataRes_Success) {
+    Promise<UDS_36_TransmittingDataAck> p;
+    auto f = p.get_future();
+    m_handler->safeMapEmplace(46, std::move(p));
+
+    DiagTransferDataRes res;
+    res.seqId_ = 46;
+    res.error_ = false;
+    m_handler->diagTransmittingDataRes(res);
+}
+
+TEST_F(DiagResumeHandlerTest, DiagTransmittingDataRes_Error) {
+    Promise<UDS_36_TransmittingDataAck> p;
+    auto f = p.get_future();
+    m_handler->safeMapEmplace(47, std::move(p));
+
+    DiagTransferDataRes res;
+    res.seqId_ = 47;
+    res.error_ = true;
+    m_handler->diagTransmittingDataRes(res);
+}
+
+TEST_F(DiagResumeHandlerTest, DiagTransmittingDataRes_DynamicCastFail) {
+    Promise<UDS_36_TransmittingDataAck> p;
+    auto f = p.get_future();
+    m_handler->safeMapEmplace(48, std::move(p));
+
+    swupdate::com::Message baseMsg;
+    baseMsg.seqId_ = 48;
+    baseMsg.error_ = false;
+    m_handler->diagTransmittingDataRes(baseMsg);
+}
+
+// ── diagRequestingtoExitDownloadingModeRes ──
+
+TEST_F(DiagResumeHandlerTest, DiagRequestingtoExitDownloadingModeRes_Success) {
+    Promise<UDS_37_RequestingtoExitDownloadingModeAck> p;
+    auto f = p.get_future();
+    m_handler->safeMapEmplace(49, std::move(p));
+
+    swupdate::com::Message msg;
+    msg.seqId_ = 49;
+    msg.error_ = false;
+    m_handler->diagRequestingtoExitDownloadingModeRes(msg);
+}

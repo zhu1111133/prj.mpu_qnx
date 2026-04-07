@@ -75,11 +75,7 @@
                     <TAG-WITH-OPTIONAL-VALUE>
                       <KEY>PROCESSIDENTIFIER</KEY>
                       <VALUE>rb_exmd</VALUE>
-                    </TAG-WITH-OPTIONAL-VALUE>
-                    <!-- <TAG-WITH-OPTIONAL-VALUE>
-                      <KEY>DLT_PIPE_DIR</KEY>
-                      <VALUE>/data/vrte_dlt</VALUE>
-                    </TAG-WITH-OPTIONAL-VALUE> -->
+                    </TAG-WITH-OPTIONAL-VALUE>                    
                   </ENVIRONMENT-VARIABLES>
                   <TIMEOUT>
                     <ENTER-TIMEOUT-VALUE>10.0</ENTER-TIMEOUT-VALUE>
@@ -87,31 +83,7 @@
                   </TIMEOUT>
                 </STARTUP-CONFIG>
               </ELEMENTS>
-            </AR-PACKAGE>
-            <!-- <AR-PACKAGE>
-              <SHORT-NAME>DltLogChannelToProcessMappings</SHORT-NAME>
-              <ELEMENTS>
-                <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                  <SHORT-NAME>rb_exmd_DLTLogChannel_rb_exmd_dltMapping</SHORT-NAME>
-                  <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/SoftwareClusters/DltContext_EXM</DLT-CONTEXT-REF>
-                  <DLT-LOG-SINK-REFS>
-                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_exmd_DLTLogChannel_Network</DLT-LOG-SINK-REF>
-                    <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_exmd_DLTLogChannel_Console</DLT-LOG-SINK-REF>
-                  </DLT-LOG-SINK-REFS>
-                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_exmd</PROCESS-REF>
-                </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-              </ELEMENTS>
-            </AR-PACKAGE>
-            <AR-PACKAGE>
-              <SHORT-NAME>DltApplicationToProcessMappings</SHORT-NAME>
-              <ELEMENTS>
-                <DLT-APPLICATION-TO-PROCESS-MAPPING>
-                  <SHORT-NAME>DltApplicationToProcessMapping_EXM</SHORT-NAME>
-                  <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/RB/VRTE/Machines/FlexibleSafety_FlexibleSafety_LogAndTraceInstantiation_DltEcu/DltApplication_EXM</DLT-APPLICATION-REF>
-                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/rb_exmd</PROCESS-REF>
-                </DLT-APPLICATION-TO-PROCESS-MAPPING>
-              </ELEMENTS>
-            </AR-PACKAGE> -->
+            </AR-PACKAGE>            
           </AR-PACKAGES>
         </AR-PACKAGE>
       </AR-PACKAGES>

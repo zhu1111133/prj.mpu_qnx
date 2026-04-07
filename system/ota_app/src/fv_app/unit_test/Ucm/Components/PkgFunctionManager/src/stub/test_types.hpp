@@ -306,12 +306,24 @@ public:
 
     SeqId setMsgId(Message& msg)
     {
-        std::ignore = msg;
-        return ++m_lastSeqId;
+        ++m_lastSeqId;
+        msg.setSeqId(m_lastSeqId);
+        return m_lastSeqId;
     }
+
+    std::queue<std::unique_ptr<Message>> recvQueue{};
+    std::function<void()> onRecvEmpty{};
 
     std::unique_ptr<Message> recv()
     {
+        if (!recvQueue.empty()) {
+            auto msg = std::move(recvQueue.front());
+            recvQueue.pop();
+            return msg;
+        }
+        if (onRecvEmpty) {
+            onRecvEmpty();
+        }
         return nullptr;
     }
 
@@ -360,30 +372,39 @@ class Persistence
 public:
     using Ptr = std::shared_ptr<Persistence>;
 
-    bool StoreValue(const char*, const String&)
+    bool StoreValue(const char* key, const String& value)
     {
+        m_stringStore[String{key}] = value;
         return true;
     }
 
-    bool StoreValue(const String&, const String&)
+    bool StoreValue(const String& key, const String& value)
     {
+        m_stringStore[key] = value;
         return true;
     }
 
-    bool StoreValue(const String&, UInt16)
+    bool StoreValue(const String& key, UInt16 value)
     {
+        m_uint16Store[key] = value;
         return true;
     }
 
-    String GetValue(const String&, const String& defaultValue) const
+    String GetValue(const String& key, const String& defaultValue) const
     {
-        return defaultValue;
+        auto it = m_stringStore.find(key);
+        return (it != m_stringStore.end()) ? it->second : defaultValue;
     }
 
-    UInt16 GetValue(const String&, UInt16 defaultValue) const
+    UInt16 GetValue(const String& key, UInt16 defaultValue) const
     {
-        return defaultValue;
+        auto it = m_uint16Store.find(key);
+        return (it != m_uint16Store.end()) ? it->second : defaultValue;
     }
+
+private:
+    std::map<String, String> m_stringStore;
+    std::map<String, UInt16> m_uint16Store;
 };
 }  // namespace per
 
@@ -475,9 +496,11 @@ public:
     {
     }
 
-    static Bool getAutoDeployTestFlag(const swupdate::per::Persistence::Ptr&, Bool defaultValue)
+    static inline Bool autoDeployTestFlag_{false};
+
+    static Bool getAutoDeployTestFlag(const swupdate::per::Persistence::Ptr&, Bool)
     {
-        return defaultValue;
+        return autoDeployTestFlag_;
     }
 
     static void setEnableClone(const swupdate::per::Persistence::Ptr&, UInt16)
@@ -595,6 +618,12 @@ private:
     const char* m_data;
 };
 
+inline bool& stubFutureSimulateTimeout()
+{
+    static bool flag = false;
+    return flag;
+}
+
 template <typename T, typename E = ErrorCode>
 class Future
 {
@@ -613,7 +642,7 @@ public:
     template <typename Rep, typename Period>
     future_status wait_for(const std::chrono::duration<Rep, Period>&) const
     {
-        return future_status::ready;
+        return stubFutureSimulateTimeout() ? future_status::timeout : future_status::ready;
     }
 
     T get()

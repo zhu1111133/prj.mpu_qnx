@@ -46,6 +46,7 @@ int64_t hb_st_key_init(void*, void*) { return g_stub_key_init_ret; }
 void    hb_st_key_deinit() {}
 int64_t hb_st_key_store(const char*, hb_key_meta_data*) { return g_stub_key_store_ret; }
 int64_t hb_st_keydesc_import(const char*, hb_key_meta_data*, const char*) { return g_stub_key_import_ret; }
+int64_t hb_st_key_import(const char*, hb_key_meta_data*) { return g_stub_key_import_ret; }
 void    hb_st_key_invalidate(int64_t) {}
 void    hb_st_key_delete(const char*, hb_key_meta_data*) {}
 
