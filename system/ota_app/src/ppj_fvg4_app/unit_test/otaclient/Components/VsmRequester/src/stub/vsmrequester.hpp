@@ -24,6 +24,10 @@
 #define STUB ((void)0)
 
 extern bool g_stub_proxy_ready;
+extern bool g_stub_find_service_has_value;
+extern bool g_stub_find_service_empty;
+extern bool g_stub_instance_match;
+extern bool g_stub_safety_state_ready;
 
 // ── ara at global scope ─────────────────────────────────────────────────
 namespace ara {
@@ -33,7 +37,7 @@ class InstanceIdentifier {
 public:
     explicit InstanceIdentifier(const char*) {}
     std::string ToString() const { return "6230"; }
-    bool operator==(const InstanceIdentifier&) const { return true; }
+    bool operator==(const InstanceIdentifier&) const { return g_stub_instance_match; }
 };
 
 namespace internal {
@@ -100,8 +104,9 @@ public:
 
 struct SafetyStateResult {
     ara::core::future_status wait_for(std::chrono::seconds) {
-        return ara::core::future_status::ready;
+        return return_ready_ ? ara::core::future_status::ready : ara::core::future_status::timeout;
     }
+    bool return_ready_{true};
 };
 
 namespace proxy {
@@ -112,7 +117,15 @@ public:
     int SetReceiveHandler(Handler) { return 0; }
     int Subscribe(int) { return 0; }
     template <typename F>
-    int GetNewSamples(F, int) { return 0; }
+    int GetNewSamples(F func, int) {
+        if (sample_data_) {
+            ::ara::com::internal::SamplePtr<SafetyConditionsVectorType const> sp;
+            sp.ptr_ = sample_data_;
+            func(sp);
+        }
+        return 0;
+    }
+    const SafetyConditionsVectorType* sample_data_{nullptr};
 };
 
 class VehicleStateManagerProxy {
@@ -122,12 +135,18 @@ public:
 
     static ara::core::Result<std::vector<InstanceHandle>, ara::core::ErrorCode> FindService(const ara::com::InstanceIdentifier&) {
         ara::core::Result<std::vector<InstanceHandle>, ara::core::ErrorCode> r;
-        r.has_value_ = true;
-        r.value_ = {InstanceHandle{}};
+        r.has_value_ = g_stub_find_service_has_value;
+        if (g_stub_find_service_has_value && !g_stub_find_service_empty) {
+            r.value_ = {InstanceHandle{}};
+        }
         return r;
     }
 
-    SafetyStateResult SafetyState(const SafetyStatesVectorType&) { return {}; }
+    SafetyStateResult SafetyState(const SafetyStatesVectorType&) {
+        SafetyStateResult sr;
+        sr.return_ready_ = g_stub_safety_state_ready;
+        return sr;
+    }
 };
 
 }  // namespace proxy

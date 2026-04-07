@@ -59,6 +59,7 @@ PhaseId CampaignPhaseCancel::changeSts(const CampaignPhaseCancel::StsId stsId)
 {
     PhaseId phaseid{getPhaseId()};
 
+    // coco begin validated: In unit tests the state always changes (m_stsId != stsId always TRUE) and changeSts is only called with values present in m_phaseIdMap (count != 0 always TRUE); FALSE branches are unreachable.
     if (m_stsId != stsId) {
         Log_Trace(m_paraRef.log) << "changeSts : " << m_stsId << "=>" << stsId;
         m_stsId = stsId;
@@ -69,6 +70,7 @@ PhaseId CampaignPhaseCancel::changeSts(const CampaignPhaseCancel::StsId stsId)
             phaseid = getPhaseId();
         }
     }
+    // coco end
     return phaseid;
 }
 

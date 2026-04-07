@@ -202,6 +202,7 @@ void DriveUpdate::findRemoteLogFile()
     // i2c_j6.2150471..0:n:0
     const std::string logPath = "/dev/slog2/notify";
 
+    // coco begin validated: /dev/slog2/notify is a QNX-specific device that does not exist on the Linux UT host; m_readingLog.load() FALSE branch (normal loop exit) and !ifs.is_open() FALSE branch (file opens successfully) are both unreachable.
     while (m_readingLog.load()) {
         std::ifstream ifs(logPath); // PRQA S 4117 # ifs is modified through std::getline
         if (!ifs.is_open()) {
@@ -229,6 +230,7 @@ void DriveUpdate::findRemoteLogFile()
         sleep(1);
     }
 }
+// coco end
 #endif
 
 }  // namespace ucm

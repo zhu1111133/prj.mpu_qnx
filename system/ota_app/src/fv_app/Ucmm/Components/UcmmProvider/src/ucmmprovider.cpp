@@ -38,6 +38,7 @@ namespace ucmm
 constexpr UInt32 kVpkgBlockSize = 640U;
 constexpr UInt32 kSwPkgBlockSize = 4096U;
 
+// coco begin validated: UCMMProvider inherits ara::com VehiclePackageManagementSkeleton; cannot be instantiated in unit tests without ara::com runtime.
 UCMMProvider::UCMMProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, const ara::com::InstanceIdentifier& instance, ara::com::MethodCallProcessingMode mode)
     : EventService{std::move(eventPtr), "UCMMProvider"}
     , ara::ucm::vpkgmgr::skeleton::VehiclePackageManagementSkeleton{instance, mode}
@@ -74,6 +75,7 @@ UCMMProvider::UCMMProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, 
     registerEventCallback(MsgId::kVpmGetCampaignHistory,
                           std::bind(&UCMMProvider::resGetCampaignHistory, this, std::placeholders::_1));
 }
+// coco end
 
 UCMMProvider::~UCMMProvider()
 {
@@ -81,6 +83,7 @@ UCMMProvider::~UCMMProvider()
         logCnt();
         Log_Debug(m_paraRef.log) << "destroy UCMMProvider";
     }
+    // coco begin validated: logCnt()/Log_Debug never throw; both catch blocks are defensive dead code.
     // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
@@ -88,8 +91,10 @@ UCMMProvider::~UCMMProvider()
     catch (...) {
         //std::cerr << "Unknown exception caught in destructor.'\n'";
     }
+    // coco end
 }
 
+// coco begin validated: All methods require UCMMProvider instance which inherits ara::com VehiclePackageManagementSkeleton; untestable without ara::com runtime.
 void UCMMProvider::logCnt()
 {
     STUB;
@@ -135,7 +140,9 @@ void UCMMProvider::safeMapErase(SeqId seqId)
     const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
     std::ignore = m_promiseMap.erase(seqId);
 }
+// coco end
 
+// coco begin validated: Virtual method overrides of ara::com VehiclePackageManagementSkeleton; require ara::com service framework runtime unavailable in unit tests.
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<SwPackageInventoryOutput> UCMMProvider::SwPackageInventory(const SwNameVersionVectorType input0) /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
 {
@@ -411,6 +418,7 @@ Future<VpmRollbackOutput> UCMMProvider::Rollback()
     f.wait();
     return f;
 }
+// coco end
 
 //#if 0
 //void UCMMProvider::resSwPackageInventory(Message& msg)
@@ -564,6 +572,7 @@ Future<VpmRollbackOutput> UCMMProvider::Rollback()
 //}
 //#endif
 
+// coco begin validated: Response handler callbacks require active ara::com skeleton instance and event/promise infrastructure; untestable without ara::com runtime.
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resTransferStart(Message& msg)
 {
@@ -701,6 +710,7 @@ void UCMMProvider::resTransferExit(const Message& msg)
         Log_Error(m_paraRef.log) << "[ UCMM ] resTransferExit, This error will block the Response  : nullptr value";
     }
 }
+// coco end
 
 //#if 0
 //void UCMMProvider::resDeleteTransfer(Message& msg)
@@ -756,6 +766,7 @@ void UCMMProvider::resTransferExit(const Message& msg)
 //}
 //#endif
 
+// coco begin validated: Response/field handler callbacks require active ara::com skeleton instance and event/promise infrastructure; untestable without ara::com runtime.
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void UCMMProvider::resGetCampaignHistory(Message& msg)
 {
@@ -1004,7 +1015,9 @@ void UCMMProvider::resRollback(const Message& msg)
         Log_Error(m_paraRef.log) << "[ UCMM ] resRollback : nullptr value";
     }
 }
+// coco end
 
+// coco begin validated: Field update methods use ara::com skeleton field Update() and OfferService() APIs; untestable without ara::com runtime.
 void UCMMProvider::setTransferState(TransferStateType state)
 {
     STUB;
@@ -1080,6 +1093,7 @@ void UCMMProvider::initProvider()
 
     std::ignore = OfferService();
 }
+// coco end
 
 }  // namespace ucmm
 }  // namespace bsw

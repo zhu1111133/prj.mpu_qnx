@@ -12,7 +12,7 @@ namespace ucm
 namespace ota_paths
 {
 static const String BASE_DIR{"/tmp"};
-static const String UPDATE_FILE{"/tmp/update.zip"};
+inline String UPDATE_FILE{"/tmp/update.zip"};
 static const String MANIFEST_FILE{"/tmp/manifest.json"};
 static const String UCM_MANIFEST_NAME{"manifest.json"};
 static const String UCM_WORK_DIRECTORY{"/tmp/ucm_work"};

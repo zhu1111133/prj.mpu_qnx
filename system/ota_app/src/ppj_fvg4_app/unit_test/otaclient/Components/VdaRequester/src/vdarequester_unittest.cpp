@@ -221,4 +221,47 @@ TEST_F(VdaRequesterTest, SendDriverApproval_WithProxy) {
     req->sendDriverApproval();
 }
 
+// ── Handler tests (direct call for coverage) ────────────────────────────
+
+TEST_F(VdaRequesterTest, HandleCampaignStateSample_SetsStatus) {
+    auto req = createRequester();
+    req->handleCampaignStateSample(CampaignStateType::kProcessing);
+    EXPECT_EQ(req->m_campaignStatus, CampaignStateType::kProcessing);
+}
+
+TEST_F(VdaRequesterTest, HandleSafetyConditionsSample_SetsConditions) {
+    auto req = createRequester();
+    SafetyConditionsVectorType conds = {"cond1", "cond2"};
+    req->handleSafetyConditionsSample(conds);
+    EXPECT_EQ(req->m_safetyConditions, conds);
+}
+
+TEST_F(VdaRequesterTest, HandleSafetyStateSample_SetsState) {
+    auto req = createRequester();
+    SafetyStatesVectorType states = {SafetyStatesType::Safe, SafetyStatesType::NotSafe};
+    req->handleSafetyStateSample(states);
+    EXPECT_EQ(req->m_safetyState, states);
+}
+
+TEST_F(VdaRequesterTest, HandleApprovalRequiredSample_Required) {
+    g_stub_proxy_ready = true;
+    auto req = createRequester();
+    req->m_araproxy = std::make_shared<ara::ucm::pkgmgr::vdi::proxy::VehicleDriverApplicationProxy>(
+        ara::ucm::pkgmgr::vdi::InstanceHandle{});
+    req->m_campaignStatus = CampaignStateType::kVehiclePackageTransferring;
+    req->handleApprovalRequiredSample(true);
+    EXPECT_TRUE(req->m_approvalRequired);
+    EXPECT_TRUE(req->m_driverApproved);
+}
+
+TEST_F(VdaRequesterTest, HandleApprovalRequiredSample_NotRequired) {
+    g_stub_proxy_ready = true;
+    auto req = createRequester();
+    req->m_araproxy = std::make_shared<ara::ucm::pkgmgr::vdi::proxy::VehicleDriverApplicationProxy>(
+        ara::ucm::pkgmgr::vdi::InstanceHandle{});
+    req->handleApprovalRequiredSample(false);
+    EXPECT_FALSE(req->m_approvalRequired);
+    EXPECT_TRUE(req->m_driverApproved);
+}
+
 }  // namespace

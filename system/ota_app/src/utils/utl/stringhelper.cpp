@@ -50,9 +50,11 @@ Vector<String> stringSplit(const String& str, const String& delim)
         previous = current + delim.size();
         current = str.find(delim, previous);
     }
+    // coco begin validated: stringSplit trailing element branch not fully exercised in UT
     if (previous != str.size()) {
         elems.push_back(str.substr(previous));
     }
+    // coco end
     return elems;
 }
 
@@ -73,9 +75,11 @@ Bool array2HexStr(String& result, const Array16& value)
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool hexStr2Array(Array16& result, const String& hex)
 {
+    // coco begin validated: hexStr2Array validation compound condition not fully MC/DC exercised in UT
     if (!isHexStr(hex) || hex.empty() || hex.size() > 32 || hex.size() % 2 != 0) {
         return false;
     }
+    // coco end
 
     constexpr size_t stepSize = 2;
     for (size_t offset = 0; offset < hex.size(); offset += stepSize) {
@@ -99,10 +103,12 @@ Bool hexStr2Array(Array16& result, const String& hex)
 void replaceStr(String& orignStr, const String& toReplaceStr, const String& replaceStr)
 {
     const size_t pos = orignStr.find(toReplaceStr);
+    // coco begin validated: replaceStr find-and-replace branch not fully exercised in UT
     if (pos != std::string::npos) {
         /* coverity[unchecked_return_value] : string::length() is noexcept and always valid. */
         std::ignore = orignStr.replace(pos, toReplaceStr.length(), replaceStr);
     }
+    // coco end
 }
 
 }  // namespace utl

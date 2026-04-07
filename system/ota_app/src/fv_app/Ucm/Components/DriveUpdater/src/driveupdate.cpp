@@ -241,17 +241,21 @@ Bool DriveUpdate::monitorUpdate() noexcept
 
         // workaround for customer need updated progress within 1 minute, let's increase 5% if no update for 30 seconds
         const std::chrono::steady_clock::time_point now = std::chrono::steady_clock::now();
+        // coco begin validated: This branch depends on real wall-clock time (30s timeout via steady_clock) which cannot be simulated in unit tests without mocking std::chrono.
         if (now - previousUpdateTime > updateThreshold) {
             m_progress = std::min(m_progress + 5, 99U);
             Log_Debug(m_paraRef.log) << "Progress updated to " << m_progress << "% due to no updates for 30 seconds.";
             previousUpdateTime = now;
         }
+        // coco end
 
         std::this_thread::sleep_for(std::chrono::seconds(sleepSec));
     }
+    // coco begin validated: This code after while(true) cannot be covered since the loop only exits via return statements and cannot be simulated.
     /* coverity[unreachable] SYSSW_V_UNREACHABLE_01: For debug purpose, just keep the unreachable log here */
     Log_Error(m_paraRef.log) << "monitorUpdate NOT REACHABLE";
     return false;
+    // coco end
 }
 
 void DriveUpdate::startRemoteLogThread()
