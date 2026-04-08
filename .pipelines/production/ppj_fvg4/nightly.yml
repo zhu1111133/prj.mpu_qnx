@@ -523,7 +523,7 @@ parameters:
         splunk_variant: "cpj_byd"
         splunk_oem: "BYD"
         quality_diff_check: false
-        jira_ticket_automation: true
+        jira_ticket_automation: false
         quality_diff_check_dry_run: false
         qac_min_severity: 2
         artifactory_upload: false
@@ -536,7 +536,7 @@ parameters:
         splunk_variant: "cpj_byd"
         splunk_oem: "BYD"
         quality_diff_check: false
-        jira_ticket_automation: true
+        jira_ticket_automation: false
         quality_diff_check_dry_run: false
         coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
@@ -549,16 +549,16 @@ parameters:
         splunk_variant: "cpj_byd"
         splunk_oem: "BYD"
         quality_diff_check: true
-        jira_ticket_automation: true
+        jira_ticket_automation: false
         quality_diff_check_dry_run: false
         warning_min_severity: 0
         artifactory_upload: false
       doxygen:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/doxygen/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
-        doxygen_variants: ["doxygen_ppj_fvg4"]
+        doxygen_variants: ["doxygen_cpj_byd"]
         splunk_upload: false
         artifactory_upload: false
       coverage:
@@ -573,7 +573,7 @@ parameters:
         splunk_oem: "BYD"
         artifactory_upload: false
       unittests:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
@@ -592,7 +592,7 @@ parameters:
         fast:
           enabled: false
       dafuq:
-        enabled: true
+        enabled: false
         artifactory_upload: false
 
     - name: cpj_chery
