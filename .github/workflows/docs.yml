@@ -133,9 +133,19 @@ jobs:
               REQUIRED_BUILDS="platform"
           fi
 
+          # Always include ppj_fvg4 on PRs to ensure preview hosting works
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            if [[ "$REQUIRED_BUILDS" != *"ppj_fvg4"* ]]; then
+              if [ -z "$REQUIRED_BUILDS" ]; then
+                REQUIRED_BUILDS="ppj_fvg4"
+              else
+                REQUIRED_BUILDS="${REQUIRED_BUILDS},ppj_fvg4"
+              fi
+            fi
+          fi
           # Convert the final list to a valid JSON array string
           JSON_ARRAY='["'${REQUIRED_BUILDS//,/"\, "}'"]'
-
+          
           echo "Determined builds: $REQUIRED_BUILDS"
           echo "builds=$JSON_ARRAY" >> $GITHUB_OUTPUT
 
