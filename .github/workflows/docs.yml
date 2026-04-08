@@ -86,7 +86,7 @@ jobs:
           if [ -z "$BASE_REF" ]; then
               CHANGED_FILES=$(git ls-files | grep -E '\\.(rst|txt|md)$' || true)
           else
-              CHANGED_FILES=$(git diff --name-only "$BASE_REF" HEAD | grep -E '\\.(rst|txt|md)$' || true)
+              CHANGED_FILES=$(git diff --name-only "$BASE_REF" HEAD || true)
           fi
 
           # --- Core Logic: Check for content changes and build variants ---
