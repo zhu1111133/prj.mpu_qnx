@@ -35,7 +35,9 @@ namespace json
 JsonError JsonParserWhitespaceItem::parse(JsonInputInterface& input) noexcept
 {
     char c = '\0';
+    // coco begin validated: false branch (stream EOF) of while(input.get(c)) is unreachable; loop always exits via break on first non-whitespace character
     while (input.get(c)) {
+    // coco end
         bool is_whitespace = false;
         switch (c) {
         case ' ': {

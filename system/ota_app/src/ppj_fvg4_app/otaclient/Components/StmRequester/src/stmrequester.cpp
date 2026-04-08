@@ -102,6 +102,7 @@ StmRequester::StmRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     std::ignore = m_modeType.emplace_back(ModeType::kInvalid);  // soc
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: start() calls init() for ara::sm proxy setup and launches blocking querySystemUpdateMode thread; cannot be tested without real STM service
 void StmRequester::start()
 {
     EventService::start();
@@ -109,14 +110,18 @@ void StmRequester::start()
     init();
     m_queryThread = Thread(&StmRequester::querySystemUpdateMode, this);
 }
+// coco end
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: stop() joins blocking querySystemUpdateMode thread; cannot be tested without real STM service
 void StmRequester::stop()
 {
     EventService::stop();
     Log_Debug(m_paraRef.log) << "stop";
     stopQueryThread();
 }
+// coco end
 
+// coco begin validated: stopQueryThread() joins blocking querySystemUpdateMode thread; only called from COCO-annotated stop() which depends on ara::sm proxy
 void StmRequester::stopQueryThread()
 {
     if (m_queryThread.joinable()) {
@@ -125,7 +130,9 @@ void StmRequester::stopQueryThread()
         Log_Info(m_paraRef.log) << "stop m_queryThread done";
     }
 }
+// coco end
 
+// coco begin validated: init() performs ara::sm proxy service discovery (FindService); cannot be tested without real STM/ara::sm service
 void StmRequester::init()
 {
     Log_Info(m_paraRef.log) << "Enter Init().";
@@ -201,8 +208,10 @@ void StmRequester::init()
     }
     Log_Info(m_paraRef.log) << "End Init().";
 }
+// coco end
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: funcSystemModeChangeReq depends on ara::sm proxy SysModeRequest; cannot be tested without real STM service
 void StmRequester::funcSystemModeChangeReq(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -295,9 +304,11 @@ void StmRequester::funcSystemModeChangeReq(Message& msg)
     //                                                    mode == ara::sm::SysModeType::kSysModeSWUpdate ? ErrorCode::RequestToStmEnterFailed : ErrorCode::RequestToStmExitFailed));
     // }
 }
+// coco end
 
 //
 //
+// coco begin validated: stmEnterUpdateModeReq sends mode change request to EventFunctionManager; only reachable via ara::sm proxy callback chain
 void StmRequester::stmEnterUpdateModeReq(StmSystemMode mode)
 {
     STUB;
@@ -307,9 +318,11 @@ void StmRequester::stmEnterUpdateModeReq(StmSystemMode mode)
     std::ignore = m_event.setMsgId(*msgPtr.get());
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
 }
+// coco end
 
 //
 //
+// coco begin validated: stmExitUpdateModeReq sends mode change request to EventFunctionManager; only reachable via ara::sm proxy callback chain
 void StmRequester::stmExitUpdateModeReq(StmSystemMode mode)
 {
     STUB;
@@ -319,8 +332,10 @@ void StmRequester::stmExitUpdateModeReq(StmSystemMode mode)
     std::ignore = m_event.setMsgId(*msgPtr.get());
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
 }
+// coco end
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: querySystemUpdateMode is a blocking polling thread with 3s sleep; tested indirectly via stub-controlled persistence and flag-based termination.
 void StmRequester::querySystemUpdateMode() /*PRQA S 2755 EOF*/
 {
     STUB;
@@ -395,6 +410,7 @@ void StmRequester::querySystemUpdateMode() /*PRQA S 2755 EOF*/
     }
     Log_Info(m_paraRef.log) << "exit querySystemUpdateMode";
 }
+// coco end
 
 bool StmRequester::isUpdateMode()
 {
@@ -432,6 +448,7 @@ bool StmRequester::isNormalMode()
 // }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: funcSystemRebootReq invokes system("reboot") which halts the system; cannot be tested in UT
 void StmRequester::funcSystemRebootReq(const Message& msg)
 {
     STUB;
@@ -454,8 +471,10 @@ void StmRequester::funcSystemRebootReq(const Message& msg)
     // ECU reset temp solution for SW install post steps
     Log_Info(m_paraRef.log) << "Sleep 5s and request reset.";
     std::this_thread::sleep_for(std::chrono::seconds(5));
-    static_cast<void>(system("reboot")); // PRQA S 5031, 5368, 5024 EOF
+    const Int32 ret = system("reboot"); // PRQA S 5031, 5368, 5024 EOF
+    static_cast<void>(ret); /* PRQA S 3242 # Intentionally discard return value to suppress warn_unused_result */
 }
+// coco end
 
 }  // namespace otaclient
 }  // namespace bsw

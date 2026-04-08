@@ -21,6 +21,10 @@
 #include <gtest/gtest.h>
 
 bool g_stub_proxy_ready = false;
+bool g_stub_find_service_has_value = true;
+bool g_stub_find_service_empty = false;
+bool g_stub_instance_match = true;
+bool g_stub_safety_state_ready = true;
 
 using namespace bosch::bsw;
 using namespace bosch::bsw::otaclient;
@@ -29,6 +33,10 @@ class VsmRequesterTest : public ::testing::Test {
 protected:
     void SetUp() override {
         g_stub_proxy_ready = false;
+        g_stub_find_service_has_value = true;
+        g_stub_find_service_empty = false;
+        g_stub_instance_match = true;
+        g_stub_safety_state_ready = true;
         m_log = std::make_shared<swupdate::log::Logger>();
         m_per = std::make_shared<swupdate::per::Persistence>();
         m_dm  = std::make_shared<DataMgr>();
@@ -161,6 +169,39 @@ TEST_F(VsmRequesterTest, ToStringStates_TwoElements) {
     EXPECT_EQ(ToString(v), "[Safe, Safe]");
 }
 
+TEST_F(VsmRequesterTest, ToStringStates_DefaultFirst) {
+    SafetyStatesVectorType v{static_cast<SafetyStatesType>(255)};
+    EXPECT_EQ(ToString(v), "[Unknown]");
+}
+
+TEST_F(VsmRequesterTest, ToStringStates_DefaultSecond) {
+    SafetyStatesVectorType v{SafetyStatesType::Safe, static_cast<SafetyStatesType>(255)};
+    EXPECT_EQ(ToString(v), "[Safe, Unknown]");
+}
+
+// ── init – error paths ──────────────────────────────────────────────────
+
+TEST_F(VsmRequesterTest, Init_FindServiceFails) {
+    g_stub_find_service_has_value = false;
+    auto req = createRequester();
+    req->init();
+    EXPECT_EQ(req->m_araproxy, nullptr);
+}
+
+TEST_F(VsmRequesterTest, Init_EmptyHandleList) {
+    g_stub_find_service_empty = true;
+    auto req = createRequester();
+    req->init();
+    EXPECT_EQ(req->m_araproxy, nullptr);
+}
+
+TEST_F(VsmRequesterTest, Init_InstanceMismatch) {
+    g_stub_instance_match = false;
+    auto req = createRequester();
+    req->init();
+    EXPECT_EQ(req->m_araproxy, nullptr);
+}
+
 // ── sendSafetyState ──────────────────────────────────────────────────────
 
 TEST_F(VsmRequesterTest, SendSafetyState_WithProxy) {
@@ -170,12 +211,51 @@ TEST_F(VsmRequesterTest, SendSafetyState_WithProxy) {
     EXPECT_NO_THROW(req->sendSafetyState());
 }
 
+TEST_F(VsmRequesterTest, SendSafetyState_Timeout) {
+    auto req = createRequester();
+    req->init();
+    req->m_safetyState = {SafetyStatesType::Safe};
+    g_stub_safety_state_ready = false;
+    EXPECT_NO_THROW(req->sendSafetyState());
+}
+
 // ── safetyConditionsSubscription ─────────────────────────────────────────
 
-TEST_F(VsmRequesterTest, SafetyConditionsSubscription_WithProxy) {
+TEST_F(VsmRequesterTest, SafetyConditionsSubscription_NoData) {
     auto req = createRequester();
     req->init();
     EXPECT_NO_THROW(req->safetyConditionsSubscription());
+}
+
+TEST_F(VsmRequesterTest, SafetyConditionsSubscription_NotSafe) {
+    auto req = createRequester();
+    req->init();
+    SafetyConditionsVectorType sample{"notSafe"};
+    req->m_araproxy->SafetyConditions.sample_data_ = &sample;
+    req->safetyConditionsSubscription();
+    EXPECT_EQ(req->m_safetyState.size(), 1u);
+    EXPECT_EQ(req->m_safetyState[0], SafetyStatesType::NotSafe);
+}
+
+TEST_F(VsmRequesterTest, SafetyConditionsSubscription_NotSupported) {
+    auto req = createRequester();
+    req->init();
+    SafetyConditionsVectorType sample{"notSupported"};
+    req->m_araproxy->SafetyConditions.sample_data_ = &sample;
+    req->safetyConditionsSubscription();
+    EXPECT_EQ(req->m_safetyState.size(), 1u);
+    EXPECT_EQ(req->m_safetyState[0], SafetyStatesType::NotSupported);
+}
+
+TEST_F(VsmRequesterTest, SafetyConditionsSubscription_Safe) {
+    auto req = createRequester();
+    req->init();
+    SafetyConditionsVectorType sample{"safe", "alsoSafe"};
+    req->m_araproxy->SafetyConditions.sample_data_ = &sample;
+    req->safetyConditionsSubscription();
+    EXPECT_EQ(req->m_safetyState.size(), 2u);
+    EXPECT_EQ(req->m_safetyState[0], SafetyStatesType::Safe);
+    EXPECT_EQ(req->m_safetyState[1], SafetyStatesType::Safe);
 }
 
 // ── logComponentName ─────────────────────────────────────────────────────

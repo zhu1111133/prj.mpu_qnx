@@ -11,6 +11,7 @@ using bosch::bsw::ucmm::FuncId;
 using bosch::bsw::ucmm::PkgMgr;
 using bosch::bsw::ucmm::VpmActivateReq;
 using bosch::bsw::ucmm::VpmCancelReq;
+using bosch::bsw::ucmm::VpmRevertReq;
 using bosch::bsw::ucmm::ARATypes::TransferIdType;
 using bosch::bsw::swupdate::com::Event;
 using bosch::bsw::swupdate::com::EventId;
@@ -68,6 +69,34 @@ TEST_F(FuncCampaignTest, ErrorPhaseDoesNotChangeFunction)
     bosch::bsw::swupdate::com::Message unknownReq(bosch::bsw::swupdate::com::MsgId::kPmActivate, 14U);
     const auto nextFunc = func->proc(unknownReq);
     EXPECT_EQ(nextFunc, FuncId::kCampaign);
+}
+
+TEST_F(FuncCampaignTest, VpmActivateTransitionsPhase)
+{
+    VpmActivateReq req;
+    req.setSeqId(15U);
+    const auto result = func->proc(req);
+    EXPECT_EQ(result, FuncId::kCampaign);
+}
+
+TEST_F(FuncCampaignTest, VpmRevertTransitionsPhase)
+{
+    VpmRevertReq req;
+    req.setSeqId(16U);
+    const auto result = func->proc(req);
+    EXPECT_EQ(result, FuncId::kCampaign);
+}
+
+TEST_F(FuncCampaignTest, MultipleMessagesSequentially)
+{
+    VpmActivateReq req;
+    req.setSeqId(17U);
+    func->proc(req);
+
+    VpmRevertReq revertReq;
+    revertReq.setSeqId(18U);
+    const auto result = func->proc(revertReq);
+    EXPECT_TRUE(result == FuncId::kCampaign || result == FuncId::kIdle);
 }
 
 }  // namespace

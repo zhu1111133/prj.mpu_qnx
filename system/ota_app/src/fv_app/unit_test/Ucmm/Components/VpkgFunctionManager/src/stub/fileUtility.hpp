@@ -54,9 +54,24 @@ inline Vector<File> getAllFilesAndDirs(const String&)
     return g_allFilesAndDirs;
 }
 
-inline bool createPath(const String&) { return true; }
+inline bool& createPathResultStorage()
+{
+    static bool value = true;
+    return value;
+}
+
+inline bool& dirExistsResultStorage()
+{
+    static bool value = false;
+    return value;
+}
+
+static bool& g_createPathResult = createPathResultStorage();
+static bool& g_dirExistsResult = dirExistsResultStorage();
+
+inline bool createPath(const String&) { return g_createPathResult; }
 inline bool createDir(const String&) { return true; }
-inline bool dirExists(const String&) { return false; }
+inline bool dirExists(const String&) { return g_dirExistsResult; }
 inline void deleteAllFiles(const String&) {}
 inline bool deleteFile(const String&) { return true; }
 inline std::size_t dirGetSize(const String&) { return 0U; }

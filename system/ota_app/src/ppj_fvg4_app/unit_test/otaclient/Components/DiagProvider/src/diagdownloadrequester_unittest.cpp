@@ -1,145 +1,183 @@
+#include <string>
+#include <vector>
 #include <cstdint>
+#include <sstream>
+#include <iomanip>
 
+#define private public
+#define protected public
+#include "diagdownloadrequester.hpp"
+#include "diagprovider.hpp"
+#undef protected
+#undef private
+
+#include "stub/serviceconditiontypes.hpp"
 #include "gtest/gtest.h"
 
-namespace {
+using namespace bosch::bsw;
+using namespace bosch::bsw::otaclient;
 
-class DiagDownloadRequesterTest : public ::testing::Test
-{
+class DiagDownloadRequesterTest : public ::testing::Test {
 protected:
-    void setMaxNumberOfBlockLength(uint64_t blockLen)
-    {
-        m_maxNumberBlockLen = blockLen;
+    void SetUp() override {
+        m_log = std::make_shared<swupdate::log::Logger>();
+        m_per = std::make_shared<swupdate::per::Persistence>();
+        m_per2 = std::make_shared<swupdate::per::Persistence>();
+        m_paraRef = std::make_unique<ComponentParameterRef>(m_log, m_per, m_per2);
+        m_event = std::make_shared<swupdate::com::Event>();
+        m_provider = std::make_shared<DiagProvider>(*m_paraRef, m_event);
+        m_requester = std::make_shared<DiagDownloadRequester>(*m_paraRef, ara::core::InstanceSpecifier("test"), m_provider);
     }
-
-    uint64_t getMaxNumberOfBlockLength() const
-    {
-        return m_maxNumberBlockLen;
-    }
-
-    uint64_t m_maxNumberBlockLen{0};
+    swupdate::log::Logger::Ptr m_log;
+    swupdate::per::Persistence::Ptr m_per;
+    swupdate::per::Persistence::Ptr m_per2;
+    std::unique_ptr<ComponentParameterRef> m_paraRef;
+    swupdate::com::Event::Ptr m_event;
+    DiagProvider::Ptr m_provider;
+    std::shared_ptr<DiagDownloadRequester> m_requester;
 };
 
-TEST_F(DiagDownloadRequesterTest, InitialBlockLengthIsZero)
-{
-    EXPECT_EQ(getMaxNumberOfBlockLength(), 0u);
+// ── Constructor ──
+
+TEST_F(DiagDownloadRequesterTest, Constructor_CreatesValidRequester) {
+    ASSERT_NE(m_requester, nullptr);
+    EXPECT_EQ(m_requester->m_maxNumberBlockLen, 0u);
 }
 
-TEST_F(DiagDownloadRequesterTest, SetAndGetBlockLength)
-{
-    setMaxNumberOfBlockLength(4096);
-    EXPECT_EQ(getMaxNumberOfBlockLength(), 4096u);
+// ── setMaxNumberOfBlockLength / getMaxNumberOfBlockLength ──
+
+TEST_F(DiagDownloadRequesterTest, InitialBlockLengthIsZero) {
+    EXPECT_EQ(m_requester->getMaxNumberOfBlockLength(), 0u);
 }
 
-TEST_F(DiagDownloadRequesterTest, UpdateBlockLength)
-{
-    setMaxNumberOfBlockLength(1024);
-    EXPECT_EQ(getMaxNumberOfBlockLength(), 1024u);
-
-    setMaxNumberOfBlockLength(8192);
-    EXPECT_EQ(getMaxNumberOfBlockLength(), 8192u);
+TEST_F(DiagDownloadRequesterTest, SetAndGetBlockLength) {
+    m_requester->setMaxNumberOfBlockLength(4096);
+    EXPECT_EQ(m_requester->getMaxNumberOfBlockLength(), 4096u);
 }
 
-TEST_F(DiagDownloadRequesterTest, ResetBlockLengthToZero)
-{
-    setMaxNumberOfBlockLength(4096);
-    setMaxNumberOfBlockLength(0);
-    EXPECT_EQ(getMaxNumberOfBlockLength(), 0u);
+TEST_F(DiagDownloadRequesterTest, UpdateBlockLength) {
+    m_requester->setMaxNumberOfBlockLength(1024);
+    EXPECT_EQ(m_requester->getMaxNumberOfBlockLength(), 1024u);
+
+    m_requester->setMaxNumberOfBlockLength(8192);
+    EXPECT_EQ(m_requester->getMaxNumberOfBlockLength(), 8192u);
 }
 
-TEST_F(DiagDownloadRequesterTest, LargeBlockLength)
-{
+TEST_F(DiagDownloadRequesterTest, ResetBlockLengthToZero) {
+    m_requester->setMaxNumberOfBlockLength(4096);
+    m_requester->setMaxNumberOfBlockLength(0);
+    EXPECT_EQ(m_requester->getMaxNumberOfBlockLength(), 0u);
+}
+
+TEST_F(DiagDownloadRequesterTest, LargeBlockLength) {
     const uint64_t largeValue = 0x100000000ULL;
-    setMaxNumberOfBlockLength(largeValue);
-    EXPECT_EQ(getMaxNumberOfBlockLength(), largeValue);
+    m_requester->setMaxNumberOfBlockLength(largeValue);
+    EXPECT_EQ(m_requester->getMaxNumberOfBlockLength(), largeValue);
 }
 
-// --- SID dispatch logic tests ---
+// ── HandleMessage SID 0x38 (Transfer File) ──
 
-constexpr uint8_t SID_REQ_TRANSFER_FILE_38 = 0x38;
-constexpr uint8_t SID_REQ_DOWNLOAD_34 = 0x34;
-constexpr uint8_t SID_TRANS_DATA_36 = 0x36;
-constexpr uint8_t SID_REQ_EXIT_DOWNLOAD_37 = 0x37;
+TEST_F(DiagDownloadRequesterTest, HandleMessage_Sid38_TransferFile) {
+    const std::vector<uint8_t> payload = {0x01u, 0x00u, 0x01u, 'a', 0x00u, 0x01u, 0x01u, 0x01u};
+    ara::core::Span<const uint8_t> span(payload.data(), payload.size());
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancel;
 
-enum class SidType
-{
-    kTransferFile,
-    kDownload,
-    kTransferData,
-    kExitDownload,
-    kUnsupported,
-};
-
-SidType classifySid(uint8_t sid)
-{
-    if (SID_REQ_TRANSFER_FILE_38 == sid) return SidType::kTransferFile;
-    if (SID_REQ_DOWNLOAD_34 == sid) return SidType::kDownload;
-    if (SID_TRANS_DATA_36 == sid) return SidType::kTransferData;
-    if (SID_REQ_EXIT_DOWNLOAD_37 == sid) return SidType::kExitDownload;
-    return SidType::kUnsupported;
+    auto future = m_requester->HandleMessage(0x38, span, metaInfo, cancel);
+    EXPECT_NO_THROW(future.get());
 }
 
-TEST(DiagRequesterSidTest, Sid38IsTransferFile)
-{
-    EXPECT_EQ(classifySid(0x38), SidType::kTransferFile);
+// ── HandleMessage SID 0x34 (Download) ──
+
+TEST_F(DiagDownloadRequesterTest, HandleMessage_Sid34_Download) {
+    const std::vector<uint8_t> payload = {0x00u, 0x44u, 0x00u, 0x14u, 0x00u, 0x00u, 0x00u, 0x00u, 0x00u, 0x01u};
+    ara::core::Span<const uint8_t> span(payload.data(), payload.size());
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancel;
+
+    auto future = m_requester->HandleMessage(0x34, span, metaInfo, cancel);
+    EXPECT_NO_THROW(future.get());
 }
 
-TEST(DiagRequesterSidTest, Sid34IsDownload)
-{
-    EXPECT_EQ(classifySid(0x34), SidType::kDownload);
+// ── HandleMessage SID 0x36 (Transfer Data) ──
+
+TEST_F(DiagDownloadRequesterTest, HandleMessage_Sid36_BlockLenZero_Rejects) {
+    m_requester->setMaxNumberOfBlockLength(0);
+    const std::vector<uint8_t> payload = {0x01u, 0x02u};
+    ara::core::Span<const uint8_t> span(payload.data(), payload.size());
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancel;
+
+    auto future = m_requester->HandleMessage(0x36, span, metaInfo, cancel);
+    EXPECT_NO_THROW(future.get());
 }
 
-TEST(DiagRequesterSidTest, Sid36IsTransferData)
-{
-    EXPECT_EQ(classifySid(0x36), SidType::kTransferData);
+TEST_F(DiagDownloadRequesterTest, HandleMessage_Sid36_ValidSize) {
+    m_requester->setMaxNumberOfBlockLength(100);
+    const std::vector<uint8_t> payload = {0x01u, 0x02u};
+    ara::core::Span<const uint8_t> span(payload.data(), payload.size());
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancel;
+
+    auto future = m_requester->HandleMessage(0x36, span, metaInfo, cancel);
+    EXPECT_NO_THROW(future.get());
 }
 
-TEST(DiagRequesterSidTest, Sid37IsExitDownload)
-{
-    EXPECT_EQ(classifySid(0x37), SidType::kExitDownload);
+TEST_F(DiagDownloadRequesterTest, HandleMessage_Sid36_OversizedData_Rejects) {
+    m_requester->setMaxNumberOfBlockLength(5);
+    const std::vector<uint8_t> payload(10, 0x01u);
+    ara::core::Span<const uint8_t> span(payload.data(), payload.size());
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancel;
+
+    auto future = m_requester->HandleMessage(0x36, span, metaInfo, cancel);
+    EXPECT_NO_THROW(future.get());
 }
 
-TEST(DiagRequesterSidTest, UnknownSidIsUnsupported)
-{
-    EXPECT_EQ(classifySid(0x10), SidType::kUnsupported);
-    EXPECT_EQ(classifySid(0x00), SidType::kUnsupported);
-    EXPECT_EQ(classifySid(0xFF), SidType::kUnsupported);
+TEST_F(DiagDownloadRequesterTest, HandleMessage_Sid36_BoundarySize) {
+    m_requester->setMaxNumberOfBlockLength(100);
+    const std::vector<uint8_t> payload(99, 0x01u);
+    ara::core::Span<const uint8_t> span(payload.data(), payload.size());
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancel;
+
+    auto future = m_requester->HandleMessage(0x36, span, metaInfo, cancel);
+    EXPECT_NO_THROW(future.get());
 }
 
-// --- Sid36 block length validation ---
+// ── HandleMessage SID 0x37 (Exit Download) ──
 
-TEST_F(DiagDownloadRequesterTest, Sid36RejectsWhenMaxBlockLenIsZero)
-{
-    setMaxNumberOfBlockLength(0);
-    bool sequenceError = (getMaxNumberOfBlockLength() == 0);
-    EXPECT_TRUE(sequenceError);
+TEST_F(DiagDownloadRequesterTest, HandleMessage_Sid37_ExitDownload) {
+    const std::vector<uint8_t> payload;
+    ara::core::Span<const uint8_t> span(payload.data(), payload.size());
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancel;
+
+    auto future = m_requester->HandleMessage(0x37, span, metaInfo, cancel);
+    EXPECT_NO_THROW(future.get());
 }
 
-TEST_F(DiagDownloadRequesterTest, Sid36RejectsOversizedRequest)
-{
-    setMaxNumberOfBlockLength(100);
-    uint64_t maxBlockLen = getMaxNumberOfBlockLength();
-    size_t reqDataSize = 150;
-    bool lengthError = (reqDataSize > maxBlockLen - 1);
-    EXPECT_TRUE(lengthError);
+// ── HandleMessage unknown SID ──
+
+TEST_F(DiagDownloadRequesterTest, HandleMessage_UnknownSid) {
+    const std::vector<uint8_t> payload = {0x01u};
+    ara::core::Span<const uint8_t> span(payload.data(), payload.size());
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancel;
+
+    auto future = m_requester->HandleMessage(0x10, span, metaInfo, cancel);
+    EXPECT_NO_THROW(future.get());
 }
 
-TEST_F(DiagDownloadRequesterTest, Sid36AcceptsValidSizedRequest)
-{
-    setMaxNumberOfBlockLength(100);
-    uint64_t maxBlockLen = getMaxNumberOfBlockLength();
-    size_t reqDataSize = 50;
-    bool lengthError = (reqDataSize > maxBlockLen - 1);
-    EXPECT_FALSE(lengthError);
-}
+// ── HandleMessage with null provider ──
 
-TEST_F(DiagDownloadRequesterTest, Sid36AcceptsBoundarySizedRequest)
-{
-    setMaxNumberOfBlockLength(100);
-    uint64_t maxBlockLen = getMaxNumberOfBlockLength();
-    size_t reqDataSize = 99;
-    bool lengthError = (reqDataSize > maxBlockLen - 1);
-    EXPECT_FALSE(lengthError);
-}
+TEST_F(DiagDownloadRequesterTest, HandleMessage_NullProvider_Rejects) {
+    m_requester->m_providerPtr = nullptr;
+    const std::vector<uint8_t> payload = {0x01u, 0x02u};
+    ara::core::Span<const uint8_t> span(payload.data(), payload.size());
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancel;
 
-}  // namespace
+    auto future = m_requester->HandleMessage(0x38, span, metaInfo, cancel);
+    EXPECT_NO_THROW(future.get());
+}

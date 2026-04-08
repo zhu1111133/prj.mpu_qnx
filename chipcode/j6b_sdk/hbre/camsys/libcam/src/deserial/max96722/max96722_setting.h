@@ -63,6 +63,7 @@
 #define CSI_NUM			4
 #define PIPE_MAP_TO_CSI0	0x55
 #define PIPE_MAP_TO_CSI1	0xAA
+#define PIPE_MAP_TO_CSI2 	0xFF
 
 #define MAX96722_MFP8	8U
 #define MAX96722_REG1	0x1U
