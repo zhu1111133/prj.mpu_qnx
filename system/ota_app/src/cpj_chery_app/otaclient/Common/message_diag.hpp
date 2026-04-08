@@ -748,6 +748,50 @@ private:
     String m_activeBootChain;
 };
 
+class DiagReadDidByMcuReq : public MessageDiag
+{
+public:
+    explicit DiagReadDidByMcuReq(UInt16 did)
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagReadDidByMcu)}
+        , m_did{did}
+    {
+    }
+
+    UInt16 did() const
+    {
+        return m_did;
+    }
+
+private:
+    UInt16 m_did{0};
+};
+
+class DiagReadDidByMcuRes : public MessageDiag
+{
+public:
+    DiagReadDidByMcuRes(UInt16 did, const Vector<UInt8>& data)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagReadDidByMcu)}
+        , m_did{did}
+        , m_data{data}
+    {
+    }
+
+    UInt16 did() const
+    {
+        return m_did;
+    }
+
+    void data() && = delete;
+    const Vector<UInt8>& data() const&
+    {
+        return m_data;
+    }
+
+private:
+    UInt16 m_did{0};
+    Vector<UInt8> m_data{};
+};
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch

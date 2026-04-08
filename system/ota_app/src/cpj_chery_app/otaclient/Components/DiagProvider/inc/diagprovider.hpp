@@ -41,6 +41,13 @@ namespace bsw
 namespace otaclient
 {
 class DiagDownloadRequester;
+using DiagReadMcuDidOutput = struct DiagReadMcuDid
+{
+    UInt16 did{0};
+    Vector<UInt8> data{};
+    Bool success{false};
+};
+
 using swupdate::app::EventService;
 using swupdate::com::Event;
 using swupdate::com::Message;
@@ -68,6 +75,7 @@ public:
         Promise<RID_DD0F_PreventPartitionSwitchStartAck>,
         Promise<RID_DD04_VersionSwitchoverStartAck>,
         Promise<DiagGetActiveBootChainOutput>,
+        Promise<DiagReadMcuDidOutput>,
         Promise<void>>;  /// using ara::core::Variant
 
     /// Explicit parameterized constructor
@@ -100,6 +108,7 @@ public:
     Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecuritySignatureVerify(const Vector<UInt8>& payload);
 
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
+    Future<DiagReadMcuDidOutput> diagReadDidFromMcuReq(UInt16 did);
 
     void diagVersionInstallationRes(const Message& msg);
     void diagSecuritySignatureVerifyRes(Message& msg);
@@ -108,6 +117,7 @@ public:
     void diagInstallationProgressandResultObtainingInd(Message& msg);
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
+    void diagReadDidFromMcuRes(Message& msg);
     //void diagGetVehicleStatusRes(Message& msg);
 
     Future<SecurityVerifyStartAck> diagSecurityVerify();
