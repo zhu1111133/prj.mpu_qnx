@@ -80,9 +80,6 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/stm_diag_DEXT.arxml")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/stm_diag_monitor_port_config.arxml")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/stm-aap-state-manager-component-ecuresetrequest.arxml")
-
-    # customers/ppj_fvg4/vrte_cfg/j6b_single_machine/executable/diag_app/DEXT/dia-diagnostic-manager-rb_diag-interfaces.arxml
-    # /home/xbe3szh/.conan2/p/prp-c934016897cfa6/p/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces.arxml
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces.arxml")
 
     set(arxml ${APPS_ARXML} ${PRP_ARXML})
@@ -111,14 +108,12 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/arxml)
     file(COPY ${complete_arxml} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml)
     
-  # To generate flatcfg bin for prp
+    # To generate flatcfg bin for prp
     execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp "**.arxml" -ic "TPS_MANI_CONSTR_10062" flatc -bin -dsls ${VRTE_SDK_ROOT}/studioartifacts/dsls -o ${CMAKE_CURRENT_BINARY_DIR}/flatcfg COMMAND_ERROR_IS_FATAL ANY)
 
   
     set(ARXML_PATH_FOR_PRP "${CMAKE_CURRENT_BINARY_DIR}")
-
     message(STATUS ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> Project Root is ${PROJ_ROOT}")
-
 
 
     set(SWCL2_NAME "prp_class1_SWCL")
@@ -127,7 +122,6 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
 
     set(flatcfg_lib_name flatcfg_lib)
     set(VRTEB_FLATC_BIN_COMPATIBILITY_MODE FALSE)
-
 
 
     ################################################################ PRP ##################################################
