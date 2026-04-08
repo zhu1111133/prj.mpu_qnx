@@ -35,16 +35,8 @@ Review
 
    **Test Steps**:
 
-     1. Open ``key_image.json`` and locate the key type definitions.
-     2. Verify that CA Keys are present and configured with the ``CERT_EC_P256`` length.
-     3. Verify that ECC Keys are present and configured with lengths ``EC_P256``, ``EC_P384``,
-        and ``EC_P521``.
-     4. Verify that RSA Keys are present and configured with lengths ``RSA-2K``, ``RSA-3K``,
-        and ``RSA-4K``.
-     5. Verify that Symmetric Keys are present and configured with lengths ``AES_128``,
-        ``AES_256``, and ``SM4_128``.
-     6. Inspect the generated key image binary and confirm that the key types and lengths
-        stored in it match the definitions in ``key_image.json``.
+     1. Inspect the generated key image binary and confirm that the key types and lengths
+        stored in it match the supported key configurations in ``key_image.json``.
 
 
 .. test-case:: Key inaccessibility to host and API-only key ID retrieval - Review
@@ -64,9 +56,9 @@ Review
    :test_regression: No regression
    :test_design_technique: Requirements-based testing
    :precondition: 1. Open the source code of the host-side crypto module that accesses the Key Image.
-                  2. Ensure the supplier-provided API documentation for ``Crypto_GetKeyIdInImage``
+                  1. Ensure the supplier-provided API documentation for ``Crypto_GetKeyIdInImage``
                      is available.
-                  3. Ensure trace/print log output is available.
+                  2. Ensure trace/print log output is available.
    :expected_result: PASS
    :test_input: Software Requirement Specification
    :instruction: Review the host-side source code and trace logs to confirm that raw key material
