@@ -38,7 +38,7 @@
 #include "componentParameterRef.hpp"
 //#include "securityrequester.hpp"
 #include "bootchainprovider.hpp"
-
+#include "SecRequester.hpp"
 
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
 /* PRQA S 1800, 2524 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
@@ -88,7 +88,8 @@ public:
         //DiagRequester::Ptr diagRequester,
         //SecurityRequester::Ptr securityRequester,
         BootChainProvider::Ptr bootChainProvider,
-        McuCanFlash::Ptr McuCanFlash
+        McuCanFlash::Ptr McuCanFlash,
+        SecRequester::Ptr SecRequester
         );
 
     void stop() const;
@@ -114,6 +115,7 @@ private:
     /* PRQA S 1800 ++ */
     BootChainProvider::Ptr m_bootChainProvider{nullptr};
     McuCanFlash::Ptr m_McuCanFlash{nullptr};
+    SecRequester::Ptr m_SecRequester{nullptr};
 };
 
 }  // namespace otaclient
