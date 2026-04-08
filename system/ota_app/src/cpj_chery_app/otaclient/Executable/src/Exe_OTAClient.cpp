@@ -200,7 +200,7 @@ int main(int argc, char* argv[])
                 //std::make_unique<DiagRequester>(parameterRef, std::make_unique<Event>(EventId::EventDiagRequester)),
                 //std::make_unique<SecurityRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecurityRequester)),
                 std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider)),
-                std::make_unique<McuCanFlash>(parameterRef, std::make_unique<Event>(EventId::EventMcuCanFlash))
+                std::make_unique<McuCanFlash>(parameterRef, std::make_unique<Event>(EventId::EventMcuCanFlash)),
                 std::make_unique<SecRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecRequester))
                 );
 
