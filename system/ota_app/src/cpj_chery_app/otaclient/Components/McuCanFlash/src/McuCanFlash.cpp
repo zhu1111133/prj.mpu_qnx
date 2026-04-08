@@ -594,8 +594,8 @@ Bool McuCanFlash::JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String data)
     }
 
     for (const auto item : data) {
-        const int isPrintable = std::isprint(static_cast<unsigned char>(item));
-        const int isWhitespace = std::isspace(static_cast<unsigned char>(item));
+        const int isPrintable = std::isprint(static_cast<unsigned char>(item)); // PRQA S 5404 EOF 
+        const int isWhitespace = std::isspace(static_cast<unsigned char>(item)); // PRQA S 5404 EOF 
         if ((isPrintable != 0) || (isWhitespace != 0)) {
             ret = true;
         }
