@@ -38,6 +38,9 @@ system/ota_app/ @mpc4/sw-arch @mpc4/ota
 chipcode/j6b_sdk/boschadpter/packages/persistency_manager/ @mpc4/sw-arch @mpc4/pdm
 system/persistency_manager/ @mpc4/sw-arch @mpc4/pdm
 
+# Security team
+system/security/ @mpc4/sw-arch @mpc4/security
+
 # BSP team
 chipcode/j6b_sdk/** @mpc4/sw-arch @mpc4/bsp
 
