@@ -1582,6 +1582,13 @@
               <ELEMENTS>
                 <MACHINE-DESIGN>
                   <SHORT-NAME>FlexibleSafety_MD</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="DSOMEIP-CONFIG">
+                        <SD GID="sd_collection_timeout">0.05</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
                   <COMMUNICATION-CONNECTORS>
                     <ETHERNET-COMMUNICATION-CONNECTOR>
                       <SHORT-NAME>FlexibleSafety_ECC</SHORT-NAME>
@@ -1746,6 +1753,10 @@
                               <PRIORITY>1</PRIORITY>
                             </NETWORK-ENDPOINT>
                           </NETWORK-ENDPOINTS>
+                          <VLAN>
+                            <SHORT-NAME>VlanConfig_62</SHORT-NAME>
+                            <VLAN-IDENTIFIER>62</VLAN-IDENTIFIER>
+                          </VLAN>
                         </ETHERNET-PHYSICAL-CHANNEL>
                       </PHYSICAL-CHANNELS>
                     </ETHERNET-CLUSTER-CONDITIONAL>
