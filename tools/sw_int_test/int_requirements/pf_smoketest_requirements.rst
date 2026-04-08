@@ -297,5 +297,4 @@
    :da_verification_criteria: USS ASIC initialization successfully
    :da_cfr_index: Low
 
-   run the 2Box SW along with ASW then rcore uart will have below output
-   "USS:ASIC initialization successfully"
+   The MPC4 ECU shall indicate successful USS ASIC initialization by printing the message "USS: ASIC initialization successfully" on the MCU UART during system startup when the 2Box software is executed together with the ASW.
