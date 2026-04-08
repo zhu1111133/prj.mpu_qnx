@@ -19,9 +19,14 @@ steps:
         CACHE_SCOPE_KEY="$(date +%Y%m%d)"
       fi
 
+      BRANCH_KEY="$(source_branch)"
+      BRANCH_KEY="${BRANCH_KEY//\//_}"
+
       echo "##vso[task.setvariable variable=CONAN_CACHE_SCOPE_KEY]${CACHE_SCOPE_KEY}"
+      echo "##vso[task.setvariable variable=CONAN_CACHE_BRANCH_KEY]${BRANCH_KEY}"
       echo "[INFO] CONAN cache scope: $(CONAN_CACHE_SCOPE)"
       echo "[INFO] CONAN cache scope key: ${CACHE_SCOPE_KEY}"
+      echo "[INFO] CONAN cache branch key: ${BRANCH_KEY}"
       echo "[INFO] CONAN cache root: $(CONAN_CACHE_ROOT)"
       echo "[INFO] CONAN home: $(CONAN_HOME_DIR)"
       echo "[INFO] CONAN download cache: $(CONAN_DOWNLOAD_CACHE_DIR)"
@@ -30,10 +35,10 @@ steps:
   - task: Cache@2
     displayName: Cache - Conan2
     inputs:
-      key: 'conan2 | "$(Agent.OS)" | $(source_branch) | $(CONAN_CACHE_SCOPE_KEY) | conanfile.py | tools/conan/profiles/neutrino_armv8_qcc122_debug | tools/conan/profiles/ppj_fvg4_neutrino_armv8_qcc122_debug | $(CACHE_VERSION)'
+      key: 'conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CONAN_CACHE_SCOPE_KEY) | conanfile.py | tools/conan/profiles/neutrino_armv8_qcc122_debug | tools/conan/profiles/ppj_fvg4_neutrino_armv8_qcc122_debug | $(CACHE_VERSION)'
       restoreKeys: |
-        conan2 | "$(Agent.OS)" | $(source_branch) | $(CONAN_CACHE_SCOPE_KEY)
-        conan2 | "$(Agent.OS)" | $(source_branch)
+        conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CONAN_CACHE_SCOPE_KEY)
+        conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)"
         conan2 | "$(Agent.OS)"
       path: $(CONAN_CACHE_ROOT)
       cacheHitVar: CONAN_CACHE_RESTORED

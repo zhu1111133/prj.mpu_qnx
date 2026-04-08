@@ -37,6 +37,8 @@ steps:
 - ${{ if eq(parameters.VARIANT.name, 'ppj_fvg4') }}:
   - bash: |
       set -exo pipefail
+      export CONAN_HOME="$(CONAN_HOME_DIR)"
+      conan profile detect --force
       conan install $(Build.Repository.LocalPath) -pr:h $(Build.Repository.LocalPath)/tools/conan/profiles/ppj_fvg4_neutrino_armv8_qcc122_debug -of $(Build.Repository.LocalPath)/_build_conan_cache_ppj_fvg4
       conan install $(Build.Repository.LocalPath) -pr:h $(Build.Repository.LocalPath)/tools/conan/profiles/neutrino_armv8_qcc122_debug -of $(Build.Repository.LocalPath)/_build_conan_cache_neutrino
     displayName: Prefetch Conan packages for ppj_fvg4 build

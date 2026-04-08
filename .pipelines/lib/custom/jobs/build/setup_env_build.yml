@@ -69,5 +69,6 @@ steps:
       if ! grep -qxF "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" "${GLOBAL_CONF}"; then
         echo "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" >> "${GLOBAL_CONF}"
       fi
+      echo "##vso[task.setvariable variable=CONAN_HOME]${CONAN_HOME}"
       CONAN_HOME=${CONAN_HOME} .devcontainer/setup_conan.sh
     displayName: Setup Conan environment
