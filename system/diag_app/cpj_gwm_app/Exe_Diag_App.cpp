@@ -1007,12 +1007,12 @@ int main(int argc, char **argv)
         return 1;
     }
    
-    char mode[] = "1";   // master: 1, slave: 0
+    char mode = 1;   // master: 1, slave: 0
     memset(&ifd, 0, sizeof(ifd));
     strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_MASTER_SLAVE;          
-    ifd.ifd_len = sizeof(char);                             // for DWCEQOS_CMD_LINKSTATUS and DWCEQOS_CMD_SQI must add ifd_len and ifd_data!!!!!!! for testmode, ifd_len is 0 and ifd_data is null
-    ifd.ifd_data = mode;
+    ifd.ifd_len = sizeof(mode);                             // for DWCEQOS_CMD_LINKSTATUS and DWCEQOS_CMD_SQI must add ifd_len and ifd_data!!!!!!! for testmode, ifd_len is 0 and ifd_data is null
+    ifd.ifd_data = &mode;
  
     if (ioctl(fd, SIOCSDRVSPEC, &ifd) < 0) {
         perror("ioctl SIOCSDRVSPEC");
