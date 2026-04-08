@@ -14,6 +14,6 @@ Testcase details
     :maxdepth: 2
     :caption: Content
 
-    _01_secure_boot_testcase.rst
+    01_secure_boot_testcase.rst
+    02_Security_Policy_testcase.rst
     08_keyimage_testcase.rst
-    
