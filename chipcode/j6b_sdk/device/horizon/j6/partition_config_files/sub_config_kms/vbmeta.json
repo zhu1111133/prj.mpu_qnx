@@ -1,8 +1,10 @@
 {
     "vbmeta_common": {
-        "make_by_other": true,
         "components": [],
         "depends": ["boot_a", "system_a", "basesystem_a", "asw_a"],
+        "pre_cmd": [
+            "pack_avb_img.sh vbmeta vbmeta"
+        ],
         "fs_type": null,
         "medium": "emmc",
         "have_anti_ver": true,
