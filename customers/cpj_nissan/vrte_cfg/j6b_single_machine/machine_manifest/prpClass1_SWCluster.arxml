@@ -41,7 +41,9 @@
                     <MODULE-INSTANTIATION-REF DEST="LOG-AND-TRACE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/FlexibleSafety_LogAndTraceInstantiation</MODULE-INSTANTIATION-REF>
                     <MODULE-INSTANTIATION-REF DEST="CRYPTO-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1</MODULE-INSTANTIATION-REF>
                     <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/PhmModuleInstantiation</MODULE-INSTANTIATION-REF>
-                    <MODULE-INSTANTIATION-REF DEST="DO-IP-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/DoIpInstantiation</MODULE-INSTANTIATION-REF>
+                    <MODULE-INSTANTIATION-REF DEST="DO-IP-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/DoIpInstantiationFota</MODULE-INSTANTIATION-REF>
+                    <MODULE-INSTANTIATION-REF DEST="DO-IP-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/DoIpInstantiationDtool</MODULE-INSTANTIATION-REF>
+                    <MODULE-INSTANTIATION-REF DEST="DO-IP-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/DoIpInstantiationGw</MODULE-INSTANTIATION-REF>
                     <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/StmModuleInstantiation_PrpClass1</MODULE-INSTANTIATION-REF>
                   </MODULE-INSTANTIATION-REFS>
                   <VENDOR-ID>1</VENDOR-ID>
