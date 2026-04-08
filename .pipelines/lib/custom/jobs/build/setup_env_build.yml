@@ -58,10 +58,10 @@ steps:
 
   - bash: |
       set -eo pipefail
-      export CONAN_HOME=${HOME}/.conan2
       mkdir -p ${CONAN_HOME}
       mkdir -p $(CCACHE_DIR)
       mkdir -p $(CONAN_DOWNLOAD_CACHE_DIR)
+      echo "[INFO] CONAN_HOME: ${CONAN_HOME}"
       echo "[INFO] CCACHE_DIR: $(CCACHE_DIR)"
       echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
       GLOBAL_CONF="${CONAN_HOME}/global.conf"
@@ -71,6 +71,5 @@ steps:
       # Keep only one managed download cache line.
       sed -i '/^core.download:download_cache=/d' "${GLOBAL_CONF}"
       printf '\ncore.download:download_cache=%s\n' "$(CONAN_DOWNLOAD_CACHE_DIR)" >> "${GLOBAL_CONF}"
-      echo "##vso[task.setvariable variable=CONAN_HOME]${CONAN_HOME}"
-      CONAN_HOME=${CONAN_HOME} .devcontainer/setup_conan.sh
+      .devcontainer/setup_conan.sh
     displayName: Setup Conan environment

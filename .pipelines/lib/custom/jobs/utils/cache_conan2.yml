@@ -10,8 +10,8 @@ steps:
       set -eo pipefail
 
       # Cache is stored under Pipeline.Workspace which is accessible by the host agent.
-      # A symlink $HOME/.conan2 -> cache dir is created AFTER restore so Conan and all
-      # compile_commands.json paths continue to resolve under $HOME/.conan2 unchanged.
+      # CONAN_HOME is explicitly set via ##vso so all subsequent steps in this job
+      # point Conan directly at the cache directory — no symlink needed.
       CONAN2_CACHE_DIR="$(Pipeline.Workspace)/.conan2"
       mkdir -p "${CONAN2_CACHE_DIR}"
 
@@ -24,9 +24,10 @@ steps:
       BRANCH_KEY="$(source_branch)"
       BRANCH_KEY="${BRANCH_KEY//\//_}"
 
+      echo "##vso[task.setvariable variable=CONAN_HOME]${CONAN2_CACHE_DIR}"
       echo "##vso[task.setvariable variable=CONAN_CACHE_SCOPE_KEY]${CACHE_SCOPE_KEY}"
       echo "##vso[task.setvariable variable=CONAN_CACHE_BRANCH_KEY]${BRANCH_KEY}"
-      echo "[INFO] CONAN2 cache dir (Pipeline.Workspace): ${CONAN2_CACHE_DIR}"
+      echo "[INFO] CONAN_HOME: ${CONAN2_CACHE_DIR}"
       echo "[INFO] CONAN cache scope key: ${CACHE_SCOPE_KEY}"
       echo "[INFO] CONAN cache branch key: ${BRANCH_KEY}"
     displayName: Prepare Conan2 cache variables
