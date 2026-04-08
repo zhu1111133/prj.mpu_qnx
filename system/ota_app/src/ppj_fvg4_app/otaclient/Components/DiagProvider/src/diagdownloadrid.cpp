@@ -222,6 +222,17 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Install";
+        const swupdate::com::UpgradeResultType currentUpgradeResult = m_paraRef.dataMgr->getUpgradeResult();
+        const Bool awaitingNotify = OtaPersistence::getNeedNotifyResultFlag(m_paraRef.persistence, false);
+        const Bool finishState = (currentUpgradeResult == swupdate::com::UpgradeResultType::kCloneSucceed
+                                  || currentUpgradeResult == swupdate::com::UpgradeResultType::kFinalSucceed
+                                  || currentUpgradeResult == swupdate::com::UpgradeResultType::kActivateSucceed
+                                  || currentUpgradeResult == swupdate::com::UpgradeResultType::kInstallSucceed);
+        if (awaitingNotify && finishState) {
+            Log_Warn(m_paraRef.log) << "Start() Install rejected: previous campaign finished and awaiting reboot acknowledgement.";
+            promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError));
+            break;
+        }
         // coco begin validated: stub getSecureBootMode returns 0; secure boot install path and nested security-verify failure branch unreachable in UT.
         const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
         if(SecureBootMode == 0U)
