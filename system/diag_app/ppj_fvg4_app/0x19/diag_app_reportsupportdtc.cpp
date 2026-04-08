@@ -13,7 +13,8 @@
 #include <chrono> 
 #include <thread> 
 
-namespace diagapp { 
+namespace diagapp 
+{ 
 //PRQA S 2017,2323,4632,4331,2008,1800,4117,4102 EOF
 GenericReadDtcUdsServiceAppl::GenericReadDtcUdsServiceAppl(const ara::core::StringView& root_ctx)
    : ara::diag::GenericUDSService(ara::core::InstanceSpecifier(ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_CustomService_0x19"))
@@ -36,52 +37,35 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
    std::ignore = meta_info;
    std::ignore = cancellation_handler;
 
+   std::vector<uint8_t> request_msg;
+   std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+
    ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
 
-  
-    
+    if (request_data.size() > 0) 
+    {
+        request_msg.push_back(SID_READ_DTC); //SID for control DTC setting
+        request_msg.push_back(request_data[0]);
 
-    /* if (sid != SID_READ_DTC_INFORMATION) {
-        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kServiceNotSupported));
-        return promise.get_future();
-    }*/
+        std::int32_t result = ipc_request_response(request_msg, response_msg);
 
-    if (request_data.size() > 0) {
-        std::vector<uint8_t> response = {0x0A, 0x00};
-        ara::diag::GenericUDSService::OperationOutput output;
-        output.responseData = response;
-        promise.set_value(output);
+        if (result > 0 && response_msg[0] == POS_RESP_READ_DTC)
+        {
+            ara::diag::GenericUDSService::OperationOutput output;
+            output.responseData = { POS_RESP_READ_DTC }; 
+            promise.set_value(output);
+        }
+        else
+        {
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        }
         return promise.get_future();
-    } else {
-        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
+    } 
+    else 
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         return promise.get_future();
     }
-
-   /*const uint8_t subfunc_to_request = SUBFUNC_REPORT_SUPPORTED_DTC;
-   std::vector<uint8_t> request_msg;
-   
-   request_msg.push_back(SID_READ_DID); // SID for ReadDTCInformation
-   request_msg.push_back(static_cast<uint8_t>(subfunc_to_request)); // Subfunction for ReportSupportedDTC
-
-   std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-   int result = ipc_request_response(request_msg, response_msg);
-
-   if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
-      GenericUDSService::OperationOutput output;
-      output.response_data = ara::core::Span<const std::uint8_t>(response_msg.data(), response_msg.size());
-      promise.set_value(output);
-   } else {
-      promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
-   }
-
-   return promise.get_future();*/
 }
-
-/*void GenericUdsServiceAppl::setCancellationHandlerTest( CancellationHandlerTest* cancellation_handler_test )
-{
-      std::ignore = cancellation_handler_test;
-}*/
-
-
 
 } // namespace diagapp
