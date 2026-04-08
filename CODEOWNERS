@@ -39,6 +39,7 @@ chipcode/j6b_sdk/boschadpter/packages/persistency_manager/ @mpc4/sw-arch @mpc4/p
 system/persistency_manager/ @mpc4/sw-arch @mpc4/pdm
 
 # Security team
+chipcode/j6b_sdk/boschadpter/packages/secmanager/ @mpc4/sw-arch @mpc4/security
 system/security/ @mpc4/sw-arch @mpc4/security
 
 # BSP team
