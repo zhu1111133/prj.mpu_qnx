@@ -55,6 +55,8 @@ steps:
         rm -rf "$HOME/.conan2"
         ln -s "${CONAN2_CACHE_DIR}" "$HOME/.conan2"
         echo "[INFO] Created symlink: $HOME/.conan2 -> ${CONAN2_CACHE_DIR}"
+        ls -la "$HOME/.conan2"
       fi
     displayName: Symlink $HOME/.conan2 to Pipeline.Workspace cache
+    target: host
     condition: eq(variables.USE_CACHE, 'true')
