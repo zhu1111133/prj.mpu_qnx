@@ -144,7 +144,7 @@ jobs:
             fi
           fi
           # Convert the final list to a valid JSON array string
-          JSON_ARRAY='["'${REQUIRED_BUILDS//,/"\, "}'"]'
+          JSON_ARRAY=$(printf '%s\n' ${REQUIRED_BUILDS//,/ } | jq -R . | jq -s -c .)
 
           echo "Determined builds: $REQUIRED_BUILDS"
           echo "builds=$JSON_ARRAY" >> $GITHUB_OUTPUT
