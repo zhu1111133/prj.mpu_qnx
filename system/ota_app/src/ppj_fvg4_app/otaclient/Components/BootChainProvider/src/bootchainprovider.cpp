@@ -163,9 +163,9 @@ Bool BootChainProvider::toggleBootChain(UInt8& targetBootChain) const
         }
         else {
             // coco begin validated: stub always returns BootChain_A; FALSE branch of ternary (active != BootChain_A) unreachable in UT
-            toSetValue = (active == BootChain_A ? BootChain_B : BootChain_A);
+            targetBootChain = (active == BootChain_A ? BootChain_B : BootChain_A);
             // coco end
-            ret = trySetBootChain(toSetValue);
+            ret = trySetBootChain(targetBootChain);
         }
         // coco end
     }
