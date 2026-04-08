@@ -49,6 +49,10 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
    {
       promise.set_value(getSeed_output);
    } 
+   else if (result > 0 && response_msg[diagapp::ARRAY_INDEX_0] == diagapp::NEG_RESP) 
+   {
+      promise.SetError(ara::core::ErrorCode(static_cast<ara::diag::DiagUdsNrcErrc>(response_msg[diagapp::ARRAY_INDEX_2])));
+   }
    else 
    {
       promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
@@ -87,7 +91,11 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
    {
       promise.set_value( KeyCompareResultType::kKeyInvalid );
    }
-   else
+   else if (result > 0 && response_msg[diagapp::ARRAY_INDEX_0] == diagapp::NEG_RESP) 
+   {
+      promise.SetError(ara::core::ErrorCode(static_cast<ara::diag::DiagUdsNrcErrc>(response_msg[diagapp::ARRAY_INDEX_2])));
+   }
+   else 
    {
       promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
    }
