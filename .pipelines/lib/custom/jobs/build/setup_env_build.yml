@@ -58,23 +58,19 @@ steps:
 
   - bash: |
       set -eo pipefail
-      export CONAN_HOME=$(CONAN_HOME_DIR)
+      export CONAN_HOME=${HOME}/.conan2
       mkdir -p ${CONAN_HOME}
       mkdir -p $(CCACHE_DIR)
       mkdir -p $(CONAN_DOWNLOAD_CACHE_DIR)
       echo "[INFO] CCACHE_DIR: $(CCACHE_DIR)"
       echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
-      echo "##vso[task.setvariable variable=CONAN_HOME]${CONAN_HOME}"
-      CONAN_HOME=${CONAN_HOME} .devcontainer/setup_conan.sh
-
-      # Normalize global.conf and enforce the download cache setting.
       GLOBAL_CONF="${CONAN_HOME}/global.conf"
       touch "${GLOBAL_CONF}"
-
       # Recover from malformed entries where download_cache was appended to default_build_profile.
       sed -i 's#\.jinjacore\.download:download_cache=[^[:space:]]*#.jinja#g' "${GLOBAL_CONF}"
-
-      # Keep only one managed download cache line and append with a forced line break.
+      # Keep only one managed download cache line.
       sed -i '/^core.download:download_cache=/d' "${GLOBAL_CONF}"
       printf '\ncore.download:download_cache=%s\n' "$(CONAN_DOWNLOAD_CACHE_DIR)" >> "${GLOBAL_CONF}"
+      echo "##vso[task.setvariable variable=CONAN_HOME]${CONAN_HOME}"
+      CONAN_HOME=${CONAN_HOME} .devcontainer/setup_conan.sh
     displayName: Setup Conan environment

@@ -9,9 +9,10 @@ steps:
   - bash: |
       set -eo pipefail
 
-      mkdir -p "$(CONAN_CACHE_ROOT)"
-      mkdir -p "$(CONAN_HOME_DIR)"
-      mkdir -p "$(CONAN_DOWNLOAD_CACHE_DIR)"
+      # Use the standard Conan 2 home so compile_commands.json paths remain under $HOME/.conan2
+      # and the existing AGENT_CONTAINER_HOME sed replacement continues to work unchanged.
+      CONAN2_HOME="$HOME/.conan2"
+      mkdir -p "${CONAN2_HOME}"
 
       if [ "$(CONAN_CACHE_SCOPE)" = "build" ]; then
         CACHE_SCOPE_KEY="$(Build.BuildId)"
@@ -22,14 +23,12 @@ steps:
       BRANCH_KEY="$(source_branch)"
       BRANCH_KEY="${BRANCH_KEY//\//_}"
 
+      echo "##vso[task.setvariable variable=CONAN2_HOME_PATH]${CONAN2_HOME}"
       echo "##vso[task.setvariable variable=CONAN_CACHE_SCOPE_KEY]${CACHE_SCOPE_KEY}"
       echo "##vso[task.setvariable variable=CONAN_CACHE_BRANCH_KEY]${BRANCH_KEY}"
-      echo "[INFO] CONAN cache scope: $(CONAN_CACHE_SCOPE)"
+      echo "[INFO] CONAN2 home (cache path): ${CONAN2_HOME}"
       echo "[INFO] CONAN cache scope key: ${CACHE_SCOPE_KEY}"
       echo "[INFO] CONAN cache branch key: ${BRANCH_KEY}"
-      echo "[INFO] CONAN cache root: $(CONAN_CACHE_ROOT)"
-      echo "[INFO] CONAN home: $(CONAN_HOME_DIR)"
-      echo "[INFO] CONAN download cache: $(CONAN_DOWNLOAD_CACHE_DIR)"
     displayName: Prepare Conan2 cache variables
 
   - task: Cache@2
@@ -40,7 +39,7 @@ steps:
         conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CONAN_CACHE_SCOPE_KEY)
         conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)"
         conan2 | "$(Agent.OS)"
-      path: $(CONAN_CACHE_ROOT)
+      path: $(CONAN2_HOME_PATH)
       cacheHitVar: CONAN_CACHE_RESTORED
     condition: eq(variables.USE_CACHE, 'true')
     continueOnError: true
