@@ -1,7 +1,7 @@
 PDX_FORMAT=DFL
-OTA_PACKAGE_PATH=../../chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/ota_tools/out/ota_full_package
+OTA_PACKAGE_PATH=temp
 OTA_PACKAGE_NAME=update.zip
 OTA_PACKAGE_BLOCK=FD01
 OTA_PACKAGE_START_ADDRESS=00140000
-DID_F012_OperationalReference=PK2C_MPC4_BL02_RC01
-DID_F191_VehicleManufacturerECUHardwareNumber=479520023N
+DID_F012_OperationalReference=284G32JL0A
+DID_F191_VehicleManufacturerECUHardwareNumber=FRCAMHW001
