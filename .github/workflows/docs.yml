@@ -192,6 +192,19 @@ jobs:
               VARIANT_FOLDER=""
               ;;
           esac
+          
+          case "$VARIANT_NAME" in
+            nissan|msil|isuzu|byd|gwm|chery|jetour)
+              HOSTING_PATH="customers/cpj_${VARIANT_NAME}"
+              ;;
+            ppj_fvg4)
+              HOSTING_PATH="ppj_fvg4"
+              ;;
+            *)
+              HOSTING_PATH="$VARIANT_NAME"
+              ;;
+          esac
+          echo "HOSTING_PATH=$HOSTING_PATH" >> $GITHUB_ENV
 
           if [ "$VARIANT_NAME" = "platform" ]; then
             UNIQUE_BUILD_DIR="$REPO_ROOT/.build/html"
@@ -302,7 +315,7 @@ jobs:
           az-client-id: ${{ secrets.AZ_CLIENT_ID }}
           az-client-secret: ${{ secrets.AZ_CLIENT_SECRET }}
           github-token: ${{ github.token }}
-          root-strategy: unzip:develop:${{ matrix.variant_name }}
+          root-strategy: unzip:develop:${{ env.HOSTING_PATH }}
 
       - name: Publish docs to '${{ github.ref_name }}' (${{ matrix.variant_name }})
         uses: bios-cr/justdocs-hosting-action@v3
@@ -316,7 +329,7 @@ jobs:
           az-client-id: "${{ secrets.AZ_CLIENT_ID }}"
           az-client-secret: "${{ secrets.AZ_CLIENT_SECRET }}"
           github-token: "${{ github.token }}"
-          root-strategy: unzip:develop:${{ matrix.variant_name }}
+          root-strategy: unzip:develop:${{ env.HOSTING_PATH }}
           upload-branches-on-push: "${{ github.ref_name }}"
           upload-previews-on-pr-enabled: false
 
@@ -332,7 +345,7 @@ jobs:
           az-client-id: "${{ secrets.AZ_CLIENT_ID }}"
           az-client-secret: "${{ secrets.AZ_CLIENT_SECRET }}"
           github-token: "${{ github.token }}"
-          root-strategy: unzip:develop:${{ matrix.variant_name }}
+          root-strategy: unzip:develop:${{ env.HOSTING_PATH }}
           upload-tags-on-push-enabled: true
           upload-previews-on-pr-enabled: false
 
