@@ -36,6 +36,11 @@ if [ "$GAP_VAL" != "0" ]; then
 	echo "REBOOT_GAP: incremented to $GAP_VAL"
 fi
 
+if [ "$GAP_VAL" -eq 2 ]; then
+	echo "REBOOT_GAP: GAP_VAL=2, vlan2 down"
+	ifconfig vlan2 destroy
+fi
+
 if [ -f /opt/vrte/etc/startup.sh ]; then
 	echo "VRTE: startup found, executing..."
 	/opt/vrte/etc/startup.sh
