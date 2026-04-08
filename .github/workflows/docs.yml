@@ -305,6 +305,7 @@ jobs:
           echo "$HOME/.local/bin" >> $GITHUB_PATH # Add to PATH using GITHUB_PATH
 
       - name: Publish docs to pr-${{ github.event.pull_request.number }} (${{ matrix.variant_name }})
+        continue-on-error: true
         if: github.event_name == 'pull_request'
         uses: bios-cr/justdocs-hosting-action@v3
         with:
