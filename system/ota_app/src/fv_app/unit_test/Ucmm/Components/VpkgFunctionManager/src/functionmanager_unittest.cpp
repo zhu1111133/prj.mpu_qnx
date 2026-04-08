@@ -81,4 +81,49 @@ TEST(FunctionManagerTest, DestructorDoesNotThrow)
     }
 }
 
+TEST(FunctionManagerTest, SetCampaignStateMultipleTransitions)
+{
+    Event event;
+    FunctionManager::setCampaignState(CampaignStateType::kIdle, event);
+    event.sentEvents.clear();
+
+    FunctionManager::setCampaignState(CampaignStateType::kTransferring, event);
+    ASSERT_EQ(event.sentEvents.size(), 1U);
+
+    FunctionManager::setCampaignState(CampaignStateType::kProcessing, event);
+    ASSERT_EQ(event.sentEvents.size(), 2U);
+
+    FunctionManager::setCampaignState(CampaignStateType::kProcessing, event);
+    EXPECT_EQ(event.sentEvents.size(), 2U);
+}
+
+TEST(FunctionManagerTest, SetTransferStateMultipleTransitions)
+{
+    Event event;
+    FunctionManager::setTransferState(TransferStateType::kIdle, event);
+    event.sentEvents.clear();
+
+    FunctionManager::setTransferState(TransferStateType::kTransferring, event);
+    ASSERT_EQ(event.sentEvents.size(), 1U);
+
+    FunctionManager::setTransferState(TransferStateType::kUpdating, event);
+    ASSERT_EQ(event.sentEvents.size(), 2U);
+
+    FunctionManager::setTransferState(TransferStateType::kUpdating, event);
+    EXPECT_EQ(event.sentEvents.size(), 2U);
+}
+
+TEST(FunctionManagerTest, StartStopMultipleTimes)
+{
+    auto logger = std::make_shared<Logger>();
+    ComponentParameterRef paraRef(logger);
+    auto eventPtr = std::make_shared<Event>();
+
+    FunctionManager mgr(paraRef, eventPtr);
+    mgr.start();
+    mgr.stop();
+    mgr.start();
+    mgr.stop();
+}
+
 }  // namespace

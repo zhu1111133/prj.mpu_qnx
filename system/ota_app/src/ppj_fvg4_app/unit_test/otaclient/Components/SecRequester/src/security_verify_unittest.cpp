@@ -215,87 +215,83 @@ TEST_F(SecurityVerifyTest, ConvertRawEcdsaToPem_Success) {
     EXPECT_FALSE(pem.empty());
 }
 
-// ── hsm_engine_pkey_ecdsa_verify tests ──────────────────────────────────
+// ── init_ImportKey tests ────────────────────────────────────────────────
 
-TEST_F(SecurityVerifyTest, EcdsaVerify_NullSig) {
-    uint8_t tbs[4] = {0};
-    uint8_t key[4] = {0};
-    auto r = hsm_engine_pkey_ecdsa_verify(*paraRef, nullptr, 4, tbs, 4, key, 4, nullptr, nullptr);
-    EXPECT_EQ(r, EcdsaVerifyResult::E_INVALID_PARAMETERS);
-}
-
-TEST_F(SecurityVerifyTest, EcdsaVerify_NullTbs) {
-    uint8_t sig[4] = {0};
-    uint8_t key[4] = {0};
-    auto r = hsm_engine_pkey_ecdsa_verify(*paraRef, sig, 4, nullptr, 4, key, 4, nullptr, nullptr);
-    EXPECT_EQ(r, EcdsaVerifyResult::E_INVALID_PARAMETERS);
-}
-
-TEST_F(SecurityVerifyTest, EcdsaVerify_NullKey) {
-    uint8_t sig[4] = {0};
-    uint8_t tbs[4] = {0};
-    auto r = hsm_engine_pkey_ecdsa_verify(*paraRef, sig, 4, tbs, 4, nullptr, 4, nullptr, nullptr);
-    EXPECT_EQ(r, EcdsaVerifyResult::E_INVALID_PARAMETERS);
-}
-
-TEST_F(SecurityVerifyTest, EcdsaVerify_ZeroSiglen) {
-    uint8_t sig[4] = {0};
-    uint8_t tbs[4] = {0};
-    uint8_t key[4] = {0};
-    auto r = hsm_engine_pkey_ecdsa_verify(*paraRef, sig, 0, tbs, 4, key, 4, nullptr, nullptr);
-    EXPECT_EQ(r, EcdsaVerifyResult::E_INVALID_PARAMETERS);
-}
-
-TEST_F(SecurityVerifyTest, EcdsaVerify_KeyInitFail) {
+TEST_F(SecurityVerifyTest, InitImportKey_KeyInitFail) {
     g_stub_key_init_ret = -1;
-    uint8_t sig[4] = {0};
-    uint8_t tbs[4] = {0};
-    uint8_t key[4] = {0};
-    auto r = hsm_engine_pkey_ecdsa_verify(*paraRef, sig, 4, tbs, 4, key, 4, nullptr, nullptr);
+    int64_t key_id = -1;
+    char path[] = "/test/path";
+    auto r = init_ImportKey(*paraRef, path, key_id);
     EXPECT_EQ(r, EcdsaVerifyResult::E_KEY_INIT_FAIL);
 }
 
-TEST_F(SecurityVerifyTest, EcdsaVerify_KeyStoreFail) {
-    g_stub_key_store_ret = -1;
-    uint8_t sig[4] = {0};
-    uint8_t tbs[4] = {0};
-    uint8_t key[4] = {0};
-    auto r = hsm_engine_pkey_ecdsa_verify(*paraRef, sig, 4, tbs, 4, key, 4, nullptr, nullptr);
-    EXPECT_EQ(r, EcdsaVerifyResult::E_KEY_STORE_FAIL);
-}
-
-TEST_F(SecurityVerifyTest, EcdsaVerify_KeyImportFail) {
+TEST_F(SecurityVerifyTest, InitImportKey_KeyImportFail) {
     g_stub_key_import_ret = -1;
-    uint8_t sig[4] = {0};
-    uint8_t tbs[4] = {0};
-    uint8_t key[4] = {0};
-    auto r = hsm_engine_pkey_ecdsa_verify(*paraRef, sig, 4, tbs, 4, key, 4, nullptr, nullptr);
+    int64_t key_id = -1;
+    char path[] = "/test/path";
+    auto r = init_ImportKey(*paraRef, path, key_id);
     EXPECT_EQ(r, EcdsaVerifyResult::E_KEY_IMPORT_FAIL);
 }
 
-TEST_F(SecurityVerifyTest, EcdsaVerify_AkcipherInitFail) {
+TEST_F(SecurityVerifyTest, InitImportKey_Success) {
+    int64_t key_id = -1;
+    char path[] = "/test/path";
+    auto r = init_ImportKey(*paraRef, path, key_id);
+    EXPECT_EQ(r, EcdsaVerifyResult::E_SUCCESS);
+    EXPECT_GE(key_id, 0);
+}
+
+// ── import_ecdsa_key tests ──────────────────────────────────────────────
+
+TEST_F(SecurityVerifyTest, ImportEcdsaKey_KeyInitFail) {
+    g_stub_key_init_ret = -1;
+    int64_t key_id = -1;
+    hb_key_meta_data* meta = nullptr;
+    uint8_t key[4] = {0};
+    auto r = import_ecdsa_key(*paraRef, key, 4, key_id, meta);
+    EXPECT_EQ(r, EcdsaVerifyResult::E_KEY_INIT_FAIL);
+}
+
+TEST_F(SecurityVerifyTest, ImportEcdsaKey_KeyImportFail) {
+    g_stub_key_import_ret = -1;
+    int64_t key_id = -1;
+    hb_key_meta_data* meta = nullptr;
+    uint8_t key[4] = {0};
+    auto r = import_ecdsa_key(*paraRef, key, 4, key_id, meta);
+    EXPECT_EQ(r, EcdsaVerifyResult::E_KEY_IMPORT_FAIL);
+}
+
+TEST_F(SecurityVerifyTest, ImportEcdsaKey_Success) {
+    int64_t key_id = -1;
+    hb_key_meta_data* meta = nullptr;
+    uint8_t key[4] = {0};
+    auto r = import_ecdsa_key(*paraRef, key, 4, key_id, meta);
+    EXPECT_EQ(r, EcdsaVerifyResult::E_SUCCESS);
+    EXPECT_GE(key_id, 0);
+}
+
+// ── hsm_akcipher_ecdsa_verify tests ─────────────────────────────────────
+
+TEST_F(SecurityVerifyTest, AkcipherEcdsaVerify_AkcipherInitFail) {
     g_stub_akcipher_init_ret = TEEC_ERROR_BUSY;
     uint8_t sig[4] = {0};
     uint8_t tbs[4] = {0};
-    uint8_t key[4] = {0};
-    auto r = hsm_engine_pkey_ecdsa_verify(*paraRef, sig, 4, tbs, 4, key, 4, nullptr, nullptr);
+    auto r = hsm_akcipher_ecdsa_verify(*paraRef, sig, 4, tbs, 4, 1);
     EXPECT_EQ(r, EcdsaVerifyResult::E_AKCIPHER_INIT_FAIL);
 }
 
-TEST_F(SecurityVerifyTest, EcdsaVerify_VerifyFail) {
+TEST_F(SecurityVerifyTest, AkcipherEcdsaVerify_VerifyFail) {
     g_stub_akcipher_verify_ret = TEEC_ERROR_BUSY;
     uint8_t sig[4] = {0};
     uint8_t tbs[4] = {0};
-    uint8_t key[4] = {0};
-    auto r = hsm_engine_pkey_ecdsa_verify(*paraRef, sig, 4, tbs, 4, key, 4, nullptr, nullptr);
+    auto r = hsm_akcipher_ecdsa_verify(*paraRef, sig, 4, tbs, 4, 1);
     EXPECT_EQ(r, EcdsaVerifyResult::E_VERIFY_FAIL);
 }
 
-TEST_F(SecurityVerifyTest, EcdsaVerify_Success) {
+TEST_F(SecurityVerifyTest, AkcipherEcdsaVerify_Success) {
     uint8_t sig[4] = {0};
     uint8_t tbs[4] = {0};
-    uint8_t key[4] = {0};
-    auto r = hsm_engine_pkey_ecdsa_verify(*paraRef, sig, 4, tbs, 4, key, 4, nullptr, nullptr);
+    auto r = hsm_akcipher_ecdsa_verify(*paraRef, sig, 4, tbs, 4, 1);
     EXPECT_EQ(r, EcdsaVerifyResult::E_SUCCESS);
 }
 
@@ -429,6 +425,14 @@ TEST_F(SecurityVerifyTest, CalculateHash_DigestFinalFail) {
     uint8_t arr[4] = {0x01, 0x02, 0x03, 0x04};
     auto r = calculateHash(*paraRef, "", EVP_sha256(), hash_str, arr, 4);
     EXPECT_EQ(r, 1);
+}
+
+TEST_F(SecurityVerifyTest, CalculateHash_FileModeEmptyFile) {
+    std::string path = "/tmp/ut_verify_hash_empty.bin";
+    createTempFile(path, "");
+    std::vector<uint8_t> hash_str;
+    auto r = calculateHash(*paraRef, path, EVP_sha256(), hash_str, nullptr, 0);
+    EXPECT_EQ(r, 0);
 }
 
 }  // namespace

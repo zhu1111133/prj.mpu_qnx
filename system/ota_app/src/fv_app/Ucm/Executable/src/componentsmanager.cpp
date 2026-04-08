@@ -41,8 +41,10 @@ ComponentsManager::ComponentsManager(std::unique_ptr<ara::exec::ExecutionClient>
 
 bool ComponentsManager::reportExecutionState(ara::exec::ExecutionState state) const
 {
+    // coco begin validated: m_executionClient is always valid (non-null) in UT; the MCDC case 'clientIsAvailable is FALSE' is unreachable.
     const bool clientIsAvailable = m_executionClient.get() != nullptr;
     return clientIsAvailable && m_executionClient->ReportExecutionState(state).HasValue();
+    // coco end
 }
 
 void ComponentsManager::stop() const

@@ -77,4 +77,14 @@ TEST_F(CampaignPhaseCancelTest, UpdateFinishWithNullCastStaysInDone)
     EXPECT_EQ(nextPhase, PhaseId::kIdle);
 }
 
+TEST_F(CampaignPhaseCancelTest, UpdateFinishWithDifferentResults)
+{
+    CampaignPhaseCancel phase(*paraRef, event, pkgMgr);
+    FuncUpdateResultInd ind(UpgradeResultType::kInstallFailed, 50U, "install failed", ErrorCode::ActivationFailed);
+    const auto nextPhase = phase.proc(ind);
+    EXPECT_EQ(nextPhase, PhaseId::kIdle);
+    EXPECT_EQ(dataMgr->getUpgradeResult(), UpgradeResultType::kInstallFailed);
+    EXPECT_EQ(dataMgr->getErrorCode(), ErrorCode::ActivationFailed);
+}
+
 }  // namespace

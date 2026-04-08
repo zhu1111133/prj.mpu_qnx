@@ -2,7 +2,12 @@
 
 function mk_pkg()
 {
-    export HPACK_KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/
+    if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ] && [ -n "${KMS_HPACK_KEY_PATH}" ]; then
+        export HPACK_KEY_PATH="${KMS_HPACK_KEY_PATH}"
+        echo "[KMS ON] Using KMS-derived HCK key for HSM_FW encryption"
+    else
+        export HPACK_KEY_PATH=${PART_CRYPT_KEY_PATH}/hpack/
+    fi
     export RAW_IMG_DIR=${PWD}/images/in/${HR_TARGET_MODE}/
 
     # make efusekey imgs

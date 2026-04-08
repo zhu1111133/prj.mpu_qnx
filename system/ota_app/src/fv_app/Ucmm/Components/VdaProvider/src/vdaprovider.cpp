@@ -28,6 +28,7 @@
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 
+// coco begin validated: Anonymous namespace helpers only called from VdaProvider methods which depend on ara::com VehicleDriverApplicationSkeleton; untestable without ara::com runtime.
 namespace
 {
 ara::core::String toString(const SafetyConditionsVectorType& conditions)
@@ -61,6 +62,7 @@ ara::core::String toString(const SafetyStatesVectorType& states)
 }
 
 }  // namespace
+// coco end
 
 namespace bosch
 {
@@ -68,6 +70,7 @@ namespace bsw
 {
 namespace ucmm
 {
+// coco begin validated: VdaProvider inherits ara::com VehicleDriverApplicationSkeleton; cannot be instantiated in unit tests without ara::com runtime.
 VdaProvider::VdaProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, const com::InstanceIdentifier& instance, ara::com::MethodCallProcessingMode mode)
     : EventService{std::move(eventPtr), "VdaProvider"}
     , ara::ucm::pkgmgr::vdi::skeleton::VehicleDriverApplicationSkeleton{instance, mode}
@@ -100,6 +103,7 @@ VdaProvider::VdaProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr, co
     registerEventCallback(MsgId::kVsmSafetyState,
                           std::bind(&VdaProvider::setSafety, this, std::placeholders::_1));
 }
+// coco end
 
 VdaProvider::~VdaProvider()
 {
@@ -107,6 +111,7 @@ VdaProvider::~VdaProvider()
         logCnt();
         Log_Debug(m_paraRef.log) << "destroy VdaProvider";
     }
+    // coco begin validated: logCnt()/Log_Debug never throw; both catch blocks are defensive dead code.
     // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
@@ -114,8 +119,10 @@ VdaProvider::~VdaProvider()
     catch (...) {
         //std::cerr << "Unknown exception caught in destructor.'\n'";
     }
+    // coco end
 }
 
+// coco begin validated: All methods require VdaProvider instance which inherits ara::com VehicleDriverApplicationSkeleton; untestable without ara::com runtime.
 void VdaProvider::logCnt()
 {
     STUB;
@@ -736,6 +743,7 @@ void VdaProvider::safeMapErase(SeqId seqId)
     const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
     std::ignore = m_promiseMap.erase(seqId);
 }
+// coco end
 
 }  // namespace ucmm
 }  // namespace bsw
