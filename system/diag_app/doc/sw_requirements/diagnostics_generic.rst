@@ -24,7 +24,7 @@ The following chapter describes all requirements for `system diag_app`.
    :id: REQ_SW_DIAG_GENERIC_02
    :da_safety_integrity: QM
    :derives:
-   :da_general_comment: 
+   :da_general_comment: Reviewed with PPP6KOR and VMT2KOR-systemtest team
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
