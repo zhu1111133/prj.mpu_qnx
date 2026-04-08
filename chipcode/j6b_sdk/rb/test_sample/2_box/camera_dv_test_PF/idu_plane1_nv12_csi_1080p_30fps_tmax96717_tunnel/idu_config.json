@@ -1,0 +1,43 @@
+{
+	"idu0":
+	{
+		"channel0_config":
+		{
+			"ch_en": 1,
+			"src_width": 1920,
+			"src_height": 1080,
+			"format": 8
+		},
+   "timing_config":
+		{
+			"hbp": 4002,
+			"hfp": 841,
+			"hs": 83,
+			"vbp": 545,
+			"vfp": 544,
+			"vs": 22,
+			"vfp_cnt": 0,
+			"pixel_rate": 450000
+		},
+		"outputconfig":
+		{
+			"output_mode": 0,
+			"enable": 1,
+			"panel_width": 1920,
+			"panel_height": 1080,
+			"out_format": 0,
+			"fps": 30,
+			"csi_tx_channel":
+			{
+				"enable": 1,
+				"lanes": 2,
+				"datatype": 2,
+				"mipiclk": 2800
+			},
+			"board": {
+				"board_type": 5,
+				"config": "/opt/camera_dv_test/idu_plane1_nv12_csi_1080p_30fps_tmax96717_tunnel/txser0_max96717.json"
+			}
+		}
+	}
+}

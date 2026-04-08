@@ -44,6 +44,7 @@ Int32 FileLoader::LoadFile(const char* file)
     }
 
     const auto ret = lseek(fd, 0, SEEK_END);
+    // coco begin validated: lseek() does not fail on valid file descriptors opened with O_RDONLY in normal test conditions
     if (ret != -1) {
         fl_raw_data_size_ = static_cast<uint32_t>(ret);
         fl_raw_data_ptr_ = reinterpret_cast<char*>(mmap(NULL, fl_raw_data_size_, PROT_READ, MAP_PRIVATE, fd, 0)); /*PRQA S 1024 EOF*/
@@ -53,6 +54,7 @@ Int32 FileLoader::LoadFile(const char* file)
         std::ignore = close(fd);
         return -1;
     }
+    // coco end
     std::ignore = close(fd);
 
     /* PRQA S 3080 EOF #RB_DEVIATION_PJ-W3_qacpp_3080 */

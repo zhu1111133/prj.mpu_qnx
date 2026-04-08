@@ -33,9 +33,13 @@ public:
     {
     }
 
+public:
+    static inline bool s_availableReturnFalse{false};
+
 protected:
     virtual bool available(InstanceId sid, std::shared_ptr<Proxy> proxy)
     {
+        if (s_availableReturnFalse) return false;
         m_proxyMap[sid] = std::move(proxy);
         return true;
     }

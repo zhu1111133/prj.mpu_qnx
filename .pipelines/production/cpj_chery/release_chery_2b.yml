@@ -48,7 +48,7 @@ parameters:
     displayName: Stage Configuration of Variants
     type: object
     default:
-    - name: cpj_chery
+    - name: cpj_chery_pf
       build:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
@@ -59,10 +59,10 @@ parameters:
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
-        qac_variants: ["cpj_chery_CPP"]
+        qac_variants: ["cpj_chery_pf_CPP"]
         splunk_upload: false
-        splunk_variant: "cpj_chery"
-        splunk_oem: "Chery"
+        splunk_variant: "cpj_chery_pf"
+        splunk_oem: "CHERY"
         artifactory_upload: false
       coverity:
         enabled: true
@@ -70,8 +70,8 @@ parameters:
         docker_image: default_image
         pool: onprem_pool
         splunk_upload: false
-        splunk_variant: "cpj_chery"
-        splunk_oem: "Chery"        
+        splunk_variant: "cpj_chery_pf"
+        splunk_oem: "CHERY"        
         artifactory_upload: false
       compiler_warnings:
         enabled: true
@@ -79,8 +79,8 @@ parameters:
         docker_image: default_image
         pool: default_pool
         splunk_upload: false        
-        splunk_variant: "cpj_chery"
-        splunk_oem: "Chery"        
+        splunk_variant: "cpj_chery_pf"
+        splunk_oem: "CHERY"        
         artifactory_upload: false
       doxygen:
         enabled: false
@@ -92,21 +92,21 @@ parameters:
         setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
         docker_image: default_image
         pool: default_pool
-        coverage_variants: ["coco_gcc_cpj_chery"]
-        splunk_coverage_variants: ["coco_gcc_cpj_chery"]
+        coverage_variants: ["coco_gcc_cpj_chery_pf"]
+        splunk_coverage_variants: ["coco_gcc_cpj_chery_pf"]
         splunk_upload: false
-        splunk_variant: "cpj_chery"
-        splunk_oem: "Chery"        
+        splunk_variant: "cpj_chery_pf"
+        splunk_oem: "CHERY"        
         artifactory_upload: false
       unittests:
         enabled: false
         setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
-        unittest_variants: ["ut_gcc_cpj_chery"]
+        unittest_variants: ["ut_gcc_cpj_chery_pf"]
         splunk_upload: false
-        splunk_variant: "cpj_chery"
-        splunk_oem: "Chery"        
+        splunk_variant: "cpj_chery_pf"
+        splunk_oem: "CHERY"        
         artifactory_upload: false
       taco:
         enabled: false
@@ -117,7 +117,155 @@ parameters:
         gtest:
           enabled: false
           setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
-          preset: ut_gcc_cpj_chery
+          preset: ut_gcc_cpj_chery_pf
+          target: mpc4_mcu_app_all_unit_tests
+        fast:
+          enabled: false
+
+    - name: cpj_chery_e0va
+      build:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
+        docker_image: default_image
+        pool: default_pool
+      qac:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
+        docker_image: default_image
+        pool: default_pool
+        qac_variants: ["cpj_chery_e0va_CPP"]
+        splunk_upload: false
+        splunk_variant: "cpj_chery_e0va"
+        splunk_oem: "CHERY"
+        artifactory_upload: false
+      coverity:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
+        docker_image: default_image
+        pool: onprem_pool
+        splunk_upload: false
+        splunk_variant: "cpj_chery_e0va"
+        splunk_oem: "CHERY"        
+        artifactory_upload: false
+      compiler_warnings:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
+        docker_image: default_image
+        pool: default_pool
+        splunk_upload: false        
+        splunk_variant: "cpj_chery_e0va"
+        splunk_oem: "CHERY"        
+        artifactory_upload: false
+      doxygen:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_doxygen.yml
+        docker_image: default_image
+        pool: default_pool
+      coverage:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
+        docker_image: default_image
+        pool: default_pool
+        coverage_variants: ["coco_gcc_cpj_chery_e0va"]
+        splunk_coverage_variants: ["coco_gcc_cpj_chery_e0va"]
+        splunk_upload: false
+        splunk_variant: "cpj_chery_e0va"
+        splunk_oem: "CHERY"        
+        artifactory_upload: false
+      unittests:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+        docker_image: default_image
+        pool: default_pool
+        unittest_variants: ["ut_gcc_cpj_chery_e0va"]
+        splunk_upload: false
+        splunk_variant: "cpj_chery_e0va"
+        splunk_oem: "CHERY"        
+        artifactory_upload: false
+      taco:
+        enabled: false
+        docker_image: default_image
+        pool: default_pool
+        variant: mpc4_base
+        needs_upload: false
+        gtest:
+          enabled: false
+          setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+          preset: ut_gcc_cpj_chery_e0va
+          target: mpc4_mcu_app_all_unit_tests
+        fast:
+          enabled: false
+
+    - name: cpj_chery_t18d
+      build:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
+        docker_image: default_image
+        pool: default_pool
+      qac:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
+        docker_image: default_image
+        pool: default_pool
+        qac_variants: ["cpj_chery_t18d_CPP"]
+        splunk_upload: false
+        splunk_variant: "cpj_chery_t18d"
+        splunk_oem: "CHERY"
+        artifactory_upload: false
+      coverity:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
+        docker_image: default_image
+        pool: onprem_pool
+        splunk_upload: false
+        splunk_variant: "cpj_chery_t18d"
+        splunk_oem: "CHERY"        
+        artifactory_upload: false
+      compiler_warnings:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
+        docker_image: default_image
+        pool: default_pool
+        splunk_upload: false        
+        splunk_variant: "cpj_chery_t18d"
+        splunk_oem: "CHERY"        
+        artifactory_upload: false
+      doxygen:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_doxygen.yml
+        docker_image: default_image
+        pool: default_pool
+      coverage:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
+        docker_image: default_image
+        pool: default_pool
+        coverage_variants: ["coco_gcc_cpj_chery_t18d"]
+        splunk_coverage_variants: ["coco_gcc_cpj_chery_t18d"]
+        splunk_upload: false
+        splunk_variant: "cpj_chery_t18d"
+        splunk_oem: "CHERY"        
+        artifactory_upload: false
+      unittests:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+        docker_image: default_image
+        pool: default_pool
+        unittest_variants: ["ut_gcc_cpj_chery_t18d"]
+        splunk_upload: false
+        splunk_variant: "cpj_chery_t18d"
+        splunk_oem: "CHERY"        
+        artifactory_upload: false
+      taco:
+        enabled: false
+        docker_image: default_image
+        pool: default_pool
+        variant: mpc4_base
+        needs_upload: false
+        gtest:
+          enabled: false
+          setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+          preset: ut_gcc_cpj_chery_t18d
           target: mpc4_mcu_app_all_unit_tests
         fast:
           enabled: false
@@ -157,7 +305,7 @@ stages:
     - template: /.pipelines/lib/custom/stages/build/build.yml
       parameters:
         VARIANT: ${{ variant }}
-        SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
+        SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}  
   - template: /.pipelines/lib/custom/stages/upload/upload_artifactory.yml
     parameters:
       VARIANTS: ${{ parameters.VARIANTS }}

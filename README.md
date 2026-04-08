@@ -99,7 +99,8 @@ https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/260
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_keyimage_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/secure_serial_scriptAdoptive_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_firewall_custvar_changes.patch --whitespace=nowarn
-git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes.patch  --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes_v01.patch  --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes_v02.patch  --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_firewall_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes.patch --whitespace=nowarn
 ```
@@ -124,11 +125,13 @@ git apply --directory=chipcode/j6b_sdk chipcode/j6b_sdk/boschadpter/packages/emm
 ota patches were provided in this PR:<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/335
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/991
-```
-git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/01_patch_ota_version_check_disable.patch
-git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/02_patch_ota_pkg_generation_script.patch
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1077
 
 ```sh
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/01_patch_ota_version_check_disable.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/02_patch_ota_pkg_generation_script.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/03_patch_ota_script_fix_unsigned_sec.patch
+```
 
 ## BSP V3 patches
 Patches are taken from https://inside-docupedia.bosch.com/confluence2/download/attachments/860724149/V3_patch.zip?version=1&modificationDate=1764317260292&api=v2 <br>
