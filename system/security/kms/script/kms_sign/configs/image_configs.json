@@ -16,7 +16,7 @@
         "optee": [
             "optee/debug/tee-pager_v2.bin",
             "optee/debug/tee-pager_v2.img.bin",
-            "0x43400000",
+            "0x42A00000",
             "1",
             "0",
             "0",
