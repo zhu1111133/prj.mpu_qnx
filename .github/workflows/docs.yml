@@ -292,7 +292,7 @@ jobs:
           echo "$HOME/.local/bin" >> $GITHUB_PATH # Add to PATH using GITHUB_PATH
 
       - name: Publish docs to pr-${{ github.event.pull_request.number }} (${{ matrix.variant_name }})
-        if: github.event_name == 'pull_request' && matrix.variant_name == 'ppj_fvg4'
+        if: github.event_name == 'pull_request'
         uses: bios-cr/justdocs-hosting-action@v3
         with:
           instance: mobility
@@ -307,7 +307,7 @@ jobs:
       - name: Publish docs to '${{ github.ref_name }}' (${{ matrix.variant_name }})
         uses: bios-cr/justdocs-hosting-action@v3
         id: publish_branch
-        if: github.event_name != 'pull_request' && !startsWith(github.ref, 'refs/tags/') && matrix.variant_name == 'ppj_fvg4'
+        if: github.event_name != 'pull_request' && !startsWith(github.ref, 'refs/tags/')
         with:
           instance: mobility
           tenant: codey
@@ -323,7 +323,7 @@ jobs:
       - name: Publish docs to tag '${{ github.ref_name }}' (${{ matrix.variant_name }})
         uses: bios-cr/justdocs-hosting-action@v3
         id: publish_version
-        if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/') && matrix.variant_name == 'ppj_fvg4'
+        if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/')
         with:
           instance: mobility
           tenant: codey
