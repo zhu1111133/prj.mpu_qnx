@@ -306,7 +306,7 @@ Debugger_HoL
    :da_status: approved
    :tags: SYSTEM_SECURITY_RPMB_KEY_INJECT
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
-   :verifies: REQ_SW_FV_SEC_RPMB_KEY_INJECTION_17
+   :verifies: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECTION_17
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :test_level: Software qualification test level
