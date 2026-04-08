@@ -54,19 +54,19 @@ using swupdate::per::Persistence;
 #pragma pack(1)
 #pragma pack(pop)
 
-constexpr int SMP_1KB_LEN = 1024; /**< sample send and recv data length */
-constexpr int SMP_4KB_LEN = 1024 * 4; /**< sample send and recv data length */
-constexpr int PAYLOAD_LENGTH = 4;
-constexpr int SMP_TIMEOUT_VAL = 1000; /**< sample recv timeout value */
-constexpr unsigned SMP_SLEEP_1S = 1u; /**< sample sleep 1s */
-constexpr unsigned SMP_SLEEP_10S = 10u; /**< sample sleep 10s */
-constexpr unsigned SMP_100CNT = 100u; /**< sample 100 counts */
-constexpr int SMP_CHAN_NUM = 2; /**< sample channel number */
-constexpr int SMP_THREAD_NUM_IPC = 2; /**< sample thread number */
-constexpr int SMP_THREAD_NUM_MAX = 2; /**< sample thread number */
-constexpr int SMP_ROLL_POS = 4; /**< sample rolling count position */
+constexpr Int32 SMP_1KB_LEN = 1024; /**< sample send and recv data length */
+constexpr Int32 SMP_4KB_LEN = 1024 * 4; /**< sample send and recv data length */
+constexpr Int32 PAYLOAD_LENGTH = 4;
+constexpr Int32 SMP_TIMEOUT_VAL = 1000; /**< sample recv timeout value */
+constexpr UInt32 SMP_SLEEP_1S = 1u; /**< sample sleep 1s */
+constexpr UInt32 SMP_SLEEP_10S = 10u; /**< sample sleep 10s */
+constexpr UInt32 SMP_100CNT = 100u; /**< sample 100 counts */
+constexpr Int32 SMP_CHAN_NUM = 2; /**< sample channel number */
+constexpr Int32 SMP_THREAD_NUM_IPC = 2; /**< sample thread number */
+constexpr Int32 SMP_THREAD_NUM_MAX = 2; /**< sample thread number */
+constexpr Int32 SMP_ROLL_POS = 4; /**< sample rolling count position */
 constexpr const char* SMP_CFG_FILE = "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json"; // need to be checked
-constexpr int RES_TIMEOUT_VAL = 1000; /**< recv timeout value */
+constexpr Int32 RES_TIMEOUT_VAL = 1000; /**< recv timeout value */
 
 enum class McuDiagHanderRequestSequence : UInt8
 {
@@ -187,7 +187,7 @@ static constexpr uint16_t DID_F0F2 = 0xf0f2;
 
 
     struct th_arg_t {
-        int num; // thread number
+        Int32 num; // thread number
         bool is_running; // running status
         const char *device; // ShareMeM or IPC device name
     };
@@ -229,7 +229,7 @@ private:
     // De-initializes the global IPC channels(Rx and Tx) before the application exits.
     void cleanup_ipc();
     Int32 ipc_request_response(uint8_t data[]);
-    Int32 ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int len);
+    Int32 ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, Int32 len);
 
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "McuCanFlash"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
@@ -245,14 +245,14 @@ private:
     void McudiagRequestingtoExitDownloadingModeRes( Message& msg);
     void McuProcessRID(void);
     void McuResponseRID(Message& msg);
-    uint16_t IPCRecivedDataLength;
+    uint16_t IPCRecivedDataLength{0U};
     void processService34(void);
     void processService36(void);
     void processService37(void);
     void McuProcessDID(void);
     void McuResponseDID(Message& msg);
-    uint32_t Ser34_request_size;
-    uint32_t Total_Size_recived;
+    uint32_t Ser34_request_size{0U};
+    uint32_t Total_Size_recived{0U};
     Service34_res m_Service34_res;
     Service36_res m_Service36_res;
     Service37_res m_Service37_res;
@@ -260,10 +260,10 @@ private:
     Service22_res m_Service22_res;
     McuDiagHanderRequestSequence m_diagRequestSeq{McuDiagHanderRequestSequence::kStateInit};
     McuDiagGetResultDef m_installStatus{McuDiagGetResultDef::kInstalling};
-    ErrorCode m_errorIntsallation;
+    ErrorCode m_errorIntsallation{ErrorCode::Ok};
     uint8_t m_installProgress{0};
     Vector<UInt8> data;
-    uint8_t ConvertToCustomerError(ErrorCode errorCode);
+    static uint8_t ConvertToCustomerError(ErrorCode errorCode);
     void reset();
 private:
     ComponentParameterRef& m_paraRef;
