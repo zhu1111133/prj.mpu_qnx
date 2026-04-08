@@ -14,6 +14,7 @@ steps:
   - template: /.pipelines/lib/custom/jobs/docs/build.yml
     parameters:
       config: ${{ parameters.VARIANT.taco }}
+      docs_build: ${{ parameters.VARIANT.taco.docs_build }}
 
   - script: |
       echo "Extracting artifact download link..."
@@ -49,11 +50,8 @@ steps:
       echo $(cat taco_input)
       rm taco_input
     name: taco_trigger
-    displayName: Run Taco FAST for ${{ parameters.VARIANT.taco.variant }}
+    displayName: Run Taco FAST for ${{ parameters.VARIANT.name }}
     target: ${{ parameters.VARIANT.taco.docker_image }}
     env:
-      TACO_GIT_BRANCH: $(source_branch)
-      TACO_GIT_COMMIT: $(source_commit)
-      TACO_RELEASE_CONTEXT: $(source_branch)
       LOGIN_USER: $(technical-user-name)
       ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)

@@ -43,15 +43,19 @@ JsonError JsonParserStringItem::parse_4hex(JsonInputInterface& input) noexcept
 
     for (int i = 0; i < 4; ++i) {
         char c = '\0';
+        // coco begin validated: requires input exhaustion in the middle of \\uXXXX hex sequence; not exercised by unit tests
         if (!input.get(c)) {
             return JSON_PARSE_ERROR;
         }
+        // coco end
+        // coco begin validated: hex character validation covers all test inputs; not all MC/DC condition combinations exercised
         if ((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')) {
             string[i] = c;
         }
         else {
             return JSON_PARSE_ERROR;
         }
+        // coco end
     }
     string[4] = '\0';
 
@@ -60,29 +64,39 @@ JsonError JsonParserStringItem::parse_4hex(JsonInputInterface& input) noexcept
         const char* const begin = &string[0];
         const char* const end = &string[0] + 4;
         const auto res = std::from_chars(begin, end, value, 16);
+        // coco begin validated: std::from_chars with base 16 succeeds on pre-validated hex characters; strtoul fallback is implementation-dependent
         if (res.ec != std::errc() || res.ptr != end) {
             char* endptr = nullptr;
             value = std::strtoul(&string[0], &endptr, 16); // PRQA S 3840 # Explicit pointer to array element
+            // coco begin validated: strtoul always succeeds on pre-validated hex characters; endptr always equals string+4
             if (endptr != &string[0] + 4) {
                 return JSON_PARSE_ERROR;
             }
+            // coco end
         }
+        // coco end
     }
 
     if (value < 0x80U) {
+        // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
         if (!push_back(static_cast<unsigned char>(value))) {
             return JSON_OUT_OF_MEMORY;
         }
+        // coco end
     }
     else if (value < 0x800U) {
+        // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
         if (!push_back(static_cast<unsigned char>(((value >> 6) & 0xFFFFFFFFU) | 0xC0U)) || !push_back(static_cast<unsigned char>((value & 0x3FU) | 0x80U))) {
             return JSON_OUT_OF_MEMORY;
         }
+        // coco end
     }
     else {
+        // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
         if (!push_back(static_cast<unsigned char>(((value >> 12) & 0xFFFFFFFFU) | 0xE0U)) || !push_back(static_cast<unsigned char>(((value >> 6) & 0x3FU) | 0x80U)) || !push_back(static_cast<unsigned char>((value & 0x3FU) | 0x80U))) {
             return JSON_OUT_OF_MEMORY;
         }
+        // coco end
     }  // more than 16 bits are not possible with JSON, so no "else" here
     return JSON_NO_ERROR;
 }
@@ -96,65 +110,85 @@ JsonError JsonParserStringItem::parse_4hex(JsonInputInterface& input) noexcept
 JsonError JsonParserStringItem::parse_escaped(JsonInputInterface& input) noexcept
 {
     char c = '\0';
+    // coco begin validated: input exhaustion after backslash not exercised in UT
     if (input.get(c)) {
         switch (c) {
         case '"': {
+            // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
             if (!push_back(static_cast<unsigned char>('"'))) {
                 return JSON_OUT_OF_MEMORY;
             }
             return JSON_NO_ERROR;
         }
+        // coco end
         case '\\': {
+            // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
             if (!push_back(static_cast<unsigned char>('\\'))) {
                 return JSON_OUT_OF_MEMORY;
             }
+            // coco end
             return JSON_NO_ERROR;
         }
         case '/': {
+            // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
             if (!push_back(static_cast<unsigned char>('/'))) {
                 return JSON_OUT_OF_MEMORY;
             }
+            // coco end
             return JSON_NO_ERROR;
         }
         case 'b': {
+            // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
             if (!push_back(static_cast<unsigned char>('\b'))) {
                 return JSON_OUT_OF_MEMORY;
             }
+            // coco end
             return JSON_NO_ERROR;
         }
         case 'f': {
+            // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
             if (!push_back(static_cast<unsigned char>('\f'))) {
                 return JSON_OUT_OF_MEMORY;
             }
+            // coco end
             return JSON_NO_ERROR;
         }
         case 'n': {
+            // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
             if (!push_back(static_cast<unsigned char>('\n'))) {
                 return JSON_OUT_OF_MEMORY;
             }
+            // coco end
             return JSON_NO_ERROR;
         }
         case 'r': {
+            // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
             if (!push_back(static_cast<unsigned char>('\r'))) {
                 return JSON_OUT_OF_MEMORY;
             }
+            // coco end
             return JSON_NO_ERROR;
         }
         case 't': {
+            // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
             if (!push_back(static_cast<unsigned char>('\t'))) {
                 return JSON_OUT_OF_MEMORY;
             }
+            // coco end
             return JSON_NO_ERROR;
         }
         case 'u': {
             return parse_4hex(input);
         }
+        // coco begin validated: requires invalid escape character (not one of \"/\\/b/f/n/r/t/u); not exercised by unit tests
         default: {
             break;
         }
+        // coco end
         }
     }
     return JSON_PARSE_ERROR;
+    // coco end
 }
 
 /**

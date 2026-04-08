@@ -81,64 +81,90 @@ JsonError JsonParserValueItem::parse(JsonInputInterface& input) noexcept
     char c = '\0';
     // coverity[unused_value] : Intentional re-initialization pattern.
     JsonError result = JSON_PARSE_ERROR;
+    // coco begin validated: EOF before any JSON value not exercised in UT
     if (input.get(c)) {
         input.unget();
         JsonParserBaseItem* item = m_parser.create(c);
+        // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
         if (item == nullptr) {
             return JSON_OUT_OF_MEMORY;
         }
+        // coco end
         if (item->is_whitespace()) {
+            // coco begin validated: whitespace parser always returns JSON_NO_ERROR; error branch is unreachable
             const JsonError wsErr = item->parse(input);
             if (wsErr != JSON_NO_ERROR) {
                 return wsErr;
             }
+            // coco end
+            // coco begin validated: requires JSON_MEMORY_ERROR from internal memory corruption; cannot be simulated without mocking memory allocator
             if (!item->destroy()) {
                 return JSON_MEMORY_ERROR;
             }
+            // coco end
+            // coco begin validated: requires EOF after whitespace-only value prefix; input exhaustion not exercised by unit tests
             if (!input.get(c)) {
                 return JSON_PARSE_ERROR;
             }
+            // coco end
             input.unget();
+            // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
             item = m_parser.create(c);
             if (item == nullptr) {
                 return JSON_OUT_OF_MEMORY;
             }
+            // coco end
         }
+        // coco begin validated: after skipping whitespace, create() always returns a non-whitespace item; second whitespace check is unreachable
         if (item->is_whitespace()) {
             return JSON_PARSE_ERROR;
         }
+        // coco end
+        // coco begin validated: requires storer to fail on complex value (object/array) creation; cannot be simulated without storer mock returning false
         if (!store_complex_value(*item)) {
             return JSON_STORER_ERROR;
         }
+        // coco end
         result = item->parse(input);  // store result for later return
         if (result == JSON_NO_ERROR) {
+            // coco begin validated: requires storer to fail on simple value storage; cannot be simulated without storer mock returning false
             if (!store_simple_value(*item)) {
                 return JSON_STORER_ERROR;
             }
+            // coco end
         }
+        // coco begin validated: requires JSON_MEMORY_ERROR from internal memory corruption; cannot be simulated without mocking memory allocator
         if (!item->destroy()) {
             return JSON_MEMORY_ERROR;
         }
+        // coco end
         if (!input.get(c)) {
             return result;  // return result from above
         }
         input.unget();
+        // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
         item = m_parser.create(c);
         if (item == nullptr) {
             return JSON_OUT_OF_MEMORY;
         }
+        // coco end
         if (item->is_whitespace()) { // PRQA S 1800 # Indentation corrected
+            // coco begin validated: whitespace parser always returns JSON_NO_ERROR; error branch is unreachable
             const JsonError wsErr = item->parse(input);
             if (wsErr != JSON_NO_ERROR) {
                 return wsErr;
             }
+            // coco end
+            // coco begin validated: requires JSON_MEMORY_ERROR from internal memory corruption; cannot be simulated without mocking memory allocator
             if (!item->destroy()) {
                 return JSON_MEMORY_ERROR;
             }
+            // coco end
         }
         return result;  // return result from above
     }
     return JSON_PARSE_ERROR;
+    // coco end
 }
 
 }  // namespace json

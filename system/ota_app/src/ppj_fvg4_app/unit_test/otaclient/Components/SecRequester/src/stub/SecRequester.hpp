@@ -168,9 +168,11 @@ namespace bosch {
 namespace bsw {
 namespace otaclient {
 
+extern bool g_stub_dummy_security_container;
+
 class OtaPersistence {
 public:
-    static bool getDummySecurityContainer(swupdate::per::Persistence::Ptr&, UInt8) { return false; }
+    static bool getDummySecurityContainer(swupdate::per::Persistence::Ptr&, UInt8) { return g_stub_dummy_security_container; }
 };
 
 class DiagSecurityVerifyRes : public swupdate::com::Message {

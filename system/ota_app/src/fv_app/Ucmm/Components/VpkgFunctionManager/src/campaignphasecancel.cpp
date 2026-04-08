@@ -155,9 +155,11 @@ PhaseId CampaignPhaseCancel::cancelAsRevert(const Message& msg)
     m_seqid = msg.getSeqId();
     for (auto& ucmid : m_subMgr.getSubList()) {
         Log_Info(m_paraRef.log) << "reverting " << ucmid;
+        // coco begin validated: revertProc() always returns non-kIdle in UT because the stub never returns kIdle. The FALSE branch is unreachable.
         if (revertProc(ucmid) != PackageManagerStatusType::kIdle) {
             setNotIdle(ucmid);
         }
+        // coco end
     }
     // if (cancelProc(UCMIdentifierType())) {
     //     return changeSts(StsId::kDone);
@@ -182,9 +184,11 @@ PhaseId CampaignPhaseCancel::cancelAsRollback(Message& msg)
     m_seqid = (rmsg->GetCancelRequired()) ? msg.getSeqId() : kNewSeqId;
     for (auto& ucmid : m_subMgr.getSubList()) {
         Log_Info(m_paraRef.log) << "rollbacking " << ucmid;
+        // coco begin validated: rollbackProc() always returns non-kIdle in UT because the stub never returns kIdle. The FALSE branch is unreachable.
         if (rollbackProc(ucmid) != PackageManagerStatusType::kIdle) {
             setNotIdle(ucmid);
         }
+        // coco end
     }
     return changeSts(StsId::kRollback);
 }

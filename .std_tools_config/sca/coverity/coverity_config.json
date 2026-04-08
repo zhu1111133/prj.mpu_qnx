@@ -67,13 +67,31 @@
       "COVERITY_COMMIT_STREAM": "cpj_gwm",
       "COVERITY_PROJECT_PATH": "./build/cpj_gwm/coverity"
     },
-  "cpj_chery": {
-      "COMPILE_COMMANDS_JSON": "./build/cpj_chery/compile_commands_combined.json",
+  "cpj_chery_pf": {
+      "COMPILE_COMMANDS_JSON": "./build/cpj_chery_pf/compile_commands_combined.json",
       "USE_COMPILE_COMMANDS_JSON": "true",
       "COMPILER_LIST": [
         "--compiler qcc --comptype qnxcc --template"
       ],
-      "COVERITY_COMMIT_STREAM": "cpj_chery",
-      "COVERITY_PROJECT_PATH": "./build/cpj_chery/coverity"
+      "COVERITY_COMMIT_STREAM": "cpj_chery_pf",
+      "COVERITY_PROJECT_PATH": "./build/cpj_chery_pf/coverity"
+    },
+  "cpj_chery_e0va": {
+      "COMPILE_COMMANDS_JSON": "./build/cpj_chery_e0va/compile_commands_combined.json",
+      "USE_COMPILE_COMMANDS_JSON": "true",
+      "COMPILER_LIST": [
+        "--compiler qcc --comptype qnxcc --template"
+      ],
+      "COVERITY_COMMIT_STREAM": "cpj_chery_e0va",
+      "COVERITY_PROJECT_PATH": "./build/cpj_chery_e0va/coverity"
+    },
+  "cpj_chery_t18d": {
+      "COMPILE_COMMANDS_JSON": "./build/cpj_chery_t18d/compile_commands_combined.json",
+      "USE_COMPILE_COMMANDS_JSON": "true",
+      "COMPILER_LIST": [
+        "--compiler qcc --comptype qnxcc --template"
+      ],
+      "COVERITY_COMMIT_STREAM": "cpj_chery_t18d",
+      "COVERITY_PROJECT_PATH": "./build/cpj_chery_t18d/coverity"
     }
 }

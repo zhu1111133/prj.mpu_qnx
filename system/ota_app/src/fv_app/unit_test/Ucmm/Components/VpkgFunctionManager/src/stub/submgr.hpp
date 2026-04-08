@@ -53,6 +53,7 @@ public:
 
     void clearSwpsInfo() {}
     void clearSwClustersInfo() {}
+    void clearSubList() { m_subList.clear(); }
 
 private:
     ComponentParameterRef& m_paraRef;
