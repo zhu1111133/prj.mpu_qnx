@@ -14,9 +14,9 @@ class pdx:
         #find the OTA package file with the .zip extension from the odxFilePath
         ota_zip_path = self.findOtaPackage(odxFilePath)
 
-        # calculate sha1 checksum of the ota_zip_path
-        checksumValue = checksum.sha1(ota_zip_path)
-        print(f"SHA1 Checksum: {checksumValue}")
+        # calculate sha256 checksum of the ota_zip_path
+        checksumValue = checksum.sha256(ota_zip_path)
+        print(f"SHA256 Checksum: {checksumValue}")
 
         # get sizes of files in the zip
         total_uncomp, total_comp = self.getZipSizes(ota_zip_path)
