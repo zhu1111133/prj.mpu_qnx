@@ -9,10 +9,11 @@ steps:
   - bash: |
       set -eo pipefail
 
-      # Use the standard Conan 2 home so compile_commands.json paths remain under $HOME/.conan2
-      # and the existing AGENT_CONTAINER_HOME sed replacement continues to work unchanged.
-      CONAN2_HOME="$HOME/.conan2"
-      mkdir -p "${CONAN2_HOME}"
+      # Cache is stored under Pipeline.Workspace which is accessible by the host agent.
+      # A symlink $HOME/.conan2 -> cache dir is created AFTER restore so Conan and all
+      # compile_commands.json paths continue to resolve under $HOME/.conan2 unchanged.
+      CONAN2_CACHE_DIR="$(Pipeline.Workspace)/.conan2"
+      mkdir -p "${CONAN2_CACHE_DIR}"
 
       if [ "$(CONAN_CACHE_SCOPE)" = "build" ]; then
         CACHE_SCOPE_KEY="$(Build.BuildId)"
@@ -23,10 +24,9 @@ steps:
       BRANCH_KEY="$(source_branch)"
       BRANCH_KEY="${BRANCH_KEY//\//_}"
 
-      echo "##vso[task.setvariable variable=CONAN2_HOME_PATH]${CONAN2_HOME}"
       echo "##vso[task.setvariable variable=CONAN_CACHE_SCOPE_KEY]${CACHE_SCOPE_KEY}"
       echo "##vso[task.setvariable variable=CONAN_CACHE_BRANCH_KEY]${BRANCH_KEY}"
-      echo "[INFO] CONAN2 home (cache path): ${CONAN2_HOME}"
+      echo "[INFO] CONAN2 cache dir (Pipeline.Workspace): ${CONAN2_CACHE_DIR}"
       echo "[INFO] CONAN cache scope key: ${CACHE_SCOPE_KEY}"
       echo "[INFO] CONAN cache branch key: ${BRANCH_KEY}"
     displayName: Prepare Conan2 cache variables
@@ -39,7 +39,22 @@ steps:
         conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CONAN_CACHE_SCOPE_KEY)
         conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)"
         conan2 | "$(Agent.OS)"
-      path: $(CONAN2_HOME_PATH)
+      path: $(Pipeline.Workspace)/.conan2
       cacheHitVar: CONAN_CACHE_RESTORED
     condition: eq(variables.USE_CACHE, 'true')
     continueOnError: true
+
+  - bash: |
+      set -eo pipefail
+      CONAN2_CACHE_DIR="$(Pipeline.Workspace)/.conan2"
+      # Remove any existing $HOME/.conan2 (file or dir) and replace with a symlink.
+      # This makes Conan write to Pipeline.Workspace while all paths appear as $HOME/.conan2.
+      if [ -L "$HOME/.conan2" ] && [ "$(readlink "$HOME/.conan2")" = "${CONAN2_CACHE_DIR}" ]; then
+        echo "[INFO] Symlink already correct: $HOME/.conan2 -> ${CONAN2_CACHE_DIR}"
+      else
+        rm -rf "$HOME/.conan2"
+        ln -s "${CONAN2_CACHE_DIR}" "$HOME/.conan2"
+        echo "[INFO] Created symlink: $HOME/.conan2 -> ${CONAN2_CACHE_DIR}"
+      fi
+    displayName: Symlink $HOME/.conan2 to Pipeline.Workspace cache
+    condition: eq(variables.USE_CACHE, 'true')
