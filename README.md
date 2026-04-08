@@ -212,6 +212,15 @@ Compile in devcontainer and build SW from root
 ./build.sh -P cpj_isuzu
 ```
 
+#### cpj_chery variant
+Compile in devcontainer and build SW from root
+
+```sh
+./build.sh -P cpj_chery -v pf
+./build.sh -P cpj_chery -v e0va
+./build.sh -P cpj_chery -v t18d
+```
+
 # How to switch to conan1 version in MPU:
 
 By Default Conan2 is available as part of MPU Dev-container, if Conan1 is needed then use below command to switch the version
@@ -224,14 +233,6 @@ Compile in devcontainer and build SW from root
 
 ```sh
 ./build.sh -P cpj_byd
-```
-
-
-#### cpj_chery variant
-Compile in devcontainer and build SW from root
-
-```sh
-./build.sh -P cpj_chery
 ```
 
 # To build SDK compilation (executing from root of repository)
