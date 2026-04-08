@@ -145,7 +145,7 @@ jobs:
           fi
           # Convert the final list to a valid JSON array string
           JSON_ARRAY='["'${REQUIRED_BUILDS//,/"\, "}'"]'
-          
+
           echo "Determined builds: $REQUIRED_BUILDS"
           echo "builds=$JSON_ARRAY" >> $GITHUB_OUTPUT
 
@@ -233,8 +233,8 @@ jobs:
           cd /workspaces && ./tools/docs/generate_sphinx_doc.sh ${BUILD_FLAG} &&\
           rm -rf generated &&\
           rm ~/.netrc"
-        env:
-          BUILD_FLAG: ${{ env.BUILD_FLAG }}
+        # env:
+        #   BUILD_FLAG: ${{ env.BUILD_FLAG }}
 
       - name: Setup Kafka Environment
         if: inputs.publish_to_kafka == true
