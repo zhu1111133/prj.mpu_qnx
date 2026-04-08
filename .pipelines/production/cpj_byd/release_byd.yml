@@ -29,29 +29,21 @@ variables:
   - group: kafka-credentials
   - template: /.pipelines/vars/global_variables.yml
   - template: /.pipelines/vars/containers.yml
-
-resources:
-  containers:
-    - container: default_image
-      image: "${{variables.buildContainer}}"
-      endpoint: bdc-artifactory-02-docker-registry
-      env:
-        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
-        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
-        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
-
-  repositories:
-    - repository: FASTPipelineTemplates
-      type: githubenterprise
-      name: FASTDX/fast-az-pipelines-templates
-      endpoint: bdc-github
-      ref: refs/heads/feature/taco-inline
+  - name: artifactory_base_path
+    ${{ if eq(parameters.upload_release, true) }}:
+      value: $(artifactory_dev_base_path)
+    ${{ else }}:
+      value: $(artifactory_temp_base_path)
 
 parameters:
   - name: sw_release_version
     type: string
     default: 'CPJ_BYD'
-  
+
+  - name: upload_release
+    type: boolean
+    default: false
+
   - name: VARIANTS
     displayName: Stage Configuration of Variants
     type: object
@@ -125,7 +117,18 @@ parameters:
           preset: ut_gcc_cpj_byd
           target: mpc4_mcu_app_all_unit_tests
         fast:
-          enabled: false       
+          enabled: false   
+
+resources:
+  containers:
+    - container: default_image
+      image: "${{variables.buildContainer}}"
+      endpoint: bdc-artifactory-02-docker-registry
+      env:
+        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
+
 stages:
   - stage: upload_release_version
     displayName: 'Store and Publish Release Version'
