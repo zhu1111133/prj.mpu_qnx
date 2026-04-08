@@ -36,17 +36,11 @@ file(GLOB_RECURSE PLATFORM "${EXECUTION_TARGET_PREFIX}/ExecutionManifest/*.arxml
 file(GLOB_RECURSE PERSISTENCY_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/persistency_manager/arxml/*.arxml")
 file(GLOB_RECURSE M_BASE  "${EXECUTION_TARGET_PREFIX}/machine_manifest/*.arxml")
 
-#file(GLOB_RECURSE DIAG_APP "${EXECUTION_TARGET_PREFIX}/executable/diag_app/Components/*.arxml")
 file(GLOB_RECURSE DIAG_APP "${EXECUTION_TARGET_PREFIX}/executable/diag_app/*.arxml")
-
 file(GLOB_RECURSE ARACOM_GW "${EXECUTION_TARGET_PREFIX}/executable/aracom_gw/Components/*.arxml")
-
 file(GLOB_RECURSE OTA_CLIENT "${EXECUTION_TARGET_PREFIX}/executable/ota_app/ota_client/*.arxml")
-
 file(GLOB_RECURSE PKG_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/ota_app/pkg_manager/*.arxml")
-
 file(GLOB_RECURSE VPKG_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/ota_app/vpkg_manager/*.arxml")
-
 file(GLOB_RECURSE STM_APP "${EXECUTION_TARGET_PREFIX}/executable/stm_app/*.arxml")
 
 #remove all arxml files from stm-aap-state-manager-project
