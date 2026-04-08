@@ -44,19 +44,3 @@ steps:
     condition: eq(variables.USE_CACHE, 'true')
     continueOnError: true
 
-  - bash: |
-      set -eo pipefail
-      CONAN2_CACHE_DIR="$(Pipeline.Workspace)/.conan2"
-      # Remove any existing $HOME/.conan2 (file or dir) and replace with a symlink.
-      # This makes Conan write to Pipeline.Workspace while all paths appear as $HOME/.conan2.
-      if [ -L "$HOME/.conan2" ] && [ "$(readlink "$HOME/.conan2")" = "${CONAN2_CACHE_DIR}" ]; then
-        echo "[INFO] Symlink already correct: $HOME/.conan2 -> ${CONAN2_CACHE_DIR}"
-      else
-        rm -rf "$HOME/.conan2"
-        ln -s "${CONAN2_CACHE_DIR}" "$HOME/.conan2"
-        echo "[INFO] Created symlink: $HOME/.conan2 -> ${CONAN2_CACHE_DIR}"
-        ls -la "$HOME/.conan2"
-      fi
-    displayName: Symlink $HOME/.conan2 to Pipeline.Workspace cache
-    target: host
-    condition: eq(variables.USE_CACHE, 'true')

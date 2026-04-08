@@ -90,6 +90,8 @@ variables:
     value: true
 
 # Variables for determining CONAN environment
+  - name: CONAN_HOME
+    value: $(Pipeline.Workspace)/.conan2
   - name: CONAN_CACHE_SCOPE
     value: daily
   - name: CONAN_USER_HOME

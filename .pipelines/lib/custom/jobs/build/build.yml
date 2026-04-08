@@ -37,7 +37,6 @@ steps:
 - ${{ if eq(parameters.VARIANT.name, 'ppj_fvg4') }}:
   - bash: |
       set -exo pipefail
-      export CONAN_HOME="${HOME}/.conan2"
       conan profile detect --force
       conan install $(Build.Repository.LocalPath) -pr:h $(Build.Repository.LocalPath)/tools/conan/profiles/ppj_fvg4_neutrino_armv8_qcc122_debug -of $(Build.Repository.LocalPath)/_build_conan_cache_ppj_fvg4
       conan install $(Build.Repository.LocalPath) -pr:h $(Build.Repository.LocalPath)/tools/conan/profiles/neutrino_armv8_qcc122_debug -of $(Build.Repository.LocalPath)/_build_conan_cache_neutrino
@@ -102,11 +101,10 @@ steps:
 - bash: |
     set -exo pipefail
     # Search and replace in all compile_commands.json files in the chipcode directory
-    container_user=$(whoami)
     find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
       echo "Processing: $file"
       sed -i "s|.dir/*$(Build.Repository.LocalPath)|###TEMP###|g; s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g; s|###TEMP###|.dir$(Build.Repository.LocalPath)|g" "$file"
-      sed -i "s|/home/${container_user}|AGENT_CONTAINER_HOME|g" "$file"
+      sed -i "s|${CONAN_HOME}|AGENT_CONAN_HOME|g" "$file"
     done
   displayName: Replace current agent directory in compile_commands.json boschadpter components with placeholder
   continueOnError: true
