@@ -12,8 +12,9 @@ namespace ara {
 namespace diag {
 namespace swc1 {
 
-SecurityAccessAppl::SecurityAccessAppl( ara::core::String context )
-   : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl1")),
+// PRQA S 2009 # context passed by const reference - cannot use Span/StringView here as SecurityAccess requires String
+SecurityAccessAppl::SecurityAccessAppl( const ara::core::String& context )
+   : SecurityAccess{ara::core::InstanceSpecifier(context + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl1")},
      m_OEMSeed{},
      m_OEMKey{}
 {
@@ -31,20 +32,20 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
    
    ara::core::Promise<ara::core::Span<std::uint8_t>, ara::core::ErrorCode> promise {};
 
-   const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_01;
+   const uint8_t subfunc_to_request = diagapp::SEC_LEVEL1_SUBFUN_01;
    std::vector<uint8_t> request_msg;
    
-   request_msg.push_back(SID_SECURITY_ACCESS);
+   request_msg.push_back(diagapp::SID_SECURITY_ACCESS);
    request_msg.push_back(static_cast<uint8_t>(subfunc_to_request));
 
-   std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-   const int32_t result = ipc_diag_request_response(request_msg, response_msg);
+   std::vector<uint8_t> response_msg(diagapp::MAX_RESP_BUFFER_SIZE); 
+   const int32_t result = diagapp::ipc_diag_request_response(request_msg, response_msg);
 
-   m_OEMSeed.assign(&response_msg[ARRAY_INDEX_2], &response_msg[ARRAY_INDEX_2 + SEEDKEY_LENGTH]);
+   m_OEMSeed.assign(&response_msg[diagapp::ARRAY_INDEX_2], &response_msg[diagapp::ARRAY_INDEX_2 + SEEDKEY_LENGTH]);
 
-   ara::core::Span<std::uint8_t> getSeed_output( m_OEMSeed.data(), m_OEMSeed.size() );
+   const ara::core::Span<std::uint8_t> getSeed_output( m_OEMSeed.data(), m_OEMSeed.size() );
    
-   if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS)
+   if (result > 0 && response_msg[diagapp::ARRAY_INDEX_0] == diagapp::POS_RESP_SECURITY_ACCESS)
    {
       promise.set_value(getSeed_output);
    } 
@@ -67,22 +68,22 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
    ara::core::Promise<KeyCompareResultType, ara::core::ErrorCode> promise {};
 
    // Unlocking the server
-   const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_02;
+   const uint8_t subfunc_to_request = diagapp::SEC_LEVEL1_SUBFUN_02;
    std::vector<uint8_t> request_msg;
-   std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
+   std::vector<uint8_t> response_msg(diagapp::MAX_RESP_BUFFER_SIZE);
 
-   request_msg.push_back(SID_SECURITY_ACCESS);
+   request_msg.push_back(diagapp::SID_SECURITY_ACCESS);
    request_msg.push_back(subfunc_to_request);
    static_cast<void>(request_msg.insert(request_msg.cend(),&key[0],&key[SEEDKEY_LENGTH]));
 
-   const int32_t result = ipc_diag_request_response(request_msg, response_msg);
+   const int32_t result = diagapp::ipc_diag_request_response(request_msg, response_msg);
 
-   if ((result > 0) && (response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS) && (response_msg[ARRAY_INDEX_1] == subfunc_to_request))
+   if ((result > 0) && (response_msg[diagapp::ARRAY_INDEX_0] == diagapp::POS_RESP_SECURITY_ACCESS) && (response_msg[diagapp::ARRAY_INDEX_1] == subfunc_to_request))
    {
       promise.set_value( KeyCompareResultType::kKeyValid );
    }
-   else if ((result > 0) && (response_msg[ARRAY_INDEX_0] == NEG_RESP) && (response_msg[ARRAY_INDEX_1] == SID_SECURITY_ACCESS) 
-            && (response_msg[ARRAY_INDEX_2] == SEC_NRC_INVALID_KEY))
+   else if ((result > 0) && (response_msg[diagapp::ARRAY_INDEX_0] == diagapp::NEG_RESP) && (response_msg[diagapp::ARRAY_INDEX_1] == diagapp::SID_SECURITY_ACCESS) 
+            && (response_msg[diagapp::ARRAY_INDEX_2] == diagapp::SEC_NRC_INVALID_KEY))
    {
       promise.set_value( KeyCompareResultType::kKeyInvalid );
    }

@@ -38,14 +38,17 @@ class DID_2700 : public DataIdentifier_2700 {
 public:
     explicit DID_2700(const ara::core::StringView& root_ctx);
 
-    using ara::diag::GenericDataIdentifier::Read; // unhide overloads into derived scope
+    // unhide overloads into derived scope
+    using ara::diag::GenericDataIdentifier::Read;
+    using ara::diag::GenericDataIdentifier::Write; 
 
     ara::core::Future<DataIdentifier_2700::Output> Read(
         const ara::diag::MetaInfo& meta_info,
         ara::diag::CancellationHandler cancellation_handler) override;
 
+    // PRQA S 2120 4 # Write override hides base overloads; using directive above unhides them
     ara::core::Future<void> Write(
-        DFL_2700_DataType value1,
+        DFL_2700_DataType value,
         const ara::diag::MetaInfo& meta_info,
         ara::diag::CancellationHandler cancellation_handler) override;
 };
@@ -54,12 +57,15 @@ class DID_F062 : public DataIdentifier_F062 {
 public:
     explicit DID_F062(const ara::core::StringView& root_ctx);
 
-    using ara::diag::GenericDataIdentifier::Read; // unhide overloads into derived scope
-
+    // unhide overloads into derived scope
+    using ara::diag::GenericDataIdentifier::Read;
+    using ara::diag::GenericDataIdentifier::Write; 
+    
     ara::core::Future<DataIdentifier_F062::Output> Read(
         const ara::diag::MetaInfo& meta_info,
         ara::diag::CancellationHandler cancellation_handler) override;
 
+    // PRQA S 2120 4 # Write override hides base overloads; using directive above unhides them
     ara::core::Future<void> Write(
         std::uint8_t value,
         const ara::diag::MetaInfo& meta_info,
