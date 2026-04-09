@@ -68,10 +68,6 @@
 							"size": "320",
 							"format": "I16s",
 							"array": {
-								"recovery": {
-									"part_offset": "{part_offset}",
-									"part_name": "recovery"
-								},
 								"keystorage": {
 									"part_offset": "{part_offset}",
 									"part_name": "keystorage"
