@@ -74,11 +74,10 @@ steps:
 
   - checkout: ${{ parameters.repo }}
     clean: ${{ parameters.clean }}
-    lfs: ${{ parameters.lfs }}
+    lfs: false  # LFS smudge skipped during checkout; git lfs pull runs separately below
     path: ${{ parameters.path }}
     submodules: ${{ parameters.submodules }}
     fetchFilter: blob:none
-    # fetchFilter: tree:0  # WARNING: treeless checkout will break LFS
     fetchDepth: ${{ parameters.fetchDepth }}
     condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false))
 
@@ -92,6 +91,16 @@ steps:
       GITHUB_USERNAME: $(technical-user-name)
       GITHUB_TOKEN: $(technical-user-token-github)
 
+  - ${{ if eq(parameters.lfs, true) }}:
+    - bash: |
+        set -exo pipefail
+        git lfs install --local
+        git lfs pull
+      displayName: Fetch LFS objects
+      condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false))
+      env:
+        GITHUB_USERNAME: $(technical-user-name)
+        GITHUB_TOKEN: $(technical-user-token-github)
 
   - bash: |
       if [[ -z "${SYSTEM_PULLREQUEST_TARGETBRANCH}" ]]; then
