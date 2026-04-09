@@ -34,8 +34,6 @@ steps:
       key: 'conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CONAN_CACHE_SCOPE_KEY) | conanfile.py | tools/conan/profiles/neutrino_armv8_qcc122_debug | tools/conan/profiles/ppj_fvg4_neutrino_armv8_qcc122_debug | $(CACHE_VERSION)'
       restoreKeys: |
         conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CONAN_CACHE_SCOPE_KEY)
-        conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)"
-        conan2 | "$(Agent.OS)"
       path: $(Pipeline.Workspace)/.conan2
       cacheHitVar: CONAN_CACHE_RESTORED
     condition: eq(variables.USE_CACHE, 'true')
