@@ -110,9 +110,9 @@ steps:
       fi
 
       if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
-        git fetch --deepen=100 origin $TARGET_BRANCH --unshallow --no-recurse-submodules
+        git fetch --deepen=10 origin $TARGET_BRANCH --unshallow --no-recurse-submodules
       else
-        git fetch --deepen=100 origin $TARGET_BRANCH --no-recurse-submodules
+        git fetch --deepen=10 origin $TARGET_BRANCH --no-recurse-submodules
       fi
 
       git diff origin/$TARGET_BRANCH HEAD --name-only -- "*.c" "*.h" "*.cpp" "*.hpp" "*.inl" > $(Build.Repository.LocalPath)/build/compiler_for_files.txt

@@ -17,7 +17,8 @@ steps:
       mkdir -p "${CONAN2_CACHE_DIR}"
       mkdir -p "${CCACHE_CACHE_DIR}"
 
-      CACHE_SCOPE_KEY="$(date +%Y%m%d)"
+      CACHE_SCOPE_KEY="$(date +%Y%m%d)"  # daily scope for Conan2
+      CCACHE_SCOPE_KEY="$(date +%Y%m%d_%H)$(( $(date +%-M) / 30 ))"  # 30-min scope for ccache (testing)
 
       BRANCH_KEY="$(source_branch)"
       BRANCH_KEY="${BRANCH_KEY//\//_}"
@@ -28,11 +29,13 @@ steps:
       echo "##vso[task.setvariable variable=CCACHE_BASEDIR]$(Build.SourcesDirectory)"
       echo "##vso[task.setvariable variable=CCACHE_SLOPPINESS]time_macros,include_file_mtime,include_file_ctime,file_stat_matches,pch_defines"
       echo "##vso[task.setvariable variable=CONAN_CACHE_SCOPE_KEY]${CACHE_SCOPE_KEY}"
+      echo "##vso[task.setvariable variable=CCACHE_SCOPE_KEY]${CCACHE_SCOPE_KEY}"
       echo "##vso[task.setvariable variable=CONAN_CACHE_BRANCH_KEY]${BRANCH_KEY}"
       echo "[INFO] CONAN_HOME: ${CONAN2_CACHE_DIR}"
       echo "[INFO] CCACHE_DIR: ${CCACHE_CACHE_DIR}"
       echo "[INFO] CCACHE_BASEDIR: $(Build.SourcesDirectory)"
-      echo "[INFO] Cache scope key: ${CACHE_SCOPE_KEY}"
+      echo "[INFO] Cache scope key (conan): ${CACHE_SCOPE_KEY}"
+      echo "[INFO] Cache scope key (ccache): ${CCACHE_SCOPE_KEY}"
       echo "[INFO] Cache branch key: ${BRANCH_KEY}"
     displayName: Prepare build cache variables
 
@@ -50,11 +53,9 @@ steps:
   - task: Cache@2
     displayName: Cache - ccache
     inputs:
-      key: 'ccache | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CONAN_CACHE_SCOPE_KEY) | $(CACHE_VERSION)'
+      key: 'ccache_mpu | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CCACHE_SCOPE_KEY) | $(Build.BuildId) | $(CACHE_VERSION)'
       restoreKeys: |
-        ccache | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CONAN_CACHE_SCOPE_KEY)
-        ccache | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)"
-        ccache | "$(Agent.OS)"
+        ccache_mpu | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CCACHE_SCOPE_KEY)
       path: $(Pipeline.Workspace)/.ccache
       cacheHitVar: CCACHE_CACHE_RESTORED
     condition: eq(variables.USE_CACHE, 'true')
