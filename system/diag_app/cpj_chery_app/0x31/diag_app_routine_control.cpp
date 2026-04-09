@@ -224,6 +224,8 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         }
         case RID_4085:
         {
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
+            #if 0 // TBD, should request by CAN
             const std::vector<std::uint8_t> reqData{requestData.begin(), requestData.end()};
             ara::diag::GenericRoutine::OperationOutput operationOutput{};
             std::vector<std::uint8_t> response_data(6, 0x00U);
@@ -272,15 +274,18 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 
             operationOutput.responseData.assign(response_data.begin(), response_data.end());
             promise.set_value(operationOutput);
+            #endif
 
             break;
         }
         case RID_4086:
         {
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
+            #if 0 // TBD, should request by CAN
             ara::diag::GenericRoutine::OperationOutput operationOutput{};
             std::vector<std::uint8_t> response_data(1, 0x00U);
 
-            char master_slave_request = ((requestData[0] & 0x01U) != 0) ? 0x01U : 0x00U;
+            char master_slave_request = ((requestData[0] & 0x01U) != 0) ? '1' : '0';
             std::cout << "request master slave: " << static_cast<int>(master_slave_request) << std::endl;
 
             int master_slave_request_ret = set_Master_Slave(master_slave_request);
@@ -298,10 +303,14 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             operationOutput.responseData.assign(response_data.begin(), response_data.end());
             promise.set_value(operationOutput);
 
+            #endif
+
             break;
         }
         case RID_4087:
         {
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
+            #if 0 // TBD, should request by CAN
             const std::vector<std::uint8_t> reqData{requestData.begin(), requestData.end()};
             ara::diag::GenericRoutine::OperationOutput operationOutput{};
             std::vector<std::uint8_t> response_data(2, 0x00U);
@@ -345,6 +354,8 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 
             operationOutput.responseData.assign(response_data.begin(), response_data.end());
             promise.set_value(operationOutput);
+
+            #endif
 
             break;
         }
