@@ -76,9 +76,9 @@ jobs:
           elif [[ "${{ github.event_name }}" == "push" ]]; then
             BASE_REF="${{ github.event.before }}"
           else
-            # For non-PR/Push events (e.g., schedule), default to building only 'platform'.
-            echo "Non-PR/Push event detected. Defaulting to 'platform'."
-            REQUIRED_BUILDS="platform"
+            # For scheduled events, build all variants.
+            echo "Non-PR/Push event detected. Building all variants."
+            REQUIRED_BUILDS="ppj_fvg4,isuzu,msil,nissan,byd,gwm,chery,jetour,platform"
           fi
 
           # 1. Get list of changed files and filter ONLY documentation content files.
