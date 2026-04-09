@@ -29,7 +29,7 @@ namespace security_app {
 // Global variables for key id, key length, and last RPMB response
 uint8_t keyid = 0;
 uint16_t key_len = 0;
-uint8_t g_respRPMB = 0xFF;
+uint8_t g_respRPMB = static_cast<uint8_t>(KeyInjectHandle::E_rpmb_keyinject_ret_value::E_RESP_PENDING);
 
 // Map result from key store API to internal return value
 KeyInjectHandle::E_rpmb_keyinject_ret_value KeyInjectHandle::InjectKeyResult(int64_t f_key_result)
@@ -124,8 +124,6 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
         return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RPMB_ERR_MALLOC);
     }
     memset(key_meta_data, 0, sizeof(hb_key_meta_data) + f_key_size);
-    if( TEE_TYPE_AES == std::get<0>( KeyList.at(keyid)))
-    {
         key_meta_data->version     = 0xbadbeef;
         key_meta_data->key_src     = 0;
         key_meta_data->export_type = 0;
@@ -145,7 +143,7 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
         }
 
         // Step 2: Read the device-KEK-encrypted out of TEE via hb_st_skey_read.
-        const uint8_t readbuf_len = 96u; //minimum length required for AES256 key
+        const uint16_t readbuf_len = 2048u; //encrypted key length
         char read_buf[readbuf_len];
         int64_t enc_len = hb_st_skey_read(key_ser, read_buf, sizeof(read_buf));
         std::cout<<"encrypted key len is " <<enc_len<<std::endl;
@@ -176,26 +174,6 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
 
         hb_res = hb_st_key_store(key_file_name.c_str(), enc_meta_data);
         free(enc_meta_data);
-    }
-    else{
-    // Fill key metadata fields
-        key_meta_data->version = 0xbadbeef;
-        key_meta_data->key_src = 0;
-        key_meta_data->export_type = 0;
-        key_meta_data->key_workspace = 0; // HSM
-        key_meta_data->keydata_len = f_key_size;
-        key_meta_data->data_type = 0;
-        key_meta_data->key_type = std::get<0>(KeyList.at(keyid));
-        key_meta_data->keysize = std::get<2>(KeyList.at(keyid));
-        key_meta_data->digest_len = 0;
-        key_meta_data->store_mode = SECURE_STORAGE_PRIVATE_RPMB;
-        key_meta_data->key_st_type = 0b00000;
-        // Copy key payload
-        memcpy(key_meta_data->payload, f_key_payload, f_key_size);
-        hb_res = hb_st_key_store(key_file_name.c_str(), key_meta_data);
-        free(key_meta_data);
-
-    }
 
     hb_st_key_deinit();
     retVal = InjectKeyResult(hb_res);

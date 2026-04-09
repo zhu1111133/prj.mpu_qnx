@@ -200,51 +200,45 @@ TEST_F(VehicleDataRequesterTest, ReqVehicleSpeed_IpcFails) {
     EXPECT_EQ(speed, g_signal_ErrorValue_u32);
 }
 
-// ── reqPowerMode tests ──────────────────────────────────────────────────
+// ── reqGearPosition tests ──────────────────────────────────────────────
 
-TEST_F(VehicleDataRequesterTest, ReqPowerMode_Success) {
+TEST_F(VehicleDataRequesterTest, ReqGearPosition_Success) {
     auto req = createRequester();
     g_stub_ipcfhal_send_ret = 0;
     g_stub_recv_data = {0x02, 0x01, 0x03};
     g_stub_ipcfhal_recv_ret = 3;
-    UInt8 mode = req->reqPowerMode();
-    EXPECT_EQ(mode, 0x03);
+    UInt8 gear = req->reqGearPosition();
+    EXPECT_EQ(gear, 0x03);
 }
 
-TEST_F(VehicleDataRequesterTest, ReqPowerMode_WrongRespId) {
+TEST_F(VehicleDataRequesterTest, ReqGearPosition_WrongRespId) {
     auto req = createRequester();
     g_stub_ipcfhal_send_ret = 0;
     g_stub_recv_data = {0xFF, 0x01, 0x03};
     g_stub_ipcfhal_recv_ret = 3;
-    UInt8 mode = req->reqPowerMode();
-    EXPECT_EQ(mode, g_signal_ErrorValue_u8);
+    UInt8 gear = req->reqGearPosition();
+    EXPECT_EQ(gear, g_signal_ErrorValue_u8);
 }
 
-TEST_F(VehicleDataRequesterTest, ReqPowerMode_WrongRespLength) {
+TEST_F(VehicleDataRequesterTest, ReqGearPosition_WrongRespLength) {
     auto req = createRequester();
     g_stub_ipcfhal_send_ret = 0;
     g_stub_recv_data = {0x02, 0x04, 0x03, 0x00, 0x00, 0x00};
     g_stub_ipcfhal_recv_ret = 6;
-    UInt8 mode = req->reqPowerMode();
-    EXPECT_EQ(mode, g_signal_ErrorValue_u8);
+    UInt8 gear = req->reqGearPosition();
+    EXPECT_EQ(gear, g_signal_ErrorValue_u8);
 }
 
-TEST_F(VehicleDataRequesterTest, ReqPowerMode_IpcFails) {
+TEST_F(VehicleDataRequesterTest, ReqGearPosition_IpcFails) {
     auto req = createRequester();
     g_stub_ipcfhal_send_ret = 0;
     g_stub_recv_data = {};
     g_stub_ipcfhal_recv_ret = 0;
-    UInt8 mode = req->reqPowerMode();
-    EXPECT_EQ(mode, g_signal_ErrorValue_u8);
+    UInt8 gear = req->reqGearPosition();
+    EXPECT_EQ(gear, g_signal_ErrorValue_u8);
 }
 
-// ── processVehicleData & funcGetVehicleStatusReq ────────────────────────
-
-TEST_F(VehicleDataRequesterTest, ProcessVehicleData_NoOp) {
-    auto req = createRequester();
-    Vector<UInt8> data = {0x01, 0x02, 0x03};
-    req->processVehicleData(data);
-}
+// ── funcGetVehicleStatusReq ─────────────────────────────────────────────
 
 TEST_F(VehicleDataRequesterTest, FuncGetVehicleStatusReq_NoOp) {
     auto req = createRequester();

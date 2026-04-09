@@ -67,16 +67,14 @@ function(link_and_include_autosar target)
   
         # import crypto
         find_package(crypto CONFIG REQUIRED)
-        list(APPEND AUTOSAR_INCLUDE_DIR_LIST $${crypto_INCLUDE_DIRS})
+        list(APPEND AUTOSAR_INCLUDE_DIR_LIST ${crypto_INCLUDE_DIRS})
         list(APPEND AUTOSAR_LIB_LIST ${crypto_LIBRARIES})
         list(APPEND AUTOSAR_LIB_DIR_LIST ${crypto_LIBRARY_DIR})
 
         # import diag
         find_package(dia-diagnostic-manager CONFIG REQUIRED)
 
-        list(APPEND AUTOSAR_INCLUDE_DIR_LIST dia-diagnostic-manager::rb-diag)
         list(APPEND AUTOSAR_LIB_LIST dia-diagnostic-manager::rb-diag)
-        list(APPEND AUTOSAR_LIB_DIR_LIST dia-diagnostic-manager::rb-diag)
 
         list(REMOVE_DUPLICATES AUTOSAR_INCLUDE_DIR_LIST)
         list(REMOVE_DUPLICATES AUTOSAR_LIB_LIST)
