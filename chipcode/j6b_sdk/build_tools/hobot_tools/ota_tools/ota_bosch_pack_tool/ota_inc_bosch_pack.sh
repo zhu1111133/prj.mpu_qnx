@@ -7,45 +7,45 @@ show_help() {
 Usage: bash ota_inc_bosch_pack.sh [OPTIONS]
 
 DESCRIPTION:
-    OTA inc package build script for generating HR and Bosch OTA inc packages
+    OTA inc package creation script for generating HR inc packages, Bosch plaintext OTA inc packages and Bosch secure/dummy-secure OTA inc containers. 
 
-Prerequisites:
-    1. Download the old and new img_packages as input
-    2. Create a temp work folder (example: test)
-    3. Put the downloaded old img_packages folder under this path: test/img_packages_old
-    4. Put the downloaded new img_packages folder under this path: test/img_packages_new
-    5. cd to the path: test/img_packages_new/ota_tools/ota_bosch_pack_tool
-    6. Then start to execute the ota_inc_bosch_pack.sh script
+Detail use method:
+    See wiki page: https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/807155244/07_How+to+create+OTA+package
 
 OPTIONS:
     -O OTAPKG_TYPE    Specify the HR OTA inc Package types to be generated.
                       Optional value: full_signed, sys_signed, asw, bsw, asw_bsw, dataset
     -S SEC_TYPE       Specify the Bosch OTA Inc Container Security types to be generated.
                       Optional value: true, dummy
+    -P PROJECT        Specify the project name, used for select KMS key configuration during OTA container signing, mandatory if SEC_TYPE is set as true 
+                      Optional value: ppj_fvg4, cpj_byd, ...   
     -h, --help        Display this help message and exit
 
-EXAMPLES:
-    bash ota_inc_bosch_pack.sh -O full_signed -S true   # Generate HR inc OTA packages(all_in_one_full_signed_inc.zip) and pack as Bosch Secure OTA Inc Container (update_enc_sign.zip)
-    bash ota_inc_bosch_pack.sh -O full_signed -S dummy  # Generate HR inc OTA packages(all_in_one_full_signed_inc.zip) and pack as Bosch Dummy-secure OTA Inc Container (update_enc_sign.zip)
-    bash ota_inc_bosch_pack.sh -O sys_signed -S true    # Generate HR inc OTA packages(all_in_one_signed_inc.zip) and pack as Bosch Secure OTA Inc Container (update_enc_sign.zip)
-    bash ota_inc_bosch_pack.sh -O sys_signed -S dummy   # Generate HR inc OTA packages(all_in_one_signed_inc.zip) and pack as Bosch Dummy-secure OTA Inc Container (update_enc_sign.zip)
-    bash ota_inc_bosch_pack.sh -O bsw -S true           # Generate HR inc OTA package(bsw_inc.zip), then renamed with (all_in_one_inc.zip) and pack as Bosch Secure OTA Inc Container (update_enc_signed.zip)
-    bash ota_inc_bosch_pack.sh -O bsw -S dummy          # Generate HR inc OTA package(bsw_inc.zip), then renamed with (all_in_one_inc.zip) and pack as Bosch Dummy-secure OTA Inc Container (update_enc_sign.zip)
-    bash ota_inc_bosch_pack.sh -O dataset -S true       # Generate HR inc OTA package(dataset_inc.zip), then renamed with (all_in_one_inc.zip) and pack as Bosch Secure OTA Inc Container (update_enc_signed.zip)
-    bash ota_inc_bosch_pack.sh -O dataset -S dummy      # Generate HR inc OTA package(dataset_inc.zip), then renamed with (all_in_one_inc.zip) and pack as Bosch Dummy-secure OTA Inc Container (update_enc_sign.zip)
+EXAMPLES for Secure Container with ppj_fvg4 KMS key:
+    bash ota_inc_bosch_pack.sh -O full_signed -S true -P ppj_fvg4
+    bash ota_inc_bosch_pack.sh -O sys_signed  -S true -P ppj_fvg4
+    bash ota_inc_bosch_pack.sh -O bsw         -S true -P ppj_fvg4
+    bash ota_inc_bosch_pack.sh -O dataset     -S true -P ppj_fvg4
+    ...
+
+EXAMPLES for Dummy-Secure Container:
+    bash ota_inc_bosch_pack.sh -O full_signed -S dummy
+    bash ota_inc_bosch_pack.sh -O sys_signed  -S dummy
+    bash ota_inc_bosch_pack.sh -O bsw         -S dummy
+    bash ota_inc_bosch_pack.sh -O dataset     -S dummy
     ...
 
  Table of Parameter Combination:
-    # +----------------+-----------------------+
-    # | -O param value | -S param value        |
-    # +----------------+-----------------------+
-    # | full_signed    | true, dummy           |
-    # | sys_signed     | true, dummy           |
-    # | asw            | true, dummy           |
-    # | bsw            | true, dummy           |
-    # | asw_bsw        | true, dummy           |
-    # | dataset        | true, dummy           |
-    # +----------------+-----------------------+
+    # +----------------+-----------------------+------------------------+
+    # | -O param value | -S param value        | -P param is Mandatory? |
+    # +----------------+-----------------------+------------------------+
+    # | full_signed    | true, dummy           | Yes only if -S is true | 
+    # | sys_signed     | true, dummy           | Yes only if -S is true | 
+    # | asw            | true, dummy           | Yes only if -S is true |
+    # | bsw            | true, dummy           | Yes only if -S is true |
+    # | asw_bsw        | true, dummy           | Yes only if -S is true |
+    # | dataset        | true, dummy           | Yes only if -S is true |
+    # +----------------+-----------------------+------------------------+
 
 Trouble shooting:
     1. ImportError: No module named 'zstandard' -> Try to install the missing module by command like 'pip install zstandard'
@@ -58,20 +58,21 @@ EOF
 
 show_usage_and_exit() {
     echo "==========================================================" >&2
-    echo "Correct format: $0 -O OTAPKG_TYPE -S SEC_TYPE" >&2
+    echo "Correct format: $0 -O OTAPKG_TYPE -S SEC_TYPE -P PROJECT" >&2
     echo "" >&2
     echo "Options:" >&2
     echo "  -O OTAPKG_TYPE    Specify OTA Inc Container type (full_signed, sys_signed, asw, bsw, asw_bsw, dataset)" >&2
     echo "  -S SEC_TYPE       Specify Secure container type (true, dummy)" >&2
+    echo "  -P PROJECT        Specify project type (ppj_fvg4, cpj_byd, ...)" >&2
     echo "" >&2
     echo "Examples:" >&2
-    echo "  $0 -O full_signed -S true" >&2
+    echo "  $0 -O full_signed -S true -P ppj_fvg4" >&2
     echo "  $0 -O full_signed -S dummy" >&2
-    echo "  $0 -O sys_signed -S true" >&2
+    echo "  $0 -O sys_signed -S true -P ppj_fvg4" >&2
     echo "  $0 -O sys_signed -S dummy" >&2
-    echo "  $0 -O bsw -S true" >&2
+    echo "  $0 -O bsw -S true -P ppj_fvg4" >&2
     echo "  $0 -O bsw -S dummy" >&2
-    echo "  $0 -O dataset -S true" >&2
+    echo "  $0 -O dataset -S true -P ppj_fvg4" >&2
     echo "  $0 -O dataset -S dummy" >&2
     echo "  ..." >&2
     echo "For more detailed information, please use command: $0 -h" >&2
@@ -81,10 +82,12 @@ show_usage_and_exit() {
 
 WAS_O_PROVIDED=false
 WAS_S_PROVIDED=false
+WAS_P_PROVIDED=false
 OTAPKG_TYPE=""
 SEC_TYPE=""
+PROJECT=""
 
-while getopts "O:S:h-:" opt; do
+while getopts "O:S:P:h-:" opt; do
     case $opt in
         O)
             OTAPKG_TYPE="$OPTARG"
@@ -93,6 +96,10 @@ while getopts "O:S:h-:" opt; do
         S)
             SEC_TYPE="$OPTARG"
             WAS_S_PROVIDED=true
+            ;;
+        P)
+            PROJECT="$OPTARG"
+            WAS_P_PROVIDED=true
             ;;
         h)
             show_help
@@ -133,6 +140,11 @@ fi
 
 if [ "$WAS_S_PROVIDED" = false ]; then
     echo "ERROR: -S option is required" >&2
+    show_usage_and_exit
+fi
+
+if [ "$SEC_TYPE" = true ] && [ "$WAS_P_PROVIDED" = false ]; then
+    echo "[ERROR]: -P option is required since -S option is true" >&2
     show_usage_and_exit
 fi
 
@@ -518,12 +530,12 @@ if [[ "$SEC_TYPE" == "true" ]]; then
     
     if [[ "$OTAPKG_TYPE" == "full_signed" ]] || [[ "$OTAPKG_TYPE" == "sys_signed" ]]; then
         echo "create Bosch Secure OTA Inc Container based on signed plaintext package, since the OTAPKG_TYPE is $OTAPKG_TYPE"
-        echo "Step 16: Run command: python3 mk_bosch_secure_ota_container.py -d [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc] -w [$WRAPPER_DIR_ABSOLUTE_PATH]"
+        echo "Step 16: Run command: python3 mk_bosch_secure_ota_container.py -d [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc] -w [$WRAPPER_DIR_ABSOLUTE_PATH] -p [$PROJECT]"
         if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py" ]; then
             echo "Error: mk_bosch_secure_ota_container.py not found!"
             exit 1
         fi
-        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py -d $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc -w $WRAPPER_DIR_ABSOLUTE_PATH
+        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py -d $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc -w $WRAPPER_DIR_ABSOLUTE_PATH -p $PROJECT
         if [ $? -ne 0 ]; then
             echo "Error: mk_bosch_secure_ota_container.py run failed!"
             exit 1
@@ -533,12 +545,12 @@ if [[ "$SEC_TYPE" == "true" ]]; then
         echo "Secure container file copied from $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc to $WORK_OTA_BOSCH_CONTAINER_DIR/sec"
     else
         echo "create Bosch Secure OTA Inc Container based on unsigned plaintext package, since the OTAPKG_TYPE is $OTAPKG_TYPE"
-        echo "Step 16: Run command: python3 mk_bosch_secure_ota_container.py -d [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc] -w [$WRAPPER_DIR_ABSOLUTE_PATH]"
+        echo "Step 16: Run command: python3 mk_bosch_secure_ota_container.py -d [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc] -w [$WRAPPER_DIR_ABSOLUTE_PATH] -p [$PROJECT]"
         if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py" ]; then
             echo "Error: mk_bosch_secure_ota_container.py not found!"
             exit 1
         fi
-        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py -d $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc -w $WRAPPER_DIR_ABSOLUTE_PATH
+        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py -d $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc -w $WRAPPER_DIR_ABSOLUTE_PATH -p $PROJECT
         if [ $? -ne 0 ]; then
             echo "Error: mk_bosch_secure_ota_container.py run failed!"
             exit 1
