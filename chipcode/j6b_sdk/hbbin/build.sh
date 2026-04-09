@@ -9,11 +9,13 @@ set -e
 
 function mk_mcubin
 {
+	echo "++++++ OWN_DEBUG: run chipcode/j6b_sdk/hbbin/build.sh:mk_mcubin() ++++++"
 	${SRC_HBBIN_DIR}/mcubin/build.sh all
 }
 
 function mk_clean_mcubin
 {
+	echo "++++++ OWN_DEBUG: run chipcode/j6b_sdk/hbbin/build.sh:mk_clean_mcubin() ++++++"
 	${SRC_HBBIN_DIR}/mcubin/build.sh clean
 }
 
@@ -506,6 +508,9 @@ function sign_secure_boot_images
 		fi
 	fi
 }
+
+echo "############## OWN_DEBUG: run chipcode/j6b_sdk/hbbin/build.sh ##############"
+
 # Auto-detect SRC_TOP_DIR if not set
 # hbbin/build.sh is at: <ws>/chipcode/j6b_sdk/hbbin/build.sh
 # SRC_TOP_DIR = workspace root = 3 levels up from hbbin/

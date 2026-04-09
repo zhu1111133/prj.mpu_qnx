@@ -1,10 +1,12 @@
 #!/bin/bash
 set -e
 project_variant=$1
-
+echo "############## OWN_DEBUG: source build/core/copy_rpu_bin.sh ##############"
 source ../../_build/mcu_bin_setup.sh
 
 copy_rpu_bin () {
+    return 0
+    echo "############## DEBUG: run build/core/copy_rpu_bin.sh:copy_rpu_bin () ##############"
     ROOT_RPU_BIN_PATH="${ROOT_PATH}/mcubin"
     CUSTOMER=${RB_CUSTOMER_NAME}
 
@@ -114,6 +116,7 @@ copy_rpu_bin () {
 
 }
 copy_bin() {
+    echo "############## OWN_DEBUG: run build/core/copy_rpu_bin.sh:copy_bin() ##############"
     local source="$1"
     local target="$2"
     cp -rf "$source" "$target"
@@ -122,4 +125,5 @@ copy_bin() {
     else
         echo "Failed to copy $source to $target"
     fi
+    #echo "Skip copying $source to $target"
 }
