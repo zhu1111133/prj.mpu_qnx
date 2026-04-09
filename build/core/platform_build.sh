@@ -37,6 +37,9 @@ platform_setup()
     echo "export VRTEB_SDK_COMPILER_HOME1=${OUT_TOOLCHAIN_DIR}arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin" >> $tmp_environment_variables
     echo "export SW_version=$SW_VERSION" >> $tmp_environment_variables
     echo "export RB_VRTE_6I_SDK_QNX8_HOME="$QNX_BASE"" >> $tmp_environment_variables
+    # Debug CCache
+    echo "export CCACHE_DEBUG=1" >> $tmp_environment_variables
+    echo "export CCACHE_LOGFILE=$ROOT_PATH/chipcode/j6b_sdk/out/ccache_debug.log" >> $tmp_environment_variables
 
     chmod 755 $tmp_environment_variables
 

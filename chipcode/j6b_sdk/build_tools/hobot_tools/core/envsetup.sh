@@ -88,7 +88,7 @@ export PATH="${SRC_CORE_SCRIPTS_DIR}":\
 "${SECURE_PATH}":\
 "${PATH}"
 
-export CCACHE_DIR="${HR_TOP_DIR}/out/.ccache"
+export CCACHE_DIR="${HR_TOP_DIR}/../../.ccache"
 mkdir -p "${CCACHE_DIR}"
 
 # prepare env for making rootfs before usage
