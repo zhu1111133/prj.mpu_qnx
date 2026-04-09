@@ -1,0 +1,27 @@
+import RB.VRTE.ADCC.eHMI_ParkingUI
+import RB.VRTE.ADCC.eHMI_ADASSetting
+import RB.VRTE.ADCC.ADCC_DrivingHmiEnv
+import RB.VRTE.ADCC.ADCC_SensorInfo
+import RB.VRTE.ADCC.ADCC_DrivingFuncInfo
+import RB.VRTE.ADCC.ADCC_ParkingFuncInfo
+import RB.VRTE.ADCC.ADCC_ParkingHmiEnv
+import RB.VRTE.ADCC.ADCC_ActiveSafetyInfo
+import RB.VRTE.ADCC.ADCC_UUID
+import RB.VRTE.ADCC.ADCC_DVRSts
+import RB.VRTE.ADCC.ICC_SDmapInfo_2
+
+package RB.SomeipComponentPackage {
+    component Someip{
+        require rp_eHMI_ParkingUI for eHMI_ParkingUI
+        require rp_eHMI_ADASSetting for eHMI_ADASSetting
+        provide pp_ADCC_DrivingHmiEnv for ADCC_DrivingHmiEnv
+        provide pp_ADCC_SensorInfo for ADCC_SensorInfo
+        provide pp_ADCC_DrivingFuncInfo for ADCC_DrivingFuncInfo
+        provide pp_ADCC_ParkingFuncInfo for ADCC_ParkingFuncInfo
+        provide pp_ADCC_ParkingHmiEnv for ADCC_ParkingHmiEnv
+        provide pp_ADCC_ActiveSafetyInfo for ADCC_ActiveSafetyInfo
+        provide pp_ADCC_UUID for ADCC_UUID
+        provide pp_ADCC_DVRSts for ADCC_DVRSts
+        require rp_ICC_SDmapInfo_2 for ICC_SDmapInfo_2
+    }
+}

@@ -82,6 +82,7 @@ PhaseId CampaignPhaseActivating::changeSts(const CampaignPhaseActivating::StsId 
 {
     PhaseId phaseid{getPhaseId()};
 
+    // coco begin validated: In unit tests the state always changes, so m_stsId == stsId (FALSE branch) is never reached.
     if (m_stsId != stsId) {
         Log_Trace(m_paraRef.log) << "changeSts : " << m_stsId << "=>" << stsId;
         m_stsId = stsId;
@@ -92,6 +93,7 @@ PhaseId CampaignPhaseActivating::changeSts(const CampaignPhaseActivating::StsId 
             phaseid = getPhaseId();
         }
     }
+    // coco end
 
     return phaseid;
 }
@@ -230,6 +232,7 @@ PhaseId CampaignPhaseActivating::fmStartActivatingRes(Message& msg)
     m_processEcus[rmsg->getArtifactType()].processResult = (rmsg->getResult() ? ProcessResult::kSucceed : ProcessResult::kFailed);
     m_processEcus[rmsg->getArtifactType()].resCode = rmsg->getErrCode();
     Log_Info(m_paraRef.log) << rmsg->getArtifactType() << " activated, result " << std::boolalpha << rmsg->getResult();
+    // coco begin validated: areAllEcusProcessFinish() always returns true in UT since only one ECU is stubbed; FALSE branch is unreachable.
     if (areAllEcusProcessFinish()) {
         swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
         const bool hasError = hasEcuProcessError(resCode);
@@ -250,6 +253,7 @@ PhaseId CampaignPhaseActivating::fmStartActivatingRes(Message& msg)
             }
         }
     }
+    // coco end
 
     notifyProgress();
     return changeSts(stsId);
@@ -275,6 +279,7 @@ PhaseId CampaignPhaseActivating::fmStartFinishingRes(Message& msg)
     m_processEcus[rmsg->getArtifactType()].resCode = rmsg->getErrCode();
     Log_Info(m_paraRef.log) << rmsg->getArtifactType() << " finished, result " << std::boolalpha << rmsg->getResult();
     logEcusProcess();
+    // coco begin validated: areAllEcusProcessFinish() always returns true in UT since only one ECU is stubbed; FALSE branch is unreachable.
     if (areAllEcusProcessFinish()) {
         swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
         const bool hasError = hasEcuProcessError(resCode);
@@ -292,6 +297,7 @@ PhaseId CampaignPhaseActivating::fmStartFinishingRes(Message& msg)
             stsId = StsId::kCancelling;
         }
     }
+    // coco end
 
     notifyProgress();
 

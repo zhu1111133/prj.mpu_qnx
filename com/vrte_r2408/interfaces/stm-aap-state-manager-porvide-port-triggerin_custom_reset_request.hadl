@@ -1,9 +1,0 @@
-import RB.VRTE.StateManagement.TriggerIn_Custom_Reset_Request
-
-package RB.VRTE.StateManagementProvidedPorts namespace ara.sm
-{
-    component STM_CustomResetRequest_cmp
-    {
-        provide PP_TriggerIn_CustomResetRequest for TriggerIn_Custom_Reset_Request
-    }
-}

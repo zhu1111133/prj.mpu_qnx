@@ -167,6 +167,42 @@ TEST(VPkgTest, ReopenWithCompleteFileCallsOpenVehiclePackage)
     EXPECT_EQ(pkg.getResultOfRecovery(), VPkg::Status::SucceededWithCompleteFile);
 }
 
+TEST(VPkgTest, ReopenWithCompleteFileButOpenFails)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    ARATypes::TransferIdType tid{};
+    VPkg pkg(paraRef, pkgMgr, stepMgr, subMgr, tid, 100U, 100U, 0U);
+
+    bosch::bsw::swupdate::zip::g_decompressResult = false;
+
+    pkg.reopenVehiclePackage();
+    EXPECT_EQ(pkg.getResultOfRecovery(), VPkg::Status::FailedWithCompleteFile);
+}
+
+TEST(VPkgTest, ExtractZipSecondDecompressFails)
+{
+    auto logger = std::make_shared<swupdate::log::Logger>();
+    ComponentParameterRef paraRef(logger);
+    auto pkgMgr = std::make_shared<PkgMgr>(paraRef);
+    StepMgr stepMgr(paraRef);
+    SubMgr subMgr(paraRef);
+    ARATypes::TransferIdType tid{};
+    VPkg pkg(paraRef, pkgMgr, stepMgr, subMgr, tid, 100U, 100U, 0U);
+
+    bosch::bsw::swupdate::zip::g_decompressCallCount = 0;
+    bosch::bsw::swupdate::zip::g_decompressFailOnCall = 2;
+    bosch::bsw::swupdate::zip::g_decompressResult = true;
+
+    EXPECT_FALSE(pkg.openVehiclePackage());
+    EXPECT_EQ(pkg.getResultOfRecovery(), VPkg::Status::FailedWithCompleteFile);
+
+    bosch::bsw::swupdate::zip::g_decompressFailOnCall = 0;
+    bosch::bsw::swupdate::zip::g_decompressCallCount = 0;
+}
 
 }  // namespace ucmm
 }  // namespace bsw

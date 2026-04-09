@@ -26,12 +26,34 @@ inline String& decompressInfoStorage()
 static bool& g_decompressResult = decompressResultStorage();
 static String& g_decompressInfo = decompressInfoStorage();
 
+inline int& decompressCallCountStorage()
+{
+    static int value = 0;
+    return value;
+}
+
+inline int& decompressFailOnCallStorage()
+{
+    static int value = 0;
+    return value;
+}
+
+static int& g_decompressCallCount = decompressCallCountStorage();
+static int& g_decompressFailOnCall = decompressFailOnCallStorage();
+
 class DecompressHandler
 {
 public:
     DecompressHandler(const String&, const String&) {}
-    bool decompress() const { return g_decompressResult; }
-    bool decompress(const String&) const { return g_decompressResult; }
+    bool decompress() const
+    {
+        ++g_decompressCallCount;
+        if (g_decompressFailOnCall > 0 && g_decompressCallCount == g_decompressFailOnCall) {
+            return false;
+        }
+        return g_decompressResult;
+    }
+    bool decompress(const String&) const { return decompress(); }
     String getInfo() const { return g_decompressInfo; }
 };
 

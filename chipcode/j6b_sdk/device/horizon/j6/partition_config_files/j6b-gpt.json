@@ -25,7 +25,6 @@
 	"param_mirror": "param_mirror_common",
 	"static_config": "static_config_common",
 	"plant_mode": "plant_mode_common",	
-	"recovery": "recovery_common",
 
 	"veeprom": "veeprom_common",
 	"ubootenv": "ubootenv_common",

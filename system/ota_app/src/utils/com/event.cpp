@@ -43,13 +43,17 @@ Event::~Event()
     try {
         EventManager::unRegisterEvent(m_eventInfo.getSrcId());
     }
+    // coco begin validated: unRegisterEvent() does not throw, catch block is unreachable
     // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
     }
+    // coco end
+    // coco begin validated: unreachable catch-all since unRegisterEvent() does not throw any exceptions
     catch (...) {
         //std::cerr << "Unknown exception caught in destructor.'\n'";
     }
+    // coco end
 }
 
 SeqId Event::setMsgId(Message& msg, const SeqId seqId) const
