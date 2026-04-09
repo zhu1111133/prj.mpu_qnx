@@ -1,0 +1,22 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        
+        {
+            "name": "Debug chipcode/j6b_sdk/build_tools/hobot_tools/core/paral_build.py",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.vscode/python_wrapper.sh",
+            "program": "${workspaceFolder}/chipcode/j6b_sdk/build_tools/hobot_tools/core/paral_build.py",
+            "console": "integratedTerminal",
+            "args": [
+                "build",
+                "all",
+            ],
+            "cwd": "${workspaceFolder}/chipcode/j6b_sdk"
+        }
+    ]
+}
