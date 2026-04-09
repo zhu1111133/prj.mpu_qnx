@@ -26,7 +26,7 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
 .. req-sw:: Supported Key Types
    :id: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_01
    :da_safety_integrity: QM
-   :derives: CB_276402
+   :derives: CB_276402, CB_507466, CB_507467
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
@@ -78,7 +78,7 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
 .. req-sw:: Key Image Storage Location
    :id: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_03
    :da_safety_integrity: QM
-   :derives: CB_276402
+   :derives: CB_276402, CB_507493, CB_507491, CB_276459, CB_507503
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
@@ -351,7 +351,7 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
 .. req-sw:: Key Image Root Public Key Support for Secure Access
    :id: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_09
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276402, CB_507503, CB_507493, CB_507491
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
