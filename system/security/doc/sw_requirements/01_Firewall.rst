@@ -7,7 +7,7 @@ The following chapter describes packetfilter(firewall) requirements.
 
 .. req-sw:: Activation of Packet Filter Firewall.
    :id: REQ_SW_SYSTEM_SECURITY_FIREWALL_01
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_276417
    :da_general_comment: No
    :da_safety_relevance: No
@@ -27,7 +27,7 @@ The following chapter describes packetfilter(firewall) requirements.
 
 .. req-sw:: White List-based Firewall Ruleset.
    :id: REQ_SW_SYSTEM_SECURITY_FIREWALL_02
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_276417
    :da_general_comment:
    :da_safety_relevance: No
@@ -44,7 +44,7 @@ The following chapter describes packetfilter(firewall) requirements.
 
 .. req-sw:: Blocking unwanted incoming and outgoing traffic.
    :id: REQ_SW_SYSTEM_SECURITY_FIREWALL_03
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_276417, CB_507493, CB_507491, CB_276459
    :da_general_comment: No
    :da_safety_relevance: No
@@ -59,7 +59,7 @@ The following chapter describes packetfilter(firewall) requirements.
 
 .. req-sw:: Provision of necessary Network connections.
    :id: REQ_SW_SYSTEM_SECURITY_FIREWALL_04
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_276417
    :da_general_comment: No
    :da_safety_relevance: No
@@ -76,7 +76,7 @@ The following chapter describes packetfilter(firewall) requirements.
 
 .. req-sw:: Dedicated firewall configurations for debug and release software variant.
    :id: REQ_SW_SYSTEM_SECURITY_FIREWALL_05
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_276417
    :da_general_comment: Required Regression.
    :da_safety_relevance: No

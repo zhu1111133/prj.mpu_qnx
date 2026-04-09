@@ -7,7 +7,7 @@ The following chapter describes Address Space Layout Randomization (ASLR) requir
 
 .. req-sw:: Enable Address Space Layout Randomization.
    :id: REQ_SW_SYSTEM_SECURITY_ASLR_01
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_595878, CB_507493, CB_507491, CB_276459
    :da_general_comment: No
    :da_safety_relevance: No
@@ -31,7 +31,7 @@ The following chapter describes Address Space Layout Randomization (ASLR) requir
 
 .. req-sw:: Position Independent Executables and Code.
    :id: REQ_SW_SYSTEM_SECURITY_ASLR_02
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_595878
    :da_general_comment: No
    :da_safety_relevance: No
@@ -53,7 +53,7 @@ The following chapter describes Address Space Layout Randomization (ASLR) requir
 
 .. req-sw:: Randomization of Memory Regions.
    :id: REQ_SW_SYSTEM_SECURITY_ASLR_03
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_595878
    :da_general_comment: No
    :da_safety_relevance: No

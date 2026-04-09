@@ -7,7 +7,7 @@ The following chapter describes security policies requirements for `system secur
 
 .. req-sw:: Activation of Mandatory Access Control.
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_01
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_276418, CB_507493, CB_507491, CB_276459
    :da_general_comment: No
    :da_safety_relevance: No
@@ -27,7 +27,7 @@ The following chapter describes security policies requirements for `system secur
 
 .. req-sw:: Least Privileges.
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_02
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_276418
    :da_general_comment: No
    :da_safety_relevance: No
@@ -36,7 +36,6 @@ The following chapter describes security policies requirements for `system secur
    :da_test_platform: Debugger_SoL
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-
    :da_req_category: REQ
 
    Each software binary within the operating system shall adhere to the principle of least privileges, 
@@ -44,7 +43,7 @@ The following chapter describes security policies requirements for `system secur
 
 .. req-sw:: Least Privileges.
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_03
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_276418
    :da_general_comment: No
    :da_safety_relevance: No
@@ -53,7 +52,6 @@ The following chapter describes security policies requirements for `system secur
    :da_test_platform: Debugger_SoL
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-
    :da_req_category: REQ
 
    if a software binary spawns another function (e.g. AOS and exmd middleware), it shall assign a type with least privileges as well, 
@@ -61,7 +59,7 @@ The following chapter describes security policies requirements for `system secur
 
 .. req-sw:: White List-based Security Policy.
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_04
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_276418
    :da_general_comment: No
    :da_safety_relevance: No
@@ -70,7 +68,6 @@ The following chapter describes security policies requirements for `system secur
    :da_test_platform: Debugger_SoL
    :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
-
    :da_req_category: REQ
 
    The ruleset governing the security policy for Mandatory Access Control (MAC) mechanisms within the operating system shall be based on a white list approach.
@@ -84,7 +81,7 @@ The following chapter describes security policies requirements for `system secur
 
 .. req-sw:: Ability Subranges.
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_05
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_276418
    :da_general_comment: No
    :da_safety_relevance: No
@@ -105,7 +102,7 @@ The following chapter describes security policies requirements for `system secur
 
 .. req-sw:: Initialization of Default Rules as empty set.
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_06
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_276418
    :da_general_comment: No
    :da_safety_relevance: No
@@ -125,7 +122,7 @@ The following chapter describes security policies requirements for `system secur
 
 .. req-sw:: Definition and Enforcement of Process Abilities.
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_07
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_276418
    :da_general_comment: No
    :da_safety_relevance: No
@@ -144,7 +141,7 @@ The following chapter describes security policies requirements for `system secur
 
 .. req-sw:: Prohibition of Critical Static and Custom Abilities Usage.
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_08
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_276418
    :da_general_comment: No
    :da_safety_relevance: No
@@ -178,7 +175,7 @@ The following chapter describes security policies requirements for `system secur
 
 .. req-sw:: Prohibition of new Custom Abilities.
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_09
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_276418
    :da_general_comment: No
    :da_safety_relevance: No
@@ -201,7 +198,7 @@ The following chapter describes security policies requirements for `system secur
 
 .. req-sw:: Provision of Minimum Rule Set MAC (MAC Dependency Information).
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_10
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_276418
    :da_general_comment: No
    :da_safety_relevance: No
@@ -232,7 +229,7 @@ The following chapter describes security policies requirements for `system secur
 
 .. req-sw:: Storing compiled security policy file.
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_11
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_276418
    :da_general_comment: No
    :da_safety_relevance: No
@@ -252,7 +249,7 @@ The following chapter describes security policies requirements for `system secur
 
 .. req-sw:: secpolgenerate utility.
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_12
-   :da_safety_integrity: ASIL B
+   :da_safety_integrity: QM
    :derives: CB_276418
    :da_general_comment: No
    :da_safety_relevance: No
@@ -261,29 +258,7 @@ The following chapter describes security policies requirements for `system secur
    :da_test_platform: Review
    :da_verification_criteria: Review.
    :da_cfr_index: Low
-   :da_req_category: TPI
-
-   The secpolgenerate utility and libsecpol-gen.so library SHALL never be used in a production environment.
-
-   Description:
-   This implies that only a static policy is used in a production environment. The library libsecpol.so provides
-   support for the secpol API that interacts with a real security policy when running a system securely. Similarly,
-   libsecpol-gen.so.1 provides support for the secpol API that interacts with a mock security policy during system
-   development and is intentionally insecure. Therefore, avoid storing libsecpol-gen.so.1 alongside secpolgenerate
-   in a production IFS.
-
-.. req-sw:: Ranges for process privileges.
-   :id: REQ_SW_SYSTEM_SECURITY_POLICY_13
-   :da_safety_integrity: ASIL B
-   :derives: CB_276418
-   :da_general_comment: No
-   :da_safety_relevance: No
-   :da_security_relevance: Yes
-   :da_status: Submitted
-   :da_test_platform: Review
-   :da_verification_criteria: Review.
-   :da_cfr_index: Low
-   :da_req_category: TPI
+   :da_req_category: REQ
 
    The secpolgenerate utility and libsecpol-gen.so library SHALL never be used in a production environment.
 
