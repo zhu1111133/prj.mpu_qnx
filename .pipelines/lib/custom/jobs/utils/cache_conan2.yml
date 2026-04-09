@@ -25,10 +25,13 @@ steps:
       echo "##vso[task.setvariable variable=CONAN_HOME]${CONAN2_CACHE_DIR}"
       echo "##vso[task.setvariable variable=CCACHE_DIR]${CCACHE_CACHE_DIR}"
       echo "##vso[task.setvariable variable=PIPELINE_CCACHE_DIR]${CCACHE_CACHE_DIR}"
+      echo "##vso[task.setvariable variable=CCACHE_BASEDIR]$(Build.SourcesDirectory)"
+      echo "##vso[task.setvariable variable=CCACHE_SLOPPINESS]time_macros,include_file_mtime,include_file_ctime,file_stat_matches,pch_defines"
       echo "##vso[task.setvariable variable=CONAN_CACHE_SCOPE_KEY]${CACHE_SCOPE_KEY}"
       echo "##vso[task.setvariable variable=CONAN_CACHE_BRANCH_KEY]${BRANCH_KEY}"
       echo "[INFO] CONAN_HOME: ${CONAN2_CACHE_DIR}"
       echo "[INFO] CCACHE_DIR: ${CCACHE_CACHE_DIR}"
+      echo "[INFO] CCACHE_BASEDIR: $(Build.SourcesDirectory)"
       echo "[INFO] Cache scope key: ${CACHE_SCOPE_KEY}"
       echo "[INFO] Cache branch key: ${BRANCH_KEY}"
     displayName: Prepare build cache variables

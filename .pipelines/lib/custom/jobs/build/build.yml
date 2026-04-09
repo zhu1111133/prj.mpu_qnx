@@ -34,14 +34,6 @@ steps:
 - ${{ if ne(parameters.VARIANT.build.setup_env, 'none') }}:
   - template: ${{ parameters.VARIANT.build.setup_env }}
 
-- ${{ if eq(parameters.VARIANT.name, 'ppj_fvg4') }}:
-  - bash: |
-      set -exo pipefail
-      conan profile detect --force
-      conan install $(Build.Repository.LocalPath) -pr:h $(Build.Repository.LocalPath)/tools/conan/profiles/ppj_fvg4_neutrino_armv8_qcc122_debug -of $(Build.Repository.LocalPath)/_build_conan_cache_ppj_fvg4
-      conan install $(Build.Repository.LocalPath) -pr:h $(Build.Repository.LocalPath)/tools/conan/profiles/neutrino_armv8_qcc122_debug -of $(Build.Repository.LocalPath)/_build_conan_cache_neutrino
-    displayName: Prefetch Conan packages for ppj_fvg4 build
-
 
 - ${{ if eq(parameters.VARIANT.build.smt, true) }}:
   - bash: |
@@ -57,6 +49,7 @@ steps:
 
 - bash: |
     set -exo pipefail
+    conan profile detect --force
     echo "QNX_SHARED_LICENSE_FILE: $QNX_SHARED_LICENSE_FILE"
     echo "Contents of QNX_SHARED_LICENSE_FILE:"
     cat $QNX_SHARED_LICENSE_FILE
@@ -101,7 +94,10 @@ steps:
 - bash: |
     set -exo pipefail
     echo "[INFO] CCACHE_DIR: ${CCACHE_DIR}"
+    echo "[INFO] CCACHE_BASEDIR: ${CCACHE_BASEDIR:-<not set>}"
+    echo "[INFO] CCACHE_SLOPPINESS: ${CCACHE_SLOPPINESS:-<not set>}"
     if command -v ccache &> /dev/null; then
+      ccache -p | grep -E "base_dir|sloppiness" || true
       ccache -s
     else
       echo "[WARN] ccache not found in PATH"
