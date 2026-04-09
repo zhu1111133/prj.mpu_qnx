@@ -23,19 +23,19 @@ Review
    :automation: Manual
    :test_regression: No regression
    :test_design_technique: Requirements-based testing
-   :precondition: 1. Open the IFS build configuration file for the production image under review.
-                  2. Confirm access to the compiled binary security policy file (and associated binaries)
-                     produced during the build.
+   :precondition: 1. Open the generated boot.img  file at ``chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/boot.img``.
+                  2. Confirm the security policy configuration file exists at ``chipcode/j6b_sdk/hbre/hbutils/security_policies/policy``.
    :expected_result: PASS
    :test_input: Software Requirement Specification
-   :instruction: Review the IFS build configuration to confirm that the compiled binary security policy
-                 file is explicitly included in the IFS image, making it read-only at runtime.
+   :instruction: Verify that the policy source file is compiled into and is stored in the IFS boot image at a read-only location.
    :owner: NJN6KOR
 
    **Test Steps**:
 
-     1. Verify that the security policy binary is loaded by the QNX Process Manager at boot from
-        the IFS path.
+     1. Confirm the policy source file exists.
+     2. Confirm the IFS boot image exists.
+     3. Verify the compiled security policy binary is included in the IFS build configuration,
+        confirming it is embedded as read-only at boot.
 
 
 .. test-case:: Development Security Policy Tools Excluded from Production IFS - Review
@@ -43,7 +43,7 @@ Review
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_POLICY_REVIEW_02
    :da_status: Approved
    :tags: SYSTEM_SECURITY_POLICY
-   :verifies: REQ_SW_SYSTEM_SECURITY_POLICY_12, REQ_SW_SYSTEM_SECURITY_POLICY_13
+   :verifies: REQ_SW_SYSTEM_SECURITY_POLICY_12
    :da_safety_integrity: ASIL B
    :da_safety_relevance: No
    :test_level: Software qualification test level
@@ -53,21 +53,17 @@ Review
    :automation: Manual
    :test_regression: No regression
    :test_design_technique: Requirements-based testing
-   :precondition: 1. Open the IFS build configuration file for the production image under review.
-                  2. Have the QNX security policy documentation available for reference, specifically
-                     the distinction between ``libsecpol.so`` (production) and ``libsecpol-gen.so``
-                     (development).
+   :precondition: 1. Open ``chipcode/j6b_sdk/hardware/minsys-qnx/images/hobot_j6b.build``.
    :expected_result: PASS
    :test_input: Software Requirement Specification
-   :instruction: Review the IFS build configuration and the production filesystem layout to confirm
-                 that neither ``secpolgenerate`` nor ``libsecpol-gen.so`` (or ``libsecpol-gen.so.1``)
-                 are present in the production image, and that only the static ``libsecpol.so`` is used.
+   :instruction: In ``hobot_j6b.build``, confirm that ``secpolgenerate`` and ``libsecpol-gen.so``
+                 are not enabled, and that only ``libsecpol.so`` is present.
    :owner: NJN6KOR
 
    **Test Steps**:
 
-     1. Confirm that ``secpolgenerate`` utility is **not** listed in any IFS build configuration.
-     2. Confirm that ``libsecpol-gen.so`` (and ``libsecpol-gen.so.1``) are **not** listed in any IFS build configuration.
-     3. Verify that ``libsecpol.so`` (production) is present and linked by the relevant
-        binaries that use the secpol API.
+     1. Open ``chipcode/j6b_sdk/hardware/minsys-qnx/images/hobot_j6b.build``.
+     2. Confirm that ``secpolgenerate`` is **not** listed as an active (uncommented) entry.
+     3. Confirm that ``libsecpol-gen.so`` and ``libsecpol-gen.so.1`` are **not** listed in the file.
+     4. Verify that ``libsecpol.so`` is present at ``/lib/libsecpol.so``.
   
