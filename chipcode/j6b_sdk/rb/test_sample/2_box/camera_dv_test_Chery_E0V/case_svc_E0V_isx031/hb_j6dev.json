@@ -1,9 +1,10 @@
 {
 	"comment": "4v yuv422 1920x1536: 4xisx031(longhorn fov200) -> max96722 sub-board",
 	 "global": {
-	 "partial_enable": 1,
-	 "recov_enable": 1,
-	 "recov_timeout": 100000
+     "recov_enable": 1,
+     "recov_timeout": -1,
+     "recov_retry": -1,
+     "disable_link_timeout": "0x7FFFFFFF"
 	},
 	"deserial_0": {
 		"deserial_name": "max96722",
