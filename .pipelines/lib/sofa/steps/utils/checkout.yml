@@ -107,6 +107,7 @@ steps:
       fi
 
       git diff origin/$TARGET_BRANCH HEAD --name-only -- "*.c" "*.h" "*.cpp" "*.hpp" "*.inl" > $(Build.Repository.LocalPath)/build/compiler_for_files.txt
+      cat $(Build.Repository.LocalPath)/build/compiler_for_files.txt
 
       # Skip further steps if file is empty, set SKIP flag for later usage, which to skip sca, qac as needed
       if [ ! -s "$(Build.Repository.LocalPath)/build/compiler_for_files.txt" ]; then
