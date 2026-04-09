@@ -27,7 +27,14 @@ platform_setup()
     # Restore CCACHE_DIR if set by pipeline (envsetup.sh overrides it to out/.ccache)
     if [ -n "${PIPELINE_CCACHE_DIR:-}" ]; then
       export CCACHE_DIR="${PIPELINE_CCACHE_DIR}"
+      # Normalize absolute paths so cache hits work across different workspace dirs
+      # (e.g. /__w/2/s vs /__w/3/s)
+      export CCACHE_BASEDIR="${ROOT_PATH}"
+      # Use compiler content hash instead of mtime (Conan re-extracts change mtime)
+      export CCACHE_COMPILERCHECK=content
       echo "[INFO] Restored CCACHE_DIR from pipeline: ${CCACHE_DIR}"
+      echo "[INFO] CCACHE_BASEDIR: ${CCACHE_BASEDIR}"
+      echo "[INFO] CCACHE_COMPILERCHECK: ${CCACHE_COMPILERCHECK}"
       # Re-apply ccache max size since envsetup.sh set it on the wrong directory
       if command -v ccache &> /dev/null; then
         ccache -M 10G
