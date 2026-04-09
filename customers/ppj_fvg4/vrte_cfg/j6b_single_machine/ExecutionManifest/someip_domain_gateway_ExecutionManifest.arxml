@@ -39,7 +39,8 @@
                         <SDGS>
                           <SDG GID="VRTE">
                             <SDG GID="dependencies">
-                              <SD GID="RUNNING">arapipcd</SD>                              
+                              <SD GID="RUNNING">arapipcd</SD>
+                              <SD GID="RUNNING">dlt_daemon</SD>
                             </SDG>
                             <SD GID="uid">0</SD>
                             <SD GID="gid">0</SD>
@@ -93,7 +94,12 @@
                           <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
                         </PROCESS-TO-MACHINE-MAPPING>
                       </PROCESS-TO-MACHINE-MAPPINGS>
-                    </PROCESS-TO-MACHINE-MAPPING-SET>                    
+                    </PROCESS-TO-MACHINE-MAPPING-SET>
+                    <DLT-APPLICATION-TO-PROCESS-MAPPING>
+                      <SHORT-NAME>DltApplication_SIGW_Mapping</SHORT-NAME>
+                      <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/RB/VRTE/Machines/FlexibleSafety_FlexibleSafety_LogAndTraceInstantiation_DltEcu/DltApplication_SIGW</DLT-APPLICATION-REF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
+                    </DLT-APPLICATION-TO-PROCESS-MAPPING>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -113,11 +119,11 @@
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
                           <VALUE>/opt/vrte/rb-com/etc/ecu-cfg</VALUE>
-                        </TAG-WITH-OPTIONAL-VALUE>  
+                        </TAG-WITH-OPTIONAL-VALUE>
                         <TAG-WITH-OPTIONAL-VALUE>
-                          <KEY>DISABLE_SOMEIP_SD_COUNTER_CHECK</KEY>
-                          <VALUE>1</VALUE>
-                        </TAG-WITH-OPTIONAL-VALUE>                      
+                          <KEY>DLT_PIPE_DIR</KEY>
+                          <VALUE>/data/vrte_dlt</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
                       </ENVIRONMENT-VARIABLES>
                       <SCHEDULING-POLICY>SCHED_FIFO</SCHEDULING-POLICY>
                       <SCHEDULING-PRIORITY>10</SCHEDULING-PRIORITY>
@@ -127,9 +133,58 @@
                       </TIMEOUT>
                     </STARTUP-CONFIG>
                   </ELEMENTS>
-                </AR-PACKAGE>                
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>DltContextToPortPrototypeMappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>SIGW_LogChannelMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_SOMEIPGW</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_someip_domain_gateway_DLTLogChannel_Network</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>pSOM_LogChannelMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_SOMEIPS_Library</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_someip_domain_gateway_DLTLogChannel_Network</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING UUID="">
+                      <SHORT-NAME>GGCR_LogChannelMapping</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/DltContexts/DltContext_SOMEIP_GGCR</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_someip_domain_gateway_DLTLogChannel_Network</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
               </AR-PACKAGES>
-            </AR-PACKAGE>            
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>DltContexts</SHORT-NAME>
+              <ELEMENTS>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_SOMEIPGW</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for SOMEIP Domain Gateway</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>SIGW</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_SOMEIPS_Library</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for SOMEIP Library</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>pSOM</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_SOMEIP_GGCR</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>DltContext for SOMEIP GGCR</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>GGCR</CONTEXT-ID>
+                </DLT-CONTEXT>
+              </ELEMENTS>
+            </AR-PACKAGE>
           </AR-PACKAGES>
         </AR-PACKAGE>
       </AR-PACKAGES>

@@ -35,7 +35,10 @@
                         <SDGS>
                           <SDG GID="VRTE">
                             <SD GID="uid">0</SD>
-                            <SD GID="gid">0</SD>                            
+                            <SD GID="gid">0</SD>
+                            <SDG GID="dependencies">
+                              <SD GID="RUNNING">dlt_daemon</SD>
+                            </SDG>
                           </SDG>
                         </SDGS>
                       </ADMIN-DATA>
@@ -106,7 +109,11 @@
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
                           <VALUE>/opt/vrte/rb-com/etc/ecu-cfg</VALUE>
-                        </TAG-WITH-OPTIONAL-VALUE>                        
+                        </TAG-WITH-OPTIONAL-VALUE>
+                        <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>DLT_PIPE_DIR</KEY>
+                          <VALUE>/data/vrte_dlt</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>
                       </ENVIRONMENT-VARIABLES>
                       <SCHEDULING-POLICY>SCHED_FIFO</SCHEDULING-POLICY>
                       <SCHEDULING-PRIORITY>15</SCHEDULING-PRIORITY>
@@ -116,7 +123,35 @@
                       </TIMEOUT>
                     </STARTUP-CONFIG>
                   </ELEMENTS>
-                </AR-PACKAGE>                
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>DltContext</SHORT-NAME>
+                  <ELEMENTS>
+                    <DLT-CONTEXT>
+                      <SHORT-NAME>DltContext_PIPC</SHORT-NAME>
+                      <CONTEXT-DESCRIPTION>PIPC Daemon Log Context</CONTEXT-DESCRIPTION>
+                      <CONTEXT-ID>PIPC</CONTEXT-ID>
+                    </DLT-CONTEXT>
+                  </ELEMENTS>
+                </AR-PACKAGE>
+                <AR-PACKAGE>
+                  <SHORT-NAME>DltContextToPortPrototypeMappings</SHORT-NAME>
+                  <ELEMENTS>
+                    <DLT-APPLICATION-TO-PROCESS-MAPPING>
+                      <SHORT-NAME>DltApplication_pipcd_Mapping</SHORT-NAME>
+                      <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/RB/VRTE/Machines/FlexibleSafety_FlexibleSafety_LogAndTraceInstantiation_DltEcu/DltApplication_PIPCD</DLT-APPLICATION-REF>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/arapipcd</PROCESS-REF>
+                    </DLT-APPLICATION-TO-PROCESS-MAPPING>
+                    <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                      <SHORT-NAME>DltLogSinkToPrototypeMapping_PIPCD</SHORT-NAME>
+                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/FlexibleSafety/DltContext/DltContext_PIPC</DLT-CONTEXT-REF>
+                      <DLT-LOG-SINK-REFS>
+                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_PIPC_DLTLogChannel_Network</DLT-LOG-SINK-REF>
+                      </DLT-LOG-SINK-REFS>
+                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/arapipcd</PROCESS-REF>
+                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
+                  </ELEMENTS>
+                </AR-PACKAGE>
               </AR-PACKAGES>
             </AR-PACKAGE>
           </AR-PACKAGES>

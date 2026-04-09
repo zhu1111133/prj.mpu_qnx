@@ -18,8 +18,11 @@
                     <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/PlatformFG</CLAIMED-FUNCTION-GROUP-REF>
                     <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/UpdateFG</CLAIMED-FUNCTION-GROUP-REF>
                   </CLAIMED-FUNCTION-GROUP-REFS>
-                  <CONTAINED-PROCESS-REFS>                                        
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/arapipcd</CONTAINED-PROCESS-REF>                    
+                  <CONTAINED-PROCESS-REFS>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/dlt_daemon</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/dlt_qnx_system</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/arapipcd</CONTAINED-PROCESS-REF>
+                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/crypto_daemon</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/someip_domain_gateway</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_phmd</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</CONTAINED-PROCESS-REF>
@@ -36,13 +39,87 @@
                   </CONTAINED-PROCESS-REFS>
                   <DIAGNOSTIC-EXTRACT-REF DEST="DIAGNOSTIC-CONTRIBUTION-SET">/Diagnostic_Description/DiagContributionSet</DIAGNOSTIC-EXTRACT-REF>
                   <MODULE-INSTANTIATION-REFS>                                        
+                    <MODULE-INSTANTIATION-REF DEST="LOG-AND-TRACE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/FlexibleSafety_LogAndTraceInstantiation</MODULE-INSTANTIATION-REF>
+                    <MODULE-INSTANTIATION-REF DEST="CRYPTO-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/CryptoModuleInstantiation_PrpClass1</MODULE-INSTANTIATION-REF>
                     <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/PhmModuleInstantiation</MODULE-INSTANTIATION-REF>
                     <MODULE-INSTANTIATION-REF DEST="DO-IP-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/DoIpInstantiation</MODULE-INSTANTIATION-REF>
                     <MODULE-INSTANTIATION-REF DEST="GENERIC-MODULE-INSTANTIATION">/RB/VRTE/Machines/FlexibleSafety/StmModuleInstantiation_PrpClass1</MODULE-INSTANTIATION-REF>
                   </MODULE-INSTANTIATION-REFS>
-                  <VENDOR-ID>1</VENDOR-ID>                  
+                  <VENDOR-ID>1</VENDOR-ID>
+                  <VENDOR-SIGNATURE-REF DEST="CRYPTO-SERVICE-CERTIFICATE">/RB/VRTE/SoftwareClusters/CryptoServiceCertificate</VENDOR-SIGNATURE-REF>
                   <VERSION>1.0.0-alpha+001</VERSION>
-                </SOFTWARE-CLUSTER>                
+                </SOFTWARE-CLUSTER>
+                <CRYPTO-SERVICE-CERTIFICATE>
+                  <SHORT-NAME>CryptoServiceCertificate</SHORT-NAME>
+                </CRYPTO-SERVICE-CERTIFICATE>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_rb_dm_DLTLogChannel</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_rb_stm_DLTLogChannel</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_rb_phmd_DLTLogChannel_Network</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_someip_domain_gateway_DLTLogChannel_Network</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>VERBOSE</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_service_discovery_manager_DLTLogChannel</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_rb_exmd_DLTLogChannel_Network</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-SINK>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_rb_exmd_DLTLogChannel_Console</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-SINK>
+                <DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_EXM</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>EXM Main logger</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>EXM</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_rb_phmd_DLTLogChannel_Console</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_CONSOLE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>WARN</DEFAULT-LOG-THRESHOLD>
+                </DLT-LOG-SINK>
+				<DLT-CONTEXT>
+                  <SHORT-NAME>DltContext_CRYP</SHORT-NAME>
+                  <CONTEXT-DESCRIPTION>FC CRYPTO logging context</CONTEXT-DESCRIPTION>
+                  <CONTEXT-ID>CRYP</CONTEXT-ID>
+                </DLT-CONTEXT>
+                <DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_Crypt_DLTLogChannel_Network</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>INFO</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-SINK>
+				<DLT-LOG-SINK>
+                  <SHORT-NAME>FlexibleSafety_LogAndTraceInstantiation_PIPC_DLTLogChannel_Network</SHORT-NAME>
+                  <CATEGORY>DLT_LOGSINK_REMOTE</CATEGORY>
+                  <DEFAULT-LOG-THRESHOLD>DEBUG</DEFAULT-LOG-THRESHOLD>
+                  <NON-VERBOSE-MODE>false</NON-VERBOSE-MODE>
+                </DLT-LOG-SINK>
               </ELEMENTS>
             </AR-PACKAGE>
           </AR-PACKAGES>
