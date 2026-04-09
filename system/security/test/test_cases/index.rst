@@ -15,3 +15,5 @@ Testcase details
     :caption: Content
 
     _01_secure_boot_testcase.rst
+    08_keyimage_testcase.rst
+    
