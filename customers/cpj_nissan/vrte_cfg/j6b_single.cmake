@@ -42,7 +42,10 @@ file(GLOB_RECURSE M_BASE_COMMON
 file(GLOB_RECURSE M_BASE_SPECIFIC "${EXECUTION_TARGET_PREFIX}/machine_manifest/${PROJECT_VARIANT}/*.arxml")  
 
 #file(GLOB_RECURSE DIAG_APP "${EXECUTION_TARGET_PREFIX}/executable/diag_app/Components/*.arxml")
-file(GLOB_RECURSE DIAG_APP "${EXECUTION_TARGET_PREFIX}/executable/diag_app/*.arxml")
+file(GLOB_RECURSE DIAG_APP
+    "${EXECUTION_TARGET_PREFIX}/executable/diag_app/Components/*.arxml"
+    "${EXECUTION_TARGET_PREFIX}/executable/diag_app/DEXT/common/*.arxml"
+    "${EXECUTION_TARGET_PREFIX}/executable/diag_app/DEXT/${PROJECT_VARIANT}/*.arxml")
 
 file(GLOB_RECURSE ARACOM_GW "${EXECUTION_TARGET_PREFIX}/executable/aracom_gw/Components/*.arxml")
 

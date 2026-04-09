@@ -49,8 +49,8 @@ Smoke test Features Details
 
     Feature of Smoke test startup verification.
 
-.. feature:: FEATURE_samoketest_startup_time_name
-    :id: FEATURE_samoketest_startup_time
+.. feature:: FEATURE_smoketest_startup_time_name
+    :id: FEATURE_smoketest_startup_time
 
     Feature of Smoke test startup verification.
 
@@ -61,5 +61,10 @@ Smoke test Features Details
 
 .. feature:: FEATURE_UID_GID_Check
     :id: FEATURE_UID_GID_Check
+
+    Feature of Smoke test startup verification.
+
+.. feature:: FEATURE_USS_ASIC_Check
+    :id: FEATURE_USS_ASIC_Check
 
     Feature of Smoke test startup verification.
