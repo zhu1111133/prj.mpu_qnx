@@ -34,7 +34,7 @@ The following chapter describes all requirements for `system diag_app`.
                               d) Enter Diagnostic Session Control ``0x10 0x02`` or allow diag_app initialization (reboot)
                               e) If the value ``FDE8`` is present, verify that it is overwritten with ``5C91`` after 10 02 or restart, if SW is on FOTA 
                                  SOFTWARE MODE
-   :da_cfr_index: High
+   :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    
