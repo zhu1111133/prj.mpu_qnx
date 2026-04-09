@@ -37,9 +37,13 @@ EXAMPLES:
     bash ota_bosch_pack.sh -O bsw -S true           # Generate HR OTA package(bsw.zip), then renamed with (all_in_one.zip) and pack as Bosch Secure OTA Container (update_enc_signed.zip)
     bash ota_bosch_pack.sh -O bsw -S false          # Generate HR OTA package(bsw.zip), then renamed with (all_in_one.zip) and pack as Bosch Non-Secure OTA Container (update.zip)
     bash ota_bosch_pack.sh -O bsw -S dummy          # Generate HR OTA package(bsw.zip), then renamed with (all_in_one.zip) and pack as Bosch Dummy-Secure OTA Container (update_enc_signed.zip)
+    bash ota_bosch_pack.sh -O dataset -S true       # Generate HR OTA package(dataset.zip), then renamed with (all_in_one.zip) and pack as Bosch Secure OTA Container (update_enc_signed.zip)
+    bash ota_bosch_pack.sh -O dataset -S false      # Generate HR OTA package(dataset.zip), then renamed with (all_in_one.zip) and pack as Bosch Non-Secure OTA Container (update.zip)
+    bash ota_bosch_pack.sh -O dataset -S dummy      # Generate HR OTA package(dataset.zip), then renamed with (all_in_one.zip) and pack as Bosch Dummy-Secure OTA Container (update_enc_signed.zip)
     bash ota_bosch_pack.sh -O mcu -S false          # Generate HR OTA package(mcu_all_in_one.zip), then renamed with (all_in_one.zip) and pack as Bosch Non-Secure OTA Container (update.zip)
     bash ota_bosch_pack.sh -O mcu_signed -S true    # Generate HR OTA package(mcu_all_in_one_signed.zip), then renamed with (all_in_one_signed.zip) and pack as Bosch Secure OTA Container (update_enc_signed.zip)
     bash ota_bosch_pack.sh -O mcu_signed -S dummy   # Generate HR OTA package(mcu_all_in_one_signed.zip, then renamed with (all_in_one_signed.zip)) and pack as Bosch Dummy-Secure OTA Container (update_enc_signed.zip)
+    ...
 
  Table of Parameter Combination:
     # +----------------+-----------------------------+
@@ -47,7 +51,7 @@ EXAMPLES:
     # +----------------+-----------------------------+
     # | full           | false                       |
     # | full_signed    | true, dummy                 |
-    # | sys            | false,                      |
+    # | sys            | false                       |
     # | sys_signed     | true, dummy                 |
     # | asw            | true, false, dummy          |
     # | bsw            | true, false, dummy          |
@@ -74,14 +78,23 @@ show_usage_and_exit() {
     echo "  -S SEC_TYPE       Specify Secure container type (true, false, dummy)" >&2
     echo "" >&2
     echo "Examples:" >&2
-    echo "  $0 -O full -S true" >&2
     echo "  $0 -O full -S false" >&2
-    echo "  $0 -O full -S dummy" >&2
     echo "  $0 -O full_signed -S true" >&2
     echo "  $0 -O full_signed -S dummy" >&2
+    echo "  $0 -O sys -S false" >&2
+    echo "  $0 -O sys_signed -S true" >&2
+    echo "  $0 -O sys_signed -S dummy" >&2
     echo "  $0 -O bsw -S true" >&2
     echo "  $0 -O bsw -S false" >&2
     echo "  $0 -O bsw -S dummy" >&2
+    echo "  $0 -O dataset -S true" >&2
+    echo "  $0 -O dataset -S false" >&2
+    echo "  $0 -O dataset -S dummy" >&2
+    echo "  $0 -O mcu -S false" >&2
+    echo "  $0 -O mcu_signed -S true" >&2
+    echo "  $0 -O mcu_signed -S dummy" >&2
+    echo "  ..." >&2
+    echo "For more detailed information, please use command: $0 -h" >&2
     echo "" >&2
     exit 0
 }
@@ -111,17 +124,17 @@ while getopts "O:S:h-:" opt; do
                     exit 0
                     ;;
                 *)
-                    echo "ERROR: Unknown option --${OPTARG}" >&2
+                    echo "[ERROR]: Unknown option --${OPTARG}" >&2
                     show_usage_and_exit
                     ;;
             esac
             ;;
         \?)
-            echo "ERROR: Unknown option -$OPTARG" >&2
+            echo "[ERROR]: Unknown option -$OPTARG" >&2
             show_usage_and_exit
             ;;
         :)
-            echo "ERROR: Option -$OPTARG requires an argument" >&2
+            echo "[ERROR]: Option -$OPTARG requires an argument" >&2
             show_usage_and_exit
             ;;
     esac
@@ -129,17 +142,17 @@ done
 
 shift $((OPTIND-1))
 if [ $# -gt 0 ]; then
-    echo "ERROR: Unexpected arguments: $@" >&2
+    echo "[ERROR]: Unexpected arguments: $@" >&2
     show_usage_and_exit
 fi
 
 if [ "$WAS_O_PROVIDED" = false ]; then
-    echo "ERROR: -O option is required" >&2
+    echo "[ERROR]: -O option is required" >&2
     show_usage_and_exit
 fi
 
 if [ "$WAS_S_PROVIDED" = false ]; then
-    echo "ERROR: -S option is required" >&2
+    echo "[ERROR]: -S option is required" >&2
     show_usage_and_exit
 fi
 
@@ -149,7 +162,7 @@ validate_otapkg_type() {
             echo "Building OTA package with option: $OTAPKG_TYPE"
             ;;
         *)
-            echo "Error: Invalid OTAPKG TYPE value '$OTAPKG_TYPE'" >&2
+            echo "[ERROR]: Invalid OTAPKG TYPE value '$OTAPKG_TYPE'" >&2
             echo "Valid values are: full, full_signed, sys, sys_signed, asw, bsw, asw_bsw, dataset, mcu, mcu_signed" >&2
             exit 1
             ;;
@@ -162,7 +175,7 @@ validate_sec_type() {
             echo "Security Container type: $SEC_TYPE"
             ;;
         *)
-            echo "Error: Invalid -S value '$SEC_TYPE'" >&2
+            echo "[ERROR]: Invalid -S value '$SEC_TYPE'" >&2
             echo "Valid values are: true, false, dummy" >&2
             exit 1
             ;;
@@ -173,7 +186,7 @@ validate_option_combination() {
      case "$OTAPKG_TYPE" in
         full_signed|sys_signed|mcu_signed)
             if [[ "$SEC_TYPE" == "false" ]]; then
-                echo "Error: Invalid combination: OTAPKG_TYPE '$OTAPKG_TYPE' cannot be combined with SEC_TYPE 'false'" >&2
+                echo "[ERROR]: Invalid combination: OTAPKG_TYPE '$OTAPKG_TYPE' cannot be combined with SEC_TYPE 'false'" >&2
                 echo "OTAPKG_TYPE with _signed can only be combined with SEC_TYPE 'true' or 'dummy'" >&2
                 exit 1
             fi
@@ -182,7 +195,7 @@ validate_option_combination() {
     case "$OTAPKG_TYPE" in
         full|sys|mcu)
             if [[ "$SEC_TYPE" != "false" ]]; then
-                echo "Error: Invalid combination: OTAPKG_TYPE '$OTAPKG_TYPE' cannot be combined with SEC_TYPE 'true' or 'dummy'" >&2
+                echo "[ERROR]: Invalid combination: OTAPKG_TYPE '$OTAPKG_TYPE' cannot be combined with SEC_TYPE 'true' or 'dummy'" >&2
                 echo "OTAPKG_TYPE without _signed can only be combined with SEC_TYPE 'false'" >&2
                 exit 1
             fi
@@ -255,7 +268,7 @@ if [[ "$OTAPKG_TYPE" == "dataset" ]]; then
         echo "OTAPKG_TYPE is dataset, set the value of global.ab_sync in ota_info.json from false to true, to avoid ab sync"
         echo "The original ota_info.json file has been backed up as ota_info.json.bak"
     else
-        echo "Error: Failed to modify the json file"
+        echo "[ERROR]: Failed to modify the json file"
         # Restore original files
         mv $OTA_PACK_OUT_DIR/ota_tools/ota_info.json.bak $OTA_PACK_OUT_DIR/ota_tools/ota_info.json
         exit 1
@@ -270,7 +283,7 @@ echo "════════════════════════�
 
 echo "Step 6: Run ota_pack_tool.sh from ota_tools"
 if [ ! -f "$OTA_PACK_OUT_DIR/ota_tools/ota_pack_tool.sh" ]; then
-    echo "Error: ota_pack_tool.sh not found!"
+    echo "[ERROR]: ota_pack_tool.sh not found!"
     exit 1
 fi
 echo "Execute ota_pack_tool.sh with type: $OTAPKG_TYPE based on work img_packages directory"
@@ -287,7 +300,7 @@ if [ -d "$OTA_PACK_OUT_DIR/ota_tools/out/ota_packages" ]; then
     cp "$OTA_PACK_OUT_DIR/ota_tools/out/ota_packages"/*.zip "$OTA_PACK_OUT_DIR/ota_packages/" 2>/dev/null || echo "No zip files found"
     echo "Zip files copied successfully"
 else
-    echo "Warning: Source directory not exists, skipping copy"
+    echo "[ERROR]: Source directory not exist, skipping copy"
 fi
 
 echo "══════════════════════════════════════════════════════════════════"
@@ -302,7 +315,7 @@ if [ -d "$OTA_PACK_OUT_DIR/ota_packages" ]; then
         exit 1
     fi
 else
-    echo "Warning: $OTA_PACK_OUT_DIR/ota_packages does not exist!"
+    echo "[ERROR]: $OTA_PACK_OUT_DIR/ota_packages does not exist!"
     exit 1
 fi
 
@@ -344,12 +357,12 @@ echo "════════════════════════�
 
 echo "Step 10: Run command: python3 mk_bosch_plaintext_otapkg.py -d [$OTA_PACK_OUT_DIR]"
 if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_plaintext_otapkg.py" ]; then
-    echo "Error: mk_bosch_plaintext_otapkg.py not found!"
+    echo "[ERROR]: mk_bosch_plaintext_otapkg.py not found!"
     exit 1
 fi
 python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_plaintext_otapkg.py -d $OTA_PACK_OUT_DIR
 if [ $? -ne 0 ]; then
-    echo "Error: mk_bosch_plaintext_otapkg.py run failed!"
+    echo "[ERROR]: mk_bosch_plaintext_otapkg.py run failed!"
     exit 1
 fi
 
@@ -364,7 +377,7 @@ if [[ "$SEC_TYPE" == "false" ]]; then
         cp "$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned"/*.zip "$WORK_OTA_BOSCH_CONTAINER_DIR/non_sec/" 2>/dev/null || echo "No zip files found"
         echo "Zip files copied successfully"
     else
-        echo "Warning: unsigned plaintext package not exists, skipping copy for non-secure container"
+        echo "[ERROR]: unsigned plaintext package not exist, skipping copy for non-secure container"
     fi
 fi
 
@@ -378,24 +391,24 @@ if [[ "$SEC_TYPE" == "dummy" ]]; then
         echo "create Bosch Dummy Secure OTA Container based on signed plaintext package, since the OTAPKG_TYPE is $OTAPKG_TYPE"
         echo "Step 11: Run command: python3 mk_bosch_dummy_ota_container.py -i [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed] -dh [$WORK_OTA_BOSCH_PACK_TOOL_DIR] -o [$WORK_OTA_BOSCH_CONTAINER_DIR/dummy_sec]"
         if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_dummy_ota_container.py" ]; then
-            echo "Error: mk_bosch_dummy_ota_container.py not found!"
+            echo "[ERROR]: mk_bosch_dummy_ota_container.py not found!"
             exit 1
         fi
         python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_dummy_ota_container.py -i $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed -dh $WORK_OTA_BOSCH_PACK_TOOL_DIR -o $WORK_OTA_BOSCH_CONTAINER_DIR/dummy_sec
         if [ $? -ne 0 ]; then
-            echo "Error: mk_bosch_dummy_ota_container.py run failed!"
+            echo "[ERROR]: mk_bosch_dummy_ota_container.py run failed!"
             exit 1
         fi
     else
         echo "create Bosch Dummy Secure OTA Container based on unsigned plaintext package, since the OTAPKG_TYPE is $OTAPKG_TYPE"
         echo "Step 11: Run command: python3 mk_bosch_dummy_ota_container.py -i [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned] -dh [$WORK_OTA_BOSCH_PACK_TOOL_DIR] -o [$WORK_OTA_BOSCH_CONTAINER_DIR/dummy_sec]"
         if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_dummy_ota_container.py" ]; then
-            echo "Error: mk_bosch_dummy_ota_container.py not found!"
+            echo "[ERROR]: mk_bosch_dummy_ota_container.py not found!"
             exit 1
         fi
         python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_dummy_ota_container.py -i $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned -dh $WORK_OTA_BOSCH_PACK_TOOL_DIR -o $WORK_OTA_BOSCH_CONTAINER_DIR/dummy_sec
         if [ $? -ne 0 ]; then
-            echo "Error: mk_bosch_dummy_ota_container.py run failed!"
+            echo "[ERROR]: mk_bosch_dummy_ota_container.py run failed!"
             exit 1
         fi
     fi
@@ -437,20 +450,36 @@ if [[ "$SEC_TYPE" == "true" ]]; then
         mkdir -p "$WORK_OTA_BOSCH_CONTAINER_DIR/sec"
         echo "Step 11: Run command: python3 mk_bosch_secure_ota_container.py -d [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed] -w [$WRAPPER_DIR_ABSOLUTE_PATH]"
         if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py" ]; then
-            echo "Error: mk_bosch_secure_ota_container.py not found!"
+            echo "[ERROR]: mk_bosch_secure_ota_container.py not found!"
             exit 1
         fi
         python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py -d $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed -w $WRAPPER_DIR_ABSOLUTE_PATH
         if [ $? -ne 0 ]; then
-            echo "Error: mk_bosch_secure_ota_container.py run failed!"
+            echo "[ERROR]: mk_bosch_secure_ota_container.py run failed!"
             exit 1
         fi
         
         mv $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed/update_enc_signed.zip $WORK_OTA_BOSCH_CONTAINER_DIR/sec/update_enc_signed.zip
         exit 1
         echo "Secure container file copied from $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed to $WORK_OTA_BOSCH_CONTAINER_DIR/sec"
+    elif [ -d "$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned" ]; then
+        mkdir -p "$WORK_OTA_BOSCH_CONTAINER_DIR/sec"
+        echo "Step 11: Run command: python3 mk_bosch_secure_ota_container.py -d [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned] -w [$WRAPPER_DIR_ABSOLUTE_PATH]"
+        if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py" ]; then
+            echo "[ERROR]: mk_bosch_secure_ota_container.py not found!"
+            exit 1
+        fi
+        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py -d $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned -w $WRAPPER_DIR_ABSOLUTE_PATH
+        if [ $? -ne 0 ]; then
+            echo "[ERROR]: mk_bosch_secure_ota_container.py run failed!"
+            exit 1
+        fi
+        
+        mv $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned/update_enc_signed.zip $WORK_OTA_BOSCH_CONTAINER_DIR/sec/update_enc_signed.zip
+        exit 1
+        echo "Secure container file copied from $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned to $WORK_OTA_BOSCH_CONTAINER_DIR/sec"
     else
-        echo "Warning: signed plaintext package not exists, skipping creating secure container"
+        echo "[ERROR]: plaintext package not exist, skipping creating secure container"
     fi   
     
 fi

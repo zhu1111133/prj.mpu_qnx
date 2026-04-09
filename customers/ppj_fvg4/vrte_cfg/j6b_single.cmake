@@ -36,17 +36,11 @@ file(GLOB_RECURSE PLATFORM "${EXECUTION_TARGET_PREFIX}/ExecutionManifest/*.arxml
 file(GLOB_RECURSE PERSISTENCY_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/persistency_manager/arxml/*.arxml")
 file(GLOB_RECURSE M_BASE  "${EXECUTION_TARGET_PREFIX}/machine_manifest/*.arxml")
 
-#file(GLOB_RECURSE DIAG_APP "${EXECUTION_TARGET_PREFIX}/executable/diag_app/Components/*.arxml")
 file(GLOB_RECURSE DIAG_APP "${EXECUTION_TARGET_PREFIX}/executable/diag_app/*.arxml")
-
 file(GLOB_RECURSE ARACOM_GW "${EXECUTION_TARGET_PREFIX}/executable/aracom_gw/Components/*.arxml")
-
 file(GLOB_RECURSE OTA_CLIENT "${EXECUTION_TARGET_PREFIX}/executable/ota_app/ota_client/*.arxml")
-
 file(GLOB_RECURSE PKG_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/ota_app/pkg_manager/*.arxml")
-
 file(GLOB_RECURSE VPKG_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/ota_app/vpkg_manager/*.arxml")
-
 file(GLOB_RECURSE STM_APP "${EXECUTION_TARGET_PREFIX}/executable/stm_app/*.arxml")
 
 #remove all arxml files from stm-aap-state-manager-project
@@ -86,9 +80,6 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/stm_diag_DEXT.arxml")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/stm_diag_monitor_port_config.arxml")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/stm-aap-state-manager-component-ecuresetrequest.arxml")
-
-    # customers/ppj_fvg4/vrte_cfg/j6b_single_machine/executable/diag_app/DEXT/dia-diagnostic-manager-rb_diag-interfaces.arxml
-    # /home/xbe3szh/.conan2/p/prp-c934016897cfa6/p/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces.arxml
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces.arxml")
 
     set(arxml ${APPS_ARXML} ${PRP_ARXML})
@@ -117,14 +108,12 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/arxml)
     file(COPY ${complete_arxml} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml)
     
-  # To generate flatcfg bin for prp
+    # To generate flatcfg bin for prp
     execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp "**.arxml" -ic "TPS_MANI_CONSTR_10062" flatc -bin -dsls ${VRTE_SDK_ROOT}/studioartifacts/dsls -o ${CMAKE_CURRENT_BINARY_DIR}/flatcfg COMMAND_ERROR_IS_FATAL ANY)
 
   
     set(ARXML_PATH_FOR_PRP "${CMAKE_CURRENT_BINARY_DIR}")
-
     message(STATUS ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> Project Root is ${PROJ_ROOT}")
-
 
 
     set(SWCL2_NAME "prp_class1_SWCL")
@@ -133,7 +122,6 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
 
     set(flatcfg_lib_name flatcfg_lib)
     set(VRTEB_FLATC_BIN_COMPATIBILITY_MODE FALSE)
-
 
 
     ################################################################ PRP ##################################################
@@ -169,8 +157,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     set(COM_CFG_FILE_PRP "${ARXML_PATH_FOR_PRP}/flatcfg/com__SWCL_1_flatcfg.bin")
     set(LOG_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/log_someip_domain_gateway__${SWCL2_NAME}_flatcfg.bin")
     set(COMCLIENT_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_someip_domain_gateway__${SWCL2_NAME}_flatcfg.bin")
-    set(SOMEIP_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/someip_proc_exe_aracom_gateway__prp_class1_SWCL_flatcfg.bin") # Enable once project related is configured 
-    # set(SOMEIP_SOMEIP_CFG_FILE_PRP "${VRTE_SDK_ROOT}/dummy_bins/rb-com/etc/ecu-cfg/someip_someip_domain_gateway__prp_class1_SWCL_flatcfg.bin") # Dummy bins remove once project related is configured
+    set(SOMEIP_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/someip__prp_class1_SWCL_flatcfg.bin")
 
     # SAF
     set(PHM_CFG_FILE_PRP "${FLATCFG_DIR}/phm__${SWCL2_NAME}_flatcfg.bin")

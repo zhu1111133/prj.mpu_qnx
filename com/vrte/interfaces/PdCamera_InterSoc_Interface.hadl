@@ -1,9 +1,0 @@
-import AUTOSAR.StdTypes.uint8_t
-
-package com.bosch.wave3.pdcamera {
-	
-	interface PdCameraInterSocItf namespace com.bosch.wave3.pdcamera {
-
-		method SendSocMsg(out result of uint8_t)
-	}
-}
