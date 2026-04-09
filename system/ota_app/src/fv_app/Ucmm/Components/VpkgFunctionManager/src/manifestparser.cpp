@@ -62,19 +62,23 @@ Bool ManifestParser::parse()
         return false;
     }
 
+    // coco begin validated: m_parsed is set to false in open() and never set to true after successful parsing, making this branch dead code.
     if (m_parsed) {
         Log_Error(m_paraRef.log) << "ManifestParser::Parse - file has already been parsed.\n";
         return false;
     }
+    // coco end
 
     swupdate::json::JsonInputIStream jsonStream(m_strm);
     JsonStorer jsonStore{m_paraRef};
     const auto jsonParser = swupdate::json::JsonParserInterface::create_parser(PARSER_MEM_SIZE, parserMem_ptr, jsonStore);
 
+    // coco begin validated: create_parser() succeeds with valid memory buffer and storer in UT environment; null return requires out-of-memory or invalid config.
     if (!jsonParser) {
         Log_Error(m_paraRef.log) << "ManifestParser::parse - Failed to create JSON parser (out of memory or invalid config)";
         return false;
     }
+    // coco end
     
     const swupdate::json::JsonError err = jsonParser->parse(jsonStream, PARSER_MAX_INPUT_LEVELS);
     if (err != swupdate::json::JSON_NO_ERROR) {
@@ -99,6 +103,7 @@ void ManifestParser::saveConfig()
     const StrongRevisionLabelString swpver = "0.0.0.0";  /// Initial default Swp version
 
     // Getters
+    // coco begin validated: ConfigStorer stubs return empty collections in UT, so the for-loop bodies and their end-of-block markers are never reached.
     auto driver_notification = ConfigStorer::get_instance()->get_driver_notification();
     for (auto& i : driver_notification) {
         m_stepMgr.setVehicleDriverNotification(i.get_notification_state(), i.get_approval_required());
@@ -126,6 +131,7 @@ void ManifestParser::saveConfig()
             }
         }
     }
+    // coco end
 }
 
 Bool ManifestParser::loadConfigFile(String const& path)

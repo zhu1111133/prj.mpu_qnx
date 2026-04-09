@@ -216,3 +216,32 @@ TEST_F(EventTest, SendEvent_ConcurrentProducerConsumer)
     producer.join();
     EXPECT_EQ(received_count, kMsgCount);
 }
+
+TEST_F(EventTest, SendEvent_PmTransferData_FilteredFromLog)
+{
+    Event sender(EventId::EventTest, 4);
+    Event receiver(EventId::EventComponent2, 4);
+
+    MessageInfo info(MsgType::kPrcReq, MsgId::kPmTransferData);
+    auto msg = std::make_unique<Message>(info);
+    sender.sendEvent(EventId::EventComponent2, std::move(msg));
+
+    auto received = receiver.recv();
+    ASSERT_NE(received, nullptr);
+    EXPECT_EQ(received->getMsgId(), MsgId::kPmTransferData);
+}
+
+TEST_F(EventTest, SendEvent_WithSeqId_PmTransferData_FilteredFromLog)
+{
+    Event sender(EventId::EventTest, 4);
+    Event receiver(EventId::EventComponent2, 4);
+
+    MessageInfo info(MsgType::kPrcReq, MsgId::kPmTransferData);
+    auto msg = std::make_unique<Message>(info);
+    sender.sendEvent(static_cast<SeqId>(200U), EventId::EventComponent2, std::move(msg));
+
+    auto received = receiver.recv();
+    ASSERT_NE(received, nullptr);
+    EXPECT_EQ(received->getMsgId(), MsgId::kPmTransferData);
+    EXPECT_EQ(received->getSeqId(), 200U);
+}

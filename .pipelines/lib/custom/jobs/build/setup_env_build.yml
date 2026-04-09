@@ -14,10 +14,12 @@ steps:
 
   - script: |
       echo "Download license file"
-      curl -H "X-JFrog-Art-Api:$(technical-user-token-bdc-artifactory)" -O https://artifactory.boschdevcloud.com/artifactory/tcc-deb-local/tools/qnx-build-tools-arm/qnx_license_file/licenses
+      curl -H "X-JFrog-Art-Api:$(technical-user-token-bdc-artifactory-02)" -O https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/qnx_license_file/licenses
       mkdir -p ~/.qnx/license && cp licenses ~/.qnx/license/
       touch ~/.flexlmrc
       echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech" > ~/.flexlmrc
+      echo "##vso[task.setvariable variable=QNX_SHARED_LICENSE_FILE]$HOME/.qnx/license/licenses"
+      echo "##vso[task.setvariable variable=QNXLM_LICENSE_FILE]6287@rb-lic-qnxlm-xc-cloud.bosch.tech"
     displayName: 'Download QNX license'
 
   - ${{ if eq(parameters.USE_ONPREM_AGENT, true) }}:
@@ -25,6 +27,8 @@ steps:
         rm -rf ~/.flexlmrc
         touch ~/.flexlmrc
         echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-cap.de.bosch.com" > ~/.flexlmrc
+        echo "##vso[task.setvariable variable=QNX_SHARED_LICENSE_FILE]$HOME/.qnx/license/licenses"
+        echo "##vso[task.setvariable variable=QNXLM_LICENSE_FILE]6287@rb-lic-qnxlm-cap.de.bosch.com"
       displayName: 'Setup QNX license server for onpremise machine'
 
   - bash: |

@@ -99,9 +99,11 @@ FunctionBase::Ptr FunctionManager::buildFunc(const FuncId funcId)
     case FuncId::kIdle:
     case FuncId::kinit:
     case FuncId::kError:
+    // coco begin validated: all FuncId enum values have explicit case labels; the default path is defensive and unreachable with valid enum values.
     default: {
         return std::make_unique<FuncIdle>(m_paraRef, m_event, m_pkgMgr);
     }
+    // coco end
     }
 }
 

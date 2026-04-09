@@ -2,6 +2,8 @@
 
 #include "campaignphasebase.hpp"
 #include "gtest/gtest.h"
+#include "pkgfunctionmanager_test_globals.hpp"
+#include "fileUtility.hpp"
 
 namespace {
 
@@ -201,6 +203,67 @@ TEST_F(CampaignPhaseBaseTest, LogEcusProcessWithEntriesDoesNotCrash)
                         bosch::bsw::ucm::ProcessResult::kFailed,
                         bosch::bsw::swupdate::com::ErrorCode::CloneFailed);
     EXPECT_NO_THROW(probe.callLogEcusProcess());
+}
+
+TEST_F(CampaignPhaseBaseTest, GetSocArtifactFallsBackToSlaveSoc)
+{
+    bosch::bsw::ucm::test_state::hasSocArtifact = false;
+    CampaignPhaseBaseProbe probe(*paraRef, PhaseId::kSwp, event, pkgMgr);
+    bosch::bsw::ucm::Artifact artifact{};
+    EXPECT_FALSE(probe.callGetSocArtifact(artifact));
+    bosch::bsw::ucm::test_state::hasSocArtifact = true;
+}
+
+TEST_F(CampaignPhaseBaseTest, GetParameterArtifactReturnsTrueWhenMasterFound)
+{
+    bosch::bsw::ucm::test_state::hasParameterArtifact = true;
+    CampaignPhaseBaseProbe probe(*paraRef, PhaseId::kSwp, event, pkgMgr);
+    bosch::bsw::ucm::Artifact artifact{};
+    EXPECT_TRUE(probe.callGetParameterArtifact(artifact));
+    bosch::bsw::ucm::test_state::hasParameterArtifact = false;
+}
+
+TEST_F(CampaignPhaseBaseTest, CleanDirWhenDirsExist)
+{
+    bosch::bsw::swupdate::utl::stub_state::existingDirs.insert("/tmp/ucm");
+    bosch::bsw::swupdate::utl::stub_state::existingDirs.insert("/tmp/ucm_soc");
+    CampaignPhaseBaseProbe probe(*paraRef, PhaseId::kSwp, event, pkgMgr);
+    EXPECT_TRUE(probe.callCleanDir());
+    bosch::bsw::swupdate::utl::stub_state::reset();
+}
+
+TEST_F(CampaignPhaseBaseTest, AreAllEcusProcessFinishWithFailedEcuReturnsTrue)
+{
+    CampaignPhaseBaseProbe probe(*paraRef, PhaseId::kSwp, event, pkgMgr);
+    probe.addProcessEcu(bosch::bsw::ucm::ArtifactType::kMasterSoc,
+                        bosch::bsw::ucm::ProcessResult::kFailed,
+                        bosch::bsw::swupdate::com::ErrorCode::CloneFailed);
+    EXPECT_TRUE(probe.callAreAllEcusProcessFinish());
+}
+
+TEST_F(CampaignPhaseBaseTest, HasEcuProcessErrorWithSucceededEcuReturnsFalse)
+{
+    CampaignPhaseBaseProbe probe(*paraRef, PhaseId::kSwp, event, pkgMgr);
+    probe.addProcessEcu(bosch::bsw::ucm::ArtifactType::kMasterSoc,
+                        bosch::bsw::ucm::ProcessResult::kSucceed,
+                        bosch::bsw::swupdate::com::ErrorCode::Ok);
+    bosch::bsw::swupdate::com::ErrorCode code{bosch::bsw::swupdate::com::ErrorCode::Ok};
+    EXPECT_FALSE(probe.callHasEcuProcessError(code));
+}
+
+TEST_F(CampaignPhaseBaseTest, DataMgrResetClearsPopulatedProgress)
+{
+    dataMgr->setProgress(DataMgr::Step::kExtract, 100U);
+    dataMgr->setProgress(DataMgr::Step::kUcmInstall, 50U);
+    EXPECT_GT(dataMgr->getProgress(), 0U);
+    dataMgr->reset();
+    EXPECT_EQ(dataMgr->getProgress(), 0U);
+}
+
+TEST_F(CampaignPhaseBaseTest, DataMgrUndefinedStepWeightIsZero)
+{
+    dataMgr->setProgress(static_cast<DataMgr::Step>(99), 100U);
+    EXPECT_EQ(dataMgr->getProgress(), 0U);
 }
 
 }  // namespace

@@ -33,6 +33,7 @@ EXAMPLES:
     bash ota_inc_bosch_pack.sh -O bsw -S dummy          # Generate HR inc OTA package(bsw_inc.zip), then renamed with (all_in_one_inc.zip) and pack as Bosch Dummy-secure OTA Inc Container (update_enc_sign.zip)
     bash ota_inc_bosch_pack.sh -O dataset -S true       # Generate HR inc OTA package(dataset_inc.zip), then renamed with (all_in_one_inc.zip) and pack as Bosch Secure OTA Inc Container (update_enc_signed.zip)
     bash ota_inc_bosch_pack.sh -O dataset -S dummy      # Generate HR inc OTA package(dataset_inc.zip), then renamed with (all_in_one_inc.zip) and pack as Bosch Dummy-secure OTA Inc Container (update_enc_sign.zip)
+    ...
 
  Table of Parameter Combination:
     # +----------------+-----------------------+
@@ -72,6 +73,8 @@ show_usage_and_exit() {
     echo "  $0 -O bsw -S dummy" >&2
     echo "  $0 -O dataset -S true" >&2
     echo "  $0 -O dataset -S dummy" >&2
+    echo "  ..." >&2
+    echo "For more detailed information, please use command: $0 -h" >&2
     echo "" >&2
     exit 0
 }
