@@ -29,8 +29,12 @@
                 <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
                   <SHORT-NAME>transpropstoservintelemmappset_j6b_transpropstoservintelemmapp_1</SHORT-NAME>
                   <EVENT-REFS>
-                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/MPC/NaviPathUserSelectStsService/EventiSAMapNotify</EVENT-REF>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/MPC/NaviPathUserSelectStsService/EventiSAMapPositionNotify</EVENT-REF>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/MPC/NaviPathUserSelectStsService/EventiSAMapHorizonDataNotify</EVENT-REF>
                   </EVENT-REFS>
+                  <METHOD-REFS>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/MPC/NaviPathUserSelectStsService/iSAMapFullDataRR</METHOD-REF>
+                  </METHOD-REFS>
                   <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/RB/VRTE/TransformationProps/transpropset_j6b/apsomeiptransprop_j6b</TRANSFORMATION-PROPS-REF>
                 </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
               </ELEMENTS>
