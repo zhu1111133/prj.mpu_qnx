@@ -100,4 +100,13 @@ int ipc_send_msg(const std::vector<uint8_t>& transmit_msg);
 // returns -IPCF_HAL_E_TIMEOUT on timeout, or a negative error code on failure.
 int ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_ms);
 
+int read_link_status(char& f_link_status);
+int read_SQI_status(char& f_SQI_status);
+int read_worst_SQI_status(char& f_worst_SQI_status);
+int read_master_slave_status(char& f_master_slave_status);
+int read_test_mode_status(char& f_test_mode_status);
+int start_Cable_diag(char& f_cable_diag_status);
+int set_Master_Slave(char& f_master_slave);
+int set_test_mode(uint8_t test_mode_request);
+
 #endif
