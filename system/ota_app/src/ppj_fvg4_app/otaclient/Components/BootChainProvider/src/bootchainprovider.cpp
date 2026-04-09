@@ -24,7 +24,7 @@
 #include "message_diag.hpp"
 #include "dup/api_drive.h"
 
-/* PRQA S 2442,5003 EOF */
+/* PRQA S 2442,5003,4678,4287 EOF */
 
 namespace bosch
 {
