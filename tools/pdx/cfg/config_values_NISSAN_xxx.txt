@@ -1,0 +1,9 @@
+PDX_FORMAT=NISSAN
+OTA_PACKAGE_PATH=../../chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages/ota_tools/out/ota_full_package
+OTA_PACKAGE_NAME=update.zip
+OTA_PACKAGE_BLOCK=FD01
+OTA_PACKAGE_START_ADDRESS=00000000
+DID_F012_OperationalReference=1111111111
+DID_F191_VehicleManufacturerECUHardwareNumber=AAAAAAAAAA
+DID_F194_SystemSupplierECUSoftwareNumber=NISSAN_MPC4_BLxx_Vxx
+DID_F195_SystemSupplierECUSoftwareVersionNumber=NISSAN_MPC4_BLxx_Vxx
