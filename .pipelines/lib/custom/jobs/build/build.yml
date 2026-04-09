@@ -171,6 +171,7 @@ steps:
     tarCompression: 'gz'
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/img_packages.tar.gz'
     replaceExistingArchive: true
+    verbose: true
 
 - task: ArchiveFiles@2
   displayName: Archive xmodem_tools
@@ -180,6 +181,7 @@ steps:
     tarCompression: 'gz'
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/xmodem_tools.tar.gz'
     replaceExistingArchive: true
+    verbose: true
 
 - bash: |
     set -exo pipefail
