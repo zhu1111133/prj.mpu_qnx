@@ -143,17 +143,17 @@
                     </DIAGNOSTIC-REQUEST-DOWNLOAD>
                     <DIAGNOSTIC-DATA-TRANSFER>
                       <SHORT-NAME>DataTransfer_36</SHORT-NAME>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Programming_Fota</ACCESS-PERMISSION-REF>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_AllExceptDefault</ACCESS-PERMISSION-REF>
                       <DATA-TRANSFER-CLASS-REF DEST="DIAGNOSTIC-DATA-TRANSFER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/DataTransferClass_0</DATA-TRANSFER-CLASS-REF>
                     </DIAGNOSTIC-DATA-TRANSFER>
                     <DIAGNOSTIC-TRANSFER-EXIT>
                       <SHORT-NAME>DataTransfer_37</SHORT-NAME>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Programming_Fota</ACCESS-PERMISSION-REF>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_AllExceptDefault</ACCESS-PERMISSION-REF>
                       <TRANSFER-EXIT-CLASS-REF DEST="DIAGNOSTIC-TRANSFER-EXIT-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/TransferExitClass_0</TRANSFER-EXIT-CLASS-REF>
                     </DIAGNOSTIC-TRANSFER-EXIT>
                     <DIAGNOSTIC-REQUEST-FILE-TRANSFER>
                       <SHORT-NAME>DataTransfer_38</SHORT-NAME>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Programming_Fota</ACCESS-PERMISSION-REF>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_AllExceptDefault</ACCESS-PERMISSION-REF>
                       <REQUEST-FILE-TRANSFER-CLASS-REF DEST="DIAGNOSTIC-REQUEST-FILE-TRANSFER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RequestFileTransferClass_0</REQUEST-FILE-TRANSFER-CLASS-REF>
                     </DIAGNOSTIC-REQUEST-FILE-TRANSFER>
                     <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
