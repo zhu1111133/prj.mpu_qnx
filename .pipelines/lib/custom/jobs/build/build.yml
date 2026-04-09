@@ -188,6 +188,7 @@ steps:
       --include='*.c' \
       --include='*.cpp' \
       --include='*.inl' \
+      --include='ccache_log_test_*.log' \
       --exclude='*' \
       "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/" \
       "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out/"
@@ -280,7 +281,10 @@ steps:
   inputs:
     SourceFolder: $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64
     Contents: |
-      ccache_log_test_*.log
+      log/**/*
+      build/boschadpter/packages/**/*.json
+      build/boschadpter/packages/**/*.log
+      target/deploy/opt/version
     TargetFolder: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
     preserveTimestamp: true
   condition: eq(variables.BUILD_LOG_EXISTS, 'true')
