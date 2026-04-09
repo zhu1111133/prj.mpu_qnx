@@ -28,6 +28,12 @@ platform_setup()
     if [ -n "${PIPELINE_CCACHE_DIR:-}" ]; then
       export CCACHE_DIR="${PIPELINE_CCACHE_DIR}"
       echo "[INFO] Restored CCACHE_DIR from pipeline: ${CCACHE_DIR}"
+      # Re-apply ccache max size since envsetup.sh set it on the wrong directory
+      if command -v ccache &> /dev/null; then
+        ccache -M 10G
+        ccache -z
+        echo "[INFO] ccache max size set to 10G, statistics zeroed"
+      fi
     fi
 
     tmp_environment_variables=$HR_TOP_DIR/out/tmp_environment_variables.sh
