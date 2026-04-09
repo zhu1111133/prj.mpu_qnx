@@ -152,9 +152,44 @@ public:
         (noexcept, override));
 };
 
-// Global pointer — set in fixture SetUp, cleared in TearDown.
-// Added to be accessible to all free functions under test.
-static MockPerApi* g_per_api_mock = nullptr;
+// Test seam binding for ara::per free-function substitutions.
+// A thread-local slot avoids mutable global state shared across test threads.
+static IPerApi*& PerApiMockSlot() noexcept
+{
+    static thread_local IPerApi* currentMock{nullptr};
+    return currentMock;
+}
+
+class ScopedPerApiMockBinding final
+{
+public:
+    explicit ScopedPerApiMockBinding(IPerApi& api) noexcept
+        : previous_(PerApiMockSlot())
+    {
+        PerApiMockSlot() = &api;
+    }
+
+    ~ScopedPerApiMockBinding()
+    {
+        PerApiMockSlot() = previous_;
+    }
+
+    ScopedPerApiMockBinding(const ScopedPerApiMockBinding&) = delete;
+    ScopedPerApiMockBinding& operator=(const ScopedPerApiMockBinding&) = delete;
+
+private:
+    IPerApi* previous_;
+};
+
+static IPerApi& ActivePerApiMock() noexcept
+{
+    IPerApi* mock = PerApiMockSlot();
+    if (mock == nullptr)
+    {
+        std::abort();
+    }
+    return *mock;
+}
 
 namespace ara { namespace per {
 
@@ -174,23 +209,23 @@ public:
     }
 };
 
-// link-time substitution that delegate to g_per_api_mock so tests can control them via EXPECT_CALL/ON_CALL.
+// Link-time substitutions delegate to fixture-provided MockPerApi.
 ara::core::Result<SharedHandle<FileStorage>>
 OpenFileStorage(const ara::core::InstanceSpecifier& fs) noexcept
 {
-    return g_per_api_mock->OpenFileStorage(fs);
+    return ActivePerApiMock().OpenFileStorage(fs);
 }
 
 ara::core::Result<SharedHandle<KeyValueStorage>>
 OpenKeyValueStorage(const ara::core::InstanceSpecifier& kvs) noexcept
 {
-    return g_per_api_mock->OpenKeyValueStorage(kvs);
+    return ActivePerApiMock().OpenKeyValueStorage(kvs);
 }
 
 ara::core::Result<void>
 RemoveKeyValueStorageCache(std::shared_ptr<void> kvsImpl) noexcept
 {
-    return g_per_api_mock->RemoveKeyValueStorageCache(std::move(kvsImpl));
+    return ActivePerApiMock().RemoveKeyValueStorageCache(std::move(kvsImpl));
 }
 
 }} // namespace ara::per
@@ -201,12 +236,13 @@ RemoveKeyValueStorageCache(std::shared_ptr<void> kvsImpl) noexcept
 class WriteToDatabaseTest : public ::testing::Test
 {
 protected:
+    std::unique_ptr<ScopedPerApiMockBinding> perApiBinding_;
     NiceMock<MockPerApi>          perApi_;
     NiceMock<MockKeyValueStorage> kvsMock_;
 
     void SetUp() override
     {
-        g_per_api_mock = &perApi_;
+        perApiBinding_ = std::make_unique<ScopedPerApiMockBinding>(perApi_);
 
         // Default: OpenKeyValueStorage succeeds and returns kvsMock_.
         ON_CALL(perApi_, OpenKeyValueStorage(_))
@@ -222,7 +258,7 @@ protected:
         ON_CALL(kvsMock_, SetValueAny(_, _)).WillByDefault(Return(ara::core::Result<void>()));
     }
 
-    void TearDown() override { g_per_api_mock = nullptr; }
+    void TearDown() override { perApiBinding_.reset(); }
 
     MockKeyValueStorage& mock() { return kvsMock_; }
     MockPerApi& perApi() { return perApi_; }
@@ -381,12 +417,13 @@ TEST_F(WriteToDatabaseTest, SyncToStorage_NotCalled_WhenSetValueFails)
 class UpdateSparePartNumberTest : public ::testing::Test
 {
 protected:
+    std::unique_ptr<ScopedPerApiMockBinding> perApiBinding_;
     NiceMock<MockPerApi>          perApi_;
     NiceMock<MockKeyValueStorage> kvsMock_;
 
     void SetUp() override
     {
-        g_per_api_mock = &perApi_;
+        perApiBinding_ = std::make_unique<ScopedPerApiMockBinding>(perApi_);
 
         ON_CALL(perApi_, OpenKeyValueStorage(_))
             .WillByDefault([this](const ara::core::InstanceSpecifier&) {
@@ -400,7 +437,7 @@ protected:
         ON_CALL(kvsMock_, SyncToStorage()).WillByDefault(Return(ara::core::Result<void>()));
     }
 
-    void TearDown() override { g_per_api_mock = nullptr; }
+    void TearDown() override { perApiBinding_.reset(); }
 
     MockKeyValueStorage& mock() { return kvsMock_; }
     MockPerApi& perApi() { return perApi_; }
@@ -628,12 +665,13 @@ MakeAccessorHandle(ara::per::ReadWriteAccessor* raw)
 class WriteToFileTest : public ::testing::Test
 {
 protected:
+    std::unique_ptr<ScopedPerApiMockBinding> perApiBinding_;
     NiceMock<MockPerApi>      perApi_;
     NiceMock<MockFileStorage> fsMock_;
 
     void SetUp() override
     {
-        g_per_api_mock = &perApi_;
+        perApiBinding_ = std::make_unique<ScopedPerApiMockBinding>(perApi_);
 
         // Default: OpenFileStorage succeeds and returns fsMock_.
         ON_CALL(perApi_, OpenFileStorage(_))
@@ -667,7 +705,7 @@ protected:
             delete rwRaw_;
             rwRaw_ = nullptr;
         }
-        g_per_api_mock = nullptr;
+        perApiBinding_.reset();
     }
 
     MockFileStorage&        fsMock() { return fsMock_; }
@@ -778,12 +816,13 @@ TEST_F(WriteToFileTest, OpenFileReadWrite_ReceivesCorrectArguments)
 class ReadFromDatabaseTest : public ::testing::Test
 {
 protected:
+    std::unique_ptr<ScopedPerApiMockBinding> perApiBinding_;
     NiceMock<MockPerApi>          perApi_;
     NiceMock<MockKeyValueStorage> kvsMock_;
 
     void SetUp() override
     {
-        g_per_api_mock = &perApi_;
+        perApiBinding_ = std::make_unique<ScopedPerApiMockBinding>(perApi_);
 
         ON_CALL(perApi_, OpenKeyValueStorage(_))
             .WillByDefault([this](const ara::core::InstanceSpecifier&) {
@@ -798,7 +837,7 @@ protected:
                 ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure))));
     }
 
-    void TearDown() override { g_per_api_mock = nullptr; }
+    void TearDown() override { perApiBinding_.reset(); }
 
     MockKeyValueStorage& mock() { return kvsMock_; }
     MockPerApi& perApi() { return perApi_; }
@@ -932,20 +971,21 @@ TEST_F(ReadFromDatabaseTest, GetValue_Succeeds_EmptyValue_ReturnsTrue)
 //                          UpdateSparePartNumber → WriteToFile in sequence;
 //                          aborts the sequence on any failure.
 //
-// All underlying persistence calls are intercepted via MockPerApi (g_per_api_mock)
+// All underlying persistence calls are intercepted via MockPerApi.
 // which routes to the per-fixture MockKeyValueStorage / MockFileStorage instances.
 // ===========================================================================
 
 class PersistencyAppTest : public ::testing::Test
 {
 protected:
+    std::unique_ptr<ScopedPerApiMockBinding> perApiBinding_;
     NiceMock<MockPerApi>          perApi_;
     NiceMock<MockKeyValueStorage> mock_kvs_;
     NiceMock<MockFileStorage>     mock_fs_;
 
     void SetUp() override
     {
-        g_per_api_mock = &perApi_;
+        perApiBinding_ = std::make_unique<ScopedPerApiMockBinding>(perApi_);
 
         ON_CALL(perApi_, OpenKeyValueStorage(_))
             .WillByDefault([this](const ara::core::InstanceSpecifier&) {
@@ -964,7 +1004,7 @@ protected:
         ON_CALL(mock_kvs_, IsWritable()).WillByDefault(Return(true));
     }
 
-    void TearDown() override { g_per_api_mock = nullptr; }
+    void TearDown() override { perApiBinding_.reset(); }
 
     static ara::core::Result<void> VoidOk()
     {
@@ -1292,13 +1332,14 @@ extern int main_ut(int argc, char* argv[]);
 class MainUtTest : public ::testing::Test
 {
 protected:
+    std::unique_ptr<ScopedPerApiMockBinding> perApiBinding_;
     NiceMock<MockPerApi>          perApi_;
     NiceMock<MockKeyValueStorage> mock_kvs_;
     NiceMock<MockFileStorage>     mock_fs_;
 
     void SetUp() override
     {
-        g_per_api_mock = &perApi_;
+        perApiBinding_ = std::make_unique<ScopedPerApiMockBinding>(perApi_);
 
         ON_CALL(perApi_, OpenKeyValueStorage(_))
             .WillByDefault([this](const ara::core::InstanceSpecifier&) {
@@ -1338,7 +1379,7 @@ protected:
 
     void TearDown() override
     {
-        g_per_api_mock = nullptr;
+        perApiBinding_.reset();
         g_core_init_should_fail      = false;
         g_exec_report_should_fail    = false;
         g_deinit_should_fail         = false;
