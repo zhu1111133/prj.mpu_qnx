@@ -77,6 +77,7 @@ steps:
     lfs: ${{ parameters.lfs }}
     path: ${{ parameters.path }}
     submodules: ${{ parameters.submodules }}
+    fetchFilter: blob:none
     # fetchFilter: tree:0  # WARNING: treeless checkout will break LFS
     fetchDepth: ${{ parameters.fetchDepth }}
     condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false))
@@ -100,9 +101,9 @@ steps:
       fi
 
       if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
-        git fetch origin $TARGET_BRANCH --unshallow --no-recurse-submodules
+        git fetch --deepen=100 origin $TARGET_BRANCH --unshallow --no-recurse-submodules
       else
-        git fetch origin $TARGET_BRANCH --no-recurse-submodules
+        git fetch --deepen=100 origin $TARGET_BRANCH --no-recurse-submodules
       fi
 
       git diff origin/$TARGET_BRANCH HEAD --name-only -- "*.c" "*.h" "*.cpp" "*.hpp" "*.inl" > $(Build.Repository.LocalPath)/build/compiler_for_files.txt
@@ -120,6 +121,7 @@ steps:
       fi
     name: check_files
     displayName: Checking for changed source files
+    condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false))
     env:
       GITHUB_USERNAME: $(technical-user-name)
       GITHUB_TOKEN: $(technical-user-token-github)
