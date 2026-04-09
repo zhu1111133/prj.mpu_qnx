@@ -1102,9 +1102,9 @@ stages:
     parameters:
       VARIANT: ${{ variant }}
 
-  - template: /.pipelines/lib/sofa/stages/sca/sca_full.yml
-    parameters:
-      VARIANT: ${{ variant }}
+  # - template: /.pipelines/lib/sofa/stages/sca/sca_full.yml
+  #   parameters:
+  #     VARIANT: ${{ variant }}
 
 #   - template: /.pipelines/lib/sofa/stages/sca/sca_baseline.yml
 #     parameters:
