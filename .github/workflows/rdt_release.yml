@@ -26,8 +26,8 @@ on:
 jobs:
   run-rdt:
     name: Execute RDT Release Notes
-    runs-on: cx-mpc4
-    timeout-minutes: 30
+    runs-on: cx-mpc4-ipz
+    timeout-minutes: 180
 
     container:
       image: artifactory-02.boschdevcloud.com/mpc4-docker-release-local/mpu:2026-03-19.111433-base
@@ -38,17 +38,21 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
 
       - name: Run RDT Tool
         shell: bash
         run: |
           set -e
+          export NO_PROXY="$no_proxy"
           echo "Running RDT..."
           echo "Config file: ${{ github.event.inputs.config_file }}"
           echo "Release type: ${{ github.event.inputs.release_type }}"
           source /opt/python/rdt/bin/activate
           rdt \
-            --config_file=${{ github.event.inputs.config_file }} \
+          --config_file=${{ github.event.inputs.config_file }} \
             --release_type=${{ github.event.inputs.release_type }} \
             --template_version=${{ github.event.inputs.template_version }} \
             --config_page_id=${{ github.event.inputs.config_page_id }} \
@@ -70,3 +74,4 @@ jobs:
         with:
           name: rdt-output
           path: output/
+  
