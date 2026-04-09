@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
   <AR-PACKAGES>
     <AR-PACKAGE>
@@ -14,19 +14,34 @@
                   <SHORT-NAME>NaviPathUserSelectStsService_Deployment</SHORT-NAME>
                   <EVENT-DEPLOYMENTS>
                     <SOMEIP-EVENT-DEPLOYMENT>
-                      <SHORT-NAME>EventiSAMapNotify</SHORT-NAME>
-                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/MPC/NaviPathUserSelectStsService/EventiSAMapNotify</EVENT-REF>
+                      <SHORT-NAME>EventiSAMapPositionNotify</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/MPC/NaviPathUserSelectStsService/EventiSAMapPositionNotify</EVENT-REF>
                       <EVENT-ID>2</EVENT-ID>
                       <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
                     </SOMEIP-EVENT-DEPLOYMENT>
+                    <SOMEIP-EVENT-DEPLOYMENT>
+                      <SHORT-NAME>EventiSAMapHorizonDataNotify</SHORT-NAME>
+                      <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/MPC/NaviPathUserSelectStsService/EventiSAMapHorizonDataNotify</EVENT-REF>
+                      <EVENT-ID>3</EVENT-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-EVENT-DEPLOYMENT>
                   </EVENT-DEPLOYMENTS>
+                  <METHOD-DEPLOYMENTS>
+                    <SOMEIP-METHOD-DEPLOYMENT>
+                      <SHORT-NAME>iSAMapFullDataRR</SHORT-NAME>
+                      <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/MPC/NaviPathUserSelectStsService/iSAMapFullDataRR</METHOD-REF>
+                      <METHOD-ID>1</METHOD-ID>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
+                    </SOMEIP-METHOD-DEPLOYMENT>
+                  </METHOD-DEPLOYMENTS>
                   <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/MPC/NaviPathUserSelectStsService</SERVICE-INTERFACE-REF>
                   <EVENT-GROUPS>
                     <SOMEIP-EVENT-GROUP>
                       <SHORT-NAME>iSAMapNotify</SHORT-NAME>
                       <EVENT-GROUP-ID>4354</EVENT-GROUP-ID>
                       <EVENT-REFS>
-                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/NaviPathUserSelectStsService_Deployment/EventiSAMapNotify</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/NaviPathUserSelectStsService_Deployment/EventiSAMapPositionNotify</EVENT-REF>
+                        <EVENT-REF DEST="SOMEIP-EVENT-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/NaviPathUserSelectStsService_Deployment/EventiSAMapHorizonDataNotify</EVENT-REF>
                       </EVENT-REFS>
                     </SOMEIP-EVENT-GROUP>
                   </EVENT-GROUPS>
@@ -64,7 +79,7 @@
                   <SHORT-NAME>SSDCSIC_NaviPathUserSelectStsService</SHORT-NAME>
                   <INITIAL-FIND-BEHAVIOR>
                     <INITIAL-DELAY-MAX-VALUE>0.1</INITIAL-DELAY-MAX-VALUE>
-                    <INITIAL-DELAY-MIN-VALUE>0.0</INITIAL-DELAY-MIN-VALUE>
+                    <INITIAL-DELAY-MIN-VALUE>0</INITIAL-DELAY-MIN-VALUE>
                     <INITIAL-REPETITIONS-BASE-DELAY>0.1</INITIAL-REPETITIONS-BASE-DELAY>
                     <INITIAL-REPETITIONS-MAX>3</INITIAL-REPETITIONS-MAX>
                   </INITIAL-FIND-BEHAVIOR>
@@ -106,6 +121,7 @@
               <ELEMENTS>
                 <E-2-E-PROFILE-CONFIGURATION-SET>
                   <SHORT-NAME>project_ServiceInstanceManifest_E2EProfileConfigurationSet</SHORT-NAME>
+                  <E-2-E-PROFILE-CONFIGURATIONS />
                 </E-2-E-PROFILE-CONFIGURATION-SET>
               </ELEMENTS>
             </AR-PACKAGE>
