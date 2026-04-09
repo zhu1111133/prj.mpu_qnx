@@ -15,11 +15,7 @@ steps:
       CONAN2_CACHE_DIR="$(Pipeline.Workspace)/.conan2"
       mkdir -p "${CONAN2_CACHE_DIR}"
 
-      if [ "$(CONAN_CACHE_SCOPE)" = "build" ]; then
-        CACHE_SCOPE_KEY="$(Build.BuildId)"
-      else
-        CACHE_SCOPE_KEY="$(date +%Y%m%d)"
-      fi
+      CACHE_SCOPE_KEY="$(date +%Y%m%d)"
 
       BRANCH_KEY="$(source_branch)"
       BRANCH_KEY="${BRANCH_KEY//\//_}"
