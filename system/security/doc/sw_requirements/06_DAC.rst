@@ -8,7 +8,7 @@ The following chapter describes file access control requirements for `system sec
 .. req-sw:: Rootless Application Execution.
    :id: REQ_SW_SYSTEM_SECURITY_DAC_01
    :da_safety_integrity: ASIL B
-   :derives: CB_732511
+   :derives: CB_732511, CB_507493, CB_507491, CB_276459
    :da_general_comment: No
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -17,6 +17,7 @@ The following chapter describes file access control requirements for `system sec
    :da_verification_criteria: Verify that no application process is running with UID 0 (root) by executing "pidin users" 
                                 and confirming no entries show root-owned application processes.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    The ECU shall run all its applications rootless.
 
@@ -38,6 +39,7 @@ The following chapter describes file access control requirements for `system sec
                                 values in the range 1 to 1000 by executing "pidin users" and 
                                 confirming the respective entries.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    The ECU shall run with UID and GID ranging from 1 to 1000 assigned for kernel, drivers and BSP applications.
 
@@ -59,6 +61,7 @@ The following chapter describes file access control requirements for `system sec
                                 values in the range 2000 to 5000 by executing "pidin users" and 
                                 confirming the respective entries.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    VRTE middleware applications shall be assigned UID and GID ranging from 2000 to 5000.
 
@@ -80,6 +83,7 @@ The following chapter describes file access control requirements for `system sec
                                 values in the range 6000 to 7000 by executing "pidin users" and 
                                 confirming the respective entries.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    Platform applications shall be assigned UID and GID ranging from 6000 to 7000.
 
@@ -100,6 +104,7 @@ The following chapter describes file access control requirements for `system sec
                                 values in the range 10000 to 20000 by executing "pidin users" and 
                                 confirming the respective entries.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    AOS and ASW applications shall be assigned UID and GID ranging from 10000 to 20000.
 
@@ -121,6 +126,7 @@ The following chapter describes file access control requirements for `system sec
                                 values in the range 21000 to 22000 by executing "pidin users" and 
                                 confirming the respective entries.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    Customer project applications shall be assigned UID and GID ranging from 21000 to 22000.
 

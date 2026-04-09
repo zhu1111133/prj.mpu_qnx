@@ -8,7 +8,7 @@ The following chapter describes security policies requirements for `system secur
 .. req-sw:: Activation of Mandatory Access Control.
    :id: REQ_SW_SYSTEM_SECURITY_POLICY_01
    :da_safety_integrity: ASIL B
-   :derives: CB_276418
+   :derives: CB_276418, CB_507493, CB_507491, CB_276459
    :da_general_comment: No
    :da_safety_relevance: No
    :da_security_relevance: Yes

@@ -16,6 +16,7 @@ The following chapter describes packetfilter(firewall) requirements.
    :da_test_platform: BSW_HoL
    :da_verification_criteria: Execute pfctl commands such as "pfctl -e" and "pfctl -sr" to verify the stateful packet firewall is active and properly configured.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    The operating system within the automotive system shall support and activate a stateful packet firewall.
 
@@ -36,6 +37,7 @@ The following chapter describes packetfilter(firewall) requirements.
    :da_verification_criteria: Execute pfctl commands such as "pfctl -e" and "pfctl -sr" to verify the stateful packet firewall is active and properly configured.
                               Execute pfctl commands such as "pfctl -F all" and "pfctl -sr" to verify the stateful packet firewall is not active.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    The software shall implement a white list-based firewall ruleset to govern network communication, 
    allowing only necessary communication to be permitted.
@@ -43,7 +45,7 @@ The following chapter describes packetfilter(firewall) requirements.
 .. req-sw:: Blocking unwanted incoming and outgoing traffic.
    :id: REQ_SW_SYSTEM_SECURITY_FIREWALL_03
    :da_safety_integrity: ASIL B
-   :derives: CB_276417
+   :derives: CB_276417, CB_507493, CB_507491, CB_276459
    :da_general_comment: No
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -51,6 +53,7 @@ The following chapter describes packetfilter(firewall) requirements.
    :da_test_platform: BSW_HoL
    :da_verification_criteria: Enable the manually modified ruleset to block the traffic(SSH) and load the updated configuration.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    The firewall configuration shall provide a framework to block unwanted incoming and outgoing traffic according to ruleset.
 
@@ -66,6 +69,7 @@ The following chapter describes packetfilter(firewall) requirements.
    :da_verification_criteria: Execute pfctl commands such as "pfctl -e" and "pfctl -sr" to verify the stateful packet firewall is 
                               active and properly configured.
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    The software binaries within the operating system shall be accompanied by a comprehensive list of the created sockets 
    required for network communication and associated IP addresses, ports and subnets.
@@ -82,6 +86,7 @@ The following chapter describes packetfilter(firewall) requirements.
                               In development/debug software, successful establish SSH or Doip connection if Ethernet is available in the system.
    :da_test_platform: BSW_HoL
    :da_cfr_index: Low
+   :da_req_category: REQ
 
    The software shall provide a framework for loading individual firewall configurations for debug and release variant in the QNX file system.
 
