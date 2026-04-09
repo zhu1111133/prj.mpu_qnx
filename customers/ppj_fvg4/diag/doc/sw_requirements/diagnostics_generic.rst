@@ -28,16 +28,13 @@ The following chapter describes all requirements for `system diag_app`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: a) Enter Diagnostic Session Control ``0x10 0x02`` or allow diag_app initialization
-                              b) Verify that the software reads the value from the file ``ota_mode_signature.txt``
-                              c) If the value ``FDE8`` is present, verify that it is overwritten with ``5C91`` after 10 02 or restart, if SW is on FOTA 
+   :da_verification_criteria: a) Send Diagnostic Service ``0x22`` with DID ``0x0459`` and expect a positive response with data ``62 04 59 00``
+                              b) Verify that a system reset is triggered
+                              c) Verify that after reset, the MPU OTA processes are enabled after writing ``5C91`` in ``ota_mode_signature.txt`` file               
+                              d) Enter Diagnostic Session Control ``0x10 0x02`` or allow diag_app initialization (reboot)
+                              e) If the value ``FDE8`` is present, verify that it is overwritten with ``5C91`` after 10 02 or restart, if SW is on FOTA 
                                  SOFTWARE MODE
-                              d) Verify that OTA-related processes are enabled after writing ``5C91``
-                              e) Send Diagnostic Service ``0x22`` with DID ``0x0459``
-                              f) Verify that the value ``ABFC`` is written to ``ota_mode_signature.txt``
-                              g) Verify that a system reset is triggered
-                              h) Verify that after reset the OTA acknowledgment flow is executed during diag_app initialization
-   :da_cfr_index: Low
+   :da_cfr_index: High
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    
