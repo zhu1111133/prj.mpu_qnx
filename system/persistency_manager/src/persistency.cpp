@@ -246,9 +246,7 @@ namespace Executable
 			std::uint32_t result = EXIT_FAILURE;
 			std::uint32_t result2 = EXIT_FAILURE;
 			bool firstRun = true;
-			// coco begin validated: persistency_001: The false branch is unreachable
 			if (firstRun)
-			// coco end
 			{
 				firstRun = false;
 				// Write to database

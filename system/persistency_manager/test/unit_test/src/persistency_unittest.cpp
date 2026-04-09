@@ -98,42 +98,64 @@ public:
                 (noexcept, override));
 };
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Global stub state used to control ara::per::OpenKeyValueStorage behaviour
-// ─────────────────────────────────────────────────────────────────────────────
-struct KvsStubState
-{
-    bool openShouldFail{false};
-    std::shared_ptr<MockKeyValueStorage> kvsInstance;
-};
-
-// Pointer set/cleared by fixture SetUp/TearDown; used by OpenKeyValueStorage stub.
-static KvsStubState* s_kvsStub = nullptr;
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Forward declaration for FileStorage mock (fully defined at end of file)
-// ─────────────────────────────────────────────────────────────────────────────
+// Forward declaration for MockFileStorage (fully defined later in this file).
 class MockFileStorage;
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Global stub state used to control ara::per::OpenFileStorage behaviour
-// ─────────────────────────────────────────────────────────────────────────────
-struct FsStubState
-{
-    bool openShouldFail{false};
-    std::shared_ptr<MockFileStorage> fsInstance;
-};
-
-// Pointer set/cleared by fixture SetUp/TearDown; used by OpenFileStorage stub.
-static FsStubState* s_fsStub = nullptr;
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Stub implementation of the free function OpenKeyValueStorage
+// Mock interface for the three ara::per free functions under test.
 //
 // The SharedHandle<T> private ctor is accessible via HandleFactory (friend).
 // We provide HandleFactory here so we can construct a valid SharedHandle for
 // tests without linking the real persistency library.
 // ─────────────────────────────────────────────────────────────────────────────
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Pure-virtual interface that mirrors the three free functions.
+// ─────────────────────────────────────────────────────────────────────────────
+class IPerApi
+{
+public:
+    virtual ~IPerApi() = default;
+
+    virtual ara::core::Result<ara::per::SharedHandle<ara::per::FileStorage>>
+    OpenFileStorage(const ara::core::InstanceSpecifier& fs) noexcept = 0;
+
+    virtual ara::core::Result<ara::per::SharedHandle<ara::per::KeyValueStorage>>
+    OpenKeyValueStorage(const ara::core::InstanceSpecifier& kvs) noexcept = 0;
+
+    virtual ara::core::Result<void>
+    RemoveKeyValueStorageCache(std::shared_ptr<void> kvsImpl) noexcept = 0;
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// GMock implementation of IPerApi.
+// ─────────────────────────────────────────────────────────────────────────────
+class MockPerApi : public IPerApi
+{
+public:
+    MOCK_METHOD(
+        (ara::core::Result<ara::per::SharedHandle<ara::per::FileStorage>>),
+        OpenFileStorage,
+        (const ara::core::InstanceSpecifier& fs),
+        (noexcept, override));
+
+    MOCK_METHOD(
+        (ara::core::Result<ara::per::SharedHandle<ara::per::KeyValueStorage>>),
+        OpenKeyValueStorage,
+        (const ara::core::InstanceSpecifier& kvs),
+        (noexcept, override));
+
+    MOCK_METHOD(
+        ara::core::Result<void>,
+        RemoveKeyValueStorageCache,
+        (std::shared_ptr<void> kvsImpl),
+        (noexcept, override));
+};
+
+// Global pointer — set in fixture SetUp, cleared in TearDown.
+// Added to be accessible to all free functions under test.
+static MockPerApi* g_per_api_mock = nullptr;
+
 namespace ara { namespace per {
 
 class HandleFactory
@@ -152,89 +174,58 @@ public:
     }
 };
 
-// Raw-pointer overrides used by PersistencyAppTest to inject mocks directly.
-// When non-null they take priority over the shared_ptr stub state.
-KeyValueStorage* g_mock_kvs = nullptr;
-FileStorage*     g_mock_fs  = nullptr;
-
+// link-time substitution that delegate to g_per_api_mock so tests can control them via EXPECT_CALL/ON_CALL.
 ara::core::Result<SharedHandle<FileStorage>>
-OpenFileStorage(const ara::core::InstanceSpecifier& /*fs*/) noexcept
+OpenFileStorage(const ara::core::InstanceSpecifier& fs) noexcept
 {
-    if (g_mock_fs != nullptr)
-    {
-        // Wrap the raw pointer in a no-op-deleter shared_ptr so the
-        // fixture retains ownership.
-        auto sp = std::shared_ptr<FileStorage>(g_mock_fs, [](FileStorage*){});
-        return ara::core::Result<SharedHandle<FileStorage>>(
-            HandleFactory::MakeSharedHandle<FileStorage>(std::move(sp)));
-    }
-    if (s_fsStub == nullptr || s_fsStub->openShouldFail)
-    {
-        return ara::core::Result<SharedHandle<FileStorage>>::FromError(
-            ara::core::ErrorCode(PerErrc::kStorageNotFound));
-    }
-    auto handle = HandleFactory::MakeSharedHandle<FileStorage>(
-        std::static_pointer_cast<FileStorage>(s_fsStub->fsInstance));
-    return ara::core::Result<SharedHandle<FileStorage>>(std::move(handle));
+    return g_per_api_mock->OpenFileStorage(fs);
 }
 
 ara::core::Result<SharedHandle<KeyValueStorage>>
-OpenKeyValueStorage(const ara::core::InstanceSpecifier& /*kvs*/) noexcept
+OpenKeyValueStorage(const ara::core::InstanceSpecifier& kvs) noexcept
 {
-    if (g_mock_kvs != nullptr)
-    {
-        auto sp = std::shared_ptr<KeyValueStorage>(g_mock_kvs, [](KeyValueStorage*){});
-        return ara::core::Result<SharedHandle<KeyValueStorage>>(
-            HandleFactory::MakeSharedHandle<KeyValueStorage>(std::move(sp)));
-    }
-    if (s_kvsStub == nullptr || s_kvsStub->openShouldFail || s_kvsStub->kvsInstance == nullptr)
-    {
-        return ara::core::Result<SharedHandle<KeyValueStorage>>::FromError(
-            ara::core::ErrorCode(PerErrc::kStorageNotFound));
-    }
-    auto handle = HandleFactory::MakeSharedHandle<KeyValueStorage>(s_kvsStub->kvsInstance);
-    return ara::core::Result<SharedHandle<KeyValueStorage>>(std::move(handle));
+    return g_per_api_mock->OpenKeyValueStorage(kvs);
 }
 
 ara::core::Result<void>
-RemoveKeyValueStorageCache(std::shared_ptr<void> /*kvsImpl*/) noexcept
+RemoveKeyValueStorageCache(std::shared_ptr<void> kvsImpl) noexcept
 {
-    return ara::core::Result<void>();
+    return g_per_api_mock->RemoveKeyValueStorageCache(std::move(kvsImpl));
 }
 
 }} // namespace ara::per
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Test fixture
+// Test fixture for WriteToDatabase
 // ─────────────────────────────────────────────────────────────────────────────
 class WriteToDatabaseTest : public ::testing::Test
 {
 protected:
-    KvsStubState kvsStub_;
+    NiceMock<MockPerApi>          perApi_;
+    NiceMock<MockKeyValueStorage> kvsMock_;
 
     void SetUp() override
     {
-        s_kvsStub = &kvsStub_;
-        kvsStub_.openShouldFail = false;
-        kvsStub_.kvsInstance    = std::make_shared<NiceMock<MockKeyValueStorage>>();
+        g_per_api_mock = &perApi_;
 
-        // Sane defaults so uninteresting calls don't break tests
-        ON_CALL(*kvsStub_.kvsInstance, IsWritable()).WillByDefault(Return(true));
-        ON_CALL(*kvsStub_.kvsInstance, RemoveAllKeys())
-            .WillByDefault(Return(ara::core::Result<void>()));
-        ON_CALL(*kvsStub_.kvsInstance, SyncToStorage())
-            .WillByDefault(Return(ara::core::Result<void>()));
-        ON_CALL(*kvsStub_.kvsInstance, SetValueAny(_, _))
-            .WillByDefault(Return(ara::core::Result<void>()));
+        // Default: OpenKeyValueStorage succeeds and returns kvsMock_.
+        ON_CALL(perApi_, OpenKeyValueStorage(_))
+            .WillByDefault([this](const ara::core::InstanceSpecifier&) {
+                auto sp = std::shared_ptr<ara::per::KeyValueStorage>(&kvsMock_, [](ara::per::KeyValueStorage*){});
+                return ara::core::Result<ara::per::SharedHandle<ara::per::KeyValueStorage>>(
+                    ara::per::HandleFactory::MakeSharedHandle<ara::per::KeyValueStorage>(std::move(sp)));
+            });
+
+        ON_CALL(kvsMock_, IsWritable()).WillByDefault(Return(true));
+        ON_CALL(kvsMock_, RemoveAllKeys()).WillByDefault(Return(ara::core::Result<void>()));
+        ON_CALL(kvsMock_, SyncToStorage()).WillByDefault(Return(ara::core::Result<void>()));
+        ON_CALL(kvsMock_, SetValueAny(_, _)).WillByDefault(Return(ara::core::Result<void>()));
     }
 
-    void TearDown() override
-    {
-        kvsStub_.kvsInstance.reset();
-        s_kvsStub = nullptr;
-    }
+    void TearDown() override { g_per_api_mock = nullptr; }
 
-    MockKeyValueStorage& mock() { return *kvsStub_.kvsInstance; }
+    MockKeyValueStorage& mock() { return kvsMock_; }
+    MockPerApi& perApi() { return perApi_; }
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -260,7 +251,9 @@ TEST_F(WriteToDatabaseTest, HappyPath_ReturnsSuccess)
 /// TC-2: OpenKeyValueStorage fails → EXIT_FAILURE (step 2 error path)
 TEST_F(WriteToDatabaseTest, OpenKeyValueStorage_Fails_ReturnsFailure)
 {
-    kvsStub_.openShouldFail = true;
+    EXPECT_CALL(perApi(), OpenKeyValueStorage(_))
+        .WillOnce(Return(ara::core::Result<ara::per::SharedHandle<ara::per::KeyValueStorage>>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kStorageNotFound))));
 
     const int result = WriteToDatabase("DB1_R_PORT", "test_key", "test_value");
 
@@ -388,28 +381,29 @@ TEST_F(WriteToDatabaseTest, SyncToStorage_NotCalled_WhenSetValueFails)
 class UpdateSparePartNumberTest : public ::testing::Test
 {
 protected:
-    KvsStubState kvsStub_;
+    NiceMock<MockPerApi>          perApi_;
+    NiceMock<MockKeyValueStorage> kvsMock_;
 
     void SetUp() override
     {
-        s_kvsStub = &kvsStub_;
-        kvsStub_.openShouldFail = false;
-        kvsStub_.kvsInstance    = std::make_shared<NiceMock<MockKeyValueStorage>>();
+        g_per_api_mock = &perApi_;
 
-        ON_CALL(*kvsStub_.kvsInstance, IsWritable()).WillByDefault(Return(true));
-        ON_CALL(*kvsStub_.kvsInstance, SetValueAny(_, _))
-            .WillByDefault(Return(ara::core::Result<void>()));
-        ON_CALL(*kvsStub_.kvsInstance, SyncToStorage())
-            .WillByDefault(Return(ara::core::Result<void>()));
+        ON_CALL(perApi_, OpenKeyValueStorage(_))
+            .WillByDefault([this](const ara::core::InstanceSpecifier&) {
+                auto sp = std::shared_ptr<ara::per::KeyValueStorage>(&kvsMock_, [](ara::per::KeyValueStorage*){});
+                return ara::core::Result<ara::per::SharedHandle<ara::per::KeyValueStorage>>(
+                    ara::per::HandleFactory::MakeSharedHandle<ara::per::KeyValueStorage>(std::move(sp)));
+            });
+
+        ON_CALL(kvsMock_, IsWritable()).WillByDefault(Return(true));
+        ON_CALL(kvsMock_, SetValueAny(_, _)).WillByDefault(Return(ara::core::Result<void>()));
+        ON_CALL(kvsMock_, SyncToStorage()).WillByDefault(Return(ara::core::Result<void>()));
     }
 
-    void TearDown() override
-    {
-        kvsStub_.kvsInstance.reset();
-        s_kvsStub = nullptr;
-    }
+    void TearDown() override { g_per_api_mock = nullptr; }
 
-    MockKeyValueStorage& mock() { return *kvsStub_.kvsInstance; }
+    MockKeyValueStorage& mock() { return kvsMock_; }
+    MockPerApi& perApi() { return perApi_; }
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -433,7 +427,9 @@ TEST_F(UpdateSparePartNumberTest, HappyPath_ReturnsSuccess)
 /// TC-2: OpenKeyValueStorage fails → EXIT_FAILURE
 TEST_F(UpdateSparePartNumberTest, OpenKeyValueStorage_Fails_ReturnsFailure)
 {
-    kvsStub_.openShouldFail = true;
+    EXPECT_CALL(perApi(), OpenKeyValueStorage(_))
+        .WillOnce(Return(ara::core::Result<ara::per::SharedHandle<ara::per::KeyValueStorage>>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kStorageNotFound))));
 
     const int result = UpdateSparePartNumber("DB2_R_PORT", "702000381AA");
 
@@ -521,13 +517,6 @@ TEST_F(UpdateSparePartNumberTest, DifferentSparePartValues_AllReturnSuccess)
     const ara::core::String values[] = {"000000000AA", "999999999ZZ", ""};
     for (const auto& val : values)
     {
-        kvsStub_.kvsInstance = std::make_shared<NiceMock<MockKeyValueStorage>>();
-        ON_CALL(*kvsStub_.kvsInstance, IsWritable()).WillByDefault(Return(true));
-        ON_CALL(*kvsStub_.kvsInstance, SetValueAny(_, _))
-            .WillByDefault(Return(ara::core::Result<void>()));
-        ON_CALL(*kvsStub_.kvsInstance, SyncToStorage())
-            .WillByDefault(Return(ara::core::Result<void>()));
-
         EXPECT_EQ(UpdateSparePartNumber("DB2_R_PORT", val), EXIT_SUCCESS)
             << "Failed for spare part value: " << val.c_str();
     }
@@ -632,37 +621,40 @@ MakeAccessorHandle(ara::per::ReadWriteAccessor* raw)
 // Test fixture for WriteToFile
 //
 // Strategy: a NiceMock<MockReadWriteAccessor> is heap-allocated and its raw
-// pointer is remembered for EXPECT_CALL / ON_CALL.  A shared_ptr holds
-// temporary ownership; on the first OpenFileReadWrite call the shared_ptr
-// releases its raw pointer into a unique_ptr that becomes the UniqueHandle.
-// All expectations are verified before WriteToFile returns.
+// pointer is remembered for EXPECT_CALL / ON_CALL.  On the first
+// OpenFileReadWrite call it is transferred into a UniqueHandle and ownership
+// moves to the SUT.  All expectations are verified before WriteToFile returns.
 // ─────────────────────────────────────────────────────────────────────────────
 class WriteToFileTest : public ::testing::Test
 {
 protected:
-    FsStubState fsStub_;
+    NiceMock<MockPerApi>      perApi_;
+    NiceMock<MockFileStorage> fsMock_;
 
     void SetUp() override
     {
-        s_fsStub = &fsStub_;
-        fsStub_.openShouldFail = false;
-        fsStub_.fsInstance     = std::make_shared<NiceMock<MockFileStorage>>();
+        g_per_api_mock = &perApi_;
+
+        // Default: OpenFileStorage succeeds and returns fsMock_.
+        ON_CALL(perApi_, OpenFileStorage(_))
+            .WillByDefault([this](const ara::core::InstanceSpecifier&) {
+                auto sp = std::shared_ptr<ara::per::FileStorage>(&fsMock_, [](ara::per::FileStorage*){});
+                return ara::core::Result<ara::per::SharedHandle<ara::per::FileStorage>>(
+                    ara::per::HandleFactory::MakeSharedHandle<ara::per::FileStorage>(std::move(sp)));
+            });
 
         auto owned = new NiceMock<MockReadWriteAccessor>();
         rwRaw_ = owned;
 
-        ON_CALL(*rwRaw_, WriteText(_))
-            .WillByDefault(Return(ara::core::Result<void>()));
-        ON_CALL(*rwRaw_, SyncToFile())
-            .WillByDefault(Return(ara::core::Result<void>()));
+        ON_CALL(*rwRaw_, WriteText(_)).WillByDefault(Return(ara::core::Result<void>()));
+        ON_CALL(*rwRaw_, SyncToFile()).WillByDefault(Return(ara::core::Result<void>()));
 
-        ON_CALL(*fsStub_.fsInstance,
+        ON_CALL(fsMock_,
                 OpenFileReadWrite(::testing::An<ara::core::StringView>(),
                                   ::testing::An<ara::per::OpenMode>()))
             .WillByDefault([this](ara::core::StringView, ara::per::OpenMode) {
-                // Transfer ownership to a unique_ptr — may only be called once.
                 auto uptr = std::unique_ptr<ara::per::ReadWriteAccessor>(rwRaw_);
-                rwRaw_ = nullptr;  // ownership transferred; TearDown must not delete
+                rwRaw_ = nullptr;
                 return ara::core::Result<ara::per::UniqueHandle<ara::per::ReadWriteAccessor>>(
                     MakeRwHandle(std::move(uptr)));
             });
@@ -670,19 +662,17 @@ protected:
 
     void TearDown() override
     {
-        // If OpenFileReadWrite was never called (or failed), rwRaw_ still owns
-        // the mock — delete it to avoid GMock's leaked-object warning.
         if (rwRaw_ != nullptr)
         {
             delete rwRaw_;
             rwRaw_ = nullptr;
         }
-        fsStub_.fsInstance.reset();
-        s_fsStub = nullptr;
+        g_per_api_mock = nullptr;
     }
 
-    MockFileStorage&        fsMock() { return *fsStub_.fsInstance; }
+    MockFileStorage&        fsMock() { return fsMock_; }
     MockReadWriteAccessor&  rwMock() { return *rwRaw_; }
+    MockPerApi&             perApi() { return perApi_; }
 
     NiceMock<MockReadWriteAccessor>* rwRaw_{nullptr};
 };
@@ -705,7 +695,9 @@ TEST_F(WriteToFileTest, HappyPath_AllOperationsSucceed)
 /// TC-2: OpenFileStorage fails – WriteText and SyncToFile must NOT be called
 TEST_F(WriteToFileTest, OpenFileStorage_Fails_DoesNotProceed)
 {
-    fsStub_.openShouldFail = true;
+    EXPECT_CALL(perApi(), OpenFileStorage(_))
+        .WillOnce(Return(ara::core::Result<ara::per::SharedHandle<ara::per::FileStorage>>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kStorageNotFound))));
 
     EXPECT_CALL(rwMock(), WriteText(_)).Times(0);
     EXPECT_CALL(rwMock(), SyncToFile()).Times(0);
@@ -786,30 +778,30 @@ TEST_F(WriteToFileTest, OpenFileReadWrite_ReceivesCorrectArguments)
 class ReadFromDatabaseTest : public ::testing::Test
 {
 protected:
-    KvsStubState kvsStub_;
+    NiceMock<MockPerApi>          perApi_;
+    NiceMock<MockKeyValueStorage> kvsMock_;
 
     void SetUp() override
     {
-        s_kvsStub = &kvsStub_;
-        kvsStub_.openShouldFail = false;
-        kvsStub_.kvsInstance    = std::make_shared<NiceMock<MockKeyValueStorage>>();
+        g_per_api_mock = &perApi_;
+
+        ON_CALL(perApi_, OpenKeyValueStorage(_))
+            .WillByDefault([this](const ara::core::InstanceSpecifier&) {
+                auto sp = std::shared_ptr<ara::per::KeyValueStorage>(&kvsMock_, [](ara::per::KeyValueStorage*){});
+                return ara::core::Result<ara::per::SharedHandle<ara::per::KeyValueStorage>>(
+                    ara::per::HandleFactory::MakeSharedHandle<ara::per::KeyValueStorage>(std::move(sp)));
+            });
 
         // Default: FetchValueFromRamtable returns an error so GetValue<T> fails.
-        // ReadFromDatabase still returns true in that path — the key tests are
-        // (a) return false only on OpenKeyValueStorage failure, and
-        // (b) FetchValueFromRamtable is called with the correct key.
-        ON_CALL(*kvsStub_.kvsInstance, FetchValueFromRamtable(_, _))
+        ON_CALL(kvsMock_, FetchValueFromRamtable(_, _))
             .WillByDefault(Return(ara::core::Result<ara::core::Vector<uint8_t>>::FromError(
                 ara::core::ErrorCode(ara::per::PerErrc::kPhysicalStorageFailure))));
     }
 
-    void TearDown() override
-    {
-        kvsStub_.kvsInstance.reset();
-        s_kvsStub = nullptr;
-    }
+    void TearDown() override { g_per_api_mock = nullptr; }
 
-    MockKeyValueStorage& mock() { return *kvsStub_.kvsInstance; }
+    MockKeyValueStorage& mock() { return kvsMock_; }
+    MockPerApi& perApi() { return perApi_; }
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -819,7 +811,9 @@ protected:
 /// TC-1: OpenKeyValueStorage fails → returns false
 TEST_F(ReadFromDatabaseTest, OpenKeyValueStorage_Fails_ReturnsFalse)
 {
-    kvsStub_.openShouldFail = true;
+    EXPECT_CALL(perApi(), OpenKeyValueStorage(_))
+        .WillOnce(Return(ara::core::Result<ara::per::SharedHandle<ara::per::KeyValueStorage>>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kStorageNotFound))));
 
     const bool result = ReadFromDatabase("DB1_R_PORT", "test_key");
 
@@ -852,7 +846,9 @@ TEST_F(ReadFromDatabaseTest, GetValue_CalledWithCorrectKey)
 /// TC-4: FetchValueFromRamtable is NOT called when OpenKeyValueStorage fails
 TEST_F(ReadFromDatabaseTest, FetchValueFromRamtable_NotCalled_WhenOpenFails)
 {
-    kvsStub_.openShouldFail = true;
+    EXPECT_CALL(perApi(), OpenKeyValueStorage(_))
+        .WillOnce(Return(ara::core::Result<ara::per::SharedHandle<ara::per::KeyValueStorage>>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kStorageNotFound))));
 
     EXPECT_CALL(mock(), FetchValueFromRamtable(_, _)).Times(0);
 
@@ -880,7 +876,9 @@ TEST_F(ReadFromDatabaseTest, EmptyKey_OpenSucceeds_ReturnsTrue)
 /// TC-7: Return value is strictly false (not merely falsy) when OpenKVS fails
 TEST_F(ReadFromDatabaseTest, ReturnValue_IsFalse_OnOpenFailure)
 {
-    kvsStub_.openShouldFail = true;
+    EXPECT_CALL(perApi(), OpenKeyValueStorage(_))
+        .WillOnce(Return(ara::core::Result<ara::per::SharedHandle<ara::per::KeyValueStorage>>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kStorageNotFound))));
 
     EXPECT_EQ(ReadFromDatabase("DB1_R_PORT", "any_key"), false);
 }
@@ -934,29 +932,39 @@ TEST_F(ReadFromDatabaseTest, GetValue_Succeeds_EmptyValue_ReturnsTrue)
 //                          UpdateSparePartNumber → WriteToFile in sequence;
 //                          aborts the sequence on any failure.
 //
-// All underlying persistence calls are intercepted via the existing global
-// mock pointers (g_mock_kvs / g_mock_fs).  A NiceMock is used so that
-// unexpected calls on mocks that are not the focus of a test do not fail.
+// All underlying persistence calls are intercepted via MockPerApi (g_per_api_mock)
+// which routes to the per-fixture MockKeyValueStorage / MockFileStorage instances.
 // ===========================================================================
 
 class PersistencyAppTest : public ::testing::Test
 {
 protected:
+    NiceMock<MockPerApi>          perApi_;
     NiceMock<MockKeyValueStorage> mock_kvs_;
     NiceMock<MockFileStorage>     mock_fs_;
 
     void SetUp() override
     {
-        ara::per::g_mock_kvs = &mock_kvs_;
-        ara::per::g_mock_fs  = &mock_fs_;
+        g_per_api_mock = &perApi_;
+
+        ON_CALL(perApi_, OpenKeyValueStorage(_))
+            .WillByDefault([this](const ara::core::InstanceSpecifier&) {
+                auto sp = std::shared_ptr<ara::per::KeyValueStorage>(&mock_kvs_, [](ara::per::KeyValueStorage*){});
+                return ara::core::Result<ara::per::SharedHandle<ara::per::KeyValueStorage>>(
+                    ara::per::HandleFactory::MakeSharedHandle<ara::per::KeyValueStorage>(std::move(sp)));
+            });
+
+        ON_CALL(perApi_, OpenFileStorage(_))
+            .WillByDefault([this](const ara::core::InstanceSpecifier&) {
+                auto sp = std::shared_ptr<ara::per::FileStorage>(&mock_fs_, [](ara::per::FileStorage*){});
+                return ara::core::Result<ara::per::SharedHandle<ara::per::FileStorage>>(
+                    ara::per::HandleFactory::MakeSharedHandle<ara::per::FileStorage>(std::move(sp)));
+            });
+
         ON_CALL(mock_kvs_, IsWritable()).WillByDefault(Return(true));
     }
 
-    void TearDown() override
-    {
-        ara::per::g_mock_kvs = nullptr;
-        ara::per::g_mock_fs  = nullptr;
-    }
+    void TearDown() override { g_per_api_mock = nullptr; }
 
     static ara::core::Result<void> VoidOk()
     {
@@ -1072,8 +1080,10 @@ TEST_F(PersistencyAppTest, RunAllStepsSucceedNoException)
 // ---------------------------------------------------------------------------
 TEST_F(PersistencyAppTest, RunWriteToDatabaseFailsAbortsSequence)
 {
-    // Make OpenKeyValueStorage fail by temporarily clearing the mock pointer
-    ara::per::g_mock_kvs = nullptr;
+    // Make OpenKeyValueStorage fail for all calls
+    EXPECT_CALL(perApi_, OpenKeyValueStorage(_))
+        .WillRepeatedly(Return(ara::core::Result<ara::per::SharedHandle<ara::per::KeyValueStorage>>::FromError(
+            ara::core::ErrorCode(ara::per::PerErrc::kStorageNotFound))));
 
     // ReadFromDatabase, UpdateSparePartNumber, WriteToFile must NOT be called
     EXPECT_CALL(mock_fs_, OpenFileReadWrite(_, _)).Times(0);
@@ -1081,9 +1091,6 @@ TEST_F(PersistencyAppTest, RunWriteToDatabaseFailsAbortsSequence)
     Executable::PersistencyApp app(
         ara::core::StringView("persistency_manager/app"));
     app.Run();
-
-    // Restore mock so TearDown can clear it cleanly
-    ara::per::g_mock_kvs = &mock_kvs_;
 }
 
 // ---------------------------------------------------------------------------
@@ -1211,30 +1218,32 @@ TEST_F(PersistencyAppTest, RunSecondCallAlsoExecutesFullPipeline)
 // ---------------------------------------------------------------------------
 // TC-08: Run() — WriteToDatabase succeeds, but OpenKeyValueStorage fails
 //        inside ReadFromDatabase → ReadFromDatabase returns false →
-//        the else branch (lines 266-267) is reached and Run() returns early.
+//        the else branch is reached and Run() returns early.
 //
-// Strategy: on WriteToDatabase's SyncToStorage call, use a side-effect lambda
-// to set g_mock_kvs = nullptr.  The very next OpenKeyValueStorage call
-// (inside ReadFromDatabase) then returns kStorageNotFound, making
-// ReadFromDatabase return false and triggering the target else branch.
+// Strategy: OpenKeyValueStorage succeeds on the first call (WriteToDatabase)
+// and returns an error on the second call (ReadFromDatabase) by using
+// WillOnce + WillOnce on the MockPerApi expectation.
 // ---------------------------------------------------------------------------
 TEST_F(PersistencyAppTest, RunReadFromDatabaseReturnsFalseAbortsSequence)
 {
-    // WriteToDatabase succeeds fully
-    EXPECT_CALL(mock_kvs_, RemoveAllKeys()).WillOnce(Return(VoidOk()));
+    // First call (WriteToDatabase) succeeds; second (ReadFromDatabase) fails.
     {
         ::testing::InSequence seq;
-        EXPECT_CALL(mock_kvs_, SetValueAny(_, _)).WillOnce(Return(VoidOk()));
-        // After SyncToStorage, nullify g_mock_kvs so the next
-        // OpenKeyValueStorage call (inside ReadFromDatabase) returns an error.
-        EXPECT_CALL(mock_kvs_, SyncToStorage())
-            .WillOnce(::testing::Invoke(
-                [this]() -> ara::core::Result<void>
-                {
-                    ara::per::g_mock_kvs = nullptr;
-                    return VoidOk();
-                }));
+        EXPECT_CALL(perApi_, OpenKeyValueStorage(_))
+            .WillOnce([this](const ara::core::InstanceSpecifier&) {
+                auto sp = std::shared_ptr<ara::per::KeyValueStorage>(&mock_kvs_, [](ara::per::KeyValueStorage*){});
+                return ara::core::Result<ara::per::SharedHandle<ara::per::KeyValueStorage>>(
+                    ara::per::HandleFactory::MakeSharedHandle<ara::per::KeyValueStorage>(std::move(sp)));
+            });
+        EXPECT_CALL(perApi_, OpenKeyValueStorage(_))
+            .WillOnce(Return(ara::core::Result<ara::per::SharedHandle<ara::per::KeyValueStorage>>::FromError(
+                ara::core::ErrorCode(ara::per::PerErrc::kStorageNotFound))));
     }
+
+    EXPECT_CALL(mock_kvs_, RemoveAllKeys()).WillOnce(Return(VoidOk()));
+    EXPECT_CALL(mock_kvs_, SetValueAny(_, _)).WillOnce(Return(VoidOk()));
+    EXPECT_CALL(mock_kvs_, SyncToStorage()).WillOnce(Return(VoidOk()));
+
     // UpdateSparePartNumber and WriteToFile must NOT be called
     EXPECT_CALL(mock_fs_, OpenFileReadWrite(_, _)).Times(0);
 
@@ -1283,19 +1292,32 @@ extern int main_ut(int argc, char* argv[]);
 class MainUtTest : public ::testing::Test
 {
 protected:
+    NiceMock<MockPerApi>          perApi_;
     NiceMock<MockKeyValueStorage> mock_kvs_;
     NiceMock<MockFileStorage>     mock_fs_;
 
     void SetUp() override
     {
-        ara::per::g_mock_kvs = &mock_kvs_;
-        ara::per::g_mock_fs  = &mock_fs_;
+        g_per_api_mock = &perApi_;
+
+        ON_CALL(perApi_, OpenKeyValueStorage(_))
+            .WillByDefault([this](const ara::core::InstanceSpecifier&) {
+                auto sp = std::shared_ptr<ara::per::KeyValueStorage>(&mock_kvs_, [](ara::per::KeyValueStorage*){});
+                return ara::core::Result<ara::per::SharedHandle<ara::per::KeyValueStorage>>(
+                    ara::per::HandleFactory::MakeSharedHandle<ara::per::KeyValueStorage>(std::move(sp)));
+            });
+
+        ON_CALL(perApi_, OpenFileStorage(_))
+            .WillByDefault([this](const ara::core::InstanceSpecifier&) {
+                auto sp = std::shared_ptr<ara::per::FileStorage>(&mock_fs_, [](ara::per::FileStorage*){});
+                return ara::core::Result<ara::per::SharedHandle<ara::per::FileStorage>>(
+                    ara::per::HandleFactory::MakeSharedHandle<ara::per::FileStorage>(std::move(sp)));
+            });
+
         ON_CALL(mock_kvs_, IsWritable()).WillByDefault(Return(true));
         // When Run() executes inside the loop, WriteToFile must not crash.
         // Return a storage-not-found error so WriteToFile takes its silent
         // else-branch; Run() does not abort on file-access errors.
-        // Result<UniqueHandle<T>> is move-only so Return() cannot copy it;
-        // use Invoke with a lambda that constructs a fresh error each call.
         ON_CALL(mock_fs_, OpenFileReadWrite(_, _))
             .WillByDefault(::testing::Invoke(
                 [](ara::core::StringView, ara::per::OpenMode)
@@ -1316,8 +1338,7 @@ protected:
 
     void TearDown() override
     {
-        ara::per::g_mock_kvs = nullptr;
-        ara::per::g_mock_fs  = nullptr;
+        g_per_api_mock = nullptr;
         g_core_init_should_fail      = false;
         g_exec_report_should_fail    = false;
         g_deinit_should_fail         = false;
