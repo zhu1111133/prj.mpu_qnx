@@ -188,7 +188,7 @@ steps:
       --include='*.c' \
       --include='*.cpp' \
       --include='*.inl' \
-      --include='ccache_log_test_*.log' \
+      --include='ccache_log_test_$(date +%Y-%m-%d_%H-%M-%S).log' \
       --exclude='*' \
       "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/" \
       "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out/"
@@ -262,19 +262,6 @@ steps:
     set -exo pipefail
     rm -rf "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup"
   displayName: Remove temporary startup folder
-
-- task: CopyFiles@2
-  displayName: Copy build artifacts
-  inputs:
-    SourceFolder: $(Build.Repository.LocalPath)/chipcode/j6b_sdk
-    Contents: |
-      log/**/*
-      build/boschadpter/packages/**/*.json
-      build/boschadpter/packages/**/*.log
-      target/deploy/opt/version
-    TargetFolder: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
-    preserveTimestamp: true
-  condition: eq(variables.BUILD_LOG_EXISTS, 'true')
 
 - task: CopyFiles@2
   displayName: Copy build artifacts
