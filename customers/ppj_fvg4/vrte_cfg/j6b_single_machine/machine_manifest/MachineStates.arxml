@@ -89,6 +89,9 @@
                     </MODE-DECLARATION>
                     <MODE-DECLARATION>
                       <SHORT-NAME>On</SHORT-NAME>
+                    </MODE-DECLARATION>                    
+                    <MODE-DECLARATION>
+                      <SHORT-NAME>Ota</SHORT-NAME>
                     </MODE-DECLARATION>
                     <MODE-DECLARATION>
                       <SHORT-NAME>Verify</SHORT-NAME>

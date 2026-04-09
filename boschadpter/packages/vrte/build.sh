@@ -82,7 +82,7 @@ function install_package()
 
 function update_software_version()
 {   
-    if [ -z "$APP_1B_MCU_BIN_PATH" ]; then
+    if [[ "$CONSUME_MCU_BINS_FROM_CONAN" == "False" ]]; then
         if [ "$DV_TEST" = "y" ]; then
             HEADER_FILE="../../../../../mcubin/${RB_CUSTOMER_NAME}_dv/build_version_info.h"
         elif [ "$SERIES" = "true" ]; then

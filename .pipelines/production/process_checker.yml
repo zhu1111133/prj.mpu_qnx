@@ -43,10 +43,7 @@ pr:
 
 variables:
   - group: technical-user-credentials
-  - name: onprem_pool
-    value: onsite_ci_agents_linux
-  - name: small_pool
-    value: vmss-ubuntu-mpc4fw-small
+  - template: /.pipelines/vars/global_variables.yml
   - template: /.pipelines/vars/containers.yml
 
 resources:

@@ -47,20 +47,7 @@
                           <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_dm</PROCESS-REF>
                         </PROCESS-TO-MACHINE-MAPPING>
                       </PROCESS-TO-MACHINE-MAPPINGS>
-                    </PROCESS-TO-MACHINE-MAPPING-SET>
-                    <!-- <DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                      <SHORT-NAME>rb_dm_LogChannelMapping</SHORT-NAME>
-                      <DLT-CONTEXT-REF DEST="DLT-CONTEXT">/RB/VRTE/Diagnostics/rb_dm/DltContext_rb_dm</DLT-CONTEXT-REF>
-                      <DLT-LOG-SINK-REFS>
-                        <DLT-LOG-SINK-REF DEST="DLT-LOG-SINK">/RB/VRTE/SoftwareClusters/FlexibleSafety_LogAndTraceInstantiation_rb_dm_DLTLogChannel</DLT-LOG-SINK-REF>
-                      </DLT-LOG-SINK-REFS>
-                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_dm</PROCESS-REF>
-                    </DLT-LOG-SINK-TO-PORT-PROTOTYPE-MAPPING>
-                    <DLT-APPLICATION-TO-PROCESS-MAPPING>
-                      <SHORT-NAME>DltApplication_DIAGTorb_dmMapping</SHORT-NAME>
-                      <DLT-APPLICATION-REF DEST="DLT-APPLICATION">/RB/VRTE/Machines/FlexibleSafety_FlexibleSafety_LogAndTraceInstantiation_DltEcu/DltApplication_DIAG</DLT-APPLICATION-REF>
-                      <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_dm</PROCESS-REF>
-                    </DLT-APPLICATION-TO-PROCESS-MAPPING> -->
+                    </PROCESS-TO-MACHINE-MAPPING-SET>                    
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -80,11 +67,7 @@
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
                           <VALUE>/opt/vrte/dia-diagnostic-manager/etc/ecu-cfg</VALUE>
-                        </TAG-WITH-OPTIONAL-VALUE>
-                        <!-- <TAG-WITH-OPTIONAL-VALUE>
-                          <KEY>DLT_PIPE_DIR</KEY>
-                          <VALUE>/data/vrte_dlt</VALUE>
-                        </TAG-WITH-OPTIONAL-VALUE> -->
+                        </TAG-WITH-OPTIONAL-VALUE>                        
                       </ENVIRONMENT-VARIABLES>
                       <SCHEDULING-POLICY>SCHED_FIFO</SCHEDULING-POLICY>
                       <SCHEDULING-PRIORITY>1</SCHEDULING-PRIORITY>

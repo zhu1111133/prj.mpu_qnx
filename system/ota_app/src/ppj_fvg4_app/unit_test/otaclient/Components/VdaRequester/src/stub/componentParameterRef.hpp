@@ -1,0 +1,4 @@
+#ifndef COMPONENTPARAMETERREF_HPP_VDA_STUB
+#define COMPONENTPARAMETERREF_HPP_VDA_STUB
+#include "vdarequester.hpp"
+#endif

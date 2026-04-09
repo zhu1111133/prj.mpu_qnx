@@ -328,35 +328,71 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         break;
     }
     case DID_BOOT_SOFTWARE_IDENTIFIER: {
-        const String fillData(32, ' ');
-        Vector<UInt8> vData(fillData.begin(), fillData.end());
-        DID_F180_BootLoaderVersionReadAck bootSwVersionReading(std::move(vData));
-        Vector<UInt8> data{bootSwVersionReading.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        Log_Trace(m_paraRef.log) << toString(data);
+        if (m_providerPtr) {
+            const DiagReadMcuDidOutput out = m_providerPtr->diagReadDidFromMcuReq(DID_BOOT_SOFTWARE_IDENTIFIER).get();
+            if (out.success) {
+                Vector<UInt8> vData(out.data.begin(), out.data.end());
+                DID_F180_BootLoaderVersionReadAck bootSwVersionReading(std::move(vData));
+                Vector<UInt8> data{bootSwVersionReading.getPayload()};
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+                Log_Trace(m_paraRef.log) << toString(data);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "Read DID_BOOT_SOFTWARE_IDENTIFIER from MCU failed";
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            }
+        }
+        else {
+            Log_Error(m_paraRef.log) << "m_providerPtr is Null";
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+        }
 
         break;
     }
     case DID_SPARE_PART_NUMBER: {
-        String sparePartNumber{"702001134AA     "};
-        Vector<UInt8> vData(sparePartNumber.begin(), sparePartNumber.end());
-        DID_F187_SparePartNumberReadAck sparePartNumberReadAck(std::move(vData));
-        Vector<UInt8> data{sparePartNumberReadAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        Log_Trace(m_paraRef.log) << toString(data);
+        if (m_providerPtr) {
+            const DiagReadMcuDidOutput out = m_providerPtr->diagReadDidFromMcuReq(DID_SPARE_PART_NUMBER).get();
+            if (out.success) {
+                Vector<UInt8> vData(out.data.begin(), out.data.end());
+                DID_F187_SparePartNumberReadAck sparePartNumberReadAck(std::move(vData));
+                Vector<UInt8> data{sparePartNumberReadAck.getPayload()};
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+                Log_Trace(m_paraRef.log) << toString(data);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "Read DID_SPARE_PART_NUMBER from MCU failed";
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            }
+        }
+        else {
+            Log_Error(m_paraRef.log) << "m_providerPtr is Null";
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+        }
 
         break;
     }
     case DID_ECU_HARDWARE_VERSION_NUMBER: {
-        const String fillData(24, ' ');
-        Vector<UInt8> vData(fillData.begin(), fillData.end());
-        DID_F089_HWVersionReadAck hwVersionReading(std::move(vData));
-        Vector<UInt8> data{hwVersionReading.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-        promise.set_value(operationOutput);
-        Log_Trace(m_paraRef.log) << toString(data);
+        if (m_providerPtr) {
+            const DiagReadMcuDidOutput out = m_providerPtr->diagReadDidFromMcuReq(DID_ECU_HARDWARE_VERSION_NUMBER).get();
+            if (out.success) {
+                Vector<UInt8> vData(out.data.begin(), out.data.end());
+                DID_F089_HWVersionReadAck hwVersionReading(std::move(vData));
+                Vector<UInt8> data{hwVersionReading.getPayload()};
+                operationOutput.responseData.assign(data.begin(), data.end());
+                promise.set_value(operationOutput);
+                Log_Trace(m_paraRef.log) << toString(data);
+            }
+            else {
+                Log_Error(m_paraRef.log) << "Read DID_ECU_HARDWARE_VERSION_NUMBER from MCU failed";
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            }
+        }
+        else {
+            Log_Error(m_paraRef.log) << "m_providerPtr is Null";
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+        }
 
         break;
     }

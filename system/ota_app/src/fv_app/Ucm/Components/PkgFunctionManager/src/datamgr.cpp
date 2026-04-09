@@ -88,9 +88,11 @@ UInt8 DataMgr::getStepWeight(Step id)
             {Step::kUcmInstall, 90},
         };
     const auto it = stepWeightMap.find(id);
+    // coco begin validated: stepWeightMap contains all Step enum values (kUnknown, kExtract, kUcmInstall), so find() always succeeds and this defensive branch is unreachable.
     if (it == stepWeightMap.end()) {
         return 0;
     }
+    // coco end
     return it->second;
 }
 

@@ -76,8 +76,6 @@
 
 	start_sshd
 
-	/bin/pinctrl.sh &
-
 	/etc/init.d/hobot-appinit.sh &
 }
 
@@ -525,8 +523,6 @@ libiconv.so.1
 [uid=0 gid=0 perms=755] /sbin/boardinfo=../../../install/aarch64le/sbin/boardinfo
 [uid=0 gid=0 perms=755] /sbin/hbinitrc=../../../install/aarch64le/sbin/hbinitrc
 
-[uid=0 gid=0 perms=744] /bin/pinctrl.sh=../../../install/aarch64le/bin/pinctrl.sh
-
 ## UFS
 ## UFS
 
@@ -740,6 +736,10 @@ libiconv.so.1
 [type=link] /usr/bin/xxd=/usr/bin/toybox
 [type=link] /usr/bin/yes=/usr/bin/toybox
 [type=link] /usr/bin/zcat=/usr/bin/toybox
+
+[uid=0 gid=0 perms=755] /ota/ota_mode_signature.txt=../../../install/aarch64le/ota/ota_mode_signature.txt
+[uid=0 gid=0 perms=755] /ota/ota_install_status.txt=../../../install/aarch64le/ota/ota_install_status.txt
+[uid=0 gid=0 perms=755] /ota/ota_install_result.txt=../../../install/aarch64le/ota/ota_install_result.txt
 
 
 # Create a profile so telnet sessions will get environment variables

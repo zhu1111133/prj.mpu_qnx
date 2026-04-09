@@ -10,8 +10,40 @@ parameters:
     type: object
   - name: FAST_VARIANT
     type: string
+  - name: workflowExecutionDynamicJobs
+    type: object
+    default: ['workflowsDemandPoolOnly','workflowsDemandAgentName','workflowsDemandTbVariant','workflowsDemandAzureVm']
+  - name: fast_targets
+    type: object
 
 steps:
+
+  - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+
+  - ${{ each target in parameters.fast_targets }}:
+    - ${{ each config in target}}:
+      - bash: |
+          echo "${{ replace(convertToJson(config), '"', '\"') }}" > ${{ config.key }}_config.json
+          NAME="$(cat ${{ config.key }}_config.json | grep smoke_test_ | cut -d\' -f2)"
+          echo "##vso[task.setvariable variable=config_name]$NAME"
+          if [ ! -z "$NAME" ];
+          then
+            echo "##vso[task.setvariable variable=download]true"
+            echo "##vso[task.setvariable variable=config_name]$NAME"
+          else
+            echo "##vso[task.setvariable variable=download]false"
+          fi
+          rm ${{ config.key }}_config.json
+        displayName: Get FAST object for ${{ config.key }}
+        name: determine_config_name_${{ config.key }}
+
+      - task: DownloadPipelineArtifact@2
+        condition: eq(variables['download'], 'true')
+        inputs:
+          artifact: 'ReportArtifact_$(config_name)'
+          patterns: '**/*.txt'
+          targetPath: '$(Build.Repository.LocalPath)/ReportArtifact_$(config_name)'
+
   # Setup environment for Kafka
   - template: /.pipelines/lib/custom/jobs/taco/setup_env_kafka.yml
     parameters:
@@ -22,6 +54,7 @@ steps:
   - template: /.pipelines/lib/custom/jobs/docs/build.yml
     parameters:
       config: ${{ parameters.VARIANT.taco }}
+      docs_build: ${{ parameters.VARIANT.taco.target }}
 
   # Fetch FAST
   - bash: |
@@ -34,15 +67,15 @@ steps:
       # In case of testing a new taco release, adapt this part accordingly
       # sudo chmod 777 -R /opt/python/py312/lib/python3.12/site-packages
       # uv pip install taco==2.XX.X --extra-index-url https://${LOGIN_USER}@bosch.com:${ARTIFACTORY02_BDC_TOKEN}@artifactory-02.boschdevcloud.com/artifactory/api/pypi/docs-as-code-pypi-remote/simple
-
+      ls -lsa
       # Run taco
-      tools/taco_mpu/src/taco_mpu/scripts/taco.sh fast-fetch \
+      $(Build.Repository.LocalPath)/tools/taco_mpu/src/taco_mpu/scripts/taco.sh fast-fetch \
         --test-selection ${{ coalesce(replace(parameters.VARIANT.taco.test_selection, '\', '/'), '""') }} \
         --test-suite ${{ coalesce(replace(parameters.VARIANT.taco.test_suite, '\', '/'), '""') }} \
-        --run-id $(Build.BuildNumber) \
-        --config ${{ parameters.FAST_VARIANT }} \
+        --target ${{ parameters.VARIANT.taco.target }} \
         --test-object-version ${{ parameters.VARIANT.name }}
-    displayName: Run Taco FAST for ${{ parameters.VARIANT.taco.variant }}
+    displayName: Run Taco FAST for ${{ parameters.VARIANT.name }}
+    workingDirectory: $(Build.Repository.LocalPath)
     target: ${{ parameters.VARIANT.taco.docker_image }}
     env:
       TACO_GIT_BRANCH: $(source_branch)
