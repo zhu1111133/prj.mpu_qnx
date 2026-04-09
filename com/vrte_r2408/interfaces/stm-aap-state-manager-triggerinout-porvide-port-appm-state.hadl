@@ -1,9 +1,0 @@
-import RB.VRTE.StateManagement.TriggerOut_AppMState
-
-package RB.VRTE.StateManagementProvidedPorts namespace ara.sm
-{
-    component STM_AppMState_cmp
-    {
-        provide PP_TriggerInOut_AppMState for TriggerOut_AppMState
-    }
-}

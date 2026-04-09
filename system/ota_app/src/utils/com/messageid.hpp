@@ -131,7 +131,7 @@ enum class MsgId : UInt16
 
     kDiagMd5Check = 0x006e,
     kDiagSecurityVerify = 0x006f,
-    
+
     // EsmRequester message id
     kEthFWStartUpdate = 0x0070,
     kEthFWResultRead = 0x0071,
@@ -444,7 +444,6 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
             {MsgId::kParameterFuncInstall, "kParameterFuncInstall"},
             {MsgId::kParameterFuncRollback, "kParameterFuncRollback"},
             {MsgId::kParameterFuncFinish, "kParameterFuncFinish"},
-
         };
 
     {
