@@ -1,0 +1,107 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx.xsd">
+  <FLASH ID="id-63A011AD-253D-4c83-96EA-FFFBFF3CBAB3">
+    <!-- Operational reference -->
+    <SHORT-NAME>Flash</SHORT-NAME>
+    <ECU-MEMS>
+      <ECU-MEM ID="id-AD0DFB56-7215-4308-92F5-0940DA27ADC2">
+        <SHORT-NAME>OperationalReference</SHORT-NAME>
+        <MEM>
+          <!-- session references all logical blocks for operational ECU (Software + calibration) -->
+          <!-- session references logical blocks to be flashed in car manufacturer plant -->
+          <!-- type is the name of the logical block -->
+          <!-- there can be more than 1 data block for a logical block (with non consecutive memory addresses or if different RAM downloads are needed) -->
+          <!-- type is the name of the logical block -->
+          <!-- type is the name of the logical block -->
+          <!-- type is the name of the logical block -->
+          <!-- exactly one flash data per binary file -->
+          <!-- the file contains the bytes to be downloaded by one RequestDownload service -->
+          <!-- it must be of type EXTERN-FLASHDATA -->
+          <SESSIONS>
+            <SESSION ID="id-1F4BEC90-012E-4d3e-84A1-295C8402CE4D">
+              <!-- no duplicates -->
+              <!-- first the RAM download -->
+              <SHORT-NAME>TOTAL</SHORT-NAME>
+              <EXPECTED-IDENTS>
+                <EXPECTED-IDENT ID="id-FCC93FF3-78B0-41bf-BD4C-E0E472414362">
+                  <!-- value of hardware reference from dataIdentifier F191 -->
+                  <SHORT-NAME>vehicleManufacturerECUHardwareNumber</SHORT-NAME>
+                  <IDENT-VALUES>
+                    <IDENT-VALUE TYPE="A_ASCIISTRING">XXXXXXXXXX</IDENT-VALUE>
+                  </IDENT-VALUES>
+                </EXPECTED-IDENT>
+                <EXPECTED-IDENT ID="id-FCC93FF3-78B0-41bf-BD4C-E0E472414363">
+                  <!-- value of systemSupplierECUsoftwareNumber F194 -->
+                  <SHORT-NAME>systemSupplierECUSoftwareNumber</SHORT-NAME>
+                  <IDENT-VALUES>
+                    <IDENT-VALUE TYPE="A_ASCIISTRING">SWX.0</IDENT-VALUE>
+                  </IDENT-VALUES>
+                </EXPECTED-IDENT>
+                <EXPECTED-IDENT ID="id-FCC93FF3-78B0-41bf-BD4C-E0E472414364">
+                  <!-- value of systemSupplierECUSoftwareVersionNumber F195 -->
+                  <SHORT-NAME>systemSupplierECUSoftwareVersionNumber</SHORT-NAME>
+                  <IDENT-VALUES>
+                    <IDENT-VALUE TYPE="A_ASCIISTRING">XXXX_SWX.0.0</IDENT-VALUE>
+                  </IDENT-VALUES>
+                </EXPECTED-IDENT>
+              </EXPECTED-IDENTS>
+              <DATABLOCK-REFS>
+                <DATABLOCK-REF ID-REF="id-526554A6-9104-4e5a-9D34-2C5E43DF90C7" />
+              </DATABLOCK-REFS>
+              <SDGS>
+                <SDG SI="SecurityAccess">
+                  <SD SI="Level">01</SD>
+                </SDG>
+              </SDGS>
+            </SESSION>
+          </SESSIONS>
+          <DATABLOCKS>
+            <DATABLOCK ID="id-526554A6-9104-4e5a-9D34-2C5E43DF90C7" TYPE="CODE">
+              <!-- logical block index is the data identifier/baseDTC for the logical block -->
+              <!-- no KnownValues because this data block won't be flashed in car manufacturer plant -->
+              <!-- a handler for this memory type must have been previously downloaded in RAM -->
+              <SHORT-NAME>OTA</SHORT-NAME>
+              <LOGICAL-BLOCK-INDEX>FD01</LOGICAL-BLOCK-INDEX>
+              <FLASHDATA-REF ID-REF="id-3a5d43c3-8625-4eb1-96e5-ed1779b6b157" />
+              <SEGMENTS>
+                <SEGMENT ID="id-292FCD70-0F34-44b2-B6EA-EB016D8D1430">
+                  <!-- uncompressed size parameter of the download service -->
+                  <!-- if encryption/compression is used, the value is non zero -->
+                  <!-- this is transparent for the programming tool -->
+                  <SHORT-NAME>segment</SHORT-NAME>
+                  <SOURCE-START-ADDRESS>00000000</SOURCE-START-ADDRESS>
+                  <COMPRESSED-SIZE>00000000</COMPRESSED-SIZE>
+                  <UNCOMPRESSED-SIZE>00000000</UNCOMPRESSED-SIZE>
+                  <ENCRYPT-COMPRESS-METHOD TYPE="A_BYTEFIELD">00</ENCRYPT-COMPRESS-METHOD>
+                </SEGMENT>
+              </SEGMENTS>
+              <OWN-IDENTS>
+                <OWN-IDENT ID="id-2883FE7E-01F3-45ea-82B9-912EA466CCC9">
+                  <!-- hash value for the logical block "soft" in this state -->
+                  <!-- TYPE must be A_BYTEFIELD -->
+                  <SHORT-NAME>OTA</SHORT-NAME>
+                  <IDENT-VALUE TYPE="A_BYTEFIELD">FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF</IDENT-VALUE>
+                </OWN-IDENT>
+              </OWN-IDENTS>
+              <SDGS>
+                <SDG SI="Handler">
+                  <SD>InternalMemory</SD>
+                </SDG>
+              </SDGS>
+            </DATABLOCK>
+          </DATABLOCKS>
+          <FLASHDATAS>
+            <FLASHDATA ID="id-3a5d43c3-8625-4eb1-96e5-ed1779b6b157" xsi:type="EXTERN-FLASHDATA">
+              <SHORT-NAME>OTA</SHORT-NAME>
+              <LONG-NAME />
+              <SIZE-LENGTH>32</SIZE-LENGTH>
+              <ADDRESS-LENGTH>32</ADDRESS-LENGTH>
+              <DATAFORMAT SELECTION="BINARY" />
+              <DATAFILE LATEBOUND-DATAFILE="false">update.bin</DATAFILE>
+            </FLASHDATA>
+          </FLASHDATAS>
+        </MEM>
+      </ECU-MEM>
+    </ECU-MEMS>
+  </FLASH>
+</ODX>

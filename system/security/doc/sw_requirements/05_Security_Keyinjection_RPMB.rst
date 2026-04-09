@@ -200,6 +200,7 @@ Replay Protected Memory Block
    :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
    :da_safety_relevance: NO
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: BSW_HoL
@@ -216,6 +217,7 @@ Replay Protected Memory Block
    :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
    :da_safety_relevance: NO
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: BSW_HoL
@@ -232,6 +234,7 @@ Replay Protected Memory Block
    :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: Review
@@ -239,7 +242,7 @@ Replay Protected Memory Block
    :da_cfr_index: Low
    :da_req_category: REQ
 
-   Symmetric Keys injected into RPMB partition shall be encrypted using AES CBC-256 mode to ensure confidentiality of the keys.
+   The Keys injected into RPMB partition shall be encrypted using AES CBC-256 mode to ensure confidentiality of the keys.
 
 .. req-sw:: RPMB Data Integrity
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_04
@@ -247,6 +250,7 @@ Replay Protected Memory Block
    :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: Review
@@ -262,6 +266,7 @@ Replay Protected Memory Block
    :derives: CB_507473
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: Review
@@ -280,6 +285,7 @@ Key Injection Application
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: Debugger_HoL
@@ -296,6 +302,7 @@ Key Injection Application
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: Debugger_HoL
@@ -312,6 +319,7 @@ Key Injection Application
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
    :da_safety_relevance: NO
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: BSW_HoL, Debugger_SoL
@@ -331,6 +339,7 @@ Functional Behaviour
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: Review
@@ -346,6 +355,7 @@ Functional Behaviour
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
    :da_safety_relevance: NO
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: BSW_HoL, Debugger_SoL
@@ -362,6 +372,7 @@ Functional Behaviour
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
    :da_safety_relevance: NO
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: BSW_HoL, Debugger_SoL
@@ -378,6 +389,7 @@ Functional Behaviour
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
    :da_safety_relevance: NO
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: BSW_HoL, Debugger_SoL
@@ -394,6 +406,7 @@ Functional Behaviour
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
    :da_safety_relevance: NO
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: BSW_HoL, Debugger_SoL
@@ -411,6 +424,7 @@ Functional Behaviour
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: Debugger_SoL, Debugger_HoL
@@ -427,6 +441,7 @@ Functional Behaviour
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: Debugger_SoL
@@ -442,6 +457,7 @@ Functional Behaviour
    :derives: CB_507472, CB_507471, CB_276406, CB_507473
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
    :da_safety_relevance: NO
+   :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: BSW_HoL, Debugger_SoL
@@ -454,11 +470,12 @@ Functional Behaviour
    The Key Injection application shall return the result of the key injection operation stored in the global result variable as the response result code when IPC subfunction 0x03 is received.
 
 .. req-sw:: Key injection IPC response message format
-  :id: REQ_SW_FV_SEC_RPMB_KEY_INJECTION_17
+  :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECTION_17
   :da_safety_integrity: QM
   :derives: CB_507472, CB_507471, CB_276406, CB_507473
   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR. 
   :da_safety_relevance: NO
+  :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
   :da_security_relevance: YES
   :da_status: Submitted
   :da_test_platform: Debugger_HoL
