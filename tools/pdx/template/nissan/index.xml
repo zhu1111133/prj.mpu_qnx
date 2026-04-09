@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<CATALOG xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" F-DTD-VERSION="ODX-2.2.0" xsi:noNamespaceSchemaLocation="odx-cc.xsd">
+  <SHORT-NAME>OperationalReference</SHORT-NAME>
+  <ABLOCKS>
+    <ABLOCK>
+      <SHORT-NAME>AllFiles</SHORT-NAME>
+      <FILES>
+        <FILE MIME-TYPE="application/x-asam.odx.odx-f">ECUHWNUM.odx-f</FILE>
+        <FILE MIME-TYPE="binary/octet-stream">update.bin</FILE>
+      </FILES>
+    </ABLOCK>
+  </ABLOCKS>
+</CATALOG>
