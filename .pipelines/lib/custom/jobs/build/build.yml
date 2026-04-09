@@ -100,6 +100,17 @@ steps:
 
 - bash: |
     set -exo pipefail
+    echo "[INFO] CCACHE_DIR: ${CCACHE_DIR}"
+    if command -v ccache &> /dev/null; then
+      ccache -s
+    else
+      echo "[WARN] ccache not found in PATH"
+    fi
+  displayName: Print ccache statistics
+  continueOnError: true
+
+- bash: |
+    set -exo pipefail
     # Search and replace in all compile_commands.json files in the chipcode directory
     find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
       echo "Processing: $file"

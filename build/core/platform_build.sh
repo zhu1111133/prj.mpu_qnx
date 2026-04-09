@@ -24,6 +24,12 @@ platform_setup()
 
     source envsetup.sh full
 
+    # Restore CCACHE_DIR if set by pipeline (envsetup.sh overrides it to out/.ccache)
+    if [ -n "${PIPELINE_CCACHE_DIR:-}" ]; then
+      export CCACHE_DIR="${PIPELINE_CCACHE_DIR}"
+      echo "[INFO] Restored CCACHE_DIR from pipeline: ${CCACHE_DIR}"
+    fi
+
     tmp_environment_variables=$HR_TOP_DIR/out/tmp_environment_variables.sh
     if [ -e $tmp_environment_variables ]; then
         rm -rf $tmp_environment_variables

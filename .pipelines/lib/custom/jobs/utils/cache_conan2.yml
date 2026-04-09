@@ -10,10 +10,12 @@ steps:
       set -eo pipefail
 
       # Cache is stored under Pipeline.Workspace which is accessible by the host agent.
-      # CONAN_HOME is explicitly set via ##vso so all subsequent steps in this job
-      # point Conan directly at the cache directory — no symlink needed.
+      # CONAN_HOME and CCACHE_DIR are explicitly set via ##vso so all subsequent steps
+      # in this job point directly at the cache directories.
       CONAN2_CACHE_DIR="$(Pipeline.Workspace)/.conan2"
+      CCACHE_CACHE_DIR="$(Pipeline.Workspace)/.ccache"
       mkdir -p "${CONAN2_CACHE_DIR}"
+      mkdir -p "${CCACHE_CACHE_DIR}"
 
       CACHE_SCOPE_KEY="$(date +%Y%m%d)"
 
@@ -21,12 +23,15 @@ steps:
       BRANCH_KEY="${BRANCH_KEY//\//_}"
 
       echo "##vso[task.setvariable variable=CONAN_HOME]${CONAN2_CACHE_DIR}"
+      echo "##vso[task.setvariable variable=CCACHE_DIR]${CCACHE_CACHE_DIR}"
+      echo "##vso[task.setvariable variable=PIPELINE_CCACHE_DIR]${CCACHE_CACHE_DIR}"
       echo "##vso[task.setvariable variable=CONAN_CACHE_SCOPE_KEY]${CACHE_SCOPE_KEY}"
       echo "##vso[task.setvariable variable=CONAN_CACHE_BRANCH_KEY]${BRANCH_KEY}"
       echo "[INFO] CONAN_HOME: ${CONAN2_CACHE_DIR}"
-      echo "[INFO] CONAN cache scope key: ${CACHE_SCOPE_KEY}"
-      echo "[INFO] CONAN cache branch key: ${BRANCH_KEY}"
-    displayName: Prepare Conan2 cache variables
+      echo "[INFO] CCACHE_DIR: ${CCACHE_CACHE_DIR}"
+      echo "[INFO] Cache scope key: ${CACHE_SCOPE_KEY}"
+      echo "[INFO] Cache branch key: ${BRANCH_KEY}"
+    displayName: Prepare build cache variables
 
   - task: Cache@2
     displayName: Cache - Conan2
@@ -36,6 +41,19 @@ steps:
         conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CONAN_CACHE_SCOPE_KEY)
       path: $(Pipeline.Workspace)/.conan2
       cacheHitVar: CONAN_CACHE_RESTORED
+    condition: eq(variables.USE_CACHE, 'true')
+    continueOnError: true
+
+  - task: Cache@2
+    displayName: Cache - ccache
+    inputs:
+      key: 'ccache | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CONAN_CACHE_SCOPE_KEY) | $(CACHE_VERSION)'
+      restoreKeys: |
+        ccache | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CONAN_CACHE_SCOPE_KEY)
+        ccache | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)"
+        ccache | "$(Agent.OS)"
+      path: $(Pipeline.Workspace)/.ccache
+      cacheHitVar: CCACHE_CACHE_RESTORED
     condition: eq(variables.USE_CACHE, 'true')
     continueOnError: true
 

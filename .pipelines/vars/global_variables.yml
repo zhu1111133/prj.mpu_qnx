@@ -83,7 +83,7 @@ variables:
   - name: hostCacheDirectory
     value: /agent/_work/_temp/.cache
   - name: CCACHE_DIR
-    value: $(containerCacheDirectory)/ccache
+    value: $(Pipeline.Workspace)/.ccache
   - name: CACHE_VERSION
     value: $(azure_cache_version)
   - name: USE_CACHE
