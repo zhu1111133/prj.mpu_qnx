@@ -58,7 +58,9 @@ stages:
       ${{ if eq(parameters.VARIANT.name, 'fast_poc') }}:
         condition: always()
       ${{ else }}:
-        dependsOn: build_${{ parameters.VARIANT.name }}
+        dependsOn:
+          - build_${{ parameters.VARIANT.name }}
+          - taco_docs_build_${{ parameters.VARIANT.name }}
         condition: succeeded()
       variables:
         - template: /.pipelines/vars/global_variables.yml
