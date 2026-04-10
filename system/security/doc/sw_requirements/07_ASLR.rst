@@ -1,6 +1,6 @@
-.. _06_ASLR:
+.. _07_ASLR:
 
-06. Address Space Layout Randomization (ASLR)
+07. Address Space Layout Randomization (ASLR)
 =============================================
 
 The following chapter describes Address Space Layout Randomization (ASLR) requirements for `system security`.

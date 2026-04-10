@@ -49,6 +49,9 @@ steps:
 
 - bash: |
     set -exo pipefail
+    echo "QNX_SHARED_LICENSE_FILE: $QNX_SHARED_LICENSE_FILE"
+    echo "Contents of QNX_SHARED_LICENSE_FILE:"
+    cat $QNX_SHARED_LICENSE_FILE
     DV_VARIANT=$(echo "${{ coalesce(parameters.VARIANT.build.dv, 'false') }}" | tr '[:upper:]' '[:lower:]')
     SMT_VARIANT=$(echo "${{ coalesce(parameters.VARIANT.build.smt, 'false') }}" | tr '[:upper:]' '[:lower:]')
     SERIES=$(echo "${{ coalesce(parameters.VARIANT.build.series, 'false') }}" | tr '[:upper:]' '[:lower:]')

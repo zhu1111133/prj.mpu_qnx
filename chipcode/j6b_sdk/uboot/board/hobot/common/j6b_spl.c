@@ -15,6 +15,7 @@
 #include <linux/sizes.h>
 #include <hb_info.h>
 #include <blk.h>
+#include <asm/global_data.h>
 #include "include/hobot_ddr.h"
 #include <linux/delay.h>
 #include "include/hobot_reboot_parser.h"
@@ -271,6 +272,9 @@ void board_init_f(ulong dummy)
 	}
 
 	preloader_console_init();
+#if defined(CONFIG_SILENT_CONSOLE)
+	gd->flags |= GD_FLG_SILENT;
+#endif
 	printf("%s\n", __func__);
 	hb_spl_enable_syscnt();
 

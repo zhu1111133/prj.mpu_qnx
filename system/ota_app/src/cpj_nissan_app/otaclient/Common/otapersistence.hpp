@@ -369,6 +369,18 @@ public:
         std::ignore = per->StoreValue(FLAG, value);
     }
 
+    static String getDidFd01Digest(const Persistence::Ptr& per, const String& defaultValue)
+    {
+        const String FLAG{"DID_FD01"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+
+    static void setDidFd01Digest(const Persistence::Ptr& per, const String& value)
+    {
+        const String FLAG{"DID_FD01"};
+        std::ignore = per->StoreValue(FLAG, value);
+    }
+
     static Bool getEnableOTAAutoReset(const Persistence::Ptr& per, Bool defaultValue)
     {
         const String FLAG{"EnableOTAAutoReset"};

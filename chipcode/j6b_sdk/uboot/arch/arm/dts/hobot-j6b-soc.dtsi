@@ -6,11 +6,9 @@
  */
 
 /dts-v1/;
-#include "hobot-pinctrl-j6b.dtsi"
 #include <dt-bindings/interrupt-controller/arm-gic.h>
 #include <dt-bindings/hobot/hobot_j6b_ipc.h>
 #include <dt-bindings/hobot/hobot_j6b_clk.h>
-#include "hobot-j6b-boardcfg.dtsi"
 #include "hobot-j6b-pm.dtsi"
 #include "hobot-j6b-scmi.dtsi"
 
@@ -142,10 +140,10 @@
 			phy-mode = "rgmii-id";
 			#address-cells = <0x1>;
 			#size-cells = <0x0>;
-			reg = <0x0 0x25012000 0x0 0x2000>;
+			reg = <0x0 0x25014000 0x0 0x2000>;
 			pinctrl-names = "default";
-			pinctrl-0 = <&peri_emac0>;
-			clocks = <&scmi_clk CLK_IDX_ETH0_MAC_TX_CLK >;
+			pinctrl-0 = <&peri_emac1>;
+			clocks = <&scmi_clk CLK_IDX_ETH1_MAC_TX_CLK >;
 			clock-names = "tx";
 		};
 
@@ -156,10 +154,10 @@
 			phy-mode = "rgmii-id";
 			#address-cells = <0x1>;
 			#size-cells = <0x0>;
-			reg = <0x0 0x25014000 0x0 0x2000>;
+			reg = <0x0 0x25012000 0x0 0x2000>;
 			pinctrl-names = "default";
-			pinctrl-0 = <&peri_emac1>;
-			clocks = <&scmi_clk CLK_IDX_ETH1_MAC_TX_CLK >;
+			pinctrl-0 = <&peri_emac0>;
+			clocks = <&scmi_clk CLK_IDX_ETH0_MAC_TX_CLK >;
 			clock-names = "tx";
 		};
 

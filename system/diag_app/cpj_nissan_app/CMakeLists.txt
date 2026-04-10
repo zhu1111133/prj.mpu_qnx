@@ -71,8 +71,11 @@ add_custom_target(generate_sources ALL
 add_executable(${PROJECT_NAME}
     ${EXE_APP_NAME}.cpp
     diag_app_read.cpp
-    ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_myport.cpp
+    ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_2700.cpp
+    ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_f011.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_f012.cpp
+    ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_f062.cpp
+    ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_f18c.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_f194.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_f195.cpp
     # Local implementations for EcuReset handlers (located in 0x11)

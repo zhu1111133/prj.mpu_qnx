@@ -94,6 +94,176 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
     return 0;
 }
 
+#define DWCEQOS_CMD_LINKSTATUS          1006
+#define DWCEQOS_CMD_SQI                 1007
+#define DWCEQOS_CMD_SQI_WORST           1016
+#define DWCEQOS_CMD_READ_TESTMODE       1017
+#define DWCEQOS_CMD_READ_MASTER_SLAVE   1018
+#define DWCEQOS_CMD_CABLE_TEST          1011
+#define DWCEQOS_CMD_MASTER_SLAVE        1008
+#define DWCEQOS_CMD_TESTMODE1           1000
+#define DWCEQOS_CMD_TESTMODE2           1001
+#define DWCEQOS_CMD_TESTMODE3           1002
+#define DWCEQOS_CMD_TESTMODE4           1003
+#define DWCEQOS_CMD_TESTMODE5           1004
+#define DWCEQOS_CMD_EXITTESTMODE        1005
+#define DWCEQOS_CMD_TESTMODE6_1120      1125
+#define DWCEQOS_CMD_TESTMODE7_1120      1126
+
+
+int fd = -1; // File descriptor for socket, initialized to -1 to indicate it's not open yet
+
+// Function to read link status
+//PRQA S 2000,2314,2427 ++ 
+int read_link_status(char& f_link_status)
+{
+    struct ifdrv ifd;
+    memset(&ifd, 0, sizeof(ifd));
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
+    ifd.ifd_cmd = DWCEQOS_CMD_LINKSTATUS;
+    ifd.ifd_len = sizeof(char);
+    ifd.ifd_data = &f_link_status;
+
+    // Use SIOCSDRVSPEC for SET operations
+    return ioctl(fd, SIOCSDRVSPEC, &ifd);
+    //PRQA S 2000,2314,2427 --
+}
+
+// Function to read SQI status
+//PRQA S 2000,2314,2427 ++ 
+int read_SQI_status(char& f_SQI_status)
+{
+    struct ifdrv ifd;
+    memset(&ifd, 0, sizeof(ifd));
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
+    ifd.ifd_cmd = DWCEQOS_CMD_SQI;
+    ifd.ifd_len = sizeof(char);
+    ifd.ifd_data = &f_SQI_status;
+
+    // Use SIOCSDRVSPEC for SET operations
+    return ioctl(fd, SIOCSDRVSPEC, &ifd);
+    //PRQA S 2000,2314,2427 --
+}
+
+// Function to read worst SQI status
+//PRQA S 2000,2314,2427 ++ 
+int read_worst_SQI_status(char& f_worst_SQI_status)
+{
+    struct ifdrv ifd;
+    memset(&ifd, 0, sizeof(ifd));
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
+    ifd.ifd_cmd = DWCEQOS_CMD_SQI_WORST;
+    ifd.ifd_len = sizeof(char);
+    ifd.ifd_data = &f_worst_SQI_status;
+
+    // Use SIOCSDRVSPEC for SET operations
+    return ioctl(fd, SIOCSDRVSPEC, &ifd);
+    //PRQA S 2000,2314,2427 --
+}
+
+// Function to read master-slave status
+//PRQA S 2000,2314,2427 ++ 
+int read_master_slave_status(char& f_master_slave_status)
+{
+    struct ifdrv ifd;
+    memset(&ifd, 0, sizeof(ifd));
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
+    ifd.ifd_cmd = DWCEQOS_CMD_READ_MASTER_SLAVE;
+    ifd.ifd_len = sizeof(char);
+    ifd.ifd_data = &f_master_slave_status;
+
+    // Use SIOCSDRVSPEC for SET operations
+    return ioctl(fd, SIOCSDRVSPEC, &ifd);
+    //PRQA S 2000,2314,2427 --
+}
+
+// Function to read test mode status
+//PRQA S 2000,2314,2427 ++ 
+int read_test_mode_status(char& f_test_mode_status)
+{
+    struct ifdrv ifd;
+    memset(&ifd, 0, sizeof(ifd));
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
+    ifd.ifd_cmd = DWCEQOS_CMD_READ_TESTMODE;
+    ifd.ifd_len = sizeof(char);
+    ifd.ifd_data = &f_test_mode_status;
+
+    // Use SIOCSDRVSPEC for SET operations
+    return ioctl(fd, SIOCSDRVSPEC, &ifd);
+    //PRQA S 2000,2314,2427 --
+}
+
+// Function to start cable diagnosis
+//PRQA S 2000,2314,2427 ++ 
+int start_Cable_diag(char& f_cable_diag_status)
+{
+    struct ifdrv ifd;
+    memset(&ifd, 0, sizeof(ifd));
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
+    ifd.ifd_cmd = DWCEQOS_CMD_CABLE_TEST;
+    ifd.ifd_len = sizeof(char);
+    ifd.ifd_data = &f_cable_diag_status;
+
+    // Use SIOCSDRVSPEC for SET operations
+    return ioctl(fd, SIOCSDRVSPEC, &ifd);
+    //PRQA S 2000,2314,2427 --
+}
+
+// Function to set master-slave status
+//PRQA S 2000,2314,2427 ++ 
+int set_Master_Slave(char& f_master_slave)
+{
+    struct ifdrv ifd;
+    memset(&ifd, 0, sizeof(ifd));
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
+    ifd.ifd_cmd = DWCEQOS_CMD_MASTER_SLAVE;
+    ifd.ifd_len = sizeof(char);
+    ifd.ifd_data = &f_master_slave;
+
+    // Use SIOCSDRVSPEC for SET operations
+    return ioctl(fd, SIOCSDRVSPEC, &ifd);
+    //PRQA S 2000,2314,2427 --
+}
+
+// Function to set test mode
+// PRQA S 2000,2314,2427,4066,4068 ++
+int set_test_mode(uint8_t test_mode_request)
+{
+    struct ifdrv ifd;
+    memset(&ifd, 0, sizeof(ifd));
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
+    switch(test_mode_request)
+    {
+        case 1:
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE1;
+            break;
+        case 2:
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE2;
+            break;
+        case 4:
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE4;
+            break;
+        case 5:
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE5;
+            break;
+        case 6:
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE6_1120;
+            break;
+        case 7:
+            ifd.ifd_cmd = DWCEQOS_CMD_TESTMODE7_1120;
+            break;
+        default:
+            ifd.ifd_cmd = DWCEQOS_CMD_EXITTESTMODE;
+            break;
+    }
+    ifd.ifd_len = 0;
+    ifd.ifd_data = NULL;
+
+    // Use SIOCSDRVSPEC for SET operations
+    return ioctl(fd, SIOCSDRVSPEC, &ifd);
+    // PRQA S 2000,2314,2427,4066,4068 --
+}
+
 namespace Executable
 {
     static const ara::core::StringView COMPONENT_CONTEXT{"Exe_Diag_App/Exe_Diag_App_RootSwComponent"};
@@ -407,8 +577,16 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
-    
-     if (initialize_ipc())
+    // Initialize socket for ioctl
+    fd = socket(AF_INET, SOCK_DGRAM, 0);
+    if (fd < 0)
+    {
+        perror("socket");
+        printf("Failed to create socket for ioctl.\n");
+        return EXIT_FAILURE;
+    }
+
+    if (initialize_ipc())
     {
         // Set the global flag to true only on complete success.
         g_ipc_is_ready = true;
@@ -420,8 +598,6 @@ int main(int argc, char **argv)
         fprintf(stderr, "[ERROR] IPC initialization failed. Application exits.\n");
          return EXIT_FAILURE; // Exit immediately.
     }
-    
-
 
     auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
     if (signal_ret == SIG_ERR)
@@ -443,6 +619,7 @@ int main(int argc, char **argv)
     auto ret = exec_client.ReportExecutionState(ara::exec::ExecutionState::kRunning);
     if (!ret)
     {
+        close(fd);
         fprintf(stderr, "[ERROR] Failed to report running state\n");
         ara::core::Deinitialize();
         return EXIT_FAILURE;
@@ -456,6 +633,7 @@ int main(int argc, char **argv)
 
     printf("[INFO] Application shutting down\n");
 
+    close(fd);
     // Call cleanup function 
     cleanup_ipc();
     auto deinit_ret = ara::core::Deinitialize();

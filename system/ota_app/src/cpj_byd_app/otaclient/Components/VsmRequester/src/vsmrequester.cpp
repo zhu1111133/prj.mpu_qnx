@@ -22,6 +22,9 @@
 #include "vsmrequester.hpp"
 #include "commonconst.hpp"
 
+/* PRQA S 2442,5003 EOF */
+// PRQA S 3722 EOF # 3722 implicit type conversion in function call
+
 namespace bosch
 {
 namespace bsw
@@ -46,16 +49,47 @@ ara::core::String ToString(const SafetyConditionsVectorType& conditions)
 ara::core::String ToString(const SafetyStatesVectorType& states)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static ara::core::Map<SafetyStatesType, ara::core::String> SafetyStateStrMap = {{SafetyStatesType::Safe, "Safe"},
-                                                                                    {SafetyStatesType::NotSafe, "NotSafe"},
-                                                                                    {SafetyStatesType::NotSupported, "NotSupported"}};
-
     ara::core::String ret = "[";
     if (!states.empty()) {
         auto it = states.cbegin();
-        ret += SafetyStateStrMap[*it];
+        switch (*it) {
+        case SafetyStatesType::Safe: {
+            ret += "Safe";
+            break;
+        }
+        case SafetyStatesType::NotSafe: {
+            ret += "NotSafe";
+            break;
+        }
+        case SafetyStatesType::NotSupported: {
+            ret += "NotSupported";
+            break;
+        }
+        default: {
+            ret += "Unknown";
+            break;
+        }
+        }
         for (++it; it != states.cend(); ++it) {
-            ret += ", " + SafetyStateStrMap[*it];
+            ret += ", ";
+            switch (*it) {
+            case SafetyStatesType::Safe: {
+                ret += "Safe";
+                break;
+            }
+            case SafetyStatesType::NotSafe: {
+                ret += "NotSafe";
+                break;
+            }
+            case SafetyStatesType::NotSupported: {
+                ret += "NotSupported";
+                break;
+            }
+            default: {
+                ret += "Unknown";
+                break;
+            }
+            }
         }
     }
     return ret + "]";
@@ -70,14 +104,16 @@ VsmRequester::VsmRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
 {
     Log_Debug(m_paraRef.log) << "create VsmRequester";
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmRequester::init()
 {
     Log_Info(m_paraRef.log) << "[VSM APP] Enter Init().";
 
     {
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: ara::com::InstanceIdentifier is fully initialized from valid std::string per AUTOSAR AP spec. */
         const ara::com::InstanceIdentifier instance_("6230");
         Log_Info(m_paraRef.log) << "[VSM APP] Finding service for instance(" << instance_.ToString() << ")... ";
-
+        /* coverity[UNINIT] SYSSW_V_UNINIT_01: ara::com::InstanceIdentifier is fully initialized from valid std::string per AUTOSAR AP spec. */
         const auto FindServiceResult = ::ara::ucm::pkgmgr::proxy::VehicleStateManagerProxy::FindService(instance_);
 
         if (FindServiceResult.HasValue()) {
@@ -109,6 +145,7 @@ void VsmRequester::init()
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmRequester::start()
 {
     EventService::start();
@@ -121,12 +158,14 @@ void VsmRequester::start()
         Log_Warn(m_paraRef.log) << "vsm is not ready";
     }
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmRequester::stop()
 {
     EventService::stop();
     Log_Debug(m_paraRef.log) << "stop";
     unregisterService();
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VsmRequester::safetyConditionsSubscription()
 {
     const auto result = m_araproxy->SafetyConditions.GetNewSamples(

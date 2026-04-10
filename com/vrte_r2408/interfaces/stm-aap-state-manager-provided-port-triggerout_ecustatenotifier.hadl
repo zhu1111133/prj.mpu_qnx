@@ -1,9 +1,0 @@
-import RB.VRTE.StateManagement.TriggerOut_EcuStateNotifier
-
-package RB.VRTE.StateManagementProvidedPorts namespace ara.sm
-{
-    component STMEcuStateNotifier_cmp
-    {
-       provide PP_TriggerOut_EcuStateNotifier for TriggerOut_EcuStateNotifier
-    }
-}

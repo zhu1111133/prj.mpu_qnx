@@ -81,6 +81,7 @@
 		"stdout=serial\0" 				\
 		"stdin=serial\0" 				\
 		"stderr=serial\0"				\
+		"silent=1\0"  \
 		"scriptaddr=0xA8200000\0"     \
 		"kernel_comp_addr_r=0x8a000000\0"  \
 		"kernel_comp_size=0x6000000\0"   \

@@ -32,6 +32,8 @@
 #include "eventinfo.hpp"
 #include "typeconvert.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -40,6 +42,7 @@ namespace otaclient
 {
 using bosch::bsw::swupdate::com::EventId;
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncCampaign::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -115,6 +118,7 @@ FuncId FuncCampaign::ucmmReset(const Message& msg)
     return FuncId::kIdle;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 FuncId FuncCampaign::daNotifyResult(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
