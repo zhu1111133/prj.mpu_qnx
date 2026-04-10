@@ -42,7 +42,7 @@ using ::testing::NiceMock;
 #include "persistency.hpp"
 
 // ---------------------------------------------------------------------------
-// Forward declarations of free functions under test (defined in persistency.cpp)
+// Declarations of free functions under test (defined in persistency.cpp)
 // ---------------------------------------------------------------------------
 int WriteToDatabase(const ara::core::String& database,
                     const ara::core::String& key,
