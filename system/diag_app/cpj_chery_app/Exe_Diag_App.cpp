@@ -485,7 +485,15 @@ bool initialize_ipc()
 
 // Implementation of the general request/response function
 int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
-    g_ipc_request_response_in_progress.store(true, std::memory_order_release);
+    bool expected = false;
+    if (!g_ipc_request_response_in_progress.compare_exchange_strong(
+            expected,
+            true,
+            std::memory_order_acq_rel,
+            std::memory_order_acquire)) {
+        printf("ipc_request_response: another IPC transaction is in progress\n");
+        return -1;
+    }
     
     // 1. Send the request to MCU
     const int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), static_cast<int>(request_msg.size()));
@@ -527,12 +535,14 @@ int ipc_send_msg(const std::vector<uint8_t>& transmit_msg)
         printf(" send to MCU failed!\n");
         return -1; 
     }
+    g_ipc_request_response_in_progress.store(false, std::memory_order_release);
     return send_ret; // Return the result 
 }
 
 // Generic IPC receive helper
 int ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_ms)
 {
+    g_ipc_request_response_in_progress.store(true, std::memory_order_release);
     if (max_len == 0) {
         return 0;
     }
@@ -543,12 +553,12 @@ int ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_ms)
     const int recv_ret = hb_ipcfhal_recv(buf.data(), static_cast<uint32_t>(max_len), timeout_ms, &ipcf_generic_ch);
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0) {
         printf("ipc_receive_msg: recv failed: %d\n", recv_ret);
-       
+        g_ipc_request_response_in_progress.store(false, std::memory_order_release);
     }
 
     if (recv_ret == -IPCF_HAL_E_TIMEOUT) {
         printf("ipc_receive_msg: recv timeout\n");
-        
+        g_ipc_request_response_in_progress.store(false, std::memory_order_release);
     }
 
     // Success: resize buffer to actual received length
@@ -826,7 +836,13 @@ void HandleIPCRequestPerEachcycle(void)
 
         int return_value = 0;
 
-        if (!g_ipc_request_response_in_progress.load(std::memory_order_acquire))
+        bool expected = false;
+        const bool has_ipc_slot = g_ipc_request_response_in_progress.compare_exchange_strong(
+            expected,
+            true,
+            std::memory_order_acq_rel,
+            std::memory_order_acquire);
+        if (has_ipc_slot)
         {
             return_value = ipc_receive_msg(g_ipc_receive_buffer, diagapp::MAX_RESP_BUFFER_SIZE, RES_TIMEOUT_VAL);
         }
@@ -860,6 +876,10 @@ void HandleIPCRequestPerEachcycle(void)
         else
         {
             /// Handle the case where no data is received or an error occurred
+            if (has_ipc_slot)
+            {
+                g_ipc_request_response_in_progress.store(false, std::memory_order_release);
+            }
         }
     }
 }
