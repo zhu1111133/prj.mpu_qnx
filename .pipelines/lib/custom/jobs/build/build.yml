@@ -188,7 +188,7 @@ steps:
       --include='*.c' \
       --include='*.cpp' \
       --include='*.inl' \
-      --include='ccache_log_test_$(date +%Y-%m-%d_%H-%M-%S).log' \
+      --include='*.log' \
       --exclude='*' \
       "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/" \
       "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/out/"
