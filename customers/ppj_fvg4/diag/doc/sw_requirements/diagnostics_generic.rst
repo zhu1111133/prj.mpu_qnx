@@ -19,6 +19,38 @@ The following chapter describes all requirements for `system diag_app`.
    :da_req_category: REQ
 
    The software shall provide an API framework for MPU application software components to trigger read operations , as defined by the diag_app deployment.
+   
+.. req-sw:: Functionality of diag_app - OTA mode handling via diagnostics
+   :id: REQ_SW_DIAG_GENERIC_02
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: Reviewed with PPP6KOR and VMT2KOR-systemtest team
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a) Send Diagnostic Service ``0x22`` with DID ``0x0459`` and expect a positive response with data ``62 04 59 00``
+                              b) Verify that a system reset is triggered
+                              c) Verify that after reset, the MPU OTA processes are enabled after writing ``5C91`` in ``ota_mode_signature.txt`` file               
+                              d) Enter Diagnostic Session Control ``0x10 0x02`` or allow diag_app initialization (reboot)
+                              e) If the value ``FDE8`` is present, verify that it is overwritten with ``5C91`` after 10 02 or restart, if SW is on FOTA 
+                                 SOFTWARE MODE
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   
+   The software shall support OTA mode activation and acknowledgement through diagnostic services.
+
+   During Diagnostic Session Control (0x10 02) handling and during diag_app initialization,
+   the software shall read the value from the file ``ota_mode_signature.txt`` and shall
+   check for the value ``FDE8``.
+
+   If the value ``FDE8`` is detected, the software shall overwrite the value with ``5C91`` in
+   the same file to acknowledge OTA process enabling and shall enable OTA-related processes
+   as defined by the diag_app deployment.
+
+   During handling of Diagnostic Identifier (0x22) with DID ``0x0459``,
+   the software shall write the value ``ABFC`` into the file ``ota_mode_signature.txt``
+   and shall trigger a system reset.
 
 .. req-sw:: Supports FOTA diagnostic session for software update.
    :id: REQ_SW_DIAG_FOTA_SESSION_1

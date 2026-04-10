@@ -79,6 +79,11 @@ private:
     void safetyConditionsEventReceived();
     void safetyStateEventReceived();
 
+    void handleApprovalRequiredSample(bool value);
+    void handleCampaignStateSample(CampaignStateType value);
+    void handleSafetyConditionsSample(const SafetyConditionsVectorType& value);
+    void handleSafetyStateSample(const SafetyStatesVectorType& value);
+
     void sendDriverApproval() const;
     void getApprovalFromDriver();
     void funcGetCampaignStateReq(const Message& msg);
