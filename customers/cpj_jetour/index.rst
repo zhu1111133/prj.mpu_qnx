@@ -4,7 +4,7 @@
 
 This is the documentation for the prj.mpu_qnx project. It contains the following:
 
-CPJ_CHERY project documentation!
+CPJ_JETOUR project documentation!
 ----------------------------------
 
 .. toctree::
