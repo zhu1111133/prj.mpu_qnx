@@ -96,8 +96,7 @@ steps:
         set -exo pipefail
         git lfs install --local
         echo "[INFO] Pulling LFS objects (excluding heavy test/benchmark data)..."
-        git lfs pull \
-          --exclude="*.yuv,*.hbm,*.tar.gz,chipcode/j6b_sdk/hbbin/static_indicator_benchmark/*,chipcode/j6b_sdk/hbbin/power_consumption_benchmark/*,chipcode/j6b_sdk/test/qualitytest/*,chipcode/j6b_sdk/test/samples/*"
+        git lfs pull
       displayName: Fetch LFS objects
       condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false))
       env:
