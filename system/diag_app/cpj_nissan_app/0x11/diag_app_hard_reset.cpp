@@ -19,10 +19,9 @@ namespace diagapp {
 
 EcuResetHardResetHandler::EcuResetHardResetHandler( const ara::core::StringView& root_ctx )
   
-   : ara::diag::EcuResetRequest(
+   : ara::diag::EcuResetRequest{
         ara::core::InstanceSpecifier(
-            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_EcuHardReset")
-     )
+            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_EcuHardReset")}
 {
     std::cout << "[INFO] EcuResetHardResetHandler constructor called" << std::endl;
 }

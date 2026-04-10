@@ -56,6 +56,7 @@ public:
     /// Virtual destructor
     ~DiagUploadHandler() override = default;
 
+    inline static const Char* logComponentName() { return "DiagUpload"; }
     Future<bosch::bsw::otaclient::UDS_38_RequestingtoTransferFileAck> transferFile(UDS_38_RequestingtoTransferFile& transferFile) override;
     Future<bosch::bsw::otaclient::UDS_34_RequestingtoDownloadAck> transferReq(UDS_34_RequestingtoDownload& transferReq) override;
     Future<bosch::bsw::otaclient::UDS_36_TransmittingDataAck> transferData(UDS_36_TransmittingData& transmittingData) override;
@@ -79,6 +80,7 @@ private:
     Vector<String> m_pathMasterWhileList{
         "/tmp/cam_",
         "/tmp/master_",
+        "/ota/bsw/log/ota",
         "/log/MASTER_"};
 
 private:

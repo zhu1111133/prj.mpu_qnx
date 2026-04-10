@@ -1,0 +1,22 @@
+{
+    "SYNC_BUILD_LOG_FILE": "build/cpj_byd/compile_commands_combined.json",
+    "COMPILE_COMMANDS": "build/cpj_byd/compile_commands_combined.json",
+    "cpj_byd_C_full": {
+        "QAC_PROJECT_PATH": "build/cpj_byd_C_full/qac"
+    },
+    "cpj_byd_C_diff": {
+        "QAC_PROJECT_PATH": "build/cpj_byd_C_diff/qac",
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_7": 0,
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_8": 0,
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_9": 0
+    },
+    "cpj_byd_CPP_full": {
+        "QAC_PROJECT_PATH": "build/cpj_byd_CPP_full/qac"
+    },
+    "cpj_byd_CPP_diff": {
+        "QAC_PROJECT_PATH": "build/cpj_byd_CPP_diff/qac",
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_7": 0,
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_8": 0,
+        "SEVERITY_LEVEL_FAIL_THRESHOLD_FOR_LEVEL_9": 0
+    }
+}
