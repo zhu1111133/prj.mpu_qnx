@@ -56,7 +56,7 @@ parameters:
 
   - name: fetchDepth
     type: number
-    default: 0 # https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/steps-checkout?view=azure-pipelines#shallow-fetch
+    default: 1 # shallow clone; check_files deepens as needed. https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/steps-checkout?view=azure-pipelines#shallow-fetch
 
 steps:
   - task: Cache@2
@@ -95,7 +95,9 @@ steps:
     - bash: |
         set -exo pipefail
         git lfs install --local
-        git lfs pull
+        echo "[INFO] Pulling LFS objects (excluding heavy test/benchmark data)..."
+        git lfs pull \
+          --exclude="*.yuv,*.hbm,*.tar.gz,chipcode/j6b_sdk/hbbin/static_indicator_benchmark/*,chipcode/j6b_sdk/hbbin/power_consumption_benchmark/*,chipcode/j6b_sdk/test/qualitytest/*,chipcode/j6b_sdk/test/samples/*"
       displayName: Fetch LFS objects
       condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false))
       env:
