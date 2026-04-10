@@ -19,13 +19,30 @@ SigKey_use_case_id = None
 #End of global variables
 
 # Update WRAPPER_DIR value during runtime init via -w/--wrapper-dir
-def init_kms_modules(wrapper_dir):
+def init_kms_modules(wrapper_dir, project=None):
     global WRAPPER_DIR, KMS_AVAILABLE, encrypt_update_zip, get_ota_signing, SigKey_use_case_id
 
     WRAPPER_DIR = os.path.abspath(wrapper_dir)
     if WRAPPER_DIR not in sys.path:
         sys.path.insert(0, WRAPPER_DIR)
-    
+
+    # Set KMS_KEY_CFG_PATH based on project/OEM name so encryption and signing
+    # use the correct customer key config before importing KMS modules.
+    # Also set OEM and RB_CUSTOMER_NAME so that module-level auto-detection in
+    # kms_sign_mcu.py (reads OEM) and kms_keyderive_mcu.py (reads RB_CUSTOMER_NAME)
+    # do not overwrite KMS_KEY_CFG_PATH with the wrong (default) customer at import time.
+    if project:
+        os.environ["OEM"] = project
+        os.environ["RB_CUSTOMER_NAME"] = project
+        try:
+            from env_bootstrap import set_kms_config_for_customer
+            set_kms_config_for_customer(project)
+            print(f"[INFO] KMS config set for project: {project}")
+            print(f"[INFO] KMS_KEY_CFG_PATH = {os.environ.get('KMS_KEY_CFG_PATH')}")
+        except Exception as e:
+            print(f"[WARNING] Could not set KMS config for project '{project}': {e}")
+            print("[INFO] Falling back to KMS_KEY_CFG_PATH environment variable")
+
     try:
         from wrapper.encrypt_update_zip import encrypt_update_zip
         from wrapper.kms_ota_wrapper import get_ota_signing
@@ -44,6 +61,32 @@ def init_kms_modules(wrapper_dir):
 # update_enc_signed.zip structure:
 # |--update.header (4096 bytes, with CRC32 of first 4092 bytes patched in last 4 bytes)
 # |--update_encrypted.zip (AES-CTR encrypted update.zip, encrypted with KMS key, must be exactly the same as the file used for signature generation)
+
+
+def print_active_kms_keys():
+    """Print the signing and encryption key info from the active KMS key config file."""
+    import configparser
+    cfg_path = os.environ.get("KMS_KEY_CFG_PATH")
+    if not cfg_path or not os.path.exists(cfg_path):
+        print(f"[KEY INFO] KMS_KEY_CFG_PATH not set or not found: {cfg_path}")
+        return
+    config = configparser.ConfigParser()
+    config.read(cfg_path)
+    print(f"[KEY INFO] Active KMS key config : {cfg_path}")
+    # Signing key
+    if "ota_sign_keyinfo" in config:
+        sign_key = config["ota_sign_keyinfo"].get("ota_container_sign", "<not found>")
+        print(f"[KEY INFO] Signing  key ID        : ota_container_sign = {sign_key}  (from [ota_sign_keyinfo])")
+    else:
+        print("[KEY INFO] [ota_sign_keyinfo] section not found in config")
+    # Encryption key
+    if "ota_container_encrypt_keyinfo" in config:
+        enc = config["ota_container_encrypt_keyinfo"]
+        print(f"[KEY INFO] Encryption kms_service : {enc.get('kms_service', '<not found>')}")
+        print(f"[KEY INFO] Encryption slot_name   : {enc.get('slot_name', '<not found>')}  (from [ota_container_encrypt_keyinfo])")
+        print(f"[KEY INFO] Encryption context     : {enc.get('context', '<not found>')}")
+    else:
+        print("[KEY INFO] [ota_container_encrypt_keyinfo] section not found in config")
 
 
 def calculate_sha256(file_path):
@@ -80,6 +123,7 @@ def create_encryption_for_dir(output_dir):
 
 
 def create_signature_for_dir(output_dir):
+    #print_active_kms_keys() # For debug purpose only
     if not KMS_AVAILABLE or encrypt_update_zip is None or get_ota_signing is None:
         print("[ERROR] KMS modules are not available. Encryption and signing cannot proceed.")
         print("[INFO] Skipping OTA container signing and encryption. No update_encrypted.zip will be created.")
@@ -127,7 +171,7 @@ def create_signature_for_dir(output_dir):
     else:
         # Always pass Enum to KMS logic
         try:
-            key_use_case_id = SigKey_use_case_id.OTA_SIGN_KEY
+            key_use_case_id = SigKey_use_case_id.PATITION_OTA_SIGN_KEY
         except AttributeError:
             key_use_case_id = SigKey_use_case_id(OTA_SIGN_KEY_STR)
 
@@ -252,18 +296,19 @@ Function Description:
     and generate corresponding OTA secure containers.
 
 Basic grammar:
-    python mk_bosch_secure_ota_container.py -d <base directory path> -w <kms wrapper absolute path>
+    python mk_bosch_secure_ota_container.py -d <base directory path> -w <kms wrapper absolute path> -p <project/OEM>
     Note: <base directory path> must include the plaintext OTA package name with update.zip file, for example: /home/user/ota_pack_out/signed
 
 Mandatory parameters:
     -d, --directory
     -w, --wrapper_dir
-    
+    -p, --project
+
 =========================== Usage Example ================================
 Usage Example:
     1. Use absolute or relative paths:
-    python mk_bosch_secure_ota_container.py -d /home/user/ota_pack_out/signed -w /home/user/ws/system/security/kms/script
-    python mk_bosch_secure_ota_container.py --directory ./ota_pack_out/signed --wrapper-dir /home/user/ws/system/security/kms/script
+    python mk_bosch_secure_ota_container.py -d /home/user/ota_pack_out/signed -w /home/user/ws/system/security/kms/script -p ppj_fvg4
+    python mk_bosch_secure_ota_container.py --directory ./ota_pack_out/signed --wrapper_dir /home/user/ws/system/security/kms/script --project cpj_byd
 
     2. Get Help:
        python mk_bosch_secure_ota_container.py -h
@@ -300,10 +345,17 @@ Exit code:
             required=True,
             help='KMS wrapper directory path, e.g. /home/user/ws/system/security/kms/script (required)'
         )
-        
+
+        parser.add_argument(
+            '-p', '--project',
+            type=str,
+            required=True,
+            help='project/ OEM name used to select the KMS key config, e.g. ppj_fvg4 or cpj_byd (required)'
+        )
+
         args = parser.parse_args()
 
-        init_kms_modules(args.wrapper_dir)
+        init_kms_modules(args.wrapper_dir, args.project)
         
         ota_bosch_plaintext_package = os.path.abspath(args.directory)
 
