@@ -44,21 +44,30 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
 
     if (request_data.size() > 0) 
     {
-        request_msg.push_back(SID_READ_DTC); //SID for control DTC setting
-        request_msg.push_back(request_data[0]);
-
-        std::int32_t result = ipc_request_response(request_msg, response_msg);
-
-        if (result > 0 && response_msg[0] == POS_RESP_READ_DTC)
+        while(true)
         {
-            ara::diag::GenericUDSService::OperationOutput output;
-            output.responseData = { POS_RESP_READ_DTC }; 
-            promise.set_value(output);
+            request_msg.push_back(SID_READ_DTC);
+            request_msg.push_back(request_data[0]);
+            std::int32_t result = ipc_request_response(request_msg, response_msg);
+            
+            if(response_msg[0] == NRC_78)
+            {
+                std::this_thread::sleep_for(std::chrono::milliseconds(10));
+            }
+            else if(response_msg[0] == POS_RESP_READ_DTC)
+            {
+                ara::diag::GenericUDSService::OperationOutput output;
+                output.responseData = response_msg;
+                promise.set_value(output);
+                break;
+            }
+            else if(response_msg[0] == NRC_GENERAL_PROGRAMMING_FAILURE)
+            {
+                promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
+                break;
+            }
         }
-        else
-        {
-            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
-        }
+
         return promise.get_future();
     } 
     else 

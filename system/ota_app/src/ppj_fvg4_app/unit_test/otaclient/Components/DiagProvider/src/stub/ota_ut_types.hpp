@@ -125,6 +125,7 @@ enum class DiagUdsNrcErrc : std::uint8_t {
     kRequestSequenceError = 0x24,
     kRequestOutOfRange = 0x31,
     kSecurityAccessDenied = 0x33,
+    kGeneralProgrammingFailure = 0x72,
     kWrongBlockSequenceCounter = 0x73,
     kServiceNotSupportedInActiveSession = 0x7F,
 };
