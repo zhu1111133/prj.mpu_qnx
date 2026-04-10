@@ -70,6 +70,10 @@
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_MyPort</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_OTA_Mode_0459_data</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_MyPort</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_EcuHardReset</SHORT-NAME>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ECU-RESET-INTERFACE">/RB/DiagApp/DiagnosticEcuResetInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
@@ -82,16 +86,12 @@
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-SECURITY-LEVEL-INTERFACE">/RB/DiagApp/DiagnosticSecurityLevelInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
-                  <SHORT-NAME>PPortPrototype_SecaLvl35</SHORT-NAME>
-                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-SECURITY-LEVEL-INTERFACE">/RB/DiagApp/DiagnosticSecurityLevelInterface</PROVIDED-INTERFACE-TREF>
+                  <SHORT-NAME>PPortPrototype_CustomService_0x19</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-GENERIC-UDS-INTERFACE">/RB/DiagApp/DiagnosticGenericUdsInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
-                  <SHORT-NAME>PPortPrototype_SecaLvl19</SHORT-NAME>
-                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-SECURITY-LEVEL-INTERFACE">/RB/DiagApp/DiagnosticSecurityLevelInterface</PROVIDED-INTERFACE-TREF>
-                </P-PORT-PROTOTYPE>
-                <P-PORT-PROTOTYPE>
-                  <SHORT-NAME>PPortPrototype_SecaLvl29</SHORT-NAME>
-                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-SECURITY-LEVEL-INTERFACE">/RB/DiagApp/DiagnosticSecurityLevelInterface</PROVIDED-INTERFACE-TREF>
+                  <SHORT-NAME>PPortPrototype_CustomService_0x14</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-GENERIC-UDS-INTERFACE">/RB/DiagApp/DiagnosticGenericUdsInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_CustomService_0x28</SHORT-NAME>

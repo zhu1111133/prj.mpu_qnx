@@ -39,7 +39,6 @@ const String SECURE_HEADER_PATH = BASE_DIR + "/update.header";
 const String SECURE_ECDSA_PATH = BASE_DIR + "/update.ecdsa";
 const String RSA_PATH = BASE_DIR + "/update.rsa";
 const String SIGNATURE_PATH = BASE_DIR + "/sig";
-const String SEC_SIGN_PATH = BASE_DIR + "/sign";
 }  // namespace ota_paths
 }  // namespace bsw
 }  // namespace bosch

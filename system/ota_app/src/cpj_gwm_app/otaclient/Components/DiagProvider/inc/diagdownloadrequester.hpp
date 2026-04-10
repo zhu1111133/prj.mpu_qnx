@@ -89,8 +89,6 @@ private:
     ComponentParameterRef& m_paraRef;
     std::shared_ptr<DiagProvider> m_providerPtr;
     UInt64 m_maxNumberBlockLen{0};
-    UInt8 m_upOrDown{0};
-    UInt8 m_upFileKd{3};
 };
 
 }  // namespace otaclient

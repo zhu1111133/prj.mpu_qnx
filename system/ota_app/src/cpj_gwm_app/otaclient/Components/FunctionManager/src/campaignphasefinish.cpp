@@ -25,6 +25,8 @@
 #include "message_da.hpp"
 #include "message_diag.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -63,6 +65,7 @@ PhaseId CampaignPhaseFinish::proc(Message& msg)
 }
 PhaseId CampaignPhaseFinish::changeSts(const CampaignPhaseFinish::StsId stsId)
 {
+    // coverity[unused_value] : Intentional re-initialization pattern.
     PhaseId phaseid{getPhaseId()};
     Log_Trace(m_paraRef.log) << "CampaignPhaseFinish::changeSts " << m_stsId << "=>" << stsId;
     m_stsId = stsId;
@@ -172,8 +175,8 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
             m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
         }
         else {
-            // no such case now
-            Log_Warn(m_paraRef.log) << "error no reboot after finish";
+            // Wait $11 from tester
+            Log_Info(m_paraRef.log) << "no reboot after finish";
         }
     }
     else {

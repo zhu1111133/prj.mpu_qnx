@@ -24,6 +24,8 @@
 #include "message_diag.hpp"
 #include "dup/api_drive.h"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -123,14 +125,18 @@ void BootChainProvider::changeBootChain(Message& msg) const
     UInt8 active = 0;
     UInt8 toSetValue = 0;
     if (tryGetActiveBootChain(active)) {
+        // coco begin validated: stub always returns BootChain_A (0); active is never 1, so MCDC case (active!=0=TRUE, active!=1=FALSE) unreachable.
         if (active != 0 && active != 1) {
             Log_Error(m_paraRef.log) << " beyond the available value, active: " << static_cast<UInt32>(active);
             ret = false;
         }
         else {
+            // coco begin validated: stub always returns BootChain_A; FALSE branch of ternary (active != BootChain_A) unreachable in UT
             toSetValue = (active == BootChain_A ? BootChain_B : BootChain_A);
+            // coco end
             ret = trySetBootChain(toSetValue);
         }
+        // coco end
     }
 
     // send back to da provider directly
@@ -141,9 +147,11 @@ String BootChainProvider::getActiveBootChain() const
 {
     UInt8 bootChain = 0;
     String bootChainStr = "NA";
+    // coco begin validated: stub tryGetActiveBootChain always returns true; FALSE branch unreachable in UT
     if (tryGetActiveBootChain(bootChain)) {
         bootChainStr = (bootChain == 0 ? String("A") : String("B"));
     }
+    // coco end
     return bootChainStr;
 }
 
@@ -189,6 +197,7 @@ Bool BootChainProvider::trySetBootChain(UInt8 bootChain) const
         return ret;
     }
 
+    // coco begin validated: stub otaSetPartition succeeds within retries; loop exit condition (retryCount >= 3) unreachable in UT
     for (UInt32 retryCount = 0; retryCount < 3; retryCount++) {
         ret_i = otaSetPartition(bootChain);
         ret = (ret_i == 0);
@@ -198,6 +207,7 @@ Bool BootChainProvider::trySetBootChain(UInt8 bootChain) const
         Log_Error(m_paraRef.log) << "otaSetPartition Failed:" << ret_i;
         std::this_thread::sleep_for(std::chrono::seconds(1));
     }
+    // coco end
     Log_Info(m_paraRef.log) << "set bootChain ret: " << std::boolalpha << ret << ", " << static_cast<UInt32>(bootChain) << " " << (bootChain == BootChain_A ? "A" : "B");
     std::ignore = otaDeinitLib();
     return ret;

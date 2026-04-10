@@ -44,42 +44,38 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
     }
    
 
-    // std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-    // int result = ipc_request_response(request_msg, response_msg);
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+    int result = ipc_request_response(request_msg, response_msg);
       
-    // if (result > 0)
-    // {
-    //     if(response_msg[ARRAY_INDEX_0] == NRC_CONDITIONS_NOT_CORRECT) 
-    //     {
+    if (result > 0)
+    {
+        if(response_msg[ARRAY_INDEX_0] == NRC_CONDITIONS_NOT_CORRECT) 
+        {
          
-    //         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
-    //         return promise.get_future();
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+            return promise.get_future();
 
-    //     }  
-    //     else if(response_msg[ARRAY_INDEX_0] == NRC_REQUEST_OUT_OF_RANGE) 
-    //     {
+        }  
+        else if(response_msg[ARRAY_INDEX_0] == NRC_REQUEST_OUT_OF_RANGE) 
+        {
             
-    //         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
-    //         return promise.get_future();
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
+            return promise.get_future();
     
-    //     }
-    //     else
-    //     {
-    //         // Positive response 
-    //         ara::diag::GenericUDSService::OperationOutput output;
-    //         output.responseData = {response_msg[0]};
-    //         promise.set_value(output);
-    //         return promise.get_future();
-    //     } 
-    // }
-    // else
-    // {
-    //     promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
-    //     return promise.get_future();
-    // }
-
-        ara::diag::GenericUDSService::OperationOutput output;
-        promise.set_value(output);
+        }
+        else
+        {
+            // Positive response 
+            ara::diag::GenericUDSService::OperationOutput output;
+            output.responseData = {response_msg[0]};
+            promise.set_value(output);
+            return promise.get_future();
+        } 
+    }
+    else
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
         return promise.get_future();
+    }
 }
 } // namespace diagapp

@@ -35,7 +35,7 @@ namespace bsw
 namespace otaclient
 {
 using bosch::bsw::swupdate::per::Persistence;
-static const String TRANSFERID_DELIM = " ";
+const String TRANSFERID_DELIM = " ";
 
 class OtaPersistence
 {
@@ -333,18 +333,6 @@ public:
         std::ignore = per->StoreValue(FINGERPRINT, value);
     }
 
-    static String getFingerprintDataF0FF(const Persistence::Ptr& per, const String& defaultValue)
-    {
-        const String FINGERPRINT{"DID_F0FF_FingerPrintDataField"};
-        return per->GetValue(FINGERPRINT, defaultValue);
-    }
-
-    static void setFingerprintDataF0FF(const Persistence::Ptr& per, const String& value)
-    {
-        const String FINGERPRINT{"DID_F0FF_FingerPrintDataField"};
-        std::ignore = per->StoreValue(FINGERPRINT, value);
-    }
-
     static String getPackageHashTemp(const Persistence::Ptr& per, const String& defaultValue)
     {
         const String FLAG{"PackageHashTempField"};
@@ -483,44 +471,7 @@ public:
         const String FLAG{"DummySecurityContainer"};
         return per->GetValue(FLAG, defaultValue);
     }
-    
-    // install progress read flow: 100 -> 98 -> reboot -> 100
-    static Bool getInstallProgressRebootedFlag(const Persistence::Ptr& per, Bool defaultValue)
-    {
-        const String FLAG{"InstallProgressRebootedFlagField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
-    }
 
-    static void setInstallProgressRebootedFlag(const Persistence::Ptr& per, Bool value)
-    {
-        const String FLAG{"InstallProgressRebootedFlagField"};
-        std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
-    }
-    
-    // first 97
-    static Bool getInstallFirst97(const Persistence::Ptr& per, Bool defaultValue)
-    {
-        const String FLAG{"InstallFirst97FlagField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
-    }
-
-    static void setInstallFirst97(const Persistence::Ptr& per, Bool value)
-    {
-        const String FLAG{"InstallFirst97FlagField"};
-        std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
-    }
-
-    static void setUpdateMD5Data(const Persistence::Ptr& per, const String& value)
-    {
-        const String FLAG{"RID_210_MD5DataField"};
-        std::ignore = per->StoreValue(FLAG, value);
-    }
-
-    static String getUpdateMD5Data(const Persistence::Ptr& per, const String& defaultValue)
-    {
-        const String FLAG{"RID_210_MD5DataField"};
-        return per->GetValue(FLAG, defaultValue);
-    }
 };
 
 }  // namespace otaclient

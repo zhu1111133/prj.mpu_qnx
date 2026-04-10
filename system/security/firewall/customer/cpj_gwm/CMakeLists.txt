@@ -8,39 +8,20 @@
 # *************************************************************************
 
 cmake_minimum_required(VERSION 3.12)
-project(SecurityFirewall_CPJ_GWM)
-
-message(STATUS "CPJ GWM Customer-Specific Firewall Configuration")
-
-set(FILES_TO_INSTALL 
-    "${CMAKE_CURRENT_SOURCE_DIR}/pf.conf"
-)
+project(SecurityFirewall)
 
 if("$ENV{RB_BUILD_TYPE}" STREQUAL "debug")
-    message(INFO " CPJ GWM firewall config for develop version")
+    message(INFO " firewall config for develop version")
     set(FIREWALL_SOURCE_FILE "${CMAKE_CURRENT_SOURCE_DIR}/pf_dev.conf")
-    # If customer dev config doesn't exist, fallback to customer main config
-    if(NOT EXISTS "${FIREWALL_SOURCE_FILE}")
-        message(INFO "CPJ GWM dev config not found, using main config such as pf.conf")
-        set(FIREWALL_SOURCE_FILE "${CMAKE_CURRENT_SOURCE_DIR}/pf.conf")
-    endif()
 else()
-    message(INFO " CPJ GWM firewall config for release version")
+    message(INFO " firewall config for release version")
     set(FIREWALL_SOURCE_FILE "${CMAKE_CURRENT_SOURCE_DIR}/pf_release.conf")
-    # If customer release config doesn't exist, fallback to customer main config
-    if(NOT EXISTS "${FIREWALL_SOURCE_FILE}")
-        message(INFO "CPJ GWM release config not found, using main config such as pf.conf")
-        set(FIREWALL_SOURCE_FILE "${CMAKE_CURRENT_SOURCE_DIR}/pf.conf")
-    endif()
 endif()
 set(SEC_INSTALL_PATH "$ENV{SRC_INSTALL_DIR}/etc")
 set(QNX_INSTALL_PATH "$ENV{HR_TOP_DIR}/install/etc")
 
 add_custom_target(
     copy_firewall_conf ALL
-    COMMAND ${CMAKE_COMMAND} -E copy ${FILES_TO_INSTALL} ${SEC_INSTALL_PATH}/pf.conf
-    COMMAND ${CMAKE_COMMAND} -E copy ${FIREWALL_SOURCE_FILE} ${SEC_INSTALL_PATH}/pf_bosch.conf
-    COMMAND ${CMAKE_COMMAND} -E copy ${FILES_TO_INSTALL} ${QNX_INSTALL_PATH}/pf.conf
     COMMAND ${CMAKE_COMMAND} -E copy ${FIREWALL_SOURCE_FILE} ${QNX_INSTALL_PATH}/pf_bosch.conf
-    COMMENT "Copying pf.conf to both ${SEC_INSTALL_PATH}/pf.conf and ${QNX_INSTALL_PATH}/pf.conf"
+    COMMENT "Copying pf_bosch.conf to ${QNX_INSTALL_PATH}/pf_bosch.conf"
 )

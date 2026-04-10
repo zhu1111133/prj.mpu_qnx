@@ -1,4 +1,3 @@
-
 import AUTOSAR.StdTypes.bool
 import AUTOSAR.StdTypes.float
 import AUTOSAR.StdTypes.string
@@ -9,491 +8,10 @@ import AUTOSAR.StdTypes.int32_t
 import AUTOSAR.StdTypes.int64_t
 import AUTOSAR.StdTypes.uint8_t
 import AUTOSAR.StdTypes.uint16_t
-import AUTOSAR.StdTypes.uint32_t
+import AUTOSAR.StdTypes.uint32_t 
 import AUTOSAR.StdTypes.uint64_t
 
 package RB.VRTE.ADCC {
-	typedef BCM_ReturnCode_E of uint8_t
-	typedef SwitchSts_E of uint8_t
-	typedef FogSts_E of uint8_t
-	struct PosLampReq_S{
-		m_target of PosLampReq_target
-		m_Cmd of PosLampReq_Cmd
-		m_Priority of PosLampReq_Priority
-		m_Source of PosLampReq_Source
-	}
-	typedef PosLampReq_target of uint8_t
-	typedef PosLampReq_Cmd of uint8_t
-	typedef PosLampReq_Priority of uint8_t
-	typedef PosLampReq_Source of uint8_t
-	struct LowBeamReq_S{
-		m_target of LowBeamReq_target
-		m_Cmd of LowBeamReq_Cmd
-		m_Priority of LowBeamReq_Priority
-		m_Source of LowBeamReq_Source
-	}
-	typedef LowBeamReq_target of uint8_t
-	typedef LowBeamReq_Cmd of uint8_t
-	typedef LowBeamReq_Priority of uint8_t
-	typedef LowBeamReq_Source of uint8_t
-	struct HighBeamReq_S{
-		m_target of HighBeamReq_target
-		m_Cmd of HighBeamReq_Cmd
-		m_Priority of HighBeamReq_Priority
-		m_Source of HighBeamReq_Source
-	}
-	typedef HighBeamReq_target of uint8_t
-	typedef HighBeamReq_Cmd of uint8_t
-	typedef HighBeamReq_Priority of uint8_t
-	typedef HighBeamReq_Source of uint8_t
-	struct TurnLightReq_S{
-		m_Target of TurnLightReq_Target
-		m_Cmd of TurnLightReq_Cmd
-		m_Ontime of TurnLightReq_Ontime
-		m_Offtime of TurnLightReq_Offtime
-		m_Cycle of TurnLightReq_Cycle
-		m_Interval of TurnLightReq_Interval
-		m_Priority of TurnLightReq_Priority
-		m_Source of TurnLightReq_Source
-	}
-	typedef TurnLightReq_Target of uint8_t
-	typedef TurnLightReq_Cmd of uint8_t
-	typedef TurnLightReq_Ontime of uint8_t
-	typedef TurnLightReq_Offtime of uint8_t
-	typedef TurnLightReq_Cycle of uint16_t
-	typedef TurnLightReq_Interval of uint8_t
-	typedef TurnLightReq_Priority of uint8_t
-	typedef TurnLightReq_Source of uint8_t
-	struct FogReq_S{
-		m_target of FogReq_target
-		m_Cmd of FogReq_Cmd
-		m_Priority of FogReq_Priority
-		m_Source of FogReq_Source
-	}
-	typedef FogReq_target of uint8_t
-	typedef FogReq_Cmd of uint8_t
-	typedef FogReq_Priority of uint8_t
-	typedef FogReq_Source of uint8_t
-	struct BrkLightReq_S{
-		m_target of BrkLightReq_target
-		m_Cmd of BrkLightReq_Cmd
-		m_Ontime of BrkLightReq_Ontime
-		m_Offtime of BrkLightReq_Offtime
-		m_Cycle of BrkLightReq_Cycle
-		m_Interval of BrkLightReq_Interval
-		m_Priority of BrkLightReq_Priority
-		m_Source of BrkLightReq_Source
-	}
-	typedef BrkLightReq_target of uint8_t
-	typedef BrkLightReq_Cmd of uint8_t
-	typedef BrkLightReq_Ontime of uint16_t
-	typedef BrkLightReq_Offtime of uint16_t
-	typedef BrkLightReq_Cycle of uint8_t
-	typedef BrkLightReq_Interval of uint8_t
-	typedef BrkLightReq_Priority of uint8_t
-	typedef BrkLightReq_Source of uint8_t
-	struct HornReq_S{
-		m_target of HornReq_target
-		m_Cmd of HornReq_Cmd
-		m_Ontime of HornReq_Ontime
-		m_Offtime of HornReq_Offtime
-		m_Cycle of HornReq_Cycle
-		m_Interval of HornReq_Interval
-		m_Priority of HornReq_Priority
-		m_Source of HornReq_Source
-	}
-	typedef HornReq_target of uint8_t
-	typedef HornReq_Cmd of uint8_t
-	typedef HornReq_Ontime of uint16_t
-	typedef HornReq_Offtime of uint16_t
-	typedef HornReq_Cycle of uint8_t
-	typedef HornReq_Interval of uint8_t
-	typedef HornReq_Priority of uint8_t
-	typedef HornReq_Source of uint8_t
-	typedef wiperParkFb of uint8_t
-	typedef wiping of uint8_t
-	struct FrontWiperReq_S{
-		m_target of FrontWiperReq_target
-		m_cmd of FrontWiperReq_command
-		m_priority of FrontWiperReq_priority
-		m_source of FrontWiperReq_source
-		m_sensLvl of FrontWiperReq_sensLevel
-		m_wipLvl of FrontWiperReq_wiperLevel
-	}
-	typedef FrontWiperReq_target of uint8_t
-	typedef FrontWiperReq_command of uint8_t
-	typedef FrontWiperReq_priority of uint8_t
-	typedef FrontWiperReq_source of uint8_t
-	typedef FrontWiperReq_sensLevel of uint8_t
-	typedef FrontWiperReq_wiperLevel of uint8_t
-	typedef TurnLightSWSts_E of uint8_t
-	typedef FlowLampEnableStatus of uint8_t
-	typedef TrunSrc_E of uint8_t
-	typedef PosLampEnableStatus of uint8_t
-	typedef LightFaults_E of uint8_t
-	typedef HMASwSts_E of uint8_t
-	typedef WiperDisable of uint8_t
-	struct ACULateralAcceleration{
-		m_ACULateralAcceleration of LateralAcceleration
-		m_ACULateralAccelerationSigVD of SignalValid
-	}
-	typedef LateralAcceleration of uint16_t
-	typedef SignalValid of uint8_t
-	struct ACULongitudinalAcceleration{
-		m_ACULongitudinalAcceleration of LongitudinalAcceleration
-		m_ACULongitudinalAccelerationVD of SignalValid
-	}
-	typedef LongitudinalAcceleration of uint16_t
-	struct ACUYawRate{
-		m_ACUYawRate of ACU_2_YawRate
-		m_ACUYawrateSigValidData of SignalValid
-	}
-	typedef ACU_2_YawRate of uint16_t
-	typedef ACUCrashOutputSts of uint8_t
-	typedef ADASRpaPowerOFFReq of uint8_t
-	typedef AirconditionMode of uint8_t
-	typedef BrakePedalFeel of uint8_t
-	struct CurrentTime{
-		m_CurrentTimeYear of CurrentTimeYear
-		m_CurrentTimeMonth of CurrentTimeMonth
-		m_CurrentTimeDay of CurrentTimeDay
-		m_CurrentTimeHour of CurrentTimeHour
-		m_CurrentTimeMinute of CurrentTimeMinute
-		m_CurrentTimeSecond of CurrentTimeSecond
-	}
-	typedef CurrentTimeYear of uint8_t
-	typedef CurrentTimeMonth of uint8_t
-	typedef CurrentTimeDay of uint8_t
-	typedef CurrentTimeHour of uint8_t
-	typedef CurrentTimeMinute of uint8_t
-	typedef CurrentTimeSecond of uint8_t
-	typedef DMS_EleRearViewMirror of uint8_t
-	struct DMSMonitorSts{
-		m_EyesOnRoad of Driver_enum_EyeOnRoad
-		m_GazeRegion of Driver_enum_GazeRegion
-		m_FatigueLevel of Driver_enum_DrowsinessLevel
-		m_DriverPresence of Dms_enum_DriverPresence
-		m_DriverAbnormal of Driver_enum_AbnormalBehavior
-		m_DmsStatus of Dms_enum_Status
-	}
-	typedef Driver_enum_EyeOnRoad of uint8_t
-	typedef Driver_enum_GazeRegion of uint8_t
-	typedef Driver_enum_DrowsinessLevel of uint8_t
-	typedef Dms_enum_DriverPresence of uint8_t
-	typedef Driver_enum_AbnormalBehavior of uint8_t
-	typedef Dms_enum_Status of uint8_t
-	struct DriveInfo_ON{
-		m_Drivingtime_SincePowerON of Drivingtime_SincePowerON
-		m_Drivingdistance_SincePowerON of Drivingdistance_SincePowerON
-		m_AverageSpeed_SincePowerON of AverageSpeed_SincePowerON
-		m_AveragePower_SincePowerON of AveragePower_SincePowerON
-	}
-	typedef Drivingtime_SincePowerON of uint16_t
-	typedef Drivingdistance_SincePowerON of uint32_t
-	typedef AverageSpeed_SincePowerON of uint16_t
-	typedef AveragePower_SincePowerON of int16_t
-	typedef DriveMode_u8 of uint8_t 
-	typedef EMS_Ah of uint32_t
-	typedef EMS_Percent of uint16_t
-	typedef EMS_ReturnCode of uint8_t
-	struct EMS_RrInpPara{
-		m_rrType of EMS_RrType
-	}
-	typedef EMS_RrType of uint8_t
-	struct EMS_LvBattAlarmEvent{
-		m_lowSocAlarmStatus of EMS_OnOff
-	}
-	typedef EMS_OnOff of uint8_t
-	struct EMS_LvBattAccuStat{
-		m_accuChrgCp of EMS_Ah
-		m_accuDischrgCp of EMS_Ah
-	}
-	typedef EMS_LvVoltage of uint16_t
-	typedef EMS_Wh of uint32_t
-	typedef Enum_AomCommand of uint8_t
-	typedef ESPMode of uint8_t
-	typedef FailureRemind of uint8_t
-	typedef Faultstatus of uint8_t
-	typedef HumidSensorValue of uint16_t
-	typedef Powerenable of uint8_t
-	typedef PowerMode of uint8_t
-	typedef PowerStatus of uint8_t
-	typedef PropulsionMode of uint8_t
-	typedef ReturnCode of uint8_t
-	struct RLSFltSt{
-		m_RLSCommFltFlag of RLSCommFltFlag
-		m_RLSOpticalSnsrFltFlag of RLSOpticalSnsrFltFlag
-		m_RLSUnderVoltFlag of RLSUnderVoltFlag
-		m_RLSOverVoltFlag of RLSOverVoltFlag
-		m_RLSOtherFltFlag of RLSOtherFltFlag
-	}
-	typedef RLSCommFltFlag of uint8_t
-	typedef RLSOpticalSnsrFltFlag of uint8_t
-	typedef RLSUnderVoltFlag of uint8_t
-	typedef RLSOverVoltFlag of uint8_t
-	typedef RLSOtherFltFlag of uint8_t
-	struct RLSCtrlReqInfo{
-		m_RLSWiperWorkModeReq of RLSWiperWorkModeReq
-		m_RLSPanelLampWorkModeReq of RLSPanelLampWorkModeReq
-		m_RLSFrontLampWorkModeReq of RLSFrontLampWorkModeReq
-		m_RLSFrontLampReqValidSt of RLSFrontLampReqValidSt
-		m_RLSLampSwitchReason of RLSLampSwitchReason
-		m_RLSHUDBrightnessReq of RLSHUDBrightnessReq
-		m_RLSWindowCtrlReq of RLSWindowCtrlReq
-	}
-	typedef RLSWiperWorkModeReq of uint8_t
-	typedef RLSPanelLampWorkModeReq of uint8_t
-	typedef RLSFrontLampWorkModeReq of uint8_t
-	struct RLSFrontLampReqValidSt{
-		m_RLFrontLampReqVld of RLFrontLampReqVld
-		m_RLSFrontLampInverseReq of RLSFrontLampInverseReq
-	}
-	typedef RLFrontLampReqVld of uint8_t
-	typedef RLSFrontLampInverseReq of uint8_t
-	typedef RLSLampSwitchReason of uint8_t
-	typedef RLSHUDBrightnessReq of uint32_t
-	typedef RLSWindowCtrlReq of uint8_t
-	struct RLSInfo{
-		m_WindShieldHum of HumidSensorValue
-		m_WindShieldTemp of TempSensorValue
-		m_ValueSolarRightSens of SolarSensorValue
-		m_ValueSolarLeftSens of SolarSensorValue
-		m_TempDewPoint of TempDewPoint
-		m_VisbleLightTransmittance of VisbleLightTransmittance
-		m_InfraredLightTransmittance of InfraredLightTransmittance
-		m_RLSRainFallSt of RLSRainFallSt
-		m_RLSRainFallInfo of RLSRainFallInfo
-		m_AmbientLightBrightness of AmbientLightBrightness
-		m_InfraredLightBrightness of InfraredLightBrightness
-	}
-	typedef VisbleLightTransmittance of uint8_t
-	typedef InfraredLightTransmittance of uint8_t
-	typedef AmbientLightBrightness of uint32_t
-	typedef InfraredLightBrightness of uint32_t
-	typedef RLSRainFallSt of uint8_t
-	typedef RLSRainFallInfo of uint8_t
-	typedef RLSSt of uint8_t
-	typedef SensorError of uint8_t
-	typedef SolarSensorValue of uint16_t
-	typedef SteeringMode of uint8_t
-	typedef SuspensionDamping of uint8_t
-	typedef SuspensionHeight of uint8_t
-	typedef TempDewPoint of int16_t
-	typedef TempSensorValue of int16_t
-	typedef TMS_RawTemp of int16_t
-	typedef TMS_Temp of int16_t
-	typedef TMS_TempF of int16_t
-	typedef TotalodometerbackupEnable of uint8_t
-	typedef TPMS_PreVal of uint8_t
-	typedef TPMS_SysErr of uint8_t
-	typedef TPMS_TemVal of uint8_t
-	typedef TPMS_TestModeSts of uint8_t
-	typedef TPMS_WarHighPressure of uint8_t
-	typedef TPMS_WarHighTemp of uint8_t
-	typedef TPMS_WarIDDuplicated of uint8_t
-	typedef TPMS_WarIDInvalid of uint8_t
-	typedef TPMS_WarLeak of uint8_t
-	typedef TPMS_WarLowBat of uint8_t
-	typedef TPMS_WarLowPressure of uint8_t
-	typedef TPMS_WarMissing of uint8_t
-	typedef TPMS_WarnCAN_E of uint16_t
-	typedef TPMS_WarnLampSts of uint8_t
-	struct TPMS_Warn_S{
-		m_WarID_Invalid of TPMS_WarIDInvalid
-		m_WarID_Duplicated of TPMS_WarIDDuplicated
-		m_WarMissing of TPMS_WarMissing
-		m_WarLowBat of TPMS_WarLowBat
-		m_WarLeak of TPMS_WarLeak
-		m_WarHighPressure of TPMS_WarHighPressure
-		m_WarLowPressure of TPMS_WarLowPressure
-		m_WarHighTemp of TPMS_WarHighTemp
-		m_WarSensFault of TPMS_WarSensFault
-	}
-	typedef TPMS_WarSensFault of uint8_t
-	typedef VCUPRNDGearAct of uint8_t
-	struct VehEgyMng_MilgCalcn{
-		m_TotMilg of L_U32DEC1
-		m_TripAMilg of L_U32DEC1
-		m_TripBMilg of L_U32DEC1
-		m_AvgSpd of VEL_U16BIN1
-		m_TotalOdometer_km_OBDValidData of ValidData
-	}
-	typedef ValidData of uint8_t
-	typedef L_U32DEC1 of uint32_t
-	typedef VEL_U16BIN1 of uint16_t
-	struct VehEgyMng_speedCalcn{
-		m_Displayspeed of TBD
-	}
-	typedef TBD of uint8_t
-	typedef VFAC_AppGroupID of string
-	struct VFAC_SimpleFuncStatus{
-		m_result of VFAC_CommonResult
-		m_timestamp of VFAC_String
-		m_baseinfo of VFAC_BaseInfo
-		m_functionInfos of VFAC_FuncInfoList
-	}
-	struct VFAC_CommonResult{
-		m_code of VFAC_ResultCode
-		m_message of VFAC_ResultMessage
-	}
-	typedef VFAC_ResultCode of uint32_t
-	typedef VFAC_ResultMessage of string
-	typedef VFAC_String of string
-	struct VFAC_BaseInfo{
-		m_version of VFAC_Int32
-		m_licenseId of VFAC_String
-		m_vin of VFAC_String
-		m_appGoupId of VFAC_String
-		m_appGroupName of VFAC_String
-		m_checkType of VFAC_Int32
-	}
-	typedef VFAC_Int32 of int32_t
-	typedef VFAC_FuncInfoList of vector<VFAC_FuncInfo>
-	struct VFAC_FuncInfo{
-		m_functionId of VFAC_String
-		m_functionName of VFAC_String
-		m_enable of VFAC_Int32
-		m_notBefore of VFAC_String
-		m_notAfter of VFAC_String
-		m_maxTimes of VFAC_Int32
-		m_maxMileage of VFAC_Int32
-	}
-	typedef ICCVINCode of uint64_t
-	struct Struct_TBOXVersionInfo{
-		m_TBoxVersion of StrVar_TBoxVersion
-		m_ECUHardwareNumber of StrVar_ECUHardwareNumber
-		m_ECUSoftwareNumber of StrVar_ECUSoftwareNumber
-		m_ProductID of StrVar_ProductID
-		m_HardwareVersion of StrVar_HardwareVersion
-		m_MCUVersion of StrVar_MCUVersion
-		m_ARMVersion of StrVar_ARMVersion
-		m_ModemVersion of StrVar_ModemVersion
-	}
-	typedef StrVar_TBoxVersion of string
-	typedef StrVar_ECUHardwareNumber of string
-	typedef StrVar_ECUSoftwareNumber of string
-	typedef StrVar_ProductID of string
-	typedef StrVar_HardwareVersion of string
-	typedef StrVar_MCUVersion of string
-	typedef StrVar_ARMVersion of string
-	typedef StrVar_ModemVersion of string
-	struct Struct_BleModuleInfo{
-		m_BleMasterMac of StrVar_BleMasterMac
-		m_BleSlaverLeftMac of StrVar_BleSlaverLeftMac
-		m_BleSlaverRightMac of StrVar_BleSlaverRightMac
-		m_BleSlaverRearMac of StrVar_BleSlaverRearMac
-		m_BleMasterVer of StrVar_BleMasterVer
-		m_BleSlaverLeftVer of StrVar_BleSlaverLeftVer
-		m_BleSlaverRightVer of StrVar_BleSlaverRightVer
-		m_BleSlaverRearVer of StrVar_BleSlaverRearVer
-		m_BleKeyFilling of Enum_BleKeyFilling
-	}
-	typedef StrVar_BleMasterMac of string
-	typedef StrVar_BleSlaverLeftMac of string
-	typedef StrVar_BleSlaverRightMac of string
-	typedef StrVar_BleSlaverRearMac of string
-	typedef StrVar_BleMasterVer of string
-	typedef StrVar_BleSlaverLeftVer of string
-	typedef StrVar_BleSlaverRightVer of string
-	typedef StrVar_BleSlaverRearVer of string
-	typedef Enum_BleKeyFilling of uint8_t
-	typedef StrVar_VIN of string
-	struct Struct_SIMCardinfo{
-		m_Network of Enum_Network
-		m_SIM_ICCID of StrVar_SIM_ICCID
-		m_SIM_IMSI of StrVar_SIM_IMSI
-		m_MSISDN of StrVar_MSISDN
-	}
-	typedef Enum_Network of uint8_t
-	typedef StrVar_SIM_ICCID of string
-	typedef StrVar_SIM_IMSI of string
-	typedef StrVar_MSISDN of string
-	typedef StrVar_IMEIInfo of string
-	struct Struct_NetworkStatus{
-		m_DataConnection of Enum_DataConnection
-		m_SimCardRegistraionStatus of Enum_SimCardRegistraionStatus
-		m_MobileNetworkType of Enum_MobileNetworkType
-		m_Roaming of Enum_Roaming
-		m_SignalStrength of Integer_SignalStrength
-		m_RouterIPAddress of StrVar_RouterIPAddress
-		m_VPNIPAddress of StrVar_VPNIPAddress
-	}
-	typedef Enum_DataConnection of uint8_t
-	typedef Enum_SimCardRegistraionStatus of uint8_t
-	typedef Enum_MobileNetworkType of uint8_t
-	typedef Enum_Roaming of uint8_t
-	typedef Integer_SignalStrength of uint8_t
-	typedef StrVar_RouterIPAddress of string
-	typedef StrVar_VPNIPAddress of string
-	typedef ArrFix_CallNumberList of vector<Struct_CallNumberList>
-	struct Struct_CallNumberList{
-		m_CallType of Enum_CallType
-		m_PhoneNumber of StrVar_PhoneNumber
-	}
-	typedef Enum_WorkModel of uint8_t
-	struct Struct_CertificateIssuedMark{
-		m_FirstCertificationMark of Enum_FirstCertificationMark
-		m_CertificateIssuedMark of Enum_CertificateIssuedMark
-		m_SKLearnFlag of Enum_SKLearnFlag
-	}
-	typedef Enum_FirstCertificationMark of uint8_t
-	typedef Enum_CertificateIssuedMark of uint8_t
-	typedef Enum_SKLearnFlag of uint8_t
-	struct Struct_SetCallNumber1{
-		m_SetCallNumber of Enum_SetCallNumber
-		m_PhoneNumber of StrVar_PhoneNumber
-	}
-	struct Struct_SetCallNumber2{
-		m_SetCallNumber of Enum_SetCallNumber
-		m_PhoneNumber of StrVar_PhoneNumber
-		m_Result of Enum_Result
-	}
-	struct Struct_Cellinfo{
-		m_Count of Count
-		m_MCC of StrVar_MCC
-		m_MNC of StrVar_MNC
-		m_LAC of LAC
-		m_CID of CID
-		m_Result of Enum_Result
-	}
-	typedef Count of uint8_t
-	typedef StrVar_MCC of string
-	typedef StrVar_MNC of string
-	typedef LAC of uint16_t
-	typedef CID of uint32_t
-	typedef Enum_VehicleDiag of uint8_t
-	struct Struct_VehicleDiagStatus{
-		m_DiagnosisState of Enum_DiagnosisState
-		m_Step of Step
-		m_TotalStep of TotalStep
-	}
-	typedef Enum_DiagnosisState of uint8_t
-	typedef Step of uint8_t
-	typedef TotalStep of uint8_t
-	struct Struct_CurrenMonthTalkTime{
-		m_TotalTalkTime of TotalTalkTime
-		m_OutgoingTotalTime of OutgoingTotalTime
-		m_IncomingTotalTime of IncomingTotalTime
-	}
-	typedef TotalTalkTime of uint32_t
-	typedef OutgoingTotalTime of uint32_t
-	typedef IncomingTotalTime of uint32_t
-	typedef Enum_TSPConnectionState of uint8_t
-	typedef Enum_MicState of uint8_t
-	struct Struct_ECUVersion{
-		m_EcuType of Enum_EcuType
-		m_EcuVerison of StrVar_EcuVerison
-	}
-	typedef Enum_EcuType of uint8_t
-	typedef StrVar_EcuVerison of string
-	typedef StrVar_CanConfig of string
-	typedef Enum_KL15State of uint8_t
-	typedef Enum_SPKState of uint8_t
-	typedef Enum_AntState of uint8_t
-	typedef Enum_SetCallNumber of uint8_t
-	typedef Enum_Result of uint8_t
-	typedef Enum_CallType of uint8_t
-	typedef StrVar_PhoneNumber of string
 	typedef ADAS_arr_ParkingDynamicObjects of vector<ADAS_strt_DynamicObject>
 	typedef ADAS_arr_ParkingStaticObjects of vector<ADAS_strt_StaticObject>
 	struct ADAS_strt_APARPAInfo{
@@ -519,6 +37,7 @@ package RB.VRTE.ADCC {
 		m_ApaEgoVehPos of ADAS_strt_EgoPose
 		m_ApaTargetSlotInfo of ADAS_strt_ApaTargetSlotInfo
 	}
+	typedef Reserved_uint8_Type of uint8_t
 	struct ADAS_strt_ApaTargetSlotInfo{
 		m_TargetSlotPoint0Top1 of ADAS_strt_SlotPoint
 		m_TargetSlotPoint1Top2 of ADAS_strt_SlotPoint
@@ -526,12 +45,46 @@ package RB.VRTE.ADCC {
 		m_TargetSlotPoint3Bottom2 of ADAS_strt_SlotPoint
 		m_TargetSlotType of ADAS_enum_SlotType
 		m_TargetSlotAvailableParkInType of ADAS_enum_TargetSlotAvailableParkInType
+		m_SlotWheelStopperInfo of ADAS_strt_SlotWheelStopperInfo
 	}
-	typedef ADAS_enum_TargetSlotAvailableParkInType of uint8_t
-	typedef ADAS_enum_ParkingOperationResp of uint8_t
-	typedef ADAS_enum_ParkinDirectionSts of uint8_t
-	typedef ADAS_enum_ParkOutDirectionSt of uint8_t
-	typedef Gen_enum_ValidityStatus of uint8_t
+	enum ADAS_enum_TargetSlotAvailableParkInType of uint8_t {
+		None = 0
+		Head_in = 1
+		Back_in = 2
+		Head_in_and_Back_in = 3
+	}
+	enum ADAS_enum_ParkingOperationResp of uint8_t {
+		No_Response = 0
+		Succeed = 1
+		Failed = 2
+	}
+	enum ADAS_enum_ParkinDirectionSts of uint8_t {
+		None = 0
+		Head_in = 1
+		Back_in = 2
+	}
+	enum ADAS_enum_ParkOutDirectionSt of uint8_t {
+		None = 0
+		Front_Left_Cross = 1
+		Front_Left_Parallel = 2
+		Front_Out = 3
+		Front_Right_Cross = 4
+		Front_Right_Parallel = 5
+		Back_Out = 6
+		Back_Left_Cross = 7
+		Back_Right_Cross = 8
+		Reserved_9 = 9
+		Reserved_10 = 10
+		Reserved_11 = 11
+		Reserved_12 = 12
+		Reserved_13 = 13
+		Reserved_14 = 14
+		Reserved_15 = 15
+	}
+	enum Gen_enum_ValidityStatus of uint8_t {
+		invalid = 0
+		valid = 1
+	}
 	typedef ADAS_arr_ParkingSlot of vector<ADAS_strt_ParkingSlot>
 	struct ADAS_strt_ParkingSlot{
 		m_SlotID of ADAS_val_SlotID
@@ -542,92 +95,203 @@ package RB.VRTE.ADCC {
 		m_SlotPointBottom1 of ADAS_strt_SlotPoint
 		m_SlotPointBottom2 of ADAS_strt_SlotPoint
 		m_SlotNum of Gen_val_ID
+		m_SlotWheelStopperInfo of ADAS_strt_SlotWheelStopperInfo
 	}
-	typedef ADAS_enum_SlotStatus of uint8_t
+	enum ADAS_enum_SlotStatus of uint8_t {
+		Unknown = 0
+		Empty = 1
+		Occupied = 2
+		Parkable = 3
+		Target = 4
+		Narrow_Target_Slot = 5
+		Occupied_Target_Slot = 6
+		Regional_Target_Slot = 7
+		Regional_Occupied_Target_Slot = 8
+	}
 	struct ADAS_strt_SlotPoint{
 		m_Point_X of ADAS_float_Point
 		m_Point_Y of ADAS_float_Point
 	}
 	typedef ADAS_float_Point of float
-	typedef ADAS_enum_APAActiveFuncInd of uint8_t
-	typedef ADAS_val_ParkingProgressBarInd of uint8_t
+	enum ADAS_enum_APAActiveFuncInd of uint8_t {
+		No_Active = 0
+		Automatic_cross_park_in = 1
+		Automatic_Parallel_park_in = 2
+		Automatic_crossl_park_out = 3
+		Automatic_parallel_park_out = 4
+		Remote_cross_park_in = 5
+		Remote_parallel_park_in = 6
+		Remote_crossl_park_out = 7
+		Remote_parallel_park_out = 8
+		Reserved_9 = 9
+		Reserved_10 = 10
+		Reserved_11 = 11
+		Reserved_12 = 12
+		Reserved_13 = 13
+		Reserved_14 = 14
+		Reserved_15 = 15
+	}
 	typedef ADAS_val_ParkingDist of float
-	typedef ADAS_val_ParkingProcessTakeTime of uint8_t
 	typedef ADAS_val_SlotID of uint16_t
-	typedef ADAS_enum_SlotType of uint8_t
-	typedef Gen_enum_OnOffSts of uint8_t
-	struct ADAS_strt_AdvanceParkingInfo{
-		m_HPASts of ADAS_enum_HPASts
-		m_HPASearchOnWaySelectSlotID of ADAS_val_SlotID
-		m_HPAUseData of ADAS_strt_HpaUseData
-		m_VPAWarningInfo of ADAS_enum_VPAWarningInfo
-		m_HPAPathSelectIDInd of Gen_val_ID
-		m_HPAVPARepalyRemind of ADAS_enum_HPAVPARepalyRemind
-		m_HPAVPATrajectory of ADAS_arr_TrajectoryPoint
-		m_HpaOperationResp of ADAS_enum_ParkingOperationResp
-		m_HpaEgoVehPos of ADAS_strt_EgoPose
-		m_VPADropOffVld of Gen_enum_AvailableSts
-		m_VPAPickUpVld of Gen_enum_AvailableSts
-		m_VPASelfMapBuildVld of Gen_enum_AvailableSts
-		m_VPAProcessBarInd of ADAS_val_ParkingProgressBarInd
-		m_VPAVld of Gen_enum_AvailableSts
-		m_VPAPickUpPosSelectReq of ADAS_enum_VPAPickUpPosSelectReq
-		m_VPADropOffPosSelectReq of ADAS_enum_VPADropOffPosSelectReq
-		m_VPASts of ADAS_enum_VPASts
-		m_VPAFuncTypeFb of ADAS_enum_VPAFunctionType
-		m_VPARemainingDist of ADAS_val_ParkingDist
-		m_HPARequestAPAUI of ADAS_enum_HPARequestAPAUI
-		m_HpaActiveCheckSts of ADAS_enum_HpaActiveCheckSts
-		m_HPAReplayRecAvl of Gen_enum_AvailableSts
+	enum ADAS_enum_SlotType of uint8_t {
+		No_Park = 0
+		Parallel = 1
+		Cross = 2
+		Diagonal = 3
 	}
-	typedef ADAS_enum_HPARequestAPAUI of uint8_t
-	typedef ADAS_enum_VPAFunctionType of uint8_t
-	typedef ADAS_enum_HpaActiveCheckSts of uint8_t
-	typedef ADAS_arr_HPAPathDetail of vector<ADAS_strt_HPAPathDetail>
-	struct ADAS_strt_HPAPathDetail{
-		m_HpaPathID of Gen_val_ID
-		m_PathState of ADAS_enum_PathState
-		m_PathName of ADAS_string_PathName
-		m_PathSaveProgress of ADAS_val_PathSaveProgress
-		m_PathLength of ADAS_val_ParkingDist
-		m_LinePoint of ADAS_arr_PathPoint
-		m_PathMatchSts of ADAS_enum_PathMatchSts
-		m_PathLabel of ADAS_enum_PathLabel
+	enum ADAS_enum_ParkingActiveSubFuncSt of uint8_t {
+		No_Request = 0
+		APA_on = 1
+		RPA_on = 2
+		HPA_on = 3
+		VPA_on = 4
+		MRA_on = 5
 	}
-	typedef ADAS_enum_PathMatchSts of uint8_t
-	typedef ADAS_arr_HPAPathslot of vector<ADAS_strt_ParkingSlot>
-	typedef ADAS_enum_PathState of uint8_t
-	typedef ADAS_string_PathName of string
-	typedef ADAS_val_PathSaveProgress of uint8_t
-	typedef ADAS_arr_PathPoint of vector<ADAS_strt_TrajectoryPoint>
-	typedef ADAS_enum_PathLabel of uint8_t
-	struct ADAS_strt_HpaUseData{
-		m_HpaCruiseDist of ADAS_val_ParkingDist
-		m_HpaCruiseTime of ADAS_val_ParkingProcessTakeTime
-		m_HPAVPAGiveWayPedTimes of ADAS_val_HPAVPAGiveWayPedTimes
-		m_HPAVPAGiveWayVehTimes of ADAS_val_HPAVPAGiveWayVehTimes
-		m_HPASpeedBumpNum of Gen_val_unit8
+	enum ADAS_enum_ApaRpaSts of uint8_t {
+		Off = 0
+		Standby = 1
+		Searching = 2
+		Guidance_active = 3
+		Completed = 4
+		Failure = 5
+		Terminate = 6
+		Pause = 7
+		Undo = 8
+		Quit = 9
 	}
-	typedef ADAS_enum_HPASts of uint8_t
-	typedef ADAS_enum_VPASts of uint8_t
-	typedef ADAS_enum_ParkingActiveSubFuncSt of uint8_t
-	typedef ADAS_enum_ApaRpaSts of uint8_t
-	typedef ADAS_enum_PicPocType of uint8_t
-	typedef ADAS_enum_ParkingQuitInd of uint8_t
-	typedef ADAS_enum_VPAWarningInfo of uint8_t
-	typedef ADAS_enum_HPAVPARepalyRemind of uint8_t
-	typedef ADAS_val_HPAVPAGiveWayPedTimes of uint8_t
-	typedef ADAS_val_HPAVPAGiveWayVehTimes of uint8_t
-	typedef Gen_enum_AvailableSts of uint8_t
-	typedef ADAS_enum_VPAPickUpPosSelectReq of uint8_t
-	typedef ADAS_enum_VPADropOffPosSelectReq of uint8_t
-	struct ADAS_strt_VPASelfBuildMapDate{
-		m_Padding1 of Gen_val_unit8
-		m_Padding2 of Gen_val_unit8
-		m_Padding3 of Gen_val_unit8
-		m_Padding4 of Gen_val_unit8
-		m_Padding5 of Gen_val_unit8
-		m_Padding6 of Gen_val_unit8
+	enum ADAS_enum_PicPocType of uint8_t {
+		No_Selection = 0
+		PIC_parking_in_control = 1
+		POC_parking_out_control = 2
+		Free_PIC = 3
+	}
+	enum ADAS_enum_ParkingQuitInd of uint8_t {
+		No_Request = 0
+		Req_Quit_Timing_overflow = 1
+		Req_Quit_Move_times_overflow = 2
+		Req_Quit_Recover_Interrupt_Times_Overflow = 3
+		Req_Quit_Trajectory = 4
+		Req_Quit_Space_limit = 5
+		Req_Quit_Speed_high = 6
+		Req_Quit_Gas_pedal = 7
+		Req_Quit_ACC_ACC = 8
+		Req_Quit_TJA_TJA = 9
+		Req_Quit_Seat_belt_unbuckle = 10
+		Req_Quit_Driver_Door_all_Doors = 11
+		Req_Quit_Luggage_Door_Open = 12
+		Req_Quit_Surround_View = 13
+		Req_Quit_Terminate_Button_Pressed = 14
+		Req_Quit_Gear_Intervention_driver_intervention = 15
+		Req_Quit_Gear_Interrupt_wrong_gear_position = 16
+		Req_Quit_EPB_Apply_EPB = 17
+		Req_Quit_Vehicle_Block_Block = 18
+		Req_Quit_External_ECU_actvie_ESP = 19
+		Req_Quit_Steering_Wheel_Intervention_reserved = 20
+		Req_Quit_Path_Deviation = 21
+		Req_Quit_Other_Reason = 22
+		Req_Quit_Phone_Disconnected = 23
+		Req_Quit_Phone_LowBattey = 24
+		Req_Quit_No_POC_Slot_Avaliable = 25
+		Req_Quit_Unsafe_Behavior_P_EPB_P_lock = 26
+		Req_Quit_Door_Lock_RPA = 27
+		Req_Quit_Remote_device = 28
+		Req_Quit_Engine_Front_Door_Open = 29
+		Req_Quit_Function_Safety = 30
+		Req_Quit_Internal_components_abnormal = 31
+		Req_Quit_Backward_move_long = 32
+		Req_Quit_Corresponding_remind_timeout = 33
+		Req_Quit_Training_process_overflow = 34
+		Req_Quit_Path_upload_timeout = 35
+		Req_Quit_Still_moving_in_recovery_stages = 36
+		Req_Quit_Limited_Sensors = 37
+		Req_Quit_Limitation_PER_Fusion_Map = 38
+		Req_Quit_Charge_plug_connected = 39
+		Req_Quit_Folded_Mirror = 40
+		Req_Quit_Path_Long_Over = 41
+		Req_Quit_Slope_Over_limit = 42
+		Req_Quit_Pitch_Over_limit = 43
+		Req_Quit_Not_allow_Area = 44
+		Req_Quit_LOC_Unavilable = 45
+		Req_Quit_FreeSpace_Limit = 46
+		Req_Quit_Passager_Door = 47
+		Req_Quit_No_Avalible_Slot = 48
+		Req_Quit_Response_Timeout = 49
+		Low_HV_battery_SOC = 50
+		Req_Quit_Sensor_Error = 51
+		Req_Quit_Camera_Dirty = 52
+		Reserved_53 = 53
+		Reserved_54 = 54
+		Reserved_55 = 55
+		Reserved_56 = 56
+		Reserved_57 = 57
+		Req_Quit_USS_Dirty = 58
+		Reserved_59 = 59
+		Reserved_60 = 60
+		Reserved_61 = 61
+		Reserved_62 = 62
+		Reserved_63 = 63
+		Req_Quit_Standby_Hignt_Speed = 64
+		Req_Quit_Standby_ADASActive = 65
+		Req_Quit_Standby_APAFailure = 66
+		Req_Quit_Standby_RelatedSystemFailure = 67
+		Req_Quit_Standby_Collision_Occurs = 68
+		Req_Quit_Searching_ADASActive = 69
+		Req_Quit_Searching_High_Speed = 70
+		Req_Quit_Searching_APAFailure = 71
+		Req_Quit_Searching_RelatedSystemFailure = 72
+		Req_Quit_OutOff_ODD = 73
+		Req_Quit_AEB_Active = 74
+		Req_Quit_Searching_Collision_occurs = 75
+		Req_Quit_ParkingFunction_Failure = 76
+		Req_Quit_DrivingMode_switch = 77
+		Req_Quit_Path_training = 116
+		Req_Quit_Partner_System_failure_Path_training = 117
+		Req_Quit_ADAS_System_failure_Path_training = 118
+		Req_Quit_speed_over_limit_Path_training = 119
+		Req_Quit_Other_ADAS_Active_Path_training = 120
+		Req_Quit_ODD_over_limited_Path_training = 121
+		Req_Quit_Saving_path_failed = 122
+		Req_Quit_Collision_Path_training = 123
+		Reserved_124 = 124
+		Reserved_125 = 125
+		Reserved_126 = 126
+		Reserved_127 = 127
+		Reserved_128 = 128
+		Reserved_129 = 129
+		Reserved_130 = 130
+		Reserved_131 = 131
+		Reserved_132 = 132
+		Reserved_133 = 133
+		Reserved_134 = 134
+		Reserved_135 = 135
+		Reserved_136 = 136
+		Reserved_137 = 137
+		Reserved_138 = 138
+		Reserved_139 = 139
+		Reserved_140 = 140
+		Reserved_141 = 141
+		Reserved_142 = 142
+		Reserved_143 = 143
+		Req_Quit_Standby_Partner_system_failure_HPA = 144
+		Req_Quit_Standby_ADAS_system_failure_HPA = 145
+		HPA_eixted = 146
+		Req_Quit_ADAS_system_failure_HPA = 147
+		Req_Quit_ADAS_system_failure_HPA_2 = 148
+		Req_Quit_Move_times_overflow_HPA = 149
+		Req_Quit_Interrupt_Times_Overflow_HPA = 150
+		Req_Quit_AEB_Active_HPA = 151
+		Req_Quit_Wheel_Blocked_HPA = 152
+		Req_Quit_ODD_over_limited_HPA = 153
+		Req_Quit_Speed_high_HPA = 154
+		Req_Quit_Driving_Mode_switch_HPA = 155
+		Req_Quit_Parking_Function_Failure_HPA = 156
+		Req_Quit_Timing_overflow_HPA = 157
+		Req_Quit_Collision_HPA = 158
+		Req_Quit_Other_ADAS_Active_HPA = 159
+	}
+	enum Gen_enum_AvailableSts of uint8_t {
+		not_availale = 0
+		available = 1
 	}
 	struct ADAS_strt_ParkingGenaralInfo{
 		m_ParkingActiveSubFuncSt of ADAS_enum_ParkingActiveSubFuncSt
@@ -637,22 +301,221 @@ package RB.VRTE.ADCC {
 		m_ParkingFailureReasonInd of ADAS_enum_ParkingFailureReasonInd
 		m_ParkingVoiceRemind of ADAS_enum_ParkingVoiceRemind
 	}
-	typedef ADAS_enum_ParkingVoiceRemind of uint8_t
-	typedef ADAS_enum_ParkingFailureReasonInd of uint8_t
-	struct ADAS_strt_MRAInfo{
-		m_MRASts of ADAS_enum_MRASts
-		m_MRATrajRecordDist of ADAS_val_ParkingDist
-		m_MRACheckSts of ADAS_enum_MRACheckSts
-		m_MRATrajRemainingDist of ADAS_val_ParkingDist
-		m_MRAAvaliableStatus of Gen_enum_AvailableSts
-		m_MRATrajectory of ADAS_arr_TrajectoryPoint
-		m_MraOperationResp of ADAS_enum_ParkingOperationResp
+	enum ADAS_enum_ParkingVoiceRemind of uint8_t {
+		No_Request = 0
+		Req_Stop = 1
+		Req_Press_Brake_pedal_press_Start_Button = 2
+		Req_Parking_start_guidance = 3
+		Req_Apa_Rear_Space_limit = 4
+		Req_Apa_Pause = 5
+		Req_Apa_Resume = 6
+		Req_Apa_Quit_TOR = 7
+		Req_Apa_Completed = 8
+		Req_Apa_Quit = 9
+		Reserved_10 = 10
+		Reserved_11 = 11
+		Reserved_12 = 12
+		Reserved_13 = 13
+		Reserved_14 = 14
+		Reserved_15 = 15
+		Req_Strat_Path_Trainning = 16
+		Req_Slow_speed = 17
+		Req_Training_length_remain_limit_100m = 18
+		Req_Path_Tracking_Successed = 19
+		Req_Release_brake_Start_cruising = 20
+		Req_Cruising_will_turn_left = 21
+		Req_Cruising_will_turn_right = 22
+		Req_will_reach_target_slot = 23
+		Req_will_park_in_target_slot = 24
+		Req_please_caution_Pedestrain = 25
+		Req_please_caution_Vehicle = 26
+		Req_Hpa_Pause = 27
+		Req_Hpa_Resume = 28
+		Req_Hpa_Quit_TOR = 29
+		Req_Target_Slot_Occupied_Try_other_slot = 30
+		Req_make_a_way = 31
+		Req_will_reach_target_point = 32
+		Req_will_Stop_and_wait_vehicle = 33
+		Req_will_by_pass_vehicle = 34
+		Req_Stop_and_wait_pedestrian = 35
+		Req_by_pass_pedestrian = 36
+		Req_start_going_uphill = 37
+		Req_end_uphill = 38
+		Req_start_going_downhill = 39
+		Req_end_downhill = 40
+		Req_Path_training_Quit = 41
+		Req_Hpa_Quit = 42
+		Req_Path_Available = 43
+		Reserved_44 = 44
+		Reserved_45 = 45
+		Reserved_46 = 46
+		Reserved_47 = 47
+		Req_RA_start_guidance = 48
+		Req_RA_Pause = 49
+		Req_RA_Resume = 50
+		Req_RA_Quit = 51
+		Req_RA_Completed = 52
+		Req_RA_Quit_TOR = 53
 	}
-	typedef ADAS_enum_MRASts of uint8_t
-	typedef ADAS_enum_ParkingDriOperateInd of uint8_t
-	typedef ADAS_enum_ParkingPauseInd of uint8_t
-	typedef ADAS_enum_MRACheckSts of uint8_t
-	typedef ADAS_arr_TrajectoryPoint of vector<ADAS_strt_TrajectoryPoint>
+	enum ADAS_enum_ParkingFailureReasonInd of uint8_t {
+		None = 0
+		External_ECU_failure = 1
+		PAS_failure = 2
+	}
+	enum ADAS_enum_ParkingDriOperateInd of uint8_t {
+		No_Request = 0
+		Req_Function_Select = 1
+		Req_Gear_D = 2
+		Req_Slow_Down = 3
+		Req_SearchingProcess = 4
+		Req_Stop = 5
+		Req_PS_ID_Selection = 6
+		Req_Turn_lever_Reserved = 7
+		Req_Function_Select_for_A_RPA = 8
+		Req_Connect_Phone = 9
+		Req_EPB_Applied_Req_Gear_P_and_EPB_Applied = 10
+		Req_Leave_Car = 11
+		Req_Close_Trunk = 12
+		Req_Close_Engine_Front_Door = 13
+		Req_Close_Door_all_doors = 14
+		Req_Buckle_Seat_Belt = 15
+		Req_Surround_View = 16
+		Req_Press_Brake_Pedal = 17
+		Req_Confirm_Press_DM_Switch = 18
+		Req_Release_Brake = 19
+		Req_Process_bar = 20
+		Req_Function_off = 21
+		Req_POC_Direction_Select = 22
+		Req_Repress_Parking_Switch = 23
+		Req_Slope_over_limit = 24
+		Reserved = 25
+		Reserved_2 = 26
+		Reserved_3 = 27
+		Req_MRA_start_confirm = 28
+		Req_Open_outside_rear_view_Mirror = 29
+		Req_Foward_move_a_bit = 30
+		Req_Confirm_Press_Undo_Switch = 31
+		Req_PS_Input = 32
+		Req_Steering_Wheel_HandOff = 33
+		Req_Undo_Select = 34
+		Req_Remove_Charging = 35
+		Req_Press_Brake_and_press_recovery_button = 36
+		Req_Confirm_Save_training_Path = 37
+		Req_stop_Paking_slot_first_released = 38
+		Req_System_will_automatically_Save_path_after_trainning_success = 39
+		Req_Path_length_ready_exceed_limit = 40
+		Req_Training_path_is_mapping = 41
+		Req_Target_slot_occupied_try_to_paking_in_other_slot = 42
+		Req_Caution_rear_space = 43
+		Req_Parking_resume = 44
+		Req_Speed_over_limit_APA_can_t_avtive = 45
+		Req_Path_saving = 46
+		Req_trajectory_planning = 47
+		Req_trajectory_planning_failed = 48
+		Req_RPA_in_narrow_slot = 49
+		Req_Press_Parking_Switch = 50
+		Req_Free_Park_Usable = 51
+		Req_Drag_Free_Slot = 52
+		Req_Obstacle_In_Trajectory = 53
+		Req_DrivingMode_switch = 54
+		Req_Parking_complete = 55
+		Req_PassingExam_SwtSet = 56
+		Park_out_yourself = 57
+		Reserved_58 = 58
+		Reserved_59 = 59
+		Reserved_60 = 60
+		Reserved_61 = 61
+		Reserved_62 = 62
+		Reserved_63 = 63
+		Space_limit_POC = 64
+		Caution_pedestrians = 65
+		Caution_vehicles = 66
+		Req_Computing_trajectory = 67
+		Req_Yield_to_pedestrians = 68
+		Req_Resuming_parking = 69
+		Reserved_70 = 70
+		Reserved_71 = 71
+		Reserved_72 = 72
+		Reserved_73 = 73
+		Reserved_74 = 74
+		Reserved_75 = 75
+		Reserved_76 = 76
+		Reserved_77 = 77
+		Reserved_78 = 78
+		Reserved_79 = 79
+		Reserved_80 = 80
+		Reserved_81 = 81
+		Reserved_82 = 82
+		Reserved_83 = 83
+		Reserved_84 = 84
+		Reserved_85 = 85
+		Reserved_86 = 86
+		Reserved_87 = 87
+		Reserved_88 = 88
+		Reserved_89 = 89
+		Reserved_90 = 90
+		Reserved_91 = 91
+		Reserved_92 = 92
+		Reserved_93 = 93
+		Reserved_94 = 94
+		Reserved_95 = 95
+		Reserved_96 = 96
+		Reserved_97 = 97
+		Reserved_98 = 98
+		Reserved_99 = 99
+		Reserved_100 = 100
+		Reserved_101 = 101
+		Reserved_102 = 102
+		Reserved_103 = 103
+		Reserved_104 = 104
+		Reserved_105 = 105
+		Reserved_106 = 106
+		Reserved_107 = 107
+		Reserved_108 = 108
+		Reserved_109 = 109
+		Reserved_110 = 110
+		Reserved_111 = 111
+		Req_PTReady = 112
+		Req_Caution_ReverseDistance = 113
+		Req_Pause_Slot_Select_HPA = 114
+		Req_Cancel_Slot_Select_HPA = 115
+		Req_Path_deleted_succeed = 116
+		Req_Path_deleted_failed = 117
+		Req_OnwayLabel_deleted_succeed = 118
+		Req_OnwayLabel_deleted_failed = 119
+		Req_Path_saving_succeed = 120
+		Req_Path_saving_failed = 121
+		Req_modify_repeat_name = 122
+		Req_select_training_slot = 123
+		Approaching_the_lift_label = 124
+		Approaching_the_exit_label = 125
+		Approaching_the_enter_label = 126
+		Approaching_the_charging_label = 127
+		Approaching_the_end = 128
+		Ready_to_parking_slot = 129
+		Req_Target_slot_occupied_try_to_park_in_other_slot = 130
+		Req_Number_of_label_OverFlow = 131
+		Req_Please_add_a_label_type = 132
+		Req_select_slot_saving = 133
+	}
+	enum ADAS_enum_ParkingPauseInd of uint8_t {
+		No_Request = 0
+		Req_Recover_Press_Resume_Switch = 1
+		Req_Recover_PassengerDoor_Open = 2
+		Req_Recover_Found_Obstacle_In_Trajectory = 3
+		Req_Recover_Phone_out_of_range = 4
+		Req_Recover_Key_out_of_range = 5
+		Req_Recover_Pedestrain_In_Trajectory = 6
+		Req_Recover_Vehicle_standstill_overtime = 7
+		Req_Recover_External_Mirror_Open = 8
+		Req_Recover_Trunk_Open = 9
+		Req_Recover_Seat_belt_Unbuckled = 10
+		Req_Recover_Camera_blocked = 11
+		Req_Brake_And_Resume = 12
+		Req_Recover_Hood_Open = 13
+		Req_Close_Front_Hood = 14
+	}
+	typedef ADAS_arr_TrajectoryPoint of array<ADAS_strt_TrajectoryPoint, 64>
 	struct ADAS_strt_TrajectoryPoint{
 		m_Coordinate_X of Gen_val_Coordinate_X
 		m_Coordinate_Y of Gen_val_Coordinate_Y
@@ -665,8 +528,6 @@ package RB.VRTE.ADCC {
 		m_EgoVehPitch of Gen_val_Pitch
 		m_EgoVehRoll of Gen_val_Roll
 	}
-	typedef ADAS_enum_MEBSts of uint8_t
-	typedef ADAS_enum_MAASts of uint8_t
 	typedef ADAS_arr_DynamicObjects of vector<ADAS_strt_DynamicObject>
 	struct ADAS_strt_DynamicObject{
 		m_objectId of Gen_val_ID
@@ -682,10 +543,54 @@ package RB.VRTE.ADCC {
 		m_laneID of ADAS_val_laneID
 	}
 	typedef ADAS_val_vehicleSpd of float
-	typedef ADAS_enum_DynamicObjectType of uint8_t
-	typedef ADAS_enum_LightStatus of uint8_t
-	typedef ADAS_enum_ObjectColor of uint8_t
-	typedef ADAS_arr_StaticObjects of vector<ADAS_strt_StaticObject>
+	enum ADAS_enum_DynamicObjectType of uint8_t {
+		Unknow = 0
+		Pedestrian = 1
+		Cyclist = 2
+		Car = 3
+		Truck = 4
+		Bus = 5
+		Motorcycle = 6
+		Bicycle = 7
+		SUV = 8
+		large_truck = 9
+		Tricycle = 10
+		Special_operation_vehicle = 11
+		Other_vehicle = 12
+		Motorcyclist = 13
+		Electric_bicycle = 14
+		No_rider_electric_bicycle = 15
+		No_rider_motorcycle = 16
+		No_rider_tricycle = 17
+		Irregular_car = 18
+		Large_animals = 19
+		Small_animals = 20
+		Dynamic_large_animals = 21
+		Dynamic_small_animals = 22
+		Dynamic_pedestrian = 23
+		No_rider_bicycle = 24
+		small_truck = 25
+		Van = 26
+		Engineering_vehicle = 27
+	}
+	enum ADAS_enum_LightStatus of uint8_t {
+		Na = 0
+		Turnleft = 1
+		Turnright = 2
+		DoubleFlash = 3
+		Brake = 4
+		Reverse = 5
+		Turnleft_Brake = 6
+		Turnright_Brake = 7
+	}
+	enum ADAS_enum_ObjectColor of uint8_t {
+		None = 0
+		Grey = 1
+		Green = 2
+		Yellow = 3
+		Red = 4
+		Darkgrey = 5
+	}
 	struct ADAS_strt_StaticObject{
 		m_objectId of Gen_val_ID
 		m_objectType of ADAS_enum_StaticObjectType
@@ -699,7 +604,28 @@ package RB.VRTE.ADCC {
 	}
 	typedef ADAS_val_timestampnSec of uint64_t
 	typedef ADAS_val_laneID of int8_t
-	typedef ADAS_enum_StaticObjectType of uint8_t
+	enum ADAS_enum_StaticObjectType of uint8_t {
+		Unknow = 0
+		Cone_bucket = 1
+		Water_horse = 2
+		Triangular_warning_sign = 3
+		Parking_barrier_closed_state = 4
+		Speed_bump = 5
+		Parking_lock = 6
+		Square_column = 7
+		Circular_column = 8
+		Pole = 9
+		Parking_barrier_open_state = 10
+		Traffic_post = 11
+		Isolation_post = 12
+		Crash_cushion_barrel = 13
+		Construction_diversion_sign = 14
+		Parking_sign = 15
+		Charging_pile = 16
+		Stone_pier = 17
+		Limiter = 18
+		Others = 19
+	}
 	typedef ADAS_arr_LaneLineData of vector<ADAS_strt_LaneLine>
 	struct ADAS_strt_LaneLine{
 		m_lineIndex of ADAS_enum_LinePositionIndex
@@ -716,9 +642,60 @@ package RB.VRTE.ADCC {
 		m_lineEnd_X of Gen_val_Coordinate_X
 		m_lineEnd_Y of Gen_val_Coordinate_Y
 	}
-	typedef ADAS_enum_LinePositionIndex of uint8_t
-	typedef ADAS_enum_LineColor of uint8_t
-	typedef ADAS_enum_LineType of uint8_t
+	enum ADAS_enum_LinePositionIndex of uint8_t {
+		Left_Line = 0
+		Right_Line = 1
+		Left_Left_Line = 2
+		Right_Right_Line = 3
+		Left_Left_Left_Line = 4
+		Right_Right_Right_Line = 5
+		Left_Left_Left_Left_Line = 6
+		Right_Right_Right_Right_Line = 7
+		Left_Line_dual = 8
+		Right_Line_dual = 9
+		Left_Left_Line_dual = 10
+		Right_Right_Line_dual = 11
+		Left_Left_Left_Line_dual = 12
+		Right_Right_Right_Line_dual = 13
+		Left_Left_Left_Left_Line_dual = 14
+		Right_Right_Right_Right_Line_dual = 15
+		Invalid = 255
+	}
+	enum ADAS_enum_LineColor of uint8_t {
+		None = 0
+		gray = 1
+		white = 2
+		green = 3
+		yellow = 4
+		red = 5
+		blue = 6
+		reserved = 7
+	}
+	enum ADAS_enum_LineType of uint8_t {
+		Unknow = 0
+		SingleSolid = 1
+		SingleDashed = 2
+		DoubleDashedSolid = 3
+		DoubleSolidDashed = 4
+		DoubleDashedDashed = 5
+		DoubleSolidSolid = 6
+		LeftRoadEdge = 7
+		RightRoadEdge = 8
+		FishBoneDashed = 9
+		FishBoneSolid = 10
+		LeftGuardrail = 11
+		RightGuardrail = 12
+		LeftGreenLand = 13
+		RightGreenLand = 14
+		LeftGuardrail_2 = 15
+		DiversionArea = 16
+		ConstructionArea = 17
+		DenseWideDash = 18
+		FishBoneDoubleDashed = 19
+		FishBoneDoubleSolid = 20
+		FishBoneDoubleDashedSolid = 21
+		FishBoneDoubleSolidDashed = 22
+	}
 	typedef ADAS_val_LineEquation_C0 of float
 	typedef ADAS_val_LineEquation_C1 of float
 	typedef ADAS_val_LineEquation_C2 of float
@@ -731,8 +708,33 @@ package RB.VRTE.ADCC {
 		m_TrafficSignPosY of Gen_val_Coordinate_Y
 		m_TrafficSignPosZ of Gen_val_Coordinate_Z
 	}
-	typedef ADAS_enum_TSRSt of uint8_t
-	typedef ADAS_enum_TrafficSignType of uint8_t
+	enum ADAS_enum_TSRSt of uint8_t {
+		OFF = 0
+		ON = 1
+		failure = 2
+	}
+	enum ADAS_enum_TrafficSignType of uint8_t {
+		None = 0
+		No_overtaking = 1
+		End_of_no_overtaking = 2
+		Prohibiting_turning_left = 3
+		Prohibiting_turning_Right = 4
+		Prohibiting_U_turning = 5
+		No_Entry = 6
+		No_passing = 7
+		Prohibiting_motor_vehicle_entering = 8
+		Prohibiting_Standing_and_parking = 9
+		Prohibiting_long_parking = 10
+		Stop_sign = 11
+		Yield_sign = 12
+		Motorway_start = 13
+		Motorway_end = 14
+		Warn_Road_Work = 15
+		Watch_For_Pedestrians = 16
+		Warn_Kids = 17
+		Warn_Merger = 18
+		No_Parking = 19
+	}
 	struct ADAS_strt_ISLIInfo{
 		m_ISLISt of ADAS_enum_ISLISt
 		m_ISLISpeedLimitSign of ADAS_enum_ISLISpeedLimitSign
@@ -743,12 +745,76 @@ package RB.VRTE.ADCC {
 		m_ISLICruiseSpdAbsOffsetFb of ADAS_val_SpdLimitAbsOffset
 		m_ISLICruiseSpdRelOffsetFb of ADAS_val_SpdLimitRelOffset
 	}
-	typedef ADAS_enum_ISLISt of uint8_t
-	typedef ADAS_enum_ISLISpeedLimitSign of uint8_t
-	typedef ADAS_enum_ISLISpeedLimitUnit of uint8_t
-	typedef ADAS_enum_ISLIOverSpeedWarn of uint8_t
-	typedef ADAS_enum_ISLIWarningMod of uint8_t
-	typedef ADAS_enum_ISLISpdLimType of uint8_t
+	enum ADAS_enum_ISLISt of uint8_t {
+		OFF = 0
+		ON = 1
+		failure = 2
+	}
+	enum ADAS_enum_ISLISpeedLimitSign of uint8_t {
+		No_display = 0
+		Cancellation_sign = 1
+		_5 = 2
+		_10 = 3
+		_15 = 4
+		_20 = 5
+		_25 = 6
+		_30 = 7
+		_35 = 8
+		_40 = 9
+		_45 = 10
+		_50 = 11
+		_55 = 12
+		_60 = 13
+		_65 = 14
+		_70 = 15
+		_75 = 16
+		_80 = 17
+		_85 = 18
+		_90 = 19
+		_95 = 20
+		_100 = 21
+		_105 = 22
+		_110 = 23
+		_115 = 24
+		_120 = 25
+		_125 = 26
+		_130 = 27
+		_135 = 28
+		_140 = 29
+		_145 = 30
+		_150 = 31
+		_155 = 32
+		_160 = 33
+		_165 = 34
+		_170 = 35
+		_175 = 36
+		_180 = 37
+		_185 = 38
+		_190 = 39
+		_195 = 40
+		_200 = 41
+	}
+	enum ADAS_enum_ISLISpeedLimitUnit of uint8_t {
+		Unknown = 0
+		km_h = 1
+		Miles_h = 2
+		Reserved = 3
+	}
+	enum ADAS_enum_ISLIOverSpeedWarn of uint8_t {
+		No_warning = 0
+		Waning1 = 1
+		Waning2 = 2
+		Waning3 = 3
+	}
+	enum ADAS_enum_ISLIWarningMod of uint8_t {
+		OFF = 0
+		Display_warning = 1
+		Sound_display_warning = 2
+	}
+	enum ADAS_enum_ISLISpdLimType of uint8_t {
+		No_Conditional = 0
+		Conditional_Unconfirmed = 1
+	}
 	typedef ADAS_val_SpdLimitAbsOffset of uint8_t
 	typedef ADAS_val_SpdLimitRelOffset of int8_t
 	struct ADAS_strt_ACCInfo{
@@ -771,23 +837,129 @@ package RB.VRTE.ADCC {
 		m_FDMDist of Gen_val_unit8
 		m_CruiseAccelerateSts of ADAS_enum_CruiseAccelerateSts
 	}
-	typedef ADAS_enum_CruiseAccelerateSts of uint8_t
-	typedef ADAS_enum_ACCSts of uint8_t
-	typedef ADAS_enum_AutoResumeNotifier of uint8_t
+	enum ADAS_enum_CruiseAccelerateSts of uint8_t {
+		None = 0
+		Accelerating = 1
+		Decelerating = 2
+	}
+	enum ADAS_enum_ACCSts of uint8_t {
+		Off = 0
+		Passive = 1
+		Standby = 2
+		Active_Control = 3
+		Brake_Only = 4
+		Override = 5
+		Stand_Wait = 6
+		failure = 7
+		Stand_Active = 8
+	}
+	enum ADAS_enum_AutoResumeNotifier of uint8_t {
+		None = 0
+		Resume_Notifier = 1
+	}
 	typedef ADAS_val_SetSpd of uint8_t
-	typedef ADAS_enum_SetSpdUnit of uint8_t
-	typedef ADAS_enum_TimeGapSet of uint8_t
-	typedef ADAS_enum_LongiTakeOverReq of uint8_t
-	typedef ADAS_enum_GoNotifier of uint8_t
-	typedef ADAS_enum_ACCTextMessage of uint8_t
-	typedef ADAS_enum_ACCQuitReason of uint8_t
-	typedef ADAS_enum_FSRACruiseSpdModFb of uint8_t
-	typedef ADAS_enum_FSRACruiseSpdOffsetModFb of uint8_t
+	enum ADAS_enum_SetSpdUnit of uint8_t {
+		Km_h = 0
+		Mile_h = 1
+	}
+	enum ADAS_enum_TimeGapSet of uint8_t {
+		None = 0
+		Time_Gap1 = 1
+		Time_Gap2 = 2
+		Time_Gap3 = 3
+		Time_Gap4 = 4
+		Time_Gap5 = 5
+	}
+	enum ADAS_enum_LongiTakeOverReq of uint8_t {
+		No_Request = 0
+		Request = 1
+		Request_cone_zone = 2
+		Prewarning_general = 3
+		Prewarning_constrcution_sign = 4
+		Prewarning_ramp_narrow = 5
+		Toll_Station_reminder = 6
+		traffic_jam_reminder = 7
+		traffic_jam_warning = 8
+	}
+	enum ADAS_enum_GoNotifier of uint8_t {
+		None = 0
+		Go_Notifier = 1
+		Go_Visual_Notifier = 2
+		Handson_visual_warning = 3
+		Handson_and_DMS_warning = 4
+		Press_gas_reminder = 5
+	}
+	enum ADAS_enum_ACCTextMessage of uint8_t {
+		No_Display = 0
+		ACC_Activated = 1
+		ACC_Cannot_Be_Activated = 2
+		ACC_Cancelled = 3
+		ACC_failure = 4
+		Weather_abnormal = 5
+		Driver_Override = 6
+		Active_Decelerate = 7
+		Cruise_speed_can_not_be_added = 8
+		ACC_abort_and_take_over_request = 9
+		Maximum_decelerate_to_ahead_speed_sign = 10
+		System_add_timegap_to_front_big_vehicle = 11
+		Cut_in_reminder = 12
+		Large_curve_remider = 13
+		Auto_drive_off_reminder = 14
+		Traffic_jam_confirm = 15
+		Traffic_jam_on = 16
+		Traffic_jam_off = 17
+		Follow_traffic_speed = 18
+		Request_confirm_follow_TSR_speed = 19
+		ACC_Stand_Wait = 20
+		Complex_road_condition = 21
+		Request_confirm_follow_TSR_higher_speed = 22
+		Request_confirm_follow_TSR_Lower_speed = 23
+		ACC_cannot_be_activated_Seatbelt_not_fastened_ACC = 24
+		ACC_cannot_be_activated_Door_not_closed_ACC = 25
+		ACC_cannot_be_activated_Not_in_D_gear_D_ACC = 26
+		ACC_cannot_be_activated_Electronic_parking_brake_activated_ACC = 27
+		ACC_about_to_exit_Continuous_intervention_on_the_accelerator_pedal_ACC = 28
+		ADAS_will_restart_shortly = 29
+		ADAS_activated_restarting_is_not_allowed = 30
+		IMU_not_calibration = 31
+		IMU_is_in_calibration = 32
+		IMU_calibration_succeed = 33
+		Wiper_cleaning_request = 34
+		Wiper_cleaning_auto = 35
+		ESC_ABS_TCS_EBD_Actived = 36
+		over_speed_over_speed = 37
+		Release_the_brake_pedal = 38
+		Abnormal_tire_pressure = 39
+	}
+	enum ADAS_enum_ACCQuitReason of uint8_t {
+		None = 0
+		Bad_Weather = 1
+		Large_curve = 2
+	}
+	enum ADAS_enum_FSRACruiseSpdModFb of uint8_t {
+		Current_speed_mode = 0
+		ISLI_mode = 1
+	}
+	enum ADAS_enum_FSRACruiseSpdOffsetModFb of uint8_t {
+		fixed = 0
+		percent = 1
+	}
 	typedef ADAS_val_FSRACruiseSpdOffsetSpdFb of int8_t
 	typedef ADAS_val_FSRACruiseSpdOffsetPercentFb of int8_t
-	typedef ADAS_enum_ACCholdSts of uint8_t
-	typedef ADAS_enum_FSRASpdSetMod of uint8_t
-	typedef ADAS_enum_FDMSt of uint8_t
+	enum ADAS_enum_ACCholdSts of uint8_t {
+		Not_active = 0
+		Active = 1
+	}
+	enum ADAS_enum_FSRASpdSetMod of uint8_t {
+		Mode1_5 = 0
+		Mode2_1 = 1
+	}
+	enum ADAS_enum_FDMSt of uint8_t {
+		ON = 0
+		Off = 1
+		failure = 2
+		reserved = 3
+	}
 	struct ADAS_strt_ALCInfo{
 		m_ALCStatus of ADAS_enum_ALCSts
 		m_ALCDirIndicator of ADAS_enum_ALCDirIndicator
@@ -797,100 +969,257 @@ package RB.VRTE.ADCC {
 		m_ALCTakeOverRequest of ADAS_enum_ALCTakeOverRequest
 		m_ALCPermitSt of ADAS_enum_LCPermitSt
 	}
-	typedef ADAS_enum_LCPermitSt of uint8_t
-	typedef ADAS_enum_ALCTakeOverRequest of uint8_t
-	typedef ADAS_enum_ALCSts of uint8_t
-	typedef ADAS_enum_ALCDirIndicator of uint8_t
-	typedef ADAS_enum_ALCAbortReason of uint8_t
-	typedef ADAS_enum_ALCSoundWarn of uint8_t
-	typedef ADAS_enum_ALCTextInfo of uint8_t
+	struct ADAS_strt_IHCInfo{
+		m_IHC_Status of ADAS_enum_IHC_Status
+		m_IHCTextInfomation of ADAS_enum_IHCTextInfo
+		m_IHCInfoReserved of IHCInfo_arr_Reserved
+	}
+	typedef IHCInfo_arr_Reserved of array<Reserved_uint8_Type, 50>
+	enum ADAS_enum_IHC_Status of uint8_t {
+		Off = 0
+		Standby = 1
+		Active = 2
+		Fault = 3
+		Reserved = 4
+		Reserved_2 = 5
+		Reserved_3 = 6
+		Reserved_4 = 7
+	}
+	enum ADAS_enum_IHCTextInfo of uint8_t {
+		No_Display = 0
+		IHC_is_in_error_mode = 1
+	}
+	enum ADAS_enum_LCPermitSt of uint8_t {
+		Permit = 0
+		Not_permit = 1
+	}
+	enum ADAS_enum_ALCTakeOverRequest of uint8_t {
+		No_Request = 0
+		Request = 1
+	}
+	enum ADAS_enum_ALCSts of uint8_t {
+		Off = 0
+		Inhibited = 1
+		Enable = 2
+		Wait = 3
+		Lane_changing = 4
+		lane_changed = 5
+		Abort = 6
+		Retreating = 7
+		Retreated = 8
+		Lane_Change_Prepare = 9
+		Lane_Change_Longitudinal_Matching = 10
+		Failure = 11
+	}
+	enum ADAS_enum_ALCDirIndicator of uint8_t {
+		None = 0
+		Left = 1
+		Right = 2
+	}
+	enum ADAS_enum_ALCAbortReason of uint8_t {
+		no_abort = 0
+		inner_line_not_dash = 1
+		outter_line_not_detected = 2
+		road_curvature_over_range = 3
+		target_lane_block = 4
+		speed_over_range = 5
+		driver_override_steering_wheel = 6
+		driver_pull_off_indicator = 7
+		driver_turn_on_hazard_lamp = 8
+		driver_turn_ILC_off = 9
+		Exceed_wait_working = 10
+		ICA_not_working = 11
+		system_fail = 12
+		Threat_too_high = 13
+		Reserved = 14
+	}
+	enum ADAS_enum_ALCSoundWarn of uint8_t {
+		No_warning = 0
+		Abort_warning = 1
+		Active_warning = 2
+		Cancel_warning = 3
+		TOR_warning = 4
+	}
+	enum ADAS_enum_ALCTextInfo of uint8_t {
+		No_dispaly = 0
+		Lane_changing_cancel = 1
+		ALC_can_t_be_activated = 2
+		Lane_changing_finished = 3
+		PrePare_ALC_Left = 4
+		PrePare_ALC_Right = 5
+		Ongoing_ALC_Left = 6
+		Ongoing_ALC_Right = 7
+		Recommend_Driver_LC_Left = 8
+		Recommend_Driver_LC_Right = 9
+		Solid_line_suppression = 10
+		Vehicle_suppression = 11
+		LC_suppression = 12
+		Waiting_Lane_changing = 13
+		LC_cancel_for_waiting_timeout = 14
+		LC_cancel_for_vehicle_speed_too_low = 15
+		LC_canceled_turn_off_the_turn_light = 16
+		LC_finished_turn_off_the_turn_light = 17
+		LC_Abort = 18
+		PrePare_enter_ramp = 19
+		Enter_ramp_finished = 20
+		PrePare_enter_main_road = 21
+		PrePare_lane_Merge = 22
+		Takeover_request_for_lane_changing_fail = 23
+		Takeover_request_for_lane_merge_or_lane_split_fail = 24
+		Lane_change_left_for_overtaking = 25
+		Lane_change_right_for_overtaking = 26
+		Navigation_based_lane_change_left = 27
+		Navigation_based_lane_change_right = 28
+		Evasive_lane_change_left = 29
+		Evasive_lane_change_right = 30
+		Confirm_overtaking_lane_change_left_with_stalk = 31
+		Confirm_overtaking_lane_change_right_with_stalk = 32
+		Confirm_overtaking_lane_change_left_with_button = 33
+		Confirm_overtaking_lane_change_right_with_button = 34
+		LCC_cannot_be_activated_on_a_sharp_curve_LCC = 35
+		LCC_cannot_be_activated_heavy_rainfall_LCC = 36
+		Moving_away_from_adjacent_vehicle = 37
+		Avoiding_obstacle = 38
+		Be_aware_of_vehicle_detour = 39
+		Emergency_deceleration_in_progress = 40
+		Merge_onto_the_main_road = 41
+		Passing_through_a_narrow_road = 42
+		Traffic_Jam_Assist_activated = 43
+		Traffic_Jam_Assist_deactivated = 44
+		Please_take_over_Left_turn_ahead = 45
+		Please_take_over_Right_turn_ahead = 46
+		LCC_about_to_exit_Continuous_intervention_on_the_accelerator_pedal_LCC = 47
+		Continuous_intervention_on_the_accelerator_pedal = 48
+		Please_turn_on_the_LCC_switch_LCC = 49
+	}
 	struct ADAS_strt_ICAInfo{
 		m_ICASts of ADAS_enum_ICASts
 		m_ICATextInfo of ADAS_enum_ICATextInfo
 		m_ICAQuitReason of ADAS_enum_ICAQuitReason
 		m_ICASenarioReminder of ADAS_enum_ICASenarioReminder
 	}
-	typedef ADAS_enum_ICASenarioReminder of uint8_t
-	typedef ADAS_enum_ICASts of uint8_t
-	typedef ADAS_enum_ICATextInfo of uint8_t
-	typedef ADAS_enum_ICAQuitReason of uint8_t
+	enum ADAS_enum_ICASenarioReminder of uint8_t {
+		No_dispaly = 0
+		Accident_Vehilce = 1
+		Obstacle_ahead = 2
+		Y_type_intersection_in_front = 3
+		PrePare_ALC_Left = 4
+		PrePare_ALC_Right = 5
+		Ongoing_ALC_Left = 6
+		Ongoing_ALC_Right = 7
+		Solid_line_suppression = 8
+		Vehicle_suppression = 9
+		Waiting_Lane_changing = 10
+		Waiting_for_timeout_cancel = 11
+		Vehicle_speed_too_low = 12
+		Turn_off_the_turn_signal = 13
+		Interfering_with_the_steering_wheel = 14
+		LC_suppression = 15
+		Driver_manual_steering_is_required = 16
+	}
+	enum ADAS_enum_ICASts of uint8_t {
+		Off = 0
+		Passive = 1
+		Stanby = 2
+		Active = 3
+		Failure = 4
+		Suspend = 5
+		SafeStop = 6
+	}
+	enum ADAS_enum_ICATextInfo of uint8_t {
+		No_dispaly = 0
+		TJAICA_Activated = 1
+		TJAICA_Cannot_Be_Activated = 2
+		TJAICA_Cancelled = 3
+		TJAICA_failure = 4
+		TJAICA_Suspend = 5
+		TJAICA_resumed = 6
+		TJAICA_degrade_to_ACC = 7
+		Handsoff_punishment = 8
+		uncentered = 9
+		Too_Large_curve = 10
+		Abnormal_tire_pressure = 11
+		Camera_block = 12
+		Intersection_deceleration = 13
+		Brake_stop = 14
+		Traffic_light_warning = 15
+		Green_light_drive_off = 16
+		Turn_manual_driving = 17
+		Outgoing_delivery_is_not_allowed_HUD_ADCC_FCM = 18
+		Bypass_fault_warning = 19
+		Rear_vehicle_warning = 20
+		Unknown_turntype_warning = 21
+		Driving_follow_the_traffic_flow = 22
+		Switch_off_The_switch_is_not_on_LCC_can_t_be_activated_temporarily_LCC = 23
+		Cannot_merge_into_the_main_road = 24
+		DMS_Blockage_Activation_Failed_DMS = 25
+		Narrow_road_ahead_slow_down_immediately_LCC = 26
+	}
+	enum ADAS_enum_ICAQuitReason of uint8_t {
+		None = 0
+		Bad_Weather = 1
+		Large_curve = 2
+		ODD_not_meet = 3
+		LCC_failure_LCC = 4
+		DMS_Blockage_Exit_DMS = 5
+	}
 	struct ADAS_strt_IntelligentEvasionInfo{
 		m_iLOASts of ADAS_enum_iLOASts
 		m_iLOAActdirection of ADAS_enum_iLOAActdirection
 		m_iLOATextInfo of ADAS_enum_iLOATextInfo
 	}
-	typedef ADAS_enum_iLOASts of uint8_t
-	typedef ADAS_enum_iLOAActdirection of uint8_t
-	typedef ADAS_enum_iLOATextInfo of uint8_t
-	struct ADAS_strt_HNOPfunctionInfo{
-		m_HNOPSts of ADAS_enum_HNOPSts
-		m_NOPLaneChangeMod of ADAS_enum_NOPLaneChangeMod
-		m_NOPLaneChangeStyle of ADAS_enum_NOPLaneChangeStyle
-		m_NOPLaneChangeInfo of ADAS_enum_NOPLaneChangeInfo
-		m_SafeStopReminder of ADAS_enum_SafeStopReminder
-		m_NOPQuitReason of ADAS_enum_NOPQuitReason
-		m_NOPALCReqDriverConf of ADAS_enum_NOPALCReqDriverConf
-		m_NOPDegradeReminder of ADAS_enum_DegradeReminder
-		m_NOPStReminder of ADAS_enum_NOPStReminder
-		m_NOPLaneChangeReason of ADAS_enum_NOPLaneChangeReason
-		m_HNOPScenariosReminder of ADAS_enum_HNOPScenariosReminder
-		m_Confidencelevel of ADAS_enum_Confidencelevel
-		m_TrajectoryPoint of ADAS_arr_TrajectoryPoint
-		m_LeaveFastLaneSts of ADAS_enum_LeaveFastLaneSts
-		m_NOPLaneChangeWarnTypeFb of ADAS_enum_NOPLaneChangeWarnType
-		m_NOPLCPermitSt of ADAS_enum_LCPermitSt
+	enum ADAS_enum_iLOASts of uint8_t {
+		Off = 0
+		Stanby = 1
+		Evasioning = 2
+		Retreat = 3
+		Evasion_finished = 4
 	}
-	typedef ADAS_enum_LeaveFastLaneSts of uint8_t
-	typedef ADAS_enum_HNOPSts of uint8_t
-	typedef ADAS_enum_NOPLaneChangeMod of uint8_t
-	typedef ADAS_enum_NOPLaneChangeStyle of uint8_t
-	typedef ADAS_enum_NOPLaneChangeInfo of uint8_t
-	typedef ADAS_enum_SafeStopReminder of uint8_t
-	typedef ADAS_enum_NOPQuitReason of uint8_t
-	typedef ADAS_enum_NOPALCReqDriverConf of uint8_t
-	typedef ADAS_enum_DegradeReminder of uint8_t
-	typedef ADAS_enum_NOPLaneChangeReason of uint8_t
-	typedef ADAS_enum_HNOPScenariosReminder of uint8_t
-	typedef ADAS_enum_NOPStReminder of uint8_t
-	typedef ADAS_enum_Confidencelevel of uint8_t
-	typedef ADAS_enum_NOPLaneChangeWarnType of uint8_t
-	struct ADAS_strt_UNOPfunctionInfo{
-		m_UNOPSts of ADAS_enum_UNOPSts
-		m_SidePassConfirmReq of ADAS_enum_SidePassConfirmReq
-		m_SidePassSt of ADAS_enum_SidePassSt
-		m_IntersectionDriBehavior of ADAS_enum_IntersectionDriBehavior
-		m_UNOPScenariosReminder of ADAS_enum_UNOPScenariosReminder
-		m_UrbanTrafficLight of ADAS_arr_TrafficLight
-		m_TLRFcnSts of Gen_enum_OnOffSts
+	enum ADAS_enum_iLOAActdirection of uint8_t {
+		Not_active = 0
+		Left = 1
+		Right = 2
 	}
-	typedef ADAS_enum_UNOPSts of uint8_t
-	typedef ADAS_enum_IntersectionDriBehavior of uint8_t
-	typedef ADAS_enum_SidePassConfirmReq of uint8_t
-	typedef ADAS_enum_SidePassSt of uint8_t
-	typedef ADAS_enum_UNOPScenariosReminder of uint8_t
-	typedef ADAS_arr_TrafficLight of vector<ADAS_strt_TrafficLight>
-	struct ADAS_strt_TrafficLight{
-		m_trafficLightId of Gen_val_ID
-		m_trafficLightType of ADAS_enum_TrafficLightType
-		m_trafficLightColor of ADAS_enum_TrafficLightColor
-		m_remainingTime of ADAS_val_TrafficLightCountdownNumber
-		m_TrafficLightPosX of Gen_val_Coordinate_X
-		m_TrafficLightPosY of Gen_val_Coordinate_Y
-		m_TrafficLightPosZ of Gen_val_Coordinate_Z
+	enum ADAS_enum_iLOATextInfo of uint8_t {
+		None = 0
+		Evading_oversized_vehicle = 1
+		Bypass_warning = 2
+		Evading_small_vehicle = 3
+		Evading_barriers = 4
 	}
-	typedef ADAS_enum_TrafficLightType of uint8_t
-	typedef ADAS_val_TrafficLightCountdownNumber of uint8_t
-	typedef ADAS_enum_TrafficLightColor of uint8_t
 	struct ADAS_strt_HodDmsInfo{
 		m_DriverhandsoffWarning of ADAS_enum_DriverHandsoffWarning
 		m_DMSWarning of ADAS_enum_DMSWarning
 		m_HandsOnReq of ADAS_enum_HandsOnReq
 		m_HODWarnSettingStFb of ADAS_enum_HODWarnSettingStFb
 	}
-	typedef ADAS_enum_DriverHandsoffWarning of uint8_t
-	typedef ADAS_enum_DMSWarning of uint8_t
-	typedef ADAS_enum_HandsOnReq of uint8_t
-	typedef ADAS_enum_HODWarnSettingStFb of uint8_t
+	enum ADAS_enum_DriverHandsoffWarning of uint8_t {
+		None = 0
+		Warning_1_for_stage1 = 1
+		Warning_2_for_stage2 = 2
+		Warning_3_for_stage3_TOR = 3
+		Warning_4_for_stage4_Punishment = 4
+		Cannot_brake_stop = 5
+		Lc_handsoff_warning_level1 = 6
+		Lc_handsoff_warning_level2 = 7
+		Warning_2_5_for_stage2_5 = 8
+	}
+	enum ADAS_enum_DMSWarning of uint8_t {
+		None = 0
+		Warning_1_for_stage1 = 1
+		Warning_2_for_stage2 = 2
+		TOR_for_stage3_DMS_RMF = 3
+		Incapable_of_monitoring_with_distractions = 4
+	}
+	enum ADAS_enum_HandsOnReq of uint8_t {
+		No_request_x000D = 0
+		request = 1
+	}
+	enum ADAS_enum_HODWarnSettingStFb of uint8_t {
+		Standard = 0
+		Long = 1
+		reserved = 2
+	}
 	struct ADAS_strt_LSSInfo{
 		m_LKSSts of ADAS_enum_LKSSts
 		m_LKSMod of ADAS_enum_LKSMod
@@ -901,31 +1230,66 @@ package RB.VRTE.ADCC {
 		m_ELKRightActiveSt of ADAS_enum_ELKRightActiveSt
 		m_LKSwarning of ADAS_enum_LKS_warning
 	}
-	typedef ADAS_enum_LKSSts of uint8_t
-	typedef ADAS_enum_LKSMod of uint8_t
-	typedef ADAS_enum_ELKSts of uint8_t
-	typedef ADAS_enum_LKSLeftTrackingSt of uint8_t
-	typedef ADAS_enum_LKSRightTrackingSt of uint8_t
-	typedef ADAS_enum_ELKLeftActiveSt of uint8_t
-	typedef ADAS_enum_ELKRightActiveSt of uint8_t
-	typedef ADAS_enum_LKS_warning of uint8_t
-	struct ADAS_strt_ESSInfo{
-		m_ESSSts of ADAS_enum_ESSSts
-		m_ESSDirection of ADAS_enum_ESSDirection
-		m_AESSts of ADAS_enum_AESSts
-		m_AESDirection of ADAS_enum_AESDirection
+	enum ADAS_enum_LKSSts of uint8_t {
+		OFF = 0
+		Standby = 1
+		Active = 2
+		Failure = 3
+		Passive = 4
+		Reserved = 5
+		Inhibited = 6
+		Reserved_2 = 7
 	}
-	typedef ADAS_enum_ESSSts of uint8_t
-	typedef ADAS_enum_ESSDirection of uint8_t
-	typedef ADAS_enum_AESSts of uint8_t
-	typedef ADAS_enum_AESDirection of uint8_t
+	enum ADAS_enum_LKSMod of uint8_t {
+		Off = 0
+		Warning = 1
+		Warning_intervention = 2
+		Intervention = 3
+		Reserved = 4
+	}
+	enum ADAS_enum_ELKSts of uint8_t {
+		OFF = 0
+		Standby = 1
+		Active = 2
+		Failure = 3
+		Passive = 4
+		Reserved = 5
+		Inhibited = 6
+		Reserved_2 = 7
+	}
+	enum ADAS_enum_LKSLeftTrackingSt of uint8_t {
+		Inactive = 0
+		Lane_Tracking = 1
+		Intervention = 2
+		warning = 3
+	}
+	enum ADAS_enum_LKSRightTrackingSt of uint8_t {
+		Inactive = 0
+		Lane_Tracking = 1
+		Intervention = 2
+		warning = 3
+	}
+	enum ADAS_enum_ELKLeftActiveSt of uint8_t {
+		no_warning = 0
+		tracking = 1
+		intervention = 2
+	}
+	enum ADAS_enum_ELKRightActiveSt of uint8_t {
+		no_warning = 0
+		tracking = 1
+		intervention = 2
+	}
+	enum ADAS_enum_LKS_warning of uint8_t {
+		no_warning = 0
+		warning = 1
+		warning_and_vibration = 2
+	}
 	typedef Gen_val_Coordinate_X of float
 	typedef Gen_val_Coordinate_Y of float
 	typedef Gen_val_Coordinate_Z of float
 	typedef Gen_val_ID of uint8_t
 	typedef Gen_val_Length of uint16_t
 	typedef Gen_val_Width of uint16_t
-	typedef Gen_val_Height of uint16_t
 	typedef Gen_val_Pitch of float
 	typedef Gen_val_Roll of float
 	typedef Gen_val_Yaw of float
@@ -962,14 +1326,18 @@ package RB.VRTE.ADCC {
 		m_SVSRightCameraCalSts of Gen_enum_CalibrationSts
 		m_SVSRearCameraCalSts of Gen_enum_CalibrationSts
 	}
-	typedef Gen_enum_SystemSts of uint8_t
-	typedef Gen_enum_CalibrationSts of uint8_t
-	struct ADAS_strt_DAIInfo{
-		m_DAISts of ADAS_enum_DAISts
-		m_DAIReminder of ADAS_enum_DAIReminder
+	enum Gen_enum_SystemSts of uint8_t {
+		Normal_x000D = 0
+		Blockage_x000D = 1
+		failure_x000D = 2
+		reserved = 3
 	}
-	typedef ADAS_enum_DAISts of uint8_t
-	typedef ADAS_enum_DAIReminder of uint8_t
+	enum Gen_enum_CalibrationSts of uint8_t {
+		not_calibration_x000D = 0
+		in_calibrating_x000D = 1
+		calibrated_x000D = 2
+		reserved = 3
+	}
 	struct ICC_Strt_ADASSettingInfo{
 		m_ICAEnableBtnSts of ICC_enum_ICAEnableBtnSts
 		m_FSRASpdSetMod of ICC_enum_FSRASpdSetMod
@@ -1007,41 +1375,193 @@ package RB.VRTE.ADCC {
 		m_DrivingVoiceRemindSettingSt of ICC_enum_DrivingVoiceRemindSettingSt
 		m_NRASettingSt of ICC_enum_NRASettingSt
 	}
-	typedef ICC_enum_HODWarnSettingSt of uint8_t
-	typedef ICC_enum_VoiceRemindSettingMode of uint8_t
-	typedef ICC_enum_FSRASpdSetMod of uint8_t
-	typedef ICC_enum_ESASettingSt of uint8_t
-	typedef ICC_enum_AMAPSettingSt of uint8_t
-	typedef ICC_enum_NOPEnableBtnSts of uint8_t
-	typedef ICC_enum_NOPLaneChangeStyle of uint8_t
-	typedef ICC_enum_NOPLaneChangeMod of uint8_t
-	typedef ICC_enum_NOPLaneChangeWarnType of uint8_t
-	typedef ICC_enum_U_NOPEnableBtnSts of uint8_t
-	typedef ICC_enum_HPASettingSt of uint8_t
-	typedef ICC_enum_VPASettingSt of uint8_t
-	typedef ICC_enum_APASettingSt of uint8_t
-	typedef ICC_enum_VoiceRemindSettingSt of uint8_t
-	typedef ICC_enum_DrivingVoiceRemindSettingSt of uint8_t
-	typedef ICC_enum_NRASettingSt of uint8_t
-	typedef ICC_enum_ICAEnableBtnSts of uint8_t
-	typedef ICC_enum_FSRACruiseSpdMod of uint8_t
-	typedef ICC_enum_FSRACruiseSpdOffsetMod of uint8_t
+	enum ICC_enum_HODWarnSettingSt of uint8_t {
+		None = 0
+		Standard = 1
+		Comfort = 2
+		reserved = 3
+	}
+	enum ICC_enum_FSRASpdSetMod of uint8_t {
+		Mode1_5 = 0
+		Mode2_1 = 1
+	}
+	enum ICC_enum_ESASettingSt of uint8_t {
+		None = 0
+		ESS = 1
+		ESS_AES = 2
+		Off = 3
+	}
+	enum ICC_enum_AMAPSettingSt of uint8_t {
+		None = 0
+		ON = 1
+		Off = 2
+		reserved = 3
+	}
+	enum ICC_enum_NOPEnableBtnSts of uint8_t {
+		None = 0
+		ON = 1
+		Off = 2
+		reserved = 3
+	}
+	enum ICC_enum_VoiceRemindSettingMode of uint8_t {
+		None = 0
+		Detail = 1
+		Simple = 2
+		reserved = 3
+	}
+	enum ICC_enum_NOPLaneChangeStyle of uint8_t {
+		None = 0
+		Basic = 1
+		Normal = 2
+		Radical = 3
+		Close = 4
+	}
+	enum ICC_enum_NOPLaneChangeMod of uint8_t {
+		None = 0
+		Automatic_Lane_Change = 1
+		Driver_Confirmed_lane_change = 2
+	}
+	enum ICC_enum_NOPLaneChangeWarnType of uint8_t {
+		None = 0
+		warning_only = 1
+		warning_and_vibration = 2
+		Off = 3
+	}
+	enum ICC_enum_U_NOPEnableBtnSts of uint8_t {
+		None = 0
+		ON = 1
+		Off = 2
+		reserved = 3
+	}
+	enum ICC_enum_HPASettingSt of uint8_t {
+		None = 0
+		ON = 1
+		Off = 2
+		reserved = 3
+	}
+	enum ICC_enum_VPASettingSt of uint8_t {
+		None = 0
+		ON = 1
+		Off = 2
+		reserved = 3
+	}
+	enum ICC_enum_APASettingSt of uint8_t {
+		None = 0
+		ON = 1
+		Off = 2
+		reserved = 3
+	}
+	enum ICC_enum_VoiceRemindSettingSt of uint8_t {
+		None = 0
+		ON = 1
+		Off = 2
+		reserved = 3
+	}
+	enum ICC_enum_DrivingVoiceRemindSettingSt of uint8_t {
+		None = 0
+		ON = 1
+		Off = 2
+		reserved = 4
+	}
+	enum ICC_enum_NRASettingSt of uint8_t {
+		None = 0
+		ON = 1
+		Off = 2
+		reserved = 3
+	}
+	enum ICC_enum_ICAEnableBtnSts of uint8_t {
+		None = 0
+		ON = 1
+		Off = 2
+		reserved = 3
+	}
+	enum ICC_enum_FSRACruiseSpdMod of uint8_t {
+		None = 0
+		Current_speed_mode = 1
+		ISLI_mode = 2
+		reserved = 3
+	}
+	enum ICC_enum_FSRACruiseSpdOffsetMod of uint8_t {
+		fixed = 0
+		percent = 1
+	}
 	typedef ICC_enum_FSRACruiseSpdOffsetSpd of int8_t
 	typedef ICC_enum_FSRACruiseSpdOffsetPercent of int8_t
-	typedef ICC_enum_ISLIWarnMod of uint8_t
-	typedef ICC_enum_ISLISpdOffsetMod of uint8_t
+	enum ICC_enum_ISLIWarnMod of uint8_t {
+		None = 0
+		Display_warning = 1
+		Sound_display_warning = 2
+		Off = 3
+	}
+	enum ICC_enum_ISLISpdOffsetMod of uint8_t {
+		None = 0
+		relative_limit = 1
+		abs_limit = 2
+		reserved = 3
+	}
 	typedef ICC_enum_ISLICruiseSpdRelOffset of int8_t
 	typedef ICC_enum_ISLICruiseSpdAbdOffset of uint8_t
-	typedef ICC_enum_FCWWarnDistance of uint8_t
-	typedef ICC_enum_FCWSettingSt of uint8_t
-	typedef ICC_enum_AEBSettingSt of uint8_t
-	typedef ICC_enum_LKSSettingSt of uint8_t
-	typedef ICC_enum_LDWWarnType of uint8_t
-	typedef ICC_enum_ELKSettingSt of uint8_t
-	typedef ICC_enum_BSDSettingSt of uint8_t
-	typedef ICC_enum_DOWSettingSt of uint8_t
-	typedef ICC_enum_FCTAWarnType of uint8_t
-	typedef ICC_enum_RCTAWarnType of uint8_t
+	enum ICC_enum_FCWWarnDistance of uint8_t {
+		None = 0
+		Close = 1
+		Far = 2
+		Normal = 3
+	}
+	enum ICC_enum_FCWSettingSt of uint8_t {
+		None = 0
+		ON = 1
+		Off = 2
+		reserved = 3
+	}
+	enum ICC_enum_AEBSettingSt of uint8_t {
+		None = 0
+		ON = 1
+		Off = 2
+		reserved = 3
+	}
+	enum ICC_enum_LKSSettingSt of uint8_t {
+		None = 0
+		Warning = 1
+		Warning_intervention = 2
+		Off = 3
+		Intervention = 4
+	}
+	enum ICC_enum_LDWWarnType of uint8_t {
+		None = 0
+		warning_only = 1
+		warning_and_vibration = 2
+		Off = 3
+	}
+	enum ICC_enum_ELKSettingSt of uint8_t {
+		None = 0
+		On = 1
+		Off = 2
+		reserved = 3
+	}
+	enum ICC_enum_BSDSettingSt of uint8_t {
+		None = 0
+		ON = 1
+		Off = 2
+		reserved = 3
+	}
+	enum ICC_enum_DOWSettingSt of uint8_t {
+		None = 0
+		ON = 1
+		Off = 2
+		reserved = 3
+	}
+	enum ICC_enum_FCTAWarnType of uint8_t {
+		Off = 0
+		warning_only = 1
+		warning_and_brake = 2
+		None = 3
+	}
+	enum ICC_enum_RCTAWarnType of uint8_t {
+		Off = 0
+		warning_only = 1
+		warning_and_brake = 2
+		None = 3
+	}
 	struct ICC_strt_ApaRpaFcnOperating{
 		m_ApaOperationId of ICC_enum_ApaOperationId
 		m_ApaModeReq of ICC_enum_ApaModeReq
@@ -1049,10 +1569,42 @@ package RB.VRTE.ADCC {
 		m_ApaPocDirection of ICC_enum_ApaPocDirection
 		m_ApaFreeSlotInfo of ICC_strt_ApaFreeSlotInfo
 	}
-	typedef ICC_enum_ApaOperationId of uint8_t
-	typedef ICC_enum_ApaModeReq of uint8_t
+	enum ICC_enum_ApaOperationId of uint8_t {
+		No_Request = 0
+		Start_APA = 1
+		Pause_APA = 2
+		Resume_APA = 3
+		Quit_APA = 4
+		APA_Head_in = 5
+		APA_Back_in = 6
+		Active_RPA = 7
+		RPA_without_supervison = 8
+		Cancel_Popup = 9
+		CollectParkingLot = 12
+		CancelParkingLot = 13
+		ParkingInLeft = 14
+		ParkingInMiddle = 15
+		ParkingInRight = 16
+		Magnetic_Button = 17
+	}
+	enum ICC_enum_ApaModeReq of uint8_t {
+		No_Request = 0
+		Park_in = 1
+		Pull_out = 2
+		Free_park = 3
+	}
 	typedef ICC_uint16_SelectSlotID of uint16_t
-	typedef ICC_enum_ApaPocDirection of uint8_t
+	enum ICC_enum_ApaPocDirection of uint8_t {
+		None = 0
+		Front_Left_Cross = 1
+		Front_Left_Parallel = 2
+		Front_Out = 3
+		Front_Right_Cross = 4
+		Front_Right_Parallel = 5
+		Back_Out = 6
+		Back_Left_Cross = 7
+		Back_Right_Cross = 8
+	}
 	struct ICC_strt_ApaFreeSlotInfo{
 		m_FreeSlotType of ICC_enum_FreeSlotType
 		m_FreeSlotPoint0Top1 of ICC_strt_SlotPoint
@@ -1060,830 +1612,150 @@ package RB.VRTE.ADCC {
 		m_FreeSlotPoint2Bottom1 of ICC_strt_SlotPoint
 		m_FreeSlotPoint3Bottom2 of ICC_strt_SlotPoint
 	}
-	typedef ICC_enum_FreeSlotType of uint8_t
+	enum ICC_enum_FreeSlotType of uint8_t {
+		No_Request = 0
+		Parallel = 1
+		Cross = 2
+		Diagonal = 3
+	}
 	struct ICC_strt_SlotPoint{
 		m_Point_X of ICC_float_Point
 		m_Point_Y of ICC_float_Point
 	}
 	typedef ICC_float_Point of float
-	struct ICC_strt_HpaFcnOperating{
-		m_HPAOperationId of ICC_enum_HPAOperationId
-		m_HPALearnOperationId of ICC_enum_LearnOperationId
-		m_HPAPathOperation of ICC_strt_HPAPathOperation
-		m_SelectSlotId of ICC_uint16_SelectSlotID
-		m_SelectPathId of ICC_uint8_SelectPathId
-		m_HPAUndoOperationID of ICC_enum_HPAUndoOperationID
-		m_HPASlotSearchOperationID of ICC_enum_HPASlotSearchOperationID
+	enum ICC_enum_ParkingFuncModReq of uint8_t {
+		No_Request = 0
+		APA_on = 1
+		RPA_on = 2
+		HPA_on = 3
+		VPA_on = 4
+		MRA_on = 5
+		reseverd = 6
+		reseverd_2 = 7
+		RPA_Remote_car_relocation = 8
 	}
-	typedef ICC_enum_HPASlotSearchOperationID of uint8_t
-	typedef ICC_enum_HPAOperationId of uint8_t
-	typedef ICC_enum_LearnOperationId of uint8_t
-	typedef ICC_enum_HPAUndoOperationID of uint8_t
-	struct ICC_strt_HPAPathOperation{
-		m_PathOperationId of ICC_enum_PathOperationId
-		m_PathId of ICC_uint8_PathId
-		m_SetPathName of ICC_string_SetPathName
-		m_SetPathLabel of ICC_enum_SetPathLabel
+	enum ADAS_enum_SVSSts of uint8_t {
+		Not_Active = 0
+		Active = 1
 	}
-	typedef ICC_enum_PathOperationId of uint8_t
-	typedef ICC_uint8_PathId of uint8_t
-	typedef ICC_string_SetPathName of string
-	typedef ICC_uint8_SelectPathId of uint8_t
-	typedef ICC_enum_SetPathLabel of uint8_t
-	struct ICC_strt_VpaFcnOperating{
-		m_VPAOperationId of ICC_enum_VPAOperationId
-		m_VPASelectZoneInfo of ICC_strt_VpaSelectZoneInfo
-		m_VPASubModReq of ICC_enum_VPASubModReq
+	typedef ADAS_arr_RoadMarker of vector<ADAS_strt_RoadMarker>
+	struct ADAS_strt_RoadMarker{
+		m_RoadMarkerType of ADAS_enum_RoadMarkerType
+		m_RoadMarkerID of Gen_val_ID
+		m_RoadMarkerTrackingSts of ADAS_enum_RoadMarkerTrackingSts
+		m_RoadMarkerPose1X of Gen_val_Coordinate_X
+		m_RoadMarkerPose1Y of Gen_val_Coordinate_Y
+		m_RoadMarkerPose2X of Gen_val_Coordinate_X
+		m_RoadMarkerPose2Y of Gen_val_Coordinate_Y
+		m_RoadMarkerWidth of Gen_val_Width
 	}
-	struct ICC_strt_VpaSelectZoneInfo{
-		m_SelectZoneID of ICC_uint32_SelectZoneID
-		m_SelectZoneType of ICC_enum_SelectZoneType
-		m_SelectZoneFloor of ICC_enum_SelectZoneFloor
-		m_SelectZonePos_X of ICC_float_SelectZonePos_X
-		m_SelectZonePos_Y of ICC_float_SelectZonePos_Y
+	enum ADAS_enum_RoadMarkerType of uint8_t {
+		Unknown = 0
+		ARROW_UP = 1
+		ARROW_LEFT = 2
+		ARROW_RIGHT = 3
+		ARROW_UP_LEFT = 4
+		ARROW_UP_RIGHT = 5
+		ARROW_LEFT_RIGHT = 6
+		ARROW_LEFT_UP_RIGHT = 7
+		ARROW_U_TURN = 8
+		ARROW_UP_U_TURN = 9
+		ARROW_LEFT_U_TURN = 10
+		ARROW_LEFT_MERGE = 11
+		ARROW_RIGHT_MERGE = 12
+		ARROW_PROHIBITION = 13
+		ARROW_DASHED_LINE = 14
+		CROSSWALK = 15
+		STOPLINE = 16
+		VIRTUAL_STOPLINE = 17
+		ARROW_PROHIBITION_LEFT = 18
+		ARROW_PROHIBITION_RIGHT = 19
+		ARROW_PROHIBITION_U_TURN = 20
+		ARROW_BICYCLE_LANE = 21
+		ARROW_BUS_LANE = 22
+		ARROW_DECELERATION_ZONE = 23
 	}
-	typedef ICC_uint32_SelectZoneID of uint8_t
-	typedef ICC_enum_SelectZoneType of uint8_t
-	typedef ICC_enum_SelectZoneFloor of uint8_t
-	typedef ICC_float_SelectZonePos_X of float
-	typedef ICC_float_SelectZonePos_Y of float
-	typedef ICC_enum_VPASubModReq of uint8_t
-	typedef ICC_enum_VPAOperationId of uint8_t
-	typedef ICC_enum_MRAOperationId of uint8_t
-	typedef ICC_enum_ParkingFuncModReq of uint8_t
-	typedef ADAS_enum_SVSSts of uint8_t
-	typedef LCM_Array_GNSSData of vector<LCM_RAWDATA>
-	typedef LCM_RAWDATA of int8_t
-	struct ADAS_struct_NRAInfo{
-		m_NarrowRoadAssistSts of ADAS_enum_NarrowRoadAssistSts
-		m_NRATrajectoryPoint of ADAS_arr_TrajectoryPoint
-		m_NarrowRoadAssistTextInfo of ADAS_enum_NarrowRoadAssistTextInfo
-		m_NRAQuitReason of ADAS_enum_NRAQuitReason
-		m_NRAPreScanSts of ADAS_enum_NRAPreScanSts
+	enum ADAS_enum_RoadMarkerTrackingSts of uint8_t {
+		Visual = 0
+		Tracking = 1
 	}
-	typedef ADAS_enum_NRAQuitReason of uint8_t
-	typedef ADAS_enum_NRAPreScanSts of uint8_t
-	typedef ADAS_enum_NarrowRoadAssistSts of uint8_t
-	typedef ADAS_enum_NarrowRoadAssistTextInfo of uint8_t
-	typedef DataUint64 of uint64_t
-	typedef DataUint32 of uint32_t
-	typedef DataUint8 of uint8_t
-	typedef DataUint16 of uint16_t
-	typedef DataInt32 of int64_t
-	typedef DataInt8 of int8_t
-	struct Struct_ExtMMResWLnk{
-		m_timestamp of DataUint64
-		m_mode of Enum_MatchingMode
-		m_lane of Struct_LanePositionInfo
+	struct ADAS_strt_SlotWheelStopperInfo{
+		m_IsSlotHasWheelStopper of ADAS_enum_IsSlotHasWheelStopper
+		m_WheelStopInfo of ADAS_strt_WheelStopInfo
 	}
-	typedef Enum_MatchingMode of uint8_t
-	struct Struct_LanePositionInfo{
-		m_linkId of DataUint64
-		m_laneGroupId of DataUint64
-		m_length of LanePositionInfo_length
-		m_offset of LanePositionInfo_offset
-		m_offset_Lateral of LanePositionInfo_offset_Lateral
-		m_heading of LanePositionInfo_heading
-		m_laneNo of DataUint32
+	enum ADAS_enum_IsSlotHasWheelStopper of uint8_t {
+		Not_Active = 0
+		No_wheel_stopper = 1
+		Has_wheel_stopper = 2
 	}
-	typedef LanePositionInfo_length of float
-	typedef LanePositionInfo_offset of float
-	typedef LanePositionInfo_offset_Lateral of float
-	typedef LanePositionInfo_heading of float
-	typedef Array_DataType of vector<DataUint8>
-	typedef Array_Data of vector<DataUint8>
-	struct Struct_GeoPos2D{
-		m_lon of DataInt32
-		m_lat of DataInt32
+	struct ADAS_strt_WheelStopInfo{
+		m_WheelStopperStartPoint of ADAS_strt_SlotPoint
+		m_WheelStopperEndPoint of ADAS_strt_SlotPoint
+		m_WheelStopperWidth of Gen_val_Width
 	}
-	struct Struct_RouteMatchingResult{
-		m_sdRtHandle of DataUint16
-		m_hdRtHandle of DataUint16
-		m_routeMMStatus of Enum_RouteMMStatus
-		m_routeMMError of Enum_RouteMMError
-		m_routeMMErrorValid of DataInt8
-		m_routeMatchSegs of Array_RouteMMSeg
+	struct ADAS_strt_ParkingHMIInfo{
+		m_ApaCorridor_left of ADAS_arr_TrajectoryPoint
+		m_ApaCorridor_right of ADAS_arr_TrajectoryPoint
+		m_RemainingPercentage of ADAS_enum_Percent
+		m_PlannedPath of ADAS_strt_PlannedPath
+		m_Occ_point of ADAS_arr_OccPoint
 	}
-	typedef Enum_RouteMMStatus of uint8_t
-	typedef Enum_RouteMMError of uint8_t
-	typedef Array_RouteMMSeg of vector<Struct_RouteMMSeg>
-	struct Struct_RouteMMSeg{
-		m_startMatchedLinkIdx of DataUint32
-		m_startShapePointIdx of DataUint32
-		m_startMatchedPoint of Struct_GeoPos2D
-		m_endMatchedLinkIdx of DataUint32
-		m_endShapePointIdx of DataUint32
-		m_endMatchedPoint of Struct_GeoPos2D
-		m_segLength of DataUint32
+	struct ADAS_strt_PlannedPath{
+		m_Planned_path_0 of ADAS_arr_TrajectoryPoint
+		m_Planned_path_1 of ADAS_arr_TrajectoryPoint
+		m_Planned_path_2 of ADAS_arr_TrajectoryPoint
+		m_Planned_path_3 of ADAS_arr_TrajectoryPoint
+		m_Planned_path_4 of ADAS_arr_TrajectoryPoint
 	}
-	typedef Array_RenderData of vector<DataUint8>
-	struct ADAS_strt_SDmapInfo{
-		m_NavigationSts of ICC_enum_NavigationSts
-		m_NavigationCountryID of ICC_enum_NaviCountryID
-		m_NavigationCurrenrtRoadType of ICC_enum_NaviRoadType
-		m_NaviRampOutDistance of ICC_val_Distance
-		m_NaviIntervalCameraInfo of ICC_arr_NaviIntervalCameraInfo
-		m_NaviCameraRes of ICC_arr_NaviCameraRes
-		m_NaviCruiseFacilityInfo of ICC_arr_NaviCruiseFacilityInfo
-		m_NaviRoadSpeed of ICC_enum_SpeedLimitValue
-		m_WeatherInfo of ICC_arr_WeatherInfo
-		m_TrafficJamInfo of ICC_arr_TrafficJamInfo
+	typedef ADAS_enum_Percent of uint8_t
+	typedef ADAS_arr_OccPoint of vector<ADAS_strt_OccPoint>
+	struct ADAS_strt_OccPoint{
+		m_Coordinate_X of Gen_val_Coordinate_X
+		m_Coordinate_Y of Gen_val_Coordinate_Y
 	}
-	typedef ICC_arr_NaviCameraRes of vector<ICC_strt_NaviIntervalCameraInfo1>
-	struct ICC_strt_NaviIntervalCameraInfo1{
-		m_NavigationSubCameraExtType of ICC_enum_SubCameraExtType
-		m_NavigationCameraDistance of ICC_val_Distance
-	}
-	typedef ICC_enum_NavigationSts of uint8_t
-	typedef ICC_enum_NaviCountryID of uint8_t
-	typedef ICC_enum_NaviRoadType of uint8_t
-	typedef ICC_val_Distance of float
-	typedef ICC_arr_NaviIntervalCameraInfo of vector<ICC_strt_NaviIntervalCameraInfo>
-	struct ICC_strt_NaviIntervalCameraInfo{
-		m_NavigationSpeedLimitValue of ICC_enum_SpeedLimitValue
-		m_NavigationSpeedLimitUnit of ICC_enum_SpeedLimitUnit
-		m_NavigationCameraDistanceEnd of ICC_val_Distance
-	}
-	typedef ICC_enum_SpeedLimitValue of uint8_t
-	typedef ICC_enum_SpeedLimitUnit of uint8_t
-	typedef ICC_enum_SubCameraExtType of int8_t
-	typedef ICC_arr_NaviCruiseFacilityInfo of vector<ICC_strt_NaviCruiseFacilityInfo>
-	struct ICC_strt_NaviCruiseFacilityInfo{
-		m_CameraDistance of ICC_val_Distance
-		m_CruiseFacilityType of ICC_enum_CruiseFacilityType
-		m_CruiseSpeedLimitValue of ICC_enum_SpeedLimitValue
-		m_CruiseSpeedLimitUnit of ICC_enum_SpeedLimitUnit
-	}
-	typedef ICC_enum_CruiseFacilityType of int8_t
-	typedef ICC_arr_WeatherInfo of vector<ICC_strt_WeatherInfo>
-	struct ICC_strt_WeatherInfo{
-		m_WeatherID of ICC_enum_WeatherID
-		m_WeatherDistance of ICC_val_Distance
-	}
-	typedef ICC_enum_WeatherID of uint16_t
-	typedef ICC_arr_TrafficJamInfo of vector<ICC_strt_TrafficJamInfo>
-	struct ICC_strt_TrafficJamInfo{
-		m_JamID of ICC_val_ID
-		m_TimeOfSeconds of ICC_val_Time
-		m_RemianDistance of ICC_val_Distance
-		m_NaviCongestionDetailInfo of ICC_arr_NaviCongestionDetailInfo
-		m_NaviCongestionExtend of ICC_str_NaviCongestionExtend
-	}
-	typedef ICC_arr_NaviCongestionDetailInfo of vector<ICC_strt_NaviCongestionDetailInfo>
-	struct ICC_strt_NaviCongestionDetailInfo{
-		m_scopeFlag of ICC_boolean_scopeFlag
-		m_CongestionStatus of ICC_enum_CongestionStatus
-		m_beginExactPoint of ICC_Navi_GpsPoint
-		m_endExactPoint of ICC_Navi_GpsPoint
-	}
-	struct ICC_str_NaviCongestionExtend{
-		m_cause of ICC_enum_Cause
-		m_trend of ICC_enum_Trend
-	}
-	typedef ICC_val_ID of uint16_t
-	typedef ICC_val_Time of uint32_t
-	typedef ICC_boolean_scopeFlag of uint8_t
-	typedef ICC_enum_CongestionStatus of uint8_t
-	struct ICC_Navi_GpsPoint{
-		m_Longitude of ICC_Navi_Longitude
-		m_Latitude of ICC_Navi_Latitude
-	}
-	typedef ICC_Navi_Longitude of float
-	typedef ICC_Navi_Latitude of float
-	typedef ICC_enum_Cause of uint8_t
-	typedef ICC_enum_Trend of uint8_t
-	struct ADAS_strt_EgoFusionPose{
-		m_longitude of ADAS_val_longitude
-		m_latitude of ADAS_val_latitude
-		m_altitude of ADAS_val_altitude
-		m_heading of ADAS_val_heading
-		m_vehicleSpeed of ADAS_ego_vehicleSpd
-		m_FusionlocalizationSD of ADAS_val_StandardDeviation
-		m_altitudeSD of ADAS_val_StandardDeviation
-		m_headingSD of ADAS_val_StandardDeviation
-		m_vehicleSpeedSD of ADAS_val_StandardDeviation
-		m_timestampmSec of ADAS_val_timestampmSec
-	}
-	typedef ADAS_val_longitude of double
-	typedef ADAS_val_latitude of double
-	typedef ADAS_val_altitude of float
-	typedef ADAS_val_heading of float
-	typedef ADAS_ego_vehicleSpd of float
-	typedef ADAS_val_timestampmSec of float
-	typedef ADAS_val_StandardDeviation of float
-	struct ADAS_strt_HPATrainingPathInfo{
-		m_HpaTrainingPathID of Gen_val_ID
-		m_TrainingPathName of ADAS_string_PathName
-		m_HPAtrainingPathCurrentDist of ADAS_val_ParkingDist
-		m_TrainingPathLength of ADAS_val_ParkingDist
-		m_TrainingLinePoint of ADAS_arr_PathPoint
-		m_HPATrainingPathSlotInfo of ADAS_arr_HPAPathslot
-		m_HPASpeedBumpInfo of ADAS_arr_HPASpeedBumpInfo
-		m_TrainingPathLabel of ADAS_enum_PathLabel
-	}
-	struct ADAS_strt_HPARepalyPathInfo{
-		m_HpaReplayPathID of Gen_val_ID
-		m_ReplayPathName of ADAS_string_PathName
-		m_ReplayDrivingDist of ADAS_val_ParkingDist
-		m_HPARepayRemainingDist of ADAS_val_ParkingDist
-		m_ReplayLinePoint of ADAS_arr_PathPoint
-		m_HPAReplayPathSlotInfo of ADAS_arr_HPAPathslot
-		m_HPASpeedBumpInfo of ADAS_arr_HPASpeedBumpInfo
-		m_ReplayPathLabel of ADAS_enum_PathLabel
-		m_HpaEndPos of ADAS_strt_HpaEndPos
-	}
-	typedef ADAS_arr_HPASpeedBumpInfo of vector<ADAS_strt_SpeedBumpInfo>
-	struct ADAS_strt_SpeedBumpInfo{
-		m_SpeedBumpId of Gen_val_ID
-		m_SpeedBumpPoseX of Gen_val_Coordinate_X
-		m_SpeedBumpPoseY of Gen_val_Coordinate_Y
-		m_SpeedBumpPoseZ of Gen_val_Coordinate_Z
-		m_SpeedBumpLength of Gen_val_Length
-		m_SpeedBumpWidth of Gen_val_Width
-		m_SpeedBumpHeight of Gen_val_Height
-	}
-	struct ADAS_strt_HpaEndPos{
-		m_EndPosCenterPoint of ADAS_strt_SlotPoint
-		m_EndSlotPoint0Top1 of ADAS_strt_SlotPoint
-		m_EndSlotPoint1Top2 of ADAS_strt_SlotPoint
-		m_EndSlotPoint2Bottom1 of ADAS_strt_SlotPoint
-		m_EndSlotPoint3Bottom2 of ADAS_strt_SlotPoint
-	}
-	struct Struct_NOA_SDMapPosInfo{
-		m_Posn_MsgType of ADAS_MsgType
-		m_Posn_CycCnt of ADAS_Posn_CycCnt
-		m_Posn_PathIdx of ADAS_Posn_PathIdx
-		m_Posn_Offset of ADAS_Posn_Offset
-		m_Posn_Idx of ADAS_Posn_Idx
-		m_Posn_Age of ADAS_Posn_Age
-		m_Posn_Spd of ADAS_Posn_Spd
-		m_Posn_Rehead of ADAS_Posn_Rehead
-		m_Posn_PosProbb of ADAS_Posn_PosProbb
-		m_Posn_PosConfdc of ADAS_Posn_PosConfdc
-		m_Posn_CurLane of ADAS_Posn_CurLane
-	}
-	typedef ADAS_MsgType of uint8_t
-	typedef ADAS_Posn_CycCnt of uint8_t
-	typedef ADAS_Posn_PathIdx of uint8_t
-	typedef ADAS_Posn_Offset of uint16_t
-	typedef ADAS_Posn_Idx of uint8_t
-	typedef ADAS_Posn_Age of uint16_t
-	typedef ADAS_Posn_Spd of uint16_t
-	typedef ADAS_Posn_Rehead of uint8_t
-	typedef ADAS_Posn_PosProbb of uint8_t
-	typedef ADAS_Posn_PosConfdc of uint8_t
-	typedef ADAS_Posn_CurLane of uint8_t
-	struct Struct_NOA_SDMapStubInfo{
-		m_Stub_MsgType of ADAS_MsgType
-		m_Stub_CycCnt of ADAS_Stub_CycCnt
-		m_Stub_PathIdx of ADAS_Stub_PathIdx
-		m_Stub_Offset of ADAS_Stub_Offset
-		m_Stub_Update of ADAS_Stub_Update
-		m_Stub_SubPathIdx of ADAS_Stub_SubPathIdx
-		m_Stub_TurnAngl of ADAS_Stub_TurnAngl
-		m_Stub_RelProbb of ADAS_Stub_RelProbb
-		m_Stub_FuncRoadClass of ADAS_Stub_FuncRoadClass
-		m_Stub_FormOfWay of ADAS_Stub_FormOfWay
-		m_Stub_NumOfLaneDrvDir of ADAS_Stub_NumOfLaneDrvDir
-		m_Stub_NumOfLaneOppDir of ADAS_Stub_NumOfLaneOppDir
-		m_Stub_CmplxInsct of ADAS_Stub_CmplxInsct
-		m_Stub_PartOfCalcRoute of ADAS_Stub_PartOfCalcRoute
-		m_Stub_LastStub of ADAS_Stub_LastStub
-	}
-	typedef ADAS_Stub_CycCnt of uint8_t
-	typedef ADAS_Stub_PathIdx of uint8_t
-	typedef ADAS_Stub_Offset of uint16_t
-	typedef ADAS_Stub_Update of uint8_t
-	typedef ADAS_Stub_SubPathIdx of uint8_t
-	typedef ADAS_Stub_TurnAngl of uint8_t
-	typedef ADAS_Stub_RelProbb of uint8_t
-	typedef ADAS_Stub_FuncRoadClass of uint8_t
-	typedef ADAS_Stub_FormOfWay of uint8_t
-	typedef ADAS_Stub_NumOfLaneDrvDir of uint8_t
-	typedef ADAS_Stub_NumOfLaneOppDir of uint8_t
-	typedef ADAS_Stub_CmplxInsct of uint8_t
-	typedef ADAS_Stub_PartOfCalcRoute of uint8_t
-	typedef ADAS_Stub_LastStub of uint8_t
-	struct Struct_NOA_SDMapSegmentInfo{
-		m_Seg_MsgType of ADAS_MsgType
-		m_Seg_CycCnt of ADAS_Seg_CycCnt
-		m_Seg_PathIdx of ADAS_Seg_PathIdx
-		m_Seg_Offset of ADAS_Seg_Offset
-		m_Seg_Update of ADAS_Seg_Update
-		m_Seg_FuncRoadClass of ADAS_Seg_FuncRoadClass
-		m_Seg_FormOfWay of ADAS_Seg_FormOfWay
-		m_Seg_EffSpdLmt of ADAS_Seg_EffSpdLmt
-		m_Seg_EffSpdLmtType of ADAS_Seg_EffSpdLmtType
-		m_Seg_NumOfLaneDrvDir of ADAS_Seg_NumOfLaneDrvDir
-		m_Seg_NumOfLaneOppDir of ADAS_Seg_NumOfLaneOppDir
-		m_Seg_Tunnel of ADAS_Seg_Tunnel
-		m_Seg_Bridge of ADAS_Seg_Bridge
-		m_Seg_DividedRoad of ADAS_Seg_DividedRoad
-		m_Seg_BuildUpArea of ADAS_Seg_BuildUpArea
-		m_Seg_CmplxInsct of ADAS_Seg_CmplxInsct
-		m_Seg_RelProbb of ADAS_Seg_RelProbb
-		m_Seg_PartOfCalcRoute of ADAS_Seg_PartOfCalcRoute
-	}
-	typedef ADAS_Seg_CycCnt of uint8_t
-	typedef ADAS_Seg_PathIdx of uint8_t
-	typedef ADAS_Seg_Offset of uint16_t
-	typedef ADAS_Seg_Update of uint8_t
-	typedef ADAS_Seg_FuncRoadClass of uint8_t
-	typedef ADAS_Seg_FormOfWay of uint8_t
-	typedef ADAS_Seg_EffSpdLmt of uint8_t
-	typedef ADAS_Seg_EffSpdLmtType of uint8_t
-	typedef ADAS_Seg_NumOfLaneDrvDir of uint8_t
-	typedef ADAS_Seg_NumOfLaneOppDir of uint8_t
-	typedef ADAS_Seg_Tunnel of uint8_t
-	typedef ADAS_Seg_Bridge of uint8_t
-	typedef ADAS_Seg_DividedRoad of uint8_t
-	typedef ADAS_Seg_BuildUpArea of uint8_t
-	typedef ADAS_Seg_CmplxInsct of uint8_t
-	typedef ADAS_Seg_RelProbb of uint8_t
-	typedef ADAS_Seg_PartOfCalcRoute of uint8_t
-	struct Struct_NOA_SDMapShortInfo{
-		m_ProfShort_MsgType of ADAS_MsgType
-		m_ProfShort_CycCnt of ADAS_ProfShort_CycCnt
-		m_ProfShort_PathIdx of ADAS_ProfShort_PathIdx
-		m_ProfShort_Offset of ADAS_ProfShort_Offset
-		m_ProfShort_Update of ADAS_ProfShort_Update
-		m_ProfShort_ProfType of ADAS_ProfShort_ProfType
-		m_ProfShort_CtrlPoint of ADAS_ProfShort_CtrlPoint
-		m_ProfShort_Value0 of ADAS_ProfShort_Value0
-		m_ProfShort_Dist1 of ADAS_ProfShort_Dist1
-		m_ProfShort_Value1 of ADAS_ProfShort_Value1
-		m_ProfShort_AccurClass of ADAS_ProfShort_AccurClass
-	}
-	typedef ADAS_ProfShort_CycCnt of uint8_t
-	typedef ADAS_ProfShort_PathIdx of uint8_t
-	typedef ADAS_ProfShort_Offset of uint16_t
-	typedef ADAS_ProfShort_Update of uint8_t
-	typedef ADAS_ProfShort_ProfType of uint8_t
-	typedef ADAS_ProfShort_CtrlPoint of uint8_t
-	typedef ADAS_ProfShort_Value0 of uint16_t
-	typedef ADAS_ProfShort_Dist1 of uint16_t
-	typedef ADAS_ProfShort_Value1 of uint16_t
-	typedef ADAS_ProfShort_AccurClass of uint8_t
-	struct Struct_NOA_SDMapLongInfo{
-		m_ProfLong_MsgType of ADAS_MsgType
-		m_ProfLong_CycCnt of ADAS_ProfLong_CycCnt
-		m_ProfLong_PathIdx of ADAS_ProfLong_PathIdx
-		m_ProfLong_Offset of ADAS_ProfLong_Offset
-		m_ProfLong_Update of ADAS_ProfLong_Update
-		m_ProfLong_ProfType of ADAS_ProfLong_ProfType
-		m_ProfLong_CtrlPoint of ADAS_ProfLong_CtrlPoint
-		m_ProfLong_Value of ADAS_ProfLong_Value
-	}
-	typedef ADAS_ProfLong_CycCnt of uint8_t
-	typedef ADAS_ProfLong_PathIdx of uint8_t
-	typedef ADAS_ProfLong_Offset of uint16_t
-	typedef ADAS_ProfLong_Update of uint8_t
-	typedef ADAS_ProfLong_ProfType of uint8_t
-	typedef ADAS_ProfLong_CtrlPoint of uint8_t
-	typedef ADAS_ProfLong_Value of uint32_t
-	struct Struct_NOA_SDMapMetaInfo{
-		m_Meta_MsgType of ADAS_MsgType
-		m_Meta_CycCnt of ADAS_Meta_CycCnt
-		m_Meta_CountryCode of ADAS_Meta_CountryCode
-		m_Meta_RegionCode of ADAS_Meta_RegionCode
-		m_Meta_DrvSide of ADAS_Meta_DrvSide
-		m_Meta_SpdUnits of ADAS_Meta_SpdUnits
-		m_Meta_ProtVer_Major of ADAS_Meta_ProtVer_Major
-		m_Meta_ProtVer_Minor of ADAS_Meta_ProtVer_Minor
-		m_Meta_ProtVer_MinorSub of ADAS_Meta_ProtVer_MinorSub
-		m_Meta_HwVer of ADAS_Meta_HwVer
-		m_Meta_MapProvider of ADAS_Meta_MapProvider
-		m_Meta_MapVerYear of ADAS_Meta_MapVerYear
-		m_Meta_MapVerQtr of ADAS_Meta_MapVerQtr
-	}
-	typedef ADAS_Meta_CycCnt of uint8_t
-	typedef ADAS_Meta_CountryCode of uint8_t
-	typedef ADAS_Meta_RegionCode of uint16_t
-	typedef ADAS_Meta_DrvSide of uint8_t
-	typedef ADAS_Meta_SpdUnits of uint8_t
-	typedef ADAS_Meta_ProtVer_Major of uint8_t
-	typedef ADAS_Meta_ProtVer_Minor of uint8_t
-	typedef ADAS_Meta_ProtVer_MinorSub of uint8_t
-	typedef ADAS_Meta_HwVer of uint16_t
-	typedef ADAS_Meta_MapProvider of uint8_t
-	typedef ADAS_Meta_MapVerYear of uint8_t
-	typedef ADAS_Meta_MapVerQtr of uint8_t
-	typedef ADAS_TurnLightReq of uint8_t
-	typedef ADAS_HighBeamReq of uint8_t
-	struct GetUUIDCodeResponse{
-		m_VehUUIDCode of UUIDCode
-	}
-	typedef UUIDCode of string
-	typedef UUIDCodeRequest of uint8_t
-	typedef UpdateAlmDtcCallerId of uint16_t
-	struct UpdateAlmDtcRecord{
-		m_almDtcEventObjArray of AlmDtcEventObjArray
-		m_updateAlmDtcCallerId of UpdateAlmDtcCallerId
-	}
-	typedef AlmDtcEventObjArray of vector<AlmDtcEventObj>
-	struct AlmDtcEventObj{
-		m_almUnitId of AlmUnitId
-		m_almDtcHighByte of AlmDtcHighByte
-		m_almDtcMiddleByte of AlmDtcMiddleByte
-		m_almDtcLowByte of AlmDtcLowByte
-		m_almDtcStatus of AlmDtcStatus
-	}
-	typedef AlmUnitId of uint16_t
-	typedef AlmDtcHighByte of uint8_t
-	typedef AlmDtcMiddleByte of uint8_t
-	typedef AlmDtcLowByte of uint8_t
-	typedef AlmDtcStatus of uint8_t
-	struct RptCustmEventRecord{
-		m_custmEventCodeArray of CustmEventTypeArray
-		m_updateAlmDtcCallerId of UpdateAlmDtcCallerId
-	}
-	typedef CustmEventTypeArray of vector<CustmEventCode>
-	typedef CustmEventCode of uint32_t
-	typedef AvmCamIntrinsicsData of vector<CamIntrinsicsData>
-	typedef CamIntrinsicsData of uint8_t
-	typedef AvmCamIntrinsicsDataReq of uint8_t
-	typedef SelfClearing of uint8_t
-	struct ADAS_strt_SDmapInfo_international{
-		m_NavSpeedLimitStatus of ICC_enum_NavSpeedLimitStatus
-		m_NavCountryCodeInfo of ICC_enum_NavCountryCodeInfo
-		m_NavCurrRoadType of ICC_enum_NavCurrRoadType
-		m_NavSpeedLimit of ICC_enum_NavSpeedLimit
-		m_NavSpeedLimitUnits of ICC_enum_NavSpeedLimitUnits
-		m_NavSpeedLimitType of ICC_enum_NavSpeedLimitType
-		m_NavRampInfo of ICC_enum_NavRampInfo
-		m_NavRampDistance of Gen_val_unit8
-		m_NavRoundabouts of Gen_val_unit8
-		m_NavJunctions of Gen_val_unit8
-		m_NavWinding of DataUint16
-		m_NavTrafficlights of Gen_val_unit8
-		m_NavRainSpeedLimit of Gen_val_unit8
-		m_NavSnowSpeedLimit of Gen_val_unit8
-		m_NavFogSpeedLimit of Gen_val_unit8
-		m_NavIsTimeSpeedLimit of ICC_enum_NavIsTimeSpeedLimit
-		m_NavTimeSpeedLimit of Gen_val_unit8
-	}
-	typedef ICC_enum_NavSpeedLimitStatus of uint8_t
-	typedef ICC_enum_NavCountryCodeInfo of uint8_t
-	typedef ICC_enum_NavCurrRoadType of uint8_t
-	typedef ICC_enum_NavSpeedLimit of uint8_t
-	typedef ICC_enum_NavSpeedLimitUnits of uint8_t
-	typedef ICC_enum_NavSpeedLimitType of uint8_t
-	typedef ICC_enum_NavRampInfo of uint8_t
-	typedef ICC_enum_NavIsTimeSpeedLimit of uint8_t
-	struct ICC_strt_SDmapLaneInfo{
-		m_BackLane of ICC_arr_BackLane
-		m_FrontLane of ICC_arr_FrontLane
-		m_BackExtenLane of ICC_arr_BackExtenLane
-		m_NaviToNextRoadDist of ICC_val_Distance
-	}
-	typedef ICC_arr_BackLane of vector<ICC_enum_LaneAction>
-	typedef ICC_arr_FrontLane of vector<ICC_enum_LaneAction>
-	typedef ICC_arr_BackExtenLane of vector<ICC_enum_LaneAction>
-	typedef ICC_enum_LaneAction of uint8_t
-	typedef ADAS_RearViewReq of uint8_t
-	typedef CPDClosedWarning of uint8_t
-	typedef CPDEnableStatus of uint8_t
-	interface Enh_Horn namespace rb.camera.service {
-		method RR_Req(in param of HornReq_S, out ret of BCM_ReturnCode_E)
-	}
-	interface Enh_TrunLight namespace rb.camera.service {
-		method RR_Req(in param of TurnLightReq_S, out ret of BCM_ReturnCode_E)
-		method get_LHTrunLightSts(out ret of SwitchSts_E)
-		event EventNtf_LHTrunLightSts of SwitchSts_E
-		method get_RHTrunLightSts(out ret of SwitchSts_E)
-		event EventNtf_RHTrunLightSts of SwitchSts_E
-		method get_DirectionIndLeft(out ret of SwitchSts_E)
-		event EventNtf_DirectionIndLeft of SwitchSts_E
-		method get_DirectionIndRight(out ret of SwitchSts_E)
-		event EventNtf_DirectionIndRight of SwitchSts_E
-		method setFlowLampEnable(in param of FlowLampEnableStatus, out ret of BCM_ReturnCode_E)
-		method getFlowLampEnableStatus(out ret of FlowLampEnableStatus)
-		event EventNotifytFlowLampEnableStatus of FlowLampEnableStatus
-		method get_TrunLightSrc(out ret of TrunSrc_E)
-		event EventNtf_TrunLightSrc of TrunSrc_E
-		method getTrunLightFaults(out ret of LightFaults_E)
-		event EventNotifyTrunLightFaults of LightFaults_E
-		method getLHTurnLiDrvSts(out ret of SwitchSts_E)
-		event EventNotifyLHTurnLiDrvSts of SwitchSts_E
-		method getRHTurnLiDrvSts(out ret of SwitchSts_E)
-		event EventNotifyRHTurnLiDrvSts of SwitchSts_E
-		event EventNotifyCPDClosedWarning of CPDClosedWarning
-		method getCPDEnableStatus(out ret of CPDEnableStatus)
-		event EventNotifyCPDEnableStatus of CPDEnableStatus
-	}
-	interface Enh_PosLamp namespace rb.camera.service {
-		method RR_Req(in param of PosLampReq_S, out ret of BCM_ReturnCode_E)
-		method get_PosLampSts(out ret of SwitchSts_E)
-		event EventNtf_PosLampSt of SwitchSts_E
-		method setPosLampEnable(in param of PosLampEnableStatus, out ret of BCM_ReturnCode_E)
-		method getPosLampEnableStatus(out ret of PosLampEnableStatus)
-		event EventNotifyPosLampEnableStatus of PosLampEnableStatus
-		method getPosLampFaults(out ret of LightFaults_E)
-		event EventNotifyPosLampFaults of LightFaults_E
-	}
-	interface Enh_LowBeam namespace rb.camera.service {
-		method RR_Req(in param of LowBeamReq_S, out ret of BCM_ReturnCode_E)
-		method get_LowBeamSts(out ret of SwitchSts_E)
-		event EventNtf_LowBeamSt of SwitchSts_E
-		method getLowBeamFaults(out ret of LightFaults_E)
-		event EventNotifyLowBeamFaults of LightFaults_E
-	}
-	interface Enh_HighBeam namespace rb.camera.service {
-		method RR_Req(in param of HighBeamReq_S, out ret of BCM_ReturnCode_E)
-		method get_HighBeamSts(out ret of SwitchSts_E)
-		event EventNtf_HighBeamSt of SwitchSts_E
-		method getHighBeamFaults(out ret of LightFaults_E)
-		event EventNotifyHighBeamFaults of LightFaults_E
-		method getHMASwSts(out ret of HMASwSts_E)
-		method SetHMASwSts(in param of HMASwSts_E, out ret of BCM_ReturnCode_E)
-		event EventNotifyHMASwSts of HMASwSts_E
-	}
-	interface Enh_BrkLight namespace rb.camera.service {
-		method RR_Req(in param of BrkLightReq_S, out ret of BCM_ReturnCode_E)
-		method get_BrkLightSts(out ret of SwitchSts_E)
-		event EventNtf_BrkLightSts of SwitchSts_E
-		method getBrkLightFaults(out ret of LightFaults_E)
-		event EventNotifyBrkLightFaults of LightFaults_E
-	}
-	interface Enh_Fog namespace rb.camera.service {
-		method RR_Req(in param of FogReq_S, out ret of BCM_ReturnCode_E)
-		method get_FogSts(out ret of FogSts_E)
-		event EventNtf_FogSts of FogSts_E
-		method getRearFogFaults(out ret of LightFaults_E)
-		event EventNotifyRearFogFaults of LightFaults_E
-		method getTCMRearFogSts(out ret of SwitchSts_E)
-		event EventNotifyTCMRearFogSts of SwitchSts_E
-	}
-	interface Enh_FrontWiper namespace rb.camera.service {
-		method RR_Req(in param of FrontWiperReq_S, out ret of BCM_ReturnCode_E)
-		method get_isWiping(out ret of wiping)
-		event EventNtf_isWiping of wiping
-		method get_ParkStatus(out ret of wiperParkFb)
-		event EventNtf_ParkStatus of wiperParkFb
-		method WiperDisable_Req(in param of WiperDisable, out ret of BCM_ReturnCode_E)
-		event EventNtf_WiperDisableSts of WiperDisable
-	}
-	interface Enh_TurnLightSW namespace rb.camera.service {
-		method getLTurnSWStatus(out ret of TurnLightSWSts_E)
-		event EventNotifyLTurnSWStatus of TurnLightSWSts_E
-		method getRTurnSWStatus(out ret of TurnLightSWSts_E)
-		event EventNotifyRTurnSWStatus of TurnLightSWSts_E
-		method getHazardSWStatus(out ret of TurnLightSWSts_E)
-		event EventNotifyHazardSWStatus of TurnLightSWSts_E
-	}
-	interface BCM_TPMS namespace rb.camera.service {
-		method getSysErr(out ret of TPMS_SysErr)
-		event EventNotifySysErr of TPMS_SysErr
-		method getWarnLampSts(out ret of TPMS_WarnLampSts)
-		event EventNotifyWarnLampSts of TPMS_WarnLampSts
-		method getFLWarnStuc(out ret of TPMS_Warn_S)
-		event EventNotifyFLWarnStuc of TPMS_Warn_S
-		method getFRWarnStuc(out ret of TPMS_Warn_S)
-		event EventNotifyFRWarnStuc of TPMS_Warn_S
-		method getRLWarnStuc(out ret of TPMS_Warn_S)
-		event EventNotifyRLWarnStuc of TPMS_Warn_S
-		method getRRWarnStuc(out ret of TPMS_Warn_S)
-		event EventNotifyRRWarnStuc of TPMS_Warn_S
-		method getFLWarnCANEnum(out ret of TPMS_WarnCAN_E)
-		event EventNotifyFLWarnCANEnum of TPMS_WarnCAN_E
-		method getFRWarnCANEnum(out ret of TPMS_WarnCAN_E)
-		event EventNotifyFRWarnCANEnum of TPMS_WarnCAN_E
-		method getRLWarnCANEnum(out ret of TPMS_WarnCAN_E)
-		event EventNotifyRLWarnCANEnum of TPMS_WarnCAN_E
-		method getRRWarnCANEnum(out ret of TPMS_WarnCAN_E)
-		event EventNotifyRRWarnCANEnum of TPMS_WarnCAN_E
-		method getFLTempCANCelcius(out ret of TPMS_TemVal)
-		event EventNotifyFLTempCANCelcius of TPMS_TemVal
-		method getFRTempCANCelcius(out ret of TPMS_TemVal)
-		event EventNotifyFRTempCANCelcius of TPMS_TemVal
-		method getRLTempCANCelcius(out ret of TPMS_TemVal)
-		event EventNotifyRLTempCANCelcius of TPMS_TemVal
-		method getRRTempCANCelcius(out ret of TPMS_TemVal)
-		event EventNotifyRRTempCANCelcius of TPMS_TemVal
-		method getFLPresCANKPa(out ret of TPMS_PreVal)
-		event EventNotifyFLPresCANKPa of TPMS_PreVal
-		method getFRPresCANKPa(out ret of TPMS_PreVal)
-		event EventNotifyFRPresCANKPa of TPMS_PreVal
-		method getRLPresCANKPa(out ret of TPMS_PreVal)
-		event EventNotifyRLPresCANKPa of TPMS_PreVal
-		method getRRPresCANKPa(out ret of TPMS_PreVal)
-		event EventNotifyRRPresCANKPa of TPMS_PreVal
-		event EventNotifyTestModeSts of TPMS_TestModeSts
-	}
-	interface BCM_Power namespace rb.camera.service {
-		method setEna(in param of Powerenable, out ret of ReturnCode)
-		method getFltSt(out ret of Faultstatus)
-		method getPwrSts(out ret of PowerStatus)
-		method setPowerMode(in param of PowerMode, out ret of ReturnCode)
-		method getPowerMode(out ret of PowerMode)
-		event EventNotifyPwrSts of PowerStatus
-	}
-	interface BCM_RLS_Info namespace rb.camera.service {
-		event EventNotifyRLSInfo of RLSInfo
-		event EventNotifyRLSSt of RLSSt
-		event EventNotifyRLSFltSt of RLSFltSt
-		event EventNotifyRLSCtrlReqInfo of RLSCtrlReqInfo
-	}
-	interface eHMI_GPSTime namespace rb.camera.service {
-		event EventNotifyCurrentTime of CurrentTime
-	}
+
 	interface eHMI_ParkingUI namespace rb.camera.service {
 		event EventNtfParkingFuncModReq of ICC_enum_ParkingFuncModReq
 		event EventNtfApaRpaFcnOperating of ICC_strt_ApaRpaFcnOperating
-		event EventNtfHpaFcnOperating of ICC_strt_HpaFcnOperating
-		event EventNtfVpaFcnOperating of ICC_strt_VpaFcnOperating
-		event EventNtfMraFcnOperating of ICC_enum_MRAOperationId
 		event EventNtfSVSStatus of ADAS_enum_SVSSts
 	}
+
 	interface eHMI_ADASSetting namespace rb.camera.service {
 		event EventNtfADASSettingInfo of ICC_Strt_ADASSettingInfo
 	}
-	interface TMS_Temp_Amb namespace rb.camera.service {
-		event EventNotifyTemp of TMS_Temp
-		event EventNotifyTempError of SensorError
-		event EventNotifyRawTemp of TMS_RawTemp
-		event EventNotifyTempF of TMS_TempF
-	}
-	interface VCU_PRNDGearAct namespace rb.camera.service {
-		event EventNotifyPRNDGearAct of VCUPRNDGearAct
-	}
-	interface DriveMode namespace rb.camera.service {
-		method getDriveModetStatus(out ret of DriveMode_u8)
-		event EventNotifyDriveModeStatus of DriveMode_u8
-		method getFailureRemind(out ret of FailureRemind)
-		event EventNotifyFailureRemind of FailureRemind
-		method getPropulsionMode(out ret of PropulsionMode)
-		event EventNotifyPropulsionModeStatus of PropulsionMode
-		method getSteeringModeMode(out ret of SteeringMode)
-		event EventNotifySteeringModeStatus of SteeringMode
-		method getSuspensionDamping(out ret of SuspensionDamping)
-		event EventNotifySuspensionDamping of SuspensionDamping
-		method getSuspensionHeight(out ret of SuspensionHeight)
-		event EventNotifySuspensionHeight of SuspensionHeight
-		method getESPMode(out ret of ESPMode)
-		event EventNotifyESPMode of ESPMode
-		method getAirconditionMode(out ret of AirconditionMode)
-		event EventNotifyAirconditionMode of AirconditionMode
-		method getBrakePedalFeelMode(out ret of BrakePedalFeel)
-		event EventNotifyBrakePedalFeelMode of BrakePedalFeel
-		event EventNotifySetBrakePedalFeelMode of BrakePedalFeel
-	}
-	interface VCU_ACU_Sts namespace rb.camera.service {
-		event EventNotifyLateralAcceleration of ACULateralAcceleration
-		event EventNotifyLongitudinalAcceleration of ACULongitudinalAcceleration
-		event EventNotifyYawRate of ACUYawRate
-		event EventNotifyCrashOutputSts of ACUCrashOutputSts
-	}
-	interface TBOX_SystemInfo namespace rb.camera.service {
-		method RR_TBoxVersionInfo(out ret of Struct_TBOXVersionInfo)
-		method RR_BleModuleInfo(out ret of Struct_BleModuleInfo)
-		method RR_VIN(out ret of StrVar_VIN)
-		method RR_SIMCardinfo(out ret of Struct_SIMCardinfo)
-		method RR_IMEIInfo(out ret of StrVar_IMEIInfo)
-		event EventEvent_NetworkStatus of Struct_NetworkStatus
-		method RR_CallNumberList(out ret of ArrFix_CallNumberList)
-		method RR_WorkModel(out ret of Enum_WorkModel)
-		method RR_CertificateIssuedMark(out ret of Struct_CertificateIssuedMark)
-		method RR_SetCallNumber(in param of Struct_SetCallNumber1, out ret of Struct_SetCallNumber2)
-		method RR_Cellinfo(out ret of Struct_Cellinfo)
-		method RR_VehicleDiag(out ret of Enum_VehicleDiag)
-		event EventEvent_VehicleDiagStatus of Struct_VehicleDiagStatus
-		method RR_CurrenMonthTalkTime(out ret of Struct_CurrenMonthTalkTime)
-		method RR_TSPConnectionState(out ret of Enum_TSPConnectionState)
-		method RR_MicState(out ret of Enum_MicState)
-		method RR_ECUVersion(out ret of Struct_ECUVersion)
-		method RR_CanConfig(out ret of StrVar_CanConfig)
-		method RR_KL15State(out ret of Enum_KL15State)
-		method RR_SPKState(out ret of Enum_SPKState)
-		method RR_AntState(out ret of Enum_AntState)
-		method RR_SimCardRegistraionSts(out ret of Enum_SimCardRegistraionStatus)
-		event EventEvent_SimCardRegistraionSts of Enum_SimCardRegistraionStatus
-	}
-	interface DMS_DriverMonitor namespace rb.camera.service {
-		event EventNotifyDMSMonitorSts of DMSMonitorSts
-		event EventNotifyDMSEleRearViewMirror of DMS_EleRearViewMirror
-		method getDMSEleRearViewMirror(out ret of DMS_EleRearViewMirror)
-	}
-	interface VehEgyMng namespace rb.camera.service {
-		event EventNotifyMilgCalcn of VehEgyMng_MilgCalcn
-	}
-	interface ICC_OutService namespace rb.camera.service {
-		event EventNotifyspeedCalcn of VehEgyMng_speedCalcn
-		event EventNotifyTotalodometerbackupEnable of TotalodometerbackupEnable
-		event EventNotifyVINcode of ICCVINCode
-		event EventNotifyDriveInfo_ON of DriveInfo_ON
-		event EventNotifySelfClearing of SelfClearing
-	}
-	interface ICC_Aom namespace rb.camera.service {
-		method GetRenderDBInfo(in param of Array_DataType, out ret of Array_RenderData)
-		event EventNotifyADCC_Command of Enum_AomCommand
-	}
-	interface ICC_SDmapInfo namespace rb.camera.service {
-		event EventNtfSDmapInfo of ADAS_strt_SDmapInfo
-		event EventNotifyNOA_SDMapPosInfo of Struct_NOA_SDMapPosInfo
-		event EventNotifyNOA_SDMapStubInfo of Struct_NOA_SDMapStubInfo
-		event EventNotifyNOA_SDMapSegmentInfo of Struct_NOA_SDMapSegmentInfo
-		event EventNotifyNOA_SDMapShortInfo of Struct_NOA_SDMapShortInfo
-		event EventNotifyNOA_SDMapLongInfo of Struct_NOA_SDMapLongInfo
-		event EventNotifyNOA_SDMapMetaInfo of Struct_NOA_SDMapMetaInfo
-		event EventNtfSDmapInfo_international of ADAS_strt_SDmapInfo_international
-		event EventNtfSDmapLaneInfo of ICC_strt_SDmapLaneInfo
-	}
-	interface VFAC namespace rb.camera.service {
-		method RR_GetSimpleFuncStatus(in param of VFAC_AppGroupID, out ret of VFAC_SimpleFuncStatus)
-	}
-	interface EMS_LVBatt_1 namespace rb.camera.service {
-		method getSOC(in param of EMS_RrInpPara, out ret of EMS_Percent)
-		method getSOE(in param of EMS_RrInpPara, out ret of EMS_Wh)
-		method getSOH(in param of EMS_RrInpPara, out ret of EMS_Percent)
-		event EventNotifySOC of EMS_Percent
-		event EventNotifySOE of EMS_LvBattAccuStat
-		event EventNotifySOH of EMS_Percent
-		method setLowSocThrd(in param of EMS_Percent, out ret of EMS_ReturnCode)
-		event EventNotifyAlarm of EMS_LvBattAlarmEvent
-		method getAccuStat(in param of EMS_RrInpPara, out ret of EMS_LvBattAccuStat)
-		method getVolt(in param of EMS_RrInpPara, out ret of EMS_LvVoltage)
-		event EventNotifyVolt of EMS_LvVoltage
-	}
-	interface EMS_LVBatt_2 namespace rb.camera.service {
-		method getSOC(in param of EMS_RrInpPara, out ret of EMS_Percent)
-		method getSOE(in param of EMS_RrInpPara, out ret of EMS_Wh)
-		method getSOH(in param of EMS_RrInpPara, out ret of EMS_Percent)
-		event EventNotifySOC of EMS_Percent
-		event EventNotifySOE of EMS_LvBattAccuStat
-		event EventNotifySOH of EMS_Percent
-		method setLowSocThrd(in param of EMS_Percent, out ret of EMS_ReturnCode)
-		event EventNotifyAlarm of EMS_LvBattAlarmEvent
-		method getAccuStat(in param of EMS_RrInpPara, out ret of EMS_LvBattAccuStat)
-		method getVolt(in param of EMS_RrInpPara, out ret of EMS_LvVoltage)
-		event EventNotifyVolt of EMS_LvVoltage
-	}
+
 	interface ADCC_DrivingHmiEnv namespace rb.camera.service {
-		event EventNtfDynamicObjectList of ADAS_arr_DynamicObjects
-		event EventNtfStaticObjectList of ADAS_arr_StaticObjects
-		event EventNtfLaneLineList of ADAS_arr_LaneLineData
-		event EventNtfEgoFusionPose of ADAS_strt_EgoFusionPose
+		event EventNtfDynamicObjectList_Drvg of ADAS_arr_DynamicObjects
+		event EventNtfLaneLineListt_Drvg of ADAS_arr_LaneLineData
+		event EventNtfRoadMarkerList of ADAS_arr_RoadMarker
 	}
+
 	interface ADCC_SensorInfo namespace rb.camera.service {
-		method getAvmCamIntrinsics(in param of AvmCamIntrinsicsDataReq, out ret of AvmCamIntrinsicsData)
 		event EventNtfSensorSt of ADAS_strt_SensorSt
-	} 
-	interface ADCC_DrivingFuncInfo namespace rb.camera.service {
-		event EventNtfTrafficSign of ADAS_strt_TrafficSign
-		event EventNtfISLIInfo of ADAS_strt_ISLIInfo
-		event EventNtfACCInfo of ADAS_strt_ACCInfo
-		event EventNtfALCInfo of ADAS_strt_ALCInfo
-		event EventNtfICAInfo of ADAS_strt_ICAInfo
-		event EventNtfIntelligentEvasionInfo of ADAS_strt_IntelligentEvasionInfo
-		event EventNtfHNOPfunctionInfo of ADAS_strt_HNOPfunctionInfo
-		event EventNtfUNOPfunctionInfo of ADAS_strt_UNOPfunctionInfo
-		event EventNtfHodDmsInfo of ADAS_strt_HodDmsInfo
-		event EventNtfLSSInfo of ADAS_strt_LSSInfo
-		event EventNtfESSInfo of ADAS_strt_ESSInfo
-		event EventNtfDAIInfo of ADAS_strt_DAIInfo
-		event EventNtfNRAInfo of ADAS_struct_NRAInfo
 	}
+
+	interface ADCC_DrivingFuncInfo namespace rb.camera.service {
+		event EventNtfTrafficSign_Drvg of ADAS_strt_TrafficSign
+		event EventNtfISLIInfo_Drvg of ADAS_strt_ISLIInfo
+		event EventNtfACCInfo_Drvg of ADAS_strt_ACCInfo
+		event EventNtfALCInfo_Drvg of ADAS_strt_ALCInfo
+		event EventNtfICAInfo_Drvg of ADAS_strt_ICAInfo
+		event EventNtfIntelligentEvasionInfo_Drvg of ADAS_strt_IntelligentEvasionInfo
+		event EventNtfHodDmsInfo_Drvg of ADAS_strt_HodDmsInfo
+		event EventNtfLSSInfo_Drvg of ADAS_strt_LSSInfo
+		event EventNtfIHCInfo_Drvg of ADAS_strt_IHCInfo
+	}
+
 	interface ADCC_ParkingFuncInfo namespace rb.camera.service {
 		event EventNtfParkingGenaralInfo of ADAS_strt_ParkingGenaralInfo
 		event EventNtfAPARPAInfo of ADAS_strt_APARPAInfo
-		event EventNtfAdvanceParkingInfo of ADAS_strt_AdvanceParkingInfo
-		event EventNtfHPAPathDetail of ADAS_arr_HPAPathDetail
-		event EventNtfHPATrainigPathInfo of ADAS_strt_HPATrainingPathInfo
-		event EventNtfVPASelfBuildMapDate of ADAS_strt_VPASelfBuildMapDate
-		event EventNtfMRAInfo of ADAS_strt_MRAInfo
-		event EventNtfMEBInfo of ADAS_enum_MEBSts
-		event EventNtfMAAInfo of ADAS_enum_MAASts
-		event EventNtfHPARepalyPathInfo of ADAS_strt_HPARepalyPathInfo
+		event EventNtfParkingHMIInfo of ADAS_strt_ParkingHMIInfo
 	}
+
 	interface ADCC_ParkingHmiEnv namespace rb.camera.service {
-		event EventNtfDynamicObjectList of ADAS_arr_ParkingDynamicObjects
-		event EventNtfStaticObjectList of ADAS_arr_ParkingStaticObjects
-		event EventNtfParkingSlot of ADAS_arr_ParkingSlot
+		event EventNtfDynamicObjectList_Prkg of ADAS_arr_ParkingDynamicObjects
+		event EventNtfStaticObjectList_Prkg of ADAS_arr_ParkingStaticObjects
+		event EventNtfParkingSlot_Prkg of ADAS_arr_ParkingSlot
 	}
-	interface ADCC_AomMMSt namespace rb.camera.service {
-		event EventNotifyExtMMResWLnk of Struct_ExtMMResWLnk
-	}
-	interface ADCC_AomDB namespace rb.camera.service {
-		method GetPackageData(in param of Array_DataType, out ret of Array_Data)
-	}
-	interface ADCC_RtMM namespace rb.camera.service {
-		event EventNotifyRtMatchRes of Struct_RouteMatchingResult
-	}
-	interface ADAS_PowerReq namespace rb.camera.service {
-		event EventNotifyADASRpaPowerOFFReq of ADASRpaPowerOFFReq
-		event EventNtfParkingGenaralInfo of ADAS_strt_ParkingGenaralInfo
-		event EventNotifyADAS_TurnLightReq of ADAS_TurnLightReq
-		event EventNotifyADAS_HighBeamReq of ADAS_HighBeamReq
-		event EventNotifyADAS_RearViewReq of ADAS_RearViewReq
-	}
-	interface FCM_UUID namespace rb.camera.service {
-		method GetUUIDCodeResponse(in param of UUIDCodeRequest, out ret of GetUUIDCodeResponse)
-	}
-	interface LCM_ADCC_RawData namespace rb.camera.service {
-		event EventNtfGRawInfo of LCM_Array_GNSSData
-	}
-	interface VHM_Alm namespace rb.camera.service {
-		method updateAlmDtc(in param of UpdateAlmDtcRecord)
-		method rptCustmEvent(in param of RptCustmEventRecord)
-	}
+
 }

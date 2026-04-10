@@ -34,7 +34,7 @@ from das_metamodel import DAS
 # NOT intended to be overwritten, but extendable.
 
 # -- Project information -----------------------------------------------------
-project = "prj-mpu-qnx-gwm"
+project = "prj-mpu-qnx-ppj-fvg4"
 
 # path config
 mpu_repo = str(Path(subprocess.check_output("git rev-parse --show-toplevel".split()).decode().strip()))
@@ -127,7 +127,7 @@ myst_heading_anchors = 4
 needs_build_json = True
 master_doc = "index"
 needs_id_regex = "^[A-Za-z0-9_]{5,}"  # Allow variants to be lowercase
-# Include the cpj-gwm specific docs and symlinked trees Sphinx should see
+# Include the ppj_fvg4-specific docs and symlinked trees Sphinx should see
 include_patterns = [
     "index.rst",
     "doc/**",
@@ -140,10 +140,11 @@ include_patterns = [
     "doc_symlink/tools/sw_int_test/**",
     # Test management artifacts
     "test/test_management/**",
-    # Customer-specific diagnostics, OTA and firewall docs
-    "diag/doc/**",
+    # Customer-specific OTA docs
     "ota/doc/**",
-    "security/firewall/doc/**",
+    "diag/doc/**",
+    "aracom_gw/doc/**",
+
 ]
 
 needs_plus_file_path = str(build_path /"output"/"needs_plus.json")

@@ -45,54 +45,39 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
 
    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
 
-//    if( !request_data.empty() )
-//    {
-//         subFunction          = request_data[0] & 0x7FU; // mask out SPR bit
-//         subfunctionAvailable = true;
-//    }
-//    if( subfunctionAvailable )
-//    {
-//        switch( subFunction )
-//        {
-//         case 0x01:
-//         {
-//            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
-//         }
-//         break;
-//         case 0x02:
-//         {
-//            request_msg.push_back(SID_CONTROL_DTC); //SID for control DTC setting
-//            request_msg.push_back(0x02);
+   if( !request_data.empty() )
+   {
+        subFunction          = request_data[0];
+        subfunctionAvailable = true;
+   }
+   if( subfunctionAvailable )
+   {
+        if(subFunction == 0x01 || subFunction == 0x02)
+        {
+           request_msg.push_back(SID_CONTROL_DTC); //SID for control DTC setting
+           request_msg.push_back(subFunction);
 
-//            std::int32_t result = ipc_request_response(request_msg, response_msg);
-//            if (result > 0 && response_msg[0] == POS_RESP_CONTROL_DTC)
-//            {
-//                 ara::diag::GenericUDSService::OperationOutput output;
-//                 output.responseData = { response_msg[1] };
-
-//                 promise.set_value(output);
-//            }
-//            else
-//            {
-//                promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
-//            }
-//            break;
-//         }
-//         default:
-//         {
-//            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
-//            break;
-//         }
-//         }
-//     }
-//     else
-//     {
-//         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
-//     }
-//     return promise.get_future();
-
-       ara::diag::GenericUDSService::OperationOutput output;
-       promise.set_value(output);
-       return promise.get_future();
+           std::int32_t result = ipc_request_response(request_msg, response_msg);
+           if (result > 0 && response_msg[0] == POS_RESP_CONTROL_DTC)
+           {
+                ara::diag::GenericUDSService::OperationOutput output;
+                output.responseData = { subFunction };
+                promise.set_value(output);
+           }
+           else
+           {
+               promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+           }
+        }
+        else
+        {
+           promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
+        }
+    }
+    else
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
+    }
+    return promise.get_future();
 }
 } // namespace diagapp

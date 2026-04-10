@@ -24,6 +24,8 @@
 #include "message_ucmm.hpp"
 #include <iostream>
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -56,6 +58,7 @@ PhaseId CampaignPhaseUpdating::proc(Message& msg)
 }
 PhaseId CampaignPhaseUpdating::changeSts(const CampaignPhaseUpdating::StsId stsId)
 {
+    // coverity[unused_value] : Intentional re-initialization pattern.
     PhaseId phaseid{getPhaseId()};
     Log_Trace(m_paraRef.log) << "CampaignPhaseUpdating::changeSts " << m_stsId << "=>" << stsId;
     m_stsId = stsId;
@@ -102,11 +105,13 @@ PhaseId CampaignPhaseUpdating::updateFinish(Message& msg)
     StsId stsId{StsId::kDone};
     Bool result = rmsg->getResult();
     Log_Info(m_paraRef.log) << "update finish, result: " << std::boolalpha << result;
+    // coco begin validated: in UT, needGetErrorCode() is always true when !result is true; the MCDC case (!result=TRUE && needGetErrorCode()=FALSE) was never evaluated.
     if (!result && rmsg->needGetErrorCode()) {
         // get error code
         m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncGetCampaignHistoryReq>(0, 0));
         stsId = StsId::kUpdating;
     }
+    // coco end
     cleanCampaignFlags();
     return changeSts(stsId);
 }

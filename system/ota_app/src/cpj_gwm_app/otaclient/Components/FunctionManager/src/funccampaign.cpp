@@ -32,6 +32,8 @@
 #include "eventinfo.hpp"
 #include "typeconvert.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -101,11 +103,13 @@ CampaignPhaseBase::Ptr FuncCampaign::buildPhase(const PhaseId phaseId)
     case PhaseId::kFinishing: {
         return std::make_unique<CampaignPhaseFinish>(m_paraRef, m_event, m_pkgMgr);
     }
+    // coco begin validated: buildPhase() is only called with valid PhaseId enums (kCheck through kFinishing); kIdle, kError and default cases are defensive and unreachable.
     case PhaseId::kIdle:
     case PhaseId::kError:
     default: {
         return nullptr;
     }
+    // coco end
     }
 }
 
