@@ -40,7 +40,7 @@ General Description
 .. req-sw:: Functionality of OTA - OTA General Security - 2.
 	:id: REQ_SW_SYSTEM_SECURITY_OTA_02
 	:da_safety_integrity: QM
-	:derives: CB_276431, CB_507464
+	:derives: CB_276431
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
@@ -102,7 +102,7 @@ OTA Container Signing and verification
 .. req-sw:: Functionality of OTA - OTA Container Certificate and Signature Verification on Target.
 	:id: REQ_SW_SYSTEM_SECURITY_OTA_05
 	:da_safety_integrity: QM
-	:derives: CB_276429, CB_507501
+	:derives: CB_276429
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
@@ -304,7 +304,7 @@ OTA Container Encryption and decryption
 .. req-sw:: Functionality of OTA - Key Management for Decryption
 	:id: REQ_SW_SYSTEM_SECURITY_OTA_14
 	:da_safety_integrity: QM
-	:derives: CB_276430, CB_507501
+	:derives: CB_276430
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
@@ -376,7 +376,7 @@ OTA R-core Image Signing
 .. req-sw:: Functionality of OTA - Image Selection Based on Lifecycle and OHP.
 	:id: REQ_SW_SYSTEM_SECURITY_OTA_17
 	:da_safety_integrity: QM
-	:derives: CB_276431, CB_507493, CB_507491, CB_276459
+	:derives: CB_276431
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
