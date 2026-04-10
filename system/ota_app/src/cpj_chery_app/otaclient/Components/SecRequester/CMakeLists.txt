@@ -77,5 +77,13 @@ target_link_libraries(${SOFTWARE_COMPONENT_NAME} PUBLIC
        crypto
      )
 
+set(QNX_INSTALL_PATH "$ENV{HR_TOP_DIR}/install/etc")
+set(PUB_KEY_FILE "${CMAKE_CURRENT_SOURCE_DIR}/key/rsa_pubkey_test.pem")
+
+add_custom_target(
+    copy_pub_key_file ALL
+    COMMAND ${CMAKE_COMMAND} -E copy ${PUB_KEY_FILE} ${QNX_INSTALL_PATH}/rsa_pubkey.pem
+    COMMENT "Copying rsa_pubkey.pem to ${QNX_INSTALL_PATH}/rsa_pubkey.pem"
+)
 
 message(STATUS ">>>>>>>>>>>>>>>>>>>>>>> Component End ${SOFTWARE_COMPONENT_NAME} <<<<<<<<<<<<<<<<<<<<<<<<<<")
