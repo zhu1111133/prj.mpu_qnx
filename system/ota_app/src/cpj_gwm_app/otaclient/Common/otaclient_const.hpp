@@ -46,13 +46,6 @@ static constexpr UInt16 DID_NUMBER_OF_PROGRAM_ATTEMPTS = 0xF0F1;
 static constexpr UInt16 DID_INSTALLATION_PROGRESS = 0xF0F2;
 static constexpr UInt16 DID_NUMBER_OF_PROGRAM_SUCCESS = 0xF0F3;
 static constexpr UInt16 DID_SW_VERSION = 0x198D;
-/* PRQA S 2313 EOF #RB_DEVIATION_PJ-W3_qacpp_2313 */
-static constexpr UInt16 DID_SOFTWARE_FINGERPRINT_gwm = 0xF0FF; // F184
-static constexpr UInt16 DID_INSTALLATION_PROGRESS_gwm = 0xF1BA; // 0xF0F2
-static constexpr UInt16 DID_SW_VERSION_gwm = 0xF1BC;
-static constexpr UInt16 DID_HW_VERSION = 0xF1BD;
-static constexpr UInt16 DID_DIAGmod_VERSION = 0xF1EF;
-static constexpr UInt16 DID_LOGFILE_INFORMATION = 0xF1BB;
 
 // File paths
 static constexpr Char SW_VERSION_FILE_PATH[] = "/opt/version";

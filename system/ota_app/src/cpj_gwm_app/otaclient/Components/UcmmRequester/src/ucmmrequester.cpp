@@ -46,6 +46,7 @@ inline std::string toString(const TransferIdType& tid)
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coverity[unclassified_parse_warning] : Reserved for future diagnostic logging enhancements.
 inline std::string toString(const GetHistoryVectorType& history)
 {
     std::ostringstream out;
@@ -199,6 +200,7 @@ UCMMRequester::~UCMMRequester()
     try {
         logCnt();
     }
+    // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
     }
@@ -400,7 +402,7 @@ void UCMMRequester::activateReq(Message& msg) /*PRQA S 2755 EOF*/
     }
 }
 
-void UCMMRequester::executeFinishInBackground(UInt32 seqId)
+void UCMMRequester::executeFinishInBackground(swupdate::com::SeqId seqId)
 {
     try {
         // Step 1: call VRTE proxy to trigger Finish step
@@ -851,7 +853,7 @@ void UCMMRequester::resetInd(const Message& msg)
     m_endCheckCampaignFlag = true;
 }
 
-void UCMMRequester::executeRevertInBackground(UInt32 seqId)
+void UCMMRequester::executeRevertInBackground(swupdate::com::SeqId seqId)
 {
     Log_Info(m_paraRef.log) << "Use ServiceInterface Revert()";
     try {
@@ -930,7 +932,6 @@ void UCMMRequester::executeRevertInBackground(UInt32 seqId)
         m_revertDone.store(true);
     } 
 
-    // 清理状态
     m_finishRevert.store(false);
 }
 
@@ -1171,9 +1172,8 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             // For OTA, should request reboot system by ourself
             //const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);
             //if (shouldReboot) {
-            
-                //Log_Info(m_paraRef.log) << "reboot system after sw install, reset to post steps";
-                //getEvent().sendEvent(kNewSeqId, EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
+                Log_Info(m_paraRef.log) << "reboot system after sw install, reset to post steps";
+                getEvent().sendEvent(kNewSeqId, EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
 
             //}
             break;

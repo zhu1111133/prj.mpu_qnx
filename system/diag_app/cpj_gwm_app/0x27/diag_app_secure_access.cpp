@@ -8,29 +8,22 @@
 #include <diag_app_secure_access.h>
 #include "diag_app_ipc.h"
 
+using diagapp::SEC_LEVEL1_SUBFUN_01;
+using diagapp::SEC_LEVEL1_SUBFUN_02;
+using diagapp::SID_SECURITY_ACCESS;
+using diagapp::MAX_RESP_BUFFER_SIZE;
+using diagapp::ARRAY_INDEX_0;
+using diagapp::ARRAY_INDEX_1;
+using diagapp::POS_RESP_SECURITY_ACCESS;
+
 namespace ara {
 namespace diag {
 namespace swc1 {
 
 SecurityAccessAppl::SecurityAccessAppl( ara::core::String context )
-   : SecurityAccessAppl(context,
-                        "PPortPrototype_SecaLvl1",
-                        SEC_LEVEL1_SUBFUN_01,
-                        SEC_LEVEL1_SUBFUN_02)
+   : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl1"))
 {
-}
-
-SecurityAccessAppl::SecurityAccessAppl( ara::core::String context,
-                                        ara::core::String port_prototype,
-                                        uint8_t get_seed_subfunc,
-                                        uint8_t compare_key_subfunc )
-   : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/" + port_prototype)),
-     m_OEMSeed(),
-     m_OEMKey(),
-     m_getSeedSubfunc(get_seed_subfunc),
-     m_compareKeySubfunc(compare_key_subfunc),
-     m_getSeedCalled(0U)
-{
+   m_getSeedCalled = 0U;
 }
 
 SecurityAccessAppl::~SecurityAccessAppl()
@@ -49,7 +42,7 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
 
    m_getSeedCalled = 1U;
 
-   const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_01;//= m_getSeedSubfunc;
+   const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_01;
    std::vector<uint8_t> request_msg;
    
    request_msg.push_back(SID_SECURITY_ACCESS);
@@ -58,7 +51,7 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
    int result = ipc_request_response(request_msg, response_msg);
 
-   m_OEMSeed = {response_msg[2], response_msg[3], response_msg[4], response_msg[5]}; 
+   m_OEMSeed = {response_msg[2], response_msg[3]}; 
 
    ara::core::Span<std::uint8_t> getSeed_output( m_OEMSeed.data(), m_OEMSeed.size() );
    
@@ -91,7 +84,7 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
    else
    {
       // Unlocking the server
-      const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_02;//= m_compareKeySubfunc;
+      const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_02;
       std::vector<uint8_t> request_msg;
       std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
 
@@ -99,8 +92,6 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
       request_msg.push_back(subfunc_to_request);
       request_msg.push_back(key[0]);
       request_msg.push_back(key[1]);
-      request_msg.push_back(key[2]);
-      request_msg.push_back(key[3]);
 
       int result = ipc_request_response(request_msg, response_msg);
 

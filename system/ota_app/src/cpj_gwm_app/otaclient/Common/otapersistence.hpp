@@ -333,18 +333,6 @@ public:
         std::ignore = per->StoreValue(FINGERPRINT, value);
     }
 
-    static String getFingerprintDataF0FF(const Persistence::Ptr& per, const String& defaultValue)
-    {
-        const String FINGERPRINT{"DID_F0FF_FingerPrintDataField"};
-        return per->GetValue(FINGERPRINT, defaultValue);
-    }
-
-    static void setFingerprintDataF0FF(const Persistence::Ptr& per, const String& value)
-    {
-        const String FINGERPRINT{"DID_F0FF_FingerPrintDataField"};
-        std::ignore = per->StoreValue(FINGERPRINT, value);
-    }
-
     static String getPackageHashTemp(const Persistence::Ptr& per, const String& defaultValue)
     {
         const String FLAG{"PackageHashTempField"};
@@ -456,30 +444,34 @@ public:
         return per->GetValue(FLAG, defaultValue);
     }
 
-    // install progress read flow: 100 -> 98 -> reboot -> 100
-    static Bool getInstallProgressRebootedFlag(const Persistence::Ptr& per, Bool defaultValue)
-    {
-        const String FLAG{"InstallProgressRebootedFlagField"};
-        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
-    }
+    // - test for secure boot mode
+    // enum class SecureBootMode : UInt8
+    // {
+    //     NonSecure = 0,
+    //     Secure = 1,
+    //     kInvalid = 0xFF,
+    // };
 
-    static void setInstallProgressRebootedFlag(const Persistence::Ptr& per, Bool value)
+    static UInt8 getSecureBootMode(const Persistence::Ptr& per, UInt8 defaultValue)
     {
-        const String FLAG{"InstallProgressRebootedFlagField"};
-        std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
-    }
-
-    static void setUpdateMD5Data(const Persistence::Ptr& per, const String& value)
-    {
-        const String FLAG{"RID_210_MD5DataField"};
-        std::ignore = per->StoreValue(FLAG, value);
-    }
-
-    static String getUpdateMD5Data(const Persistence::Ptr& per, const String& defaultValue)
-    {
-        const String FLAG{"RID_210_MD5DataField"};
+        const String FLAG{"SecureBoot"};
         return per->GetValue(FLAG, defaultValue);
     }
+
+    // - test for Dummy Security Container
+    // enum class DummySecurityContainer : UInt8
+    // {
+    //     SecurityContainer = 0,
+    //     DummySecurityContainer = 1,
+    //     kInvalid = 0xFF,
+    // };
+
+    static UInt8 getDummySecurityContainer(const Persistence::Ptr& per, UInt8 defaultValue)
+    {
+        const String FLAG{"DummySecurityContainer"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+
 };
 
 }  // namespace otaclient
