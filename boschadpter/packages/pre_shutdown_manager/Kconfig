@@ -1,0 +1,34 @@
+
+menu "pre-shutdown-manager"
+
+config HB_PKG_PRE_SHUTDOWN_MANAGER
+    depends on HB_COMP_VRTES
+    bool "Build package pre_shutdown_manager"
+    default y
+
+config HB_PKG_PRE_SHUTDOWN_MANAGER_USE_REMOTE
+    depends on HB_PKG_PRE_SHUTDOWN_MANAGER
+    bool "Using remote packages"
+    default n
+
+config HB_PKG_PRE_SHUTDOWN_MANAGER_VERSION
+    depends on HB_PKG_PRE_SHUTDOWN_MANAGER
+    string "deb version"
+    default "1.0.0"
+
+config HB_PKG_PRE_SHUTDOWN_MANAGER_DEV_DEB
+    depends on HB_PKG_PRE_SHUTDOWN_MANAGER && !HB_PKG_PRE_SHUTDOWN_MANAGER_USE_REMOTE
+    bool "dev-deb"
+    default y
+
+config HB_PKG_PRE_SHUTDOWN_MANAGER_RUNTIME_DEB
+    depends on HB_PKG_PRE_SHUTDOWN_MANAGER && !HB_PKG_PRE_SHUTDOWN_MANAGER_USE_REMOTE
+    bool "runtime-deb"
+    default y
+
+config HB_PKG_PRE_SHUTDOWN_MANAGER_PATH
+    depends on HB_PKG_PRE_SHUTDOWN_MANAGER && !HB_PKG_PRE_SHUTDOWN_MANAGER_USE_REMOTE
+    string "Path to package pre_shutdown_manager"
+    default "../../boschadpter/packages/pre_shutdown_manager"
+
+endmenu # Shutdown Manager App

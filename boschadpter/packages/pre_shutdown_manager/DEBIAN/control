@@ -1,0 +1,6 @@
+Package: PKG_NAME
+Version: PKG_VERSION
+Depends: PKG_DEPEND
+Architecture: PKG_ARCH
+Maintainer: Rajashekhara.NM@in.bosch.com
+Description: Contains Shutdown Manager Initial Implementation.

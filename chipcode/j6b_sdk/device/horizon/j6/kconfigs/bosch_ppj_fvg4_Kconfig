@@ -18,6 +18,8 @@ source "../../boschadpter/packages/secmanager/Kconfig"
 
 source "../../boschadpter/packages/emmcdvtestapp/Kconfig"
 
+source "../../boschadpter/packages/pre_shutdown_manager/Kconfig"
+
 config HB_COMP_DBG
     bool "Build debug tools"
     default y
