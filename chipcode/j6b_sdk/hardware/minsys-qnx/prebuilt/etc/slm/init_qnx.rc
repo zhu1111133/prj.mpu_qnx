@@ -50,10 +50,10 @@ service mount /etc/init.d/mountall.sh mount
     depend service slog
     depend service secpolpush
 
-service uart1 /sbin/devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x25005000^2,125
-    waitfor /dev/ser1
-    depend service pinctrl
-    type devc_ser8250_dw_t
+###service uart1 /sbin/devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x25005000^2,125
+###    waitfor /dev/ser1
+###    depend service pinctrl
+###    type devc_ser8250_dw_t
 
 
 service mqueue /sbin/mqueue
@@ -167,8 +167,8 @@ service mailbox /system/sbin/mailbox
     type mailbox_t
     id 1001 1001
 
-service devc-pty /system/sbin/devc-pty
-    type devc_pty_t
+###service devc-pty /system/sbin/devc-pty
+###    type devc_pty_t
 
 service rtc /system/sbin/rtc
     type rtc_t

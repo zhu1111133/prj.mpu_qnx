@@ -81,7 +81,7 @@
 
 # Redirect console messages
 [type=link] /bin/sh=/bin/ksh
-[type=link] /dev/console=/dev/ser1
+###[type=link] /dev/console=/dev/ser1
 [type=link] /tmp=/userdata/tmp
 [type=link] /var/log=/tmp
 [type=link] /usr/tmp=/tmp
