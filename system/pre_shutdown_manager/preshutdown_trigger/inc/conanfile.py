@@ -1,20 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-__copyright__ = "Copyright 2024 by Robert Bosch GmbH. All rights reserved."
+__copyright__ = "Copyright 2026 by Robert Bosch GmbH. All rights reserved."
 from conans import ConanFile
 from conan.tools.files import update_conandata
 from conan.tools.scm import Git
 from os.path import join
 
 
-class RbDyAosEventsListConan(ConanFile):
-    name = "rbDyHSWShutdownEvents"
+class PreShutdownEventsConan(ConanFile):
+    name = "preShutdownEvents"
     url = "https://github.boschdevcloud.com/ford-dat3/prj.ford_dat3_csw"
     description = ""
     author = "Robert Bosch GmbH"
     version = "1.0.0"
      # Add necessary settings/options
-    exports_sources = "*rbDyHSWShutdownEvents.h"
+    exports_sources = "*preshutdown_events.h"
     no_copy_source = True
     #settings = "os", "compiler", "build_type", "arch"
 
@@ -25,7 +25,7 @@ class RbDyAosEventsListConan(ConanFile):
         update_conandata(self,{"sources":{"url": scm_url,"commit": scm_commit}})
 
     def package(self):
-        self.copy("rbDyHSWShutdownEvents.h", src ="", dst="inc")
+        self.copy("preshutdown_events.h", src ="", dst="inc")
 
 
     def package_info(self):
