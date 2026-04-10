@@ -7,7 +7,7 @@ The routine control service 0x31 is used by the tester to start, stop, and reque
 The following chapter describes all requirements for `OTA dia routine control service`.
 
 .. req-sw:: RoutineControl service for programming dependency check
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_01
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_01
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -37,7 +37,7 @@ The following chapter describes all requirements for `OTA dia routine control se
             ProgramCounterFail = 0x02, 
 
 .. req-sw:: RoutineControl service for signature verify
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_02
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_02
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -59,7 +59,7 @@ The following chapter describes all requirements for `OTA dia routine control se
       Recv: 71 01 DD 02 00
 
 .. req-sw:: RoutineControl service for software install
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_03
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_03
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -82,7 +82,7 @@ The following chapter describes all requirements for `OTA dia routine control se
       Recv: 71 01 DD 03 00
 
 .. req-sw:: RoutineControl service for diagnostics-Invalid subfunction
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_04
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_04
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -104,7 +104,7 @@ The following chapter describes all requirements for `OTA dia routine control se
 
 
 .. req-sw:: RoutineControl service for diagnostics-Invalid message length
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_05
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_05
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -126,7 +126,7 @@ The following chapter describes all requirements for `OTA dia routine control se
 
 
 .. req-sw:: RoutineControl service for diagnostics : Invalid message length
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_06
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_06
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -148,7 +148,7 @@ The following chapter describes all requirements for `OTA dia routine control se
 
 
 .. req-sw:: RoutineControl service for FOTA status change (RID 02A0)
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_07
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_07
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -229,7 +229,7 @@ The following chapter describes all requirements for `OTA dia routine control se
 
 
 .. req-sw:: RoutineControl service for FOTA system reset (RID 02A4)
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_08
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_08
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -289,7 +289,7 @@ The following chapter describes all requirements for `OTA dia routine control se
 
 
 .. req-sw:: RoutineControl service for switch A/B bank (RID 02A2)
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_09
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_09
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -350,7 +350,7 @@ The following chapter describes all requirements for `OTA dia routine control se
 
 
 .. req-sw:: RoutineControl service for switch boot chain to opposite bank (RID C002)
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_10
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_10
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -414,7 +414,7 @@ The following chapter describes all requirements for `OTA dia routine control se
          - out.bootchain returns "A" or "B"; any other value (empty/unknown) results in RI = 0x21.
 
 .. req-sw:: RoutineControl service for self check / digest verify (RID FF06)
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_11
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_11
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -483,7 +483,7 @@ The following chapter describes all requirements for `OTA dia routine control se
 
 
 .. req-sw:: RoutineControl service for package zip format check (RID C000)
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_12
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_12
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
