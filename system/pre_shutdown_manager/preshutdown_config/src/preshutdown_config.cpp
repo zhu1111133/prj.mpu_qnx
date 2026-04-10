@@ -1,7 +1,7 @@
 //=============================================================================
 //  C O P Y R I G H T
 //-----------------------------------------------------------------------------
-/// @copyright (c) 2022 by Robert Bosch GmbH. All rights reserved.
+/// @copyright (c) 2026 by Robert Bosch GmbH. All rights reserved.
 //
 //  The reproduction, distribution and utilization of this file as
 //  well as the communication of its contents to others without express
@@ -10,33 +10,39 @@
 //  of a patent, utility model or design.
 //=============================================================================
 /// ---------------------------------------------------------------------------
-/// @file rbDyHswShutdownCfg.hpp
+/// @file preshutdown_config.cpp
 /// ---------------------------------------------------------------------------
-/// @brief Private header file for HSW shutdown config library
+/// @brief Source code file for HSW Shutdown config library
 //=============================================================================
 /// List of authors (maybe incomplete due to the right to informational self-
 /// determination) It is not allowed to remove authors except the own name.
-/// @author ESX
+/// @author ENE
 //=============================================================================
+#include "preshutdown_config.hpp"
 
-#ifndef RBDYHSW_SHUTDOWN_HPP
-#define RBDYHSW_SHUTDOWN_HPP
-#include <stdint.h>
-
-#define RBDYSHUTDOWN_CFG_MAX_PROCESS 3u
-#define RBDYSHUTDOWN_CFG_MAX_UMOUNT_PTS 8u
-
-namespace rbdyhswshutdown
+namespace preshutdown
 {
-    class rbdyhswshutdowncfg
-    {
-    public:
-        static const char* rbDyShutDownCfg_UmountPts_ap[RBDYSHUTDOWN_CFG_MAX_UMOUNT_PTS];
-        static const char* rbDyShutDownCfg_ProcessList_ap[RBDYSHUTDOWN_CFG_MAX_PROCESS];
-
-        static const char* rbdyshutdowncfg_getprocesslist(uint8_t index);
-        static const char* rbdyshutdowncfg_getumoutnpts(uint8_t index);
+    const char* preshutdowncfg::preshutdowncfg_UmountPts_ap[PRESHUTDOWN_CFG_MAX_UMOUNT_PTS] = {
     };
-}
 
-#endif /* RBDYHSW_SHUTDOWN_HPP */
+    const char* preshutdowncfg::preshutdowncfg_ProcessList_ap[PRESHUTDOWN_CFG_MAX_PROCESS] = {
+    };
+
+    const char* preshutdowncfg::preshutdowncfg_getprocesslist(uint8_t index)
+    {
+        if (index >= PRESHUTDOWN_CFG_MAX_PROCESS)
+        {
+            return nullptr;
+        }
+        return preshutdowncfg_ProcessList_ap[index];
+    }
+
+    const char* preshutdowncfg::preshutdowncfg_getumountpts(uint8_t index)
+    {
+        if (index >= PRESHUTDOWN_CFG_MAX_UMOUNT_PTS)
+        {
+            return nullptr;
+        }
+        return preshutdowncfg_UmountPts_ap[index];
+    }
+}

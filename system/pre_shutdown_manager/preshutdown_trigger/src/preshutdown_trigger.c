@@ -10,34 +10,34 @@
 //  of a patent, utility model or design.
 //=============================================================================
 /// ---------------------------------------------------------------------------
-/// @file rbDyShutdownTrigger.c
+/// @file preshutdown_trigger.c
 /// ---------------------------------------------------------------------------
 /// @brief Source code file for HSW Shutdown trigger library
 //=============================================================================
 /// List of authors (maybe incomplete due to the right to informational self-
 /// determination) It is not allowed to remove authors except the own name.
-/// @author ESX
+/// @author ENE
 //=============================================================================
-#include "rbDyShutdownTrigger.h"
+#include "preshutdown_trigger.h"
 
-rbDyHSWShutdownTrigger_ten rbDyHSWShutdown_TriggerShutdown(void)
+preShutdownTrigger_ten preShutdown_TriggerShutdown(void)
 {
-    rbDyMessageType_ten smsg = rbDyMessageType_TriggerShutdown_e;
-    rbDyHSWShutdownTrigger_ten rmsg;
-    int coid = name_open(RBDYHSWSHUTDOWN_ATTACH_POINT, 0);
+    preShutdownMessageType_ten smsg = preShutdownMessageType_TriggerShutdown_e;
+    preShutdownTrigger_ten rmsg;
+    int coid = name_open(PRESHUTDOWN_ATTACH_POINT, 0);
     long rcvid = MsgSend(coid, &smsg, sizeof(smsg), &rmsg, sizeof(rmsg));
     if (rcvid == -1)
     {
         (void)slogf(_SLOGC_CHAR_SER, _SLOG_ERROR,  SHUTDOWN_ERROR);
-        rmsg = rbDyHSWShutdownTrigger_IPCFailed_e;
+        rmsg = preShutdownTrigger_IPCFailed_e;
     }
     return rmsg;
 }
 
-rbDyHSWShutdownStatus_ten rbDyHSWShutdown_GetStatus(void) {
-    rbDyMessageType_ten smsg = rbDyMessageType_GetStatus_e;
-    rbDyHSWShutdownStatus_ten rmsg;
-    int coid = name_open(RBDYHSWSHUTDOWN_ATTACH_POINT, 0);
+preShutdownStatus_ten preShutdown_GetStatus(void) {
+    preShutdownMessageType_ten smsg = preShutdownMessageType_GetStatus_e;
+    preShutdownStatus_ten rmsg;
+    int coid = name_open(PRESHUTDOWN_ATTACH_POINT, 0);
     long rcvid = MsgSend(coid, &smsg, sizeof(smsg), &rmsg, sizeof(rmsg));
     if (rcvid == -1)
     {

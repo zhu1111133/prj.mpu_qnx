@@ -7,17 +7,17 @@
  * rights reserved in the event of the grant of a patent, utility model or design.
  */
 /// ---------------------------------------------------------------------------
-/// @file rbDyHswShutdown.hpp
+/// @file preshutdown_app.hpp
 /// ---------------------------------------------------------------------------
 /// @brief Private header file for hsw shutdown
 //=============================================================================
 /// List of authors (maybe incomplete due to the right to informational self-
 /// determination) It is not allowed to remove authors except the own name.
-/// @author ESX
+/// @author ENE
 //=============================================================================
 
-#ifndef RBDYHSWSHUTDOWN_HPP
-#define RBDYHSWSHUTDOWN_HPP
+#ifndef PRESHUTDOWN_APP_HPP
+#define PRESHUTDOWN_APP_HPP
 
 #include <sys/neutrino.h>
 #include <sys/slog.h>
@@ -36,51 +36,51 @@
 #include <string>
 #include <sys/netmgr.h>
 #include <sys/types.h>
-#include "rbDyHswShutdownCfg.hpp"
+#include "preshutdown_config.hpp"
 #define PROCLENGTH 100
-#define RBDYHSWSHUTDOWN_ATTACH_POINT "SHUTDOWN_SERVER"
-#define RBDYHSWSHUTDOWN_PULSE_INTERVAL 100000000u
+#define PRESHUTDOWN_ATTACH_POINT "SHUTDOWN_SERVER"
+#define PRESHUTDOWN_PULSE_INTERVAL 100000000u
 
-namespace rbdyhswshutdown {
+namespace preshutdown {
 /// This enum is to give a message to the shutdown server
-    enum class rbDyMessageType_ten : uint8_t {
-        rbDyMessageType_NotStarted_e,
-        rbDyMessageType_GetStatus_e, // To get the status of Shutdown
-        rbDyMessageType_TriggerShutdown_e, //To Trigger Shutdown
-        rbDyMessageType_UpdateStatus_e //To update Status after Shutdown.
+    enum class preShutdownMessageType_ten : uint8_t {
+        preShutdownMessageType_NotStarted_e,
+        preShutdownMessageType_GetStatus_e, // To get the status of Shutdown
+        preShutdownMessageType_TriggerShutdown_e, //To Trigger Shutdown
+        preShutdownMessageType_UpdateStatus_e //To update Status after Shutdown.
     };
 
     /// This structure shall give the current process name and process ID
     typedef struct {
         char apname[PROCLENGTH];
         pid_t apid;
-    } rbdyhswshutdown_procset_tst;
+    } preShutdown_procset_tst;
     /// The enum shall give the types of error returns
-    enum class rbDyHSWShutdownErrType : int8_t
+    enum class preShutdownErrType : int8_t
     {
-        rbDyHSWShutdown_ok_e    = 0x00, /* fine case */
-        rbDyHSWShutdown_ErrFail_e
+        preShutdownErrType_ok_e    = 0x00, /* fine case */
+        preShutdownErrType_ErrFail_e
     };
 /// The enum shall give the current status of the Shutdown status
 /// This enum is more of status of the triggered shutdown.
-    enum class rbDyHSWShutdownStatus_ten : uint8_t{
-        rbDyHSWShutdownStatus_Success_e, //Shutdown is triggered and finished successfully
-        rbDyHSWShutdownStatus_InProgress, // Shutdown is triggered and currently in progress
-        rbDyHSWShutdownStatus_Failed_e, //Shutdown is triggered and finished with failure
-        rbDyHSWShutdownStatus_NotStarted_e, // No shutdown trigger received yet.
+    enum class preShutdownStatus_ten : uint8_t{
+        preShutdownStatus_Success_e, //Shutdown is triggered and finished successfully
+        preShutdownStatus_InProgress, // Shutdown is triggered and currently in progress
+        preShutdownStatus_Failed_e, //Shutdown is triggered and finished with failure
+        preShutdownStatus_NotStarted_e, // No shutdown trigger received yet.
     };
 
     /// This enum is to give the status of the shutdown trigger
-    enum class rbDyHSWShutdownTrigger_ten : uint8_t {
-        rbDyShutdownTrigger_OK_e, // The shutdown trigger is notified to the HSW Shutdown Mgr successfully
-        rbDyHSWShutdownTrigger_IPCFailed_e, // The shutdown trigger failed because the of the IPC Failed to the ShutdownMgr
-        rbDyHSWShutdownTrigger_MultipleTriggers_e // The shutdown is already triggered and in progress.
+    enum class preShutdownTrigger_ten : uint8_t {
+        preShutdownTrigger_OK_e, // The shutdown trigger is notified to the HSW Shutdown Mgr successfully
+        preShutdownTrigger_IPCFailed_e, // The shutdown trigger failed because the of the IPC Failed to the ShutdownMgr
+        preShutdownTrigger_MultipleTriggers_e // The shutdown is already triggered and in progress.
     };
 
-    class rbdyhswshutdown {
+    class preshutdown {
     public:
-        pid_t ShutdownProcessid[RBDYSHUTDOWN_CFG_MAX_PROCESS];
-        const char* ShutdownProcessname[RBDYSHUTDOWN_CFG_MAX_PROCESS];
+        pid_t ShutdownProcessid[PRESHUTDOWN_CFG_MAX_PROCESS];
+        const char* ShutdownProcessname[PRESHUTDOWN_CFG_MAX_PROCESS];
         struct sigevent     event;
         struct itimerspec   timer;
         timer_t             timerId;
@@ -115,7 +115,7 @@ namespace rbdyhswshutdown {
         /// @param void
         /// @return - void
         //-------------------------------------------------------------------------------------------
-        static void hswshutdown_init_sequence();
+        static void preshutdown_init_sequence();
         //-------------------------------------------------------------------------------------------
         /// @brief To check existence of process
         /// @param procid -Procid of process to be killed
@@ -127,7 +127,7 @@ namespace rbdyhswshutdown {
         /// @param -void
         /// @return - void
         //-------------------------------------------------------------------------------------------
-        static void hswshutdown_final_sequence();
+        static void preshutdown_final_sequence();
         //-------------------------------------------------------------------------------------------
         /// @brief  Creatyes a pulse timer of 100ms interval.
         /// @param -void
@@ -141,8 +141,8 @@ namespace rbdyhswshutdown {
         //-------------------------------------------------------------------------------------------
         static void timerdelete();
 
-        std::vector<rbdyhswshutdown_procset_tst> m_aProcSet;
+        std::vector<preShutdown_procset_tst> m_aProcSet;
     };
-}  /*namespace  rbdyhswshutdown*/
+}  /*namespace  preshutdown*/
 
 #endif

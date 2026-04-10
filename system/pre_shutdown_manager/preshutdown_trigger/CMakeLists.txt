@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 3.22)
 
-set(COMPONENT_NAME shutdown_trigger)
+set(COMPONENT_NAME preshutdown_trigger)
 
 project(${COMPONENT_NAME} LANGUAGES C)
 
-add_library(${COMPONENT_NAME} SHARED src/rbDyShutdownTrigger.c)
+add_library(${COMPONENT_NAME} SHARED src/preshutdown_trigger.c)
 
 target_include_directories(${COMPONENT_NAME}
     PUBLIC

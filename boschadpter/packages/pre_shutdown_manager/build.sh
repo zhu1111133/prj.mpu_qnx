@@ -32,7 +32,7 @@ function clean() {
 
 function install_package()
 {
-   mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/shutdown_manager
+   mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/preshutdown_app
    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/* ${RB_INSTALL_PATH}/opt/
 }
 
@@ -63,10 +63,10 @@ function post_build() {
     MODULE_DEV_DIR="${OUT_DIR}/${MODULE_NAME}_dev"
 
 	if [ "${HB_PKG_VRTE_RUNTIME_DEB}" == "y" ]; then
-        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/shutdown_manager/bin"
+        mkdir -p "${MODULE_RUNTIME_DIR}/opt/app/preshutdown_app/bin"
 
         # Copy binaries
-        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/shutdown_manager/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/shutdown_manager/bin"
+        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/preshutdown_app/bin/"* "${MODULE_RUNTIME_DIR}/opt/app/preshutdown_app/bin"
         mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type runtime \
                 --control "${OUT_DIR}/DEBIAN/control" \
@@ -75,10 +75,10 @@ function post_build() {
     fi
 
     if [ "${HB_PKG_VRTE_DEV_DEB}" == "y" ]; then
-        mkdir -p "${MODULE_DEV_DIR}/opt/app/shutdown_manager/bin"
+        mkdir -p "${MODULE_DEV_DIR}/opt/app/preshutdown_app/bin"
 
         # Copy binaries
-        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/shutdown_manager/bin/"* "${MODULE_DEV_DIR}/opt/app/shutdown_manager/bin"
+        cp -rf "${OUT_DIR}/_bin_$VRTEB_ARCH/opt/app/preshutdown_app/bin/"* "${MODULE_DEV_DIR}/opt/app/preshutdown_app/bin"
 
         mk_deb_package.py --name "${MODULE_NAME}" \
                 --pkg_type dev \

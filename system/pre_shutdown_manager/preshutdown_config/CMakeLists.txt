@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 3.22)
 
-set(COMPONENT_NAME shutdown_config)
+set(COMPONENT_NAME preshutdown_config)
 
 project(${COMPONENT_NAME} LANGUAGES CXX)
 
-add_library(${COMPONENT_NAME} STATIC src/rbDyHswShutdownCfg.cpp)
+add_library(${COMPONENT_NAME} STATIC src/preshutdown_config.cpp)
 
 target_include_directories(${COMPONENT_NAME}
     PUBLIC

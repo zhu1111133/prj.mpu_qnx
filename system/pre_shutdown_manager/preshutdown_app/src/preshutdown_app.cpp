@@ -7,32 +7,32 @@
  * rights reserved in the event of the grant of a patent, utility model or design.
  */
 /// ---------------------------------------------------------------------------
-/// @file rbDyHswShutdown.cpp
+/// @file preshutdown_app.cpp
 /// ---------------------------------------------------------------------------
 /// @brief Source code file for HSW Shutdown feature
 //=============================================================================
 /// List of authors (maybe incomplete due to the right to informational self-
 /// determination) It is not allowed to remove authors except the own name.
-/// @author ESX
+/// @author ENE
 //=============================================================================
-#include "rbDyHswShutdown.hpp"
+#include "preshutdown_app.hpp"
 
 
 int32_t chid_s32; /* PRQA S 2300 # Intentional usage it has to be in a global scope */ /*PRQA S 2641 # Intentional Usage*/
 constexpr bool Shutdown_Init_b = true; /* PRQA S 2300 # Intentional usage it has to be in a global scope */
-namespace rbdyhswshutdown
+namespace preshutdown
 {
-    int32_t rbdyhswshutdown::posix_shutdown(pid_t f_processid, uint8_t f_signal_u8)
+    int32_t preshutdown::posix_shutdown(pid_t f_processid, uint8_t f_signal_u8)
     {
         return kill(f_processid, f_signal_u8);
     }
 
-    void rbdyhswshutdown::emmc_shutdown(const char* f_dir)
+    void preshutdown::emmc_shutdown(const char* f_dir)
     {
         static_cast<void>(umount(f_dir, _MOUNT_FORCE));
     }
 
-    const char* rbdyhswshutdown::getdata(pid_t f_pid)
+    const char* preshutdown::getdata(pid_t f_pid)
     {
         char        paths[PATH_MAX] = "";
         int32_t         fd_s32 = 0;
@@ -70,19 +70,19 @@ namespace rbdyhswshutdown
         return basename(static_cast<char*>(name.info.path));
     }
 
-    int8_t rbdyhswshutdown::procInit()
+    int8_t preshutdown::procInit()
     {
         struct dirent*              dirent = nullptr;
         DIR*                        dir = nullptr;
         pid_t                    pid = 0;
         const char*                 processName = nullptr;
-        rbdyhswshutdown_procset_tst indexData;
+        preShutdown_procset_tst indexData;
         m_aProcSet.clear();
 
         dir = opendir("/proc");
         if (dir == nullptr)
         {
-            return static_cast<int8_t>(rbDyHSWShutdownErrType::rbDyHSWShutdown_ErrFail_e);
+            return static_cast<int8_t>(preShutdownErrType::preShutdownErrType_ErrFail_e);
         }
         dirent = readdir(dir); /* PRQA S 4741 # Intentional using */
         while (dirent != nullptr)
@@ -103,9 +103,9 @@ namespace rbdyhswshutdown
             dirent = readdir(dir); /* PRQA S 4741 # Intentional using */
         }
         static_cast<void>(closedir(dir)); /* PRQA S 4741 # Intentional using */
-        return static_cast<int8_t>(rbDyHSWShutdownErrType::rbDyHSWShutdown_ok_e);
+        return static_cast<int8_t>(preShutdownErrType::preShutdownErrType_ok_e);
     }
-    bool rbdyhswshutdown::iskilled(pid_t procid)
+    bool preshutdown::iskilled(pid_t procid)
     {
 
         DIR* directory = nullptr;
@@ -123,18 +123,18 @@ namespace rbdyhswshutdown
         return status_b;
     }
 
-    void rbdyhswshutdown::hswshutdown_final_sequence()
+    void preshutdown::preshutdown_final_sequence()
     {
-        constexpr rbdyhswshutdowncfg obj;
-        const char* dir[RBDYSHUTDOWN_CFG_MAX_UMOUNT_PTS]={nullptr,nullptr,nullptr,nullptr,nullptr,nullptr,nullptr,nullptr};
+        constexpr preshutdowncfg obj;
+        const char* dir[PRESHUTDOWN_CFG_MAX_UMOUNT_PTS]={nullptr,nullptr,nullptr,nullptr,nullptr,nullptr,nullptr,nullptr};
 
-        for(uint8_t i = 0;i < RBDYSHUTDOWN_CFG_MAX_UMOUNT_PTS; i++)
+        for(uint8_t i = 0;i < PRESHUTDOWN_CFG_MAX_UMOUNT_PTS; i++)
         {
-            dir[i] = obj.rbdyshutdowncfg_getumoutnpts(i);
+            dir[i] = obj.preshutdowncfg_getumountpts(i);
         }
-        rbdyhswshutdown objShutdown;
+        preshutdown objShutdown;
         const int8_t proc_return = objShutdown.procInit();
-        if(proc_return ==  static_cast<int8_t>(rbDyHSWShutdownErrType::rbDyHSWShutdown_ErrFail_e))
+        if(proc_return ==  static_cast<int8_t>(preShutdownErrType::preShutdownErrType_ErrFail_e))
         {
             static_cast<void>(slogf(_SLOGC_CHAR_SER, _SLOG_ERROR, "Empty proc \n"));
         }
@@ -178,22 +178,22 @@ namespace rbdyhswshutdown
         }
     }
 
-    void rbdyhswshutdown::hswshutdown_init_sequence()
+    void preshutdown::preshutdown_init_sequence()
     {
-        constexpr rbdyhswshutdowncfg obj;
+        constexpr preshutdowncfg obj;
 
-        const char* process_name[RBDYSHUTDOWN_CFG_MAX_PROCESS]={nullptr,nullptr,nullptr};
-        for(uint8_t j = 0;j < RBDYSHUTDOWN_CFG_MAX_PROCESS;j++)
+        const char* process_name[PRESHUTDOWN_CFG_MAX_PROCESS]={nullptr,nullptr,nullptr};
+        for(uint8_t j = 0;j < PRESHUTDOWN_CFG_MAX_PROCESS;j++)
         {
-            process_name[j] = obj.rbdyshutdowncfg_getprocesslist(j);
+            process_name[j] = obj.preshutdowncfg_getprocesslist(j);
         }
-        rbdyhswshutdown objShutdown;
+        preshutdown objShutdown;
         const int8_t proc_return = objShutdown.procInit();
-        if(proc_return ==  static_cast<int8_t>(rbDyHSWShutdownErrType::rbDyHSWShutdown_ErrFail_e))
+        if(proc_return ==  static_cast<int8_t>(preShutdownErrType::preShutdownErrType_ErrFail_e))
         {
             static_cast<void>(slogf(_SLOGC_CHAR_SER, _SLOG_ERROR, "Empty proc \n"));
         }
-        constexpr size_t numName = RBDYSHUTDOWN_CFG_MAX_PROCESS;
+        constexpr size_t numName = PRESHUTDOWN_CFG_MAX_PROCESS;
         /*Sigterm*/
         for (auto& element : objShutdown.m_aProcSet)
         {
@@ -218,9 +218,9 @@ namespace rbdyhswshutdown
             }
         }
     }
-    void rbdyhswshutdown::timercreate()
+    void preshutdown::timercreate()
     {
-        rbdyhswshutdown objShutdown;
+        preshutdown objShutdown;
         const pid_t pid = getpid();
         int32_t coid_s32 = 0;
         coid_s32 = ConnectAttach(0, pid,chid_s32, 0, 0);
@@ -230,18 +230,18 @@ namespace rbdyhswshutdown
         objShutdown.event.sigev_code = 2;
         static_cast<void>(timer_create(CLOCK_MONOTONIC, &objShutdown.event, &timerId));
         objShutdown.timer.it_value.tv_sec = 0;
-        objShutdown.timer.it_value.tv_nsec = RBDYHSWSHUTDOWN_PULSE_INTERVAL;
+        objShutdown.timer.it_value.tv_nsec = PRESHUTDOWN_PULSE_INTERVAL;
         objShutdown.timer.it_interval.tv_sec = 0;
         objShutdown.timer.it_interval.tv_nsec = 0;
         static_cast<void>(timer_settime(timerId, 0, &objShutdown.timer, nullptr));
     }
 
-    void rbdyhswshutdown::timerdelete()
+    void preshutdown::timerdelete()
     {
-        const rbdyhswshutdown objShutdown {}; /* PRQA S 2427 # required usage */
+        const preshutdown objShutdown {}; /* PRQA S 2427 # required usage */
         static_cast<void>(timer_settime(objShutdown.timerId, 0, &objShutdown.timer, nullptr));
     }
-}  /*namespace rbdyhswshutdown*/
+}  /*namespace preshutdown*/
 
 static void * Shutdown(void *args) /* PRQA S 2000 # Intentional usage as pthread has to be in a global scope */ /*PRQA S 4327 # intentional usage for thread function*/
 {
@@ -259,13 +259,13 @@ static void * Shutdown(void *args) /* PRQA S 2000 # Intentional usage as pthread
         else
         {
             int8_t rmsg = 0;
-            rbdyhswshutdown::rbdyhswshutdown newobj;
-            const int32_t coid_s32 = name_open(RBDYHSWSHUTDOWN_ATTACH_POINT, 0);
+            preshutdown::preshutdown newobj;
+            const int32_t coid_s32 = name_open(PRESHUTDOWN_ATTACH_POINT, 0);
             switch (pulse.code)
             {
                 case 1:
                 {
-                    newobj.hswshutdown_init_sequence();
+                    newobj.preshutdown_init_sequence();
                     newobj.timercreate();
                     break;
                 }
@@ -276,8 +276,8 @@ static void * Shutdown(void *args) /* PRQA S 2000 # Intentional usage as pthread
                     if(timercount >= 20)
                     {
                         newobj.timerdelete();
-                        newobj.hswshutdown_final_sequence();
-                        constexpr rbdyhswshutdown::rbDyMessageType_ten smsg = rbdyhswshutdown::rbDyMessageType_ten::rbDyMessageType_UpdateStatus_e;
+                        newobj.preshutdown_final_sequence();
+                        constexpr preshutdown::preShutdownMessageType_ten smsg = preshutdown::preShutdownMessageType_ten::preShutdownMessageType_UpdateStatus_e;
                         const int64_t sendstatus_s64 =MsgSend(coid_s32, &smsg,sizeof(smsg),&rmsg,sizeof(rmsg));
                         if (sendstatus_s64== -1)
                         {
@@ -290,18 +290,18 @@ static void * Shutdown(void *args) /* PRQA S 2000 # Intentional usage as pthread
                     }
                     else
                     {
-                        for (size_t i = 0; i < RBDYSHUTDOWN_CFG_MAX_PROCESS; i++)/* PRQA S 4687 #intentional usage*/
+                        for (size_t i = 0; i < PRESHUTDOWN_CFG_MAX_PROCESS; i++)/* PRQA S 4687 #intentional usage*/
                         {
                             if (!newobj.iskilled(newobj.ShutdownProcessid[i]))
                             {
                                 counter++;
                             }
                         }
-                        if (counter == RBDYSHUTDOWN_CFG_MAX_PROCESS)
+                        if (counter == PRESHUTDOWN_CFG_MAX_PROCESS)
                         {
                             newobj.timerdelete();
-                            newobj.hswshutdown_final_sequence();
-                            constexpr rbdyhswshutdown::rbDyMessageType_ten smsg = rbdyhswshutdown::rbDyMessageType_ten::rbDyMessageType_UpdateStatus_e;
+                            newobj.preshutdown_final_sequence();
+                            constexpr preshutdown::preShutdownMessageType_ten smsg = preshutdown::preShutdownMessageType_ten::preShutdownMessageType_UpdateStatus_e;
                             const int64_t sendstatus_s64 =MsgSend(coid_s32, &smsg,sizeof(smsg),&rmsg,sizeof(rmsg));
                             if (sendstatus_s64== -1)
                             {
@@ -328,37 +328,37 @@ static void * Shutdown(void *args) /* PRQA S 2000 # Intentional usage as pthread
 int32_t main()
 {
     int32_t rcvid_s32 = 0;
-    static uint8_t rbdyShutdownCheck_u8 = 0;
-    rbdyhswshutdown::rbDyMessageType_ten value =  rbdyhswshutdown::rbDyMessageType_ten::rbDyMessageType_NotStarted_e;
+    static uint8_t preShutdownCheck_u8 = 0;
+    preshutdown::preShutdownMessageType_ten value =  preshutdown::preShutdownMessageType_ten::preShutdownMessageType_NotStarted_e;
     try {
         chid_s32  =   ChannelCreate(1);
         static_cast<void>(memset(&value, 0, sizeof(value))); /* PRQA S 5017 # Intentional usage */
         pthread_t receiverThreadId{};
         static_cast<void>(pthread_create(&receiverThreadId, nullptr,&Shutdown,nullptr));/* PRQA S 0228 # Intentional usage for pthread*/
-        rbdyhswshutdown::rbDyHSWShutdownStatus_ten status = rbdyhswshutdown::rbDyHSWShutdownStatus_ten::rbDyHSWShutdownStatus_NotStarted_e;
-        rbdyhswshutdown::rbdyhswshutdown obj;
-        const name_attach_t * const attach = name_attach(nullptr, RBDYHSWSHUTDOWN_ATTACH_POINT, 0);
+        preshutdown::preShutdownStatus_ten status = preshutdown::preShutdownStatus_ten::preShutdownStatus_NotStarted_e;
+        preshutdown::preshutdown obj;
+        const name_attach_t * const attach = name_attach(nullptr, PRESHUTDOWN_ATTACH_POINT, 0);
         while(Shutdown_Init_b)
         {
             rcvid_s32 = MsgReceive(attach->chid, &value, sizeof(value), nullptr);
             switch (value)
             {
-                case  rbdyhswshutdown::rbDyMessageType_ten::rbDyMessageType_GetStatus_e:
+                case  preshutdown::preShutdownMessageType_ten::preShutdownMessageType_GetStatus_e:
                 {
                     static_cast<void>(MsgReply(rcvid_s32,EOK,&status,sizeof(status)));
                     break;
                 }
-                case  rbdyhswshutdown::rbDyMessageType_ten::rbDyMessageType_TriggerShutdown_e:
+                case  preshutdown::preShutdownMessageType_ten::preShutdownMessageType_TriggerShutdown_e:
                 {
-                    rbdyhswshutdown::rbDyHSWShutdownTrigger_ten rmsg;
-                    if (rbdyShutdownCheck_u8 > 0)
+                    preshutdown::preShutdownTrigger_ten rmsg;
+                    if (preShutdownCheck_u8 > 0)
                     {
-                        rmsg = rbdyhswshutdown::rbDyHSWShutdownTrigger_ten::rbDyHSWShutdownTrigger_MultipleTriggers_e;
+                        rmsg = preshutdown::preShutdownTrigger_ten::preShutdownTrigger_MultipleTriggers_e;
                         static_cast<void>(MsgReply(rcvid_s32,EOK,&rmsg,sizeof(rmsg)));
                         break;
                     }
                     else {
-                        rmsg = rbdyhswshutdown::rbDyHSWShutdownTrigger_ten::rbDyShutdownTrigger_OK_e;
+                        rmsg = preshutdown::preShutdownTrigger_ten::preShutdownTrigger_OK_e;
                         constexpr int8_t pulseCode = 1;
                         constexpr int8_t pulsePriority = -1;
                         struct _pulse pulse;
@@ -371,20 +371,20 @@ int32_t main()
                         const int32_t SendStatus_s32 = MsgSendPulse(coid_s32, pulsePriority, pulse.code, pulse.value.sival_int);
                         if (SendStatus_s32 == -1)
                         {
-                            status = rbdyhswshutdown::rbDyHSWShutdownStatus_ten::rbDyHSWShutdownStatus_Failed_e;
+                            status = preshutdown::preShutdownStatus_ten::preShutdownStatus_Failed_e;
                         }
                         else
                         {
-                            status = rbdyhswshutdown::rbDyHSWShutdownStatus_ten::rbDyHSWShutdownStatus_InProgress;
+                            status = preshutdown::preShutdownStatus_ten::preShutdownStatus_InProgress;
                         }
                         static_cast<void>(MsgReply(rcvid_s32,EOK,&rmsg,sizeof(rmsg)));
-                        rbdyShutdownCheck_u8++;
+                        preShutdownCheck_u8++;
                         break;
                     }
                 }
-                case  rbdyhswshutdown::rbDyMessageType_ten::rbDyMessageType_UpdateStatus_e:
+                case  preshutdown::preShutdownMessageType_ten::preShutdownMessageType_UpdateStatus_e:
                 {
-                    status = rbdyhswshutdown::rbDyHSWShutdownStatus_ten::rbDyHSWShutdownStatus_Success_e;
+                    status = preshutdown::preShutdownStatus_ten::preShutdownStatus_Success_e;
                     static_cast<void>(MsgReply(rcvid_s32,EOK,&status,sizeof(status)));
                     break;
                 }
