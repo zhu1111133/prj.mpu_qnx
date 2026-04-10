@@ -48,16 +48,6 @@
               <AR-PACKAGES>
                 <AR-PACKAGE>
                   <SHORT-NAME>ServiceInstances</SHORT-NAME>
-                  <ELEMENTS>
-                    <DIAGNOSTIC-SECURITY-ACCESS>
-                      <SHORT-NAME>DiagnosticSecurityAccess_Level1</SHORT-NAME>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All_Except_Default</ACCESS-PERMISSION-REF>
-                      <REQUEST-SEED-ID>1</REQUEST-SEED-ID>
-                      <SECURITY-ACCESS-CLASS-REF DEST="DIAGNOSTIC-SECURITY-ACCESS-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/SecurityAccessClass</SECURITY-ACCESS-CLASS-REF>
-                      <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/DCM/AccessPermissions/SecurityLevels/DiagnosticSecurityLevel_1</SECURITY-LEVEL-REF>
-                      <SECURITY-DELAY-TIME-ON-BOOT>0.0</SECURITY-DELAY-TIME-ON-BOOT>
-                    </DIAGNOSTIC-SECURITY-ACCESS>
-                  </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
                   <SHORT-NAME>ServiceClasses</SHORT-NAME>

@@ -1216,7 +1216,13 @@ dtb-$(CONFIG_TARGET_EA_LPC3250DEVKITV2) += lpc3250-ea3250.dtb
 dtb-$(CONFIG_ARCH_QEMU) += qemu-arm.dtb qemu-arm64.dtb
 
 dtb-$(CONFIG_HOBOT_J5)	+= hobot-j5dvb.dtb
+
+ifeq ($(CONFIG_SILENT_U_BOOT_ONLY),y)
+dtb-$(CONFIG_HOBOT_J6B)	+= hobot-j6b-mpc4-1b-b0-release.dtb hobot-j6b-mpc4-2b-b0-release.dtb
+else
 dtb-$(CONFIG_HOBOT_J6B)	+= hobot-j6b-mpc4-1b-b0.dtb hobot-j6b-mpc4-2b-b0.dtb
+endif
+
 dtb-$(CONFIG_HOBOT_J6P)	+= hobot-j6p-matrix.dtb \
 			hobot-j6p-matrixB.dtb  \
 			hobot-j6p-hdc366-A-000.dtb  \
