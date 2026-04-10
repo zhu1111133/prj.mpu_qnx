@@ -16,4 +16,5 @@ Testcase details
 
     01_secure_boot_testcase.rst
     02_Security_Policy_testcase.rst
+    05_Security_Keyinjection_RPMB_testcase.rst
     08_keyimage_testcase.rst
