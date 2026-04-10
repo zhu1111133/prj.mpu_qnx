@@ -110,6 +110,7 @@ public:
     void diagGetVehicleStatusRes(Message& msg);
 	Future<SecurityVerifyStartAck> diagSecurityVerify();
     void diagSecurityVerifyRes(Message& msg);
+    void setPendingInstallPayload(const Vector<UInt8>& payload) { m_pendingInstallPayload = payload; }
 
      /// @brief Callback function to handle the MD5 validation result.
      /// This function is called when an MD5 validation result message is received. It parses the message,
@@ -150,6 +151,7 @@ private:
     DiagGetResultInd::DiagGetResultDef m_installStatus{DiagGetResultInd::DiagGetResultDef::kInstalling};
     UInt8 m_installProgress{0};
     Vector<UInt8> m_fileMD5ValueDiagReq{};
+    Vector<UInt8> m_pendingInstallPayload{};  ///< payload saved from FF13 trigger, used by async diagSecurityVerifyRes
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};

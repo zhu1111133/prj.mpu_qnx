@@ -152,6 +152,10 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     OtaPersistence::setFileTransferFinishedFlag(m_paraRef.persistence, false);
     Log_Info(m_paraRef.log) << "Reset File transfer finished flag to false";
 
+    //temp change, init value of SecureBootMode and DummySecurityContainer flag
+    OtaPersistence::setSecureBootMode(m_paraRef.persistence, true);
+    OtaPersistence::setDummySecurityContainer(m_paraRef.persistence, true);
+
     registerEventCallback(MsgId::kDiagGetResultInd,
 // PRQA S 2755    ++ // Auto-added QAC suppression
                           std::bind(&DiagProvider::diagInstallationProgressandResultObtainingInd, this, std::placeholders::_1));
@@ -614,7 +618,7 @@ Future<RID_FF12_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-    f.wait();
+    // Do NOT wait here — result arrives asynchronously via diagVersionInstallationRes callback
     return f;
 }
 
@@ -687,14 +691,20 @@ Future<RID_FF13_SoftwareInstallProgressCheckStartAck> DiagProvider::diagSoftware
     if (m_installStatus != DiagGetResultInd::DiagGetResultDef::kInstallSucceed && m_installProgress == 100) {
         m_installProgress = 99;
     }
-    else if (m_installStatus == DiagGetResultInd::DiagGetResultDef::kOtherFailures 
-            || m_installStatus == DiagGetResultInd::DiagGetResultDef::kInstallFailed 
-            || m_installStatus == DiagGetResultInd::DiagGetResultDef::kVerifyFailed ) {
-        m_installProgress = 0xFF;
-    }
-    else
+    if (m_installProgress != 0x00U)
     {
-        // do nothing
+        if ((m_installStatus == DiagGetResultInd::DiagGetResultDef::kOtherFailures) 
+        || (m_installStatus == DiagGetResultInd::DiagGetResultDef::kInstallFailed) 
+        || (m_installStatus == DiagGetResultInd::DiagGetResultDef::kVerifyFailed)
+        || (m_installStatus == DiagGetResultInd::DiagGetResultDef::kRevertFailed)
+        || (m_installStatus == DiagGetResultInd::DiagGetResultDef::kPartitionSyncFailed))
+        {
+            m_installProgress = 0xFF;
+        }
+        else
+        {
+            // do nothing
+        }
     }
 
     if (installProgress != static_cast<UInt32>(m_installProgress)) {
@@ -719,12 +729,14 @@ Future<RID_FF14_SoftwareInstallStatusCheckStartAck> DiagProvider::diagSoftwareIn
     Future<RID_FF14_SoftwareInstallStatusCheckStartAck> f = p.get_future();
 
     RID_FF14_SoftwareInstallStatusCheckStartAck ridFF14SoftwareInstallStatusCheckAck{};
-    if (m_installStatus == DiagGetResultInd::DiagGetResultDef::kInstallSucceed)
+    Log_Info(m_paraRef.log) << "diagSoftwareInstallStatusCheck " << DiagGetResultInd::str(m_installStatus);
+    if (m_installStatus == DiagGetResultInd::DiagGetResultDef::kUpdateSucceed)
     {
         ridFF14SoftwareInstallStatusCheckAck.installStatus = RID_FF14_SoftwareInstallStatusCheckStartAck::IndicatesType::Successful;
     }
     else if (m_installStatus == DiagGetResultInd::DiagGetResultDef::kInstalling
-        || m_installStatus == DiagGetResultInd::DiagGetResultDef::kVerifying)
+        || m_installStatus == DiagGetResultInd::DiagGetResultDef::kVerifying
+        || m_installStatus == DiagGetResultInd::DiagGetResultDef::kInstallSucceed)
     {
         ridFF14SoftwareInstallStatusCheckAck.installStatus = RID_FF14_SoftwareInstallStatusCheckStartAck::IndicatesType::InProgress;
     }
@@ -818,7 +830,7 @@ Future<SecurityVerifyStartAck> DiagProvider::diagSecurityVerify()
 // PRQA S 5003    ++ // Auto-added QAC suppression
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
-    f.wait();
+    // Do NOT wait here — result arrives asynchronously via diagSecurityVerifyRes callback
 
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
@@ -847,6 +859,15 @@ void DiagProvider::diagSecurityVerifyRes(Message& msg)
             }
             else {
                 Log_Error(m_paraRef.log) << "This error will block the Response";
+            }
+            // Async chain: after security verify completes, trigger or abort installation
+            if (type == SecurityVerifyStartAck::IndicatesType::Successful) {
+                Log_Warn(m_paraRef.log) << "diagSecurityVerifyRes: success, triggering async installation";
+                std::ignore = diagVersionInstallation(m_pendingInstallPayload);
+            } else {
+                Log_Error(m_paraRef.log) << "diagSecurityVerifyRes: security verify failed, marking progress 0xFF";
+                m_installProgress = 0xFFU;
+                m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifyFailed;
             }
         }
         else {

@@ -210,55 +210,52 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 
     }
     case RID_VERSION_INSTALLATION: {
-        // Response data of positive respone message
+        // Response data of positive respone message, customer requirement: this step just indicates the file transmiting is successful, the actual security verify and installation will be done in the RID_SOFTWARE_INSTALL_PROGRESS_CHECK, so here we will just return installation start ack with successful indication, and the payload is 0x00.
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Install";
-        const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
-        if(SecureBootMode == 0U)
-        {
-            Log_Warn(m_paraRef.log) << "Device is in non-secure boot mode, skip signature verify.";
-            auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
-            Vector<UInt8> data{diagVersionInstallationAck.getPayload()};
-            operationOutput.responseData.assign(data.begin(), data.end());
-            Log_Trace(m_paraRef.log) << toString(data);
-        } else {
-            Log_Warn(m_paraRef.log) << "Device is in secure boot mode, start security verify.";
-            auto diagSecurityVerifyAck = m_providerPtr->diagSecurityVerify().get(); /*PRQA S 0469 ++ */
-            if (diagSecurityVerifyAck.getIndicates() == static_cast<UInt8>(SecurityVerifyStartAck::IndicatesType::Successful)) {
-    
-                Log_Warn(m_paraRef.log) << "Security verify passed, start installation.";
-                auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
-                Vector<UInt8> data{diagVersionInstallationAck.getPayload()};
-                operationOutput.responseData.assign(data.begin(), data.end());
-                Log_Trace(m_paraRef.log) << toString(data);
-            }   
-            else {
-                //Log_Error(m_paraRef.log) << "Skip installation due to security verify failed indicate: " << std::dec << static_cast<Int32>(diagSecurityVerifyAck.getIndicates());
-                RID_FF12_VersionInstallationStartAck ridSigVerify{RID_FF12_VersionInstallationStartAck::IndicatesType::Failure};
-                Vector<UInt8> data{ridSigVerify.getPayload()};
-                operationOutput.responseData.assign(data.begin(), data.end());
-                Log_Trace(m_paraRef.log) << toString(data);
-            }
-        }
-
+ 
+        RID_FF12_VersionInstallationStartAck ridFF12VersionInstallationStartAck{RID_FF12_VersionInstallationStartAck::IndicatesType::Successful};
+        Vector<UInt8> data{ridFF12VersionInstallationStartAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
+        Log_Trace(m_paraRef.log) << toString(data);
         Log_Warn(m_paraRef.log) << "Start() Software Install end";
         break;
  
     }
     case RID_SOFTWARE_INSTALL_PROGRESS_CHECK: {
-        // Response data of positive respone message
+        // Async flow: on the first call, fire security-verify + installation without blocking.
+        // Subsequent polls (and this first call) immediately return the current progress from
+        // m_installProgress / m_installStatus, just like the diagSoftwareInstallProgressCheck helper.
+        // The UDS layer will keep polling; no long 0x78 window is introduced here.
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Software Install Progress Check";
 
-        auto diagSoftwareInstallProgressCheckAck = m_providerPtr->diagSoftwareInstallProgressCheck().get(); /*PRQA S 0469 ++*/
+        if (!m_asyncInstallTriggered) {
+            m_asyncInstallTriggered = true;
+            const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
+            if (SecureBootMode == 0U) {
+                Log_Warn(m_paraRef.log) << "Device is in non-secure boot mode, skip signature verify, trigger installation asynchronously.";
+                // Fire-and-forget: do NOT call .get() — the response arrives via diagVersionInstallationRes callback
+                std::ignore = m_providerPtr->diagVersionInstallation(reqData); /*PRQA S 0469 ++*/
+            } else {
+                Log_Warn(m_paraRef.log) << "Device is in secure boot mode, trigger security verify asynchronously.";
+                // Save reqData so diagSecurityVerifyRes can trigger installation after verify succeeds
+                m_providerPtr->setPendingInstallPayload(reqData);
+                // Fire-and-forget: result arrives via diagSecurityVerifyRes callback, which then
+                // drives diagVersionInstallationRes.
+                std::ignore = m_providerPtr->diagSecurityVerify(); /*PRQA S 0469 ++*/
+            }
+        } else {
+            Log_Info(m_paraRef.log) << "Async security verify/installation already triggered, skip re-trigger.";
+        }
 
+        // Always reply immediately with the latest progress (0x00 while still starting up)
+        auto diagSoftwareInstallProgressCheckAck = m_providerPtr->diagSoftwareInstallProgressCheck().get(); /*PRQA S 0469 ++*/
         Vector<UInt8> data{diagSoftwareInstallProgressCheckAck.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
-
         promise.set_value(operationOutput);
         Log_Warn(m_paraRef.log) << "Start() Software Install Progress Check end";
-        Log_Trace(m_paraRef.log) << toString(data);
         break;
     }
     case RID_SOFTWARE_INSTALL_STATUS_CHECK: {

@@ -126,11 +126,11 @@ inline DiagGetResultInd::DiagGetResultDef upgradeResultType2DiagResult(swupdate:
         {swupdate::com::UpgradeResultType::kActivating, DiagGetResultInd::DiagGetResultDef::kVerifying},
         {swupdate::com::UpgradeResultType::kActivateSucceed, DiagGetResultInd::DiagGetResultDef::kVerifying},  // return kVerifying for DoIp
         {swupdate::com::UpgradeResultType::kActivateFailed, DiagGetResultInd::DiagGetResultDef::kVerifyFailed},
-        {swupdate::com::UpgradeResultType::kCloning, DiagGetResultInd::DiagGetResultDef::kPartitionSyncing},            // not use for otaclient now
-        {swupdate::com::UpgradeResultType::kCloneSucceed, DiagGetResultInd::DiagGetResultDef::kPartitionSyncSucceed},  // not use for otaclient now
+        {swupdate::com::UpgradeResultType::kCloning, DiagGetResultInd::DiagGetResultDef::kVerifying},            // not use for otaclient now
+        {swupdate::com::UpgradeResultType::kCloneSucceed, DiagGetResultInd::DiagGetResultDef::kVerifying},  // not use for otaclient now
         {swupdate::com::UpgradeResultType::kCloneFailed, DiagGetResultInd::DiagGetResultDef::kPartitionSyncFailed},    // not use for otaclient now
-        {swupdate::com::UpgradeResultType::kReverting, DiagGetResultInd::DiagGetResultDef::kReverting},
-        {swupdate::com::UpgradeResultType::kRevertSucceed, DiagGetResultInd::DiagGetResultDef::kRevertSucceed},
+        {swupdate::com::UpgradeResultType::kReverting, DiagGetResultInd::DiagGetResultDef::kVerifying},
+        {swupdate::com::UpgradeResultType::kRevertSucceed, DiagGetResultInd::DiagGetResultDef::kVerifying},
         {swupdate::com::UpgradeResultType::kRevertFailed, DiagGetResultInd::DiagGetResultDef::kRevertFailed},
         {swupdate::com::UpgradeResultType::kRollbacking, DiagGetResultInd::DiagGetResultDef::kVerifying},
         {swupdate::com::UpgradeResultType::kRollbackSucceed, DiagGetResultInd::DiagGetResultDef::kVerifying},
@@ -173,11 +173,11 @@ inline DiagGetResultInd::DiagGetResultDef upgradeResultType2DiagResult(swupdate:
         {swupdate::com::UpgradeResultType::kActivating, DiagGetResultInd::DiagGetResultDef::kVerifying},
         {swupdate::com::UpgradeResultType::kActivateSucceed, DiagGetResultInd::DiagGetResultDef::kVerifying},  // return kVerifying for DoIp
         {swupdate::com::UpgradeResultType::kActivateFailed, DiagGetResultInd::DiagGetResultDef::kVerifyFailed},
-        {swupdate::com::UpgradeResultType::kCloning, DiagGetResultInd::DiagGetResultDef::kPartitionSyncing},          // not use for otaclient now
-        {swupdate::com::UpgradeResultType::kCloneSucceed, DiagGetResultInd::DiagGetResultDef::kPartitionSyncSucceed},     // not use for otaclient now
-        {swupdate::com::UpgradeResultType::kCloneFailed, DiagGetResultInd::DiagGetResultDef::kPartitionSyncFailed},  // not use for otaclient now
-        {swupdate::com::UpgradeResultType::kReverting, DiagGetResultInd::DiagGetResultDef::kReverting},
-        {swupdate::com::UpgradeResultType::kRevertSucceed, DiagGetResultInd::DiagGetResultDef::kRevertSucceed},  // for DoIP, return failed to user though revert succeed
+        {swupdate::com::UpgradeResultType::kCloning, DiagGetResultInd::DiagGetResultDef::kVerifying},          // not use for otaclient now
+        {swupdate::com::UpgradeResultType::kCloneSucceed, DiagGetResultInd::DiagGetResultDef::kVerifying},     // not use for otaclient now
+        {swupdate::com::UpgradeResultType::kCloneFailed, DiagGetResultInd::DiagGetResultDef::kVerifyFailed},  // not use for otaclient now
+        {swupdate::com::UpgradeResultType::kReverting, DiagGetResultInd::DiagGetResultDef::kVerifying},
+        {swupdate::com::UpgradeResultType::kRevertSucceed, DiagGetResultInd::DiagGetResultDef::kVerifying},  // for DoIP, return failed to user though revert succeed
         {swupdate::com::UpgradeResultType::kRevertFailed, DiagGetResultInd::DiagGetResultDef::kRevertFailed},
         {swupdate::com::UpgradeResultType::kRollbacking, DiagGetResultInd::DiagGetResultDef::kVerifying},
         {swupdate::com::UpgradeResultType::kRollbackSucceed, DiagGetResultInd::DiagGetResultDef::kVerifying},

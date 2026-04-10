@@ -484,6 +484,18 @@ public:
         return per->GetValue(FLAG, defaultValue);
     }
 
+    static void setSecureBootMode(const Persistence::Ptr& per, UInt8 value)
+    {
+        const String FLAG{"SecureBoot"};
+        std::ignore = per->StoreValue(FLAG, value);
+    }
+
+    static void setDummySecurityContainer(const Persistence::Ptr& per, UInt8 value)
+    {
+        const String FLAG{"DummySecurityContainer"};
+        std::ignore = per->StoreValue(FLAG, value);
+    }
+
 };
 
 }  // namespace otaclient
