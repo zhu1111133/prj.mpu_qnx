@@ -1,4 +1,4 @@
-.. _01_secure_boot_testcase:
+.. _03_secure_boot_testcase:
 
 `System Security - Secure Boot Build Script Test Cases`
 =======================================================

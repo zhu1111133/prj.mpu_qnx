@@ -1,6 +1,6 @@
-.. _system_sec_ota_testcase:
+.. _04_ota_testcase:
 
-`OTA Security Software Test Cases`
+`System Security - OTA Security Software Test Cases`
 ===================================
 
 This module contains the test cases pertaining to SW::SYSTEM::SECURITY OTA requirements.
