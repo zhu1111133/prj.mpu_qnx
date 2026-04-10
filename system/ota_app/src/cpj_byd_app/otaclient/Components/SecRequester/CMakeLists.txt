@@ -55,7 +55,6 @@ link_and_include_utility(${SOFTWARE_COMPONENT_NAME})
 #         ARXML ${ARXML_FILES}
 # )
 
-target_include_directories(${SOFTWARE_COMPONENT_NAME} PUBLIC ./../../../../../../security/ota_security/inc/)
 target_include_directories(${SOFTWARE_COMPONENT_NAME} PUBLIC ${J6B_SDK_PATH}/out/debug-qnx-64/hbrootfs/include/)
 target_include_directories(${SOFTWARE_COMPONENT_NAME} PUBLIC ${J6B_SDK_PATH}/out/debug-qnx-64/target/deploy/rootfs-dev/usr/include/)
 target_include_directories(${SOFTWARE_COMPONENT_NAME} PUBLIC ${J6B_SDK_PATH}/out/debug-qnx-64/target/deploy/rootfs-dev/usr/include/aarch64-linux-gnu/)
