@@ -170,7 +170,7 @@
 		globaltime: globaltime {
 			compatible = "hobot,globaltime";
 			globaltime = <1>;   /* 0-systime, 1-phc, 2-rtc */
-			phc-index = <1>;
+			phc-index = <0>;
 			reg = <0x00000000 0x25A00030 0x00000000 0x00000004
 			       0x00000000 0x25007048 0x00000000 0x00000004>;
 			status = "okay";
