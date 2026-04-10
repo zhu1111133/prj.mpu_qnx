@@ -34,9 +34,11 @@ file(GLOB_RECURSE PHM_COM_ARXML
 
 # Project override arxmls from standard VRTE delivery
 file(GLOB_RECURSE PLATFORM "${EXECUTION_TARGET_PREFIX}/ExecutionManifest/*.arxml")
-file(GLOB_RECURSE M_BASE  "${EXECUTION_TARGET_PREFIX}/MachineManifest/*.arxml")
-file(GLOB_RECURSE M_BASE  "${EXECUTION_TARGET_PREFIX}/MachineStates.arxml")
-file(GLOB_RECURSE M_BASE  "${EXECUTION_TARGET_PREFIX}/prpClass1_SWCluster.arxml.arxml")
+file(GLOB_RECURSE M_BASE  
+    "${EXECUTION_TARGET_PREFIX}/MachineManifest/*.arxml"
+    "${EXECUTION_TARGET_PREFIX}/MachineStates.arxml"
+    "${EXECUTION_TARGET_PREFIX}/prpClass1_SWCluster.arxml"
+    )
 
 # Project specific APPs arxmls
 file(GLOB_RECURSE DIAG_APP "${EXECUTION_TARGET_PREFIX}/executable/diag_app/*.arxml")
