@@ -48,17 +48,45 @@ enum class FuncId : UInt16
 inline std::ostringstream& operator<<(std::ostringstream& out, const FuncId& funcId)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static Map<FuncId, String> funmap =
-        {
-            {FuncId::kinit, "kinit"},
-            {FuncId::kIdle, "kIdle"},
-            {FuncId::kSync, "kSync"},
-            {FuncId::kCampaign, "kCampaign"},
-            {FuncId::kDelPkg, "kDelPkg"},
-            {FuncId::kHistory, "kHistory"},
-            {FuncId::kDownload, "kDownload"},
-            {FuncId::kError, "kError"}};
-    out << "FuncId::" << funmap[funcId];
+    out << "FuncId::";
+    switch (funcId) {
+    case FuncId::kinit: {
+        out << "kinit";
+        break;
+    }
+    case FuncId::kIdle: {
+        out << "kIdle";
+        break;
+    }
+    case FuncId::kSync: {
+        out << "kSync";
+        break;
+    }
+    case FuncId::kCampaign: {
+        out << "kCampaign";
+        break;
+    }
+    case FuncId::kDelPkg: {
+        out << "kDelPkg";
+        break;
+    }
+    case FuncId::kHistory: {
+        out << "kHistory";
+        break;
+    }
+    case FuncId::kDownload: {
+        out << "kDownload";
+        break;
+    }
+    case FuncId::kError: {
+        out << "kError";
+        break;
+    }
+    default: {
+        out << "Unknown";
+        break;
+    }
+    }
 
     return out;
 }
