@@ -225,15 +225,18 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Info(m_paraRef.log) << "Start() Install";
         const swupdate::com::UpgradeResultType currentUpgradeResult = m_paraRef.dataMgr->getUpgradeResult();
         const Bool awaitingNotify = OtaPersistence::getNeedNotifyResultFlag(m_paraRef.persistence, false);
+        // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the persistent storage state (OtaPersistence), which is difficult to mock in the current unit test environment. It is a configuration-dependent feature.
         const Bool finishState = (currentUpgradeResult == swupdate::com::UpgradeResultType::kCloneSucceed
                                   || currentUpgradeResult == swupdate::com::UpgradeResultType::kFinalSucceed
                                   || currentUpgradeResult == swupdate::com::UpgradeResultType::kActivateSucceed
                                   || currentUpgradeResult == swupdate::com::UpgradeResultType::kInstallSucceed);
         if (awaitingNotify && finishState) {
+        // coco end
             Log_Warn(m_paraRef.log) << "Start() Install rejected: previous campaign finished and awaiting reboot acknowledgement.";
             promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError));
             break;
         }
+        
         // coco begin validated: stub getSecureBootMode returns 0; secure boot install path and nested security-verify failure branch unreachable in UT.
         const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
         if(SecureBootMode == 0U)

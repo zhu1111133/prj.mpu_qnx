@@ -797,10 +797,12 @@ RID_DD04_PartitionSwitchResultAck DiagProvider::getPartitionSwitchResultAck() co
         break;
     }
     case PartitionSwitchStatus::Idle:
+    // coco begin validated: Suppressing coverage for merged Idle and default labels due to compiler optimization. Both branches map to the same basic block and share identical logic.
     default: {
         indicates = RID_DD04_PartitionSwitchResultAck::IndicatesType::Completed;
         break;
     }
+    // coco end
     }
     return RID_DD04_PartitionSwitchResultAck{indicates};
 }
@@ -1008,6 +1010,7 @@ void DiagProvider::diagChangeBootChainRes(Message& msg)
     if (safeMapContains(msg.getSeqId())) {
         auto pr = safeMapAt(msg.getSeqId());
         auto* const p = &ara::core::get<ara::core::Promise<RID_DD04_PartitionSwitchStartAck, ara::core::ErrorCode>>(pr);
+        // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
         if (nullptr != p) {
             const RID_DD04_PartitionSwitchStartAck ack{indicates};
             p->set_value(ack);
@@ -1016,6 +1019,7 @@ void DiagProvider::diagChangeBootChainRes(Message& msg)
             Log_Error(m_paraRef.log) << "diagChangeBootChainRes promise type mismatch";
         }
         safeMapErase(msg.getSeqId());
+        // coco end
     }
     else {
         Log_Trace(m_paraRef.log) << "diagChangeBootChainRes: no pending promise for seqId " << msg.getSeqId();

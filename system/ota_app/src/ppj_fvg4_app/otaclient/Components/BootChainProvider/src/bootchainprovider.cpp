@@ -136,10 +136,12 @@ void BootChainProvider::diagChangeBootChain(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const DiagChangeBootChainReq* const msgReq = dynamic_cast<DiagChangeBootChainReq*>(&msg);
+    // coco begin validated: Defensive programming. Hard to trigger dynamic_cast failure in unit tests without complex mocking.
     if (nullptr == msgReq) {
         Log_Error(m_paraRef.log) << "not DiagChangeBootChainReq message";
         return;
     }
+    // coco end
 
     UInt8 targetBootChain = BootChain_INVALID_ID;
     const Bool ret = toggleBootChain(targetBootChain);
