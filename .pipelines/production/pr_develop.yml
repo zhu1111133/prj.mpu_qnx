@@ -150,11 +150,11 @@ parameters:
           ctConfPaths: https://portal-fastdx.cs.boschdevcloud.com/api/shares/configurations:699befb4ead4b6ba8f3e6095:remote:latest
           ciParams:
             COMPONENT: int_smoke
-            STATUS: PR_1box_mpu
+            STATUS: PR_2box_mpu
             HW_VERSION: EV5.0
             SW_VERSION: PR_develop
           fastPoolName: "pfint_testbench"
-          fast_variants: ["PR_1box_mpu"]
+          fast_variants: ["PR_2box_mpu"]
 
     - name: cpj_nissan_l42p
       build:
