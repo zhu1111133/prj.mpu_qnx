@@ -37,6 +37,76 @@ int tja11xxphy_probe(device_t dev)
 	return mii_phy_dev_probe(dev, tja11xxphy, BUS_PROBE_DEFAULT);
 }
 
+static void phy_100ms_callout(void *arg)
+{
+    // uint16_t module_id = 0;
+    // uint16_t event_id = 0;
+	// uint8_t event_status = 0;
+	// int32_t ret = 0;
+
+    struct mii_softc *phy = arg;
+
+	// static int count = 0;
+	// count++;
+	// if(count == 10)
+	// {
+	// 	phy_clear_bits_mmd(phy, CL45_MMD_VEND1, ALWAYS_ACCESSIBLE, BIT(4));
+	// 	phy_set_bits_mmd(phy, CL45_MMD_VEND1, ALWAYS_ACCESSIBLE, BIT(3));
+	// 	// Read core voltage
+	// 	int value = PHY_READEXT(phy, CL45_MMD_VEND1, ALWAYS_ACCESSIBLE);
+
+	// 	printf("set error ALWAYS ACCESSIBLE value is 0x%X\n", value);	
+	// }
+
+    // Read core voltage
+	int value = PHY_READEXT(phy, CL45_MMD_VEND1, ALWAYS_ACCESSIBLE);
+
+	// printf("ALWAYS ACCESSIBLE value is 0x%X\n", value);	
+
+	if(phy->mii_mpd_model == MII_MODEL_xxNXP_1103)
+	{
+		if(((value & 0x20) != 0) || ((value & 0x10) == 0) || ((value & 0x08) != 0) || ((value & 0x04) == 0))
+		{
+			printf("Core voltage error with value = 0x%X\n", value);
+
+			value = PHY_READEXT(phy, CL45_MMD_VEND1, CORE_SUPPLY_STATUS);
+
+			printf("CORE SUPPLY STATUS value is 0x%X\n", value);
+
+			dwceqos_gpio_rest_by_index(0);
+
+			tja11xxphy_c45_soft_reset(phy);
+
+    		tja11xxphy_c45_config_init(phy);
+
+			// ret = hb_diag_send_event(module_id, event_id, event_status);
+		}
+	}
+	else
+	{
+		int fusaStatus = PHY_READEXT(phy, CL45_MMD_VEND1, FUSA_STATUS);
+		if(((value & 0x10) != 0) || ((value & 0x08) != 0) || ((value & 0x04) == 0) || (((fusaStatus >> 13) & 0x3) == 0x1))
+		{
+			printf("Core voltage error with value = 0x%X\n", value);
+
+			value = PHY_READEXT(phy, CL45_MMD_VEND1, CORE_SUPPLY_STATUS);
+
+			printf("CORE SUPPLY STATUS value is 0x%X\n", value);
+
+			dwceqos_gpio_rest_by_index(0);
+
+			tja11xxphy_c45_soft_reset(phy);
+
+    		tja11xxphy_c45_config_init(phy);
+
+			// ret = hb_diag_send_event(module_id, event_id, event_status);
+		}
+	}
+
+    // recall 100ms task
+    callout_reset(&phy->phy_co, 10000 / 100, phy_100ms_callout, phy);
+}
+
 int tja11xxphy_attach(device_t dev)
 {
 	struct mii_softc *sc;
@@ -63,6 +133,10 @@ int tja11xxphy_attach(device_t dev)
 	}
 #undef ADD
 	MIIBUS_MEDIAINIT(sc->mii_dev);
+
+	callout_init(&sc->phy_co, 1);
+
+	callout_reset(&sc->phy_co, 10000 / 100, phy_100ms_callout, sc);
 
 	return (0);
 }
