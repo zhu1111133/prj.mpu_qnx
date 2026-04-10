@@ -80,10 +80,13 @@ namespace diagapp {
 
 
     // Error response code for pending request
+    constexpr uint8_t NEG_RSP = 0x7F;
     constexpr uint8_t NRC_78 = 0x78;
     constexpr uint8_t NRC_31 = 0x31;
     constexpr uint8_t NRC_72 = 0x72;
     constexpr uint8_t NRC_10 = 0x10;
+    constexpr uint8_t NRC_22 = 0x22;
+    constexpr uint8_t NRC_12 = 0x12;
 
 } // namespace diagapp
 
@@ -108,5 +111,9 @@ int read_test_mode_status(char& f_test_mode_status);
 int start_Cable_diag(char& f_cable_diag_status);
 int set_Master_Slave(char& f_master_slave);
 int set_test_mode(uint8_t test_mode_request);
+
+void process_DID_request(void);
+void process_RID_request(void);
+void HandleIPCRequestPerEachcycle(void);
 
 #endif
