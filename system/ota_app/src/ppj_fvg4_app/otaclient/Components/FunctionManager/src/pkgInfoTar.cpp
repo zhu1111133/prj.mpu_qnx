@@ -89,6 +89,7 @@ void PkgInfoTar::close()
 
 //
 //
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void PkgInfoTar::remove()
 {
     if (m_ifs.is_open()) {
