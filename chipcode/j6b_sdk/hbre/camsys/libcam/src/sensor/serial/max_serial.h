@@ -55,6 +55,11 @@ enum poc_common_mode {
 #define SRRIAL_MIPI_RX1_REG	((uint16_t)0x331)
 #define SER_STRAME_ID_MASK	0x03        // Bit[1:0] set stream_id
 
+#define GMSL1_EEPROM_I2C_SRC_REG	((uint16_t)0x09)
+#define GMSL1_EEPROM_I2C_DST_REG	((uint16_t)0x0A)
+#define GMSL1_SENSOR_I2C_SRC_REG	((uint16_t)0x0B)
+#define GMSL1_SENSOR_I2C_DST_REG	((uint16_t)0x0C)
+
 #define MAX9295_PIPEY_ID_REG	((uint16_t)0x57)
 
 #define SER_PLL_SET_REG		((uint16_t)0x3f0)
