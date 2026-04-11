@@ -55,7 +55,7 @@ resources:
       type: githubenterprise
       name: FASTDX/fast-az-pipelines-templates
       endpoint: bdc-github
-      ref: refs/heads/feature/taco-inline
+      ref: refs/heads/backup_taco_inline
 
 parameters:
   - name: VARIANTS
