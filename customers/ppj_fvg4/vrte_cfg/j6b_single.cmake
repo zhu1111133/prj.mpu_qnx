@@ -26,18 +26,20 @@ message(STATUS "################################################################
 message(STATUS  "#    generate phm com cfg ")
 message(STATUS "#########################################################################")
 file(GLOB_RECURSE PHM_COM_ARXML
-        "${VRTE_SDK_ROOT}/share/arxml/phm-recoverylib-recoveryaction-service-interface.arxml"
-        "${VRTE_SDK_ROOT}/share/arxml/phm-recoverylib-recoveryaction-service-interface-deployment.arxml"
-        )
+       "${VRTE_SDK_ROOT}/share/arxml/phm-recoverylib-recoveryaction-service-interface.arxml"
+       "${VRTE_SDK_ROOT}/share/arxml/phm-recoverylib-recoveryaction-service-interface-deployment.arxml"
+       )
 
-# VRTE Delivered ARXML file list. Remove files which are not needed
+# ---------------------------------------------------------------------------------------
+# Project include/exclude arxmls from standard VRTE delivery
+# ---------------------------------------------------------------------------------------
+
 IF(EXISTS "${VRTE_SDK_ROOT}/share")
     file(GLOB_RECURSE PRP_ARXML
         "${VRTE_SDK_ROOT}/share/arxml_integration/com-communication-manager/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/*.arxml"
         # "${VRTE_SDK_ROOT}/share/arxml_integration/ExecutionManifest/*.arxml"
-        # "${VRTE_SDK_ROOT}/share/arxml_integration/MachineManifest/*.arxml"
-        "${VRTE_SDK_ROOT}/share/arxml_integration/nm-network-manager/*.arxml"
+        # "${VRTE_SDK_ROOT}/share/arxml_integration/MachineManifest/*.arxml"        
         "${VRTE_SDK_ROOT}/share/arxml_integration/Persistency/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/sec-aap-crypto/*.arxml"
@@ -49,7 +51,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/com-communication-manager/com-communication-manager-secoc_deployment.arxml")
     # list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/com-communication-manager/com-communication-manager-secoc_someip_domain_gateway_instance_mappings.arxml")
     # list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/com-communication-manager/com-communication-manager-verification_status_interfaces.arxml")
-  
+
     # dia-aap-diagnostic-manager
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/DEXT_dia-diagnostic-manager_EcuReset_snippet.arxml")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/DEXT_DiagnosticDescription.arxml")
@@ -69,58 +71,94 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/stm_diag_monitor_port_config.arxml")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/dia-aap-diagnostic-manager/stm-aap-state-manager-component-ecuresetrequest.arxml")
 
-# Project override arxmls from standard VRTE delivery
+    # ExecutionManifest
+    # Not included from VRTE delivery
 
-# com-communication-manager
+    # MachineManifest
+    # Not included from VRTE delivery
 
-# dia-aap-diagnostic-manager
-file(GLOB_RECURSE DIAG_APP_ 
-    "${EXECUTION_TARGET_PREFIX}/executable/diag_app/*.arxml"
+    # Persistency
+    #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/Persistency/rb_stm_Persistency_AppDesign.arxml")
+    #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/Persistency/rb_stm_Persistency_Deployment.arxml")
+    #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/Persistency/rb-dm_PersistencyDeployment.arxml")
+
+    # saf-aap-platform-health-management
+    # Fully included
+
+    # sec-aap-crypto
+    #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/sec-aap-crypto/sec-aap-crypto.arxml")
+
+    # ServiceInstanceManifest
+    #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/ServiceInstanceManifest/TransformationProps_SecCrypto.arxml")
+
+    # stm-app-state-manager
+    # Fully included
+
+    # ---------------------------------------------------------------------------------------
+    # Project override arxmls from standard VRTE delivery
+    # ---------------------------------------------------------------------------------------
+
+    # com-communication-manager
+
     # dia-aap-diagnostic-manager
-    "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/DEXT_dia-diagnostic-manager_EcuReset_snippet.arxml"
-    "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/DEXT_DiagnosticDescription.arxml"
-    "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces.arxml"
-    "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/stm_diag_DEXT.arxml"
-    "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/stm_diag_monitor_port_config.arxml"
-    "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/stm-aap-state-manager-component-ecuresetrequest.arxml"
-    )
+    file(GLOB_RECURSE DIAG_APP_ 
+        "${EXECUTION_TARGET_PREFIX}/executable/diag_app/*.arxml"
+        # dia-aap-diagnostic-manager
+        "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/DEXT_dia-diagnostic-manager_EcuReset_snippet.arxml"
+        "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/DEXT_DiagnosticDescription.arxml"
+        "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces.arxml"
+        "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/stm_diag_DEXT.arxml"
+        "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/stm_diag_monitor_port_config.arxml"
+        "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/stm-aap-state-manager-component-ecuresetrequest.arxml"
+        )
 
-# ExecutionManifest
-file(GLOB_RECURSE PLATFORM "${EXECUTION_TARGET_PREFIX}/ExecutionManifest/*.arxml")
-# MachineManifest
-file(GLOB_RECURSE M_BASE  
-    "${EXECUTION_TARGET_PREFIX}/MachineManifest/*.arxml"
-    "${EXECUTION_TARGET_PREFIX}/MachineStates.arxml"
-    "${EXECUTION_TARGET_PREFIX}/prpClass1_SWCluster.arxml"
-    )
+    # ExecutionManifest
+    file(GLOB_RECURSE PLATFORM "${EXECUTION_TARGET_PREFIX}/ExecutionManifest/*.arxml")
 
+    # MachineManifest
+    file(GLOB_RECURSE M_BASE  
+        "${EXECUTION_TARGET_PREFIX}/MachineManifest/*.arxml"
+        "${EXECUTION_TARGET_PREFIX}/MachineStates.arxml"
+        "${EXECUTION_TARGET_PREFIX}/prpClass1_SWCluster.arxml"
+        )
 
+    # Persistency
 
-# Project specific APPs arxmls
-file(GLOB_RECURSE DIAG_APP 
-    "${EXECUTION_TARGET_PREFIX}/executable/diag_app/*.arxml"
-    # dia-aap-diagnostic-manager
-    "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/DEXT_dia-diagnostic-manager_EcuReset_snippet.arxml"
-    "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/DEXT_DiagnosticDescription.arxml"
-    "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces.arxml"
-    "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/stm_diag_DEXT.arxml"
-    "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/stm_diag_monitor_port_config.arxml"
-    "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/stm-aap-state-manager-component-ecuresetrequest.arxml"
-    )
-file(GLOB_RECURSE ARACOM_GW "${EXECUTION_TARGET_PREFIX}/executable/aracom_gw/Components/*.arxml")
-file(GLOB_RECURSE OTA_CLIENT "${EXECUTION_TARGET_PREFIX}/executable/ota_app/ota_client/*.arxml")
-file(GLOB_RECURSE PKG_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/ota_app/pkg_manager/*.arxml")
-file(GLOB_RECURSE VPKG_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/ota_app/vpkg_manager/*.arxml")
-file(GLOB_RECURSE STM_APP "${EXECUTION_TARGET_PREFIX}/executable/stm_app/*.arxml")
-file(GLOB_RECURSE PERSISTENCY_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/persistency_manager/arxml/*.arxml")
+    # saf-aap-platform-health-management
 
-#set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${INTERFACES_ALL} ${SAMPLEAPP} ${IT_UsrDocMethod} ${MDIAG} ${ESM} ${ESMTEST} ${EVM} ${EVMTest} ${EINC_SERVER} ${LCM} ${APP_MONITOR} ${Timesync} ${Thermal} ${LogServer} ${VARIANT} ${OTA_CLIENT} ${VEHICLE_DRIVER} ${VEHICLE_STATE_MANAGER} ${DSSAD} ${SECM} ${SOMEIP_ETS} ${PKG_MANAGER} ${VPKG_MANAGER} ${FLASH_ADAPTER} ${FDBUS} ${PESME} ${HWMONITOR} ${PESME_IF} ${DV_DIAG})
-set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${DIAG_APP} ${ARACOM_GW} ${OTA_CLIENT} ${PKG_MANAGER} ${VPKG_MANAGER} ${PERSISTENCY_MANAGER} ${STM_APP})
+    # sec-aap-crypto
 
-message("CMAKE_CXX_COMPILER_TARGET ${CMAKE_CXX_COMPILER_TARGET}")
-message(STATUS ">>>> VRTE_SDK_ROOT:                     ${VRTE_SDK_ROOT}")
+    # ServiceInstanceManifest
+
+    # stm-app-state-manager
 
 
+    # ---------------------------------------------------------------------------------------
+    # Project specific APPs arxmls
+    # ---------------------------------------------------------------------------------------
+    file(GLOB_RECURSE DIAG_APP 
+        "${EXECUTION_TARGET_PREFIX}/executable/diag_app/*.arxml"
+        # dia-aap-diagnostic-manager
+        "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/DEXT_dia-diagnostic-manager_EcuReset_snippet.arxml"
+        "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/DEXT_DiagnosticDescription.arxml"
+        "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/dia-diagnostic-manager-rb_diag-interfaces.arxml"
+        "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/stm_diag_DEXT.arxml"
+        "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/stm_diag_monitor_port_config.arxml"
+        "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/stm-aap-state-manager-component-ecuresetrequest.arxml"
+        )
+    file(GLOB_RECURSE ARACOM_GW "${EXECUTION_TARGET_PREFIX}/executable/aracom_gw/Components/*.arxml")
+    file(GLOB_RECURSE OTA_CLIENT "${EXECUTION_TARGET_PREFIX}/executable/ota_app/ota_client/*.arxml")
+    file(GLOB_RECURSE PKG_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/ota_app/pkg_manager/*.arxml")
+    file(GLOB_RECURSE VPKG_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/ota_app/vpkg_manager/*.arxml")
+    file(GLOB_RECURSE STM_APP "${EXECUTION_TARGET_PREFIX}/executable/stm_app/*.arxml")
+    file(GLOB_RECURSE PERSISTENCY_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/persistency_manager/arxml/*.arxml")
+
+        #set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${INTERFACES_ALL} ${SAMPLEAPP} ${IT_UsrDocMethod} ${MDIAG} ${ESM} ${ESMTEST} ${EVM} ${EVMTest} ${EINC_SERVER} ${LCM} ${APP_MONITOR} ${Timesync} ${Thermal} ${LogServer} ${VARIANT} ${OTA_CLIENT} ${VEHICLE_DRIVER} ${VEHICLE_STATE_MANAGER} ${DSSAD} ${SECM} ${SOMEIP_ETS} ${PKG_MANAGER} ${VPKG_MANAGER} ${FLASH_ADAPTER} ${FDBUS} ${PESME} ${HWMONITOR} ${PESME_IF} ${DV_DIAG})
+        set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${DIAG_APP} ${ARACOM_GW} ${OTA_CLIENT} ${PKG_MANAGER} ${VPKG_MANAGER} ${PERSISTENCY_MANAGER} ${STM_APP})
+
+
+    message("CMAKE_CXX_COMPILER_TARGET ${CMAKE_CXX_COMPILER_TARGET}")
+    message(STATUS ">>>> VRTE_SDK_ROOT: ${VRTE_SDK_ROOT}")
     
 
     set(arxml ${APPS_ARXML} ${PRP_ARXML})
