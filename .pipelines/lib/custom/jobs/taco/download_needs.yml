@@ -1,0 +1,30 @@
+# Copyright (C) 2025-2026 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+# Download needs.json artifact published by the taco_docs_build stage
+# and place it at <repo_root>/.build/needs.json where the taco runner expects it.
+
+parameters:
+  - name: VARIANT
+    type: object
+
+steps:
+  - task: DownloadPipelineArtifact@2
+    displayName: 'Download needs.json artifact'
+    inputs:
+      artifact: 'taco_docs_${{ parameters.VARIANT.name }}'
+      path: '$(Build.Repository.LocalPath)/.build'
+
+  - bash: |
+      set -eo pipefail
+      if [ -f "$(Build.Repository.LocalPath)/.build/needs.json" ]; then
+        echo "needs.json downloaded successfully"
+      else
+        echo "##vso[task.logissue type=error]needs.json not found after download"
+        exit 1
+      fi
+    displayName: 'Verify needs.json download'
