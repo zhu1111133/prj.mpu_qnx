@@ -14,7 +14,7 @@ steps:
   - template: /.pipelines/lib/custom/jobs/docs/build.yml
     parameters:
       config: ${{ parameters.VARIANT.taco }}
-      docs_build: ${{ parameters.VARIANT.taco.docs_build }}
+      docs_build: ${{ parameters.VARIANT.taco.target }}
 
   - script: |
       echo "Extracting artifact download link..."
