@@ -40,6 +40,7 @@ void StepMgr::setRolloutStep(const Vector<mnf_parser::VehicleRolloutStep>& steps
     }
 }
 
+/* coverity[routine_not_emitted] Function is valid; parse diagnostic is a false positive. */
 std::tuple<bool, bool> StepMgr::getVehicleDriverNotification(mnf_parser::VehicleDriverNotificationEnum phase)
 {
     STUB;
