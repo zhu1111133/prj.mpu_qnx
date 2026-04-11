@@ -93,6 +93,7 @@ typedef enum serial_types {
 	RLC90311 = 5,
 	RLC91201 = 6,
 #endif
+	MAX96701 = 4,
 	SER_TYPE_BUTT     // add new serial type before SER_TYPE_BUTT
 } camera_serial_types_t;
 
@@ -250,6 +251,12 @@ typedef enum inf_type {
  * bit(1): 0--pixel mode 1--tunnel mode
  */
 #define EMODE_OPT_TUNNEL_MODE	BIT(1)
+
+/**
+ * @def EMODE_GMSL1_MODE
+ * bit(1): 0--GMSL1 mode 1--GMSL2/3 mode
+ */
+#define EMODE_OPT_GMSL1_MODE	BIT(2)
 
 /**
  * @def EMODE_CSI_NONCONTICLK

@@ -34,6 +34,12 @@
 #define LINK_LOCK_MASK		BIT(3)
 #define LINK_LOCK_TIMEOUT	200
 
+#define LINKA_GMSL1_LOCK_REG		0xBCB
+#define LINKB_GMSL1_LOCK_REG		0xCCB
+#define LINKC_GMSL1_LOCK_REG		0xDCB
+#define LINKD_GMSL1_LOCK_REG		0xECB
+#define LINK_GMSL1_LOCK_MASK		BIT(0)
+
 #define PHY0_SPEED_REG 0x415
 #define PHY1_SPEED_REG 0x418
 #define PHY2_SPEED_REG 0x41B
@@ -136,6 +142,35 @@
 #define MAX96712_PYH1_DPLL		0x418
 #define MAX96712_PYH2_DPLL		0x41b
 #define MAX96712_PYH3_DPLL		0x41e
+
+#define MAX96712_GMSL1_REG4(i)		((0xB04U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG5(i)		((0xB05U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG6(i)		((0xB06U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG7(i)		((0xB07U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG8(i)		((0xB08U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REGD(i)		((0xB0DU) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REGE(i)		((0xB0EU) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REGF(i)		((0xB0FU) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG10(i)		((0xB10U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG11(i)		((0xB11U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG12(i)		((0xB12U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG13(i)		((0xB13U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG14(i)		((0xB14U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG15(i)		((0xB15U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG16(i)		((0xB16U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG17(i)		((0xB17U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG18(i)		((0xB18U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG19(i)		((0xB19U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG1A(i)		((0xB1AU) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG1B(i)		((0xB1BU) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG1C(i)		((0xB1CU) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG1D(i)		((0xB1DU) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG20(i)		((0xB20U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG21(i)		((0xB21U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG22(i)		((0xB22U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG23(i)		((0xB23U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REG96(i)		((0xB96U) + ((0x100U) * (i)))
+#define MAX96712_GMSL1_REGCB(i)		((0xBCBU) + ((0x100U) * (i)))
 
 #define MEM_ECC_FAULT_INJECT_96712REG	0x1253
 
@@ -739,7 +774,7 @@ static uint32_t max96712_datatype_bpp_mux_init_setting[4][18] = {
 	   0x0418, 0x40, 0x40,	 // Set pipe2
 	},
 	{
-	   0x0410, 0xF3, 0x78,	 // 0b00(DT1_H)-11111100, Set DT of Pipe3
+	   0x0410, 0xFC, 0x78,	 // 0b00(DT1_H)-11111100, Set DT of Pipe3
 	   0x0412, 0x7C, 0x20,    // 01111100, Set bpp of pipe3(0x08)
 	   0x041A, 0x80, 0x80,	 // Set pipe3 YUV MUX mode
 	   0x0418, 0x80, 0x80,	 // Set pipe3
