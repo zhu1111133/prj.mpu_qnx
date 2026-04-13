@@ -189,7 +189,7 @@ index e4163707a3..3d84ad9ded 100644
  -----END PUBLIC KEY-----
 \ No newline at end of file
 diff --git a/chipcode/j6b_sdk/hardware/minsys-qnx/images/hobot_j6b.build b/chipcode/j6b_sdk/hardware/minsys-qnx/images/hobot_j6b.build
-index 6f5d444c71..bd30065f07 100755
+index 48ba2197b4..bf24e2c3b1 100755
 --- a/chipcode/j6b_sdk/hardware/minsys-qnx/images/hobot_j6b.build
 +++ b/chipcode/j6b_sdk/hardware/minsys-qnx/images/hobot_j6b.build
 @@ -406,6 +406,7 @@ qnxdriver:x:1001
@@ -201,10 +201,10 @@ index 6f5d444c71..bd30065f07 100755
  [uid=0 gid=0 perms=0744] /etc/init.d/secure_pre_shutdown.sh=../../../install/etc/init.d/secure_pre_shutdown.sh
  [uid=0 gid=0 perms=0744] /etc/init.d/post_shutdown.sh=../../../install/etc/init.d/post_shutdown.sh
 diff --git a/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh b/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh
-index 963040292b..c10e1ddaf0 100755
+index 963040292b..b84682667f 100755
 --- a/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh
 +++ b/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh
-@@ -76,10 +76,17 @@ function mount_part
+@@ -76,12 +76,19 @@ function mount_part
  			fi
  		else
  			echo "qtd mount $mount_part_name dev_name=$dev_name"
@@ -219,11 +219,26 @@ index 963040292b..c10e1ddaf0 100755
  			max_retries=3
  			while [ $attempt -le $max_retries ]; do
 -				mount -t qtd -o key=/etc/init.d/ec_public_key.pem,stats,verbose=1 /dev/$dev_name /dev/qtd-$mount_part_name
-+				mount -t qtd -o key=${qtd_key},stats,verbose=1 /dev/$dev_name /dev/qtd-$mount_part_name
++				mount -t qtd -o key=${qtd_key},stats,verbose=1 /dev/$dev_name /dev/qtd-$mount_part_name; mount_result=$?
  				echo "Mounting key"
- 				[ $? -eq 0 ] && break || ((attempt++))
+-				[ $? -eq 0 ] && break || ((attempt++))
++				[ $mount_result -eq 0 ] && break || ((attempt++))
  			done
-@@ -151,18 +158,19 @@ function mount_all
+ 			if [ $attempt -gt $max_retries ]; then
+ 				echo "qtd mount step1 failed, reboot"
+@@ -90,9 +97,9 @@ function mount_part
+ 			attempt=1
+ 			max_retries=3
+ 			while [ $attempt -le $max_retries ]; do
+-				mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name
++				mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name; mount_result=$?
+ 				echo "Mounting image"
+-				[ $? -eq 0 ] && break || ((attempt++))
++				[ $mount_result -eq 0 ] && break || ((attempt++))
+ 			done
+ 			if [ $attempt -gt $max_retries ]; then
+ 				echo "qtd mount step2 failed, reboot"
+@@ -151,10 +158,12 @@ function mount_all
  		mount_part system"$slot_suffix" qtd
  		mount_part bsw"$slot_suffix" qtd
  		mount_part basesystem"$slot_suffix" qtd
@@ -236,12 +251,11 @@ index 963040292b..c10e1ddaf0 100755
  	fi
  	mount_part log
  	record_timestamp mount
- 	mount_part asw"$slot_suffix"
+@@ -162,7 +171,6 @@ function mount_all
  	mount_part ota
  	mount_part userdata
--	mount_part calib
+ 	mount_part calib
 -	mount_part dataset"$slot_suffix"
-+	mount_part calib	
  	mount_part reserved
  	#mount -ur /app
  	mkdir -p /userdata/tmp

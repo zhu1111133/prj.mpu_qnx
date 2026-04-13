@@ -170,7 +170,7 @@ function mount_all
 	mount_part asw"$slot_suffix"
 	mount_part ota
 	mount_part userdata
-	mount_part calib	
+	mount_part calib
 	mount_part reserved
 	#mount -ur /app
 	mkdir -p /userdata/tmp
