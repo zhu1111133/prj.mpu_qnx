@@ -281,6 +281,16 @@ class ConanVersionExtractor:
                 "ppj_fvg4_app_2bb_b1_svc": version_string,
                 "ppj_fvg4_app_2bb_b2_svc": version_string
             }
+
+            "versions": {
+                "cpj_isuzu_app_1b": version_string,
+                "cpj_isuzu_app_2b": version_string,
+                "cpj_isuzu_sbl": version_string,
+                "cpj_isuzu_app_2bb_b2": version_string,
+                "cpj_isuzu_app_1bb_b2": version_string,
+                "cpj_isuzu_app_2bb_b1_svc": version_string,
+                "cpj_isuzu_app_2bb_b2_svc": version_string
+            }
         }
 
         # Add metadata only in debug mode
@@ -330,6 +340,18 @@ class ConanVersionExtractor:
 
         return True
 
+        if version_string:
+            print(f"Applied version: {version_string}")
+            print(f"Applied to:")
+            print(f"  - cpj_isuzu_app_1b: {version_string}")
+            print(f"  - cpj_isuzu_app_2b: {version_string}")
+            print(f"  - cpj_isuzu_sbl: {version_string}")
+            print(f"  - cpj_isuzu_app_1bb_b2: {version_string}")
+            print(f"  - cpj_isuzu_app_2bb_b2: {version_string}")
+            print(f"  - cpj_isuzu_app_2bb_b1_svc: {version_string}")
+            print(f"  - cpj_isuzu_app_2bb_b2_svc: {version_string}")
+
+        return True
 
 def main():
     parser = argparse.ArgumentParser(
