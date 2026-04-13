@@ -194,6 +194,7 @@ UInt32 SecRequester::CalculateCrc32(const Vector<UInt8>& data, std::size_t lengt
     uLong crc = crc32(0L, Z_NULL, 0);
     
     // Call zlib's crc32 function to calculate the checksum
+    // PRQA S 3030 # Required by zlib API; data buffer is contiguous and safely reinterpreted as Bytef
     crc = crc32(crc, reinterpret_cast<const Bytef*>(data.data()), static_cast<uInt>(length));
     
     return static_cast<UInt32>(crc);
@@ -218,6 +219,7 @@ bool SecRequester::VerifySecureHeaderCrc(const String& headerPath)
 
     headerFile.seekg(0, std::ios::beg);
     Vector<UInt8> headerBytes(static_cast<std::size_t>(headerSize));
+    // PRQA S 3030 # std::istream::read requires Char*; buffer stores raw binary data safely cast
     headerFile.read(reinterpret_cast<Char*>(headerBytes.data()), headerSize);
     if (headerFile.gcount() != headerSize)
     {
@@ -264,6 +266,7 @@ bool SecRequester::ExtractSecureHeaderEcdsa(const String& headerPath, const Stri
     }
 
     Vector<UInt8> ecdsaBytes(kEcdsaByteSize);
+    // PRQA S 3030 # required by std::istream::read for binary data
     headerFile.read(reinterpret_cast<char*>(ecdsaBytes.data()), static_cast<std::streamsize>(kEcdsaByteSize));
     const auto readSize = headerFile.gcount();
     if (readSize != static_cast<std::streamsize>(kEcdsaByteSize))
@@ -279,7 +282,7 @@ bool SecRequester::ExtractSecureHeaderEcdsa(const String& headerPath, const Stri
         Log_Error(m_paraRef.log) << "Failed to open ECDSA output file: " << ecdsaPath;
         return false;
     }
-
+    // PRQA S 3030 # std::ostream::write requires const char*; binary buffer safely cast
     ecdsaFile.write(reinterpret_cast<const char*>(ecdsaBytes.data()), static_cast<std::streamsize>(ecdsaBytes.size()));
     if (!ecdsaFile.good())
     {
@@ -310,7 +313,7 @@ bool SecRequester::ExtractIvFromSecureHeader(const String& headerPath,
         Log_Error(m_paraRef.log) << "Failed to seek IV offset in secure header: " << headerPath;
         return false;
     }
-
+    // PRQA S 3030 # binary read into uint8_t buffer via required API signature
     headerFile.read(reinterpret_cast<char*>(iv.data()), kIvSize);
     const auto readSize = headerFile.gcount();
     if (readSize != kIvSize)
@@ -344,7 +347,7 @@ bool SecRequester::ExtractContainerHashFromSecureHeader(const String& headerPath
         Log_Error(m_paraRef.log) << "Failed to seek container hash offset in secure header: " << headerPath;
         return false;
     }
-
+    // PRQA S 3030 # binary read into buffer; cast required by std::istream
     headerFile.read(reinterpret_cast<char*>(containerHash.data()), kContainerHashSize);
     const auto readSize = headerFile.gcount();
     if (readSize != kContainerHashSize)
@@ -512,7 +515,6 @@ void SecRequester::SecureVerification([[maybe_unused]]const Message& msg) // PRQ
     const auto startTime_sign = std::chrono::steady_clock::now();
    
     using SecurityVerifyResult = DiagSecurityVerifyRes::SecurityVerifyResult;
-    SecurityVerifyResult verifyResult = SecurityVerifyResult::E_SUCCESS;
     const auto sendVerifyResult = [&](SecurityVerifyResult result) {
         m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagSecurityVerifyRes>(result));
     };

@@ -118,7 +118,7 @@ public:
     bool readFileData(const std::string& filePath, FileReadContext& ctx, UInt64 readLen, Vector<UInt8>& outData);
     bool judgecounter(UInt8 counter);
     void resetFileReadContext(UInt8 up_file_kd);
-	Future<SecurityVerifyStartAck> diagSecurityVerify();
+    Future<SecurityVerifyStartAck> diagSecurityVerify();
     void diagSecurityVerifyRes(Message& msg);
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */

@@ -418,6 +418,7 @@ AesDecryptResult Otacontainer_Decrypt(ComponentParameterRef& m_paraRef,
     struct hb_crypto_st context{};
     hb_skcipher_config cipher_config{};
 
+    // PRQA S 3120 # context and cipher_config are initialized in initCipher and used in subsequent operations
     result = initCipher(m_paraRef, aes_iv, ivlen, key_id, keylen, key_meta_data, context, cipher_config);
     if (result != AesDecryptResult::E_SUCCESS) {
         return result;
