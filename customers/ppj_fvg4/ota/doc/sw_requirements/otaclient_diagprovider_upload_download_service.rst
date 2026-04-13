@@ -150,7 +150,7 @@ The following chapter describes all requirements for `OTA dia upload download se
          01 - Response SID (77)
 
 . req-sw:: Functionality of diagprovider - diagnostic service - Transfer exit incorrect sequence
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_03
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_03_1
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:

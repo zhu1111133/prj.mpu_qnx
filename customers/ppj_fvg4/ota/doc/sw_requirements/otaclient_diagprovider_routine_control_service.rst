@@ -6,6 +6,23 @@ RoutineControl (0x31) Service
 The routine control service 0x31 is used by the tester to start, stop, and request results for calibration routines in ECU memory.
 The following chapter describes all requirements for `OTA dia routine control service`.
 
+    .. table:: FOTA RIDs
+
+      +------------+----------------------------------------------------------+--------+-------------------------------------------------+
+      | RIDs       | Requirement ID                                           | Length | Description                                     |
+      +============+==========================================================+========+=================================================+
+      | FF01       | REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_01     | 1      | Programming dependency check                    |
+      +------------+----------------------------------------------------------+----------------------------------------------------------+
+      | DD03       | REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_02     | 1      | Software install                                |
+      +------------+----------------------------------------------------------+--------+-------------------------------------------------+
+      | DD04       | REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_08     | 1      | Partition switch                                |
+      +------------+----------------------------------------------------------+--------+-------------------------------------------------+
+      | DD0F       | REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_09     | 1      | Prevent partition switch                        |
+      +------------+----------------------------------------------------------+--------+-------------------------------------------------+
+      
+    .. note::
+       This is only the table of RIDs during FOTA, not the full list of requirements in this document.
+
 .. req-sw:: RoutineControl service for programming dependency check
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_01
    :da_safety_integrity: QM
@@ -75,7 +92,7 @@ The following chapter describes all requirements for `OTA dia routine control se
 
 
 .. req-sw:: RoutineControl service for software install
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_03
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_02
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -100,7 +117,7 @@ The following chapter describes all requirements for `OTA dia routine control se
       Recv: 71 01 DD 03 00
 
 .. req-sw:: RoutineControl service for software install Signature verification fail
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_03_1
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_02_1
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -128,7 +145,7 @@ The following chapter describes all requirements for `OTA dia routine control se
 
 
 .. req-sw:: RoutineControl service for diagnostics NRC - Invalid subfunction
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_04
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_03
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -155,7 +172,7 @@ The following chapter describes all requirements for `OTA dia routine control se
 
 
 .. req-sw:: RoutineControl service for diagnostics NRC - Invalid message length
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_05
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_04
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -181,7 +198,7 @@ The following chapter describes all requirements for `OTA dia routine control se
       Recv: 7F 31 13 
 
 .. req-sw:: RoutineControl service for diagnostics NRC - Request out of range
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_06
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_05
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -206,7 +223,7 @@ The following chapter describes all requirements for `OTA dia routine control se
       Recv: 7F 31 31
 
 .. req-sw:: RoutineControl service for diagnostics NRC - Security access denied
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_07
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_06
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -233,7 +250,7 @@ The following chapter describes all requirements for `OTA dia routine control se
       Recv: 7F 31 33
 
 .. req-sw:: RoutineControl service for diagnostics NRC - Service not supported in active session
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_08
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_07
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -259,7 +276,7 @@ The following chapter describes all requirements for `OTA dia routine control se
       Recv: 7F 31 7F
 
 .. req-sw:: RoutineControl service for partition switch
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_09
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_08
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -310,7 +327,7 @@ The following chapter describes all requirements for `OTA dia routine control se
       Recv: 62 F0 F0 + current partition value(0x41/0x42), should be opposite partition value.
 
 .. req-sw:: RoutineControl service for prevent partition switch after SW install
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_10
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_09
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:

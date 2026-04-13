@@ -10,6 +10,23 @@ transmit their value in one single ReadDataByIdentifier positive response contai
 
 The following chapter describes all requirements for `OTA dia read data by identifier`.
 
+    .. table:: OTA readable DIDs
+
+      +------------+----------------------------------------------+--------+-------------------------------------------------+
+      | DIDs       | Requirement ID                               | Length | Description                                     |
+      +============+=====================================+========+==========================================================+
+      | F0F0       | REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_01    | 1      | Read Current partition                          |
+      +------------+-------------------------------------+--------+----------------------------------------------------------+
+      | F0F2       | REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02    | 2      | Read Reprogramming Status                       |
+      +------------+-------------------------------------+--------+----------------------------------------------------------+
+      | 198D       | REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_03    | 15     | Read SW version info                            |
+      +------------+-------------------------------------+--------+----------------------------------------------------------+
+      | F184       | REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_04    | 10     | Read Fingerprint data                           |
+      +------------+-------------------------------------+--------+----------------------------------------------------------+
+
+    .. note::
+       This is only the table of readable DIDs during FOTA, not the full list of requirements in this document.
+
 .. req-sw:: read data by identifier service of DID F0F0
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_01
    :da_safety_integrity: QM
@@ -81,7 +98,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
          05    - software reprogramming progress in percent (example: 100% = 0x64)
 
 
-req-sw:: read data by identifier service of DID F0F2 for the case of reverting
+.. req-sw:: read data by identifier service of DID F0F2 for the case of reverting
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02_1
    :da_safety_integrity: QM
    :derives:
@@ -110,7 +127,7 @@ req-sw:: read data by identifier service of DID F0F2 for the case of reverting
                      kReverting            = 0x09,
 
 
-req-sw:: read data by identifier service of DID F0F2 for the case of reverting Failed
+.. req-sw:: read data by identifier service of DID F0F2 for the case of reverting Failed
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02_2
    :da_safety_integrity: QM
    :derives:
@@ -139,7 +156,7 @@ req-sw:: read data by identifier service of DID F0F2 for the case of reverting F
          04      - software reprogramming status
                      kRevertFailed         = 0x0A,
 
-req-sw:: read data by identifier service of DID F0F2 for the case of sync Failed
+.. req-sw:: read data by identifier service of DID F0F2 for the case of sync Failed
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02_3
    :da_safety_integrity: QM
    :derives:

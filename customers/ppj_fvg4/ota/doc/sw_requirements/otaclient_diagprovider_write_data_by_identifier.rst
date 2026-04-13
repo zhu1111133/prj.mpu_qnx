@@ -10,6 +10,17 @@ transmit a positive response containing the associated dataRecord parameter(s).
 
 The following chapter describes all requirements for `OTA dia write data by identifier`.
 
+    .. table:: OTA writable DIDs
+
+      +------------+----------------------------------------------+--------+-------------------------------------------------+
+      | DIDs       | Requirement ID                               | Length | Description                                     |
+      +============+=====================================+========+==========================================================+
+      | F184       | REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_WDBI_01    | 10     | Write Fingerprint data                          |
+      +------------+-------------------------------------+--------+----------------------------------------------------------+
+
+    .. note::
+       This is only the table of writable DIDs during FOTA, not the full list of requirements in this document.
+
 .. req-sw:: write data by identifier service of Fingerprint DID F184
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_WDBI_01
    :da_safety_integrity: QM
