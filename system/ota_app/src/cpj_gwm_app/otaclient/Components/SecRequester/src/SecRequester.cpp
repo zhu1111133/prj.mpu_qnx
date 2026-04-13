@@ -430,7 +430,7 @@ void SecRequester::SecureVerification([[maybe_unused]]const Message& msg) // PRQ
     std::ignore = msg;
 
     const auto sendVerifyResult = [&](SecurityVerifyResult result) {
-        m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagSecurityVerifyRes>(result));
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagSecurityVerifyRes>(result));
     };
         
 
