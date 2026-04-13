@@ -5,7 +5,6 @@
     "QAC_WITH_SUMMARY": true,
     "QAC_WITH_ANALYSIS": true,
     "CODEOWNERS_FILE": "CODEOWNERS",
-    "QAC_SYNC_SETTINGS_INCLUDE_PATH": ["-Wp,-isystem,"],
     "ONLY_LAST_TEAM": true,
     "QAC_WITH_NATIVE_HTML_REPORT": true,
     "QAC_WITH_SUBDIAGNOSTICS": true,
