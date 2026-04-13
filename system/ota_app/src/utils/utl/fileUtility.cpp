@@ -414,11 +414,12 @@ Vector<File> getAllFilesAndDirs(const String& rootPath)
                     result = stat(String(rootPath + "/" + dentName).c_str(), &sub_st); /*PRQA S 3840 ++*/
                     if (result == 0) {
                         if (S_ISDIR(static_cast<unsigned int>(sub_st.st_mode))) { // PRQA S 3008 # S_IFMT constant is signed in POSIX headers
-                            File dir(rootPath + "/" + dentName, FileType::kDir);
+                            const String subDirPath = rootPath + "/" + dentName;
+                            File dir(subDirPath, FileType::kDir);
                             /* PRQA S 3803 EOF #RB_DEVIATION_PJ-W3_qacpp_3803 */
                             retval.emplace_back(std::move(dir));
                             /* PRQA S 1521 EOF #RB_DEVIATION_PJ-W3_rcma_1521 */
-                            Vector<File> files = getAllFilesAndDirs(dir.getPath());
+                            Vector<File> files = getAllFilesAndDirs(subDirPath);
                             for (auto& file : files) {
                                 retval.emplace_back(std::move(file));
                             }

@@ -1,0 +1,79 @@
+# Copyright (C) 2025-2026 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+#=================================================================================
+#  ___  ____ ____ _  _ ____ _  _ ___    ___ ____    _   _ ____ _  _    ___  _   _
+#  |__] |__/ |  | |  | | __ |__|  |      |  |  |     \_/  |  | |  |    |__]  \_/
+#  |__] |  \ |__| |__| |__] |  |  |      |  |__|      |   |__| |__|    |__]   |
+#
+#                    ███████╗ ██████╗ ███████╗ █████╗
+#                    ██╔════╝██╔═══██╗██╔════╝██╔══██╗
+#                    ███████╗██║   ██║█████╗  ███████║
+#                    ╚════██║██║   ██║██╔══╝  ██╔══██║
+#                    ███████║╚██████╔╝██║     ██║  ██║
+#                    ╚══════╝ ╚═════╝ ╚═╝     ╚═╝  ╚═╝
+#                        SOftware FActory @ XC-DX
+#
+# Feel free to contribute:  https://github.boschdevcloud.com/bios-sofa
+#=================================================================================
+
+parameters:
+  # @param VARIANT - Object of the variant to build documentation for
+  # This stage builds Sphinx documentation and publishes needs.json as a
+  # pipeline artifact so that downstream taco stages (gtest, fast-trigger,
+  # fast-fetch) can download it instead of rebuilding.
+  - name: VARIANT
+    type: object
+
+stages:
+  - stage: taco_docs_build_${{ parameters.VARIANT.name }}
+    displayName: Build Taco Documentation for ${{ parameters.VARIANT.name }}
+    dependsOn: build_${{ parameters.VARIANT.name }}
+    condition: succeeded()
+    variables:
+      - template: /.pipelines/vars/global_variables.yml
+
+    jobs:
+      - job: taco_docs_${{ parameters.VARIANT.name }}
+        displayName: Build docs and publish needs.json for ${{ parameters.VARIANT.name }}
+        timeoutInMinutes: 60
+        pool:
+          name: $[ variables.${{ parameters.VARIANT.taco.pool }} ]
+        workspace:
+          clean: all
+        container: ${{ parameters.VARIANT.taco.docker_image }}
+
+        steps:
+          - template: /.pipelines/lib/sofa/steps/utils/checkout.yml
+
+          - template: /.pipelines/lib/custom/jobs/docs/build.yml
+            parameters:
+              config: ${{ parameters.VARIANT.taco }}
+              docs_build: ${{ parameters.VARIANT.taco.target }}
+
+          # Copy needs.json to a well-known location for publishing.
+          # The docs build outputs needs.json under the customer-specific
+          # build directory (e.g. customers/ppj_fvg4/.build/needs.json).
+          - bash: |
+              set -eo pipefail
+              REPO_ROOT="$(Build.Repository.LocalPath)"
+              mkdir -p "$REPO_ROOT/.build"
+              NEEDS_FILE=$(find "$REPO_ROOT/customers" -path "*/.build/needs.json" -print -quit 2>/dev/null)
+              if [ -n "$NEEDS_FILE" ]; then
+                cp "$NEEDS_FILE" "$REPO_ROOT/.build/needs.json"
+                echo "Copied $NEEDS_FILE to $REPO_ROOT/.build/needs.json"
+              elif [ ! -f "$REPO_ROOT/.build/needs.json" ]; then
+                echo "##vso[task.logissue type=error]No needs.json found after documentation build"
+                exit 1
+              fi
+            displayName: 'Consolidate needs.json'
+
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publish needs.json artifact'
+            inputs:
+              PathtoPublish: '$(Build.Repository.LocalPath)/.build/needs.json'
+              ArtifactName: 'taco_docs_${{ parameters.VARIANT.name }}'
+              publishLocation: 'Container'
