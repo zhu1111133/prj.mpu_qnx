@@ -236,6 +236,7 @@ parameters:
         enabled: false
         docker_image: default_image
         pool: default_pool
+        target: nissan
         gtest:
           enabled: false
           setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
@@ -322,6 +323,7 @@ parameters:
         enabled: false
         docker_image: default_image
         pool: default_pool
+        target: nissan
         gtest:
           enabled: false
           setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
@@ -409,6 +411,7 @@ parameters:
         enabled: false
         docker_image: default_image
         pool: default_pool
+        target: nissan
         gtest:
           enabled: false
           setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
@@ -495,6 +498,7 @@ parameters:
         enabled: false
         docker_image: default_image
         pool: default_pool
+        target: msil
         gtest:
           enabled: false
           setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
@@ -584,6 +588,7 @@ parameters:
         enabled: false
         docker_image: default_image
         pool: default_pool
+        target: byd
         gtest:
           enabled: false
           setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
@@ -672,6 +677,7 @@ parameters:
         enabled: false
         docker_image: default_image
         pool: default_pool
+        target: chery
         gtest:
           enabled: false
           setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
@@ -760,6 +766,7 @@ parameters:
         enabled: false
         docker_image: default_image
         pool: default_pool
+        target: chery
         gtest:
           enabled: false
           setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
@@ -848,6 +855,7 @@ parameters:
         enabled: false
         docker_image: default_image
         pool: default_pool
+        target: chery
         gtest:
           enabled: false
           setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
@@ -933,6 +941,7 @@ parameters:
         enabled: false
         docker_image: default_image
         pool: default_pool
+        target: gwm
         gtest:
           enabled: false
           setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
@@ -1011,6 +1020,7 @@ parameters:
         enabled: false
         docker_image: default_image
         pool: default_pool
+        target: ppj_fvg4
         gtest:
           enabled: false
           setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
@@ -1090,6 +1100,7 @@ parameters:
         enabled: false
         docker_image: default_image
         pool: default_pool
+        target: ppj_fvg4
         gtest:
           enabled: false
           setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml

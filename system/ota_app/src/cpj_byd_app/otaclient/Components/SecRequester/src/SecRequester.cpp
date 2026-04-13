@@ -49,7 +49,6 @@ SecRequester::SecRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
 {
     Log_Debug(m_paraRef.log) << "create SecRequester";
     registerEventCallback(MsgId::kDiagSecurityVerify, std::bind(&SecRequester::SecureVerification, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kDiagVerifyCheck, std::bind(&SecRequester::SignatureVerification, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagMd5Check, std::bind(&SecRequester::ComputeFileMd5Handler, this, std::placeholders::_1));
  }
 
@@ -190,9 +189,11 @@ bool SecRequester::ProcessDummySecureContainerPayload(const String& containerFil
 UInt32 SecRequester::CalculateCrc32(const Vector<UInt8>& data, std::size_t length) const
 {
     // Initialize the CRC value to 0
-    uLong crc = crc32(0L, Z_NULL, 0);
+    // PRQA S 2811 # Required by zlib API; Z_NULL is the correct null initializer per zlib convention
+    uLong crc = crc32(0L, nullptr, 0);
     
     // Call zlib's crc32 function to calculate the checksum
+    // PRQA S 3030 # Required by zlib API; data buffer is contiguous and safely reinterpreted as Bytef
     crc = crc32(crc, reinterpret_cast<const Bytef*>(data.data()), static_cast<uInt>(length));
     
     return static_cast<UInt32>(crc);
@@ -217,6 +218,7 @@ bool SecRequester::VerifySecureHeaderCrc(const String& headerPath)
 
     headerFile.seekg(0, std::ios::beg);
     Vector<UInt8> headerBytes(static_cast<std::size_t>(headerSize));
+    // PRQA S 3030 # std::istream::read requires Char*; buffer stores raw binary data safely cast
     headerFile.read(reinterpret_cast<Char*>(headerBytes.data()), headerSize);
     if (headerFile.gcount() != headerSize)
     {
@@ -263,6 +265,7 @@ bool SecRequester::ExtractSecureHeaderEcdsa(const String& headerPath, const Stri
     }
 
     Vector<UInt8> ecdsaBytes(kEcdsaByteSize);
+    // PRQA S 3030 # required by std::istream::read for binary data
     headerFile.read(reinterpret_cast<char*>(ecdsaBytes.data()), static_cast<std::streamsize>(kEcdsaByteSize));
     const auto readSize = headerFile.gcount();
     if (readSize != static_cast<std::streamsize>(kEcdsaByteSize))
@@ -278,7 +281,7 @@ bool SecRequester::ExtractSecureHeaderEcdsa(const String& headerPath, const Stri
         Log_Error(m_paraRef.log) << "Failed to open ECDSA output file: " << ecdsaPath;
         return false;
     }
-
+    // PRQA S 3030 # std::ostream::write requires const char*; binary buffer safely cast
     ecdsaFile.write(reinterpret_cast<const char*>(ecdsaBytes.data()), static_cast<std::streamsize>(ecdsaBytes.size()));
     if (!ecdsaFile.good())
     {
@@ -309,7 +312,7 @@ bool SecRequester::ExtractIvFromSecureHeader(const String& headerPath,
         Log_Error(m_paraRef.log) << "Failed to seek IV offset in secure header: " << headerPath;
         return false;
     }
-
+    // PRQA S 3030 # binary read into uint8_t buffer via required API signature
     headerFile.read(reinterpret_cast<char*>(iv.data()), kIvSize);
     const auto readSize = headerFile.gcount();
     if (readSize != kIvSize)
@@ -343,7 +346,7 @@ bool SecRequester::ExtractContainerHashFromSecureHeader(const String& headerPath
         Log_Error(m_paraRef.log) << "Failed to seek container hash offset in secure header: " << headerPath;
         return false;
     }
-
+    // PRQA S 3030 # binary read into buffer; cast required by std::istream
     headerFile.read(reinterpret_cast<char*>(containerHash.data()), kContainerHashSize);
     const auto readSize = headerFile.gcount();
     if (readSize != kContainerHashSize)
@@ -505,51 +508,6 @@ void SecRequester::SecureVerification([[maybe_unused]]const Message& msg) // PRQ
         deleteFile(encrypted_file_path);
         Log_Debug(m_paraRef.log) << "delete encrypted container: " << encrypted_file_path;
     }
-}
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-void SecRequester::SignatureVerification([[maybe_unused]]const Message& msg) // PRQA S 4327 # This is a test code and will be adapted in upcoming implementation.
-{
-    //Dummy testing code. It shall be removed once original code updated
-    const std::string package_file_path ="/ota/update.zip";
-    const std::string update_encrypted_file_path ="/ota/update_encrypted.zip";
-    const std::string ecdsa_file_path ="/ota/update.ecdsa";
-    const uint8_t iv[16] = {0x3A, 0xA7, 0xD4, 0xE3, 0xE9, 0x9F, 0xA0, 0x0C, 0x2E, 0xC8, 0xBE, 0x8A, 0x62, 0x01, 0xA4, 0x55};
-
-    const uint8_t container_hash[32] = {0x28, 0x67, 0xc8, 0xb5, 0xbc, 0xdc, 0xa4, 0xea, 0x6c, 0x40, 0x65, 0xf8, 0x48, 0x7f, 0xbf, 0x8a,
-        0xe5, 0xcb, 0x73, 0xb4, 0x4f, 0xc8, 0x7a, 0x1a, 0x30, 0x19, 0x66, 0x34, 0xd7, 0xf9, 0x97, 0x27};
-
-    // auto msgPtr = std::make_unique<DiagVerifyRes>(bool(uint8_t(0)));
-    // m_event.sendEvent(EventId::EventDiagProvider, std::move(msgPtr));
-
-    //ComponentParameterRef& m_paraRef;
-    const auto startTime_sign = std::chrono::steady_clock::now();
-    SignatureVerifyResult sign_result = SignatureVerifyResult::E_CERT_SIGNATURE_VERIFY_FAIL;
-    sign_result = Otacontainer_Signature_Verify(m_paraRef, update_encrypted_file_path, ecdsa_file_path);
-    const auto endTime_sign = std::chrono::steady_clock::now();
-    const auto duration_sign = std::chrono::duration_cast<std::chrono::milliseconds>(
-        endTime_sign - startTime_sign);
-    Log_Debug(m_paraRef.log)  << "Time taken:" << std::dec << duration_sign.count()
-            << " milliseconds\n";
-    Log_Debug(m_paraRef.log) <<"verify signature return value"<<static_cast<uint8_t>(sign_result);
-
-    const auto startTime_decrypt = std::chrono::steady_clock::now();
-    AesDecryptResult DecryptResult = AesDecryptResult::E_KEY_INIT_FAIL;
-    if(static_cast<uint8_t>(sign_result) == 0U){
-        DecryptResult = Otacontainer_Decrypt(m_paraRef, update_encrypted_file_path, "/ota/update_decrypted.zip", &iv[0], &container_hash[0]);
-        const auto endTime_decrypt = std::chrono::steady_clock::now();
-        const auto duration_decrypt = std::chrono::duration_cast<std::chrono::milliseconds>(
-        endTime_decrypt - startTime_decrypt);
-        Log_Debug(m_paraRef.log)  << "Time taken for decryption:" << std::dec << duration_decrypt.count() << " milliseconds\n";
-        Log_Debug(m_paraRef.log) <<"decrypt file return value"<<static_cast<uint8_t>(DecryptResult);
-    }
-
-    //Dummy return true
-    //bool verifyResult = (sign_result == SignatureVerifyResult::E_SUCCESS);
-    bool verifyResult = true;
-    auto resMsg = std::make_unique<DiagVerifyRes>(verifyResult);
-    m_event.sendEvent(msg.getSeqId(),
-                      EventId::EventDiagProvider,
-                      std::move(resMsg));
 }
 
 void SecRequester::ComputeFileMd5Handler(const Message& msg)

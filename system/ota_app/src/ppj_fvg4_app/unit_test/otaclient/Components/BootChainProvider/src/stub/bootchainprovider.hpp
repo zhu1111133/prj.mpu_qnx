@@ -10,6 +10,7 @@
 #include <tuple>
 #include <thread>
 #include <utility>
+#include <vector>
 
 namespace bosch
 {
@@ -49,7 +50,8 @@ using SeqId = std::uint32_t;
 enum class EventId : std::uint32_t {
     EventFunctionManager = 1,
     EventDaProvider = 2,
-    EventDiagProvider = 3
+    EventDiagProvider = 3,
+    EventBootChainProvider = 4
 };
 
 class Message
@@ -83,9 +85,34 @@ class Event
 public:
     using Ptr = std::shared_ptr<Event>;
 
-    void sendEvent(SeqId, EventId, std::unique_ptr<Message>)
+    struct SentEvent {
+        SeqId seqId;
+        EventId eventId;
+        std::unique_ptr<Message> message;
+    };
+
+    void sendEvent(EventId eventId, std::unique_ptr<Message> msg)
     {
+        record(nextSeqId_++, eventId, std::move(msg));
     }
+
+    void sendEvent(SeqId seq, EventId eventId, std::unique_ptr<Message> msg)
+    {
+        if (seq == 0) {
+            seq = nextSeqId_++;
+        }
+        record(seq, eventId, std::move(msg));
+    }
+
+    std::vector<SentEvent> sentEvents;
+
+private:
+    void record(SeqId seq, EventId eventId, std::unique_ptr<Message> msg)
+    {
+        sentEvents.push_back(SentEvent{seq, eventId, std::move(msg)});
+    }
+
+    SeqId nextSeqId_{1};
 };
 
 }  // namespace com
@@ -167,12 +194,14 @@ struct ComponentParameterRef
 
 constexpr UInt8 BootChain_A = 0;
 constexpr UInt8 BootChain_B = 1;
+constexpr UInt8 BootChain_INVALID_ID = 64;
 
 enum class MsgId : std::uint32_t {
     kFuncGetActiveBootChain = 1,
     kDaGetActiveBootChain = 2,
     kDiagGetActiveBootChain = 3,
-    kFuncChangeBootChain = 4
+    kFuncChangeBootChain = 4,
+    kDiagChangeBootChain = 5
 };
 
 class BootChainProvider : public swupdate::app::EventService, public std::enable_shared_from_this<BootChainProvider>
@@ -194,10 +223,12 @@ private:
     void daGetActiveBootChain(swupdate::com::Message& msg) const;
     void diagGetActiveBootChain(swupdate::com::Message& msg) const;
     void changeBootChain(swupdate::com::Message& msg) const;
+    void diagChangeBootChain(swupdate::com::Message& msg) const;
 
     String getActiveBootChain() const;
     Bool tryGetActiveBootChain(UInt8& bootChain) const;
     Bool trySetBootChain(UInt8 bootChain) const;
+    Bool toggleBootChain(UInt8& targetBootChain) const;
 
     ComponentParameterRef& m_paraRef;
 };
