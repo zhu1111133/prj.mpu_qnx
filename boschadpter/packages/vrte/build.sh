@@ -63,7 +63,13 @@ function install_package()
 
     # if ip_config override files available?
     if [ -d "ip_config_override/$RB_CUSTOMER_NAME" ]; then
-        cp ip_config_override/$RB_CUSTOMER_NAME/* ${RB_INSTALL_PATH}/opt/
+        if [ -d "ip_config_override/${RB_CUSTOMER_NAME}/${PROJECT_VARIANT}" ]; then
+            echo "Customer $RB_CUSTOMER_NAME has special ip_config_override files, copy them to opt folder."
+            cp ip_config_override/${RB_CUSTOMER_NAME}/${PROJECT_VARIANT}/* ${RB_INSTALL_PATH}/opt/
+        else
+            echo "Customer $RB_CUSTOMER_NAME has ip_config_override files, copy them to opt folder."
+            cp ip_config_override/${RB_CUSTOMER_NAME}/* ${RB_INSTALL_PATH}/opt/
+        fi
     fi
 
     # copy "ip_config_override.txt" as how to
@@ -82,13 +88,13 @@ function install_package()
 
 function update_software_version()
 {   
-    if [ -z "$APP_1B_MCU_BIN_PATH" ]; then
+    if [[ "$CONSUME_MCU_BINS_FROM_CONAN" == "False" ]]; then
         if [ "$DV_TEST" = "y" ]; then
-            HEADER_FILE="../../../../../mcubin/${RB_CUSTOMER_NAME}_dv/build_version_info.h"
+            HEADER_FILE="../../../mcubin/${RB_CUSTOMER_NAME}_dv/build_version_info.h"
         elif [ "$SERIES" = "true" ]; then
-            HEADER_FILE="../../../../../mcubin/${RB_CUSTOMER_NAME}_series/build_version_info.h"
+            HEADER_FILE="../../../mcubin/${RB_CUSTOMER_NAME}_series/build_version_info.h"
         else
-            HEADER_FILE="../../../../../mcubin/${RB_CUSTOMER_NAME}/build_version_info.h"
+            HEADER_FILE="../../../mcubin/${RB_CUSTOMER_NAME}/build_version_info.h"
         fi
     else
         HEADER_FILE="${APP_1B_MCU_BIN_PATH}/vInfo.h"

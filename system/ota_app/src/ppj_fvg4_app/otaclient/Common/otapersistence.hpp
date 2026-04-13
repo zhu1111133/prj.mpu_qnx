@@ -385,6 +385,16 @@ public:
         const String FLAG{"AutoDeletePackage"};
         return per->GetValue(FLAG, defaultValue);
     }
+    static void setBlockPartitionSwitchFlag(const Persistence::Ptr& per, Bool value)
+    {
+        const String FLAG{"BlockPartitionSwitchFlagField"};
+        std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
+    }
+    static Bool getBlockPartitionSwitchFlag(const Persistence::Ptr& per, Bool defaultValue)
+    {
+        const String FLAG{"BlockPartitionSwitchFlagField"};
+        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+    }
 
     static void setNeedNotifyResultFlag(const Persistence::Ptr& per, Bool value)
     {

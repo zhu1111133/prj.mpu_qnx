@@ -1,9 +1,0 @@
-import RB.Pt.Diag.Interfaces.Svi_SocEventData
-
-package RB.VRTE.hwmonitor.communication
-{
-        component hwmonitor_report_info
-        {
-                require RP_Svi_SocEventData for Svi_SocEventData
-        }
-}

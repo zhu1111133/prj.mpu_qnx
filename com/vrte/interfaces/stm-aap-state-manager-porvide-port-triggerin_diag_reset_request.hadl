@@ -1,9 +1,0 @@
-import RB.VRTE.StateManagement.TriggerIn_Diag_Reset_Request
-
-package RB.VRTE.StateManagementProvidedPorts namespace ara.sm
-{
-    component Stm_State_cmp
-    {
-        provide PP_TriggerIn_Diag_Reset_Request for TriggerIn_Diag_Reset_Request
-    }
-}

@@ -204,6 +204,20 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Info(m_paraRef.log) << "Start() for RID_FF06 self check done";
         break;
     }
+    case RID_02A4: {
+        Log_Info(m_paraRef.log) << "Start() for RID_02A4";
+        // Response data of positive response message
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+
+        auto l_diagRid02A4Start = m_providerPtr->diag_RID_02A4_Start(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{l_diagRid02A4Start.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+
+        promise.set_value(operationOutput);
+        Log_Trace(m_paraRef.log) << toString(data);
+        Log_Info(m_paraRef.log) << "Start() for RID_02A4 done";
+        break;
+    }
     default: {
         break;
     }

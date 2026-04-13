@@ -1,9 +1,0 @@
-import RB.VRTE.StateManagement.UpdateRequest
-
-package RB.VRTE.StateManagementProvidedPorts namespace ara.sm
-{
-    component STM_RequestUpdate
-    {
-        require RP_UpdateRequest for UpdateRequest
-    }
-}

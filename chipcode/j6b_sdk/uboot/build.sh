@@ -18,14 +18,20 @@ function selecte_config
 		export UBOOT_DEFCONFIG="hobot_${HR_TARGET_PROJECT}_defconfig"
 	fi
 
-	# Drive PART_BUILD_WITH_KMS_KEYS into C preprocessor for avb_root_pub key selection
+	# Drive PART_BUILD_WITH_KMS_KEYS into C preprocessor for avb_root_pub key selection.
+	# Also pass KMS_PROJECT_<PROJECT> (no CONFIG_ prefix -- avoids U-Boot Kconfig enforcement)
+	# so avb_verify.c / hb_sec_boot.c can include the correct per-project key.
+	# NOTE: Use RB_CUSTOMER_NAME (OEM project e.g. ppj_fvg4), NOT HR_TARGET_PROJECT
+	#       which is the chip SoC name (e.g. j6b) and does not identify the key variant.
 	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
 		export KCFLAGS="${KCFLAGS} -DPART_BUILD_WITH_KMS_KEYS"
+		KMS_PROJ_UPPER=$(echo "${RB_CUSTOMER_NAME:-${HR_TARGET_PROJECT}}" | tr '[:lower:]' '[:upper:]' | tr '-' '_')
+		export KCFLAGS="${KCFLAGS} -DKMS_PROJECT_${KMS_PROJ_UPPER}"
 	fi
 	if [ "${HR_TARGET_MODE}" == "release" ]; then
 		if [ "$HR_BASE_BOARD_TYPE" = "mpc4" ]
 		then
-			cat ${SRC_UBOOT_DIR}/configs/hobot_${HR_TARGET_PROJECT}_${HR_BASE_BOARD_TYPE}_defconfig > ${SRC_UBOOT_DIR}/configs/hobot_${HR_TARGET_PROJECT}_rel_tmp_defconfig
+			cat ${SRC_UBOOT_DIR}/configs/hobot_${HR_TARGET_PROJECT}_${HR_BASE_BOARD_TYPE}_release_defconfig > ${SRC_UBOOT_DIR}/configs/hobot_${HR_TARGET_PROJECT}_rel_tmp_defconfig
 		else
 			cat ${SRC_UBOOT_DIR}/configs/hobot_${HR_TARGET_PROJECT}_defconfig > ${SRC_UBOOT_DIR}/configs/hobot_${HR_TARGET_PROJECT}_rel_tmp_defconfig
 		fi

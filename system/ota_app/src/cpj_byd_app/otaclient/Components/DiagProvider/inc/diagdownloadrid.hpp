@@ -21,6 +21,7 @@
 
 #ifndef DIAGDOWNLOADRID_HPP
 #define DIAGDOWNLOADRID_HPP
+
 #include "typesdefine.hpp"
 #include "componentParameterRef.hpp"
 #include "eventservice.hpp"
@@ -71,6 +72,7 @@ private:
 private:
     ComponentParameterRef& m_paraRef;
     std::shared_ptr<DiagProvider> m_providerPtr;
+    bool m_asyncInstallTriggered{false};  // true after async security-verify+install has been fired
 };
 
 }  // namespace otaclient

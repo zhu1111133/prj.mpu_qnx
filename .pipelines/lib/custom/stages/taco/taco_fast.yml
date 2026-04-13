@@ -58,7 +58,9 @@ stages:
       ${{ if eq(parameters.VARIANT.name, 'fast_poc') }}:
         condition: always()
       ${{ else }}:
-        dependsOn: build_${{ parameters.VARIANT.name }}
+        dependsOn:
+          - build_${{ parameters.VARIANT.name }}
+          - taco_docs_build_${{ parameters.VARIANT.name }}
         condition: succeeded()
       variables:
         - template: /.pipelines/vars/global_variables.yml
@@ -109,10 +111,46 @@ stages:
               tacoInput: '{"metadata": {"username": "das9abt", "canoecfg_file": "", "build_exe_path": "", "vtest_proj_path": "", "vtuexe_file": "", "testmod_file": "", "variant_comb": "", "backlog_test_list": []}, "test_list": [{"type": "vTestStudio", "enabled": true, "tc_id": "68b13b42-1574-4569-9bec-86c5896bd422", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "af57b89b-1111-40c3-860f-646dd63ebdfe", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "59b1078a-1732-4151-b537-49051f63c85b", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "4b4c786e-0b78-4aaa-945d-10c99b2654ae", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "e64f1502-9754-4923-b159-9a36b58438d8", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "4a49873e-4bd5-4600-a913-d155ceeb8f9e", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "a34054bb-271a-4344-8162-be764e5d193c", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}, {"type": "vTestStudio", "enabled": true, "tc_id": "af0848a6-cd80-4fc4-ab3d-53c98ede59af", "test_unit": "mpc4-smoketest", "test_file_path": "mpc4-smoketest.vtuexe"}]}'
 
 
+        # Wait for all dynamically triggered FAST workflow execution jobs
+        - job: wait_for_workflows_${{ parameters.VARIANT.name }}_${{ fast_variant }}
+          displayName: "Wait for FAST workflow execution (${{ fast_variant }})"
+          pool:
+            name: $(small_pool)
+          container: ${{ parameters.VARIANT.taco.docker_image }}
+          dependsOn:
+            - manual_trigger_ct_${{ fast_variant }}
+            - ${{ each job in parameters.workflowExecutionDynamicJobs }}:
+              - manual_trigger_ct_${{ fast_variant }}_${{ job }}
+          variables:
+            - ${{ each job in parameters.workflowExecutionDynamicJobs }}:
+              - name: result_${{ job }}
+                value: $[ dependencies.manual_trigger_ct_${{ fast_variant }}_${{ job }}.result ]
+          condition: |
+            and(
+              not(canceled()),
+              in(stageDependencies.build_${{ parameters.VARIANT.name }}.build_${{ parameters.VARIANT.name }}.result, 'Succeeded')
+            )
+          steps:
+            - checkout: none
+            - ${{ each job in parameters.workflowExecutionDynamicJobs }}:
+              - bash: |
+                  RESULT="$(result_${{ job }})"
+                  echo "Workflow job ${{ job }} result: $RESULT"
+                  if [ "$RESULT" = "Succeeded" ] || [ "$RESULT" = "Skipped" ] || [ -z "$RESULT" ]; then
+                    echo "${{ job }}: OK"
+                  else
+                    echo "##[error] Workflow execution job ${{ job }} did not succeed! Result: $RESULT"
+                    exit 1
+                  fi
+                displayName: Check result of ${{ job }}
+            - bash: |
+                echo "All triggered FAST workflow execution jobs have finished successfully."
+              displayName: Confirm workflow execution completed
+
         - job: taco_${{ parameters.VARIANT.name }}_fetch
           timeoutInMinutes: 120
           dependsOn: 
-            - SendHealthKPI
+            - wait_for_workflows_${{ parameters.VARIANT.name }}_${{ fast_variant }}
             - manual_trigger_ct_${{ fast_variant }}
           variables:
             - ${{ each job in parameters.workflowExecutionDynamicJobs }}:
@@ -140,7 +178,7 @@ stages:
 
         - job: publish_smoke_reports
           displayName: "Upload Smoke Test Reports"
-          dependsOn: SendHealthKPI
+          dependsOn: wait_for_workflows_${{ parameters.VARIANT.name }}_${{ fast_variant }}
           condition: and( succeeded(), eq(${{ parameters.VARIANT.taco.fast.smoketest_upload }}, true) )
           pool:
             name: pfint_testbench

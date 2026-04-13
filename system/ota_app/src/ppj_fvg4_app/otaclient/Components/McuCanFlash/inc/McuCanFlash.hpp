@@ -105,7 +105,7 @@ class Service34_res{
 /* PRQA S 2324 ++ */ // QAC suppression: see line 109
     public:
     uint8_t sid_resp =0x74;
-    uint8_t nrc;    
+    uint8_t nrc{0};    
 };
 class Service36_req{
     public:
@@ -118,8 +118,8 @@ class Service36_res{
     public:
     /* PRQA S 2324 ++ */ // QAC suppression: see line 121
     uint8_t sid_resp =0x76;
-    uint8_t blockSize;
-    uint8_t nrc;    
+    uint8_t blockSize{0};
+    uint8_t nrc{0};    
 };
 
 class Service37_req{
@@ -132,7 +132,7 @@ class Service37_req{
 class Service37_res{
     public:
     uint8_t sid_resp =0x77;
-    uint8_t nrc;     
+    uint8_t nrc{0};     
 /* PRQA S 1800 ++ */ // QAC suppression: see line 144
 };
 class Service22_req{
@@ -147,9 +147,9 @@ class Service22_res{
     public:
     uint8_t sid_res =0x62;
     uint16_t did=0xf0f2; 
-    uint8_t status;
+    uint8_t status{0};
     /* PRQA S 1800 ++ */ // QAC suppression: see line 163
-    uint8_t progress;
+    uint8_t progress{0};
 };
 
 class Service31_req{
@@ -171,7 +171,7 @@ class Service31_res{
     uint8_t sid_res =0x71;
     uint8_t SubID=0x1;
     uint16_t RID=0xdd03; 
-    uint8_t results;// 0- Sucessful or other than failure
+    uint8_t results{0};// 0- Sucessful or other than failure
     /* PRQA S 2324 ++ */ // QAC suppression: see line 178, 179, 180
 };
 

@@ -47,14 +47,13 @@ TEST_F(DiagAppReadTest, ReadOperationWhenIpcNotReady)
     ara::diag::MetaInfo metaInfo;
     ara::diag::CancellationHandler cancellationHandler;
 
-    extern std::atomic<bool> g_ipc_is_ready;
-    g_ipc_is_ready = false;
+    diagapp::g_ipc_is_ready = false;
 
     auto future = readWrite.Read(metaInfo, cancellationHandler);
     
     SUCCEED();
 
-    g_ipc_is_ready = true; 
+    diagapp::g_ipc_is_ready = true; 
 }
 
 

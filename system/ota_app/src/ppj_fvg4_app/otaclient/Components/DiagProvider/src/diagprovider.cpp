@@ -167,6 +167,10 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagChangeBootChain,
+// PRQA S 2442    ++ // Auto-added QAC suppression
+// PRQA S 5003    ++ // Auto-added QAC suppression
+                          std::bind(&DiagProvider::diagChangeBootChainRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagVehicleStatusCheck,
                           std::bind(&DiagProvider::diagGetVehicleStatusRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagSecurityVerify,
@@ -222,6 +226,12 @@ void DiagProvider::startServer()
 
     auto versionInstallationPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Version_Insatllation"), this->shared_from_this());
     m_diagDownloadRidVector.push_back(std::move(versionInstallationPtr));
+
+    auto preventpartitionSwitchPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Prevent_Partition_Switch"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(preventpartitionSwitchPtr));
+    
+    auto partitionSwitchPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Version_Switchover"), this->shared_from_this());
+    m_diagDownloadRidVector.push_back(std::move(partitionSwitchPtr));
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
     for (auto& diagDownloadRid : m_diagDownloadRidVector) {
@@ -757,6 +767,120 @@ Future<RID_DD02_SecuritySignatureVerifyStartAck> DiagProvider::diagSecuritySigna
     return f;
 }
 
+void DiagProvider::setPartitionSwitchStatus(PartitionSwitchStatus status)
+{
+    const std::lock_guard<std::mutex> lock(m_partitionSwitchStatusMutex);
+    m_partitionSwitchStatus = status;
+}
+
+DiagProvider::PartitionSwitchStatus DiagProvider::getPartitionSwitchStatus() const
+{
+    const std::lock_guard<std::mutex> lock(m_partitionSwitchStatusMutex);
+    return m_partitionSwitchStatus;
+}
+
+RID_DD04_PartitionSwitchResultAck DiagProvider::getPartitionSwitchResultAck() const
+{
+    const auto status = getPartitionSwitchStatus();
+    RID_DD04_PartitionSwitchResultAck::IndicatesType indicates{RID_DD04_PartitionSwitchResultAck::IndicatesType::InProgress};
+    switch (status) {
+    case PartitionSwitchStatus::Success: {
+        indicates = RID_DD04_PartitionSwitchResultAck::IndicatesType::Completed;
+        break;
+    }
+    case PartitionSwitchStatus::Failure: {
+        indicates = RID_DD04_PartitionSwitchResultAck::IndicatesType::Failed;
+        break;
+    }
+    case PartitionSwitchStatus::InProgress: {
+        indicates = RID_DD04_PartitionSwitchResultAck::IndicatesType::InProgress;
+        break;
+    }
+    case PartitionSwitchStatus::Idle:
+    // coco begin validated: Suppressing coverage for merged Idle and default labels due to compiler optimization. Both branches map to the same basic block and share identical logic.
+    default: {
+        indicates = RID_DD04_PartitionSwitchResultAck::IndicatesType::Completed;
+        break;
+    }
+    // coco end
+    }
+    return RID_DD04_PartitionSwitchResultAck{indicates};
+}
+
+Future<RID_DD04_PartitionSwitchStartAck> DiagProvider::diagPartitionSwitch(const Vector<UInt8>& payload)
+{
+    STUB;
+    std::ignore = payload;
+    Log_Debug(m_paraRef.log) << "diagPartitionSwitch";
+
+    RID_DD04_PartitionSwitchStartAck::IndicatesType indicates{RID_DD04_PartitionSwitchStartAck::IndicatesType::Failure};
+    bool alreadyInProgress{false};
+    {
+        const std::lock_guard<std::mutex> lock(m_partitionSwitchStatusMutex);
+        alreadyInProgress = (PartitionSwitchStatus::InProgress == m_partitionSwitchStatus);
+        if (!alreadyInProgress) {
+            m_partitionSwitchStatus = PartitionSwitchStatus::InProgress;
+        }
+    }
+
+    Promise<RID_DD04_PartitionSwitchStartAck> p;
+    Future<RID_DD04_PartitionSwitchStartAck> f = p.get_future();
+
+    if (alreadyInProgress) {
+        indicates = RID_DD04_PartitionSwitchStartAck::IndicatesType::Pending;
+        p.set_value(RID_DD04_PartitionSwitchStartAck{indicates});
+        return f;
+    }
+
+    auto msgPtr = std::make_unique<DiagChangeBootChainReq>();
+    try {
+        const SeqId id = m_event.setMsgId(*msgPtr.get());
+        m_event.sendEvent(id, EventId::EventBootChainProvider, std::move(msgPtr));
+        indicates = RID_DD04_PartitionSwitchStartAck::IndicatesType::Success;
+    }
+    catch (const std::exception& ex) {
+        Log_Error(m_paraRef.log) << "diagPartitionSwitch send failed: " << ex.what();
+        setPartitionSwitchStatus(PartitionSwitchStatus::Failure);
+        indicates = RID_DD04_PartitionSwitchStartAck::IndicatesType::Failure;
+    }
+    catch (...) {
+        Log_Error(m_paraRef.log) << "diagPartitionSwitch send failed: unknown exception";
+        setPartitionSwitchStatus(PartitionSwitchStatus::Failure);
+        indicates = RID_DD04_PartitionSwitchStartAck::IndicatesType::Failure;
+    }
+
+    p.set_value(RID_DD04_PartitionSwitchStartAck{indicates});
+    return f;
+}
+
+Future<RID_DD0F_BlockPartitionSwitchStartAck> DiagProvider::diagBlockPartitionSwitch(const Vector<UInt8>& payload)
+{
+    STUB;
+    RID_DD0F_BlockPartitionSwitchStart ridStart{};
+    std::ignore = ridStart.deserialzeMsg(payload);
+
+    Log_Debug(m_paraRef.log) << "diagBlockPartitionSwitch";
+
+    Promise<RID_DD0F_BlockPartitionSwitchStartAck> p;
+    Future<RID_DD0F_BlockPartitionSwitchStartAck> f = p.get_future();
+
+    const Bool alreadySet = OtaPersistence::getBlockPartitionSwitchFlag(m_paraRef.persistence, false);
+    RID_DD0F_BlockPartitionSwitchStartAck::IndicatesType indicates{RID_DD0F_BlockPartitionSwitchStartAck::IndicatesType::Successful};
+
+    if (alreadySet) {
+        indicates = RID_DD0F_BlockPartitionSwitchStartAck::IndicatesType::AlreadySet;
+        Log_Info(m_paraRef.log) << "Block partition switch flag already set";
+    }
+    else {
+        OtaPersistence::setBlockPartitionSwitchFlag(m_paraRef.persistence, true);
+        Log_Info(m_paraRef.log) << "Block partition switch flag set to true";
+    }
+
+    RID_DD0F_BlockPartitionSwitchStartAck ack{indicates};
+    p.set_value(ack);
+    return f;
+}
+
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<SecurityVerifyStartAck> DiagProvider::diagSecurityVerify()
 {
@@ -858,6 +982,50 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
     // coco end
 }  // namespace otaclient
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+void DiagProvider::diagChangeBootChainRes(Message& msg)
+{
+    STUB;
+    RID_DD04_PartitionSwitchStartAck::IndicatesType indicates{RID_DD04_PartitionSwitchStartAck::IndicatesType::Failure};
+
+    if (!msg.isError()) {
+        const DiagChangeBootChainRes* const diagChangeBootChainRes = dynamic_cast<DiagChangeBootChainRes*>(&msg);
+        if (diagChangeBootChainRes != nullptr) {
+            const bool switchResult = diagChangeBootChainRes->getSwitchResult();
+            indicates = switchResult ? RID_DD04_PartitionSwitchStartAck::IndicatesType::Success
+                                     : RID_DD04_PartitionSwitchStartAck::IndicatesType::Failure;
+            setPartitionSwitchStatus(switchResult ? PartitionSwitchStatus::Success : PartitionSwitchStatus::Failure);
+            Log_Info(m_paraRef.log) << "diagChangeBootChain result: " << std::boolalpha << diagChangeBootChainRes->getSwitchResult();
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "not DiagChangeBootChainRes msg";
+            setPartitionSwitchStatus(PartitionSwitchStatus::Failure);
+        }
+    }
+    else {
+        Log_Warn(m_paraRef.log) << "diagChangeBootChainRes received msg error!";
+        setPartitionSwitchStatus(PartitionSwitchStatus::Failure);
+    }
+
+    if (safeMapContains(msg.getSeqId())) {
+        auto pr = safeMapAt(msg.getSeqId());
+        auto* const p = &ara::core::get<ara::core::Promise<RID_DD04_PartitionSwitchStartAck, ara::core::ErrorCode>>(pr);
+        // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
+        if (nullptr != p) {
+            const RID_DD04_PartitionSwitchStartAck ack{indicates};
+            p->set_value(ack);
+        }
+        else {
+            Log_Error(m_paraRef.log) << "diagChangeBootChainRes promise type mismatch";
+        }
+        safeMapErase(msg.getSeqId());
+        // coco end
+    }
+    else {
+        Log_Trace(m_paraRef.log) << "diagChangeBootChainRes: no pending promise for seqId " << msg.getSeqId();
+    }
+}
+
 Future<DiagGetActiveBootChainOutput> DiagProvider::diagGetActiveBootChainReq()
 {
     STUB;
@@ -946,6 +1114,12 @@ void DiagProvider::safeMapErase(SeqId seqId)
     Log_Trace(m_paraRef.log) << "safeMapErase:" << seqId;
     const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
     std::ignore = m_promiseMap.erase(seqId);
+}
+
+bool DiagProvider::safeMapContains(SeqId seqId) const
+{
+    const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
+    return (m_promiseMap.find(seqId) != m_promiseMap.end());
 }
 
 }  // namespace otaclient
