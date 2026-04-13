@@ -58,7 +58,7 @@ target_link_libraries(${EXE_LIB_NAME} PUBLIC
        secure_storage
        alog
        hb_crypto
-       ${J6B_SDK_PATH}/hbre/secure_storage/lib/libcrypto.so
+       crypto
      )
 
 # Propagate BUILD_FCH_TEST into source as a preprocessor define.

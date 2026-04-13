@@ -25,7 +25,7 @@ set(FCH_LINK_LIBS
     secure_storage
     alog
     hb_crypto
-    ${J6B_SDK_PATH}/hbre/secure_storage/lib/libcrypto.so
+    crypto
 )
 
 # -----------------------------------------------------------------------
