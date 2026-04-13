@@ -23,18 +23,18 @@
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-EVENT-TO-OPERATION-CYCLE-MAPPING">/Diagnostic_Description/DEM/DiagnosticEventToOperationCycleMapping/STM_MachineFGStateTransitionFault_DEM_POWER_Mapping</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
-            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <!-- <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-EVENT-TO-OPERATION-CYCLE-MAPPING">/Diagnostic_Description/DEM/DiagnosticEventToOperationCycleMapping/STM_PlatformFGStateTransitionFault_DEM_POWER_Mapping</DIAGNOSTIC-COMMON-ELEMENT-REF>
-            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL> -->
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-EVENT">/Diagnostic_Description/DEM/Events/STM_DefaultFGStateTransitionFault_Event</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-EVENT">/Diagnostic_Description/DEM/Events/STM_MachineFGStateTransitionFault_Event</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
-            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <!-- <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-EVENT">/Diagnostic_Description/DEM/Events/STM_PlatformFGStateTransitionFault_Event</DIAGNOSTIC-COMMON-ELEMENT-REF>
-            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL> -->
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-MONITOR-PORT-MAPPING">/Diagnostic_Description/DEM/Mappings/DiagnosticMonitorPortMapping_99</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
@@ -87,11 +87,11 @@
                   <DIAGNOSTIC-EVENT-REF DEST="DIAGNOSTIC-EVENT">/Diagnostic_Description/DEM/Events/STM_MachineFGStateTransitionFault_Event</DIAGNOSTIC-EVENT-REF>
                   <OPERATION-CYCLE-REF DEST="DIAGNOSTIC-OPERATION-CYCLE">/Diagnostic_Description/DEM/OperationCycles/DEM_POWER</OPERATION-CYCLE-REF>
                 </DIAGNOSTIC-EVENT-TO-OPERATION-CYCLE-MAPPING>
-                <DIAGNOSTIC-EVENT-TO-OPERATION-CYCLE-MAPPING>
+                <!-- <DIAGNOSTIC-EVENT-TO-OPERATION-CYCLE-MAPPING>
                   <SHORT-NAME>STM_PlatformFGStateTransitionFault_DEM_POWER_Mapping</SHORT-NAME>
                   <DIAGNOSTIC-EVENT-REF DEST="DIAGNOSTIC-EVENT">/Diagnostic_Description/DEM/Events/STM_PlatformFGStateTransitionFault_Event</DIAGNOSTIC-EVENT-REF>
                   <OPERATION-CYCLE-REF DEST="DIAGNOSTIC-OPERATION-CYCLE">/Diagnostic_Description/DEM/OperationCycles/DEM_POWER</OPERATION-CYCLE-REF>
-                </DIAGNOSTIC-EVENT-TO-OPERATION-CYCLE-MAPPING>
+                </DIAGNOSTIC-EVENT-TO-OPERATION-CYCLE-MAPPING> -->
               </ELEMENTS>
             </AR-PACKAGE>
             <AR-PACKAGE>
@@ -109,10 +109,10 @@
                   <SHORT-NAME>STM_MachineFGStateTransitionFault_Event</SHORT-NAME>
                   <CONFIRMATION-THRESHOLD>1</CONFIRMATION-THRESHOLD>
                 </DIAGNOSTIC-EVENT>
-                <DIAGNOSTIC-EVENT>
+                <!-- <DIAGNOSTIC-EVENT>
                   <SHORT-NAME>STM_PlatformFGStateTransitionFault_Event</SHORT-NAME>
                   <CONFIRMATION-THRESHOLD>1</CONFIRMATION-THRESHOLD>
-                </DIAGNOSTIC-EVENT>
+                </DIAGNOSTIC-EVENT> -->
               </ELEMENTS>
             </AR-PACKAGE>
             <AR-PACKAGE>
@@ -148,7 +148,7 @@
                     <TARGET-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/StateManagement/SwComponentType_stm_diag/RP_DiagnosticMonitor_MachineFG</TARGET-R-PORT-PROTOTYPE-REF>
                   </R-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
                 </DIAGNOSTIC-MONITOR-PORT-MAPPING>
-                <DIAGNOSTIC-MONITOR-PORT-MAPPING>
+                <!-- <DIAGNOSTIC-MONITOR-PORT-MAPPING>
                   <SHORT-NAME>DiagnosticMonitorPortMapping_11</SHORT-NAME>
                   <DIAGNOSTIC-EVENT-REF DEST="DIAGNOSTIC-EVENT">/Diagnostic_Description/DEM/Events/STM_PlatformFGStateTransitionFault_Event</DIAGNOSTIC-EVENT-REF>
                   <PROCESS-REF DEST="PROCESS-DESIGN">/ProcessDesigns/rb_stm_PD</PROCESS-REF>
@@ -157,7 +157,7 @@
                     <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/RB/VRTE/StateManagement/STM_Composition_Sw_Component/SwComponentPrototype_stm_diag</CONTEXT-COMPONENT-PROTOTYPE-REF>
                     <TARGET-R-PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/StateManagement/SwComponentType_stm_diag/RP_DiagnosticMonitor_PlatformFG</TARGET-R-PORT-PROTOTYPE-REF>
                   </R-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
-                </DIAGNOSTIC-MONITOR-PORT-MAPPING>
+                </DIAGNOSTIC-MONITOR-PORT-MAPPING> -->
               </ELEMENTS>
             </AR-PACKAGE>
           </AR-PACKAGES>

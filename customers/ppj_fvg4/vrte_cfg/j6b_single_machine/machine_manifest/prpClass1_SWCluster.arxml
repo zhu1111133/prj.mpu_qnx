@@ -15,7 +15,7 @@
                   <CATEGORY>PLATFORM_CORE</CATEGORY>
                   <CLAIMED-FUNCTION-GROUP-REFS>
                     <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/MachineFG</CLAIMED-FUNCTION-GROUP-REF>
-                    <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/PlatformFG</CLAIMED-FUNCTION-GROUP-REF>
+                    <!-- <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/PlatformFG</CLAIMED-FUNCTION-GROUP-REF> -->
                     <CLAIMED-FUNCTION-GROUP-REF DEST="MODE-DECLARATION-GROUP-PROTOTYPE">/RB/VRTE/Machines/FlexibleSafetyFunctionGroupSet/UpdateFG</CLAIMED-FUNCTION-GROUP-REF>
                   </CLAIMED-FUNCTION-GROUP-REFS>
                   <CONTAINED-PROCESS-REFS>                                        
