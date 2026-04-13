@@ -48,11 +48,11 @@ using swupdate::utl::getDiskSpace;
 
 using swupdate::utl::File;
 
-//namespace
-//{
-//constexpr UInt8 UDS_36CMD_INIT_SEQUENCE_ID = 1;
-//constexpr UInt8 UDS_36CMD_MAX_SEQUENCE_ID = 0xFF;
-//}  // namespace
+namespace
+{
+constexpr UInt8 UDS_36CMD_INIT_SEQUENCE_ID = 1;
+constexpr UInt8 UDS_36CMD_MAX_SEQUENCE_ID = 0xFF;
+}  // namespace
 
 /* PRQA S 4283 EOF # RB_DEVIATION_PJ-W3_qacpp_4283 */
 /* PRQA S 4055 EOF # RB_DEVIATION_PJ-W3_qacpp_4055 */
