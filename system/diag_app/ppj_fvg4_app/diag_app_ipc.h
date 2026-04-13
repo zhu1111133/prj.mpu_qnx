@@ -35,6 +35,7 @@ namespace diagapp {
 
  //Service identifier for Read DTC service
  constexpr uint8_t SID_READ_DTC = 0x19;
+ constexpr uint8_t REPORTSUPPORTEDPDTC = 0x0A;
  constexpr uint8_t POS_RESP_READ_DTC = 0x59; //POSITIVE RESPONSE for READ DTC
 
  //Service identifier for communication control
@@ -53,7 +54,6 @@ namespace diagapp {
  //NRC's
  constexpr uint8_t NRC_CONDITIONS_NOT_CORRECT = 0x22;
  constexpr uint8_t NRC_REQUEST_OUT_OF_RANGE = 0x31;
- constexpr uint8_t NRC_GENERAL_PROGRAMMING_FAILURE = 0x72;
  constexpr uint8_t NRC_78 = 0x78; // Error response code for pending request
 
  //Acknowledgement SID used when sending ACK messages (used by reset handlers)

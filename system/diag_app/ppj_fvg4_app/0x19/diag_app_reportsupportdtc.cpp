@@ -42,17 +42,17 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
 
    ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
 
-    if (request_data.size() > 0) 
+    while(true)
     {
-        while(true)
+        request_msg.clear();
+        request_msg.push_back(SID_READ_DTC);
+        request_msg.push_back(request_data[0]);
+        std::int32_t result = ipc_request_response(request_msg, response_msg);
+        if(result > 0)
         {
-            request_msg.push_back(SID_READ_DTC);
-            request_msg.push_back(request_data[0]);
-            std::int32_t result = ipc_request_response(request_msg, response_msg);
-            
             if(response_msg[0] == NRC_78)
             {
-                std::this_thread::sleep_for(std::chrono::milliseconds(10));
+                //std::this_thread::sleep_for(std::chrono::milliseconds(10));
             }
             else if(response_msg[0] == POS_RESP_READ_DTC)
             {
@@ -61,20 +61,19 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
                 promise.set_value(output);
                 break;
             }
-            else if(response_msg[0] == NRC_GENERAL_PROGRAMMING_FAILURE)
+            else if(response_msg[0] == NRC_CONDITIONS_NOT_CORRECT)
             {
-                promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure));
+                promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
                 break;
             }
         }
-
-        return promise.get_future();
+        else
+        {
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+            break;
+        }
     } 
-    else 
-    {
-        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
-        return promise.get_future();
-    }
+    return promise.get_future();
 }
 
 } // namespace diagapp
