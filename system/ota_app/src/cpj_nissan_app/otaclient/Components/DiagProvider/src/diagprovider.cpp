@@ -953,13 +953,13 @@ void DiagProvider::diagSecurityVerifyRes(Message& msg)
         const DiagSecurityVerifyRes* const diagSecurityVerifyRes = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
         if (diagSecurityVerifyRes != nullptr) {
             SecurityVerifyStartAck::IndicatesType type{SecurityVerifyStartAck::IndicatesType::Successful};
-            DiagSecurityVerifyRes::SecurityVerifyResult result = diagSecurityVerifyRes->getSecurityVerifyResult();
+            const DiagSecurityVerifyRes::SecurityVerifyResult result = diagSecurityVerifyRes->getSecurityVerifyResult();
             type = static_cast<SecurityVerifyStartAck::IndicatesType>(result);
 
             const SecurityVerifyStartAck securityVerifyStartAck{type};
             auto pr = safeMapAt(msg.getSeqId());
             //Promise<SecurityVerifyStartAck>* const p = pr.get<Promise<SecurityVerifyStartAck>>();
-            auto* p = &ara::core::get<ara::core::Promise<SecurityVerifyStartAck, ara::core::ErrorCode>>(pr);  
+            auto* const p = &ara::core::get<ara::core::Promise<SecurityVerifyStartAck, ara::core::ErrorCode>>(pr);  
             if (nullptr != p) {
                 p->set_value(securityVerifyStartAck);
                 safeMapErase(msg.getSeqId());

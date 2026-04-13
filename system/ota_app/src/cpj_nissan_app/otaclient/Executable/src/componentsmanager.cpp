@@ -123,7 +123,7 @@ void ComponentsManager::stop() const
     //m_daProvider->stop();
     m_diagProvider->stop();
     m_functionManager->stop();
-	m_SecRequester->stop();
+    m_SecRequester->stop();
     //m_securityRequester->stop();
 
     bosch::bsw::swupdate::utl::TimeHelper::Instance().stopTimeThread();

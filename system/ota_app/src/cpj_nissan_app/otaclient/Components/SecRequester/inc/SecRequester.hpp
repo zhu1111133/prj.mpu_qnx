@@ -116,3 +116,4 @@ private:
 }  // namespace bosch
 
 #endif  //STMREQUESTER_HPP
+
