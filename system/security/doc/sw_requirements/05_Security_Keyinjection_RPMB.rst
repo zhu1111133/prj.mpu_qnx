@@ -231,14 +231,15 @@ Replay Protected Memory Block
 .. req-sw:: RPMB Data Encryption
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_03
    :da_safety_integrity: QM
-   :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407, CB_507463
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: Review
-   :da_verification_criteria: Code review - verify that keys written to RPMB secure storage is encrypted using AES CBC-256 mode before being written to the partition.
+   :da_verification_criteria: 1. Code review - verify that keys written to RPMB secure storage is encrypted using AES CBC-256 mode before being written to the partition. 
+                              2. Verify that the implementation adheres to MISRA C/C++ coding rules and is free of static analysis defects (Coverity/QAC).
    :da_cfr_index: Low
    :da_req_category: REQ
 

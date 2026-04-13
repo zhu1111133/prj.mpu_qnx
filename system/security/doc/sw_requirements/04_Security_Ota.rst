@@ -23,14 +23,15 @@ General Description
 .. req-sw:: Functionality of OTA - OTA General Security - 1.
 	:id: REQ_SW_SYSTEM_SECURITY_OTA_01
 	:da_safety_integrity: QM
-	:derives: CB_276426
+	:derives: CB_276426, CB_507463
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
 	:da_safety_relevance: NO
 	:da_security_relevance: Yes
 	:da_status: Submitted
 	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: Review
-	:da_verification_criteria: Confirm that all R-core images (HSM, key image, sbl, mcu and spl) shall be signed and the OTA container shall be encrypted and signed before deployment.
+	:da_verification_criteria: 1. Confirm that all R-core images (HSM, key image, sbl, mcu and spl) shall be signed and the OTA container shall be encrypted and signed before deployment. 
+	                           2. Verify that the implementation adheres to MISRA C/C++ coding rules and is free of static analysis defects (Coverity/QAC).
 	:da_cfr_index: Low
 	:da_req_category: REQ
 

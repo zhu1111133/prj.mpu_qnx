@@ -28,7 +28,7 @@ Reference Documentation
 .. req-sw:: KMS build mode selection via environment variable.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_01
    :da_safety_integrity: QM
-   :derives: CB_276372, CB_276373
+   :derives: CB_276372, CB_276373, CB_507465
    :da_general_comment: Implemented via PART_BUILD_WITH_KMS_KEYS env var in key_image.sh and sign_secure_boot_images.sh
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -36,8 +36,9 @@ Reference Documentation
    :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Set PART_BUILD_WITH_KMS_KEYS=y. Run key_image.sh and sign_secure_boot_images.sh.
-      Verify KMS mode is active in the build logs.
+      Verify KMS mode is active in the build logs and that Series (production) environment-specific keys from KMS are used.
       Method 2: Set PART_BUILD_WITH_KMS_KEYS=n. Verify local key mode is used and no KMS calls are made.
+      Verify that Development and Series (production) environments use separate, environment-specific cryptographic keys and that no cross-environment key usage occurs (CB_507465).
    :da_cfr_index: Low
    :da_req_category: REQ
 
