@@ -1,14 +1,14 @@
 #!/bin/sh
-echo "ASW: App initialization"
+#echo "ASW: App initialization"
 
-if [ -f /asw/target_dir/start.sh ]; then
-	echo "APP: startup found, executing..."
+#if [ -f /asw/target_dir/start.sh ]; then
+#	echo "APP: startup found, executing..."
 	# -3 hidden feature of ESME to start all run groups without external input.
 	# Necessary to run on read-only partitions.
-	nohup /asw/target_dir/start.sh -3 > /asw/target_dir/start.log 2>&1 &
-else
-	echo "APP: start not found"
-fi
+#	nohup /asw/target_dir/start.sh -3 > /asw/target_dir/start.log 2>&1 &
+#else
+#	echo "APP: start not found"
+#fi
 
 SOMEIP_IF="dwceqos0"
 SOMEIP_CLIENT_IP="192.168.195.3"

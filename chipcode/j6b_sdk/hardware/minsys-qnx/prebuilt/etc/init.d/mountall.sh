@@ -57,7 +57,7 @@ function mount_part
 
 	if [ -e /dev/$dev_name ]; then
 		if [ "$2" != "qtd" ]; then
-        if [ "$mount_part_name" == "calib" ]; then
+        if [ "$mount_part_name" == "calib" ] ||  [ "$mount_part_name" == "asw" ]; then
             mount -t qnx6 -o ro,noatime /dev/$dev_name /$mount_part_name
         else
             mount -t qnx6 -o noatime /dev/$dev_name /$mount_part_name
@@ -151,14 +151,15 @@ function mount_all
 		mount_part system"$slot_suffix" qtd
 		mount_part bsw"$slot_suffix" qtd
 		mount_part basesystem"$slot_suffix" qtd
+		mount_part asw"$slot_suffix" qtd
 	else
 		mount_part system"$slot_suffix"
 		mount_part bsw"$slot_suffix"
 		mount_part basesystem"$slot_suffix"
+		mount_part asw"$slot_suffix"
 	fi
 	mount_part log
 	record_timestamp mount
-	mount_part asw"$slot_suffix"
 	mount_part ota
 	mount_part userdata
 	mount_part calib
