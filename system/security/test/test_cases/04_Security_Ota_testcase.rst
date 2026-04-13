@@ -38,6 +38,7 @@ Review
      2. Verify that the OTA container creation process includes both encryption and signing steps applied before deployment.
      3. Confirm in the source code or build scripts that signing of R-core images and signing/encryption of the OTA container are mandatory pre-deployment steps.
      4. Verify the images and container have signatures and encryption applied by checking the output files or build logs for evidence of these operations.
+     5. Verify that the implementation has no MISRA C/C++ violations and no static analysis defects reported by Coverity/QAC.
 
 
 .. test-case:: Usecase and root public key separation and storage locations - Review

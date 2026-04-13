@@ -26,15 +26,14 @@ During an OTA (Over-the-Air) update, the Key Image header is re-encrypted with H
 .. req-sw:: Supported Key Types
    :id: REQ_SW_SYSTEM_SECURITY_KEY_IMAGE_01
    :da_safety_integrity: QM
-   :derives: CB_276402, CB_507466, CB_507467, CB_507463
+   :derives: CB_276402, CB_507466, CB_507467
    :da_general_comment: Reviewed with KDD6KOR, KAK8KOR, NJN6KOR
    :da_safety_relevance: NO
    :da_security_relevance: YES
    :da_status: Submitted
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_test_platform: Review
-   :da_verification_criteria: 1. Verify the generated content of key image binaries against algorithm types from ``key_image.json``. 
-                              2. Verify that the implementation adheres to MISRA C/C++ coding rules and is free of static analysis defects (Coverity/QAC).
+   :da_verification_criteria: Verify the generated content of key image binaries against algorithm types from ``key_image.json``. 
    :da_cfr_index: Low
    :da_req_category: REQ
 

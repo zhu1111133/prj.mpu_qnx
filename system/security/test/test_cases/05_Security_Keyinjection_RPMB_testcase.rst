@@ -39,6 +39,7 @@ Review
      1. Open ``security_app_rpmb_keyinjection.cpp`` and locate the ``InjectKeyIntoRPMB`` function.
      2. Confirm that for symmetric keys the ``hb_key_meta_data`` structure has
       ``key_st_type = 0b1`` (device-KEK-encrypted key) prior to the storage call.
+     3. Verify that the implementation has no MISRA C/C++ violations and no static analysis defects reported by Coverity/QAC.
 
 
 .. test-case:: RPMB Data Integrity via HMAC-SHA256 - Review
