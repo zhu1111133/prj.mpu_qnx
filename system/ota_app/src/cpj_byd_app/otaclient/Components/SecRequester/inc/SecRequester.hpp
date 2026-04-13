@@ -68,7 +68,7 @@ public:
     void init();
     ComponentParameterRef& m_paraRef;
 
-    void SignatureVerification(const Message &msg);
+    void SecureVerification(const Message &msg);
     void ComputeFileMd5Handler(const Message& msg);
     std::vector<uint8_t> ComputeFileMd5(const std::string& file_path);
 private:
@@ -99,7 +99,6 @@ private:
     bool ExtractContainerHashFromSecureHeader(const String& headerPath,
                                               Array<UInt8, kSecureHeaderContainerHashSizeBytes>& containerHash) const;
     UInt32 CalculateCrc32(const Vector<UInt8>& data, std::size_t length) const;
-    void SecureVerification(const Message &msg);
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "SecRequester"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 
