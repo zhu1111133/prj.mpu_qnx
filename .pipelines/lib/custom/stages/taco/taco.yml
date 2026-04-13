@@ -56,9 +56,10 @@ parameters:
 
 stages:
 # Build documentation once and publish needs.json as a pipeline artifact
-- template: /.pipelines/lib/custom/stages/taco/taco_docs_build.yml
-  parameters:
-    VARIANT: ${{ parameters.VARIANT }}
+- ${{ if not(coalesce(parameters.VARIANT.taco.fast.pr, false)) }}:
+  - template: /.pipelines/lib/custom/stages/taco/taco_docs_build.yml
+    parameters:
+      VARIANT: ${{ parameters.VARIANT }}
 - ${{ if eq(parameters.VARIANT.taco.gtest.enabled, 'true') }}:
   - template: /.pipelines/lib/custom/stages/taco/taco_gtest.yml
     parameters:
