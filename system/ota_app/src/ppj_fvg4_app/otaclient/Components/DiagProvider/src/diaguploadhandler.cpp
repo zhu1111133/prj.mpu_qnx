@@ -19,6 +19,7 @@
 /// @version
 /// @remarks
 
+#include <vector>
 #include "diaguploadhandler.hpp"
 #include "fileUtility.hpp"
 #include "serialzers.hpp"
@@ -272,11 +273,11 @@ Bool DiagUploadHandler::diagTransferData(Vector<UInt8>& data, UInt32 requestCoun
         /* PRQA S 3000 EOF #RB_DEVIATION_PJ-W3_qacpp_3000 */
         std::ignore = m_fs.seekg((requestCount - 1) * MAX_BLOCK_SIZE, ios_base::beg);
         if (m_fs.good()) {
-            char readBuff[MAX_BLOCK_SIZE + 10]{0};             /*PRQA S 3137 ++*/
-            std::ignore = m_fs.read(readBuff, MAX_BLOCK_SIZE); /*PRQA S 3840 ++*/
+            std::vector<char> readBuff(MAX_BLOCK_SIZE + 10, '\0');
+            std::ignore = m_fs.read(readBuff.data(), MAX_BLOCK_SIZE); /*PRQA S 3840 ++*/
             Log_Debug(m_paraRef.log) << " read block:" << static_cast<uint32_t>(requestCount) << " read size:" << m_fs.gcount();
             /* PRQA S 3705 EOF #RB_DEVIATION_PJ-W3_qacpp_3705 */
-            data.assign(readBuff, readBuff + m_fs.gcount()); /*PRQA S 3840 ++*/
+            data.assign(readBuff.data(), readBuff.data() + m_fs.gcount()); /*PRQA S 3840 ++*/
             bSuccess = true;
         }
     }

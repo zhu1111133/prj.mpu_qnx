@@ -65,6 +65,7 @@ public:
         Promise<RID_DD02_SecuritySignatureVerifyStartAck>,
         Promise<SecurityVerifyStartAck>,
         Promise<RID_DD03_VersionInstallationStartAck>,
+        Promise<RID_DD04_PartitionSwitchStartAck>,
         Promise<DiagGetActiveBootChainOutput>,
         Promise<void>>;  /// using ara::core::Variant
 
@@ -94,6 +95,9 @@ public:
     Future<RID_FF01_ProgramDepedenceCheckStartAck> diagProgramDepedenceCheck(const Vector<UInt8>& payload);
     Future<RID_DD03_VersionInstallationStartAck> diagVersionInstallation(const Vector<UInt8>& payload);
     Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecuritySignatureVerify(const Vector<UInt8>& payload);
+    Future<RID_DD04_PartitionSwitchStartAck> diagPartitionSwitch(const Vector<UInt8>& payload);
+    Future<RID_DD0F_BlockPartitionSwitchStartAck> diagBlockPartitionSwitch(const Vector<UInt8>& payload);
+    RID_DD04_PartitionSwitchResultAck getPartitionSwitchResultAck() const;
 
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
 
@@ -107,6 +111,7 @@ public:
     void diagGetVehicleStatusRes(Message& msg);
     Future<SecurityVerifyStartAck> diagSecurityVerify();
     void diagSecurityVerifyRes(Message& msg);
+    void diagChangeBootChainRes(Message& msg);
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
@@ -123,11 +128,21 @@ private:
     void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);
     DoPromiseType&& safeMapAt(SeqId seqId);
     void safeMapErase(SeqId seqId);
+    bool safeMapContains(SeqId seqId) const;
     bool SigVerificationResult{false};
+    enum class PartitionSwitchStatus : UInt8
+    {
+        Idle,
+        InProgress,
+        Success,
+        Failure
+    };
+    void setPartitionSwitchStatus(PartitionSwitchStatus status);
+    PartitionSwitchStatus getPartitionSwitchStatus() const;
 
 private:
     Map<SeqId, DoPromiseType> m_promiseMap{};  /// promise map of SeqId and DoPromiseType
-    std::mutex m_promiseMapMutex{};            /// protects m_promiseMap
+    mutable std::mutex m_promiseMapMutex{};    /// protects m_promiseMap
     ComponentParameterRef& m_paraRef;
     DiagDownloadRequester::Ptr m_diagDownloadRequest;
     UInt8 m_expectedTransferDataSeq;
@@ -141,6 +156,8 @@ private:
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};
+    mutable std::mutex m_partitionSwitchStatusMutex{};
+    PartitionSwitchStatus m_partitionSwitchStatus{PartitionSwitchStatus::Idle};
 };
 
 }  // namespace otaclient

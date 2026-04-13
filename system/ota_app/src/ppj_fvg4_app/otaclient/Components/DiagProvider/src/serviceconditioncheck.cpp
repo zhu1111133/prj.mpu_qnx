@@ -37,6 +37,7 @@ namespace otaclient {
 
 namespace checker {
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 CheckFunction MakeSessionCheck(const std::vector<uint8_t>& allowedSessions) {
     return [allowedSessions](const CheckContext& ctx) -> UdsNrc {
         if (allowedSessions.empty()) {
@@ -145,6 +146,7 @@ ServiceCheckStrategy CreateStrategy(uint16_t id, const std::string& name) {
     return s;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
     
     // RoutineControl (SID 0x31)
@@ -178,6 +180,16 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         };
 
         strategy.subFunctionRules[0xDD03u] = {
+            MakeSessionCheck({0x02u}),
+            MakeSecurityCheck(0x02u)
+        };
+
+        strategy.subFunctionRules[0xDD04u] = {
+            MakeSessionCheck({0x02u}),
+            MakeSecurityCheck(0x02u)
+        };
+
+        strategy.subFunctionRules[0xDD0Fu] = {
             MakeSessionCheck({0x02u}),
             MakeSecurityCheck(0x02u)
         };
