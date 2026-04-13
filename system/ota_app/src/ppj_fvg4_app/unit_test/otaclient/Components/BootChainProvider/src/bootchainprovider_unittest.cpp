@@ -18,6 +18,7 @@ using bosch::bsw::otaclient::FuncGetActiveBootChainReq;
 using bosch::bsw::otaclient::FuncChangeBootChainReq;
 using bosch::bsw::otaclient::DaGetActiveBootChainReq;
 using bosch::bsw::otaclient::DiagGetActiveBootChainReq;
+using bosch::bsw::otaclient::DiagChangeBootChainReq;
 using bosch::bsw::swupdate::com::Event;
 using bosch::bsw::swupdate::com::Message;
 using bosch::bsw::swupdate::log::Logger;
@@ -187,6 +188,32 @@ TEST_F(BootChainProviderTest, ChangeBootChain_SetPartitionRetry)
 	g_otaSetPartitionFailUntil = 1;
 	FuncChangeBootChainReq req;
 	provider->changeBootChain(req);
+}
+
+TEST_F(BootChainProviderTest, DiagChangeBootChain_ValidMessage)
+{
+	g_otaGetPartitionValue = 0;
+	DiagChangeBootChainReq req;
+	provider->diagChangeBootChain(req);
+	ASSERT_FALSE(event->sentEvents.empty());
+	EXPECT_EQ(event->sentEvents.back().eventId, bosch::bsw::swupdate::com::EventId::EventDiagProvider);
+}
+
+TEST_F(BootChainProviderTest, DiagChangeBootChain_FailurePath)
+{
+	g_otaGetPartitionFailUntil = 3;
+	DiagChangeBootChainReq req;
+	provider->diagChangeBootChain(req);
+	EXPECT_FALSE(event->sentEvents.empty());
+	EXPECT_EQ(event->sentEvents.back().eventId, bosch::bsw::swupdate::com::EventId::EventDiagProvider);
+}
+
+TEST_F(BootChainProviderTest, DiagChangeBootChain_ActiveBootChainB)
+{
+	g_otaGetPartitionValue = 1;
+	DiagChangeBootChainReq req;
+	provider->diagChangeBootChain(req);
+	EXPECT_FALSE(event->sentEvents.empty());
 }
 
 }  // namespace
