@@ -365,10 +365,15 @@ public:
     using Ptr = std::shared_ptr<Event>;
     Event() = default;
     virtual ~Event() = default;
+    virtual void sendEvent(EventId eventId, std::unique_ptr<Message>) { sentEvents.push_back({0, eventId}); }
     virtual void sendEvent(SeqId, EventId, std::unique_ptr<Message>) {}
+    SeqId setMsgId(Message&) { return seqCounter_++; }
     virtual std::unique_ptr<Message> recv() { return nullptr; }
     struct SendRecord { SeqId seqId; EventId eventId; };
     std::vector<SendRecord> sentEvents;
+
+private:
+    SeqId seqCounter_{1};
 };
 
 class StubEvent : public Event {
@@ -622,6 +627,8 @@ public:
     static void setEnableRollbackFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
     static Bool getNeedNotifyResultFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("needNotifyResult", def); }
     static void setNeedNotifyResultFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
+    static Bool getBlockPartitionSwitchFlag(const swupdate::per::Persistence::Ptr&, Bool def) { return g_ota_get_bool("blockPartitionSwitch", def); }
+    static void setBlockPartitionSwitchFlag(const swupdate::per::Persistence::Ptr&, Bool) {}
     static void setProgrammingDependencyCheckCounter(const swupdate::per::Persistence::Ptr&, UInt32) {}
     static UInt32 getProgrammingDependencyCheckCounter(const swupdate::per::Persistence::Ptr&, UInt32 def) { return def; }
     static void setProgrammingAttemptsCounter(const swupdate::per::Persistence::Ptr&, UInt32) {}
