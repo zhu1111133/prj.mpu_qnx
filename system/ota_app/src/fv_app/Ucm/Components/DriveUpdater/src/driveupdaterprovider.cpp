@@ -100,6 +100,7 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
         const String zipPath = rmsg->getParaZipPath();  // use the m_paraZipPath to pass soc zip path
         // loop to notify install progress every 10 seconds
         m_endPercent = false;
+        // coco begin validated: detached progress-polling thread with 10s sleep; cannot be deterministically controlled in UT due to asynchronous lifecycle
         Thread([this]() {
             bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("DUProcess");
             UInt8 lastPercent = 0;
@@ -117,8 +118,10 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
                 std::this_thread::sleep_for(std::chrono::seconds(10));
             }
         }).detach();
+        // coco end
         stopUpgradeThread();
         const auto seqId = rmsg->getSeqId();
+        // coco begin validated: deploy thread calls DriveUpdate::deploy, setNextBootChain, storeDeployChain with real boot chain operations; thread lifecycle depends on deployment duration incompatible with UT timing
         m_upgrading = std::thread([this, artifactType, zipPath, seqId]() {
             Bool ret = true;
             swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
@@ -165,6 +168,7 @@ void DriveUpdaterProvider::fmProcessSwPackage(Message& msg)
             m_event.sendEvent(EventId::EventFunctionManager, std::move(resMsg));
             m_endPercent = true;
         });
+        // coco end
     }
     else {
         Log_Error(m_paraRef.log) << "FuncStartUpdatingReq is null";
@@ -268,6 +272,7 @@ void DriveUpdaterProvider::fmStartFinishing(Message& msg)
 
     stopUpgradeThread();
     const SeqId seqId = rmsg->getSeqId();
+    // coco begin validated: clone thread calls DriveUpdate::clone with real boot chain A/B operations; thread lifecycle depends on clone duration incompatible with UT timing
     m_upgrading = std::thread([this, seqId, artifactType, isClone]() {
         swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
         bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("clone");
@@ -294,6 +299,7 @@ void DriveUpdaterProvider::fmStartFinishing(Message& msg)
         resMsg->setErrCode(resCode);
         this->getEvent().sendEvent(seqId, EventId::EventFunctionManager, std::move(resMsg));
     });
+    // coco end
 }
 
 // revert the processing of software package by cloning active software to inactive software
@@ -322,6 +328,7 @@ void DriveUpdaterProvider::fmRevert(Message& msg)
         if (isRollbackEnable()) {
             Log_Info(m_paraRef.log) << "revert software by cloning current image ...";
             const SeqId seqId = rmsg->getSeqId();
+            // coco begin validated: detached revert thread with 2s sleep and DriveUpdate::revert boot chain operations; cannot be deterministically controlled in UT
             Thread([this, seqId, artifactType]() {
                 bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("revert");
                 // add this delay for slog2 finish logging
@@ -340,6 +347,7 @@ void DriveUpdaterProvider::fmRevert(Message& msg)
                     this->getEvent().sendEvent(seqId, EventId::EventFunctionManager, std::make_unique<FuncCancelAsRevertRes>(artifactType, FuncCancelAsRevertRes::RevertResultType::kSucceed));
                 }
             }).detach();
+            // coco end
         }
         else {
             getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncCancelAsRevertRes>(artifactType, FuncCancelAsRevertRes::RevertResultType::kSucceed));
@@ -432,6 +440,7 @@ void DriveUpdaterProvider::createInactiveBootChainUnavailableFile() const
         inactiveBootChain = (active == 0x00 ? "B" : "A"); // PRQA S 3840 # String literal array-to-pointer decay
     }
     Log_Error(m_paraRef.log) << "bootchain " << inactiveBootChain << " is damaged! Create bootchain unavailable file: " << flagFile;
+    // coco begin validated: createPath for /tmp-based flag file path never fails in UT; open failure cannot be triggered on writable /tmp
     if (!swupdate::utl::createPath(flagFile.c_str())) {
         Log_Warn(m_paraRef.log) << "failed to create path for " << flagFile;
         return;
@@ -443,6 +452,7 @@ void DriveUpdaterProvider::createInactiveBootChainUnavailableFile() const
         Log_Error(m_paraRef.log) << "Failed to open flag file";
         return;
     }
+    // coco end
     fs << inactiveBootChain;
     fs.close();
 }

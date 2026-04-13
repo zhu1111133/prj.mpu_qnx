@@ -31,24 +31,17 @@ AesDecryptResult validateInputs(ComponentParameterRef& m_paraRef,
                                 const uint8_t* expected_hash);
 
 AesDecryptResult initAndImportKey(ComponentParameterRef& m_paraRef,
-                                  const size_t keylen,
-                                  char* key_path,
-                                  char* key_name,
-                                  hb_key_meta_data*& key_meta_data,
+                                  const char* key_path,
                                   int64_t& key_id);
 
 AesDecryptResult initCipher(ComponentParameterRef& m_paraRef,
                             const uint8_t* aes_iv,
                             const size_t ivlen,
                             int64_t& key_id,
-                            const size_t keylen,
-                            hb_key_meta_data* key_meta_data,
                             struct hb_crypto_st& context,
                             hb_skcipher_config& cipher_config);
 
 AesDecryptResult initHashContext(ComponentParameterRef& m_paraRef,
-                                 const size_t keylen,
-                                 hb_key_meta_data* key_meta_data,
                                  struct hb_crypto_st& context,
                                  EVP_MD_CTX*& hash_context);
 

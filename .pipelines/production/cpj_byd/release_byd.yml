@@ -39,11 +39,11 @@ parameters:
   - name: sw_release_version
     type: string
     default: 'CPJ_BYD'
-  
+
   - name: upload_release
     type: boolean
     default: false
-  
+
   - name: VARIANTS
     displayName: Stage Configuration of Variants
     type: object
@@ -56,7 +56,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -66,7 +66,7 @@ parameters:
         splunk_oem: "BYD"
         artifactory_upload: false
       coverity:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
@@ -75,7 +75,7 @@ parameters:
         splunk_oem: "BYD"
         artifactory_upload: false
       compiler_warnings:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
@@ -97,7 +97,7 @@ parameters:
         splunk_coverage_variants: ["coco_gcc_cpj_byd"]
         splunk_upload: false
         splunk_variant: "cpj_byd"
-        splunk_oem: "Platform"
+        splunk_oem: "BYD"
         artifactory_upload: false
       unittests:
         enabled: false
@@ -114,10 +114,10 @@ parameters:
         gtest:
           enabled: false
           setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
-          preset: dummy
-          target: dummy
+          preset: ut_gcc_cpj_byd
+          target: mpc4_mcu_app_all_unit_tests
         fast:
-          enabled: false
+          enabled: false   
 
 resources:
   containers:
@@ -128,7 +128,7 @@ resources:
         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
-        
+
 stages:
   - stage: upload_release_version
     displayName: 'Store and Publish Release Version'
@@ -148,7 +148,9 @@ stages:
               PathtoPublish: '$(Build.ArtifactStagingDirectory)/version.txt'
               ArtifactName: 'VersionInfo'
               publishLocation: 'Container'
+
   - template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
+
   - ${{ each variant in parameters.VARIANTS }}:
     - template: /.pipelines/lib/custom/stages/build/build.yml
       parameters:

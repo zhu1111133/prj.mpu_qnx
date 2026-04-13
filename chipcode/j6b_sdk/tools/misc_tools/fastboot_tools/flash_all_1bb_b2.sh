@@ -408,6 +408,15 @@ case $flash_mode in
 		mode_calib="true"
 		mode_recovery="true"
         ;;
+	"nball")
+		echo "fastboot flash mode [$flash_mode]"
+		mode_disk="true"
+		mode_mtd="false"
+		mode_blk="true"
+		mode_app="true"
+		mode_calib="true"
+		mode_recovery="true"
+        ;;
 	*)
 		echo "fastboot flash mode [default]"
 		mode_disk="false"

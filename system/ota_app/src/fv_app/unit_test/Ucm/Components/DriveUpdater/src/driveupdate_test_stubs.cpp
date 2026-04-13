@@ -22,17 +22,34 @@ extern "C" int otaDeinitLib()
 
 extern "C" unsigned int otaGetProgress()
 {
+    if (!g_driveUpdateCStubState.progressSequence.empty()) {
+        const unsigned int value = g_driveUpdateCStubState.progressSequence.front();
+        g_driveUpdateCStubState.progressSequence.pop_front();
+        return value;
+    }
     return g_driveUpdateCStubState.progressValue;
 }
 
 extern "C" int otaGetResult()
 {
+    if (!g_driveUpdateCStubState.resultSequence.empty()) {
+        const int value = g_driveUpdateCStubState.resultSequence.front();
+        g_driveUpdateCStubState.resultSequence.pop_front();
+        return value;
+    }
     return g_driveUpdateCStubState.resultValue;
 }
 
 extern "C" void otaGetUpdatingImageName(char* buffer, std::size_t size)
 {
     if (buffer == nullptr || size == 0U) {
+        return;
+    }
+    if (!g_driveUpdateCStubState.imageNameSequence.empty()) {
+        const std::string& name = g_driveUpdateCStubState.imageNameSequence.front();
+        std::strncpy(buffer, name.c_str(), size - 1U);
+        buffer[size - 1U] = '\0';
+        g_driveUpdateCStubState.imageNameSequence.pop_front();
         return;
     }
     std::strncpy(buffer, g_driveUpdateCStubState.updatingImageName.c_str(), size - 1U);
@@ -80,12 +97,12 @@ extern "C" int otaGetPartition(std::uint8_t* active)
         g_driveUpdateCStubState.getPartitionResults.pop_front();
     }
     if (result == 0 && active != nullptr) {
-        std::uint8_t value = 0U;
+        int value = 0;
         if (!g_driveUpdateCStubState.getPartitionValues.empty()) {
             value = g_driveUpdateCStubState.getPartitionValues.front();
             g_driveUpdateCStubState.getPartitionValues.pop_front();
         }
-        *active = value;
+        *active = static_cast<std::uint8_t>(value);
     }
     return result;
 }

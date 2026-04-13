@@ -24,3 +24,4 @@ Software Requirements Summary
     05_Security_Keyinjection_RPMB.rst
     06_DAC.rst
     07_ASLR.rst
+    08_Keyimage.rst

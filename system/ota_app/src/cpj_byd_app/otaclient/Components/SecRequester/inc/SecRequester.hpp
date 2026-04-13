@@ -68,11 +68,37 @@ public:
     void init();
     ComponentParameterRef& m_paraRef;
 
-    void SignatureVerification(const Message &msg);
+    void SecureVerification(const Message &msg);
     void ComputeFileMd5Handler(const Message& msg);
     std::vector<uint8_t> ComputeFileMd5(const std::string& file_path);
 private:
-    //void SignatureVerification(const Message &msg);
+    static constexpr std::size_t kSecureHeaderSizeBytes{4096U};
+    static constexpr std::size_t kSecurePayloadCopyBufferSizeBytes{4096U};
+    static constexpr std::size_t kSecureHeaderCrcSizeBytes{4U};
+    static constexpr std::size_t kSecureHeaderEcdsaSizeBytes{351U};
+    static constexpr std::size_t kSecureHeaderIvSizeBytes{16U};
+    static constexpr std::size_t kSecureHeaderContainerHashSizeBytes{32U};
+    static constexpr std::size_t kSecureHeaderIvOffsetBytes{0xF00U};
+    static constexpr std::size_t kSecureHeaderContainerHashOffsetBytes{0xE00U};
+    bool SecureContainerPreprocess(const String& container_file_path,
+                                   const String& header_file_path,
+                                   const String& encrypted_file_path,
+                                   const String& ecdsa_file_path,
+                                   Array<UInt8, kSecureHeaderIvSizeBytes>& iv,
+                                   Array<UInt8, kSecureHeaderContainerHashSizeBytes>& container_hash,
+                                   DiagSecurityVerifyRes::SecurityVerifyResult& verifyResult);
+    bool ProcessSecureContainerHeader(const String& secureContainerPath,
+                                      const String& headerPath,
+                                      const String& encryptedContainerPath);
+    bool ProcessDummySecureContainerPayload(const String& containerFilePath,
+                                            const String& decryptedFilePath);
+    bool VerifySecureHeaderCrc(const String& headerPath);
+    bool ExtractSecureHeaderEcdsa(const String& headerPath, const String& ecdsaPath);
+    bool ExtractIvFromSecureHeader(const String& headerPath,
+                                   Array<UInt8, kSecureHeaderIvSizeBytes>& iv) const;
+    bool ExtractContainerHashFromSecureHeader(const String& headerPath,
+                                              Array<UInt8, kSecureHeaderContainerHashSizeBytes>& containerHash) const;
+    UInt32 CalculateCrc32(const Vector<UInt8>& data, std::size_t length) const;
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "SecRequester"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 
