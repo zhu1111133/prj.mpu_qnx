@@ -1,0 +1,8 @@
+{
+  "conan_user": "mpc4_mcu",
+  "conan_channel": "test",
+  "versions": {
+    "cpj_gwm_sbl": "",
+    "cpj_gwm_app_1bb_b2": ""
+  }
+}

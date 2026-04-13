@@ -283,6 +283,15 @@ class ConanVersionExtractor:
             }
         }
 
+        new_config = {
+            "conan_user": self.user,
+            "conan_channel": self.channel,
+            "versions": {
+                "cpj_gwm_sbl": version_string,
+                "cpj_gwm_app_1bb_b2": version_string
+            }
+        }
+
         # Add metadata only in debug mode
         if self.debug_mode:
             new_config["metadata"] = {
@@ -327,6 +336,14 @@ class ConanVersionExtractor:
             print(f"  - ppj_fvg4_app_2bb_b2: {version_string}")
             print(f"  - ppj_fvg4_app_2bb_b1_svc: {version_string}")
             print(f"  - ppj_fvg4_app_2bb_b2_svc: {version_string}")
+
+        return True
+
+        if version_string:
+            print(f"Applied version: {version_string}")
+            print(f"Applied to:")
+            print(f"  - cpj_gwm_sbl: {version_string}")
+            print(f"  - cpj_gwm_app_1bb_b2: {version_string}")
 
         return True
 
