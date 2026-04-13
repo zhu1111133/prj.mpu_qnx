@@ -21,6 +21,5 @@
     "QAC_ANALYSIS_PATH_BLACKLIST": [
                 
     ],
-    "TRANSLATION_UNITS_BLACKLIST": [
-        ".*\\.conan2/.*" ]
+    "TRANSLATION_UNITS_BLACKLIST": [ ]
 }
