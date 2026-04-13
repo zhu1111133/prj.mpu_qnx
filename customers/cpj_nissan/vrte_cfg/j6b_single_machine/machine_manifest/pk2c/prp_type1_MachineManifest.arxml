@@ -8,8 +8,21 @@
           <SHORT-NAME>VRTE</SHORT-NAME>
           <ELEMENTS>
             <PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION>
-              <SHORT-NAME>PlatformModuleEthernetEndpointConfiguration</SHORT-NAME>
-              <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/DiagTestEthernetCommunicationConnector</COMMUNICATION-CONNECTOR-REF>
+              <SHORT-NAME>FotaModuleEthernetEndpointConfiguration</SHORT-NAME>
+              <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FotaEthernetCommunicationConnector</COMMUNICATION-CONNECTOR-REF>
+              <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FotaEthernetCommunicationConnector/doipFota_tcpPort</TCP-PORT-REF>
+            </PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION>
+            <PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION>
+              <SHORT-NAME>DiagDtoolModuleEthernetEndpointConfiguration</SHORT-NAME>
+              <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/DiagDtoolEthernetCommunicationConnector</COMMUNICATION-CONNECTOR-REF>
+              <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/DiagDtoolEthernetCommunicationConnector/doipDtool_tcpPort</TCP-PORT-REF>
+              <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/DiagDtoolEthernetCommunicationConnector/doipDtool_udpPort</UDP-PORT-REF>
+            </PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION>
+            <PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION>
+              <SHORT-NAME>DiagGwModuleEthernetEndpointConfiguration</SHORT-NAME>
+              <COMMUNICATION-CONNECTOR-REF DEST="ETHERNET-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/DiagGwEthernetCommunicationConnector</COMMUNICATION-CONNECTOR-REF>
+              <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/DiagGwEthernetCommunicationConnector/doipGw_tcpPort</TCP-PORT-REF>
+              <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/DiagGwEthernetCommunicationConnector/doipGw_udpPort</UDP-PORT-REF>
             </PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION>
           </ELEMENTS>
           <AR-PACKAGES>
@@ -1411,7 +1424,7 @@
                       <REMOTE-ACCESS-CONTROL-ENABLED>false</REMOTE-ACCESS-CONTROL-ENABLED>
                     </IAM-MODULE-INSTANTIATION>
                     <DO-IP-INSTANTIATION>
-                      <SHORT-NAME>DoIpInstantiation</SHORT-NAME>
+                      <SHORT-NAME>DoIpInstantiationFota</SHORT-NAME>
                       <ADMIN-DATA>
                         <SDGS>
                           <SDG GID="RB:VRTE">
@@ -1423,7 +1436,6 @@
                                 <SHORT-NAME>DIA_0</SHORT-NAME>
                               </SDG-CAPTION>
                               <SD GID="doIpProtocolVersion">3</SD>
-                              <SD GID="ethernetName">vlan180</SD>
                               <SD GID="oemSpecificRoutingActivationResponseBytesUsed">true</SD>
                               <SD GID="vin">0</SD>
                               <SD GID="tcpBufferSize">2097172</SD>
@@ -1476,7 +1488,201 @@
                       <NETWORK-INTERFACES>
                         <DO-IP-NETWORK-CONFIGURATION>
                           <MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>0.1</MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>
-                          <NETWORK-CONFIGURATION-REF DEST="PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION">/RB/VRTE/PlatformModuleEthernetEndpointConfiguration</NETWORK-CONFIGURATION-REF>
+                          <NETWORK-CONFIGURATION-REF DEST="PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION">/RB/VRTE/FotaModuleEthernetEndpointConfiguration</NETWORK-CONFIGURATION-REF>
+                          <TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>0.5</TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>
+                          <TCP-GENERAL-INACTIVITY-TIME>300.0</TCP-GENERAL-INACTIVITY-TIME>
+                          <TCP-INITIAL-INACTIVITY-TIME>2.0</TCP-INITIAL-INACTIVITY-TIME>
+                          <VEHICLE-ANNOUNCEMENT-COUNT>3</VEHICLE-ANNOUNCEMENT-COUNT>
+                          <VEHICLE-ANNOUNCEMENT-INTERVAL>0.5</VEHICLE-ANNOUNCEMENT-INTERVAL>
+                          <VEHICLE-IDENTIFICATION-SYNC-STATUS>false</VEHICLE-IDENTIFICATION-SYNC-STATUS>
+                        </DO-IP-NETWORK-CONFIGURATION>
+                      </NETWORK-INTERFACES>
+                      <REQUEST-CONFIGURATIONS>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <END-ADDRESS>57344</END-ADDRESS>
+                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
+                          <START-ADDRESS>57344</START-ADDRESS>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <END-ADDRESS>128</END-ADDRESS>
+                          <REQUEST-TYPE>PHYSICAL</REQUEST-TYPE>
+                          <START-ADDRESS>128</START-ADDRESS>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <END-ADDRESS>58368</END-ADDRESS>
+                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
+                          <START-ADDRESS>58368</START-ADDRESS>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <END-ADDRESS>61197</END-ADDRESS>
+                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
+                          <START-ADDRESS>61197</START-ADDRESS>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                      </REQUEST-CONFIGURATIONS>
+                    </DO-IP-INSTANTIATION>
+                    <DO-IP-INSTANTIATION>
+                      <SHORT-NAME>DoIpInstantiationGw</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="RB:VRTE">
+                            <SDG-CAPTION>
+                              <SHORT-NAME>RB_VRTE_0</SHORT-NAME>
+                            </SDG-CAPTION>
+                            <SDG GID="DIA">
+                              <SDG-CAPTION>
+                                <SHORT-NAME>DIA_0</SHORT-NAME>
+                              </SDG-CAPTION>
+                              <SD GID="doIpProtocolVersion">3</SD>
+                              <SD GID="oemSpecificRoutingActivationResponseBytesUsed">true</SD>
+                              <SD GID="vin">0</SD>
+                              <SD GID="tcpBufferSize">2097172</SD>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_0</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="sourceAddress">3712</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_1</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="priority">0</SD>
+                                <SD GID="sourceAddress">3840</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_2</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="priority">1</SD>
+                                <SD GID="sourceAddress">3713</SD>
+                              </SDG>
+                              <SDG GID="DoIpServerThread">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>DoIpServerThread_3</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="priority">27</SD>
+                                <SD GID="scheduler">2</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_3</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="priority">2</SD>
+                                <SD GID="sourceAddress">3585</SD>
+                              </SDG>
+                            </SDG>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <EID>2548291338251</EID>
+                      <GID>0</GID>
+                      <LOGICAL-ADDRESS>128</LOGICAL-ADDRESS>
+                      <MAX-REQUEST-BYTES>2097172</MAX-REQUEST-BYTES>
+                      <NETWORK-INTERFACES>
+                        <DO-IP-NETWORK-CONFIGURATION>
+                          <MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>0.1</MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>
+                          <NETWORK-CONFIGURATION-REF DEST="PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION">/RB/VRTE/DiagGwModuleEthernetEndpointConfiguration</NETWORK-CONFIGURATION-REF>
+                          <TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>0.5</TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>
+                          <TCP-GENERAL-INACTIVITY-TIME>300.0</TCP-GENERAL-INACTIVITY-TIME>
+                          <TCP-INITIAL-INACTIVITY-TIME>2.0</TCP-INITIAL-INACTIVITY-TIME>
+                          <VEHICLE-ANNOUNCEMENT-COUNT>3</VEHICLE-ANNOUNCEMENT-COUNT>
+                          <VEHICLE-ANNOUNCEMENT-INTERVAL>0.5</VEHICLE-ANNOUNCEMENT-INTERVAL>
+                          <VEHICLE-IDENTIFICATION-SYNC-STATUS>false</VEHICLE-IDENTIFICATION-SYNC-STATUS>
+                        </DO-IP-NETWORK-CONFIGURATION>
+                      </NETWORK-INTERFACES>
+                      <REQUEST-CONFIGURATIONS>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <END-ADDRESS>57344</END-ADDRESS>
+                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
+                          <START-ADDRESS>57344</START-ADDRESS>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <END-ADDRESS>128</END-ADDRESS>
+                          <REQUEST-TYPE>PHYSICAL</REQUEST-TYPE>
+                          <START-ADDRESS>128</START-ADDRESS>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <END-ADDRESS>58368</END-ADDRESS>
+                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
+                          <START-ADDRESS>58368</START-ADDRESS>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                        <DO-IP-REQUEST-CONFIGURATION>
+                          <END-ADDRESS>61197</END-ADDRESS>
+                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
+                          <START-ADDRESS>61197</START-ADDRESS>
+                        </DO-IP-REQUEST-CONFIGURATION>
+                      </REQUEST-CONFIGURATIONS>
+                    </DO-IP-INSTANTIATION>
+                    <DO-IP-INSTANTIATION>
+                      <SHORT-NAME>DoIpInstantiationDtool</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="RB:VRTE">
+                            <SDG-CAPTION>
+                              <SHORT-NAME>RB_VRTE_0</SHORT-NAME>
+                            </SDG-CAPTION>
+                            <SDG GID="DIA">
+                              <SDG-CAPTION>
+                                <SHORT-NAME>DIA_0</SHORT-NAME>
+                              </SDG-CAPTION>
+                              <SD GID="doIpProtocolVersion">3</SD>
+                              <SD GID="oemSpecificRoutingActivationResponseBytesUsed">true</SD>
+                              <SD GID="vin">0</SD>
+                              <SD GID="tcpBufferSize">2097172</SD>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_0</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="sourceAddress">3712</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_1</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="priority">0</SD>
+                                <SD GID="sourceAddress">3840</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_2</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="priority">1</SD>
+                                <SD GID="sourceAddress">3713</SD>
+                              </SDG>
+                              <SDG GID="DoIpServerThread">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>DoIpServerThread_3</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="priority">27</SD>
+                                <SD GID="scheduler">2</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_3</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="priority">2</SD>
+                                <SD GID="sourceAddress">3585</SD>
+                              </SDG>
+                            </SDG>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
+                      <EID>2548291338251</EID>
+                      <GID>0</GID>
+                      <LOGICAL-ADDRESS>128</LOGICAL-ADDRESS>
+                      <MAX-REQUEST-BYTES>2097172</MAX-REQUEST-BYTES>
+                      <NETWORK-INTERFACES>
+                        <DO-IP-NETWORK-CONFIGURATION>
+                          <MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>0.1</MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>
+                          <NETWORK-CONFIGURATION-REF DEST="PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION">/RB/VRTE/DiagDtoolModuleEthernetEndpointConfiguration</NETWORK-CONFIGURATION-REF>
                           <TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>0.5</TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>
                           <TCP-GENERAL-INACTIVITY-TIME>300.0</TCP-GENERAL-INACTIVITY-TIME>
                           <TCP-INITIAL-INACTIVITY-TIME>2.0</TCP-INITIAL-INACTIVITY-TIME>
@@ -1677,6 +1883,7 @@
                       </AP-APPLICATION-ENDPOINTS>
                       <NETWORK-ENDPOINT-REFS>
                         <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel/FlexibleSafety_SD_NetworkEndpoint</NETWORK-ENDPOINT-REF>
+                        <NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel/FlexibleSafety_MD_NetworkEndpoint</NETWORK-ENDPOINT-REF>
                       </NETWORK-ENDPOINT-REFS>
                       <UNICAST-NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel/FlexibleSafety_MD_NetworkEndpoint</UNICAST-NETWORK-ENDPOINT-REF>
                     </ETHERNET-COMMUNICATION-CONNECTOR>
@@ -1684,10 +1891,10 @@
                       <SHORT-NAME>FlexibleSafety_MD_communicaiton_connector</SHORT-NAME>
                     </USER-DEFINED-COMMUNICATION-CONNECTOR>
                     <ETHERNET-COMMUNICATION-CONNECTOR>
-                      <SHORT-NAME>DiagTestEthernetCommunicationConnector</SHORT-NAME>
+                      <SHORT-NAME>FotaEthernetCommunicationConnector</SHORT-NAME>
                       <AP-APPLICATION-ENDPOINTS>
                         <AP-APPLICATION-ENDPOINT>
-                          <SHORT-NAME>doip_tcpPort</SHORT-NAME>
+                          <SHORT-NAME>doipFota_tcpPort</SHORT-NAME>
                           <TP-CONFIGURATION>
                             <TCP-TP>
                               <TCP-TP-PORT>
@@ -1697,6 +1904,59 @@
                           </TP-CONFIGURATION>
                         </AP-APPLICATION-ENDPOINT>
                       </AP-APPLICATION-ENDPOINTS>
+                      <UNICAST-NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel/FlexibleSafety_DoIP_FOTA_NetworkEndpoint</UNICAST-NETWORK-ENDPOINT-REF>
+                    </ETHERNET-COMMUNICATION-CONNECTOR>
+                    <ETHERNET-COMMUNICATION-CONNECTOR>
+                      <SHORT-NAME>DiagDtoolEthernetCommunicationConnector</SHORT-NAME>
+                      <AP-APPLICATION-ENDPOINTS>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>doipDtool_tcpPort</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <TCP-TP>
+                              <TCP-TP-PORT>
+                                <PORT-NUMBER>13400</PORT-NUMBER>
+                              </TCP-TP-PORT>
+                            </TCP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>doipDtool_udpPort</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <UDP-TP>
+                              <UDP-TP-PORT>
+                                <PORT-NUMBER>13400</PORT-NUMBER>
+                              </UDP-TP-PORT>
+                            </UDP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                      </AP-APPLICATION-ENDPOINTS>
+                      <UNICAST-NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel/FlexibleSafety_DoIP_DTOOL_NetworkEndpoint</UNICAST-NETWORK-ENDPOINT-REF>
+                    </ETHERNET-COMMUNICATION-CONNECTOR>
+                    <ETHERNET-COMMUNICATION-CONNECTOR>
+                      <SHORT-NAME>DiagGwEthernetCommunicationConnector</SHORT-NAME>
+                      <AP-APPLICATION-ENDPOINTS>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>doipGw_tcpPort</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <TCP-TP>
+                              <TCP-TP-PORT>
+                                <PORT-NUMBER>13400</PORT-NUMBER>
+                              </TCP-TP-PORT>
+                            </TCP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                        <AP-APPLICATION-ENDPOINT>
+                          <SHORT-NAME>doipGw_udpPort</SHORT-NAME>
+                          <TP-CONFIGURATION>
+                            <UDP-TP>
+                              <UDP-TP-PORT>
+                                <PORT-NUMBER>13400</PORT-NUMBER>
+                              </UDP-TP-PORT>
+                            </UDP-TP>
+                          </TP-CONFIGURATION>
+                        </AP-APPLICATION-ENDPOINT>
+                      </AP-APPLICATION-ENDPOINTS>
+                      <UNICAST-NETWORK-ENDPOINT-REF DEST="NETWORK-ENDPOINT">/RB/VRTE/CommuncationClusters/FlexibleSafety_MD_EthernetCluster/FlexibleSafety_MD_PhysicalChannel/FlexibleSafety_DoIP_GW_NetworkEndpoint</UNICAST-NETWORK-ENDPOINT-REF>
                     </ETHERNET-COMMUNICATION-CONNECTOR>
                   </COMMUNICATION-CONNECTORS>
                   <PN-RESET-TIMER>3.0</PN-RESET-TIMER>
@@ -1739,6 +1999,39 @@
                                   <IPV-4-ADDRESS>239.0.0.255</IPV-4-ADDRESS>
                                   <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
                                   <NETWORK-MASK>255.255.0.0</NETWORK-MASK>
+                                </IPV-4-CONFIGURATION>
+                              </NETWORK-ENDPOINT-ADDRESSES>
+                              <PRIORITY>1</PRIORITY>
+                            </NETWORK-ENDPOINT>
+                            <NETWORK-ENDPOINT>
+                              <SHORT-NAME>FlexibleSafety_DoIP_FOTA_NetworkEndpoint</SHORT-NAME>
+                              <NETWORK-ENDPOINT-ADDRESSES>
+                                <IPV-4-CONFIGURATION>
+                                  <IPV-4-ADDRESS>192.168.18.7</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+                                  <NETWORK-MASK>255.255.255.0</NETWORK-MASK>
+                                </IPV-4-CONFIGURATION>
+                              </NETWORK-ENDPOINT-ADDRESSES>
+                              <PRIORITY>1</PRIORITY>
+                            </NETWORK-ENDPOINT>
+                            <NETWORK-ENDPOINT>
+                              <SHORT-NAME>FlexibleSafety_DoIP_DTOOL_NetworkEndpoint</SHORT-NAME>
+                              <NETWORK-ENDPOINT-ADDRESSES>
+                                <IPV-4-CONFIGURATION>
+                                  <IPV-4-ADDRESS>172.31.11.7</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+                                  <NETWORK-MASK>255.255.255.0</NETWORK-MASK>
+                                </IPV-4-CONFIGURATION>
+                              </NETWORK-ENDPOINT-ADDRESSES>
+                              <PRIORITY>1</PRIORITY>
+                            </NETWORK-ENDPOINT>
+                            <NETWORK-ENDPOINT>
+                              <SHORT-NAME>FlexibleSafety_DoIP_GW_NetworkEndpoint</SHORT-NAME>
+                              <NETWORK-ENDPOINT-ADDRESSES>
+                                <IPV-4-CONFIGURATION>
+                                  <IPV-4-ADDRESS>172.31.14.7</IPV-4-ADDRESS>
+                                  <IPV-4-ADDRESS-SOURCE>FIXED</IPV-4-ADDRESS-SOURCE>
+                                  <NETWORK-MASK>255.255.255.0</NETWORK-MASK>
                                 </IPV-4-CONFIGURATION>
                               </NETWORK-ENDPOINT-ADDRESSES>
                               <PRIORITY>1</PRIORITY>

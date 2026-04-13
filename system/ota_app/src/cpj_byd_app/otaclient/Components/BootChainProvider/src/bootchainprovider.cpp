@@ -24,6 +24,8 @@
 #include "message_diag.hpp"
 #include "dup/api_drive.h"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -51,18 +53,21 @@ BootChainProvider::BootChainProvider(ComponentParameterRef& paraRef, Event::Ptr 
     registerEventCallback(MsgId::kFuncChangeBootChain, std::bind(&BootChainProvider::changeBootChain, this, std::placeholders::_1));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void BootChainProvider::start()
 {
     EventService::start();
     Log_Debug(m_paraRef.log) << "start";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void BootChainProvider::stop()
 {
     EventService::stop();
     Log_Debug(m_paraRef.log) << "stop";
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void BootChainProvider::funcGetActiveBootChain(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -77,6 +82,7 @@ void BootChainProvider::funcGetActiveBootChain(Message& msg) const
     m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncGetActiveBootChainRes>(bootChainStr));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void BootChainProvider::daGetActiveBootChain(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -91,6 +97,7 @@ void BootChainProvider::daGetActiveBootChain(Message& msg) const
     m_event.sendEvent(msg.getSeqId(), EventId::EventDaProvider, std::make_unique<DaGetActiveBootChainRes>(bootChainStr));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void BootChainProvider::diagGetActiveBootChain(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -104,6 +111,7 @@ void BootChainProvider::diagGetActiveBootChain(Message& msg) const
     m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagGetActiveBootChainRes>(bootChainStr));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void BootChainProvider::changeBootChain(Message& msg) const
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */

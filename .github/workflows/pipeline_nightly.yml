@@ -1,4 +1,4 @@
-name: Nightly Build
+name: 🔀 Pipeline (Nightly build)
 
 on:
   schedule:

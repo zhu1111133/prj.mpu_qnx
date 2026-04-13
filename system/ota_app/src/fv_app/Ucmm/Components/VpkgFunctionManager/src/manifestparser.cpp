@@ -17,6 +17,7 @@
 /// @version
 /// @remarks
 
+#include <vector>
 #include "interface/json_parser_interface.h" /*PRQA S 1012 EOF*/
 #include "interface/json_input_istream.h"
 
@@ -54,8 +55,8 @@ Bool ManifestParser::parse()
     STUB;
     static constexpr std::size_t PARSER_MEM_SIZE = 100UL * 1024UL;
     static constexpr std::uint32_t PARSER_MAX_INPUT_LEVELS = 16U;
-    Array<char, PARSER_MEM_SIZE> parserMem{};
-    char* const parserMem_ptr = &parserMem[0UL];
+    std::vector<char> parserMem(PARSER_MEM_SIZE, '\0');
+    char* const parserMem_ptr = parserMem.data();
 
     if (!m_strm.is_open()) {
         Log_Error(m_paraRef.log) << "ManifestParser::Parse - stream is not open, call Open first.\n";

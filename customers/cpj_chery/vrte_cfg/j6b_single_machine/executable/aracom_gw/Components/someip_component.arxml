@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <FILE-INFO-COMMENT>
+    <SDGS>
+      <SDG GID="xAAP">
+        <SD GID="GENERATED">TRUE</SD>
+        <SD GID="GENERATOR">Hadl2Arxml</SD>
+        <SD GID="SOURCE">someip_component.hadl</SD>
+      </SDG>
+    </SDGS>
+  </FILE-INFO-COMMENT>
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>SomeipComponentPackage</SHORT-NAME>
+          <ELEMENTS>
+            <ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+              <SHORT-NAME>Someip</SHORT-NAME>
+              <PORTS>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rp_eHMI_ParkingUI</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="PORT-INTERFACE">/RB/VRTE/ADCC/eHMI_ParkingUI</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rp_eHMI_ADASSetting</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="PORT-INTERFACE">/RB/VRTE/ADCC/eHMI_ADASSetting</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>pp_ADCC_DrivingHmiEnv</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="PORT-INTERFACE">/RB/VRTE/ADCC/ADCC_DrivingHmiEnv</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>pp_ADCC_SensorInfo</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="PORT-INTERFACE">/RB/VRTE/ADCC/ADCC_SensorInfo</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>pp_ADCC_DrivingFuncInfo</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="PORT-INTERFACE">/RB/VRTE/ADCC/ADCC_DrivingFuncInfo</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>pp_ADCC_ParkingFuncInfo</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="PORT-INTERFACE">/RB/VRTE/ADCC/ADCC_ParkingFuncInfo</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>pp_ADCC_ParkingHmiEnv</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="PORT-INTERFACE">/RB/VRTE/ADCC/ADCC_ParkingHmiEnv</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>pp_ADCC_ActiveSafetyInfo</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="PORT-INTERFACE">/RB/VRTE/ADCC/ADCC_ActiveSafetyInfo</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>pp_ADCC_UUID</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="PORT-INTERFACE">/RB/VRTE/ADCC/ADCC_UUID</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>pp_ADCC_DVRSts</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="PORT-INTERFACE">/RB/VRTE/ADCC/ADCC_DVRSts</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <R-PORT-PROTOTYPE>
+                  <SHORT-NAME>rp_ICC_SDmapInfo_2</SHORT-NAME>
+                  <REQUIRED-INTERFACE-TREF DEST="PORT-INTERFACE">/RB/VRTE/ADCC/ICC_SDmapInfo_2</REQUIRED-INTERFACE-TREF>
+                </R-PORT-PROTOTYPE>
+              </PORTS>
+            </ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE>
+          </ELEMENTS>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
