@@ -35,7 +35,7 @@ namespace diagapp {
 
  //Service identifier for Read DTC service
  constexpr uint8_t SID_READ_DTC = 0x19;
- constexpr uint8_t REPORTSUPPORTEDPDTC = 0x0A;
+ constexpr uint8_t REPORTSUPPORTEDDTC = 0x0A;
  constexpr uint8_t POS_RESP_READ_DTC = 0x59; //POSITIVE RESPONSE for READ DTC
 
  //Service identifier for communication control

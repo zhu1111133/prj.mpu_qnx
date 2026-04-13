@@ -33,46 +33,55 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)
 {
-   std::ignore = sid;
-   std::ignore = meta_info;
-   std::ignore = cancellation_handler;
+    //std::ignore = sid;
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
 
-   std::vector<uint8_t> request_msg;
-   std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+    std::vector<uint8_t> request_msg;
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
 
-   ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
+    ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
 
-    while(true)
+    request_msg.push_back(sid);
+    request_msg.push_back(request_data[0]);
+
+    int result = ipc_request_response(request_msg, response_msg);
+    std::vector<uint8_t> response = {};
+
+    if(result > 0 && response_msg[0] == NRC_78)
     {
-        request_msg.clear();
-        request_msg.push_back(SID_READ_DTC);
-        request_msg.push_back(request_data[0]);
-        std::int32_t result = ipc_request_response(request_msg, response_msg);
-        if(result > 0)
+        std::vector<uint8_t> poll_response(MAX_RESP_BUFFER_SIZE, 0U);
+        while(true)
         {
-            if(response_msg[0] == NRC_78)
+            std::vector<uint8_t> poll_msg(2U, 0U);
+
+            poll_msg[0] = SID_READ_DTC;
+            poll_msg[1] = REPORTSUPPORTEDDTC;
+            int poll_result = ipc_request_response(poll_msg, poll_response);
+            std::ignore = poll_result;
+  
+            if(poll_response[0] == NRC_78)
             {
-                //std::this_thread::sleep_for(std::chrono::milliseconds(10));
+                std::this_thread::sleep_for(std::chrono::milliseconds(10));
             }
-            else if(response_msg[0] == POS_RESP_READ_DTC)
+            else if(poll_response[0] == POS_RESP_READ_DTC)
             {
                 ara::diag::GenericUDSService::OperationOutput output;
-                output.responseData = response_msg;
+                output.responseData = poll_response;
                 promise.set_value(output);
                 break;
             }
-            else if(response_msg[0] == NRC_CONDITIONS_NOT_CORRECT)
+            else if(poll_response[0] == NRC_CONDITIONS_NOT_CORRECT)
             {
                 promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
                 break;
             }
         }
-        else
-        {
-            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
-            break;
-        }
-    } 
+    }
+    else
+    {
+         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
+    }
     return promise.get_future();
 }
 
