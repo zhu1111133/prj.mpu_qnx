@@ -11,7 +11,7 @@
 #include "hobot-j6b-evm-plus-camsys.dtsi"
 #include "hobot-j6b-litemmu.dtsi"
 / {
-	compatible = "hobot,j6b-mpc4-2b-b0";
+	compatible = "hobot,j6b-mpc4-2b-b1";
 	model = "Horizon Robotics J6B MPC4 twobox";
 
 	reserved_memory: reserved-memory {

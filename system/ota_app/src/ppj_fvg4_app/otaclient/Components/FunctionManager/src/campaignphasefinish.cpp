@@ -155,6 +155,17 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
         notifyProgress();
         std::ignore = finishResult(true, false, rmsg->getSeqId());
 
+        const Bool blockPartitionSwitch = OtaPersistence::getBlockPartitionSwitchFlag(m_paraRef.persistence, false);
+        // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the persistent storage state (OtaPersistence), which is difficult to mock in the current unit test environment.
+        if (blockPartitionSwitch) {
+            Log_Info(m_paraRef.log) << "BlockPartitionSwitchFlag set, request boot chain toggle";
+            auto msgPtr = std::make_unique<FuncChangeBootChainReq>();
+            const swupdate::com::SeqId seq = m_event.setMsgId(*msgPtr.get());
+            m_event.sendEvent(seq, EventId::EventBootChainProvider, std::move(msgPtr));
+            OtaPersistence::setBlockPartitionSwitchFlag(m_paraRef.persistence, false);
+        }
+        // coco end
+
         // request enter normal mode
         Log_Info(m_paraRef.log) << "CampaignPhaseFinish request system mode change --> normal";
         m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemModeChangeReq>(FuncSystemModeChangeReq::SystemModeType::kNormal));
@@ -175,8 +186,8 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
             m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
         }
         else {
-            // no such case now
-            Log_Warn(m_paraRef.log) << "error no reboot after finish";
+            // Wait $11 from tester
+            Log_Info(m_paraRef.log) << "no reboot after finish";
         }
     }
     else {

@@ -1,0 +1,6 @@
+#ifndef UCMM_UCMREQUESTER_MESSAGE_FUN_STUB_HPP
+#define UCMM_UCMREQUESTER_MESSAGE_FUN_STUB_HPP
+
+#include "typesdefine.hpp"
+
+#endif

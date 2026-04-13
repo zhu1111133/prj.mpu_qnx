@@ -71,6 +71,7 @@ public:
         Promise<RID_02A0_FotaStatus_StartAck>,
         Promise<RID_02A2_SwitchAbBank_StartAck>,
         Promise<RID_FF06_SelfCheck_StartAck>,
+        Promise<RID_02A4_StartAck>,
         Promise<DID_F0A0_FotaStatusReadAck>,
         Promise<void>>;  /// using ara::core::Variant
 
@@ -103,6 +104,7 @@ public:
     Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecuritySignatureVerify(const Vector<UInt8>& payload);
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
     Future<DID_F0A0_FotaStatusReadAck> diagF0A0Read();
+    Future<DID_F0A1_ResumeFlagAndAddressReadAck> diagF0A1Read();
 
     void diagVersionInstallationRes(const Message& msg);
     void STMdiagVersionInstallationRes(const Message &msg);
@@ -130,23 +132,29 @@ public:
     Future<RID_C002_StartAck> diag_RID_C002_Start(const Vector<UInt8>& payload);
     void diag_RID_C002_Res(const Message& msg);
 
+    Future<RID_02A4_StartAck> diag_RID_02A4_Start(const Vector<UInt8>& payload);
+    void diag_RID_02A4_Res(const Message& msg);
+
     Future<RID_02A0_FotaStatus_StartAck> diagRid02A0FotaStatusStart(const Vector<UInt8>& payload);
     void diagRid02A0FotaStatus02Res(const Message& msg);
+    void diagRid02A0FotaStatusCancelRes(const Message& msg);
 
     Future<RID_02A2_SwitchAbBank_StartAck> diagRid02A2SwitchAbBankStart(const Vector<UInt8>& payload);
     void diagRid02A2SwitchAbBankRes(Message& msg);
 
     Future<RID_FF06_SelfCheck_StartAck> diagRidFF06SelfCheckStart(const Vector<UInt8>& payload);
     void diagRidFF06SelfCheckRes(const Message& msg);
+    void kNissanDiagReprogrammingCallback(Message& msg);
 
     UInt8 getInstallProgress() const;
 
     void kDiagUpgradeStartCallback(const Message& msg);
-    enum class SrcReqType : UInt8 {RID_DD03, RID_C001, RID_02A0_02};
+    enum class SrcReqType : UInt8 {RID_DD03, RID_C001, RID_02A0_02, RID_02A0_CANCEL, RID_02A4};
     std::map<SeqId, SrcReqType> seqidToSrcReqMap{};
 
     void setDiagSession(UInt8 input);
-    DiagFOTAStatus::DiagFOTAStatusDef getLastFOTAStatus();
+    void setPersistentFotaStatus(DiagFOTAStatus::DiagFOTAStatusDef status);
+    DiagFOTAStatus::DiagFOTAStatusDef getPersistentFotaStatus();
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
@@ -163,6 +171,7 @@ private:
     void safeMapEmplace(SeqId seqId, DoPromiseType&& pr);
     DoPromiseType&& safeMapAt(SeqId seqId);
     void safeMapErase(SeqId seqId);
+    Bool safeMapMove(SeqId fromSeqId, SeqId toSeqId);
 
 private:
     Map<SeqId, DoPromiseType> m_promiseMap{};  /// promise map of SeqId and DoPromiseType
@@ -180,6 +189,7 @@ private:
 
     DiagFOTAStatus::DiagFOTAStatusDef m_DiagProviderFOTAStatus{DiagFOTAStatus::DiagFOTAStatusDef::kIdle};
     UInt8 m_DiagSession = 0x01;
+    Bool m_forceIdleByRid02A4{false};
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};

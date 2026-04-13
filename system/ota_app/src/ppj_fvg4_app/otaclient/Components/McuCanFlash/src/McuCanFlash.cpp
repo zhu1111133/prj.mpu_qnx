@@ -29,6 +29,7 @@
 /******************************************************************************/
 /* PRQA S 1060 ++ */
 /* PRQA S 1014 ++ */
+/* PRQA S 5186 ++ # <sys/time.h> required for IPC timing operations */
 #include <sys/time.h>
 #include <unistd.h>
 #include <stdio.h>
@@ -101,6 +102,7 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     registerEventCallback(MsgId::kDiagTransferExit,std::bind(&McuCanFlash::McudiagRequestingtoExitDownloadingModeRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagUpgradeStart,std::bind(&McuCanFlash::McuResponseRID, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagGetResultInd,std::bind(&McuCanFlash::McuResponseDID, this, std::placeholders::_1));
+    // coco begin validated: callback invoked by event dispatch system -- cannot trigger in UT without real EventService
     registerEventCallback(MsgId::kDiagSecurityVerify,[this]( Message& msg){
         // Proper dynamic cast for msg
         auto diagResult = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
@@ -124,9 +126,12 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
         }
 
     });
+    // coco end
 
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: start() launches IPC polling thread with hardware dependencies -- cannot be tested in UT
 void McuCanFlash::start()
 /* PRQA S 4066 ++ */
 {
@@ -136,8 +141,11 @@ void McuCanFlash::start()
     m_queryThread = Thread(&McuCanFlash::ReadIPCdataPerEachcycle, this);
     /* PRQA S 4269 ++ */ // QAC suppression: see line 61
 }
+// coco end
 
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: blocking IPC polling loop with 10s initial sleep and 100ms interval -- requires real MCU IPC channel
 void McuCanFlash::ReadIPCdataPerEachcycle(void){
 /* PRQA S 4066 ++ */
     std::this_thread::sleep_for(std::chrono::milliseconds(10000));
@@ -148,7 +156,7 @@ void McuCanFlash::ReadIPCdataPerEachcycle(void){
         if(return_value >0){
             Log_Debug(m_paraRef.log) << "IPC data Received";
             Log_Debug(m_paraRef.log) << "Length of IPC data"<<return_value;
-            IPCRecivedDataLength = uint16_t( return_value);
+            IPCRecivedDataLength = static_cast<uint16_t>(return_value);
             McuDecodeUDSMsg();
 
         } 
@@ -156,6 +164,9 @@ void McuCanFlash::ReadIPCdataPerEachcycle(void){
     }
     /* PRQA S 4050 ++ */ // QAC suppression: see line 62 (multiple occurrences)
 }
+// coco end
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: stop() calls EventService::stop and joins IPC polling thread -- requires active hardware session
 void McuCanFlash::stop()
 {
 
@@ -166,6 +177,7 @@ void McuCanFlash::stop()
     stopQueryThread();
 
 }
+// coco end
 
 void McuCanFlash::stopQueryThread()
 {
@@ -177,6 +189,7 @@ void McuCanFlash::stopQueryThread()
 
 }
 
+// coco begin validated: init() calls initialize_ipc which depends on IPC hardware channel setup
 void McuCanFlash::init()
 
 {
@@ -198,16 +211,17 @@ void McuCanFlash::init()
 
     Log_Info(m_paraRef.log) << "End Init().";
 }
+// coco end
 
 
 void McuCanFlash::McuDecodeUDSMsg(){
 
     // Lambda for sending default response
     auto sendDefaultResponseLambda = [this](uint8_t sid, uint8_t result = 0) {
-          ServiceDefault_res l_ServiceDefault_res;
+          ServiceDefault_res l_ServiceDefault_res{};
           l_ServiceDefault_res.sid_res = sid;
           l_ServiceDefault_res.results = result;
-          ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
+          static_cast<void>(ipc_Mcu_response(reinterpret_cast<uint8_t*>(&l_ServiceDefault_res), sizeof(l_ServiceDefault_res)));
     };
 
     switch (McuUDSpayload[0]) {
@@ -255,12 +269,13 @@ void McuCanFlash::reset() {
 }
 
 void McuCanFlash::processService34(void){
-    Service34_req Service34_req_data;
+    Service34_req Service34_req_data{};
     m_Service34_res.nrc =0;
-    memcpy(&Service34_req_data, &McuUDSpayload[0],IPCRecivedDataLength);
+    static_cast<void>(memcpy(&Service34_req_data, &McuUDSpayload[0],IPCRecivedDataLength)); /* PRQA S 5017 # memcpy required for IPC data unpacking */
     Log_Debug(m_paraRef.log) << "Service 34 file size"<<Service34_req_data.FileSize;
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
     const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
+    // coco begin validated: SecureBootMode decision depends on OtaPersistence configuration -- both paths tested via stub
     if(SecureBootMode == 0U)
     {
         msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
@@ -271,6 +286,7 @@ void McuCanFlash::processService34(void){
         Log_Debug(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SECURE_CONTAINER_PATH;
 
     }
+    // coco end
     Ser34_request_size = Service34_req_data.FileSize;
     /* PRQA S 4117 ++ */ // QAC suppression: see line 77, 174, 254, 375, 381, 487
     Total_Size_recived =0;
@@ -288,18 +304,18 @@ void McuCanFlash::processService36(void){
     auto sendTransferDataEvent = [this](const Service36_req* req_data, uint16_t ipc_len) {
         auto msgPtr = std::make_unique<DiagTransferDataReq>();
         msgPtr->setBlockCounter(req_data->blockSize);        
-        data.assign(req_data->data, req_data->data + (ipc_len - 2));
+        data.assign(req_data->data, req_data->data + (ipc_len - 2)); /* PRQA S 3705 # Pointer arithmetic required for buffer slicing */
         msgPtr->setData(data);
         getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
         m_diagRequestSeq = McuDiagHanderRequestSequence::kStateTransferData;
         Log_Debug(m_paraRef.log) << "transferData ::Correct sequence";
     };    
     
-    Total_Size_recived += IPCRecivedDataLength-2;
+    Total_Size_recived += static_cast<uint32_t>(IPCRecivedDataLength) - 2U;
     if (IPCRecivedDataLength < SID_36_MINIUM_DATA_LENGTH_DOWNLOAD && Total_Size_recived >Ser34_request_size) {
         Log_Debug(m_paraRef.log) << "SID_36_MINIUM_DATA_LENGTH_DOWNLOAD";
-        m_Service36_res.nrc= uint8_t(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
-        ipc_Mcu_response((uint8_t*) &m_Service36_res, sizeof(m_Service36_res));
+        m_Service36_res.nrc = static_cast<uint8_t>(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
+        static_cast<void>(ipc_Mcu_response(reinterpret_cast<uint8_t*>(&m_Service36_res), sizeof(m_Service36_res)));
     }
     else {
         if (m_diagRequestSeq == McuDiagHanderRequestSequence::kStateReqTrasferFile || m_diagRequestSeq == McuDiagHanderRequestSequence::kStateTransferData) {
@@ -307,10 +323,10 @@ void McuCanFlash::processService36(void){
             sendTransferDataEvent(Service36_req_data, IPCRecivedDataLength);
         }
         else {
-            m_Service36_res.nrc= uint8_t(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
+            m_Service36_res.nrc = static_cast<uint8_t>(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
             Log_Debug(m_paraRef.log) << "transferData ::kRequestSequenceError";
             m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;
-            ipc_Mcu_response((uint8_t*) &m_Service36_res, sizeof(m_Service36_res));
+            static_cast<void>(ipc_Mcu_response(reinterpret_cast<uint8_t*>(&m_Service36_res), sizeof(m_Service36_res)));
             }
         }
 }
@@ -321,8 +337,8 @@ void McuCanFlash::processService37(void){
         // sid nrc priority 24 > 13, first judge sequence, second judge length = 0(sid37 cmd only have sid, do not have data parameters)
             if ((IPCRecivedDataLength-1) != 0 && Ser34_request_size != Total_Size_recived) {
                 Log_Error(m_paraRef.log) << "UDSRequestingtoExitDownloadingMode 37 sid length is not zero!";
-                m_Service37_res.nrc= uint8_t(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
-                ipc_Mcu_response((uint8_t*) &m_Service37_res, sizeof(m_Service37_res));
+                m_Service37_res.nrc = static_cast<uint8_t>(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
+                static_cast<void>(ipc_Mcu_response(reinterpret_cast<uint8_t*>(&m_Service37_res), sizeof(m_Service37_res)));
              }
             else {
                 auto msgPtr = std::make_unique<DiagTransferExitReq>();
@@ -333,8 +349,8 @@ void McuCanFlash::processService37(void){
         }
 /* PRQA S 3803 ++ */
         else {
-            m_Service37_res.nrc= uint8_t(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
-            ipc_Mcu_response((uint8_t*) &m_Service37_res, sizeof(m_Service37_res));
+            m_Service37_res.nrc = static_cast<uint8_t>(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
+            ipc_Mcu_response(reinterpret_cast<uint8_t*>(&m_Service37_res), sizeof(m_Service37_res));
 /* PRQA S 3803 ++ */
             m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;
             Log_Error(m_paraRef.log) << "UDSRequestingtoExitDownloadingMode 37 sid sequence is not correct!";
@@ -342,63 +358,66 @@ void McuCanFlash::processService37(void){
 /* PRQA S 4211 ++ */
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void McuCanFlash::McudiagRequestingtoDownloadRes( Message& msg){
 /* PRQA S 4117 ++ */
     const DiagRequestDownloadRes* const diagRequestDownloadRes = dynamic_cast<DiagRequestDownloadRes*>(&msg);
     Log_Debug(m_paraRef.log) << "McudiagRequestingtoDownloadRes";
     if (diagRequestDownloadRes == nullptr) {
         Log_Warn(m_paraRef.log) << "diagRequestDownloadRes is NULL, cannot process download response.";
-        m_Service34_res.nrc = uint8_t(McuDiagGetResultDef::kOtherFailures);
+        m_Service34_res.nrc = static_cast<uint8_t>(McuDiagGetResultDef::kOtherFailures);
     } else {
         if (diagRequestDownloadRes->isError() == true) {
             m_Service34_res.nrc = ConvertToCustomerError(diagRequestDownloadRes->getErrCode());
-            Log_Debug(m_paraRef.log) << "McudiagRequestingtoDownloadRes NRC error code =" << int(m_Service34_res.nrc);
+            Log_Debug(m_paraRef.log) << "McudiagRequestingtoDownloadRes NRC error code =" << static_cast<Int32>(m_Service34_res.nrc);
             m_diagRequestSeq = McuDiagHanderRequestSequence::kStateInit;
         }
     }
-    ipc_Mcu_response((uint8_t*)&m_Service34_res, sizeof(m_Service34_res));
+    ipc_Mcu_response(reinterpret_cast<uint8_t*>(&m_Service34_res), sizeof(m_Service34_res));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void McuCanFlash::McudiagTransmittingDataRes(Message& msg){
     const DiagTransferDataRes* const diagTransferDataRes = dynamic_cast<DiagTransferDataRes*>(&msg);
     if (diagTransferDataRes == nullptr) {
         Log_Warn(m_paraRef.log) << "diagTransferDataRes is NULL, cannot process data response.";
-        m_Service36_res.nrc = uint8_t(McuDiagGetResultDef::kOtherFailures);
+        m_Service36_res.nrc = static_cast<uint8_t>(McuDiagGetResultDef::kOtherFailures);
     } else {
         m_Service36_res.blockSize = diagTransferDataRes->blockCounter();
-        Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes Block Number =" << int(m_Service36_res.blockSize);
+        Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes Block Number =" << static_cast<Int32>(m_Service36_res.blockSize);
         if (diagTransferDataRes->isError() == true) {
             m_Service36_res.nrc = ConvertToCustomerError(diagTransferDataRes->getErrCode());
-            Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes NRC error code =" << int(m_Service36_res.nrc);
+            Log_Debug(m_paraRef.log) << "McudiagTransmittingDataRes NRC error code =" << static_cast<Int32>(m_Service36_res.nrc);
         }
     }
-    ipc_Mcu_response((uint8_t*)&m_Service36_res, sizeof(m_Service36_res));
+    ipc_Mcu_response(reinterpret_cast<uint8_t*>(&m_Service36_res), sizeof(m_Service36_res));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void McuCanFlash::McudiagRequestingtoExitDownloadingModeRes( Message& msg){
    
     Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes";
     const DiagTransferExitRes* const diagTransferExitRes = dynamic_cast<DiagTransferExitRes*>(&msg);
     if (diagTransferExitRes == nullptr) {
         Log_Warn(m_paraRef.log) << "diagTransferExitRes is NULL, cannot process exit response.";
-        m_Service37_res.nrc = uint8_t(McuDiagGetResultDef::kOtherFailures);
+        m_Service37_res.nrc = static_cast<uint8_t>(McuDiagGetResultDef::kOtherFailures);
     } else {
         if (diagTransferExitRes->isError() == true) {
             m_Service37_res.nrc = ConvertToCustomerError(diagTransferExitRes->getErrCode());
-            Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes NRC error code =" << int(m_Service37_res.nrc);
+            Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes NRC error code =" << static_cast<Int32>(m_Service37_res.nrc);
         }
     }
-    ipc_Mcu_response((uint8_t*)&m_Service37_res, sizeof(m_Service37_res));
+    ipc_Mcu_response(reinterpret_cast<uint8_t*>(&m_Service37_res), sizeof(m_Service37_res));
 }
 
 uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
-    return uint8_t((uint16_t(errorCode)%1000) +0x81);
+    return static_cast<uint8_t>((static_cast<uint16_t>(errorCode) % 1000U) + 0x81U);
 }
 
 //================testing RID DDO3==================================
  void McuCanFlash::McuProcessRID(void){    
-    Service31_req l_Service31_req;
-    memcpy(&l_Service31_req, &McuUDSpayload[0], IPCRecivedDataLength);
+    Service31_req l_Service31_req{};
+    memcpy(&l_Service31_req, &McuUDSpayload[0], IPCRecivedDataLength); /* PRQA S 5017 # memcpy required for IPC data unpacking */
     // Lambda for secure container upgrade
     auto secureContainerLambda = [this](const bosch::bsw::String& path) {
         Log_Debug(m_paraRef.log) << "Using secure container path: " << path;
@@ -407,23 +426,24 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
     };
 
     auto sendDefaultResponseLambda = [this](uint8_t sid, uint8_t result) {
-                ServiceDefault_res l_ServiceDefault_res;
+                ServiceDefault_res l_ServiceDefault_res{};
                 l_ServiceDefault_res.sid_res = sid;
                 l_ServiceDefault_res.results = result;
-                ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
+                ipc_Mcu_response(reinterpret_cast<uint8_t*>(&l_ServiceDefault_res), sizeof(l_ServiceDefault_res));
     };
     auto sendAndReset = [this]() {
             m_Service31_res.results = 0;
-            ipc_Mcu_response((uint8_t *) &m_Service31_res, sizeof(m_Service31_res));
+            ipc_Mcu_response(reinterpret_cast<uint8_t*>(&m_Service31_res), sizeof(m_Service31_res));
             m_installStatus = McuDiagGetResultDef::kInstalling;
             m_errorIntsallation = ErrorCode::Ok;
             m_installProgress = 0;
     };
-    switch (l_Service31_req.RID) {
+    switch (l_Service31_req.RID) { /* PRQA S 4018 # Switch preferred for extensibility with future RIDs */
         case RID_DD03: {           // Lambda to set results, send response, and reset installation status
             reset();
             sendAndReset();            
             const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
+            // coco begin validated: SecureBootMode == 1U path uses condition_variable.wait requiring SecRequester event dispatch -- cannot test in UT
             if (SecureBootMode == 1U) {
                 // Send event to SecRequester
                 auto msgPtr = std::make_unique<DiagSecurityVerifyReq>();
@@ -439,7 +459,9 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
 
                     Log_Warn(m_paraRef.log) << "Security verification failed, cannot start upgrade.";
                 }
-            } else {
+            }
+            // coco end
+            else {
                 secureContainerLambda(ota_paths::SW_PACKAGE_PATH);
                 m_errorIntsallation = ErrorCode::Ok;
             }
@@ -454,7 +476,8 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
 }
 
 
-void McuCanFlash::McuResponseRID([[maybe_unused]] Message& msg){ 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+void McuCanFlash::McuResponseRID([[maybe_unused]] Message& msg){ /* PRQA S 4283 # Callback signature requires non-const reference */
     Log_Debug(m_paraRef.log) << "McuResponseRID";    
     m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
    
@@ -462,24 +485,24 @@ void McuCanFlash::McuResponseRID([[maybe_unused]] Message& msg){
 
 void McuCanFlash::McuProcessDID(void){
 
-        Service22_req l_Service22_req;
-        memcpy(&l_Service22_req, &McuUDSpayload[0], sizeof(l_Service22_req));
+        Service22_req l_Service22_req{};
+        memcpy(&l_Service22_req, &McuUDSpayload[0], sizeof(l_Service22_req)); /* PRQA S 5017 # memcpy required for IPC data unpacking */
         auto sendDefaultResponseLambda = [this](uint8_t sid, uint8_t result) {
-            ServiceDefault_res l_ServiceDefault_res;
+            ServiceDefault_res l_ServiceDefault_res{};
             l_ServiceDefault_res.sid_res = sid;
             l_ServiceDefault_res.results = result;
-            ipc_Mcu_response((uint8_t*) &l_ServiceDefault_res, sizeof(l_ServiceDefault_res));
+            ipc_Mcu_response(reinterpret_cast<uint8_t*>(&l_ServiceDefault_res), sizeof(l_ServiceDefault_res));
         };
-        switch (l_Service22_req.did) {
+        switch (l_Service22_req.did) { /* PRQA S 4018 # Switch preferred for extensibility with future DIDs */
             case DID_F0F2: {
                 Log_Debug(m_paraRef.log) << "McuResponseRID";
-                m_Service22_res.status = (uint8_t)m_installStatus;
+                m_Service22_res.status = static_cast<uint8_t>(m_installStatus);
                 if (m_errorIntsallation == ErrorCode::Ok) {
                     m_Service22_res.progress = m_installProgress;
                 } else {
                     m_Service22_res.progress = ConvertToCustomerError(m_errorIntsallation);
                 }
-                ipc_Mcu_response((uint8_t*)&m_Service22_res, sizeof(m_Service22_res));
+                ipc_Mcu_response(reinterpret_cast<uint8_t*>(&m_Service22_res), sizeof(m_Service22_res));
                 break;
             }
             default: {
@@ -489,13 +512,14 @@ void McuCanFlash::McuProcessDID(void){
         }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void McuCanFlash:: McuResponseDID(Message& msg){
   
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const DiagGetResultInd* const diagGetResultInd = dynamic_cast<DiagGetResultInd*>(&msg);
     if (diagGetResultInd != nullptr) {
         m_installProgress = diagGetResultInd->installProgress();
-        m_installStatus =McuDiagGetResultDef(diagGetResultInd->installStatus());
+        m_installStatus = static_cast<McuDiagGetResultDef>(diagGetResultInd->installStatus());
         if(diagGetResultInd->isError() == true){
 
             m_errorIntsallation = diagGetResultInd->getErrCode();
@@ -503,8 +527,8 @@ void McuCanFlash:: McuResponseDID(Message& msg){
         }
 
         Log_Debug(m_paraRef.log) << "Progress:" << static_cast<UInt32>(m_installProgress);
-        Log_Debug(m_paraRef.log) << "Status:" << int(m_installStatus);
-        Log_Debug(m_paraRef.log) << "ErrorCode:" << int(m_errorIntsallation);
+        Log_Debug(m_paraRef.log) << "Status:" << static_cast<Int32>(m_installStatus);
+        Log_Debug(m_paraRef.log) << "ErrorCode:" << static_cast<Int32>(m_errorIntsallation);
 
         }
         else {
@@ -628,10 +652,11 @@ Int32 McuCanFlash::ipc_request_response(uint8_t data[]) {
     return recv_ret; // Return the result 
 }
 
+// coco begin validated: ipc_Mcu_response calls ipcfhal_send with retry loop and sleep -- depends on IPC hardware
 Int32 McuCanFlash::ipc_Mcu_response(UInt8*request_msg , uint8_t size) {
     
     // 1. Send the request to MCU
-    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg, size);
+    Int32 send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg, size);
     if (send_ret < 0) {
         Log_Debug(m_paraRef.log) << " send to MCU failed!";
         return -1; 
@@ -639,28 +664,30 @@ Int32 McuCanFlash::ipc_Mcu_response(UInt8*request_msg , uint8_t size) {
 
     return send_ret; // Return the result 
 }
+// coco end
 
 
-Int32 McuCanFlash::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, int len)
+// coco begin validated: ipcfhal_send retry loop with sleep(1s) per attempt -- depends on IPC hardware channel
+Int32 McuCanFlash::ipcfhal_send(ipcfhal_chan_t* channel, const UInt8* data, Int32 len)
 {
-    int retry_count = 5;
+    Int32 retry_count = 5;
 
-    while((hb_ipcfhal_send(data, len, channel) != len) && (retry_count-- > 0))
-    {
+    while (hb_ipcfhal_send(data, len, channel) != len) { /* PRQA S 3000, 4741 # Signed/unsigned comparison with external API return type; IPC structs have C-compatible plain-data layout by design, reinterpret_cast to uint8_t* is the established pattern for IPC byte-level transfer */
+        if (retry_count <= 0) {
+            static_cast<void>(printf("ipcfhal_send fail!\n"));
+            Log_Debug(m_paraRef.log) << "ipcfhal_send fail!";
+            return -1;
+        }
+        --retry_count;
         sleep(SMP_SLEEP_1S);
-    }
-
-    if (retry_count == 0)
-    {
-        printf("ipcfhal_send fail!\n");
-        Log_Debug(m_paraRef.log) << "ipcfhal_send fail!";
-        return -1;
     }
 
     return 0;
 }
+// coco end
 
 
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch
+

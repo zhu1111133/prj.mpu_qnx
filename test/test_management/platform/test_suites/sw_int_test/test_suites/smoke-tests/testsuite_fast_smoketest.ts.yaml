@@ -16,3 +16,5 @@ test_cases:
   - id: TEST_CASE_PF_INT_MPC4_Diagnostic_Commit_ID_Verification_009
   - id: TEST_CASE_PF_INT_MPC4_Startup_Time_Measurement_010
   - id: TEST_CASE_PF_INT_MPC4_Diagnostic_Release_ID_Verification_011
+  - id: TEST_CASE_PF_INT_MPC4_UID_GID_Check_013
+  - id: TEST_CASE_PF_INT_MPC4_USS_ASIC_Check_014

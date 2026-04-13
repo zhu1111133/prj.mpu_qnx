@@ -27,7 +27,7 @@ target_sources(${SOFTWARE_COMPONENT_NAME}
 link_and_include_autosar(${SOFTWARE_COMPONENT_NAME})
 link_and_include_poco(${SOFTWARE_COMPONENT_NAME})
 link_and_include_utility(${SOFTWARE_COMPONENT_NAME})
-
+target_include_directories(${SOFTWARE_COMPONENT_NAME} PUBLIC ${J6B_SDK_PATH}/install/usr/include)
 ########   FINDING NEEDED PACKAGES ABOVE  #######
 
 

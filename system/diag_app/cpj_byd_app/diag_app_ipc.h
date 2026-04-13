@@ -19,6 +19,10 @@ namespace diagapp {
 
  //Diagnostic Identifier (DID) for the specific data being requested.
  constexpr uint16_t MPU_DID = 0x0458;
+ 
+ constexpr uint16_t MCU_DID_F18C = 0xF18C;
+
+ constexpr uint16_t MCU_DID_F18C_SIZE = 19;
 
  //Service identifier for Read DID service
  constexpr uint8_t SID_READ_DID = 0x22;

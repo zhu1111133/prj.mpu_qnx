@@ -1,9 +1,0 @@
-import RB.VRTE.StateManagement.CustomResetRequestDataType
-
-package RB.VRTE.StateManagement namespace ara.sm
-{
-    interface TriggerIn_Custom_Reset_Request namespace ara.sm
-    {
-        field CustomResetRequest of CustomResetRequestDataType (set)
-    }
-}

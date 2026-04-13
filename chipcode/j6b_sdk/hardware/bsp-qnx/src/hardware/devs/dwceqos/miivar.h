@@ -126,6 +126,8 @@ struct mii_softc {
 	u_int mii_anegticks;		/* ticks before retrying aneg */
 	u_int mii_media_active;		/* last active media */
 	u_int mii_media_status;		/* last active status */
+	
+	struct callout phy_co;
 };
 typedef struct mii_softc mii_softc_t;
 

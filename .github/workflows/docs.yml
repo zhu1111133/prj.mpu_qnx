@@ -28,6 +28,10 @@ on:
         type: string
         required: false
         default: "codey.playbook.bosch.tech/mpc4-mpu-qnx"
+      needs_json_path:
+        type: string
+        required: false
+        default: "build/html/needs.json"
       docker_image:
         type: string
         required: false
@@ -42,13 +46,106 @@ on:
         type: boolean
         required: false
         default: false
-        description: 'Whether to publish Sphinx-Needs data to Kafka.'
+        description: "Whether to publish Sphinx-Needs data to Kafka."
 
 jobs:
-  docs:
-    name: Build & Publish Documentation
+  # ----------------------------------------------------------------------
+  # JOB 1: Detect which documentation variants need to be built.
+  # ----------------------------------------------------------------------
+  detect_builds:
+    name: 🔎 Detect Required Builds
     runs-on: ${{ inputs.target }}
+    outputs:
+      required_variants: ${{ steps.build_list.outputs.builds }}
+
     steps:
+      - name: Checkout Code (Full History for Diff)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Calculate Required Documentation Builds
+        id: build_list
+        shell: bash
+        run: |
+          if [[ "${{ github.event_name }}" == "pull_request" ]]; then
+            BASE_REF="${{ github.event.pull_request.base.sha }}"
+          elif [[ "${{ github.event_name }}" == "push" ]]; then
+            BASE_REF="${{ github.event.before }}"
+          else
+            BASE_REF=""
+          fi
+
+          chmod +x .github/scripts/detect_required_builds.sh
+          .github/scripts/detect_required_builds.sh "${{ github.event_name }}" "$BASE_REF"
+
+  # ----------------------------------------------------------------------
+  # JOB 2: Build & Publish (Runs as a matrix based on required variants)
+  # ----------------------------------------------------------------------
+  build_and_publish:
+    name: Build & Publish Docs (${{ matrix.variant_name }})
+    needs: detect_builds
+    runs-on: ${{ inputs.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        # Uses the output from the detection job to define the matrix
+        variant_name: ${{ fromJson(needs.detect_builds.outputs.required_variants) }}
+
+    steps:
+      - name: Set Variant Variables
+        id: set_vars
+        run: |
+          # 1. Define the flag to pass to the script (e.g., "isuzu" -> "--isuzu")
+          # 2. Define the unique build directory (e.g., "customers/cpj_isuzu/.build")
+
+
+          REPO_ROOT="${{ github.workspace }}"
+          VARIANT_NAME="${{ matrix.variant_name }}"
+          if [ "$VARIANT_NAME" = "platform" ]; then
+            BUILD_FLAG=""
+          else
+            BUILD_FLAG="--${VARIANT_NAME}"
+          fi
+
+          case "$VARIANT_NAME" in
+            nissan|msil|isuzu|byd|gwm|chery|jetour)
+              VARIANT_FOLDER="cpj_${VARIANT_NAME}"
+              ;;
+            ppj_fvg4)
+              VARIANT_FOLDER="ppj_fvg4"
+              ;;
+            platform)
+              VARIANT_FOLDER=""
+              ;;
+            *)
+              VARIANT_FOLDER=""
+              ;;
+          esac
+          
+          case "$VARIANT_NAME" in
+            nissan|msil|isuzu|byd|gwm|chery|jetour)
+              HOSTING_URL="${{ inputs.docs_hosting_url }}/customers/cpj_${VARIANT_NAME}"
+              ;;
+            ppj_fvg4)
+              HOSTING_URL="${{ inputs.docs_hosting_url }}/ppj_fvg4"
+              ;;
+            *)
+              HOSTING_URL="${{ inputs.docs_hosting_url }}"
+              ;;
+          esac
+          echo "HOSTING_URL=$HOSTING_URL" >> $GITHUB_ENV
+          if [ "$VARIANT_NAME" = "platform" ]; then
+            UNIQUE_BUILD_DIR="$REPO_ROOT/.build/html"
+          else
+            UNIQUE_BUILD_DIR="$REPO_ROOT/customers/$VARIANT_FOLDER/.build"
+          fi
+
+          echo "BUILD_FLAG=$BUILD_FLAG" >> $GITHUB_ENV
+          echo "UNIQUE_BUILD_DIR=$UNIQUE_BUILD_DIR" >> $GITHUB_ENV
+          # For artifact upload, the needs.json path must be updated to the unique directory
+          echo "NEEDS_JSON_PATH=$UNIQUE_BUILD_DIR/needs.json" >> $GITHUB_ENV
+
       - name: Checkout Code
         uses: actions/checkout@v4
         with:
@@ -61,23 +158,25 @@ jobs:
           username: ${{ secrets.ARTIFACTORY_USER }}
           password: ${{ secrets.ARTIFACTORY_TOKEN }}
 
-      - name: Build Documentation
+      - name: Build Documentation (${{ matrix.variant_name }})
         shell: bash
         run: |
+          # Pass the script flag from the environment variable (set in step 1)
           docker run --pull=always --rm \
           -v ${{ github.workspace }}:/workspaces \
           -e ARTIFACTORY_USER=${{ secrets.ARTIFACTORY_USER }} \
           -e ARTIFACTORY_TOKEN=${{ secrets.ARTIFACTORY_TOKEN }} \
           -e JIRA_TOKEN=${{ secrets.ELEFANTO_TR_PROD_PAT }} \
-          -e BUILD_DIR=${{ inputs.docs_build_dir }} \
           ${{ inputs.docker_image }} /bin/bash -c "\
           echo machine artifactory-02.boschdevcloud.com > ~/.netrc &&\
           echo login ${{ secrets.ARTIFACTORY_USER }} >> ~/.netrc &&\
           echo password ${{ secrets.ARTIFACTORY_TOKEN }} >> ~/.netrc &&\
           chmod og-rw ~/.netrc &&\
-          cd /workspaces && ./tools/docs/generate_sphinx_doc.sh &&\
+          cd /workspaces && ./tools/docs/generate_sphinx_doc.sh ${BUILD_FLAG} &&\
           rm -rf generated &&\
           rm ~/.netrc"
+        # env:
+        #   BUILD_FLAG: ${{ env.BUILD_FLAG }}
 
       - name: Setup Kafka Environment
         if: inputs.publish_to_kafka == true
@@ -89,7 +188,7 @@ jobs:
           KAFKA_CERT_PEM: ${{ secrets.KAFKA_CERT_PEM }}
           KAFKA_KEY_PEM: ${{ secrets.KAFKA_KEY_PEM }}
 
-      - name: Publish Sphinx-Needs to Kafka
+      - name: Publish Sphinx-Needs to Kafka (${{ matrix.variant_name }})
         if: inputs.publish_to_kafka == true
         shell: bash
         continue-on-error: true
@@ -134,53 +233,54 @@ jobs:
         run: |
           echo "$HOME/.local/bin" >> $GITHUB_PATH # Add to PATH using GITHUB_PATH
 
-      - name: Publish docs to pr-${{ github.event.pull_request.number }}
+      - name: Publish docs to pr-${{ github.event.pull_request.number }} (${{ matrix.variant_name }})
+        continue-on-error: true
         if: github.event_name == 'pull_request'
         uses: bios-cr/justdocs-hosting-action@v3
         with:
           instance: mobility
           tenant: codey
-          url: ${{ inputs.docs_hosting_url }}
-          built-docs-path: ${{ inputs.docs_build_dir }}
+          url: ${{ env.HOSTING_URL }}
+          built-docs-path: ${{ env.UNIQUE_BUILD_DIR }}
           az-client-id: ${{ secrets.AZ_CLIENT_ID }}
           az-client-secret: ${{ secrets.AZ_CLIENT_SECRET }}
           github-token: ${{ github.token }}
-          root-strategy: unzip:develop
+          root-strategy: unzip:develop:${{ matrix.variant_name }}
 
-      - name: Publish docs to '${{ github.ref_name }}'
+      - name: Publish docs to '${{ github.ref_name }}' (${{ matrix.variant_name }})
         uses: bios-cr/justdocs-hosting-action@v3
         id: publish_branch
         if: github.event_name != 'pull_request' && !startsWith(github.ref, 'refs/tags/')
         with:
           instance: mobility
           tenant: codey
-          url: ${{ github.ref_name == 'develop' && format('{0}/latest', inputs.docs_hosting_url) || inputs.docs_hosting_url }}
-          built-docs-path: "${{ inputs.docs_build_dir }}"
+          url: ${{ github.ref_name == 'develop' && format('{0}/latest', env.HOSTING_URL) || env.HOSTING_URL }}
+          built-docs-path: "${{ env.UNIQUE_BUILD_DIR }}"
           az-client-id: "${{ secrets.AZ_CLIENT_ID }}"
           az-client-secret: "${{ secrets.AZ_CLIENT_SECRET }}"
           github-token: "${{ github.token }}"
-          root-strategy: unzip:develop
+          root-strategy: unzip:develop:${{ matrix.variant_name }}
           upload-branches-on-push: "${{ github.ref_name }}"
           upload-previews-on-pr-enabled: false
 
-      - name: Publish docs to tag '${{ github.ref_name }}'
+      - name: Publish docs to tag '${{ github.ref_name }}' (${{ matrix.variant_name }})
         uses: bios-cr/justdocs-hosting-action@v3
         id: publish_version
         if: github.event_name == 'release' || startsWith(github.ref, 'refs/tags/')
         with:
           instance: mobility
           tenant: codey
-          url: ${{ inputs.docs_hosting_url }}
-          built-docs-path: "${{ inputs.docs_build_dir }}"
+          url: ${{ env.HOSTING_URL }}
+          built-docs-path: "${{ env.UNIQUE_BUILD_DIR }}"
           az-client-id: "${{ secrets.AZ_CLIENT_ID }}"
           az-client-secret: "${{ secrets.AZ_CLIENT_SECRET }}"
           github-token: "${{ github.token }}"
-          root-strategy: unzip:develop
+          root-strategy: unzip:develop:${{ matrix.variant_name }}
           upload-tags-on-push-enabled: true
           upload-previews-on-pr-enabled: false
-          
+
       # ------------------------------------------------------------
-      # Upload Sphinx-Needs artifacts to Artifactory
+      # Upload Sphinx-Needs artifacts to Artifactory / GitHub
       # ------------------------------------------------------------
       - name: Setup JFrog CLI
         uses: jfrog/setup-jfrog-cli@v3.2.0
@@ -193,44 +293,51 @@ jobs:
         shell: bash
         continue-on-error: true
         run: |
-          NEEDS_JSON_PATH="${{ inputs.docs_build_dir }}/needs.json"
-          ALL_NEEDS_JSON_PATH="${{ inputs.docs_build_dir }}/all_needs.tgz"
-          BACKLINKS_JSON_PATH="${{ inputs.docs_build_dir }}/cb_backlinks.tgz"
-
+          # Set the input path and Artifactory details
+          NEEDS_JSON_PATH="${{ env.NEEDS_JSON_PATH }}"
           ARTIFACTORY02_SERVER_URL="https://artifactory-02.boschdevcloud.com/artifactory/"
           ARTIFACTORY02_USER="${{ secrets.ARTIFACTORY_USER }}"
           ARTIFACTORY02_TOKEN="${{ secrets.ARTIFACTORY_TOKEN }}"
+          VARIANT_NAME="${{ matrix.variant_name }}"
 
-          REPO_NAME="${GITHUB_REPOSITORY##*/}"
-          BRANCH_NAME="${GITHUB_REF#refs/heads/}"
+          # Validate that the file exists
+          if [[ ! -f "$NEEDS_JSON_PATH" ]]; then
+            echo "❌ File not found: $NEEDS_JSON_PATH. Skipping Artifactory upload for this variant."
+            exit 1
+          fi
 
-          echo "Repo: $REPO_NAME"
-          echo "Branch: $BRANCH_NAME"
-
+          # Check event type
           if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
-            echo "PR detected — skipping Artifactory upload"
-            exit 0
-          fi
-
-          if [[ "$BRANCH_NAME" == "develop" || "$GITHUB_EVENT_NAME" == "schedule" ]]; then
-            ARTIFACT_PATH="mpc4-generic-develop-local/$REPO_NAME/docs-as-code/develop/"
-          elif [[ "$BRANCH_NAME" == release/* || "$GITHUB_EVENT_NAME" == "release" || "$GITHUB_REF" == refs/tags/* ]]; then
-            TAG_NAME="${GITHUB_REF#refs/tags/}"
-            ARTIFACT_PATH="mpc4-generic-release-local/$REPO_NAME/docs-as-code/release/$TAG_NAME/"
+            echo "🧪 PR detected — uploading to GitHub Actions artifact store"
+            echo "needs_json_path=$NEEDS_JSON_PATH" >> $GITHUB_ENV
           else
-            ARTIFACT_PATH="mpc4-generic-temp-local/$REPO_NAME/docs-as-code/TEMP/"
-          fi
+            # Determine Artifactory path
+            BRANCH_NAME="${GITHUB_REF#refs/heads/}"
+            REPO_NAME="${GITHUB_REPOSITORY##*/}"
+            echo "🌱 Current branch name - $BRANCH_NAME"
+            if [[ "$BRANCH_NAME" == "develop" || "$GITHUB_EVENT_NAME" == "schedule" ]]; then
+              ARTIFACT_PATH="mpc4-generic-develop-local/$REPO_NAME/docs-as-code/$VARIANT_NAME/develop/"
+            elif [[ "$BRANCH_NAME" == release/* || "$GITHUB_EVENT_NAME" == "release" || "$GITHUB_REF" == refs/tags/* ]]; then
+              TAG_NAME="${GITHUB_REF#refs/tags/}"
+              ARTIFACT_PATH="mpc4-generic-release-local/$REPO_NAME/docs-as-code/$VARIANT_NAME/release/$TAG_NAME/"
+            else
+              ARTIFACT_PATH="mpc4-generic-temp-local/$REPO_NAME/docs-as-code/$VARIANT_NAME/TEMP/"
+            fi
 
-          echo "Destination path: $ARTIFACT_PATH"
+            echo "📦 Uploading file: $NEEDS_JSON_PATH"
+            echo "📁 Destination path: $ARTIFACT_PATH"
 
-          # Upload needs.json
-          if [[ -f "$NEEDS_JSON_PATH" ]]; then
             jf rt upload "$NEEDS_JSON_PATH" "$ARTIFACT_PATH" \
               --url="$ARTIFACTORY02_SERVER_URL" \
               --user="$ARTIFACTORY02_USER" \
               --password="$ARTIFACTORY02_TOKEN" \
               --flat=true
-          else
-            echo "File not found: $NEEDS_JSON_PATH"
           fi
+
+      - name: Upload to GitHub Artifact (for PR only) (${{ matrix.variant_name }})
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v3
+        with:
+          name: needs-json-${{ matrix.variant_name }}
+          path: ${{ env.NEEDS_JSON_PATH }}
   

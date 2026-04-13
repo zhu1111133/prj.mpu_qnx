@@ -1,9 +1,0 @@
-
-package RB.VRTE.StateManagement namespace ara.sm
-{
-
-    interface TriggerIn_Diag_Active_Request namespace ara.sm
-    {
-        method DiagActiveRequest()
-    }
-}

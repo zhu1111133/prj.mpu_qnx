@@ -42,6 +42,8 @@ constexpr UInt8 SID_RID_31_ACK = 0x71;
 constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0xFF01;
 constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0xDD02;
 constexpr UInt16 RID_VERSION_INSTALLATION = 0xDD03;
+constexpr UInt16 RID_PARTITION_SWITCH = 0xDD04;
+constexpr UInt16 RID_BLOCK_PARTITION_SWITCH = 0xDD0F;
 
 // RoutineControl
 
@@ -81,6 +83,29 @@ public:
 
 protected:
     UInt8 m_start{0x01};
+    UInt16 m_rid{};
+};
+
+class RID_MessageBaseResultAck : public UDSMessage
+{
+public:
+    explicit RID_MessageBaseResultAck(UInt16 rid)
+        : UDSMessage{SID_RID_31_ACK}
+        , m_result{0x03}
+        , m_rid{rid}
+    {
+    }
+
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_rid);
+        std::ignore = setValue(m_result);
+        return Serialzers::serialzeMsg();
+    }
+
+protected:
+    UInt8 m_result{0x03};
     UInt16 m_rid{};
 };
 
@@ -221,6 +246,140 @@ public:
 
     explicit RID_DD02_SecuritySignatureVerifyStartAck(IndicatesType indicates)
         : RID_MessageBaseStartAck{RID_SECURITY_SIGNATURE_VERIFY}
+        , m_indicates{indicates}
+    {
+    }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+
+private:
+    IndicatesType m_indicates{IndicatesType::Successful};
+};
+
+class RID_DD04_PartitionSwitchStart : public RID_MessageBaseStart
+{
+public:
+    RID_DD04_PartitionSwitchStart()
+        : RID_MessageBaseStart{RID_PARTITION_SWITCH}
+    {
+    }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(m_start);
+        std::ignore = setValue(m_rid);
+        return Serialzers::serialzeMsg();
+    }
+};
+
+class RID_DD04_PartitionSwitchStartAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Success = 0x00,
+        Failure = 0x01,
+        Pending = 0x02,
+    };
+
+    explicit RID_DD04_PartitionSwitchStartAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_PARTITION_SWITCH}
+        , m_indicates{indicates}
+    {
+    }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+
+    UInt8 getIndicates() const
+    {
+        return static_cast<UInt8>(m_indicates);
+    }
+
+private:
+    IndicatesType m_indicates{IndicatesType::Pending};
+};
+
+class RID_DD04_PartitionSwitchResultAck : public RID_MessageBaseResultAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Completed = 0x00,
+        Failed = 0x01,
+        InProgress = 0x02,
+    };
+
+    explicit RID_DD04_PartitionSwitchResultAck(IndicatesType indicates)
+        : RID_MessageBaseResultAck{RID_PARTITION_SWITCH}
+        , m_indicates{indicates}
+    {
+    }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+
+private:
+    IndicatesType m_indicates{IndicatesType::InProgress};
+};
+
+class RID_DD0F_BlockPartitionSwitchStart : public RID_MessageBaseStart
+{
+public:
+    RID_DD0F_BlockPartitionSwitchStart()
+        : RID_MessageBaseStart{RID_BLOCK_PARTITION_SWITCH}
+    {
+    }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_sid);
+        std::ignore = setValue(m_start);
+        std::ignore = setValue(m_rid);
+        return Serialzers::serialzeMsg();
+    }
+};
+
+class RID_DD0F_BlockPartitionSwitchStartAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0x00,
+        AlreadySet = 0x01,
+    };
+
+    explicit RID_DD0F_BlockPartitionSwitchStartAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_BLOCK_PARTITION_SWITCH}
         , m_indicates{indicates}
     {
     }

@@ -10,10 +10,10 @@ parameters:
     type: object
 
 steps:
-  # Build the docs, may be separated
-  - template: /.pipelines/lib/custom/jobs/docs/build.yml
+  # Download needs.json published by the taco_docs_build stage
+  - template: /.pipelines/lib/custom/jobs/taco/download_needs.yml
     parameters:
-      config: ${{ parameters.VARIANT.taco }}
+      VARIANT: ${{ parameters.VARIANT }}
 
   - script: |
       echo "Extracting artifact download link..."
@@ -49,11 +49,8 @@ steps:
       echo $(cat taco_input)
       rm taco_input
     name: taco_trigger
-    displayName: Run Taco FAST for ${{ parameters.VARIANT.taco.variant }}
+    displayName: Run Taco FAST for ${{ parameters.VARIANT.name }}
     target: ${{ parameters.VARIANT.taco.docker_image }}
     env:
-      TACO_GIT_BRANCH: $(source_branch)
-      TACO_GIT_COMMIT: $(source_commit)
-      TACO_RELEASE_CONTEXT: $(source_branch)
       LOGIN_USER: $(technical-user-name)
       ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
