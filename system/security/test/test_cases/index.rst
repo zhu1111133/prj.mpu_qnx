@@ -17,4 +17,5 @@ Testcase details
     _01_secure_boot_testcase.rst
     05_security_keyinjection_rpmb_testcase.rst
     08_keyimage_testcase.rst
+    09_qnx_trusted_disk_testcase.rst
     

@@ -14,6 +14,7 @@ The following chapter describes QTD requirements.
    :derives: CB_276419, CB_276375
    :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_test_platform: BSW_HoL
@@ -29,6 +30,7 @@ The following chapter describes QTD requirements.
    :derives: CB_276419, CB_276375
    :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_test_platform: BSW_HoL
@@ -44,6 +46,7 @@ The following chapter describes QTD requirements.
    :derives: CB_276419
    :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_test_platform: BSW_HoL
@@ -58,6 +61,7 @@ The following chapter describes QTD requirements.
    :derives: CB_276419
    :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_test_platform: BSW_HoL
@@ -73,6 +77,7 @@ The following chapter describes QTD requirements.
    :derives: CB_276419
    :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_test_platform: BSW_HoL
@@ -90,6 +95,7 @@ QTD Image Generation
    :derives: CB_276419
    :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_test_platform: BSW_HoL
@@ -108,6 +114,7 @@ QTD Partitions Mounting
    :derives: CB_276419
    :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_test_platform: BSW_HoL
@@ -124,6 +131,7 @@ QTD Partitions Mounting
    :derives: CB_276419
    :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_test_platform: Debugger_HoL
@@ -138,6 +146,7 @@ QTD Partitions Mounting
    :derives: CB_276419, CB_276375
    :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_test_platform: BSW_HoL
@@ -157,6 +166,7 @@ Variation for QTD images
    :derives: CB_276419
    :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_test_platform: BSW_HoL
@@ -172,6 +182,7 @@ Variation for QTD images
    :derives: CB_276419
    :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_test_platform: BSW_HoL
@@ -189,6 +200,7 @@ Variation for QTD images
    :derives: CB_276419
    :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_test_platform: BSW_HoL

@@ -13,6 +13,7 @@ Debugger_HoL
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_QTD_DEBUGGER_HOL_01
    :da_status: approved
    :tags: SYSTEM_SECURITY_QTD
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :verifies: REQ_SW_SYSTEM_SECURITY_QTD_08
    :da_safety_integrity: QM
    :da_safety_relevance: No
