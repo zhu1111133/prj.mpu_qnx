@@ -86,9 +86,9 @@ function mount_part
 			attempt=1
 			max_retries=3
 			while [ $attempt -le $max_retries ]; do
-				mount -t qtd -o key=${qtd_key},stats,verbose=1 /dev/$dev_name /dev/qtd-$mount_part_name
+				mount -t qtd -o key=${qtd_key},stats,verbose=1 /dev/$dev_name /dev/qtd-$mount_part_name; mount_result=$?
 				echo "Mounting key"
-				[ $? -eq 0 ] && break || ((attempt++))
+				[ $mount_result -eq 0 ] && break || ((attempt++))
 			done
 			if [ $attempt -gt $max_retries ]; then
 				echo "qtd mount step1 failed, reboot"
@@ -97,9 +97,9 @@ function mount_part
 			attempt=1
 			max_retries=3
 			while [ $attempt -le $max_retries ]; do
-				mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name
+				mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name; mount_result=$?
 				echo "Mounting image"
-				[ $? -eq 0 ] && break || ((attempt++))
+				[ $mount_result -eq 0 ] && break || ((attempt++))
 			done
 			if [ $attempt -gt $max_retries ]; then
 				echo "qtd mount step2 failed, reboot"
