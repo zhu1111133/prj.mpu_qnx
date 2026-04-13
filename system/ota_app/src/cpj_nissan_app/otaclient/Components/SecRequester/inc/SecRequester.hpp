@@ -87,10 +87,10 @@ private:
                                    DiagSecurityVerifyRes::SecurityVerifyResult& verifyResult);
     bool ProcessSecureContainerHeader(const String& secureContainerPath,
                                       const String& headerPath,
-                                      const String& encryptedContainerPath);
+                                      const String& encryptedContainerPath) const;
     bool ProcessDummySecureContainerPayload(const String& containerFilePath,
-                                            const String& decryptedFilePath);
-    bool VerifySecureHeaderCrc(const String& headerPath);
+                                            const String& decryptedFilePath) const;
+    bool VerifySecureHeaderCrc(const String& headerPath) const;
     bool ExtractSecureHeaderEcdsa(const String& headerPath, const String& ecdsaPath);
     bool ExtractIvFromSecureHeader(const String& headerPath,
                                    Array<UInt8, kSecureHeaderIvSizeBytes>& iv) const;

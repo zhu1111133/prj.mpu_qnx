@@ -333,7 +333,7 @@ AesDecryptResult Otacontainer_Decrypt(ComponentParameterRef& m_paraRef,
     struct hb_crypto_st context{};
     hb_skcipher_config cipher_config{};
 
-    result = initCipher(m_paraRef, aes_iv, ivlen, key_id, context, cipher_config);
+    result = initCipher(m_paraRef, aes_iv, ivlen, key_id, context, cipher_config);// PRQA S 4126 # key_id error will cause result error
     if (result != AesDecryptResult::E_SUCCESS) {
         return result;
     }

@@ -211,9 +211,9 @@ std::vector<uint8_t> read_file_data(ComponentParameterRef &m_paraRef, const std:
     return buffer;
 }
 
-EcdsaVerifyResult init_ImportKey(ComponentParameterRef& m_paraRef,
+EcdsaVerifyResult init_ImportKey(ComponentParameterRef& m_paraRef, //PRQA S 4678
                                          const char* key_path,
-                                         int64_t& key_id) {
+                                         int64_t& key_id) {  //PRQA S 4287
     // PRQA S 4678, 4287 --
     int64_t hb_res = HBST_OK;
 
@@ -241,10 +241,10 @@ EcdsaVerifyResult init_ImportKey(ComponentParameterRef& m_paraRef,
 // --- Key management responsibility ---
 // Initialises secure storage, allocates key metadata, stores and imports the ECDSA public key.
 // On success returns E_SUCCESS, populates out_key_id and out_key_meta_data.
-EcdsaVerifyResult import_ecdsa_key(ComponentParameterRef& m_paraRef,
+EcdsaVerifyResult import_ecdsa_key(ComponentParameterRef& m_paraRef,     //PRQA S 4678
                                        const uint8_t* key, size_t keylen,
                                        int64_t& out_key_id,
-                                       hb_key_meta_data*& out_key_meta_data) {
+                                       hb_key_meta_data*& out_key_meta_data) {  //PRQA S 4287
     // Initialize secure storage
     const int64_t hb_res_init = hb_st_key_init(nullptr, nullptr);
     if (hb_res_init != 0) {
@@ -253,7 +253,7 @@ EcdsaVerifyResult import_ecdsa_key(ComponentParameterRef& m_paraRef,
     }
 
     // Allocate and populate key metadata
-    out_key_meta_data = static_cast<hb_key_meta_data*>(
+    out_key_meta_data = static_cast<hb_key_meta_data*>(// PRQA S 4874, 5259, 3120 # zero size check is done by the caller with keylen == 0 guard
         malloc(sizeof(hb_key_meta_data) + keylen)); // PRQA S 4874, 5259, 3120 # zero size check is done by the caller with keylen == 0 guard
     if (out_key_meta_data == nullptr) {
         Log_Debug(m_paraRef.log) << "Failed to allocate memory for key metadata\n";
@@ -271,7 +271,7 @@ EcdsaVerifyResult import_ecdsa_key(ComponentParameterRef& m_paraRef,
     out_key_meta_data->keydata_len = static_cast<uint32_t>(keylen);
     out_key_meta_data->digest_len = 0;
 
-    memcpy(&out_key_meta_data->payload[0], key, keylen); // PRQA S 2840, 2849, 4884 # Caller guarantees key buffer contains keylen bytes (PEM/raw key data)
+    memcpy(&out_key_meta_data->payload[0], key, keylen); // PRQA S 2840, 2849,2869,4884 # Caller guarantees key buffer contains keylen bytes (PEM/raw key data)
 
     // Import the key and obtain its HSM key ID
     out_key_id = hb_st_key_import(nullptr, out_key_meta_data);
@@ -283,7 +283,7 @@ EcdsaVerifyResult import_ecdsa_key(ComponentParameterRef& m_paraRef,
     }
 
     Log_Debug(m_paraRef.log) << "Successfully imported ECDSA key with ID: " << std::dec << out_key_id << "\n";
-    free(out_key_meta_data);
+    free(out_key_meta_data);  // PRQA S 5259 --
 
     return EcdsaVerifyResult::E_SUCCESS;
 }
@@ -471,8 +471,7 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
     rv = 0;
     return rv;
 }
- 
- 
+
 SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef & m_paraRef,
                          const std::string& package_file_path,
                          const std::string& ecdsa_file_path) {
