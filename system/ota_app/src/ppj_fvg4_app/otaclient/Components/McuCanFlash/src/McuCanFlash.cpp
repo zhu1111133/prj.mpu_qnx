@@ -130,6 +130,7 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
 
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 // coco begin validated: start() launches IPC polling thread with hardware dependencies -- cannot be tested in UT
 void McuCanFlash::start()
 /* PRQA S 4066 ++ */
@@ -143,6 +144,7 @@ void McuCanFlash::start()
 // coco end
 
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 // coco begin validated: blocking IPC polling loop with 10s initial sleep and 100ms interval -- requires real MCU IPC channel
 void McuCanFlash::ReadIPCdataPerEachcycle(void){
 /* PRQA S 4066 ++ */
@@ -163,6 +165,7 @@ void McuCanFlash::ReadIPCdataPerEachcycle(void){
     /* PRQA S 4050 ++ */ // QAC suppression: see line 62 (multiple occurrences)
 }
 // coco end
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 // coco begin validated: stop() calls EventService::stop and joins IPC polling thread -- requires active hardware session
 void McuCanFlash::stop()
 {
@@ -355,6 +358,7 @@ void McuCanFlash::processService37(void){
 /* PRQA S 4211 ++ */
     }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void McuCanFlash::McudiagRequestingtoDownloadRes( Message& msg){
 /* PRQA S 4117 ++ */
     const DiagRequestDownloadRes* const diagRequestDownloadRes = dynamic_cast<DiagRequestDownloadRes*>(&msg);
@@ -372,6 +376,7 @@ void McuCanFlash::McudiagRequestingtoDownloadRes( Message& msg){
     ipc_Mcu_response(reinterpret_cast<uint8_t*>(&m_Service34_res), sizeof(m_Service34_res));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void McuCanFlash::McudiagTransmittingDataRes(Message& msg){
     const DiagTransferDataRes* const diagTransferDataRes = dynamic_cast<DiagTransferDataRes*>(&msg);
     if (diagTransferDataRes == nullptr) {
@@ -388,6 +393,7 @@ void McuCanFlash::McudiagTransmittingDataRes(Message& msg){
     ipc_Mcu_response(reinterpret_cast<uint8_t*>(&m_Service36_res), sizeof(m_Service36_res));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void McuCanFlash::McudiagRequestingtoExitDownloadingModeRes( Message& msg){
    
     Log_Debug(m_paraRef.log) << "McudiagRequestingtoExitDownloadingModeRes";
@@ -470,6 +476,7 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
 }
 
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void McuCanFlash::McuResponseRID([[maybe_unused]] Message& msg){ /* PRQA S 4283 # Callback signature requires non-const reference */
     Log_Debug(m_paraRef.log) << "McuResponseRID";    
     m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
@@ -505,6 +512,7 @@ void McuCanFlash::McuProcessDID(void){
         }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void McuCanFlash:: McuResponseDID(Message& msg){
   
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */

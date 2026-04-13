@@ -32,6 +32,8 @@
 #include "otaclientpath.hpp"
 #include "typeconvert.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -149,6 +151,9 @@ FuncId FuncIdle::diagUpgradeStart(Message& msg) const
         OtaPersistence::setRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, reqMsg->getRebootIndependentlyAfterUpdateFlag());
         OtaPersistence::setRebootAfterActivateFlag(m_paraRef.persistence, reqMsg->getRebootAfterActivateFlag());
         OtaPersistence::setAutoFinishFlag(m_paraRef.persistence, reqMsg->getAutoFinishFlag());
+
+        //set system mode to update mode - 0
+        OtaPersistence::setSystemMode(m_paraRef.persistence, 0);
 
         //set update flag
         OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, true);

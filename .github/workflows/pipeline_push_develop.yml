@@ -2,6 +2,18 @@ name: 🔀 Pipeline (Push on main)
 
 on:
   push:
+    paths:
+      - 'docs/**'    # Trigger on changes in the docs folder
+      - '**/doc/**'  # Trigger on changes in any doc folder
+      - '**/*.md'    # Trigger on any .md file changes
+      - '**/*.rst'   # Trigger on any .rst file changes
+      - 'doc/**'
+      - 'arch/doc/**'
+      - '.github/**'
+      - '.vscode/*'
+      - '.dockerignore'
+      - '.gitignore'
+      - 'CODEOWNERS'
     branches:
       - 'develop'
     tags-ignore:

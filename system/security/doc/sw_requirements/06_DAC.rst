@@ -1,6 +1,6 @@
-.. _05_DAC:
+.. _06_DAC:
 
-05. DAC (Discretionary Access Control)
+06. DAC (Discretionary Access Control)
 =======================
 
 The following chapter describes file access control requirements for `system security`.

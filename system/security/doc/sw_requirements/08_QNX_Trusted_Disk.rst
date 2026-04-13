@@ -1,6 +1,6 @@
-.. _08_QNX_Trusted_Disk:
+.. _09_QNX_Trusted_Disk:
 
-08. QNX Trusted Disk (QTD)
+09. QNX Trusted Disk (QTD)
 ============================
 
 QNX Trusted Disk (QTD) devices provide integrity protection of the underlying disk data in secure boot environments. The QTD protection mechanism is based on a Merkle tree and is supported by the fs-qtd.so shared object.

@@ -198,7 +198,7 @@
    :derives:
    :da_general_comment:
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_samoketest_startup_time
+   :da_feature_name: FEATURE_smoketest_startup_time
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -282,3 +282,19 @@
 
    Run this command in acore (pidin -F "%a %100N %b %h %p %J %i %U %V") and check the ouptut
    No applications should run as zero UID and GID
+
+.. req-sw:: USS_ASIC_Check
+   :id: REQ_SW_SMOKE_TEST_014
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment:
+   :da_safety_relevance: No
+   :da_feature_name: FEATURE_USS_ASIC_Check
+   :da_security_relevance: No
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_status: Submitted
+   :da_verification_criteria: USS ASIC initialization successfully
+   :da_cfr_index: Low
+
+   The MPC4 ECU shall indicate successful USS ASIC initialization by printing the message "USS: ASIC initialization successfully" on the MCU UART during system startup when the 2Box software is executed together with the ASW.

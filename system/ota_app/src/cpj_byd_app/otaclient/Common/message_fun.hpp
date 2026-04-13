@@ -316,6 +316,7 @@ public:
     }
     ~FuncStartQueryVehicleStatusRes() override = default;
 };
+
 class FuncStopQueryVehicleStatusReq : public MessageFunc
 {
 public:

@@ -32,6 +32,8 @@
 // 4117 # current unused variables will be updated later
 // 2427 # False positive: Vector copy constructor used, no direct fundamental type access
 
+/* PRQA S 2442,5003 EOF */
+
 namespace
 {
 inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)
@@ -85,6 +87,7 @@ DiagDownloadRequester::DiagDownloadRequester(ComponentParameterRef& paraRef, ara
 }
 
 ara::core::Future<ara::diag::GenericUDSService::OperationOutput>
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 DiagDownloadRequester::HandleMessage(std::uint8_t sid,
                                      ara::core::Span<const std::uint8_t> requestData,
                                      const ara::diag::MetaInfo& metaInfo,
