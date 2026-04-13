@@ -308,3 +308,83 @@ The following chapter describes all requirements for `OTA dia read data by ident
                0x82 = UpdateErrorDetected
                0x83 = RollBackInProgress
                0x84 = RollbackComplete
+
+.. req-sw:: read and write data by identifier service of DID FD01 - Digest Hash Value
+   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_10
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a) Enter programming session
+                              b) Send 2E FD 01 <32-byte digest value>
+                              c) Expected positive response is 6E FD 01
+                              d) Send 22 FD 01
+                              e) Expected positive response is 62 FD 01 <32-byte digest value>
+   :da_cfr_index: Low
+
+   The SW shall support both WriteDataByIdentifier and ReadDataByIdentifier for DID FD01.
+   DID FD01 represents the digest hash value of the file written through service 36 with file name update.zip.
+
+   For write (2E FD01), the SW shall accept a 32-byte binary digest from the diagnostic tester,
+   convert it to a 64-character hexadecimal text string, and store it in persistence slot DID_FD01.
+
+   For read (22 FD01), the SW shall read the 64-character hexadecimal text string from persistence slot DID_FD01,
+   convert it back to 32-byte binary digest data, and return it in the positive response payload.
+
+   The request and response message format is as below:
+
+   .. code-block:: text
+
+      e.g.:
+      Digest (32-byte binary):
+      00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF
+      00 10 20 30 40 50 60 70 80 90 A0 B0 C0 D0 E0 F0
+
+      Persisted DID_FD01 (64-char hex text):
+      00112233445566778899AABBCCDDEEFF00102030405060708090A0B0C0D0E0F0
+
+      Write request code:
+         | WDBI  | DID_HB | DID_LB |                        DIGEST_B1 ... DIGEST_B32                        |
+         |  2E   |   FD   |   01   | 00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF 00 10 ... E0 F0        |
+
+         Byte Description:
+            WDBI               - WriteDataByIdentifier Request SID
+            DID_HB             - dataIdentifier high byte
+            DID_LB             - dataIdentifier low byte
+            DIGEST_B1..B32     - 32-byte digest hash value (binary)
+
+      Write positive response code:
+         | WDBIPR | DID_HB | DID_LB |
+         |   6E   |   FD   |   01   |
+
+         Byte Description:
+            WDBIPR - WriteDataByIdentifier Positive Response SID (6Eh)
+            DID_HB - dataIdentifier high byte (FDh)
+            DID_LB - dataIdentifier low byte  (01h)
+
+      Read request code:
+         | RDBI  | DID_HB | DID_LB |
+         |  22   |   FD   |   01   |
+
+         Byte Description:
+            RDBI   - ReadDataByIdentifier Request SID
+            DID_HB - dataIdentifier high byte
+            DID_LB - dataIdentifier low byte
+
+      Read positive response code:
+         | RDBIPR | DID_HB | DID_LB |                        DIGEST_B1 ... DIGEST_B32                        |
+         |   62   |   FD   |   01   | 00 11 22 33 44 55 66 77 88 99 AA BB CC DD EE FF 00 10 ... E0 F0        |
+
+         Byte Description:
+            RDBIPR             - ReadDataByIdentifier Response SID (62h)
+            DID_HB             - dataIdentifier high byte (FDh)
+            DID_LB             - dataIdentifier low byte  (01h)
+            DIGEST_B1..B32     - 32-byte digest hash value (binary)
+
+      Note:
+         - DID_FD01 persistence slot value is hexadecimal text with fixed length 64 characters.
+         - DIGEST_B1..B32 in diagnostic messages is binary payload (32 bytes), not ASCII text.
+         - The digest value corresponds to update.zip file download data handled through service 36.

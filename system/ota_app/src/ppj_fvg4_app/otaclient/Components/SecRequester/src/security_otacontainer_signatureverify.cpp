@@ -174,6 +174,7 @@ std::vector<uint8_t> read_file_data(ComponentParameterRef &m_paraRef, const std:
 {
     std::vector<uint8_t> buffer;
  
+    /* coverity[uninit] FALSE_POSITIVE: std::ifstream constructor always initializes __rdstate_ */
     std::ifstream fp(file_path, std::ios::binary);
     if (!fp.is_open()) {
         Log_Debug(m_paraRef.log) << "Cannot open file: " << file_path << " (check if file exists and is readable)" << std::endl;
@@ -294,12 +295,14 @@ EcdsaVerifyResult import_ecdsa_key(ComponentParameterRef& m_paraRef,
     if (out_key_id < 0) {
         Log_Debug(m_paraRef.log) << "Failed to import ECDSA key, error code: 0x" << std::hex << out_key_id << "\n";
         free(out_key_meta_data); // PRQA S 5259 # Freeing allocated memory on error path
+        out_key_meta_data = nullptr;
         hb_st_key_deinit();
         return EcdsaVerifyResult::E_KEY_IMPORT_FAIL;
     }
 
     Log_Debug(m_paraRef.log) << "Successfully imported ECDSA key with ID: " << std::dec << out_key_id << "\n";
     free(out_key_meta_data);
+    out_key_meta_data = nullptr;
 
     return EcdsaVerifyResult::E_SUCCESS;
 }
@@ -409,6 +412,7 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
             return rv;
         }
        
+        /* coverity[uninit] FALSE_POSITIVE: std::ifstream constructor always initializes __rdstate_ */
         std::ifstream file{temp_file_path, std::ios::binary};
         // coco begin validated: file open cannot fail after access(F_OK) succeeds on temp files in UT; no race condition possible
         if (!(file.is_open())) {

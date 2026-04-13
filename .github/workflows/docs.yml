@@ -68,86 +68,16 @@ jobs:
         id: build_list
         shell: bash
         run: |
-          # --- Initialization: Start with an empty list ---
-          REQUIRED_BUILDS=""
-
           if [[ "${{ github.event_name }}" == "pull_request" ]]; then
             BASE_REF="${{ github.event.pull_request.base.sha }}"
           elif [[ "${{ github.event_name }}" == "push" ]]; then
             BASE_REF="${{ github.event.before }}"
           else
-            # For non-PR/Push events (e.g., schedule), default to building only 'platform'.
-            echo "Non-PR/Push event detected. Defaulting to 'platform'."
-            REQUIRED_BUILDS="platform"
+            BASE_REF=""
           fi
 
-          # 1. Get list of changed files and filter ONLY documentation content files.
-          # If BASE_REF is unset or empty (e.g., initial commit), treat it as a full build.
-          if [ -z "$BASE_REF" ]; then
-              CHANGED_FILES=$(git ls-files | grep -E '\\.(rst|txt|md)$' || true)
-          else
-              CHANGED_FILES=$(git diff --name-only "$BASE_REF" HEAD || true)
-          fi
-
-          # --- Core Logic: Check for content changes and build variants ---
-
-          AFFECTED_VARIANTS=()
-
-          if echo "$CHANGED_FILES" | grep -Eq "^customers/ppj_fvg4/"; then
-              AFFECTED_VARIANTS+=( "ppj_fvg4" )
-          fi
-
-          if echo "$CHANGED_FILES" | grep -Eq "^customers/cpj_isuzu/"; then
-              AFFECTED_VARIANTS+=( "isuzu" )
-          fi
-
-          if echo "$CHANGED_FILES" | grep -Eq "^customers/cpj_msil/"; then
-              AFFECTED_VARIANTS+=( "msil" )
-          fi
-
-          if echo "$CHANGED_FILES" | grep -Eq "^customers/cpj_nissan/"; then
-              AFFECTED_VARIANTS+=( "nissan" )
-          fi
-
-          if echo "$CHANGED_FILES" | grep -Eq "^customers/cpj_byd/"; then
-              AFFECTED_VARIANTS+=( "byd" )
-          fi
-
-          if echo "$CHANGED_FILES" | grep -Eq "^customers/cpj_gwm/"; then
-              AFFECTED_VARIANTS+=( "gwm" )
-          fi
-
-          if echo "$CHANGED_FILES" | grep -Eq "^customers/cpj_chery/"; then
-              AFFECTED_VARIANTS+=( "chery" )
-          fi
-
-          if echo "$CHANGED_FILES" | grep -Eq "^customers/cpj_jetour/"; then
-              AFFECTED_VARIANTS+=( "jetour" )
-          fi
-
-          # Convert array to comma-separated string
-          REQUIRED_BUILDS=$(IFS=,; echo "${AFFECTED_VARIANTS[*]}")
-
-          # 2. Final Rule: If no customer content changes were found, fall back to "platform".
-          if [ -z "$REQUIRED_BUILDS" ]; then
-              REQUIRED_BUILDS="platform"
-          fi
-
-          # Always include ppj_fvg4 on PRs to ensure preview hosting works
-          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
-            if [[ "$REQUIRED_BUILDS" != *"ppj_fvg4"* ]]; then
-              if [ -z "$REQUIRED_BUILDS" ]; then
-                REQUIRED_BUILDS="ppj_fvg4"
-              else
-                REQUIRED_BUILDS="${REQUIRED_BUILDS},ppj_fvg4"
-              fi
-            fi
-          fi
-          # Convert the final list to a valid JSON array string
-          JSON_ARRAY=$(printf '%s\n' ${REQUIRED_BUILDS//,/ } | jq -R . | jq -s -c .)
-
-          echo "Determined builds: $REQUIRED_BUILDS"
-          echo "builds=$JSON_ARRAY" >> $GITHUB_OUTPUT
+          chmod +x .github/scripts/detect_required_builds.sh
+          .github/scripts/detect_required_builds.sh "${{ github.event_name }}" "$BASE_REF"
 
   # ----------------------------------------------------------------------
   # JOB 2: Build & Publish (Runs as a matrix based on required variants)
@@ -195,17 +125,16 @@ jobs:
           
           case "$VARIANT_NAME" in
             nissan|msil|isuzu|byd|gwm|chery|jetour)
-              HOSTING_PATH="customers/cpj_${VARIANT_NAME}"
+              HOSTING_URL="${{ inputs.docs_hosting_url }}/customers/cpj_${VARIANT_NAME}"
               ;;
             ppj_fvg4)
-              HOSTING_PATH="ppj_fvg4"
+              HOSTING_URL="${{ inputs.docs_hosting_url }}/ppj_fvg4"
               ;;
             *)
-              HOSTING_PATH="$VARIANT_NAME"
+              HOSTING_URL="${{ inputs.docs_hosting_url }}"
               ;;
           esac
-          echo "HOSTING_PATH=$HOSTING_PATH" >> $GITHUB_ENV
-
+          echo "HOSTING_URL=$HOSTING_URL" >> $GITHUB_ENV
           if [ "$VARIANT_NAME" = "platform" ]; then
             UNIQUE_BUILD_DIR="$REPO_ROOT/.build/html"
           else
@@ -311,12 +240,12 @@ jobs:
         with:
           instance: mobility
           tenant: codey
-          url: ${{ inputs.docs_hosting_url }}
+          url: ${{ env.HOSTING_URL }}
           built-docs-path: ${{ env.UNIQUE_BUILD_DIR }}
           az-client-id: ${{ secrets.AZ_CLIENT_ID }}
           az-client-secret: ${{ secrets.AZ_CLIENT_SECRET }}
           github-token: ${{ github.token }}
-          root-strategy: unzip:develop:${{ env.HOSTING_PATH }}
+          root-strategy: unzip:develop:${{ matrix.variant_name }}
 
       - name: Publish docs to '${{ github.ref_name }}' (${{ matrix.variant_name }})
         uses: bios-cr/justdocs-hosting-action@v3
@@ -325,12 +254,12 @@ jobs:
         with:
           instance: mobility
           tenant: codey
-          url: ${{ github.ref_name == 'develop' && format('{0}/latest', inputs.docs_hosting_url) || inputs.docs_hosting_url }}
+          url: ${{ github.ref_name == 'develop' && format('{0}/latest', env.HOSTING_URL) || env.HOSTING_URL }}
           built-docs-path: "${{ env.UNIQUE_BUILD_DIR }}"
           az-client-id: "${{ secrets.AZ_CLIENT_ID }}"
           az-client-secret: "${{ secrets.AZ_CLIENT_SECRET }}"
           github-token: "${{ github.token }}"
-          root-strategy: unzip:develop:${{ env.HOSTING_PATH }}
+          root-strategy: unzip:develop:${{ matrix.variant_name }}
           upload-branches-on-push: "${{ github.ref_name }}"
           upload-previews-on-pr-enabled: false
 
@@ -341,12 +270,12 @@ jobs:
         with:
           instance: mobility
           tenant: codey
-          url: ${{ inputs.docs_hosting_url }}
+          url: ${{ env.HOSTING_URL }}
           built-docs-path: "${{ env.UNIQUE_BUILD_DIR }}"
           az-client-id: "${{ secrets.AZ_CLIENT_ID }}"
           az-client-secret: "${{ secrets.AZ_CLIENT_SECRET }}"
           github-token: "${{ github.token }}"
-          root-strategy: unzip:develop:${{ env.HOSTING_PATH }}
+          root-strategy: unzip:develop:${{ matrix.variant_name }}
           upload-tags-on-push-enabled: true
           upload-previews-on-pr-enabled: false
 

@@ -62,7 +62,7 @@ static constexpr Char SW_VERSION_FILE_PATH[] = "/opt/version";
 static constexpr UInt8 DID_F0A0_SIZE = 1;
 static constexpr UInt8 DID_F0A1_SIZE = 18;
 static constexpr UInt8 DID_F0A2_SIZE = 1;
-static constexpr UInt16 DID_FD01_SIZE = 256;
+static constexpr UInt16 DID_FD01_SIZE = 32;
 
 // Value tables
 constexpr UInt8 DID_F0A2_BANK_A = 0x01;
