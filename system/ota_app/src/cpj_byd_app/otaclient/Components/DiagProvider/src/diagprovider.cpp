@@ -812,74 +812,6 @@ Future<RID_DD02_SecuritySignatureVerifyStartAck> DiagProvider::diagSecuritySigna
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-Future<SecurityVerifyStartAck> DiagProvider::diagSecurityVerify()
-{
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-    Log_Debug(m_paraRef.log) << "diagSecurityVerify";
-
-    Promise<SecurityVerifyStartAck> p;
-    Future<SecurityVerifyStartAck> f = p.get_future();
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-
-    auto msgPtr = std::make_unique<DiagSecurityVerifyReq>();
-
-    const SeqId id = m_event.setMsgId(*msgPtr.get());
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-    safeMapEmplace(id, std::move(p));
-    m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
-    // Do NOT wait here — result arrives asynchronously via diagSecurityVerifyRes callback
-
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-    return f;
-}
-
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-void DiagProvider::diagSecurityVerifyRes(Message& msg)
-{
-    STUB;
-    if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagSecurityVerifyRes* const diagSecurityVerifyRes = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
-        if (diagSecurityVerifyRes != nullptr) {
-            SecurityVerifyStartAck::IndicatesType type{SecurityVerifyStartAck::IndicatesType::Successful};
-            DiagSecurityVerifyRes::SecurityVerifyResult result = diagSecurityVerifyRes->getSecurityVerifyResult();
-            type = static_cast<SecurityVerifyStartAck::IndicatesType>(result);
-
-            const SecurityVerifyStartAck securityVerifyStartAck{type};
-            auto pr = safeMapAt(msg.getSeqId());
-            //Promise<SecurityVerifyStartAck>* const p = pr.get<Promise<SecurityVerifyStartAck>>();
-            auto* p = &ara::core::get<ara::core::Promise<SecurityVerifyStartAck, ara::core::ErrorCode>>(pr);  
-            if (nullptr != p) {
-                p->set_value(securityVerifyStartAck);
-                safeMapErase(msg.getSeqId());
-            }
-            else {
-                Log_Error(m_paraRef.log) << "This error will block the Response";
-            }
-            // Async chain: after security verify completes, trigger or abort installation
-            if (type == SecurityVerifyStartAck::IndicatesType::Successful) {
-                Log_Warn(m_paraRef.log) << "diagSecurityVerifyRes: success, triggering async installation";
-                std::ignore = diagVersionInstallation(m_pendingInstallPayload);
-            } else {
-                Log_Error(m_paraRef.log) << "diagSecurityVerifyRes: security verify failed, marking progress 0xFF";
-                m_installProgress = 0xFFU;
-                m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifyFailed;
-            }
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not DiagSecVerifyRes msg";
-        }
-    }
-    else {
-        Log_Error(m_paraRef.log) << "msg error";
-    }
-}  // namespace otaclient
-
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
 {
     STUB;
@@ -906,6 +838,65 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
         }
         else {
             Log_Warn(m_paraRef.log) << "not DiagVerifyRes msg";
+        }
+    }
+    else {
+        Log_Error(m_paraRef.log) << "msg error";
+    }
+}  // namespace otaclient
+
+// coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release.
+Future<SecurityVerifyStartAck> DiagProvider::diagSecurityVerify()
+{
+// PRQA S 2442    ++ // Auto-added QAC suppression
+// PRQA S 5003    ++ // Auto-added QAC suppression
+    Log_Debug(m_paraRef.log) << "diagSecurityVerify";
+
+    Promise<SecurityVerifyStartAck> p;
+    Future<SecurityVerifyStartAck> f = p.get_future();
+// PRQA S 2442    ++ // Auto-added QAC suppression
+// PRQA S 5003    ++ // Auto-added QAC suppression
+
+    auto msgPtr = std::make_unique<DiagSecurityVerifyReq>();
+
+    const SeqId id = m_event.setMsgId(*msgPtr.get());
+// PRQA S 2442    ++ // Auto-added QAC suppression
+// PRQA S 5003    ++ // Auto-added QAC suppression
+    safeMapEmplace(id, std::move(p));
+    m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
+    f.wait();
+
+// PRQA S 2442    ++ // Auto-added QAC suppression
+// PRQA S 5003    ++ // Auto-added QAC suppression
+    return f;
+}
+
+// coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release.
+void DiagProvider::diagSecurityVerifyRes(Message& msg)
+{
+    STUB;
+    if (!msg.isError()) {
+        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
+        const DiagSecurityVerifyRes* const diagSecurityVerifyRes = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
+        if (diagSecurityVerifyRes != nullptr) {
+            SecurityVerifyStartAck::IndicatesType type{SecurityVerifyStartAck::IndicatesType::Successful};
+            const DiagSecurityVerifyRes::SecurityVerifyResult result = diagSecurityVerifyRes->getSecurityVerifyResult();
+            type = static_cast<SecurityVerifyStartAck::IndicatesType>(result);
+
+            const SecurityVerifyStartAck securityVerifyStartAck{type};
+            auto pr = safeMapAt(msg.getSeqId());
+            //Promise<SecurityVerifyStartAck>* const p = pr.get<Promise<SecurityVerifyStartAck>>();
+            auto* const p = &ara::core::get<ara::core::Promise<SecurityVerifyStartAck, ara::core::ErrorCode>>(pr);  
+            if (nullptr != p) {
+                p->set_value(securityVerifyStartAck);
+                safeMapErase(msg.getSeqId());
+            }
+            else {
+                Log_Error(m_paraRef.log) << "This error will block the Response";
+            }
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "not DiagSecVerifyRes msg";
         }
     }
     else {

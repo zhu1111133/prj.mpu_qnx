@@ -29,11 +29,12 @@
 #include "serviceconditiontypes.hpp"
 #include <algorithm> // for find_if
 
-// PRQA S 2442, 5003, 4117, 2427 EOF 
+// PRQA S 2442, 5003, 4117, 2427, 4018 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 // 4117 # current unused variables will be updated later
 // 2427 # False positive: Vector copy constructor used, no direct fundamental type access
+// 4018 # Use switch for RIDs which need support SID 03 request result  
 
 namespace
 {
@@ -222,6 +223,20 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Install";
+        const swupdate::com::UpgradeResultType currentUpgradeResult = m_paraRef.dataMgr->getUpgradeResult();
+        const Bool awaitingNotify = OtaPersistence::getNeedNotifyResultFlag(m_paraRef.persistence, false);
+        // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the persistent storage state (OtaPersistence), which is difficult to mock in the current unit test environment. It is a configuration-dependent feature.
+        const Bool finishState = (currentUpgradeResult == swupdate::com::UpgradeResultType::kCloneSucceed
+                                  || currentUpgradeResult == swupdate::com::UpgradeResultType::kFinalSucceed
+                                  || currentUpgradeResult == swupdate::com::UpgradeResultType::kActivateSucceed
+                                  || currentUpgradeResult == swupdate::com::UpgradeResultType::kInstallSucceed);
+        if (awaitingNotify && finishState) {
+        // coco end
+            Log_Warn(m_paraRef.log) << "Start() Install rejected: previous campaign finished and awaiting reboot acknowledgement.";
+            promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError));
+            break;
+        }
+        
         // coco begin validated: stub getSecureBootMode returns 0; secure boot install path and nested security-verify failure branch unreachable in UT.
         const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
         if(SecureBootMode == 0U)
@@ -257,7 +272,28 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Log_Warn(m_paraRef.log) << "Start() Software Install end";
         break;
     }
-    
+    case RID_PARTITION_SWITCH: {
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() Partition switch";
+        auto diagPartitionSwitchAck = m_providerPtr->diagPartitionSwitch(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{diagPartitionSwitchAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Partition switch end";
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
+    case RID_BLOCK_PARTITION_SWITCH: {
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        Log_Info(m_paraRef.log) << "Start() Block partition switch";
+        auto diagBlockPartitionSwitchAck = m_providerPtr->diagBlockPartitionSwitch(reqData).get(); /*PRQA S 0469 ++*/
+        Vector<UInt8> data{diagBlockPartitionSwitchAck.getPayload()};
+        operationOutput.responseData.assign(data.begin(), data.end());
+        promise.set_value(operationOutput);
+        Log_Warn(m_paraRef.log) << "Start() Block partition switch end";
+        Log_Trace(m_paraRef.log) << toString(data);
+        break;
+    }
     // coco begin validated: all tested RIDs handled by specific cases; default unreachable in UT.
     default: {
         // should not reach here, but give print and NRC
@@ -269,6 +305,42 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     }
 
     return future;
+}
+
+ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
+DiagDownloadRid::RequestResults(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
+{
+    Log_Debug(m_paraRef.log) << "RequestResults() rid is " << routineId;
+
+    std::ignore = requestData;
+    std::ignore = metaInfo;
+    std::ignore = cancellationHandler;
+
+    ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode> promise;
+
+    switch (routineId) {
+    case RID_PARTITION_SWITCH: {
+        Log_Info(m_paraRef.log) << "RequestResults() Partition switch status";
+        ara::diag::GenericRoutine::OperationOutput operationOutput{};
+        if (m_providerPtr != nullptr) {
+            auto ack = m_providerPtr->getPartitionSwitchResultAck();
+            Vector<UInt8> data{ack.getPayload()};
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+        }
+        else {
+            Log_Error(m_paraRef.log) << "RequestResults() provider null";
+            promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kGeneralReject));
+        }
+        break;
+    }
+    default: {
+        Log_Warn(m_paraRef.log) << "RequestResults() unsupported routineId: " << routineId;
+        promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
+        break;
+    }
+    }
+    return promise.get_future();
 }
 
 }  // namespace otaclient
