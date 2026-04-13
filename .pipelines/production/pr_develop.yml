@@ -291,7 +291,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -350,7 +350,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
