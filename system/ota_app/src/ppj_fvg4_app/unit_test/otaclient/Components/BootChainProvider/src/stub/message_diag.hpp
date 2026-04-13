@@ -20,6 +20,16 @@ public:
     explicit DiagGetActiveBootChainRes(const String&) {}
 };
 
+class DiagChangeBootChainReq : public swupdate::com::Message
+{
+};
+
+class DiagChangeBootChainRes : public swupdate::com::Message
+{
+public:
+    explicit DiagChangeBootChainRes(Bool) {}
+};
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch
