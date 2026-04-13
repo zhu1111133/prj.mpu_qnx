@@ -10,24 +10,24 @@ The following chapter describes QTD requirements.
 
 .. req-sw:: QTD mechanism
    :id: REQ_SW_SYSTEM_SECURITY_QTD_01
-   :da_safety_integrity: 
+   :da_safety_integrity: QM
    :derives: CB_276419, CB_276375
-   :da_general_comment: No
+   :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_test_platform: BSW_HoL
    :da_verification_criteria: 1. Verify from the logs that the QTD enabled partitions are mounted successfully.
-                              2. Use test partition images with corrupted data blocks and flash them onto the device. Verify from logs that mount operation returns an integrity error and denies mounting of corrupted partition and triggers system reset.
+                              1. Use test partition images with corrupted data blocks and flash them onto the device. Verify from logs that mount operation returns an integrity error and denies mounting of corrupted partition and triggers system reset.
    :da_cfr_index: Low
 
    The integrity of QNX applications shall be protected by QNX Trusted Disk(QTD) mechanism.
 
 .. req-sw:: QTD enabled partitions
    :id: REQ_SW_SYSTEM_SECURITY_QTD_02
-   :da_safety_integrity: 
+   :da_safety_integrity: QM 
    :derives: CB_276419, CB_276375
-   :da_general_comment: No
+   :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -40,9 +40,9 @@ The following chapter describes QTD requirements.
 
 .. req-sw:: QTD partitions read only
    :id: REQ_SW_SYSTEM_SECURITY_QTD_03
-   :da_safety_integrity: 
+   :da_safety_integrity: QM 
    :derives: CB_276419
-   :da_general_comment: No
+   :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -54,9 +54,9 @@ The following chapter describes QTD requirements.
 
 .. req-sw:: QTD partitions Integrity
    :id: REQ_SW_SYSTEM_SECURITY_QTD_04
-   :da_safety_integrity: 
+   :da_safety_integrity: QM 
    :derives: CB_276419
-   :da_general_comment: No
+   :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -69,9 +69,9 @@ The following chapter describes QTD requirements.
 
 .. req-sw:: QTD integrity algorithm
    :id: REQ_SW_SYSTEM_SECURITY_QTD_05
-   :da_safety_integrity: 
+   :da_safety_integrity: QM 
    :derives: CB_276419
-   :da_general_comment: No
+   :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -86,9 +86,9 @@ QTD Image Generation
 
 .. req-sw:: QTD Signature generation utility
    :id: REQ_SW_SYSTEM_SECURITY_QTD_06
-   :da_safety_integrity: 
+   :da_safety_integrity: QM 
    :derives: CB_276419
-   :da_general_comment: No
+   :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -104,9 +104,9 @@ QTD Partitions Mounting
 
 .. req-sw:: QTD images mounting with public key
    :id: REQ_SW_SYSTEM_SECURITY_QTD_07
-   :da_safety_integrity: 
+   :da_safety_integrity: QM 
    :derives: CB_276419
-   :da_general_comment: No
+   :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -116,13 +116,13 @@ QTD Partitions Mounting
 
    The system shall mount the physical device node using filesystem type qtd with the public key to verify the signature.
 
-..note:: The mount target of REQ_SW_SYSTEM_SECURITY_QTD_07 is the intermediate QTD device node /dev/qtd-<name>. The system then mounts the QTD intermediate device node (/dev/qtd-<name>) as a qnx6 filesystem 
+.. note:: The mount target of REQ_SW_SYSTEM_SECURITY_QTD_07 is the intermediate QTD device node /dev/qtd-<name>. The system then mounts the QTD intermediate device node (/dev/qtd-<name>) as a qnx6 filesystem 
 
 .. req-sw:: QTD Signature verification key
    :id: REQ_SW_SYSTEM_SECURITY_QTD_08
-   :da_safety_integrity: 
+   :da_safety_integrity: QM 
    :derives: CB_276419
-   :da_general_comment: No
+   :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -134,9 +134,9 @@ QTD Partitions Mounting
 
 .. req-sw:: Verification fail system reaction
    :id: REQ_SW_SYSTEM_SECURITY_QTD_09
-   :da_safety_integrity: 
+   :da_safety_integrity: QM 
    :derives: CB_276419, CB_276375
-   :da_general_comment: No
+   :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -153,9 +153,9 @@ Variation for QTD images
 
 .. req-sw:: QTD varition for release build
    :id: REQ_SW_SYSTEM_SECURITY_QTD_10
-   :da_safety_integrity: 
+   :da_safety_integrity: QM 
    :derives: CB_276419
-   :da_general_comment: No
+   :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -168,31 +168,32 @@ Variation for QTD images
 
 .. req-sw:: QTD varition KMS OFF
    :id: REQ_SW_SYSTEM_SECURITY_QTD_11
-   :da_safety_integrity: 
+   :da_safety_integrity: QM 
    :derives: CB_276419
-   :da_general_comment: No
+   :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_test_platform: BSW_HoL
    :da_verification_criteria: 1. Build QTD images with the PART_BUILD_WITH_KMS_KEYS variable set to OFF. Verify in the build logs that the signing step uses the private key stored in the repository (local key). 
                               2. During startup verify that the QTD enabled images are mounted with QTD mechanism.
+   :da_cfr_index: Low
 
    If the ``PART_BUILD_WITH_KMS_KEYS`` variable is set to OFF, keys from the repository shall be used to sign the QTD images.
 
-..note:: This requirement is for development and testing purpose only. It allows developers to generate QTD images without the need of Bosch Trust Center access. The local keys in the repository are the keys delivered by Horizon and shall be common across all customers.
+.. note:: This requirement is for development and testing purpose only. It allows developers to generate QTD images without depending on Bosch Trust Center access. The local keys in the repository are the keys delivered by Horizon and shall be common across all customers.
 
 .. req-sw:: QTD varition KMS ON
    :id: REQ_SW_SYSTEM_SECURITY_QTD_12
-   :da_safety_integrity: 
+   :da_safety_integrity: QM 
    :derives: CB_276419
-   :da_general_comment: No
+   :da_general_comment: Reviewed by NJN6KOR 
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
    :da_test_platform: BSW_HoL
    :da_verification_criteria: 1. Build QTD images with the PART_BUILD_WITH_KMS_KEYS variable set to ON. Verify in the build logs that the signing step fetches the private key from the Bosch Trust Center (KMS). 
-                              2. During startup verify that the QTD enabled images are mounted with QTD mechanism.
+                              1. During startup verify that the QTD enabled images are mounted with QTD mechanism.
    :da_cfr_index: Low
 
    If the ``PART_BUILD_WITH_KMS_KEYS`` variable is set to ON, keys from the Bosch Trust Center shall be used to sign the QTD images.
