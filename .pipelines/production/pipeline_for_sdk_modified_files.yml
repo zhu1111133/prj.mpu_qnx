@@ -50,7 +50,7 @@ parameters:
       qac:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
-        qac_variants: ["sdk_patched_C"]
+        qac_variants: ["sdk_patched_C", "sdk_patched_CPP"]
 
 stages:
 - template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml

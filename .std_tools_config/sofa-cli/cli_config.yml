@@ -443,3 +443,17 @@ variants:
       datastore_target_full: sdk_patched_C_full
       datastore_target_diff: sdk_patched_C_diff
       input_folder: build/sdk_patched/
+
+  sdk_patched_CPP:
+    helix:
+      datastore_path: ".std_tools_config/sca/qac/qac_config_common.json,
+                       .std_tools_config/sca/qac/qac_config_sdk_patched.json,
+                       .std_tools_config/sca/qac/qac_config_cct_QNX8_CPP.json,
+                       .std_tools_config/sca/qac/qac_config_ruleset_CPP.json"
+      merge_base: origin/develop
+      artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
+      artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/sdk_patched_CPP/helix/baseline/
+      local_baseline_folder: build/baselines/qac/sdk_patched_CPP
+      datastore_target_full: sdk_patched_CPP_full
+      datastore_target_diff: sdk_patched_CPP_diff
+      input_folder: build/sdk_patched/
