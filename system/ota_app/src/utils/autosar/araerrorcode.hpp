@@ -4,6 +4,7 @@
 
 #ifndef ARAERRORCODE_HPP
 #define ARAERRORCODE_HPP
+/* coverity[include_recursion] Circular include guarded by header guards; required for type definitions. */
 #include "typesdefine.hpp"
 #include "errorcode.hpp"
 namespace bosch

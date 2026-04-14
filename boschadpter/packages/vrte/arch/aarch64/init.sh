@@ -77,7 +77,7 @@ case "$board_id" in
 		echo "1-Box configuration, Enable vRTE"
 		if [ -x "$vrte_start_script" ]; then
 			echo "VRTE startup found, executing..."
-        	nohup "$vrte_start_script" -3 > "$vrte_start_log" 2>&1 &
+        	nohup "$vrte_start_script" -3 > /dev/null 2>&1 &
     	else
         	echo "VRTE start not found: $vrte_start_script"
     	fi
