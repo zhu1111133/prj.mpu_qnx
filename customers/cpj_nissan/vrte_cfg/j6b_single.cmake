@@ -15,7 +15,7 @@
 include(vrteb_fs_cli)
 add_custom_target(ecu_cfg_build ALL)
 
-message(STATUS "THIS IS FOR JETOUR_QNX VARIANT")
+message(STATUS "THIS IS FOR CPJ_NISSAN VARIANT")
 message(STATUS "-----------------------------------------------------------")
 message(STATUS "-- find vrte_fs_processor_cli")
 message(STATUS "-----------------------------------------------------------")
