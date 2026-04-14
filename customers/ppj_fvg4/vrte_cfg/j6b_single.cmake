@@ -42,8 +42,9 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         # "${VRTE_SDK_ROOT}/share/arxml_integration/MachineManifest/*.arxml"        
         "${VRTE_SDK_ROOT}/share/arxml_integration/Persistency/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/*.arxml"
-        "${VRTE_SDK_ROOT}/share/arxml_integration/sec-aap-crypto/*.arxml"
+        # "${VRTE_SDK_ROOT}/share/arxml_integration/sec-aap-crypto/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/ServiceInstanceManifest/*.arxml"
+        # "${VRTE_SDK_ROOT}/share/arxml_integration/someip/*.arxml"
         "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/*.arxml"        
         )
 
@@ -95,12 +96,14 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/PlatformHealthManagementContribution_demoApps.arxml")
     #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/saf-aap-platform-health-management/stm_aap_state_manager_supervised_entity_main.arxml")
 
-
     # sec-aap-crypto
-    #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/sec-aap-crypto/sec-aap-crypto.arxml")
+    # Not included from VRTE delivery
 
     # ServiceInstanceManifest
-    #list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/ServiceInstanceManifest/TransformationProps_SecCrypto.arxml")
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/ServiceInstanceManifest/TransformationProps_SecCrypto.arxml")
+
+    # someip
+    # Not included from VRTE delivery
 
     # stm-app-state-manager
     # Fully included
