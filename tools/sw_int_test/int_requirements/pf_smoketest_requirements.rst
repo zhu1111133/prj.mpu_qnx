@@ -14,6 +14,7 @@
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_status: Submitted
+   :requirement is verified by: TEST_CASE_PF_INT_MPC4_Public_CAN_Rx_Tx_Message_Verification_001
    :da_verification_criteria: a)Flash the software.
                               b)Open the trace log using CANoe.
                               c)Cross-check the trace log against the database to ensure all defined messages are present.
@@ -32,6 +33,7 @@
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_status: Draft
+   :requirement is verified by: TEST_CASE_PF_INT_MPC4_Public_CAN_Rx_Tx_Message_Verification_001
    :da_verification_criteria: a)Flash the software.
                               b)Open the trace log using CANoe.
                               c)Cross-check the trace log against the database to ensure all defined messages are present.
@@ -50,6 +52,7 @@
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_status: Draft
+   :requirement is verified by: TEST_CASE_PF_INT_MPC4_Public_CAN_Rx_Tx_Message_Verification_001
    :da_verification_criteria: a)Flash the software.
                               b)Open the trace log using CANoe.
                               c)Cross-check the trace log against the database to ensure all defined messages are present.
@@ -68,6 +71,7 @@
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_status: Draft
+   :requirement is verified by: TEST_CASE_PF_INT_MPC4_Public_CAN_Rx_Tx_Message_Verification_001
    :da_verification_criteria: a)Flash the software.
                               b)Open the trace log using CANoe.
                               c)Cross-check the trace log against the database to ensure all defined messages are present.
@@ -86,6 +90,7 @@
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_status: Submitted
+   :requirement is verified by: TEST_CASE_PF_INT_MPC4_Diagnostic_Session_Transition_Verification_005
    :da_verification_criteria: b)Send request 10 01 and Expected Positive Response is  50 01 00 32 01 F4
                               c)Send request 10 03 and Expected Positive Response is  50 03 00 32 01 F4
                               d)Send request 10 01 and Expected Positive Response is  50 01 00 32 01 F4
@@ -107,6 +112,7 @@
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_status: Submitted
+   :requirement is verified by: TEST_CASE_PF_INT_MPC4_Read_Clear_DTC_Customer_Failure_Memory_006
    :da_verification_criteria: a)Send Request in physical addressing: 10 01 and Expected Positive Response is  50 01 00 32 01 F4
                               b)Send Request in physical addressing: 19 02 09 and Expected Positive Response is  59 02 FF
                               c)Send Request in physical addressing: 14 FF FF FF and Expected Positive Response is  54
@@ -128,6 +134,7 @@
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_status: Submitted
+   :requirement is verified by: TEST_CASE_PF_INT_MPC4_RBEOL_Secure_Access_Verification_007
    :da_verification_criteria: a)Request 80B528C31EFD and Expected Response is C0B5
                               b)Request 80b57c68 and Expected Response is C0B501
                               c)Send RBEOL Security Unlock: 27 61 and Expected Positive Response is 67 61 + challenge
@@ -151,6 +158,7 @@
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_status: Submitted
+   :requirement is verified by: TEST_CASE_PF_INT_MPC4_Read_Clear_DTC_Bosch_Failure_Memory_008
    :da_verification_criteria: a)Request 80B528C31EFD and Expected Response is C0B5
                               b)Request 80b57c68 and Expected Response is C0B501
                               c)Send RBEOL Security Unlock: 27 61 and Expected Positive Response is 67 61 + challenge
@@ -178,6 +186,7 @@
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_status: Submitted
+   :requirement is verified by: TEST_CASE_PF_INT_MPC4_Diagnostic_Commit_ID_Verification_009
    :da_verification_criteria: a)Request 80B528C31EFD and Expected Response is C0B5
                               b)Request 80b57c68 and Expected Response is C0B501
                               c)Send RBEOL Security Unlock: 27 61 and Expected Positive Response is 67 61 + challenge
@@ -203,6 +212,7 @@
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_status: Submitted
+   :requirement is verified by: TEST_CASE_PF_INT_MPC4_Startup_Time_Measurement_010
    :da_verification_criteria: a)Make sure IO port is enabled in canoe. Go to Hardware > Vector I/O > Device > Add and select VN1630/40 I/O
                               b)Turnoff the power supply
                               c)Turn on the power supply and wait till sysvar::IO::VN1600_1::AIN is reaches to =>12 volts
@@ -223,31 +233,6 @@
    Calculate the Startup Time = End Time - Start Time
    Compare the obtained Startup Time with expected Startup Time
 
-.. req-sw:: Diagnostic_Commit_ID_Verification
-   :id: REQ_SW_SMOKE_TEST_009
-   :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
-   :da_safety_relevance: No
-   :da_feature_name: FEATURE_smoketest_commitID
-   :da_security_relevance: No
-   :da_test_platform: BSW_HoL
-   :da_req_category: REQ
-   :da_status: Submitted
-   :da_verification_criteria: a)Request 80B528C31EFD and Expected Response is C0B5
-                              b)Request 80b57c68 and Expected Response is C0B501
-                              c)Send RBEOL Security Unlock: 27 61 and Expected Positive Response is 67 61 + challenge
-                              d)Send RBEOL Security Unlock: 27 62 + response Expected Positive Response is 67 62
-                              e)Read Request in RBEOL in physical addressing: 22 F1 DD  and Expected Positive Response is  62 F1 DD  + Commit ID in hex
-   :da_cfr_index: Low
-
-   The SW shall send positive response.
-   Request 80B528C31EFD and Expected Response is C0B5
-   Request 80b57c68 and Expected Response is C0B501
-   Send RBEOL Security Unlock: 27 61 and Expected Positive Response is 67 61 + challenge
-   Send RBEOL Security Unlock: 27 62 + response Expected Positive Response is 67 62
-   Read Request in RBEOL in physical addressing: 22 F1 DD  and Expected Positive Response is  62 F1 DD  + Commit ID in hex
-
 .. req-sw:: Diagnostic_Release_ID_Verification
    :id: REQ_SW_SMOKE_TEST_011
    :da_safety_integrity: QM
@@ -259,6 +244,7 @@
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_status: Submitted
+   :requirement is verified by: TEST_CASE_PF_INT_MPC4_Diagnostic_Release_ID_Verification_011
    :da_verification_criteria: a)Request 22198D and Expected Response is 62198D+ReleaseID(Hex)
    :da_cfr_index: Low
 
@@ -277,6 +263,7 @@
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_status: Submitted
+   :requirement is verified by: TEST_CASE_PF_INT_MPC4_UID_GID_Check_013
    :da_verification_criteria: No applications should run as zero UID and GID
    :da_cfr_index: Low
 
