@@ -238,7 +238,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -248,14 +248,14 @@ parameters:
         splunk_oem: "BYD"
         artifactory_upload: false
       coverity:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
         splunk_upload: false
         artifactory_upload: false
       compiler_warnings:
-        enabled: false
+        enabled: true
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool
@@ -284,8 +284,7 @@ parameters:
         splunk_oem: "BYD"
         artifactory_upload: false
 
-
-    - name: cpj_chery
+    - name: cpj_chery_e0va
       build:
         enabled: true
         setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
@@ -296,9 +295,9 @@ parameters:
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
-        qac_variants: ["cpj_chery_CPP"]
+        qac_variants: ["cpj_chery_e0va_CPP"]
         splunk_upload: false
-        splunk_variant: "cpj_chery"
+        splunk_variant: "cpj_chery_e0va"
         splunk_oem: "CHERY"
         artifactory_upload: false
       coverity:
@@ -307,7 +306,7 @@ parameters:
         docker_image: default_image
         pool: onprem_pool
         splunk_upload: false
-        splunk_variant: "cpj_chery"
+        splunk_variant: "cpj_chery_e0va"
         splunk_oem: "CHERY"
         artifactory_upload: false
       compiler_warnings:
@@ -316,7 +315,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
         splunk_upload: false
-        splunk_variant: "cpj_chery"
+        splunk_variant: "cpj_chery_e0va"
         splunk_oem: "CHERY"
         artifactory_upload: false
       doxygen:
@@ -329,7 +328,7 @@ parameters:
         setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
         docker_image: default_image
         pool: default_pool
-        unittest_variants: ["cpj_chery_ut_gcc"]
+        unittest_variants: ["cpj_chery_e0va_ut_gcc"]
         splunk_upload: false
         artifactory_upload: false
       coverage:
@@ -337,10 +336,69 @@ parameters:
         setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
         docker_image: default_image
         pool: default_pool
-        coverage_variants: ["cpj_chery_coco_gcc"]
-        splunk_coverage_variants: ["cpj_chery_coco_gcc"]
+        coverage_variants: ["cpj_chery_e0va_coco_gcc"]
+        splunk_coverage_variants: ["cpj_chery_e0va_coco_gcc"]
         splunk_upload: false
-        splunk_variant: "cpj_chery"
+        splunk_variant: "cpj_chery_e0va"
+        splunk_oem: "CHERY"
+        artifactory_upload: false
+
+    - name: cpj_chery_t18d
+      build:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
+        docker_image: default_image
+        pool: default_pool
+      qac:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
+        docker_image: default_image
+        pool: default_pool
+        qac_variants: ["cpj_chery_t18d_CPP"]
+        splunk_upload: false
+        splunk_variant: "cpj_chery_t18d"
+        splunk_oem: "CHERY"
+        artifactory_upload: false
+      coverity:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
+        docker_image: default_image
+        pool: onprem_pool
+        splunk_upload: false
+        splunk_variant: "cpj_chery_t18d"
+        splunk_oem: "CHERY"
+        artifactory_upload: false
+      compiler_warnings:
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
+        docker_image: default_image
+        pool: default_pool
+        splunk_upload: false
+        splunk_variant: "cpj_chery_t18d"
+        splunk_oem: "CHERY"
+        artifactory_upload: false
+      doxygen:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_doxygen.yml
+        docker_image: default_image
+        pool: default_pool
+      unittests:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+        docker_image: default_image
+        pool: default_pool
+        unittest_variants: ["cpj_chery_t18d_ut_gcc"]
+        splunk_upload: false
+        artifactory_upload: false
+      coverage:
+        enabled: false
+        setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
+        docker_image: default_image
+        pool: default_pool
+        coverage_variants: ["cpj_chery_t18d_coco_gcc"]
+        splunk_coverage_variants: ["cpj_chery_t18d_coco_gcc"]
+        splunk_upload: false
+        splunk_variant: "cpj_chery_t18d"
         splunk_oem: "CHERY"
         artifactory_upload: false
 

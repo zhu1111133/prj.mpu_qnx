@@ -245,7 +245,7 @@ Reference Documentation
 .. req-sw:: FIPS encryption mode selection for firmware images.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_12
    :da_safety_integrity: QM
-   :derives: CB_276372
+   :derives: CB_276372, CB_276402
    :da_general_comment: Implemented via PART_MISC_ENC_MODE env var in kms_keyderive_mcu.py and pack_flash_img.py
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -267,7 +267,7 @@ Reference Documentation
 .. req-sw:: KMS-based encryption key derivation for NOR-Flash firmware images.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_13
    :da_safety_integrity: QM
-   :derives: CB_276372, CB_276373
+   :derives: CB_276372, CB_276373, CB_276402
    :da_general_comment: Implemented via kms_keyderive_mcu.py do_key_deriving_kms() in pack_flash_img.py
    :da_safety_relevance: No
    :da_security_relevance: Yes
@@ -375,7 +375,7 @@ Reference Documentation
 .. req-sw:: Per-component encryption key isolation in KMS mode.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_18
    :da_safety_integrity: QM
-   :derives: CB_276370, CB_276372
+   :derives: CB_276370, CB_276372, CB_276402
    :da_general_comment: Implemented via distinct kms_key.cfg sections per component in kms_keyderive_mcu.py
    :da_safety_relevance: No
    :da_security_relevance: Yes

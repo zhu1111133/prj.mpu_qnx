@@ -484,7 +484,6 @@ private:
     };
 };
 
-using bosch::bsw::swupdate::com::ErrorCode;
 class UpgradeHistory final
 {
 public:

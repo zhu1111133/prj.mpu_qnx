@@ -87,7 +87,7 @@ JsonError JsonParserNumberItem::parse_exponent_prefix(JsonInputInterface& input)
 JsonError JsonParserNumberItem::parse_digits(JsonInputInterface& input) noexcept
 {
     JsonError return_value = JSON_PARSE_ERROR;
-    JsonError temp = JSON_PARSE_ERROR;
+    JsonError temp{};
     do {
         temp = parse_digit(input);
         // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
@@ -110,8 +110,7 @@ JsonError JsonParserNumberItem::parse_digits(JsonInputInterface& input) noexcept
 
 JsonError JsonParserNumberItem::parse(JsonInputInterface& input) noexcept
 {
-    JsonError error = JSON_PARSE_ERROR;
-    error = parse_sign(input);
+    JsonError error = parse_sign(input);
     // coco begin validated: requires JSON_OUT_OF_MEMORY; cannot be simulated without mocking memory allocator
     if (error == JSON_OUT_OF_MEMORY) {
         return error;

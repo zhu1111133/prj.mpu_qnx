@@ -10,11 +10,10 @@ parameters:
     type: object
 
 steps:
-  # Build the docs, may be separated
-  - template: /.pipelines/lib/custom/jobs/docs/build.yml
+  # Download needs.json published by the taco_docs_build stage
+  - template: /.pipelines/lib/custom/jobs/taco/download_needs.yml
     parameters:
-      config: ${{ parameters.VARIANT.taco }}
-      docs_build: ${{ parameters.VARIANT.taco.docs_build }}
+      VARIANT: ${{ parameters.VARIANT }}
 
   - script: |
       echo "Extracting artifact download link..."

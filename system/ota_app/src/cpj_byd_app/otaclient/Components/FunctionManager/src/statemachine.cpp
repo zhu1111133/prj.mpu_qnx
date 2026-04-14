@@ -27,7 +27,7 @@ namespace bsw
 {
 namespace otaclient
 {
-constexpr static const StateMachine::state_tuple states_table[StateMachine::input_size][StateMachine::state_size] =
+constexpr const StateMachine::state_tuple states_table[StateMachine::input_size][StateMachine::state_size] =
     {
         // input => kComponentReady
         {

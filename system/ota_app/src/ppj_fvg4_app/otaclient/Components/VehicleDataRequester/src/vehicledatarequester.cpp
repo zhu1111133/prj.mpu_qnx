@@ -46,17 +46,8 @@
 /******************************************************************************/
 namespace
 {
-constexpr int32_t SMP_1KB_LEN = 1024;          /**< sample send and recv data length*/
 constexpr int32_t SMP_4KB_LEN = 1024 * 4;      /**< sample send and recv data length*/
-constexpr int32_t PAYLOAD_LENGTH = 4;
-constexpr int32_t SMP_TIMEOUT_VAL = 1000;      /**< sample recv timeout value*/
 constexpr uint32_t SMP_SLEEP_1S = 1U;          /**< sample sleep 1s*/
-constexpr uint32_t SMP_SLEEP_10S = 10U;        /**< sample sleep 10s*/
-constexpr uint32_t SMP_100CNT = 100U;          /**< sample 100 counts*/
-constexpr int32_t SMP_CHAN_NUM = 2;            /**< sample channel number*/
-constexpr int32_t SMP_THREAD_NUM_IPC = 2;      /**< sample thread number*/
-constexpr int32_t SMP_THREAD_NUM_MAX = 2;      /**< sample thread number*/
-constexpr int32_t SMP_ROLL_POS = 4;            /**< sample rolling count position*/
 constexpr const char* SMP_CFG_FILE = "/opt/app/ota_app/ota_client/etc/ota_ipcfhal_config.json";  // need to be checked
 constexpr int32_t RES_TIMEOUT_VAL = 1000;      /**< recv timeout value*/
 
@@ -216,7 +207,7 @@ void VehicleDataRequester::startQueryReq(const Message& msg)
 // coco end
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-// coco begin validated: blocking polling loop with IPC hardware calls (reqVehicleSpeed, reqPowerMode) and sleep; cannot be tested without real MCU IPC channel
+// coco begin validated: blocking polling loop with IPC hardware calls (reqVehicleSpeed, reqGearPosition) and sleep; cannot be tested without real MCU IPC channel
 void VehicleDataRequester::queryMcuVehicleData()
 {
     Log_Info(m_paraRef.log) << "start queryMcuVehicleData thead";

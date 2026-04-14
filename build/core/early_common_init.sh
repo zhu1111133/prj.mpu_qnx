@@ -40,18 +40,21 @@ print_early_parameters()
 
 check_customers_valid()
 {
-    pushd $ROOT_CUSTOMERS_PATH > /dev/null
-    if [ $? -ne 0 ]
-    then
+    pushd "$ROOT_CUSTOMERS_PATH" > /dev/null
+    if [ $? -ne 0 ]; then
+        echo "Error: ROOT_CUSTOMERS_PATH ($ROOT_CUSTOMERS_PATH) does not exist or is not accessible." >&2
         return 1
     fi
-    for item in `ls -d */`; do
+
+    for item in $(ls -d */ 2>/dev/null); do
         customer=${item%/*}
         if [ "$customer" = "$CUSTOMER" ]; then
             popd > /dev/null
             return 0
         fi
     done
+
+    echo "Error: CUSTOMER ($CUSTOMER) not found in ROOT_CUSTOMERS_PATH ($ROOT_CUSTOMERS_PATH)." >&2
     popd > /dev/null
     return 1
 }

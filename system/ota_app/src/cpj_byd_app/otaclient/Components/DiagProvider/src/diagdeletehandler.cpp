@@ -22,6 +22,9 @@
 #include "diagdeletehandler.hpp"
 #include "udsmessage.hpp"
 #include "diagprovider.hpp"
+#include <filesystem>
+
+/* PRQA S 2442,5003 EOF */
 
 namespace bosch
 {
@@ -40,6 +43,7 @@ DiagDeleteHandler::DiagDeleteHandler(ComponentParameterRef& paraRef, std::shared
                                          std::bind(&DiagDeleteHandler::slaveFileTransferDeleteRes, this, std::placeholders::_1));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_38_RequestingtoTransferFileAck> DiagDeleteHandler::transferFile(UDS_38_RequestingtoTransferFile& transferFile)
 {
     STUB;
@@ -66,7 +70,8 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagDeleteHandler::transferFile(UDS_3
     }
     else if (isInWhilteList(m_pathMasterWhileList, filePath)) {
         {
-            if (0 != std::remove(filePath.c_str())) {
+            const bool deleted = std::filesystem::remove(filePath.c_str());
+            if (!deleted) {
                 ack.setError(UDSMessage::UDSErrorDef::UDSNG);
             }
         }
@@ -81,13 +86,16 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagDeleteHandler::transferFile(UDS_3
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_34_RequestingtoDownloadAck> DiagDeleteHandler::transferReq(UDS_34_RequestingtoDownload& transferReq)
 {
     STUB;
+    std::ignore = transferReq;
     Promise<UDS_34_RequestingtoDownloadAck> p;
     Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
     return f;
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_36_TransmittingDataAck> DiagDeleteHandler::transferData(UDS_36_TransmittingData& transmittingData)
 {
     STUB;
@@ -96,6 +104,7 @@ Future<UDS_36_TransmittingDataAck> DiagDeleteHandler::transferData(UDS_36_Transm
     Future<UDS_36_TransmittingDataAck> f = p.get_future();
     return f;
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagDeleteHandler::transferExit(UInt64 size)
 {
     STUB;
@@ -104,6 +113,7 @@ Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagDeleteHandler::transferExi
     Future<UDS_37_RequestingtoExitDownloadingModeAck> f = p.get_future();
     return f;
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagDeleteHandler::slaveFileTransferDeleteRes(Message& msg)
 {
     STUB;
@@ -127,7 +137,7 @@ void DiagDeleteHandler::slaveFileTransferDeleteRes(Message& msg)
     }
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();
-    auto* p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);  
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);  
     if (nullptr != p) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
         p->set_value(udsDeleteFileAck);

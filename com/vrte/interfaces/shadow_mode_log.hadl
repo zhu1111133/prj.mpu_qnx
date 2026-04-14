@@ -1,9 +1,0 @@
-import AUTOSAR.StdTypes.string
-
-package Shadow.Mode.Log.Interfaces{
-
-	interface shadowmodelogtransfer namespace shadow.mode.log {
-
-        method getShadowLogInfo(in tid of string, out data of string)
-	}
-}

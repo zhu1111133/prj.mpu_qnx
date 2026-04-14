@@ -68,10 +68,6 @@
 							"size": "320",
 							"format": "I16s",
 							"array": {
-								"recovery": {
-									"part_offset": "{part_offset}",
-									"part_name": "recovery"
-								},
 								"keystorage": {
 									"part_offset": "{part_offset}",
 									"part_name": "keystorage"
@@ -119,8 +115,8 @@
 							}
 						},
 						"sbl_load_map": {
-							"comment": "sbl load spl and mcu, spl host info array index is 3, mcu array index is 4, so value is 0x18",
-							"val": 12,
+							"comment": "sbl load spl and mcu, spl host info array index is 1, mcu array index is 2, so value is 0x6",
+							"val": 6,
 							"type": "int",
 							"size": "2"
 						},

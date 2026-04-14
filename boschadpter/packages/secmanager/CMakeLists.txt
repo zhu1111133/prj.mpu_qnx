@@ -20,6 +20,8 @@ message(STATUS ">>>>                                           ")
 set(DEBUG_SYMBOLS_POSTFIX "")
 set(STRIPPED_TARGET_POSTFIX "")
 
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 add_compile_options(-Wl,-z,defs)
 add_compile_options(-D_FORTIFY_SOURCE=2 -O2)
 
@@ -36,3 +38,4 @@ message(STATUS ">>>> CUSTOMER_VARIANT:                 ${CUSTOMER_VARIANT}")
 # Add firewall subdirectory - customer variation handled in security firewall CMakeLists.txt
 add_subdirectory(${ROOT_PROJECT_PATH}/system/security/firewall SecurityFirewall_Cfg)
 add_subdirectory(${ROOT_PROJECT_PATH}/system/security/keyinjection keyinjectionapp)
+add_subdirectory(${ROOT_PROJECT_PATH}/system/security/qtd security_qtdPubKey)

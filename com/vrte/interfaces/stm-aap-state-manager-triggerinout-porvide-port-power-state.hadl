@@ -1,9 +1,0 @@
-import RB.VRTE.StateManagement.TriggerOut_Power_State
-
-package RB.VRTE.StateManagementProvidedPorts namespace ara.sm
-{
-    component STM_PowerState_cmp
-    {
-        provide PP_TriggerOut_PowerState for TriggerOut_Power_State
-    }
-}
