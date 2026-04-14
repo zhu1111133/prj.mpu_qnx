@@ -84,7 +84,7 @@ private:
                                    const String& ecdsa_file_path,
                                    Array<UInt8, kSecureHeaderIvSizeBytes>& iv,
                                    Array<UInt8, kSecureHeaderContainerHashSizeBytes>& container_hash,
-                                   DiagSecurityVerifyRes::SecurityVerifyResult& verifyResult);
+                                   DiagSecurityVerifyRes::SecurityVerifyResult& verifyResult) const;
     bool ProcessSecureContainerHeader(const String& secureContainerPath,
                                       const String& headerPath,
                                       const String& encryptedContainerPath) const;

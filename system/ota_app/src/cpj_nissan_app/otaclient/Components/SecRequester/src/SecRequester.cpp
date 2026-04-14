@@ -367,7 +367,7 @@ bool SecRequester::SecureContainerPreprocess(const String& container_file_path, 
                                              const String& ecdsa_file_path,
                                              Array<UInt8, kSecureHeaderIvSizeBytes>& iv,
                                              Array<UInt8, kSecureHeaderContainerHashSizeBytes>& container_hash,
-                                             DiagSecurityVerifyRes::SecurityVerifyResult& verifyResult) //PRQA S 4287
+                                             DiagSecurityVerifyRes::SecurityVerifyResult& verifyResult) const//PRQA S 4287
 {
     // Step 1. split secure container
     if (!ProcessSecureContainerHeader(container_file_path, header_file_path, encrypted_file_path))
