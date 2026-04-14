@@ -185,7 +185,7 @@ bool SecRequester::ProcessDummySecureContainerPayload(const String& containerFil
     return true;
 }
 
-UInt32 SecRequester::CalculateCrc32(const Vector<UInt8>& data, std::size_t length) const
+UInt32 SecRequester::CalculateCrc32(const Vector<UInt8>& data, std::size_t length)
 {
     // Initialize the CRC value to 0
     // PRQA S 2811 # Required by zlib API; Z_NULL is the correct null initializer per zlib convention
@@ -253,7 +253,7 @@ bool SecRequester::VerifySecureHeaderCrc(const String& headerPath) const
     return true;
 }
 
-bool SecRequester::ExtractSecureHeaderEcdsa(const String& headerPath, const String& ecdsaPath)
+bool SecRequester::ExtractSecureHeaderEcdsa(const String& headerPath, const String& ecdsaPath) const
 {
     constexpr std::size_t kEcdsaByteSize = kSecureHeaderEcdsaSizeBytes;
     std::ifstream headerFile(headerPath.c_str(), std::ios::binary);

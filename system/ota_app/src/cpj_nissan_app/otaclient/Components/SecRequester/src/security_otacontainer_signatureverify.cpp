@@ -283,7 +283,7 @@ EcdsaVerifyResult import_ecdsa_key(ComponentParameterRef& m_paraRef,     //PRQA 
     }
 
     Log_Debug(m_paraRef.log) << "Successfully imported ECDSA key with ID: " << std::dec << out_key_id << "\n";
-    free(out_key_meta_data);  // PRQA S 5259 --
+    free(out_key_meta_data);  // PRQA S 5259# Freeing allocated memory on error path
 
     return EcdsaVerifyResult::E_SUCCESS;
 }

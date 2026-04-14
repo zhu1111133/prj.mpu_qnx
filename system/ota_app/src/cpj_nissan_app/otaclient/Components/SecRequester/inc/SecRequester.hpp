@@ -91,12 +91,12 @@ private:
     bool ProcessDummySecureContainerPayload(const String& containerFilePath,
                                             const String& decryptedFilePath) const;
     bool VerifySecureHeaderCrc(const String& headerPath) const;
-    bool ExtractSecureHeaderEcdsa(const String& headerPath, const String& ecdsaPath);
+    bool ExtractSecureHeaderEcdsa(const String& headerPath, const String& ecdsaPath) const;
     bool ExtractIvFromSecureHeader(const String& headerPath,
                                    Array<UInt8, kSecureHeaderIvSizeBytes>& iv) const;
     bool ExtractContainerHashFromSecureHeader(const String& headerPath,
                                               Array<UInt8, kSecureHeaderContainerHashSizeBytes>& containerHash) const;
-    UInt32 CalculateCrc32(const Vector<UInt8>& data, std::size_t length) const;
+    static UInt32 CalculateCrc32(const Vector<UInt8>& data, std::size_t length);
     
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "SecRequester"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
