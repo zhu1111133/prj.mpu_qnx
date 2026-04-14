@@ -105,6 +105,23 @@ steps:
   displayName: Print ccache statistics
   continueOnError: true
 
+# Copy ccache from repo root back to pipeline workspace for caching
+- bash: |
+    set -exo pipefail
+    CACHE_SRC="$(Build.SourcesDirectory)/.ccache"
+    CACHE_DST="$(Pipeline.Workspace)/.ccache"
+    if [ -d "${CACHE_SRC}" ] && [ "$(ls -A ${CACHE_SRC} 2>/dev/null)" ]; then
+      echo "[INFO] Copying ccache from ${CACHE_SRC} to ${CACHE_DST}"
+      mkdir -p "${CACHE_DST}"
+      rsync -a --delete "${CACHE_SRC}/" "${CACHE_DST}/"
+      echo "[INFO] ccache saved: $(du -sh ${CACHE_DST} | cut -f1)"
+    else
+      echo "[WARN] No ccache to save at ${CACHE_SRC}"
+    fi
+  displayName: Save ccache to pipeline workspace
+  condition: and(eq(variables.USE_CACHE, 'true'), ne(variables.CCACHE_CACHE_RESTORED, 'true'))
+  continueOnError: true
+
 - bash: |
     set -exo pipefail
     # Search and replace in all compile_commands.json files in the chipcode directory

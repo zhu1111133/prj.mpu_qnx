@@ -88,7 +88,7 @@ export PATH="${SRC_CORE_SCRIPTS_DIR}":\
 "${SECURE_PATH}":\
 "${PATH}"
 
-export CCACHE_DIR="${CCACHE_DIR:-${HR_TOP_DIR}/out/.ccache}"
+export CCACHE_DIR="${HR_TOP_DIR}/../../.ccache"
 export CCACHE_DEBUG=1
 export CCACHE_LOGFILE=${HR_TOP_DIR}/out/ccache_log_test_$(date +%Y-%m-%d_%H-%M-%S).log
 export CCACHE_UMASK=002

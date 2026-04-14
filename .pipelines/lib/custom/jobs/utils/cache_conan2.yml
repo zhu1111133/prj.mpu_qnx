@@ -24,7 +24,7 @@ steps:
       BRANCH_KEY="${BRANCH_KEY//\//_}"
 
       echo "##vso[task.setvariable variable=CONAN_HOME]${CONAN2_CACHE_DIR}"
-      echo "##vso[task.setvariable variable=CCACHE_DIR]${CCACHE_CACHE_DIR}"
+      echo "##vso[task.setvariable variable=CCACHE_DIR]$(Build.SourcesDirectory)/.ccache"
       echo "##vso[task.setvariable variable=PIPELINE_CCACHE_DIR]${CCACHE_CACHE_DIR}"
       echo "##vso[task.setvariable variable=CCACHE_BASEDIR]$(Build.SourcesDirectory)"
       echo "##vso[task.setvariable variable=CCACHE_SLOPPINESS]time_macros,include_file_mtime,include_file_ctime,file_stat_matches,pch_defines"
@@ -32,7 +32,8 @@ steps:
       echo "##vso[task.setvariable variable=CCACHE_SCOPE_KEY]${CCACHE_SCOPE_KEY}"
       echo "##vso[task.setvariable variable=CONAN_CACHE_BRANCH_KEY]${BRANCH_KEY}"
       echo "[INFO] CONAN_HOME: ${CONAN2_CACHE_DIR}"
-      echo "[INFO] CCACHE_DIR: ${CCACHE_CACHE_DIR}"
+      echo "[INFO] CCACHE_DIR: $(Build.SourcesDirectory)/.ccache"
+      echo "[INFO] PIPELINE_CCACHE_DIR (cache location): ${CCACHE_CACHE_DIR}"
       echo "[INFO] CCACHE_BASEDIR: $(Build.SourcesDirectory)"
       echo "[INFO] Cache scope key (conan): ${CACHE_SCOPE_KEY}"
       echo "[INFO] Cache scope key (ccache): ${CCACHE_SCOPE_KEY}"
@@ -58,6 +59,24 @@ steps:
         ccache_mpu | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CCACHE_SCOPE_KEY)
       path: $(Pipeline.Workspace)/.ccache
       cacheHitVar: CCACHE_CACHE_RESTORED
+    condition: eq(variables.USE_CACHE, 'true')
+    continueOnError: true
+
+  # Copy ccache from pipeline workspace to repo root (where build expects it)
+  - bash: |
+      set -exo pipefail
+      CACHE_SRC="$(Pipeline.Workspace)/.ccache"
+      CACHE_DST="$(Build.SourcesDirectory)/.ccache"
+      if [ -d "${CACHE_SRC}" ] && [ "$(ls -A ${CACHE_SRC} 2>/dev/null)" ]; then
+        echo "[INFO] Copying ccache from ${CACHE_SRC} to ${CACHE_DST}"
+        mkdir -p "${CACHE_DST}"
+        rsync -a --delete "${CACHE_SRC}/" "${CACHE_DST}/"
+        echo "[INFO] ccache restored: $(du -sh ${CACHE_DST} | cut -f1)"
+      else
+        echo "[INFO] No ccache to restore (cache miss or empty)"
+        mkdir -p "${CACHE_DST}"
+      fi
+    displayName: Restore ccache to repo root
     condition: eq(variables.USE_CACHE, 'true')
     continueOnError: true
 
