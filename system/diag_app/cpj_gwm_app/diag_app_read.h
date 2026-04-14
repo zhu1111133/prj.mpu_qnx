@@ -3,6 +3,26 @@
 
 #include <diagapp/dataidentifier_myport.h>
 
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+#include <sys/ioctl.h>
+#include <sys/socket.h>
+#include <net/if.h>
+
+// Define ETH Device Master/Slave
+#define DWCEQOS_CMD_TESTMODE1    1000
+#define DWCEQOS_CMD_TESTMODE2    1001
+#define DWCEQOS_CMD_TESTMODE3    1002
+#define DWCEQOS_CMD_TESTMODE4    1003
+#define DWCEQOS_CMD_TESTMODE5    1004
+#define DWCEQOS_CMD_EXITTESTMODE    1005
+#define DWCEQOS_CMD_LINKSTATUS    1006
+#define DWCEQOS_CMD_SQI    1007
+#define DWCEQOS_CMD_MASTER_SLAVE    1008
+#define DWCEQOS_CMD_READ_TESTMODE  1017
+#define DWCEQOS_CMD_READ_MASTER_SLAVE  1018
+
 namespace diagapp {
 
 class MyReadWrite : public DataIdentifier_MyPort {
@@ -13,6 +33,9 @@ public:
         const ara::diag::MetaInfo& meta_info,
         ara::diag::CancellationHandler cancellation_handler) override;
 };
+
+//ETH Device Master/Slave status read
+bool Read_ETH_Device_Status();
 
 } // namespace diagapp
 
