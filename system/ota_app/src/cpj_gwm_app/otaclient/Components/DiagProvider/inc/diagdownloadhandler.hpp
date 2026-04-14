@@ -40,6 +40,9 @@ using swupdate::com::SeqId;
 using swupdate::log::Logger;
 using swupdate::per::Persistence;
 
+uint64_t getUpdateFileSize();
+void setUpdateFileSize(uint64_t size);
+
 class DiagDownloadHandler : public DiagHandlerBase
 {
 public:
