@@ -18,6 +18,7 @@
 /// @remarks
 
 #include "diagdownloadrid.hpp"
+#include "diagdownloadhandler.hpp"
 #include "diagprovider.hpp"
 #include "typesdefine.hpp"
 #include "ridmessage.hpp"
@@ -28,7 +29,6 @@
 #include <ostream>
 #include <cstdint>
 
-extern uint64_t updateFileSize;
 // static std::string s_sendMd5Data;
 
 // PRQA S 5003, 2442 EOF
@@ -284,7 +284,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     case RID_CRC_CKECK:
     {
         std::string swPackagePath = "/ota/bsw/update.zip";
-        if(updateFileSize > 0x1400000)
+        if(getUpdateFileSize() > 0x1400000)
         {
             swPackagePath = "/ota/bsw/update.zip";
             Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: update.zip";
@@ -300,10 +300,10 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         Vector<UInt8> data{fileMD5Validation.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());
 
-        Log_Warn(m_paraRef.log) << "Start() crc check end, updateFileSize: " << updateFileSize;
+        Log_Warn(m_paraRef.log) << "Start() crc check end, updateFileSize: " << getUpdateFileSize();
         if(data[0] == 0)
         {
-            if(updateFileSize > 0x1400000)
+            if(getUpdateFileSize() > 0x1400000)
             {
                 Vector<UInt8> sendMd5Binary;
                 sendMd5Binary.assign(reqData.begin(), reqData.begin() + 16);

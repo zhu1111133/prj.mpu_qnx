@@ -31,7 +31,10 @@
 #include "otaclientpath.hpp"
 #include <cstdint>
 
-uint64_t updateFileSize = 0;
+// PRQA S 5003, 2442 EOF
+// PRQA S 2442, 5003 EOF
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # STUB and Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 
 namespace bosch
 {
@@ -39,6 +42,21 @@ namespace bsw
 {
 namespace otaclient
 {
+
+namespace
+{
+uint64_t updateFileSize = 0;
+}  // namespace
+
+uint64_t getUpdateFileSize()
+{
+    return updateFileSize;
+}
+
+void setUpdateFileSize(uint64_t size)
+{
+    updateFileSize = size;
+}
 using bosch::bsw::swupdate::com::EventId;
 using bosch::bsw::swupdate::com::SeqId;
 /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
@@ -94,8 +112,8 @@ Future<UDS_34_RequestingtoDownloadAck> DiagDownloadHandler::transferReq(UDS_34_R
     Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
 
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
-    updateFileSize = transferReq.fileSize;
-    Log_Info(m_paraRef.log) << "[OTA] updateFileSize set to: " << updateFileSize;
+    setUpdateFileSize(transferReq.fileSize);
+    Log_Info(m_paraRef.log) << "[OTA] updateFileSize set to: " << getUpdateFileSize();
     if(transferReq.fileSize > 0x1400000)// 20MB
     {
         const std::string ucmDirPath = "/ota/bsw/ucm";
