@@ -37,13 +37,16 @@ class ConanVersionExtractor:
 
     def __init__(self, package_name: str, user: str, channel: str,
                  remote: str = "mpc4-conan-temp-local", debug_mode: bool = False,
-                 input_version: Optional[str] = None):
+                 input_version: Optional[str] = None, project_release: str = "ppj_fvg4",
+                 no_sbl_release: bool = False):
         self.package_name = package_name
         self.user = user
         self.channel = channel
         self.remote = remote
         self.debug_mode = debug_mode
         self.input_version = input_version
+        self.project_release = project_release
+        self.no_sbl_release = no_sbl_release
         self.package_ref = f"{package_name}/*@{user}/{channel}"
 
     def log_debug(self, message: str):
@@ -193,19 +196,6 @@ class ConanVersionExtractor:
                 timestamp = datetime.now().isoformat()
                 message = f"Update conan version info - {timestamp}"
 
-            # result = subprocess.run(
-            #     ["git", "-C", str(submodule_dir), "commit", "-m", message],
-            #     capture_output=True, text=True, check=False
-            # )
-
-            # if result.returncode == 0:
-            #     print(f"✓ Changes committed: {message}")
-            #     return True
-            # else:
-            #     # Log warning but don't fail - git commit may fail due to hooks
-            #     error_msg = result.stderr if result.stderr else result.stdout
-            #     print(f"ℹ Git commit skipped (pre-commit hooks may have modified files): {error_msg[:100]}")
-            #     return True
             return True
 
         except subprocess.CalledProcessError as e:
@@ -225,6 +215,9 @@ class ConanVersionExtractor:
         print(f"Package: {self.package_name}")
         print(f"User/Channel: {self.user}/{self.channel}")
         print(f"Remote: {self.remote}")
+        print(f"Project Release: {self.project_release}")
+        if self.no_sbl_release:
+            print(f"SBL Release: Disabled (will reuse from existing config)")
         print(f"Output: {output_path}\n")
 
         # If input version is provided, use it directly
@@ -269,10 +262,9 @@ class ConanVersionExtractor:
         # Step 5: Update config
         print("\nStep 5: Updating configuration...")
 
-        new_config = {
-            "conan_user": self.user,
-            "conan_channel": self.channel,
-            "versions": {
+        # Define versions per project
+        project_versions = {
+            "ppj_fvg4": {
                 "ppj_fvg4_app_1b": version_string,
                 "ppj_fvg4_app_2b": version_string,
                 "ppj_fvg4_sbl": version_string,
@@ -280,8 +272,69 @@ class ConanVersionExtractor:
                 "ppj_fvg4_app_1bb_b2": version_string,
                 "ppj_fvg4_app_2bb_b1_svc": version_string,
                 "ppj_fvg4_app_2bb_b2_svc": version_string
+            },
+            "cpj_byd": {
+                "cpj_byd_app_1b": version_string,
+                "cpj_byd_app_1bb_b2": version_string,
+                "ppj_fvg4_sbl": version_string
+            },
+            "cpj_chery_t18d": {
+                "cpj_chery_app_2bb_b2": version_string,
+                "ppj_fvg4_sbl": version_string
+            },
+            "cpj_chery_eva0": {
+                "cpj_chery_app_2bb_b2": version_string,
+                "ppj_fvg4_sbl": version_string
+            },
+            "cpj_chery_pf": {
+                "cpj_chery_app_2bb_b2": version_string,
+                "ppj_fvg4_sbl": version_string
+            },
+            "cpj_gwm": {
+                "cpj_gwm_app_1bb_b2": version_string,
+                "ppj_fvg4_sbl": version_string
+            },
+            "cpj_isuzu": {
+                "cpj_isuzu_app_2b": version_string,
+                "ppj_fvg4_sbl": version_string
+            },
+            "cpj_jetour": {
+                "cpj_jetour_app_1b": version_string,
+                "cpj_jetour_app_1bb_b2": version_string,
+                "ppj_fvg4_sbl": version_string
+            },
+            "cpj_msil": {
+                "cpj_msil_app_2b": version_string,
+                "ppj_fvg4_sbl": version_string
+            },
+            "cpj_nissan_l42p": {
+                "cpj_nissan_app_2b": version_string,
+                "cpj_nissan_app_2bb_b2_svc": version_string,
+                "ppj_fvg4_sbl": version_string
+            },
+            "cpj_nissan_pk2c": {
+                "cpj_nissan_app_1b": version_string,
+                "cpj_nissan_app_1bb_b2": version_string,
+                "ppj_fvg4_sbl": version_string
             }
         }
+
+        selected_versions = project_versions.get(self.project_release, project_versions["ppj_fvg4"])
+
+        new_config = {
+            "conan_user": self.user,
+            "conan_channel": self.channel,
+            "versions": selected_versions
+        }
+
+        # If --no-sbl-release is set, preserve SBL version from existing config
+        if self.no_sbl_release and existing_config.get("versions"):
+            for key in selected_versions.keys():
+                if "sbl" in key.lower():
+                    if key in existing_config["versions"]:
+                        selected_versions[key] = existing_config["versions"][key]
+                        print(f"ℹ Preserving SBL version from existing config: {key} = {existing_config['versions'][key]}")
+                    break
 
         # Add metadata only in debug mode
         if self.debug_mode:
@@ -320,13 +373,8 @@ class ConanVersionExtractor:
         if version_string:
             print(f"Applied version: {version_string}")
             print(f"Applied to:")
-            print(f"  - ppj_fvg4_app_1b: {version_string}")
-            print(f"  - ppj_fvg4_app_2b: {version_string}")
-            print(f"  - ppj_fvg4_sbl: {version_string}")
-            print(f"  - ppj_fvg4_app_1bb_b2: {version_string}")
-            print(f"  - ppj_fvg4_app_2bb_b2: {version_string}")
-            print(f"  - ppj_fvg4_app_2bb_b1_svc: {version_string}")
-            print(f"  - ppj_fvg4_app_2bb_b2_svc: {version_string}")
+            for key in selected_versions.keys():
+                print(f"  - {key}: {version_string}")
 
         return True
 
@@ -344,6 +392,10 @@ def main():
                        help="Output file path for version info (JSON)")
     parser.add_argument("--input-version", required=False, default=None,
                        help="Use provided version directly, skip matching version search")
+    parser.add_argument("--project-release", required=False, default="ppj_fvg4",
+                       help="Project release name (default: ppj_fvg4, options: ppj_fvg4, cpj_byd, cpj_chery_t18d, cpj_chery_eva0, cpj_chery_pf, cpj_gwm, cpj_isuzu, cpj_jetour, cpj_msil, cpj_nissan_l42p, cpj_nissan_pk2c)")
+    parser.add_argument("--no-sbl-release", action="store_true",
+                       help="Do not update SBL version, reuse from existing config file")
     parser.add_argument("--debug-mode", action="store_true",
                        help="Enable debug mode with verbose logging and metadata in config")
 
@@ -357,7 +409,9 @@ def main():
         channel=args.channel,
         remote=args.remote,
         debug_mode=args.debug_mode,
-        input_version=args.input_version
+        input_version=args.input_version,
+        project_release=args.project_release,
+        no_sbl_release=args.no_sbl_release
     )
 
     success = extractor.extract(output_path)
