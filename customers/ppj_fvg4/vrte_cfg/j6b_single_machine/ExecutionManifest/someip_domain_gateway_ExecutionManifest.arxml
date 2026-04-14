@@ -113,7 +113,11 @@
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
                           <VALUE>/opt/vrte/rb-com/etc/ecu-cfg</VALUE>
-                        </TAG-WITH-OPTIONAL-VALUE>                        
+                        </TAG-WITH-OPTIONAL-VALUE>   
+                        <TAG-WITH-OPTIONAL-VALUE>
+                          <KEY>DISABLE_SOMEIP_SD_COUNTER_CHECK</KEY>
+                          <VALUE>1</VALUE>
+                        </TAG-WITH-OPTIONAL-VALUE>                                           
                       </ENVIRONMENT-VARIABLES>
                       <SCHEDULING-POLICY>SCHED_FIFO</SCHEDULING-POLICY>
                       <SCHEDULING-PRIORITY>10</SCHEDULING-PRIORITY>
