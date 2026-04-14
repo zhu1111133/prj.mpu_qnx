@@ -110,7 +110,7 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
             request_msg.push_back(static_cast<uint8_t>(dataIdentifier & G_CONST_MASK_VALUE));
 
             std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-            const int result = ipc_request_response(request_msg, response_msg);
+            const std::int32_t result = ipc_request_response(request_msg, response_msg);
             if (result != 0)
             {
                 std::cout << "ipc_request_response:" << result << std::endl;
@@ -149,8 +149,8 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         }
         case DID_4008:
         {
-            char link_status = 0;
-            int link_status_ret = read_link_status(link_status);
+            std::uint8_t link_status = 0U;
+            std::int32_t link_status_ret = read_link_status(link_status);
             if (link_status_ret < 0)
             {
                 std::cout << "read_link_status failed with ret: " << link_status_ret << std::endl;
@@ -170,8 +170,8 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         }
         case DID_4009:
         {
-            char worst_SQI_status = 0;
-            int read_worst_SQI_ret = read_worst_SQI_status(worst_SQI_status);
+            std::uint8_t worst_SQI_status = 0U;
+            std::int32_t read_worst_SQI_ret = read_worst_SQI_status(worst_SQI_status);
             if (read_worst_SQI_ret < 0)
             {
                 std::cout << "read_worst_SQI_status failed with ret: " << read_worst_SQI_ret << std::endl;
@@ -192,8 +192,8 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         }
         case DID_400B:
         {
-            char SQI_status = 0;
-            int read_SQI_ret = read_SQI_status(SQI_status);
+            std::uint8_t SQI_status = 0U;
+            std::int32_t read_SQI_ret = read_SQI_status(SQI_status);
             if (read_SQI_ret < 0)
             {
                 std::cout << "read_SQI_status failed with ret: " << read_SQI_ret << std::endl;
@@ -214,8 +214,8 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         }
         case DID_400C:
         {
-            char master_slave_status = 0;
-            int read_master_slave_ret = read_master_slave_status(master_slave_status);
+            std::uint8_t master_slave_status = 0U;
+            std::int32_t read_master_slave_ret = read_master_slave_status(master_slave_status);
             if (read_master_slave_ret < 0)
             {
                 std::cout << "read_master_slave_status failed with ret: " << read_master_slave_ret << std::endl;
@@ -235,8 +235,8 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         }
         case DID_400D:
         {
-            char test_mode_status = 0;
-            int read_test_mode_ret = read_test_mode_status(test_mode_status);
+            std::uint8_t test_mode_status = 0U;
+            std::int32_t read_test_mode_ret = read_test_mode_status(test_mode_status);
             if (read_test_mode_ret < 0)
             {
                 std::cout << "read_test_mode_status failed with ret: " << read_test_mode_ret << std::endl;
@@ -302,7 +302,7 @@ DiagCustomerDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
 
-    const int result = ipc_request_response(request_msg, response_msg);
+    const std::int32_t result = ipc_request_response(request_msg, response_msg);
     if (result != 0)
     {
         std::cout << "ipc_request_response:" << result << std::endl;
@@ -321,7 +321,7 @@ DiagCustomerDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
             poll_msg.push_back(SID_WRITE_DID);
             poll_msg.push_back(txid);
             response_msg.resize(MAX_RESP_BUFFER_SIZE);
-            int poll_result = ipc_request_response(poll_msg, response_msg);
+            std::int32_t poll_result = ipc_request_response(poll_msg, response_msg);
             std::ignore = poll_result;
             if (response_msg[0] == NRC_78)
             {

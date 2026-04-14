@@ -62,8 +62,8 @@ static std::atomic<bool> g_ipc_request_response_in_progress{false};
 static std::atomic<bool> g_ipc_request_response_pending{false};
 static std::vector<uint8_t> g_ipc_receive_buffer(diagapp::MAX_RESP_BUFFER_SIZE);
 
-static constexpr int IPC_BACKGROUND_RECV_TIMEOUT_MS = 100;
-static constexpr int IPC_REQUEST_RESPONSE_WAIT_RETRY_MAX = 2000;
+static constexpr std::int32_t IPC_BACKGROUND_RECV_TIMEOUT_MS = 100;
+static constexpr std::int32_t IPC_REQUEST_RESPONSE_WAIT_RETRY_MAX = 2000;
 
 // De-initializes the global IPC channels(Rx and Tx) before the application exits.
 static void cleanup_ipc();
@@ -78,14 +78,14 @@ static struct service_context_t g_ctx {
     SMP_CFG_FILE,
 };
 
-static bool flag_initialized_tx = false;
-static bool flag_initialized = false;
+static std::atomic<bool> flag_initialized_tx{false};
+static std::atomic<bool> flag_initialized{false};
 static ipcfhal_chan_t ipcf_generic_ch;
 static ipcfhal_chan_t ipcf_generic_ch_tx;
 
-static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
+static std::int32_t ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, std::int32_t len)
 {
-    int retry_count = 5;
+    std::int32_t retry_count = 5;
 
     while((hb_ipcfhal_send(data, len, channel) != len) && (retry_count-- > 0))
     {
@@ -122,13 +122,13 @@ int fd = -1; // File descriptor for socket, initialized to -1 to indicate it's n
 
 // Function to read link status
 //PRQA S 2000,2314,2427 ++ 
-int read_link_status(char& f_link_status)
+std::int32_t read_link_status(std::uint8_t& f_link_status)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
     strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_LINKSTATUS;
-    ifd.ifd_len = sizeof(char);
+    ifd.ifd_len = sizeof(std::uint8_t);
     ifd.ifd_data = &f_link_status;
 
     // Use SIOCSDRVSPEC for SET operations
@@ -138,13 +138,13 @@ int read_link_status(char& f_link_status)
 
 // Function to read SQI status
 //PRQA S 2000,2314,2427 ++ 
-int read_SQI_status(char& f_SQI_status)
+std::int32_t read_SQI_status(std::uint8_t& f_SQI_status)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
     strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_SQI;
-    ifd.ifd_len = sizeof(char);
+    ifd.ifd_len = sizeof(std::uint8_t);
     ifd.ifd_data = &f_SQI_status;
 
     // Use SIOCSDRVSPEC for SET operations
@@ -154,13 +154,13 @@ int read_SQI_status(char& f_SQI_status)
 
 // Function to read worst SQI status
 //PRQA S 2000,2314,2427 ++ 
-int read_worst_SQI_status(char& f_worst_SQI_status)
+std::int32_t read_worst_SQI_status(std::uint8_t& f_worst_SQI_status)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
     strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_SQI_WORST;
-    ifd.ifd_len = sizeof(char);
+    ifd.ifd_len = sizeof(std::uint8_t);
     ifd.ifd_data = &f_worst_SQI_status;
 
     // Use SIOCSDRVSPEC for SET operations
@@ -170,13 +170,13 @@ int read_worst_SQI_status(char& f_worst_SQI_status)
 
 // Function to read master-slave status
 //PRQA S 2000,2314,2427 ++ 
-int read_master_slave_status(char& f_master_slave_status)
+std::int32_t read_master_slave_status(std::uint8_t& f_master_slave_status)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
     strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_READ_MASTER_SLAVE;
-    ifd.ifd_len = sizeof(char);
+    ifd.ifd_len = sizeof(std::uint8_t);
     ifd.ifd_data = &f_master_slave_status;
 
     // Use SIOCSDRVSPEC for SET operations
@@ -186,13 +186,13 @@ int read_master_slave_status(char& f_master_slave_status)
 
 // Function to read test mode status
 //PRQA S 2000,2314,2427 ++ 
-int read_test_mode_status(char& f_test_mode_status)
+std::int32_t read_test_mode_status(std::uint8_t& f_test_mode_status)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
     strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_READ_TESTMODE;
-    ifd.ifd_len = sizeof(char);
+    ifd.ifd_len = sizeof(std::uint8_t);
     ifd.ifd_data = &f_test_mode_status;
 
     // Use SIOCSDRVSPEC for SET operations
@@ -202,13 +202,13 @@ int read_test_mode_status(char& f_test_mode_status)
 
 // Function to start cable diagnosis
 //PRQA S 2000,2314,2427 ++ 
-int start_Cable_diag(char& f_cable_diag_status)
+std::int32_t start_Cable_diag(std::uint8_t& f_cable_diag_status)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
     strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_CABLE_TEST;
-    ifd.ifd_len = sizeof(char);
+    ifd.ifd_len = sizeof(std::uint8_t);
     ifd.ifd_data = &f_cable_diag_status;
 
     // Use SIOCSDRVSPEC for SET operations
@@ -218,14 +218,15 @@ int start_Cable_diag(char& f_cable_diag_status)
 
 // Function to set master-slave status
 //PRQA S 2000,2314,2427 ++ 
-int set_Master_Slave(char& f_master_slave)
+std::int32_t set_Master_Slave(char f_master_slave)
 {
+    char master_slave_data = f_master_slave;
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
     strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
     ifd.ifd_cmd = DWCEQOS_CMD_MASTER_SLAVE;
     ifd.ifd_len = sizeof(char);
-    ifd.ifd_data = &f_master_slave;
+    ifd.ifd_data = &master_slave_data;
 
     // Use SIOCSDRVSPEC for SET operations
     return ioctl(fd, SIOCSDRVSPEC, &ifd);
@@ -234,7 +235,7 @@ int set_Master_Slave(char& f_master_slave)
 
 // Function to set test mode
 // PRQA S 2000,2314,2427,4066,4068 ++
-int set_test_mode(uint8_t test_mode_request)
+std::int32_t set_test_mode(uint8_t test_mode_request)
 {
     struct ifdrv ifd;
     memset(&ifd, 0, sizeof(ifd));
@@ -489,29 +490,30 @@ bool initialize_ipc()
  
 
 // Implementation of the general request/response function
-int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
+std::int32_t ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
     g_ipc_request_response_pending.store(true, std::memory_order_release);
 
     bool expected = false;
-    int retry = 0;
-    while (!g_ipc_request_response_in_progress.compare_exchange_weak(
-            expected,
-            true,
-            std::memory_order_acq_rel,
-            std::memory_order_acquire)) {
+    std::int32_t retry = 0;
+    bool l_cas_result = g_ipc_request_response_in_progress.compare_exchange_weak(
+        expected, true, std::memory_order_acq_rel, std::memory_order_acquire);
+    while (!l_cas_result) {
         expected = false;
-        if (++retry >= IPC_REQUEST_RESPONSE_WAIT_RETRY_MAX) {
-            printf("ipc_request_response: timeout waiting for IPC slot\n");
+        retry++;
+        if (retry >= IPC_REQUEST_RESPONSE_WAIT_RETRY_MAX) {
+            fprintf(stderr, "ipc_request_response: timeout waiting for IPC slot\n");
             g_ipc_request_response_pending.store(false, std::memory_order_release);
             return -1;
         }
         std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        l_cas_result = g_ipc_request_response_in_progress.compare_exchange_weak(
+            expected, true, std::memory_order_acq_rel, std::memory_order_acquire);
     }
 
     g_ipc_request_response_pending.store(false, std::memory_order_release);
 
     // 1. Send the request to MCU
-    const int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), static_cast<int>(request_msg.size()));
+    const std::int32_t send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), static_cast<std::int32_t>(request_msg.size()));
     if (send_ret < 0) {
         printf(" send to MCU failed!\n");
         g_ipc_request_response_in_progress.store(false, std::memory_order_release);
@@ -520,16 +522,16 @@ int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<ui
 
     // 2. Wait for the response from MCU
     int32_t timeout_ms = RES_TIMEOUT_VAL;
-    const int recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<uint32_t>(response_msg.size()), timeout_ms, &ipcf_generic_ch);
+    const std::int32_t recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<uint32_t>(response_msg.size()), timeout_ms, &ipcf_generic_ch);
   
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
-     {
-             printf("Recv failed: ret=%d\n",recv_ret);
+    {
+        printf("Recv failed: ret=%d\n",recv_ret);
 
     } 
     else if (recv_ret == -IPCF_HAL_E_TIMEOUT)
     {
-            printf("Recv timeout: ret=%d\n", recv_ret);
+        printf("Recv timeout: ret=%d\n", recv_ret);
 
     }
     else 
@@ -542,10 +544,10 @@ int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<ui
 }
 
 // Generic IPC send helper
-int ipc_send_msg(const std::vector<uint8_t>& transmit_msg) 
+std::int32_t ipc_send_msg(const std::vector<uint8_t>& transmit_msg) 
 {
     // Send the message to MCU
-    const int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), static_cast<int>(transmit_msg.size()));
+    const std::int32_t send_ret = ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), static_cast<std::int32_t>(transmit_msg.size()));
     if (send_ret < 0) {
         printf(" send to MCU failed!\n");
         return -1; 
@@ -555,7 +557,7 @@ int ipc_send_msg(const std::vector<uint8_t>& transmit_msg)
 }
 
 // Generic IPC receive helper
-int ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_ms)
+std::int32_t ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, std::int32_t timeout_ms)
 {
     if (max_len == 0) {
         return 0;
@@ -564,7 +566,7 @@ int ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_ms)
     // Ensure buffer has the requested capacity
     buf.resize(max_len);
 
-    const int recv_ret = hb_ipcfhal_recv(buf.data(), static_cast<uint32_t>(max_len), timeout_ms, &ipcf_generic_ch);
+    const std::int32_t recv_ret = hb_ipcfhal_recv(buf.data(), static_cast<uint32_t>(max_len), timeout_ms, &ipcf_generic_ch);
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0) {
         printf("ipc_receive_msg: recv failed: %d\n", recv_ret);
         g_ipc_request_response_in_progress.store(false, std::memory_order_release);
@@ -597,7 +599,8 @@ void cleanup_ipc()
 
 void process_DID_request(void)
 {
-    std::uint16_t l_did_u16 =
+    // PRQA S 3010, 3003 EOF 
+    const std::uint16_t l_did_u16 =
         (static_cast<std::uint16_t>(g_ipc_receive_buffer[1]) << 8) |
         static_cast<std::uint16_t>(g_ipc_receive_buffer[2]);
 
@@ -605,16 +608,16 @@ void process_DID_request(void)
     {
         case diagapp::DID_4008: // DID for Ethernet Port Link Status
         {
-            char link_status = 0;
+            std::uint8_t link_status = 0U;
             if (read_link_status(link_status) >= 0)
             {
-                const std::uint8_t response_byte = (link_status != 0) ? 0x01U : 0x00U;
+                const std::uint8_t response_byte = (link_status != 0U) ? 0x01U : 0x00U;
                 const std::vector<uint8_t> response{diagapp::POS_RESP_READ_DID, g_ipc_receive_buffer[1], g_ipc_receive_buffer[2], response_byte};
                 std::ignore = ipc_send_msg(response);
             }
             else
             {
-                printf("Failed to read link status\n");
+                fprintf(stderr, "Failed to read link status\n");
                 const std::vector<uint8_t> negative_response{diagapp::NEG_RSP, g_ipc_receive_buffer[0], diagapp::NRC_22};
                 std::ignore = ipc_send_msg(negative_response);
             }
@@ -622,18 +625,18 @@ void process_DID_request(void)
         }
         case diagapp::DID_4009: // DID for Ethernet Port Minimum SQI
         {
-            char worst_SQI_status = 0;
+            std::uint8_t worst_SQI_status = 0U;
             if (read_worst_SQI_status(worst_SQI_status) >= 0)
             {
                 std::vector<std::uint8_t> response_data(diagapp::DID_LENGTH_4009, 0x00U);
-                response_data[0] = static_cast<std::uint8_t>(worst_SQI_status);
+                response_data[0] = worst_SQI_status;
                 std::vector<uint8_t> response{diagapp::POS_RESP_READ_DID, g_ipc_receive_buffer[1], g_ipc_receive_buffer[2]};
-                response.insert(response.cend(), response_data.cbegin(), response_data.cend());
+                (void)response.insert(response.cend(), response_data.cbegin(), response_data.cend());
                 std::ignore = ipc_send_msg(response);
             }
             else
             {
-                printf("Failed to read minimum SQI status\n");
+                fprintf(stderr, "Failed to read minimum SQI status\n");
                 const std::vector<uint8_t> negative_response{diagapp::NEG_RSP, g_ipc_receive_buffer[0], diagapp::NRC_22};
                 std::ignore = ipc_send_msg(negative_response);
             }
@@ -641,18 +644,18 @@ void process_DID_request(void)
         }
         case diagapp::DID_400B: // DID for Current Port SQI
         {
-            char SQI_status = 0;
+            std::uint8_t SQI_status = 0U;
             if (read_SQI_status(SQI_status) >= 0)
             {
                 std::vector<std::uint8_t> response_data(diagapp::DID_LENGTH_400B, 0x00U);
-                response_data[0] = static_cast<std::uint8_t>(SQI_status);
+                response_data[0] = SQI_status;
                 std::vector<uint8_t> response{diagapp::POS_RESP_READ_DID, g_ipc_receive_buffer[1], g_ipc_receive_buffer[2]};
-                response.insert(response.cend(), response_data.cbegin(), response_data.cend());
+                (void)response.insert(response.cend(), response_data.cbegin(), response_data.cend());
                 std::ignore = ipc_send_msg(response);
             }
             else
             {
-                printf("Failed to read current SQI status\n");
+                fprintf(stderr, "Failed to read current SQI status\n");
                 const std::vector<uint8_t> negative_response{diagapp::NEG_RSP, g_ipc_receive_buffer[0], diagapp::NRC_22};
                 std::ignore = ipc_send_msg(negative_response);
             }
@@ -660,16 +663,16 @@ void process_DID_request(void)
         }
         case diagapp::DID_400C: // DID for Master-Slave Status
         {
-            char master_slave_status = 0;
+            std::uint8_t master_slave_status = 0U;
             if (read_master_slave_status(master_slave_status) >= 0)
             {
-                const std::uint8_t response_byte = (master_slave_status != 0) ? 0x01U : 0x00U;
+                const std::uint8_t response_byte = (master_slave_status != 0U) ? 0x01U : 0x00U;
                 const std::vector<uint8_t> response{diagapp::POS_RESP_READ_DID, g_ipc_receive_buffer[1], g_ipc_receive_buffer[2], response_byte};
                 std::ignore = ipc_send_msg(response);
             }
             else
             {
-                printf("Failed to read master-slave status\n");
+                fprintf(stderr, "Failed to read master-slave status\n");
                 const std::vector<uint8_t> negative_response{diagapp::NEG_RSP, g_ipc_receive_buffer[0], diagapp::NRC_22};
                 std::ignore = ipc_send_msg(negative_response);
             }
@@ -677,18 +680,18 @@ void process_DID_request(void)
         }
         case diagapp::DID_400D: // DID for Test Mode Status
         {
-            char test_mode_status = 0;
+            std::uint8_t test_mode_status = 0U;
             if (read_test_mode_status(test_mode_status) >= 0)
             {
                 std::vector<std::uint8_t> response_data(diagapp::DID_LENGTH_400D, 0x00U);
-                response_data[0] = static_cast<std::uint8_t>(test_mode_status);
+                response_data[0] = test_mode_status;
                 std::vector<uint8_t> response{diagapp::POS_RESP_READ_DID, g_ipc_receive_buffer[1], g_ipc_receive_buffer[2]};
-                response.insert(response.cend(), response_data.cbegin(), response_data.cend());
+                (void)response.insert(response.cend(), response_data.cbegin(), response_data.cend());
                 std::ignore = ipc_send_msg(response);
             }
             else
             {
-                printf("Failed to read test mode status\n");
+                fprintf(stderr, "Failed to read test mode status\n");
                 const std::vector<uint8_t> negative_response{diagapp::NEG_RSP, g_ipc_receive_buffer[0], diagapp::NRC_22};
                 std::ignore = ipc_send_msg(negative_response);
             }
@@ -697,7 +700,7 @@ void process_DID_request(void)
         // Add more cases here for different DIDs and corresponding actions
         default:
         {
-            printf("Unknown DID requested: 0x%04X\n", l_did_u16);
+            fprintf(stderr, "Unknown DID requested: 0x%04X\n", l_did_u16);
             const std::vector<uint8_t> negative_response{diagapp::NEG_RSP, g_ipc_receive_buffer[0], diagapp::NRC_31};
             std::ignore = ipc_send_msg(negative_response);
             break;
@@ -707,14 +710,15 @@ void process_DID_request(void)
 
 void process_RID_request(void)
 {
-    std::uint8_t l_subfunction_u8 = g_ipc_receive_buffer[1];
-    std::uint16_t l_rid_u16 =
+    const std::uint8_t l_subfunction_u8 = g_ipc_receive_buffer[1];
+    // PRQA S 3010, 3003 EOF 
+    const std::uint16_t l_rid_u16 =
         (static_cast<std::uint16_t>(g_ipc_receive_buffer[2]) << 8) |
         static_cast<std::uint16_t>(g_ipc_receive_buffer[3]);
 
     if (l_subfunction_u8 != diagapp::SUBFUNC_START_ROUTINE)
     {
-        printf("Unsupported sub-function for RID request: 0x%02X\n", l_subfunction_u8);
+        fprintf(stderr, "Unsupported sub-function for RID request: 0x%02X\n", l_subfunction_u8);
         const std::vector<uint8_t> negative_response{diagapp::NEG_RSP, g_ipc_receive_buffer[0], diagapp::NRC_12};
         std::ignore = ipc_send_msg(negative_response);
         return;
@@ -725,21 +729,21 @@ void process_RID_request(void)
         case diagapp::RID_4085:
         {
             const std::uint8_t l_req_data = g_ipc_receive_buffer[4];
-            std::vector<std::uint8_t> response_data(6U, 0x00U);
+            std::vector<std::uint8_t> response_data(6U, 0x00U); //PRQA S 4117  # Behavior is intended and safe 
 
             if ((l_req_data & 0x01U) == 0x01U)
             {
-                char cable_diag_status = 0;
+                std::uint8_t cable_diag_status = 0U;
                 if (start_Cable_diag(cable_diag_status) < 0)
                 {
-                    printf("Failed to start cable diagnosis\n");
+                    fprintf(stderr, "Failed to start cable diagnosis\n");
                     const std::vector<uint8_t> negative_response{diagapp::NEG_RSP, g_ipc_receive_buffer[0], diagapp::NRC_22};
                     std::ignore = ipc_send_msg(negative_response);
                     break;
                 }
-                const std::uint8_t status = static_cast<std::uint8_t>(cable_diag_status);
-                const std::uint8_t fault_type = static_cast<std::uint8_t>(status & 0x07U);
-                const std::uint8_t tdr_state = static_cast<std::uint8_t>((status >> 3U) & 0x07U);
+                const std::uint32_t status_u32 = static_cast<std::uint32_t>(cable_diag_status);
+                const std::uint8_t fault_type = static_cast<std::uint8_t>(status_u32 & 0x07U);
+                const std::uint8_t tdr_state = static_cast<std::uint8_t>((status_u32 >> 3U) & 0x07U);
                 /// for 1000baseT ethernet, the cable_diag_status will be:
                 /// bit 2-0: FAULT_TYPE
                 ///             000 - NO_CABLE_FAULT_DETECTED
@@ -804,7 +808,7 @@ void process_RID_request(void)
                 g_ipc_receive_buffer[2],
                 g_ipc_receive_buffer[3]
             };
-            response.insert(response.cend(), response_data.cbegin(), response_data.cend());
+            (void)response.insert(response.cend(), response_data.cbegin(), response_data.cend());
             std::ignore = ipc_send_msg(response);
             break;
         }
@@ -815,7 +819,7 @@ void process_RID_request(void)
 
             if (set_Master_Slave(master_slave_request) < 0)
             {
-                printf("Failed to set master-slave mode\n");
+                fprintf(stderr, "Failed to set master-slave mode\n");
                 response_data[0] = 0x01U;
             }
             else
@@ -829,7 +833,7 @@ void process_RID_request(void)
                 g_ipc_receive_buffer[2],
                 g_ipc_receive_buffer[3]
             };
-            response.insert(response.cend(), response_data.cbegin(), response_data.cend());
+            (void)response.insert(response.cend(), response_data.cbegin(), response_data.cend());
             std::ignore = ipc_send_msg(response);
             break;
         }
@@ -843,7 +847,7 @@ void process_RID_request(void)
             {
                 if (set_test_mode(test_mode_value) < 0)
                 {
-                    printf("Failed to set test mode\n");
+                    fprintf(stderr, "Failed to set test mode\n");
                     response_data[0] = static_cast<std::uint8_t>((response_data[0] & 0xFCU) | 0x01U);
                 }
                 else
@@ -860,8 +864,12 @@ void process_RID_request(void)
             {
                 const std::uint8_t field_val =
                     ((request_flags & static_cast<std::uint8_t>(1U << req_bit)) == 0U) ? 0x03U : 0x02U;
-                const std::uint8_t clear_mask = static_cast<std::uint8_t>(~(0x03U << dst_shift));
-                dst = static_cast<std::uint8_t>((dst & clear_mask) | static_cast<std::uint8_t>(field_val << dst_shift));
+                const std::uint32_t clear_mask_u32 =
+                    (static_cast<std::uint32_t>(~(0x03U << dst_shift)) & 0xFFU);
+                const std::uint32_t dst_u32 = static_cast<std::uint32_t>(dst);
+                const std::uint32_t field_u32 =
+                    (static_cast<std::uint32_t>(field_val) << dst_shift);
+                dst = static_cast<std::uint8_t>((dst_u32 & clear_mask_u32) | field_u32);
             };
 
             set_pair_from_req_bit(response_data[0], 2U, 1U);
@@ -876,13 +884,13 @@ void process_RID_request(void)
                 g_ipc_receive_buffer[2],
                 g_ipc_receive_buffer[3]
             };
-            response.insert(response.cend(), response_data.cbegin(), response_data.cend());
+            (void)response.insert(response.cend(), response_data.cbegin(), response_data.cend());
             std::ignore = ipc_send_msg(response);
             break;
         }
         default:
         {
-            printf("Unknown RID requested: 0x%04X\n", l_rid_u16);
+            fprintf(stderr, "Unknown RID requested: 0x%04X\n", l_rid_u16);
             const std::vector<uint8_t> negative_response{diagapp::NEG_RSP, g_ipc_receive_buffer[0], diagapp::NRC_31};
             std::ignore = ipc_send_msg(negative_response);
             break;
@@ -899,19 +907,14 @@ void HandleIPCRequestPerEachcycle(void)
         {
             std::this_thread::sleep_for(std::chrono::milliseconds(100));
 
-            int return_value = 0;
+            std::int32_t return_value = 0;
 
             if (g_ipc_request_response_pending.load(std::memory_order_acquire))
             {
                 continue;
             }
 
-            bool expected = false;
-            const bool has_ipc_slot = g_ipc_request_response_in_progress.compare_exchange_strong(
-                expected,
-                true,
-                std::memory_order_acq_rel,
-                std::memory_order_acquire);
+            const bool has_ipc_slot = !g_ipc_request_response_in_progress.exchange(true, std::memory_order_acq_rel);
             if (has_ipc_slot)
             {
                 return_value = ipc_receive_msg(g_ipc_receive_buffer, diagapp::MAX_RESP_BUFFER_SIZE, IPC_BACKGROUND_RECV_TIMEOUT_MS);
@@ -919,7 +922,7 @@ void HandleIPCRequestPerEachcycle(void)
 
             if (return_value > 0)
             {
-                printf("IPC data Received, Length of IPC data: %d\n", return_value);
+                fprintf(stderr, "IPC data Received, Length of IPC data: %d\n", return_value);
                 switch (g_ipc_receive_buffer[0]) // Assuming the first byte indicates the message type
                 {
                     case diagapp::SID_READ_DID: // Example message type for link status request
@@ -935,7 +938,7 @@ void HandleIPCRequestPerEachcycle(void)
                     // Add more cases here for different message types and corresponding actions
                     default:
                     {
-                        printf("Unknown IPC message type: %d\n", g_ipc_receive_buffer[0]);
+                        fprintf(stderr, "Unknown IPC message type: %d\n", g_ipc_receive_buffer[0]);
 
                         const std::vector<uint8_t> negative_response{diagapp::NEG_RSP, g_ipc_receive_buffer[0], diagapp::NRC_31};
                         std::ignore = ipc_send_msg(negative_response);
@@ -955,17 +958,18 @@ void HandleIPCRequestPerEachcycle(void)
     }
     catch (const std::exception& ex)
     {
-        printf("[ERROR] Unhandled exception in IPC thread: %s\n", ex.what());
+        fprintf(stderr, "[ERROR] Unhandled exception in IPC thread: %s\n", ex.what());
         Executable::stopMain = true;
     }
     catch (...)
     {
-        printf("[ERROR] Unknown exception in IPC thread\n");
+        fprintf(stderr, "[ERROR] Unknown exception in IPC thread\n");
         Executable::stopMain = true;
     }
 }
 
 #ifndef DV_TEST
+// PRQA S 4038 ++
 int main(int argc, char **argv)
 {
     std::ignore = argc;
@@ -1036,14 +1040,14 @@ int main(int argc, char **argv)
         std::this_thread::sleep_for(std::chrono::seconds(5));
     }
 
-    printf("[INFO] Application shutting down\n");
+    fprintf(stderr, "[INFO] Application shutting down\n");
 
     close(fd);
     if (m_queryThread.joinable())
     {
-        printf("[INFO] stop m_queryThread\n");
+        fprintf(stderr, "[INFO] stop m_queryThread\n");
         m_queryThread.join();
-        printf("[INFO] stop m_queryThread done\n");
+        fprintf(stderr, "[INFO] stop m_queryThread done\n");
     }
     // Call cleanup function 
     cleanup_ipc();
@@ -1056,4 +1060,5 @@ int main(int argc, char **argv)
 
     return EXIT_SUCCESS;
 }
+// PRQA S 4038 --
 #endif

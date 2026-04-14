@@ -95,22 +95,22 @@ namespace diagapp {
 bool initialize_ipc();
 
 
-int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg);
+std::int32_t ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg);
 
-int ipc_send_msg(const std::vector<uint8_t>& transmit_msg);
+std::int32_t ipc_send_msg(const std::vector<uint8_t>& transmit_msg);
 
 // Receive a message from MCU via IPC. On success returns number of bytes received (>0),
 // returns -IPCF_HAL_E_TIMEOUT on timeout, or a negative error code on failure.
-int ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_ms);
+std::int32_t ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, std::int32_t timeout_ms);
 
-int read_link_status(char& f_link_status);
-int read_SQI_status(char& f_SQI_status);
-int read_worst_SQI_status(char& f_worst_SQI_status);
-int read_master_slave_status(char& f_master_slave_status);
-int read_test_mode_status(char& f_test_mode_status);
-int start_Cable_diag(char& f_cable_diag_status);
-int set_Master_Slave(char& f_master_slave);
-int set_test_mode(uint8_t test_mode_request);
+std::int32_t read_link_status(std::uint8_t& f_link_status);
+std::int32_t read_SQI_status(std::uint8_t& f_SQI_status);
+std::int32_t read_worst_SQI_status(std::uint8_t& f_worst_SQI_status);
+std::int32_t read_master_slave_status(std::uint8_t& f_master_slave_status);
+std::int32_t read_test_mode_status(std::uint8_t& f_test_mode_status);
+std::int32_t start_Cable_diag(std::uint8_t& f_cable_diag_status);
+std::int32_t set_Master_Slave(char f_master_slave);
+std::int32_t set_test_mode(uint8_t test_mode_request);
 
 void process_DID_request(void);
 void process_RID_request(void);
