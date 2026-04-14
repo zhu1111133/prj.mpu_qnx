@@ -33,7 +33,6 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)
 {
-    //std::ignore = sid;
     std::ignore = meta_info;
     std::ignore = cancellation_handler;
 
@@ -45,7 +44,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
     request_msg.push_back(sid);
     request_msg.push_back(request_data[0]);
 
-    int result = ipc_request_response(request_msg, response_msg);
+    std::int32_t result = ipc_request_response(request_msg, response_msg);
     std::vector<uint8_t> response = {};
 
     if(result > 0 && response_msg[0] == NRC_78)
@@ -57,7 +56,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
 
             poll_msg[0] = SID_READ_DTC;
             poll_msg[1] = REPORTSUPPORTEDDTC;
-            int poll_result = ipc_request_response(poll_msg, poll_response);
+            std::int32_t poll_result = ipc_request_response(poll_msg, poll_response);
             if(poll_result > 0)
             {
                 poll_response.resize(static_cast<std::size_t>(poll_result));
@@ -76,17 +75,22 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
             {
                 ara::diag::GenericUDSService::OperationOutput output;
 
-                poll_response.insert(poll_response.begin(), REPORTSUPPORTEDDTC);
-                output.responseData.assign(poll_response.begin() , poll_response.end());
+                static_cast<void>(poll_response.insert(poll_response.begin(), REPORTSUPPORTEDDTC));
+                output.responseData.assign(poll_response.cbegin(), poll_response.cend());
 
                 promise.set_value(output);
+                break;
+            }
+            else
+            {
+                promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
                 break;
             }
         }
     }
     else
     {
-         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
+         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
     }
     return promise.get_future();
 }
