@@ -1423,10 +1423,10 @@
                                 <SHORT-NAME>DIA_0</SHORT-NAME>
                               </SDG-CAPTION>
                               <SD GID="doIpProtocolVersion">2</SD>
-                              <SD GID="ethernetName">vlan2</SD>
+                              <SD GID="ethernetName">dwceqos0</SD>
                               <SD GID="oemSpecificRoutingActivationResponseBytesUsed">true</SD>
                               <SD GID="vin">0</SD>
-                              <SD GID="tcpBufferSize">2097172</SD>
+                              <SD GID="tcpBufferSize">32768</SD>
                               <SDG GID="GenericTpConnection">
                                 <SDG-CAPTION>
                                   <SHORT-NAME>GenericTpConnection_0</SHORT-NAME>
@@ -1470,9 +1470,9 @@
                         </SDGS>
                       </ADMIN-DATA>
                       <EID>2505430597728</EID>
-                      <GID>2505430597680</GID>
+                      <GID>0</GID>
                       <LOGICAL-ADDRESS>4410</LOGICAL-ADDRESS>
-                      <MAX-REQUEST-BYTES>2097172</MAX-REQUEST-BYTES>
+                      <MAX-REQUEST-BYTES>4195304</MAX-REQUEST-BYTES>
                       <NETWORK-INTERFACES>
                         <DO-IP-NETWORK-CONFIGURATION>
                           <MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>0.1</MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>

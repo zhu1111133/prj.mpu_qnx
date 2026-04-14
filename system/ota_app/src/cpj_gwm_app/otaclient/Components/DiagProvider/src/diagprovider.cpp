@@ -75,6 +75,16 @@ inline std::string toString(const bosch::bsw::otaclient::UDS_36_TransmittingData
     out << "data size: " << transmittingData.data.size();
     return out.str();
 }
+
+inline std::string bytesToHex(const bosch::bsw::Vector<bosch::bsw::UInt8>& data)
+{
+    std::ostringstream out{};
+    out << std::hex << std::setfill('0');
+    for (const auto byte : data) {
+        out << std::setw(2) << static_cast<unsigned int>(byte);
+    }
+    return out.str();
+}
 }  // namespace
 
 namespace bosch
@@ -157,7 +167,9 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     registerEventCallback(MsgId::kDiagVehicleStatusCheck,
                           std::bind(&DiagProvider::diagGetVehicleStatusRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagSecurityVerify,
-                          std::bind(&DiagProvider::diagSecurityVerifyRes, this, std::placeholders::_1));
+                          std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagMd5Check,
+                          std::bind(&DiagProvider::diagFileMd5ValidationRes, this, std::placeholders::_1));
 }
 void DiagProvider::startServer()
 {
@@ -805,17 +817,18 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
 {
     STUB;
     if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagVerifyRes* const diagVerifyRes = dynamic_cast<DiagVerifyRes*>(&msg);
-        if (diagVerifyRes != nullptr) {
-            RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType type{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
-            if (!diagVerifyRes->getVerifyResult()) {
+        const DiagSecurityVerifyRes* const diagSecurityVerifyRes = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
+        if (diagSecurityVerifyRes != nullptr) {
+            RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType type{
+                RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
+ 
+            if (diagSecurityVerifyRes->getSecurityVerifyResult() != 
+                DiagSecurityVerifyRes::SecurityVerifyResult::E_SUCCESS) {
                 type = RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::OEMSignatureFails;
             }
-
+ 
             const RID_DD02_SecuritySignatureVerifyStartAck dd02SecuritySignatureVerifyStartAck{type};
             auto pr = safeMapAt(msg.getSeqId());
-            //Promise<RID_DD02_SecuritySignatureVerifyStartAck>* const p = pr.get<Promise<RID_DD02_SecuritySignatureVerifyStartAck>>();
             auto* p = &ara::core::get<ara::core::Promise<RID_DD02_SecuritySignatureVerifyStartAck, ara::core::ErrorCode>>(pr);  
             if (nullptr != p) {
                 p->set_value(dd02SecuritySignatureVerifyStartAck);
@@ -826,13 +839,75 @@ void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
             }
         }
         else {
-            Log_Warn(m_paraRef.log) << "not DiagVerifyRes msg";
+            Log_Warn(m_paraRef.log) << "not DiagSecurityVerifyRes msg";
         }
     }
     else {
         Log_Error(m_paraRef.log) << "msg error";
     }
 }  // namespace otaclient
+
+Future<RID_0211_CRCCheckAck> DiagProvider::diagFileMd5Validation(const Vector<UInt8>& payload,const std::string& filePath)
+{
+    RID_0211_CRCCheckStart ridFF11FileMD5ValidationStart{};
+    std::ignore = ridFF11FileMD5ValidationStart.deserialzeMsg(payload);
+    m_fileMD5ValueDiagReq = Vector<UInt8>(ridFF11FileMD5ValidationStart.fileMD5Value.begin(), ridFF11FileMD5ValidationStart.fileMD5Value.end());
+
+    Log_Debug(m_paraRef.log) << "diagFileMd5Validation";
+
+    Promise<RID_0211_CRCCheckAck> p;
+    Future<RID_0211_CRCCheckAck> f = p.get_future();
+
+    auto msgPtr = std::make_unique<DiagMd5Req>(filePath);
+    const SeqId id = m_event.setMsgId(*msgPtr.get());
+    safeMapEmplace(id, std::move(p));
+    m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
+    f.wait();
+    return f;
+}
+
+void DiagProvider::diagFileMd5ValidationRes(Message& msg)
+{
+    STUB;
+    if (!msg.isError()) {
+        const DiagMd5Res* const diagMd5Res = dynamic_cast<DiagMd5Res*>(&msg);
+        if (diagMd5Res != nullptr) {
+            RID_0211_CRCCheckAck fileMD5ValidationAck{};
+            auto md5Result = diagMd5Res->getMd5Result();
+
+            if (md5Result.empty()) {
+                fileMD5ValidationAck.m_indicates = RID_0211_CRCCheckAck::IndicatesType::Failure;
+            } else {
+                Vector<UInt8> m_md5Value = Vector<UInt8>(md5Result.begin(), md5Result.end());
+
+                String sendMd5Data = bytesToHex(m_md5Value);
+                Log_Info(m_paraRef.log) << "[Diagprovider] diagFileMd5ValidationRes md5 is: " << sendMd5Data;
+
+                if (m_md5Value == m_fileMD5ValueDiagReq) {
+                    fileMD5ValidationAck.m_indicates = RID_0211_CRCCheckAck::IndicatesType::Successful;
+                } else {
+                    fileMD5ValidationAck.m_indicates = RID_0211_CRCCheckAck::IndicatesType::Failure;
+                }
+            }
+
+            auto pr = safeMapAt(msg.getSeqId());
+            auto* p = &ara::core::get<ara::core::Promise<RID_0211_CRCCheckAck, ara::core::ErrorCode>>(pr);
+            if (nullptr != p) {
+                p->set_value(fileMD5ValidationAck);
+                safeMapErase(msg.getSeqId());
+            }
+            else {
+                Log_Error(m_paraRef.log) << "This error will block the Response";
+            }
+        }
+        else {
+            Log_Warn(m_paraRef.log) << "not DiagMd5Res msg";
+        }
+    }
+    else {
+        Log_Error(m_paraRef.log) << "msg error";
+    }
+}
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<SecurityVerifyStartAck> DiagProvider::diagSecurityVerify()
