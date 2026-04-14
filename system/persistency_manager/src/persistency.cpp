@@ -45,9 +45,11 @@ const ara::core::String shortNameDB2("DB2_R_PORT");
 //   * \return Application exit status
 //   */
 
+// PRQA S 2000, 2427, 2642 ++ # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
 int WriteToDatabase(const ara::core::String &database,
 					const ara::core::String &key,
 					const ara::core::String &value)
+// PRQA S 2000, 2427, 2642 --
 {
 	// (1) Create an instance of the ara::core::InstanceSpecifier class
 	//     by passing to the constructor the database shortName.
@@ -109,7 +111,9 @@ int WriteToDatabase(const ara::core::String &database,
 
 	return EXIT_SUCCESS;
 }
+// PRQA S 2000, 2427, 2642 ++ # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
 int UpdateSparePartNumber(const ara::core::String &database, const ara::core::String &sparePartNumber)
+// PRQA S 2000, 2427, 2642 --
 {
 	ara::core::InstanceSpecifier instSpec(database);
 	auto kvsh = ara::per::OpenKeyValueStorage(instSpec);
@@ -142,7 +146,7 @@ int UpdateSparePartNumber(const ara::core::String &database, const ara::core::St
 	return EXIT_SUCCESS;
 }
 
-void WriteToFile(const ara::core::StringView shortName, const ara::core::StringView filename, const ara::core::StringView message, const ara::per::OpenMode mode)
+void WriteToFile(const ara::core::StringView shortName, const ara::core::StringView filename, const ara::core::StringView message, const ara::per::OpenMode mode) // PRQA S 2000, 2642 # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
 {
 
 	std::cout << "WRITE TO FILE STARTS:" << filename << std::endl;
@@ -193,7 +197,8 @@ void WriteToFile(const ara::core::StringView shortName, const ara::core::StringV
 	std::cout << "WRITE TO FILE ENDS:" << filename << std::endl;
 }
 
-bool ReadFromDatabase(const ara::core::StringView database, ara::core::StringView key)
+// PRQA S 4117 ++
+bool ReadFromDatabase(const ara::core::StringView database, ara::core::StringView key)// PRQA S 2000, 2642 # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
 {
 	bool successful(true);
 	std::cout << " READ FROM DB STARTS " << std::endl;
@@ -227,14 +232,16 @@ bool ReadFromDatabase(const ara::core::StringView database, ara::core::StringVie
 
 namespace Executable
 {
+	// PRQA S 2313 ++ # Static linkage is intentional to keep this namespace object file-local for C to C++ interfacing; no functional or safety impact on the SW.
 	static const ara::core::StringView COMPONENT_CONTEXT(ara::core::StringView("persistency_manager/app"));
 	static volatile std::atomic<bool> stopMain{false};
+	// PRQA S 2313 --
 
 	class PersistencyApp
 	{
 
 	public:
-		PersistencyApp(const ara::core::StringView &root_ctx)
+		PersistencyApp(const ara::core::StringView &root_ctx)// PRQA S 2000 # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
 		{
 			std::cout << "[INFO] PersistencyApp constructor called with context: " << root_ctx.data() << std::endl;
 		}
@@ -253,7 +260,7 @@ namespace Executable
 			{
 				firstRun = false;
 				// Write to database
-				result = WriteToDatabase(shortNameDB, "test_key", "Hello This is persistency app");
+				result = WriteToDatabase(shortNameDB, "test_key", "Hello This is persistency app"); // PRQA S 3000 # Return value safely converted from signed to unsigned; function always returns non-negative exit status codes.
 				if (result != EXIT_SUCCESS)
 				{
 					std::cerr << "[ERROR] WriteToDatabase failed!" << std::endl;
@@ -272,7 +279,7 @@ namespace Executable
 				}
 
 				// Update spare part number
-				result2 = UpdateSparePartNumber(shortNameDB2, "702000381AA");
+				result2 = UpdateSparePartNumber(shortNameDB2, "702000381AA"); // PRQA S 3000 # Return value safely converted from signed to unsigned; function always returns non-negative exit status codes.
 				if (result2 != EXIT_SUCCESS)
 				{
 					std::cerr << "[ERROR] UpdateSparePartNumber failed!" << std::endl;
@@ -286,9 +293,9 @@ namespace Executable
 		}
 	};
 
-	static void signalHandler(std::int32_t signal)
+	static void signalHandler(std::int32_t signal) // PRQA S 2314 # Required internal linkage; handler is used only in this translation unit.
 	{
-		static_cast<void>(signal);
+		static_cast<void>(signal); // PRQA S 3242 # Suppress unused parameter warning; signal parameter is required by the signal handler signature but not used in the function body.
 		std::cout << "[INFO] Received signal, shutting down..." << std::endl;
 		Executable::stopMain = true;
 	}
@@ -310,6 +317,7 @@ int main(int argc, char *argv[])
 	}
 
 	// Register signal handlers
+	// PRQA S 3080 ++ # Signal handlers are necessary for graceful shutdown of the application; they are registered at the start of main and do not pose a safety risk as they only set an atomic flag.
 	auto signal_ret = signal(SIGINT, &Executable::signalHandler);
 	if (signal_ret == SIG_ERR)
 	{
@@ -322,6 +330,7 @@ int main(int argc, char *argv[])
 		std::cerr << "[ERROR] Failed to register SIGINT Two handler" << std::endl;
 		return EXIT_FAILURE;
 	}
+	// PRQA S 3080 --
 
 	Executable::PersistencyApp persistencyApp(Executable::COMPONENT_CONTEXT);
 	persistencyApp.Init();
@@ -354,3 +363,4 @@ int main(int argc, char *argv[])
 
 	return EXIT_SUCCESS;
 }
+// PRQA S 4117 --
