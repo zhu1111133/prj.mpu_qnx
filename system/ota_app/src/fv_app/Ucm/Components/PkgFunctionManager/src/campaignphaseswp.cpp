@@ -27,6 +27,7 @@
 #include "ucmpath.hpp"
 #include "commonconst.hpp"
 #include "hashHelper.hpp"
+#include <filesystem>
 
 // PRQA S 2442, 5003 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
@@ -241,7 +242,15 @@ Bool CampaignPhaseSwp::prepareDir() const
     }
     if (swupdate::utl::dirExists(ucmDir)) {
         Log_Info(m_paraRef.log) << ucmDir << " exists, remove it";
-        swupdate::utl::deleteAllFiles(ucmDir);
+        //deleteAllFiles() cannot remove non-empty directory, use std::filesystem::remove_all() instead
+        std::error_code ec;
+        std::filesystem::remove_all(ucmDir.c_str(), ec);
+        // coco begin validated: unit test can not simulate error in filesystem.
+        if (ec) {
+            Log_Error(m_paraRef.log) << "failed to remove dir: " << ucmDir << ", ec=" << ec.message();
+            return false;
+        }
+        // coco end    
     }
     if (!swupdate::utl::createDir(ucmDir)) {
         Log_Error(m_paraRef.log) << "can not create dir " << ucmDir;
