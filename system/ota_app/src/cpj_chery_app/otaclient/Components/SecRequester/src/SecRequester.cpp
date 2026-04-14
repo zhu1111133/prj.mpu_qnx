@@ -26,7 +26,7 @@
 #include "message_diag.hpp"
 
 #define PACKAGE_FILE_PATH "/ota/update.zip"
-#define RSA_PUBKEY_FILE_PATH "/opt/app/ota_app/ota_client/bin/rsa_pubkey.pem"
+#define RSA_PUBKEY_FILE_PATH "/etc/rsa_pubkey.pem"
 #define USE_DIAG_SIGNATURE true
 
 // PRQA S 2442, 5003 EOF 
