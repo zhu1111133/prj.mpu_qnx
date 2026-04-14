@@ -7,6 +7,7 @@
 #include <thread>
 #include <atomic>
 #include <cstdint>
+#include <exception>
 #include <iostream>
 #include "diag_app_read.h"
 #include "diag_app_ipc.h"
@@ -58,7 +59,11 @@
 // It is declared with 'extern' in diag_app_ipc.h to be made visible to other source files.
 std::atomic<bool> g_ipc_is_ready{false};
 static std::atomic<bool> g_ipc_request_response_in_progress{false};
+static std::atomic<bool> g_ipc_request_response_pending{false};
 static std::vector<uint8_t> g_ipc_receive_buffer(diagapp::MAX_RESP_BUFFER_SIZE);
+
+static constexpr int IPC_BACKGROUND_RECV_TIMEOUT_MS = 100;
+static constexpr int IPC_REQUEST_RESPONSE_WAIT_RETRY_MAX = 2000;
 
 // De-initializes the global IPC channels(Rx and Tx) before the application exits.
 static void cleanup_ipc();
@@ -485,22 +490,32 @@ bool initialize_ipc()
 
 // Implementation of the general request/response function
 int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
+    g_ipc_request_response_pending.store(true, std::memory_order_release);
+
     bool expected = false;
-    if (!g_ipc_request_response_in_progress.compare_exchange_strong(
+    int retry = 0;
+    while (!g_ipc_request_response_in_progress.compare_exchange_weak(
             expected,
             true,
             std::memory_order_acq_rel,
             std::memory_order_acquire)) {
-        printf("ipc_request_response: another IPC transaction is in progress\n");
-        return -1;
+        expected = false;
+        if (++retry >= IPC_REQUEST_RESPONSE_WAIT_RETRY_MAX) {
+            printf("ipc_request_response: timeout waiting for IPC slot\n");
+            g_ipc_request_response_pending.store(false, std::memory_order_release);
+            return -1;
+        }
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
-    
+
+    g_ipc_request_response_pending.store(false, std::memory_order_release);
+
     // 1. Send the request to MCU
     const int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg.data(), static_cast<int>(request_msg.size()));
     if (send_ret < 0) {
         printf(" send to MCU failed!\n");
         g_ipc_request_response_in_progress.store(false, std::memory_order_release);
-        return -1; 
+        return -1;
     }
 
     // 2. Wait for the response from MCU
@@ -542,7 +557,6 @@ int ipc_send_msg(const std::vector<uint8_t>& transmit_msg)
 // Generic IPC receive helper
 int ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_ms)
 {
-    g_ipc_request_response_in_progress.store(true, std::memory_order_release);
     if (max_len == 0) {
         return 0;
     }
@@ -554,17 +568,20 @@ int ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_ms)
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0) {
         printf("ipc_receive_msg: recv failed: %d\n", recv_ret);
         g_ipc_request_response_in_progress.store(false, std::memory_order_release);
+        return recv_ret; // Return the error code
     }
 
     if (recv_ret == -IPCF_HAL_E_TIMEOUT) {
-        printf("ipc_receive_msg: recv timeout\n");
+        //printf("ipc_receive_msg: recv timeout\n");
         g_ipc_request_response_in_progress.store(false, std::memory_order_release);
+        return recv_ret; // Return the timeout code
     }
 
     // Success: resize buffer to actual received length
     buf.resize(recv_ret);
     return recv_ret;
 }
+
 void cleanup_ipc()
 {
     printf("Cleaning up IPC channels.\n");
@@ -577,7 +594,6 @@ void cleanup_ipc()
         hb_ipcfhal_deinit(&ipcf_generic_ch_tx);
     }
 }
-
 
 void process_DID_request(void)
 {
@@ -721,8 +737,55 @@ void process_RID_request(void)
                     std::ignore = ipc_send_msg(negative_response);
                     break;
                 }
-
-                response_data[0] = static_cast<std::uint8_t>(cable_diag_status);
+                const std::uint8_t status = static_cast<std::uint8_t>(cable_diag_status);
+                const std::uint8_t fault_type = static_cast<std::uint8_t>(status & 0x07U);
+                const std::uint8_t tdr_state = static_cast<std::uint8_t>((status >> 3U) & 0x07U);
+                /// for 1000baseT ethernet, the cable_diag_status will be:
+                /// bit 2-0: FAULT_TYPE
+                ///             000 - NO_CABLE_FAULT_DETECTED
+                ///             001 - SHORT
+                ///             010 - OPEN
+                ///             011~110 - Reserved
+                ///             111 - NO_ABLE_TO_DETECTED
+                /// bit 5-3: TDR_STATE
+                ///             000 - NO_TST_ONGOING
+                ///             001 - LINK_TEST
+                ///             010 - TDR_CALIBRATION
+                ///             011 - TDR_CABLE_TEST
+                ///             100~101 - Reserved
+                ///             110 - CALCULATING_RESULT
+                ///             111 - Reserved
+                if (tdr_state == 0x00U)
+                {
+                    response_data[0] = 0x03U; // No request to activate cable diagnostics
+                }
+                else if ((tdr_state == 0x01U) || (tdr_state == 0x02U))
+                {
+                    response_data[0] = 0x10U; // cable diagnosis already running
+                }
+                else if (tdr_state == 0x06U)
+                {
+                    if (fault_type == 0x00U)
+                    {
+                        response_data[0] = 0x00U; // no cabling errors detected
+                    }
+                    else if (fault_type == 0x01U)
+                    {
+                        response_data[0] = 0x01U; // short circuit detected
+                    }
+                    else if (fault_type == 0x02U)
+                    {
+                        response_data[0] = 0x02U; // open circuit detected
+                    }
+                    else
+                    {
+                        response_data[0] = 0xFFU; //able diagnosis could not be started, the PHY does not support cable diagnosis or the specified port does not exit
+                    }
+                }
+                else
+                {
+                    response_data[0] = 0xFFU; //able diagnosis could not be started, the PHY does not support cable diagnosis or the specified port does not exit
+                }
             }
             else
             {
@@ -829,58 +892,76 @@ void process_RID_request(void)
 
 void HandleIPCRequestPerEachcycle(void)
 {
-    //std::this_thread::sleep_for(std::chrono::milliseconds(10000));
-    while (Executable::stopMain == false)
+    try
     {
-        std::this_thread::sleep_for(std::chrono::milliseconds(100));
-
-        int return_value = 0;
-
-        bool expected = false;
-        const bool has_ipc_slot = g_ipc_request_response_in_progress.compare_exchange_strong(
-            expected,
-            true,
-            std::memory_order_acq_rel,
-            std::memory_order_acquire);
-        if (has_ipc_slot)
+        //std::this_thread::sleep_for(std::chrono::milliseconds(10000));
+        while (Executable::stopMain == false)
         {
-            return_value = ipc_receive_msg(g_ipc_receive_buffer, diagapp::MAX_RESP_BUFFER_SIZE, RES_TIMEOUT_VAL);
-        }
+            std::this_thread::sleep_for(std::chrono::milliseconds(100));
 
-        if (return_value > 0)
-        {
-            printf("IPC data Received, Length of IPC data: %d\n", return_value);
-            switch (g_ipc_receive_buffer[0]) // Assuming the first byte indicates the message type
+            int return_value = 0;
+
+            if (g_ipc_request_response_pending.load(std::memory_order_acquire))
             {
-                case diagapp::SID_READ_DID: // Example message type for link status request
-                {
-                    process_DID_request(); // Process the DID request and prepare response
-                    break;
-                }
-                case diagapp::SID_ROUTINE_CONTROL: // Example message type for SQI status request
-                {
-                    process_RID_request(); // Process the RID request and prepare response
-                    break;
-                }
-                // Add more cases here for different message types and corresponding actions
-                default:
-                {
-                    printf("Unknown IPC message type: %d\n", g_ipc_receive_buffer[0]);
-
-                    const std::vector<uint8_t> negative_response{diagapp::NEG_RSP, g_ipc_receive_buffer[0], diagapp::NRC_31};
-                    std::ignore = ipc_send_msg(negative_response);
-                    break;
-                }
+                continue;
             }
-        }
-        else
-        {
-            /// Handle the case where no data is received or an error occurred
+
+            bool expected = false;
+            const bool has_ipc_slot = g_ipc_request_response_in_progress.compare_exchange_strong(
+                expected,
+                true,
+                std::memory_order_acq_rel,
+                std::memory_order_acquire);
             if (has_ipc_slot)
             {
-                g_ipc_request_response_in_progress.store(false, std::memory_order_release);
+                return_value = ipc_receive_msg(g_ipc_receive_buffer, diagapp::MAX_RESP_BUFFER_SIZE, IPC_BACKGROUND_RECV_TIMEOUT_MS);
+            }
+
+            if (return_value > 0)
+            {
+                printf("IPC data Received, Length of IPC data: %d\n", return_value);
+                switch (g_ipc_receive_buffer[0]) // Assuming the first byte indicates the message type
+                {
+                    case diagapp::SID_READ_DID: // Example message type for link status request
+                    {
+                        process_DID_request(); // Process the DID request and prepare response
+                        break;
+                    }
+                    case diagapp::SID_ROUTINE_CONTROL: // Example message type for SQI status request
+                    {
+                        process_RID_request(); // Process the RID request and prepare response
+                        break;
+                    }
+                    // Add more cases here for different message types and corresponding actions
+                    default:
+                    {
+                        printf("Unknown IPC message type: %d\n", g_ipc_receive_buffer[0]);
+
+                        const std::vector<uint8_t> negative_response{diagapp::NEG_RSP, g_ipc_receive_buffer[0], diagapp::NRC_31};
+                        std::ignore = ipc_send_msg(negative_response);
+                        break;
+                    }
+                }
+            }
+            else
+            {
+                /// Handle the case where no data is received or an error occurred
+                if (has_ipc_slot)
+                {
+                    g_ipc_request_response_in_progress.store(false, std::memory_order_release);
+                }
             }
         }
+    }
+    catch (const std::exception& ex)
+    {
+        printf("[ERROR] Unhandled exception in IPC thread: %s\n", ex.what());
+        Executable::stopMain = true;
+    }
+    catch (...)
+    {
+        printf("[ERROR] Unknown exception in IPC thread\n");
+        Executable::stopMain = true;
     }
 }
 
@@ -946,6 +1027,7 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
+    std::cout << "[INFO] start thread for IPC request handling" << std::endl;
     std::thread m_queryThread(HandleIPCRequestPerEachcycle);
 
     while (Executable::stopMain == false)
