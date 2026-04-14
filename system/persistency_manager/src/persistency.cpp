@@ -301,9 +301,9 @@ namespace Executable
 	}
 } // namespace Executable
 
+// PRQA S 4038 ++ # Suppress unused parameter warnings for argc and argv, as they are not used in this application but are required by the main function signature.
 int main(int argc, char *argv[])
 {
-
 	std::ignore = argc;
 	std::ignore = argv;
 
@@ -363,4 +363,4 @@ int main(int argc, char *argv[])
 
 	return EXIT_SUCCESS;
 }
-// PRQA S 4117 --
+// PRQA S 4117, 4038 --
