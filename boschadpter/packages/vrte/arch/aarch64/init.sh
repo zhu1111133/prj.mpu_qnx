@@ -57,6 +57,30 @@ else
     fi
 fi
 
+# VLAN list
+vlans="
+62 192.168.62.11 4
+"
+
+echo "$vlans" | while read vlanid ip pcp; do
+  [ -z "$vlanid" ] && continue
+
+  iface="vlan${vlanid}"
+
+  echo "Configuring $iface (VLAN $vlanid, IP $ip, PCP $pcp)..."
+  ifconfig $iface create
+  ifconfig $iface vlan $vlanid vlandev dwceqos0
+  ifconfig $iface vlanpcp $pcp
+  ifconfig $iface $ip/24 up
+done
+
+sleep 2
+
+arp -s 192.168.62.31 02:51:52:00:00:1F
+arp -s 192.168.62.32 02:51:52:00:00:20
+
+pfctl -d
+
 # BSW APP initialization
 echo "BSW: App initialization"
 
