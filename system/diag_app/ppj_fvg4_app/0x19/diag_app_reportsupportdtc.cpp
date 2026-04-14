@@ -58,22 +58,27 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
             poll_msg[0] = SID_READ_DTC;
             poll_msg[1] = REPORTSUPPORTEDDTC;
             int poll_result = ipc_request_response(poll_msg, poll_response);
-            std::ignore = poll_result;
+            if(poll_result > 0)
+            {
+                poll_response.resize(static_cast<std::size_t>(poll_result));
+            }
   
-            if(poll_response[0] == NRC_78)
+            if((poll_result > 0) && (poll_response[0] == NRC_78))
             {
                 std::this_thread::sleep_for(std::chrono::milliseconds(10));
             }
-            else if(poll_response[0] == POS_RESP_READ_DTC)
-            {
-                ara::diag::GenericUDSService::OperationOutput output;
-                output.responseData = poll_response;
-                promise.set_value(output);
-                break;
-            }
-            else if(poll_response[0] == NRC_CONDITIONS_NOT_CORRECT)
+            else if((poll_result > 0) && (poll_response[0] == NRC_CONDITIONS_NOT_CORRECT))
             {
                 promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+                break;
+            }
+            else if(poll_result > 0)
+            {
+                ara::diag::GenericUDSService::OperationOutput output;
+
+                output.responseData.assign(poll_response.begin() + 1, poll_response.end());
+
+                promise.set_value(output);
                 break;
             }
         }
