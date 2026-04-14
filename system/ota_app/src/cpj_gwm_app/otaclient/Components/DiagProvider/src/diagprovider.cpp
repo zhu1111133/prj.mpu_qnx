@@ -878,7 +878,7 @@ void DiagProvider::diagFileMd5ValidationRes(Message& msg)
             if (md5Result.empty()) {
                 fileMD5ValidationAck.m_indicates = RID_0211_CRCCheckAck::IndicatesType::Failure;
             } else {
-                Vector<UInt8> m_md5Value = Vector<UInt8>(md5Result.begin(), md5Result.end());
+                const Vector<UInt8> m_md5Value(md5Result.begin(), md5Result.end());
 
                 String sendMd5Data = bytesToHex(m_md5Value);
                 Log_Info(m_paraRef.log) << "[Diagprovider] diagFileMd5ValidationRes md5 is: " << sendMd5Data;
@@ -891,7 +891,7 @@ void DiagProvider::diagFileMd5ValidationRes(Message& msg)
             }
 
             auto pr = safeMapAt(msg.getSeqId());
-            auto* p = &ara::core::get<ara::core::Promise<RID_0211_CRCCheckAck, ara::core::ErrorCode>>(pr);
+            const auto* p = &ara::core::get<ara::core::Promise<RID_0211_CRCCheckAck, ara::core::ErrorCode>>(pr);
             if (nullptr != p) {
                 p->set_value(fileMD5ValidationAck);
                 safeMapErase(msg.getSeqId());
