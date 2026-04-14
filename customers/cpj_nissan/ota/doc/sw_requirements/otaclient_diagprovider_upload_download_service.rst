@@ -6,7 +6,7 @@ OTA DIA Upload download - 34/36/37/38
 The following chapter describes all requirements for `OTA dia upload download service`.
 
 .. req-sw:: Functionality of diagprovider - diagnostic service - $34
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_01
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_01
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -32,7 +32,7 @@ The following chapter describes all requirements for `OTA dia upload download se
          03 - maxNumberOfBlockLength = [data#1 ... data#4] = 0x00-0xFF ... 0x00-0xFF
 
 .. req-sw:: Functionality of diagprovider - diagnostic service - $36
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_02
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_02
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -58,7 +58,7 @@ The following chapter describes all requirements for `OTA dia upload download se
          02 - block index (xx)      
 
 .. req-sw:: Functionality of diagprovider - diagnostic service - $37
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_03
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_03
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -85,7 +85,7 @@ The following chapter describes all requirements for `OTA dia upload download se
          01 - Response SID (77)
 
 .. req-sw:: Functionality of diagprovider - diagnostic service - $38
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_04
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_04
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -104,7 +104,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    
 
 .. req-sw:: Functionality of diagprovider - diagnostic service - $38 - Mode 0x01
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_05
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_05
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -157,7 +157,7 @@ The following chapter describes all requirements for `OTA dia upload download se
 
             
 .. req-sw:: Functionality of diagprovider - diagnostic service - $38 - Mode 0x03
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_06
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_06
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -210,7 +210,7 @@ The following chapter describes all requirements for `OTA dia upload download se
 
 
 .. req-sw:: Functionality of diagprovider - diagnostic service - $38 - Mode 0x06
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_07
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_07
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No

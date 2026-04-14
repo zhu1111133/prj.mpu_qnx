@@ -10,7 +10,7 @@ The following chapter describes all requirements for `OTA dia session control re
    For first release, the session change will give response directly without any session dependence check.
 
 .. req-sw:: Diagnostic Session Control service - Program session
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_SESSION_CONTROL_01
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_SESSION_CONTROL_01
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -55,7 +55,7 @@ The following chapter describes all requirements for `OTA dia session control re
                RV = 0x01F4
 
 .. req-sw:: Diagnostic Session Control - Subfunction Not supported
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_SESSION_CONTROL_02
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_SESSION_CONTROL_02
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -77,7 +77,7 @@ The following chapter describes all requirements for `OTA dia session control re
 
 
 .. req-sw:: Diagnostic Session Control - Invalid Length NRC
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_SESSION_CONTROL_03
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_SESSION_CONTROL_03
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -100,7 +100,7 @@ The following chapter describes all requirements for `OTA dia session control re
 
 
 .. req-sw:: Diagnostic Session Control - Invalid Length NRC
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_SESSION_CONTROL_04
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_SESSION_CONTROL_04
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
