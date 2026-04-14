@@ -19,18 +19,22 @@
 
 #include <chrono>
 #include <thread>
+// PRQA S 1060 ++ # The header files included in this file are necessary for the implementation of the persistency manager application.
 #include <cstdlib>
 #include <iostream>
 #include <stdlib.h>
 #include <unistd.h>
 #include <signal.h>
+// PRQA S 1060 --
 
 using namespace ara::per;
 
 // database and file access short names
+// PRQA S 2300 ++ # Intended to use as global variables for simplicity, as they are used across multiple functions in this file.
 const ara::core::String shortNameDB("DB1_R_PORT");
 const ara::core::String shortNameF("File_R_Port");
 const ara::core::String shortNameDB2("DB2_R_PORT");
+// PRQA S 2300 --
 
 // /** \name WriteToDatabase
 //   *
