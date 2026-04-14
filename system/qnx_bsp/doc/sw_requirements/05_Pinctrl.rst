@@ -13,7 +13,7 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_status: Submitted
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    Pinctrl component include pin mux and pin conf configuration, which input from PinMultiplexing table.
@@ -28,9 +28,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    CAM_PINT          MUX_Reg_Addr:0x25009060  Cfg_Reg_Addr:0x25008010  1B_B0[B1] MUX:3 Cfg:0x12  1B_B0[B2] MUX:3 Cfg:0x14  2B_B[B0] MUX:3 Cfg:0x12  2B_B[B1] MUX:3 Cfg:0x12  2B_B[B2] MUX:3 Cfg:0x14
@@ -41,9 +43,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    SENSOR4_ERR          MUX_Reg_Addr:0x25009064  Cfg_Reg_Addr:0x25008014  1B_B0[B1] MUX:1 Cfg:0x14  1B_B0[B2] MUX:1 Cfg:0x14  2B_B[B0] MUX:1 Cfg:0x14  2B_B[B1] MUX:1 Cfg:0x14  2B_B[B2] MUX:1 Cfg:0x14
@@ -54,9 +58,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    SENSOR5_ERR          MUX_Reg_Addr:0x25009068  Cfg_Reg_Addr:0x25008018  1B_B0[B1] MUX:1 Cfg:0x14  1B_B0[B2] MUX:1 Cfg:0x14  2B_B[B0] MUX:1 Cfg:0x14  2B_B[B1] MUX:1 Cfg:0x14  2B_B[B2] MUX:1 Cfg:0x14
@@ -67,9 +73,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    I2C0_SCL          MUX_Reg_Addr:0x2500906c  Cfg_Reg_Addr:0x2500801c  1B_B0[B1] MUX:0 Cfg:0x14  1B_B0[B2] MUX:0 Cfg:0x14  2B_B[B0] MUX:0 Cfg:0x14  2B_B[B1] MUX:0 Cfg:0x14  2B_B[B2] MUX:0 Cfg:0x14
@@ -80,9 +88,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    I2C0_SDA          MUX_Reg_Addr:0x25009070  Cfg_Reg_Addr:0x25008020  1B_B0[B1] MUX:0 Cfg:0x14  1B_B0[B2] MUX:0 Cfg:0x14  2B_B[B0] MUX:0 Cfg:0x14  2B_B[B1] MUX:0 Cfg:0x14  2B_B[B2] MUX:0 Cfg:0x14
@@ -93,9 +103,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    I2C1_SCL          MUX_Reg_Addr:0x25009074  Cfg_Reg_Addr:0x25008024  1B_B0[B1] MUX:0 Cfg:0x14  1B_B0[B2] MUX:0 Cfg:0x14  2B_B[B0] MUX:0 Cfg:0x14  2B_B[B1] MUX:0 Cfg:0x14  2B_B[B2] MUX:0 Cfg:0x14
@@ -106,9 +118,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    I2C1_SDA          MUX_Reg_Addr:0x25009078  Cfg_Reg_Addr:0x25008028  1B_B0[B1] MUX:0 Cfg:0x14  1B_B0[B2] MUX:0 Cfg:0x14  2B_B[B0] MUX:0 Cfg:0x14  2B_B[B1] MUX:0 Cfg:0x14  2B_B[B2] MUX:0 Cfg:0x14
@@ -119,9 +133,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    SPI0_CSN0          MUX_Reg_Addr:0x2500907c  Cfg_Reg_Addr:0x2500802c  1B_B0[B1] MUX:3 Cfg:0x32  1B_B0[B2] MUX:3 Cfg:0x32  2B_B[B0] MUX:3 Cfg:0x12  2B_B[B1] MUX:3 Cfg:0x12  2B_B[B2] MUX:3 Cfg:0x52
@@ -132,9 +148,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    SPI0_CSN1          MUX_Reg_Addr:0x25009080  Cfg_Reg_Addr:0x25008030  1B_B0[B1] MUX:1 Cfg:0x14  1B_B0[B2] MUX:3 Cfg:0x32  2B_B[B0] MUX:3 Cfg:0x52  2B_B[B1] MUX:3 Cfg:0x52  2B_B[B2] MUX:3 Cfg:0x52
@@ -145,9 +163,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    SPI0_SCLK          MUX_Reg_Addr:0x25009084  Cfg_Reg_Addr:0x25008034  1B_B0[B1] MUX:3 Cfg:0x52  1B_B0[B2] MUX:3 Cfg:0x12  2B_B[B0] MUX:3 Cfg:0x52  2B_B[B1] MUX:3 Cfg:0x52  2B_B[B2] MUX:3 Cfg:0x52
@@ -158,9 +178,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    SPI0_MOSI          MUX_Reg_Addr:0x25009088  Cfg_Reg_Addr:0x25008038  1B_B0[B1] MUX:3 Cfg:0x12  1B_B0[B2] MUX:3 Cfg:0x12  2B_B[B0] MUX:3 Cfg:0x12  2B_B[B1] MUX:3 Cfg:0x12  2B_B[B2] MUX:3 Cfg:0x12
@@ -171,9 +193,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    SPI0_MISO          MUX_Reg_Addr:0x2500908c  Cfg_Reg_Addr:0x2500803c  1B_B0[B1] MUX:3 Cfg:0x12  1B_B0[B2] MUX:3 Cfg:0x12  2B_B[B0] MUX:3 Cfg:0x52  2B_B[B1] MUX:3 Cfg:0x52  2B_B[B2] MUX:3 Cfg:0x52
@@ -184,9 +208,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    I2C3_SCL          MUX_Reg_Addr:0x25009090  Cfg_Reg_Addr:0x25008040  1B_B0[B1] MUX:2 Cfg:0x12  1B_B0[B2] MUX:2 Cfg:0x12  2B_B[B0] MUX:2 Cfg:0x12  2B_B[B1] MUX:2 Cfg:0x12  2B_B[B2] MUX:2 Cfg:0x12
@@ -197,9 +223,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    I2C3_SDA          MUX_Reg_Addr:0x25009094  Cfg_Reg_Addr:0x25008044  1B_B0[B1] MUX:2 Cfg:0x12  1B_B0[B2] MUX:2 Cfg:0x12  2B_B[B0] MUX:2 Cfg:0x12  2B_B[B1] MUX:2 Cfg:0x12  2B_B[B2] MUX:2 Cfg:0x12
@@ -210,9 +238,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    SPI1_CSN0          MUX_Reg_Addr:0x25009098  Cfg_Reg_Addr:0x25008048  1B_B0[B1] MUX:2 Cfg:0x12  1B_B0[B2] MUX:2 Cfg:0x12  2B_B[B0] MUX:2 Cfg:0x12  2B_B[B1] MUX:2 Cfg:0x12  2B_B[B2] MUX:2 Cfg:0x12
@@ -223,9 +253,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    SPI1_CSN1          MUX_Reg_Addr:0x2500909c  Cfg_Reg_Addr:0x2500804c  1B_B0[B1] MUX:2 Cfg:0x12  1B_B0[B2] MUX:2 Cfg:0x12  2B_B[B0] MUX:2 Cfg:0x12  2B_B[B1] MUX:2 Cfg:0x12  2B_B[B2] MUX:2 Cfg:0x12
@@ -236,9 +268,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    SPI1_SCLK          MUX_Reg_Addr:0x250090a0  Cfg_Reg_Addr:0x25008050  1B_B0[B1] MUX:2 Cfg:0x12  1B_B0[B2] MUX:2 Cfg:0x12  2B_B[B0] MUX:2 Cfg:0x12  2B_B[B1] MUX:2 Cfg:0x12  2B_B[B2] MUX:2 Cfg:0x12
@@ -249,9 +283,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    SPI1_MOSI          MUX_Reg_Addr:0x250090a4  Cfg_Reg_Addr:0x25008054  1B_B0[B1] MUX:2 Cfg:0x12  1B_B0[B2] MUX:2 Cfg:0x12  2B_B[B0] MUX:2 Cfg:0x12  2B_B[B1] MUX:2 Cfg:0x12  2B_B[B2] MUX:2 Cfg:0x12
@@ -262,9 +298,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    SPI1_MISO          MUX_Reg_Addr:0x250090a8  Cfg_Reg_Addr:0x25008058  1B_B0[B1] MUX:2 Cfg:0x12  1B_B0[B2] MUX:2 Cfg:0x12  2B_B[B0] MUX:2 Cfg:0x12  2B_B[B1] MUX:2 Cfg:0x12  2B_B[B2] MUX:2 Cfg:0x12
@@ -275,9 +313,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    QSPI_HOLD_IO3          MUX_Reg_Addr:0x250090ac  Cfg_Reg_Addr:0x2500805c  1B_B0[B1] MUX:2 Cfg:0x38  1B_B0[B2] MUX:2 Cfg:0x32  2B_B[B0] MUX:2 Cfg:0x38  2B_B[B1] MUX:2 Cfg:0x38  2B_B[B2] MUX:2 Cfg:0x32
@@ -288,9 +328,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    QSPI_SCK          MUX_Reg_Addr:0x250090b0  Cfg_Reg_Addr:0x25008060  1B_B0[B1] MUX:2 Cfg:0x18  1B_B0[B2] MUX:2 Cfg:0x12  2B_B[B0] MUX:2 Cfg:0x18  2B_B[B1] MUX:2 Cfg:0x18  2B_B[B2] MUX:2 Cfg:0x12
@@ -301,9 +343,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    QSPI_SO_IO1          MUX_Reg_Addr:0x250090b4  Cfg_Reg_Addr:0x25008064  1B_B0[B1] MUX:2 Cfg:0x18  1B_B0[B2] MUX:2 Cfg:0x12  2B_B[B0] MUX:2 Cfg:0x18  2B_B[B1] MUX:2 Cfg:0x18  2B_B[B2] MUX:2 Cfg:0x12
@@ -314,9 +358,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    QSPI_SI_IO0          MUX_Reg_Addr:0x250090b8  Cfg_Reg_Addr:0x25008068  1B_B0[B1] MUX:2 Cfg:0x18  1B_B0[B2] MUX:2 Cfg:0x12  2B_B[B0] MUX:2 Cfg:0x18  2B_B[B1] MUX:2 Cfg:0x18  2B_B[B2] MUX:2 Cfg:0x12
@@ -327,9 +373,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    QSPI_CSN          MUX_Reg_Addr:0x250090bc  Cfg_Reg_Addr:0x2500806c  1B_B0[B1] MUX:2 Cfg:0x18  1B_B0[B2] MUX:2 Cfg:0x12  2B_B[B0] MUX:2 Cfg:0x18  2B_B[B1] MUX:2 Cfg:0x18  2B_B[B2] MUX:2 Cfg:0x12
@@ -340,9 +388,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    QSPI_WP_IO2          MUX_Reg_Addr:0x250090c0  Cfg_Reg_Addr:0x25008070  1B_B0[B1] MUX:2 Cfg:0x18  1B_B0[B2] MUX:2 Cfg:0x12  2B_B[B0] MUX:2 Cfg:0x18  2B_B[B1] MUX:2 Cfg:0x18  2B_B[B2] MUX:2 Cfg:0x12
@@ -353,9 +403,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    XTALO1_25M          MUX_Reg_Addr:0x250090c4  Cfg_Reg_Addr:0x25008074  1B_B0[B1] MUX:2 Cfg:0x18  1B_B0[B2] MUX:2 Cfg:0x12  2B_B[B0] MUX:2 Cfg:0x18  2B_B[B1] MUX:2 Cfg:0x18  2B_B[B2] MUX:2 Cfg:0x12
@@ -366,9 +418,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMMC_DATA4          MUX_Reg_Addr:0x250090c8  Cfg_Reg_Addr:0x25008078  1B_B0[B1] MUX:0 Cfg:0x14  1B_B0[B2] MUX:0 Cfg:0x16  2B_B[B0] MUX:0 Cfg:0x14  2B_B[B1] MUX:0 Cfg:0x15  2B_B[B2] MUX:0 Cfg:0x15
@@ -379,9 +433,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMMC_DATA5          MUX_Reg_Addr:0x250090cc  Cfg_Reg_Addr:0x2500807c  1B_B0[B1] MUX:0 Cfg:0x14  1B_B0[B2] MUX:0 Cfg:0x16  2B_B[B0] MUX:0 Cfg:0x14  2B_B[B1] MUX:0 Cfg:0x15  2B_B[B2] MUX:0 Cfg:0x15
@@ -392,9 +448,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMMC_DATA6          MUX_Reg_Addr:0x250090d0  Cfg_Reg_Addr:0x25008080  1B_B0[B1] MUX:0 Cfg:0x14  1B_B0[B2] MUX:0 Cfg:0x16  2B_B[B0] MUX:0 Cfg:0x14  2B_B[B1] MUX:0 Cfg:0x15  2B_B[B2] MUX:0 Cfg:0x15
@@ -405,9 +463,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMMC_DATA7          MUX_Reg_Addr:0x250090d4  Cfg_Reg_Addr:0x25008084  1B_B0[B1] MUX:0 Cfg:0x14  1B_B0[B2] MUX:0 Cfg:0x16  2B_B[B0] MUX:0 Cfg:0x14  2B_B[B1] MUX:0 Cfg:0x15  2B_B[B2] MUX:0 Cfg:0x15
@@ -418,9 +478,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMMC_STRB          MUX_Reg_Addr:0x250090d8  Cfg_Reg_Addr:0x25008088  1B_B0[B1] MUX:0 Cfg:0x14  1B_B0[B2] MUX:0 Cfg:0x16  2B_B[B0] MUX:0 Cfg:0x14  2B_B[B1] MUX:0 Cfg:0x15  2B_B[B2] MUX:0 Cfg:0x15
@@ -431,9 +493,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMMC_CLK          MUX_Reg_Addr:0x250090dc  Cfg_Reg_Addr:0x2500808c  1B_B0[B1] MUX:0 Cfg:0x14  1B_B0[B2] MUX:0 Cfg:0x16  2B_B[B0] MUX:0 Cfg:0x14  2B_B[B1] MUX:0 Cfg:0x15  2B_B[B2] MUX:0 Cfg:0x15
@@ -444,9 +508,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMMC_CMD          MUX_Reg_Addr:0x250090e0  Cfg_Reg_Addr:0x25008090  1B_B0[B1] MUX:0 Cfg:0x14  1B_B0[B2] MUX:0 Cfg:0x16  2B_B[B0] MUX:0 Cfg:0x14  2B_B[B1] MUX:0 Cfg:0x15  2B_B[B2] MUX:0 Cfg:0x15
@@ -457,9 +523,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMMC_DATA0          MUX_Reg_Addr:0x250090e4  Cfg_Reg_Addr:0x25008094  1B_B0[B1] MUX:0 Cfg:0x14  1B_B0[B2] MUX:0 Cfg:0x16  2B_B[B0] MUX:0 Cfg:0x14  2B_B[B1] MUX:0 Cfg:0x15  2B_B[B2] MUX:0 Cfg:0x15
@@ -470,9 +538,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMMC_DATA1          MUX_Reg_Addr:0x250090e8  Cfg_Reg_Addr:0x25008098  1B_B0[B1] MUX:0 Cfg:0x14  1B_B0[B2] MUX:0 Cfg:0x16  2B_B[B0] MUX:0 Cfg:0x14  2B_B[B1] MUX:0 Cfg:0x15  2B_B[B2] MUX:0 Cfg:0x15
@@ -483,9 +553,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMMC_DATA2          MUX_Reg_Addr:0x250090ec  Cfg_Reg_Addr:0x2500809c  1B_B0[B1] MUX:0 Cfg:0x14  1B_B0[B2] MUX:0 Cfg:0x16  2B_B[B0] MUX:0 Cfg:0x14  2B_B[B1] MUX:0 Cfg:0x15  2B_B[B2] MUX:0 Cfg:0x15
@@ -496,9 +568,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMMC_DATA3          MUX_Reg_Addr:0x250090f0  Cfg_Reg_Addr:0x250080a0  1B_B0[B1] MUX:0 Cfg:0x14  1B_B0[B2] MUX:0 Cfg:0x16  2B_B[B0] MUX:0 Cfg:0x14  2B_B[B1] MUX:0 Cfg:0x15  2B_B[B2] MUX:0 Cfg:0x15
@@ -509,9 +583,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMAC0_TX_EN          MUX_Reg_Addr:0x250090f4  Cfg_Reg_Addr:0x250080a4  1B_B0[B1] MUX:0 Cfg:0x18  1B_B0[B2] MUX:0 Cfg:0x18  2B_B[B0] MUX:0 Cfg:0x18  2B_B[B1] MUX:0 Cfg:0x18  2B_B[B2] MUX:0 Cfg:0x12
@@ -522,9 +598,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMAC0_TX_D3          MUX_Reg_Addr:0x250090f8  Cfg_Reg_Addr:0x250080a8  1B_B0[B1] MUX:0 Cfg:0x18  1B_B0[B2] MUX:0 Cfg:0x18  2B_B[B0] MUX:0 Cfg:0x18  2B_B[B1] MUX:0 Cfg:0x18  2B_B[B2] MUX:0 Cfg:0x12
@@ -535,9 +613,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMAC0_TX_D2          MUX_Reg_Addr:0x250090fc  Cfg_Reg_Addr:0x250080ac  1B_B0[B1] MUX:0 Cfg:0x18  1B_B0[B2] MUX:0 Cfg:0x18  2B_B[B0] MUX:0 Cfg:0x18  2B_B[B1] MUX:0 Cfg:0x18  2B_B[B2] MUX:0 Cfg:0x12
@@ -548,9 +628,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMAC0_TX_CLK          MUX_Reg_Addr:0x25009100  Cfg_Reg_Addr:0x250080b0  1B_B0[B1] MUX:0 Cfg:0x18  1B_B0[B2] MUX:0 Cfg:0x18  2B_B[B0] MUX:0 Cfg:0x18  2B_B[B1] MUX:0 Cfg:0x18  2B_B[B2] MUX:0 Cfg:0x12
@@ -561,9 +643,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMAC0_TX_D1          MUX_Reg_Addr:0x25009104  Cfg_Reg_Addr:0x250080b4  1B_B0[B1] MUX:0 Cfg:0x18  1B_B0[B2] MUX:0 Cfg:0x18  2B_B[B0] MUX:0 Cfg:0x18  2B_B[B1] MUX:0 Cfg:0x18  2B_B[B2] MUX:0 Cfg:0x12
@@ -574,9 +658,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMAC0_TX_D0          MUX_Reg_Addr:0x25009108  Cfg_Reg_Addr:0x250080b8  1B_B0[B1] MUX:0 Cfg:0x18  1B_B0[B2] MUX:0 Cfg:0x18  2B_B[B0] MUX:0 Cfg:0x18  2B_B[B1] MUX:0 Cfg:0x18  2B_B[B2] MUX:0 Cfg:0x12
@@ -587,9 +673,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMAC0_RX_CLK          MUX_Reg_Addr:0x2500910c  Cfg_Reg_Addr:0x250080bc  1B_B0[B1] MUX:0 Cfg:0x11  1B_B0[B2] MUX:0 Cfg:0x18  2B_B[B0] MUX:0 Cfg:0x11  2B_B[B1] MUX:0 Cfg:0x11  2B_B[B2] MUX:0 Cfg:0x12
@@ -600,9 +688,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMAC0_RX_DV          MUX_Reg_Addr:0x25009110  Cfg_Reg_Addr:0x250080c0  1B_B0[B1] MUX:0 Cfg:0x12  1B_B0[B2] MUX:0 Cfg:0x12  2B_B[B0] MUX:0 Cfg:0x12  2B_B[B1] MUX:0 Cfg:0x12  2B_B[B2] MUX:0 Cfg:0x12
@@ -613,9 +703,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMAC0_RX_D3          MUX_Reg_Addr:0x25009114  Cfg_Reg_Addr:0x250080c4  1B_B0[B1] MUX:0 Cfg:0x12  1B_B0[B2] MUX:0 Cfg:0x12  2B_B[B0] MUX:0 Cfg:0x12  2B_B[B1] MUX:0 Cfg:0x12  2B_B[B2] MUX:0 Cfg:0x12
@@ -626,9 +718,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMAC0_RX_D2          MUX_Reg_Addr:0x25009118  Cfg_Reg_Addr:0x250080c8  1B_B0[B1] MUX:0 Cfg:0x12  1B_B0[B2] MUX:0 Cfg:0x12  2B_B[B0] MUX:0 Cfg:0x12  2B_B[B1] MUX:0 Cfg:0x12  2B_B[B2] MUX:0 Cfg:0x12
@@ -639,9 +733,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMAC0_RX_D1          MUX_Reg_Addr:0x2500911c  Cfg_Reg_Addr:0x250080cc  1B_B0[B1] MUX:0 Cfg:0x12  1B_B0[B2] MUX:0 Cfg:0x12  2B_B[B0] MUX:0 Cfg:0x12  2B_B[B1] MUX:0 Cfg:0x12  2B_B[B2] MUX:0 Cfg:0x12
@@ -652,9 +748,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMAC0_RX_D0          MUX_Reg_Addr:0x25009120  Cfg_Reg_Addr:0x250080d0  1B_B0[B1] MUX:0 Cfg:0x12  1B_B0[B2] MUX:0 Cfg:0x12  2B_B[B0] MUX:0 Cfg:0x12  2B_B[B1] MUX:0 Cfg:0x12  2B_B[B2] MUX:0 Cfg:0x12
@@ -665,9 +763,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMAC0_MDC          MUX_Reg_Addr:0x25009124  Cfg_Reg_Addr:0x250080d4  1B_B0[B1] MUX:0 Cfg:0x12  1B_B0[B2] MUX:0 Cfg:0x12  2B_B[B0] MUX:0 Cfg:0x12  2B_B[B1] MUX:0 Cfg:0x12  2B_B[B2] MUX:0 Cfg:0x12
@@ -678,9 +778,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    EMAC0_MDIO          MUX_Reg_Addr:0x25009128  Cfg_Reg_Addr:0x250080d8  1B_B0[B1] MUX:0 Cfg:0x52  1B_B0[B2] MUX:0 Cfg:0x52  2B_B[B0] MUX:0 Cfg:0x52  2B_B[B1] MUX:0 Cfg:0x52  2B_B[B2] MUX:0 Cfg:0x52
@@ -691,9 +793,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    UART0_TXD          MUX_Reg_Addr:0x2500912c  Cfg_Reg_Addr:0x250080dc  1B_B0[B1] MUX:0 Cfg:0x12  1B_B0[B2] MUX:0 Cfg:0x12  2B_B[B0] MUX:0 Cfg:0x12  2B_B[B1] MUX:0 Cfg:0x12  2B_B[B2] MUX:0 Cfg:0x12
@@ -704,9 +808,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    UART0_RXD          MUX_Reg_Addr:0x25009130  Cfg_Reg_Addr:0x250080e0  1B_B0[B1] MUX:0 Cfg:0x32  1B_B0[B2] MUX:0 Cfg:0x32  2B_B[B0] MUX:0 Cfg:0x32  2B_B[B1] MUX:0 Cfg:0x32  2B_B[B2] MUX:0 Cfg:0x32
@@ -717,9 +823,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    PERI_RSTO          MUX_Reg_Addr:0x25009134  Cfg_Reg_Addr:0x250080e4  1B_B0[B1] MUX:0 Cfg:0x12  1B_B0[B2] MUX:0 Cfg:0x12  2B_B[B0] MUX:0 Cfg:0x12  2B_B[B1] MUX:0 Cfg:0x12  2B_B[B2] MUX:0 Cfg:0x12
@@ -730,9 +838,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    GNSS_INT          MUX_Reg_Addr:0x25009138  Cfg_Reg_Addr:0x250080e8  1B_B0[B1] MUX:3 Cfg:0x12  1B_B0[B2] MUX:3 Cfg:0x12  2B_B[B0] MUX:3 Cfg:0x12  2B_B[B1] MUX:3 Cfg:0x12  2B_B[B2] MUX:3 Cfg:0x12
@@ -743,9 +853,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    LPWM0_DOUT0          MUX_Reg_Addr:0x24060060  Cfg_Reg_Addr:0x24061010  1B_B0[B1] MUX:0 Cfg:0x12  1B_B0[B2] MUX:0 Cfg:0x12  2B_B[B0] MUX:0 Cfg:0x12  2B_B[B1] MUX:0 Cfg:0x12  2B_B[B2] MUX:0 Cfg:0x12
@@ -756,9 +868,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    LPWM0_DOUT1          MUX_Reg_Addr:0x24060064  Cfg_Reg_Addr:0x24061014  1B_B0[B1] MUX:3 Cfg:0x52  1B_B0[B2] MUX:3 Cfg:0x52  2B_B[B0] MUX:3 Cfg:0x52  2B_B[B1] MUX:3 Cfg:0x52  2B_B[B2] MUX:3 Cfg:0x52
@@ -769,9 +883,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    LPWM0_DOUT2          MUX_Reg_Addr:0x24060068  Cfg_Reg_Addr:0x24061018  1B_B0[B1] MUX:3 Cfg:0x12  1B_B0[B2] MUX:3 Cfg:0x12  2B_B[B0] MUX:3 Cfg:0x12  2B_B[B1] MUX:3 Cfg:0x12  2B_B[B2] MUX:3 Cfg:0x12
@@ -782,9 +898,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    LPWM0_DOUT3          MUX_Reg_Addr:0x2406006c  Cfg_Reg_Addr:0x2406101c  1B_B0[B1] MUX:3 Cfg:0x12  1B_B0[B2] MUX:3 Cfg:0x12  2B_B[B0] MUX:3 Cfg:0x52  2B_B[B1] MUX:3 Cfg:0x52  2B_B[B2] MUX:3 Cfg:0x52
@@ -795,9 +913,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    SENSOR0_ERR          MUX_Reg_Addr:0x24060070  Cfg_Reg_Addr:0x24061020  1B_B0[B1] MUX:3 Cfg:0x32  1B_B0[B2] MUX:3 Cfg:0x32  2B_B[B0] MUX:3 Cfg:0x12  2B_B[B1] MUX:3 Cfg:0x12  2B_B[B2] MUX:3 Cfg:0x52
@@ -808,9 +928,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    SENSOR1_ERR          MUX_Reg_Addr:0x24060074  Cfg_Reg_Addr:0x24061024  1B_B0[B1] MUX:3 Cfg:0x12  1B_B0[B2] MUX:3 Cfg:0x12  2B_B[B0] MUX:3 Cfg:0x12  2B_B[B1] MUX:3 Cfg:0x12  2B_B[B2] MUX:3 Cfg:0x52
@@ -821,9 +943,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    SENSOR2_ERR          MUX_Reg_Addr:0x24060078  Cfg_Reg_Addr:0x24061028  1B_B0[B1] MUX:3 Cfg:0x12  1B_B0[B2] MUX:3 Cfg:0x12  2B_B[B0] MUX:3 Cfg:0x12  2B_B[B1] MUX:3 Cfg:0x12  2B_B[B2] MUX:3 Cfg:0x52
@@ -834,9 +958,11 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    SENSOR3_ERR          MUX_Reg_Addr:0x2406007c  Cfg_Reg_Addr:0x2406102c  1B_B0[B1] MUX:3 Cfg:0x32  1B_B0[B2] MUX:3 Cfg:0x32  2B_B[B0] MUX:3 Cfg:0x12  2B_B[B1] MUX:3 Cfg:0x12  2B_B[B2] MUX:3 Cfg:0x12

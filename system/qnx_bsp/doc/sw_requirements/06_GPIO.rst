@@ -13,7 +13,7 @@ The following chapter describes all requirements for `GPIO`.
    :da_status: Submitted
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    The system shall  execute  /system/sbin/gpio, the driver will provide these APIs for application:
@@ -56,9 +56,11 @@ The following chapter describes all requirements for `GPIO`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: To check GPIO status, start the system and wait 30 seconds; check using gpio_debug tool, use the command to get know how: "use gpio_debug"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "use gpio_debug" to get know how for detail verification
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    1. CAM_PINT: 480
