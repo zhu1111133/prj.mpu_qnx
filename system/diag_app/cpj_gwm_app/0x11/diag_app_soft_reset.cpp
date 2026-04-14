@@ -48,8 +48,7 @@ ara::core::Future<void> EcuResetSoftResetHandler::EnableRapidShutdown( bool enab
 ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
-  
-     std::cout << "[INFO] EcuResetSoftResetHandler::RequestReset called, resetType: "
+    std::cout << "[INFO] EcuResetSoftResetHandler::RequestReset called, resetType: "
               << static_cast<uint32_t>(resetType) << ", id: ";
 
     std::ignore = id;

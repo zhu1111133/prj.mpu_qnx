@@ -891,7 +891,7 @@ void DiagProvider::diagFileMd5ValidationRes(Message& msg)
             }
 
             auto pr = safeMapAt(msg.getSeqId());
-            const auto* p = &ara::core::get<ara::core::Promise<RID_0211_CRCCheckAck, ara::core::ErrorCode>>(pr);
+            ara::core::Promise<RID_0211_CRCCheckAck, ara::core::ErrorCode>* const p = &ara::core::get<ara::core::Promise<RID_0211_CRCCheckAck, ara::core::ErrorCode>>(pr);
             if (nullptr != p) {
                 p->set_value(fileMD5ValidationAck);
                 safeMapErase(msg.getSeqId());
