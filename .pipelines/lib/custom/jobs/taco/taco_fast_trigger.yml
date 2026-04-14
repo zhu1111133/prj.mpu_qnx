@@ -10,10 +10,11 @@ parameters:
     type: object
 
 steps:
-  # Download needs.json published by the taco_docs_build stage
-  - template: /.pipelines/lib/custom/jobs/taco/download_needs.yml
-    parameters:
-      VARIANT: ${{ parameters.VARIANT }}
+  - ${{ if ne(coalesce(parameters.VARIANT.taco.fast.pr, 'false'), 'true') }}:
+    # Download needs.json published by the taco_docs_build stage
+    - template: /.pipelines/lib/custom/jobs/taco/download_needs.yml
+      parameters:
+        VARIANT: ${{ parameters.VARIANT }}
 
   - script: |
       echo "Extracting artifact download link..."
