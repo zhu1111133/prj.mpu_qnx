@@ -76,7 +76,8 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
             {
                 ara::diag::GenericUDSService::OperationOutput output;
 
-                output.responseData.assign(poll_response.begin() + 1, poll_response.end());
+                poll_response.insert(poll_response.begin(), REPORTSUPPORTEDDTC);
+                output.responseData.assign(poll_response.begin() , poll_response.end());
 
                 promise.set_value(output);
                 break;
