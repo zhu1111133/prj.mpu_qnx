@@ -26,7 +26,9 @@
 //#include "ara/stm_inculdes.h" /*PRQA S 1012 ++*/
 #include "message_stm.hpp"
 #include "message_diag.hpp"
+/* coverity[include_recursion] Circular include guarded by header guards; required for type access. */
 #include "security_otacontainer_signatureverify.hpp"
+/* coverity[include_recursion] Circular include guarded by header guards; required for type access. */
 #include "security_otacontainer_decrypt.hpp"
 
 namespace bosch
