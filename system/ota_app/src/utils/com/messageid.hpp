@@ -23,6 +23,7 @@
 #define MESSAGEID_HPP
 #include "eventinfo.hpp"
 #include "typesdefine.hpp"
+/* coverity[include_recursion] Circular include guarded by header guards; messageinfo.hpp and messageid.hpp are co-dependent. */
 #include "messageinfo.hpp"
 
 namespace bosch
