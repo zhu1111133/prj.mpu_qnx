@@ -49,7 +49,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_verification_criteria: a)ECU power up and establish DoIP connection
                               b)Enter programming session by 10 02
                               c)Send 34 00 44 + 4 bytes start address + 4 bytes Length
-                              d)Send 36 + block index + data(update.zip data stream, length less than 10K since VRTE limitation)
+                              d)Send 36 + block index + data(software package data stream, length less than 4MB since VRTE limitation)
                               e)Positive response is expected
 
    The software shall support the $36 service to handle the data transfer service.
@@ -77,7 +77,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_verification_criteria: a)ECU power up and establish DoIP connection
                               b)Enter programming session by 10 02
                               c)Send 34 00 44 + 4 bytes start address + 4 bytes Length
-                              d)Send 36 + wrong block index + data(update.zip data stream, length less than 10K since VRTE limitation)
+                              d)Send 36 + wrong block index + data(software package data stream, length less than 4MB since VRTE limitation)
                               e)Negative response is expected
 
    The software shall support the $36 service to handle the data transfer service.
@@ -91,7 +91,7 @@ The following chapter describes all requirements for `OTA dia upload download se
          02 - Service ID (36)
          03 - NRC (incorrect block index) (31)
 
-. req-sw:: Functionality of diagprovider - diagnostic service - Transfer data incorrect sequence
+.. req-sw:: Functionality of diagprovider - diagnostic service - Transfer data incorrect sequence
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_02_2   
    :da_safety_integrity: QM
    :derives:
@@ -106,7 +106,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_verification_criteria: a)ECU power up and establish DoIP connection
                               b)Enter programming session by 10 02
                               c)don't Send 34 00 44 + 4 bytes start address + 4 bytes Length
-                              d)Send 36 + block index + data(update.zip data stream, length less than 10K since VRTE limitation)
+                              d)Send 36 + block index + data(software package data stream, length less than 4MB since VRTE limitation)
                               e)Negative response is expected
 
    The software shall support the $36 service to handle the data transfer service.
@@ -135,7 +135,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_verification_criteria: a)ECU power up and establish DoIP connection
                               b)Enter programming session by 10 02
                               c)Send 34 00 44 + 4 bytes start address + 4 bytes Length
-                              d)Send 36 + data(update.zip data stream, length less than 10K since VRTE limitation)
+                              d)Send 36 + data(software package data stream, length less than 4MB since VRTE limitation)
                               e)Send 37
                               f)Positive response is expected
 
@@ -149,7 +149,7 @@ The following chapter describes all requirements for `OTA dia upload download se
       Byte Description:
          01 - Response SID (77)
 
-. req-sw:: Functionality of diagprovider - diagnostic service - Transfer exit incorrect sequence
+.. req-sw:: Functionality of diagprovider - diagnostic service - Transfer exit incorrect sequence
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_03_1
    :da_safety_integrity: QM
    :derives:
@@ -545,7 +545,7 @@ The following chapter describes all requirements for `OTA dia upload download se
       Recv: 7F 38 7F
 
 .. req-sw:: Diagnostic Transfer data service NRC - Invalid message length or format
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_17
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_14
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -570,7 +570,7 @@ The following chapter describes all requirements for `OTA dia upload download se
       Recv: 7F 36 13
 
 .. req-sw:: Diagnostic Transfer data service NRC - Request sequence error
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_18
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_15
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -595,7 +595,7 @@ The following chapter describes all requirements for `OTA dia upload download se
       Recv: 7F 36 24
 
 .. req-sw:: Diagnostic Transfer data service NRC - Request out of range
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_19
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_16
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -620,7 +620,7 @@ The following chapter describes all requirements for `OTA dia upload download se
       Recv: 7F 36 31
 
 .. req-sw:: Diagnostic Transfer data service NRC - Wrong block sequence counter
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_22
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_17
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -645,7 +645,7 @@ The following chapter describes all requirements for `OTA dia upload download se
       Recv: 7F 36 73
 
 .. req-sw:: Diagnostic Transfer data service NRC - Service not supported in active session
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_23
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_18
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -670,7 +670,7 @@ The following chapter describes all requirements for `OTA dia upload download se
       Recv: 7F 36 7F
 
 .. req-sw:: Diagnostic Transfer exit service NRC - Invalid message length or format
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_24
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_19
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -695,7 +695,7 @@ The following chapter describes all requirements for `OTA dia upload download se
       Recv: 7F 37 13
 
 .. req-sw:: Diagnostic Transfer exit service NRC - Request sequence error
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_25
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_20
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:
@@ -720,7 +720,7 @@ The following chapter describes all requirements for `OTA dia upload download se
       Recv: 7F 37 24
 
 .. req-sw:: Diagnostic Transfer exit service NRC - Service not supported in active session
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_26
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_21
    :da_safety_integrity: QM
    :derives:
    :da_general_comment:

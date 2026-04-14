@@ -12,7 +12,7 @@ The following chapter describes all requirements for `OTA dia routine control se
       | RIDs       | Requirement ID                                           | Length | Description                                     |
       +============+==========================================================+========+=================================================+
       | FF01       | REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_01     | 1      | Programming dependency check                    |
-      +------------+----------------------------------------------------------+----------------------------------------------------------+
+      +------------+----------------------------------------------------------+--------+-------------------------------------------------+
       | DD03       | REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_02     | 1      | Software install                                |
       +------------+----------------------------------------------------------+--------+-------------------------------------------------+
       | DD04       | REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_08     | 1      | Partition switch                                |
@@ -129,7 +129,7 @@ The following chapter describes all requirements for `OTA dia routine control se
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)prepare update.zip with correct SW but incorrect signature or incorrect encryption
+                              b)prepare software package with correct SW but incorrect signature or incorrect encryption
                               c)ECU power up and establish DoIP connection
                               d)Enter programming session by 10 02
                               e)download the software package by 34/36/37 or 38/36/37

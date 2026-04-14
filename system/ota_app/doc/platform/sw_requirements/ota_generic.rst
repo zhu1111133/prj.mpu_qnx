@@ -25,9 +25,9 @@ The following chapter describes all generic requirements for `ota`.
 
       Example test steps:
       1. Flash the bsw image into the target board, then power on the ECU
-      2. Call the VRTE start up script(/opt/vrte/etc/startup.sh) by either Manual call or Auto call
-            - Manual call: Run command "bash /opt/vrte/etc/startup.sh" in the target board
-            - Auto call: Edit the "/opt/init.sh" script to uncomment the lines of VRTE auto trigger
+      2. Trigger the Exe_OTAClient process by trigger the VRTE running in Update mode
+            - Temp solution for triggering Update mode: Send a DoIP request with read DID 0x0459, then ECU will auto reboot and enter Update mode. 
+            - Note: This will be updated after the Update mode trigger mechanism is finalized.
       3. Run command "pidin ar | grep "Exe_OTAClient" in target board
       4. Expected result: "xxxx Exe_OTAClient" while xxxx represents the process ID of Exe_OTAClient"
 
@@ -51,9 +51,9 @@ The following chapter describes all generic requirements for `ota`.
 
       Example test steps:
       1. Flash the bsw image into the target board, then power on the ECU
-      2. Call the VRTE start up script(/opt/vrte/etc/startup.sh) by either Manual call or Auto call
-         - Manual call: Run command "bash /opt/vrte/etc/startup.sh" in the target board
-         - Auto call: Edit the "/opt/init.sh" script to uncomment the lines of VRTE auto trigger
+      2. Trigger the Exe_Vpkgmanager process by trigger the VRTE running in Update mode
+            - Temp solution for triggering Update mode: Send a DoIP request with read DID 0x0459, then ECU will auto reboot and enter Update mode. 
+            - Note: This will be updated after the Update mode trigger mechanism is finalized.
       3. Run command "pidin ar | grep "Exe_Vpkgmanager" in target board
       4. Expected result: "xxxx Exe_Vpkgmanager" while xxxx represents the process ID of Exe_Vpkgmanager
 
@@ -77,9 +77,9 @@ The following chapter describes all generic requirements for `ota`.
 
       Example test steps:
       1. Flash the bsw image into the target board, then power on the ECU
-      2. Call the VRTE start up script(/opt/vrte/etc/startup.sh) by either Manual call or Auto call
-         - Manual call: Run command "bash /opt/vrte/etc/startup.sh" in the target board
-         - Auto call: Edit the "/opt/init.sh" script to uncomment the lines of VRTE auto trigger
+      2. Trigger the Exe_Pkgmanager process by trigger the VRTE running in Update mode
+            - Temp solution for triggering Update mode: Send a DoIP request with read DID 0x0459, then ECU will auto reboot and enter Update mode. 
+            - Note: This will be updated after the Update mode trigger mechanism is finalized.
       3. Run command "pidin ar | grep "Exe_Pkgmanager" in target board
       4. Expected result: "xxxx Exe_Pkgmanager" while xxxx represents the process ID of Exe_Pkgmanager
 

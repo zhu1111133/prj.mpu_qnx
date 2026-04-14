@@ -14,15 +14,15 @@ The following chapter describes all requirements for `OTA dia read data by ident
 
       +------------+----------------------------------------------+--------+-------------------------------------------------+
       | DIDs       | Requirement ID                               | Length | Description                                     |
-      +============+=====================================+========+==========================================================+
+      +============+==============================================+========+=================================================+
       | F0F0       | REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_01    | 1      | Read Current partition                          |
-      +------------+-------------------------------------+--------+----------------------------------------------------------+
+      +------------+----------------------------------------------+--------+-------------------------------------------------+
       | F0F2       | REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02    | 2      | Read Reprogramming Status                       |
-      +------------+-------------------------------------+--------+----------------------------------------------------------+
+      +------------+----------------------------------------------+--------+-------------------------------------------------+
       | 198D       | REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_03    | 15     | Read SW version info                            |
-      +------------+-------------------------------------+--------+----------------------------------------------------------+
+      +------------+----------------------------------------------+--------+-------------------------------------------------+
       | F184       | REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_04    | 10     | Read Fingerprint data                           |
-      +------------+-------------------------------------+--------+----------------------------------------------------------+
+      +------------+----------------------------------------------+--------+-------------------------------------------------+
 
     .. note::
        This is only the table of readable DIDs during FOTA, not the full list of requirements in this document.
@@ -40,8 +40,8 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter into Default session(10 01) / Programming session(10 02) / Extended session(10 03)
-                              c)Send 22 F0 F0
+                              b)Trigger OTA processes running by setting ECU enter Update mode
+                              c)Send 22 F0 F0 under Programming session(10 02)
                               d)Expected response is 62 F0 F0 41/42
 
    The SW shall send positive response. The response message format is as below:
@@ -68,8 +68,8 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter into Default session(10 01) / Programming session(10 02) / Extended session(10 03)
-                              c)Send 22 F0 F2
+                              b)Trigger OTA processes running by setting ECU enter Update mode
+                              c)Send 22 F0 F2 under Programming session(10 02)
                               d)Expected response is 62 F0 F2 xx xx
 
    The SW shall send positive response. The response message format is as below:
@@ -110,10 +110,12 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :da_status: Submitted
    :da_cfr_index: Low
    :da_req_category: REQ
-   :da_verification_criteria: a)prepare update.zip with incorrect SW but valid signature and correct encryption                              b)ECU power up and establish DoIP connection
-                              c)Enter into Default session(10 01) / Programming session(10 02) / Extended session(10 03)
-                              d)Send 22 F0 F2
-                              e)Expected response is 62 F0 F2 xx xx
+   :da_verification_criteria: a)Prepare software package with incorrect SW but valid signature and correct encryption                              
+                              b)ECU power up and establish DoIP connection
+                              c)Trigger OTA processes running by setting ECU enter Update mode
+                              d)Download the software package by 34/36/37 or 38/36/37
+                              e)Request installation by sending 31 01 DD 03
+                              f)Send 22 F0 F2 sequentially while installation, reverting status is expected
 
    The SW shall send revert status:
 
@@ -139,11 +141,14 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :da_status: Submitted
    :da_cfr_index: Low
    :da_req_category: REQ
-   :da_verification_criteria: a)prepare update.zip with incorrect SW but valid signature and correct encryption                              b)ECU power up and establish DoIP connection
-                              c)Enter into Default session(10 01) / Programming session(10 02) / Extended session(10 03)
-                              d)Send 22 F0 F2   
-                              e)While reverting, cut off the power supply of ECU or reset ECU manually.
-                              f)Expected response is 62 F0 F2 xx xx
+   :da_verification_criteria: a)Prepare software package with incorrect SW but valid signature and correct encryption                              
+                              b)ECU power up and establish DoIP connection
+                              c)Trigger OTA processes running by setting ECU enter Update mode
+                              d)Download the software package by 34/36/37 or 38/36/37
+                              e)Request installation by sending 31 01 DD 03
+                              f)Send 22 F0 F2 sequentially while installation, reverting status is expected
+                              g)While reverting, cut off the power supply of ECU or reset ECU manually.
+                              h)Expected response is 62 F0 F2 xx xx
 
    The SW shall send revertFailed status:
 
@@ -168,11 +173,14 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :da_status: Submitted
    :da_cfr_index: Low
    :da_req_category: REQ
-   :da_verification_criteria: a)prepare update.zip with  SW , valid signature and correct encryption                              b)ECU power up and establish DoIP connection
-                              c)Enter into Default session(10 01) / Programming session(10 02) / Extended session(10 03)
-                              d)Send 22 F0 F2   
-                              e)While Syncing, cut off the power supply of ECU or reset ECU manually.
-                              f)Expected response is 62 F0 F2 xx xx
+   :da_verification_criteria: a)Prepare software package with supports partition sync                              
+                              b)ECU power up and establish DoIP connection
+                              c)Trigger OTA processes running by setting ECU enter Update mode
+                              d)Download the software package by 34/36/37 or 38/36/37
+                              e)Request installation by sending 31 01 DD 03
+                              f)Send 22 F0 F2 sequentially while installation, reverting status is expected
+                              g)While reverting, cut off the power supply of ECU or reset ECU manually.
+                              h)Expected response is 62 F0 F2 xx xx
 
    The SW shall send SyncFailed status:
 
