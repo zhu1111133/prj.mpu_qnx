@@ -1,0 +1,41 @@
+div.wy-nav-content {
+    max-width: 1000px;
+}
+
+/* enable word wrap in tables */
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+    white-space: normal;
+}
+
+/* override table width restrictions */
+.wy-table-responsive {
+    margin-bottom: 24px;
+    max-width: 100%;
+    overflow: visible;
+}
+
+/* allow horizontal scrolling e.g. if tables are too wide */
+body,
+html {
+    overflow-x: scroll;
+}
+
+.dead-link {
+    color: red !important
+}
+
+/* custom styling for blockquotes */
+div.wy-nav-content div.rst-content blockquote {
+    border-left: 6px solid #0A9C5D !important;
+    margin-left: 0px;
+    padding-left: 12px;
+    background-color: #89bc6e1f;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    color: #173528;
+}
+
+div.wy-nav-content div.rst-content blockquote p:last-child {
+    margin-bottom: 0;
+}

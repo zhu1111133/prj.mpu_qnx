@@ -33,6 +33,18 @@
 			pxe_label = "j6b-mpc4-1b-b2-kernel";
 			bootsrc = "emmc";
 		};
+
+		j6b_mpc4_1b_ion_ext {
+			u-boot,dm-spl;
+			boardid = <0x2290020>;
+			soc_name = "J6B";
+			hw_name = "MPC4_1BB_B2";
+			version = "V1.0";
+			pcie_mode = "rc";
+			fdt_feat = "hobot-j6b-mpc4-1b-b0";
+			pxe_label = "j6b-mpc4-1b-ion-ext-kernel";
+			bootsrc = "emmc";
+		};
 		
 		j6b_mpc4_2b_b0 {
 			u-boot,dm-spl;

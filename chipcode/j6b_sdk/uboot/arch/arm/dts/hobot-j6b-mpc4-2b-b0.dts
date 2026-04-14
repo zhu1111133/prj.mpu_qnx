@@ -5,7 +5,9 @@
  * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
  */
 
-#include "hobot-j6b-soc-2b-b0.dtsi"
+#include "hobot-j6b-soc.dtsi"
+#include "hobot-pinctrl-j6b-2b-b0.dtsi"
+#include "hobot-j6b-boardcfg.dtsi"
 #include <dt-bindings/gpio/gpio.h>
 
 &mmc0 {
