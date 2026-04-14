@@ -804,7 +804,8 @@ Future<RID_DD02_SecuritySignatureVerifyStartAck> DiagProvider::diagSecuritySigna
 // PRQA S 5003    ++ // Auto-added QAC suppression
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-    f.wait();
+    // Do NOT wait here, result arrives asynchronously via diagSecurityVerifyRes callback
+    //f.wait();
 
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
@@ -893,6 +894,15 @@ void DiagProvider::diagSecurityVerifyRes(Message& msg)
             }
             else {
                 Log_Error(m_paraRef.log) << "This error will block the Response";
+            }
+            // Async chain: after security verify completes, trigger or abort installation
+            if (type == SecurityVerifyStartAck::IndicatesType::Successful) {
+                Log_Warn(m_paraRef.log) << "diagSecurityVerifyRes: success, triggering async installation";
+                std::ignore = diagVersionInstallation(m_pendingInstallPayload);
+            } else {
+                Log_Error(m_paraRef.log) << "diagSecurityVerifyRes: security verify failed, marking progress 0xFF";
+                m_installProgress = 0xFFU;
+                m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifyFailed;
             }
         }
         else {
