@@ -510,6 +510,18 @@ public:
         std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
     }
 
+    static Bool getInstallCompleted(const Persistence::Ptr& per, Bool defaultValue)
+    {
+        const String FLAG{"InstallCompletedFlagField"};
+        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+    }
+
+    static void setInstallCompleted(const Persistence::Ptr& per, Bool value)
+    {
+        const String FLAG{"InstallCompletedFlagField"};
+        std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
+    }
+
     static void setUpdateMD5Data(const Persistence::Ptr& per, const String& value)
     {
         const String FLAG{"RID_210_MD5DataField"};
