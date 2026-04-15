@@ -65,7 +65,13 @@ steps:
     fi
 
     if [ "$DV_VARIANT" = "true" ]; then
-      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -d true -s $SW_RELEASE_VERSION
+      VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
+      VARIANT_name_suffix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f3)
+      if [ -n "${VARIANT_name_suffix}" ]; then
+        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -d true -v ${VARIANT_name_suffix} -s $SW_RELEASE_VERSION
+      else
+        $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -d true -s $SW_RELEASE_VERSION
+      fi
       
       echo "Removing files containing b0, b1, B0, B1 from img_packages..."
       find "$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages" \

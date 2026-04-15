@@ -11,7 +11,7 @@ transmit their value in one single ReadDataByIdentifier positive response contai
 The following chapter describes all requirements for `OTA dia read data by identifier`.
 
 .. req-sw:: read data by identifier service of DID F0F0
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_01
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_RDBI_01
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -37,7 +37,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
 
 
 .. req-sw:: read data by identifier service of DID F0F2
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_02
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_RDBI_02
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -70,7 +70,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
          05    - software reprogramming progress in percent 
 
 .. req-sw:: read data by identifier service of DID F011
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_03
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_RDBI_03
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -95,7 +95,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
          04 - 13 - Public srv data (ASCII), 10 bytes long
 
 .. req-sw:: read data by identifier service of DID 198D
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_04
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_RDBI_04
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -121,7 +121,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
 
 
 .. req-sw:: Diagnostic Read data by identifier service
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_05
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_RDBI_05
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -143,7 +143,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
       Recv: 7F 22 31 // NRC 13 - Incorrect message length or invalid format
 
 .. req-sw:: Diagnostic Read data by identifier service for diagnostics
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_06
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_RDBI_06
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -166,7 +166,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
       Recv: 7F 22 13 // NRC 13 - Incorrect message length or invalid format
 
 .. req-sw:: Diagnostic Read data by identifier service - invalid length
-  :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_07
+  :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_RDBI_07
   :da_safety_integrity: QM
   :derives:
   :da_general_comment: No
@@ -188,7 +188,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
       Recv: 7F 22 13 // NRC 13 - Incorrect message length or invalid format
 
 .. req-sw:: read data by identifier service of DID F0A1 - Resume Flag and Address
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_08
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_RDBI_08
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -249,7 +249,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
          - Total payload size: 1 (RI) + 1 (AFLFID) + 8 (MAFI) + 8 (RS) = 18 bytes.
 
 .. req-sw:: read data by identifier service of DID F0A0 - FOTA Status
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_09
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_RDBI_09
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -310,7 +310,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
                0x84 = RollbackComplete
 
 .. req-sw:: read and write data by identifier service of DID FD01 - Digest Hash Value
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIA_RDBI_10
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_RDBI_10
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No

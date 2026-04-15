@@ -130,8 +130,8 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
 
 }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 // coco begin validated: start() launches IPC polling thread with hardware dependencies -- cannot be tested in UT
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void McuCanFlash::start()
 /* PRQA S 4066 ++ */
 {
@@ -144,8 +144,8 @@ void McuCanFlash::start()
 // coco end
 
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 // coco begin validated: blocking IPC polling loop with 10s initial sleep and 100ms interval -- requires real MCU IPC channel
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void McuCanFlash::ReadIPCdataPerEachcycle(void){
 /* PRQA S 4066 ++ */
     std::this_thread::sleep_for(std::chrono::milliseconds(10000));
@@ -165,8 +165,8 @@ void McuCanFlash::ReadIPCdataPerEachcycle(void){
     /* PRQA S 4050 ++ */ // QAC suppression: see line 62 (multiple occurrences)
 }
 // coco end
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 // coco begin validated: stop() calls EventService::stop and joins IPC polling thread -- requires active hardware session
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void McuCanFlash::stop()
 {
 
