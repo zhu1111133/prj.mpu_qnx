@@ -50,10 +50,10 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
     request_msg.push_back(static_cast<uint8_t>(subfunc_to_request));
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-    const int result = ipc_request_response(request_msg, response_msg);
+    const std::int32_t result = diagapp::ipc_request_response(request_msg, response_msg);
     if (result != 0)
     {
-        std::cout << "ipc_request_response:" << result << std::endl;
+        std::cout << "diagapp::ipc_request_response:" << result << std::endl;
     }
 
     m_OEMSeed.assign(&response_msg[ARRAY_INDEX_2], &response_msg[ARRAY_INDEX_2 + SEEDKEY_LENGTH]);
@@ -97,10 +97,10 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
         request_msg.push_back(subfunc_to_request);
         request_msg.insert(request_msg.cend(), key.cbegin(), key.cbegin() + SEEDKEY_LENGTH);
 
-        const int result = ipc_request_response(request_msg, response_msg);
+        const std::int32_t result = diagapp::ipc_request_response(request_msg, response_msg);
         if (result != 0)
         {
-            std::cout << "ipc_request_response:" << result << std::endl;
+            std::cout << "diagapp::ipc_request_response:" << result << std::endl;
         }
 
         if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS && response_msg[ARRAY_INDEX_1] == subfunc_to_request)
