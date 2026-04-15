@@ -72,8 +72,8 @@
     reopen /dev/ser1
 
 	waitfor /dev/pf
-	#enable firewall
-	/etc/init.d/firewall.sh &
+	#pfctl -f /etc/pf.conf
+	#pfctl -e
 
 	[+session] ksh &
 
@@ -85,6 +85,8 @@
 	waitfor /system/sbin/io-sock -m fdt -m phy_fdt -d dwceqos
 
 	start_sshd
+
+	/bin/pinctrl.sh &
 
 	/etc/init.d/hobot-appinit.sh &
 }
@@ -300,7 +302,6 @@ fi
 [uid=0 gid=0 perms=644] /etc/runtime_config=../../../install/etc/runtime_config
 [uid=0 gid=0 perms=644] /etc/pf.os=../../../install/etc/pf.os
 [uid=0 gid=0 perms=644] /etc/pf.conf=../../../install/etc/pf.conf
-[uid=0 gid=0 perms=644] /etc/pf_bosch.conf=../../../install/etc/pf_bosch.conf
 [uid=0 gid=0 perms=644] /etc/slm/init_qnx.rc=../../../install/etc/slm/init_qnx.rc
 [uid=0 gid=0 perms=755] /usr/bin/safety_check.sh=../../../install/aarch64le/bin/safety_check.sh
 ################################################################################################
@@ -381,6 +382,263 @@ p_reboot_ipc_u:x:6090:6090::false:nologin
 p_chkqnx6fs_u:x:6139:6139::false:nologin
 p_mkqnx6fs_u:x:6138:6138::false:nologin
 p_mount_u:x:6133:6133::false:nologin
+p_valgrind_di_server_u:x:151:151::false:nologin
+p_record_timestamp_u:x:143:143::false:nologin
+p_setfacl_u:x:146:146::false:nologin
+p_devmem_u:x:102:102::false:nologin
+p_slmctl_u:x:147:147::false:nologin
+p_boottime_u:x:100:100::false:nologin
+p_hrut_ddr_ecc_u:x:116:116::false:nologin
+p_hrut_ddr_ssmod_u:x:118:118::false:nologin
+p_hrut_ddr_misc_u:x:117:117::false:nologin
+p_i2cdetect_u:x:127:127::false:nologin
+p_dumpstat_u:x:103:103::false:nologin
+p_userlist_u:x:149:149::false:nologin
+p_ota_tool_u:x:6001:6001::false:nologin
+p_getfacl_u:x:105:105::false:nologin
+p_i2cdump_u:x:128:128::false:nologin
+p_memtester_u:x:136:136::false:nologin
+p_login_u:x:6000:6000::false:nologin
+p_renice_u:x:144:144::false:nologin
+p_hobot_log_u:x:107:107::false:nologin
+p_timestamp_u:x:148:148::false:nologin
+p_hrut_ipfull_u:x:119:119::false:nologin
+p_hrut_boardid_u:x:114:114::false:nologin
+p_hrut_remoteproc_timesync_u:x:123:123::false:nologin
+p_su_u:x:6002:6002::false:nologin
+p_hobot_qnx_log_u:x:112:112::false:nologin
+p_defaultip_u:x:101:101::false:nologin
+p_i2ctransfer_u:x:132:132::false:nologin
+p_wdtkick_u:x:153:153::false:nologin
+p_low_memory_handle_u:x:134:134::false:nologin
+p_hrut_ddr_u:x:115:115::false:nologin
+p_hrut_remoteproc_log_u:x:122:122::false:nologin
+p_hobot_log_start_u:x:109:109::false:nologin
+p_hrut_socuid_u:x:124:124::false:nologin
+p_irq_stat_u:x:133:133::false:nologin
+p_hrut_mac_u:x:121:121::false:nologin
+p_nice_u:x:137:137::false:nologin
+p_i2cget_u:x:129:129::false:nologin
+p_mem_dumper_u:x:135:135::false:nologin
+p_i2ctool_u:x:131:131::false:nologin
+p_i2cset_u:x:130:130::false:nologin
+p_hogs_u:x:113:113::false:nologin
+p_hobot_init_hb_hsm_log_server_u:x:106:106::false:nologin
+p_valgrind_listener_u:x:152:152::false:nologin
+p_valgrind_u:x:150:150::false:nologin
+p_hsm_log_u:x:126:126::false:nologin
+p_optee_log_u:x:138:138::false:nologin
+p_hrut_somstatus_u:x:125:125::false:nologin
+p_hobot_qnx_kdump_u:x:111:111::false:nologin
+p_libbpu_u:x:198:198::false:nologin
+p_libvdsp_u:x:298:298::false:nologin
+p_librpmsg_u:x:281:281::false:nologin
+p_libcamsys_stl_u:x:204:204::false:nologin
+p_libotfcrc_u:x:270:270::false:nologin
+p_libminizip_u:x:260:260::false:nologin
+p_libj6e_mdma_u:x:249:249::false:nologin
+p_libgpio_stl_u:x:224:224::false:nologin
+p_libgpio_client_u:x:223:223::false:nologin
+p_libavcodec_u:x:191:191::false:nologin
+p_libffmedia_u:x:218:218::false:nologin
+p_libota_common_u:x:269:269::false:nologin
+p_libgdcbin_u:x:221:221::false:nologin
+p_chagall_u:x:171:171::false:nologin
+p_optee_ta_023f8f1a_u:x:305:305::false:nologin
+p_optee_ta_7949bc6d_u:x:306:306::false:nologin
+p_optee_ta_7e53c7a0_u:x:307:307::false:nologin
+p_optee_ta_dcc75b9c_u:x:308:308::false:nologin
+p_optee_ta_dd9f392e_u:x:309:309::false:nologin
+p_optee_ta_e5cbaf39_u:x:310:310::false:nologin
+p_optee_ta_f04a0fe7_u:x:311:311::false:nologin
+p_optee_ta_f1ea903b_u:x:312:312::false:nologin
+p_optee_ta_fd02c9da_u:x:313:313::false:nologin
+p_optee_ta_ff96edcf_u:x:314:314::false:nologin
+p_libhbmem_u:x:229:229::false:nologin
+p_libcjson_u:x:206:206::false:nologin
+p_libmailbox_stl_u:x:255:255::false:nologin
+p_libefuse_u:x:215:215::false:nologin
+p_libregmap_u:x:279:279::false:nologin
+p_libinterrupt_u:x:246:246::false:nologin
+p_libavformat_u:x:194:194::false:nologin
+p_libhost_prov_u:x:234:234::false:nologin
+p_libhbplayer_u:x:230:230::false:nologin
+p_libmiscfs_u:x:262:262::false:nologin
+p_libmmc_stl_u:x:263:263::false:nologin
+p_libavutil_u:x:195:195::false:nologin
+p_libnewgtest_u:x:266:266::false:nologin
+p_libhbtimesynchal_u:x:232:232::false:nologin
+p_libmultimedia_u:x:264:264::false:nologin
+p_libvpfhl_u:x:302:302::false:nologin
+p_libalog_u:x:188:188::false:nologin
+p_libpersistency_u:x:271:271::false:nologin
+p_libisp_algo_u:x:248:248::false:nologin
+p_libptpclock_u:x:274:274::false:nologin
+p_librtcclock_u:x:282:282::false:nologin
+p_libof_u:x:267:267::false:nologin
+p_libidu_u:x:244:244::false:nologin
+p_libmdma_stl_u:x:258:258::false:nologin
+p_libqveeprom_u:x:277:277::false:nologin
+p_libbpu_drv_u:x:199:199::false:nologin
+p_libmax9295_u:x:256:256::false:nologin
+p_libvpf_u:x:301:301::false:nologin
+p_libglobaltime_u:x:222:222::false:nologin
+p_libhbipcfhal_u:x:228:228::false:nologin
+p_libvdsp_stl_u:x:299:299::false:nologin
+p_mods_fdt_u:x:303:303::false:nologin
+p_libhsm_crypto_u:x:239:239::false:nologin
+p_libhsm_provider_u:x:241:241::false:nologin
+p_libhsm_private_u:x:240:240::false:nologin
+p_libteec_u:x:289:289::false:nologin
+p_libckteec_u:x:207:207::false:nologin
+p_libarmce_u:x:189:189::false:nologin
+p_libavdevice_u:x:192:192::false:nologin
+p_libsecure_storage_u:x:283:283::false:nologin
+p_libhb_shutdown_u:x:6020:6020::false:nologin
+p_libpinctrl_client_u:x:272:272::false:nologin
+p_libswscale_u:x:288:288::false:nologin
+p_libfusa_driver_u:x:220:220::false:nologin
+p_libtxser_adapter_u:x:292:292::false:nologin
+p_libcamera_u:x:201:201::false:nologin
+p_libdwceqos_pinctrl_u:x:212:212::false:nologin
+p_libdwceqos_pinctrl1_u:x:213:213::false:nologin
+p_libnetmap_u:x:265:265::false:nologin
+p_libhb_crypto_u:x:225:225::false:nologin
+p_libavfilter_u:x:193:193::false:nologin
+p_libmdma_stl_u:x:257:257::false:nologin
+p_libhpatchz_u:x:236:236::false:nologin
+p_libion_client_u:x:247:247::false:nologin
+p_libbpu_stl_u:x:200:200::false:nologin
+p_libswresample_u:x:287:287::false:nologin
+p_libcamsys_stl_u:x:203:203::false:nologin
+p_libeth_stl_u:x:216:216::false:nologin
+p_libeth_stl1_u:x:217:217::false:nologin
+p_libj6e_pdma_u:x:250:250::false:nologin
+p_libvio_u:x:300:300::false:nologin
+p_libautosense_u:x:190:190::false:nologin
+p_libupdate_u:x:297:297::false:nologin
+p_libpowerctl_u:x:273:273::false:nologin
+p_libdiaglib_u:x:211:211::false:nologin
+p_libhbcanhal_u:x:226:226::false:nologin
+p_libhwspinlock_stl_u:x:242:242::false:nologin
+p_libi2c_u:x:243:243::false:nologin
+p_libpwm_u:x:275:275::false:nologin
+p_libcamsys_u:x:202:202::false:nologin
+p_liblt9611_u:x:254:254::false:nologin
+p_liblifecycle_u:x:253:253::false:nologin
+p_libhsm_prov_u:x:238:238::false:nologin
+p_libjsoncpp_u:x:252:252::false:nologin
+p_valgrind_u:x:901:901::false:nologin
+p_valgrind_u:x:901:901::false:nologin
+p_mods_phy_fdt_u:x:304:304::false:nologin
+p_hb_a520_sbist_u:x:334:334::false:nologin
+p_cpupower_u:x:321:321::false:nologin
+p_watchdog_u:x:359:359::false:nologin
+p_bpu_u:x:319:319::false:nologin
+p_route_u:x:6039:6039::false:nologin
+p_stl_service_u:x:352:352::false:nologin
+p_pfctl_u:x:6033:6033::false:nologin
+p_fusa_u:x:329:329::false:nologin
+p_fusa_period_open_u:x:104:104::false:nologin
+p_i2c_j6_u:x:339:339::false:nologin
+p_global_time_u:x:330:330::false:nologin
+p_provision_tool_u:x:6036:6036::false:nologin
+p_hb_st_server_u:x:6027:6027::false:nologin
+p_hb_mem_mgr_u:x:335:335::false:nologin
+p_hobot_litemmu_u:x:337:337::false:nologin
+p_fsencrypt_key_u:x:6025:6025::false:nologin
+p_tee_supplicant_qnx_u:x:357:357::false:nologin
+p_tee_supplicant_emu_rpmb_u:x:356:356::false:nologin
+p_bl31_log_u:x:316:316::false:nologin
+p_ddr_version_u:x:323:323::false:nologin
+p_videosys_u:x:358:358::false:nologin
+p_boardinfo_u:x:317:317::false:nologin
+p_scmi_u:x:351:351::false:nologin
+p_resource_seed_u:x:6038:6038::false:nologin
+p_hbinitrc_u:x:336:336::false:nologin
+p_io_sock_diag_u:x:6030:6030::false:nologin
+p_pinctrl_u:x:344:344::false:nologin
+p_mailbox_u:x:341:341::false:nologin
+p_ddr_monitor_u:x:322:322::false:nologin
+p_reset_u:x:349:349::false:nologin
+p_hb_reboot_u:x:6026:6026::false:nologin
+p_rtc_u:x:350:350::false:nologin
+p_regmap_u:x:347:347::false:nologin
+p_devc_ser8250_dw_u:x:326:326::false:nologin
+p_gpio_test_u:x:333:333::false:nologin
+p_interrupt_u:x:340:340::false:nologin
+p_gpio_debug_u:x:332:332::false:nologin
+p_hobot_vspi_u:x:338:338::false:nologin
+p_bootloader_log_u:x:318:318::false:nologin
+p_io_sock_sym_u:x:6031:6031::false:nologin
+p_remoteproc_u:x:348:348::false:nologin
+p_stl_service_tool_u:x:353:353::false:nologin
+p_ifconfig_u:x:6028:6028::false:nologin
+p_tee_supplicant_u:x:355:355::false:nologin
+p_camsys_u:x:320:320::false:nologin
+p_ptp_u:x:345:345::false:nologin
+p_mkdosfs_u:x:342:342::false:nologin
+p_devb_ram_u:x:324:324::false:nologin
+p_pps_u:x:6035:6035::false:nologin
+p_apbtimer_u:x:315:315::false:nologin
+p_io_sock_u:x:6029:6029::false:nologin
+p_ping_u:x:6034:6034::false:nologin
+p_reboot_ipc_u:x:6037:6037::false:nologin
+p_devb_sdmmc_hobotj6x_u:x:325:325::false:nologin
+p_sysctl_u:x:6041:6041::false:nologin
+p_devc_pty_u:x:6023:6023::false:nologin
+p_gpio_u:x:331:331::false:nologin
+p_fsencrypt_u:x:6024:6024::false:nologin
+p_optee_u:x:343:343::false:nologin
+p_sversion_u:x:354:354::false:nologin
+p_pwr_mgmt_u:x:346:346::false:nologin
+p_ota_other_a2b_cmd_u:x:6057:6057::false:nologin
+p_ota_other_b2a_cmd_u:x:6058:6058::false:nologin
+p_mcu_abort_ota_u:x:6052:6052::false:nologin
+p_mcu_start_ota_u:x:6055:6055::false:nologin
+p_aonreg_write_cmd_u:x:6051:6051::false:nologin
+p_misc_write_cmd_u:x:6056:6056::false:nologin
+p_mcu_post_ota_u:x:6053:6053::false:nologin
+p_public_key_u:x:6059:6059::false:nologin
+p_mcu_pre_reboot_u:x:6054:6054::false:nologin
+p_passwd_u:x:6044:6044::false:nologin
+p_ssh_keygen_u:x:6049:6049::false:nologin
+p_vmstat_u:x:6050:6050::false:nologin
+p_ssh_u:x:6048:6048::false:nologin
+p_ntpq_u:x:6043:6043::false:nologin
+p_scp_u:x:6046:6046::false:nologin
+p_netstat_u:x:6042:6042::false:nologin
+p_sockstat_u:x:6047:6047::false:nologin
+p_pdebug_u:x:6045:6045::false:nologin
+p_qconn_u:x:6089:6089::false:nologin
+p_traceroute6_u:x:6093:6093::false:nologin
+p_ifmcstat_u:x:6083:6083::false:nologin
+p_sshd_u:x:6091:6091::false:nologin
+p_ntpdate_u:x:6088:6088::false:nologin
+p_if_up_u:x:6082:6082::false:nologin
+p_ifwatchd_u:x:6084:6084::false:nologin
+p_ip6addrctl_u:x:6085:6085::false:nologin
+p_ntpd_u:x:6087:6087::false:nologin
+p_devctl_u:x:6076:6076::false:nologin
+p_traceroute_u:x:6092:6092::false:nologin
+p_arp_u:x:6075:6075::false:nologin
+p_fs_nfs3_u:x:6078:6078::false:nologin
+p_ndp_u:x:6086:6086::false:nologin
+p_devinfo_u:x:6077:6077::false:nologin
+p_libevent_core_u:x:6016:6016::false:nologin
+p_libevent_pthreads_u:x:6017:6017::false:nologin
+p_libevent_u:x:6015:6015::false:nologin
+p_libboardinfo_u:x:197:197::false:nologin
+p_hobot_log_rename_u:x:108:108::false:nologin
+p_hobot_optee_reefs_reinit_u:x:110:110::false:nologin
+p_provision_u:x:140:140::false:nologin
+p_hrut_log_utils_u:x:120:120::false:nologin
+p_python_u:x:900:900::false:nologin
+p_libpython311_u:x:367:367::false:nologin
+p_libdevc_stl_u:x:209:209::false:nologin
+p_libtxser_adapter_u:x:291:291::false:nologin
+p_libpwr_mgmt_u:x:276:276::false:nologin
+p_libdynamic_debug_u:x:214:214::false:nologin
 }
 
 ## Enabled Username/Password: root/root, qnxuser/qnxuser, qnxdriver/qnxdriver
@@ -405,6 +663,262 @@ p_reboot_ipc_g:x:6090:
 p_mkqnx6fs_g:x:6138:
 p_chkqnx6fs_g:x:6139:
 p_mount_g:x:6133:
+p_valgrind_di_server_g:x:151:
+p_record_timestamp_g:x:143:
+p_setfacl_g:x:146:
+p_devmem_g:x:102:
+p_slmctl_g:x:147:
+p_boottime_g:x:100:
+p_hrut_ddr_ecc_g:x:116:
+p_hrut_ddr_ssmod_g:x:118:
+p_hrut_ddr_misc_g:x:117:
+p_i2cdetect_g:x:127:
+p_dumpstat_g:x:103:
+p_userlist_g:x:149:
+p_ota_tool_g:x:6001:
+p_getfacl_g:x:105:
+p_i2cdump_g:x:128:
+p_memtester_g:x:136:
+p_login_g:x:6000:
+p_renice_g:x:144:
+p_hobot_log_g:x:107:
+p_timestamp_g:x:148:
+p_hrut_ipfull_g:x:119:
+p_hrut_boardid_g:x:114:
+p_hrut_remoteproc_timesync_g:x:123:
+p_su_g:x:6002:
+p_hobot_qnx_log_g:x:112:
+p_defaultip_g:x:101:
+p_i2ctransfer_g:x:132:
+p_wdtkick_g:x:153:
+p_low_memory_handle_g:x:134:
+p_hrut_ddr_g:x:115:
+p_hrut_remoteproc_log_g:x:122:
+p_hobot_log_start_g:x:109:
+p_hrut_socuid_g:x:124:
+p_irq_stat_g:x:133:
+p_hrut_mac_g:x:121:
+p_nice_g:x:137:
+p_i2cget_g:x:129:
+p_mem_dumper_g:x:135:
+p_i2ctool_g:x:131:
+p_i2cset_g:x:130:
+p_hogs_g:x:113:
+p_hobot_init_hb_hsm_log_server_g:x:106:
+p_valgrind_listener_g:x:152:
+p_valgrind_g:x:150:
+p_hsm_log_g:x:126:
+p_optee_log_g:x:138:
+p_hrut_somstatus_g:x:125:
+p_hobot_qnx_kdump_g:x:111:
+p_libbpu_g:x:198:
+p_libvdsp_g:x:298:
+p_librpmsg_g:x:281:
+p_libcamsys_stl_g:x:204:
+p_libotfcrc_g:x:270:
+p_libminizip_g:x:260:
+p_libj6e_mdma_g:x:249:
+p_libgpio_stl_g:x:224:
+p_libgpio_client_g:x:223:
+p_libavcodec_g:x:191:
+p_libffmedia_g:x:218:
+p_libota_common_g:x:269:
+p_libgdcbin_g:x:221:
+p_chagall_g:x:171:
+p_optee_ta_023f8f1a_g:x:305:
+p_optee_ta_7949bc6d_g:x:306:
+p_optee_ta_7e53c7a0_g:x:307:
+p_optee_ta_dcc75b9c_g:x:308:
+p_optee_ta_dd9f392e_g:x:309:
+p_optee_ta_e5cbaf39_g:x:310:
+p_optee_ta_f04a0fe7_g:x:311:
+p_optee_ta_f1ea903b_g:x:312:
+p_optee_ta_fd02c9da_g:x:313:
+p_optee_ta_ff96edcf_g:x:314:
+p_libhbmem_g:x:229:
+p_libcjson_g:x:206:
+p_libmailbox_stl_g:x:255:
+p_libefuse_g:x:215:
+p_libregmap_g:x:279:
+p_libinterrupt_g:x:246:
+p_libavformat_g:x:194:
+p_libhost_prov_g:x:234:
+p_libhbplayer_g:x:230:
+p_libmiscfs_g:x:262:
+p_libmmc_stl_g:x:263:
+p_libavutil_g:x:195:
+p_libnewgtest_g:x:266:
+p_libhbtimesynchal_g:x:232:
+p_libmultimedia_g:x:264:
+p_libvpfhl_g:x:302:
+p_libalog_g:x:188:
+p_libpersistency_g:x:271:
+p_libisp_algo_g:x:248:
+p_libptpclock_g:x:274:
+p_librtcclock_g:x:282:
+p_libof_g:x:267:
+p_libidu_g:x:244:
+p_libmdma_stl_g:x:258:
+p_libqveeprom_g:x:277:
+p_libbpu_drv_g:x:199:
+p_libmax9295_g:x:256:
+p_libvpf_g:x:301:
+p_libglobaltime_g:x:222:
+p_libhbipcfhal_g:x:228:
+p_libvdsp_stl_g:x:299:
+p_mods_fdt_g:x:303:
+p_libhsm_crypto_g:x:239:
+p_libhsm_provider_g:x:241:
+p_libhsm_private_g:x:240:
+p_libteec_g:x:289:
+p_libckteec_g:x:207:
+p_libarmce_g:x:189:
+p_libavdevice_g:x:192:
+p_libsecure_storage_g:x:283:
+p_libhb_shutdown_g:x:6020:
+p_libpinctrl_client_g:x:272:
+p_libswscale_g:x:288:
+p_libfusa_driver_g:x:220:
+p_libtxser_adapter_g:x:292:
+p_libcamera_g:x:201:
+p_libdwceqos_pinctrl_g:x:212:
+p_libdwceqos_pinctrl1_g:x:213:
+p_libnetmap_g:x:265:
+p_libhb_crypto_g:x:225:
+p_libavfilter_g:x:193:
+p_libmdma_stl_g:x:257:
+p_libhpatchz_g:x:236:
+p_libion_client_g:x:247:
+p_libbpu_stl_g:x:200:
+p_libswresample_g:x:287:
+p_libcamsys_stl_g:x:203:
+p_libeth_stl_g:x:216:
+p_libeth_stl1_g:x:217:
+p_libj6e_pdma_g:x:250:
+p_libvio_g:x:300:
+p_libautosense_g:x:190:
+p_libupdate_g:x:297:
+p_libpowerctl_g:x:273:
+p_libdiaglib_g:x:211:
+p_libhbcanhal_g:x:226:
+p_libhwspinlock_stl_g:x:242:
+p_libi2c_g:x:243:
+p_libpwm_g:x:275:
+p_libcamsys_g:x:202:
+p_liblt9611_g:x:254:
+p_liblifecycle_g:x:253:
+p_libhsm_prov_g:x:238:
+p_libjsoncpp_g:x:252:
+p_valgrind_g:x:901:
+p_mods_phy_fdt_g:x:304:
+p_hb_a520_sbist_g:x:334:
+p_cpupower_g:x:321:
+p_watchdog_g:x:359:
+p_bpu_g:x:319:
+p_route_g:x:6039:
+p_stl_service_g:x:352:
+p_pfctl_g:x:6033:
+p_fusa_g:x:329:
+p_fusa_period_open_g:x:104:
+p_i2c_j6_g:x:339:
+p_global_time_g:x:330:
+p_provision_tool_g:x:6036:
+p_hb_st_server_g:x:6027:
+p_hb_mem_mgr_g:x:335:
+p_hobot_litemmu_g:x:337:
+p_fsencrypt_key_g:x:6025:
+p_tee_supplicant_qnx_g:x:357:
+p_tee_supplicant_emu_rpmb_g:x:356:
+p_bl31_log_g:x:316:
+p_ddr_version_g:x:323:
+p_videosys_g:x:358:
+p_boardinfo_g:x:317:
+p_scmi_g:x:351:
+p_resource_seed_g:x:6038:
+p_hbinitrc_g:x:336:
+p_io_sock_diag_g:x:6030:
+p_pinctrl_g:x:344:
+p_mailbox_g:x:341:
+p_ddr_monitor_g:x:322:
+p_reset_g:x:349:
+p_hb_reboot_g:x:6026:
+p_rtc_g:x:350:
+p_regmap_g:x:347:
+p_devc_ser8250_dw_g:x:326:
+p_gpio_test_g:x:333:
+p_interrupt_g:x:340:
+p_gpio_debug_g:x:332:
+p_hobot_vspi_g:x:338:
+p_bootloader_log_g:x:318:
+p_io_sock_sym_g:x:6031:
+p_remoteproc_g:x:348:
+p_stl_service_tool_g:x:353:
+p_ifconfig_g:x:6028:
+p_tee_supplicant_g:x:355:
+p_camsys_g:x:320:
+p_ptp_g:x:345:
+p_mkdosfs_g:x:342:
+p_devb_ram_g:x:324:
+p_pps_g:x:6035:
+p_apbtimer_g:x:315:
+p_io_sock_g:x:6029:
+p_ping_g:x:6034:
+p_reboot_ipc_g:x:6037:
+p_devb_sdmmc_hobotj6x_g:x:325:
+p_sysctl_g:x:6041:
+p_devc_pty_g:x:6023:
+p_gpio_g:x:331:
+p_fsencrypt_g:x:6024:
+p_optee_g:x:343:
+p_sversion_g:x:354:
+p_pwr_mgmt_g:x:346:
+p_ota_other_a2b_cmd_g:x:6057:
+p_ota_other_b2a_cmd_g:x:6058:
+p_mcu_abort_ota_g:x:6052:
+p_mcu_start_ota_g:x:6055:
+p_aonreg_write_cmd_g:x:6051:
+p_misc_write_cmd_g:x:6056:
+p_mcu_post_ota_g:x:6053:
+p_public_key_g:x:6059:
+p_mcu_pre_reboot_g:x:6054:
+p_passwd_g:x:6044:
+p_ssh_keygen_g:x:6049:
+p_vmstat_g:x:6050:
+p_ssh_g:x:6048:
+p_ntpq_g:x:6043:
+p_scp_g:x:6046:
+p_netstat_g:x:6042:
+p_sockstat_g:x:6047:
+p_pdebug_g:x:6045:
+p_qconn_g:x:6089:
+p_traceroute6_g:x:6093:
+p_ifmcstat_g:x:6083:
+p_sshd_g:x:6091:
+p_ntpdate_g:x:6088:
+p_if_up_g:x:6082:
+p_ifwatchd_g:x:6084:
+p_ip6addrctl_g:x:6085:
+p_ntpd_g:x:6087:
+p_devctl_g:x:6076:
+p_traceroute_g:x:6092:
+p_arp_g:x:6075:
+p_fs_nfs3_g:x:6078:
+p_ndp_g:x:6086:
+p_devinfo_g:x:6077:
+p_libevent_core_g:x:6016:
+p_libevent_pthreads_g:x:6017:
+p_libevent_g:x:6015:
+p_libboardinfo_g:x:197:
+p_hobot_log_rename_g:x:108:
+p_hobot_optee_reefs_reinit_g:x:110:
+p_provision_g:x:140:
+p_hrut_log_utils_g:x:120:
+p_python_g:x:900:
+p_libpython311_g:x:367:
+p_libdevc_stl_g:x:209:
+p_libtxser_adapter_g:x:291:
+p_libpwr_mgmt_g:x:276:
+p_libdynamic_debug_g:x:214:
 }
 
 ################################################################################################
@@ -443,11 +957,9 @@ p_mount_g:x:6133:
 [uid=0 gid=0 perms=0744] /etc/init.d/hobot-appinit.sh = ../../../install/etc/init.d/hobot-appinit.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/hobot-log-service.sh = ../../../install/etc/init.d/hobot-log-service.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/ec_public_key.pem = ${QTD_KEY_PATH}/ec_public_key.pem
-[uid=0 gid=0 perms=0744] /etc/init.d/ec_public_key_kms.pem = ../../../install/etc/qtd_pub_key/ec_public_key_kms.pem
 [uid=0 gid=0 perms=0744] /etc/init.d/pre_shutdown.sh=../../../install/etc/init.d/pre_shutdown.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/secure_pre_shutdown.sh=../../../install/etc/init.d/secure_pre_shutdown.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/post_shutdown.sh=../../../install/etc/init.d/post_shutdown.sh
-[uid=0 gid=0 perms=0744] /etc/init.d/firewall.sh = ../../../install/etc/init.d/firewall.sh
 [uid=0 gid=0 perms=0755] /sbin/regmap=../../../install/aarch64le/sbin/regmap
 
 # for emmc booting and root fs mount
@@ -461,7 +973,7 @@ p_mount_g:x:6133:
 [uid=0 gid=0 type=dir dperms=0755] /userdata
 [uid=0 gid=0 type=dir dperms=0755] /backhaul
 [uid=0 gid=0 type=dir dperms=0755] /nfs
-[uid=0 gid=0 type=dir dperms=0755] /opt
+[uid=390 gid=390 type=dir dperms=0755] /opt
 
 ################################################################################################
 ## Shared libraries for logging and debugging
@@ -562,7 +1074,8 @@ libiconv.so.1
 
 [uid=0 gid=0 perms=755] /sbin/boardinfo=../../../install/aarch64le/sbin/boardinfo
 [uid=0 gid=0 perms=755] /sbin/hbinitrc=../../../install/aarch64le/sbin/hbinitrc
-[uid=0 gid=0 perms=744] /bin/enable_uart.sh=../../../install/aarch64le/bin/enable_uart.sh
+
+[uid=0 gid=0 perms=744] /bin/pinctrl.sh=../../../install/aarch64le/bin/pinctrl.sh
 
 ## UFS
 ## UFS
@@ -713,7 +1226,7 @@ libiconv.so.1
 ###         toybox command_name --help
 ###         command_name --help
 #################################################################################################
-/usr/bin/toybox=toybox
+[uid=6020 gid=6020 perms=0755]/usr/bin/toybox=toybox
 
 [type=link] /bin/cat=/usr/bin/toybox
 [type=link] /bin/chmod=/usr/bin/toybox
@@ -811,10 +1324,6 @@ libiconv.so.1
 [type=link] /usr/bin/xxd=/usr/bin/toybox
 [type=link] /usr/bin/yes=/usr/bin/toybox
 [type=link] /usr/bin/zcat=/usr/bin/toybox
-
-[uid=0 gid=0 perms=755] /ota/ota_mode_signature.txt=../../../install/aarch64le/ota/ota_mode_signature.txt
-[uid=0 gid=0 perms=755] /ota/ota_install_status.txt=../../../install/aarch64le/ota/ota_install_status.txt
-[uid=0 gid=0 perms=755] /ota/ota_install_result.txt=../../../install/aarch64le/ota/ota_install_result.txt
 
 
 # Create a profile so telnet sessions will get environment variables
