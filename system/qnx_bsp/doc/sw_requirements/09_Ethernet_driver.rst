@@ -596,3 +596,19 @@ The following chapter describes all requirements for `ethernet driver`.
    Support to read polarity detection status
 
    tja11xx_read_polarity_detection(read_polarity_detection_sample.c)
+
+.. req-sw:: Ethernet Driver 41
+   :id: REQ_SW_QNXBSP_ETHERNET_41
+   :da_safety_integrity: QM    
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
+   :da_cfr_index: Low
+   :da_test_platform: Review
+   :da_req_category: REQ
+
+   Support to monitor core voltage error with 100ms period
+
+   If there is any error, sw will write 0x1 with 32bits to address 0x41B00000, and then reset the phy with reset pin, otherwise sw will write 0x0 with 32bits to address 0x41B00000.
+
