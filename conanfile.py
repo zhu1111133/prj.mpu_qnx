@@ -93,11 +93,10 @@ class Mpc4MpuConanfile(ConanFile):
                     raise FileNotFoundError("MCU bin versions json not found. Tried:\n  - " + "\n  - ".join(tried))
                 with open(mcu_bin_versions_path, "r") as json_file:
                     version_data = json.load(json_file)
-                    if customer == "cpj_nissan":
-                        for bin_name in list(version_data['versions'].keys()):
-                            mcu_bin_package_name = f"{bin_name}/{version_data['versions'][bin_name]}@{version_data['conan_user']}/{version_data['conan_channel']}"
-                            print(f"Adding {mcu_bin_package_name} as Conan dependency")
-                            self.requires(f"{mcu_bin_package_name}")
+                    for bin_name in list(version_data['versions'].keys()):
+                        mcu_bin_package_name = f"{bin_name}/{version_data['versions'][bin_name]}@{version_data['conan_user']}/{version_data['conan_channel']}"
+                        print(f"Adding {mcu_bin_package_name} as Conan dependency")
+                        self.requires(f"{mcu_bin_package_name}")
 
     def build_requirements(self):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
@@ -168,7 +167,7 @@ class Mpc4MpuConanfile(ConanFile):
                     
                     for suffix, env_name in OPTIONAL_MCU_PKGS.items():
                         dep_key = f"{customer}_{suffix}"
-			            dep = none
+                        dep = None
 
                         if dep_key in self.dependencies:
                             dep = self.dependencies[dep_key]
