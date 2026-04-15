@@ -30,6 +30,12 @@
 parameters:
 - name: VARIANT
   type: object
+- name: RELEASE_VERSION
+  type: string
+  default: 'none'
+- name: UPLOAD_DOXYGEN_ARTIFACTS
+  type: boolean
+  default: true
 
 stages:
 - stage: doxygen_${{ parameters.VARIANT.name }}
@@ -58,4 +64,5 @@ stages:
         parameters:
           VARIANT: ${{ parameters.VARIANT }}
           DOXYGEN_VARIANT: ${{ doxygen_variant }}
-          ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.doxygen.artifactory_upload }}
+          ARTIFACTORY_UPLOAD: ${{ parameters.UPLOAD_DOXYGEN_ARTIFACTS }}
+          RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
