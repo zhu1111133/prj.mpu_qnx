@@ -642,11 +642,11 @@ case DID_SW_VERSION_gwm: {
 
                 Vector<SingleLogFileInfo> logFiles = {
                     // otaclient.log:151KB=154624 bytes
-                    {0x2A2F, 0x00000000,0, "otaclien.log", 0x2F2A},
+                    {0x2A2F, 0x00000000,0, "gwmotaclient.log", 0x2F2A},
                     // pkg_manager.log:30KB=30720 bytes
-                    {0x2A2F, 0x00010000,0, "pkg_manage.log", 0x2F2A},
+                    {0x2A2F, 0x00010000,0, "gpkg_manager.log", 0x2F2A},
                     // vpkg_manager.log:34KB=34816 bytes
-                    {0x2A2F, 0x00020000,0, "vpkg_manage.log", 0x2F2A}
+                    {0x2A2F, 0x00020000,0, "vpkg_manager.log", 0x2F2A}
                 };
                 Vector<std::string> log1Paths = {
                     "/ota/bsw/log/otaclient.log1",

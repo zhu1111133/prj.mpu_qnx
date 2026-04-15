@@ -68,8 +68,8 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
 {
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
-        Log_Info(m_paraRef.log) << "[DiagDownloadRequester] message received sid = " << std::hex << UInt32(sid);
-        Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request data size = " << requestData.size();
+        // Log_Info(m_paraRef.log) << "[DiagDownloadRequester] message received sid = " << std::hex << UInt32(sid);
+        // Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request data size = " << requestData.size();
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::core::Promise<ara::diag::GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
     // Response data of positive respone message
@@ -162,7 +162,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
                 // qac fix
             }
             m_providerPtr->resetFileReadContext(m_upFileKd);
-            UDS_35_RequestingtouploadAck diagRequestingtouploadAck(0x40,0x2002);
+            UDS_35_RequestingtouploadAck diagRequestingtouploadAck{};
             Log_Info(m_paraRef.log) << "[DiagUpload] request UPload - 35";
 
             // Log_Info(m_paraRef.log) << "[DiagDownloadRequester] start getPayload - 35";
@@ -174,6 +174,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
                 Log_Info(m_paraRef.log) << "[DiagUpload] 35 maxBlockLen is "<< maxBlockLen ;
                 operationOutput.responseData.assign(data.begin(), data.end());
                 promise.set_value(operationOutput);
+                m_providerPtr->set_expectedUploadCounter(1);
             }
             // else {
             //     ara::diag::DiagUdsNrcErrc udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
