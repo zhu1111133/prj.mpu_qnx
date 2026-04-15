@@ -243,7 +243,7 @@
                       <SHORT-NAME>EventNtfParkingHMIInfo</SHORT-NAME>
                       <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/ADCC/ADCC_ParkingFuncInfo/EventNtfParkingHMIInfo</EVENT-REF>
                       <EVENT-ID>19</EVENT-ID>
-                      <TRANSPORT-PROTOCOL>TCP</TRANSPORT-PROTOCOL>
+                      <TRANSPORT-PROTOCOL>UDP</TRANSPORT-PROTOCOL>
                     </SOMEIP-EVENT-DEPLOYMENT>
                   </EVENT-DEPLOYMENTS>
                   <SERVICE-INTERFACE-REF DEST="SERVICE-INTERFACE">/RB/VRTE/ADCC/ADCC_ParkingFuncInfo</SERVICE-INTERFACE-REF>
@@ -525,7 +525,6 @@
                   <SERVICE-INSTANCE-REFS>
                     <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_eHMI_ParkingUI</SERVICE-INSTANCE-REF>
                   </SERVICE-INSTANCE-REFS>
-                  <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_tcpPort_30501</TCP-PORT-REF>
                   <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_udpPort_30501</UDP-PORT-REF>
                 </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
                 <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
@@ -534,7 +533,6 @@
                   <SERVICE-INSTANCE-REFS>
                     <SERVICE-INSTANCE-REF DEST="REQUIRED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_RSSI_eHMI_ADASSetting</SERVICE-INSTANCE-REF>
                   </SERVICE-INSTANCE-REFS>
-                  <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_tcpPort_30501</TCP-PORT-REF>
                   <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_udpPort_30501</UDP-PORT-REF>
                 </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
                 <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
@@ -543,7 +541,6 @@
                   <SERVICE-INSTANCE-REFS>
                     <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_DrivingHmiEnv</SERVICE-INSTANCE-REF>
                   </SERVICE-INSTANCE-REFS>
-                  <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_tcpPort_30500</TCP-PORT-REF>
                   <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_udpPort_30500</UDP-PORT-REF>
                 </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
                 <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
@@ -552,7 +549,6 @@
                   <SERVICE-INSTANCE-REFS>
                     <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_SensorInfo</SERVICE-INSTANCE-REF>
                   </SERVICE-INSTANCE-REFS>
-                  <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_tcpPort_30500</TCP-PORT-REF>
                   <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_udpPort_30500</UDP-PORT-REF>
                 </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
                 <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
@@ -561,7 +557,6 @@
                   <SERVICE-INSTANCE-REFS>
                     <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_DrivingFuncInfo</SERVICE-INSTANCE-REF>
                   </SERVICE-INSTANCE-REFS>
-                  <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_tcpPort_30500</TCP-PORT-REF>
                   <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_udpPort_30500</UDP-PORT-REF>
                 </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
                 <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
@@ -570,7 +565,6 @@
                   <SERVICE-INSTANCE-REFS>
                     <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_ParkingFuncInfo</SERVICE-INSTANCE-REF>
                   </SERVICE-INSTANCE-REFS>
-                  <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_tcpPort_30500</TCP-PORT-REF>
                   <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_udpPort_30500</UDP-PORT-REF>
                 </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
                 <SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
@@ -579,7 +573,6 @@
                   <SERVICE-INSTANCE-REFS>
                     <SERVICE-INSTANCE-REF DEST="PROVIDED-SOMEIP-SERVICE-INSTANCE">/RB/VRTE/ServiceInstances/FlexibleSafety_MD_PSSI_ADCC_ParkingHmiEnv</SERVICE-INSTANCE-REF>
                   </SERVICE-INSTANCE-REFS>
-                  <TCP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_tcpPort_30500</TCP-PORT-REF>
                   <UDP-PORT-REF DEST="AP-APPLICATION-ENDPOINT">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_ECC/FlexibleSafety_MD_SSITMM_udpPort_30500</UDP-PORT-REF>
                 </SOMEIP-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
               </ELEMENTS>
