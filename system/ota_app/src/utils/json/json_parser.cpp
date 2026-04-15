@@ -199,6 +199,7 @@ JsonParserInterface::create_parser(size_t mem_size, void* memory, JsonStorerInte
         return nullptr;
     }
     if (memory) {
+        /* coverity[no_corresponding_delete] Placement new on pre-allocated buffer; memory is managed externally, no operator delete needed. */
         JsonParserInterface* const return_value = new (memory) JsonParser(mem_size - sizeof(JsonParser),
                                                                     reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(memory) + sizeof(JsonParser)),
                                                                     storer);

@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <openssl/evp.h>
 #include <hb_st_key_manager.h>
+/* coverity[include_recursion] Circular include guarded by header guards; required for ComponentParameterRef type. */
 #include "SecRequester.hpp"
 #include "typesdefine.hpp"
 namespace bosch {
