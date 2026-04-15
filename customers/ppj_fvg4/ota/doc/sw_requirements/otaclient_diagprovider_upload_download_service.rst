@@ -18,7 +18,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Request programming session by 10 02
+                              b)Request system to enter OTA mode
                               c)Send 34 00 44 + 4 bytes start address + 4 bytes Length
                               d)Positive response is expected
    
@@ -28,11 +28,11 @@ The following chapter describes all requirements for `OTA dia upload download se
    
    .. code-block:: text
    
-      Response code : 74 40 00 01 00 02
+      Response code : 74 40 00 40 00 02
       Byte Description:
          01 - Response SID (74)
          02 - Data formate id (40)      
-         03 - maxNumberOfBlockLength = 0x00400000
+         03 - maxNumberOfBlockLength = 0x00400002
 
 .. req-sw:: Functionality of diagprovider - diagnostic service - Transfer data
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_02
@@ -47,9 +47,9 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter programming session by 10 02
+                              b)Request system to enter OTA mode
                               c)Send 34 00 44 + 4 bytes start address + 4 bytes Length
-                              d)Send 36 + block index + data(software package data stream, length less than 4MB since VRTE limitation)
+                              d)Send 36 + block index + data(update.zip data stream, length less than 4MB)
                               e)Positive response is expected
 
    The software shall support the $36 service to handle the data transfer service.
@@ -133,9 +133,9 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter programming session by 10 02
+                              b)Request system to enter OTA mode
                               c)Send 34 00 44 + 4 bytes start address + 4 bytes Length
-                              d)Send 36 + data(software package data stream, length less than 4MB since VRTE limitation)
+                              d)Send software package via 36 + data(update.zip data stream, length less than 4MB)
                               e)Send 37
                               f)Positive response is expected
 
@@ -189,9 +189,12 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_security_relevance: No
    :da_status: Submitted
    :da_cfr_index: Low
-   :da_test_platform: Review
+   :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_verification_criteria: Review
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Request system to enter OTA mode
+                              c)Send a valid 38 request (e.g. 38 01 / 38 03 / 38 04 / 38 06) with correct parameters
+                              d)Verify that $38 service is accepted and a positive response (78 xx ...) or applicable NRC is returned
 
    The software shall support the $38 service to handle the file transfer.
 
@@ -213,7 +216,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter programming session by 10 02
+                              b)Request system to enter OTA mode
                               c)Send 38 01 with below fixed format (details in below)
                               d)Positive response is expected
 
@@ -268,7 +271,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter programming session by 10 02
+                              b)Request system to enter OTA mode
                               c)Send 38 03 with fixed format (details in below)
                               d)Positive response is expected
 
@@ -323,7 +326,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter programming session by 10 02
+                              b)Request system to enter OTA mode
                               c)Send 38 06 with fixed format (details in below)
                               d)Positive response is expected
 
@@ -379,7 +382,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter programming session by 10 02
+                              b)Request system to enter OTA mode
                               c)Send 38 04 with fixed format (details in below)
                               d)Positive response is expected
 
@@ -431,7 +434,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter programming session by 10 02
+                              b)Request system to enter OTA mode
                               c)Send RequestFileTransfer with truncated payload (e.g. omit the file path bytes)
                               d)NRC 13(Response code : 7F 38 13) is expected.
 
@@ -456,7 +459,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter programming session by 10 02
+                              b)Request system to enter OTA mode
                               c)Invalidate file system preconditions (e.g. disk space not enough)
                               d)Send 38 01 request
                               e)NRC 22(Response code : 7F 38 22) is expected.
@@ -482,7 +485,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter programming session by 10 02
+                              b)Request system to enter OTA mode
                               c)Send 38 with unsupported modeOfOperation or an invalid combination of parameters
                               d)NRC 31(Response code : 7F 38 31) is expected.
 
@@ -507,7 +510,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter programming session by 10 02 without performing the required security access unlock
+                              b)Request system to enter OTA mode without performing the required security access unlock
                               c)Send 38 01 request
                               d)NRC 33(Response code : 7F 38 33) is expected.
 
@@ -557,7 +560,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter programming session by 10 02
+                              b)Request system to enter OTA mode
                               c)Send 36 request without payload data
                               d)NRC 13(Response code : 7F 36 13) is expected.
 
@@ -582,7 +585,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter programming session by 10 02
+                              b)Request system to enter OTA mode
                               c)Send 36 before a successful RequestDownload/RequestFileTransfer handshake
                               d)NRC 24(Response code : 7F 36 24) is expected.
 
@@ -607,7 +610,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter programming session by 10 02
+                              b)Request system to enter OTA mode
                               c)Send 36 with block length exceeding the negotiated maxNumberOfBlockLength
                               d)NRC 31(Response code : 7F 36 31) is expected.
 
@@ -632,7 +635,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter programming session by 10 02
+                              b)Request system to enter OTA mode
                               c)Send TransferData with an unexpected block sequence counter
                               d)NRC 73(Response code : 7F 36 73) is expected.
 
@@ -682,7 +685,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter programming session by 10 02
+                              b)Request system to enter OTA mode
                               c)Send RequestTransferExit with unexpected additional payload
                               d)NRC 13(Response code : 7F 37 13) is expected.
 
@@ -707,7 +710,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter programming session by 10 02
+                              b)Request system to enter OTA mode
                               c)Send 37 without completing a preceding TransferData sequence
                               d)NRC 24(Response code : 7F 37 24) is expected.
 
