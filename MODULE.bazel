@@ -1,0 +1,12 @@
+module(
+    name = "mpu_qnx",
+    version = "0.0.1",
+)
+
+# General dependencies for the mpu_qnx module
+bazel_dep(name = "bazel_skylib", version = "1.8.2")
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "rules_shell", version = "0.6.1")
+
+# Include segmented the module for the chipcode/j6b_sdk, which may contain additional dependencies and build rules.
+include("//chipcode/j6b_sdk:MODULE.bazel")
