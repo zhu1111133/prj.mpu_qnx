@@ -1,0 +1,406 @@
+# Copyright (C) 2025-2026 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+#=================================================================================
+#  SDK Package Generate Pipeline
+#  Stages:
+#    1. SW Build       - Build selected variant(s)
+#    2. Conan Package  - Create Conan package (Conan1 / Conan2 / Both)
+#    3. Conan Upload   - Upload package(s) to Artifactory
+#=================================================================================
+
+trigger: none
+pr: none
+
+# ---------------------------------------------------------------------------
+# Variable groups & global templates (mirror existing pipeline conventions)
+# ---------------------------------------------------------------------------
+variables:
+  - group: technical-user-credentials
+  - group: kafka-credentials
+  - template: /.pipelines_staging/vars/global_variables.yml
+  - template: /.pipelines_staging/vars/containers.yml
+  - name: remote_name
+    value: "mpc4-develop"
+  - name: artifactory_conan_url
+    value: "https://artifactory-02.boschdevcloud.com/artifactory/api/conan/mpc4-conan-development-local"
+  - name: sdk_tools_root
+    value: "tools/sdk_package_generate"
+
+# ---------------------------------------------------------------------------
+# Container resource  (same registry / image as existing pipelines)
+# ---------------------------------------------------------------------------
+resources:
+  containers:
+    - container: default_image
+      image: "${{variables.buildContainer}}"
+      endpoint: bdc-artifactory-02-docker-registry
+      env:
+        ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+        SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
+
+# ===========================================================================
+# PARAMETERS
+# ===========================================================================
+parameters:
+
+  # ── Conan version selection ──────────────────────────────────────────────
+  - name: CONAN_VERSION
+    displayName: "Conan Version"
+    type: string
+    default: conan2
+    values:
+      - conan1
+      - conan2
+      - both
+
+  # ── SDK / Conan package version ──────────────────────────────────────────
+  - name: SDK_VERSION
+    displayName: "SDK Package Version (must match version in conanfile_sdk.py)"
+    type: string
+    default: "0.8.0.trim_1.2.0"
+
+  # ── Variant to build ─────────────────────────────────────────────────────
+  - name: VARIANT
+    displayName: "Variant to Build"
+    type: string
+    default: ghsarm_ppj_mpc4_base_b1_rel_app
+    values:
+      - ghsarm_ppj_mpc4_base_b1_rel_app
+      - ghsarm_Release_sbl
+      - ghsarm_ppj_mpc4S_plus_b1_rel_app
+      - ghsarm_ppj_mpc4S_plus_b2_rel_app
+      - ghsarm_ppj_mpc4S_plus_b2_svc_rel_app
+      - ghsarm_ppj_mpc4S_plus_b1_svc_rel_app
+      - ghsarm_ppj_mpc4_base_b2_rel_app
+      - ghsarm_ppj_mpc4_base_b1_dev_app
+
+  # ── Customer / target ────────────────────────────────────────────────────
+  - name: CUSTOMER
+    displayName: "Customer Target"
+    type: string
+    default: ppj_fvg4
+    values:
+      - cpj_byd
+      - cpj_chery
+      - cpj_gwm
+      - cpj_isuzu
+      - cpj_jetour
+      - cpj_msil
+      - cpj_nissan
+      - ppj_fvg4
+
+  # ── Release flag ─────────────────────────────────────────────────────────
+  - name: IS_RELEASE_BUILD
+    displayName: "Is this a release build?"
+    type: boolean
+    default: true
+
+  # ── Artifactory upload toggle ─────────────────────────────────────────────
+  - name: UPLOAD_TO_ARTIFACTORY
+    displayName: "Upload Conan package(s) to Artifactory after creation?"
+    type: boolean
+    default: true
+
+# ===========================================================================
+# STAGE 1 — SW Build
+# ===========================================================================
+stages:
+
+  - stage: SW_Build
+    displayName: "Stage 1 — SW Build"
+    jobs:
+      - job: Build
+        displayName: "Build variant: ${{ parameters.VARIANT }} | customer: ${{ parameters.CUSTOMER }}"
+        container: default_image
+        pool:
+          name: $(agentPool)   # Defined in global_variables.yml
+        steps:
+
+          - checkout: self
+            clean: true
+
+          - script: |
+              echo "=============================================="
+              echo " SW Build"
+              echo " Variant  : ${{ parameters.VARIANT }}"
+              echo " Customer : ${{ parameters.CUSTOMER }}"
+              echo " Release  : ${{ parameters.IS_RELEASE_BUILD }}"
+              echo "=============================================="
+            displayName: "Print build info"
+
+          # Invoke the existing build system (adjust to your actual build command)
+          - script: |
+              python build.py \
+                --variant ${{ parameters.VARIANT }} \
+                --customer ${{ parameters.CUSTOMER }} \
+                ${{ if eq(parameters.IS_RELEASE_BUILD, true) }}:
+                --release
+            displayName: "Run SW build"
+            env:
+              ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+
+          - task: PublishPipelineArtifact@1
+            displayName: "Publish SW build artifacts"
+            inputs:
+              targetPath: "$(Build.ArtifactStagingDirectory)"
+              artifact: "sw-build-${{ parameters.VARIANT }}"
+
+  # ===========================================================================
+  # STAGE 2 — Conan Package Creation
+  # ===========================================================================
+
+  # ── Conan 1 package ──────────────────────────────────────────────────────
+  - stage: Conan1_Package
+    displayName: "Stage 2a — Create Conan 1 Package"
+    dependsOn: SW_Build
+    condition: |
+      and(
+        succeeded('SW_Build'),
+        or(
+          eq('${{ parameters.CONAN_VERSION }}', 'conan1'),
+          eq('${{ parameters.CONAN_VERSION }}', 'both')
+        )
+      )
+    jobs:
+      - job: CreateConan1Package
+        displayName: "Create Conan 1 package (j6bsdk/${{ parameters.SDK_VERSION }}_conan1)"
+        container: default_image
+        pool:
+          name: $(agentPool)
+        steps:
+
+          - checkout: self
+            clean: true
+
+          - script: |
+              echo "=============================================="
+              echo " Conan 1 — Package Creation"
+              echo " SDK Version : ${{ parameters.SDK_VERSION }}_conan1"
+              echo "=============================================="
+            displayName: "Print Conan 1 info"
+
+          # Ensure the remote is registered before running the script
+          - script: |
+              source /opt/python/conan1/bin/activate
+
+              echo "Conan 1 version:"
+              conan --version
+
+              # Register Artifactory remote if not present
+              if ! conan remote list | grep -q "$(remote_name)"; then
+                echo "Adding remote $(remote_name)"
+                conan remote add $(remote_name) $(artifactory_conan_url)
+                conan user -r $(remote_name) ${USER}@bosch.com
+              else
+                echo "Remote $(remote_name) already exists"
+              fi
+
+              deactivate
+            displayName: "Conan 1 — Ensure remote is registered"
+            env:
+              CONAN_USER_HOME: $(Pipeline.Workspace)/.conan1
+
+          # Execute the existing make_sdk_package.sh for Conan 1
+          - script: |
+              source /opt/python/conan1/bin/activate
+
+              echo "Running make_sdk_package.sh (Conan 1)..."
+              chmod +x $(sdk_tools_root)/conan1/make_sdk_package.sh
+              $(sdk_tools_root)/conan1/make_sdk_package.sh
+
+              echo "Conan 1 package created. Searching:"
+              conan search j6bsdk
+
+              # Capture the full package reference for the upload stage
+              PKG_REF=$(conan search j6bsdk --raw 2>/dev/null | head -1 | tr -d '[:space:]')
+              echo "##vso[task.setvariable variable=CONAN1_PKG_REF;isOutput=true]${PKG_REF}"
+              echo "Conan 1 package reference: ${PKG_REF}"
+
+              deactivate
+            displayName: "Conan 1 — Run make_sdk_package.sh"
+            name: conan1_pkg
+            env:
+              CONAN_USER_HOME: $(Pipeline.Workspace)/.conan1
+
+  # ── Conan 2 package ──────────────────────────────────────────────────────
+  - stage: Conan2_Package
+    displayName: "Stage 2b — Create Conan 2 Package"
+    dependsOn: SW_Build
+    condition: |
+      and(
+        succeeded('SW_Build'),
+        or(
+          eq('${{ parameters.CONAN_VERSION }}', 'conan2'),
+          eq('${{ parameters.CONAN_VERSION }}', 'both')
+        )
+      )
+    jobs:
+      - job: CreateConan2Package
+        displayName: "Create Conan 2 package (j6bsdk/${{ parameters.SDK_VERSION }}_conan2)"
+        container: default_image
+        pool:
+          name: $(agentPool)
+        steps:
+
+          - checkout: self
+            clean: true
+
+          - script: |
+              echo "=============================================="
+              echo " Conan 2 — Package Creation"
+              echo " SDK Version : ${{ parameters.SDK_VERSION }}_conan2"
+              echo " (Conan 2 is the default in the dev container)"
+              echo "=============================================="
+            displayName: "Print Conan 2 info"
+
+          # Conan 2 is the default in the container — just verify
+          - script: |
+              echo "Conan 2 version:"
+              conan --version
+
+              # Register Artifactory remote if not present
+              if ! conan remote list | grep -q "$(remote_name)"; then
+                echo "Adding remote $(remote_name)"
+                conan remote add $(remote_name) $(artifactory_conan_url)
+                conan remote login $(remote_name) ${USER}@bosch.com
+              else
+                echo "Remote $(remote_name) already exists"
+              fi
+            displayName: "Conan 2 — Ensure remote is registered"
+            env:
+              CONAN_HOME: $(Pipeline.Workspace)/.conan2
+
+          # Execute the existing make_sdk_package.sh for Conan 2
+          - script: |
+              echo "Running make_sdk_package.sh (Conan 2)..."
+              chmod +x $(sdk_tools_root)/conan2/make_sdk_package.sh
+              $(sdk_tools_root)/conan2/make_sdk_package.sh
+
+              echo "Conan 2 package created. Searching:"
+              conan search j6bsdk
+
+              # Capture the full package reference for the upload stage
+              PKG_REF=$(conan list j6bsdk --format=text 2>/dev/null | grep "j6bsdk" | head -1 | tr -d '[:space:]')
+              echo "##vso[task.setvariable variable=CONAN2_PKG_REF;isOutput=true]${PKG_REF}"
+              echo "Conan 2 package reference: ${PKG_REF}"
+            displayName: "Conan 2 — Run make_sdk_package.sh"
+            name: conan2_pkg
+            env:
+              CONAN_HOME: $(Pipeline.Workspace)/.conan2
+
+  # ===========================================================================
+  # STAGE 3 — Conan Upload to Artifactory
+  # ===========================================================================
+
+  # ── Upload Conan 1 ───────────────────────────────────────────────────────
+  - stage: Upload_Conan1
+    displayName: "Stage 3a — Upload Conan 1 Package to Artifactory"
+    dependsOn: Conan1_Package
+    condition: |
+      and(
+        succeeded('Conan1_Package'),
+        eq('${{ parameters.UPLOAD_TO_ARTIFACTORY }}', true),
+        or(
+          eq('${{ parameters.CONAN_VERSION }}', 'conan1'),
+          eq('${{ parameters.CONAN_VERSION }}', 'both')
+        )
+      )
+    jobs:
+      - job: UploadConan1
+        displayName: "Upload Conan 1 → Artifactory ($(remote_name))"
+        container: default_image
+        pool:
+          name: $(agentPool)
+        variables:
+          CONAN1_PKG_REF: $[ stageDependencies.Conan1_Package.CreateConan1Package.outputs['conan1_pkg.CONAN1_PKG_REF'] ]
+        steps:
+
+          - script: |
+              echo "=============================================="
+              echo " Conan 1 — Upload to Artifactory"
+              echo " Remote     : $(remote_name)"
+              echo " Package ref: $(CONAN1_PKG_REF)"
+              echo "=============================================="
+            displayName: "Print upload info"
+
+          - script: |
+              source /opt/python/conan1/bin/activate
+
+              echo "Conan 1 version:"
+              conan --version
+
+              # Ensure remote exists
+              if ! conan remote list | grep -q "$(remote_name)"; then
+                conan remote add $(remote_name) $(artifactory_conan_url)
+              fi
+
+              # Authenticate
+              conan user -r $(remote_name) -p $(technical-user-token-bdc-artifactory-02) ${USER}@bosch.com
+
+              # Upload — --all uploads the recipe + all binary packages
+              echo "Uploading $(CONAN1_PKG_REF) ..."
+              conan upload -r $(remote_name) --all "$(CONAN1_PKG_REF)" --confirm
+
+              echo "Upload complete."
+              deactivate
+            displayName: "Conan 1 — conan upload --all"
+            env:
+              CONAN_USER_HOME: $(Pipeline.Workspace)/.conan1
+
+  # ── Upload Conan 2 ───────────────────────────────────────────────────────
+  - stage: Upload_Conan2
+    displayName: "Stage 3b — Upload Conan 2 Package to Artifactory"
+    dependsOn: Conan2_Package
+    condition: |
+      and(
+        succeeded('Conan2_Package'),
+        eq('${{ parameters.UPLOAD_TO_ARTIFACTORY }}', true),
+        or(
+          eq('${{ parameters.CONAN_VERSION }}', 'conan2'),
+          eq('${{ parameters.CONAN_VERSION }}', 'both')
+        )
+      )
+    jobs:
+      - job: UploadConan2
+        displayName: "Upload Conan 2 → Artifactory ($(remote_name))"
+        container: default_image
+        pool:
+          name: $(agentPool)
+        variables:
+          CONAN2_PKG_REF: $[ stageDependencies.Conan2_Package.CreateConan2Package.outputs['conan2_pkg.CONAN2_PKG_REF'] ]
+        steps:
+
+          - script: |
+              echo "=============================================="
+              echo " Conan 2 — Upload to Artifactory"
+              echo " Remote     : $(remote_name)"
+              echo " Package ref: $(CONAN2_PKG_REF)"
+              echo "=============================================="
+            displayName: "Print upload info"
+
+          - script: |
+              echo "Conan 2 version:"
+              conan --version
+
+              # Ensure remote exists
+              if ! conan remote list | grep -q "$(remote_name)"; then
+                conan remote add $(remote_name) $(artifactory_conan_url)
+              fi
+
+              # Authenticate  (Conan 2 uses 'remote login' not 'user')
+              conan remote login $(remote_name) ${USER}@bosch.com \
+                --password $(technical-user-token-bdc-artifactory-02)
+
+              # Upload — Conan 2 does not use --all flag
+              echo "Uploading $(CONAN2_PKG_REF) ..."
+              conan upload -r $(remote_name) "$(CONAN2_PKG_REF)" --confirm
+
+              echo "Upload complete."
+            displayName: "Conan 2 — conan upload"
+            env:
+              CONAN_HOME: $(Pipeline.Workspace)/.conan2
