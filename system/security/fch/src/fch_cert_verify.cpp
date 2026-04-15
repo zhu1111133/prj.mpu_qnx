@@ -23,6 +23,7 @@
 #include <openssl/evp.h>
 #include <openssl/bio.h>
 #include <openssl/err.h>
+#include <openssl/ecdsa.h>
 
 #include <hb_st_key_manager.h>
 #ifdef __QNX__
@@ -175,18 +176,22 @@ static void invalidate_hsm_key(key_serial_t keyid)
 }
 
 /**
- * @brief  Verify an ECDSA signature using the Horizon HSM accelerator.
+ * @brief  Verify an ECDSA-SHA256 signature using the Horizon HSM accelerator.
  *
- * Wraps the platform-specific HSM ECDSA verification call.  On QNX targets
- * with HAVE_HSM_ECDSA_VERIFY defined, delegates to hsm_ecdsa_verify().
- * Returns SA_FCH_ERR_CERT_INVALID on all non-QNX or unavailable-HSM paths.
+ * Uses hb_akcipher_init (EN_MODE_VERIFY, TA_ALGO_ECDSA_P256) followed by
+ * hb_akcipher_verify.  Internally:
+ *   1. SHA-256 hash of the TBS certificate data is computed (OpenSSL EVP).
+ *   2. The DER-encoded ECDSA signature from the X.509 certificate is decoded to
+ *      raw R[32]||S[32] format (OpenSSL ECDSA_SIG), which hb_akcipher_verify
+ *      requires per the Horizon hsm_provider_pkey_ecc.c reference.
+ *   3. hb_akcipher_verify is called with the SHA-256 hash and raw signature.
  *
- * @param[in] algo     HSM algorithm identifier (e.g. TA_ALGO_ECDSA_P256).
- * @param[in] msg      Message (TBS certificate) bytes.
+ * @param[in] algo     HSM algorithm identifier (TA_ALGO_ECDSA_P256 = 10).
+ * @param[in] msg      TBS certificate bytes (raw DER, not pre-hashed).
  * @param[in] msg_len  Byte length of msg.
  * @param[in] key      Pointer to HSM key handle (key_serial_t).
- * @param[in] key_len  Byte length of key handle.
- * @param[in] sig      DER-encoded ECDSA signature bytes.
+ * @param[in] key_len  Byte length of key handle (sizeof key_serial_t).
+ * @param[in] sig      DER-encoded ECDSA signature from X.509 certificate.
  * @param[in] sig_len  Byte length of sig.
  * @return SA_FCH_SUCCESS on valid signature, SA_FCH_ERR_CERT_INVALID on failure.
  */
@@ -195,25 +200,120 @@ static int32_t ecdsa_verify_hsm_crypto(uint32_t algo,
                                         const uint8_t *key,  size_t key_len,
                                         const uint8_t *sig,  size_t sig_len)
 {
-    int32_t ret;
+    int32_t ret = SA_FCH_ERR_CERT_INVALID;
+
 #ifdef __QNX__
-    #ifdef HAVE_HSM_ECDSA_VERIFY
-    ret = (hsm_ecdsa_verify(algo, msg, msg_len, key, key_len, sig, sig_len) == SA_FCH_SUCCESS)
-          ? SA_FCH_SUCCESS : SA_FCH_ERR_CERT_INVALID;
-    #else
+    struct hb_crypto_st       ctx;
+    hb_akcipher_config        cfg;
+    struct hb_akcipher_params akp;
+    uint8_t                   tbs_hash[SA_FCH_P256_SCALAR_SIZE]     = {0U};
+    uint8_t                   raw_sig[SA_FCH_ECDH_PUBKEY_SIZE]      = {0U};
+    /* Non-const copy of key handle bytes for hb_akcipher_config.key (uint8_t*) */
+    uint8_t                   key_local[sizeof(key_serial_t)]       = {0U};
+    unsigned int              hash_len = SA_FCH_P256_SCALAR_SIZE;
+    int32_t                   ctx_init = 0;
+    TEEC_Result               init_res   = TEEC_SUCCESS;
+    TEEC_Result               verify_res = TEEC_SUCCESS;
+    ECDSA_SIG                *ecdsa_sig_obj = nullptr;
+    const BIGNUM             *sig_r         = nullptr;
+    const BIGNUM             *sig_s         = nullptr;
+    int                       r_bytes;
+    int                       s_bytes;
+    const unsigned char      *sig_ptr;
+
+    /* Step 1: SHA-256 hash of TBS certificate data (hb_akcipher_verify
+     *         expects the pre-hashed digest, not the raw TBS bytes) */
+    {
+        EVP_MD_CTX *hash_ctx = EVP_MD_CTX_new();
+        int32_t     hash_ok  = 0;
+        if (hash_ctx == nullptr) {
+            fprintf(stderr, "[FCH ERROR] ecdsa_verify_hsm_crypto: EVP_MD_CTX_new failed\n");
+            goto cleanup;
+        }
+        hash_ok = ((EVP_DigestInit_ex( hash_ctx, EVP_sha256(), nullptr) == 1) &&
+                   (EVP_DigestUpdate(   hash_ctx, msg, msg_len)          == 1) &&
+                   (EVP_DigestFinal_ex( hash_ctx, tbs_hash, &hash_len)   == 1)) ? 1 : 0;
+        EVP_MD_CTX_free(hash_ctx);
+        if (hash_ok == 0) {
+            ERR_print_errors_fp(stderr);
+            fprintf(stderr, "[FCH ERROR] ecdsa_verify_hsm_crypto: SHA-256 hash failed\n");
+            goto cleanup;
+        }
+    }
+
+    /* Step 2: Convert DER ECDSA signature to raw R[32]||S[32]
+     *         hb_akcipher_verify expects raw format, not DER */
+    sig_ptr       = reinterpret_cast<const unsigned char *>(sig);
+    ecdsa_sig_obj = d2i_ECDSA_SIG(nullptr, &sig_ptr,
+                                   static_cast<long>(sig_len));
+    if (ecdsa_sig_obj == nullptr) {
+        ERR_print_errors_fp(stderr);
+        fprintf(stderr, "[FCH ERROR] ecdsa_verify_hsm_crypto: DER sig parse failed\n");
+        goto cleanup;
+    }
+    ECDSA_SIG_get0(ecdsa_sig_obj, &sig_r, &sig_s);
+    r_bytes = BN_num_bytes(sig_r);
+    s_bytes = BN_num_bytes(sig_s);
+    if ((r_bytes > static_cast<int>(SA_FCH_P256_SCALAR_SIZE)) ||
+        (s_bytes > static_cast<int>(SA_FCH_P256_SCALAR_SIZE))) {
+        fprintf(stderr,
+                "[FCH ERROR] ecdsa_verify_hsm_crypto: sig component too large\n");
+        goto cleanup;
+    }
+    /* right-align each integer in its 32-byte field (big-endian, zero-padded) */
+    (void)BN_bn2bin(sig_r,
+        raw_sig + (SA_FCH_P256_SCALAR_SIZE - static_cast<size_t>(r_bytes)));
+    (void)BN_bn2bin(sig_s,
+        raw_sig + SA_FCH_ECDH_PUBKEY_SIZE  - static_cast<size_t>(s_bytes));
+
+    /* Step 3: Init HSM akcipher context for ECDSA P-256 verification.
+     * hb_akcipher_config.key requires non-const uint8_t*; copy the
+     * key handle bytes into key_local to avoid discarding const.     */
+    (void)memcpy(key_local, key,
+                 (key_len <= sizeof(key_local)) ? key_len : sizeof(key_local));
+    (void)memset(&ctx, 0, sizeof(ctx));
+    (void)memset(&cfg, 0, sizeof(cfg));
+    (void)memset(&akp, 0, sizeof(akp));
+    cfg.algo   = algo;               /* TA_ALGO_ECDSA_P256 = 10 */
+    cfg.mode   = EN_MODE_VERIFY;     /* 3 */
+    cfg.key    = key_local;
+    cfg.keylen = static_cast<uint32_t>(key_len);
+    akp.algo   = algo;
+
+    init_res = hb_akcipher_init(&ctx, &cfg);
+    if (init_res != TEEC_SUCCESS) {
+        fprintf(stderr,
+                "[FCH ERROR] ecdsa_verify_hsm_crypto: "
+                "hb_akcipher_init failed (0x%x)\n",
+                static_cast<unsigned>(init_res));
+        goto cleanup;
+    }
+    ctx_init = 1;
+
+    /* Step 4: Verify — pass SHA-256 hash (32 bytes) and raw R||S (64 bytes) */
+    fprintf(stdout, "[FCH] Verifying sensor certificate signature using HSM...\n");
+    verify_res = hb_akcipher_verify(&ctx, &akp,
+                                    tbs_hash, static_cast<size_t>(hash_len),
+                                    raw_sig,  SA_FCH_ECDH_PUBKEY_SIZE);
+    if (verify_res == TEEC_SUCCESS) {
+        ret = SA_FCH_SUCCESS;
+    } else {
+        fprintf(stderr, "[FCH ERROR] hb_akcipher_verify failed (0x%x)\n",
+                static_cast<unsigned>(verify_res));
+    }
+
+cleanup:
+    if (ctx_init != 0)             { hb_akcipher_destroy(&ctx); }
+    if (ecdsa_sig_obj != nullptr)  { ECDSA_SIG_free(ecdsa_sig_obj); }
+
+#else  /* non-QNX */
     (void)algo; (void)msg; (void)msg_len;
     (void)key;  (void)key_len;
     (void)sig;  (void)sig_len;
-    fprintf(stderr, "[FCH ERROR] hsm_ecdsa_verify not available on this QNX build\n");
-    ret = SA_FCH_ERR_CERT_INVALID;
-    #endif
-#else
-    (void)algo; (void)msg; (void)msg_len;
-    (void)key;  (void)key_len;
-    (void)sig;  (void)sig_len;
-    fprintf(stderr, "[FCH ERROR] ecdsa_verify_hsm_crypto not implemented for this platform\n");
-    ret = SA_FCH_ERR_CERT_INVALID;
+    fprintf(stderr,
+            "[FCH ERROR] ecdsa_verify_hsm_crypto: not available on this platform\n");
 #endif
+
     return ret;
 }
 
@@ -379,7 +479,6 @@ static int32_t verify_cert_signature_with_hsm(X509 *sensor_cert, X509 *ca_cert)
         goto cleanup;
     }
 
-    fprintf(stdout, "[FCH] Verifying sensor certificate signature using HSM...\n");
     ret = ecdsa_verify_hsm_crypto(
               hsm_algo,
               tbs_cert_buf,                              static_cast<size_t>(tbs_len),
@@ -389,7 +488,7 @@ static int32_t verify_cert_signature_with_hsm(X509 *sensor_cert, X509 *ca_cert)
     if (ret == SA_FCH_SUCCESS) {
         fprintf(stdout, "[FCH SUCCESS] Sensor certificate signature verification PASSED\n");
     } else {
-        fprintf(stderr, "[FCH ERROR] HSM ECDSA verification FAILED\n");
+        fprintf(stderr, "[FCH ERROR] Sensor certificate verification failed\n");
     }
 
 cleanup:

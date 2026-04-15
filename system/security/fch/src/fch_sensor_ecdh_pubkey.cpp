@@ -85,8 +85,10 @@ static int32_t verify_ecdsa_p256_signature(const uint8_t *msg,       size_t msg_
     }
 
     {
-        BIGNUM *x = BN_bin2bn(raw_pubkey,                    (int)SA_FCH_P256_SCALAR_SIZE, nullptr);
-        BIGNUM *y = BN_bin2bn(raw_pubkey + SA_FCH_P256_SCALAR_SIZE, (int)SA_FCH_P256_SCALAR_SIZE, nullptr);
+        BIGNUM *x = BN_bin2bn(raw_pubkey,
+                              static_cast<int>(SA_FCH_P256_SCALAR_SIZE), nullptr);
+        BIGNUM *y = BN_bin2bn(raw_pubkey + SA_FCH_P256_SCALAR_SIZE,
+                              static_cast<int>(SA_FCH_P256_SCALAR_SIZE), nullptr);
         if ((x == nullptr) || (y == nullptr) ||
             (EC_KEY_set_public_key_affine_coordinates(ec_key, x, y) != 1)) {
             fprintf(stderr, "[FCH ERROR] verify_ecdsa: failed to set EC public key coordinates\n");
@@ -100,10 +102,15 @@ static int32_t verify_ecdsa_p256_signature(const uint8_t *msg,       size_t msg_
 
     /* Build ECDSA_SIG from raw r||s */
     ecdsa_sig = ECDSA_SIG_new();
-    if (ecdsa_sig == nullptr) { goto cleanup; }
+    if (ecdsa_sig == nullptr) {
+        fprintf(stderr, "[FCH ERROR] verify_ecdsa: ECDSA_SIG_new failed\n");
+        goto cleanup;
+    }
     {
-        BIGNUM *r = BN_bin2bn(raw_sig,                    (int)SA_FCH_P256_SCALAR_SIZE, nullptr);
-        BIGNUM *s = BN_bin2bn(raw_sig + SA_FCH_P256_SCALAR_SIZE, (int)SA_FCH_P256_SCALAR_SIZE, nullptr);
+        BIGNUM *r = BN_bin2bn(raw_sig,
+                              static_cast<int>(SA_FCH_P256_SCALAR_SIZE), nullptr);
+        BIGNUM *s = BN_bin2bn(raw_sig + SA_FCH_P256_SCALAR_SIZE,
+                              static_cast<int>(SA_FCH_P256_SCALAR_SIZE), nullptr);
         if ((r == nullptr) || (s == nullptr) || (ECDSA_SIG_set0(ecdsa_sig, r, s) != 1)) {
             fprintf(stderr, "[FCH ERROR] verify_ecdsa: failed to build ECDSA_SIG\n");
             BN_free(r);
@@ -126,13 +133,16 @@ static int32_t verify_ecdsa_p256_signature(const uint8_t *msg,       size_t msg_
     {
         /* DER-encode the ECDSA signature for EVP_DigestVerify */
         unsigned char *der_sig     = nullptr;
-        int            der_sig_len = i2d_ECDSA_SIG(ecdsa_sig, &der_sig);
+        int            der_sig_len = 0;
+        int            evp_ret     = 0;
+
+        der_sig_len = i2d_ECDSA_SIG(ecdsa_sig, &der_sig);
         if (der_sig_len <= 0) {
-            fprintf(stderr, "[FCH ERROR] verify_ecdsa: i2d_ECDSA_SIG failed\n");
+            fprintf(stderr, "[FCH ERROR] verify_ecdsa: "
+                    "i2d_ECDSA_SIG failed (ret=%d)\n", der_sig_len);
             goto cleanup;
         }
 
-        int evp_ret = 0;
         if ((EVP_DigestVerifyInit(mdctx, nullptr, EVP_sha256(), nullptr, evp_key) == 1) &&
             (EVP_DigestVerifyUpdate(mdctx, msg, msg_len) == 1)) {
             evp_ret = EVP_DigestVerifyFinal(mdctx, der_sig,
@@ -141,6 +151,10 @@ static int32_t verify_ecdsa_p256_signature(const uint8_t *msg,       size_t msg_
         OPENSSL_free(der_sig);
         if (evp_ret == FCH_OPENSSL_SUCCESS) {
             ret = SA_FCH_SUCCESS;
+        } else {
+            ERR_print_errors_fp(stderr);
+            fprintf(stderr, "[FCH ERROR] verify_ecdsa: "
+                    "EVP_DigestVerifyFinal failed (evp_ret=%d)\n", evp_ret);
         }
     }
 

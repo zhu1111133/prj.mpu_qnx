@@ -44,6 +44,7 @@ target_link_directories(fch_cert_test PUBLIC ${_FCH_TEST_LIB_DIR})
 target_link_libraries(fch_cert_test PRIVATE ${FCH_LINK_LIBS})
 
 install(TARGETS fch_cert_test RUNTIME DESTINATION bin EXCLUDE_FROM_ALL)
+install(TARGETS fch_cert_test DESTINATION /${INSTALL_PATH}/opt/app/secmanager/bin)
 message(STATUS "FCH test executable configured: fch_cert_test")
 
 # -----------------------------------------------------------------------
@@ -68,4 +69,6 @@ target_link_directories(fch_api_test PUBLIC ${_FCH_TEST_LIB_DIR})
 target_link_libraries(fch_api_test PRIVATE ${FCH_LINK_LIBS})
 
 install(TARGETS fch_api_test RUNTIME DESTINATION bin EXCLUDE_FROM_ALL)
+# Install fch_api_test to /opt (same pattern as keyinject_app -> /opt/app/secmanager/bin)
+install(TARGETS fch_api_test DESTINATION /${INSTALL_PATH}/opt/app/secmanager/bin)
 message(STATUS "FCH test executable configured: fch_api_test")
