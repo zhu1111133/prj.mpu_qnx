@@ -429,7 +429,7 @@ int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<ui
     response_msg.resize(max_response_len);
 
     int32_t timeout_ms = kResTimeoutVal;
-    int recv_ret = hb_ipcfhal_recv(response_msg.data(), max_response_len, timeout_ms, &ipcf_generic_ch);
+    int recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<std::uint32_t>(max_response_len), timeout_ms, &ipcf_generic_ch);
   
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
      {
