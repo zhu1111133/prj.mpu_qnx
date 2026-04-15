@@ -174,7 +174,7 @@ Variation for QTD images
                               2. Build the system for debug variant and boot the image on the hardware. Verify that the QTD mechanism is not enabled for any partition, and all partitions are mounted without QTD mechanism as qnx6 filesystem.
    :da_cfr_index: Low
 
-   The QTD mechanisms shall be enabled for release build.
+   The QTD mechanism shall be enabled for build type ``release``.
 
 .. req-sw:: QTD varition KMS OFF
    :id: REQ_SW_SYSTEM_SECURITY_QTD_11
@@ -187,10 +187,10 @@ Variation for QTD images
    :da_status: Submitted
    :da_test_platform: BSW_HoL
    :da_verification_criteria: 1. Build QTD images with the PART_BUILD_WITH_KMS_KEYS variable set to OFF. Verify in the build logs that the signing step uses the private key stored in the repository (local key). 
-                              2. During startup verify that the QTD enabled images are mounted with QTD mechanism.
+                              1. During startup verify that the QTD enabled images are mounted with QTD mechanism.
    :da_cfr_index: Low
 
-   If the ``PART_BUILD_WITH_KMS_KEYS`` variable is set to OFF, keys from the repository shall be used to sign the QTD images.
+   If the variable ``PART_BUILD_WITH_KMS_KEYS`` is not set, keys from the repository shall be used to sign the QTD images.
 
 .. note:: This requirement is for development and testing purpose only. It allows developers to generate QTD images without depending on Bosch Trust Center access. The local keys in the repository are the keys delivered by Horizon and shall be common across all customers.
 
@@ -208,4 +208,4 @@ Variation for QTD images
                               1. During startup verify that the QTD enabled images are mounted with QTD mechanism.
    :da_cfr_index: Low
 
-   If the ``PART_BUILD_WITH_KMS_KEYS`` variable is set to ON, keys from the Bosch Trust Center shall be used to sign the QTD images.
+   If the variable ``PART_BUILD_WITH_KMS_KEYS`` is set, keys from the Bosch Trust Center shall be used to sign the QTD images.
