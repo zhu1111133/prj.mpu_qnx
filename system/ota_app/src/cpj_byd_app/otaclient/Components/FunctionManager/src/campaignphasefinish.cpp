@@ -25,6 +25,8 @@
 #include "message_da.hpp"
 #include "message_diag.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -44,10 +46,11 @@ CampaignPhaseFinish::CampaignPhaseFinish(ComponentParameterRef& paraRef, Event& 
     m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloning);
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kTransfer, static_cast<Percent>(100));
-    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(70));
+    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(50));
     notifyProgress();
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -62,6 +65,7 @@ PhaseId CampaignPhaseFinish::proc(Message& msg)
 }
 PhaseId CampaignPhaseFinish::changeSts(const CampaignPhaseFinish::StsId stsId)
 {
+    // coverity[unused_value] : Intentional re-initialization pattern.
     PhaseId phaseid{getPhaseId()};
     Log_Trace(m_paraRef.log) << "CampaignPhaseFinish::changeSts " << m_stsId << "=>" << stsId;
     m_stsId = stsId;
@@ -74,6 +78,7 @@ PhaseId CampaignPhaseFinish::changeSts(const CampaignPhaseFinish::StsId stsId)
     return phaseid;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::updateFinish(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -100,6 +105,7 @@ CampaignPhaseFinish::StsId CampaignPhaseFinish::finishResult(Bool result, Bool n
     return stsId;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::startFinishing(const Message& msg)
 {
     constexpr StsId stsId{StsId::kWorking};
@@ -113,6 +119,7 @@ PhaseId CampaignPhaseFinish::startFinishing(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::finishAndReboot(const Message& msg)
 {
     constexpr StsId stsId{StsId::kWorking};
@@ -122,6 +129,7 @@ PhaseId CampaignPhaseFinish::finishAndReboot(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::changeBootChainAndRollback(const Message& msg)
 {
     Log_Debug(m_paraRef.log) << "changeBootChainAndRollback";
@@ -130,6 +138,7 @@ PhaseId CampaignPhaseFinish::changeBootChainAndRollback(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseFinish::finishRes(Message& msg)
 {
     STUB;
@@ -143,6 +152,7 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
     if (rmsg->getFinishResult() == FuncFinishRes::FinishResult::kSucceed) {
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloneSucceed);
         m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(100));
+        notifyProgress();
         std::ignore = finishResult(true, false, rmsg->getSeqId());
 
         // request enter normal mode
@@ -154,9 +164,8 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
         const Bool shouldReboot = OtaPersistence::getRebootAfterActivateFlag(m_paraRef.persistence, false);
         if (shouldReboot) {
             OtaPersistence::setReportFinalSucceedFlag(m_paraRef.persistence, true);
-            Log_Info(m_paraRef.log) << "reboot system for Doip";
             // sleep for notify has enough time before reboot, if only switch update, it should have enough time to connect tester.
-            std::this_thread::sleep_for(std::chrono::seconds(60));
+            Log_Info(m_paraRef.log) << "set system mode to 1 - normal mode and reboot system for Doip";
             m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
         }
         else if (m_rebootByDa) {
@@ -166,8 +175,8 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
             m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemRebootReq>());
         }
         else {
-            // no such case now
-            Log_Warn(m_paraRef.log) << "error no reboot after finish";
+            // Wait $11 from tester
+            Log_Info(m_paraRef.log) << "no reboot after finish";
         }
     }
     else {

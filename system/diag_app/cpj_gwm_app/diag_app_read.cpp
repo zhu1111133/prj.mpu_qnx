@@ -32,6 +32,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     std::ignore = meta_info;
     std::ignore = cancellation_handler;
 
+    bool status = Read_ETH_Device_Status();
     
 
    DataIdentifier_MyPort::Output output;
@@ -69,6 +70,35 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     
     
     return promise.get_future();
+}
+
+bool Read_ETH_Device_Status()
+{
+    int fd;
+    struct ifdrv ifd;
+ 
+    fd = socket(AF_INET, SOCK_DGRAM, 0);
+    if (fd < 0) {
+        perror("socket");
+        return 1;
+    }
+    char value;
+   
+    memset(&ifd, 0, sizeof(ifd));
+    strncpy(ifd.ifd_name, "dwceqos0", IFNAMSIZ);
+    ifd.ifd_cmd = DWCEQOS_CMD_READ_MASTER_SLAVE;          
+    ifd.ifd_len = sizeof(char);                             // for DWCEQOS_CMD_LINKSTATUS and DWCEQOS_CMD_SQI must add ifd_len and ifd_data!!!!!!! for testmode, ifd_len is 0 and ifd_data is null
+    ifd.ifd_data = &value;
+ 
+    if (ioctl(fd, SIOCSDRVSPEC, &ifd) < 0) {
+        perror("ioctl SIOCSDRVSPEC");
+        return 1;
+    }
+ 
+    printf("read master slave ioctl sent successfully!\n");
+    printf("returnval is %d\n",value);
+    close(fd);
+    return 0;
 }
 
 } // namespace diagapp

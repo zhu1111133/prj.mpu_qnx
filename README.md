@@ -103,6 +103,7 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_bui
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes_v02.patch  --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_firewall_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/flash_patchs/security_fpt_recovery_removal_changes.patch --whitespace=nowarn
 ```
 ## BSP V2 patches
 Patches are taken from https://inside-docupedia.bosch.com/confluence2/download/attachments/819147757/patchV2.zip?version=1&modificationDate=1763454110000&api=v2 <br>
@@ -126,11 +127,13 @@ ota patches were provided in this PR:<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/335
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/991
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1077
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1105
 
 ```sh
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/01_patch_ota_version_check_disable.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/02_patch_ota_pkg_generation_script.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/03_patch_ota_script_fix_unsigned_sec.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/04_patch_ota_script_add_kms_config.patch
 ```
 
 ## BSP V3 patches
@@ -214,6 +217,15 @@ Compile in devcontainer and build SW from root
 ./build.sh -P cpj_isuzu
 ```
 
+#### cpj_chery variant
+Compile in devcontainer and build SW from root
+
+```sh
+./build.sh -P cpj_chery -v pf
+./build.sh -P cpj_chery -v e0va
+./build.sh -P cpj_chery -v t18d
+```
+
 # How to switch to conan1 version in MPU:
 
 By Default Conan2 is available as part of MPU Dev-container, if Conan1 is needed then use below command to switch the version
@@ -226,14 +238,6 @@ Compile in devcontainer and build SW from root
 
 ```sh
 ./build.sh -P cpj_byd
-```
-
-
-#### cpj_chery variant
-Compile in devcontainer and build SW from root
-
-```sh
-./build.sh -P cpj_chery
 ```
 
 # To build SDK compilation (executing from root of repository)

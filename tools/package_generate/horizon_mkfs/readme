@@ -1,4 +1,0 @@
-firmware.build ----- chipcode/j6b_sdk/device/horizon/j6/buildfile/firmware.build
-asw.build      ----- chipcode/j6b_sdk/device/horizon/j6/buildfile/asw.build
-mkqnx6fsimg    ----- chipcode/j6b_sdk/build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/mkqnx6fsimg
-Should update them if build files in chipcode/j6b_sdk/device/horizon/j6/buildfile/ changes

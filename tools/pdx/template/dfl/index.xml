@@ -1,0 +1,28 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<CATALOG xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" F-DTD-VERSION="ODX-2.2.0" xsi:noNamespaceSchemaLocation="odx-cc.xsd">
+  <SHORT-NAME>PDX1</SHORT-NAME>
+  <ABLOCKS>
+    <ABLOCK>
+      <SHORT-NAME>DFNISSAN_MPC4</SHORT-NAME>
+      <CATEGORY>ODX-DATA</CATEGORY>
+      <ADMIN-DATA>
+        <DOC-REVISIONS>
+          <DOC-REVISION>
+            <REVISION-LABEL />
+            <DATE>2023-02-27T16:17:31</DATE>
+          </DOC-REVISION>
+        </DOC-REVISIONS>
+      </ADMIN-DATA>
+      <FILES>
+        <FILE MIME-TYPE="application/x-asam.odx.odx-f">ODX_Data\ECUname.odx-f</FILE>
+      </FILES>
+    </ABLOCK>
+    <ABLOCK>
+      <SHORT-NAME>ODX_Data\BlockID.bin</SHORT-NAME>
+      <CATEGORY>undefined</CATEGORY>
+      <FILES>
+        <FILE MIME-TYPE="binary/octet-stream">ODX_Data\BlockID.bin</FILE>
+      </FILES>
+    </ABLOCK>
+  </ABLOCKS>
+</CATALOG>

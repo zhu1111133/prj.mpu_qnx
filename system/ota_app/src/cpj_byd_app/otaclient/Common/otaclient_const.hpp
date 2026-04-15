@@ -28,27 +28,27 @@ namespace bsw
 {
 namespace otaclient
 {
-static constexpr UInt16 DID_INVALID_DID = 0x0000;
-static constexpr UInt16 DID_BOOT_SOFTWARE_IDENTIFIER = 0xF180;
-static constexpr UInt16 DID_SPARE_PART_NUMBER = 0xF187;
-static constexpr UInt16 DID_ECU_SOFTWARE_VERION_NUMBER = 0xF189;
-static constexpr UInt16 DID_ECU_HARDWARE_VERSION_NUMBER = 0xF089;
-static constexpr UInt16 DID_LOGISTIC_SOFTWARE_PART_NUMBER = 0xF013;
-static constexpr UInt16 DID_SUPPLIER_IDENTIFIER = 0xF18A;
-static constexpr UInt16 DID_SERIAL_NUMBER = 0xF18C;
-static constexpr UInt16 DID_VIN_DATA_IDENTIFIER = 0xF190;
-static constexpr UInt16 DID_HASH_VALUE = 0xF162;
+constexpr UInt16 DID_INVALID_DID = 0x0000;
+constexpr UInt16 DID_BOOT_SOFTWARE_IDENTIFIER = 0xF180;
+constexpr UInt16 DID_SPARE_PART_NUMBER = 0xF187;
+constexpr UInt16 DID_ECU_SOFTWARE_VERION_NUMBER = 0xF189;
+constexpr UInt16 DID_ECU_HARDWARE_VERSION_NUMBER = 0xF089;
+constexpr UInt16 DID_LOGISTIC_SOFTWARE_PART_NUMBER = 0xF013;
+constexpr UInt16 DID_SUPPLIER_IDENTIFIER = 0xF18A;
+constexpr UInt16 DID_SERIAL_NUMBER = 0xF18C;
+constexpr UInt16 DID_VIN_DATA_IDENTIFIER = 0xF190;
+constexpr UInt16 DID_HASH_VALUE = 0xF162;
 
 // ReadDataByIdentifier
-static constexpr UInt16 DID_SOFTWARE_FINGERPRINT = 0xF184;
-static constexpr UInt16 DID_CURRENT_RUNNING_PATITION_INFO = 0xF0F0;
-static constexpr UInt16 DID_NUMBER_OF_PROGRAM_ATTEMPTS = 0xF0F1;
-static constexpr UInt16 DID_INSTALLATION_PROGRESS = 0xF0F2;
-static constexpr UInt16 DID_NUMBER_OF_PROGRAM_SUCCESS = 0xF0F3;
-static constexpr UInt16 DID_SW_VERSION = 0x198D;
+constexpr UInt16 DID_SOFTWARE_FINGERPRINT = 0xF184;
+constexpr UInt16 DID_CURRENT_RUNNING_PATITION_INFO = 0xF0F0;
+constexpr UInt16 DID_NUMBER_OF_PROGRAM_ATTEMPTS = 0xF0F1;
+constexpr UInt16 DID_INSTALLATION_PROGRESS = 0xF0F2;
+constexpr UInt16 DID_NUMBER_OF_PROGRAM_SUCCESS = 0xF0F3;
+constexpr UInt16 DID_SW_VERSION = 0x198D;
 
 // File paths
-static constexpr Char SW_VERSION_FILE_PATH[] = "/opt/version";
+constexpr Char SW_VERSION_FILE_PATH[] = "/opt/version";
 
 }  // namespace otaclient
 }  // namespace bsw

@@ -282,20 +282,20 @@ resources:
         
  
 stages:
-  - stage: build_mpu_qnx_version_info
-    displayName: 'MPU QNX Build Version Info' 
+  - stage: upload_release_version
+    displayName: 'Store and Publish Release Version' 
     jobs:
       - job: archive_tag
-        displayName: 'Archive Release Version Info'
+        displayName: 'Archive Release Version'
         pool: $(small_pool)
         container: default_image
         steps:
           - checkout: none
           - script: |
               echo "${{ parameters.sw_release_version }}" > $(Build.ArtifactStagingDirectory)/version.txt
-            displayName: 'Store release version'
+            displayName: 'Store Release Version'
           - task: PublishBuildArtifacts@1
-            displayName: 'Publish version artifact'
+            displayName: 'Publish Version Artifact'
             inputs:
               PathtoPublish: '$(Build.ArtifactStagingDirectory)/version.txt'
               ArtifactName: 'VersionInfo'
