@@ -63,10 +63,13 @@ steps:
       mkdir -p $(CONAN_DOWNLOAD_CACHE_DIR)
       export CCACHE_BASEDIR="$(Build.SourcesDirectory)"
       export CCACHE_SLOPPINESS="time_macros,include_file_mtime,include_file_ctime,file_stat_matches,pch_defines"
+      # CCACHE_NOHASHDIR: Do not include CWD in hash - critical for cache portability across agents
+      export CCACHE_NOHASHDIR=1
       echo "[INFO] CONAN_HOME: ${CONAN_HOME}"
       echo "[INFO] CCACHE_DIR: $(CCACHE_DIR)"
       echo "[INFO] CCACHE_BASEDIR: ${CCACHE_BASEDIR}"
       echo "[INFO] CCACHE_SLOPPINESS: ${CCACHE_SLOPPINESS}"
+      echo "[INFO] CCACHE_NOHASHDIR: ${CCACHE_NOHASHDIR}"
       echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
       GLOBAL_CONF="${CONAN_HOME}/global.conf"
       touch "${GLOBAL_CONF}"

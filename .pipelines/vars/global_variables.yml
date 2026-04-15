@@ -88,6 +88,9 @@ variables:
     value: $(azure_cache_version)
   - name: USE_CACHE
     value: true
+  # Default value - override via FORCE_CCACHE_REFRESH pipeline parameter in develop.yml/pr_develop.yml
+  - name: FORCE_CCACHE_REFRESH
+    value: false
 
 # Variables for determining CONAN environment
   - name: CONAN_HOME

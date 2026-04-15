@@ -92,6 +92,8 @@ export CCACHE_DIR="${HR_TOP_DIR}/../../.ccache"
 export CCACHE_DEBUG=1
 export CCACHE_LOGFILE=${HR_TOP_DIR}/out/ccache_log_test_$(date +%Y-%m-%d_%H-%M-%S).log
 export CCACHE_UMASK=002
+# CCACHE_NOHASHDIR: Do not include CWD in hash - enables cache portability across different build paths
+export CCACHE_NOHASHDIR=1
 
 mkdir -p "${CCACHE_DIR}"
 
