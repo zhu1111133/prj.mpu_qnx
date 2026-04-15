@@ -44,8 +44,8 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
     std::cout << "[INFO] Communication Control request data: " << static_cast<int>(sid) << " " << static_cast<int>(subfunction_u8) << " " << static_cast<int>(request_data[1]) << std::endl;
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-    const int result = ipc_request_response(request_msg, response_msg);
-    std::cout << "[INFO] ipc_request_response:" << result << std::endl;
+    const std::int32_t result = diagapp::ipc_request_response(request_msg, response_msg);
+    std::cout << "[INFO] diagapp::ipc_request_response:" << result << std::endl;
 
     if (result > 0)
     {
