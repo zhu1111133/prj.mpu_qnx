@@ -61,6 +61,7 @@ std::atomic<bool> g_ipc_is_ready{false};
 
 namespace diagapp 
 {
+    /* PRQA S 2313 ++ */
     static std::atomic<bool> flag_initialized_tx{false};
     static std::atomic<bool> flag_initialized{false};
     static std::atomic<bool> g_ipc_request_response_in_progress{false};
