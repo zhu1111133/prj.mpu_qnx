@@ -83,7 +83,7 @@ ability network/admin allow { root };
 ability network/jailroot allow { root nonroot };
 ability vfs/mount-blk allow { root };
 ability iofunc/read allow { root };
-ability iofunc/exec allow { };
+ability iofunc/exec allow { root nonroot };
 ability vfs/pregrow allow { root };
 ability vfs/relearn allow { root };
 ability vfs/stats-clear allow { root };
@@ -157,6 +157,7 @@ allow_attach pipe_t {
     /dev/pipe
 };
 allow pipe_t self:ability {
+    nonroot
     pathspace
     prot_exec
     map_fixed
@@ -543,6 +544,7 @@ allow_attach hb_powman_t {
     /dev/name/local/pm_server
 };
 allow hb_powman_t self:ability {
+    nonroot
     priority:0-252
     channel_connect:ramdisk_t,initrc_t,devb_sdmmc_hobotj6x_t,reboot_ipc_t,camsys_t,hobot_litemmu_t,gpio_t,bpu_t,fusa_t,cpupower_t,videosys_t,remoteproc_t,slogger2_t,devc_ser8250_dw_t,i2c_j6_t,mailbox_t,hobot_vspi_t,io_sock_t
     network/jailroot
@@ -1220,6 +1222,7 @@ allow_attach mqueue_t {
     /dev/mqueue
 };
 allow mqueue_t self:ability {
+    nonroot
     pathspace
     confset:19-20,32
     prot_exec
@@ -1257,6 +1260,7 @@ allow_attach random_t {
     /dev/urandom
 };
 allow random_t self:ability {
+    nonroot
     pathspace
     mem_lock
     prot_exec
@@ -1266,6 +1270,7 @@ allow random_t self:ability {
     channel_connect:slogger2_t,devb_ufs_t
     priority
     settypeid:random_t
+    channel_connect:slogger2_t
 };
 derive_type random_t run random_t;
 
@@ -1286,6 +1291,7 @@ allow_attach ramdisk_t {
     /userdata/tmp
 };
 allow ramdisk_t self:ability {
+    nonroot
     pathspace
     rsrcdbmgr
     mem_lock
@@ -1640,6 +1646,7 @@ allow_attach slogger2_t {
     /dev/console
 };
 allow slogger2_t self:ability {
+    nonroot
     pathspace
     prot_exec
     map_fixed
@@ -1647,7 +1654,7 @@ allow slogger2_t self:ability {
     channel_connect:random_t
     priority
     settypeid:slogger2_t
-    xprocess_query:0
+    xprocess_query:0,1001,325,6140,6020,6080,6090
 };
 derive_type slogger2_t run slogger2_t;
 
@@ -1751,6 +1758,7 @@ allow_attach devb_sdmmc_hobotj6x_t {
     /dataset
 };
 allow devb_sdmmc_hobotj6x_t self:ability {
+    nonroot
     pathspace
     rsrcdbmgr
     mem_phys:0-281474976710655

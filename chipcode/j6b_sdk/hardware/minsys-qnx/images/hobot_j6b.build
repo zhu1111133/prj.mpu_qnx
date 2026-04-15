@@ -118,7 +118,7 @@
 ################################################################################################
 ## Block drivers
 ################################################################################################
-[uid=0 gid=0 perms=0755] /sbin/devb-sdmmc-hobotj6x=../../../install/aarch64le/sbin/devb-sdmmc-hobotj6x
+[uid=325 gid=325 perms=0755] /sbin/devb-sdmmc-hobotj6x=../../../install/aarch64le/sbin/devb-sdmmc-hobotj6x
 
 ################################################################################################
 ## Block driver support libraries
@@ -371,6 +371,17 @@ root::0:0:Superuser:/root:/bin/sh
 sshd::15:6:sshd:/var/chroot/sshd:/bin/false
 qnxuser:x:1000:1000:QNX User:/home/qnxuser:/bin/sh
 qnxdriver:x:1001:1001:QNX User:/home/qnxdriver:/bin/sh
+p_slogger2_u:x:6020:6020::false:nologin
+p_random_u:x:6133:6133::false:nologin
+p_mqueue_u:x:6020:6020::false:nologin
+p_pipe_u:x:6020:6020::false:nologin
+p_devb-sdmmc-hobotj6x_u:x:325:325::false:nologin
+p_devb-ram_u:x:6140:6140::false:nologin
+p_hb_powman_server_u:x:6080:6080::false:nologin
+p_reboot_ipc_u:x:6090:6090::false:nologin
+p_chkqnx6fs_u:x:6139:6139::false:nologin
+p_mkqnx6fs_u:x:6138:6138::false:nologin
+p_mount_u:x:6133:6133::false:nologin
 }
 
 ## Enabled Username/Password: root/root, qnxuser/qnxuser, qnxdriver/qnxdriver
@@ -384,6 +395,17 @@ root:x:0:root
 sshd:x:6:
 qnxuser:x:1000
 qnxdriver:x:1001
+p_slogger2_g:x:6020:
+p_random_g:x:6133:
+p_mqueue_g:x:6020:
+p_pipe_g:x:6020:
+p_devb-sdmmc-hobotj6x_g:x:325:
+p_devb-ram_g:x:6140:
+p_hb_powman_server_g:x:6080:
+p_reboot_ipc_g:x:6090:
+p_mkqnx6fs_g:x:6138:
+p_chkqnx6fs_g:x:6139:
+p_mount_g:x:6133:
 }
 
 ################################################################################################
@@ -610,11 +632,11 @@ libiconv.so.1
 ## reboot
 ###########################################################################
 [uid=0 gid=0 perms=755] /usr/sbin/hb_reboot=hb_reboot
-[uid=0 gid=0 perms=755] /usr/sbin/reboot_ipc=reboot_ipc
+[uid=6090 gid=6090 perms=755] /usr/sbin/reboot_ipc=reboot_ipc
 [uid=0 gid=0 perms=644] /lib/libhb_shutdown.so=libhb_shutdown.so
 [uid=0 gid=0 perms=644] /lib/libhb_powman.so.1=libhb_powman.so.1
 [uid=0 gid=0 perms=755] /usr/sbin/hb_powman_bridge=hb_powman_bridge
-[uid=0 gid=0 perms=755] /usr/sbin/hb_powman_server=hb_powman_server
+[uid=6080 gid=6080 perms=755] /usr/sbin/hb_powman_server=hb_powman_server
 
 [type=link] /usr/sbin/reboot=/usr/sbin/hb_reboot
 [type=link] /usr/sbin/poweroff=/usr/sbin/hb_reboot
@@ -628,7 +650,7 @@ libiconv.so.1
 /bin/df=df
 /bin/hostname=hostname
 /bin/ksh=ksh
-/bin/mount=mount
+[uid=6133 gid=6133 perms=0755]/bin/mount=mount
 #/bin/on=on
 /bin/pidin=pidin
 /bin/slay=slay
@@ -636,7 +658,7 @@ libiconv.so.1
 [uid=0 gid=0 perms=755] /bin/rawps=${QNX_TARGET}/aarch64le/bin/ps
 [uid=0 gid=0 perms=755] /bin/ps=../../../install/aarch64le/bin/hbps
 [uid=0 gid=0 perms=755] /bin/server-monitor=${QNX_TARGET}/aarch64le/sbin/server-monitor
-/bin/slogger2=slogger2
+[uid=6020 gid=6020 perms=0755]/bin/slogger2=slogger2
 /bin/sync=sync
 /bin/umount=umount
 /bin/waitfor=waitfor
@@ -648,7 +670,7 @@ libiconv.so.1
 # Add this to your hobot_j6b.build if missing:
 [uid=0 gid=0 perms=644] /proc/boot/secpol.bin=../../../install/aarch64le/proc/boot/secpol.bin
 
-/sbin/mqueue=mqueue
+[uid=6020 gid=6020 perms=0755]/sbin/mqueue=mqueue
 /sbin/pipe=pipe
 
 /usr/bin/getconf=getconf
@@ -663,14 +685,14 @@ libiconv.so.1
 /usr/sbin/dumper=dumper
 /usr/sbin/slm=slm
 /usr/sbin/coreinfo=coreinfo
-/usr/sbin/random=random
+[uid=6133 gid=6133 perms=0755]/usr/sbin/random=random
 /usr/sbin/tracelogger=tracelogger
 /usr/sbin/traceprinter=traceprinter
 /usr/bin/pted=pted
 /usr/bin/awk=awk
-/sbin/mkqnx6fs=mkqnx6fs
-/sbin/chkqnx6fs=chkqnx6fs
-/sbin/devb-ram=devb-ram
+[uid=6138 gid=6138 perms=0755]/sbin/mkqnx6fs=mkqnx6fs
+[uid=6139 gid=6139 perms=0755]/sbin/chkqnx6fs=chkqnx6fs
+[uid=6140 gid=6140 perms=0755]/sbin/devb-ram=devb-ram
 
 /bin/devmem=devmem
 /bin/uptime=uptime
