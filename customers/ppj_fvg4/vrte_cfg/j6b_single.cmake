@@ -169,8 +169,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     set(COM_CFG_FILE_PRP "${ARXML_PATH_FOR_PRP}/flatcfg/com__SWCL_1_flatcfg.bin")
     set(LOG_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/log_someip_domain_gateway__${SWCL2_NAME}_flatcfg.bin")
     set(COMCLIENT_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_someip_domain_gateway__${SWCL2_NAME}_flatcfg.bin")
-    set(SOMEIP_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/someip_proc_exe_aracom_gateway__prp_class1_SWCL_flatcfg.bin") # Enable once project related is configured 
-    # set(SOMEIP_SOMEIP_CFG_FILE_PRP "${VRTE_SDK_ROOT}/dummy_bins/rb-com/etc/ecu-cfg/someip_someip_domain_gateway__prp_class1_SWCL_flatcfg.bin") # Dummy bins remove once project related is configured
+    set(SOMEIP_SOMEIP_CFG_FILE_PRP "${FLATCFG_DIR}/someip__prp_class1_SWCL_flatcfg.bin")
 
     # SAF
     set(PHM_CFG_FILE_PRP "${FLATCFG_DIR}/phm__${SWCL2_NAME}_flatcfg.bin")
