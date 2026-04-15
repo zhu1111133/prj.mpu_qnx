@@ -39,7 +39,6 @@ using swupdate::utl::Serialzers;
 constexpr UInt8 SID_RID_31 = 0x31;
 constexpr UInt8 SID_RID_31_ACK = 0x71;
 // RoutineControl
-constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0x0203;
 constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0xDD02;
 constexpr UInt16 RID_VERSION_INSTALLATION = 0xFF12;
 constexpr UInt16 RID_SOFTWARE_INSTALL_PROGRESS_CHECK = 0xFF13;
@@ -422,56 +421,6 @@ private:
     IndicatesType m_indicates{IndicatesType::Successful};
 };
 
-class RID_0203_ProgramDepedenceCheckStart : public RID_MessageBaseStart
-{
-public:
-    RID_0203_ProgramDepedenceCheckStart()
-        : RID_MessageBaseStart{RID_PROGRAM_DEPENDENCY_CHECK}
-    {
-    }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-    Vector<UInt8> serialzeMsg() override
-    {
-        std::ignore = setValue(m_sid);
-        std::ignore = setValue(m_start);
-        std::ignore = setValue(m_rid);
-        return Serialzers::serialzeMsg();
-    }
-};
-
-class RID_0203_ProgramDepedenceCheckStartAck : public RID_MessageBaseStartAck
-{
-public:
-    enum class IndicatesType : UInt8
-    {
-        Successful = 0x00,
-        VehicleSpeedFail = 0x02,
-        VoltageLowFail = 0x03,
-        VoltageHighFail = 0x04,
-        GearPositionFail = 0x05,
-    };
-    explicit RID_0203_ProgramDepedenceCheckStartAck(IndicatesType indicates)
-        : RID_MessageBaseStartAck{RID_PROGRAM_DEPENDENCY_CHECK}
-        , m_indicates{indicates}
-    {
-    }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-    Vector<UInt8> serialzeMsg() override
-    {
-        std::ignore = setValue(m_indicates);
-        return Serialzers::serialzeMsg();
-    }
-
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-    Vector<UInt8> getPayload() override
-    {
-        std::ignore = setValue(m_indicates);
-        return UDSMessage::getPayload();
-    }
-
-private:
-    IndicatesType m_indicates{IndicatesType::Successful};
-};
 
 }  // namespace otaclient
 }  // namespace bsw
