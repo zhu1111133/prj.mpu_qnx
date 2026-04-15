@@ -7,12 +7,14 @@
 service slog /bin/slogger2
     waitfor /dev/shmem/slogger2
     type slogger2_t
+    id 6020 6020
     class early
     depend service secpolpush
 
 service pipe /sbin/pipe
     waitfor /dev/pipe
     type pipe_t
+    id 6020 6020
     class early
     depend service slog
     depend service secpolpush
@@ -28,6 +30,7 @@ service boardinfo /sbin/boardinfo
 service emmc /sbin/devb-sdmmc-hobotj6x cam cache async=25,maxio=512k:512K sdmmc partitions=on,priority=10 sdio pm=500:10000,addr=0x2500e200,irq=132,emmc,hs=ice_preserve:v4 blk cache=5m,maxio=1024,naming=0#@
     waitfor /dev/hd7
     class early
+    id 325 325
     depend service slog
     depend service secpolpush
     depend service fusa
@@ -37,6 +40,7 @@ service ramdisk /sbin/devb-ram ram capacity=1 blk ramdisk=8m,cache=512k,vnode=25
     waitfor /dev/ram0
     depend service emmc
     type ramdisk_t
+    id 6140 6140
     class early
     depend service slog
     depend service secpolpush
@@ -45,6 +49,7 @@ service mount /etc/init.d/mountall.sh mount
     waitfor /tmp/initrc.pid
     depend service emmc
     depend service ramdisk
+    #id 6133 6133
     oneshot
     class early
     depend service slog
@@ -61,6 +66,7 @@ service uart1 /sbin/devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x25005000^2,1
 service mqueue /sbin/mqueue
     waitfor /dev/mqueue
     type mqueue_t
+    id 6020 6020
     class early
     depend service slog
     depend service secpolpush
@@ -68,6 +74,7 @@ service mqueue /sbin/mqueue
 service random /usr/sbin/random
     waitfor /dev/random
     type random_t
+    id 6133 6133
     class early
     depend service slog
     depend service secpolpush
@@ -412,12 +419,14 @@ service fusa_period_sh /system/bin/fusa_period_open.sh
 service reboot_ipc /usr/sbin/reboot_ipc
     depend service regmap
     depend service hb_powman
+    id 6090 6090
     waitfor /sys/kernel/debug/reboot_reason/reboot_reason
     type reboot_ipc_t
 
 service hb_powman /usr/sbin/hb_powman_server
     type hb_powman_t
     class early
+    id 6080 6080
     depend service slog
     depend service secpolpush
 
