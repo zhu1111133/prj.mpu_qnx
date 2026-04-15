@@ -1,0 +1,25 @@
+# Redirect all Bazel convenience symlinks into a single build folder
+common --symlink_prefix=build_bazel/
+
+# Fail verbosely by default
+build --verbose_failures
+
+# Enable toolchain resolution (cc_toolchain via constraints)
+build --incompatible_enable_cc_toolchain_resolution
+
+# Cross-compile for AArch64 Linux
+build:linux_aarch64 --platforms=//tools/bazel/platforms:linux_aarch64
+
+# Cross-compile for AArch64 QNX 8.0 (ntoaarch64-gcc 12.2.0 via Conan)
+build:qnx_aarch64 --platforms=//tools/bazel/platforms:qnx_aarch64
+
+# Pass Conan-generated QNX environment variables into QNX actions only.
+build:qnx_aarch64 --action_env=QNX_HOST
+build:qnx_aarch64 --action_env=QNX_TARGET
+build:qnx_aarch64 --action_env=QNX_BASE
+build:qnx_aarch64 --action_env=MKFILES_ROOT
+
+# Debug: verbose subcommands + sandbox inspection
+common:debug --output_filter=ALL
+common:debug --subcommands=pretty_print
+common:debug --sandbox_debug

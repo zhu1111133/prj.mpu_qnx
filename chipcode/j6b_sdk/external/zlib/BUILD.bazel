@@ -1,0 +1,88 @@
+"""
+zlib — General-purpose lossless compression library v1.3.1 (zlib License).
+
+Build (QNX AArch64 — production target):
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/external/zlib:zlib
+
+Build (Linux AArch64 — CI / host-side validation):
+  bazel build --config=linux_aarch64 //chipcode/j6b_sdk/external/zlib:zlib
+"""
+
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_shared_library")
+
+package(default_visibility = ["//visibility:public"])
+
+# Core compression object set (OBJZ in Makefile: no gz* files).
+_SRCS_CORE = [
+    "adler32.c",
+    "crc32.c",
+    "deflate.c",
+    "infback.c",
+    "inffast.c",
+    "inflate.c",
+    "inftrees.c",
+    "trees.c",
+    "zutil.c",
+]
+
+# Gzip / high-level convenience layer (OBJG in Makefile).
+_SRCS_GZ = [
+    "compress.c",
+    "gzclose.c",
+    "gzlib.c",
+    "gzread.c",
+    "gzwrite.c",
+    "uncompr.c",
+]
+
+cc_library(
+    name = "zlibS",
+    srcs = _SRCS_CORE + _SRCS_GZ,
+    # Public API headers exposed to consumers.
+    hdrs = [
+        "zconf.h",
+        "zlib.h",
+    ],
+    # Private implementation headers — kept in the sandbox but not exported.
+    textual_hdrs = [
+        "crc32.h",
+        "deflate.h",
+        "gzguts.h",
+        "inffast.h",
+        "inffixed.h",
+        "inflate.h",
+        "inftrees.h",
+        "trees.h",
+        "zutil.h",
+    ],
+    # Package root on the include path so that zlib.h / zconf.h resolve as
+    # bare #include "zlib.h" without a path prefix.
+    includes = ["."],
+    copts = [
+        # Mirror Makefile SFLAGS (shared-object compilation flags).
+        "-O3",
+        "-D_LARGEFILE64_SOURCE=1",
+        "-DHAVE_HIDDEN",
+        # Required for position-independent code (shared library safety).
+        "-fPIC",
+    ],
+)
+
+# ── Shared library ─────────────────────────────────────────────────────────────
+# Mirrors the libz.so.1.3.1 / libz.so.1 produced by the QNX Makefile.
+cc_shared_library(
+    name = "zlib",
+    deps = [":zlibS"],
+    user_link_flags = [
+        "-Wl,-soname,libz.so.1",
+        "-shared-libgcc",
+    ],
+)
+
+filegroup(
+    name = "zlib_libs",
+    srcs = [
+        ":zlibS",
+        ":zlib",
+    ],
+)

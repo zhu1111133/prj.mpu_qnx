@@ -1,0 +1,51 @@
+"""
+minizip — ZIP archive read/write wrapper over zlib.
+
+Build (QNX AArch64):
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/external/minizip:minizip
+"""
+
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_shared_library")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "minizipS",
+    srcs = [
+        "ioapi.c",
+        "unzip.c",
+        "zip.c",
+    ],
+    hdrs = [
+        "crypt.h",
+        "ioapi.h",
+        "skipset.h",
+        "unzip.h",
+        "zip.h",
+    ],
+    includes = ["."],
+    copts = [
+        "-DMINIZIP_FOPEN_NO_64",
+        "-fPIC",
+    ],
+    deps = ["//chipcode/j6b_sdk/external/zlib:zlibS"],
+)
+
+cc_shared_library(
+    name = "minizip",
+    deps = [":minizipS"],
+    user_link_flags = [
+        "-Wl,-soname,libminizip.so.1",
+        # Keep transitive zlib symbols out of minizip's public export table.
+        "-Wl,--exclude-libs,libzlibS.a",
+        "-shared-libgcc",
+    ],
+)
+
+filegroup(
+    name = "minizip_libs",
+    srcs = [
+        ":minizipS",
+        ":minizip",
+    ],
+)

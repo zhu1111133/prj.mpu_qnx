@@ -1,0 +1,81 @@
+"""
+hpatchz — HDiffPatch delta-patch library (v3.1.1, MIT License).
+
+Build (QNX AArch64 — production target):
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/external/hpatchz:hpatchz
+
+Build (Linux AArch64 — CI / host-side validation):
+  bazel build --config=linux_aarch64 //chipcode/j6b_sdk/external/hpatchz:hpatchz
+"""
+
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_shared_library")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "hpatchzS",
+    srcs = [
+        # JNI-style thin wrapper: sets feature-disable flags and defines the
+        # public hpatchz() API. It textually includes hpatchz.c via
+        #   #include "../../hpatchz.c"
+        "builds/android_ndk_jni_mk/hpatch.c",
+
+        # File I/O abstraction layer (open/read/write wrappers).
+        "file_for_patch.c",
+
+        # Core patch algorithm implementation.
+        "libHDiffPatch/HPatch/patch.c",
+
+    ],
+    hdrs = glob([
+        "**/*.h",
+        "**/*.inc.h",
+    ]),
+    # hpatch.c textually includes hpatchz.c:
+    #   #include "../../hpatchz.c"
+    # Declaring it as textual_hdrs makes Bazel place it in the sandbox.
+    # GCC resolves the path from hpatch.c's directory (builds/android_ndk_jni_mk/)
+    # back to the package root (hpatchz/), matching the workspace layout.
+    # Within hpatchz.c, further relative includes like "libHDiffPatch/HPatch/patch.h"
+    # are resolved from hpatchz.c's own directory (the package root).
+    textual_hdrs = ["hpatchz.c"],
+
+    includes = [
+        # Package root on the include path so that includes in hpatchz.c such
+        # as "libHDiffPatch/HPatch/patch.h", "_clock_for_demo.h" etc. resolve.
+        ".",
+    ],
+
+    copts = [
+        # From common.mk DEF_FLAGS.
+        "-D_CompressPlugin_zlib",
+        "-D_LARGEFILE_SOURCE",
+        "-D_FILE_OFFSET_BITS=64",
+
+        # From top-level hpatchz/Makefile CCFLAGS overrides.
+        "-Wno-misleading-indentation",
+        "-Wno-unused-but-set-variable",
+
+        # Required for position-independent code (shared library safety).
+        "-fPIC",
+    ],
+)
+
+# ── Shared library ─────────────────────────────────────────────────────────────
+# Mirrors builds/android_ndk_jni_mk/aarch64/so.le/libhpatchz.so
+cc_shared_library(
+    name = "hpatchz",
+    deps = [":hpatchzS"],
+    user_link_flags = [
+        "-Wl,-soname,libhpatchz.so.1",
+        "-shared-libgcc",
+    ],
+)
+
+filegroup(
+    name = "hpatchz_libs",
+    srcs = [
+        ":hpatchzS",
+        ":hpatchz",
+    ],
+)

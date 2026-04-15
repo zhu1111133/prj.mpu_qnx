@@ -1,0 +1,56 @@
+"""
+liblog — Android-style logging library ported for QNX.
+
+Build (QNX AArch64):
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/external/liblog:alog
+"""
+
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_shared_library")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "alogS",
+    srcs = glob(
+        ["*.c", "*.cpp"],
+        exclude = [
+            # Explicitly excluded in native Makefile.qnx
+            "dyndbg_shell.cpp",
+        ],
+    ),
+    hdrs = glob(["include/**/*.h"]),
+    includes = [
+        # Allows includes like "include/logger.h" used by log_test.cpp.
+        ".",
+        "include",
+    ],
+    copts = [
+        "-O2",
+        "-Wno-format",
+        "-Wno-unused-but-set-variable",
+        "-fPIC",
+    ],
+)
+
+cc_shared_library(
+    name = "alog",
+    deps = [":alogS"],
+    user_link_flags = [
+        "-Wl,-soname,libalog.so.1",
+        "-shared-libgcc",
+        "-lqh",
+        "-lslog2",
+        "-lepoll",
+        "-lregex",
+        "-lsocket",
+        "-leventfd",
+    ],
+)
+
+filegroup(
+    name = "liblog_libs",
+    srcs = [
+        ":alogS",
+        ":alog",
+    ],
+)

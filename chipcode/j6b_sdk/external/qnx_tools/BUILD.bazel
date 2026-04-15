@@ -1,0 +1,42 @@
+"""
+qnx_tools — QNX utility binaries from external/qnx_tools.
+
+Migrated native artifacts:
+  - devmem
+  - mem-dumper
+
+Build (QNX AArch64):
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/external/qnx_tools:qnx_tools_bins
+"""
+
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_binary(
+    name = "devmem",
+    srcs = ["devmem/devmem.c"],
+    copts = [
+        "-g",
+        "-DENABLE_OSAL_PR_SLOG2",
+        "-DQH_LOG_USER_CONTEXT_NAME=\"devmem\"",
+    ],
+)
+
+cc_binary(
+    name = "mem-dumper",
+    srcs = ["mem-dumper/mem-dumper.c"],
+    copts = [
+        "-g",
+        "-DENABLE_OSAL_PR_SLOG2",
+        "-DQH_LOG_USER_CONTEXT_NAME=\"mem-dumper\"",
+    ],
+)
+
+filegroup(
+    name = "qnx_tools_bins",
+    srcs = [
+        ":devmem",
+        ":mem-dumper",
+    ],
+)

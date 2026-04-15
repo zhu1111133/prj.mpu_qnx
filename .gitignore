@@ -26,3 +26,10 @@ local.keytab
 .github/agents
 .github/skills
 .github/instructions
+# chipcode/
+
+# Bazel related
+build_bazel/
+MODULE.bazel.lock
+# constants_data.bzl is overwritten before every build (conanfile.py / bazel_build.sh).
+tools/bazel/constants_data.bzl
