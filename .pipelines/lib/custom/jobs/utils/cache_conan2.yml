@@ -18,7 +18,7 @@ steps:
       mkdir -p "${CCACHE_CACHE_DIR}"
 
       CACHE_SCOPE_KEY="$(date +%Y%m%d)"  # daily scope for Conan2
-      CCACHE_SCOPE_KEY="$(date +%Y%m%d)_$(( $(date +%-H) / 2 ))"  # 2-hour scope for ccache (testing)
+      CCACHE_SCOPE_KEY="$(date +%Y%m%d)_$(( $(date +%-H) / 12 ))"  # 12-hour scope for ccache
 
       BRANCH_KEY="$(source_branch)"
       BRANCH_KEY="${BRANCH_KEY//\//_}"
