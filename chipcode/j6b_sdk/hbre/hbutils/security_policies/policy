@@ -83,7 +83,7 @@ ability network/admin allow { root };
 ability network/jailroot allow { root nonroot };
 ability vfs/mount-blk allow { root };
 ability iofunc/read allow { root };
-ability iofunc/exec allow { };
+ability iofunc/exec allow { nonroot };
 ability vfs/pregrow allow { root };
 ability vfs/relearn allow { root };
 ability vfs/stats-clear allow { root };
@@ -1814,6 +1814,8 @@ allow aos_esme_default_t self:ability {
     pgrp
     priority
     prot_exec
+    iofunc/exec
+    network/jailroot
     spawn
     settypeid:aos_esme_default_t
     signal
@@ -1834,6 +1836,7 @@ allow aos_amp_default_t self:ability {
     map_fixed
     signal:41-46
     iofunc/exec
+    network/jailroot
     xprocess_query:0
 };
 
@@ -1851,6 +1854,7 @@ allow aos_amp_default_t {
     random_t
     i2c_j6_t
     gpio_t
+    io_sock_t
 }:channel connect;
 
 allow_attach pwr_mgmt_t {
