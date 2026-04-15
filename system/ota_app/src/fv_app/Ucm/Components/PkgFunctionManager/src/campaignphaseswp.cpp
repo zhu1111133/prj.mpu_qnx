@@ -29,7 +29,7 @@
 #include "hashHelper.hpp"
 #include <filesystem>
 
-// PRQA S 2442, 3803，5003 EOF 
+// PRQA S 2442, 3803, 5003 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 3803 # Return value will be used in following code, no need to check in current function;
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
