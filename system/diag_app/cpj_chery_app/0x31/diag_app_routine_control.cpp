@@ -17,10 +17,10 @@ bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_msg,
                                    std::vector<uint8_t>& response_msg,
                                    ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode>& promise)
 {
-    const int result = ipc_request_response(request_msg, response_msg);
+    const int result = diagapp::ipc_request_response(request_msg, response_msg);
     if (result != 0)
     {
-        std::cout << "ipc_request_response:" << result << std::endl;
+        std::cout << "diagapp::ipc_request_response:" << result << std::endl;
     }
 
     if (result <= 0 || response_msg.empty())
@@ -63,10 +63,10 @@ bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_msg,
         poll_msg.push_back(txid);
 
         response_msg.resize(MAX_RESP_BUFFER_SIZE);
-        const int poll_result = ipc_request_response(poll_msg, response_msg);
+        const int poll_result = diagapp::ipc_request_response(poll_msg, response_msg);
         if (poll_result != 0)
         {
-            std::cout << "[INFO] ipc_request_response:" << poll_result << std::endl;
+            std::cout << "[INFO] diagapp::ipc_request_response:" << poll_result << std::endl;
             std::cout << "[INFO] response_msg 1: " << static_cast<int>(response_msg[ARRAY_INDEX_1]) << std::endl;
         }
 
@@ -155,10 +155,10 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             request_msg.push_back(static_cast<uint8_t>(routineId & G_CONST_MASK_VALUE));
 
             std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-            const int result = ipc_request_response(request_msg, response_msg);
+            const int result = diagapp::ipc_request_response(request_msg, response_msg);
             if (result != 0)
             {
-                std::cout << "ipc_request_response:" << result << std::endl;
+                std::cout << "diagapp::ipc_request_response:" << result << std::endl;
             }
 
             if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_ROUTINE_CONTROL)

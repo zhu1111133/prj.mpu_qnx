@@ -52,7 +52,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     request_msg.push_back(static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)); 
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-    int result = ipc_request_response(request_msg, response_msg);
+    int result = diagapp::ipc_request_response(request_msg, response_msg);
 
 
    
