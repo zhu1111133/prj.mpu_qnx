@@ -61,11 +61,11 @@ std::atomic<bool> g_ipc_is_ready{false};
 
 namespace diagapp 
 {
-    std::atomic<bool> flag_initialized_tx{false};
-    std::atomic<bool> flag_initialized{false};
-    std::atomic<bool> g_ipc_request_response_in_progress{false};
-    std::atomic<bool> g_ipc_request_response_pending{false};
-    std::vector<uint8_t> g_ipc_receive_buffer(MAX_RESP_BUFFER_SIZE);
+    static std::atomic<bool> flag_initialized_tx{false};
+    static std::atomic<bool> flag_initialized{false};
+    static std::atomic<bool> g_ipc_request_response_in_progress{false};
+    static std::atomic<bool> g_ipc_request_response_pending{false};
+    static std::vector<uint8_t> g_ipc_receive_buffer(MAX_RESP_BUFFER_SIZE);
     constexpr std::int32_t IPC_BACKGROUND_RECV_TIMEOUT_MS = 100;
     constexpr std::int32_t IPC_REQUEST_RESPONSE_WAIT_RETRY_MAX = 2000;
 } // namespace diagapp
@@ -495,13 +495,9 @@ bool diagapp::initialize_ipc()
 std::int32_t diagapp::ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
     diagapp::g_ipc_request_response_pending.store(true, std::memory_order_release);
 
-    bool expected = false;
     std::int32_t retry = 0;
-    // PRQA S 4126  # Intentionally not using output parameter from compare_exchange_weak
-    bool l_cas_result = diagapp::g_ipc_request_response_in_progress.compare_exchange_weak(
-        expected, true, std::memory_order_acq_rel, std::memory_order_acquire);
-    while (!l_cas_result) {
-        expected = false;
+    bool slot_acquired = !diagapp::g_ipc_request_response_in_progress.exchange(true, std::memory_order_acq_rel);
+    while (!slot_acquired) {
         retry++;
         if (retry >= diagapp::IPC_REQUEST_RESPONSE_WAIT_RETRY_MAX) {
             std::cout << "ipc_request_response: timeout waiting for IPC slot" << std::endl;
@@ -509,8 +505,7 @@ std::int32_t diagapp::ipc_request_response(const std::vector<uint8_t>& request_m
             return -1;
         }
         std::this_thread::sleep_for(std::chrono::milliseconds(1));
-        l_cas_result = diagapp::g_ipc_request_response_in_progress.compare_exchange_weak(
-            expected, true, std::memory_order_acq_rel, std::memory_order_acquire);
+        slot_acquired = !diagapp::g_ipc_request_response_in_progress.exchange(true, std::memory_order_acq_rel);
     }
 
     diagapp::g_ipc_request_response_pending.store(false, std::memory_order_release);
@@ -719,7 +714,7 @@ void diagapp::process_RID_request(void)
 
     if (l_subfunction_u8 != diagapp::SUBFUNC_START_ROUTINE)
     {
-        std::cout << "Unsupported sub-function for RID request: 0x" << std::hex << static_cast<int>(l_subfunction_u8) << std::endl;
+        std::cout << "Unsupported sub-function for RID request: 0x" << std::hex << static_cast<std::int32_t>(l_subfunction_u8) << std::endl;
         const std::vector<uint8_t> negative_response{diagapp::NEG_RSP, diagapp::g_ipc_receive_buffer[0], diagapp::NRC_12};
         std::ignore = ipc_send_msg(negative_response);
         return;
@@ -863,14 +858,13 @@ void diagapp::process_RID_request(void)
 
             const auto set_pair_from_req_bit = [request_flags](std::uint8_t& dst, std::uint8_t dst_shift, std::uint8_t req_bit)
             {
-                const std::uint8_t field_val =
-                    ((request_flags & static_cast<std::uint8_t>(1U << req_bit)) == 0U) ? 0x03U : 0x02U;
-                const std::uint32_t clear_mask_u32 =
-                    static_cast<std::uint32_t>(~(0x03U << dst_shift));
-                const std::uint32_t dst_u32 = static_cast<std::uint32_t>(dst);
-                const std::uint32_t field_u32 =
-                    (static_cast<std::uint32_t>(field_val) << dst_shift);
-                dst = static_cast<std::uint8_t>((dst_u32 & clear_mask_u32) | field_u32);
+                    const std::uint8_t req_mask = static_cast<std::uint8_t>(1U << req_bit);
+                    const std::uint8_t field_val =
+                        ((request_flags & req_mask) == 0U) ? 0x03U : 0x02U;
+                    const std::uint8_t pair_mask = static_cast<std::uint8_t>(0x03U << dst_shift);
+                    const std::uint8_t clear_mask = static_cast<std::uint8_t>(~pair_mask);
+                    const std::uint8_t shifted_field = static_cast<std::uint8_t>(field_val << dst_shift);
+                    dst = static_cast<std::uint8_t>((dst & clear_mask) | shifted_field);
             };
 
             set_pair_from_req_bit(response_data[0], 2U, 1U);
@@ -923,7 +917,7 @@ void diagapp::HandleIPCRequestPerEachcycle(void)
 
             if (return_value > 0)
             {
-                fprintf(stderr, "IPC data Received, Length of IPC data: %d\n", return_value);
+                std::cout << "IPC data Received, Length of IPC data: " << static_cast<std::int32_t>(return_value) << std::endl;
                 switch (diagapp::g_ipc_receive_buffer[0]) // Assuming the first byte indicates the message type
                 {
                     case diagapp::SID_READ_DID: // Example message type for link status request
@@ -939,7 +933,7 @@ void diagapp::HandleIPCRequestPerEachcycle(void)
                     // Add more cases here for different message types and corresponding actions
                     default:
                     {
-                        std::cout << "Unknown IPC message type: " << static_cast<int>(diagapp::g_ipc_receive_buffer[0]) << std::endl;
+                        std::cout << "Unknown IPC message type: " << static_cast<std::int32_t>(diagapp::g_ipc_receive_buffer[0]) << std::endl;
 
                         const std::vector<uint8_t> negative_response{diagapp::NEG_RSP, diagapp::g_ipc_receive_buffer[0], diagapp::NRC_31};
                         std::ignore = ipc_send_msg(negative_response);

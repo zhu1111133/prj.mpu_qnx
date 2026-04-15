@@ -48,7 +48,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
 
-    int result = diagapp::ipc_request_response(request_msg, response_msg);
+    std::int32_t result = diagapp::ipc_request_response(request_msg, response_msg);
     std::cout << "[INFO] diagapp::ipc_request_response:" << result << std::endl;
     std::cout << "[INFO] response_msg 0: " << static_cast<int>(response_msg[0]) << std::endl;
 
@@ -62,7 +62,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
             poll_msg.push_back(SID_CONTROL_DTC);
             poll_msg.push_back(txid);
             response_msg.resize(MAX_RESP_BUFFER_SIZE);
-            int poll_result = diagapp::ipc_request_response(poll_msg, response_msg);
+            std::int32_t poll_result = diagapp::ipc_request_response(poll_msg, response_msg);
             std::ignore = poll_result;
             if (response_msg[0] == NRC_78)
             {

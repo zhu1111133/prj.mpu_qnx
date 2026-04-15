@@ -52,13 +52,9 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     request_msg.push_back(static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)); 
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-    int result = diagapp::ipc_request_response(request_msg, response_msg);
+    std::int32_t result = diagapp::ipc_request_response(request_msg, response_msg); //PRQA S 4117  # Behavior is intended and safe 
 
-
-   
-
-    
-     if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
+    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
         
         output.value = response_msg[ARRAY_INDEX_3]; 
         promise.set_value(output);
