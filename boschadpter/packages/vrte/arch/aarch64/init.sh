@@ -78,18 +78,10 @@ else
     echo "KEYINJECT_APP: Not found or not executable, skipping."
 fi
 
-# Start VRTE
-case "$board_id" in
-    0x2288028|0x2290028)
-		echo "1-Box configuration, Enable vRTE"
-		if [ -x "$vrte_start_script" ]; then
-			echo "VRTE startup found, executing..."
-        	nohup "$vrte_start_script" -3 > /dev/null 2>&1 &
-    	else
-        	echo "VRTE start not found: $vrte_start_script"
-    	fi
-		;;
-	*)
-        echo "2-Box configuration, Do Not Enable vRTE"
-		;;
-esac
+echo "1-Box/2-Box configuration, Enable vRTE"
+if [ -x "$vrte_start_script" ]; then
+	echo "VRTE startup found, executing..."
+   	nohup "$vrte_start_script" -3 > /dev/null 2>&1 &
+else
+   	echo "VRTE start not found: $vrte_start_script"
+fi
