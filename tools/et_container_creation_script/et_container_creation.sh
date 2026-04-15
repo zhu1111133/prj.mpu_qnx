@@ -140,7 +140,7 @@ mkdir -p "$FLASHED_OUT_IMG_PATH"
 # Determine MCU flash types based on FLASH_TYPE_ENABLE
 echo "Processing image: $TMP_PATH (Type: $FLASH_TYPE_ENABLE)"
 if [[ "$FLASH_TYPE_ENABLE" == "1Box" ]]; then 
-    BANK_A_MCU_FLASH_TYPE="MCU_J6B_MPC4_1B_B0_V1.0_nose.img"
+    BANK_A_MCU_FLASH_TYPE="MCU_J6B_MPC4_1BB_B2_V1.0_nose.img"
     BANK_B_MCU_FLASH_TYPE=$BANK_A_MCU_FLASH_TYPE
     echo "Using 1Box configuration"
 elif [[ "$FLASH_TYPE_ENABLE" == "2Box" ]]; then
