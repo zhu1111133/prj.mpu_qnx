@@ -163,6 +163,7 @@ do
             ;;
     esac
 done
+export PROJECT_VARIANT
 # seting parameter VEHICLE_MANUFACTURE_ECU_SOFTWARE_VER
 if [ -z "${VEHICLE_MANUFACTURE_ECU_SOFTWARE_VER}" ]; then
   VEHICLE_MANUFACTURE_ECU_SOFTWARE_VER="00.00.00"
@@ -177,6 +178,9 @@ set_conan_profile() {
     case "$CUSTOMER" in
         "ppj_fvg4")
             CONAN_PROFILE="ppj_fvg4_neutrino_armv8_qcc122_debug"
+            ;;
+        "cpj_nissan")
+            CONAN_PROFILE="cpj_nissan_neutrino_armv8_qcc122_debug"
             ;;
         *)
             CONAN_PROFILE="neutrino_armv8_qcc122_debug"  # default profile

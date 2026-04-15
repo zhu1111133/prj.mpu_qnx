@@ -76,10 +76,24 @@ class Mpc4MpuConanfile(ConanFile):
             customer = self.conf.get("user.mpc4_mpu:customer", "")
             if customer != "":
                 # Load mcu_bin_version.json from ./mcubin/{customer} folder
-                mcu_bin_versions_path = (f"{os.path.dirname(os.path.abspath(__file__))}/mcubin/{customer}/mcu_bin_versions.json")
+                # mcu_bin_versions_path = (f"{os.path.dirname(os.path.abspath(__file__))}/mcubin/{customer}/mcu_bin_versions.json")
+                base_dir = os.path.dirname(os.path.abspath(__file__))
+                print("base path", base_dir)
+                generic = f"{base_dir}/mcubin/{customer}/mcu_bin_versions.json"
+                print("genric", generic)
+
+                project_variant = os.environ.get("PROJECT_VARIANT", "").strip()
+                print(f"variant is, {project_variant}")
+                variant_file = f"{base_dir}/mcubin/{customer}/mcu_bin_{project_variant}_versions.json" if project_variant else None
+
+                mcu_bin_versions_path = variant_file if (variant_file and os.path.isfile(variant_file)) else generic
+
+                if not os.path.isfile(mcu_bin_versions_path):
+                    tried = [p for p in [variant_file, generic] if p]
+                    raise FileNotFoundError("MCU bin versions json not found. Tried:\n  - " + "\n  - ".join(tried))
                 with open(mcu_bin_versions_path, "r") as json_file:
                     version_data = json.load(json_file)
-                    if customer == "ppj_fvg4":
+                    if customer == "cpj_nissan":
                         for bin_name in list(version_data['versions'].keys()):
                             mcu_bin_package_name = f"{bin_name}/{version_data['versions'][bin_name]}@{version_data['conan_user']}/{version_data['conan_channel']}"
                             print(f"Adding {mcu_bin_package_name} as Conan dependency")
@@ -130,30 +144,73 @@ class Mpc4MpuConanfile(ConanFile):
             ### MCU bin integration ###
             # integrate MCU binaries
             customer = self.conf.get("user.mpc4_mpu:customer", "")
-            if customer == "ppj_fvg4":
-                app_1b_mcu_bin_path = self.dependencies[f"{customer}_app_1b"].package_folder
-                app_2b_mcu_bin_path = self.dependencies[f"{customer}_app_2b"].package_folder
-                sbl_mcu_bin_path = self.dependencies[f"{customer}_sbl"].package_folder
-                app_1bb_b2_bin_path = self.dependencies[f"{customer}_app_1bb_b2"].package_folder
-                app_2bb_b2_bin_path = self.dependencies[f"{customer}_app_2bb_b2"].package_folder
-                app_2bb_b1_svc_bin_path = self.dependencies[f"{customer}_app_2bb_b1_svc"].package_folder
-                app_2bb_b2_svc_bin_path = self.dependencies[f"{customer}_app_2bb_b2_svc"].package_folder
+            OPTIONAL_MCU_PKGS = {
+                "app_1b":        "APP_1B_MCU_BIN_PATH",
+                "app_2b":        "APP_2B_MCU_BIN_PATH",
+                "sbl":           "SBL_MCU_BIN_PATH",
+                "app_1bb_b2":    "APP_1BB_B2_MCU_BIN_PATH",
+                "app_2bb_b2":    "APP_2BB_B2_MCU_BIN_PATH",
+                "app_2bb_b1_svc":"APP_2BB_B1_SVC_MCU_BIN_PATH",
+                "app_2bb_b2_svc":"APP_2BB_B2_SVC_MCU_BIN_PATH",
+            }
 
+            has_mcu_conan_pkgs = any(
+                f"{customer}_{suffix}" in self.dependencies
+                for suffix in OPTIONAL_MCU_PKGS
+            )
             with open("mcu_bin_setup.sh", "w") as f:
-                f.write(f"#!/bin/bash\n")
-                if customer == "ppj_fvg4":
-                    f.write(f"# Take MCU binaries from following Conan packages:\n")
-                    f.write(f"export CONSUME_MCU_BINS_FROM_CONAN=\"True\"\n")
-                    f.write(f"export APP_1B_MCU_BIN_PATH=\"{app_1b_mcu_bin_path}\"\n")
-                    f.write(f"export APP_2B_MCU_BIN_PATH=\"{app_2b_mcu_bin_path}\"\n")
-                    f.write(f"export SBL_MCU_BIN_PATH=\"{sbl_mcu_bin_path}\"\n")
-                    f.write(f"export APP_1BB_B2_MCU_BIN_PATH=\"{app_1bb_b2_bin_path}\"\n")
-                    f.write(f"export APP_2BB_B2_MCU_BIN_PATH=\"{app_2bb_b2_bin_path}\"\n")
-                    f.write(f"export APP_2BB_B1_SVC_MCU_BIN_PATH=\"{app_2bb_b1_svc_bin_path}\"\n")
-                    f.write(f"export APP_2BB_B2_SVC_MCU_BIN_PATH=\"{app_2bb_b2_svc_bin_path}\"\n")
+                f.write("#!/bin/bash\n")
+
+                if has_mcu_conan_pkgs:
+                    f.write("# Take MCU binaries from Conan packages:\n")
+                    f.write('export CONSUME_MCU_BINS_FROM_CONAN="True"\n')
+
+                    
+                    for suffix, env_name in OPTIONAL_MCU_PKGS.items():
+                        dep_key = f"{customer}_{suffix}"
+			            dep = none
+
+                        if dep_key in self.dependencies:
+                            dep = self.dependencies[dep_key]
+                            f.write(f'export {env_name}="{dep.package_folder}"\n')
+                        else:
+                            f.write(f"# {dep_key} not present -> {env_name} not set\n")
+
+
+                        if dep is not None:
+                            f.write(f'export {env_name}="{dep.package_folder}"\n')
+                        else:
+
+                            f.write(f"# {dep_key} not present -> {env_name} not set\n")
+
                 else:
-                    f.write(f"# Take MCU binaries from repository\n")
-                    f.write(f"export CONSUME_MCU_BINS_FROM_CONAN=\"False\"\n")
+                    f.write("# Take MCU binaries from repository\n")
+                    f.write('export CONSUME_MCU_BINS_FROM_CONAN="False"\n')
+            # customer = self.conf.get("user.mpc4_mpu:customer", "")
+            # if customer == "ppj_fvg4":
+            #     app_1b_mcu_bin_path = self.dependencies[f"{customer}_app_1b"].package_folder
+            #     app_2b_mcu_bin_path = self.dependencies[f"{customer}_app_2b"].package_folder
+            #     sbl_mcu_bin_path = self.dependencies[f"{customer}_sbl"].package_folder
+            #     app_1bb_b2_bin_path = self.dependencies[f"{customer}_app_1bb_b2"].package_folder
+            #     app_2bb_b2_bin_path = self.dependencies[f"{customer}_app_2bb_b2"].package_folder
+            #     app_2bb_b1_svc_bin_path = self.dependencies[f"{customer}_app_2bb_b1_svc"].package_folder
+            #     app_2bb_b2_svc_bin_path = self.dependencies[f"{customer}_app_2bb_b2_svc"].package_folder
+
+            # with open("mcu_bin_setup.sh", "w") as f:
+            #     f.write(f"#!/bin/bash\n")
+            #     if customer == "ppj_fvg4":
+            #         f.write(f"# Take MCU binaries from following Conan packages:\n")
+            #         f.write(f"export CONSUME_MCU_BINS_FROM_CONAN=\"True\"\n")
+            #         f.write(f"export APP_1B_MCU_BIN_PATH=\"{app_1b_mcu_bin_path}\"\n")
+            #         f.write(f"export APP_2B_MCU_BIN_PATH=\"{app_2b_mcu_bin_path}\"\n")
+            #         f.write(f"export SBL_MCU_BIN_PATH=\"{sbl_mcu_bin_path}\"\n")
+            #         f.write(f"export APP_1BB_B2_MCU_BIN_PATH=\"{app_1bb_b2_bin_path}\"\n")
+            #         f.write(f"export APP_2BB_B2_MCU_BIN_PATH=\"{app_2bb_b2_bin_path}\"\n")
+            #         f.write(f"export APP_2BB_B1_SVC_MCU_BIN_PATH=\"{app_2bb_b1_svc_bin_path}\"\n")
+            #         f.write(f"export APP_2BB_B2_SVC_MCU_BIN_PATH=\"{app_2bb_b2_svc_bin_path}\"\n")
+            #     else:
+            #         f.write(f"# Take MCU binaries from repository\n")
+            #         f.write(f"export CONSUME_MCU_BINS_FROM_CONAN=\"False\"\n")
 
         # rabit toolchain quality builds
         else:

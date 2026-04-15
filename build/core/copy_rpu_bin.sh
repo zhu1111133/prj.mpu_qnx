@@ -36,27 +36,44 @@ copy_rpu_bin () {
     fi
 
     # List of source MCU bin files (input)
-    if [[ "$CONSUME_MCU_BINS_FROM_CONAN" == "False" ]]; then
-        # List of checked in MCU bin files
-        SOURCE_RPU_APP_BIN_1B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1b.bin"
-        SOURCE_RPU_APP_BIN_2B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2b.bin"
-        SOURCE_RPU_APP_BIN_1BB2="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1bb_b2.bin"
-        SOURCE_RPU_APP_BIN_2BB2="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2bb_b2.bin"
-        SOURCE_RPU_APP_BIN_2B_B_B1_SVC="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2bb_b1_svc.bin"
-        SOURCE_RPU_APP_BIN_2B_B_B2_SVC="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2bb_b2_svc.bin"
-        SOURCE_RPU_SBL_BIN="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_sbl.bin"
-        SOURCE_RPU_SBL_PKG="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/sbl.pkg"
-    else
+    # if [[ "$CONSUME_MCU_BINS_FROM_CONAN" == "False" ]]; then
+    #     # List of checked in MCU bin files
+    #     SOURCE_RPU_APP_BIN_1B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1b.bin"
+    #     SOURCE_RPU_APP_BIN_2B="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2b.bin"
+    #     SOURCE_RPU_APP_BIN_1BB2="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_1bb_b2.bin"
+    #     SOURCE_RPU_APP_BIN_2BB2="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2bb_b2.bin"
+    #     SOURCE_RPU_APP_BIN_2B_B_B1_SVC="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2bb_b1_svc.bin"
+    #     SOURCE_RPU_APP_BIN_2B_B_B2_SVC="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_2bb_b2_svc.bin"
+    #     SOURCE_RPU_SBL_BIN="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_sbl.bin"
+    #     SOURCE_RPU_SBL_PKG="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/sbl.pkg"
+    # else
         # List of Conan MCU bin files (input)
-        SOURCE_RPU_APP_BIN_1B="${APP_1B_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
-        SOURCE_RPU_APP_BIN_2B="${APP_2B_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
-        SOURCE_RPU_SBL_BIN="${SBL_MCU_BIN_PATH}/rpu_mpc4_ghsarm_sbl.bin"
-        SOURCE_RPU_SBL_PKG="${SBL_MCU_BIN_PATH}/sbl.pkg"
-        SOURCE_RPU_APP_BIN_1BB2="${APP_1BB_B2_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
-        SOURCE_RPU_APP_BIN_2BB2="${APP_2BB_B2_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
-        SOURCE_RPU_APP_BIN_2B_B_B1_SVC="${APP_2BB_B1_SVC_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
-        SOURCE_RPU_APP_BIN_2B_B_B2_SVC="${APP_2BB_B2_SVC_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin" 
-    fi
+
+        [[ -n "$APP_1B_MCU_BIN_PATH" ]] && \
+            SOURCE_RPU_APP_BIN_1B="${APP_1B_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+
+        [[ -n "$APP_2B_MCU_BIN_PATH" ]] && \
+            SOURCE_RPU_APP_BIN_2B="${APP_2B_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+
+        [[ -n "$APP_1BB_B2_MCU_BIN_PATH" ]] && \
+            SOURCE_RPU_APP_BIN_1BB2="${APP_1BB_B2_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+
+        [[ -n "$APP_2BB_B2_MCU_BIN_PATH" ]] && \
+            SOURCE_RPU_APP_BIN_2BB2="${APP_2BB_B2_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+
+        [[ -n "$APP_2BB_B1_SVC_MCU_BIN_PATH" ]] && \
+            SOURCE_RPU_APP_BIN_2B_B_B1_SVC="${APP_2BB_B1_SVC_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+
+        [[ -n "$APP_2BB_B2_SVC_MCU_BIN_PATH" ]] && \
+            SOURCE_RPU_APP_BIN_2B_B_B2_SVC="${APP_2BB_B2_SVC_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+
+        [[ -n "$SBL_MCU_BIN_PATH" ]] && \
+            SOURCE_RPU_SBL_BIN="${SBL_MCU_BIN_PATH}/rpu_mpc4_ghsarm_sbl.bin"
+
+        [[ -n "$SBL_MCU_BIN_PATH" ]] && \
+            SOURCE_RPU_SBL_PKG="${SBL_MCU_BIN_PATH}/sbl.pkg"
+    #fi
+
     SOURCE_RPU_APP_RECOVERY_BIN="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_recovery.bin"
 
     # List of Target MCU bin files (output)
@@ -122,7 +139,22 @@ copy_rpu_bin () {
 copy_bin() {
     local source="$1"
     local target="$2"
+
+    # Skip if source is empty (package not provided)
+    if [ -z "$source" ]; then
+        echo "[INFO] Skipping copy: source not defined"
+        return 0
+    fi
+
+    # Skip if source file does not exist
+    if [ ! -f "$source" ]; then
+        echo "[WARN] Source file not found: $source"
+        return 0
+    fi
+
+    mkdir -p "$(dirname "$target")"
     cp -rf "$source" "$target"
+
     if [ $? -eq 0 ]; then
         echo "Successfully copied $source to $target"
     else
