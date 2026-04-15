@@ -166,7 +166,7 @@ function mount_all
 		mount_part dataset"$slot_suffix"
 	fi
 	mount_part log
-	record_timestamp mount
+	#record_timestamp mount
 	mount_part asw"$slot_suffix"
 	mount_part ota
 	mount_part userdata
