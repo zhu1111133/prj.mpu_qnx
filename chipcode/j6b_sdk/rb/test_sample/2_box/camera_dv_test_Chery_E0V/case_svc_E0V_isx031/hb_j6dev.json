@@ -1,9 +1,10 @@
 {
 	"comment": "4v yuv422 1920x1536: 4xisx031(longhorn fov200) -> max96722 sub-board",
 	 "global": {
-	 "partial_enable": 1,
-	 "recov_enable": 1,
-	 "recov_timeout": 100000
+     "recov_enable": 1,
+     "recov_timeout": -1,
+     "recov_retry": -1,
+     "disable_link_timeout": "0x7FFFFFFF"
 	},
 	"deserial_0": {
 		"deserial_name": "max96722",
@@ -34,8 +35,8 @@
 	},
  	"port_1": {
 		"sensor_name": "isx031std",
-		"serial_addr": "0x42",
-		"sensor_addr": "0x12",
+		"serial_addr": "0x43",
+		"sensor_addr": "0x13",
 		"sensor_mode": 1,
 		"fps": 30,
 		"width": 1920,
@@ -47,8 +48,8 @@
 	},
  	"port_2": {
 		"sensor_name": "isx031std",
-		"serial_addr": "0x43",
-		"sensor_addr": "0x13",
+		"serial_addr": "0x44",
+		"sensor_addr": "0x14",
 		"sensor_mode": 1,
 		"fps": 30,
 		"width": 1920,
@@ -60,8 +61,8 @@
 	},
  	"port_3": {
 		"sensor_name": "isx031std",
-		"serial_addr": "0x44",
-		"sensor_addr": "0x14",
+		"serial_addr": "0x45",
+		"sensor_addr": "0x15",
 		"sensor_mode": 1,
 		"fps": 30,
 		"width": 1920,

@@ -32,7 +32,7 @@
 				"enable": 1,
 				"lanes": 2,
 				"datatype": 2,
-				"mipiclk": 2800
+				"mipiclk": 2400
 			},
 			"board": {
 				"board_type": 5,
