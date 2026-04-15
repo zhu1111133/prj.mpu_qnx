@@ -1,4 +1,4 @@
-.. _01_secure_boot_testcase:
+.. _03_secure_boot_testcase:
 
 `System Security - Secure Boot Build Script Test Cases`
 =======================================================
@@ -11,12 +11,12 @@ Review
 .. test-case:: KMS build mode selection via environment variable - Review
    :id: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_01
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_01
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_BOOT
    :verifies: REQ_SW_SYSTEM_SECURITY_BOOT_01
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_BOOT
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -46,12 +46,12 @@ Review
 .. test-case:: Per-customer key configuration selection - Review
    :id: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_02
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_02
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_BOOT
    :verifies: REQ_SW_SYSTEM_SECURITY_BOOT_02
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_BOOT
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -86,12 +86,12 @@ Review
 .. test-case:: Keystore encryption key derivation from KMS in KMS mode - Review
    :id: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_03
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_03
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_BOOT
    :verifies: REQ_SW_SYSTEM_SECURITY_BOOT_03
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_BOOT
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -121,12 +121,12 @@ Review
 .. test-case:: Local key files used when KMS mode is disabled - Review
    :id: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_04
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_04
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_BOOT
    :verifies: REQ_SW_SYSTEM_SECURITY_BOOT_04
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_BOOT
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -156,12 +156,12 @@ Review
 .. test-case:: Bootloader images signed via KMS when KMS mode is enabled - Review
    :id: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_05
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_05
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_BOOT
    :verifies: REQ_SW_SYSTEM_SECURITY_BOOT_05
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_BOOT
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -196,12 +196,12 @@ Review
 .. test-case:: KMS signing skipped in local/develop mode - Review
    :id: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_06
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_06
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_BOOT
    :verifies: REQ_SW_SYSTEM_SECURITY_BOOT_06
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_BOOT
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -228,12 +228,12 @@ Review
 .. test-case:: OP-TEE binary availability polling before signing - Review
    :id: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_07
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_07
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_BOOT
    :verifies: REQ_SW_SYSTEM_SECURITY_BOOT_07
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_BOOT
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -262,12 +262,12 @@ Review
 .. test-case:: KMS partition sub-config selected in KMS mode - Review
    :id: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_08
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_08
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_BOOT
    :verifies: REQ_SW_SYSTEM_SECURITY_BOOT_08
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_BOOT
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -297,12 +297,12 @@ Review
 .. test-case:: KMS-signed images validated before flash image assembly - Review
    :id: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_09
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_09
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_BOOT
    :verifies: REQ_SW_SYSTEM_SECURITY_BOOT_09
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_BOOT
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -334,12 +334,12 @@ Review
 .. test-case:: Customer KMS configuration file auto-detection from environment - Review
    :id: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_10
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_10
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_BOOT
    :verifies: REQ_SW_SYSTEM_SECURITY_BOOT_10
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_BOOT
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -373,12 +373,12 @@ Review
 .. test-case:: Build failure on KMS signing errors - Review
    :id: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_11
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_11
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_BOOT
    :verifies: REQ_SW_SYSTEM_SECURITY_BOOT_11
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_BOOT
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -407,12 +407,12 @@ Review
 .. test-case:: FIPS encryption mode selection for firmware images - Review
    :id: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_12
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_12
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_BOOT
    :verifies: REQ_SW_SYSTEM_SECURITY_BOOT_12
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_BOOT
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -446,12 +446,12 @@ Review
 .. test-case:: KMS-based encryption key derivation for NOR-Flash firmware images - Review
    :id: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_13
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_13
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_BOOT
    :verifies: REQ_SW_SYSTEM_SECURITY_BOOT_13
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_BOOT
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -486,12 +486,12 @@ Review
 .. test-case:: AVB partition signing via KMS-integrated avbtool - Review
    :id: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_14
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_14
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_BOOT
    :verifies: REQ_SW_SYSTEM_SECURITY_BOOT_14
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_BOOT
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -526,12 +526,12 @@ Review
 .. test-case:: Recovery images excluded from KMS pre-signing - Review
    :id: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_15
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_15
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_BOOT
    :verifies: REQ_SW_SYSTEM_SECURITY_BOOT_15
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_BOOT
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -563,12 +563,12 @@ Review
 .. test-case:: Customer KMS configuration resolution from JSON mapping file - Review
    :id: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_16
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_16
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_BOOT
    :verifies: REQ_SW_SYSTEM_SECURITY_BOOT_16
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_BOOT
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -602,12 +602,12 @@ Review
 .. test-case:: Recovery key image generation support - Review
    :id: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_17
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_17
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_BOOT
    :verifies: REQ_SW_SYSTEM_SECURITY_BOOT_17
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_BOOT
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
@@ -638,12 +638,12 @@ Review
 .. test-case:: Per-component encryption key isolation in KMS mode - Review
    :id: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_18
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_BOOT_REVIEW_18
-   :da_status: draft
+   :da_status: Approved
    :tags: SYSTEM_SECURITY_BOOT
    :verifies: REQ_SW_SYSTEM_SECURITY_BOOT_18
    :da_safety_integrity: QM
    :da_safety_relevance: No
-   :da_feature_name: FEATURE_SYSTEM_SECURITY_BOOT
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :test_level: Software qualification test level
    :test_category: Review
    :da_test_platform: Review
