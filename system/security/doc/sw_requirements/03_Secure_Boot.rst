@@ -28,15 +28,17 @@ Reference Documentation
 .. req-sw:: KMS build mode selection via environment variable.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_01
    :da_safety_integrity: QM
-   :derives: CB_276372, CB_276373
+   :derives: CB_276372, CB_276373, CB_507465
    :da_general_comment: Implemented via PART_BUILD_WITH_KMS_KEYS env var in key_image.sh and sign_secure_boot_images.sh
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Set PART_BUILD_WITH_KMS_KEYS=y. Run key_image.sh and sign_secure_boot_images.sh.
-      Verify KMS mode is active in the build logs.
+      Verify KMS mode is active in the build logs and that Series (production) environment-specific keys from KMS are used.
       Method 2: Set PART_BUILD_WITH_KMS_KEYS=n. Verify local key mode is used and no KMS calls are made.
+      Verify that Development and Series (production) environments use separate, environment-specific cryptographic keys and that no cross-environment key usage occurs (CB_507465).
    :da_cfr_index: Low
    :da_req_category: REQ
 
@@ -51,6 +53,7 @@ Reference Documentation
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Run key_image.sh -P cpj_nissan. Verify customer/cpj_nissan key directory is selected in logs.
       Method 2: Export RB_CUSTOMER_NAME=cpj_msil without -P flag. Verify fallback to environment variable.
@@ -74,6 +77,7 @@ Reference Documentation
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Set PART_BUILD_WITH_KMS_KEYS=y and run key_image.sh.
       Verify in the build log that the keystore encryption key is derived via the PBDP service
@@ -94,6 +98,7 @@ Reference Documentation
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Set PART_BUILD_WITH_KMS_KEYS=n and run key_image.sh.
       Verify that all key material is read from local files under <customer_base_dir>/keys/
@@ -112,6 +117,7 @@ Reference Documentation
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Set PART_BUILD_WITH_KMS_KEYS=y and run the full build.
       Verify bl31.img, optee.img, uboot.img, acore_cfg.img, and vbmeta.img are signed using
@@ -132,6 +138,7 @@ Reference Documentation
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Run sign_secure_boot_images.sh without setting PART_BUILD_WITH_KMS_KEYS,
       or with PART_BUILD_WITH_KMS_KEYS=n.
@@ -150,6 +157,7 @@ Reference Documentation
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Delay the OP-TEE build step artificially. Verify the signing script polls
       every 10 seconds for tee-pager_v2.bin in both optee/debug/ and optee/release/ paths.
@@ -169,6 +177,7 @@ Reference Documentation
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Set PART_BUILD_WITH_KMS_KEYS=y and run the partition build step.
       Verify in the log output that sub_config_kms/ is selected as the partition JSON directory.
@@ -187,6 +196,7 @@ Reference Documentation
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Set PART_BUILD_WITH_KMS_KEYS=y and run the build with all required KMS-signed images
       present in PRODUCT_IMAGE_DIR or its img_packages/ sub-directory.
@@ -209,6 +219,7 @@ Reference Documentation
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Export OEM=cpj_msil and run create_signed_images.py.
       Verify kms_key_cpj_msil.cfg is automatically resolved via kms_config_mapping.json without a manual
@@ -230,6 +241,7 @@ Reference Documentation
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Simulate a signing failure for one image in KMS mode.
       Verify the build exits with a non-zero return code.
@@ -250,6 +262,7 @@ Reference Documentation
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Set PART_MISC_ENC_MODE=fips and run the build.
       Verify SBL, SPL, and MCU firmware images are encrypted with AES-256-GCM (32-byte key).
@@ -267,11 +280,12 @@ Reference Documentation
 .. req-sw:: KMS-based encryption key derivation for NOR-Flash firmware images.
    :id: REQ_SW_SYSTEM_SECURITY_BOOT_13
    :da_safety_integrity: QM
-   :derives: CB_276372, CB_276373, CB_276402
+   :derives: CB_276372, CB_276373, CB_507464
    :da_general_comment: Implemented via kms_keyderive_mcu.py do_key_deriving_kms() in pack_flash_img.py
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Set PART_BUILD_WITH_KMS_KEYS=y and run a full build.
       Verify in the build log that encryption keys are derived via the PBDP service for
@@ -296,6 +310,7 @@ Reference Documentation
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Set PART_BUILD_WITH_KMS_KEYS=y and run the build.
       Verify that boot_a.img, system.img, and vbmeta_avb.img are signed using the KMS-integrated
@@ -318,6 +333,7 @@ Reference Documentation
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Run a KMS build. Inspect the signing log produced by create_signed_images.py.
       Verify that bl31_r.img, optee_r.img, uboot_r.img, acore_cfg_r.img, and vbmeta_r.img
@@ -338,6 +354,7 @@ Reference Documentation
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Add a new customer entry to kms_config_mapping.json.
       Run env_bootstrap.set_kms_config_for_customer() with the new customer name.
@@ -359,6 +376,7 @@ Reference Documentation
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Run key_image.sh with the 'recovery' argument and PART_BUILD_WITH_KMS_KEYS=y.
       Verify the output file is named keyimage_r.bin and the key image content reflects
@@ -380,6 +398,7 @@ Reference Documentation
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
+   :da_feature_name: SRT_MPC4_SystemStartup_FNID_1304
    :da_test_platform: Review
    :da_verification_criteria: Method 1: Inspect the customer kms_key.cfg. Verify that each firmware component
       (MCU, SBL, SBL_r, SPL, FPT, HSM_FW, keyimage, IVF) has a dedicated configuration section

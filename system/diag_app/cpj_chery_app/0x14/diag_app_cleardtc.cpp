@@ -53,7 +53,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtc
     request_msg.push_back(request_data[2]);
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
 
-    int result = ipc_request_response(request_msg, response_msg);
+    int result = diagapp::ipc_request_response(request_msg, response_msg);
 
     std::vector<uint8_t> response = {};
     if (result > 0 && response_msg[0] == NRC_78)
@@ -66,7 +66,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtc
             std::vector<uint8_t> poll_msg;
             poll_msg.push_back(0x14);
             poll_msg.push_back(txid);
-            int poll_result = ipc_request_response(poll_msg, poll_response);
+            int poll_result = diagapp::ipc_request_response(poll_msg, poll_response);
             std::ignore = poll_result;
             if (poll_response[0] == NRC_78)
             {
