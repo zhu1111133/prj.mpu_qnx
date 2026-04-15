@@ -25,8 +25,8 @@
 #include "message_da.hpp"
 #include "message_diag.hpp"
 
-#define PACKAGE_FILE_PATH "/ota/update.zip"
-#define SECURITY_FILE_PATH "/ota/cert"
+#define PACKAGE_FILE_PATH "/ota/bsw/update.zip"
+#define SECURITY_FILE_PATH "/ota/bsw/sign"
 
 // PRQA S 2442, 5003 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
@@ -52,6 +52,7 @@ SecRequester::SecRequester(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
 {
     Log_Debug(m_paraRef.log) << "create SecRequester";
 	registerEventCallback(MsgId::kDiagSecurityVerify, std::bind(&SecRequester::SecureVerification, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kDiagMd5Check, std::bind(&SecRequester::ComputeFileMd5Handler, this, std::placeholders::_1));
  }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -534,6 +535,22 @@ void SecRequester::SecureVerification([[maybe_unused]]const Message& msg) // PRQ
         sendVerifyResult(SecurityVerifyResult::E_SUCCESS);
     }
     
+}
+
+void SecRequester::ComputeFileMd5Handler(const Message& msg)
+{
+    const auto* req = dynamic_cast<const DiagMd5Req*>(&msg);
+    if (req == nullptr) {
+        Log_Error(m_paraRef.log) << "ComputeFileMd5Handler: invalid msg";
+        return;
+    }
+
+    const std::vector<uint8_t> md5_result = ComputeFileMd5(req->getFilePath());
+
+    auto resMsg = std::make_unique<DiagMd5Res>(md5_result);
+    m_event.sendEvent(msg.getSeqId(),
+                      EventId::EventDiagProvider,
+                      std::move(resMsg));
 }
 
 std::vector<uint8_t> SecRequester::ComputeFileMd5(const std::string& file_path) {
