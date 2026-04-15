@@ -13,6 +13,7 @@
 from conan import ConanFile
 from conan.tools.files import copy
 from conan.tools.cmake import CMake, CMakeToolchain, CMakeDeps
+from conan.tools.google import BazelDeps
 import os
 import json
 
@@ -154,6 +155,19 @@ class Mpc4MpuConanfile(ConanFile):
                 else:
                     f.write(f"# Take MCU binaries from repository\n")
                     f.write(f"export CONSUME_MCU_BINS_FROM_CONAN=\"False\"\n")
+
+            BazelDeps(self).generate()
+
+            ### Bazel constants_data.bzl (QNX path) ###
+            # Writes tools/bazel/constants_data.bzl with QNX_SDP_ROOT so
+            # Bazel toolchain configs can resolve QNX tool paths at analysis time.
+            _ws_root = os.path.dirname(os.path.abspath(__file__))
+            _bzl_path = os.path.join(_ws_root, "tools", "bazel", "constants_data.bzl")
+            with open(_bzl_path, "w") as _f:
+                _f.write("# OVERWRITTEN by conan install.\n")
+                _f.write("\n")
+                _f.write(f'QNX_SDP_ROOT = "{qnx_package_path}"\n')
+                _f.write('AARCH64_LINUX_TC_ROOT = ""\n')
 
         # rabit toolchain quality builds
         else:

@@ -1,0 +1,45 @@
+"""
+
+Build (QNX AArch64 — the production target):
+  bazel build --config=qnx_aarch64 //chipcode/j6b_sdk/external/cjson:cjson
+
+Build (Linux AArch64 — CI / host-side validation):
+  bazel build --config=linux_aarch64 //chipcode/j6b_sdk/external/cjson:cjson
+"""
+
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_shared_library")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "cjsonS",
+    srcs = ["cJSON.c"],
+    hdrs = ["cJSON.h"],
+    # Consumers can #include "cJSON.h" without a path prefix.
+    includes = ["."],
+    copts = [
+        "-D__EXT_LF64SRC",
+        "-D EXT_LF64SRC",
+        # Required for position-independent code (shared library safety).
+        "-fPIC",
+    ],
+)
+
+# ── Shared library ─────────────────────────────────────────────────────────────
+# Mirrors the .so produced by the qbuild aarch64/so.le sub-variant.
+cc_shared_library(
+    name = "cjson",
+    deps = [":cjsonS"],
+    user_link_flags = [
+        "-Wl,-soname,libcjson.so.1",
+        "-shared-libgcc",
+    ],
+)
+
+filegroup(
+    name = "cjson_libs",
+    srcs = [
+        ":cjsonS",
+        ":cjson",
+    ],
+)

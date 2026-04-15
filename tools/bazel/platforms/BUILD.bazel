@@ -1,0 +1,28 @@
+# tools/bazel/platforms/BUILD.bazel
+#
+# Platform definitions for cross-compilation targets.
+# Mirrors build.sh TARGET_ARCHITECTURE flag (-a aarch64).
+#
+# Usage:
+#   bazel build --config=linux_aarch64 //...   # arm-gnu-toolchain-12.2.rel1
+#   bazel build --config=qnx_aarch64   //...   # QNX 8.0  ntoaarch64-gcc 12.2.0
+
+package(default_visibility = ["//visibility:public"])
+
+# ── AArch64 Linux GNU ─────────────────────────────────────────────────────────
+platform(
+    name = "linux_aarch64",
+    constraint_values = [
+        "@platforms//os:linux",
+        "@platforms//cpu:aarch64",
+    ],
+)
+
+# ── AArch64 QNX 8.0 (Neutrino) ───────────────────────────────────────────────
+platform(
+    name = "qnx_aarch64",
+    constraint_values = [
+        "@platforms//os:qnx",
+        "@platforms//cpu:aarch64",
+    ],
+)

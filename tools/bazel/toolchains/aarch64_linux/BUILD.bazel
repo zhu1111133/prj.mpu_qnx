@@ -1,0 +1,58 @@
+# tools/bazel/toolchains/aarch64_linux/BUILD.bazel
+#
+# AArch64 Linux GNU cc_toolchain definition.
+#
+# Build:
+#   bazel build --config=linux_aarch64 //chipcode/j6b_sdk/external/cjson:cjson
+
+load("@rules_cc//cc:defs.bzl", "cc_toolchain")
+load(
+    "//tools/bazel/toolchains/aarch64_linux:aarch64_linux_cc_toolchain_config.bzl",
+    "aarch64_linux_cc_toolchain_config",
+)
+
+package(default_visibility = ["//visibility:public"])
+
+# ── Toolchain configuration ───────────────────────────────────────────────────
+aarch64_linux_cc_toolchain_config(
+    name = "aarch64_linux_config",
+)
+
+# ── cc_toolchain (non-hermetic: binaries live at absolute path from constants_data.bzl) ──
+# For a hermetic setup, wrap the toolchain tree in a filegroup and list it in
+# all_files / compiler_files / linker_files so Bazel tracks them as inputs.
+filegroup(name = "empty")
+
+cc_toolchain(
+    name = "aarch64_linux_cc_toolchain",
+    toolchain_identifier = "aarch64-linux-gnu",
+    toolchain_config     = ":aarch64_linux_config",
+    all_files            = ":empty",
+    compiler_files       = ":empty",
+    linker_files         = ":empty",
+    ar_files             = ":empty",
+    objcopy_files        = ":empty",
+    strip_files          = ":empty",
+    dwp_files            = ":empty",
+    dynamic_runtime_lib  = ":empty",
+    static_runtime_lib   = ":empty",
+    supports_param_files = True,
+)
+
+# ── Toolchain registration ────────────────────────────────────────────────────
+# Registered in MODULE.bazel via register_toolchains().
+# Bazel selects this toolchain when the build platform is @platforms//os:linux +
+# @platforms//cpu:aarch64 (i.e., --config=linux_aarch64).
+toolchain(
+    name = "aarch64_linux_toolchain",
+    exec_compatible_with = [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+    ],
+    target_compatible_with = [
+        "@platforms//os:linux",
+        "@platforms//cpu:aarch64",
+    ],
+    toolchain      = ":aarch64_linux_cc_toolchain",
+    toolchain_type = "@rules_cc//cc:toolchain_type",
+)
