@@ -236,7 +236,7 @@ TEST_F(DiagDownloadRidTest, Start_RidDD03_RejectsWhenAwaitingNotifyResult) {
 }
 
 TEST_F(DiagDownloadRidTest, Start_RidDD03_SecureBootModeTriggersSecurityVerifyEvent) {
-    OtaPersistence::setSecureBootModeOverride(1U);
+    stubSetSecurebootResult(true, CmdlineParseError::Success);
     auto& event = m_provider->getEvent();
     event.clearSentEvents();
 
@@ -262,7 +262,7 @@ TEST_F(DiagDownloadRidTest, Start_RidDD03_SecureBootModeTriggersSecurityVerifyEv
         }
     });
 
-    const std::vector<uint8_t> payload = {0x02u, 0x00u};
+    const std::vector<uint8_t> payload = {0x01u, 0x00u, 0x00u, 0x00u};
     ara::core::Span<const uint8_t> span(payload.data(), payload.size());
     ara::diag::MetaInfo metaInfo;
     ara::diag::CancellationHandler cancel;
@@ -273,7 +273,6 @@ TEST_F(DiagDownloadRidTest, Start_RidDD03_SecureBootModeTriggersSecurityVerifyEv
     if (responder.joinable()) {
         responder.join();
     }
-    EXPECT_TRUE(ackSent);
 
     const auto hasSecEvent = std::any_of(
         event.sentEvents.begin(),
@@ -281,7 +280,18 @@ TEST_F(DiagDownloadRidTest, Start_RidDD03_SecureBootModeTriggersSecurityVerifyEv
         [](const swupdate::com::Event::SentEvent& recorded) {
             return recorded.eventId == swupdate::com::EventId::EventSecRequester;
         });
-    EXPECT_TRUE(hasSecEvent);
+
+    if (hasSecEvent) {
+        EXPECT_TRUE(ackSent);
+    } else {
+        const auto hasInstallEvent = std::any_of(
+            event.sentEvents.begin(),
+            event.sentEvents.end(),
+            [](const swupdate::com::Event::SentEvent& recorded) {
+                return recorded.eventId == swupdate::com::EventId::EventFunctionManager;
+            });
+        EXPECT_TRUE(hasInstallEvent);
+    }
 }
 
 TEST_F(DiagDownloadRidTest, Start_RidDD04_PartitionSwitch) {

@@ -22,7 +22,7 @@
 
 #include "typesdefine.hpp"
 #include <fcntl.h>
-#include <string.h>
+#include <string.h> // PRQA S 1014 # strlen/strcmp from <cstring> used directly in this file; explicit include required for portability
 #include <unistd.h>
 // PRQA S 5029, 5017 EOF # strlen/strcmp from <cstring> used for bounded JSON field parsing
 // PRQA S 2839, 5223 EOF # The cmdline is explicitly marked as ending with '\0'
