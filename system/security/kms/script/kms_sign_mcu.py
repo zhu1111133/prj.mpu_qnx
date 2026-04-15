@@ -11,19 +11,21 @@ from utility.progress_spinner import with_spinner, ProgressSpinner
 from env_bootstrap import set_kms_config_for_customer
 from kms_logging import setup_logging
 
-# Auto-detect customer from OEM environment variable (set by build scripts)
-# This replaces the need for manual KMS_KEY_CFG_PATH export
-oem_name = os.getenv("OEM", "ppj_fvg4")
-logging.info("Auto-detecting KMS config")
-logging.info("OEM environment variable = '%s'", oem_name)
-logging.info("Current KMS_KEY_CFG_PATH = %s", os.getenv('KMS_KEY_CFG_PATH'))
-try:
-    set_kms_config_for_customer(oem_name)
-    logging.info("After set_kms_config_for_customer: KMS_KEY_CFG_PATH = %s", os.getenv('KMS_KEY_CFG_PATH'))
-except Exception as e:
-    logging.warning("Could not auto-set KMS config for '%s': %s", oem_name, e)
-    logging.info("Falling back to KMS_KEY_CFG_PATH environment variable")
-    logging.info("Fallback KMS_KEY_CFG_PATH = %s", os.getenv('KMS_KEY_CFG_PATH'))
+# Auto-detect customer from environment variables (set by build scripts).
+# If KMS_KEY_CFG_PATH is already exported by the caller (e.g. pack_avb_img_kms.sh),
+# preserve it and skip auto-detection to avoid overwriting the correct customer config.
+if not os.getenv("KMS_KEY_CFG_PATH"):
+    oem_name = os.getenv("OEM") or os.getenv("RB_CUSTOMER_NAME") or os.getenv("P") or "ppj_fvg4"
+    logging.info("Auto-detecting KMS config for OEM='%s'", oem_name)
+    logging.info("Current KMS_KEY_CFG_PATH = %s (unset, will auto-select)", os.getenv('KMS_KEY_CFG_PATH'))
+    try:
+        set_kms_config_for_customer(oem_name)
+        logging.info("After set_kms_config_for_customer: KMS_KEY_CFG_PATH = %s", os.getenv('KMS_KEY_CFG_PATH'))
+    except Exception as e:
+        logging.warning("Could not auto-set KMS config for '%s': %s", oem_name, e)
+        logging.info("KMS_KEY_CFG_PATH not set - signing will rely on environment")
+else:
+    logging.info("KMS_KEY_CFG_PATH already set: %s (preserving, skipping auto-detect)", os.getenv('KMS_KEY_CFG_PATH'))
 
 setup_logging()
 
