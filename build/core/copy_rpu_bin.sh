@@ -11,10 +11,13 @@ copy_rpu_bin () {
     echo "rb_customer name is:$RB_CUSTOMER_NAME"
     echo "customer name is:$CUSTOMER"
     echo "DV_VARIANT option is: $DV_VARIANT"
+    echo "Series option is: $Series"
     
     #choose the customer bin folder
     if [ "$DV_VARIANT" = "true" ]; then
         VEHICLE_RPU_BIN_PATH=$(echo "${CUSTOMER}_dv" | tr '[:upper:]' '[:lower:]')
+    elif [ "$Series" = "true" ]; then
+        VEHICLE_RPU_BIN_PATH=$(echo "${CUSTOMER}_series" | tr '[:upper:]' '[:lower:]')
     else
         VEHICLE_RPU_BIN_PATH=$(echo "${CUSTOMER}" | tr '[:upper:]' '[:lower:]')
     fi
@@ -93,6 +96,12 @@ copy_rpu_bin () {
         copy_bin ${SOURCE_RPU_APP_BIN_2B_B_B2_SVC} ${TARGET_RPU_APP_BIN_2B_B_B2_SVC}
     elif [ "${CUSTOMER}_${project_variant}" = "cpj_nissan_pk2c" ]; then
         copy_bin ${SOURCE_RPU_APP_BIN_1BB2} ${TARGET_RPU_APP_BIN_1BB2}
+    elif [ "${CUSTOMER}_${project_variant}" = "cpj_chery_pf" ]; then
+        copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2}
+    elif [ "${CUSTOMER}_${project_variant}" = "cpj_chery_e0va" ]; then
+        copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2}
+    elif [ "${CUSTOMER}_${project_variant}" = "cpj_chery_t18d" ]; then
+        copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2}
     elif [ "$CUSTOMER" = "cpj_jetour" ]; then
         copy_bin ${SOURCE_RPU_APP_BIN_1BB2} ${TARGET_RPU_APP_BIN_1BB2}
     elif [ "$CUSTOMER" = "cpj_gwm" ]; then

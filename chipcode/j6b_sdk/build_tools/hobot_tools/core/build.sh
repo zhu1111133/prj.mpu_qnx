@@ -2,8 +2,8 @@
 #Copyright: Horizon Robotic
 #Function: This script is the build highlevel interface.
 
-if [ -f ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh ]; then
-    source ${HR_TOP_DIR}/boschadpter/scripts/extbuild.sh
+if [ -f ${HR_TOP_DIR}/../../boschadpter/scripts/extbuild.sh ]; then
+    source ${HR_TOP_DIR}/../../boschadpter/scripts/extbuild.sh
 fi
 
 # Does the capture script fail to execute
@@ -172,9 +172,14 @@ function update_system_version()
 {
 	# TODO Optimize the format of the system version number, "base version + date"
 	ID_NAME=$(id -u -n)
-	version="$ID_NAME@$(hostname) ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')"
+	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
+		kms_suffix="kms_on"
+	else
+		kms_suffix="kms_off"
+	fi
+	version="$ID_NAME@$(hostname) ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S') ${kms_suffix}"
 	if [ -n "${TAG_NAME}" ]; then
-		version="${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')"
+		version="${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S') ${kms_suffix}"
 	fi
 	if [ "$qnx" = "y" ]; then
 		if [ ! -d "${HR_TOP_DIR}/install/etc/" ]; then
@@ -471,7 +476,9 @@ function build_img
 		PATH=$PATH:$QNX_HOST/usr/bin:$QNX_CONFIGURATION/bin:$QNX_BASE/jre/bin:$QNX_BASE/host/common/bin
 	fi
 
-	partitions.py -m "${@:1}"
+	# Use KMS-aware partition wrapper instead of direct partitions.py call
+	# This wrapper automatically selects the correct partition configuration based on PART_BUILD_WITH_KMS_KEYS
+	partitions_kms_wrapper.py -m "${@:1}"
 	if [ x"${USE_MINI_HSM}" == x"true" ];then
 		cp ${PRODUCT_IMAGE_DIR}/fpt_nose.img ${PRODUCT_IMAGE_DIR}/fpt.img
 		cp ${PRODUCT_IMAGE_DIR}/SBL_nose.img ${PRODUCT_IMAGE_DIR}/SBL.img
@@ -680,8 +687,25 @@ function build_all
 	# print compile warning
 	print_warning
 
+	# Debug: Print and set PRODUCT_IMAGE_DIR if unset
+	if [ -z "$PRODUCT_IMAGE_DIR" ]; then
+		# Fallback to default path if not set
+		PRODUCT_IMAGE_DIR="${HR_TOP_DIR}/chipcode/j6b_sdk/out/${HR_TARGET_MODE:-debug}-qnx-64/target/product"
+		export PRODUCT_IMAGE_DIR
+		echo "[WARN] PRODUCT_IMAGE_DIR was unset. Defaulting to: $PRODUCT_IMAGE_DIR"
+	else
+		echo "[DEBUG] PRODUCT_IMAGE_DIR is set to: $PRODUCT_IMAGE_DIR"
+	fi
+	echo "[DEBUG] Starting partition build: checking for boot.img generation"
 	# make all img
 	build_img all
+	# Debug: Print after partition build
+	if [ -f "${PRODUCT_IMAGE_DIR}/boot.img" ]; then
+		echo "[DEBUG] boot.img exists after partition build."
+	else
+		echo "[ERROR] boot.img missing after partition build!"
+		ls -l "${PRODUCT_IMAGE_DIR}"
+	fi
 
 	# package symbols
 	build_symbols

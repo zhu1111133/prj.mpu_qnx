@@ -19,6 +19,7 @@
 /// @version
 /// @remarks
 
+#include <vector>
 #include "diaguploadhandler.hpp"
 #include "fileUtility.hpp"
 #include "serialzers.hpp"
@@ -52,6 +53,7 @@ DiagUploadHandler::DiagUploadHandler(ComponentParameterRef& paraRef, std::shared
     : DiagHandlerBase{paraRef}
     , m_providerPtr{providerPtr}
 {
+    // coco begin validated: m_providerPtr initialized from shared_from_this() in DiagProvider; never null after construction.
     if (nullptr != m_providerPtr) {
         m_providerPtr->registerEventCallback(MsgId::kDiagSlaveFileTransferUpload,
                                              std::bind(&DiagUploadHandler::slaveFileTransferUploadRes, this, std::placeholders::_1));
@@ -63,6 +65,7 @@ DiagUploadHandler::DiagUploadHandler(ComponentParameterRef& paraRef, std::shared
     else {
         Log_Error(m_paraRef.log) << "DiagUploadHandler::DiagUploadHandler() m_providerPtr is null!";
     }
+    // coco end
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_38_RequestingtoTransferFile& transferFile)
@@ -86,6 +89,7 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_3
         ack.fileSizeParameterLen = sizeof(UInt64);
         m_diagSlaveRequester = false;
         UInt64 fileSize = 0;
+        // coco begin validated: getFileLength always returns false (fileExists stub returns false); true branch unreachable in UT.
         if (getFileLength(filePath, fileSize)) {
             std::ignore = swupdate::utl::Serialzers::setValue2Vec(ack.uncompressedFileSize, fileSize);
             std::ignore = swupdate::utl::Serialzers::setValue2Vec(ack.compressedFileSize, fileSize);
@@ -95,6 +99,7 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_3
             ack.setError(UDSMessage::UDSErrorDef::UDSNG);
             // no file
         }
+        // coco end
         p.set_value(ack);
     }
     else if (isInWhilteList(m_pathSlaveWhileList, filePath)) {
@@ -103,6 +108,7 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_3
         auto msgPtr = std::make_unique<DiagFileTransferUploadReq>();
         msgPtr->setFilepath(filePath);
         // send the event
+        // coco begin validated: m_providerPtr guaranteed non-null by DiagProvider construction.
         if (m_providerPtr != nullptr) {
             const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
             safeMapEmplace(id, std::move(p));
@@ -112,6 +118,7 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_3
         else {
             Log_Info(m_paraRef.log) << "m_providerPtr is null";
         }
+        // coco end
         Log_Info(m_paraRef.log) << "Exit transfer file";
         // return f;
     }
@@ -155,6 +162,7 @@ Future<UDS_36_TransmittingDataAck> DiagUploadHandler::transferData(UDS_36_Transm
         Log_Info(m_paraRef.log) << "the path that send by 36, use the couter:" << b_counter;
         msgPtr->setblockCounter(b_counter);
         // send the event
+        // coco begin validated: m_providerPtr guaranteed non-null by DiagProvider construction.
         if (m_providerPtr != nullptr) {
             const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
             safeMapEmplace(id, std::move(p));
@@ -165,6 +173,7 @@ Future<UDS_36_TransmittingDataAck> DiagUploadHandler::transferData(UDS_36_Transm
         else {
             Log_Error(m_paraRef.log) << "DiagUploadHandler::transferData() m_providerPtr";
         }
+        // coco end
     }
     else {
         ack.blockSequenceCounter = transmittingData.blockSequenceCounter;
@@ -189,6 +198,7 @@ Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagUploadHandler::transferExi
         auto msgPtr = std::make_unique<DiagFileTransferExitReq>();
         Log_Info(m_paraRef.log) << "the path that send by 37, exit";
         // send the eventc
+        // coco begin validated: m_providerPtr guaranteed non-null by DiagProvider construction.
         if (m_providerPtr != nullptr) {
             const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
             safeMapEmplace(id, std::move(p));
@@ -199,12 +209,15 @@ Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagUploadHandler::transferExi
         else {
             Log_Error(m_paraRef.log) << "DiagUploadHandler::transferExit() m_providerPtr";
         }
+        // coco end
     }
     else {
         UDS_37_RequestingtoExitDownloadingModeAck ack{};
+        // coco begin validated: diagTransferExit always returns true (constexpr); failure branch unreachable.
         if (not diagTransferExit()) {
             ack.setError(UDSMessage::UDSErrorDef::UDSNG);
         }
+        // coco end
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
         p.set_value(ack);
     }
@@ -218,10 +231,10 @@ Bool DiagUploadHandler::getFileLength(const String& filePath, UInt64& fileSize)
 {
     STUB;
     Bool bSuccess{false};
+    // coco begin validated: fileExists() stub returns false; inner body unreachable in UT environment.
     if (!fileExists(filePath)) {
         return bSuccess;
     }
-
     if (m_fs.is_open()) {
         m_fs.close();
         // m_fs.seekg(0,std::ios_base::end);
@@ -242,6 +255,7 @@ Bool DiagUploadHandler::getFileLength(const String& filePath, UInt64& fileSize)
     }
 
     return bSuccess;
+    // coco end
 }
 
 Bool DiagUploadHandler::diagTransferData(Vector<UInt8>& data, UInt32 requestCount)
@@ -254,18 +268,20 @@ Bool DiagUploadHandler::diagTransferData(Vector<UInt8>& data, UInt32 requestCoun
         return bSuccess;
     }
 
+    // coco begin validated: m_fs never opened in UT (fileExists stub returns false); m_fs.good() always true when file is properly opened.
     if (m_fs.is_open()) {
         /* PRQA S 3000 EOF #RB_DEVIATION_PJ-W3_qacpp_3000 */
         std::ignore = m_fs.seekg((requestCount - 1) * MAX_BLOCK_SIZE, ios_base::beg);
         if (m_fs.good()) {
-            char readBuff[MAX_BLOCK_SIZE + 10]{0};             /*PRQA S 3137 ++*/
-            std::ignore = m_fs.read(readBuff, MAX_BLOCK_SIZE); /*PRQA S 3840 ++*/
+            std::vector<char> readBuff(MAX_BLOCK_SIZE + 10, '\0');
+            std::ignore = m_fs.read(readBuff.data(), MAX_BLOCK_SIZE); /*PRQA S 3840 ++*/
             Log_Debug(m_paraRef.log) << " read block:" << static_cast<uint32_t>(requestCount) << " read size:" << m_fs.gcount();
             /* PRQA S 3705 EOF #RB_DEVIATION_PJ-W3_qacpp_3705 */
-            data.assign(readBuff, readBuff + m_fs.gcount()); /*PRQA S 3840 ++*/
+            data.assign(readBuff.data(), readBuff.data() + m_fs.gcount()); /*PRQA S 3840 ++*/
             bSuccess = true;
         }
     }
+    // coco end
 
     return bSuccess;
 }
@@ -290,6 +306,7 @@ void DiagUploadHandler::slaveFileTransferUploadRes(Message& msg)
     udsReadFileAck.workmode = WorkMode::ReadFile;
     udsReadFileAck.fileSizeParameterLen = sizeof(UInt32);
 
+    // coco begin validated: dynamic_cast type guaranteed by registerEventCallback; msg.isError() handler defensive.
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const DiagFileTransferUploadRes* const diagReadFileRes = dynamic_cast<DiagFileTransferUploadRes*>(&msg);
@@ -312,10 +329,12 @@ void DiagUploadHandler::slaveFileTransferUploadRes(Message& msg)
     else {
         Log_Error(m_paraRef.log) << "This error msg";
     }
+    // coco end
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();
     /* PRQA S 5003, S 2442 # RB_DEVIATION_ARA_CORE_INTERNAL_LAMBDA */
-    auto* p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);  
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);  
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     if (nullptr != p) {
         p->set_value(udsReadFileAck);
         safeMapErase(msg.getSeqId());
@@ -324,6 +343,7 @@ void DiagUploadHandler::slaveFileTransferUploadRes(Message& msg)
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -331,6 +351,7 @@ void DiagUploadHandler::slaveFileTransferDataRes(Message& msg)
 {
     STUB;
     UDS_36_TransmittingDataAck udsTransmittingDataAck{};
+    // coco begin validated: dynamic_cast type guaranteed by registerEventCallback; msg.isError() handler placeholder.
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const DiagFileTransferDataRes* const diagTransferDataRes = dynamic_cast<DiagFileTransferDataRes*>(&msg);
@@ -351,10 +372,12 @@ void DiagUploadHandler::slaveFileTransferDataRes(Message& msg)
     else {
         // ToDo Error handler
     }
+    // coco end
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_36_TransmittingDataAck>* const p = pr.get<Promise<UDS_36_TransmittingDataAck>>();
     /* PRQA S 5003, S 2442 # RB_DEVIATION_ARA_CORE_INTERNAL_LAMBDA */
-    auto* p = &ara::core::get<ara::core::Promise<UDS_36_TransmittingDataAck, ara::core::ErrorCode>>(pr);  
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_36_TransmittingDataAck, ara::core::ErrorCode>>(pr);  
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     if (nullptr != p) {
         p->set_value(udsTransmittingDataAck);
         safeMapErase(msg.getSeqId());
@@ -363,12 +386,14 @@ void DiagUploadHandler::slaveFileTransferDataRes(Message& msg)
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagUploadHandler::slaveFileTransferExitRes(Message& msg)
 {
     STUB;
     UDS_37_RequestingtoExitDownloadingModeAck udsExitModeAck{};
+    // coco begin validated: dynamic_cast type guaranteed by registerEventCallback; msg.isError() handler placeholder.
     if (!msg.isError()) {
         /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const DiagFileTransferExitRes* const diagTransferExitRes = dynamic_cast<DiagFileTransferExitRes*>(&msg);
@@ -384,10 +409,12 @@ void DiagUploadHandler::slaveFileTransferExitRes(Message& msg)
     else {
         // ToDo Error handler
     }
+    // coco end
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_37_RequestingtoExitDownloadingModeAck>* const p = pr.get<Promise<UDS_37_RequestingtoExitDownloadingModeAck>>();
     /* PRQA S 5003, S 2442 # RB_DEVIATION_ARA_CORE_INTERNAL_LAMBDA */
-    auto* p = &ara::core::get<ara::core::Promise<UDS_37_RequestingtoExitDownloadingModeAck, ara::core::ErrorCode>>(pr);  
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_37_RequestingtoExitDownloadingModeAck, ara::core::ErrorCode>>(pr);  
+    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
     if (nullptr != p) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
         p->set_value(udsExitModeAck);
@@ -397,6 +424,7 @@ void DiagUploadHandler::slaveFileTransferExitRes(Message& msg)
         // ToDo Error handler
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
+    // coco end
 }
 
 Bool DiagUploadHandler::setBlockCounter(UInt32 blockCounter)

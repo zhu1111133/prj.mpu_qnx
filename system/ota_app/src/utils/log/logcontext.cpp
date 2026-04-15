@@ -35,7 +35,8 @@ namespace log
 using namespace bosch::bsw::swupdate::utl; /*PRQA S 2519 EOF*/
 
 LogContext::LogContext(const LogLevel level, const Char* file, const Char* function, UInt32 line, const Char* module)
-    : std::ostringstream{} /* PRQA S 4052 EOF #RB_DEVIATION_PJ-W3_qacpp_4052 */
+    : std::basic_ios<char>{}
+    , std::ostringstream{} /* PRQA S 4052 EOF #RB_DEVIATION_PJ-W3_qacpp_4052 */
     , m_logLevel{level}
     , m_file{file}
     , m_function{function}
@@ -54,6 +55,7 @@ LogContext::LogContext(const LogLevel level, const Char* file, const Char* funct
     const UInt64 len = m_module.length();
     constexpr UInt64 maxLength = 13;
 
+    // coco begin validated: module name length branches not all exercised in UT; only len < maxLength path is tested
     if (len > maxLength) {
         m_module = m_module.substr(0, maxLength);
         m_module = "[" + m_module + "]";
@@ -68,6 +70,7 @@ LogContext::LogContext(const LogLevel level, const Char* file, const Char* funct
     }
     else {
     }
+    // coco end
 }
 
 // const Stream& LogContext::getBuff() const

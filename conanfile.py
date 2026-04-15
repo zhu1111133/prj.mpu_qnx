@@ -68,8 +68,8 @@ class Mpc4MpuConanfile(ConanFile):
             self.requires("qnx_build_tools_arm/8.0.2.1.0.1.02206t202512102320l-2@compiler-team/qoshrop_exp_c2_release")
 
             # integrate VRTE packages: SDK, target and VRTEB
-            self.requires("prp-class1-sdk-package-conan2/23.1.0@vrte-ci-prj13/stable")
-            self.requires("prp-class1-target-package-conan2/23.1.0@vrte-ci-prj13/stable")
+            self.requires("prp-class1-sdk-package-conan2/23.3.0@vrte-ci-prj13/stable")
+            self.requires("prp-class1-target-package-conan2/23.3.0@vrte-ci-prj13/stable")
             self.requires("vrteb-conan2/r26-01@vrte-ci-prj13/tools")
 
             # integrate MCU binaries
@@ -80,8 +80,10 @@ class Mpc4MpuConanfile(ConanFile):
                 with open(mcu_bin_versions_path, "r") as json_file:
                     version_data = json.load(json_file)
                     if customer == "ppj_fvg4":
-                        for bin_name in ["ppj_fvg4_app_1b", "ppj_fvg4_app_2b", "ppj_fvg4_sbl", "ppj_fvg4_app_1bb_b2", "ppj_fvg4_app_2bb_b2", "ppj_fvg4_app_2bb_b1_svc", "ppj_fvg4_app_2bb_b2_svc"]:
-                            self.requires(f"{bin_name}/{version_data['versions'][bin_name]}@{version_data['conan_user']}/{version_data['conan_channel']}")
+                        for bin_name in list(version_data['versions'].keys()):
+                            mcu_bin_package_name = f"{bin_name}/{version_data['versions'][bin_name]}@{version_data['conan_user']}/{version_data['conan_channel']}"
+                            print(f"Adding {mcu_bin_package_name} as Conan dependency")
+                            self.requires(f"{mcu_bin_package_name}")
 
     def build_requirements(self):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
@@ -102,9 +104,16 @@ class Mpc4MpuConanfile(ConanFile):
                 f.write(f"#!/bin/bash\n")
                 f.write(f"# QNX toolchain setup\n")
                 f.write(f"export QNX_TOOLCHAIN_PATH=\"{qnx_package_path}\"\n")
+                f.write(f"echo QNX_TOOLCHAIN_PATH=$QNX_TOOLCHAIN_PATH\n")
+                f.write(f"# Remove setup QNX license step out of SDP env script\n")
+                f.write(f"sed -i '/if \\[ -f \"\\${{SCRIPT_DIR}}\\/license-env.sh\" \\]; then/,/fi/{{s/^/#/}}' {qnxsdp_env_path}\n")
                 f.write(f"# Source QNX SDP environment\n")
                 f.write(f"source {qnxsdp_env_path}\n")
-                f.write(f"export QNX_LICENSE_QUEUE_TIMEOUT=1800\n")
+                f.write(f"export QNX_LICENSE_QUEUE_TIMEOUT=2400\n")
+                f.write(f"echo QNX_LICENSE_QUEUE_TIMEOUT=$QNX_LICENSE_QUEUE_TIMEOUT\n")
+                f.write(f"export QNX_LICENSE_QUEUE_INFO=1\n")
+                f.write(f"echo QNX_LICENSE_QUEUE_INFO=$QNX_LICENSE_QUEUE_INFO\n")
+                
 
             ### VRTE integration ###
             vrte_tool_path = self.dependencies["vrteb-conan2"].package_folder + "/tools"
@@ -122,13 +131,13 @@ class Mpc4MpuConanfile(ConanFile):
             # integrate MCU binaries
             customer = self.conf.get("user.mpc4_mpu:customer", "")
             if customer == "ppj_fvg4":
-                app_1b_mcu_bin_path = self.dependencies["ppj_fvg4_app_1b"].package_folder
-                app_2b_mcu_bin_path = self.dependencies["ppj_fvg4_app_2b"].package_folder
-                sbl_mcu_bin_path = self.dependencies["ppj_fvg4_sbl"].package_folder
-                app_1bb_b2_bin_path = self.dependencies["ppj_fvg4_app_1bb_b2"].package_folder
-                app_2bb_b2_bin_path = self.dependencies["ppj_fvg4_app_2bb_b2"].package_folder
-                app_2bb_b1_svc_bin_path = self.dependencies["ppj_fvg4_app_2bb_b1_svc"].package_folder
-                app_2bb_b2_svc_bin_path = self.dependencies["ppj_fvg4_app_2bb_b2_svc"].package_folder
+                app_1b_mcu_bin_path = self.dependencies[f"{customer}_app_1b"].package_folder
+                app_2b_mcu_bin_path = self.dependencies[f"{customer}_app_2b"].package_folder
+                sbl_mcu_bin_path = self.dependencies[f"{customer}_sbl"].package_folder
+                app_1bb_b2_bin_path = self.dependencies[f"{customer}_app_1bb_b2"].package_folder
+                app_2bb_b2_bin_path = self.dependencies[f"{customer}_app_2bb_b2"].package_folder
+                app_2bb_b1_svc_bin_path = self.dependencies[f"{customer}_app_2bb_b1_svc"].package_folder
+                app_2bb_b2_svc_bin_path = self.dependencies[f"{customer}_app_2bb_b2_svc"].package_folder
 
             with open("mcu_bin_setup.sh", "w") as f:
                 f.write(f"#!/bin/bash\n")

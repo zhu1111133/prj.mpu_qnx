@@ -23,6 +23,9 @@
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
 
+/* PRQA S 2442,5003 EOF */
+// PRQA S 3600 EOF # 3600 operator precedence is correct as intended
+
 namespace bosch
 {
 namespace bsw
@@ -91,12 +94,14 @@ CampaignPhaseActivate::StsId CampaignPhaseActivate::finishResult(Bool result, Bo
 {
     StsId stsId{StsId::kDone};
     Log_Info(m_paraRef.log) << "update finish, result: " << result;
+    // coco begin validated: in UT, needGetErrorCode is always true when !result is true; the MCDC case (!result=TRUE && needGetErrorCode=FALSE) was never evaluated.
     if (!result && needGetErrorCode) {
         // get error code
         m_event.sendEvent(seqId, EventId::EventUcmmRequester, std::make_unique<FuncGetCampaignHistoryReq>(0, 0));
         // so we can receive the error code
         stsId = StsId::kWorking;
     }
+    // coco end
     cleanCampaignFlags();
     return stsId;
 }

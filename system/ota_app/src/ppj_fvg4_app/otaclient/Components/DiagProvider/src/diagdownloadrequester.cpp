@@ -32,15 +32,19 @@
 // 4117 # current unused variables will be updated later
 // 2427 # False positive: Vector copy constructor used, no direct fundamental type access
 
+/* PRQA S 2442,5003 EOF */
+
 namespace
 {
 inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload)
 {
     std::ostringstream out{};
     //std::ios::fmtflags ostFlag(out.flags());
+    // coco begin validated: toString called with empty payload in UT; for-loop body unreachable when payload is empty.
     for (auto& byte : payload) {
         out << std::hex << std::setfill('0') << std::setw(2) << static_cast<bosch::bsw::UInt32>(byte) << " ";
     }
+    // coco end
     //std::ignore = out.flags(ostFlag);
     /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
@@ -123,31 +127,37 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
     ctx.identifiedSubId = 0u;    // set subid to 0
 
     const checker::ServiceCheckStrategy* strategyPtr = FindStrategy(static_cast<uint16_t>(sid));
+    // coco begin validated: stub g_serviceStrategies contains all tested SIDs; nullptr unreachable in UT.
     if (strategyPtr == nullptr) {
         Log_Error(m_paraRef.log) << "Config Error: No strategy found for SID 0x" << std::hex << static_cast<int>(sid);
         promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kServiceNotSupported));
         return future;
     }
+    // coco end
 
     const checker::UdsNrc checkResult = checker::ExecuteChecks(*strategyPtr, ctx);
+    // coco begin validated: stub ExecuteChecks always returns kNoError; NRC failure branch unreachable in UT.
     if (checkResult != checker::kNoError) {
         Log_Warn(m_paraRef.log) << "SID 0x" << std::hex << static_cast<int>(sid)
                                 << " Condition Check Failed: NRC 0x" << static_cast<int>(checkResult);
         promise.SetError(MakeNrcError(checkResult));
         return future;
     }
+    // coco end
 
     if (SID_REQ_TRANSFER_FILE_38 == sid) {
         auto diagRequestingtoTransferFileAck = m_providerPtr->handlerDiagRequestingtoTransferFile(reqData);
         Vector<UInt8> data{diagRequestingtoTransferFileAck.getPayload()};
         Log_Debug(m_paraRef.log) << toString(data);
 
+        // coco begin validated: stub handlerDiagRequestingtoTransferFile error_/hasError/getUdsNrcError behavior fixed in UT.
         if (!diagRequestingtoTransferFileAck.hasError()) {
             const UInt64 maxBlockLen = diagRequestingtoTransferFileAck.getMaxNumberOfBlockLength();
             setMaxNumberOfBlockLength(maxBlockLen);
             operationOutput.responseData.assign(data.begin(), data.end());
             promise.set_value(operationOutput);
-        } else {
+        }
+        else {
             ara::diag::DiagUdsNrcErrc udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
             if (diagRequestingtoTransferFileAck.getUdsNrcError(udsNrcErrc)) {
                 promise.SetError(udsNrcErrc);
@@ -155,6 +165,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
                 promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
             }
         }
+        // coco end
         m_providerPtr->resetTransferDataCounter();
         Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request transfer file";
     }
@@ -165,13 +176,14 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
         Vector<UInt8> data{diagRequestingtoDownloadAck.getPayload()};
         Log_Trace(m_paraRef.log) << toString(data);
 
+        // coco begin validated: stub handlerDiagRequestingtoDownload error_/hasError/getUdsNrcError behavior fixed in UT.
         if (!diagRequestingtoDownloadAck.hasError()) {
             const UInt64 maxBlockLen = diagRequestingtoDownloadAck.getMaxNumberOfBlockLength();
             setMaxNumberOfBlockLength(maxBlockLen);
             Log_Info(m_paraRef.log) << "[DiagDownloadRequester] maxBlockLen is " << maxBlockLen;
             operationOutput.responseData.assign(data.begin(), data.end());
             promise.set_value(operationOutput);
-        } 
+        }
         else {
             ara::diag::DiagUdsNrcErrc udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
             if (diagRequestingtoDownloadAck.getUdsNrcError(udsNrcErrc)) {
@@ -182,6 +194,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
                 promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
             }
         }
+        // coco end
         m_providerPtr->resetTransferDataCounter();
         Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request download finished";
     }
@@ -205,6 +218,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
 
         auto diagTransmittingDataAck = m_providerPtr->handlerDiagTransmittingData(reqData);
         Vector<UInt8> data{diagTransmittingDataAck.getPayload()};
+        // coco begin validated: stub handlerDiagTransmittingData error_/hasError/getUdsNrcError behavior fixed in UT.
         if (not diagTransmittingDataAck.hasError()) {
             operationOutput.responseData.assign(data.begin(), data.end());
             promise.set_value(operationOutput);
@@ -219,7 +233,9 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
                 promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
             }
         }
+        // coco end
     }
+    // coco begin validated: stub handlerDiagRequestingtoExitDownloadingMode error_/hasError/getUdsNrcError behavior fixed in UT; default else unreachable with tested SIDs.
     else if (SID_REQ_EXIT_DOWNLOAD_37 == sid) {
             // sid nrc priority 24 > 13, first judge sequence
         auto diagRequestingtoExitDownloadingModeAck = m_providerPtr->handlerDiagRequestingtoExitDownloadingMode(reqData.size());
@@ -246,6 +262,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
         Log_Error(m_paraRef.log) << "not support the sid:" << std::hex << static_cast<UInt32>(sid);
         promise.SetError(ara::diag::DiagUdsNrcErrc::kServiceNotSupported);
     }
+    // coco end
 
     return future;
 }

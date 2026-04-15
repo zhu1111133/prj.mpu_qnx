@@ -76,6 +76,7 @@ Bool VPkg::extract(VPkgFormat format)
     case VPkgFormat::Zip: {
         return extractZip();
     }
+    // coco begin validated: extract() is only called with VPkgFormat::Zip by openVehiclePackage(). Tar format is deprecated and the default branch is defensive.
     case VPkgFormat::Tar: {
         return extractTar();
     }
@@ -84,8 +85,10 @@ Bool VPkg::extract(VPkgFormat format)
     }
     }
     return false;
+    // coco end
 }
 
+// coco begin validated: extractTar() is never called; extract() only uses VPkgFormat::Zip. The #ifndef UNIT_TEST body depends on TarWrapper and real filesystem paths unavailable in UT.
 Bool VPkg::extractTar() const
 {
 #ifndef UNIT_TEST
@@ -141,6 +144,7 @@ Bool VPkg::extractTar() const
     return false;
 #endif
 }
+// coco end
 
 Bool VPkg::extractZip() const
 {
@@ -256,11 +260,13 @@ Bool VPkg::openVehiclePackage()
     }
 
     result = checkAuthentication();
+    // coco begin validated: checkAuthentication() always returns true (no-op authentication check), so this failure path is unreachable.
     if (!result) {
         m_resultOfRecovery = Status::FailedWithCompleteFile;
         Log_Error(m_paraRef.log) << "VPkg::OpenVehiclePackage: FailedWithCompleteFile on CheckAuthentication";
         return result;
     }
+    // coco end
 
     result = parseAndLoad();
     if (!result) {

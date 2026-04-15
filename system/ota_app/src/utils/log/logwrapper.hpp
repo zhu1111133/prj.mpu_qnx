@@ -26,6 +26,8 @@
 #include "logcontextcapturer.hpp"
 #include "typesdefine.hpp"
 
+// PRQA S 1048 EOF # RB_DEVIATION_PJ-W3_qacpp_1048
+// PRQA S 1214 EOF # 1214 using directive
 #define PrintLog(level, fmt, ...) LogWrapper::printLog(*Logger::get(), level, __builtin_FILE(), __builtin_FUNCTION(), static_cast<bosch::bsw::UInt32>(__builtin_LINE()), "", fmt, ##__VA_ARGS__)
 #define PrintT(fmt, ...) PrintLog(LogLevel::LTrace, fmt, ##__VA_ARGS__)
 #define PrintD(fmt, ...) PrintLog(LogLevel::LDebug, fmt, ##__VA_ARGS__)

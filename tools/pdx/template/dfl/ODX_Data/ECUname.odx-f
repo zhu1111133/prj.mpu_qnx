@@ -1,0 +1,74 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<ODX xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" MODEL-VERSION="2.2.0" xsi:noNamespaceSchemaLocation="odx.xsd">
+  <FLASH ID="FL.PrototypeEcu">
+    <SHORT-NAME>PrototypeEcu</SHORT-NAME>
+    <LONG-NAME>Bootloader Prototype ECU</LONG-NAME>
+    <ECU-MEMS>
+      <ECU-MEM ID="FL.PrototypeEcu.EM.Prototype">
+        <SHORT-NAME>Prototype</SHORT-NAME>
+        <LONG-NAME>Prototype</LONG-NAME>
+        <MEM>
+          <SESSIONS>
+            <SESSION ID="FL.PrototypeEcu.EM.new_ECU_Mem.SE.new_Session">
+              <SHORT-NAME>TOTAL</SHORT-NAME>
+              <LONG-NAME>TOTAL</LONG-NAME>
+              <EXPECTED-IDENTS>
+                <EXPECTED-IDENT ID="FL.PrototypeEcu.EM.Prototype.SE.Update_Application.EID.vehicleManufacturerECUHardwareNumber">
+                  <SHORT-NAME>vehicleManufacturerECUHardwareNumber</SHORT-NAME>
+                  <LONG-NAME>vehicleManufacturerECUHardwareNumber</LONG-NAME>
+                  <IDENT-VALUES>
+                    <IDENT-VALUE TYPE="A_ASCIISTRING">349012GZ0B</IDENT-VALUE>
+                  </IDENT-VALUES>
+                </EXPECTED-IDENT>
+              </EXPECTED-IDENTS>
+              <DATABLOCK-REFS>
+                <DATABLOCK-REF ID-REF="FL.PrototypeEcu.EM.Prototype.DB.Cal_1" />
+              </DATABLOCK-REFS>
+              <SDGS>
+                <SDG SI="SecurityAccess">
+                  <SD SI="Level">01</SD>
+                </SDG>
+              </SDGS>
+            </SESSION>
+          </SESSIONS>
+          <DATABLOCKS>
+            <DATABLOCK ID="FL.PrototypeEcu.EM.Prototype.DB.Cal_1" TYPE="DATA">
+              <SHORT-NAME>Cal_1</SHORT-NAME>
+              <LONG-NAME>Cal 1</LONG-NAME>
+              <LOGICAL-BLOCK-INDEX>FD01</LOGICAL-BLOCK-INDEX>
+              <FLASHDATA-REF ID-REF="FL.PrototypeEcu.EM.Prototype.FD.Flashdata_FD01" />
+              <SEGMENTS>
+                <SEGMENT ID="FL.PrototypeEcu.EM.Prototype.DB.Cal_1.SG.Cal_1_Seg_1">
+                  <SHORT-NAME>Cal_1_Seg_1</SHORT-NAME>
+                  <LONG-NAME>Cal 1 Seg 1</LONG-NAME>
+                  <SOURCE-START-ADDRESS>00FD0000</SOURCE-START-ADDRESS>
+                  <COMPRESSED-SIZE>163840</COMPRESSED-SIZE>
+                  <UNCOMPRESSED-SIZE>163840</UNCOMPRESSED-SIZE>
+                  <ENCRYPT-COMPRESS-METHOD TYPE="A_BYTEFIELD">00</ENCRYPT-COMPRESS-METHOD>
+                </SEGMENT>
+              </SEGMENTS>
+              <OWN-IDENTS>
+                <OWN-IDENT ID="FL.PrototypeEcu.EM.Prototype.DB.Cal_1.OID.Cal_1">
+                  <SHORT-NAME>Cal_1</SHORT-NAME>
+                  <LONG-NAME>Cal 1</LONG-NAME>
+                  <IDENT-VALUE TYPE="A_BYTEFIELD">0000000000000000000000000000000000000000000000000000000000000000</IDENT-VALUE>
+                </OWN-IDENT>
+              </OWN-IDENTS>
+            </DATABLOCK>
+          </DATABLOCKS>
+          <FLASHDATAS>
+            <FLASHDATA ID="FL.PrototypeEcu.EM.Prototype.FD.Flashdata_FD01" xsi:type="EXTERN-FLASHDATA">
+              <SHORT-NAME>Flashdata_FD01</SHORT-NAME>
+              <LONG-NAME>Flashdata FD01</LONG-NAME>
+              <SIZE-LENGTH>32</SIZE-LENGTH>
+              <ADDRESS-LENGTH>32</ADDRESS-LENGTH>
+              <DATAFORMAT SELECTION="BINARY" />
+              <ENCRYPT-COMPRESS-METHOD TYPE="A_BYTEFIELD">00</ENCRYPT-COMPRESS-METHOD>
+              <DATAFILE LATEBOUND-DATAFILE="false">BlockID.bin</DATAFILE>
+            </FLASHDATA>
+          </FLASHDATAS>
+        </MEM>
+      </ECU-MEM>
+    </ECU-MEMS>
+  </FLASH>
+</ODX>

@@ -19,6 +19,7 @@
 #define JSON_PARSER_KEYWORDS_H_23849784978432
 
 #include "json_parser.h"
+// PRQA S 2203, 2323 EOF # 2203 explicit cast; 2323 overriding virtual function
 
 namespace bosch
 {
@@ -47,26 +48,26 @@ public:
      * @param[in] input : object to read the data from
      * @return always "JSON_PARSE_ERROR". See "json_types.h"
      */
-    virtual JsonError parse(JsonInputInterface& input) noexcept override;
+    JsonError parse(JsonInputInterface& input) noexcept final;
     /**
      * @brief method for getting the stored string or a default string defined for each class
      * @return returns always "true"
      */
-    virtual const char* c_str() const noexcept override { return "true"; }
+    const char* c_str() const noexcept final { return "true"; }
     /**
      * @brief add item to object with the storer
      * @param[in] storer : storer that handles the storage
      * @param[in] name : name of the item
      * @return return value of the storer
      */
-    virtual bool add_object_storer(JsonStorerInterface& storer, const char* name) noexcept override;
+    bool add_object_storer(JsonStorerInterface& storer, const char* name) noexcept final;
     /**
      * @brief add item to array with the storer
      * @param[in] storer : storer that handles the storage
      * @param[in] name : name of the item
      * @return return value of the storer
      */
-    virtual bool add_array_storer(JsonStorerInterface& storer) noexcept override;
+    bool add_array_storer(JsonStorerInterface& storer) noexcept final;
 };
 
 /**
@@ -88,26 +89,26 @@ public:
      * @param[in] input : object to read the data from
      * @return always "JSON_PARSE_ERROR". See "json_types.h"
      */
-    virtual JsonError parse(JsonInputInterface& input) noexcept override;
+    JsonError parse(JsonInputInterface& input) noexcept final;
     /**
      * @brief method for getting the stored string or a default string defined for each class
      * @return returns always "false"
      */
-    virtual const char* c_str() const noexcept override { return "false"; }
+    const char* c_str() const noexcept final { return "false"; }
     /**
      * @brief add item to object with the storer
      * @param[in] storer : storer that handles the storage
      * @param[in] name : name of the item
      * @return return value of the storer
      */
-    virtual bool add_object_storer(JsonStorerInterface& storer, const char* name) noexcept override;
+    bool add_object_storer(JsonStorerInterface& storer, const char* name) noexcept final;
     /**
      * @brief add item to array with the storer
      * @param[in] storer : storer that handles the storage
      * @param[in] name : name of the item
      * @return return value of the storer
      */
-    virtual bool add_array_storer(JsonStorerInterface& storer) noexcept override;
+    bool add_array_storer(JsonStorerInterface& storer) noexcept final;
 };
 
 /**
@@ -129,26 +130,26 @@ public:
      * @param[in] input : object to read the data from
      * @return always "JSON_PARSE_ERROR". See "json_types.h"
      */
-    virtual JsonError parse(JsonInputInterface& input) noexcept override;
+    JsonError parse(JsonInputInterface& input) noexcept final;
     /**
      * @brief method for getting the stored string or a default string defined for each class
      * @return returns always "null"
      */
-    virtual const char* c_str() const noexcept override { return "null"; }
+    const char* c_str() const noexcept final { return "null"; }
     /**
      * @brief add item to object with the storer
      * @param[in] storer : storer that handles the storage
      * @param[in] name : name of the item
      * @return return value of the storer
      */
-    virtual bool add_object_storer(JsonStorerInterface& storer, const char* name) noexcept override;
+    bool add_object_storer(JsonStorerInterface& storer, const char* name) noexcept final;
     /**
      * @brief add item to array with the storer
      * @param[in] storer : storer that handles the storage
      * @param[in] name : name of the item
      * @return return value of the storer
      */
-    virtual bool add_array_storer(JsonStorerInterface& storer) noexcept override;
+    bool add_array_storer(JsonStorerInterface& storer) noexcept final;
 };
 
 }  // namespace json

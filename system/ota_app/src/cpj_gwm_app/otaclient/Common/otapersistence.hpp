@@ -456,6 +456,34 @@ public:
         return per->GetValue(FLAG, defaultValue);
     }
 
+    // - test for secure boot mode
+    // enum class SecureBootMode : UInt8
+    // {
+    //     NonSecure = 0,
+    //     Secure = 1,
+    //     kInvalid = 0xFF,
+    // };
+
+    static UInt8 getSecureBootMode(const Persistence::Ptr& per, UInt8 defaultValue)
+    {
+        const String FLAG{"SecureBoot"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+
+    // - test for Dummy Security Container
+    // enum class DummySecurityContainer : UInt8
+    // {
+    //     SecurityContainer = 0,
+    //     DummySecurityContainer = 1,
+    //     kInvalid = 0xFF,
+    // };
+
+    static UInt8 getDummySecurityContainer(const Persistence::Ptr& per, UInt8 defaultValue)
+    {
+        const String FLAG{"DummySecurityContainer"};
+        return per->GetValue(FLAG, defaultValue);
+    }
+    
     // install progress read flow: 100 -> 98 -> reboot -> 100
     static Bool getInstallProgressRebootedFlag(const Persistence::Ptr& per, Bool defaultValue)
     {
@@ -466,6 +494,31 @@ public:
     static void setInstallProgressRebootedFlag(const Persistence::Ptr& per, Bool value)
     {
         const String FLAG{"InstallProgressRebootedFlagField"};
+        std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
+    }
+    
+    // first 97
+    static Bool getInstallFirst97(const Persistence::Ptr& per, Bool defaultValue)
+    {
+        const String FLAG{"InstallFirst97FlagField"};
+        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+    }
+
+    static void setInstallFirst97(const Persistence::Ptr& per, Bool value)
+    {
+        const String FLAG{"InstallFirst97FlagField"};
+        std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
+    }
+
+    static Bool getInstallCompleted(const Persistence::Ptr& per, Bool defaultValue)
+    {
+        const String FLAG{"InstallCompletedFlagField"};
+        return static_cast<Bool>(per->GetValue(FLAG, static_cast<UInt16>(defaultValue)));
+    }
+
+    static void setInstallCompleted(const Persistence::Ptr& per, Bool value)
+    {
+        const String FLAG{"InstallCompletedFlagField"};
         std::ignore = per->StoreValue(FLAG, static_cast<UInt16>(value));
     }
 

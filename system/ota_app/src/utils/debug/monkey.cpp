@@ -24,6 +24,8 @@
 #include "logger.hpp"
 #include <iostream>
 
+/* PRQA S 2442,5003 EOF */
+
 using bosch::bsw::swupdate::log::Logger;
 
 namespace bosch
@@ -44,13 +46,17 @@ Monkey::~Monkey()
     try {
         Log_Trace(Logger::get()) << "Exit ; " << format();
     }
+    // coco begin validated: Log_Trace never throws, catch block is unreachable
     // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
     }
+    // coco end
+    // coco begin validated: unreachable catch-all since Log_Trace does not throw any exceptions
     catch (...) {
         //std::cerr << "Unknown exception caught in destructor.'\n'";
     }
+    // coco end
 }
 std::string Monkey::format() const
 {

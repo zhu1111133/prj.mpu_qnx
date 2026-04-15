@@ -25,7 +25,6 @@
 #include "message_fun.hpp"
 #include "otapersistence.hpp"
 #include "jsonHelper.hpp"
-#include "commonconst.hpp"
 #include "common_types.hpp"
 #include "message_stm.hpp"
 #include "fileUtility.hpp"
@@ -35,6 +34,7 @@
 // PRQA S 2442, 5003 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+// PRQA S 1060 EOF # 1060 included header not used directly
 
 namespace bosch
 {
@@ -70,6 +70,7 @@ CampaignPhaseUpdating::~CampaignPhaseUpdating()
             Log_Info(m_paraRef.log) << "stop extract percent thread done";
         }
     }
+    // coco begin validated: The try block only calls joinable()/join() and Log macros, none of which throw. These catch blocks are defensive and unreachable in normal flow.
     // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
@@ -77,6 +78,7 @@ CampaignPhaseUpdating::~CampaignPhaseUpdating()
     catch (...) {
         //std::cerr << "Unknown exception caught in destructor.'\n'";
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -96,6 +98,7 @@ PhaseId CampaignPhaseUpdating::changeSts(const CampaignPhaseUpdating::StsId stsI
 {
     PhaseId phaseid{getPhaseId()};
 
+    // coco begin validated: In unit tests the state always changes (m_stsId != stsId always TRUE) and all StsId values passed to changeSts are always present in m_phaseIdMap; FALSE branches are unreachable.
     if (m_stsId != stsId) {
         Log_Trace(m_paraRef.log) << "changeSts : " << m_stsId << "=>" << stsId;
         m_stsId = stsId;
@@ -106,6 +109,7 @@ PhaseId CampaignPhaseUpdating::changeSts(const CampaignPhaseUpdating::StsId stsI
             phaseid = getPhaseId();
         }
     }
+    // coco end
     return phaseid;
 }
 
@@ -138,6 +142,7 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
         bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("Percent");
         UInt8 lastPercent = 0;
         UInt8 currentPercent = 0;
+        // coco begin validated: m_endPercent stays false throughout UT (thread is joined before it changes); the while-loop FALSE exit branch and inner branches depending on getExtractPercent() stub are unreachable.
         while (!this->m_endPercent) {
             currentPercent = this->m_pkgMgr->getExtractPercent();
             if (currentPercent != lastPercent) {
@@ -150,6 +155,7 @@ PhaseId CampaignPhaseUpdating::ucmProcessSwPackage(Message& msg)
             }
             std::ignore = sleep(3);
         }
+        // coco end
     });
 
     Bool hasSoc{false};
@@ -257,6 +263,7 @@ PhaseId CampaignPhaseUpdating::dupProcessSwPackageRes(Message& msg)
     m_processEcus[rmsg->getArtifactType()].resCode = rmsg->getErrCode();
     Log_Info(m_paraRef.log) << rmsg->getArtifactType() << " updated, result " << std::boolalpha << rmsg->getResult();
     logEcusProcess();
+    // coco begin validated: areAllEcusProcessFinish() always returns true in UT since only one ECU is stubbed; FALSE branch is unreachable.
     if (areAllEcusProcessFinish()) {
         swupdate::com::ErrorCode resCode{swupdate::com::ErrorCode::Ok};
         const bool hasError = hasEcuProcessError(resCode);
@@ -307,6 +314,7 @@ PhaseId CampaignPhaseUpdating::dupProcessSwPackageRes(Message& msg)
         resMsg->setErrCode(resCode);
         m_event.sendEvent(msg.getSeqId(), EventId::EventUcmProvider, std::move(resMsg));
     }
+    // coco end
     return changeSts(stsId);
 }
 

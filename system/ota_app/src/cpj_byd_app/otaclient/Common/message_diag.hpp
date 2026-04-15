@@ -261,12 +261,12 @@ private:
 class DiagRequestFileResumeRes : public MessageDiag
 {
 public:
-    DiagRequestFileResumeRes(UInt64 fileposition, UInt8 dataformat)
+    DiagRequestFileResumeRes(UInt64 fileposition, UInt8 dataformat, const std::vector<uint8_t>& md5Value)
         : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagRequestFileResume)}
         , m_filepath{""}
         , m_fileposition{fileposition}
         , m_dataformat{dataformat}
-
+        , m_md5Value{md5Value}
     {
     }
     String filepath() const
@@ -287,11 +287,16 @@ public:
     {
         return m_dataformat;
     }
+    const std::vector<uint8_t>& fileMD5Value() const
+    {
+        return m_md5Value;
+    }
 
 private:
     String m_filepath;
     UInt64 m_fileposition;
     UInt8 m_dataformat;
+    std::vector<uint8_t> m_md5Value{};
 };
 
 class DiagRequestDownloadRes : public MessageDiag
@@ -429,12 +434,19 @@ class DiagGetResultInd : public MessageDiag
 public:
     using DiagGetResultDef = enum class DiagGetResultDef : UInt8  /// install status
     {
-        kInstallSucceed = 0x00,  // install successed
-        kOtherFailures = 0x01,   // other failures
-        kInstalling = 0x02,      // is installing
-        kVerifying = 0x03,       // is being verified
-        kInstallFailed = 0x04,   // install failed
+        kUpdateSucceed = 0x00,
+        kInstalling = 0x01,      
+        kInstallFailed = 0x02,  
+        kInstallSucceed = 0x03,  
+        kVerifying = 0x04,
         kVerifyFailed = 0x05,
+        kPartitionSyncing = 0x06,
+        kPartitionSyncFailed = 0x07,
+        kPartitionSyncSucceed = 0x08,
+        kReverting = 0x09,
+        kRevertFailed = 0x0A,
+        kRevertSucceed = 0x0B,
+        kOtherFailures = 0xFE,   // other failures
         kInvalid = 0xFF,  // invalid value
     };
     DiagGetResultInd(DiagGetResultDef status, UInt8 progress)
@@ -447,22 +459,67 @@ public:
     {
         std::stringstream out;
         /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-        static Map<DiagGetResultDef, String> resultStrMap{
-            {DiagGetResultDef::kInstallSucceed, "kInstallSucceed"},
-            {DiagGetResultDef::kOtherFailures, "kOtherFailures"},
-            {DiagGetResultDef::kInstalling, "kInstalling"},
-            {DiagGetResultDef::kVerifying, "kVerifying"},
-            {DiagGetResultDef::kInstallFailed, "kInstallFailed"},
-            {DiagGetResultDef::kVerifyFailed, "kVerifyFailed"},
-            {DiagGetResultDef::kInvalid, "kInvalid"},
-        };
-
-        if (resultStrMap.count(result) != 0) {
-            out << resultStrMap[result];
+        switch (result) {
+        case DiagGetResultDef::kUpdateSucceed: {
+            out << "kUpdateSucceed";
+            break;
         }
-
-        else {
+        case DiagGetResultDef::kInstalling: {
+            out << "kInstalling";
+            break;
+        }
+        case DiagGetResultDef::kInstallFailed: {
+            out << "kInstallFailed";
+            break;
+        }
+        case DiagGetResultDef::kInstallSucceed: {
+            out << "kInstallSucceed";
+            break;
+        }
+        case DiagGetResultDef::kVerifying: {
+            out << "kVerifying";
+            break;
+        }
+        case DiagGetResultDef::kVerifyFailed: {
+            out << "kVerifyFailed";
+            break;
+        }
+        case DiagGetResultDef::kPartitionSyncing: {
+            out << "kPartitionSyncing";
+            break;
+        }
+        case DiagGetResultDef::kPartitionSyncFailed: {
+            out << "kPartitionSyncFailed";
+            break;
+        }
+        case DiagGetResultDef::kPartitionSyncSucceed: {
+            out << "kPartitionSyncSucceed";
+            break;
+        }
+        case DiagGetResultDef::kReverting: {
+            out << "kReverting";
+            break;
+        }
+        case DiagGetResultDef::kRevertFailed: {
+            out << "kRevertFailed";
+            break;
+        }
+        case DiagGetResultDef::kRevertSucceed: {
+            out << "kRevertSucceed";
+            break;
+        }
+        case DiagGetResultDef::kOtherFailures: {
+            out << "kOtherFailures";
+            break;
+        }
+        case DiagGetResultDef::kInvalid: {
+            out << "kInvalid";
+            break;
+        }
+        default: {
             out << "need defined in " << __builtin_FILE();
+            break;
+        }
         }
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
         return out.str();
@@ -525,6 +582,46 @@ public:
 
 public:
     Bool m_verifyResult{false};
+};
+
+class DiagSecurityVerifyReq : public MessageDiag
+{
+public:
+    DiagSecurityVerifyReq()
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagSecurityVerify)}
+    {
+    }
+    ~DiagSecurityVerifyReq() override = default;
+};
+
+class DiagSecurityVerifyRes : public MessageDiag
+{
+public:
+    enum class SecurityVerifyResult : uint8_t {
+        E_SUCCESS = 0,
+        E_ProcessSecureContainerHeader_FAIL,
+        E_VerifySecureHeaderCrc_FAIL,
+        E_ExtractSecureHeaderEcdsa_FAIL,
+        E_ExtractIvFromSecureHeader_FAIL,
+        E_ExtractContainerHashFromSecureHeader_FAIL,
+        E_SignatureVerifyResult_FAIL,
+        E_AesDecryptResult_FAIL
+    };
+    explicit DiagSecurityVerifyRes(SecurityVerifyResult securityVerifyResult)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagSecurityVerify)}
+        , m_securityVerifyResult{securityVerifyResult}
+    {
+    }
+    SecurityVerifyResult getSecurityVerifyResult() const
+    {
+        return m_securityVerifyResult;
+    }
+    void setSecurityVerifyResult(const SecurityVerifyResult& verifyResult)
+    {
+        m_securityVerifyResult = verifyResult;
+    }
+private:
+    SecurityVerifyResult m_securityVerifyResult{SecurityVerifyResult::E_SUCCESS};
 };
 
 class DiagMd5Req : public MessageDiag

@@ -18,6 +18,8 @@ SecurityAccessAppl::SecurityAccessAppl( ara::core::String context )
                         SEC_LEVEL1_SUBFUN_01,
                         SEC_LEVEL1_SUBFUN_02)
 {
+   m_getSeedSubfunc = SEC_LEVEL1_SUBFUN_01;
+   m_compareKeySubfunc = SEC_LEVEL1_SUBFUN_02;
 }
 
 SecurityAccessAppl::SecurityAccessAppl( ara::core::String context,
@@ -49,7 +51,7 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
 
    m_getSeedCalled = 1U;
 
-   const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_01;//= m_getSeedSubfunc;
+   const uint8_t subfunc_to_request = m_getSeedSubfunc;
    std::vector<uint8_t> request_msg;
    
    request_msg.push_back(SID_SECURITY_ACCESS);
@@ -91,7 +93,7 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
    else
    {
       // Unlocking the server
-      const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_02;//= m_compareKeySubfunc;
+      const uint8_t subfunc_to_request = m_compareKeySubfunc;
       std::vector<uint8_t> request_msg;
       std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
 

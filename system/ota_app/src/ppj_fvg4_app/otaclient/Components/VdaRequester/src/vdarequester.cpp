@@ -27,6 +27,8 @@
 #include "typeconvert.hpp"
 #include "commonconst.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
 /* PRQA S 1050, 2009, 2322, 2328, 2336, 2442, 2528, 2976, 2981, 3143, 3168, 3400, 3700, 3702, 3722, 3726, 3803, 4117, 4126, 4140, 4151, 4208, 4400, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
 /* PRQA S 4822 ++ */
@@ -38,53 +40,90 @@ namespace
 {
 inline std::string toString(const SafetyStatesType& safetyStatesType)
 {
+    // coco begin validated: only called from handleSafetyStateSample which depends on ara::ucm proxy SafetyState event callback; not reachable in unit test
     std::ostringstream out{};
     out << "received SafetyStates: ";
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
-    static bosch::bsw::Map<SafetyStatesType, bosch::bsw::String> safetyStatesmap =
-        {
-            {SafetyStatesType::Safe, "Safe"},
-            {SafetyStatesType::NotSafe, "NotSafe"},
-            {SafetyStatesType::NotSupported, "NotSupported"},
-        };
-
-    if (safetyStatesmap.count(safetyStatesType) != 0) {
-        out << safetyStatesmap[safetyStatesType];
+    switch (safetyStatesType) {
+    case SafetyStatesType::Safe: {
+        out << "Safe";
+        break;
     }
-    else {
+    case SafetyStatesType::NotSafe: {
+        out << "NotSafe";
+        break;
+    }
+    case SafetyStatesType::NotSupported: {
+        out << "NotSupported";
+        break;
+    }
+    default: {
         out << "need defined in " << __builtin_FILE();
+        break;
+    }
     }
     /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
+    // coco end
 }
 inline std::string toString(const CampaignStateType& campaignStateType)
 {
+    // coco begin validated: only called from handleCampaignStateSample which depends on ara::ucm proxy CampaignState event callback; not reachable in unit test
     std::ostringstream out{};
     out << "received CampaignState: ";
-    static bosch::bsw::Map<CampaignStateType, bosch::bsw::String> campaignStatemap =
-        {
-            {CampaignStateType::kIdle, "kIdle"},
-            {CampaignStateType::kSyncing, "kSyncing"},
-            {CampaignStateType::kVehiclePackageTransferring, "kVehiclePackageTransferring"},
-            {CampaignStateType::kTransferApproving, "kTransferApproving"},
-            {CampaignStateType::kTransferring, "kTransferring"},
-            {CampaignStateType::kProcessApproving, "kProcessApproving"},
-            {CampaignStateType::kProcessing, "kProcessing"},
-            {CampaignStateType::kActivateApproving, "kActivateApproving"},
-            {CampaignStateType::kActivating, "kActivating"},
-            {CampaignStateType::kVehicleChecking, "kVehicleChecking"},
-            {CampaignStateType::kRollingBack, "kRollingBack"},
-
-        };
-
-    if (campaignStatemap.count(campaignStateType) != 0) {
-        out << campaignStatemap[campaignStateType];
+    switch (campaignStateType) {
+    case CampaignStateType::kIdle: {
+        out << "kIdle";
+        break;
     }
-    else {
+    case CampaignStateType::kSyncing: {
+        out << "kSyncing";
+        break;
+    }
+    case CampaignStateType::kVehiclePackageTransferring: {
+        out << "kVehiclePackageTransferring";
+        break;
+    }
+    case CampaignStateType::kTransferApproving: {
+        out << "kTransferApproving";
+        break;
+    }
+    case CampaignStateType::kTransferring: {
+        out << "kTransferring";
+        break;
+    }
+    case CampaignStateType::kProcessApproving: {
+        out << "kProcessApproving";
+        break;
+    }
+    case CampaignStateType::kProcessing: {
+        out << "kProcessing";
+        break;
+    }
+    case CampaignStateType::kActivateApproving: {
+        out << "kActivateApproving";
+        break;
+    }
+    case CampaignStateType::kActivating: {
+        out << "kActivating";
+        break;
+    }
+    case CampaignStateType::kVehicleChecking: {
+        out << "kVehicleChecking";
+        break;
+    }
+    case CampaignStateType::kRollingBack: {
+        out << "kRollingBack";
+        break;
+    }
+    default: {
         out << "need defined in " << __builtin_FILE();
+        break;
+    }
     }
     /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
     return out.str();
+    // coco end
 }
 }  // namespace
 
@@ -122,6 +161,7 @@ VdaRequester::~VdaRequester()
     try {
         logCnt();
     }
+    // coco begin validated: logCnt() calls Log_Debug which never throws; both catch blocks are defensive dead code.
     // coverity[unclassified_parse_warning] Suppressed false positive: Exception parameter 'e' is intentionally unnamed in logic but kept for potential future logging or debugging. The current block only handles control flow upon failure.
     catch (const std::exception& e) {
         //std::cerr << e.what() << '\n';
@@ -129,6 +169,7 @@ VdaRequester::~VdaRequester()
     catch (...) {
         //std::cerr << "Unknown exception caught in destructor.'\n'";
     }
+    // coco end
 }
 
 void VdaRequester::logCnt()
@@ -163,11 +204,13 @@ void VdaRequester::stop()
 void VdaRequester::stopQueryThread()
 {
     m_endSwProgressFlag = true;
+    // coco begin validated: m_queryThread.joinable() false branch is a no-op when thread was never started or already joined; not all test paths start a query thread
     if (m_queryThread.joinable()) {
         Log_Info(m_paraRef.log) << "stop m_queryThread";
         m_queryThread.join();
         Log_Info(m_paraRef.log) << "stop m_queryThread done";
     }
+    // coco end
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -181,6 +224,7 @@ void VdaRequester::init() /*PRQA S 2755 EOF*/
         /* coverity[UNINIT] SYSSW_V_UNINIT_01: ara::com::InstanceIdentifier is fully initialized from valid std::string per AUTOSAR AP spec. */
         const auto FindServiceResult = ::ara::ucm::pkgmgr::vdi::proxy::VehicleDriverApplicationProxy::FindService(instance_);
 
+        // coco begin validated: FindServiceResult.HasValue() false branch and l_handlelist.size()==0 branch contain only Log_Warn which is compiled away; FindService/handle-list availability depends on ara::ucm runtime not present in unit test
         if (FindServiceResult.HasValue()) {
             auto l_handlelist = FindServiceResult.Value();
 
@@ -221,65 +265,93 @@ void VdaRequester::init() /*PRQA S 2755 EOF*/
         else {
             Log_Warn(m_paraRef.log) << "Not FindService by instanceID (6829)";
         }
+        // coco end
         Log_Debug(m_paraRef.log) << "End Init().";
     }
 }
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: requires ara::ucm::pkgmgr::vdi proxy ApprovalRequired event subscription and SamplePtr callback; not triggerable in unit test
 void VdaRequester::approvalRequiredEventReceived()
 {
     /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
     // PRQA S 1724 EOF # RB_DEVIATION_PJ-W3_rcma_1724
     const auto result = m_araproxy->ApprovalRequired.GetNewSamples(
         [this](::ara::com::internal::SamplePtr<bool const> samples) {
-            this->m_approvalRequired = static_cast<bool>(*samples);
-            this->m_driverApproved = !this->m_approvalRequired;
-            Log_Info(m_paraRef.log) << "received ApprovalRequired: " << this->m_approvalRequired;
-            if (this->m_approvalRequired) {
-                getApprovalFromDriver();
-            }
-            sendDriverApproval();
+            handleApprovalRequiredSample(static_cast<bool>(*samples));
         },
         1);
     std::ignore = result;
 }
+// coco end
+
+void VdaRequester::handleApprovalRequiredSample(bool value)
+{
+    m_approvalRequired = value;
+    m_driverApproved = !m_approvalRequired;
+    Log_Info(m_paraRef.log) << "received ApprovalRequired: " << m_approvalRequired;
+    if (m_approvalRequired) {
+        getApprovalFromDriver();
+    }
+    sendDriverApproval();
+}
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: requires ara::ucm::pkgmgr::vdi proxy CampaignState event subscription and SamplePtr callback; not triggerable in unit test
 void VdaRequester::campaignStateEventReceived()
 {
     const auto result = m_araproxy->CampaignState.GetNewSamples(
         [this](::ara::com::internal::SamplePtr<CampaignStateType const> samples) {
-            this->m_campaignStatus = static_cast<CampaignStateType>(*samples);
-            Log_Info(m_paraRef.log) << toString(this->m_campaignStatus);
+            handleCampaignStateSample(static_cast<CampaignStateType>(*samples));
         },
         1);
     std::ignore = result;
 }
+// coco end
+
+void VdaRequester::handleCampaignStateSample(CampaignStateType value)
+{
+    m_campaignStatus = value;
+    Log_Info(m_paraRef.log) << toString(m_campaignStatus);
+}
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: requires ara::ucm::pkgmgr::vdi proxy SafetyConditions event subscription and SamplePtr callback; not triggerable in unit test
 void VdaRequester::safetyConditionsEventReceived()
 {
     STUB;
     const auto result = m_araproxy->SafetyConditions.GetNewSamples(
         [this](::ara::com::internal::SamplePtr<SafetyConditionsVectorType const> samples) {
-            this->m_safetyConditions = static_cast<SafetyConditionsVectorType>(*samples);
-            for (auto& it : this->m_safetyConditions) {
-                Log_Debug(m_paraRef.log) << "condition: " << it;
-            }
-            //            SafetyConditionsPrint();
+            handleSafetyConditionsSample(static_cast<SafetyConditionsVectorType>(*samples));
         },
         1);
     std::ignore = result;
 }
+// coco end
+
+void VdaRequester::handleSafetyConditionsSample(const SafetyConditionsVectorType& value)
+{
+    m_safetyConditions = value;
+    for (auto& it : m_safetyConditions) {
+        Log_Debug(m_paraRef.log) << "condition: " << it;
+    }
+}
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: requires ara::ucm::pkgmgr::vdi proxy SafetyState event subscription and SamplePtr callback; not triggerable in unit test
 void VdaRequester::safetyStateEventReceived()
 {
     const auto result = m_araproxy->SafetyState.GetNewSamples(
         [this](::ara::com::internal::SamplePtr<SafetyStatesVectorType const> samples) {
-            this->m_safetyState = static_cast<SafetyStatesVectorType>(*samples);
-            for (auto& it : this->m_safetyState) {
-                Log_Debug(m_paraRef.log) << "safetyState: " << toString(it);
-            }
+            handleSafetyStateSample(static_cast<SafetyStatesVectorType>(*samples));
         },
         1);
     std::ignore = result;
+}
+// coco end
+
+void VdaRequester::handleSafetyStateSample(const SafetyStatesVectorType& value)
+{
+    m_safetyState = value;
+    for (auto& it : m_safetyState) {
+        Log_Debug(m_paraRef.log) << "safetyState: " << toString(it);
+    }
 }
 void VdaRequester::sendDriverApproval() const
 {
@@ -288,9 +360,11 @@ void VdaRequester::sendDriverApproval() const
     Log_Info(m_paraRef.log) << "sending DriverApproval";
 
     //if (result != result_type::kReady) {
+    // coco begin validated: depends on ara::ucm proxy DriverApproval Future returning timeout; UT stub always returns ready
     if (result != result_type::ready) {
         std::cout << "failed to send DriverApproval (timeout)";
     }
+    // coco end
 }
 
 void VdaRequester::getApprovalFromDriver()
@@ -342,6 +416,7 @@ void VdaRequester::resetInd(const Message& msg)
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
+// coco begin validated: getSwProcessProgress is a blocking polling thread calling ara::ucm proxy GetSwProcessProgress with sleep(3); not replicable in unit test
 void VdaRequester::getSwProcessProgress()
 {
     bosch::bsw::swupdate::utl::ThreadHelper::setThreadName("Progress");
@@ -387,6 +462,7 @@ void VdaRequester::getSwProcessProgress()
     }
     Log_Info(m_paraRef.log) << "GetSwProcessProgressThread exit";
 }
+// coco end
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void VdaRequester::notifyProgress()

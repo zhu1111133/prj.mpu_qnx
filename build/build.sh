@@ -2,6 +2,7 @@
 set -e
 export ROOT_PATH=$(pwd)
 export ROOT_BUILD_PATH=${ROOT_PATH}/build
+export SERIES
 
 source ${ROOT_BUILD_PATH}/core/early_common_init.sh
 
@@ -21,6 +22,7 @@ print_usage () {
     echo -en "Use -M to define compile modules only\n"
     echo -en "Use -l to list all modules\n"
     echo -en "Use -d to define dv_variant build. true/false (default: false)\n"
+    echo -en "Use -b to define series build true/false (default: false)\n"
     echo -en "Use -v to define sw release version. FVG4_2512.4.1_J6B (default: develop)\n"
     echo -en "Use -O to define the HR OTA package type (default: false)\n"
 }
@@ -44,6 +46,12 @@ build_hr_ota_package()
             sys)
                 bash "$OTA_SCRIPT" -c sys -d "${PRODUCT_IMAGE_DIR}"
                 ;;
+            full_signed)
+                bash "$OTA_SCRIPT" -c full_signed -d "${PRODUCT_IMAGE_DIR}"
+                ;;
+            sys_signed)
+                bash "$OTA_SCRIPT" -c sys_signed -d "${PRODUCT_IMAGE_DIR}"
+                ;;
             asw)
                 bash "$OTA_SCRIPT" -c asw -d "${PRODUCT_IMAGE_DIR}"
                 ;;
@@ -53,6 +61,9 @@ build_hr_ota_package()
             asw_bsw)
                 bash "$OTA_SCRIPT" -c asw_bsw -d "${PRODUCT_IMAGE_DIR}"
                 ;;
+            dataset)
+                bash "$OTA_SCRIPT" -c dataset -d "${PRODUCT_IMAGE_DIR}"
+                ;;
             mcu)
                 bash "$OTA_SCRIPT" -c mcu -d "${PRODUCT_IMAGE_DIR}"
                 ;;
@@ -61,7 +72,7 @@ build_hr_ota_package()
                 ;;
             *)
                 echo "ERROR: Unknown ota package type: $build_type"
-                echo "Available types: full, sys, asw, bsw, asw_bsw, mcu, mcu_signed"
+                echo "Available types: full, sys, full_signed, sys_signed, asw, bsw, asw_bsw, dataset, mcu, mcu_signed"
                 return 1
                 ;;
         esac
@@ -80,6 +91,8 @@ post_build()
 
     if [ "$BUILD_HR_OTAPKG" != false ]; then
         build_hr_ota_package "$BUILD_HR_OTAPKG"
+    else
+        echo "HR OTA package build is skipped."
     fi
 }
 
@@ -101,7 +114,7 @@ function buildinfo(){
 
 #opt
 #echo $OPTIND
-while getopts :t:P:v:m:a:d:s:hclM:O: OPT
+while getopts :t:P:v:m:a:d:s:b:hclM:O: OPT
 do
     case $OPT in
         h)
@@ -119,6 +132,9 @@ do
             ;;
         P)
             CUSTOMER=$OPTARG
+            ;;
+        b)
+            SERIES=$OPTARG
             ;;
         v)
             PROJECT_VARIANT=$OPTARG
