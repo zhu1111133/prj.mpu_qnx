@@ -499,6 +499,11 @@ allow safety_check_t self:ability {
     channel_connect:devb_ufs_t,slogger2_t,devb_sdmmc_hobotj6x_t,ramdisk_t,pipe_t,boardinfo_t
 };
 
+allow safety_check_t self:ability {
+    fork
+    spawn
+};
+
 # === Rules for type hb_a78_stl_t ============
 allow hb_a78_stl_t self:ability {
     nonroot
@@ -1434,6 +1439,8 @@ allow_attach initrc_t {
 };
 allow initrc_t self:ability {
     nonroot
+    public_channel
+    pathspace
     priority:253
     mem_phys:2879389696-2880012287
     mem_phys:539623424-539664383,599793664-599834623,629342208-629383167
