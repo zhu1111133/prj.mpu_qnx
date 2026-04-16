@@ -41,7 +41,7 @@
                           <SDG GID="VRTE">
                             <SD GID="role">SM</SD>
                             <SDG GID="dependencies">
-                              <SD GID="RUNNING">arapipcd</SD>                              
+                              <SD GID="RUNNING">arapipcd</SD>
                               <SD GID="RUNNING">rb_phmd</SD>
                             </SDG>
                             <SD GID="uid">0</SD>
@@ -98,7 +98,7 @@
                           <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
                         </PROCESS-TO-MACHINE-MAPPING>
                       </PROCESS-TO-MACHINE-MAPPINGS>
-                    </PROCESS-TO-MACHINE-MAPPING-SET>                    
+                    </PROCESS-TO-MACHINE-MAPPING-SET>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -126,9 +126,6 @@
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
                           <VALUE>/opt/vrte/stm-project/etc/ecu-cfg</VALUE>
-                        </TAG-WITH-OPTIONAL-VALUE>                        
-                        <TAG-WITH-OPTIONAL-VALUE>
-                          <KEY>STM_LOG_TO_STDOUT</KEY>
                         </TAG-WITH-OPTIONAL-VALUE>
                       </ENVIRONMENT-VARIABLES>
                       <SCHEDULING-POLICY>SCHED_FIFO</SCHEDULING-POLICY>
@@ -139,7 +136,7 @@
                       </TIMEOUT>
                     </STARTUP-CONFIG>
                   </ELEMENTS>
-                </AR-PACKAGE>                
+                </AR-PACKAGE>
               </AR-PACKAGES>
             </AR-PACKAGE>
             <AR-PACKAGE>
@@ -172,18 +169,10 @@
                       <SHORT-NAME>SwComponentPrototype_TOSM</SHORT-NAME>
                       <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/StateManagementProvidedPorts/STM_TriggerOut_StateMachine</TYPE-TREF>
                     </SW-COMPONENT-PROTOTYPE>
-                    <SW-COMPONENT-PROTOTYPE>
-                      <SHORT-NAME>SwComponentPrototype_UPAL</SHORT-NAME>
-                      <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/StateManagementProvidedPorts/STMUpdateAllowed</TYPE-TREF>
-                    </SW-COMPONENT-PROTOTYPE>
-                    <SW-COMPONENT-PROTOTYPE>
-                      <SHORT-NAME>SwComponentPrototype_UPRQ</SHORT-NAME>
-                      <TYPE-TREF DEST="ADAPTIVE-APPLICATION-SW-COMPONENT-TYPE">/RB/VRTE/StateManagementProvidedPorts/STM_RequestUpdate</TYPE-TREF>
-                    </SW-COMPONENT-PROTOTYPE>
                   </COMPONENTS>
                 </COMPOSITION-SW-COMPONENT-TYPE>
               </ELEMENTS>
-            </AR-PACKAGE>            
+            </AR-PACKAGE>
           </AR-PACKAGES>
         </AR-PACKAGE>
       </AR-PACKAGES>
