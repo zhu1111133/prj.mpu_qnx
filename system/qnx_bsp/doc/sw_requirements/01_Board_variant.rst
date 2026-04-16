@@ -209,14 +209,14 @@ The following chapter describes all requirements for `board variant`.
 
    Variants: 1B_B0 C0
 
-   Image names(MCU): MCU_J6B_MPC4_2BB_B2_V1.0_nose.img
+   Image names(MCU): MCU_J6B_MPC4_1BB_C0_V1.0_nose.img
 
    hw_name: MPC4_1BB_C0
    
    Board ID: 0x02300028
 
 .. req-sw:: 2B_B C0
-   :id: REQ_SW_QNXBSP_BOARD_10
+   :id: REQ_SW_QNXBSP_BOARD_11
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
@@ -230,7 +230,7 @@ The following chapter describes all requirements for `board variant`.
 
    Variants: 2B_B C0
 
-   Image names(MCU): MCU_J6B_MPC4_2BB_B2_V1.0_nose.img
+   Image names(MCU): MCU_J6B_MPC4_2BB_C0_V1.0_nose.img
 
    hw_name: MPC4_2BB_C0
    
