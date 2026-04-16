@@ -129,7 +129,6 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     set(EXM_CFG_FILE_PRP "${FLATCFG_DIR}/exm__${SWCL2_NAME}_flatcfg.bin")
     set(LOG_EXMD_CFG_FILE_PRP "${FLATCFG_DIR}/log_rb_exmd__${SWCL2_NAME}_flatcfg.bin")
     set(PHM_EXMD_CFG_FILE_PRP "${FLATCFG_DIR}/phm_rb_exmd__${SWCL2_NAME}_flatcfg.bin")
-    set(UCMSIPC_CFG_FILE_PRP "${FLATCFG_DIR}/ucmsipc__${SWCL2_NAME}_flatcfg.bin")
 
     # DIA
     set(ARADIAGD_CFG_FILE_PRP "${FLATCFG_DIR}/aradiagd__${SWCL2_NAME}_flatcfg.bin")
@@ -167,16 +166,6 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # CRYPTO
     set(CRYPTO_CFG_FILE_PRP "${FLATCFG_DIR}/crypto__${SWCL2_NAME}_flatcfg.bin")
 
-    # UCMS
-    set(UCMS_CFG_FILE_PRP "${FLATCFG_DIR}/ucms__${SWCL2_NAME}_flatcfg.bin")
-    set(LOG_UCM_PKG_CFG_FILE_PRP "${FLATCFG_DIR}/log_ucm_pkgmanager__${SWCL2_NAME}_flatcfg.bin")
-    set(COMCLIENT_UCM_PKG_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_ucm_pkgmanager__${SWCL2_NAME}_flatcfg.bin")
-
-    # UCMM
-    set(LOG_UCM_VPKG_CFG_FILE_PRP "${FLATCFG_DIR}/log_ucm_vpkgmanager__${SWCL2_NAME}_flatcfg.bin")
-    set(COMCLIENT_UCM_VPKG_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_ucm_vpkgmanager__${SWCL2_NAME}_flatcfg.bin")
-    set(STR_UCM_VPKG_CFG_FILE_PRP "${FLATCFG_DIR}/str_ucm_vpkgmanager__${SWCL2_NAME}_flatcfg.bin")
-
     # NM
     set(NM_CFG_FILE "${ARXML_PATH_FOR_PRP}/flatcfg/flexiblesafety/nm__FlexibleSafety_flatcfg.bin")
     set(COMCLIENT_NM_CFG_FILE_PRP "${FLATCFG_DIR}/comclient_rb_nm__${SWCL2_NAME}_flatcfg.bin")
@@ -192,7 +181,6 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         ${EXM_CFG_FILE_PRP}
         ${LOG_EXMD_CFG_FILE_PRP}
         ${PHM_EXMD_CFG_FILE_PRP}
-        ${UCMSIPC_CFG_FILE_PRP}
         DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg"
         OPTIONAL
     )
@@ -275,27 +263,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         OPTIONAL
     )
 
-    # ================================
-    # UCMS
-    # ================================
-    install(FILES
-        ${UCMS_CFG_FILE_PRP}
-        ${LOG_UCM_PKG_CFG_FILE_PRP}
-        ${COMCLIENT_UCM_PKG_CFG_FILE_PRP}
-        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/ucm-pkgmanager/etc/ecu-cfg"
-        OPTIONAL
-    )
-
-    # ================================
-    # UCMM
-    # ================================
-    install(FILES
-        ${LOG_UCM_VPKG_CFG_FILE_PRP}
-        ${COMCLIENT_UCM_VPKG_CFG_FILE_PRP}
-        ${STR_UCM_VPKG_CFG_FILE_PRP}
-        DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/vrte/ucm-vpkgmanager/etc/ecu-cfg"
-        OPTIONAL
-    )
+    
     # ================================
     # persistency_manager
     # ================================

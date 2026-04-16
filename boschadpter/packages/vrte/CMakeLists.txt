@@ -49,8 +49,10 @@ endif()
 
 #set(CMAKE_INSTALL_PREFIX "${RB_INSTALL_PATH}")
 
-message(STATUS "Deploy VRTE target files from $ENV{VRTE_TARGET_ROOT}/opt/vrte")
-install(DIRECTORY  $ENV{VRTE_TARGET_ROOT}/opt/vrte DESTINATION opt USE_SOURCE_PERMISSIONS)
+if("$ENV{RB_BUILD_TYPE}" STREQUAL "debug")
+  message(STATUS "Deploy VRTE target files from $ENV{VRTE_TARGET_ROOT}/opt/vrte")
+  install(DIRECTORY $ENV{VRTE_TARGET_ROOT}/opt/vrte DESTINATION opt USE_SOURCE_PERMISSIONS)
+endif()
 
 include(${RB_CFG_PATH}/j6b_single.cmake)
 

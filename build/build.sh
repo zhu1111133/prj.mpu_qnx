@@ -201,9 +201,6 @@ setup_conan() {
     conan install . -pr:h ./tools/conan/profiles/${CONAN_PROFILE} -of _build
     source _build/qnxsdp_setup.sh
     source _build/vrte_setup.sh
-     if [ "$BUILD_TYPE" == "release" ]; then 
-        cd "$VRTE_TARGET_ROOT" && sudo tar xvpf *.tar.gz && cd -
-    fi
 }
 
 buildinfo
