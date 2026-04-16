@@ -27,7 +27,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
     .. note::
        This is only the table of readable DIDs during FOTA, not the full list of requirements in this document.
 
-.. req-sw:: read data by identifier service of DID F0F0
+.. req-sw:: read data by identifier service of DID F0F0 for current partition
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_01
    :da_safety_integrity: QM
    :derives:
@@ -40,22 +40,22 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Trigger OTA processes running by setting ECU enter Update mode
-                              c)Send 22 F0 F0 under Programming session(10 02)
+                              b)Request system to enter OTA mode
+                              c)Send 22 F0 F0
                               d)Expected response is 62 F0 F0 41/42
 
    The SW shall send positive response. The response message format is as below:
 
    .. code-block:: text
 
-      Response code : 62 F0 F0
+      Response code : 62 F0 F0 XX
       Byte Description:
          01    - Response SID (62h)
          02,03 - DID 2 byte (F0 F0)
          04    - current partition(partition A = 0x41;partition B = 0x42)
 
 
-.. req-sw:: read data by identifier service of DID F0F2
+.. req-sw:: read data by identifier service of DID F0F2 for reprogramming status
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02
    :da_safety_integrity: QM
    :derives:
@@ -68,15 +68,15 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Trigger OTA processes running by setting ECU enter Update mode
-                              c)Send 22 F0 F2 under Programming session(10 02)
+                              b)Request system to enter OTA mode
+                              c)Send 22 F0 F2
                               d)Expected response is 62 F0 F2 xx xx
 
    The SW shall send positive response. The response message format is as below:
 
    .. code-block:: text
 
-      Response code : 62 F0 F2
+      Response code : 62 F0 F2 XX XX
       Byte Description:
          01      - Response SID (62h)
          02 & 03 - DID 2 byte (F0 F2)
@@ -98,7 +98,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
          05    - software reprogramming progress in percent (example: 100% = 0x64)
 
 
-.. req-sw:: read data by identifier service of DID F0F2 for the case of reverting
+.. req-sw:: read data by identifier service of DID F0F2 for the case of install failed
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02_1
    :da_safety_integrity: QM
    :derives:
@@ -110,26 +110,39 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :da_status: Submitted
    :da_cfr_index: Low
    :da_req_category: REQ
-   :da_verification_criteria: a)Prepare software package with incorrect SW but valid signature and correct encryption                              
+   :da_verification_criteria: a)Prepare software package which contains invalid software to cause install failed status                        
                               b)ECU power up and establish DoIP connection
-                              c)Trigger OTA processes running by setting ECU enter Update mode
+                              c)Request system to enter OTA mode
                               d)Download the software package by 34/36/37 or 38/36/37
                               e)Request installation by sending 31 01 DD 03
-                              f)Send 22 F0 F2 sequentially while installation, reverting status is expected
+                              f)Send 22 F0 F2 sequentially while installation, install failed status is expected
 
-   The SW shall send revert status:
+   The SW shall send installFailed status:
 
    .. code-block:: text
 
-      Response code : 62 F0 F2
+      Response code : 62 F0 F2 02 XX
       Byte Description:
          01      - Response SID (62h)
          02 & 03 - DID 2 byte (F0 F2)
          04      - software reprogramming status
+                     kUpdateSucceed        = 0x00,
+                     kInstalling           = 0x01,      
+                     kInstallFailed        = 0x02,  
+                     kInstallSucceed       = 0x03,  
+                     kVerifying            = 0x04,
+                     kVerifyFailed         = 0x05,
+                     kPartitionSyncing     = 0x06,
+                     kPartitionSyncFailed  = 0x07,
+                     kPartitionSyncSucceed = 0x08,
                      kReverting            = 0x09,
+                     kRevertFailed         = 0x0A,
+                     kRevertSucceed        = 0x0B,
+                     kOtherFailures        = 0xFE,
+                     kInvalid              = 0xFF,
+         05    - software reprogramming progress in percent (example: 100% = 0x64)
 
-
-.. req-sw:: read data by identifier service of DID F0F2 for the case of reverting Failed
+.. req-sw:: read data by identifier service of DID F0F2 for the case of sync Failed
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02_2
    :da_safety_integrity: QM
    :derives:
@@ -141,27 +154,39 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :da_status: Submitted
    :da_cfr_index: Low
    :da_req_category: REQ
-   :da_verification_criteria: a)Prepare software package with incorrect SW but valid signature and correct encryption                              
+   :da_verification_criteria: a)Prepare software package with supports partition sync and contains an invalid clone package                              
                               b)ECU power up and establish DoIP connection
-                              c)Trigger OTA processes running by setting ECU enter Update mode
+                              c)Request system to enter OTA mode
                               d)Download the software package by 34/36/37 or 38/36/37
                               e)Request installation by sending 31 01 DD 03
-                              f)Send 22 F0 F2 sequentially while installation, reverting status is expected
-                              g)While reverting, cut off the power supply of ECU or reset ECU manually.
-                              h)Expected response is 62 F0 F2 xx xx
+                              f)Send 22 F0 F2 sequentially while installation, sync failed status is expected
 
-   The SW shall send revertFailed status:
+   The SW shall send SyncFailed status:
 
    .. code-block:: text
 
-      Response code : 62 F0 F2
+      Response code : 62 F0 F2 07 XX 
       Byte Description:
          01      - Response SID (62h)
          02 & 03 - DID 2 byte (F0 F2)
          04      - software reprogramming status
+                     kUpdateSucceed        = 0x00,
+                     kInstalling           = 0x01,      
+                     kInstallFailed        = 0x02,  
+                     kInstallSucceed       = 0x03,  
+                     kVerifying            = 0x04,
+                     kVerifyFailed         = 0x05,
+                     kPartitionSyncing     = 0x06,
+                     kPartitionSyncFailed  = 0x07,
+                     kPartitionSyncSucceed = 0x08,
+                     kReverting            = 0x09,
                      kRevertFailed         = 0x0A,
+                     kRevertSucceed        = 0x0B,
+                     kOtherFailures        = 0xFE,
+                     kInvalid              = 0xFF,
+         05    - software reprogramming progress in percent (example: 100% = 0x64)
 
-.. req-sw:: read data by identifier service of DID F0F2 for the case of sync Failed
+.. req-sw:: read data by identifier service of DID F0F2 for the case of reverting failed
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02_3
    :da_safety_integrity: QM
    :derives:
@@ -173,27 +198,39 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :da_status: Submitted
    :da_cfr_index: Low
    :da_req_category: REQ
-   :da_verification_criteria: a)Prepare software package with supports partition sync                              
+   :da_verification_criteria: a)Prepare software package with supports revert and contains an invalid clone package                          
                               b)ECU power up and establish DoIP connection
-                              c)Trigger OTA processes running by setting ECU enter Update mode
+                              c)Request system to enter OTA mode
                               d)Download the software package by 34/36/37 or 38/36/37
                               e)Request installation by sending 31 01 DD 03
-                              f)Send 22 F0 F2 sequentially while installation, reverting status is expected
-                              g)While reverting, cut off the power supply of ECU or reset ECU manually.
-                              h)Expected response is 62 F0 F2 xx xx
+                              f)Send 22 F0 F2, revert failed status is expected
 
-   The SW shall send SyncFailed status:
+   The SW shall send RevertFailed status:
 
    .. code-block:: text
 
-      Response code : 62 F0 F2
+      Response code : 62 F0 F2 0A XX 
       Byte Description:
          01      - Response SID (62h)
          02 & 03 - DID 2 byte (F0 F2)
          04      - software reprogramming status
+                     kUpdateSucceed        = 0x00,
+                     kInstalling           = 0x01,      
+                     kInstallFailed        = 0x02,  
+                     kInstallSucceed       = 0x03,  
+                     kVerifying            = 0x04,
+                     kVerifyFailed         = 0x05,
+                     kPartitionSyncing     = 0x06,
                      kPartitionSyncFailed  = 0x07,
+                     kPartitionSyncSucceed = 0x08,
+                     kReverting            = 0x09,
+                     kRevertFailed         = 0x0A,
+                     kRevertSucceed        = 0x0B,
+                     kOtherFailures        = 0xFE,
+                     kInvalid              = 0xFF,
+         05    - software reprogramming progress in percent (example: 100% = 0x64)
 
-.. req-sw:: read data by identifier service of DID 198D
+.. req-sw:: read data by identifier service of DID 198D for SW version info
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_03
    :da_safety_integrity: QM
    :derives:
@@ -206,7 +243,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter into Default session(10 01) / Programming session(10 02) / Extended session(10 03)
+                              b)Request system to enter OTA mode
                               c)Send 22 19 8D
                               d)Expected response is 62 19 8D xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx
 
@@ -221,7 +258,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
          04 - 18 - SW version info, 15 bytes long
 
 
-.. req-sw:: read data by identifier service of DID F184
+.. req-sw:: read data by identifier service of DID F184 for fingerprint data
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_04
    :da_safety_integrity: QM
    :derives:
@@ -233,10 +270,10 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :da_status: Submitted
    :da_cfr_index: Low
    :da_req_category: REQ
-   :da_verification_criteria: a) ECU power up and establish DoIP connection
-                              b) Enter into Default session(10 01) / Programming session(10 02) / Extended session(10 03)
-                              c) Send 22 F1 84
-                              d) Expected response is 62 F1 84 xx xx xx xx xx xx xx xx xx xx
+   :da_verification_criteria: a)ECU power up and establish DoIP connection
+                              b)Request system to enter OTA mode
+                              c)Send 22 F1 84
+                              d)Expected response is 62 F1 84 xx xx xx xx xx xx xx xx xx xx
 
    The SW shall send positive response. The response message format is as below:
 
@@ -262,7 +299,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
-                              b)Enter into Default session(10 01) / Programming session(10 02) / Extended session(10 03)
+                              b)Request system to enter OTA mode
                               c)Send invalid DID.
                               d)NRC 31(Response code : 7F 22 31) is expected.
 
@@ -288,7 +325,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :da_req_category: REQ
    :da_verification_criteria:
                               a)ECU power up and establish DoIP connection
-                              b)Enter into Default session(10 01) / Programming session(10 02) / Extended session(10 03)
+                              b)Request system to enter OTA mode
                               c)Send DID with invalid length
                               d)NRC 13(Response code : 7F 22 13) is expected.
 

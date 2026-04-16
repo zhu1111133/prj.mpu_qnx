@@ -34,10 +34,9 @@ The following chapter describes all requirements for `OTA dia write data by iden
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a) ECU power up and establish DoIP connection
-                              b) Enter into Programming session(10 02)
-                              c) Secure Access unlock
-                              d) Send 2E F1 84 <10 byte fingerprint data>
-                              e) Expected response is 6E F1 84
+                              b) Request system to enter OTA mode
+                              c) Send 2E F1 84 <10 byte fingerprint data>
+                              d) Expected response is 6E F1 84
 
    The SW shall send positive response. The response message format is as below:
 
@@ -61,7 +60,7 @@ The following chapter describes all requirements for `OTA dia write data by iden
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a) ECU power up and establish DoIP connection
-                              b) Enter into Programming session(10 02)
+                              b) Request system to enter OTA mode
                               c) Send invalid length for fingerprint DID
                               d) NRC 13 (Response code: 7F 2E 13) is expected
 
@@ -86,7 +85,7 @@ The following chapter describes all requirements for `OTA dia write data by iden
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a) ECU power up and establish DoIP connection
-                              b) Enter into Programming session(10 02)
+                              b) Request system to enter OTA mode
                               c) Send 2E with unknown DID
                               d) NRC 31 (Response code: 7F 2E 31) is expected
 
@@ -94,62 +93,6 @@ The following chapter describes all requirements for `OTA dia write data by iden
 
    .. code-block:: text
 
-      Example:
-      Send: 10 02
-      Recv: 50 02   
+      Example: 
       Send: 2E F1 94
       Recv: 7F 2E 31
-
-.. req-sw:: write data by identifier service - Security access denied
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_WDBI_04
-   :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
-   :da_feature_name:
-   :da_safety_relevance: NO
-   :da_security_relevance: No
-   :da_status: Submitted
-   :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
-   :da_req_category: REQ
-   :da_verification_criteria: a) ECU power up and establish DoIP connection
-                              b) Enter into Programming session(10 02)
-                              c) Send 2E + fingerprint DID
-                              d) NRC 33 (Response code: 7F 2E 33) is expected
-
-   The SW shall send NRC 33 for unsupported secure level with write data by identifier service.
-
-   .. code-block:: text
-
-      Example:
-      Send: 10 02
-      Recv: 50 02      
-      Send: 2E F1 84 + <data>
-      Recv: 7F 2E 33
-
-.. req-sw:: write data by identifier service - Service not supported in active session
-   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_WDBI_05
-   :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
-   :da_feature_name:
-   :da_safety_relevance: NO
-   :da_security_relevance: No
-   :da_status: Submitted
-   :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
-   :da_req_category: REQ
-   :da_verification_criteria: a) ECU power up and establish DoIP connection
-                              b) Enter into default session(10 01)
-                              c) Send write fingerprint DID
-                              d) NRC 7F (Response code: 7F 2E 7F) is expected
-
-   The SW shall send NRC 13 for invalid length with write data by identifier service.
-
-   .. code-block:: text
-
-      Example:
-      Send: 10 01
-      Recv: 50 01      
-      Send: 2E F1 84 <data>
-      Recv: 7F 2E 7F

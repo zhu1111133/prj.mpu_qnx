@@ -38,17 +38,19 @@ The following chapter describes all requirements for `diagprovider`.
    For the first release, the software shall support the reprogramming sequence defined by the FOTA team and customer. 
    The supported reprogramming sequence is as follows:
 
-      1. Enter reprogram session
-      2. Request read current SW version
-      3. Request read current running slot
-      4. Request download
-      5. Request transfer data
-      6. Request transfer exit
-      7. Request programming condition check
-      8. Request integrity check,signature verification, Decryption and software install
-      9. Request read software install status
-      10. Request ECU reset
-      11. Request read current SW version
-      12. Request read current running slot
+      1. ECU power up and establish DoIP connection
+      2. Request system to enter OTA mode
+      3. Enter reprogram session
+      4. Request read current SW version
+      5. Request read current running slot
+      6. Request download
+      7. Request transfer data
+      8. Request transfer exit
+      9. Request programming condition check
+      10. Request integrity check,signature verification, Decryption and software install
+      11. Request read software install status
+      12. Request read current SW version
+      13. Request read current running slot
+      14. Request ECU reset
 
    Only positive cases are considered in this release.
