@@ -1,0 +1,6 @@
+#include "inputs/definitions.inc"
+#include "inputs/uids.inc"
+root::0:root
+sshd::__SSHD_JAIL_ID__:sshd
+nobody::3000:
+#include "output/inc/_group_file.inc"

@@ -1,0 +1,175 @@
+INFO:     Started server process [47714]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-04-16 07:28:24,693 [INFO] === RECEIVED DATA ===
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_FunctionSetupFeedback, sname=m_fcwSensitivity, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_FunctionSetupFeedback, sname=m_rsfOverSpeedWarnMode, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_FunctionSetupFeedback, sname=m_rsfSpeedLimitChangeNotificationMode, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_FunctionSetupFeedback, sname=m_rsfOverSpeedOffset, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_FunctionSetupFeedback, sname=m_drivingMode, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_FunctionSetupFeedback, sname=m_lsaHcsInactiveReason, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_FunctionSetupFeedback, sname=m_lsaHbaInactiveReason, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_FunctionSetupFeedback, sname=m_alcExt1, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_FunctionSetupFeedback, sname=m_alcExt2, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_AdditionalFunctionReq, sname=m_turnIndicatorRequest, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_AdditionalFunctionReq, sname=m_hazardLightRequest, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_AdditionalFunctionReq, sname=m_tailLightRequest, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_AdditionalFunctionReq, sname=m_interiorLightRequest, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_AdditionalFunctionReq, sname=m_doorUnlockRequest, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_AdditionalFunctionReq, sname=m_rsfHapticWarningRequest, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_AdditionalFunctionReq, sname=m_hvacAutoModeRequest, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_AdditionalFunctionReq, sname=m_hornRequest, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_AdditionalFunctionReq, sname=m_emergencyCallRequest, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_AdditionalFunctionReq, sname=m_seatBeltWindingRequest, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_LateralRequest, sname=m_steeringWheelVibrationState, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_LateralRequest, sname=m_steeringWheelVibrationFrequency, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_LateralRequest, sname=m_steerWheelVibrationAmplitude, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_LateralRequest, sname=m_steeringTorqueRequest, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_LateralRequest, sname=m_steerTorqueRequestState, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_LateralRequest, sname=m_roadWheelAngleRequestState, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_LateralRequest, sname=m_roadWheelAngleRequest, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_LateralRequest, sname=m_angleControlExternallyTorqueMin, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_LateralRequest, sname=m_angleControlExternallyTorqueMax, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_parkBrakeSecureRequest, value=0.0
+2026-04-16 07:28:24,694 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_engineStartRequest, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_engineCoastingRequest, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_accAxReq, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_accAxRequestState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_accRequestShutDownStrategy, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_accRequestDecelerationToStop, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_accRequestDriveOff, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_accAxRequestComfortBandLow, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_accAxRequestComfortBandUp, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_accAxRequestUseComfortBandUp, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_accJerkRequestMaxNegetive, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_accJerkRequestMaxPositive, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_limAxRequest, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_limAxRequestState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_limReqRequestShutDownStrategy, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_limAxRequestComfortBandLow, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_limAxRequestComfortBandUp, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_limJerkRequestMaxNegetive, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_limJerkRequestMaxPositive, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_yawTorqueRequest, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_yawTorqueRequestState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_aebAxRequestDetailedState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_aebAxRequest, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_aebAxRequestState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_aebPrefillRequest, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_aebBrakeJerkRequestState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_aebBrakeJerkRequestProfile, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_brakeAxRequest, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_brakeAxRequestState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_brakeTorqueRequestType, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_brakeTorqueRequest, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_accPowertrainWheelTorqueRequest, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_LongitudinalRequest, sname=m_accPowertrainWheelTorqueRequestState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_accState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_accPlusState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_accPlusCloudState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_accPlusSubState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_accPlusSlaState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_accPlusCsaState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_accPlusCsaRundabout, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_accPlusFpState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_lcdnState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_adcState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_ccState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_lksState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_aebState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_ldwState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_lkaState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_elkSlState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_elkOtState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_elkReHorizontalState, value=0.0
+2026-04-16 07:28:24,695 [INFO] spdu=ADAS_Visualization, sname=m_elkReVerticalState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_elkOcvState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_alcState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_tlaState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_alcPlusState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_alcEnhancedState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_alcPremiumState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_hfState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_rsfDetailedState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_lsaHbaState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_lsaHcsState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_estState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_speedUnit, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_vehicleSpeedDisplayedColor, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_setSpeedColor, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_vehicleSpeedDisplayed, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_setSpeed, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_speedLimitUpcoming, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_speedRecommended, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_timeGapSetValue, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_timeGapColor, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_timeGapAdcReduction, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_audioNotification, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_textMessage, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_textMessagePopup, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_auxiliarySymbol, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_alcEgoLaneChange, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_devTurnIndicator, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_vloOffsetDirection, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_hnoaState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_limState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_tjaIcaState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_rsfGsrPerfLimited, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_rsfOtrState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_rsfSlsState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_rsfTsiState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_rsfWdwState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_typeRoadClass, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_typeRsfHmiIconSet, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_ledHadState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_VisuAdditionalObjects, sname=m_type, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_VisuAdditionalObjects, sname=m_behaviorType, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_VisuAdditionalObjects, sname=m_px, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_VisuAdditionalObjects, sname=m_py, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_lines[n].m_type, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_lines[n].m_color, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_lines[n].m_py, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_referenceLineColor, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_VisuPolyline, sname=m_polyLines[n].m_numValidPoints, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_VisuPolyline, sname=m_polyLines[n].m_py[m], value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_VisuPolyline, sname=m_polyLineType, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_displayEgo, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_state, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_colorEgo, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_accReaction, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_distanceEgo, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_sugDriveAction, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_mode, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_warning, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_signsList[n].m_signType, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_signsList[n].m_displayMode, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_signsList[n].m_supSignType, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_signsList[n].m_validInDist, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_LightObjectHdr, sname=m_lightObjectHeader.m_lightNumLightObject, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_LightObjectHdr, sname=m_lightObjectHeader.m_lightHeadLightRequest, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_LightObjectHdr, sname=m_lightObjectHeader.m_lightAutoHighBeamRequest, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_LightObjectHdr, sname=m_lightObjectHeader.m_lightTrafficFlowType, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_LightObjectHdr, sname=m_lightObjectHeader.m_lightRoadIlluminationState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_LightObjectHdr, sname=m_lightObjectHeader.m_lightDayNightCondState, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_LightObjectHdr, sname=m_lightObjectHeader.m_lightSelfglareProbability, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_LightObject_01_08
+ADAS_LightObject_09_16, sname=m_lightObjects[n].m_objID, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_LightObject_01_08
+ADAS_LightObject_09_16, sname=m_lightObjects[n].m_objType, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_LightObject_01_08
+ADAS_LightObject_09_16, sname=m_lightObjects[n].m_objConfidence, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_LightObject_01_08
+ADAS_LightObject_09_16, sname=m_lightObjects[n].m_objHorizontalSpeedSign, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_LightObject_01_08
+ADAS_LightObject_09_16, sname=m_lightObjects[n].m_objDistance, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_LightObject_01_08
+ADAS_LightObject_09_16, sname=m_lightObjects[n].m_objHorizontalPositionRight, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_LightObject_01_08
+ADAS_LightObject_09_16, sname=m_lightObjects[n].m_objHorizontalPositionLeft, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_LightObject_01_08
+ADAS_LightObject_09_16, sname=m_lightObjects[n].m_objVerticalPosition, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_LightObject_01_08
+ADAS_LightObject_09_16, sname=m_lightObjects[n].m_objHorizontalSpeed, value=0.0
+2026-04-16 07:28:24,696 [INFO] spdu=ADAS_Visualization, sname=m_driverHandsOffWarn4Chery, value=0.0
+INFO:     127.0.0.1:54706 - "POST /signals/bulk HTTP/1.1" 200 OK
