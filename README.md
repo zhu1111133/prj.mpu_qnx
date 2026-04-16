@@ -85,11 +85,13 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/provide_cpj_nissa
 ## Arch patches
 Arch patches are provided in these PRs:<br>
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/932
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1172
 
 ```sh
 git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_bind_mailbox_core3.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_qnx_hang_secpol.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_max_vpu_instance.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_ipc_instance0_16k.patch --whitespace=nowarn
 ```
 ## SECURITY patches
 Security patches were provided in this PR:<br>
@@ -104,6 +106,8 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_bui
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes_v03.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_firewall_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes_v02.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_qtd_changes_v03.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/flash_patchs/security_fpt_recovery_removal_changes.patch --whitespace=nowarn
 ```
 ## BSP V2 patches

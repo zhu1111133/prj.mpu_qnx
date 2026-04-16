@@ -115,33 +115,6 @@ The following chapter describes all requirements for `OTA dia routine control se
          02 & 03 - RID 2 byte (FF 11)
          04      - check software install result (0x00 = Successful; Other values = Failed)
 
-.. req-sw:: RoutineControl service for update preCondition check
-   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_05
-   :da_safety_integrity: QM
-   :derives:
-   :da_general_comment: No
-   :da_test_platform: BSW_HoL
-   :da_safety_relevance: No
-   :da_security_relevance: No
-   :da_status: Submitted
-   :da_verification_criteria: a)ECU power up(MCU and MPU)
-                              b)Enter 10 02
-                              c)Send 31 01 02 03
-                              d)positive response is expected
-   :da_cfr_index: Low
-
-   The SW shall send a positive response for the subfunction 01 (StartRoutine) when a valid routine identifier is provided and the routine is successfully stopped.
-
-   .. code-block:: text
-
-      Send: 31 01 02 03
-      Recv: 71 01 02 03 XX
-      Byte Description:
-         01      - Response SID (71)
-         02      - subfunction (01)
-         02 & 03 - RID 2 byte (02 03)
-         04      - check software install result (0x00 = Successful; Other values = Failed)
-
 .. req-sw:: RoutineControl service for digital signature
    :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_06
    :da_safety_integrity: QM

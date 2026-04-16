@@ -615,7 +615,7 @@ class DiagVerifyRes : public MessageDiag
 {
 public:
     explicit DiagVerifyRes(Bool verifyResult)
-        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagVerifyCheck)}
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagSecurityVerify)}
         , m_verifyResult{verifyResult}
     {
     }
@@ -626,6 +626,46 @@ public:
 
 public:
     Bool m_verifyResult{false};
+};
+
+class DiagSecurityVerifyReq : public MessageDiag
+{
+public:
+    DiagSecurityVerifyReq()
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagSecurityVerify)}
+    {
+    }
+    ~DiagSecurityVerifyReq() override = default;
+};
+
+class DiagSecurityVerifyRes : public MessageDiag
+{
+public:
+    enum class SecurityVerifyResult : uint8_t {
+        E_SUCCESS = 0,
+        E_ProcessSecureContainerHeader_FAIL,
+        E_VerifySecureHeaderCrc_FAIL,
+        E_ExtractSecureHeaderEcdsa_FAIL,
+        E_ExtractIvFromSecureHeader_FAIL,
+        E_ExtractContainerHashFromSecureHeader_FAIL,
+        E_SignatureVerifyResult_FAIL,
+        E_AesDecryptResult_FAIL
+    };
+    explicit DiagSecurityVerifyRes(SecurityVerifyResult securityVerifyResult)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagSecurityVerify)}
+        , m_securityVerifyResult{securityVerifyResult}
+    {
+    }
+    SecurityVerifyResult getSecurityVerifyResult() const
+    {
+        return m_securityVerifyResult;
+    }
+    void setSecurityVerifyResult(const SecurityVerifyResult& verifyResult)
+    {
+        m_securityVerifyResult = verifyResult;
+    }
+private:
+    SecurityVerifyResult m_securityVerifyResult{SecurityVerifyResult::E_SUCCESS};
 };
 
 class DiagFileTransferUploadReq : public MessageDiag
