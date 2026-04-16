@@ -10,6 +10,8 @@ parameters:
   
 steps:
   - template: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
+    parameters:
+      VARIANT: ${{ parameters.VARIANT }}
 
   # Setup Coco QLS license
   - bash: |

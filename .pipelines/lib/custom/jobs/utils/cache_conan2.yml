@@ -5,6 +5,11 @@
 # payment of damages. All rights reserved in the event of the grant of
 # a patent, utility model or design.
 
+
+parameters:
+- name: VARIANT
+  type: object
+
 steps:
   - bash: |
       set -eo pipefail
@@ -22,6 +27,11 @@ steps:
 
       BRANCH_KEY="$(source_branch)"
       BRANCH_KEY="${BRANCH_KEY//\//_}"
+
+      # Derive a sanitized variant key for ccache (replace any non-alphanum/underscore with underscore)
+      VARIANT_NAME="${{ parameters.VARIANT.name }}"
+      CCACHE_VARIANT_KEY=$(echo "$VARIANT_NAME" | sed 's/[^a-zA-Z0-9_]/_/g')
+      echo "##vso[task.setvariable variable=CCACHE_VARIANT_KEY]$CCACHE_VARIANT_KEY"
 
       echo "##vso[task.setvariable variable=CONAN_HOME]${CONAN2_CACHE_DIR}"
       echo "##vso[task.setvariable variable=CCACHE_DIR]$(Build.SourcesDirectory)/.ccache"
@@ -52,7 +62,9 @@ steps:
       echo "[INFO] Cache scope key (conan): ${CACHE_SCOPE_KEY}"
       echo "[INFO] Cache scope key (ccache): ${CCACHE_SCOPE_KEY}"
       echo "[INFO] Cache branch key: ${BRANCH_KEY}"
+      echo "[INFO] CCACHE_VARIANT_KEY: $CCACHE_VARIANT_KEY"
     displayName: Prepare build cache variables
+
 
   - task: Cache@2
     displayName: Cache - Conan2
@@ -65,12 +77,13 @@ steps:
     condition: eq(variables.USE_CACHE, 'true')
     continueOnError: true
 
+
   - task: Cache@2
     displayName: Cache - ccache
     inputs:
-      key: 'ccache_mpu | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CCACHE_SCOPE_KEY) | $(Build.BuildId) | $(CACHE_VERSION)'
+      key: 'ccache_mpu | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CCACHE_VARIANT_KEY) | $(CCACHE_SCOPE_KEY) | $(Build.BuildId) | $(CACHE_VERSION)'
       restoreKeys: |
-        $(CCACHE_RESTORE_KEY_PREFIX) | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CCACHE_SCOPE_KEY)
+        $(CCACHE_RESTORE_KEY_PREFIX) | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CCACHE_VARIANT_KEY) | $(CCACHE_SCOPE_KEY)
       path: $(Pipeline.Workspace)/.ccache
       cacheHitVar: CCACHE_CACHE_RESTORED
     condition: eq(variables.USE_CACHE, 'true')
