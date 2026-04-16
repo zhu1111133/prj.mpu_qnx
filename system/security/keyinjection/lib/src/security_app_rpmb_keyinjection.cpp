@@ -20,7 +20,7 @@ extern "C" {
 // Look Up Table for key id, key type and key size
 const std::map<uint8_t, std::tuple<uint32_t, uint16_t, uint16_t>> KeyList = {
     {0x01, std::make_tuple(TEE_TYPE_AES, 32, 256)}, // OTA Encryption key
-    {0x02, std::make_tuple(TEE_TYPE_ECDSA_PUBLIC_KEY, 178, 256)}, // OTA signature verification key
+    {0x02, std::make_tuple(TEE_TYPE_ECDSA_PUBLIC_KEY, 182, 256)}, // OTA signature verification key
     {0x03, std::make_tuple(TEE_TYPE_RSA_PUBLIC_KEY, 460, 2048)}
 };
 
@@ -60,7 +60,7 @@ KeyInjectHandle::E_rpmb_keyinject_ret_value KeyInjectHandle::InjectKeyResult(int
 /// @param  data  Pointer to the response payload.
 /// @param  len   Length of the response payload in bytes.
 /// @return 0 on success, -1 on failure.
-void KeyInjectHandle::ipc_send_keyinject(const uint8_t* data, int len, ipcfhal_chan_t* channel)
+void KeyInjectHandle::ipc_send_keyinject(const uint8_t* data, uint32_t len, ipcfhal_chan_t* channel)
 {
     int retry = 5;
     while ((hb_ipcfhal_send(data, len, channel) != len) && (retry-- > 0))
@@ -97,7 +97,7 @@ uint8_t KeyInjectHandle::InitKeyInjection(uint8_t* f_key_payload) {
     }
 
     // Initialize key store
-    int64_t hb_res = hb_st_key_init(NULL, NULL);
+    const int64_t hb_res = hb_st_key_init(NULL, NULL);
     if (hb_res != HBST_OK) {
         std::cout << "hb_st_key_init not ok" << std::endl;
         return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RESP_GENERAL_ERROR);
@@ -112,7 +112,7 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
     std::cout << "Entering InjectKeyIntoRPMB" << std::endl;
     int64_t hb_res = HBST_STORE_ERR_GENERIC;
     // Compose key file name using key id
-    std::string key_file_name = STORAGE_PREFIX + std::to_string(keyid);
+    const std::string key_file_name = STORAGE_PREFIX + std::to_string(keyid);
     KeyInjectHandle::E_rpmb_keyinject_ret_value retVal = E_rpmb_keyinject_ret_value::E_RESP_GENERAL_ERROR;
 
     if (!f_key_payload) {
@@ -134,7 +134,7 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
         key_meta_data->digest_len  = 0;
         memcpy(key_meta_data->payload, f_key_payload, f_key_size);
 
-        int64_t key_ser = hb_st_key_import(NULL, key_meta_data);
+        const int64_t key_ser = hb_st_key_import(NULL, key_meta_data);
         free(key_meta_data);
         if (key_ser < 0) {
             std::cout << "hb_st_key_import (plaintext) failed: " << key_ser << std::endl;
@@ -145,7 +145,7 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
         // Step 2: Read the device-KEK-encrypted out of TEE via hb_st_skey_read.
         const uint16_t readbuf_len = 2048u; //encrypted key length
         char read_buf[readbuf_len];
-        int64_t enc_len = hb_st_skey_read(key_ser, read_buf, sizeof(read_buf));
+        const int64_t enc_len = hb_st_skey_read(key_ser, read_buf, sizeof(read_buf));
         std::cout<<"encrypted key len is " <<enc_len<<std::endl;
 
         if (enc_len < 0) {
@@ -185,7 +185,7 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
 uint8_t KeyInjectHandle::security_app_subfunc01(uint8_t* f_key_payload)
 {
     // Initialize key injection
-    uint8_t retVal = InitKeyInjection(f_key_payload);
+    const uint8_t retVal = InitKeyInjection(f_key_payload);
     if (retVal != 0x00) {
         std::cout << "InitKeyInjection failed with return value " << retVal << std::endl;
     }
@@ -195,7 +195,7 @@ uint8_t KeyInjectHandle::security_app_subfunc01(uint8_t* f_key_payload)
 void KeyInjectHandle::security_app_injection(uint8_t* f_key_payload)
 {
     // Pass pointer to payload directly, skipping metadata (3 bytes)
-    g_respRPMB = InjectKeyIntoRPMB(f_key_payload + 3, key_len);
+    g_respRPMB = InjectKeyIntoRPMB(&f_key_payload[3], key_len);
     if (g_respRPMB != 0x00) {
         std::cout << "InitKeyInjection failed with return value " << g_respRPMB << std::endl;
     }
@@ -206,9 +206,9 @@ void KeyInjectHandle::security_app_injection(uint8_t* f_key_payload)
 }
 
 // Return last RPMB response for subfunction 03
-uint8_t KeyInjectHandle::security_app_subfunc03()
+uint8_t KeyInjectHandle::security_app_subfunc03() const
 {
-    uint8_t retVal = g_respRPMB;
+    const uint8_t retVal = g_respRPMB;
     std::cout << "retVal is " << retVal << std::endl;
     return retVal;
 }
