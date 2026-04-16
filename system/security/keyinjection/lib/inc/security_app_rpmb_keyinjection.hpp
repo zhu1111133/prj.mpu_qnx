@@ -48,6 +48,7 @@ class KeyInjectHandle {
         E_RESP_AES_ENCRYPT_ERR = 0x17   // AES key encryption with KEK error
     };
 
+    const uint8_t E_CONST_VALUE_ZERO {0x00}; // Constant for zero value
     uint8_t g_respRPMB; // Last response code
     uint16_t key_len;                      // Length of the key
     uint8_t keyid;                         // Key identifier
