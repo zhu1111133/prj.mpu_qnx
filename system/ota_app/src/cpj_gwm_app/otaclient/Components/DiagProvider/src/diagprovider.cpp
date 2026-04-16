@@ -453,7 +453,14 @@ bool DiagProvider::judgecounter(UInt8 counter) {
     }
 }
 
+UInt8  DiagProvider::getCRCdContext() {
+    return m_crc_file_kd;
+}
 
+void  DiagProvider::setCRCdContext(UInt8 crc_file_kd) {
+        m_crc_file_kd = crc_file_kd;
+        Log_Info(m_paraRef.log) << "[DiagProvider] set m_crc_file_kd " << (int)m_crc_file_kd;
+}
 
 void  DiagProvider::resetFileReadContext(UInt8 up_file_kd) {
     if (up_file_kd >= 0 && up_file_kd <= 2) {

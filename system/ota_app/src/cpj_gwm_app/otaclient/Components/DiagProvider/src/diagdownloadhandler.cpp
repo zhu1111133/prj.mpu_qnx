@@ -140,6 +140,7 @@ Future<UDS_34_RequestingtoDownloadAck> DiagDownloadHandler::transferReq(UDS_34_R
         msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
         // ToDo get the file size
         msgPtr->setFileSize(transferReq.fileSize);
+        m_providerPtr->setCRCdContext(100);  // update
     }
     else
     {
@@ -156,6 +157,7 @@ Future<UDS_34_RequestingtoDownloadAck> DiagDownloadHandler::transferReq(UDS_34_R
         msgPtr->setFilepath(ota_paths::SEC_SIGN_PATH);
         // ToDo get the file size
         msgPtr->setFileSize(transferReq.fileSize);
+        m_providerPtr->setCRCdContext(101);  // sign
     }
     const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
     safeMapEmplace(id, std::move(p));

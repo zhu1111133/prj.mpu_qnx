@@ -152,15 +152,28 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
             m_upOrDown = SID_REQ_UPLOAD_35;
             UDS_35_Requestingtoupload udsuploadreq{};
             if (udsuploadreq.deserialzeMsg(reqData)) {
-                    Log_Info(m_paraRef.log) << "[DiagUpload] 35 memoryAddress is "<< udsuploadreq.memoryAddress[0]<<udsuploadreq.memoryAddress[1]<<udsuploadreq.memoryAddress[2]<<udsuploadreq.memoryAddress[3];
-                    if(udsuploadreq.memoryAddress[1]>=0 && udsuploadreq.memoryAddress[1]<3)
+                    Log_Info(m_paraRef.log) << "[DiagUpload] 35 memoryAddress is "<< (int)udsuploadreq.memoryAddress[0]<<" "<<(int)udsuploadreq.memoryAddress[1]<<" "<<(int)udsuploadreq.memoryAddress[2]<<" "<<(int)udsuploadreq.memoryAddress[3];
+                    if(udsuploadreq.memoryAddress[1]==0x0)
                     {
-                        m_upFileKd = udsuploadreq.memoryAddress[1];
-                        Log_Info(m_paraRef.log) << "[DiagUpload] set up_file_kd ";
+                        m_upFileKd = 0;
                     }
+                    else if(udsuploadreq.memoryAddress[1]==0x10)
+                    {
+                        m_upFileKd = 1;
+                    }
+                    else if(udsuploadreq.memoryAddress[1]==0x20)
+                    {
+                        m_upFileKd = 2;
+                    }
+                    else
+                    {
+                        m_upFileKd = 3;
+                    }
+                    Log_Info(m_paraRef.log) << "[DiagUpload] set up_file_kd "<<(int)m_upFileKd;
             } else {
                 // qac fix
             }
+            m_providerPtr->setCRCdContext(m_upFileKd);
             m_providerPtr->resetFileReadContext(m_upFileKd);
             UDS_35_RequestingtouploadAck diagRequestingtouploadAck{};
             Log_Info(m_paraRef.log) << "[DiagUpload] request UPload - 35";
@@ -247,7 +260,11 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
         }
         else if (SID_REQ_EXIT_DOWNLOAD_37 == sid) {
             // sid nrc priority 24 > 13, first judge sequence
-            auto diagRequestingtoExitDownloadingModeAck = m_providerPtr->handlerDiagRequestingtoExitDownloadingMode(reqData.size());
+            UDS_37_RequestingtoExitDownloadingModeAck diagRequestingtoExitDownloadingModeAck{};
+            if(m_upOrDown == SID_REQ_DOWNLOAD_34)
+            {
+                diagRequestingtoExitDownloadingModeAck = m_providerPtr->handlerDiagRequestingtoExitDownloadingMode(reqData.size());
+            }
             Vector<UInt8> data{diagRequestingtoExitDownloadingModeAck.getPayload()};
             Log_Trace(m_paraRef.log) << toString(data);
             if (not diagRequestingtoExitDownloadingModeAck.hasError()) {

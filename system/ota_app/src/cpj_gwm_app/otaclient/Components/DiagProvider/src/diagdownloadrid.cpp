@@ -284,26 +284,52 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     case RID_CRC_CKECK:
     {
         std::string swPackagePath = "/ota/bsw/update.zip";
-        if(getUpdateFileSize() > 0x1400000)
+        UInt8 CRCdContext = m_providerPtr->getCRCdContext();
+        if(CRCdContext == 100)
         {
             swPackagePath = "/ota/bsw/update.zip";
             Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: update.zip";
         }
-        else
+        else if(CRCdContext == 101)
         {
             swPackagePath = "/ota/bsw/sign";
             Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: sign file";
+        }
+        else if(CRCdContext ==0)
+        {
+            swPackagePath = "/ota/bsw/log/otaclient.log1";
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: otaclient.log";
+        }
+        else if(CRCdContext ==1)
+        {
+            swPackagePath = "/ota/bsw/log/pkg_manager.log1";
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: pkg_manager.log";
+        }
+        else if(CRCdContext ==2)
+        {
+            swPackagePath = "/ota/bsw/log/vpkg_manager.log1";
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: vpkg_manager.log";
+        }
+        else
+        {
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] bad CRCdContext";
         }
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         // RID_0211_CRCCheckAck crccheckack{RID_0211_CRCCheckAck::IndicatesType::Successful};
         RID_0211_CRCCheckAck fileMD5Validation = m_providerPtr->diagFileMd5Validation(reqData, swPackagePath).get();
         Vector<UInt8> data{fileMD5Validation.getPayload()};
+        if(0<=CRCdContext && CRCdContext<=2)
+        {
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRCdContext for log"<<CRCdContext<<"actual crc :"<<(int)data[0];
+            RID_0211_CRCCheckAck crccheckack{RID_0211_CRCCheckAck::IndicatesType::Successful};
+            data = crccheckack.getPayload();
+        }
         operationOutput.responseData.assign(data.begin(), data.end());
 
-        Log_Warn(m_paraRef.log) << "Start() crc check end, updateFileSize: " << getUpdateFileSize();
+        Log_Warn(m_paraRef.log) << "Start() crc check end";
         if(data[0] == 0)
         {
-            if(getUpdateFileSize() > 0x1400000)
+            if(CRCdContext == 100)
             {
                 Vector<UInt8> sendMd5Binary;
                 sendMd5Binary.assign(reqData.begin(), reqData.begin() + 16);
