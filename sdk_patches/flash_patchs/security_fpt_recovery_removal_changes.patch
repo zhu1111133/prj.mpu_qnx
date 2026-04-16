@@ -113,3 +113,49 @@ index ce93f198dd..e161e33c49 100755
              return sym["st_value"], sym["st_size"]
      raise RuntimeError(f"Symbol '{name}' not found")
  
+
+diff --git a/hbbin/fpt/fips/fpt.json b/hbbin/fpt/fips/fpt.json
+index f74f97c654..c9f1f22ec0 100644
+--- a/hbbin/fpt/fips/fpt.json
++++ b/hbbin/fpt/fips/fpt.json
+@@ -68,6 +68,10 @@
+ 							"size": "320",
+ 							"format": "I16s",
+ 							"array": {
++								"recovery": {
++									"part_offset": "{part_offset}",
++									"part_name": "recovery"
++								},
+ 								"keystorage": {
+ 									"part_offset": "{part_offset}",
+ 									"part_name": "keystorage"
+diff --git a/hbbin/fpt/fips/fpt_L0.json b/hbbin/fpt/fips/fpt_L0.json
+index 3439f20d7a..c34ba37630 100644
+--- a/hbbin/fpt/fips/fpt_L0.json
++++ b/hbbin/fpt/fips/fpt_L0.json
+@@ -68,6 +68,10 @@
+ 							"size": "320",
+ 							"format": "I16s",
+ 							"array": {
++								"recovery": {
++									"part_offset": "{part_offset}",
++									"part_name": "recovery"
++								},
+ 								"keystorage": {
+ 									"part_offset": "{part_offset}",
+ 									"part_name": "keystorage"
+diff --git a/hbbin/fpt/fips/fpt_nose.json b/hbbin/fpt/fips/fpt_nose.json
+index 73106fc90f..0c0999b798 100644
+--- a/hbbin/fpt/fips/fpt_nose.json
++++ b/hbbin/fpt/fips/fpt_nose.json
+@@ -68,6 +68,10 @@
+ 							"size": "320",
+ 							"format": "I16s",
+ 							"array": {
++								"recovery": {
++									"part_offset": "{part_offset}",
++									"part_name": "recovery"
++								},
+ 								"keystorage": {
+ 									"part_offset": "{part_offset}",
+ 									"part_name": "keystorage"
