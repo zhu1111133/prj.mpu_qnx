@@ -47,7 +47,7 @@ inline std::string toString(const bosch::bsw::Vector<bosch::bsw::UInt8>& payload
 
 bosch::bsw::UInt8 getSecureBootStatus()
 {
-    const char* path = "/sys/class/boardinfo/cmdline";
+    const char* const path = "/sys/class/boardinfo/cmdline";
     std::ifstream file(path);
 
     if (!file.is_open()) {
@@ -59,17 +59,17 @@ bosch::bsw::UInt8 getSecureBootStatus()
     file.close();
 
     const std::string key = "hobotboot.secureboot=";
-    size_t pos = cmdline.find(key);
+    const size_t pos = cmdline.find(key);
     if (pos == std::string::npos) {
         return 3;
     }
 
-    size_t val_pos = pos + key.length();
+    const size_t val_pos = pos + key.length();
     if (val_pos >= cmdline.size()) {
         return 4;
     }
 
-    char c = cmdline[val_pos];
+    const char c = cmdline[val_pos];
     if (c == '0') {
         return 0;
     }
