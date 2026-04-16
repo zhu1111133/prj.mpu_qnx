@@ -7,7 +7,7 @@
  *   PART_BUILD_WITH_KMS_KEYS is defined  AND
  *   CONFIG_KMS_PROJECT_cpj_jetour is defined (set by build.sh from HR_TARGET_PROJECT)
  *
- * KMS key ID : 100044666 (sec_boot_sign)
+ * KMS key ID : 100049834 (sec_boot_sign)
  * Source PEM : system/security/keyimage/customer/cpj_jetour/keys/rsa/RSA_4096_pub_for_kms.pem
  *
  * HOW THESE BYTES WERE DERIVED
