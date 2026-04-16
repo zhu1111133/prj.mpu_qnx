@@ -156,6 +156,8 @@ if [ -f "$INPUT_STIL_IMG_PATH" ] ; then
     fi 
 fi
 
+
+
 # Validate flash type
 if [[ ! "$FLASH_TYPE_ENABLE" =~ ^(1Box|2Box)$ ]]; then
     echo "Error: Invalid flash type. Must be 1Box or 2Box"
@@ -259,6 +261,13 @@ mv "${TMP_STIL_PATH}/basesystem.img" "${TMP_STIL_PATH}/basesystem_B.img"
 BANK_B_MCU_FLASH_TYPE="${BANK_B_MCU_FLASH_TYPE%.img}_B.img"
 echo "STIL image files renamed successfully"
 
+# Copy static image files from the script directory into the ET package folder
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+echo "Copying plant_mode_entry.img and asw.img from ${SCRIPT_DIR} to ${TMP_ET_PATH}..."
+cp "${SCRIPT_DIR}/plant_mode_entry.img" "${TMP_ET_PATH}/"
+cp "${SCRIPT_DIR}/asw.img"              "${TMP_ET_PATH}/"
+echo "Static image files copied successfully"
+
 # Initialize NOR flash image (32MB)
 dd if=/dev/zero of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1M count=32
 dd if="${TMP_ET_PATH}/${BANK_FPT}" of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1K seek=0 conv=notrunc
@@ -278,7 +287,7 @@ dd if="${TMP_STIL_PATH}/keyimage_B.img" of="${FLASHED_OUT_IMG_PATH}/nor_flash.im
 
 # Flash SBL images (Bank A and Bank B)
 dd if="${TMP_ET_PATH}/${BANK_SBL}" of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1K seek=992 conv=notrunc
-dd if="${TMP_STIL_PATH}/${BANK_SBL%.img}_B.img"" of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1K seek=1760 conv=notrunc
+dd if="${TMP_STIL_PATH}/${BANK_SBL%.img}_B.img" of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1K seek=1760 conv=notrunc
 
 # Flash SPL images (Bank A and Bank B)
 dd if="${TMP_ET_PATH}/${BANK_SPL}" of="${FLASHED_OUT_IMG_PATH}/nor_flash.img" bs=1K seek=2528 conv=notrunc
@@ -329,127 +338,412 @@ dd if="${TMP_ET_PATH}/$BANK_CALIB" of="${FLASHED_OUT_IMG_PATH}/emmc_flash.dataio
 
 dd if="${TMP_ET_PATH}/dataset.img" of="${FLASHED_OUT_IMG_PATH}/emmc_flash.dataio" bs=512 seek=14363648 conv=notrunc
 
+# ─────────────────────────────────────────────────────────────────────────────
+# Generate a new Flashcontainer_32MB_NOR.xml from scratch.
+# Filenames and MD5 sums are resolved at runtime; start/end addresses are
+# taken from the reference Flashcontainer_32MB_NOR.xml.
+# ─────────────────────────────────────────────────────────────────────────────
+generate_nor_xml() {
+    local output_file="$1"
+    local et_path="$2"
+    local stil_path="$3"
+
+    local sbl_b="${BANK_SBL%.img}_B.img"
+    local spl_b="${BANK_SPL%.img}_B.img"
+    local hsm_b HSM_SESSIONS
+
+    local md5_fpt md5_ivf_a md5_ivf_b md5_key_b
+    local md5_sbl_a md5_sbl_b md5_spl_a md5_spl_b
+    local md5_mcu_a md5_mcu_b md5_static md5_plant
+    local md5_hsm_a md5_hsm_b
+
+    md5_fpt=$(md5sum "${et_path}/${BANK_FPT}" 2>/dev/null | awk '{print $1}')
+    md5_ivf_a=$(md5sum "${et_path}/${BANK_IVF}" 2>/dev/null | awk '{print $1}')
+    md5_ivf_b=${md5_ivf_a}
+    md5_key_b=$(md5sum "${stil_path}/keyimage_B.img" 2>/dev/null | awk '{print $1}')
+    md5_sbl_a=$(md5sum "${et_path}/${BANK_SBL}" 2>/dev/null | awk '{print $1}')
+    md5_sbl_b=$(md5sum "${stil_path}/${sbl_b}" 2>/dev/null | awk '{print $1}')
+    md5_spl_a=$(md5sum "${et_path}/${BANK_SPL}" 2>/dev/null | awk '{print $1}')
+    md5_spl_b=$(md5sum "${stil_path}/${spl_b}" 2>/dev/null | awk '{print $1}')
+    md5_mcu_a=$(md5sum "${et_path}/${BANK_A_MCU_FLASH_TYPE}" 2>/dev/null | awk '{print $1}')
+    md5_mcu_b=$(md5sum "${stil_path}/${BANK_B_MCU_FLASH_TYPE}" 2>/dev/null | awk '{print $1}')
+    md5_static=$(md5sum "${et_path}/${BANK_STATIC_CONFIG}" 2>/dev/null | awk '{print $1}')
+    md5_plant=$(md5sum "${et_path}/plant_mode_entry.img" 2>/dev/null | awk '{print $1}')
+
+    HSM_SESSIONS=""
+    if [[ "$SECURE" == "true" ]]; then
+        hsm_b="${BANK_HSM%.img}_B.img"
+        md5_hsm_a=$(md5sum "${et_path}/${BANK_HSM}" 2>/dev/null | awk '{print $1}')
+        md5_hsm_b=$(md5sum "${stil_path}/${hsm_b}" 2>/dev/null | awk '{print $1}')
+        HSM_SESSIONS="
+      <SESSION name=\"HSM_image_a\" isCertificate=\"False\">
+        <BUILD-ARTEFACT>${BANK_HSM}</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00028000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00088000</TARGET-END-ADR>
+        <MD5SUM>${md5_hsm_a}</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+
+      <SESSION name=\"HSM_image_b\" isCertificate=\"False\">
+        <BUILD-ARTEFACT>${hsm_b}</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00088000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x000e8000</TARGET-END-ADR>
+        <MD5SUM>${md5_hsm_b}</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>"
+    fi
+
+    cat > "$output_file" << XMLEOF_NOR
+<FLASH_INFO>
+
+  <MC-TYPES>
+    <MC-TYPE flashdeviceId="0x01" name="MCU_APPLICATION">
+
+      <SESSION name="fpt_nose_image" isCertificate="False">
+        <BUILD-ARTEFACT>${BANK_FPT}</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x0</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00008000</TARGET-END-ADR>
+        <MD5SUM>${md5_fpt}</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+
+      <SESSION name="IVF_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>${BANK_IVF}</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00008000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00010000</TARGET-END-ADR>
+        <MD5SUM>${md5_ivf_a}</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+
+      <SESSION name="IVF_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>${BANK_IVF}</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00010000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00018000</TARGET-END-ADR>
+        <MD5SUM>${md5_ivf_b}</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+${HSM_SESSIONS}
+
+      <SESSION name="KeyImage_B" isCertificate="False">
+        <BUILD-ARTEFACT>keyimage_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x000f0000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x000f8000</TARGET-END-ADR>
+        <MD5SUM>${md5_key_b}</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+
+      <SESSION name="SBL_nose_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>${BANK_SBL}</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x000f8000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x001b8000</TARGET-END-ADR>
+        <MD5SUM>${md5_sbl_a}</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+
+      <SESSION name="SBL_nose_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>${sbl_b}</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x001b8000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00278000</TARGET-END-ADR>
+        <MD5SUM>${md5_sbl_b}</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+
+      <SESSION name="spl_nose_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>${BANK_SPL}</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00278000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x002d8000</TARGET-END-ADR>
+        <MD5SUM>${md5_spl_a}</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+
+      <SESSION name="spl_nose_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>${spl_b}</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x002d8000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00338000</TARGET-END-ADR>
+        <MD5SUM>${md5_spl_b}</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+
+      <SESSION name="mcu_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>${BANK_A_MCU_FLASH_TYPE}</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00338000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x008b8000</TARGET-END-ADR>
+        <MD5SUM>${md5_mcu_a}</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+
+      <SESSION name="mcu_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>${BANK_B_MCU_FLASH_TYPE}</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x008b8000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00e38000</TARGET-END-ADR>
+        <MD5SUM>${md5_mcu_b}</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+
+      <SESSION name="static_config" isCertificate="False">
+        <BUILD-ARTEFACT>${BANK_STATIC_CONFIG}</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00ff0000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00ff8000</TARGET-END-ADR>
+        <MD5SUM>${md5_static}</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+
+      <SESSION name="plant_mode_entry" isCertificate="False">
+        <BUILD-ARTEFACT>plant_mode_entry.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00ff8000</TARGET-START-ADR>
+        <TARGET-END-ADR>0x01000000</TARGET-END-ADR>
+        <MD5SUM>${md5_plant}</MD5SUM>
+        <Device>NOR</Device>
+      </SESSION>
+
+    </MC-TYPE>
+
+  </MC-TYPES>
+</FLASH_INFO>
+XMLEOF_NOR
+    echo "Generated NOR XML: $output_file"
+}
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Generate a new Flashcontainer_8GB_EMMC.xml from scratch.
+# Filenames and MD5 sums are resolved at runtime; start/end addresses are
+# taken from the reference Flashcontainer_8GB_EMMC.xml.
+# ─────────────────────────────────────────────────────────────────────────────
+generate_emmc_xml() {
+    local output_file="$1"
+    local et_path="$2"
+    local stil_path="$3"
+
+    local md5_gpt_main
+    local md5_acorecfg_a md5_acorecfg_b
+    local md5_bl31_a md5_bl31_b
+    local md5_optee_a md5_optee_b
+    local md5_uboot_a md5_uboot_b
+    local md5_vbmeta_a md5_vbmeta_b
+    local md5_boot_a md5_boot_b
+    local md5_system_a md5_system_b
+    local md5_basesystem_a md5_basesystem_b
+    local md5_asw_a
+    local md5_bsw_a
+    local md5_calib
+    local md5_dataset
+
+    md5_gpt_main=$(md5sum "${et_path}/gpt_main.img" 2>/dev/null | awk '{print $1}')
+    md5_acorecfg_a=$(md5sum "${et_path}/acore_cfg.img" 2>/dev/null | awk '{print $1}')
+    md5_acorecfg_b=$(md5sum "${stil_path}/acore_cfg_B.img" 2>/dev/null | awk '{print $1}')
+    md5_bl31_a=$(md5sum "${et_path}/bl31.img" 2>/dev/null | awk '{print $1}')
+    md5_bl31_b=$(md5sum "${stil_path}/bl31_B.img" 2>/dev/null | awk '{print $1}')
+    md5_optee_a=$(md5sum "${et_path}/optee.img" 2>/dev/null | awk '{print $1}')
+    md5_optee_b=$(md5sum "${stil_path}/optee_B.img" 2>/dev/null | awk '{print $1}')
+    md5_uboot_a=$(md5sum "${et_path}/uboot.img" 2>/dev/null | awk '{print $1}')
+    md5_uboot_b=$(md5sum "${stil_path}/uboot_B.img" 2>/dev/null | awk '{print $1}')
+    md5_vbmeta_a=$(md5sum "${et_path}/vbmeta.img" 2>/dev/null | awk '{print $1}')
+    md5_vbmeta_b=$(md5sum "${stil_path}/vbmeta_B.img" 2>/dev/null | awk '{print $1}')
+    md5_boot_a=$(md5sum "${et_path}/boot.img" 2>/dev/null | awk '{print $1}')
+    md5_boot_b=$(md5sum "${stil_path}/boot_B.img" 2>/dev/null | awk '{print $1}')
+    md5_system_a=$(md5sum "${et_path}/system.img" 2>/dev/null | awk '{print $1}')
+    md5_system_b=$(md5sum "${stil_path}/system_B.img" 2>/dev/null | awk '{print $1}')
+    md5_basesystem_a=$(md5sum "${et_path}/basesystem.img" 2>/dev/null | awk '{print $1}')
+    md5_basesystem_b=$(md5sum "${stil_path}/basesystem_B.img" 2>/dev/null | awk '{print $1}')
+    md5_asw_a=$(md5sum "${et_path}/asw.img" 2>/dev/null | awk '{print $1}')
+    md5_bsw_a=$(md5sum "${et_path}/bsw.img" 2>/dev/null | awk '{print $1}')
+    md5_calib=$(md5sum "${et_path}/${BANK_CALIB}" 2>/dev/null | awk '{print $1}')
+    md5_dataset=$(md5sum "${et_path}/dataset.img" 2>/dev/null | awk '{print $1}')
+
+    cat > "$output_file" << XMLEOF_EMMC
+<FLASH_INFO>
+
+  <MC-TYPES>
+    <MC-TYPE flashdeviceId="0x01" name="MPU_APPLICATION">
+
+      <SESSION name="gpt_main_image" isCertificate="False">
+        <BUILD-ARTEFACT>gpt_main.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x0</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00000400</TARGET-END-ADR>
+        <MD5SUM>${md5_gpt_main}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="acorecfg_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>acore_cfg.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00001400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00002400</TARGET-END-ADR>
+        <MD5SUM>${md5_acorecfg_a}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="acorecfg_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>acore_cfg_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00002400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00003400</TARGET-END-ADR>
+        <MD5SUM>${md5_acorecfg_b}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="bl31_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>bl31.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00003400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00004400</TARGET-END-ADR>
+        <MD5SUM>${md5_bl31_a}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="bl31_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>bl31_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00004400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00005400</TARGET-END-ADR>
+        <MD5SUM>${md5_bl31_b}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="optee_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>optee.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00005400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00009400</TARGET-END-ADR>
+        <MD5SUM>${md5_optee_a}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="optee_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>optee_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00009400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x0000d400</TARGET-END-ADR>
+        <MD5SUM>${md5_optee_b}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="uboot_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>uboot.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x0000d400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00011400</TARGET-END-ADR>
+        <MD5SUM>${md5_uboot_a}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="uboot_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>uboot_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00011400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00015400</TARGET-END-ADR>
+        <MD5SUM>${md5_uboot_b}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="vbmeta_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>vbmeta.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00015400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00015c00</TARGET-END-ADR>
+        <MD5SUM>${md5_vbmeta_a}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="vbmeta_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>vbmeta_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00015c00</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00016400</TARGET-END-ADR>
+        <MD5SUM>${md5_vbmeta_b}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="boot_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>boot.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00016400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00034400</TARGET-END-ADR>
+        <MD5SUM>${md5_boot_a}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="boot_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>boot_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00034400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00052400</TARGET-END-ADR>
+        <MD5SUM>${md5_boot_b}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="system_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>system.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00052400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x000e8400</TARGET-END-ADR>
+        <MD5SUM>${md5_system_a}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="system_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>system_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x000e8400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x0017e400</TARGET-END-ADR>
+        <MD5SUM>${md5_system_b}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="basesystem_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>basesystem.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x0017e400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00188400</TARGET-END-ADR>
+        <MD5SUM>${md5_basesystem_a}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="basesystem_image_b" isCertificate="False">
+        <BUILD-ARTEFACT>basesystem_B.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00188400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00192400</TARGET-END-ADR>
+        <MD5SUM>${md5_basesystem_b}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="asw_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>asw.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00192400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00492400</TARGET-END-ADR>
+        <MD5SUM>${md5_asw_a}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="bsw_image_a" isCertificate="False">
+        <BUILD-ARTEFACT>bsw.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00792400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00892400</TARGET-END-ADR>
+        <MD5SUM>${md5_bsw_a}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="calib_static_image" isCertificate="False">
+        <BUILD-ARTEFACT>${BANK_CALIB}</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00DB2400</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00DB2C00</TARGET-END-ADR>
+        <MD5SUM>${md5_calib}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+      <SESSION name="dataset_image" isCertificate="False">
+        <BUILD-ARTEFACT>dataset.img</BUILD-ARTEFACT>
+        <TARGET-START-ADR>0x00DB2C00</TARGET-START-ADR>
+        <TARGET-END-ADR>0x00DF2C00</TARGET-END-ADR>
+        <MD5SUM>${md5_dataset}</MD5SUM>
+        <Device>eMMC</Device>
+      </SESSION>
+
+    </MC-TYPE>
+
+  </MC-TYPES>
+</FLASH_INFO>
+XMLEOF_EMMC
+    echo "Generated eMMC XML: $output_file"
+}
+
 set -x
 
 # Apply configuration if provided
 if [ -n "$CONFIG_PATH" ]; then
     echo "Applying configuration from: $CONFIG_PATH"
-    if [ -n "$CONFIG_PATH" ] && [ -f "${CONFIG_PATH}/Customer.xml" ]; then
+    if [ -f "${CONFIG_PATH}/Customer.xml" ]; then
         cp $CONFIG_PATH/Customer.xml ${FLASHED_OUT_IMG_PATH}/Customer.xml
     fi
-    # Generate MD5 checksums for all images
-    NOR_32MB_FPT_NOSE_IMAGE_HASH=$(md5sum "${TMP_ET_PATH}/${BANK_FPT}" | awk '{print $1}')
-
-    NOR_32MB_IVF_IMAGE_A_HASH=$(md5sum "${TMP_ET_PATH}/${BANK_IVF}" | awk '{print $1}')
-    NOR_32MB_IVF_IMAGE_B_HASH=$(md5sum "${TMP_ET_PATH}/${BANK_IVF}" | awk '{print $1}')
-
-    NOR_32MB_KEY_IMAGE_B_HASH=$(md5sum "${TMP_STIL_PATH}/keyimage_B.img" | awk '{print $1}')
-
-    NOR_32MB_SBL_NODE_IMAGE_A_HASH=$(md5sum "${TMP_ET_PATH}/${BANK_SBL}" | awk '{print $1}')
-    NOR_32MB_SBL_NODE_IMAGE_B_HASH=$(md5sum "${TMP_STIL_PATH}/${BANK_SBL%.img}_B.img" | awk '{print $1}')
-
-    NOR_32MB_SPL_NODE_IMAGE_A_HASH=$(md5sum "${TMP_ET_PATH}/${BANK_SPL}" | awk '{print $1}')
-    NOR_32MB_SPL_NODE_IMAGE_B_HASH=$(md5sum "${TMP_STIL_PATH}/${BANK_SPL%.img}_B.img" | awk '{print $1}')
-
-    NOR_32MB_MCU_IMAGE_A_HASH=$(md5sum "${TMP_ET_PATH}/${BANK_A_MCU_FLASH_TYPE}" | awk '{print $1}')
-    NOR_32MB_MCU_IMAGE_B_HASH=$(md5sum "${TMP_STIL_PATH}/${BANK_B_MCU_FLASH_TYPE}" | awk '{print $1}')
-
-    NOR_32MB_STATIC_CONFIG_HASH=$(md5sum "${TMP_ET_PATH}/${BANK_STATIC_CONFIG}" | awk '{print $1}')
-
-    NOR_32MB_PLANT_MODE_ENTRY_HASH=$(md5sum "${TMP_ET_PATH}/plant_mode_entry.img" | awk '{print $1}')
-
-    # Update XML configuration with MD5 checksums
-    if [ -n "$CONFIG_PATH" ] && [ -f "${CONFIG_PATH}/Flashcontainer_32MB_NOR.xml" ]; then
-        sed -e "s/BANK_FPT_IMAGE/${BANK_FPT}/g" \
-            -e "s/BANK_IVF_IMAGE/${BANK_IVF}/g" \
-            -e "s/BANK_SBL_IMAGE_A/${BANK_SBL}/g" \
-            -e "s/BANK_SBL_IMAGE_B/${BANK_SBL%.img}_B.img/g" \
-            -e "s/BANK_SPL_IMAGE_A/${BANK_SPL}/g" \
-            -e "s/BANK_SPL_IMAGE_B/${BANK_SPL%.img}_B.img/g" \
-            -e "s/BANK_MCU_IMAGE_A/${BANK_A_MCU_FLASH_TYPE}/g" \
-            -e "s/BANK_MCU_IMAGE_B/${BANK_B_MCU_FLASH_TYPE}/g" \
-            -e "s/BANK_STATIC_CONFIG_IMAGE/${BANK_STATIC_CONFIG}/g" \
-            -e "s/32MB_NOR_FPT_NOSE_IMAGE_HASH/${NOR_32MB_FPT_NOSE_IMAGE_HASH}/g" \
-            -e "s/32MB_NOR_IVF_IMAGE_A_HASH/${NOR_32MB_IVF_IMAGE_A_HASH}/g" \
-            -e "s/32MB_NOR_IVF_IMAGE_B_HASH/${NOR_32MB_IVF_IMAGE_B_HASH}/g" \
-            -e "s/32MB_NOR_KEY_IMAGE_B_HASH/${NOR_32MB_KEY_IMAGE_B_HASH}/g" \
-            -e "s/32MB_NOR_SBL_NODE_IMAGE_A_HASH/${NOR_32MB_SBL_NODE_IMAGE_A_HASH}/g" \
-            -e "s/32MB_NOR_SBL_NODE_IMAGE_B_HASH/${NOR_32MB_SBL_NODE_IMAGE_B_HASH}/g" \
-            -e "s/32MB_NOR_SPL_NODE_IMAGE_A_HASH/${NOR_32MB_SPL_NODE_IMAGE_A_HASH}/g" \
-            -e "s/32MB_NOR_SPL_NODE_IMAGE_B_HASH/${NOR_32MB_SPL_NODE_IMAGE_B_HASH}/g" \
-            -e "s/32MB_NOR_MCU_IMAGE_A_HASH/${NOR_32MB_MCU_IMAGE_A_HASH}/g" \
-            -e "s/32MB_NOR_MCU_IMAGE_B_HASH/${NOR_32MB_MCU_IMAGE_B_HASH}/g" \
-            -e "s/32MB_NOR_STATIC_CONFIG_HASH/${NOR_32MB_STATIC_CONFIG_HASH}/g" \
-            -e "s/32MB_NOR_PLANT_MODE_ENTRY_HASH/${NOR_32MB_PLANT_MODE_ENTRY_HASH}/g" \
-            "${CONFIG_PATH}/Flashcontainer_32MB_NOR.xml" > "${FLASHED_OUT_IMG_PATH}/Flashcontainer_32MB_NOR.xml"
-            echo "XML configuration updated with checksums"
-    fi
-
-    EMMC_8GB_GPT_MAIN_IMAGE_HASH=$(md5sum "${TMP_ET_PATH}/gpt_main.img" | awk '{print $1}')
-
-    EMMC_8GB_ACORECFG_IMAGE_A_HASH=$(md5sum "${TMP_ET_PATH}/acore_cfg.img" | awk '{print $1}')
-    EMMC_8GB_ACORECFG_IMAGE_B_HASH=$(md5sum "${TMP_STIL_PATH}/acore_cfg_B.img" | awk '{print $1}')
-
-    EMMC_8GB_BL31_IMAGE_A_HASH=$(md5sum "${TMP_ET_PATH}/bl31.img" | awk '{print $1}')
-    EMMC_8GB_BL31_IMAGE_B_HASH=$(md5sum "${TMP_STIL_PATH}/bl31_B.img" | awk '{print $1}')
-
-    EMMC_8GB_OPTEE_IMAGE_A_HASH=$(md5sum "${TMP_ET_PATH}/optee.img" | awk '{print $1}')
-    EMMC_8GB_OPTEE_IMAGE_B_HASH=$(md5sum "${TMP_STIL_PATH}/optee_B.img" | awk '{print $1}')
-
-    EMMC_8GB_UBOOT_IMAGE_A_HASH=$(md5sum "${TMP_ET_PATH}/uboot.img" | awk '{print $1}')
-    EMMC_8GB_UBOOT_IMAGE_B_HASH=$(md5sum "${TMP_STIL_PATH}/uboot_B.img" | awk '{print $1}')
-
-    EMMC_8GB_VBMETA_IMAGE_A_HASH=$(md5sum "${TMP_ET_PATH}/vbmeta.img" | awk '{print $1}')
-    EMMC_8GB_VBMETA_IMAGE_B_HASH=$(md5sum "${TMP_STIL_PATH}/vbmeta_B.img" | awk '{print $1}')
-
-    EMMC_8GB_BOOT_IMAGE_A_HASH=$(md5sum "${TMP_ET_PATH}/boot.img" | awk '{print $1}')
-    EMMC_8GB_BOOT_IMAGE_B_HASH=$(md5sum "${TMP_STIL_PATH}/boot_B.img" | awk '{print $1}')
-
-    EMMC_8GB_SYSTEM_IMAGE_A_HASH=$(md5sum "${TMP_ET_PATH}/system.img" | awk '{print $1}')
-    EMMC_8GB_SYSTEM_IMAGE_B_HASH=$(md5sum "${TMP_STIL_PATH}/system_B.img" | awk '{print $1}')
-
-    EMMC_8GB_BASESYSTEM_IMAGE_A_HASH=$(md5sum "${TMP_ET_PATH}/basesystem.img" | awk '{print $1}')
-    EMMC_8GB_BASESYSTEM_IMAGE_B_HASH=$(md5sum "${TMP_STIL_PATH}/basesystem_B.img" | awk '{print $1}')
-
-    EMMC_8GB_ASW_IMAGE_A_HASH=$(md5sum "${TMP_ET_PATH}/asw.img" | awk '{print $1}')
-    # EMMC_8GB_ASW_IMAGE_B_HASH=$(md5sum "${TMP_STIL_PATH}/asw.img" | awk '{print $1}')
-
-    EMMC_8GB_BSW_IMAGE_A_HASH=$(md5sum "${TMP_ET_PATH}/bsw.img" | awk '{print $1}')
-    # EMMC_8GB_BSW_IMAGE_B_HASH=$(md5sum "${TMP_STIL_PATH}/bsw.img" | awk '{print $1}')
-
-    EMMC_8GB_CALIB_HASH=$(md5sum "${TMP_ET_PATH}/$BANK_CALIB" | awk '{print $1}')
-
-    EMMC_8GB_DATASET_HASH=$(md5sum "${TMP_ET_PATH}/dataset.img" | awk '{print $1}')
-
-    # Update 8GB EMMC XML configuration with MD5 checksums
-    if [ -n "$CONFIG_PATH" ] && [ -f "${CONFIG_PATH}/Flashcontainer_8GB_EMMC.xml" ]; then
-        sed -e "s/8G_EMMC_GPT_MAIN_IMAGE_HASH/${EMMC_8GB_GPT_MAIN_IMAGE_HASH}/g" \
-            -e "s/8G_EMMC_ACORECFG_IMAGE_A_HASH/${EMMC_8GB_ACORECFG_IMAGE_A_HASH}/g" \
-            -e "s/8G_EMMC_ACORECFG_IMAGE_B_HASH/${EMMC_8GB_ACORECFG_IMAGE_B_HASH}/g" \
-            -e "s/8G_EMMC_BL31_IMAGE_A_HASH/${EMMC_8GB_BL31_IMAGE_A_HASH}/g" \
-            -e "s/8G_EMMC_BL31_IMAGE_B_HASH/${EMMC_8GB_BL31_IMAGE_B_HASH}/g" \
-            -e "s/8G_EMMC_OPTEE_IMAGE_A_HASH/${EMMC_8GB_OPTEE_IMAGE_A_HASH}/g" \
-            -e "s/8G_EMMC_OPTEE_IMAGE_B_HASH/${EMMC_8GB_OPTEE_IMAGE_B_HASH}/g" \
-            -e "s/8G_EMMC_UBOOT_IMAGE_A_HASH/${EMMC_8GB_UBOOT_IMAGE_A_HASH}/g" \
-            -e "s/8G_EMMC_UBOOT_IMAGE_B_HASH/${EMMC_8GB_UBOOT_IMAGE_B_HASH}/g" \
-            -e "s/8G_EMMC_VBMETA_IMAGE_A_HASH/${EMMC_8GB_VBMETA_IMAGE_A_HASH}/g" \
-            -e "s/8G_EMMC_VBMETA_IMAGE_B_HASH/${EMMC_8GB_VBMETA_IMAGE_B_HASH}/g" \
-            -e "s/8G_EMMC_BOOT_IMAGE_A_HASH/${EMMC_8GB_BOOT_IMAGE_A_HASH}/g" \
-            -e "s/8G_EMMC_BOOT_IMAGE_B_HASH/${EMMC_8GB_BOOT_IMAGE_B_HASH}/g" \
-            -e "s/8G_EMMC_SYSTEM_IMAGE_A_HASH/${EMMC_8GB_SYSTEM_IMAGE_A_HASH}/g" \
-            -e "s/8G_EMMC_SYSTEM_IMAGE_B_HASH/${EMMC_8GB_SYSTEM_IMAGE_B_HASH}/g" \
-            -e "s/8G_EMMC_BASESYSTEM_IMAGE_A_HASH/${EMMC_8GB_BASESYSTEM_IMAGE_A_HASH}/g" \
-            -e "s/8G_EMMC_BASESYSTEM_IMAGE_B_HASH/${EMMC_8GB_BASESYSTEM_IMAGE_B_HASH}/g" \
-            -e "s/8G_EMMC_ASW_IMAGE_A_HASH/${EMMC_8GB_ASW_IMAGE_A_HASH}/g" \
-            -e "s/8G_EMMC_ASW_IMAGE_B_HASH/${EMMC_8GB_ASW_IMAGE_B_HASH}/g" \
-            -e "s/8G_EMMC_BSW_IMAGE_A_HASH/${EMMC_8GB_BSW_IMAGE_A_HASH}/g" \
-            -e "s/8G_EMMC_BSW_IMAGE_B_HASH/${EMMC_8GB_BSW_IMAGE_B_HASH}/g" \
-            -e "s/8G_EMMC_CALIB_HASH/${EMMC_8GB_CALIB_HASH}/g" \
-            -e "s/8G_EMMC_DATASET_HASH/${EMMC_8GB_DATASET_HASH}/g" \
-            "${CONFIG_PATH}/Flashcontainer_8GB_EMMC.xml" > "${FLASHED_OUT_IMG_PATH}/Flashcontainer_8GB_EMMC.xml"
-        echo "8GB EMMC XML configuration updated with checksums"
-    fi
 fi
+
+generate_nor_xml  "${FLASHED_OUT_IMG_PATH}/Flashcontainer_32MB_NOR.xml"  "$TMP_ET_PATH"  "$TMP_STIL_PATH"
+generate_emmc_xml "${FLASHED_OUT_IMG_PATH}/Flashcontainer_8GB_EMMC.xml" "$TMP_ET_PATH" "$TMP_STIL_PATH"
 
 #create test container folder for verification
 mkdir -p "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}"
@@ -460,11 +754,14 @@ cp "${FLASHED_OUT_IMG_PATH}/Flashcontainer_8GB_EMMC.xml" "${FLASHED_OUT_IMG_PATH
 
 # Copy ET image files used during container creation
 echo "Copying ET image files to test folder..."
-cp "${TMP_ET_PATH}/${BANK_FPT_IMAGE}"            "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/${BANK_IVF_IMAGE}"                 "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/${BANK_SBL_IMAGE_A}"            "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/${BANK_SPL_IMAGE_A}"            "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_ET_PATH}/${BANK_MCU_IMAGE_A}" "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/${BANK_FPT}"            "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/${BANK_IVF}"                 "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+if [[ "$SECURE" == "true" ]]; then
+    cp "${TMP_ET_PATH}/${BANK_HSM}"             "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+fi
+cp "${TMP_ET_PATH}/${BANK_SBL}"            "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/${BANK_SPL}"            "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_ET_PATH}/${BANK_A_MCU_FLASH_TYPE}" "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
 cp "${TMP_ET_PATH}/${BANK_STATIC_CONFIG}"   "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
 cp "${TMP_ET_PATH}/plant_mode_entry.img"    "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
 cp "${TMP_ET_PATH}/gpt_main.img"            "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
@@ -483,10 +780,13 @@ cp "${TMP_ET_PATH}/dataset.img"             "${FLASHED_OUT_IMG_PATH}/${TMP_CONTA
 
 # Copy STIL (Bank B) image files used during container creation
 echo "Copying STIL image files to test folder..."
-cp "${TMP_STIL_PATH}/IVF_B.img"             "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_STIL_PATH}/${BANK_IVF}"             "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+if [[ "$SECURE" == "true" ]]; then
+    cp "${TMP_STIL_PATH}/${BANK_HSM%.img}_B.img"             "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+fi
 cp "${TMP_STIL_PATH}/keyimage_B.img"        "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_STIL_PATH}/SBL_nose_B.img"        "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
-cp "${TMP_STIL_PATH}/spl_nose_B.img"        "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_STIL_PATH}/${BANK_SBL%.img}_B.img"        "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
+cp "${TMP_STIL_PATH}/${BANK_SPL%.img}_B.img"        "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
 cp "${TMP_STIL_PATH}/${BANK_B_MCU_FLASH_TYPE}" "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
 cp "${TMP_STIL_PATH}/acore_cfg_B.img"       "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
 cp "${TMP_STIL_PATH}/bl31_B.img"            "${FLASHED_OUT_IMG_PATH}/${TMP_CONTAINER_TEST}/" 2>/dev/null || true
