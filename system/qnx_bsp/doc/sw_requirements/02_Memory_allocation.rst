@@ -18,31 +18,23 @@ The following chapter describes all requirements for `memory allocation`.
    :da_test_platform: Review
    :da_req_category: REQ
 
-	1b-b0:
+	1b_b0 b1 and 1b_b0 b2 and 1b_b0 c0 and 2b_b b0 and 2b_b b1 and 2b_b b2 and 2b_b c0:
 
-   ion_reserved: 256M
-
-   ion_carveout: 224M
-
-   ion_cma: 24M
-
-	2b-b0:
-
-   ion_reserved: 256M
+   ion_reserved: 255M
 
    ion_carveout: 224M
 
    ion_cma: 24M
 
-	2b-b1-b2:
+	1b_b0 b2 ion ext:
 
-   ion_reserved: 256M
+   ion_reserved: 255M
 
-   ion_carveout: 224M
+   ion_carveout: 256M
 
-   ion_cma: 24M
+   ion_cma: 256M
 
-	2bb-svc:
+	2b_b b1 svc and 2b_b b2 svc:
 
    ion_reserved: 512M
 
