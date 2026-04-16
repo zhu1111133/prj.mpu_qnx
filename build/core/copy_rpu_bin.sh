@@ -49,29 +49,37 @@ copy_rpu_bin () {
     # else
         # List of Conan MCU bin files (input)
 
-        [[ -n "$APP_1B_MCU_BIN_PATH" ]] && \
+        # List of Conan MCU bin files (input)
+
+        if [[ -n "$APP_1B_MCU_BIN_PATH:-" ]]; then
             SOURCE_RPU_APP_BIN_1B="${APP_1B_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+        fi
 
-        [[ -n "$APP_2B_MCU_BIN_PATH" ]] && \
+        if [[ -n "$APP_2B_MCU_BIN_PATH:-" ]]; then
             SOURCE_RPU_APP_BIN_2B="${APP_2B_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+        fi
 
-        [[ -n "$APP_1BB_B2_MCU_BIN_PATH" ]] && \
+        if [[ -n "$APP_1BB_B2_MCU_BIN_PATH:-" ]]; then
             SOURCE_RPU_APP_BIN_1BB2="${APP_1BB_B2_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+        fi
 
-        [[ -n "$APP_2BB_B2_MCU_BIN_PATH" ]] && \
+        if [[ -n "$APP_2BB_B2_MCU_BIN_PATH:-" ]]; then
             SOURCE_RPU_APP_BIN_2BB2="${APP_2BB_B2_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+        fi
 
-        [[ -n "$APP_2BB_B1_SVC_MCU_BIN_PATH" ]] && \
+        if [[ -n "$APP_2BB_B1_SVC_MCU_BIN_PATH:-" ]]; then
             SOURCE_RPU_APP_BIN_2B_B_B1_SVC="${APP_2BB_B1_SVC_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+        fi
 
-        [[ -n "$APP_2BB_B2_SVC_MCU_BIN_PATH" ]] && \
+        if [[ -n "$APP_2BB_B2_SVC_MCU_BIN_PATH:-" ]]; then
             SOURCE_RPU_APP_BIN_2B_B_B2_SVC="${APP_2BB_B2_SVC_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+        fi
 
-        [[ -n "$SBL_MCU_BIN_PATH" ]] && \
+        # ✅ SBL (important)
+        if [[ -n "$SBL_MCU_BIN_PATH:-" ]]; then
             SOURCE_RPU_SBL_BIN="${SBL_MCU_BIN_PATH}/rpu_mpc4_ghsarm_sbl.bin"
-
-        [[ -n "$SBL_MCU_BIN_PATH" ]] && \
             SOURCE_RPU_SBL_PKG="${SBL_MCU_BIN_PATH}/sbl.pkg"
+        fi
     #fi
 
     SOURCE_RPU_APP_RECOVERY_BIN="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_recovery.bin"

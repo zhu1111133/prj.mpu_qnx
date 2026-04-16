@@ -181,6 +181,9 @@ set_conan_profile() {
             ;;
         "cpj_nissan")
             CONAN_PROFILE="cpj_nissan_neutrino_armv8_qcc122_debug"
+            ;;        
+        "cpj_isuzu")
+            CONAN_PROFILE="cpj_isuzu_neutrino_armv8_qcc122_debug"
             ;;
         *)
             CONAN_PROFILE="neutrino_armv8_qcc122_debug"  # default profile

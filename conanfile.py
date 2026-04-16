@@ -93,6 +93,7 @@ class Mpc4MpuConanfile(ConanFile):
                     raise FileNotFoundError("MCU bin versions json not found. Tried:\n  - " + "\n  - ".join(tried))
                 with open(mcu_bin_versions_path, "r") as json_file:
                     version_data = json.load(json_file)
+                    #if customer == "ppj_fvg4":
                     for bin_name in list(version_data['versions'].keys()):
                         mcu_bin_package_name = f"{bin_name}/{version_data['versions'][bin_name]}@{version_data['conan_user']}/{version_data['conan_channel']}"
                         print(f"Adding {mcu_bin_package_name} as Conan dependency")
@@ -143,20 +144,22 @@ class Mpc4MpuConanfile(ConanFile):
             ### MCU bin integration ###
             # integrate MCU binaries
             customer = self.conf.get("user.mpc4_mpu:customer", "")
+
             OPTIONAL_MCU_PKGS = {
-                "app_1b":        "APP_1B_MCU_BIN_PATH",
-                "app_2b":        "APP_2B_MCU_BIN_PATH",
-                "sbl":           "SBL_MCU_BIN_PATH",
-                "app_1bb_b2":    "APP_1BB_B2_MCU_BIN_PATH",
-                "app_2bb_b2":    "APP_2BB_B2_MCU_BIN_PATH",
-                "app_2bb_b1_svc":"APP_2BB_B1_SVC_MCU_BIN_PATH",
-                "app_2bb_b2_svc":"APP_2BB_B2_SVC_MCU_BIN_PATH",
+                "app_1b":         "APP_1B_MCU_BIN_PATH",
+                "app_2b":         "APP_2B_MCU_BIN_PATH",
+                "sbl":            "SBL_MCU_BIN_PATH",
+                "app_1bb_b2":     "APP_1BB_B2_MCU_BIN_PATH",
+                "app_2bb_b2":     "APP_2BB_B2_MCU_BIN_PATH",
+                "app_2bb_b1_svc": "APP_2BB_B1_SVC_MCU_BIN_PATH",
+                "app_2bb_b2_svc": "APP_2BB_B2_SVC_MCU_BIN_PATH",
             }
 
             has_mcu_conan_pkgs = any(
                 f"{customer}_{suffix}" in self.dependencies
                 for suffix in OPTIONAL_MCU_PKGS
             )
+
             with open("mcu_bin_setup.sh", "w") as f:
                 f.write("#!/bin/bash\n")
 
@@ -164,27 +167,17 @@ class Mpc4MpuConanfile(ConanFile):
                     f.write("# Take MCU binaries from Conan packages:\n")
                     f.write('export CONSUME_MCU_BINS_FROM_CONAN="True"\n')
 
-                    
                     for suffix, env_name in OPTIONAL_MCU_PKGS.items():
                         dep_key = f"{customer}_{suffix}"
-                        dep = None
 
                         if dep_key in self.dependencies:
                             dep = self.dependencies[dep_key]
                             f.write(f'export {env_name}="{dep.package_folder}"\n')
                         else:
                             f.write(f"# {dep_key} not present -> {env_name} not set\n")
-
-
-                        if dep is not None:
-                            f.write(f'export {env_name}="{dep.package_folder}"\n')
-                        else:
-
-                            f.write(f"# {dep_key} not present -> {env_name} not set\n")
-
                 else:
-                    f.write("# Take MCU binaries from repository\n")
                     f.write('export CONSUME_MCU_BINS_FROM_CONAN="False"\n')
+
             # customer = self.conf.get("user.mpc4_mpu:customer", "")
             # if customer == "ppj_fvg4":
             #     app_1b_mcu_bin_path = self.dependencies[f"{customer}_app_1b"].package_folder
