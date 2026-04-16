@@ -161,22 +161,6 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
     switch (routineId) {
-    case RID_PROGRAM_DEPENDENCY_CHECK: {
-        // Response data of positive respone message
-        ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        Log_Info(m_paraRef.log) << "Start() Programming Dependency check 0203";
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-
-        auto diagProgramDepedenceCheckAck = m_providerPtr->diagProgramDepedenceCheck(reqData).get(); /*PRQA S 0469 ++*/
-        Vector<UInt8> data{diagProgramDepedenceCheckAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-
-        promise.set_value(operationOutput);
-        Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end 0203";
-        Log_Trace(m_paraRef.log) << toString(data);
-        break;
-    }
     case RID_VERSION_INSTALLATION: {
         // Response data of positive respone message, customer requirement: this step just indicates the file transmiting is successful, the actual security verify and installation will be done in the RID_SOFTWARE_INSTALL_PROGRESS_CHECK, so here we will just return installation start ack with successful indication, and the payload is 0x00.
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
