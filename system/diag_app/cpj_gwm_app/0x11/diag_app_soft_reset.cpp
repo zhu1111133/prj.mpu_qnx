@@ -45,22 +45,21 @@ ara::core::Future<void> EcuResetSoftResetHandler::EnableRapidShutdown( bool enab
     return promise.get_future();
 }
 
-ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
-                                                           const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
+ara::core::Future<void> EcuResetSoftResetHandler::RequestReset(
+    ara::diag::ResetRequestType resetType,
+    ara::core::Optional<uint8_t> id,
+    const ara::diag::MetaInfo& metaInfo,
+    ara::diag::CancellationHandler cancellationHandler)
 {
     std::cout << "[INFO] EcuResetSoftResetHandler::RequestReset called, resetType: "
               << static_cast<uint32_t>(resetType) << ", id: ";
 
     std::ignore = id;
-
-
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
 
     ara::core::Promise<void, ara::core::ErrorCode> promise;
-    
 
-      
     // UDS ECU Reset request (SID + subfunction)
     std::vector<uint8_t> request_msg;
     request_msg.push_back(SID_ECU_RESET); // Service ID for ECU Reset
