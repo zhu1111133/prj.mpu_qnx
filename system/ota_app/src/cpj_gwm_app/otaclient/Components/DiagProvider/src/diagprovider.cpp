@@ -563,8 +563,8 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingUploadData(const
             }
             uDS_36_TransmittingDataAck.transferResponseParameterRecord = std::move(readData);
             uDS_36_TransmittingDataAck.blockSequenceCounter = udsTransmittingdata.blockSequenceCounter;
-            Log_Info(m_paraRef.log) << "Handler 0x36 request success: blockCounter=" << (int)udsTransmittingdata.blockSequenceCounter
-                        << ", file=" << filePath << ", dataLen=" << uDS_36_TransmittingDataAck.transferResponseParameterRecord.size() << std::endl;
+            // Log_Info(m_paraRef.log) << "Handler 0x36 request success: blockCounter=" << (int)udsTransmittingdata.blockSequenceCounter
+                        // << ", file=" << filePath << ", dataLen=" << uDS_36_TransmittingDataAck.transferResponseParameterRecord.size() << std::endl;
         }
         else {
             Log_Error(m_paraRef.log) << "handlerDiagTransmittingData: upload data sequence is not correct or reset counter overflow!"<<(int)udsTransmittingdata.blockSequenceCounter;
