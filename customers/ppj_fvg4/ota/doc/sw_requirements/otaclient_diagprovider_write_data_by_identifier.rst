@@ -24,9 +24,9 @@ The following chapter describes all requirements for `OTA dia write data by iden
 .. req-sw:: write data by identifier service of Fingerprint DID F184
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_WDBI_01
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -50,9 +50,9 @@ The following chapter describes all requirements for `OTA dia write data by iden
 .. req-sw:: write data by identifier service - invalid length
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_WDBI_02
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -75,9 +75,9 @@ The following chapter describes all requirements for `OTA dia write data by iden
 .. req-sw:: write data by identifier service - Request out of range
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_WDBI_03
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted

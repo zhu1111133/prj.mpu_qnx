@@ -26,9 +26,9 @@ The following chapter describes all requirements for `OTA dia routine control se
 .. req-sw:: RoutineControl service for programming dependency check
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_01
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
@@ -60,9 +60,9 @@ The following chapter describes all requirements for `OTA dia routine control se
 .. req-sw:: RoutineControl service for programming dependency check vehicle status fail
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_01_1
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544, CB_276532
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
@@ -93,9 +93,9 @@ The following chapter describes all requirements for `OTA dia routine control se
 .. req-sw:: RoutineControl service for programming dependency check programming counter fail
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_01_2
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
@@ -127,9 +127,9 @@ The following chapter describes all requirements for `OTA dia routine control se
 .. req-sw:: RoutineControl service for software install
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_02
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
@@ -162,9 +162,9 @@ The following chapter describes all requirements for `OTA dia routine control se
 .. req-sw:: RoutineControl service for software install Signature verification fail
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_02_1
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544, CB_276531
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
@@ -197,9 +197,9 @@ The following chapter describes all requirements for `OTA dia routine control se
 .. req-sw:: RoutineControl service for diagnostics NRC - Invalid subfunction
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_03
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
@@ -224,9 +224,9 @@ The following chapter describes all requirements for `OTA dia routine control se
 .. req-sw:: RoutineControl service for diagnostics NRC - Invalid message length
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_04
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
@@ -250,9 +250,9 @@ The following chapter describes all requirements for `OTA dia routine control se
 .. req-sw:: RoutineControl service for diagnostics NRC - Request out of range
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_05
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
@@ -275,9 +275,9 @@ The following chapter describes all requirements for `OTA dia routine control se
 .. req-sw:: RoutineControl service for partition switch
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_06
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276526, CB_276534, CB_276537
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
@@ -323,9 +323,9 @@ The following chapter describes all requirements for `OTA dia routine control se
 .. req-sw:: RoutineControl service for prevent partition switch after SW install
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_07
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276534
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
