@@ -161,38 +161,6 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
     switch (routineId) {
-    case RID_SECURITY_SIGNATURE_VERIFY: {
-        // Response data of positive respone message
-        ara::diag::GenericRoutine::OperationOutput operationOutput{};
-              
-        Log_Info(m_paraRef.log) << "Start() Security signature verify begin";
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-
-        const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
-        if(SecureBootMode == 0U)
-        {
-            Log_Warn(m_paraRef.log) << "Device is in non-secure boot mode, skip signature verify and return success.";
-            RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
-            Vector<UInt8> data{riddd02SigVerify.getPayload()};
-            operationOutput.responseData.assign(data.begin(), data.end());
-            promise.set_value(operationOutput);
-            Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
-            Log_Trace(m_paraRef.log) << toString(data);
-            break;
-        } else {
-            Log_Info(m_paraRef.log) << "Device is in secure boot mode, start signature verify.";
-            // Temporary solution, since we don't have verify function ready, we will return success, and will update later once we have the function ready.
-            RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
-            Vector<UInt8> data{riddd02SigVerify.getPayload()};
-            operationOutput.responseData.assign(data.begin(), data.end());
-            promise.set_value(operationOutput);
-            Log_Warn(m_paraRef.log) << "Start() Security signature verify end";
-            Log_Trace(m_paraRef.log) << toString(data);
-            break;
-        }
-
-    }
     case RID_VERSION_INSTALLATION: {
         // Response data of positive respone message, customer requirement: this step just indicates the file transmiting is successful, the actual security verify and installation will be done in the RID_SOFTWARE_INSTALL_PROGRESS_CHECK, so here we will just return installation start ack with successful indication, and the payload is 0x00.
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
