@@ -6,7 +6,7 @@ DiagProvider Software Requirements
 The following chapter describes all requirements for `diagprovider`.
 
 .. req-sw:: Functionality of diagprovider - diagnostic service handing
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIAGPROVIDER_01
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIAGPROVIDER_01
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No
@@ -19,7 +19,7 @@ The following chapter describes all requirements for `diagprovider`.
    The software shall handle and give positive or negative response once ECU received the diagnostic service which defined by customer reprogramming requirement.
 
 .. req-sw:: Functionality of diagprovider - diagnostic reprogramming sequence
-   :id: REQ_SW_FV_IF_OTA_OTACLIENT_DIAGPROVIDER_02
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIAGPROVIDER_02
    :da_safety_integrity: QM
    :derives:
    :da_general_comment: No

@@ -161,8 +161,6 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagInstallationProgressandResultObtainingInd, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagUpgradeStart,
                           std::bind(&DiagProvider::diagVersionInstallationRes, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kDiagVerifyCheck,
-                          std::bind(&DiagProvider::diagSecuritySignatureVerifyRes, this, std::placeholders::_1));
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
     registerEventCallback(MsgId::kDiagGetActiveBootChain,
@@ -782,69 +780,6 @@ void DiagProvider::diagInstallationProgressandResultObtainingInd(Message& msg)
 }
 // PRQA S 4117    ++ // Auto-added QAC suppression
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-Future<RID_DD02_SecuritySignatureVerifyStartAck> DiagProvider::diagSecuritySignatureVerify(const Vector<UInt8>& payload)
-{
-    RID_DD02_SecuritySignatureVerifyStart ridDd02SecuritySignatureVerifyStart{};
-    std::ignore = ridDd02SecuritySignatureVerifyStart.deserialzeMsg(payload);
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-    Log_Debug(m_paraRef.log) << "diagSecuritySignatureVerify";
-
-    Promise<RID_DD02_SecuritySignatureVerifyStartAck> p;
-    Future<RID_DD02_SecuritySignatureVerifyStartAck> f = p.get_future();
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-
-    Vector<UInt8> securitySignatureValue{ridDd02SecuritySignatureVerifyStart.securitySignatureValue.begin(), ridDd02SecuritySignatureVerifyStart.securitySignatureValue.end()};
-    auto msgPtr = std::make_unique<DiagVerifyReq>(securitySignatureValue);
-
-    const SeqId id = m_event.setMsgId(*msgPtr.get());
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-    safeMapEmplace(id, std::move(p));
-    m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-    f.wait();
-
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-    return f;
-}
-
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-void DiagProvider::diagSecuritySignatureVerifyRes(Message& msg)
-{
-    STUB;
-    if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagVerifyRes* const diagVerifyRes = dynamic_cast<DiagVerifyRes*>(&msg);
-        if (diagVerifyRes != nullptr) {
-            RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType type{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
-            if (!diagVerifyRes->getVerifyResult()) {
-                type = RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::OEMSignatureFails;
-            }
-
-            const RID_DD02_SecuritySignatureVerifyStartAck dd02SecuritySignatureVerifyStartAck{type};
-            auto pr = safeMapAt(msg.getSeqId());
-            //Promise<RID_DD02_SecuritySignatureVerifyStartAck>* const p = pr.get<Promise<RID_DD02_SecuritySignatureVerifyStartAck>>();
-            auto* const p = &ara::core::get<ara::core::Promise<RID_DD02_SecuritySignatureVerifyStartAck, ara::core::ErrorCode>>(pr);  
-            if (nullptr != p) {
-                p->set_value(dd02SecuritySignatureVerifyStartAck);
-                safeMapErase(msg.getSeqId());
-            }
-            else {
-                Log_Error(m_paraRef.log) << "This error will block the Response";
-            }
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not DiagVerifyRes msg";
-        }
-    }
-    else {
-        Log_Error(m_paraRef.log) << "msg error";
-    }
-}  // namespace otaclient
-
 // coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release.
 Future<SecurityVerifyStartAck> DiagProvider::diagSecurityVerify()
 {
@@ -864,7 +799,8 @@ Future<SecurityVerifyStartAck> DiagProvider::diagSecurityVerify()
 // PRQA S 5003    ++ // Auto-added QAC suppression
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
-    f.wait();
+    // Do NOT wait here, result arrives asynchronously via diagSecurityVerifyRes callback
+    //f.wait();
 
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
@@ -893,6 +829,15 @@ void DiagProvider::diagSecurityVerifyRes(Message& msg)
             }
             else {
                 Log_Error(m_paraRef.log) << "This error will block the Response";
+            }
+            // Async chain: after security verify completes, trigger or abort installation
+            if (type == SecurityVerifyStartAck::IndicatesType::Successful) {
+                Log_Warn(m_paraRef.log) << "diagSecurityVerifyRes: success, triggering async installation";
+                std::ignore = diagVersionInstallation(m_pendingInstallPayload);
+            } else {
+                Log_Error(m_paraRef.log) << "diagSecurityVerifyRes: security verify failed, marking progress 0xFF";
+                m_installProgress = 0xFFU;
+                m_installStatus = DiagGetResultInd::DiagGetResultDef::kVerifyFailed;
             }
         }
         else {

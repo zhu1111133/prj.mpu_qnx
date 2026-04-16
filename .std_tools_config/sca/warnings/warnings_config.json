@@ -204,7 +204,7 @@
        "COMPILER_REPORT_DIR": "build/cpj_chery_e0va/warnings/full",
        "EXPORT_FORMATS": "all",
        "HELPER_LOGS_PATH": "build/cpj_chery_e0va/warnings/warnings_report/",
-        "CODEOWNERS_FILE": "CODEOWNERS",
+       "CODEOWNERS_FILE": "CODEOWNERS",
        "MAPPING_COLUMN" : "File path",
        "EXCLUDE_PATH_REGEXP": [
        ]

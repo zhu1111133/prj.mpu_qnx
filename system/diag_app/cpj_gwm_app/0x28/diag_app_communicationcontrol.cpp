@@ -37,11 +37,11 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
     std::ignore = cancellation_handler;
 
     ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
-    std::vector<uint8_t> request_msg;
-       request_msg.push_back(sid); 
-    for (size_t i = 0; i < request_data.size(); ++i) {
-       request_msg.push_back(request_data[i]);
-    }
+    // std::vector<uint8_t> request_msg;
+    //    request_msg.push_back(sid); 
+    // for (size_t i = 0; i < request_data.size(); ++i) {
+    //    request_msg.push_back(request_data[i]);
+    // }
    
 
     // std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 

@@ -40,7 +40,6 @@ constexpr UInt8 SID_RID_31 = 0x31;
 constexpr UInt8 SID_RID_31_ACK = 0x71;
 // RoutineControl
 constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0x0203;
-constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0xDD02;
 constexpr UInt16 RID_VERSION_INSTALLATION = 0xFF12;
 constexpr UInt16 RID_SOFTWARE_INSTALL_PROGRESS_CHECK = 0xFF13;
 constexpr UInt16 RID_SOFTWARE_INSTALL_STATUS_CHECK = 0xFF14;
@@ -158,7 +157,6 @@ public:
     {
         Successful = 0x00,
         Failure = 0x01,
-        SignatureVerifyResult_FAIL = 0x02
     };
     explicit RID_FF12_VersionInstallationStartAck(IndicatesType indicates)
         : RID_MessageBaseStartAck{RID_VERSION_INSTALLATION}
@@ -356,71 +354,6 @@ public:
         return UDSMessage::getPayload();
     }
     IndicatesType m_indicateStatus{IndicatesType::Successful};
-};
-
-class RID_DD02_SecuritySignatureVerifyStart : public RID_MessageBaseStart
-{
-public:
-    RID_DD02_SecuritySignatureVerifyStart()
-        : RID_MessageBaseStart{RID_SECURITY_SIGNATURE_VERIFY}
-    {
-    }
-
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-    Vector<UInt8> serialzeMsg() override
-    {
-        std::ignore = setValue(m_sid);
-        std::ignore = setValue(m_start);
-        std::ignore = setValue(m_rid);
-        std::ignore = setValue(securitySignatureValue);
-        return Serialzers::serialzeMsg();
-    }
-
-protected:
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-    bool parseMsg(const Vector<UInt8>& buffer) override
-    {
-        STUB;
-        Bool bRet = Deserialzers::parseMsg(buffer);
-        bRet = bRet && getValue(securitySignatureValue, buffer.size()); /* PRQA S 3230 EOF #RB_DEVIATION_PJ-W3_qacpp_3230 */
-        return bRet;
-    }
-
-public:
-    Vector<UInt8> securitySignatureValue{};
-};
-
-class RID_DD02_SecuritySignatureVerifyStartAck : public RID_MessageBaseStartAck
-{
-public:
-    enum class IndicatesType : UInt8
-    {
-        Successful = 0x00,
-        SupplierSignatureFails = 0x01,
-        OEMSignatureFails = 0x02,
-        KeysDoNotExist = 0x03,
-    };
-
-    explicit RID_DD02_SecuritySignatureVerifyStartAck(IndicatesType indicates)
-        : RID_MessageBaseStartAck{RID_SECURITY_SIGNATURE_VERIFY}
-        , m_indicates{indicates}
-    {
-    }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-    Vector<UInt8> serialzeMsg() override
-    {
-        std::ignore = setValue(m_indicates);
-        return Serialzers::serialzeMsg();
-    }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-    Vector<UInt8> getPayload() override
-    {
-        std::ignore = setValue(m_indicates);
-        return UDSMessage::getPayload();
-    }
-
-private:
-    IndicatesType m_indicates{IndicatesType::Successful};
 };
 
 class RID_0203_ProgramDepedenceCheckStart : public RID_MessageBaseStart
