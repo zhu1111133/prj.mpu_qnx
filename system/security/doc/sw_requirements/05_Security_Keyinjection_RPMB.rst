@@ -197,7 +197,7 @@ Replay Protected Memory Block
 .. req-sw:: RPMB Partition Usage for Security Data Storage
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_01
    :da_safety_integrity: QM
-   :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407, CB_507493, CB_507491, CB_276459, CB_507503, CB_507466
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
@@ -231,14 +231,15 @@ Replay Protected Memory Block
 .. req-sw:: RPMB Data Encryption
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_03
    :da_safety_integrity: QM
-   :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407, CB_507463
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
    :da_security_relevance: YES
    :da_status: Submitted
    :da_test_platform: Review
-   :da_verification_criteria: Code review - verify that keys written to RPMB secure storage is encrypted using AES CBC-256 mode before being written to the partition.
+   :da_verification_criteria: 1. Code review - verify that keys written to RPMB secure storage is encrypted using AES CBC-256 mode before being written to the partition. 
+                              2. Verify that the implementation adheres to MISRA C/C++ coding rules and is free of static analysis defects (Coverity/QAC).
    :da_cfr_index: Low
    :da_req_category: REQ
 
@@ -247,7 +248,7 @@ Replay Protected Memory Block
 .. req-sw:: RPMB Data Integrity
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_04
    :da_safety_integrity: QM
-   :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_276407, CB_507503, CB_507467
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
@@ -263,7 +264,7 @@ Replay Protected Memory Block
 .. req-sw:: RPMB Secure Storage Path Convention
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_05
    :da_safety_integrity: QM
-   :derives: CB_507473
+   :derives: CB_507473, CB_507493, CB_507491, CB_276459, CB_507503
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR.
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
@@ -352,7 +353,7 @@ Functional Behaviour
 .. req-sw:: Subfunction 01 — Key Injection Initialisation
    :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_10
    :da_safety_integrity: QM
-   :derives: CB_507472, CB_507471, CB_276406, CB_507473
+   :derives: CB_507472, CB_507471, CB_276406, CB_507473, CB_507466, CB_507467
    :da_general_comment: Reviewed by NJN6KOR, DBE6KOR and VMT2KOR
    :da_safety_relevance: NO
    :da_feature_name: PDS_MPC4_ECUPersistentDataStorage_FNID_1283
@@ -360,7 +361,7 @@ Functional Behaviour
    :da_status: Submitted
    :da_test_platform: BSW_HoL, Debugger_SoL
    :da_verification_criteria: 1. Send UDS command 31| 01| F1EC| KeyPayload service to inject the key 71| 01| F1EC| 32| 00 is received as response.
-                              2. Unit test InitKeyInjection function.
+                              1. Unit test InitKeyInjection function.
    :da_cfr_index: Low
    :da_req_category: REQ
 

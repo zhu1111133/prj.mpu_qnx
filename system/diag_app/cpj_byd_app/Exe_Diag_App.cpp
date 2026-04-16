@@ -13,6 +13,7 @@
 #include "diag_app_hard_reset.h"
 #include "diag_app_soft_reset.h"
 #include "diag_app_secure_access.h"
+#include "diag_app_routine_control.h"
 #include "diag_app_reportsupportdtc.h"
 #include "diag_app_cleardtc.h"
 #include "diag_app_communicationcontrol.h"
@@ -648,7 +649,7 @@ namespace Executable
             printf("[INFO] App constructor called\n");   
         }
         
-        void Init() const
+        void Init()
         {
             printf("[INFO] Initializing application\n");
             mMyReadWrite.Offer();
@@ -660,6 +661,15 @@ namespace Executable
             mGenericClearDtcUdsServiceAppl.Offer();
             mGenericCommunicationControlUdsServiceAppl.Offer();
             mGenericControlDtcSettingUdsServiceAppl.Offer();
+
+            auto CheckProgrammingPreconditionsPtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine0203"));
+            m_diagCustomerRidVector.push_back(std::move(CheckProgrammingPreconditionsPtr));
+
+            for (auto& diagCustomerRid : m_diagCustomerRidVector)
+            {
+                std::ignore = diagCustomerRid->Offer();
+            }
+
             printf("[INFO] Service offered\n");
         }
 
@@ -673,6 +683,7 @@ namespace Executable
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         diagapp::EcuResetSoftResetHandler mEcuResetHandlerSoft;
 		ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
+        std::vector<diagapp::DiagCustomerRid::Ptr> m_diagCustomerRidVector{};
         diagapp::GenericReadDtcUdsServiceAppl mGenericReadDtcUdsServiceAppl;
         diagapp::GenericClearDtcUdsServiceAppl mGenericClearDtcUdsServiceAppl;
         diagapp::GenericCommunicationControlUdsServiceAppl mGenericCommunicationControlUdsServiceAppl;
