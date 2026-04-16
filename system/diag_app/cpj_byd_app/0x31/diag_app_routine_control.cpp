@@ -17,7 +17,7 @@ bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_msg,
                                    std::vector<uint8_t>& response_msg,
                                    ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode>& promise)
 {
-    const int result = ipc_request_response(request_msg, response_msg);
+    const std::int32_t result = ipc_request_response(request_msg, response_msg);
     if (result != 0)
     {
         std::cout << "ipc_request_response:" << result << std::endl;
@@ -41,7 +41,7 @@ bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_msg,
     }
 
     uint8_t txid = response_msg[ARRAY_INDEX_1];
-    std::cout << "[INFO] response_msg 1: " << static_cast<int>(txid) << std::endl;
+    std::cout << "[INFO] response_msg 1: " << static_cast<std::int32_t>(txid) << std::endl;
 
     const auto poll_start_time = std::chrono::high_resolution_clock::now();
     while (response_msg[ARRAY_INDEX_0] == NRC_78)
@@ -63,11 +63,11 @@ bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_msg,
         poll_msg.push_back(txid);
 
         response_msg.resize(MAX_RESP_BUFFER_SIZE);
-        const int poll_result = ipc_request_response(poll_msg, response_msg);
+        const std::int32_t poll_result = ipc_request_response(poll_msg, response_msg);
         if (poll_result != 0)
         {
             std::cout << "[INFO] ipc_request_response:" << poll_result << std::endl;
-            std::cout << "[INFO] response_msg 1: " << static_cast<int>(response_msg[ARRAY_INDEX_1]) << std::endl;
+            std::cout << "[INFO] response_msg 1: " << static_cast<std::int32_t>(response_msg[ARRAY_INDEX_1]) << std::endl;
         }
 
         if (poll_result <= 0 || response_msg.empty())
@@ -96,20 +96,20 @@ bool SetPositiveResponse(std::vector<uint8_t>& response_msg,
     }
 
     ara::diag::GenericRoutine::OperationOutput operationOutput{};
-    operationOutput.responseData.assign(response_msg.begin() + ARRAY_INDEX_2,
-                                        response_msg.begin() + ARRAY_INDEX_2 + payloadLen);
+    operationOutput.responseData.assign(&response_msg[diagapp::ARRAY_INDEX_2], &response_msg[diagapp::ARRAY_INDEX_2 + payloadLen]);
+
     promise.set_value(operationOutput);
     return true;
 }
 
-DiagCustomerRid::DiagCustomerRid(ara::core::InstanceSpecifier insSpecifier)
-    : ara::diag::GenericRoutine{std::move(insSpecifier)}
+DiagCustomerRid::DiagCustomerRid(const ara::core::InstanceSpecifier& insSpecifier)
+    : ara::diag::GenericRoutine{insSpecifier}
 {
     std::cout << "[INFO] DiagCustomerRid constructor called" << std::endl;
 }
 
 ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
-DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
+DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler) // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
 {
     std::cout << "Start() rid is: " << routineId << std::endl;
 
@@ -120,10 +120,7 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode> promise;
 
-    uint8_t reqDataLen = 0U;
-    uint8_t resDataLen = 0U;
-
-    switch (routineId)
+    switch (routineId) /* PRQA S 4018 # Intentional RID dispatch table style. Current release supports only RID 0x0203; default branch enforces UDS NRC 0x31 for unsupported RIDs. switch is kept for maintainability and straightforward extension when additional RID handlers are added.  */
     {
         case RID_0203:
         {
@@ -140,7 +137,7 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             request_msg.push_back(static_cast<uint8_t>(routineId & G_CONST_MASK_VALUE));
 
             std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-            const int result = ipc_request_response(request_msg, response_msg);
+            const std::int32_t result = ipc_request_response(request_msg, response_msg);
             if (result != 0)
             {
                 std::cout << "ipc_request_response:" << result << std::endl;
@@ -166,7 +163,7 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 }
 
 ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
-DiagCustomerRid::Stop(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
+DiagCustomerRid::Stop(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler) // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
 {
     std::cout << "Stop() rid is: " << routineId << std::endl;
 
@@ -177,18 +174,12 @@ DiagCustomerRid::Stop(std::uint16_t routineId, ara::core::Span<const std::uint8_
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode> promise;
 
-    switch (routineId)
-    {
-        default:
-        {
-            break;
-        }
-    }
+    std::ignore = routineId;
     return promise.get_future();
 }
 
 ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
-DiagCustomerRid::RequestResults(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
+DiagCustomerRid::RequestResults(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler) // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
 {
     std::cout << "RequestResults() rid is: " << routineId << std::endl;
 
@@ -199,13 +190,7 @@ DiagCustomerRid::RequestResults(std::uint16_t routineId, ara::core::Span<const s
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode> promise;
 
-    switch (routineId)
-    {
-        default:
-        {
-            break;
-        }
-    }
+    std::ignore = routineId;
     return promise.get_future();
 }
 

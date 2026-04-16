@@ -17,7 +17,7 @@ public:
 
     DiagCustomerRid() = delete;
     /// Explicit parameterized constructor
-    DiagCustomerRid(ara::core::InstanceSpecifier insSpecifier);
+    DiagCustomerRid(const ara::core::InstanceSpecifier& insSpecifier);
 
     /// Copy Semantics
     DiagCustomerRid(const DiagCustomerRid&) = delete;
@@ -33,13 +33,13 @@ public:
     ~DiagCustomerRid() override = default; /*PRQA S 0204 EOF*/
 
     ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
-    Start(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler) override;
+    Start(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler) override; // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
 
     ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
-    Stop(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler) override;
+    Stop(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler) override; // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
 
     ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
-    RequestResults(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler) override;
+    RequestResults(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler) override; // PRQA S 2008 # this function parameter is defined by VRTE code gen, can't modify
 
 private:
 };
