@@ -25,3 +25,4 @@ Software Requirements Summary
     06_DAC.rst
     07_ASLR.rst
     08_Keyimage.rst
+    09_Security_FCH.rst
