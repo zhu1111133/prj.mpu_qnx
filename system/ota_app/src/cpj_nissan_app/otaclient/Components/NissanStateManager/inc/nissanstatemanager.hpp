@@ -153,6 +153,9 @@ private:
     void notifyStatusChange(DiagGetResultInd::DiagGetResultDef status, int progress);
     void setInstallStatusCallback(StatusCallback callback);
 
+    void startVehicleConditionMonitor();
+    void vehicleConditionMonitorThread();
+
     /* state handler */
     void idleHandler();
     void installationInProgressHandler();
@@ -199,6 +202,9 @@ private:
     // Thread control
     std::thread m_installMonitorThread;
     std::atomic<bool> m_monitorRunning{false};
+
+    std::thread m_vehicleMonitorThread;
+    std::atomic<bool> m_vehicleMonitorRunning{false};
     std::mutex m_statusMutex;
     std::condition_variable m_statusCV;
     

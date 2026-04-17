@@ -142,6 +142,7 @@ public:
 
     Future<RID_02A2_SwitchAbBank_StartAck> diagRid02A2SwitchAbBankStart(const Vector<UInt8>& payload);
     void diagRid02A2SwitchAbBankRes(Message& msg);
+    void diagNissanSwitchRequestCallback(Message& msg);
 
     Future<RID_FF06_SelfCheck_StartAck> diagRidFF06SelfCheckStart(const Vector<UInt8>& payload);
     void diagRidFF06SelfCheckRes(const Message& msg);
@@ -193,6 +194,7 @@ private:
     DiagFOTAStatus::DiagFOTAStatusDef m_DiagProviderFOTAStatus{DiagFOTAStatus::DiagFOTAStatusDef::kIdle};
     UInt8 m_DiagSession = 0x01;
     Bool m_forceIdleByRid02A4{false};
+    UInt8 m_pendingSwitchBankValue{0};
 
 private:
     std::shared_ptr<DiagHandlerBase> m_diagHandler{nullptr};

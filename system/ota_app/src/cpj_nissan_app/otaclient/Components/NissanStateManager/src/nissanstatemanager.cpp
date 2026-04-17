@@ -549,14 +549,48 @@ void NissanStateMachine::vehicleConditionCheckHandler()
     if (true == checkVehicleCondition()) {
         handleEvent(NissanEvent::kVehicleConditionMet);
     } else {
-        handleEvent(NissanEvent::kVehicleConditionNotMet);
+        // Stay in kVehicleConditionCheckInProgress; kVehicleConditionNotMet is only valid from kReadyForActivation.
+        // The readyForActivation monitor or next retry will re-check.
+        Log_Warn(m_paraRef.log) << "Vehicle condition not met, staying in kVehicleConditionCheckInProgress.";
     }
 }
 
 void NissanStateMachine::readyForActivationHandler()
 {
     Log_Info(m_paraRef.log) << "state change to kReadyForActivation.";
+    // Start cyclic monitoring: when vehicle condition degrades, transition back to kVehicleConditionCheckInProgress
+    startVehicleConditionMonitor();
+}
 
+void NissanStateMachine::startVehicleConditionMonitor()
+{
+    if (m_vehicleMonitorRunning) {
+        Log_Warn(m_paraRef.log) << "Vehicle condition monitor is already running.";
+        return;
+    }
+    m_vehicleMonitorRunning = true;
+    m_vehicleMonitorThread = std::thread(&NissanStateMachine::vehicleConditionMonitorThread, this);
+    m_vehicleMonitorThread.detach();
+}
+
+void NissanStateMachine::vehicleConditionMonitorThread()
+{
+    Log_Info(m_paraRef.log) << "Vehicle condition monitor thread started.";
+    while (m_vehicleMonitorRunning && m_currentState == NissanState::kReadyForActivation) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(1000));
+        if (m_currentState != NissanState::kReadyForActivation) {
+            break;
+        }
+        if (!checkVehicleCondition()) {
+            Log_Info(m_paraRef.log) << "Vehicle condition degraded in kReadyForActivation, transitioning back.";
+            handleEvent(NissanEvent::kVehicleConditionNotMet);
+            // Notify DiagProvider of the state change so its cache stays in sync
+            m_event.sendEvent(EventId::EventDiagProvider, std::make_unique<GetNissanStateRes>(m_currentState));
+            break;
+        }
+    }
+    m_vehicleMonitorRunning = false;
+    Log_Info(m_paraRef.log) << "Vehicle condition monitor thread stopped.";
 }
 
 void NissanStateMachine::switchInProgressHandler()
