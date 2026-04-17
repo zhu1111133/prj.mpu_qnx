@@ -1,5 +1,0 @@
-[search=/home/tor6hc/.conan2/p/qnx_b3f21a67855a22/p/qos802/target/qnx/aarch64le:/home/tor6hc/.conan2/p/qnx_b3f21a67855a22/p/qos802/target/qnx/aarch64le/boot/sys:/home/tor6hc/.conan2/p/qnx_b3f21a67855a22/p/qos802/target/qnx:.]
-[num_sectors=*80]
-[+dupignore]
-/.boot/qnx_sdp.ifs=output/ifs.bin
-[+optional]

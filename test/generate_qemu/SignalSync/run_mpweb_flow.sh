@@ -3,18 +3,21 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKEND_DIR="${SCRIPT_DIR}/MPWebServerPkg"
-APP_DIR="${SCRIPT_DIR}/mpc4/MPWebApp_C++"
+APP_DIR="${SCRIPT_DIR}/MPWebApp/bin"
 
 cd "${BACKEND_DIR}"
 
 if [ ! -d .venv ]; then
     python3 -m venv .venv && .venv/bin/pip install "uvicorn[standard]"
+    chmod -R +x .
 else
     echo ".venv already exists, skipping setup"
 fi
-
+############## STOP SERVICES ##############
 bash ./start_backend.sh
-chmod -R +x .
 
 cd "${APP_DIR}"
-./build/Debug/bin/MPWebAppTest
+./MPWebAppTest
+############## STOP SERVICES ##############
+cd "${BACKEND_DIR}"
+bash ./stop.sh
