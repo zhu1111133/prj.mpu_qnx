@@ -11,6 +11,8 @@
 #undef protected
 #undef private
 
+#include "otaclient_cmdline.hpp"
+
 #include "gtest/gtest.h"
 
 using namespace bosch::bsw;
@@ -19,6 +21,7 @@ using namespace bosch::bsw::otaclient;
 class DiagProviderTest : public ::testing::Test {
 protected:
     void SetUp() override {
+        stubResetSecurebootResult();
         m_log = std::make_shared<swupdate::log::Logger>();
         m_per = std::make_shared<swupdate::per::Persistence>();
         m_per2 = std::make_shared<swupdate::per::Persistence>();
@@ -262,6 +265,33 @@ TEST_F(DiagProviderTest, DiagProgramDepedenceCheck_ReturnsFuture) {
 TEST_F(DiagProviderTest, DiagVersionInstallation_ReturnsFuture) {
     Vector<UInt8> payload{};
     auto f = m_provider->diagVersionInstallation(payload);
+    EXPECT_NO_THROW(f.get());
+}
+
+TEST_F(DiagProviderTest, DiagVersionInstallation_WhenSecurebootDisabledParseSuccess_ReturnsFuture) {
+    stubSetSecurebootResult(false, CmdlineParseError::Success);
+
+    Vector<UInt8> payload{};
+    auto f = m_provider->diagVersionInstallation(payload);
+
+    EXPECT_NO_THROW(f.get());
+}
+
+TEST_F(DiagProviderTest, DiagVersionInstallation_WhenSecurebootDisabledParseOpenFailed_ReturnsFuture) {
+    stubSetSecurebootResult(false, CmdlineParseError::OpenFailed);
+
+    Vector<UInt8> payload{};
+    auto f = m_provider->diagVersionInstallation(payload);
+
+    EXPECT_NO_THROW(f.get());
+}
+
+TEST_F(DiagProviderTest, DiagVersionInstallation_WhenSecurebootEnabled_ReturnsFuture) {
+    stubSetSecurebootResult(true, CmdlineParseError::Success);
+
+    Vector<UInt8> payload{};
+    auto f = m_provider->diagVersionInstallation(payload);
+
     EXPECT_NO_THROW(f.get());
 }
 

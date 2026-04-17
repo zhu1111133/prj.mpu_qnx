@@ -313,7 +313,7 @@ jobs:
           else
             # Determine Artifactory path
             BRANCH_NAME="${GITHUB_REF#refs/heads/}"
-            REPO_NAME="${GITHUB_REPOSITORY##*/}"
+            REPO_NAME="prj.mpc4_qnx"
             echo "🌱 Current branch name - $BRANCH_NAME"
             if [[ "$BRANCH_NAME" == "develop" || "$GITHUB_EVENT_NAME" == "schedule" ]]; then
               ARTIFACT_PATH="mpc4-generic-develop-local/$REPO_NAME/docs-as-code/$VARIANT_NAME/develop/"

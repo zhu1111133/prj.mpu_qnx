@@ -277,7 +277,7 @@ variants:
     compiler_warnings:
       datastore_path: .std_tools_config/sca/warnings/warnings_config.json
       datastore_target_full: cpj_chery_e0va_full
-      datastore_target_diff: cpj_chery_e0va_full
+      datastore_target_diff: cpj_chery_e0va_diff
       artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
       artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/cpj_chery_e0va/compiler_warning/baseline/
       local_baseline_folder: build/cpj_chery_e0va/warnings/baseline

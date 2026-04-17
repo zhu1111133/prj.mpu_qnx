@@ -41,19 +41,14 @@ parameters:
 - name: ARTIFACTORY_UPLOAD
   type: boolean
   default: false
+- name: RELEASE_VERSION
+  type: string
+  default: "none"
 
 steps:
 
   - ${{ if ne(parameters.VARIANT.doxygen.setup_env, 'none') }}:
     - template: ${{ parameters.VARIANT.doxygen.setup_env }}
-
-  - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
-    - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_release_artifacts.yml
-      parameters:
-        USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
-        VARIANT: ${{ parameters.VARIANT }}
-        ARTIFACTORY_UPLOAD: ${{ parameters.ARTIFACTORY_UPLOAD }}
-        USE_BUILD_ARTIFACTS: ${{ parameters.USE_BUILD_ARTIFACTS }}
 
   - bash: |
       set -exo pipefail
@@ -90,8 +85,19 @@ steps:
       path: $(Build.ArtifactStagingDirectory)/${{parameters.DOXYGEN_VARIANT}}
       publish_on_fail: true
 
-  - ${{ if eq(parameters.VARIANT.doxygen.artifactory_upload, true) }}:
+  - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
+    - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_release_artifacts.yml
+      parameters:
+        USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+        VARIANT: ${{ parameters.VARIANT }}
+        ARTIFACTORY_UPLOAD: ${{ parameters.ARTIFACTORY_UPLOAD }}
+        USE_BUILD_ARTIFACTS: ${{ parameters.USE_BUILD_ARTIFACTS }}
+        RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
+
     - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts_to_artifactory.yml
       parameters:
-        source_file_pattern: "${{ parameters.DOXYGEN_VARIANT }}/**"
-        target_repo_path: $(artifactory_dev_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/doxygen/
+        source_file_pattern: "${{ parameters.DOXYGEN_VARIANT }}/doxygen.tar.gz"
+        ${{ if or(eq(variables['Build.SourceBranch'], 'refs/heads/develop'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/')) }}:
+          target_repo_path: $(artifactory_dev_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/doxygen/
+        ${{ else }}:
+          target_repo_path: $(artifactory_temp_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/doxygen/
