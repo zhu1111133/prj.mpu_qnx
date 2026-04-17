@@ -15,6 +15,10 @@ import click
 import taco
 
 import taco_mpu
+import logging
+import yaml
+
+logger = logging.getLogger(__name__)
 
 
 class DefaultCommandGroup(click.Group):
@@ -79,7 +83,7 @@ def taco_cli(*, version: bool) -> None:
 @click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
 @click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
 @click.option("-p", "--preset", required=True, help="Preset to execute gTest with")
-@click.option("--target", required=False, default="mpc4-mpu-bsw", help="Target/Project/Namespaces for the test execution.")
+@click.option("--target", required=False, default="mpc4-mpu-qnx", help="Target/Project/Namespaces for the test execution.")
 @click.option("--no-upload", required=False, is_flag=True, default=False, help="Filter to use on the dataframe.")
 @click.option("--test-object-version", required=True, default="latest", help="Test object version for the execution.")
 def gtest_command(
@@ -126,10 +130,12 @@ def gtest_command(
 @click.option("-tl", "--test-selection", required=False, help="Path to the test selection file.")
 @click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
 @click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
-def fast_command(
+@click.option("--target", required=False, default="mpc4-mpu-qnx", help="Target/Project/Namespaces for the test execution.")
+def fast_trigger_command(
     test_selection: str | None,
     test_suite: str | None,
     filter_values: str | None,
+    target: str,
 ) -> None:
     """Generate input for fast.
 
@@ -150,6 +156,7 @@ def fast_command(
         test_suite=test_suite,
         filter_str=filter_values,
         is_trigger=True,
+        project=target,
     ).run()
     clean_kafka_files()
 
@@ -158,11 +165,11 @@ def fast_command(
 @click.option("-tl", "--test-selection", required=False, help="Path to the test selection file.")
 @click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
 @click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
-@click.option("--target", required=False, default="mpc4-mcu-bsw", help="Target/Project/Namespaces for the test execution.")
+@click.option("--target", required=False, default="mpc4-mpu-qnx", help="Target/Project/Namespaces for the test execution.")
 @click.option("--artifactory-url", required=False, help="Artifactory URL to fetch the results from.")
 @click.option("--no-upload", required=False, is_flag=True, default=False, help="Disable upload towards Splunk.")
 @click.option("--test-object-version", required=True, default="latest", help="Test object version for the execution.")
-def fast_command(
+def fast_fetch_command(
     test_selection: str | None,
     test_suite: str | None,
     filter_values: str | None,
@@ -210,12 +217,14 @@ def publish_command() -> None:
 @click.option("-tl", "--test-selection", required=False, help="Path to the test selection file.")
 @click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
 @click.option("-f", "--filter-values", required=False, help="Filter to use on the dataframe.")
+@click.option("--target", required=False, default="mpc4-mpu-qnx", help="Target/Project/Namespaces for the test execution.")
 @click.option("--no-upload", required=False, is_flag=True, default=False, help="Filter to use on the dataframe.")
 @click.option("--test-object-version", required=True, default="latest", help="Test object version for the execution.")
 def manual_command(
     test_selection: str | None,
     test_suite: str | None,
     filter_values: str | None,
+    target: str,
     no_upload: bool,
     test_object_version: str | None
 ) -> None:
@@ -238,6 +247,7 @@ def manual_command(
         test_selection=test_selection,
         test_suite=test_suite,
         filter_str=filter_values,
+        project=target,
         test_object_version=test_object_version,
         upload_splunk=False if no_upload else True,
     ).run()
@@ -248,12 +258,14 @@ def manual_command(
 @click.option("-f", "--filter-values", required=True, help="Filter to use on the dataframe.")
 @click.option("-tl", "--test-selection", required=False, help="Path to the test selection file.")
 @click.option("-ts", "--test-suite", required=False, help="Path to the test suite folder.")
+@click.option("--target", required=False, default="mpc4-mpu-qnx", help="Target/Project/Namespaces for the test execution.")
 @click.option("--no-upload", required=False, is_flag=True, default=False, help="Filter to use on the dataframe.")
 @click.option("--test-object-version", required=True, default="latest", help="Test object version for the execution.")
 def update_command(
     filter_values: str | None,
     test_selection: str | None,
     test_suite: str | None,
+    target: str,
     no_upload: bool,
     test_object_version: str | None
 ) -> None:
@@ -274,6 +286,7 @@ def update_command(
         test_selection=test_selection,
         test_suite=test_suite,
         filter_str=filter_values,
+        project=target,
         upload_splunk=False if no_upload else True,
         test_object_version=test_object_version
     ).run()
