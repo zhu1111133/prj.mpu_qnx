@@ -9,7 +9,7 @@ The diagram below illustrates the overall setup for running MPU in QEMU with QNX
 ![Setup Diagram](images/setup.png)
 
 #### What is available and not available:
-* VRTE/QNX available
+* VRTE/QNX/AOS/netcom_test_producer/netcom_test_consumer available
 * APP/Viper (Grey block) can not integration because the repo do not this component
 *  Other (black block) Not available for QEMU
 ## 2.	Prerequisite
@@ -20,14 +20,18 @@ The diagram below illustrates the overall setup for running MPU in QEMU with QNX
 ![Add SDP PATH for QNX toolkit extension](images/SDP_PATH.png)
 
 ##### Creating QEMU environment
-step 1: git checkout feature/DASYSIL-7451-enable-QEMU-ARM-kvm-support
-step 2: ./build.sh -P jetour_qnx
-step 3: cd ~/mnt/ws/tools_qnx/generate_qemu
-step 4: Need to run first time to generate QEMU
+Way 1: Build binary by yourself
+step 1: Build the repo based on the MPC4 variant you want to test
+
+Way 2: Use QEMU binary from artifact
+
+Both ways need to run:
+step 1: cd ~/mnt/ws/test/generate_qemu
+step 2: Need to run first time to generate QEMU
         ./install_target_package.sh
 
-### Usecase 1: Verify vrte/rbmt
-step 1: cd ~/mnt/ws/tools_qnx/generate_qemu
+### Usecase 1: Run netcom-gateway
+step 1: cd ~/mnt/ws/test/generate_qemu
 step 2: ./qemu_armv8_qnx8.sh
 
 Below diagram shows all the process of vrte and rbmt after QEMU start
