@@ -88,7 +88,7 @@ namespace {
             payload_len = ((static_cast<uint16_t>(g_ipc_rx_frame[3]) << 8U) | static_cast<uint16_t>(g_ipc_rx_frame[2])) + 3u;
             std::cout << "[INFO] payload len is " << static_cast<uint32_t>(payload_len) << std::endl;
             // copy the data to a local payload buffer
-            memcpy(payload_ptr, &g_ipc_rx_frame[4], payload_len); // PRQA S 2869 # paload_len is derived from the length field of IPC frame
+            static_cast<void>(memcpy(payload_ptr, &g_ipc_rx_frame[4], payload_len)); // PRQA S 2869 # paload_len is derived from the length field of IPC frame
 
             switch (subfunc)
             {
@@ -230,11 +230,11 @@ namespace {
     {
         if (flag_initialized)
         {
-            hb_ipcfhal_deinit(&ipcf_generic_ch);
+            static_cast<void>(hb_ipcfhal_deinit(&ipcf_generic_ch));
         }
         if (flag_initialized_tx)
         {
-            hb_ipcfhal_deinit(&ipcf_generic_ch_tx);
+            static_cast<void>(hb_ipcfhal_deinit(&ipcf_generic_ch_tx));
         }
     }
 }// Anonymous namespace
@@ -297,8 +297,7 @@ namespace Executable
                 static void ReadIPCdataPerEachcycle_sec()
                 {
                     std::cout << "[INFO] IPC polling thread: ReadIPCdataPerEachcycle_sec started." << std::endl;
-                    security_app::KeyInjectHandle handle;
-
+                    security_app::KeyInjectHandle handle {};
                     // Initial delay allow IPC channels and dependent services to come up
                     std::this_thread::sleep_for(std::chrono::milliseconds(static_cast<uint64_t>(IPC_STARTUP_DELAY_MS)));
 
@@ -311,7 +310,7 @@ namespace Executable
                             g_ipc_recv_len = static_cast<uint16_t>(recv_ret);
                             KeyinjectIPCCmd(handle);
                             g_ipc_recv_len = 0U;
-                            static_cast<void>(memset(&g_ipc_rx_frame, 0, sizeof(g_ipc_rx_frame)));
+                            static_cast<void>(memset(&g_ipc_rx_frame, 0, sizeof(g_ipc_rx_frame))); // 5017 # memset required to reinitialize the buffer to zero
                         }
                         // Timeout and other negative values are silently ignored (normal idle state)
                     }
@@ -332,13 +331,13 @@ int main(int argc, char *argv[]) /* PRQA S 1509 # Independent executable entry p
         {
             // Set the global flag to true only on complete success.
             g_ipc_is_ready_sec = true;
-            std::cout << "[INFO] IPC channels initialized successfully at startup." << std::endl;
+            std::cout << "[INFO] IPC channels initialized successfully at startup." << std::endl; //PRQA S 4038 # Behavior is intended 
         }
         else
         {
             // If initialization fails, the application exits.
-            std::cout << "[ERROR] IPC initialization failed. Application exits." << std::endl;
-            cleanup_ipc(); // Clean up any partially initialized IPC resources.
+            std::cout << "[ERROR] IPC initialization failed. Application exits." << std::endl; //PRQA S 4038 # Behavior is intended 
+            cleanup_ipc(); // Clean up any partially initialized IPC resources
             return EXIT_FAILURE; // Exit immediately.
         }
         Executable::KeyInjectionApp KeyInjectionApp_o;
@@ -348,7 +347,7 @@ int main(int argc, char *argv[]) /* PRQA S 1509 # Independent executable entry p
         KeyInjectionApp_o.StartIPCPollThread();
 
         // Wake up only when a shutdown signal is received.
-        std::cout << "[INFO] Application running. Waiting for shutdown signal" << std::endl;
+        std::cout << "[INFO] Application running. Waiting for shutdown signal" << std::endl; //PRQA S 4038 # Behavior is intended
         while (false==Executable::KeyInjectionApp::stopMain)
         {
             std::this_thread::sleep_for(std::chrono::milliseconds(10000));
