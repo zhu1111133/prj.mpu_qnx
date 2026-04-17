@@ -93,7 +93,7 @@
 			/* J6B MPC4_1BB_B2 */
 			/* 0xAEA0_0000 ~ 0xC000_0000 */
 			bpu_1BB_B2_disable_region1@AEA00017 {
-					reg = <0x0 0xAEA00000 0x0 0x21E00000>;
+					reg = <0x0 0xAEA00000 0x0 0x1FE00000>;
 					security_cfg = <0x0>;
 					/* disable bpu masters */
 					read-disable-ids = <0x0 0x1>;
@@ -121,7 +121,7 @@
 			/* J6B MPC4_2B_B1 */
 			/* 0xAEA0_0000 ~ 0x2_8000_0000 */
 			bpu_2B_B1_disable_region1@AEA00004 {
-					reg = <0x0 0xAEA00000 0x1 0xF1E00000>;
+					reg = <0x0 0xAEA00000 0x1 0xEFE00000>;
 					security_cfg = <0x0>;
 					/* disable bpu masters */
 					read-disable-ids = <0x0 0x1>;
@@ -149,7 +149,7 @@
 			/* J6B MPC4_2BB_B2 */
 			/* 0xAEA0_0000 ~ 0x2_8000_0000 */
 			bpu_2BB_B2_disable_region1@AEA00014 {
-					reg = <0x0 0xAEA00000 0x1 0xF1E00000>;
+					reg = <0x0 0xAEA00000 0x1 0xEFE00000>;
 					security_cfg = <0x0>;
 					/* disable bpu masters */
 					read-disable-ids = <0x0 0x1>;
