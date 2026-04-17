@@ -22,9 +22,9 @@ The following chapter describes all requirements for `memory allocation`.
 
    ion_reserved: 255M
 
-   ion_carveout: 224M
+   ion_carveout: 184M
 
-   ion_cma: 24M
+   ion_cma: 96M
 
 	1b_b0 b2 ion ext:
 
