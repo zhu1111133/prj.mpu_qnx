@@ -29,6 +29,7 @@
 #include <ostream>
 #include "serviceconditiontypes.hpp"
 #include <algorithm> // for find_if
+#include "otaclient_cmdline.hpp"
 
 // PRQA S 2442, 5003, 4117, 2427 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
@@ -161,22 +162,6 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
     switch (routineId) {
-    case RID_PROGRAM_DEPENDENCY_CHECK: {
-        // Response data of positive respone message
-        ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        Log_Info(m_paraRef.log) << "Start() Programming Dependency check 0203";
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-
-        auto diagProgramDepedenceCheckAck = m_providerPtr->diagProgramDepedenceCheck(reqData).get(); /*PRQA S 0469 ++*/
-        Vector<UInt8> data{diagProgramDepedenceCheckAck.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
-
-        promise.set_value(operationOutput);
-        Log_Warn(m_paraRef.log) << "Start() Programming Dependency check end 0203";
-        Log_Trace(m_paraRef.log) << toString(data);
-        break;
-    }
     case RID_VERSION_INSTALLATION: {
         // Response data of positive respone message, customer requirement: this step just indicates the file transmiting is successful, the actual security verify and installation will be done in the RID_SOFTWARE_INSTALL_PROGRESS_CHECK, so here we will just return installation start ack with successful indication, and the payload is 0x00.
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
@@ -201,13 +186,18 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 
         if (!m_asyncInstallTriggered) {
             m_asyncInstallTriggered = true;
-            const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
-            if (SecureBootMode == 0U) {
+            auto secureboot_result = ota_is_secureboot();
+            if (secureboot_result.is_secureboot == false) {
+                if (secureboot_result.error != CmdlineParseError::Success) {
+                    Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", skip signature verify and return success";
+                } else {
+                    Log_Warn(m_paraRef.log) << "Secure boot disabled, skip signature verify and return success";
+                }
                 Log_Warn(m_paraRef.log) << "Device is in non-secure boot mode, skip signature verify, trigger installation asynchronously.";
                 // Fire-and-forget: do NOT call .get() — the response arrives via diagVersionInstallationRes callback
                 std::ignore = m_providerPtr->diagVersionInstallation(reqData); /*PRQA S 0469 ++*/
             } else {
-                Log_Warn(m_paraRef.log) << "Device is in secure boot mode, trigger security verify asynchronously.";
+                Log_Warn(m_paraRef.log) << "Secure boot enabled, start security verify.";
                 // Save reqData so diagSecurityVerifyRes can trigger installation after verify succeeds
                 m_providerPtr->setPendingInstallPayload(reqData);
                 // Fire-and-forget: result arrives via diagSecurityVerifyRes callback, which then
@@ -243,20 +233,21 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     case RID_FILE_MD5_VALIDATION: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
+        auto secureboot_result = ota_is_secureboot();
         std::string swPackagePath;
-        if(SecureBootMode == 0U)
-        {
+        if (secureboot_result.is_secureboot == false) {
+            if (secureboot_result.error != CmdlineParseError::Success) {
+                Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", use non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
+            } else {
+                Log_Debug(m_paraRef.log) << "Secureboot disabled, use non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
+            }
             Log_Info(m_paraRef.log) << "Start() File MD5 validation, use the non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
             swPackagePath = std::string(ota_paths::SW_PACKAGE_PATH.c_str());
-        }
-        else
-        {
+        } else {
             Log_Info(m_paraRef.log) << "Start() File MD5 validation, use the secure container path:" << ota_paths::SECURE_CONTAINER_PATH;
             swPackagePath = std::string(ota_paths::SECURE_CONTAINER_PATH.c_str());
         }
-        
-        
+
         RID_FF11_FileMD5ValidationStartAck fileMD5Validation = m_providerPtr->diagFileMd5Validation(reqData, swPackagePath).get(); /*PRQA S 0469 ++*/
         Vector<UInt8> data{fileMD5Validation.getPayload()};
         operationOutput.responseData.assign(data.begin(), data.end());

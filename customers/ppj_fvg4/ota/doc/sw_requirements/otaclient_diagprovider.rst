@@ -8,9 +8,9 @@ The following chapter describes all requirements for `diagprovider`.
 .. req-sw:: Functionality of diagprovider - diagnostic service handing
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIAGPROVIDER_01
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -24,9 +24,9 @@ The following chapter describes all requirements for `diagprovider`.
 .. req-sw:: Functionality of diagprovider - diagnostic reprogramming sequence
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIAGPROVIDER_02
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -38,19 +38,19 @@ The following chapter describes all requirements for `diagprovider`.
    For the first release, the software shall support the reprogramming sequence defined by the FOTA team and customer. 
    The supported reprogramming sequence is as follows:
 
-      1. Enter reprogram session
-      2. Request read current SW version
-      3. Request read current running slot
-      4. Request download
-      5. Request transfer data
-      6. Request transfer exit
-      7. Request programming condition check
-      8. Request integrity check
-      9. Request signature verification
-      10. Request software install
+      1. ECU power up and establish DoIP connection
+      2. Request system to enter OTA mode
+      3. Enter reprogram session
+      4. Request read current SW version
+      5. Request read current running slot
+      6. Request download
+      7. Request transfer data
+      8. Request transfer exit
+      9. Request programming condition check
+      10. Request integrity check,signature verification, Decryption and software install
       11. Request read software install status
-      12. Request ECU reset
-      13. Request read current SW version
-      14. Request read current running slot
+      12. Request read current SW version
+      13. Request read current running slot
+      14. Request ECU reset
 
    Only positive cases are considered in this release.
