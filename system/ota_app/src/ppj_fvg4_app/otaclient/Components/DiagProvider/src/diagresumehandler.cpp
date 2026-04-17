@@ -29,8 +29,10 @@
 #include "diagprovider.hpp"
 #include "message_diag.hpp"
 #include "otaclientpath.hpp"
+#include "otaclient_cmdline.hpp"
 
 /* PRQA S 2442,5003 EOF */
+// PRQA S 4117 EOF # variable is intentionally immutable. It serves as a safe unsigned intermediate
 
 namespace bosch
 {
@@ -92,17 +94,20 @@ Future<UDS_34_RequestingtoDownloadAck> DiagResumeHandler::transferReq(UDS_34_Req
     Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
 
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
-    Log_Info(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
+    Log_Info(m_paraRef.log) << "Download req by 34";
 
-    // coco begin validated: stub getSecureBootMode returns 0; secure boot path unreachable in UT.
-    const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
-    if(SecureBootMode == 0U)
-    {
+    auto secureboot_result = ota_is_secureboot();
+    if (secureboot_result.is_secureboot == false) {
+        if (secureboot_result.error != CmdlineParseError::Success) {
+            Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", use non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
+        } else {
+            Log_Debug(m_paraRef.log) << "Secureboot disabled, use non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
+        }
         msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
     } else {
+        Log_Debug(m_paraRef.log) << "Secureboot enabled, use secure container path:" << ota_paths::SECURE_CONTAINER_PATH;
         msgPtr->setFilepath(ota_paths::SECURE_CONTAINER_PATH);
     }
-    // coco end
     
     // ToDo get the file size
     msgPtr->setFileSize(transferReq.fileSize);
