@@ -1,0 +1,43 @@
+load("//chipcode/j6b_sdk/hardware/osal:qh_log_ctx.bzl", "qh_log_ctx_gen")
+
+package(default_visibility = ["//visibility:public"])
+
+qh_log_ctx_gen(
+    name = "log_ctx_init",
+    context_name = "osal",
+)
+
+# OSAL – OS Abstraction Layer (QNX variant)
+# Headers use relative paths like "../common/inc/...", so we can't strip prefixes.
+# Instead expose the entire osal tree and let consumers use -I paths.
+
+cc_library(
+    name = "osal",
+    srcs = [
+        "common/src/osal_common_fifo.c",
+        "linux_compat/clk.c",
+        "linux_compat/compat_string.c",
+        "linux_compat/rbtree.c",
+        "linux_compat/reset.c",
+        "linux_compat/runtime.c",
+        "qnx/osal_io.c",
+        ":log_ctx_init",
+    ],
+    hdrs = glob([
+        "qnx/*.h",
+        "common/inc/*.h",
+        "linux_compat/*.h",
+        "linux_compat/linux/*.h",
+    ]),
+    includes = [
+        "qnx",
+        "common/inc",
+        "linux_compat",
+        ".",
+    ],
+    # OSAL headers use deep relative paths like ../../basesys-qnx/helper/qnx_cdev.h
+    # so consumers must add the hardware root to their include path.
+    deps = [
+        "//chipcode/j6b_sdk/hardware/basesys-qnx:basesys_qnx_hdrs",
+    ],
+)

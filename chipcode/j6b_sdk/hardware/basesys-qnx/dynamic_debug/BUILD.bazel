@@ -1,0 +1,35 @@
+load("//chipcode/j6b_sdk/hardware/osal:qh_log_ctx.bzl", "qh_log_ctx_gen")
+
+package(default_visibility = ["//visibility:public"])
+
+qh_log_ctx_gen(
+    name = "log_ctx_init",
+    context_name = "dynamic_debug",
+)
+
+cc_library(
+    name = "dynamic_debug_hdrs",
+    hdrs = ["dynamic_debug.h"],
+    includes = ["."],
+)
+
+cc_library(
+    name = "dynamic_debug",
+    srcs = ["dynamic_debug.c", ":log_ctx_init"],
+    hdrs = ["dynamic_debug.h"],
+    includes = ["."],
+    linkopts = ["-lslog2", "-lqh"],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+    ],
+)
+
+cc_binary(
+    name = "libdynamic_debug.so",
+    deps = [":dynamic_debug"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libdynamic_debug.so", "-lslog2", "-lqh"],
+)

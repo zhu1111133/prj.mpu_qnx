@@ -1,0 +1,55 @@
+load(":qnx_cc_toolchain_config.bzl", "qnx_cc_toolchain_config")
+
+package(default_visibility = ["//visibility:public"])
+
+# ── QNX aarch64 platform ─────────────────────────────────────────────────────
+
+constraint_value(
+    name = "qnx",
+    constraint_setting = "@platforms//os:os",
+)
+
+platform(
+    name = "qnx_aarch64",
+    constraint_values = [
+        ":qnx",
+        "@platforms//cpu:aarch64",
+    ],
+)
+
+# ── QNX toolchain config ─────────────────────────────────────────────────────
+
+QNX_BASE = "/home/bev5kor/.conan2/p/qnx_b3f21a67855a22/p/qos802"
+
+qnx_cc_toolchain_config(
+    name = "qnx_aarch64_config",
+    qnx_base = QNX_BASE,
+)
+
+filegroup(name = "empty")
+
+cc_toolchain(
+    name = "qnx_aarch64_cc_toolchain",
+    all_files = "//tools/bazel/qnx:all_files",
+    ar_files = "//tools/bazel/qnx:all_files",
+    compiler_files = "//tools/bazel/qnx:all_files",
+    dwp_files = ":empty",
+    linker_files = "//tools/bazel/qnx:all_files",
+    objcopy_files = "//tools/bazel/qnx:all_files",
+    strip_files = "//tools/bazel/qnx:all_files",
+    toolchain_config = ":qnx_aarch64_config",
+)
+
+toolchain(
+    name = "cc_toolchain_qnx_aarch64",
+    exec_compatible_with = [
+        "@platforms//os:linux",
+        "@platforms//cpu:x86_64",
+    ],
+    target_compatible_with = [
+        ":qnx",
+        "@platforms//cpu:aarch64",
+    ],
+    toolchain = ":qnx_aarch64_cc_toolchain",
+    toolchain_type = "@rules_cc//cc:toolchain_type",
+)

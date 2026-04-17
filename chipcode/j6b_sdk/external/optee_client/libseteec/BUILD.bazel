@@ -1,0 +1,59 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+package(default_visibility = ["//visibility:public"])
+
+SETEEC_COPTS = [
+    "-D_GNU_SOURCE",
+    "-DBINARY_PREFIX='\"LT\"'",
+]
+
+cc_library(
+    name = "seteec_lib",
+    srcs = ["src/se.c"],
+    hdrs = [
+        "include/se_tee.h",
+        "src/pta_apdu.h",
+        "src/pta_scp03.h",
+    ],
+    copts = SETEEC_COPTS,
+    includes = [
+        "include",
+        "src",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/optee_client/libteec:teec_lib",
+        "//chipcode/j6b_sdk/external/optee_client/public:optee_client_headers",
+    ],
+)
+
+alias(
+    name = "seteec",
+    actual = ":seteec_lib",
+)
+
+cc_library(
+    name = "seteec_static",
+    srcs = ["src/se.c"],
+    hdrs = [
+        "include/se_tee.h",
+        "src/pta_apdu.h",
+        "src/pta_scp03.h",
+    ],
+    copts = SETEEC_COPTS,
+    includes = [
+        "include",
+        "src",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/optee_client/libteec:teec_static",
+        "//chipcode/j6b_sdk/external/optee_client/public:optee_client_headers",
+    ],
+)
+
+cc_binary(
+    name = "libseteec.so",
+    deps = [":seteec_lib"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libseteec.so.1"],
+)

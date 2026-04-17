@@ -9,6 +9,11 @@
 _build/
 .env
 .build/
+build/
+bazel-*
+bazel-bin/
+bazel-out/
+bazel-testlogs/
 buildinfo.txt
 conanbuild.sh
 conanbuildenv-debug-armv8.sh

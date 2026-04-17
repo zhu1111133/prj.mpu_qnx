@@ -1,0 +1,37 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "watchdog_lib",
+    srcs = [
+        "hb_wdt.c",
+        "hb_wdt-qnx.c",
+        "hb_wdt_stl.c",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:qnx_cdev.c",
+    ],
+    hdrs = glob(["*.h"]),
+    includes = ["."],
+    copts = [
+        "-g",
+        "-DCONFIG_HOBOT_FCHM_FUSA",
+        "-DCONFIG_HOBOT_STL_WATCHDOG",
+        "-DENABLE_OSAL_PR_SLOG2",
+        "-DQH_LOG_USER_CONTEXT_NAME='\"watchdog\"'",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libregmap",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libinterrupt",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libfusa-driver",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+        "//chipcode/j6b_sdk/hardware/basesys-common/include:basesys_common_hdrs",
+        "//chipcode/j6b_sdk/external/liblog:alog",
+    ],
+)
+
+cc_binary(
+    name = "watchdog",
+    deps = [":watchdog_lib"],
+    linkopts = ["-ldrvr", "-lqh", "-lslog2"],
+)

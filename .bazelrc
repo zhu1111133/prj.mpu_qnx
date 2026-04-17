@@ -1,0 +1,23 @@
+# Initial Bazel settings for the mpc4/prj.mpu_qnx migration.
+# The host-buildable unit-test slice works with the default toolchain.
+# Product targets that depend on QNX artifacts still need a dedicated Bazel QNX toolchain.
+
+common --announce_rc
+common --color=yes
+common --enable_bzlmod
+
+build --verbose_failures
+
+test --test_output=errors
+test --test_summary=short
+
+# Placeholder config name for the product-target migration path.
+# Usage: bazel build --config=qnx //chipcode/j6b_sdk/hbre/power-ctl:powerctl
+build:qnx --compilation_mode=opt
+build:qnx --platforms=//toolchain:qnx_aarch64
+build:qnx --features=-parse_headers
+build:qnx --action_env=QNX_HOST=/home/bev5kor/.conan2/p/qnx_b3f21a67855a22/p/qos802/host/linux/x86_64
+build:qnx --action_env=QNX_TARGET=/home/bev5kor/.conan2/p/qnx_b3f21a67855a22/p/qos802/target/qnx
+build:qnx --action_env=QNXLM_LICENSE_FILE
+build:qnx --action_env=QNX_SHARED_LICENSE_FILE
+build:qnx --linkopt=-lc++

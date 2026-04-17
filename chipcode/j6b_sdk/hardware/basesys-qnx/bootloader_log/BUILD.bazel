@@ -1,0 +1,34 @@
+load("//chipcode/j6b_sdk/hardware/osal:qh_log_ctx.bzl", "qh_log_ctx_gen")
+
+package(default_visibility = ["//visibility:public"])
+
+qh_log_ctx_gen(
+    name = "log_ctx_init",
+    context_name = "bootloader_log",
+)
+
+cc_library(
+    name = "bootloader_log_lib",
+    srcs = [
+        "bootloader_log.c",
+        "bootloader_log_qnx.c",
+        ":log_ctx_init",
+    ],
+    hdrs = ["bootloader_log.h"],
+    includes = ["."],
+    copts = [
+        "-g",
+        "-Wno-format",
+        "-Wno-unused-const-variable",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+    ],
+)
+
+cc_binary(
+    name = "bootloader_log",
+    deps = [":bootloader_log_lib"],
+)

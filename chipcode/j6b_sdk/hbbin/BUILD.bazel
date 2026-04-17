@@ -1,0 +1,37 @@
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "static_config/static_config_1b.bin",
+    "static_config/static_config_1bb_b2.bin",
+    "static_config/static_config_2b.bin",
+    "static_config/static_config_2b_b1.bin",
+    "static_config/static_config_2bb_b1_svc.bin",
+    "static_config/static_config_2bb_b2.bin",
+    "static_config/static_config_2bb_b2_svc.bin",
+    "mcubin/mcu_product_debug/J6B_MCU_MPC4_1B_B0_V1.0.bin",
+    "mcubin/mcu_product_debug/J6B_MCU_MPC4_1BB_B2_V1.0.bin",
+    "mcubin/mcu_product_debug/J6B_MCU_MPC4_2B_B0_V1.0.bin",
+    "mcubin/mcu_product_debug/J6B_MCU_MPC4_2B_B1_SVC_V1.0.bin",
+    "mcubin/mcu_product_debug/J6B_MCU_MPC4_2BB_B2_V1.0.bin",
+    "mcubin/mcu_product_debug/J6B_MCU_MPC4_2BB_B2_SVC_V1.0.bin",
+])
+
+alias(
+    name = "ddr_log_parser",
+    actual = "//chipcode/j6b_sdk/hbbin/ddr/scripts/parser_ddr_log:parser_raw_bin",
+)
+
+alias(
+    name = "fill_img",
+    actual = "//chipcode/j6b_sdk/hbbin/ddr/scripts/pkgtool:fill_img",
+)
+
+alias(
+    name = "j6b_bl31_dtb",
+    actual = "//chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts:hobot_j6b_bl31_dtb",
+)
+
+alias(
+    name = "j6e_bl31_dtb",
+    actual = "//chipcode/j6b_sdk/hbbin/boot/j6e/bl31-dts:hobot_j6e_bl31_dtb",
+)

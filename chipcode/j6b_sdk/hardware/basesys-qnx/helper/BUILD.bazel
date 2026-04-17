@@ -1,0 +1,10 @@
+package(default_visibility = ["//visibility:public"])
+
+# Header-only target (qnx_cdev.h). The .c file is compiled by consumers that need it.
+cc_library(
+    name = "helper",
+    hdrs = ["qnx_cdev.h"],
+    includes = ["."],
+)
+
+exports_files(["qnx_cdev.c", "qnx_cdev.h"])

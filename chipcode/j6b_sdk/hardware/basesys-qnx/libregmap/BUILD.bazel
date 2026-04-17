@@ -1,0 +1,38 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "libregmap",
+    srcs = [
+        "src/regmap_lib.c",
+        "src/regmap_lib.h",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/liblinux_compat:regmap/regmap-mmio.c",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/liblinux_compat:regmap/regmap.c",
+    ],
+    hdrs = ["include/regmap.h"],
+    includes = ["include"],
+    copts = [
+        "-g",
+        "-DENABLE_OSAL_PR_SLOG2",
+        "-iquote", "chipcode/j6b_sdk/hardware/basesys-qnx/libregmap/src",
+        "-iquote", "chipcode/j6b_sdk/hardware/basesys-qnx/liblinux_compat",
+    ],
+    linkopts = ["-lqh", "-lslog2"],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal:osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/liblinux_compat:hdrs",
+    ],
+)
+
+cc_binary(
+    name = "libregmap.so",
+    deps = [":libregmap"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = [
+        "-Wl,-soname,libregmap.so",
+        "-lqh",
+        "-lslog2",
+    ],
+)

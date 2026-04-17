@@ -1,0 +1,20 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "math",
+    srcs = ["src/math.cpp"],
+    hdrs = ["inc/math.hpp"],
+    strip_include_prefix = "inc",
+)
+
+cc_test(
+    name = "math_test",
+    size = "small",
+    srcs = ["test/math_test.cpp"],
+    deps = [
+        ":math",
+        "//unittest/common/googletest_baremetal/gtest:gtest_main",
+    ],
+)

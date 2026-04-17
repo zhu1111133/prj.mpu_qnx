@@ -1,0 +1,99 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "powerctl_lib",
+    srcs = ["src/lib/hb_powerctl.c"],
+    hdrs = ["include/hb_powerctl.h"],
+    includes = ["include"],
+)
+
+alias(
+    name = "powerctl",
+    actual = ":powerctl_lib",
+)
+
+cc_binary(
+    name = "libpowerctl.so",
+    deps = [":powerctl_lib"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libpowerctl.so"],
+)
+
+cc_library(
+    name = "hb_powman_headers",
+    hdrs = [
+        "include/hb_powman.h",
+        "src/hb_powman/list.h",
+        "src/hb_powman/log.h",
+        "src/hb_powman/message.h",
+    ],
+    includes = [
+        "include",
+        "src/hb_powman",
+    ],
+)
+
+cc_library(
+    name = "hb_powman_lib",
+    srcs = [
+        "src/hb_powman/lib/hb_powmanlib.c",
+        "src/hb_powman/log.c",
+        "src/hb_powman/os/qnx/connect.c",
+    ],
+    deps = [":hb_powman_headers"],
+    linkopts = [
+        "-lepoll",
+        "-lsocket",
+    ],
+)
+
+alias(
+    name = "hb_powman",
+    actual = ":hb_powman_lib",
+)
+
+cc_binary(
+    name = "libhb_powman.so",
+    deps = [":hb_powman_lib"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = [
+        "-Wl,-soname,libhb_powman.so.1",
+        "-lepoll",
+        "-lsocket",
+    ],
+)
+
+cc_binary(
+    name = "hb_powman_server",
+    srcs = [
+        "src/hb_powman/server/hb_powman_server.c",
+        "src/hb_powman/log.c",
+        "src/hb_powman/os/qnx/connect.c",
+    ],
+    includes = [
+        "include",
+        "src/hb_powman",
+    ],
+    linkopts = [
+        "-lepoll",
+        "-lsocket",
+    ],
+    deps = [":hb_powman_headers"],
+    tags = ["manual"],
+)
+
+cc_binary(
+    name = "hb_powman_bridge",
+    srcs = [
+        "src/hb_powman/bridge/hb_powman_bridge.c",
+        "src/hb_powman/log.c",
+        "src/hb_powman/os/qnx/connect.c",
+    ],
+    linkopts = ["-lsocket"],
+    deps = [":hb_powman_headers"],
+    tags = ["manual"],
+)

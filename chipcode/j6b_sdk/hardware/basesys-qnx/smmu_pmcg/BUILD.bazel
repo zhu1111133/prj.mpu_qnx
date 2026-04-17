@@ -1,0 +1,42 @@
+load("//chipcode/j6b_sdk/hardware/osal:qh_log_ctx.bzl", "qh_log_ctx_gen")
+
+package(default_visibility = ["//visibility:public"])
+
+qh_log_ctx_gen(
+    name = "log_ctx_init",
+    context_name = "smmu_pmcg",
+)
+
+cc_library(
+    name = "smmu_pmcg_lib",
+    srcs = [
+        "smmu_pmcg.c",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:qnx_cdev.c",
+        ":log_ctx_init",
+    ],
+    hdrs = glob(["inc/*.h"]),
+    includes = [".", "inc"],
+    copts = [
+        "-D__LITTLE_ENDIAN",
+        "-mno-outline-atomics",
+        "-g",
+        "-O2",
+        "-Wno-unused-but-set-variable",
+        "-Wno-unused-function",
+        "-Wno-unused-variable",
+        "-Wno-pointer-sign",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+        "//chipcode/j6b_sdk/hardware/basesys-common/include:basesys_common_hdrs",
+    ],
+)
+
+cc_binary(
+    name = "hobot_smmu_pmcg",
+    deps = [":smmu_pmcg_lib"],
+    linkopts = ["-ldrvr", "-lqh"],
+)

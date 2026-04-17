@@ -1,0 +1,32 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "libipcfhal",
+    srcs = glob(["src/*.cpp", "src/*.h"]),
+    hdrs = glob(["include/*.h"]),
+    includes = ["include"],
+    copts = [
+        "-g",
+        "-DIPC_QNX",
+        "-Wno-deprecated-declarations",
+        "-DUSER_API_VERSION_MAJOR=0",
+        "-DUSER_API_VERSION_MINOR=2",
+        "-DUSER_API_VERSION_PATCH=0",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/liblog:alog",
+        "//chipcode/j6b_sdk/external/jsoncpp:jsoncpp_hdrs",
+    ],
+    linkopts = ["-ljsoncpp"],
+)
+
+cc_binary(
+    name = "libhbipcfhal.so",
+    deps = [":libipcfhal"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = [
+        "-Wl,-soname,libhbipcfhal.so.1",
+        "-ljsoncpp",
+    ],
+)

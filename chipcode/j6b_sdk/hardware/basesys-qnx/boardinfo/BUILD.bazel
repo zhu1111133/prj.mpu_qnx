@@ -1,0 +1,30 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "boardinfo_lib",
+    srcs = [
+        "boardinfo.c",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:qnx_cdev.c",
+    ],
+    hdrs = ["boardinfo.h"],
+    includes = ["."],
+    copts = [
+        "-g",
+        "-DENABLE_OSAL_PR_SLOG2",
+        "-DQH_LOG_USER_CONTEXT_NAME='\"boardinfo\"'",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+        "//chipcode/j6b_sdk/hardware/basesys-common/include:basesys_common_hdrs",
+        "//chipcode/j6b_sdk/external/liblog:alog",
+    ],
+)
+
+cc_binary(
+    name = "boardinfo",
+    deps = [":boardinfo_lib"],
+    linkopts = ["-ldrvr", "-lqh", "-lslog2"],
+)

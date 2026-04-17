@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_binary(
+    name = "devmem",
+    srcs = ["devmem.c"],
+    copts = [
+        "-g",
+        "-DENABLE_OSAL_PR_SLOG2",
+        "-DQH_LOG_USER_CONTEXT_NAME='\"devmem\"'",
+    ],
+)

@@ -1,0 +1,53 @@
+package(default_visibility = ["//visibility:public"])
+
+# Library target – provides power-domain notify functions used by other modules
+# (e.g. reset links against pwr_mgmt).
+cc_library(
+    name = "pwr_mgmt",
+    srcs = [
+        "hb_pd_gpio_notify.c",
+        "hb_pd_notify_sys.c",
+        "hb_pd_reset_notify.c",
+        "aarch64/smccc-call.S",
+    ],
+    hdrs = [
+        "hb_pd_notify_common.h",
+        "hb_pd_reset_notify.h",
+    ],
+    includes = ["."],
+    copts = [
+        "-g",
+        "-DENABLE_OSAL_PR_SLOG2",
+        "-DQH_LOG_USER_CONTEXT_NAME='\"pwr_mgmt\"'",
+    ],
+    linkopts = ["-lslog2", "-lqh"],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+        "//chipcode/j6b_sdk/external/liblog:alog",
+    ],
+)
+
+# Shared library output
+cc_binary(
+    name = "libpwr_mgmt.so",
+    deps = [":pwr_mgmt"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libpwr_mgmt.so", "-lslog2", "-lqh"],
+)
+
+# Standalone daemon binary
+cc_binary(
+    name = "pwr_mgmt_bin",
+    srcs = ["main.c"],
+    copts = [
+        "-g",
+        "-DENABLE_OSAL_PR_SLOG2",
+        "-DQH_LOG_USER_CONTEXT_NAME='\"pwr_mgmt\"'",
+    ],
+    deps = [":pwr_mgmt"],
+    linkopts = ["-lslog2", "-lqh"],
+)

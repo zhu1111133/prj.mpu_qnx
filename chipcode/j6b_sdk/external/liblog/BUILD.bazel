@@ -1,0 +1,45 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "alog",
+    srcs = [
+        "dyndbg_log.c",
+        "dyndbg_shell.cpp",
+        "event_tag_map.c",
+        "fake_log_device.c",
+        "logd_write.c",
+        "logger_ndk.c",
+        "logprint.c",
+        "ratelimit.c",
+        "uio.c",
+    ],
+    hdrs = glob(["include/**/*.h"]),
+    includes = ["include"],
+    copts = [
+        "-O2",
+        "-Wno-format",
+        "-Wno-unused-but-set-variable",
+    ],
+    linkopts = [
+        "-lqh",
+        "-lslog2",
+        "-lepoll",
+        "-lregex",
+        "-lsocket",
+    ],
+)
+
+cc_binary(
+    name = "libalog.so",
+    deps = [":alog"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = [
+        "-Wl,-soname,libalog.so",
+        "-lqh",
+        "-lslog2",
+        "-lepoll",
+        "-lregex",
+        "-lsocket",
+    ],
+)

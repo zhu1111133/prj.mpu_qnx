@@ -1,0 +1,35 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "ddr_version_lib",
+    srcs = [
+        "ddr_version.c",
+        "smccc-call.S",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:qnx_cdev.c",
+    ],
+    hdrs = [
+        "ddr_version.h",
+        "ddr_version_utils_qnx.h",
+    ],
+    includes = ["."],
+    copts = [
+        "-g",
+        "-DRPROC_QNX",
+        "-DENABLE_OSAL_PR_SLOG2",
+        "-DQH_LOG_USER_CONTEXT_NAME='\"ddr_version\"'",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+        "//chipcode/j6b_sdk/hardware/basesys-common/include:basesys_common_hdrs",
+        "//chipcode/j6b_sdk/external/liblog:alog",
+    ],
+)
+
+cc_binary(
+    name = "ddr_version",
+    deps = [":ddr_version_lib"],
+    linkopts = ["-ldrvr", "-lqh", "-lslog2"],
+)

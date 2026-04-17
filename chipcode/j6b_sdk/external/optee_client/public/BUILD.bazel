@@ -1,0 +1,15 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "optee_client_headers",
+    hdrs = [
+        "tee_bench.h",
+        "tee_client_api.h",
+        "tee_client_api_extensions.h",
+        "tee_plugin_method.h",
+        "teec_trace.h",
+    ],
+    includes = ["."],
+)

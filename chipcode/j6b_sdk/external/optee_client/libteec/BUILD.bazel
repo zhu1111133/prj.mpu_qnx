@@ -1,0 +1,57 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+package(default_visibility = ["//visibility:public"])
+
+TEEC_SRCS = [
+    "src/tee_client_api.c",
+    "src/teec_trace.c",
+]
+
+TEEC_HDRS = [
+    "include/linux/tee.h",
+    "include/teec_benchmark.h",
+]
+
+TEEC_COPTS = [
+    "-D_GNU_SOURCE",
+    "-DDEBUGLEVEL_1",
+    "-DTEEC_LOG_FILE='\"/data/tee/teec.log\"'",
+    "-DBINARY_PREFIX='\"LT\"'",
+]
+
+cc_library(
+    name = "teec_lib",
+    srcs = TEEC_SRCS,
+    hdrs = TEEC_HDRS,
+    copts = TEEC_COPTS,
+    includes = ["include"],
+    deps = [
+        "//chipcode/j6b_sdk/external/optee_client/inc:linux_compat_headers",
+        "//chipcode/j6b_sdk/external/optee_client/public:optee_client_headers",
+    ],
+)
+
+alias(
+    name = "teec",
+    actual = ":teec_lib",
+)
+
+cc_library(
+    name = "teec_static",
+    srcs = TEEC_SRCS,
+    hdrs = TEEC_HDRS,
+    copts = TEEC_COPTS,
+    includes = ["include"],
+    deps = [
+        "//chipcode/j6b_sdk/external/optee_client/inc:linux_compat_headers",
+        "//chipcode/j6b_sdk/external/optee_client/public:optee_client_headers",
+    ],
+)
+
+cc_binary(
+    name = "libteec.so",
+    deps = [":teec_lib"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libteec.so.1"],
+)

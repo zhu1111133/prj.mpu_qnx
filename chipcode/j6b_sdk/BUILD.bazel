@@ -1,0 +1,155 @@
+load("@rules_cc//cc:defs.bzl", "cc_import", "cc_library")
+load("//chipcode/j6b_sdk:ppj_fvg4_images.bzl", "define_ppj_fvg4_image_targets")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "keyinjection_sdk_headers",
+    hdrs = glob([
+        "out/debug-qnx-64/hbrootfs/include/**/*.h",
+        "out/debug-qnx-64/target/deploy/rootfs-dev/usr/include/**/*.h",
+        "out/debug-qnx-64/target/deploy/rootfs-dev/usr/include/aarch64-linux-gnu/**/*.h",
+        "hbre/secure_storage/include/**/*.h",
+        "hbre/openssl-engine/hsm_crypto/include/**/*.h",
+        "hbre/openssl-engine/hsm_engine/include/**/*.h",
+        "hbre/libipc/libipcfhal/include/**/*.h",
+    ]),
+    includes = [
+        "out/debug-qnx-64/hbrootfs/include",
+        "out/debug-qnx-64/target/deploy/rootfs-dev/usr/include",
+        "out/debug-qnx-64/target/deploy/rootfs-dev/usr/include/aarch64-linux-gnu",
+        "hbre/secure_storage/include",
+        "hbre/openssl-engine/hsm_crypto/include",
+        "hbre/openssl-engine/hsm_engine/include",
+        "hbre/libipc/libipcfhal/include",
+    ],
+)
+
+cc_import(
+    name = "libalog",
+    shared_library = "install/aarch64le/lib/libalog.so",
+)
+
+cc_import(
+    name = "libhbipcfhal",
+    shared_library = "install/aarch64le/lib/libhbipcfhal.so",
+)
+
+cc_import(
+    name = "libhsm_crypto",
+    shared_library = "install/aarch64le/lib/libhsm_crypto.so.1",
+)
+
+cc_import(
+    name = "libjsoncpp",
+    shared_library = "install/aarch64le/lib/libjsoncpp.so",
+)
+
+cc_import(
+    name = "libsecure_storage",
+    shared_library = "install/aarch64le/lib/libsecure_storage.so",
+)
+
+cc_import(
+    name = "libteec",
+    shared_library = "install/aarch64le/lib/libteec.so",
+)
+
+cc_library(
+    name = "keyinjection_sdk",
+    deps = [
+        ":keyinjection_sdk_headers",
+        ":libalog",
+        ":libhbipcfhal",
+        ":libhsm_crypto",
+        ":libjsoncpp",
+        ":libsecure_storage",
+        ":libteec",
+    ],
+    linkopts = ["-lcrypto"],
+)
+
+filegroup(
+    name = "ppj_fvg4_image_pack_support",
+    srcs = glob([
+        "build_tools/hobot_tools/core/**",
+        "build_tools/hobot_tools/secure_tools/**",
+        "device/horizon/j6/partition_config_files/**",
+        "device/horizon/j6/secure_keys_files/**",
+    ]),
+)
+
+sh_binary(
+    name = "ppj_fvg4_image_packager",
+    srcs = ["tools/bazel/pack_ppj_fvg4_image.sh"],
+    data = [":ppj_fvg4_image_pack_support"],
+)
+
+py_binary(
+    name = "gen_part_config",
+    srcs = ["tools/bazel/gen_part_config.py"],
+    main = "tools/bazel/gen_part_config.py",
+)
+
+# ── Top-level aggregate target ──────────────────────────────────────────
+# Builds all Bazel-migrated QNX libraries, drivers and tools in one shot.
+#   bazel build --config=qnx //chipcode/j6b_sdk:j6b_sdk_libs
+filegroup(
+    name = "j6b_sdk_libs",
+    srcs = [
+        # ── OSAL ──
+        "//chipcode/j6b_sdk/hardware/osal",
+        # ── basesys-qnx libraries ──
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libregmap",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libfusa-driver",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libinterrupt",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libglobaltime",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libptpclock",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libpwm",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/librtcclock",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/dynamic_debug",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/ion_client",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/pwr_mgmt",
+        # ── basesys-qnx drivers / daemons ──
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/boardinfo:boardinfo_lib",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/bootloader_log:bootloader_log_lib",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/apbtimer:apbtimer_lib",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/global_time:global_time_lib",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/ddr_monitor:ddr_monitor_lib",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/ddr_version:ddr_version_lib",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/bl31_log:bl31_log_lib",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/watchdog:watchdog_lib",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/reset:reset_lib",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/smmu:smmu_lib",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/smmu_pmcg:smmu_pmcg_lib",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/litemmu:litemmu_lib",
+        # ── HBRE libraries ──
+        "//chipcode/j6b_sdk/hbre/libhbmem",
+        "//chipcode/j6b_sdk/hbre/libefuse",
+        "//chipcode/j6b_sdk/hbre/libhb_crypto",
+        "//chipcode/j6b_sdk/hbre/libipc/libipcfhal",
+        "//chipcode/j6b_sdk/hbre/libipc/librpmsg",
+        "//chipcode/j6b_sdk/hbre/liblifecycle",
+        "//chipcode/j6b_sdk/hbre/libautosense",
+        "//chipcode/j6b_sdk/hbre/libarmce",
+        "//chipcode/j6b_sdk/hbre/libdisp",
+        "//chipcode/j6b_sdk/hbre/libotfcrc",
+        "//chipcode/j6b_sdk/hbre/libhost-prov",
+        "//chipcode/j6b_sdk/hbre/libhsm-prov",
+        "//chipcode/j6b_sdk/hbre/libvdsp",
+        "//chipcode/j6b_sdk/hbre/openssl-engine/hsm_crypto",
+        "//chipcode/j6b_sdk/hbre/openssl-engine/hsm_provider",
+        "//chipcode/j6b_sdk/hbre/secure_storage",
+        "//chipcode/j6b_sdk/hbre/timesync",
+        "//chipcode/j6b_sdk/hbre/power-ctl:powerctl_lib",
+        "//chipcode/j6b_sdk/hbre/power-ctl:hb_powman_lib",
+        # ── External / tools ──
+        "//chipcode/j6b_sdk/external/liblog:alog",
+        "//chipcode/j6b_sdk/external/qnx_tools/devmem",
+        "//chipcode/j6b_sdk/external/qnx_tools/mem-dumper",
+    ],
+)
+
+define_ppj_fvg4_image_targets()

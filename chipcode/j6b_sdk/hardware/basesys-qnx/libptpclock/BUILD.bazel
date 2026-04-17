@@ -1,0 +1,30 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "libptpclock",
+    srcs = [
+        "src/ptp_clock.c",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libglobaltime:src/global_time.c",
+    ],
+    hdrs = glob(["include/*.h", "public/*.h"]),
+    includes = ["include", "public"],
+    copts = [
+        "-g",
+        "-DENABLE_OSAL_PR_SLOG2",
+        "-DQH_LOG_USER_CONTEXT_NAME='\"libptpclock\"'",
+    ],
+    linkopts = ["-lqh", "-lslog2"],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal:osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libglobaltime",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/ptp:ptp_hdrs",
+    ],
+)
+
+cc_binary(
+    name = "libptpclock.so",
+    deps = [":libptpclock"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libptpclock.so", "-lqh", "-lslog2"],
+)

@@ -1,0 +1,6 @@
+.git
+.repo
+.vscode
+_build
+build
+chipcode/j6b_sdk/vdsp_fw/external/V130/TileManager/TileManagerFIK

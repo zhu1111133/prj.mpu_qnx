@@ -1,0 +1,54 @@
+load("//chipcode/j6b_sdk/hardware/osal:qh_log_ctx.bzl", "qh_log_ctx_gen")
+
+package(default_visibility = ["//visibility:public"])
+
+qh_log_ctx_gen(
+    name = "log_ctx_init",
+    context_name = "miscfs",
+)
+
+cc_library(
+    name = "sysfs_hdrs",
+    hdrs = [
+        "compat_string.h",
+        "debugfs.h",
+        "moduleparam.h",
+        "seq_file.h",
+        "sysfs_api.h",
+    ],
+    includes = ["."],
+)
+
+cc_library(
+    name = "miscfs",
+    srcs = [
+        "compat_string.c",
+        "debugfs.c",
+        "moduleparam.c",
+        "procfs.c",
+        "seq_file.c",
+        "sysfs.c",
+        "sysfs_api.c",
+        ":log_ctx_init",
+    ],
+    hdrs = [
+        "compat_string.h",
+        "debugfs.h",
+        "moduleparam.h",
+        "seq_file.h",
+        "sysfs_api.h",
+    ],
+    includes = ["."],
+    copts = ["-g"],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal",
+    ],
+)
+
+cc_binary(
+    name = "libmiscfs.so",
+    deps = [":miscfs"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libmiscfs.so"],
+)

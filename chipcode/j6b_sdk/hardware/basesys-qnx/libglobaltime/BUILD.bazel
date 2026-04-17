@@ -1,0 +1,18 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "libglobaltime",
+    srcs = ["src/global_time.c"],
+    hdrs = glob(["include/*.h", "public/*.h"]),
+    includes = ["include", "public"],
+    copts = ["-g"],
+    deps = ["//chipcode/j6b_sdk/hardware/osal"],
+)
+
+cc_binary(
+    name = "libglobaltime.so",
+    deps = [":libglobaltime"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libglobaltime.so"],
+)

@@ -1,0 +1,19 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "libhost-prov",
+    srcs = glob(["src/*.c", "src/*.h"]),
+    hdrs = glob(["include/*.h"]),
+    includes = ["include", "src"],
+    deps = [
+        "//chipcode/j6b_sdk/external/optee_client/public:optee_client_headers",
+    ],
+)
+
+cc_binary(
+    name = "libhost-prov.so",
+    deps = [":libhost-prov"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libhost-prov.so"],
+)

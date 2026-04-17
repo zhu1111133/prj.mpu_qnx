@@ -1,0 +1,73 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "cjson_lib",
+    srcs = ["cJSON.c"],
+    hdrs = ["cJSON.h"],
+    includes = ["."],
+    linkopts = ["-lm"],
+)
+
+alias(
+    name = "cjson",
+    actual = ":cjson_lib",
+)
+
+cc_library(
+    name = "cjson_static",
+    srcs = ["cJSON.c"],
+    hdrs = ["cJSON.h"],
+    includes = ["."],
+    linkopts = ["-lm"],
+)
+
+cc_binary(
+    name = "libcjson.so",
+    deps = [":cjson_lib"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = [
+        "-lm",
+        "-Wl,-soname,libcjson.so.1",
+    ],
+)
+
+cc_library(
+    name = "cjson_utils_lib",
+    srcs = ["cJSON_Utils.c"],
+    hdrs = ["cJSON_Utils.h"],
+    includes = ["."],
+    deps = [":cjson_lib"],
+)
+
+alias(
+    name = "cjson_utils",
+    actual = ":cjson_utils_lib",
+)
+
+cc_library(
+    name = "cjson_utils_static",
+    srcs = ["cJSON_Utils.c"],
+    hdrs = ["cJSON_Utils.h"],
+    includes = ["."],
+    deps = [":cjson_static"],
+)
+
+cc_binary(
+    name = "libcjson_utils.so",
+    deps = [":cjson_utils_lib"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = [
+        "-lm",
+        "-Wl,-soname,libcjson_utils.so.1",
+    ],
+)
+
+cc_binary(
+    name = "cjson_test",
+    srcs = ["test.c"],
+    deps = [":cjson"],
+)

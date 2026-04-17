@@ -1,0 +1,56 @@
+package(default_visibility = ["//visibility:public"])
+
+# Header-only target (used by hsm_crypto, libhb_crypto, etc.)
+cc_library(
+    name = "secure_storage_hdrs",
+    hdrs = glob(["include/**/*.h"]),
+    includes = ["include"],
+)
+
+cc_library(
+    name = "secure_storage",
+    srcs = glob([
+        "src/libsecure_storage/**/*.c",
+        "src/libsecure_storage/**/*.h",
+    ]),
+    hdrs = glob(["include/**/*.h"]),
+    includes = [
+        "include",
+        "include/optee",
+        "src/libsecure_storage/secure_storage_api",
+    ],
+    copts = [
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/liblog:alog",
+        "//chipcode/j6b_sdk/external/optee_client/public:optee_client_headers",
+        "//chipcode/j6b_sdk/external/optee_client/libteec:teec",
+        "//chipcode/j6b_sdk/hbre/openssl-engine/hsm_crypto",
+    ],
+)
+
+cc_binary(
+    name = "libsecure_storage.so",
+    deps = [":secure_storage"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libsecure_storage.so"],
+)
+
+cc_library(
+    name = "persistency",
+    srcs = ["src/libpersistency/hb_st_persistency.c"],
+    deps = [":secure_storage_hdrs"],
+)
+
+cc_binary(
+    name = "fsencrypt_key",
+    srcs = ["src/fsencrypt_key/fsencrypt_key.c"],
+    deps = [":secure_storage_hdrs"],
+)
+
+cc_binary(
+    name = "hb_st_server",
+    srcs = ["src/service/hb_st_server.c"],
+    deps = [":secure_storage"],
+)

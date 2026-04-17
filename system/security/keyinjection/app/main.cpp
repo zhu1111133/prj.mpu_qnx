@@ -136,7 +136,7 @@ static void KeyinjectIPCCmd(security_app::KeyInjectHandle& handle)
                     printf("[INFO] IPC subfunction 0x01: key injection (payload_len=%u)\n", payload_len);
                     // payload contains the raw key bytes
                     result = handle.security_app_subfunc01(payload_ptr);
-                    printf("[INFO] Subfunction 01 result: %lld\n", static_cast<uint8_t>(result));
+                    printf("[INFO] Subfunction 01 result: %u\n", static_cast<unsigned int>(static_cast<uint8_t>(result)));
                     g_sec_rpmb_Msg.messageID = 0x02;
                     g_sec_rpmb_Msg.subfunc = subfunc;
                     g_sec_rpmb_Msg.data = result;
@@ -155,7 +155,7 @@ static void KeyinjectIPCCmd(security_app::KeyInjectHandle& handle)
                 {
                     printf("[INFO] IPC subfunction 0x03: query key injection status\n");
                     result = handle.security_app_subfunc03();
-                    printf("[INFO] Subfunction 03 result: %lld\n", static_cast<uint8_t>(result));
+                    printf("[INFO] Subfunction 03 result: %u\n", static_cast<unsigned int>(static_cast<uint8_t>(result)));
                     g_sec_rpmb_Msg.messageID = 0x02;
                     g_sec_rpmb_Msg.subfunc = subfunc;
                     g_sec_rpmb_Msg.data = result;

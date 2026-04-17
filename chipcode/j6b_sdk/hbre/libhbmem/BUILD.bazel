@@ -1,0 +1,32 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "libhbmem",
+    srcs = glob(
+        ["src/**/*.c", "src/**/*.h"],
+        exclude = ["src/mem_allocator/linux/*.c", "src/mem_allocator/pc/*.c", "src/hb_mem_pc_alloc.c"],
+    ),
+    hdrs = glob(["inc/*.h"]),
+    includes = ["inc", "src", "src/utils", "src/mem_allocator", "src/mem_pool", "src/mem_queue"],
+    copts = [
+        "-g",
+        "-O2",
+        "-DQNX710",
+        "-DENABLE_QNX_SMMU",
+        "-DUSER_API_VERSION_MAJOR=0",
+        "-DUSER_API_VERSION_MINOR=2",
+        "-DUSER_API_VERSION_PATCH=0",
+        "-Ichipcode/j6b_sdk/hardware/basesys-qnx/hbmemmgr/public",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/liblog:alog",
+    ],
+)
+
+cc_binary(
+    name = "libhbmem.so",
+    deps = [":libhbmem"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libhbmem.so"],
+)

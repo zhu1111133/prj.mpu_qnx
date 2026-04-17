@@ -1,0 +1,22 @@
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "README.md",
+    "BAZEL_CONVERSION.md",
+])
+
+alias(
+    name = "unit_test_smoke",
+    actual = "//cmake/unit_test/ut_example/math:math_test",
+)
+
+alias(
+    name = "keyinjection_app",
+    actual = "//system/security/keyinjection:keyinject_app",
+    tags = ["manual"],
+)
+
+alias(
+    name = "ppj_fvg4",
+    actual = "//chipcode/j6b_sdk:ppj_fvg4_images",
+)

@@ -1,0 +1,26 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "libvdsp",
+    srcs = glob(["src/**/*.c"]),
+    hdrs = glob(["inc/*.h", "src/**/*.h"]),
+    includes = ["inc", "src"],
+    copts = [
+        "-DQH_LOG_USER_CONTEXT_NAME='\"libvdsp\"'",
+        "-DVDSP_API_VERSION_MAJOR=0",
+        "-DVDSP_API_VERSION_MINOR=2",
+        "-DVDSP_API_VERSION_PATCH=0",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/liblog:alog",
+        "//chipcode/j6b_sdk/hbre/libhbmem",
+    ],
+)
+
+cc_binary(
+    name = "libvdsp.so",
+    deps = [":libvdsp"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libvdsp.so.1"],
+)

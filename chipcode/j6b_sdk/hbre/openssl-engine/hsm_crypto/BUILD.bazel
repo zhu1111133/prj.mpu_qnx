@@ -1,0 +1,22 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "hsm_crypto",
+    srcs = glob(["src/*.c"]),
+    hdrs = glob(["include/*.h"]),
+    includes = ["include"],
+    deps = [
+        "//chipcode/j6b_sdk/external/liblog:alog",
+        "//chipcode/j6b_sdk/external/optee_client/public:optee_client_headers",
+        "//chipcode/j6b_sdk/hbre/openssl-engine:openssl_engine_hdrs",
+        "//chipcode/j6b_sdk/hbre/secure_storage:secure_storage_hdrs",
+    ],
+)
+
+cc_binary(
+    name = "libhsm_crypto.so",
+    deps = [":hsm_crypto"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libhsm_crypto.so.1"],
+)

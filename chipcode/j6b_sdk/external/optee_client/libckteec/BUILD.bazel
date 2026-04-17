@@ -1,0 +1,80 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+package(default_visibility = ["//visibility:public"])
+
+CKTEEC_SRCS = [
+    "src/pkcs11_api.c",
+    "src/ck_debug.c",
+    "src/ck_helpers.c",
+    "src/invoke_ta.c",
+    "src/pkcs11_processing.c",
+    "src/pkcs11_token.c",
+    "src/serializer.c",
+    "src/serialize_ck.c",
+]
+
+CKTEEC_HDRS = [
+    "include/ck_debug.h",
+    "include/pkcs11.h",
+    "include/pkcs11_ta.h",
+    "src/ck_helpers.h",
+    "src/invoke_ta.h",
+    "src/local_utils.h",
+    "src/pkcs11_processing.h",
+    "src/pkcs11_token.h",
+    "src/serialize_ck.h",
+    "src/serializer.h",
+]
+
+CKTEEC_COPTS = [
+    "-D_GNU_SOURCE",
+    "-DBINARY_PREFIX='\"LT\"'",
+]
+
+cc_library(
+    name = "ckteec_lib",
+    srcs = CKTEEC_SRCS,
+    hdrs = CKTEEC_HDRS,
+    copts = CKTEEC_COPTS,
+    includes = [
+        "include",
+        "src",
+    ],
+    linkopts = ["-lm"],
+    deps = [
+        "//chipcode/j6b_sdk/external/optee_client/libteec:teec_lib",
+        "//chipcode/j6b_sdk/external/optee_client/public:optee_client_headers",
+    ],
+)
+
+alias(
+    name = "ckteec",
+    actual = ":ckteec_lib",
+)
+
+cc_library(
+    name = "ckteec_static",
+    srcs = CKTEEC_SRCS,
+    hdrs = CKTEEC_HDRS,
+    copts = CKTEEC_COPTS,
+    includes = [
+        "include",
+        "src",
+    ],
+    linkopts = ["-lm"],
+    deps = [
+        "//chipcode/j6b_sdk/external/optee_client/libteec:teec_static",
+        "//chipcode/j6b_sdk/external/optee_client/public:optee_client_headers",
+    ],
+)
+
+cc_binary(
+    name = "libckteec.so",
+    deps = [":ckteec_lib"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = [
+        "-lm",
+        "-Wl,-soname,libckteec.so.1",
+    ],
+)

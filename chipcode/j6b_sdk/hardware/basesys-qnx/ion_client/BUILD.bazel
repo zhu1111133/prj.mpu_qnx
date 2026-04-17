@@ -1,0 +1,47 @@
+load("//chipcode/j6b_sdk/hardware/osal:qh_log_ctx.bzl", "qh_log_ctx_gen")
+
+package(default_visibility = ["//visibility:public"])
+
+qh_log_ctx_gen(
+    name = "log_ctx_init",
+    context_name = "ion_client",
+)
+
+cc_library(
+    name = "ion_client",
+    srcs = [
+        "ion_client.c",
+        "libhb_smmu.c",
+        ":log_ctx_init",
+    ],
+    hdrs = glob(["inc/*.h"]),
+    includes = ["inc"],
+    copts = [
+        "-D__LITTLE_ENDIAN",
+        "-mno-outline-atomics",
+        "-g",
+        "-O2",
+
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+        "//chipcode/j6b_sdk/hardware/basesys-common/include:basesys_common_hdrs",
+        "//chipcode/j6b_sdk/external/liblog:alog",
+        "//chipcode/j6b_sdk/hbre/libhbmem",
+    ],
+)
+
+cc_binary(
+    name = "libion-client.so",
+    deps = [":ion_client"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = [
+        "-Wl,-soname,libion-client.so",
+        "-lhbmem",
+        "-lcache",
+        "-lsmmu",
+    ],
+)

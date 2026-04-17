@@ -1,0 +1,28 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "libfusa-driver",
+    srcs = ["src/fusa_lib_driver.c"],
+    hdrs = glob(["include/*.h"]),
+    includes = ["include"],
+    copts = [
+        "-g",
+        "-DIPC_QNX",
+        "-DENABLE_OSAL_PR_SLOG2",
+        "-DQH_LOG_USER_CONTEXT_NAME='\"libfusa-driver\"'",
+    ],
+    linkopts = ["-lqh", "-lslog2"],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "//chipcode/j6b_sdk/hardware/basesys-common/include:basesys_common_hdrs",
+    ],
+)
+
+cc_binary(
+    name = "libfusa-driver.so",
+    deps = [":libfusa-driver"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libfusa-driver.so", "-lqh", "-lslog2"],
+)

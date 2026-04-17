@@ -1,0 +1,31 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "libdisp",
+    srcs = ["src/idu_interface.c"],
+    hdrs = glob(["inc/*.h"]),
+    includes = ["inc"],
+    copts = [
+        "-g",
+        "-O2",
+        "-DCONFIG_HOBOT_CHIP_J6X",
+        "-Wno-format",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/liblog:alog",
+        "//chipcode/j6b_sdk/hbre/libhbmem",
+        "//chipcode/j6b_sdk/hbre/camsys/libvpf:vpf_hdrs",
+    ],
+)
+
+cc_binary(
+    name = "libidu.so",
+    deps = [":libdisp"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = [
+        "-Wl,-soname,libidu.so",
+        "-lcjson",
+        "-lvpf",
+    ],
+)

@@ -1,0 +1,66 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "bl31_config_parse_headers",
+    hdrs = glob([
+        "include/**/*.h",
+        "src/include/**/*.h",
+    ]),
+    includes = [
+        "include",
+        "src/include",
+    ],
+)
+
+cc_binary(
+    name = "bl31_config_parse",
+    srcs = glob([
+        "src/*.c",
+        "src/common/*.c",
+    ]),
+    copts = [
+        "-Wall",
+        "-g",
+        "-Wno-int-to-pointer-cast",
+        "-Wno-pointer-to-int-cast",
+        "-Wno-sizeof-pointer-memaccess",
+    ],
+    deps = [":bl31_config_parse_headers"],
+    linkopts = ["-lfdt"],
+)
+
+genrule(
+    name = "hobot_j6b_bl31_raw_dtb",
+    srcs = [
+        "hobot-j6b-bl31.dts",
+        "hobot-j6b-pm.dtsi",
+        "hobot-j6x-firewall-config.dtsi",
+    ] + glob(["include/**/*.h"]),
+    outs = ["hobot-j6b-bl31.raw.dtb"],
+    cmd = """
+set -e
+if command -v clang >/dev/null 2>&1; then
+  clang -E -nostdinc -Ichipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts/include -undef -D__DTS__ -x assembler-with-cpp $(location hobot-j6b-bl31.dts) -o $(@D)/hobot-j6b-bl31.dts.tmp
+else
+    cpp -nostdinc -Ichipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts/include -undef -D__DTS__ -x assembler-with-cpp $(location hobot-j6b-bl31.dts) -o $(@D)/hobot-j6b-bl31.dts.tmp
+fi
+dtc -O dtb -o $@ -b 0 $(@D)/hobot-j6b-bl31.dts.tmp
+""",
+)
+
+genrule(
+        name = "hobot_j6b_bl31_dtb",
+    srcs = [":hobot_j6b_bl31_raw_dtb"],
+    tools = [":bl31_config_parse"],
+    outs = ["hobot-j6b-bl31.dtb"],
+    cmd = """
+set -e
+tmp_dtb="$(@D)/hobot-j6b-bl31.generated.dtb"
+cp $(location :hobot_j6b_bl31_raw_dtb) "$$tmp_dtb"
+chmod u+w "$$tmp_dtb"
+HR_TARGET_PROJECT=j6b $(location :bl31_config_parse) -f "$$tmp_dtb"
+mv "$$tmp_dtb" $@
+""",
+)

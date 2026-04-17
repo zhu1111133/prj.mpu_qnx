@@ -1,0 +1,94 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+package(default_visibility = ["//visibility:public"])
+
+ZLIB_SRCS = [
+    "adler32.c",
+    "compress.c",
+    "crc32.c",
+    "deflate.c",
+    "gzclose.c",
+    "gzlib.c",
+    "gzread.c",
+    "gzwrite.c",
+    "inflate.c",
+    "infback.c",
+    "inftrees.c",
+    "inffast.c",
+    "trees.c",
+    "uncompr.c",
+    "zutil.c",
+]
+
+ZLIB_HDRS = [
+    "crc32.h",
+    "deflate.h",
+    "gzguts.h",
+    "inffast.h",
+    "inffixed.h",
+    "inflate.h",
+    "inftrees.h",
+    "trees.h",
+    "zconf.h",
+    "zlib.h",
+    "zutil.h",
+]
+
+COMMON_COPTS = [
+    "-D_LARGEFILE64_SOURCE=1",
+    "-DHAVE_FSEEKO",
+    "-DHAVE_STDDEF_H",
+    "-DHAVE_STDINT_H",
+    "-DHAVE_SYS_TYPES_H",
+    "-DZ_HAVE_UNISTD_H",
+]
+
+cc_library(
+    name = "zlib",
+    srcs = ZLIB_SRCS,
+    hdrs = ZLIB_HDRS,
+    copts = COMMON_COPTS,
+    includes = ["."],
+)
+
+cc_library(
+    name = "zlibstatic",
+    srcs = ZLIB_SRCS,
+    hdrs = ZLIB_HDRS,
+    copts = COMMON_COPTS,
+    includes = ["."],
+)
+
+cc_binary(
+    name = "libz.so",
+    deps = [":zlib"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libz.so.1"],
+)
+
+cc_binary(
+    name = "example",
+    srcs = ["test/example.c"],
+    deps = [":zlib"],
+)
+
+cc_binary(
+    name = "minigzip",
+    srcs = ["test/minigzip.c"],
+    deps = [":zlib"],
+)
+
+cc_binary(
+    name = "example64",
+    srcs = ["test/example.c"],
+    copts = COMMON_COPTS + ["-D_FILE_OFFSET_BITS=64"],
+    deps = [":zlib"],
+)
+
+cc_binary(
+    name = "minigzip64",
+    srcs = ["test/minigzip.c"],
+    copts = COMMON_COPTS + ["-D_FILE_OFFSET_BITS=64"],
+    deps = [":zlib"],
+)

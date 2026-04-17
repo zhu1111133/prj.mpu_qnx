@@ -1,0 +1,26 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "librpmsg",
+    srcs = ["src/rpmsg_lib.c"],
+    hdrs = glob(["include/*.h"]),
+    includes = ["include"],
+    copts = [
+        "-g",
+        "-DRPMSG_QNX",
+        "-DUSER_API_VERSION_MAJOR=0",
+        "-DUSER_API_VERSION_MINOR=2",
+        "-DUSER_API_VERSION_PATCH=0",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/liblog:alog",
+    ],
+)
+
+cc_binary(
+    name = "librpmsg.so",
+    deps = [":librpmsg"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,librpmsg.so.1"],
+)

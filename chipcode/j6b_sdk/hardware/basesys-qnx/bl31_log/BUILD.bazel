@@ -1,0 +1,37 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "bl31_log_lib",
+    srcs = [
+        "bl31_log.c",
+        "bl31_log_qnx.c",
+        "smccc-call.S",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:qnx_cdev.c",
+    ],
+    hdrs = [
+        "bl31_log.h",
+        "bl31_log_utils_qnx.h",
+        "bl31_version.h",
+    ],
+    includes = ["."],
+    copts = [
+        "-g",
+        "-DRPROC_QNX",
+        "-DENABLE_OSAL_PR_SLOG2",
+        "-DQH_LOG_USER_CONTEXT_NAME='\"bl31_log\"'",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+        "//chipcode/j6b_sdk/hardware/basesys-common/include:basesys_common_hdrs",
+        "//chipcode/j6b_sdk/external/liblog:alog",
+    ],
+)
+
+cc_binary(
+    name = "bl31_log",
+    deps = [":bl31_log_lib"],
+    linkopts = ["-ldrvr", "-lqh", "-lslog2"],
+)

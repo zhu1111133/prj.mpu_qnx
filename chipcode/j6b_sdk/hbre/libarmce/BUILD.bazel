@@ -1,0 +1,17 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "libarmce",
+    srcs = glob(["src/*.c", "src/*.h"]),
+    hdrs = glob(["include/*.h"]),
+    includes = ["include", "src"],
+    copts = ["-Wno-address"],
+)
+
+cc_binary(
+    name = "libarmce.so",
+    deps = [":libarmce"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libarmce.so"],
+)

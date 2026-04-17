@@ -1,0 +1,59 @@
+load("//chipcode/j6b_sdk/hardware/osal:qh_log_ctx.bzl", "qh_log_ctx_gen")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "smmu_lib",
+    srcs = [
+        "src/hobot_smmu_api.c",
+        "src/hobot_smmu_mem.c",
+        "src/io-pgtable-arm.c",
+        "common/genalloc.c",
+        "common/idr.c",
+        "kernel_smmu/arm-smmu-v3.c",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:qnx_cdev.c",
+    ],
+    hdrs = glob([
+        "*.h",
+        "inc/*.h",
+        "inc/common/*.h",
+        "kernel_smmu/*.h",
+    ]),
+    includes = [".", "inc", "inc/common", "kernel_smmu"],
+    copts = [
+        "-D__LITTLE_ENDIAN",
+        "-mno-outline-atomics",
+        "-g",
+        "-O2",
+        "-Wno-unused-but-set-variable",
+        "-Wno-unused-function",
+        "-Wno-unused-variable",
+        "-Wno-pointer-sign",
+        "-DENABLE_OSAL_PR_SLOG2",
+        "-DQH_LOG_USER_CONTEXT_NAME='\"hobot_smmu\"'",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/smmu",
+        "-iquote",
+        "chipcode/j6b_sdk/hardware/basesys-qnx/smmu/inc",
+        "-iquote",
+        "chipcode/j6b_sdk/hbre/libhbmem/inc",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libregmap",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/ion_client",
+        "//chipcode/j6b_sdk/hardware/basesys-common/include:basesys_common_hdrs",
+        "//chipcode/j6b_sdk/external/liblog:alog",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/rpmsg:rpmsg_hdrs",
+        "//chipcode/j6b_sdk/hbre/libhbmem",
+    ],
+)
+
+cc_binary(
+    name = "hobot_smmu",
+    deps = [":smmu_lib"],
+    linkopts = ["-ldrvr", "-lqh", "-lslog2"],
+)

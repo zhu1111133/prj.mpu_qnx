@@ -1,0 +1,32 @@
+load("//chipcode/j6b_sdk/hardware/osal:qh_log_ctx.bzl", "qh_log_ctx_gen")
+
+package(default_visibility = ["//visibility:public"])
+
+qh_log_ctx_gen(
+    name = "log_ctx_init",
+    context_name = "apbtimer",
+)
+
+cc_library(
+    name = "apbtimer_lib",
+    srcs = [
+        "hb_apbtimer.c",
+        "hb_apbtimer_qnx.c",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper:qnx_cdev.c",
+        ":log_ctx_init",
+    ],
+    hdrs = ["hb_apbtimer.h"],
+    includes = ["."],
+    copts = ["-g"],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof",
+    ],
+)
+
+cc_binary(
+    name = "apbtimer",
+    deps = [":apbtimer_lib"],
+    linkopts = ["-ldrvr"],
+)

@@ -1,0 +1,34 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "reset_lib",
+    srcs = [
+        "reset_driver.c",
+        "reset_entry.c",
+        "reset_rbtree.c",
+        "reset_server.c",
+    ],
+    hdrs = glob(["include/*.h"]),
+    includes = ["include", "."],
+    copts = [
+        "-g",
+        "-DENABLE_OSAL_PR_SLOG2",
+        "-DQH_LOG_USER_CONTEXT_NAME='\"reset\"'",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libof",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/libregmap",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/pwr_mgmt",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:miscfs",
+        "//chipcode/j6b_sdk/external/liblog:alog",
+        "//chipcode/j6b_sdk/hbbin/qnxdts:qnxdts_hdrs",
+    ],
+)
+
+cc_binary(
+    name = "reset",
+    deps = [":reset_lib"],
+    linkopts = ["-lqh", "-lslog2"],
+)

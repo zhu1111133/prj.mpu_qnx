@@ -1,0 +1,11 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "vpf_hdrs",
+    hdrs = glob(["include/*.h", "src/**/*.h"]),
+    includes = ["include", "src/vpf/idu", "src/vpf"],
+    deps = [
+        "//chipcode/j6b_sdk/hbre/camsys:camsys_hdrs",
+        "//chipcode/j6b_sdk/external/cjson:cjson_hdrs",
+    ],
+)

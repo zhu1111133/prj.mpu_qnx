@@ -1,0 +1,28 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "timesync",
+    srcs = glob(["src/*.c"]),
+    hdrs = glob(["include/*.h"]),
+    includes = ["include"],
+    copts = [
+        "-g",
+        "-DTIMESYNC_QNX",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/liblog:alog",
+        "//chipcode/j6b_sdk/hardware/osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/ptp:ptp_hdrs",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/pps:pps_hdrs",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/rtc:rtc_hdrs",
+    ],
+)
+
+cc_binary(
+    name = "libhbtimesynchal.so",
+    deps = [":timesync"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libhbtimesynchal.so.1"],
+)

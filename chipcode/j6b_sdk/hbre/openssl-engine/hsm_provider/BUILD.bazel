@@ -1,0 +1,30 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "hsm_provider",
+    srcs = glob(["src/*.c"], exclude = ["src/openssl_patch.c"]),
+    hdrs = glob(["include/*.h"]),
+    includes = ["include"],
+    linkopts = [
+        "-lcrypto",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/external/liblog:alog",
+        "//chipcode/j6b_sdk/external/optee_client/public:optee_client_headers",
+        "//chipcode/j6b_sdk/external/optee_client/libteec:teec",
+        "//chipcode/j6b_sdk/hbre/openssl-engine:openssl_engine_hdrs",
+        "//chipcode/j6b_sdk/hbre/openssl-engine/hsm_crypto",
+        "//chipcode/j6b_sdk/hbre/secure_storage:secure_storage_hdrs",
+    ],
+)
+
+cc_binary(
+    name = "libhsm_provider.so",
+    deps = [":hsm_provider"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = [
+        "-Wl,-soname,libhsm_provider.so",
+        "-lcrypto",
+    ],
+)

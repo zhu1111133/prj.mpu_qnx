@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+exec "${QNX_HOST:?QNX_HOST must be set}/usr/bin/aarch64-unknown-nto-qnx8.0.0-objdump" "$@"

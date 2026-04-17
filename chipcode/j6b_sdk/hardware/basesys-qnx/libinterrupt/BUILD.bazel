@@ -1,0 +1,34 @@
+load("//chipcode/j6b_sdk/hardware/osal:qh_log_ctx.bzl", "qh_log_ctx_gen")
+
+package(default_visibility = ["//visibility:public"])
+
+qh_log_ctx_gen(
+    name = "log_ctx_init",
+    context_name = "libinterrupt",
+)
+
+cc_library(
+    name = "libinterrupt",
+    srcs = ["src/irq_router.c", ":log_ctx_init"],
+    hdrs = glob(["include/*.h", "public/*.h"]),
+    includes = ["include", "public"],
+    copts = [
+        "-g",
+        "-DQH_LOG_USER_CONTEXT_NAME='\"libinterrupt\"'",
+        "-iquote", "chipcode/j6b_sdk/hardware/basesys-qnx/libinterrupt",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/interrupt:interrupt_hdrs",
+        "//chipcode/j6b_sdk/external/liblog:alog",
+    ],
+)
+
+cc_binary(
+    name = "libinterrupt.so",
+    deps = [":libinterrupt"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libinterrupt.so"],
+)

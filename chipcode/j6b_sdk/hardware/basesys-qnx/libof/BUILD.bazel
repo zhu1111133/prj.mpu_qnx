@@ -1,0 +1,32 @@
+load("//chipcode/j6b_sdk/hardware/osal:qh_log_ctx.bzl", "qh_log_ctx_gen")
+
+package(default_visibility = ["//visibility:public"])
+
+qh_log_ctx_gen(
+    name = "log_ctx_init",
+    context_name = "libof",
+)
+
+cc_library(
+    name = "libof",
+    srcs = glob(["libfdt/*.c", "src/*.c", "src/*.h"]) + [":log_ctx_init"],
+    hdrs = glob(["include/*.h", "libfdt/*.h"]),
+    includes = ["include", "src"],
+    copts = [
+        "-g",
+        "-DQH_LOG_USER_CONTEXT_NAME='\"libof\"'",
+    ],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "//chipcode/j6b_sdk/external/liblog:alog",
+    ],
+)
+
+cc_binary(
+    name = "libof.so",
+    deps = [":libof"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libof.so"],
+)

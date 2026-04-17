@@ -1,0 +1,22 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "libhb_crypto",
+    srcs = glob(["src/*.c"], exclude = ["src/hb_crypto_sm9.c"]),
+    hdrs = glob(["include/*.h"]),
+    includes = ["include"],
+    copts = ["-DCONFIG_HB_SM9_NOT_SUPPORT"],
+    deps = [
+        "//chipcode/j6b_sdk/external/liblog:alog",
+        "//chipcode/j6b_sdk/external/optee_client/public:optee_client_headers",
+        "//chipcode/j6b_sdk/hbre/secure_storage:secure_storage_hdrs",
+    ],
+)
+
+cc_binary(
+    name = "libhb_crypto.so",
+    deps = [":libhb_crypto"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,libhb_crypto.so"],
+)

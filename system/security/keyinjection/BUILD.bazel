@@ -1,0 +1,20 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_library")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "keyinjection",
+    srcs = ["lib/src/security_app_rpmb_keyinjection.cpp"],
+    hdrs = ["lib/inc/security_app_rpmb_keyinjection.hpp"],
+    strip_include_prefix = "lib/inc",
+    tags = ["manual"],
+    deps = ["//chipcode/j6b_sdk:keyinjection_sdk"],
+)
+
+cc_binary(
+    name = "keyinject_app",
+    srcs = ["app/main.cpp"],
+    data = ["app/Sec_ipcfhal_config.json"],
+    tags = ["manual"],
+    deps = [":keyinjection"],
+)

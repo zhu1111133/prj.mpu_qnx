@@ -1,0 +1,8 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "ptp_hdrs",
+    hdrs = glob(["*.h"]),
+    includes = ["."],
+    deps = ["//chipcode/j6b_sdk/hardware/basesys-qnx/pps:pps_hdrs"],
+)

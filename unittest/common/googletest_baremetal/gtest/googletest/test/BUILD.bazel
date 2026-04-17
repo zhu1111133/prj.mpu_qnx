@@ -33,8 +33,6 @@
 load("@rules_cc//cc:defs.bzl", "cc_binary", "cc_test")
 load("@rules_python//python:defs.bzl", "py_library", "py_test")
 
-licenses(["notice"])
-
 package(default_visibility = ["//:__subpackages__"])
 
 #on windows exclude gtest-tuple.h
@@ -149,7 +147,6 @@ cc_test(
 cc_test(
     name = "gtest_unittest",
     size = "small",
-    srcs = ["gtest_unittest.cc"],
     shard_count = 2,
     deps = ["//:gtest_main"],
 )
@@ -190,7 +187,7 @@ py_test(
     size = "small",
     srcs = ["googletest-output-test.py"],
     args = select({
-        "//:has_absl": [],
+        "//unittest/common/googletest_baremetal/gtest:has_absl": [],
         "//conditions:default": ["--no_stacktrace_support"],
     }),
     data = [
@@ -421,7 +418,7 @@ py_test(
         "gtest_xml_test_utils.py",
     ],
     args = select({
-        "//:has_absl": [],
+        "//unittest/common/googletest_baremetal/gtest:has_absl": [],
         "//conditions:default": ["--no_stacktrace_support"],
     }),
     data = [
@@ -488,7 +485,6 @@ py_test(
     size = "medium",
     srcs = ["googletest-uninitialized-test.py"],
     data = ["googletest-uninitialized-test_"],
-    deps = [":gtest_test_utils"],
 )
 
 cc_binary(
@@ -529,7 +525,7 @@ py_test(
         "gtest_json_test_utils.py",
     ],
     args = select({
-        "//:has_absl": [],
+        "//unittest/common/googletest_baremetal/gtest:has_absl": [],
         "//conditions:default": ["--no_stacktrace_support"],
     }),
     data = [

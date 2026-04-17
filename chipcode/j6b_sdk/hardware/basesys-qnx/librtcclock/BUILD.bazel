@@ -1,0 +1,27 @@
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "librtcclock",
+    srcs = ["src/rtc_clock.c"],
+    hdrs = glob(["include/*.h", "public/*.h"]),
+    includes = ["include", "public"],
+    copts = [
+        "-g",
+        "-DENABLE_OSAL_PR_SLOG2",
+        "-DQH_LOG_USER_CONTEXT_NAME='\"librtcclock\"'",
+    ],
+    linkopts = ["-lqh", "-lslog2"],
+    deps = [
+        "//chipcode/j6b_sdk/hardware/osal",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/rtc:rtc_hdrs",
+    ],
+)
+
+cc_binary(
+    name = "librtcclock.so",
+    deps = [":librtcclock"],
+    linkshared = True,
+    linkstatic = False,
+    linkopts = ["-Wl,-soname,librtcclock.so", "-lqh", "-lslog2"],
+)

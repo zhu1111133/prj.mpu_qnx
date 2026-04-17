@@ -1,0 +1,12 @@
+package(default_visibility = ["//visibility:public"])
+
+# Headers referenced by osal via relative includes (../../basesys-qnx/...)
+cc_library(
+    name = "basesys_qnx_hdrs",
+    deps = [
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/helper",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/liblinux_compat:hdrs",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/sysfs:sysfs_hdrs",
+        "//chipcode/j6b_sdk/hardware/basesys-qnx/dynamic_debug:dynamic_debug_hdrs",
+    ],
+)
