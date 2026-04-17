@@ -157,11 +157,11 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
                     {
                         m_upFileKd = 0;
                     }
-                    else if(udsuploadreq.memoryAddress[1]==0x10)
+                    else if(udsuploadreq.memoryAddress[1]==0x01)
                     {
                         m_upFileKd = 1;
                     }
-                    else if(udsuploadreq.memoryAddress[1]==0x20)
+                    else if(udsuploadreq.memoryAddress[1]==0x02)
                     {
                         m_upFileKd = 2;
                     }
