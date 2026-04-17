@@ -153,10 +153,6 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     OtaPersistence::setFileTransferFinishedFlag(m_paraRef.persistence, false);
     Log_Info(m_paraRef.log) << "Reset File transfer finished flag to false";
 
-    //temp change, init value of SecureBootMode and DummySecurityContainer flag
-    OtaPersistence::setSecureBootMode(m_paraRef.persistence, true);
-    OtaPersistence::setDummySecurityContainer(m_paraRef.persistence, true);
-
     registerEventCallback(MsgId::kDiagGetResultInd,
 // PRQA S 2755    ++ // Auto-added QAC suppression
                           std::bind(&DiagProvider::diagInstallationProgressandResultObtainingInd, this, std::placeholders::_1));
