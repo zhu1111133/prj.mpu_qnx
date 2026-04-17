@@ -9,6 +9,17 @@
 /// payment of damages. All rights reserved in the event of the grant
 /// of a patent, utility model or design.
 /// ==============================================================================
+// -------------------------------------------------------------------------------------------------
+// NOTE:
+// This file is intentionally introduced as a placeholder to facilitate the bring-up of the
+// ara::per application and its associated integration tests.
+//
+// The current implementation reflects an early-stage design with only minimal functionality
+// enabled. Consequently, the code is preliminary in nature and does not yet conform to the
+// defined coding standards and quality guidelines.
+//
+// Static analysis and quality checks for this file may be disregarded at this stage.
+// -------------------------------------------------------------------------------------------------
 
 #include <ara/core/initialization.h>
 #include <ara/core/instance_specifier.h>
@@ -20,6 +31,7 @@
 #include <chrono>
 #include <thread>
 // PRQA S 1060 ++ # The header files included in this file are necessary for the implementation of the persistency manager application.
+// Placeholder file for ara::per bring-up; please refer to the note above.
 #include <cstdlib>
 #include <iostream>
 #include <stdlib.h>
@@ -31,6 +43,7 @@ using namespace ara::per;
 
 // database and file access short names
 // PRQA S 2300 ++ # Intended to use as global variables for simplicity, as they are used across multiple functions in this file.
+// Placeholder file for ara::per bring-up; please refer to the note above.
 const ara::core::String shortNameDB("DB1_R_PORT");
 const ara::core::String shortNameF("File_R_Port");
 const ara::core::String shortNameDB2("DB2_R_PORT");
@@ -46,6 +59,7 @@ const ara::core::String shortNameDB2("DB2_R_PORT");
 //   */
 
 // PRQA S 2000, 2427, 2642 ++ # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
+// Placeholder file for ara::per bring-up; please refer to the note above.
 int WriteToDatabase(const ara::core::String &database,
 					const ara::core::String &key,
 					const ara::core::String &value)
@@ -112,6 +126,7 @@ int WriteToDatabase(const ara::core::String &database,
 	return EXIT_SUCCESS;
 }
 // PRQA S 2000, 2427, 2642 ++ # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
+// Placeholder file for ara::per bring-up; please refer to the note above.
 int UpdateSparePartNumber(const ara::core::String &database, const ara::core::String &sparePartNumber)
 // PRQA S 2000, 2427, 2642 --
 {
@@ -147,6 +162,7 @@ int UpdateSparePartNumber(const ara::core::String &database, const ara::core::St
 }
 
 void WriteToFile(const ara::core::StringView shortName, const ara::core::StringView filename, const ara::core::StringView message, const ara::per::OpenMode mode) // PRQA S 2000, 2642 # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
+// Placeholder file for ara::per bring-up; please refer to the note above.
 {
 
 	std::cout << "WRITE TO FILE STARTS:" << filename << std::endl;
@@ -199,6 +215,7 @@ void WriteToFile(const ara::core::StringView shortName, const ara::core::StringV
 
 // PRQA S 4117 ++
 bool ReadFromDatabase(const ara::core::StringView database, ara::core::StringView key)// PRQA S 2000, 2642 # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
+// Placeholder file for ara::per bring-up; please refer to the note above.
 {
 	bool successful(true);
 	std::cout << " READ FROM DB STARTS " << std::endl;
@@ -233,6 +250,7 @@ bool ReadFromDatabase(const ara::core::StringView database, ara::core::StringVie
 namespace Executable
 {
 	// PRQA S 2313 ++ # Static linkage is intentional to keep this namespace object file-local for C to C++ interfacing; no functional or safety impact on the SW.
+	// Placeholder file for ara::per bring-up; please refer to the note above.
 	static const ara::core::StringView COMPONENT_CONTEXT(ara::core::StringView("persistency_manager/app"));
 	static volatile std::atomic<bool> stopMain{false};
 	// PRQA S 2313 --
@@ -242,6 +260,7 @@ namespace Executable
 
 	public:
 		PersistencyApp(const ara::core::StringView &root_ctx)// PRQA S 2000 # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
+		// Placeholder file for ara::per bring-up; please refer to the note above.
 		{
 			std::cout << "[INFO] PersistencyApp constructor called with context: " << root_ctx.data() << std::endl;
 		}
@@ -261,6 +280,7 @@ namespace Executable
 				firstRun = false;
 				// Write to database
 				result = WriteToDatabase(shortNameDB, "test_key", "Hello This is persistency app"); // PRQA S 3000 # Return value safely converted from signed to unsigned; function always returns non-negative exit status codes.
+				// Placeholder file for ara::per bring-up; please refer to the note above.
 				if (result != EXIT_SUCCESS)
 				{
 					std::cerr << "[ERROR] WriteToDatabase failed!" << std::endl;
@@ -280,6 +300,7 @@ namespace Executable
 
 				// Update spare part number
 				result2 = UpdateSparePartNumber(shortNameDB2, "702000381AA"); // PRQA S 3000 # Return value safely converted from signed to unsigned; function always returns non-negative exit status codes.
+				// Placeholder file for ara::per bring-up; please refer to the note above.
 				if (result2 != EXIT_SUCCESS)
 				{
 					std::cerr << "[ERROR] UpdateSparePartNumber failed!" << std::endl;
@@ -294,14 +315,17 @@ namespace Executable
 	};
 
 	static void signalHandler(std::int32_t signal) // PRQA S 2314 # Required internal linkage; handler is used only in this translation unit.
+	// Placeholder file for ara::per bring-up; please refer to the note above.
 	{
 		static_cast<void>(signal); // PRQA S 3242 # Suppress unused parameter warning; signal parameter is required by the signal handler signature but not used in the function body.
+		// Placeholder file for ara::per bring-up; please refer to the note above.
 		std::cout << "[INFO] Received signal, shutting down..." << std::endl;
 		Executable::stopMain = true;
 	}
 } // namespace Executable
 
 // PRQA S 4038 ++ # Suppress unused parameter warnings for argc and argv, as they are not used in this application but are required by the main function signature.
+// Placeholder file for ara::per bring-up; please refer to the note above.
 int main(int argc, char *argv[])
 {
 	std::ignore = argc;
@@ -318,6 +342,7 @@ int main(int argc, char *argv[])
 
 	// Register signal handlers
 	// PRQA S 3080 ++ # Signal handlers are necessary for graceful shutdown of the application; they are registered at the start of main and do not pose a safety risk as they only set an atomic flag.
+	// Placeholder file for ara::per bring-up; please refer to the note above.
 	auto signal_ret = signal(SIGINT, &Executable::signalHandler);
 	if (signal_ret == SIG_ERR)
 	{
