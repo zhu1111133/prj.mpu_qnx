@@ -36,9 +36,9 @@ Both ways need to run:
 2. ./qemu_armv8_qnx8.sh
 Below diagram shows all the process of netcom-gateway QEMU start
  
- ![PID inside QEMU](images/PID.png)
+ ![PID inside QEMU](images/PID.png)  
 3. cd ~/mnt/ws/test/generate_qemu/SignalSync  
-4. bash run_mpweb_flow.sh
+4. bash run_mpweb_flow.sh  
 5. open web explore and access to:      http://localhost:8000  
 You can interact with Valout by changing the value in the GUI
 
