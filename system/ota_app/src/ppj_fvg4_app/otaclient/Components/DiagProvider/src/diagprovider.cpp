@@ -813,6 +813,7 @@ Future<RID_DD04_PartitionSwitchStartAck> DiagProvider::diagPartitionSwitch(const
     std::ignore = payload;
     Log_Debug(m_paraRef.log) << "diagPartitionSwitch";
 
+    // coverity[unused_value] Defensive initialization; value is overwritten in all subsequent branches.
     RID_DD04_PartitionSwitchStartAck::IndicatesType indicates{RID_DD04_PartitionSwitchStartAck::IndicatesType::Failure};
     bool alreadyInProgress{false};
     {
