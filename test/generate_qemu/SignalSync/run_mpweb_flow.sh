@@ -17,7 +17,7 @@ fi
 bash ./start_backend.sh
 
 cd "${APP_DIR}"
-./MPWebAppTest
+./SignalSyncRunner
 ############## STOP SERVICES ##############
 cd "${BACKEND_DIR}"
 bash ./stop.sh
