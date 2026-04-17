@@ -42,6 +42,8 @@ export NOR_IMG_HEADER_SUPPORT="true"
 export PART_RECOVERY_ENABLE="false"
 export LIFE_LEVEL="L0"
 # Ensure python3 site-packages are on PYTHONPATH (Bazel genrules run with env -)
+# Use the build-python3-env which has cryptography and matching cffi
+export PATH="/root/.local/build-python3-env/bin:${PATH}"
 _py_site="$(python3 -c 'import site; print(":".join(site.getsitepackages()))' 2>/dev/null || true)"
 export PYTHONPATH="${build_tools_dir}/hobot_tools/core:${secure_tools_dir}${_py_site:+:${_py_site}}"
 
