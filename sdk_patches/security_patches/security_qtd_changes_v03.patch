@@ -1,0 +1,36 @@
+diff --git a/device/horizon/j6/partition_config_files/sub_config/asw.json b/device/horizon/j6/partition_config_files/sub_config/asw.json
+index db6739331e..7d0bcf98c2 100644
+--- a/device/horizon/j6/partition_config_files/sub_config/asw.json
++++ b/device/horizon/j6/partition_config_files/sub_config/asw.json
+@@ -5,7 +5,7 @@
+ 			"[ ! -d ${SRC_INSTALL_DIR}/testcase ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/testcase ${DEPLOY_ASW_DIR}",
+ 			"[ ! -d ${SRC_INSTALL_DIR}/sample ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/sample ${DEPLOY_ASW_DIR}",
+ 			"[ ! -d ${SRC_INSTALL_DIR}/utils ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/utils/* ${DEPLOY_ASW_DIR}/utils",
+-			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/asw.build ${DEPLOY_ASW_DIR} ${PRODUCT_IMAGE_DIR}/asw.img"
++			"mk_qtd_fs.sh ${DEPLOY_ASW_DIR} asw 1536"
+ 		],
+ 		"depends": ["boot_a"],
+ 		"medium": "emmc",
+diff --git a/hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh b/hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh
+index b84682667f..46558bc6b4 100755
+--- a/hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh
++++ b/hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh
+@@ -158,16 +158,17 @@ function mount_all
+ 		mount_part system"$slot_suffix" qtd
+ 		mount_part bsw"$slot_suffix" qtd
+ 		mount_part basesystem"$slot_suffix" qtd
++		mount_part asw"$slot_suffix" qtd
+ 		mount_part dataset"$slot_suffix" qtd
+ 	else
+ 		mount_part system"$slot_suffix"
+ 		mount_part bsw"$slot_suffix"
+ 		mount_part basesystem"$slot_suffix"
++		mount_part asw"$slot_suffix"
+ 		mount_part dataset"$slot_suffix"
+ 	fi
+ 	mount_part log
+ 	record_timestamp mount
+-	mount_part asw"$slot_suffix"
+ 	mount_part ota
+ 	mount_part userdata
+ 	mount_part calib
