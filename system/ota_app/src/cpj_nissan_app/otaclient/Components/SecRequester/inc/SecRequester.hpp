@@ -73,7 +73,7 @@ private:
     static constexpr std::size_t kSecureHeaderSizeBytes{4096U};
     static constexpr std::size_t kSecurePayloadCopyBufferSizeBytes{4096U};
     static constexpr std::size_t kSecureHeaderCrcSizeBytes{4U};
-    static constexpr std::size_t kSecureHeaderEcdsaSizeBytes{351U};
+    static constexpr std::size_t kSecureHeaderEcdsaSizeBytes{341U};
     static constexpr std::size_t kSecureHeaderIvSizeBytes{16U};
     static constexpr std::size_t kSecureHeaderContainerHashSizeBytes{32U};
     static constexpr std::size_t kSecureHeaderIvOffsetBytes{0xF00U};
