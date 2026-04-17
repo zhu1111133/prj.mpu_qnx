@@ -33,8 +33,6 @@ parameters:
 steps:
 - ${{ if ne(parameters.VARIANT.build.setup_env, 'none') }}:
   - template: ${{ parameters.VARIANT.build.setup_env }}
-    parameters:
-      VARIANT: ${{ parameters.VARIANT }}
 
 
 - ${{ if eq(parameters.VARIANT.build.smt, true) }}:

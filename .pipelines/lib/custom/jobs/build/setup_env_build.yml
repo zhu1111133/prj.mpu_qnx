@@ -5,20 +5,14 @@
 # authorization is prohibited. Offenders will be held liable for the
 # payment of damages. All rights reserved in the event of the grant of
 # a patent, utility model or design.
-
 parameters:
-- name: VARIANT
-  type: object
 - name: USE_ONPREM_AGENT
   type: boolean
   default: false
 
-
 steps:
 
   - template: /.pipelines/lib/custom/jobs/utils/cache_conan2.yml
-    parameters:
-      VARIANT: ${{ parameters.VARIANT }}
 
   - script: |
       echo "Download license file"
