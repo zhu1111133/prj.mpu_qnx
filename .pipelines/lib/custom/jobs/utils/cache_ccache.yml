@@ -19,13 +19,13 @@ steps:
       BRANCH_KEY="$(source_branch)"
       BRANCH_KEY="${BRANCH_KEY//\//_}"
       VARIANT_NAME="${{ parameters.VARIANT.name }}"
-      CCACHE_VARIANT_KEY=$(echo "$VARIANT_NAME" | sed 's/[^a-zA-Z0-9_]/_/g')
+      # CCACHE_VARIANT_KEY=$(echo "$VARIANT_NAME" | sed 's/[^a-zA-Z0-9_]/_/g')
       echo "##vso[task.setvariable variable=CCACHE_DIR]$(Build.SourcesDirectory)/.ccache"
       echo "##vso[task.setvariable variable=PIPELINE_CCACHE_DIR]${CCACHE_CACHE_DIR}"
       echo "##vso[task.setvariable variable=CCACHE_BASEDIR]$(Build.SourcesDirectory)"
       echo "##vso[task.setvariable variable=CCACHE_NOHASHDIR]1"
       echo "##vso[task.setvariable variable=CCACHE_SCOPE_KEY]${CCACHE_SCOPE_KEY}"
-      echo "##vso[task.setvariable variable=CCACHE_VARIANT_KEY]$CCACHE_VARIANT_KEY"
+      # echo "##vso[task.setvariable variable=CCACHE_VARIANT_KEY]$CCACHE_VARIANT_KEY"
       echo "##vso[task.setvariable variable=CONAN_CACHE_BRANCH_KEY]${BRANCH_KEY}"
       if [ "$(FORCE_CCACHE_REFRESH)" == "True" ]; then
         echo "##vso[task.setvariable variable=CCACHE_RESTORE_KEY_PREFIX]ccache_mpu_FORCE_NOMATCH"
@@ -40,15 +40,15 @@ steps:
       echo "[INFO] FORCE_CCACHE_REFRESH: $(FORCE_CCACHE_REFRESH)"
       echo "[INFO] Cache scope key (ccache): ${CCACHE_SCOPE_KEY}"
       echo "[INFO] Cache branch key: ${BRANCH_KEY}"
-      echo "[INFO] CCACHE_VARIANT_KEY: $CCACHE_VARIANT_KEY"
+      # echo "[INFO] CCACHE_VARIANT_KEY: $CCACHE_VARIANT_KEY"
     displayName: Prepare ccache cache variables
 
   - task: Cache@2
     displayName: Cache - ccache
     inputs:
-      key: 'ccache_mpu | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CCACHE_VARIANT_KEY) | $(CCACHE_SCOPE_KEY) | $(Build.BuildId) | $(CACHE_VERSION)'
+      key: 'ccache_mpu | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CCACHE_SCOPE_KEY) | $(Build.BuildId) | $(CACHE_VERSION)'
       restoreKeys: |
-        $(CCACHE_RESTORE_KEY_PREFIX) | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CCACHE_VARIANT_KEY) | $(CCACHE_SCOPE_KEY)
+        $(CCACHE_RESTORE_KEY_PREFIX) | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CCACHE_SCOPE_KEY)
       path: $(Pipeline.Workspace)/.ccache
       cacheHitVar: CCACHE_CACHE_RESTORED
     condition: eq(variables.USE_CACHE, 'true')
