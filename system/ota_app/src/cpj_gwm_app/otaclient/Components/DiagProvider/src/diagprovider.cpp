@@ -434,13 +434,18 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingData(const Vecto
     return uDS_36_TransmittingDataAck;
 }
 
+void DiagProvider::set_expectedUploadCounter(UInt8 counter) 
+{
+    m_expectedUploadCounter = counter;
+}
+
 bool DiagProvider::judgecounter(UInt8 counter) {
     if (counter == m_expectedUploadCounter) {
         m_expectedUploadCounter++;
         return true;
     }
-    else if (counter == 1) {
-        m_expectedUploadCounter = 2;
+    else if (counter == 0) {
+        m_expectedUploadCounter = 1;
         return true;
     }
     else {
@@ -516,7 +521,7 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingUploadData(const
         if (judgecounter(udsTransmittingdata.blockSequenceCounter))
         {
             
-            const UInt64 READ_LEN = 2046; // 2KB-2
+            const UInt64 READ_LEN = 0x5000; // 20KB
             std::string filePath;
             FileReadContext* ctx = nullptr;
             switch (up_file_kd) {
@@ -555,7 +560,7 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingUploadData(const
                         << ", file=" << filePath << ", dataLen=" << uDS_36_TransmittingDataAck.transferResponseParameterRecord.size() << std::endl;
         }
         else {
-            Log_Error(m_paraRef.log) << "handlerDiagTransmittingData: data sequence is not correct or reset counter overflow!";
+            Log_Error(m_paraRef.log) << "handlerDiagTransmittingData: upload data sequence is not correct or reset counter overflow!"<<(int)udsTransmittingdata.blockSequenceCounter;
             uDS_36_TransmittingDataAck.setError(UDSMessage::UDSErrorDef::UDSNG);
             uDS_36_TransmittingDataAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kWrongBlockSequenceCounter);
         }
