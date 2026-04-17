@@ -193,6 +193,10 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagkNissanGetStateCallback, this, std::placeholders::_1));
     registerEventCallback(MsgId::kNissanSwitchRequest,
                           std::bind(&DiagProvider::diagNissanSwitchRequestCallback, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kNissanChangeToCopyingInProgress,
+                          std::bind(&DiagProvider::diagNsmChangeToCopyingCallback, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kNissanInstallationComplete,
+                          std::bind(&DiagProvider::diagNsmInstallationCompleteCallback, this, std::placeholders::_1));
     registerEventCallback(MsgId::kNissanDiagReprogrammingRequest,
                           std::bind(&DiagProvider::kNissanDiagReprogrammingCallback, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagVehicleStatusCheck,
@@ -807,10 +811,12 @@ void DiagProvider::diagFOTAStatusChangeCallback(Message& msg)
             }
 
             // Platform has higher authority: persist status and update local cache
+            auto previousStatus = m_DiagProviderFOTAStatus;
             setPersistentFotaStatus(statusToBeSet);
 
-            // Forward PF status changes to NSM so it stays in sync
-            switch (statusToBeSet) {
+            // Only forward to NSM when status actually changes (avoid spam on repeated PF notifications)
+            if (statusToBeSet != previousStatus) {
+                switch (statusToBeSet) {
                 case DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress:
                     // PF says copying started → NSM needs kInstallationComplete event
                     m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanInstallationCompleteReq>());
@@ -835,6 +841,7 @@ void DiagProvider::diagFOTAStatusChangeCallback(Message& msg)
                 }
                 default:
                     break;
+                }
             }
         }
         else {
@@ -1295,27 +1302,75 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
             return f;
         }
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToCopyingInProgressFromInstallationInProgress: 
-        case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToCopyingInProgressFromIdle: 
         {
-            Log_Info(m_paraRef.log) << "case CopyingInProgress";
+            Log_Info(m_paraRef.log) << "case ChangeToCopyingInProgressFromInstallationInProgress";
             m_forceIdleByRid02A4 = false;
 
+            // Step 1: Ask NSM to transition kInstallationInProgress -> kCopyingInProgress
+            {
+                Promise<void> nsmP;
+                Future<void> nsmF = nsmP.get_future();
+                auto nsmMsg = std::make_unique<NissanInstallationCompleteReq>();
+                const SeqId nsmId = m_event.setMsgId(*nsmMsg.get());
+                safeMapEmplace(nsmId, std::move(nsmP));
+                m_event.sendEvent(EventId::EventNissanStateManager, std::move(nsmMsg));
+                nsmF.wait();
+            }
+
+            if (!m_nsmTransitionApproved) {
+                Log_Error(m_paraRef.log) << "NSM rejected InstallationComplete from kInstallationInProgress";
+                Promise<RID_02A0_FotaStatus_StartAck> p;
+                Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+                p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Failure,
+                                                         static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus)});
+                return f;
+            }
+
+            // Step 2: NSM approved -> start FM
             Promise<RID_02A0_FotaStatus_StartAck> p;
             Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
-            
             auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
             const SeqId id = m_event.setMsgId(*msgPtr.get());
             seqidToSrcReqMap[id] = SrcReqType::RID_02A0_02;
             safeMapEmplace(id, std::move(p));
             m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
             Log_Debug(m_paraRef.log) << "m_event.sendEvent msgPtr DiagUpgradeStartReq";
-            // NSM sync: use correct event based on current NSM state
-            if (changeRequest == RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToCopyingInProgressFromIdle) {
-                m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanChangeToCopyingInProgressReq>());
-            } else {
-                // From kInstallationInProgress: the correct transition is kInstallationComplete
-                m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanInstallationCompleteReq>());
+            return f;
+        }
+        case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToCopyingInProgressFromIdle: 
+        {
+            Log_Info(m_paraRef.log) << "case ChangeToCopyingInProgressFromIdle";
+            m_forceIdleByRid02A4 = false;
+
+            // Step 1: Ask NSM to transition kIdle -> kCopyingInProgress
+            {
+                Promise<void> nsmP;
+                Future<void> nsmF = nsmP.get_future();
+                auto nsmMsg = std::make_unique<NissanChangeToCopyingInProgressReq>();
+                const SeqId nsmId = m_event.setMsgId(*nsmMsg.get());
+                safeMapEmplace(nsmId, std::move(nsmP));
+                m_event.sendEvent(EventId::EventNissanStateManager, std::move(nsmMsg));
+                nsmF.wait();
             }
+
+            if (!m_nsmTransitionApproved) {
+                Log_Error(m_paraRef.log) << "NSM rejected ChangeToCopyingInProgress from kIdle";
+                Promise<RID_02A0_FotaStatus_StartAck> p;
+                Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+                p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Failure,
+                                                         static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus)});
+                return f;
+            }
+
+            // Step 2: NSM approved -> start FM
+            Promise<RID_02A0_FotaStatus_StartAck> p;
+            Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+            auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, ota_paths::SW_PACKAGE_PATH);
+            const SeqId id = m_event.setMsgId(*msgPtr.get());
+            seqidToSrcReqMap[id] = SrcReqType::RID_02A0_02;
+            safeMapEmplace(id, std::move(p));
+            m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+            Log_Debug(m_paraRef.log) << "m_event.sendEvent msgPtr DiagUpgradeStartReq";
             return f;
         }
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToActivationComplete: 
@@ -1495,6 +1550,42 @@ void DiagProvider::diagNissanSwitchRequestCallback(Message& msg)
     }
 
     safeMapErase(msg.getSeqId());
+}
+
+void DiagProvider::diagNsmChangeToCopyingCallback(Message& msg)
+{
+    Log_Debug(m_paraRef.log) << "diagNsmChangeToCopyingCallback()";
+    const NissanChangeToCopyingInProgressRes* const res = dynamic_cast<NissanChangeToCopyingInProgressRes*>(&msg);
+    m_nsmTransitionApproved = (res != nullptr && res->getChangeToCopyingInProgressRequestResult());
+    Log_Info(m_paraRef.log) << "NSM ChangeToCopyingInProgress result: " << m_nsmTransitionApproved;
+
+    const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
+    auto it = m_promiseMap.find(msg.getSeqId());
+    if (it != m_promiseMap.end()) {
+        auto* p = &ara::core::get<ara::core::Promise<void, ara::core::ErrorCode>>(it->second);
+        if (nullptr != p) {
+            p->set_value();
+        }
+        m_promiseMap.erase(it);
+    }
+}
+
+void DiagProvider::diagNsmInstallationCompleteCallback(Message& msg)
+{
+    Log_Debug(m_paraRef.log) << "diagNsmInstallationCompleteCallback()";
+    const NissanInstallationCompleteRes* const res = dynamic_cast<NissanInstallationCompleteRes*>(&msg);
+    m_nsmTransitionApproved = (res != nullptr && res->getInstallationCompleteRequestResult());
+    Log_Info(m_paraRef.log) << "NSM InstallationComplete result: " << m_nsmTransitionApproved;
+
+    const std::lock_guard<std::mutex> lock(m_promiseMapMutex);
+    auto it = m_promiseMap.find(msg.getSeqId());
+    if (it != m_promiseMap.end()) {
+        auto* p = &ara::core::get<ara::core::Promise<void, ara::core::ErrorCode>>(it->second);
+        if (nullptr != p) {
+            p->set_value();
+        }
+        m_promiseMap.erase(it);
+    }
 }
 
 Future<RID_FF06_SelfCheck_StartAck> DiagProvider::diagRidFF06SelfCheckStart(const Vector<UInt8>& payload)
