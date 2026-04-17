@@ -14,10 +14,10 @@ else
     echo ".venv already exists, skipping setup"
 fi
 ############## STOP SERVICES ##############
-bash ./start_backend.sh
+bash ./startServer.sh
 
 cd "${APP_DIR}"
 ./SignalSyncRunner
 ############## STOP SERVICES ##############
 cd "${BACKEND_DIR}"
-bash ./stop.sh
+bash ./stopServer.sh

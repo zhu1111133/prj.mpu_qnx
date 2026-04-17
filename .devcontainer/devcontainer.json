@@ -23,10 +23,10 @@
 		"terminal.integrated.defaultProfile.linux": "bash"
 	},
 	"forwardPorts": [
-		8000
+		8123
 	],
 	"portsAttributes": {
-		"8000": {
+		"8123": {
 			"label": "MPWebServer backend",
 			"onAutoForward": "notify"
 		}
