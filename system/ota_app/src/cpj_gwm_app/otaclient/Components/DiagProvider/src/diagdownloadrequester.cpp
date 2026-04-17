@@ -165,11 +165,15 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
                     {
                         m_upFileKd = 2;
                     }
-                    else
+                    else if(udsuploadreq.memoryAddress[1]==0x03)
                     {
                         m_upFileKd = 3;
                     }
-                    Log_Info(m_paraRef.log) << "[DiagUpload] set up_file_kd "<<(int)m_upFileKd;
+                    else
+                    {
+                        m_upFileKd = 4;
+                    }
+                    // Log_Info(m_paraRef.log) << "[DiagUpload] set up_file_kd "<<(int)m_upFileKd;
             } else {
                 // qac fix
             }
