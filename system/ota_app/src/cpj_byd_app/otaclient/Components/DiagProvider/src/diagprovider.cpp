@@ -167,8 +167,6 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
-    registerEventCallback(MsgId::kDiagVehicleStatusCheck,
-                          std::bind(&DiagProvider::diagGetVehicleStatusRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagMd5Check,
                           std::bind(&DiagProvider::diagFileMd5ValidationRes, this, std::placeholders::_1));
 	registerEventCallback(MsgId::kDiagSecurityVerify,
@@ -209,11 +207,6 @@ void DiagProvider::startServer()
     for (auto& diagDownloadDid : m_diagDownloadDidVector) {
         std::ignore = diagDownloadDid->Offer();
     }
-
-    auto programDependencyCheckPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Program_Dependency_Check"), this->shared_from_this());
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-    m_diagDownloadRidVector.push_back(std::move(programDependencyCheckPtr));
 
     auto securitySignatureVerifyPtr = std::make_unique<DiagDownloadRid>(m_paraRef, ara::core::InstanceSpecifier("Exe_OTAClient/Exe_OTAClient_RootSwComponent/Diag_SWC/PP_Security_Signature_Verify"), this->shared_from_this());
 // PRQA S 2442    ++ // Auto-added QAC suppression
@@ -515,88 +508,6 @@ UDS_37_RequestingtoExitDownloadingModeAck DiagProvider::handlerDiagRequestingtoE
     return uds37RequestingtoExitDownloadingModeAck;
 }
 
-Future<RID_0203_ProgramDepedenceCheckStartAck> DiagProvider::diagProgramDepedenceCheck(const Vector<UInt8>& payload)
-{
-    RID_0203_ProgramDepedenceCheckStart rid0203ProgramDepedenceCheckStart{};
-    std::ignore = rid0203ProgramDepedenceCheckStart.deserialzeMsg(payload);
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-    Log_Debug(m_paraRef.log) << "DiagVehicleStatusCheck";
-
-    Promise<RID_0203_ProgramDepedenceCheckStartAck> p;
-    Future<RID_0203_ProgramDepedenceCheckStartAck> f = p.get_future();
-
-    auto msgPtr = std::make_unique<DiagGetVehicleStatusReq>();
-    const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
-    safeMapEmplace(id, std::move(p));
-    m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-
-    f.wait();
-    return f;
-}
-
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-void DiagProvider::diagGetVehicleStatusRes(Message& msg)
-{
-    STUB;
-    if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagGetVehicleStatusRes* const diagGetVehicleStatusRes = dynamic_cast<DiagGetVehicleStatusRes*>(&msg);
-        if (diagGetVehicleStatusRes != nullptr) {
-            RID_0203_ProgramDepedenceCheckStartAck::IndicatesType type{RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::Successful};
-            //Log_Warn(m_paraRef.log) << "diagGetVehicleStatusRes->getVehicleStatus()" << std::hex << static_cast<int>(diagGetVehicleStatusRes->getVehicleStatus()) << std::dec;
-
-            if (VEHICLE_SPEED_RESULT == diagGetVehicleStatusRes->getVehicleStatus()) 
-// PRQA S 4117    ++ // Auto-added QAC suppression
-            {
-                type = RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::VehicleSpeedFail;
-            }
-            else if (GEAR_POSITION_RESULT == diagGetVehicleStatusRes->getVehicleStatus()) 
-            {
-                type = RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::GearPositionFail;
-            }
-            else if (VOLTAGE_LOW_RESULT == diagGetVehicleStatusRes->getVehicleStatus()) 
-            {
-                type = RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::VoltageLowFail;
-            }
-            else if (VOLTAGE_HIGH_RESULT == diagGetVehicleStatusRes->getVehicleStatus()) 
-            {
-                type = RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::VoltageHighFail;
-            }
-            /*else if (3000 <= OtaPersistence::getProgrammingDependencyCheckCounter(m_paraRef.persistence, 0x00))
-            {
-                type = RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::ProgramCounterFail; 
-            } BYD has no such requirements*/
-            else 
-            {    
-// PRQA S 4211    ++ // Auto-added QAC suppression
-                type = RID_0203_ProgramDepedenceCheckStartAck::IndicatesType::Successful;
-// PRQA S 2336    ++ // Auto-added QAC suppression
-            }
-
-            const RID_0203_ProgramDepedenceCheckStartAck l_ProgramDepedenceCheckStartAck{type};
-            auto pr = safeMapAt(msg.getSeqId());
-            auto* p = &ara::core::get<ara::core::Promise<RID_0203_ProgramDepedenceCheckStartAck, ara::core::ErrorCode>>(pr);  
-            if (nullptr != p) {
-                p->set_value(l_ProgramDepedenceCheckStartAck);
-// PRQA S 2442    ++ // Auto-added QAC suppression
-// PRQA S 5003    ++ // Auto-added QAC suppression
-                safeMapErase(msg.getSeqId());
-            }
-            else {
-                Log_Error(m_paraRef.log) << "This error will block the Response";
-            }
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not DiagGetVehicleStatusRes msg";
-        }
-    }
-    else {
-        Log_Error(m_paraRef.log) << "msg error";
-    }
-}
 Future<RID_FF12_VersionInstallationStartAck> DiagProvider::diagVersionInstallation(const Vector<UInt8>& payload)
 {
     RID_FF12_VersionInstallationStart ridFF12VersionInstallationStart{};
