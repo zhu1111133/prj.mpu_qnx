@@ -89,6 +89,7 @@ public:
     DiagProvider& operator=(DiagProvider&&) = delete;
 
     void start() override;
+    void syncFromNissanState();
     void stop() override;
     /// Virtual destructor
     ~DiagProvider() override = default;

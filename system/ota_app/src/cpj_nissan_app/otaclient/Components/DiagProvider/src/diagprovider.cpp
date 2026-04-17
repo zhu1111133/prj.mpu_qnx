@@ -110,20 +110,17 @@ void DiagProvider::start()
     EventService::start();
     Log_Debug(m_paraRef.log) << "start";
     startServer();
-    auto lastFOTAStatus = getPersistentFotaStatus();
-    auto nextStatus = lastFOTAStatus;
-    if (lastFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kActivationComplete) 
-    {
-        nextStatus = DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
-    }
-    else if (lastFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kSwitchInProgress || 
-             lastFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kRebootInProgress) 
-    {
-        nextStatus = DiagFOTAStatus::DiagFOTAStatusDef::kComponentVersionCheckInProgress;
-    }
-    setPersistentFotaStatus(nextStatus);
-    Log_Info(m_paraRef.log) << "Change FOTA status from " << static_cast<UInt32>(lastFOTAStatus) << " " << DiagFOTAStatus::str(lastFOTAStatus) << " to " << static_cast<UInt32>(nextStatus) << " " << DiagFOTAStatus::str(nextStatus);
+    // FOTA status will be synced from NSM after NissanStateMachine starts (see syncFromNissanState)
+    m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
+    Log_Info(m_paraRef.log) << "start with default kIdle, will sync from NSM later";
 }
+
+void DiagProvider::syncFromNissanState()
+{
+    Log_Info(m_paraRef.log) << "syncFromNissanState: querying NSM for current state";
+    m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<GetNissanStateReq>());
+}
+
 void DiagProvider::stop()
 {
     if (nullptr != m_diagDownloadRequest) {

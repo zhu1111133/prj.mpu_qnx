@@ -69,6 +69,18 @@ void NissanStateMachine::start()
         }
     }
 
+    // Customer requirement: power-on state recovery
+    if(m_currentState == NissanState::kActivationComplete){
+        handleEvent(NissanEvent::kBackToIdleRequest);
+    }
+    if(m_currentState == NissanState::kSwitchInProgress || m_currentState == NissanState::kRebootInProgress){
+        // Fallback: if flag-based conditions above did not resolve the state, force to kComponentVersionCheckInProgress
+        Log_Info(m_paraRef.log) << "Customer power-on fallback: " << stateToString(m_currentState) << " -> kComponentVersionCheckInProgress";
+        m_currentState = NissanState::kComponentVersionCheckInProgress;
+        OtaPersistence::setNissanStateFlag(m_paraRef.persistence, stateToString(m_currentState));
+        componentVersionCheckHandler();
+    }
+
     Log_Debug(m_paraRef.log) << "start NissanStateMachine";
 }
 
@@ -156,8 +168,8 @@ void NissanStateMachine::initStateTables()
 
     m_guardTable = {
         {{{NissanState::kReadyForActivation}, NissanEvent::kSwitchRequest}, std::bind(&NissanStateMachine::checkVehicleConditionCached, this)},
-        {{{NissanState::kRebootInProgress}, NissanEvent::kStartupNewBank}, std::bind(&NissanStateMachine::checkVehicleConditionCached, this)},
-        {{{NissanState::kSwitchInProgress}, NissanEvent::kPowerOnResetAndStartupMgrUpdate}, std::bind(&NissanStateMachine::checkVehicleConditionCached, this)},
+        // Note: kStartupNewBank and kPowerOnResetAndStartupMgrUpdate are startup-only events;
+        // vehicle condition has not been checked yet at boot, so they must NOT be guarded.
         {{{NissanState::kSwitchInProgress,
            NissanState::kComponentVersionCheckInProgress}, NissanEvent::kActivationCompleted}, std::bind(&NissanStateMachine::checkVehicleConditionCached, this)},
           {{{NissanState::kSwitchInProgress}, NissanEvent::kRebootRequest}, std::bind(&NissanStateMachine::checkVehicleConditionCached, this)},
