@@ -184,8 +184,8 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
 
         // Step 2: Read the device-KEK-encrypted out of TEE via hb_st_skey_read.
     const uint16_t readbuf_len = 2048u; //encrypted key length
-    char read_buf[readbuf_len] = {0};
-    const int64_t enc_len = hb_st_skey_read(key_ser, &read_buf[E_CONST_VALUE_ZERO], sizeof(read_buf));
+    uint8_t read_buf[readbuf_len] = {0};
+    const int64_t enc_len = hb_st_skey_read(key_ser, reinterpret_cast<char*>(&read_buf[E_CONST_VALUE_ZERO]), sizeof(read_buf));
     std::cout<<"encrypted key len is " <<enc_len<<std::endl;
 
     if (enc_len < 0) {

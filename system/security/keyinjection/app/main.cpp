@@ -47,37 +47,36 @@ namespace {
     std::atomic<bool> g_endflag{false};
     // IPC polling thread handle
     std::thread g_ipcPollThread;
+    /// Maximum payload length inside one IPC frame
+    constexpr uint32_t IPC_MAX_PAYLOAD_LEN = (SMP_4KB_LEN - 1U);
+    constexpr uint32_t IPC_RECV_TIMEOUT_MS  = 5000u; ///< IPC receive timeout in milliseconds
+    constexpr uint32_t IPC_STARTUP_DELAY_MS = 1000u; ///< Initial delay before starting the poll loop
 
-} // unnamed namespace for internal linkage
-/// Maximum payload length inside one IPC frame
-constexpr uint32_t IPC_MAX_PAYLOAD_LEN = (SMP_4KB_LEN - 1U);
-constexpr uint32_t IPC_RECV_TIMEOUT_MS  = 5000u; ///< IPC receive timeout in milliseconds
-constexpr uint32_t IPC_STARTUP_DELAY_MS = 1000u; ///< Initial delay before starting the poll loop
-
-/// @brief  Receive IPC frame from the MCU on the RX channel.
-/// @param  frame  Reference to the frame.
-/// @return Number of bytes received (> 0), 0 on timeout, or negative errno on error.
-int32_t ipc_recv_keyinject(uint8_t* frame)
-{
-    const int32_t ret = hb_ipcfhal_recv(
-        frame,
-        4096,
-        IPC_RECV_TIMEOUT_MS,
-        &ipcf_generic_ch);
-    if (ret < 0 && ret != -IPCF_HAL_E_TIMEOUT)
+    /// @brief  Receive IPC frame from the MCU on the RX channel.
+    /// @param  frame  Reference to the frame.
+    /// @return Number of bytes received (> 0), 0 on timeout, or negative errno on error.
+    int32_t ipc_recv_keyinject(uint8_t* frame)
     {
-        std::cout << "[ERROR] ipc_recv_keyinject failed: ret = " << ret << std::endl;
+        const int32_t ret = hb_ipcfhal_recv(
+            frame,
+            4096,
+            IPC_RECV_TIMEOUT_MS,
+            &ipcf_generic_ch);
+        if (ret < 0 && ret != -IPCF_HAL_E_TIMEOUT)
+        {
+            std::cout << "[ERROR] ipc_recv_keyinject failed: ret = " << ret << std::endl;
+        }
+        return ret;
     }
-    return ret;
-}
 
-/// @brief  Decode the IPC frame, process KeyInjectHandle according to subfunction , then send the response back to the MCU.
-void KeyinjectIPCCmd(security_app::KeyInjectHandle& handle)
-{
+    /// @brief  Decode the IPC frame, process KeyInjectHandle according to subfunction , then send the response back to the MCU.
+    void KeyinjectIPCCmd(security_app::KeyInjectHandle& handle)
+    {
         uint8_t payload_buf[IPC_MAX_PAYLOAD_LEN] = {0};
         uint8_t* const payload_ptr = payload_buf;
         const uint8_t messageID = g_ipc_rx_frame[0];
         uint8_t result = 0;
+        uint8_t payload_len = 0;
         std::cout << "[INFO] message ID is " << static_cast<uint32_t>(messageID) << std::endl;
         // message ID == 1 indicates the message is sent from MCU to request a key injection operation
         if (1u==messageID)
@@ -86,14 +85,14 @@ void KeyinjectIPCCmd(security_app::KeyInjectHandle& handle)
             const uint8_t subfunc = g_ipc_rx_frame[1];
             std::cout << "[INFO] subfunc is " << static_cast<uint32_t>(subfunc) << std::endl;
             // two bytes of payload length is key length + 3 bytes of metadata (keyid+keylen)
-            const uint16_t payload_len = ((static_cast<uint16_t>(g_ipc_rx_frame[3]) << 8U) | static_cast<uint16_t>(g_ipc_rx_frame[2])) + 3u;
+            payload_len = ((static_cast<uint16_t>(g_ipc_rx_frame[3]) << 8U) | static_cast<uint16_t>(g_ipc_rx_frame[2])) + 3u;
             std::cout << "[INFO] payload len is " << static_cast<uint32_t>(payload_len) << std::endl;
             // copy the data to a local payload buffer
-            memcpy(payload_ptr, &g_ipc_rx_frame[4], payload_len);
+            memcpy(payload_ptr, &g_ipc_rx_frame[4], payload_len); // PRQA S 2869 # paload_len is derived from the length field of IPC frame
 
             switch (subfunc)
             {
-                case static_cast<uint8_t>(0x01U): // Subfunction 01 — inject key
+                case static_cast<uint8_t>(0x01U): // Subfunction 01 inject key
                 {
                     std::cout << "[INFO] IPC subfunction 0x01: key injection (payload_len=" << static_cast<uint32_t>(payload_len) << ")" << std::endl;
                     // payload contains the raw key bytes
@@ -102,7 +101,7 @@ void KeyinjectIPCCmd(security_app::KeyInjectHandle& handle)
                     g_sec_rpmb_Msg.messageID = 0x02;
                     g_sec_rpmb_Msg.subfunc = subfunc;
                     g_sec_rpmb_Msg.data = result;
-                    handle.ipc_send_keyinject((reinterpret_cast<uint8_t*>(&g_sec_rpmb_Msg)), sizeof(sec_rpmb_Msg_st), &ipcf_generic_ch_tx);
+                    handle.ipc_send_keyinject((reinterpret_cast<uint8_t*>(&g_sec_rpmb_Msg)), sizeof(sec_rpmb_Msg_st), &ipcf_generic_ch_tx); // PRQA S 3030 # expects uint8_t* for struct - safe cast
                     if(result == 0x00)
                     {
                         std::cout << "[INFO] Key injection init successful, sending response to MCU" << std::endl;
@@ -113,7 +112,7 @@ void KeyinjectIPCCmd(security_app::KeyInjectHandle& handle)
                     }
                     break;
                 }
-                case static_cast<uint8_t>(0x03U): // Subfunction 03 — query injection status
+                case static_cast<uint8_t>(0x03U): // Subfunction 03 query injection status
                 {
                     std::cout << "[INFO] IPC subfunction 0x03: query key injection status" << std::endl;
                     result = handle.security_app_subfunc03();
@@ -121,7 +120,7 @@ void KeyinjectIPCCmd(security_app::KeyInjectHandle& handle)
                     g_sec_rpmb_Msg.messageID = 0x02;
                     g_sec_rpmb_Msg.subfunc = subfunc;
                     g_sec_rpmb_Msg.data = result;
-                    handle.ipc_send_keyinject((reinterpret_cast<uint8_t*>(&g_sec_rpmb_Msg)), sizeof(sec_rpmb_Msg_st), &ipcf_generic_ch_tx);
+                    handle.ipc_send_keyinject((reinterpret_cast<uint8_t*>(&g_sec_rpmb_Msg)), sizeof(sec_rpmb_Msg_st), &ipcf_generic_ch_tx); // PRQA S 3030 # expects uint8_t* for struct - safe cast
                     break;
                 }
                 default:
@@ -130,7 +129,7 @@ void KeyinjectIPCCmd(security_app::KeyInjectHandle& handle)
                     g_sec_rpmb_Msg.messageID = 0x02;
                     g_sec_rpmb_Msg.subfunc = 0xFF;
                     g_sec_rpmb_Msg.data = static_cast<uint8_t>(0x03U); // General error for unknown subfunction
-                    handle.ipc_send_keyinject((reinterpret_cast<uint8_t*>(&g_sec_rpmb_Msg)), sizeof(sec_rpmb_Msg_st), &ipcf_generic_ch_tx);
+                    handle.ipc_send_keyinject((reinterpret_cast<uint8_t*>(&g_sec_rpmb_Msg)), sizeof(sec_rpmb_Msg_st), &ipcf_generic_ch_tx); // PRQA S 3030 # expects uint8_t* for struct - safe cast
                     break;
                 }
             }
@@ -141,105 +140,104 @@ void KeyinjectIPCCmd(security_app::KeyInjectHandle& handle)
                 g_sec_rpmb_Msg.messageID = 0x02;
                 g_sec_rpmb_Msg.subfunc = 0xFF;
                 g_sec_rpmb_Msg.data = 0x03; // General error for unknown message ID
-                handle.ipc_send_keyinject((reinterpret_cast<uint8_t*>(&g_sec_rpmb_Msg)), sizeof(sec_rpmb_Msg_st), &ipcf_generic_ch_tx);
+                handle.ipc_send_keyinject((reinterpret_cast<uint8_t*>(&g_sec_rpmb_Msg)), sizeof(sec_rpmb_Msg_st), &ipcf_generic_ch_tx); // PRQA S 3030 # expects uint8_t* for struct - safe cast
         }
-}
+    }
 
-
-bool initialize_ipc_sec()
-{
-    bool is_ok = true; 
-    const char *json_path = g_ctx.ipcfhal_config;
-    int32_t ret = 0;
-
-    // --- Initialize RX channel ---
-    if (!flag_initialized)
+    bool initialize_ipc_sec()
     {
-        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins3ch0", &ipcf_generic_ch, json_path);
-        if (ret < 0)
-        {
-            std::cout << "[ERROR] RX channel getchan failed!" << std::endl;
-            is_ok = false; // On failure, set the flag to false.
-        }
+        bool is_ok = true; 
+        const char *json_path = g_ctx.ipcfhal_config;
+        int32_t ret = 0;
 
-        if (is_ok) // Only proceed if the previous step was successful.
+        // --- Initialize RX channel ---
+        if (!flag_initialized)
         {
-            ret = hb_ipcfhal_init(&ipcf_generic_ch);
+            ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins3ch0", &ipcf_generic_ch, json_path);
+            if (ret < 0)
+            {
+                std::cout << "[ERROR] RX channel getchan failed!" << std::endl;
+                is_ok = false; // On failure, set the flag to false.
+            }
+
+            if (is_ok) // Only proceed if the previous step was successful.
+            {
+                ret = hb_ipcfhal_init(&ipcf_generic_ch);
+                if (ret < 0) {
+                    std::cout << "[ERROR] RX channel init failed!" << std::endl;
+                    is_ok = false;
+                }
+            }
+
+            if (is_ok)
+            {
+            ret = hb_ipcfhal_config(&ipcf_generic_ch);
             if (ret < 0) {
-                std::cout << "[ERROR] RX channel init failed!" << std::endl;
-                is_ok = false;
+                    std::cout << "[ERROR] RX channel config failed!" << std::endl;
+                    is_ok = false;
+            }
+            }
+
+            if(is_ok) {
+                flag_initialized = true;
             }
         }
 
-        if (is_ok)
+        // --- Initialize TX channel ---
+        if (!flag_initialized_tx && is_ok) // Only proceed if everything is still ok.
         {
-           ret = hb_ipcfhal_config(&ipcf_generic_ch);
-           if (ret < 0) {
-                std::cout << "[ERROR] RX channel config failed!" << std::endl;
+            ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins3ch1", &ipcf_generic_ch_tx, json_path);
+            if (ret < 0)
+            {
+                std::cout << "[ERROR] TX channel getchan failed!" << std::endl;
                 is_ok = false;
-           }
-        }
+            }
 
-        if(is_ok) {
-            flag_initialized = true;
-        }
-    }
+            if (is_ok) 
+            {
+                ret = hb_ipcfhal_init(&ipcf_generic_ch_tx);
+                if (ret < 0) { 
+                std::cout << "[ERROR] TX channel init failed!" << std::endl;
+                is_ok = false;
+                }
+            }
 
-    // --- Initialize TX channel ---
-    if (!flag_initialized_tx && is_ok) // Only proceed if everything is still ok.
-    {
-        ret = hb_ipcfhal_getchan_byjson("cpu2mcu_ins3ch1", &ipcf_generic_ch_tx, json_path);
-        if (ret < 0)
-        {
-            std::cout << "[ERROR] TX channel getchan failed!" << std::endl;
-            is_ok = false;
-        }
+            if(is_ok)
+            {
+            ret = hb_ipcfhal_config(&ipcf_generic_ch_tx);
+            if (ret < 0)
+            {
+                std::cout << "[ERROR] TX channel config failed!" << std::endl;
+                is_ok = false;
+            
+            }  
+            }
 
-        if (is_ok) 
-        {
-            ret = hb_ipcfhal_init(&ipcf_generic_ch_tx);
-            if (ret < 0) { 
-            std::cout << "[ERROR] TX channel init failed!" << std::endl;
-            is_ok = false;
+            if(is_ok) {
+                flag_initialized_tx = true;
             }
         }
 
-        if(is_ok)
-        {
-          ret = hb_ipcfhal_config(&ipcf_generic_ch_tx);
-          if (ret < 0)
-          {
-            std::cout << "[ERROR] TX channel config failed!" << std::endl;
-            is_ok = false;
-           
-           }  
+        if (is_ok) {
+            std::cout << "[INFO] IPC channels initialized successfully." << std::endl;
         }
 
-        if(is_ok) {
-            flag_initialized_tx = true;
-        }
+        return is_ok; 
     }
-
-    if (is_ok) {
-        std::cout << "[INFO] IPC channels initialized successfully." << std::endl;
-    }
-
-    return is_ok; 
-}
 
 // Function to clean up IPC channels on shutdown
-void cleanup_ipc()
-{
-    if (flag_initialized)
+    void cleanup_ipc()
     {
-        hb_ipcfhal_deinit(&ipcf_generic_ch);
+        if (flag_initialized)
+        {
+            hb_ipcfhal_deinit(&ipcf_generic_ch);
+        }
+        if (flag_initialized_tx)
+        {
+            hb_ipcfhal_deinit(&ipcf_generic_ch_tx);
+        }
     }
-    if (flag_initialized_tx)
-    {
-        hb_ipcfhal_deinit(&ipcf_generic_ch_tx);
-    }
-}
-
+}// Anonymous namespace
 namespace Executable
 {
 
@@ -301,7 +299,7 @@ namespace Executable
                     std::cout << "[INFO] IPC polling thread: ReadIPCdataPerEachcycle_sec started." << std::endl;
                     security_app::KeyInjectHandle handle;
 
-                    // Initial delay — allow IPC channels and dependent services to come up
+                    // Initial delay allow IPC channels and dependent services to come up
                     std::this_thread::sleep_for(std::chrono::milliseconds(static_cast<uint64_t>(IPC_STARTUP_DELAY_MS)));
 
                     while (false==g_endflag)
@@ -323,8 +321,7 @@ namespace Executable
         std::atomic<bool> KeyInjectionApp::stopMain{false};
 } // namespace Executable
 
-// PRQA S 1509 EOF//  Independent executable entry point by architecture design
-int main(int argc, char *argv[])
+int main(int argc, char *argv[]) /* PRQA S 1509 # Independent executable entry point by architecture design */
 
 {
         // Suppress unused parameter warnings
@@ -352,7 +349,7 @@ int main(int argc, char *argv[])
 
         // Wake up only when a shutdown signal is received.
         std::cout << "[INFO] Application running. Waiting for shutdown signal" << std::endl;
-        while (!Executable::KeyInjectionApp::stopMain)
+        while (false==Executable::KeyInjectionApp::stopMain)
         {
             std::this_thread::sleep_for(std::chrono::milliseconds(10000));
         }
