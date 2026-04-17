@@ -129,6 +129,7 @@ private:
 
     /* guard handler */
     bool checkVehicleCondition();
+    bool checkVehicleConditionCached();
     bool checkCancelCounter();
 
     /* External Event */
@@ -207,6 +208,8 @@ private:
 
     std::thread m_vehicleMonitorThread;
     std::atomic<bool> m_vehicleMonitorRunning{false};
+    std::atomic<int> m_monitorGeneration{0};
+    std::atomic<bool> m_vehicleConditionMet{false};
     std::mutex m_statusMutex;
     std::condition_variable m_statusCV;
     

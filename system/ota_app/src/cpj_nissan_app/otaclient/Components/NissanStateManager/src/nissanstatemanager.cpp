@@ -155,12 +155,12 @@ void NissanStateMachine::initStateTables()
     };
 
     m_guardTable = {
-        {{{NissanState::kReadyForActivation}, NissanEvent::kSwitchRequest}, std::bind(&NissanStateMachine::checkVehicleCondition, this)},
-        {{{NissanState::kRebootInProgress}, NissanEvent::kStartupNewBank}, std::bind(&NissanStateMachine::checkVehicleCondition, this)},
-        {{{NissanState::kSwitchInProgress}, NissanEvent::kPowerOnResetAndStartupMgrUpdate}, std::bind(&NissanStateMachine::checkVehicleCondition, this)},
+        {{{NissanState::kReadyForActivation}, NissanEvent::kSwitchRequest}, std::bind(&NissanStateMachine::checkVehicleConditionCached, this)},
+        {{{NissanState::kRebootInProgress}, NissanEvent::kStartupNewBank}, std::bind(&NissanStateMachine::checkVehicleConditionCached, this)},
+        {{{NissanState::kSwitchInProgress}, NissanEvent::kPowerOnResetAndStartupMgrUpdate}, std::bind(&NissanStateMachine::checkVehicleConditionCached, this)},
         {{{NissanState::kSwitchInProgress,
-           NissanState::kComponentVersionCheckInProgress}, NissanEvent::kActivationCompleted}, std::bind(&NissanStateMachine::checkVehicleCondition, this)},
-          {{{NissanState::kSwitchInProgress}, NissanEvent::kRebootRequest}, std::bind(&NissanStateMachine::checkVehicleCondition, this)}, // One flag-based guard condition is still missing.
+           NissanState::kComponentVersionCheckInProgress}, NissanEvent::kActivationCompleted}, std::bind(&NissanStateMachine::checkVehicleConditionCached, this)},
+          {{{NissanState::kSwitchInProgress}, NissanEvent::kRebootRequest}, std::bind(&NissanStateMachine::checkVehicleConditionCached, this)},
 
         {make_pair(stateBeforeSwitch, NissanEvent::kCancelRequest), std::bind(&NissanStateMachine::checkCancelCounter, this)},
         {{{NissanState::kErrorDetected}, NissanEvent::kCancelRequest}, std::bind(&NissanStateMachine::checkCancelCounter, this)},
@@ -174,7 +174,7 @@ void NissanStateMachine::initStateTables()
            NissanState::kSwitchInProgress,
            NissanState::kComponentVersionCheckInProgress,
            NissanState::kConfigurationInstallInProgress,
-           NissanState::kActivationComplete}, NissanEvent::kRollbackRequest}, std::bind(&NissanStateMachine::checkVehicleCondition, this)},
+           NissanState::kActivationComplete}, NissanEvent::kRollbackRequest}, std::bind(&NissanStateMachine::checkVehicleConditionCached, this)},
     };
 
     m_actionTable = {
@@ -600,6 +600,7 @@ void NissanStateMachine::startVehicleConditionMonitor()
         std::this_thread::sleep_for(std::chrono::milliseconds(50));
     }
     m_vehicleMonitorRunning = true;
+    m_monitorGeneration++;
     m_vehicleMonitorThread = std::thread(&NissanStateMachine::vehicleConditionMonitorThread, this);
     m_vehicleMonitorThread.detach();
 }
@@ -607,16 +608,21 @@ void NissanStateMachine::startVehicleConditionMonitor()
 void NissanStateMachine::vehicleConditionMonitorThread()
 {
     Log_Info(m_paraRef.log) << "Vehicle condition monitor thread started.";
+    const int myGeneration = m_monitorGeneration.load();
     while (m_vehicleMonitorRunning) {
         NissanState currentState = m_currentState;
 
-        // Only run in states that need vehicle condition monitoring
+        // Run in all states that need vehicle condition monitoring
         if (currentState != NissanState::kVehicleConditionCheckInProgress &&
-            currentState != NissanState::kReadyForActivation) {
+            currentState != NissanState::kReadyForActivation &&
+            currentState != NissanState::kSwitchInProgress &&
+            currentState != NissanState::kRebootInProgress &&
+            currentState != NissanState::kComponentVersionCheckInProgress) {
             break;
         }
 
         bool conditionMet = checkVehicleCondition();
+        m_vehicleConditionMet = conditionMet;
 
         if (currentState == NissanState::kVehicleConditionCheckInProgress && conditionMet) {
             Log_Info(m_paraRef.log) << "Vehicle condition met, transitioning to kReadyForActivation.";
@@ -638,13 +644,18 @@ void NissanStateMachine::vehicleConditionMonitorThread()
 
         std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     }
-    m_vehicleMonitorRunning = false;
+    // Only clear the flag if no new monitor was started (avoid killing the replacement thread)
+    if (m_monitorGeneration.load() == myGeneration) {
+        m_vehicleMonitorRunning = false;
+    }
     Log_Info(m_paraRef.log) << "Vehicle condition monitor thread stopped.";
 }
 
 void NissanStateMachine::switchInProgressHandler()
 {
     Log_Info(m_paraRef.log) << "state change to kSwitchInProgress.";
+    // Continue cyclic vehicle condition monitoring for guards
+    startVehicleConditionMonitor();
 
     setInstallStatusCallback([=](DiagGetResultInd::DiagGetResultDef status, int progress) {
         std::cout << "Status: " << static_cast<int>(status) << ", Progress: " << progress << "%" << std::endl;
@@ -775,13 +786,15 @@ void NissanStateMachine::setInstallStatusCallback(StatusCallback callback) {
 void NissanStateMachine::rebootInProgressHandler()
 {
     Log_Info(m_paraRef.log) << "state change to kRebootInProgress.";
-
+    // Continue cyclic vehicle condition monitoring for guards
+    startVehicleConditionMonitor();
 }
 
 void NissanStateMachine::componentVersionCheckHandler()
 {
     Log_Info(m_paraRef.log) << "state change to kComponentVersionCheckInProgress.";
-
+    // Continue cyclic vehicle condition monitoring for guards
+    startVehicleConditionMonitor();
 }
 
 void NissanStateMachine::configurationInstallInProgressHandler()
@@ -827,6 +840,21 @@ void NissanStateMachine::rollbackCompletHandler()
 {
     Log_Info(m_paraRef.log) << "state change to kRollbackComplete.";
     m_cancelCounter = 0;
+}
+
+bool NissanStateMachine::checkVehicleConditionCached()
+{
+    // Used by guards called from message handler thread (e.g. kSwitchRequest).
+    // Cannot use checkVehicleCondition() here because it sends a request and waits
+    // for a response on the same event loop thread → deadlock.
+    // Instead, return the last result from the cyclic monitor thread.
+    bool cached = m_vehicleConditionMet.load();
+    if (cached) {
+        Log_Info(m_paraRef.log) << "Vehicle Condition Check Passed (cached)";
+    } else {
+        Log_Error(m_paraRef.log) << "Vehicle Condition Check Failed (cached)";
+    }
+    return cached;
 }
 
 bool NissanStateMachine::checkVehicleCondition()
