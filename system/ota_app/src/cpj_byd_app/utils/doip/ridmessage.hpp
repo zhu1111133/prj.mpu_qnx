@@ -158,7 +158,6 @@ public:
     {
         Successful = 0x00,
         Failure = 0x01,
-        SignatureVerifyResult_FAIL = 0x02
     };
     explicit RID_FF12_VersionInstallationStartAck(IndicatesType indicates)
         : RID_MessageBaseStartAck{RID_VERSION_INSTALLATION}

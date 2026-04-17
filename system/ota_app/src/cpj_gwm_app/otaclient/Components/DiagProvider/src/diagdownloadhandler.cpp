@@ -29,6 +29,9 @@
 #include "diagprovider.hpp"
 #include "message_diag.hpp"
 #include "otaclientpath.hpp"
+#include <cstdint>
+
+uint64_t updateFileSize = 0;
 
 namespace bosch
 {
@@ -91,6 +94,8 @@ Future<UDS_34_RequestingtoDownloadAck> DiagDownloadHandler::transferReq(UDS_34_R
     Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
 
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
+    updateFileSize = transferReq.fileSize;
+    Log_Info(m_paraRef.log) << "[OTA] updateFileSize set to: " << updateFileSize;
     if(transferReq.fileSize > 0x1400000)// 20MB
     {
         const std::string ucmDirPath = "/ota/bsw/ucm";
