@@ -1265,13 +1265,11 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
         }
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::CancelFOTASequence: 
         {
-            if (currentStatus == DiagFOTAStatus::DiagFOTAStatusDef::kIdle ||
-                currentStatus == DiagFOTAStatus::DiagFOTAStatusDef::kErrorDetected ||
-                currentStatus == DiagFOTAStatus::DiagFOTAStatusDef::kUpdateErrorDetected)
+            if (currentStatus != DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress)
             {
                 Log_Info(m_paraRef.log) << "CancelFOTASequence accepted in state " << DiagFOTAStatus::str(currentStatus) << ", changing to kIdle";
                 m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kIdle;
-                m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanBackToIdleReq>());
+                m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanCancelRequestReq>());
                 Promise<RID_02A0_FotaStatus_StartAck> p;
                 Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
                 p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
@@ -1661,7 +1659,8 @@ Future<RID_02A4_StartAck> DiagProvider::diag_RID_02A4_Start(const Vector<UInt8>&
     Future<RID_02A4_StartAck> f = p.get_future();
     m_forceIdleByRid02A4 = true;
 
-    if (currentStatus == DiagFOTAStatus::DiagFOTAStatusDef::kIdle) {
+    if (currentStatus != DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress) {
+        // reuse the NissanDiagReprogrammingReq because the same result is expected
         auto msgPtr = std::make_unique<NissanDiagReprogrammingReq>();
         const SeqId id = m_event.setMsgId(*msgPtr.get());
         safeMapEmplace(id, std::move(p));
