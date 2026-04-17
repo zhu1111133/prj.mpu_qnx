@@ -58,6 +58,13 @@
               <ELEMENTS>
                 <REQUIRED-SOMEIP-SERVICE-INSTANCE>
                   <SHORT-NAME>FlexibleSafety_MD_RSSI_NaviPathUserSelectStsService</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="client_id">769</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
                   <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="SOMEIP-SERVICE-INTERFACE-DEPLOYMENT">/RB/VRTE/ServiceInterfaceDeployments/NaviPathUserSelectStsService_Deployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
                   <REQUIRED-EVENT-GROUPS>
                     <SOMEIP-REQUIRED-EVENT-GROUP>
