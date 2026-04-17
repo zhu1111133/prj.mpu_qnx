@@ -33,7 +33,7 @@
 #define RBVINFO_VARIANT_CU8          { 'u', 'n', 'k', 'n', 'o', 'w', 'n' }
 #define RBVINFO_HOST_CU8             { '1', '4', 'a', '2', '0', 'b', 'b', '5', '0', 'd' }
 #define RBVINFO_SEPARATOR_CU8        0x2E
-#define RBVINFO_CUSTSWID_CU8         { 'G', 'W', 'M', '_', 'B', 'L', '0', '1', 'V', '1', '0' }
+#define RBVINFO_CUSTSWID_CU8         { 'G', 'W', 'M', '_', 'B', 'L', '0', '1', 'V', '1', '1' }
 #define RBVINFO_ANTENNA_CU8          { 'u' }
 
 #endif
