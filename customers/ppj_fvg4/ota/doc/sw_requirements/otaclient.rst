@@ -8,9 +8,9 @@ The following chapter describes all requirements for `otaclient`.
 .. req-sw:: Functionality of otaclient - component of FunctionManager
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_01
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -24,9 +24,9 @@ The following chapter describes all requirements for `otaclient`.
 .. req-sw:: Functionality of ota - component of BootChainProvider
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_02
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment: 
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -40,9 +40,9 @@ The following chapter describes all requirements for `otaclient`.
 .. req-sw:: Functionality of ota - component of DiagProvider
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_03
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276528, CB_276537, CB_276538, CB_276541, CB_276542
    :da_general_comment: 
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -56,9 +56,9 @@ The following chapter describes all requirements for `otaclient`.
 .. req-sw:: Functionality of ota - component of UcmmRequester
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_04
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment: 
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -72,9 +72,9 @@ The following chapter describes all requirements for `otaclient`.
 .. req-sw:: Functionality of ota - component of VdaRequester
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_05
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment: 
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -88,9 +88,9 @@ The following chapter describes all requirements for `otaclient`.
 .. req-sw:: Functionality of ota - component of VsmRequester
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_06
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment: 
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -104,9 +104,9 @@ The following chapter describes all requirements for `otaclient`.
 .. req-sw:: Functionality of ota - component of VehicleDataRequester
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_07
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment: 
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -120,9 +120,9 @@ The following chapter describes all requirements for `otaclient`.
 .. req-sw:: Functionality of ota - component of McuCanFlash
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_08
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276528
    :da_general_comment: 
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -136,9 +136,9 @@ The following chapter describes all requirements for `otaclient`.
 .. req-sw:: Functionality of ota - component of SecRequester
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_09
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment: 
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -152,9 +152,9 @@ The following chapter describes all requirements for `otaclient`.
 .. req-sw:: Functionality of ota - component of StmRequester
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_10
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment: 
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
