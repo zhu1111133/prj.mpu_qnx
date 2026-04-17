@@ -287,6 +287,33 @@ The following chapter describes all requirements for `OTA dia routine control se
                0x21 = Failure
                0x22 = Inprogress
 
+   Internal processing flow:
+
+   .. code-block:: text
+
+      Case 1: Current state is Idle
+         Tester 02A4 -> DiagProvider (already Idle, no cancel needed)
+            -> send NissanDiagReprogrammingReq to NSM
+            -> NSM: kIdle -> kIdle (no-op, success)
+            -> DiagProvider responds 71 01 02 A4 20 00
+
+      Case 2: Current state is non-Idle (e.g. CopyingInProgress, ErrorDetected)
+         Tester 02A4 -> DiagProvider
+            -> Step 1: send FuncCancelAsRevertReq to FunctionManager
+            -> Step 2: FuncIdle acks DiagProvider immediately (DiagUpgradeStartRes)
+            -> Step 3: FuncIdle forwards FuncCancelAsRevertReq to UCMMRequester
+            -> Step 4: UCMMRequester calls UCMM Revert()
+               - If Revert succeeds: set kRevertSucceed
+               - If Revert fails (e.g. NotAbleToRevertPackages after cold boot): set kRevertFailed
+            -> Step 5: UCMMRequester calls UCMM Finish() to reset UCMM back to idle state
+               (without Finish(), UCMM stays busy and subsequent TransferVehiclePackage fails with ServiceBusy)
+            -> Step 6: UCMMRequester sends FuncCancelAsRevertRes to FuncIdle
+            -> Step 7: DiagProvider receives FM ack, sets force-idle hold flag
+               (blocks any async FOTA status updates like kUpdateErrorDetected during 02A4)
+            -> Step 8: DiagProvider sends NissanDiagReprogrammingReq to NSM
+            -> Step 9: NSM: current state -> kIdle (kDiagnosticReprogrammingRequest)
+            -> Step 10: DiagProvider responds 71 01 02 A4 20 00, clears force-idle hold
+
 
 .. req-sw:: RoutineControl service for switch A/B bank (RID 02A2)
    :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_09
