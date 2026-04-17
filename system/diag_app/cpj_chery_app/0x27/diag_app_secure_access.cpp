@@ -31,7 +31,7 @@ std::int32_t SendSecurityAccessRequestWithPolling(const uint8_t subfunc_to_reque
     std::vector<uint8_t> request_msg;
     request_msg.push_back(SID_SECURITY_ACCESS);
     request_msg.push_back(static_cast<uint8_t>(subfunc_to_request));
-    request_msg.insert(request_msg.cend(), request_data.cbegin(), request_data.cend());
+    std::ignore = request_msg.insert(request_msg.cend(), request_data.cbegin(), request_data.cend());
 
     const std::int32_t result = diagapp::ipc_request_response(request_msg, response_msg);
     if (result != 0)
@@ -41,7 +41,7 @@ std::int32_t SendSecurityAccessRequestWithPolling(const uint8_t subfunc_to_reque
 
     if (result > 0)
     {
-        uint8_t txid = response_msg[ARRAY_INDEX_1];
+        const uint8_t txid = response_msg[ARRAY_INDEX_1];
 
         while (response_msg[ARRAY_INDEX_0] == NRC_78)
         {
@@ -139,7 +139,7 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
         std::vector<uint8_t> request_data;
         std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
 
-        request_data.insert(request_data.cend(), key.cbegin(), key.cbegin() + SEEDKEY_LENGTH);
+        std::ignore = request_data.insert(request_data.cend(), key.cbegin(), std::next(key.cbegin(), SEEDKEY_LENGTH));
 
         const std::int32_t result = SendSecurityAccessRequestWithPolling(subfunc_to_request, request_data, response_msg);
 
@@ -240,7 +240,7 @@ ara::core::Future<KeyCompareResultType> SecurityAccessProg::CompareKey( ara::cor
         std::vector<uint8_t> request_data;
         std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
 
-        request_data.insert(request_data.cend(), key.cbegin(), key.cbegin() + SEEDKEY_LENGTH);
+        std::ignore = request_data.insert(request_data.cend(), key.cbegin(), std::next(key.cbegin(), SEEDKEY_LENGTH));
 
         const std::int32_t result = SendSecurityAccessRequestWithPolling(subfunc_to_request, request_data, response_msg);
 
