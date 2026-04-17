@@ -483,7 +483,7 @@ The verification is performed in two steps:
    :id: REQ_SW_SYSTEM_SECURITY_FCH_14
    :da_safety_integrity: QM
    :derives: CB_599358
-   :da_general_comment:
+   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
@@ -506,7 +506,7 @@ The verification is performed in two steps:
    :id: REQ_SW_SYSTEM_SECURITY_FCH_15
    :da_safety_integrity: QM
    :derives: CB_599358
-   :da_general_comment:
+   :da_general_comment: Reviewed with DBE6KOR and KAK8KOR
    :da_safety_relevance: No
    :da_security_relevance: Yes
    :da_status: Submitted
