@@ -1,0 +1,72 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# ccache cache logic only
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+
+parameters:
+- name: VARIANT
+  type: object
+
+steps:
+  - bash: |
+      set -eo pipefail
+      CCACHE_CACHE_DIR="$(Pipeline.Workspace)/.ccache"
+      mkdir -p "${CCACHE_CACHE_DIR}"
+      CCACHE_SCOPE_KEY="$(date +%Y%m%d)_$(( $(date +%-H) / 12 ))"  # 12-hour scope for ccache
+      BRANCH_KEY="$(source_branch)"
+      BRANCH_KEY="${BRANCH_KEY//\//_}"
+      VARIANT_NAME="${{ parameters.VARIANT.name }}"
+      CCACHE_VARIANT_KEY=$(echo "$VARIANT_NAME" | sed 's/[^a-zA-Z0-9_]/_/g')
+      echo "##vso[task.setvariable variable=CCACHE_DIR]$(Build.SourcesDirectory)/.ccache"
+      echo "##vso[task.setvariable variable=PIPELINE_CCACHE_DIR]${CCACHE_CACHE_DIR}"
+      echo "##vso[task.setvariable variable=CCACHE_BASEDIR]$(Build.SourcesDirectory)"
+      echo "##vso[task.setvariable variable=CCACHE_NOHASHDIR]1"
+      echo "##vso[task.setvariable variable=CCACHE_SCOPE_KEY]${CCACHE_SCOPE_KEY}"
+      echo "##vso[task.setvariable variable=CCACHE_VARIANT_KEY]$CCACHE_VARIANT_KEY"
+      echo "##vso[task.setvariable variable=CONAN_CACHE_BRANCH_KEY]${BRANCH_KEY}"
+      if [ "$(FORCE_CCACHE_REFRESH)" == "True" ]; then
+        echo "##vso[task.setvariable variable=CCACHE_RESTORE_KEY_PREFIX]ccache_mpu_FORCE_NOMATCH"
+        echo "[INFO] FORCE_CCACHE_REFRESH enabled - will skip restore and regenerate cache"
+      else
+        echo "##vso[task.setvariable variable=CCACHE_RESTORE_KEY_PREFIX]ccache_mpu"
+      fi
+      echo "[INFO] CCACHE_DIR: $(Build.SourcesDirectory)/.ccache"
+      echo "[INFO] PIPELINE_CCACHE_DIR (cache location): ${CCACHE_CACHE_DIR}"
+      echo "[INFO] CCACHE_BASEDIR: $(Build.SourcesDirectory)"
+      echo "[INFO] CCACHE_NOHASHDIR: 1 (path-independent hashing enabled)"
+      echo "[INFO] FORCE_CCACHE_REFRESH: $(FORCE_CCACHE_REFRESH)"
+      echo "[INFO] Cache scope key (ccache): ${CCACHE_SCOPE_KEY}"
+      echo "[INFO] Cache branch key: ${BRANCH_KEY}"
+      echo "[INFO] CCACHE_VARIANT_KEY: $CCACHE_VARIANT_KEY"
+    displayName: Prepare ccache cache variables
+
+  - task: Cache@2
+    displayName: Cache - ccache
+    inputs:
+      key: 'ccache_mpu | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CCACHE_VARIANT_KEY) | $(CCACHE_SCOPE_KEY) | $(Build.BuildId) | $(CACHE_VERSION)'
+      restoreKeys: |
+        $(CCACHE_RESTORE_KEY_PREFIX) | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CCACHE_VARIANT_KEY) | $(CCACHE_SCOPE_KEY)
+      path: $(Pipeline.Workspace)/.ccache
+      cacheHitVar: CCACHE_CACHE_RESTORED
+    condition: eq(variables.USE_CACHE, 'true')
+    continueOnError: true
+
+  - bash: |
+      set -exo pipefail
+      CACHE_SRC="$(Pipeline.Workspace)/.ccache"
+      CACHE_DST="$(Build.SourcesDirectory)/.ccache"
+      if [ -d "${CACHE_SRC}" ] && [ "$(ls -A ${CACHE_SRC} 2>/dev/null)" ]; then
+        echo "[INFO] Copying ccache from ${CACHE_SRC} to ${CACHE_DST}"
+        mkdir -p "${CACHE_DST}"
+        rsync -a --delete "${CACHE_SRC}/" "${CACHE_DST}/"
+        echo "[INFO] ccache restored: $(du -sh ${CACHE_DST} | cut -f1)"
+      else
+        echo "[INFO] No ccache to restore (cache miss or empty)"
+        mkdir -p "${CACHE_DST}"
+      fi
+    displayName: Restore ccache to repo root
+    condition: and(eq(variables.USE_CACHE, 'true'), ne(variables.FORCE_CCACHE_REFRESH, 'true'))
+    continueOnError: true

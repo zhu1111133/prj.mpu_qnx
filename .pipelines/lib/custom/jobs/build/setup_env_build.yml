@@ -10,9 +10,14 @@ parameters:
   type: boolean
   default: false
 
+
 steps:
 
   - template: /.pipelines/lib/custom/jobs/utils/cache_conan2.yml
+
+  - template: /.pipelines/lib/custom/jobs/utils/cache_ccache.yml
+    parameters:
+      VARIANT: ${{ parameters.VARIANT }}
 
   - script: |
       echo "Download license file"
