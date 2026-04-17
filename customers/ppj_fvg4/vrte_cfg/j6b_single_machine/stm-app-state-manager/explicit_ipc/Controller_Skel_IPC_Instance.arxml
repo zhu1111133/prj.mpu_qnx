@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+  <AR-PACKAGES>
+    <AR-PACKAGE>
+      <SHORT-NAME>RB</SHORT-NAME>
+      <AR-PACKAGES>
+        <AR-PACKAGE>
+          <SHORT-NAME>VRTE</SHORT-NAME>
+          <AR-PACKAGES>
+            <AR-PACKAGE>
+              <SHORT-NAME>ProvidedUserDefinedServiceInstances</SHORT-NAME>
+              <ELEMENTS>
+                <PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+                  <SHORT-NAME>Controller_Skel</SHORT-NAME>
+                  <ADMIN-DATA>
+                    <SDGS>
+                      <SDG GID="VRTE">
+                        <SD GID="Service-Instance-Id">64555</SD>
+                      </SDG>
+                    </SDGS>
+                  </ADMIN-DATA>
+                  <SERVICE-INTERFACE-DEPLOYMENT-REF DEST="USER-DEFINED-SERVICE-INTERFACE-DEPLOYMENT">/RB/VRTE/UserDefinedServiceInterfaceDeployments/Controller_SMS_deployment</SERVICE-INTERFACE-DEPLOYMENT-REF>
+                </PROVIDED-USER-DEFINED-SERVICE-INSTANCE>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>UserDefinedServiceInstanceToMachineMappings</SHORT-NAME>
+              <ELEMENTS>
+                <USER-DEFINED-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+                  <SHORT-NAME>FlexibleSafety_MD_MachineMapping</SHORT-NAME>
+                  <COMMUNICATION-CONNECTOR-REF DEST="USER-DEFINED-COMMUNICATION-CONNECTOR">/RB/VRTE/MachineDesign/FlexibleSafety_MD/FlexibleSafety_MD_communicaiton_connector</COMMUNICATION-CONNECTOR-REF>
+                  <SERVICE-INSTANCE-REFS>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/Controller_Skel</SERVICE-INSTANCE-REF>
+                    <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/TriggerOutController_Skel</SERVICE-INSTANCE-REF>
+                  </SERVICE-INSTANCE-REFS>
+                </USER-DEFINED-SERVICE-INSTANCE-TO-MACHINE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+            <AR-PACKAGE>
+              <SHORT-NAME>ServiceInstanceToPortPrototypeMappings</SHORT-NAME>
+              <ELEMENTS>
+                <SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+                  <SHORT-NAME>Controller_Skel_PP_Controller</SHORT-NAME>
+                  <PORT-PROTOTYPE-IREF>
+                    <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/FlexibleSafety/Executables/rb_stm/RootSwComponentPrototype_stm</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                    <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/RB/VRTE/StateManagement/STM_Composition_Sw_Component/SwComponentPrototype_SMM</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                    <TARGET-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/VRTE/StateMachineServiceProvidedPort/STM_StateMachineService/PP_SMS_Controller</TARGET-PORT-PROTOTYPE-REF>
+                  </PORT-PROTOTYPE-IREF>
+                  <PROCESS-DESIGN-REF DEST="PROCESS-DESIGN">/ProcessDesigns/rb_stm_PD</PROCESS-DESIGN-REF>
+                  <PROCESS-REF DEST="PROCESS">/RB/VRTE/FlexibleSafety/Processes/rb_stm</PROCESS-REF>
+                  <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/Controller_Skel</SERVICE-INSTANCE-REF>
+                </SERVICE-INSTANCE-TO-PORT-PROTOTYPE-MAPPING>
+              </ELEMENTS>
+            </AR-PACKAGE>
+          </AR-PACKAGES>
+        </AR-PACKAGE>
+      </AR-PACKAGES>
+    </AR-PACKAGE>
+  </AR-PACKAGES>
+</AUTOSAR>
