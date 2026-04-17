@@ -30,9 +30,9 @@ The following chapter describes all requirements for `OTA dia read data by ident
 .. req-sw:: read data by identifier service of DID F0F0 for current partition
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_01
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276526
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
@@ -58,9 +58,9 @@ The following chapter describes all requirements for `OTA dia read data by ident
 .. req-sw:: read data by identifier service of DID F0F2 for reprogramming status
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
@@ -101,9 +101,9 @@ The following chapter describes all requirements for `OTA dia read data by ident
 .. req-sw:: read data by identifier service of DID F0F2 for the case of install failed
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02_1
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
@@ -145,9 +145,9 @@ The following chapter describes all requirements for `OTA dia read data by ident
 .. req-sw:: read data by identifier service of DID F0F2 for the case of sync Failed
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02_2
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
@@ -189,9 +189,9 @@ The following chapter describes all requirements for `OTA dia read data by ident
 .. req-sw:: read data by identifier service of DID F0F2 for the case of reverting failed
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02_3
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
@@ -233,9 +233,9 @@ The following chapter describes all requirements for `OTA dia read data by ident
 .. req-sw:: read data by identifier service of DID 198D for SW version info
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_03
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
@@ -261,9 +261,9 @@ The following chapter describes all requirements for `OTA dia read data by ident
 .. req-sw:: read data by identifier service of DID F184 for fingerprint data
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_04
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
@@ -289,9 +289,9 @@ The following chapter describes all requirements for `OTA dia read data by ident
 .. req-sw:: Diagnostic Read data by identifier service NRC - Request out of range
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_05
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
@@ -314,9 +314,9 @@ The following chapter describes all requirements for `OTA dia read data by ident
 .. req-sw:: Diagnostic Read data by identifier service NRC - Invalid message length
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_06
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No

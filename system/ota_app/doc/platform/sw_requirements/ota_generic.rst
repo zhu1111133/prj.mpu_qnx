@@ -8,9 +8,9 @@ The following chapter describes all generic requirements for `ota`.
 .. req-sw:: Functionality of ota - General requirement for otaclient
    :id: REQ_SW_FV_IF_OTA_GENERIC_01
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276536, CB_276539, CB_276525
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -34,9 +34,9 @@ The following chapter describes all generic requirements for `ota`.
 .. req-sw:: Functionality of ota - General requirement for UCM Master
    :id: REQ_SW_FV_IF_OTA_GENERIC_02
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -60,9 +60,9 @@ The following chapter describes all generic requirements for `ota`.
 .. req-sw:: Functionality of ota - General requirement for UCM
    :id: REQ_SW_FV_IF_OTA_GENERIC_03
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -86,9 +86,9 @@ The following chapter describes all generic requirements for `ota`.
 .. req-sw:: Functionality of ota - General requirement for Version Check (Temporary)
    :id: REQ_SW_FV_IF_OTA_GENERIC_04
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted

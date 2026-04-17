@@ -8,9 +8,9 @@ The following chapter describes all requirements for `OTA dia upload download se
 .. req-sw:: Functionality of diagprovider - diagnostic service - Request download
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_01
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276528
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -37,9 +37,9 @@ The following chapter describes all requirements for `OTA dia upload download se
 .. req-sw:: Functionality of diagprovider - diagnostic service - Transfer data
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_02
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276528
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -65,9 +65,9 @@ The following chapter describes all requirements for `OTA dia upload download se
 .. req-sw:: Functionality of diagprovider - diagnostic service - Transfer exit
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_03
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276528
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -94,9 +94,9 @@ The following chapter describes all requirements for `OTA dia upload download se
 .. req-sw:: Functionality of diagprovider - diagnostic service - Transfer exit incorrect sequence
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_03_1
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -124,9 +124,9 @@ The following chapter describes all requirements for `OTA dia upload download se
 .. req-sw:: Functionality of diagprovider - diagnostic service - Request file transfer generic
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_04
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -148,9 +148,9 @@ The following chapter describes all requirements for `OTA dia upload download se
 .. req-sw:: Functionality of diagprovider - diagnostic service - Request file transfer mode add file
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_05
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -203,9 +203,9 @@ The following chapter describes all requirements for `OTA dia upload download se
 .. req-sw:: Functionality of diagprovider - diagnostic service - Request file transfer mode replace file
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_06
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -258,9 +258,9 @@ The following chapter describes all requirements for `OTA dia upload download se
 .. req-sw:: Functionality of diagprovider - diagnostic service - Request file transfer mode resume file
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_07
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276529
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -314,9 +314,9 @@ The following chapter describes all requirements for `OTA dia upload download se
 .. req-sw:: Functionality of diagprovider - diagnostic service - Request file transfer mode read file
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_08
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -366,9 +366,9 @@ The following chapter describes all requirements for `OTA dia upload download se
 .. req-sw:: Diagnostic Request file transfer service NRC - Invalid message length or format
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_09
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -391,9 +391,9 @@ The following chapter describes all requirements for `OTA dia upload download se
 .. req-sw:: Diagnostic Request file transfer service NRC - Conditions not correct
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_10
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -417,9 +417,9 @@ The following chapter describes all requirements for `OTA dia upload download se
 .. req-sw:: Diagnostic Request file transfer service NRC - Request out of range
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_11
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -442,9 +442,9 @@ The following chapter describes all requirements for `OTA dia upload download se
 .. req-sw:: Diagnostic Transfer data service NRC - Invalid message length or format
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_12
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -467,9 +467,9 @@ The following chapter describes all requirements for `OTA dia upload download se
 .. req-sw:: Diagnostic Transfer data service NRC - Request sequence error
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_13
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -492,9 +492,9 @@ The following chapter describes all requirements for `OTA dia upload download se
 .. req-sw:: Diagnostic Transfer data service NRC - Wrong block sequence counter
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_14
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -517,9 +517,9 @@ The following chapter describes all requirements for `OTA dia upload download se
 .. req-sw:: Diagnostic Transfer exit service NRC - Invalid message length or format
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_15
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -542,9 +542,9 @@ The following chapter describes all requirements for `OTA dia upload download se
 .. req-sw:: Diagnostic Transfer exit service NRC - Request sequence error
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_16
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524, CB_276544
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
