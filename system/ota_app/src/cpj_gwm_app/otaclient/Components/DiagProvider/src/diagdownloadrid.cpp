@@ -298,17 +298,22 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         else if(CRCdContext ==0)
         {
             swPackagePath = "/ota/bsw/log/otaclient.log1";
-            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: otaclient.log";
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: otaclient.log1";
         }
         else if(CRCdContext ==1)
         {
             swPackagePath = "/ota/bsw/log/pkg_manager.log1";
-            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: pkg_manager.log";
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: pkg_manager.log1";
         }
         else if(CRCdContext ==2)
         {
             swPackagePath = "/ota/bsw/log/vpkg_manager.log1";
-            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: vpkg_manager.log";
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: vpkg_manager.log1";
+        }
+        else if(CRCdContext ==3)
+        {
+            swPackagePath = "/ota/bsw/log/rb_dm.log1";
+            Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRC need check: rb_dm.log1";
         }
         else
         {
@@ -318,7 +323,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         // RID_0211_CRCCheckAck crccheckack{RID_0211_CRCCheckAck::IndicatesType::Successful};
         RID_0211_CRCCheckAck fileMD5Validation = m_providerPtr->diagFileMd5Validation(reqData, swPackagePath).get();
         Vector<UInt8> data{fileMD5Validation.getPayload()};
-        if(0<=CRCdContext && CRCdContext<=2)
+        if(0<=CRCdContext && CRCdContext<=3)
         {
             Log_Info(m_paraRef.log) << "[DiagDownloadrid] CRCdContext for log"<<CRCdContext<<"actual crc :"<<(int)data[0];
             RID_0211_CRCCheckAck crccheckack{RID_0211_CRCCheckAck::IndicatesType::Successful};

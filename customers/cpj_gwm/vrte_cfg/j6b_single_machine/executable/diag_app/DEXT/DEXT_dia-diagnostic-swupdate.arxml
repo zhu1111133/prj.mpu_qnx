@@ -642,7 +642,7 @@
                             <DIAGNOSTIC-DATA-ELEMENT>
                               <SHORT-NAME>DID_F1BB_PARAM_0_DDE_0</SHORT-NAME>
                               <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
-                              <MAX-NUMBER-OF-ELEMENTS>85</MAX-NUMBER-OF-ELEMENTS>
+                              <MAX-NUMBER-OF-ELEMENTS>113</MAX-NUMBER-OF-ELEMENTS>
                               <SW-DATA-DEF-PROPS>
                                 <SW-DATA-DEF-PROPS-VARIANTS>
                                   <SW-DATA-DEF-PROPS-CONDITIONAL>
@@ -654,7 +654,7 @@
                           </DATA-ELEMENTS>
                         </DIAGNOSTIC-PARAMETER>
                       </DATA-ELEMENTS>
-                      <DID-SIZE>85</DID-SIZE>
+                      <DID-SIZE>113</DID-SIZE>
                     </DIAGNOSTIC-DATA-IDENTIFIER>
                     <DIAGNOSTIC-DATA-IDENTIFIER>
                       <SHORT-NAME>DID_F1BC</SHORT-NAME>

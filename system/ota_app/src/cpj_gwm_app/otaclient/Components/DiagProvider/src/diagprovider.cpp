@@ -463,7 +463,7 @@ void  DiagProvider::setCRCdContext(UInt8 crc_file_kd) {
 }
 
 void  DiagProvider::resetFileReadContext(UInt8 up_file_kd) {
-    if (up_file_kd >= 0 && up_file_kd <= 2) {
+    if (up_file_kd >= 0 && up_file_kd <= 3) {
         m_fileCtxs[up_file_kd].readOffset = 0;
         m_fileCtxs[up_file_kd].totalReadSize = 0;
     }
@@ -545,6 +545,11 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingUploadData(const
                 case 2: {
                     filePath = "/ota/bsw/log/vpkg_manager.log1";
                     ctx = &m_fileCtxs[2];
+                    break;
+                }
+                case 3: {
+                    filePath = "/ota/bsw/log/rb_dm.log1";
+                    ctx = &m_fileCtxs[3];
                     break;
                 }
                 default: {

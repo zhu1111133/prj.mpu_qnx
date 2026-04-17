@@ -168,8 +168,8 @@ private:
     UInt64 m_totalReceivedSize{0};
     UInt8 m_expectedUploadCounter{1};
     UInt32 m_lastInstallProgress{0};
-    UInt8 m_crc_file_kd{3};
-    std::array<FileReadContext, 3> m_fileCtxs{}; // 0: otaclient.log, 1: pkg_manager.log, 2: vpkg_manager.log
+    UInt8 m_crc_file_kd{4};
+    std::array<FileReadContext, 4> m_fileCtxs{}; // 0: otaclient.log, 1: pkg_manager.log, 2: vpkg_manager.log
 };
 
 }  // namespace otaclient
