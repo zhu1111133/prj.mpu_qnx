@@ -20,23 +20,30 @@ The diagram below illustrates the overall setup for running MPU in QEMU with QNX
 ![Add SDP PATH for QNX toolkit extension](images/SDP_PATH.png)
 
 ##### Creating QEMU environment
-Way 1: Build binary by yourself
-step 1: Build the repo based on the MPC4 variant you want to test
+**Way 1**: Build binary by yourself  
 
-Way 2: Use QEMU binary from artifact
+1. Build the repo based on the MPC4 variant you want to test
+
+**Way 2**: Use QEMU binary from artifact
 
 Both ways need to run:
-step 1: cd ~/mnt/ws/test/generate_qemu
-step 2: Need to run first time to generate QEMU
-        ./install_target_package.sh
+1. cd ~/mnt/ws/test/generate_qemu  
+2. Need to run first time to generate QEMU  
+       ./install_target_package.sh
 
 ### Usecase 1: Run netcom-gateway
-step 1: cd ~/mnt/ws/test/generate_qemu
-step 2: ./qemu_armv8_qnx8.sh
-
-Below diagram shows all the process of vrte and rbmt after QEMU start
+1. cd ~/mnt/ws/test/generate_qemu  
+2. ./qemu_armv8_qnx8.sh
+Below diagram shows all the process of netcom-gateway QEMU start
  
  ![PID inside QEMU](images/PID.png)
+3. cd ~/mnt/ws/test/generate_qemu/SignalSync  
+4. bash run_mpweb_flow.sh
+5. open web explore and access to:      http://localhost:8000  
+You can interact with Valout by changing the value in the GUI
+
+ ![PID inside QEMU](images/Singal_Dashboard.png)
+
 
 ### Use case 2: Debug application
 
