@@ -829,13 +829,8 @@ void DiagProvider::diagFOTAStatusChangeCallback(Message& msg)
                 case DiagFOTAStatus::DiagFOTAStatusDef::kVehicleConditionCheckInProgress:
                 {
                     // PF says vehicle condition check → NSM needs kCopyComplete event to transition from kCopyingInProgress
+                    // NSM will handle cyclic vehicle condition checks internally
                     m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanCopyCompleteReq>());
-
-                    auto msgPtr = std::make_unique<DiagGetVehicleStatusReq>();
-                    const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
-                    seqidToGetVehicleStatusSrcReqMap[id] = GetVehicleStatusSrcReqType::FOTA_STATUS_CHANGE;
-                    m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-
                     m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<GetNissanStateReq>());
                     break;
                 }
@@ -1901,41 +1896,9 @@ void DiagProvider::kDiagVehicleStatusCheckCallback(Message& msg)
 void DiagProvider::diagFOTAStatusVehicleConditionCheckRes(Message& msg)
 {
     STUB;
-    if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagGetVehicleStatusRes* const diagGetVehicleStatusRes = dynamic_cast<DiagGetVehicleStatusRes*>(&msg);
-        if (diagGetVehicleStatusRes != nullptr) {
-
-            if (false == diagGetVehicleStatusRes->getVehicleStatus()) 
-            {
-                // // test purpose only: 
-                // if (m_DiagProviderFOTAStatus == DiagFOTAStatus::DiagFOTAStatusDef::kSwitchInProgress)
-                // {
-                //     Log_Info(m_paraRef.log) << "bypass kVehicleConditionCheckInProgress";
-                //     return;
-                // }
-
-                m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kVehicleConditionCheckInProgress;
-                // need to ask Customer about cycle to check vehicle status again 
-                std::this_thread::sleep_for(std::chrono::milliseconds(1000));
-                auto msgPtr = std::make_unique<DiagGetVehicleStatusReq>();
-                const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
-                seqidToGetVehicleStatusSrcReqMap[id] = GetVehicleStatusSrcReqType::FOTA_STATUS_CHANGE;
-                m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-            }
-            else
-            {
-                m_DiagProviderFOTAStatus = DiagFOTAStatus::DiagFOTAStatusDef::kReadyForActivation;
-            }
-
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not DiagGetVehicleStatusRes msg";
-        }
-    }
-    else {
-        Log_Error(m_paraRef.log) << "msg error";
-    }
+    // Vehicle condition check is now fully handled by NissanStateManager.
+    // This callback is kept for RID_FF01 flow; FOTA_STATUS_CHANGE path is no longer used.
+    Log_Debug(m_paraRef.log) << "diagFOTAStatusVehicleConditionCheckRes() - no-op, handled by NSM";
 }
 
 }  // namespace otaclient
