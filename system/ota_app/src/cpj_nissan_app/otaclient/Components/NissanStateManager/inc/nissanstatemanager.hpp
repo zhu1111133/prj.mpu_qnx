@@ -144,6 +144,8 @@ private:
     void RollbackRequest(Message& msg);
 
     void GetNissanState(Message& msg);
+    void DetectFailedRequest(Message& msg);
+    void CopyCompleteRequest(Message& msg);
     void GetVehicleStatusRes(Message& msg);
     bool UpgradeStart();
     void UpgradeStartRes(Message& msg);

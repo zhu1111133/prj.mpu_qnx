@@ -36,6 +36,8 @@ NissanStateMachine::NissanStateMachine(ComponentParameterRef& paraRef, Event::Pt
     registerEventCallback(MsgId::kNissanRollbackRequest, std::bind(&NissanStateMachine::RollbackRequest, this, std::placeholders::_1));
 
     registerEventCallback(MsgId::kNissanGetState, std::bind(&NissanStateMachine::GetNissanState, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kNissanDetectFailed, std::bind(&NissanStateMachine::DetectFailedRequest, this, std::placeholders::_1));
+    registerEventCallback(MsgId::kNissanCopyComplete, std::bind(&NissanStateMachine::CopyCompleteRequest, this, std::placeholders::_1));
     registerEventCallback(MsgId::kFuncGetVehicleStatus, std::bind(&NissanStateMachine::GetVehicleStatusRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagUpgradeStart, std::bind(&NissanStateMachine::UpgradeStartRes, this, std::placeholders::_1));
 }
@@ -514,6 +516,38 @@ void NissanStateMachine::GetNissanState(Message& msg)
     m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<GetNissanStateRes>(currentState));
 }
 
+void NissanStateMachine::DetectFailedRequest(Message& msg)
+{
+    const NissanDetectFailedReq* const msgReq = dynamic_cast<NissanDetectFailedReq*>(&msg);
+    if (nullptr == msgReq) {
+        Log_Error(m_paraRef.log) << "not Nissan detect failed Request message";
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<NissanDetectFailedRes>(false));
+        return;
+    }
+    Log_Info(m_paraRef.log) << "recv Nissan detect failed request";
+    NissanEvent newEvent = NissanEvent::kDetectFailed;
+
+    if (true == handleEvent(newEvent)) {
+        Log_Info(m_paraRef.log) << "detect failed request transition state success.";
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<NissanDetectFailedRes>(true));
+    } else {
+        Log_Error(m_paraRef.log) << "detect failed request transition state failed.";
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<NissanDetectFailedRes>(false));
+    }
+}
+
+void NissanStateMachine::CopyCompleteRequest(Message& msg)
+{
+    Log_Info(m_paraRef.log) << "recv Nissan copy complete request";
+    NissanEvent newEvent = NissanEvent::kCopyComplete;
+
+    if (true == handleEvent(newEvent)) {
+        Log_Info(m_paraRef.log) << "copy complete request transition state success.";
+    } else {
+        Log_Error(m_paraRef.log) << "copy complete request transition state failed.";
+    }
+}
+
 void NissanStateMachine::idleHandler()
 {
     Log_Info(m_paraRef.log) << "state change to kIdle.";
@@ -538,8 +572,7 @@ void NissanStateMachine::installationInProgressHandler()
 void NissanStateMachine::copyingInProgressHandler()
 {
     Log_Info(m_paraRef.log) << "state change to kCopyingInProgress.";
-
-    handleEvent(NissanEvent::kCopyComplete);
+    // Stay here; kCopyComplete will be triggered by PF via diagFOTAStatusChangeCallback
 }
 
 void NissanStateMachine::vehicleConditionCheckHandler()

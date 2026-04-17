@@ -808,14 +808,33 @@ void DiagProvider::diagFOTAStatusChangeCallback(Message& msg)
 
             // Platform has higher authority: persist status and update local cache
             setPersistentFotaStatus(statusToBeSet);
-            if (statusToBeSet == DiagFOTAStatus::DiagFOTAStatusDef::kVehicleConditionCheckInProgress)
-            {
-                auto msgPtr = std::make_unique<DiagGetVehicleStatusReq>();
-                const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
-                seqidToGetVehicleStatusSrcReqMap[id] = GetVehicleStatusSrcReqType::FOTA_STATUS_CHANGE;
-                m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
 
-                m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<GetNissanStateReq>());
+            // Forward PF status changes to NSM so it stays in sync
+            switch (statusToBeSet) {
+                case DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress:
+                    // PF says copying started → NSM needs kInstallationComplete event
+                    m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanInstallationCompleteReq>());
+                    break;
+                case DiagFOTAStatus::DiagFOTAStatusDef::kErrorDetected:
+                case DiagFOTAStatus::DiagFOTAStatusDef::kUpdateErrorDetected:
+                    // PF detected failure → NSM needs kDetectFailed event
+                    m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanDetectFailedReq>());
+                    break;
+                case DiagFOTAStatus::DiagFOTAStatusDef::kVehicleConditionCheckInProgress:
+                {
+                    // PF says vehicle condition check → NSM needs kCopyComplete event to transition from kCopyingInProgress
+                    m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanCopyCompleteReq>());
+
+                    auto msgPtr = std::make_unique<DiagGetVehicleStatusReq>();
+                    const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
+                    seqidToGetVehicleStatusSrcReqMap[id] = GetVehicleStatusSrcReqType::FOTA_STATUS_CHANGE;
+                    m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
+
+                    m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<GetNissanStateReq>());
+                    break;
+                }
+                default:
+                    break;
             }
         }
         else {
@@ -1290,7 +1309,13 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
             safeMapEmplace(id, std::move(p));
             m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
             Log_Debug(m_paraRef.log) << "m_event.sendEvent msgPtr DiagUpgradeStartReq";
-            m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanChangeToCopyingInProgressReq>());
+            // NSM sync: use correct event based on current NSM state
+            if (changeRequest == RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToCopyingInProgressFromIdle) {
+                m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanChangeToCopyingInProgressReq>());
+            } else {
+                // From kInstallationInProgress: the correct transition is kInstallationComplete
+                m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanInstallationCompleteReq>());
+            }
             return f;
         }
         case RID_02A0_FotaStatus_StartAck::FotaStatusChangeType::ChangeToActivationComplete: 
