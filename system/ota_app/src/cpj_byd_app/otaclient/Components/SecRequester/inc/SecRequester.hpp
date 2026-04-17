@@ -96,6 +96,7 @@ private:
     bool ExtractSecureHeaderEcdsa(const String& headerPath, const String& ecdsaPath);
     bool ExtractIvFromSecureHeader(const String& headerPath,
                                    Array<UInt8, kSecureHeaderIvSizeBytes>& iv) const;
+    static bool isDummySecurityContainer(const Array<UInt8, kSecureHeaderIvSizeBytes>& iv);
     bool ExtractContainerHashFromSecureHeader(const String& headerPath,
                                               Array<UInt8, kSecureHeaderContainerHashSizeBytes>& containerHash) const;
     UInt32 CalculateCrc32(const Vector<UInt8>& data, std::size_t length) const;
