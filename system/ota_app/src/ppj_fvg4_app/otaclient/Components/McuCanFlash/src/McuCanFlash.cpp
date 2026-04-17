@@ -23,6 +23,7 @@
 /* PRQA S 1060 ++ */
 #include "commonconst.hpp"
 #include "typesdefine.hpp"
+#include "otaclient_cmdline.hpp"
 
 /******************************************************************************/
 /*----------------------------------Includes----------------------------------*/
@@ -274,19 +275,20 @@ void McuCanFlash::processService34(void){
     static_cast<void>(memcpy(&Service34_req_data, &McuUDSpayload[0],IPCRecivedDataLength)); /* PRQA S 5017 # memcpy required for IPC data unpacking */
     Log_Debug(m_paraRef.log) << "Service 34 file size"<<Service34_req_data.FileSize;
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
-    const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
-    // coco begin validated: SecureBootMode decision depends on OtaPersistence configuration -- both paths tested via stub
-    if(SecureBootMode == 0U)
-    {
+
+    auto secureboot_result = ota_is_secureboot();
+    if (secureboot_result.is_secureboot == false) {
+        if (secureboot_result.error != CmdlineParseError::Success) {
+            Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", use non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
+        } else {
+            Log_Info(m_paraRef.log) << "Secure boot disabled, use non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
+        }
         msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
-        Log_Debug(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
-
     } else {
+        Log_Info(m_paraRef.log) << "Secure boot enabled, use secure container path:" << ota_paths::SECURE_CONTAINER_PATH;
         msgPtr->setFilepath(ota_paths::SECURE_CONTAINER_PATH);
-        Log_Debug(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SECURE_CONTAINER_PATH;
-
     }
-    // coco end
+
     Ser34_request_size = Service34_req_data.FileSize;
     /* PRQA S 4117 ++ */ // QAC suppression: see line 77, 174, 254, 375, 381, 487
     Total_Size_recived =0;
@@ -442,9 +444,8 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
         case RID_DD03: {           // Lambda to set results, send response, and reset installation status
             reset();
             sendAndReset();            
-            const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
-            // coco begin validated: SecureBootMode == 1U path uses condition_variable.wait requiring SecRequester event dispatch -- cannot test in UT
-            if (SecureBootMode == 1U) {
+            auto secureboot_result = ota_is_secureboot();
+            if (secureboot_result.is_secureboot == true) {
                 // Send event to SecRequester
                 auto msgPtr = std::make_unique<DiagSecurityVerifyReq>();
                 m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
@@ -459,9 +460,10 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
 
                     Log_Warn(m_paraRef.log) << "Security verification failed, cannot start upgrade.";
                 }
-            }
-            // coco end
-            else {
+            } else {
+                if (secureboot_result.error != CmdlineParseError::Success) {
+                    Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error);
+                }
                 secureContainerLambda(ota_paths::SW_PACKAGE_PATH);
                 m_errorIntsallation = ErrorCode::Ok;
             }
