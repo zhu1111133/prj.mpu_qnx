@@ -106,25 +106,25 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # Not included from VRTE delivery
 
     # stm-app-state-manager
-    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/Agent_01_Skel_IPC_Instance.arxml")
-    # list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/com_grants.arxml") => override
-    # list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/Controller_Skel_IPC_Instance.arxml") => override
-    # list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/project_IPC_Deployment.arxml") => override
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/Agent_01_Skel_IPC_Instance.arxml")  # remove
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/com_grants.arxml")  # override
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/Controller_Skel_IPC_Instance.arxml") # override
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/project_IPC_Deployment.arxml") # override
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/TriggerOutAgent_01_Skel_IPC_Instance.arxml")
     # list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/TriggerOutController_Skel_IPC_Instance.arxml") => Reuse
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/UpdateAllowed_IPC_Instance.arxml")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/UpdateRequest_Client_IPC_Instance.arxml")
     list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/UpdateRequest_Skel_IPC_Instance.arxml")
     # list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-datatypes.arxml") => Reuse
-    # list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-provided-port-triggerout_statemachine.arxml") => override
-    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-provided-port-update_allowed.arxml")
-    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-provided-port-update_request.arxml")
-    # list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-required-port-sms.arxml") => override
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-provided-port-triggerout_statemachine.arxml") # override
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-provided-port-update_allowed.arxml") # remove
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-provided-port-update_request.arxml") # remove
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-required-port-sms.arxml") # override
     # list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-sms.arxml") => Reuse
     # list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-triggerout-statemachine.arxml") => Reuse
-    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-update_allowed.arxml")
-    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-update_request.arxml")
-    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-update_request_datatypes.arxml")
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-update_allowed.arxml") # remove
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-update_request.arxml") # remove
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-update_request_datatypes.arxml") # remove
 
     # ---------------------------------------------------------------------------------------
     # Project override arxmls from standard VRTE delivery

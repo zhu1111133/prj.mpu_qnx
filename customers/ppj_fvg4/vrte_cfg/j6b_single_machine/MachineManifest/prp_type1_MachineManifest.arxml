@@ -249,6 +249,18 @@
                                     </SDG-CAPTION>
                                     <SD GID="value">MachineFG/Startup</SD>
                                   </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_1</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">SYNC</SD>
+                                  </SDG>
+                                  <SDG GID="actionItem">
+                                    <SDG-CAPTION>
+                                      <SHORT-NAME>actionItem_2</SHORT-NAME>
+                                    </SDG-CAPTION>
+                                    <SD GID="value">Agent2/start</SD>
+                                  </SDG>
                                 </SDG>
                                 <SDG GID="ActionItemList">
                                   <SDG-CAPTION>
