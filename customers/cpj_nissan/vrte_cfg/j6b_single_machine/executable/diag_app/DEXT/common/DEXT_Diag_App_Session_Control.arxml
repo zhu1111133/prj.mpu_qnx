@@ -48,9 +48,6 @@
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_AllExceptDefault_SecurityLevel1</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
-              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_AllExceptAllExceptFota</DIAGNOSTIC-COMMON-ELEMENT-REF>
-            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
-            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_Default_Extended</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
@@ -146,14 +143,6 @@
                   <SECURITY-LEVEL-REFS>
                     <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/DCM/AccessPermissions/SecurityLevels/DiagnosticSecurityLevel_1</SECURITY-LEVEL-REF>
                   </SECURITY-LEVEL-REFS>
-                </DIAGNOSTIC-ACCESS-PERMISSION>
-                <DIAGNOSTIC-ACCESS-PERMISSION>
-                  <SHORT-NAME>AP_AllExceptFota</SHORT-NAME>
-                  <DIAGNOSTIC-SESSION-REFS>
-                    <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Default</DIAGNOSTIC-SESSION-REF>
-                    <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Extended</DIAGNOSTIC-SESSION-REF>
-                    <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Programming</DIAGNOSTIC-SESSION-REF>
-                  </DIAGNOSTIC-SESSION-REFS>
                 </DIAGNOSTIC-ACCESS-PERMISSION>
                 <DIAGNOSTIC-ACCESS-PERMISSION>
                   <SHORT-NAME>AP_Extended</SHORT-NAME>
