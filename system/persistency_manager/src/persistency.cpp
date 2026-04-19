@@ -260,7 +260,7 @@ namespace Executable
 	{
 
 	public:
-		PersistencyApp(const ara::core::StringView &root_ctx)// PRQA S 2000 # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
+		PersistencyApp(const ara::core::StringView &root_ctx) // PRQA S 2000 # Constructor is defined within class scope and used for object initialization; no impact on design or safety.
 		// Placeholder file for ara::per bring-up; please refer to the note above.
 		{
 			std::cout << "[INFO] PersistencyApp constructor called with context: " << root_ctx.data() << std::endl;
