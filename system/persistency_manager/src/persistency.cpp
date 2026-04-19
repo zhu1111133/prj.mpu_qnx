@@ -31,13 +31,14 @@
 #include <chrono>
 #include <thread>
 // PRQA S 1060 ++ # The header files included in this file are necessary for the implementation of the persistency manager application.
+// PRQA S 1014 ++ # <signal.h>/<unistd.h> included for signal handling and process control; required for graceful shutdown without affecting functional behavior.
 // Placeholder file for ara::per bring-up; please refer to the note above.
 #include <cstdlib>
 #include <iostream>
 #include <stdlib.h>
 #include <unistd.h>
 #include <signal.h>
-// PRQA S 1060 --
+// PRQA S 1060, 1014 --
 
 using namespace ara::per;
 
