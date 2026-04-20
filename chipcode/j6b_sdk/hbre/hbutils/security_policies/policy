@@ -725,6 +725,7 @@ allow_attach io_sock_t {
     /dev/pf
 };
 allow io_sock_t self:ability {
+    nonroot
     getid
     pathspace
     rlimit:14

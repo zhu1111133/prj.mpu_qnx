@@ -199,6 +199,7 @@ service dumper /usr/sbin/dumper -d /log/coredump -N 5
 service eth /system/sbin/io-sock -m fdt -m phy_fdt -d dwceqos
     depend service pinctrl
     depend service gpio
+    id 6029 6029
     waitfor /dev/io-sock/devs-dwceqos.so/dwceqos0
     type io_sock_t
 
