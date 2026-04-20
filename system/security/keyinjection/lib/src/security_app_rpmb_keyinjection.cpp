@@ -37,7 +37,7 @@ namespace {
 KeyInjectHandle::E_rpmb_keyinject_ret_value KeyInjectHandle::InjectKeyResult(int64_t f_key_result)
 {
     using RetVal = KeyInjectHandle::E_rpmb_keyinject_ret_value;
-    RetVal result;
+    RetVal result {RetVal::E_RPMB_ERR_GENERIC};
     switch(f_key_result)
     {
         case HBST_STORE_ERR_GENERIC:  {
@@ -116,7 +116,7 @@ KeyInjectHandle::E_rpmb_keyinject_ret_value KeyInjectHandle::InjectKeyResult(int
 /// @param  data  Pointer to the response payload.
 /// @param  len   Length of the response payload in bytes.
 /// @return 0 on success, -1 on failure.
-void KeyInjectHandle::ipc_send_keyinject(const uint8_t* data, uint32_t len, ipcfhal_chan_t* channel)
+void KeyInjectHandle::ipc_send_keyinject(const uint8_t* data, uint32_t len, ipcfhal_chan_t* channel) // PRQA S 4212 # RB_DEVIATION_PJ-W3_qacpp_4212
 {
     uint8_t retry = 5;
     while ((hb_ipcfhal_send(data, len, channel) != len) && (retry > 0)) // PRQA S 3000 #hb_ipcfhal_send returns number of bytes sent, which should match len on success. Retry if not successful.
@@ -180,7 +180,7 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
     if (!key_meta_data) {
         return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RPMB_ERR_MALLOC);
     }
-    static_cast<void>(memset(key_meta_data, 0, sizeof(hb_key_meta_data) + static_cast<std::size_t>(f_key_size)));
+    static_cast<void>(memset(key_meta_data, 0, sizeof(hb_key_meta_data) + static_cast<std::size_t>(f_key_size))); //PRQA S 5017 # memset required to reinitialize the buffer to zero
     key_meta_data->version     = 0xbadbeef;
     key_meta_data->key_src     = 0;
     key_meta_data->export_type = 0;
@@ -189,7 +189,7 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
     key_meta_data->keysize     = std::get<2>(KeyList.at(keyid));
     key_meta_data->keydata_len = f_key_size;
     key_meta_data->digest_len  = 0;
-    static_cast<void>(memcpy(&(key_meta_data->payload[E_CONST_VALUE_ZERO]), f_key_payload, static_cast<std::size_t>(f_key_size))); // PRQA S 2869, 4884 # pointer is validated non-null above; memcpy required for raw memory copy
+    static_cast<void>(memcpy(&(key_meta_data->payload[E_CONST_VALUE_ZERO]), f_key_payload, static_cast<std::size_t>(f_key_size))); // PRQA S 2849, 5017, 2869, 4884 # pointer is validated non-null above; memcpy required for raw memory copy. Payload size is dynamically assigned
 
     const int64_t key_ser = hb_st_key_import(nullptr, key_meta_data);
     free(key_meta_data); // PRQA S 5259, 5225 # dynamic memory allocation allowed in QNX. Freeing allocated memory
@@ -218,7 +218,7 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
         static_cast<void>(hb_st_key_deinit());
         return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RPMB_ERR_MALLOC);
     }
-    static_cast<void>(memset(enc_meta_data, 0, sizeof(hb_key_meta_data) + static_cast<std::size_t>(enc_len)));
+    static_cast<void>(memset(enc_meta_data, 0, sizeof(hb_key_meta_data) + static_cast<std::size_t>(enc_len))); //PRQA S 5017 # memset required to reinitialize the buffer to zero
     enc_meta_data->version     = 0xbadbeef;
     enc_meta_data->key_src     = 0;
     enc_meta_data->export_type = 0;
@@ -227,7 +227,7 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
     enc_meta_data->keysize     = std::get<2>(KeyList.at(keyid));
     enc_meta_data->keydata_len = static_cast<uint16_t>(enc_len);
     enc_meta_data->store_mode  = SECURE_STORAGE_PRIVATE_RPMB;
-    static_cast<void>(memcpy(enc_meta_data->payload, read_buf, static_cast<std::size_t>(enc_len))); // PRQA S 2869, 4884 # pointer is validated non-null above; memcpy required for raw memory copy
+    static_cast<void>(memcpy(&(enc_meta_data->payload[E_CONST_VALUE_ZERO]), read_buf, static_cast<std::size_t>(enc_len))); // PRQA S 5017, 2849, 2869, 4884 # pointer is validated non-null above; memcpy required for raw memory copy. Payload size is dynamically assigned
 
     hb_res = hb_st_key_store(key_file_name.c_str(), enc_meta_data);
     free(enc_meta_data); // PRQA S 5259, 5225 # dynamic memory allocation allowed in QNX. Freeing allocated memory

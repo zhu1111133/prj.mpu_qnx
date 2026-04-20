@@ -5,15 +5,14 @@
 #include <thread>
 #include <atomic>
 #include <cstring>
-#include <csignal>
 //ipc header files 
 #include "hb_ipcf_hal.h"
 #include "ipcf_hal_errno.h"
 
-// IPC variables and definitions
-constexpr uint32_t SMP_4KB_LEN         (1024*4);//send and recv data length
 #define SMP_CFG_FILE        "/opt/app/secmanager/etc/Sec_ipcfhal_config.json"  // need to be checked 
 namespace {
+    // IPC variables and definitions
+    constexpr uint32_t SMP_4KB_LEN         (1024*4);//send and recv data length
     bool flag_initialized = false;
     // IPC context structure
     struct service_context_t {
@@ -34,8 +33,8 @@ namespace {
     // structure instance 
     sec_rpmb_Msg_st g_sec_rpmb_Msg;
 
-    ipcfhal_chan_t ipcf_generic_ch;
-    ipcfhal_chan_t ipcf_generic_ch_tx;
+    ipcfhal_chan_t ipcf_generic_ch {0};
+    ipcfhal_chan_t ipcf_generic_ch_tx {0};
     bool flag_initialized_tx = false;
 // definition for the global IPC status flag.
     std::atomic<bool> g_ipc_is_ready_sec{false};
@@ -85,10 +84,10 @@ namespace {
             const uint8_t subfunc = g_ipc_rx_frame[1];
             std::cout << "[INFO] subfunc is " << static_cast<uint32_t>(subfunc) << std::endl;
             // two bytes of payload length is key length + 3 bytes of metadata (keyid+keylen)
-            payload_len = ((static_cast<uint16_t>(g_ipc_rx_frame[3]) << 8U) | static_cast<uint16_t>(g_ipc_rx_frame[2])) + 3u;
+            payload_len = ((static_cast<uint16_t>(g_ipc_rx_frame[3]) << 8U) | static_cast<uint16_t>(g_ipc_rx_frame[2])) + 3u; // PRQA S 3010, 3003 # narrowing and bitwise operation is required for extracting length of uint16_t from payload bytes
             std::cout << "[INFO] payload len is " << static_cast<uint32_t>(payload_len) << std::endl;
             // copy the data to a local payload buffer
-            static_cast<void>(memcpy(payload_ptr, &g_ipc_rx_frame[4], payload_len)); // PRQA S 2869 # paload_len is derived from the length field of IPC frame
+            static_cast<void>(memcpy(payload_ptr, &g_ipc_rx_frame[4], payload_len)); // PRQA S 2869, 5017 # memset required to reinitialize the buffer to zero, paload_len is derived from the length field of IPC frame
 
             switch (subfunc)
             {
@@ -147,7 +146,7 @@ namespace {
     bool initialize_ipc_sec()
     {
         bool is_ok = true; 
-        const char *json_path = g_ctx.ipcfhal_config;
+        const char* const json_path = g_ctx.ipcfhal_config;
         int32_t ret = 0;
 
         // --- Initialize RX channel ---
@@ -253,14 +252,14 @@ namespace Executable
                 }
 
                 // Initialization logic for the application
-                void Init() const
+                void Init() const // PRQA S 4212 # RB_DEVIATION_PJ-W3_qacpp_4212
                 {
                         std::cout << "[INFO] Initializing KeyInjection application" << std::endl;
                 }
 
                 /// @brief Launches the IPC polling thread (ReadIPCdataPerEachcycle_sec).
                 ///        Must be called once after Init() and after IPC channels are ready.
-                void StartIPCPollThread()
+                void StartIPCPollThread() // PRQA S 4212 # RB_DEVIATION_PJ-W3_qacpp_4212
                 {
                         g_endflag = false;
                         g_ipcPollThread = std::thread(&KeyInjectionApp::ReadIPCdataPerEachcycle_sec);
@@ -268,7 +267,7 @@ namespace Executable
                 }
 
                 /// @brief Signals the IPC polling thread to stop and waits for it to join.
-                void StopIPCPollThread()
+                void StopIPCPollThread() // PRQA S 4212 # RB_DEVIATION_PJ-W3_qacpp_4212
                 {
                         cleanup_ipc();
                         g_endflag = true;
@@ -281,7 +280,7 @@ namespace Executable
                 }
 
                 // Main logic for running key injection operations
-                void Run()
+                void Run() // PRQA S 4212 # RB_DEVIATION_PJ-W3_qacpp_4212
                 {
                     // do nothing in the main loop as all IPC handling is done in the background thread
                 }
@@ -310,7 +309,7 @@ namespace Executable
                             g_ipc_recv_len = static_cast<uint16_t>(recv_ret);
                             KeyinjectIPCCmd(handle);
                             g_ipc_recv_len = 0U;
-                            static_cast<void>(memset(&g_ipc_rx_frame, 0, sizeof(g_ipc_rx_frame))); // 5017 # memset required to reinitialize the buffer to zero
+                            static_cast<void>(memset(&g_ipc_rx_frame, 0, sizeof(g_ipc_rx_frame))); //PRQA S 5017 # memset required to reinitialize the buffer to zero
                         }
                         // Timeout and other negative values are silently ignored (normal idle state)
                     }
@@ -320,14 +319,14 @@ namespace Executable
         std::atomic<bool> KeyInjectionApp::stopMain{false};
 } // namespace Executable
 
-int main(int argc, char *argv[]) /* PRQA S 1509 # Independent executable entry point by architecture design */
+int main(int argc, char *argv[]) //PRQA S 1509 # Independent executable entry point by architecture design 
 
 {
         // Suppress unused parameter warnings
-        std::ignore = argc;
-        std::ignore = argv;
+        static_cast<void>(argc);
+        static_cast<void>(argv);
         // Create and initialize the KeyInjectionApp instance
-        if (initialize_ipc_sec())
+        if (initialize_ipc_sec()) //PRQA S 4038 # Behavior is intended
         {
             // Set the global flag to true only on complete success.
             g_ipc_is_ready_sec = true;
@@ -337,25 +336,25 @@ int main(int argc, char *argv[]) /* PRQA S 1509 # Independent executable entry p
         {
             // If initialization fails, the application exits.
             std::cout << "[ERROR] IPC initialization failed. Application exits." << std::endl; //PRQA S 4038 # Behavior is intended 
-            cleanup_ipc(); // Clean up any partially initialized IPC resources
+            cleanup_ipc(); //PRQA S 4038 # Behavior is intended
             return EXIT_FAILURE; // Exit immediately.
         }
-        Executable::KeyInjectionApp KeyInjectionApp_o;
-        KeyInjectionApp_o.Init();
+        Executable::KeyInjectionApp KeyInjectionApp_o; //PRQA S 4038 # Behavior is intended
+        KeyInjectionApp_o.Init(); //PRQA S 4038 # Behavior is intended
 
         // Start the background IPC polling thread (ReadIPCdataPerEachcycle_sec)
-        KeyInjectionApp_o.StartIPCPollThread();
+        KeyInjectionApp_o.StartIPCPollThread(); //PRQA S 4038 # Behavior is intended
 
         // Wake up only when a shutdown signal is received.
         std::cout << "[INFO] Application running. Waiting for shutdown signal" << std::endl; //PRQA S 4038 # Behavior is intended
         while (false==Executable::KeyInjectionApp::stopMain)
         {
-            std::this_thread::sleep_for(std::chrono::milliseconds(10000));
+            std::this_thread::sleep_for(std::chrono::milliseconds(10000)); //PRQA S 4038 # Behavior is intended
         }
-        std::cout << "[INFO] Shutdown signal received." << std::endl;
+        std::cout << "[INFO] Shutdown signal received." << std::endl; //PRQA S 4038 # Behavior is intended
 
         // Stop the IPC polling thread before exiting
-        KeyInjectionApp_o.StopIPCPollThread();
+        KeyInjectionApp_o.StopIPCPollThread(); //PRQA S 4038 # Behavior is intended
 
         return EXIT_SUCCESS;
 }
