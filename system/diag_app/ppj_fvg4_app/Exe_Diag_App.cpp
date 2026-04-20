@@ -4,6 +4,8 @@
 #include <csignal>
 #include <thread>
 #include <atomic>
+#include <utility>
+#include <iostream>
 #include "diag_app_read.h"
 #include "diag_app_ipc.h"
 #include "diag_app_hard_reset.h"
@@ -28,6 +30,10 @@
 bool g_reset_flag = false;
 #include <ara/diag/conversation.h>  
 //PRQA S 3160,3160,5228,2701,3840,2427,2314,5024,3080,4117,3718,5031,5368,4038,4126,2839,5223,5017,5029 EOF
+
+// Forward declarations
+void RewriteOtaFile(void);
+
 namespace
 {
 constexpr std::uint8_t kProgrammingSession{0x02U};
@@ -74,7 +80,7 @@ void RegisterSessionChangeNotifiers()
                 static_cast<std::uint8_t>(conversation.GetDiagnosticSession().Value());
             g_lastSession.store(initSess, std::memory_order_relaxed);
 
-            (void)conversation.SetDiagnosticSessionNotifier(
+            std::ignore = conversation.SetDiagnosticSessionNotifier(
                 [](ara::diag::SessionControlType s)
                 {
                     // Persistent previous-session tracking
@@ -119,46 +125,36 @@ void EnableOTA(void)
             if (isAlreadyOta == true)
             {
                 // qacpp-3804: return value explicitly discarded
-                (void)std::printf(
-                    "[DIAG_SM]: Already in OTA mode ('%s'). "
-                    "Skipping transition.\n",
-                    currentState.c_str());
+                std::cout << "[DIAG_SM]: Already in OTA mode ('" << currentState << "'). "
+                          << "Skipping transition." << std::endl;
             }
             else
             {
-                (void)std::printf(
-                    "[DIAG_SM]: Current state is '%s'. "
-                    "Triggering ON->OTA...\n",
-                    currentState.c_str());
+                std::cout << "[DIAG_SM]: Current state is '" << currentState << "'. "
+                          << "Triggering ON->OTA..." << std::endl;
 
                 // qacpp-4117 / 4126: return value explicitly handled
                 const std::string switchResult =
                     SMManager::Instance().TriggerOnToOta();
 
-                (void)std::printf(
-                    "[DIAG_SM]: Transition Result=%s\n",
-                    switchResult.c_str());
+                std::cout << "[DIAG_SM]: Transition Result=" << switchResult << std::endl;
             }
         }
         else
         {
-            (void)std::printf(
-                "[DIAG_SM]: Failed to read current state. "
-                "Attempting transition anyway...\n");
+            std::cout << "[DIAG_SM]: Failed to read current state. "
+                      << "Attempting transition anyway..." << std::endl;
 
             const std::string switchResult =
                 SMManager::Instance().TriggerOnToOta();
 
-            (void)std::printf(
-                "[DIAG_SM]: Transition Result=%s\n",
-                switchResult.c_str());
+            std::cout << "[DIAG_SM]: Transition Result=" << switchResult << std::endl;
         }
     }
     else
     {
-        (void)std::printf(
-            "[DIAG_SM]: Warning: State Machine not ready, "
-            "skipping transition logic.\n");
+        std::cout << "[DIAG_SM]: Warning: State Machine not ready, "
+                  << "skipping transition logic." << std::endl;
     }
 }
 
@@ -183,7 +179,7 @@ bool IsOtaUpdateRequested(void)
                 flag = true;
             }
         }
-        (void)fclose(fp);
+        std::ignore = fclose(fp);
     }
 
     return flag;
