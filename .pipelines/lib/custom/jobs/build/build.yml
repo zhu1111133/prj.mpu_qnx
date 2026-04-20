@@ -68,7 +68,7 @@ steps:
     if [ "$DV_VARIANT" = "true" ]; then
       VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
       VARIANT_name_suffix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f3)
-      if [ -n "${VARIANT_name_suffix}" ]; then
+      if [ -n "${VARIANT_name_suffix}" ] && [ "${VARIANT_name_prefix}" != "ppj_fvg4" ]; then
         $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -d true -v ${VARIANT_name_suffix} -s $SW_RELEASE_VERSION
       else
         $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -d true -s $SW_RELEASE_VERSION

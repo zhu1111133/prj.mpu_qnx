@@ -61,8 +61,6 @@ public:
 
     using DoPromiseType = Variant<
         Promise<DID_F0F2_InstallProgressObtainingReadAck>,
-        Promise<RID_0203_ProgramDepedenceCheckStartAck>,
-        Promise<RID_DD02_SecuritySignatureVerifyStartAck>,
         Promise<SecurityVerifyStartAck>,
         Promise<RID_FF12_VersionInstallationStartAck>,
         Promise<DiagGetActiveBootChainOutput>,
@@ -92,22 +90,18 @@ public:
     UDS_38_RequestingtoTransferFileAck handlerDiagRequestingtoTransferFile(const Vector<UInt8>& payload);
     UDS_36_TransmittingDataAck handlerDiagTransmittingData(const Vector<UInt8>& payload);
     UDS_37_RequestingtoExitDownloadingModeAck handlerDiagRequestingtoExitDownloadingMode(UInt64 size) const;
-    Future<RID_0203_ProgramDepedenceCheckStartAck> diagProgramDepedenceCheck(const Vector<UInt8>& payload);
     Future<RID_FF12_VersionInstallationStartAck> diagVersionInstallation(const Vector<UInt8>& payload);
     Future<RID_FF13_SoftwareInstallProgressCheckStartAck> diagSoftwareInstallProgressCheck();
     Future<RID_FF14_SoftwareInstallStatusCheckStartAck> diagSoftwareInstallStatusCheck();
-    Future<RID_DD02_SecuritySignatureVerifyStartAck> diagSecuritySignatureVerify(const Vector<UInt8>& payload);
     Future<RID_FF11_FileMD5ValidationStartAck> diagFileMd5Validation(const Vector<UInt8>& payload, const std::string& filePath);
     Future<DID_F0F2_InstallProgressObtainingReadAck> diagInstallationProgressandResultObtaining();
 
     void diagVersionInstallationRes(const Message& msg);
-    void diagSecuritySignatureVerifyRes(Message& msg);
 
     void resetTransferDataCounter();
     void diagInstallationProgressandResultObtainingInd(Message& msg);
     Future<DiagGetActiveBootChainOutput> diagGetActiveBootChainReq();
     void diagGetActiveBootChainRes(Message& msg);
-    void diagGetVehicleStatusRes(Message& msg);
 	Future<SecurityVerifyStartAck> diagSecurityVerify();
     void diagSecurityVerifyRes(Message& msg);
     void setPendingInstallPayload(const Vector<UInt8>& payload) { m_pendingInstallPayload = payload; }

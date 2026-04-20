@@ -16,10 +16,23 @@ enum class AesDecryptResult : uint8_t {
     E_KEY_INIT_FAIL,
 };
 
+inline bool g_stub_decrypt_called = false;
+
+inline void StubResetDecryptCalled()
+{
+    g_stub_decrypt_called = false;
+}
+
+inline bool StubWasDecryptCalled()
+{
+    return g_stub_decrypt_called;
+}
+
 inline AesDecryptResult Otacontainer_Decrypt(
     ComponentParameterRef&, const std::string&, const std::string&,
     const uint8_t*, const uint8_t*)
 {
+    g_stub_decrypt_called = true;
     return AesDecryptResult::E_SUCCESS;
 }
 
