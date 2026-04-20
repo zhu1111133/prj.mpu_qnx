@@ -1823,15 +1823,17 @@ allow aos_esme_default_t self:ability {
     prot_exec
     iofunc/exec
     network/jailroot
-    devb_sdmmc_hobotj6x_t
     spawn
     settypeid:aos_esme_default_t
     signal
     spawn_setgid
     spawn_setuid
-    spawn_setgid
     wait
 };
+
+allow aos_esme_default_t {
+    devb_sdmmc_hobotj6x_t
+}:channel connect;
 
 allow aos_amp_default_t self:ability {
     nonroot
