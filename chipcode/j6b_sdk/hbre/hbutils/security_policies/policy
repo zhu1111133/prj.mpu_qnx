@@ -567,6 +567,7 @@ allow cpupower_t {
 
 # === Rules for type hobot_init_hb_hsm_log_server_sh_t ============
 allow hobot_init_hb_hsm_log_server_sh_t self:ability {
+    nonroot
     spawn
     fork
     prot_exec
@@ -577,6 +578,7 @@ allow hobot_init_hb_hsm_log_server_sh_t self:ability {
 
 # === Rules for type hobot_log_start_t ============
 allow hobot_log_start_t self:ability {
+    nonroot
     spawn
     fork
     prot_exec
@@ -585,8 +587,15 @@ allow hobot_log_start_t self:ability {
     priority:0-253
 };
 
+
+allow_attach hobot_log_t {
+    /log
+    /log/**
+};
+
 # === Rules for type hobot_log_t ============
 allow hobot_log_t self:ability {
+    nonroot
     mem_phys:0-281474976710655
     spawn
     fork
@@ -598,7 +607,13 @@ allow hobot_log_t self:ability {
     smmu/target
     network/jailroot
     priority:0-253
+    iofunc/read
+    able_create
+    #iofunc/write
+    #file/read
+    #file/write
 };
+
 
 # === Rules for type hobot_vspi_t ============
 allow_attach hobot_vspi_t {
@@ -727,6 +742,7 @@ allow io_sock_t self:ability {
 
 # === Rules for type defaultip_t ============
 allow defaultip_t self:ability {
+    nonroot
     spawn
     fork
     prot_exec
@@ -1172,6 +1188,7 @@ allow_attach devc_ser8250_dw_t {
 };
 # === Rules for type devc_ser8250_dw_t ============
 allow devc_ser8250_dw_t self:ability {
+    nonroot
     pathspace
     rsrcdbmgr
     session
@@ -1597,6 +1614,7 @@ allow_attach devc_pty_t {
     /dev/ptyp*
 };
 allow devc_pty_t self:ability {
+    nonroot
     pathspace
     rsrcdbmgr
     prot_exec
@@ -1654,7 +1672,7 @@ allow slogger2_t self:ability {
     channel_connect:random_t
     priority
     settypeid:slogger2_t
-    xprocess_query:0,1001,325,6140,6020,6080,6090
+    xprocess_query:0,1001,325,6140,6020,6080,6090,326,107
 };
 derive_type slogger2_t run slogger2_t;
 

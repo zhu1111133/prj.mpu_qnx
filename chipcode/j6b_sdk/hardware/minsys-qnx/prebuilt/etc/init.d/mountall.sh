@@ -166,7 +166,8 @@ function mount_all
 		mount_part dataset"$slot_suffix"
 	fi
 	mount_part log
-	#record_timestamp mount
+	chmod 1777 /log
+	record_timestamp mount
 	mount_part asw"$slot_suffix"
 	mount_part ota
 	mount_part userdata
@@ -177,6 +178,8 @@ function mount_all
 	mkdir -p /userdata/vrte_dlt
 	mkqnx6fs -q /dev/ram0
 	mount -t qnx6 /dev/ram0 /userdata/tmp
+	chmod 1777 /userdata/tmp
+
 	mkdir -p /log/coredump/
 	mkdir -p /ota/coredump/
 	rm -rf /tmp/initrc.pid

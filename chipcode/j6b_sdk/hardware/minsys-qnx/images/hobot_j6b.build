@@ -89,6 +89,9 @@
 	/etc/init.d/hobot-appinit.sh &
 }
 
+#[uid=0 gid=0 type=dir dperms=1777] /userdata/tmp
+#[uid=0 gid=0 type=dir dperms=1777] /tmp
+
 # Redirect console messages
 [type=link] /bin/sh=/bin/ksh
 [type=link] /dev/console=/dev/ser1
@@ -711,9 +714,9 @@ p_profile_g:x:6144:
 [uid=375 gid=375 type=dir dperms=0700] /root
 [uid=376 gid=376 type=dir dperms=0755] /usr
 [uid=377 gid=377 type=dir dperms=0755] /usr/lib
-[uid=378 gid=378 type=dir dperms=0755] /var
-[uid=6095 gid=6095 type=dir dperms=0755] /var/chroot
-[uid=6096 gid=6096 type=dir dperms=0755] /var/chroot/sshd
+[uid=0 gid=0 type=dir dperms=0755] /var
+[uid=0 gid=0 type=dir dperms=0755] /var/chroot
+[uid=0 gid=0 type=dir dperms=0755] /var/chroot/sshd
 [uid=379 gid=379 type=dir dperms=0755] /mnt
 
 [uid=6007 gid=6007 perms=0644] /etc/pam.d/login=${QNX_TARGET}/etc/pam.d/login
@@ -807,7 +810,7 @@ liblzma.so.5
 libbz2.so.1
 libiconv.so.1
 
-
+[uid=109 gid=109 type=dir dperms=0755] /userdata/hobot-log
 [uid=278 gid=278 perms=644] /lib/libregmap.so=libregmap.so
 [uid=426 gid=426 perms=0644 +raw]/lib/libof.so.1=libof.so
 [type=link]/lib/libof.so=libof.so.1
