@@ -1,16 +1,21 @@
 {
 	"comment": "Bosch MPC4 2-Box camera configuration w/bimodal frame scheme enabled",
+	 "global": {
+     "recov_enable": 1,
+     "recov_timeout": -1,
+     "recov_retry": -1,
+     "disable_link_timeout": "0x7FFFFFFF"
+	},
 	"deserial_0": {
 		"deserial_name": "max96716",
 		"deserial_addr": "0x6a",
 		"lane_speed": 1200,
 		"deserial_gpio": {
 			"camerr_pin": [
-				0,
-				6
+				4
 			],
 			"trig_pin": [
-				7
+				0
 			]
 		},
 		"poc": {
