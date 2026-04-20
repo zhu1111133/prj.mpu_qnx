@@ -1,0 +1,158 @@
+name: 🧹 Pipeline (Cleanup Docs)
+
+on:
+  pull_request:
+    types:
+      - closed
+  delete:
+
+env:
+  JUSTDOCS_HOST_URL: https://mpc4-mgmt.xc.justdocs.bosch.tech
+  JUSTDOCS_DEPLOYMENT: mpc4-mpu-qnx
+
+jobs:
+  clean:
+    runs-on: cx-mpc4
+    steps:
+      - name: Cleanup workspace
+        shell: bash
+        run: |
+          rm -rf _build || true
+          rm -rf .build || true
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Get JustDocs Authentication Token
+        id: get_token
+        shell: bash
+        run: |
+          RESPONSE=$(curl -s -X POST \
+            -H "accept: application/json" \
+            -H "Content-Type: application/x-www-form-urlencoded" \
+            -d "client_id=${{ secrets.DACH_PRINCIPAL_CLIENT_ID }}&client_secret=${{ secrets.DACH_PRINCIPAL_CLIENT_SECRET }}" \
+            "${JUSTDOCS_HOST_URL}/token")
+
+          TOKEN=$(echo "${RESPONSE}" | grep -o '"access_token":"[^"]*' | cut -d'"' -f4)
+
+          if [ -z "${TOKEN}" ]; then
+            echo "Failed to get access token. Response: ${RESPONSE}"
+            exit 1
+          fi
+
+          echo "Successfully obtained access token"
+          echo "token=${TOKEN}" >> "${GITHUB_OUTPUT}"
+
+      - name: Delete PR docs from JustDocs (all variants)
+        if: github.event_name == 'pull_request' && github.event.action == 'closed'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # All JustDocs base paths derived from docs.yml variant mapping
+          PROJECTS=(
+            "customers/cpj_nissan"
+            "customers/cpj_msil"
+            "customers/cpj_isuzu"
+            "customers/cpj_chery"
+            "customers/cpj_gwm"
+            "customers/cpj_jetour"
+            "customers/cpj_byd"
+            "ppj_fvg4"
+            ""        # platform variant — docs live at deployment root
+          )
+
+          PR_NUMBER="${{ github.event.pull_request.number }}"
+          TOKEN="${{ steps.get_token.outputs.token }}"
+          FAILED=0
+
+          for PROJECT in "${PROJECTS[@]}"; do
+            if [ -z "$PROJECT" ]; then
+              DELETE_PATH="pr-${PR_NUMBER}"
+            else
+              DELETE_PATH="${PROJECT}/pr-${PR_NUMBER}"
+            fi
+
+            echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+            echo "🗑️  Deleting: ${JUSTDOCS_DEPLOYMENT}/${DELETE_PATH}"
+
+            HTTP_CODE=$(curl -s -o /tmp/delete_response.txt -w "%{http_code}" \
+              -X DELETE \
+              "${JUSTDOCS_HOST_URL}/deployments/${JUSTDOCS_DEPLOYMENT}/path" \
+              -H 'accept: application/json' \
+              -H "Authorization: Bearer ${TOKEN}" \
+              -H 'Content-Type: application/x-www-form-urlencoded' \
+              -d "delete_path=${DELETE_PATH}&redirect_from_root_path=&force_delete=false")
+
+            echo "HTTP Status: ${HTTP_CODE} | Response: $(cat /tmp/delete_response.txt)"
+
+            if [[ "${HTTP_CODE}" -ge 200 && "${HTTP_CODE}" -lt 300 ]]; then
+              echo "✓ Deleted ${DELETE_PATH}"
+            elif [[ "${HTTP_CODE}" -eq 404 ]]; then
+              echo "⚠️  ${DELETE_PATH} not found (404), skipping"
+            else
+              echo "✗ Failed to delete ${DELETE_PATH}"
+              FAILED=$((FAILED + 1))
+            fi
+          done
+
+          echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+          [[ "${FAILED}" -gt 0 ]] && echo "ERROR: ${FAILED} deletion(s) failed" && exit 1
+          echo "✓ All PR doc paths cleaned up"
+
+      - name: Delete branch docs from JustDocs (all variants)
+        if: github.event_name == 'delete' && github.event.ref_type == 'branch'
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          # All JustDocs base paths derived from docs.yml variant mapping
+          PROJECTS=(
+            "customers/cpj_nissan"
+            "customers/cpj_msil"
+            "customers/cpj_isuzu"
+            "customers/cpj_chery"
+            "customers/cpj_gwm"
+            "customers/cpj_jetour"
+            "customers/cpj_byd"
+            "ppj_fvg4"
+            ""        # platform variant — docs live at deployment root
+          )
+
+          BRANCH_NAME="${{ github.event.ref }}"
+          TOKEN="${{ steps.get_token.outputs.token }}"
+          FAILED=0
+
+          for PROJECT in "${PROJECTS[@]}"; do
+            if [ -z "$PROJECT" ]; then
+              DELETE_PATH="${BRANCH_NAME}"
+            else
+              DELETE_PATH="${PROJECT}/${BRANCH_NAME}"
+            fi
+
+            echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+            echo "🗑️  Deleting: ${JUSTDOCS_DEPLOYMENT}/${DELETE_PATH}"
+
+            HTTP_CODE=$(curl -s -o /tmp/delete_response.txt -w "%{http_code}" \
+              -X DELETE \
+              "${JUSTDOCS_HOST_URL}/deployments/${JUSTDOCS_DEPLOYMENT}/path" \
+              -H 'accept: application/json' \
+              -H "Authorization: Bearer ${TOKEN}" \
+              -H 'Content-Type: application/x-www-form-urlencoded' \
+              -d "delete_path=${DELETE_PATH}&redirect_from_root_path=&force_delete=false")
+
+            echo "HTTP Status: ${HTTP_CODE} | Response: $(cat /tmp/delete_response.txt)"
+
+            if [[ "${HTTP_CODE}" -ge 200 && "${HTTP_CODE}" -lt 300 ]]; then
+              echo "✓ Deleted ${DELETE_PATH}"
+            elif [[ "${HTTP_CODE}" -eq 404 ]]; then
+              echo "⚠️  ${DELETE_PATH} not found (404), skipping"
+            else
+              echo "✗ Failed to delete ${DELETE_PATH}"
+              FAILED=$((FAILED + 1))
+            fi
+          done
+
+          echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+          [[ "${FAILED}" -gt 0 ]] && echo "ERROR: ${FAILED} deletion(s) failed" && exit 1
+          echo "✓ All branch doc paths cleaned up"
