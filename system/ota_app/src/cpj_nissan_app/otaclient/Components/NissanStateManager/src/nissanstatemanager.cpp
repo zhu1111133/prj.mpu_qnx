@@ -49,36 +49,16 @@ void NissanStateMachine::start()
 
     String stringState = OtaPersistence::getNissanStateFlag(m_paraRef.persistence, "kIdle");
     m_currentState = stringToState(stringState);
-    m_isResetFromDiagTool = OtaPersistence::getResetFromDiagToolFlag(m_paraRef.persistence, false);
-    m_isStartupMgrUpdate = OtaPersistence::getStartupMgrUpdateFlag(m_paraRef.persistence, false);
-    m_cancelCounter = OtaPersistence::getCancelCounter(m_paraRef.persistence, 0);
-
-    if(m_currentState == NissanState::kSwitchInProgress){
-        if (m_isResetFromDiagTool == false) {
-            if (m_isStartupMgrUpdate == false) {
-                handleEvent(NissanEvent::kPowerOnResetAndStartupMgrNotUpdate);
-            } else {
-                handleEvent(NissanEvent::kPowerOnResetAndStartupMgrUpdate);
-            }
-        }
-    }
-
-    if(m_currentState == NissanState::kRebootInProgress){
-        if((m_isStartupMgrUpdate == true) || (m_isResetFromDiagTool == false)){
-            handleEvent(NissanEvent::kStartupNewBank);
-        }
-    }
+    Log_Debug(m_paraRef.log) << "Startup state: " << stateToString(m_currentState);
 
     // Customer requirement: power-on state recovery
     if(m_currentState == NissanState::kActivationComplete){
         handleEvent(NissanEvent::kBackToIdleRequest);
+        Log_Debug(m_paraRef.log) << "Event: kBackToIdleRequest";
     }
     if(m_currentState == NissanState::kSwitchInProgress || m_currentState == NissanState::kRebootInProgress){
-        // Fallback: if flag-based conditions above did not resolve the state, force to kComponentVersionCheckInProgress
-        Log_Info(m_paraRef.log) << "Customer power-on fallback: " << stateToString(m_currentState) << " -> kComponentVersionCheckInProgress";
-        m_currentState = NissanState::kComponentVersionCheckInProgress;
-        OtaPersistence::setNissanStateFlag(m_paraRef.persistence, stateToString(m_currentState));
-        componentVersionCheckHandler();
+        handleEvent(NissanEvent::kStartupNewBank);
+        Log_Debug(m_paraRef.log) << "Event: kStartupNewBank";
     }
 
     Log_Debug(m_paraRef.log) << "start NissanStateMachine";
@@ -132,7 +112,8 @@ void NissanStateMachine::initStateTables()
         {{{NissanState::kSwitchInProgress}, NissanEvent::kPowerOnResetAndStartupMgrUpdate}, NissanState::kComponentVersionCheckInProgress},
         {{{NissanState::kSwitchInProgress,
            NissanState::kComponentVersionCheckInProgress}, NissanEvent::kActivationCompleted}, NissanState::kActivationComplete},
-          {{{NissanState::kRebootInProgress}, NissanEvent::kStartupNewBank}, NissanState::kComponentVersionCheckInProgress}, // No configuration install step; check component versions directly.
+        {{{NissanState::kSwitchInProgress,
+           NissanState::kRebootInProgress}, NissanEvent::kStartupNewBank}, NissanState::kComponentVersionCheckInProgress}, // No configuration install step; check component versions directly.
 
         /* back to idle */
           {make_pair(allState, NissanEvent::kDiagnosticReprogrammingRequest), NissanState::kIdle}, // This should include all states except kIdle.
