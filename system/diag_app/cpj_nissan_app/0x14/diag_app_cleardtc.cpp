@@ -42,8 +42,10 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtc
 
     ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise{};
     ara::diag::GenericUDSService::OperationOutput output{};
-    const std::vector<uint8_t> response_msg{POS_RESP_CLEAR_DTC};
+    const std::vector<uint8_t> response_msg{};
     output.responseData = response_msg;
+
+    promise.set_value(output);
 
     // std::vector<uint8_t> request_msg;
     // std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
