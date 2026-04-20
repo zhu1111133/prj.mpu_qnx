@@ -34,7 +34,7 @@ namespace {
 }
 
 // Map result from key store API to internal return value
-KeyInjectHandle::E_rpmb_keyinject_ret_value KeyInjectHandle::InjectKeyResult(int64_t f_key_result)
+KeyInjectHandle::E_rpmb_keyinject_ret_value KeyInjectHandle::InjectKeyResult(int64_t f_key_result) // PRQA S 4212 # RB_DEVIATION_PJ-W3_qacpp_4212
 {
     using RetVal = KeyInjectHandle::E_rpmb_keyinject_ret_value;
     RetVal result {RetVal::E_RPMB_ERR_GENERIC};
@@ -227,7 +227,7 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
     enc_meta_data->keysize     = std::get<2>(KeyList.at(keyid));
     enc_meta_data->keydata_len = static_cast<uint16_t>(enc_len);
     enc_meta_data->store_mode  = SECURE_STORAGE_PRIVATE_RPMB;
-    static_cast<void>(memcpy(&(enc_meta_data->payload[E_CONST_VALUE_ZERO]), read_buf, static_cast<std::size_t>(enc_len))); // PRQA S 5017, 2849, 2869, 4884 # pointer is validated non-null above; memcpy required for raw memory copy. Payload size is dynamically assigned
+    static_cast<void>(memcpy(&(enc_meta_data->payload[E_CONST_VALUE_ZERO]), &read_buf[E_CONST_VALUE_ZERO], static_cast<std::size_t>(enc_len))); // PRQA S 5017, 2849, 2869, 4884 # pointer is validated non-null above; memcpy required for raw memory copy. Payload size is dynamically assigned
 
     hb_res = hb_st_key_store(key_file_name.c_str(), enc_meta_data);
     free(enc_meta_data); // PRQA S 5259, 5225 # dynamic memory allocation allowed in QNX. Freeing allocated memory

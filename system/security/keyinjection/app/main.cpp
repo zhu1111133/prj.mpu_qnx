@@ -319,42 +319,41 @@ namespace Executable
         std::atomic<bool> KeyInjectionApp::stopMain{false};
 } // namespace Executable
 
-int main(int argc, char *argv[]) //PRQA S 1509 # Independent executable entry point by architecture design 
-
+int main(int argc, char *argv[]) //PRQA S 1509 # Independent executable entry point by architecture design
 {
-        // Suppress unused parameter warnings
-        static_cast<void>(argc);
-        static_cast<void>(argv);
-        // Create and initialize the KeyInjectionApp instance
-        if (initialize_ipc_sec()) //PRQA S 4038 # Behavior is intended
-        {
-            // Set the global flag to true only on complete success.
-            g_ipc_is_ready_sec = true;
-            std::cout << "[INFO] IPC channels initialized successfully at startup." << std::endl; //PRQA S 4038 # Behavior is intended 
-        }
-        else
-        {
-            // If initialization fails, the application exits.
-            std::cout << "[ERROR] IPC initialization failed. Application exits." << std::endl; //PRQA S 4038 # Behavior is intended 
-            cleanup_ipc(); //PRQA S 4038 # Behavior is intended
-            return EXIT_FAILURE; // Exit immediately.
-        }
-        Executable::KeyInjectionApp KeyInjectionApp_o; //PRQA S 4038 # Behavior is intended
-        KeyInjectionApp_o.Init(); //PRQA S 4038 # Behavior is intended
+    // Suppress unused parameter warnings
+    std::ignore = argc; //PRQA S 4038, 2956 # Behavior is intended 
+    std::ignore = argv; //PRQA S 4038, 2956 # Behavior is intended 
+    // Create and initialize the KeyInjectionApp instance
+    if (initialize_ipc_sec()) //PRQA S 4038 # Behavior is intended
+    {
+        // Set the global flag to true only on complete success.
+        g_ipc_is_ready_sec = true;
+        std::cout << "[INFO] IPC channels initialized successfully at startup." << std::endl; //PRQA S 4038 # Behavior is intended 
+    }
+    else
+    {
+        // If initialization fails, the application exits.
+        std::cout << "[ERROR] IPC initialization failed. Application exits." << std::endl; //PRQA S 4038 # Behavior is intended 
+        cleanup_ipc(); //PRQA S 4038 # Behavior is intended
+        return EXIT_FAILURE; // Exit immediately.
+    }
+    Executable::KeyInjectionApp KeyInjectionApp_o; //PRQA S 4038 # Behavior is intended
+    KeyInjectionApp_o.Init(); //PRQA S 4038 # Behavior is intended
 
-        // Start the background IPC polling thread (ReadIPCdataPerEachcycle_sec)
-        KeyInjectionApp_o.StartIPCPollThread(); //PRQA S 4038 # Behavior is intended
+    // Start the background IPC polling thread (ReadIPCdataPerEachcycle_sec)
+    KeyInjectionApp_o.StartIPCPollThread(); //PRQA S 4038 # Behavior is intended
 
-        // Wake up only when a shutdown signal is received.
-        std::cout << "[INFO] Application running. Waiting for shutdown signal" << std::endl; //PRQA S 4038 # Behavior is intended
-        while (false==Executable::KeyInjectionApp::stopMain)
-        {
-            std::this_thread::sleep_for(std::chrono::milliseconds(10000)); //PRQA S 4038 # Behavior is intended
-        }
-        std::cout << "[INFO] Shutdown signal received." << std::endl; //PRQA S 4038 # Behavior is intended
+    // Wake up only when a shutdown signal is received.
+    std::cout << "[INFO] Application running. Waiting for shutdown signal" << std::endl; //PRQA S 4038 # Behavior is intended
+    while (false==Executable::KeyInjectionApp::stopMain)
+    {
+        std::this_thread::sleep_for(std::chrono::milliseconds(10000)); //PRQA S 4038 # Behavior is intended
+    }
+    std::cout << "[INFO] Shutdown signal received." << std::endl; //PRQA S 4038 # Behavior is intended
 
-        // Stop the IPC polling thread before exiting
-        KeyInjectionApp_o.StopIPCPollThread(); //PRQA S 4038 # Behavior is intended
+    // Stop the IPC polling thread before exiting
+    KeyInjectionApp_o.StopIPCPollThread(); //PRQA S 4038 # Behavior is intended
 
-        return EXIT_SUCCESS;
+    return EXIT_SUCCESS;
 }
