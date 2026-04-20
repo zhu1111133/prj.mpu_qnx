@@ -52,7 +52,8 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
                               VsmRequester::Ptr vsmRequester,
                               //DiagRequester::Ptr diagRequester,
                               //SecurityRequester::Ptr securityRequester,
-                              BootChainProvider::Ptr bootChainProvider
+                              BootChainProvider::Ptr bootChainProvider,
+                              SecRequester::Ptr SecRequester
                               )
 {
     Log_Info(m_paraRef.log) << "ComponentsManager::start";
@@ -68,6 +69,7 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
     //m_diagRequester = std::move(diagRequester);
     //m_securityRequester = std::move(securityRequester);
     m_bootChainProvider = std::move(bootChainProvider);
+    m_SecRequester = std::move(SecRequester);
 
     // In DOIP upgrade, after the clone finished, system would be restarted, due to the probability that rb-dm starts before otaclient,
     // when the tester queries the upgrade result through rb-dm, since diag provider has not yet offered the service, rb-dm gives negative feedback to the tester,
@@ -100,6 +102,7 @@ void ComponentsManager::start(FunctionManager::Ptr functionManager,
     m_bootChainProvider->start();
     //// the last one, for waiting UCMM ready for service
     //m_stmRequester->start();
+    m_SecRequester->start();
 }
 bool ComponentsManager::reportExecutionState(ara::exec::ExecutionState state) const
 {
@@ -120,6 +123,7 @@ void ComponentsManager::stop() const
     //m_daProvider->stop();
     m_diagProvider->stop();
     m_functionManager->stop();
+    m_SecRequester->stop();
     //m_securityRequester->stop();
 
     bosch::bsw::swupdate::utl::TimeHelper::Instance().stopTimeThread();

@@ -21,9 +21,11 @@
 
 #include "campaignphasebase.hpp"
 #include "logcontextcapturer.hpp"
+#include <filesystem>
 
-// PRQA S 2442, 5003 EOF 
+// PRQA S 2442, 3803, 5003 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
+// 3803 # Return value will be used in following code, no need to check in current function;
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
 
 namespace bosch
@@ -144,11 +146,18 @@ Bool CampaignPhaseBase::cleanDir() const
 {
     // clean work dir
     Log_Info(m_paraRef.log) << "cleaning work dir...";
+    std::error_code ec;
 
     String ucmDir = ota_paths::UCM_DIR;
     if (swupdate::utl::dirExists(ucmDir)) {
         Log_Info(m_paraRef.log) << "remove [" << ucmDir << "] start";
-        swupdate::utl::deleteAllFiles(ucmDir);
+        //deleteAllFiles() cannot remove non-empty directory, use std::filesystem::remove_all() instead
+        std::filesystem::remove_all(ucmDir.c_str(), ec);
+        // coco begin validated: unit test can not simulate error in filesystem.
+        if (ec) {
+            Log_Error(m_paraRef.log) << "failed to remove dir: " << ucmDir << ", ec=" << ec.message();
+        }
+        // coco end
         Log_Info(m_paraRef.log) << "remove [" << ucmDir << "] done";
     }
 

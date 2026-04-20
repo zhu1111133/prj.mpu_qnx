@@ -63,6 +63,7 @@ public:
         Promise<DID_F0F2_InstallProgressObtainingReadAck>,
         Promise<RID_FF01_ProgramDepedenceCheckStartAck>,
         Promise<RID_DD02_SecuritySignatureVerifyStartAck>,
+        Promise<SecurityVerifyStartAck>,
         Promise<RID_DD03_VersionInstallationStartAck>,
         Promise<DiagGetActiveBootChainOutput>,
         Promise<RID_C000_StartAck>,
@@ -155,6 +156,8 @@ public:
     void setDiagSession(UInt8 input);
     void setPersistentFotaStatus(DiagFOTAStatus::DiagFOTAStatusDef status);
     DiagFOTAStatus::DiagFOTAStatusDef getPersistentFotaStatus();
+    Future<SecurityVerifyStartAck> diagSecurityVerify();
+    void diagSecurityVerifyRes(Message& msg);
 
 private:
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
