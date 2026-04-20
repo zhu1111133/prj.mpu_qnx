@@ -668,32 +668,6 @@ void NissanStateMachine::switchInProgressHandler()
     Log_Info(m_paraRef.log) << "state change to kSwitchInProgress.";
     // Continue cyclic vehicle condition monitoring for guards
     startVehicleConditionMonitor();
-
-    setInstallStatusCallback([=](DiagGetResultInd::DiagGetResultDef status, int progress) {
-        std::cout << "Status: " << static_cast<int>(status) << ", Progress: " << progress << "%" << std::endl;
-        
-        if (status == DiagGetResultInd::DiagGetResultDef::kInstallSucceed) {
-            m_isStartupMgrUpdate = true;
-            OtaPersistence::setStartupMgrUpdateFlag(m_paraRef.persistence, true);
-
-            // TODO: need to change boot chain?
-
-        } else if ((status == DiagGetResultInd::DiagGetResultDef::kOtherFailures) || 
-                   (status == DiagGetResultInd::DiagGetResultDef::kVerifyFailed) ||
-                   (status == DiagGetResultInd::DiagGetResultDef::kInstallFailed)) {
-            handleEvent(NissanEvent::kDetectFailed);
-        }
-    });
-
-    if (false == UpgradeStart()) {
-        Log_Error(m_paraRef.log) << "upgrade start failed!";
-        handleEvent(NissanEvent::kDetectFailed);
-    }
-
-    // TODO: Continuously monitor installation result.
-    m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
-    m_installProgress = 0;
-    startInstallationMonitor();
 }
 
 bool NissanStateMachine::UpgradeStart()
