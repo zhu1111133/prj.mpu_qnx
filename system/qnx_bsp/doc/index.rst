@@ -9,4 +9,4 @@ Complete documentation of the HSW::QNX BSP component.
     :maxdepth: 2
     :caption: Content
 
-    sw_requirements/qnx_bsp_sw_req.rst
+    sw_requirements/index.rst

@@ -105,7 +105,7 @@
                     <DIAGNOSTIC-ECU-RESET>
                       <SHORT-NAME>Hard</SHORT-NAME>
                       <CATEGORY>HARD_RESET</CATEGORY>
-                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_AllExceptDefault</ACCESS-PERMISSION-REF>
+                      <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
                       <ECU-RESET-CLASS-REF DEST="DIAGNOSTIC-ECU-RESET-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/EcuResetClass</ECU-RESET-CLASS-REF>
                       <RESPOND-TO-RESET>RESPOND-BEFORE-RESET</RESPOND-TO-RESET>
                     </DIAGNOSTIC-ECU-RESET>
