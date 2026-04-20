@@ -130,8 +130,8 @@ steps:
   condition: eq(variables.USE_CACHE, 'true')
   continueOnError: true
 
-# - bash: |
-#     set -exo pipefail
+- bash: |
+    set -exo pipefail
     # Search and replace in all compile_commands.json files in the chipcode directory
     find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
       echo "Processing: $file"
