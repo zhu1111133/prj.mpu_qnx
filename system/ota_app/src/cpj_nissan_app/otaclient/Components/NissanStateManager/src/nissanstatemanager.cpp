@@ -635,6 +635,18 @@ void NissanStateMachine::vehicleConditionMonitorThread()
             break;
         }
 
+        // For states behind switch (kSwitchInProgress, kRebootInProgress, kComponentVersionCheckInProgress),
+        // vehicle condition failure must transition to kUpdateErrorDetected
+        if ((currentState == NissanState::kSwitchInProgress ||
+             currentState == NissanState::kRebootInProgress ||
+             currentState == NissanState::kComponentVersionCheckInProgress) && !conditionMet) {
+            Log_Info(m_paraRef.log) << "Vehicle condition failed in " << stateToString(currentState) << ", transitioning to kUpdateErrorDetected.";
+            handleEvent(NissanEvent::kVehicleConditionNotMet);
+            // Notify DiagProvider of the state change
+            m_event.sendEvent(EventId::EventDiagProvider, std::make_unique<GetNissanStateRes>(m_currentState));
+            break;
+        }
+
         std::this_thread::sleep_for(std::chrono::milliseconds(1000));
     }
     // Only clear the flag if no new monitor was started (avoid killing the replacement thread)
