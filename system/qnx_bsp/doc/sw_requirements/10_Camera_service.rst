@@ -1,6 +1,6 @@
 .. _11_Camera_service:
 
-11. Camera Service
+10. Camera Service
 =========================
 
 The following chapter describes all requirements for `camera service`.

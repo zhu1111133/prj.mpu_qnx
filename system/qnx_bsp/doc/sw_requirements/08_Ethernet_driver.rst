@@ -1,6 +1,6 @@
 .. _09_Ethernet_driver:
 
-09. Ethernet Driver
+08. Ethernet Driver
 =========================
 
 The following chapter describes all requirements for `ethernet driver`.

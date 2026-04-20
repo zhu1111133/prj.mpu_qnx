@@ -1,6 +1,6 @@
 .. _08_eMMC_driver:
 
-08. eMMC Driver
+07. eMMC Driver
 =========================
 
 The following chapter describes all requirements for `eMMC driver`.

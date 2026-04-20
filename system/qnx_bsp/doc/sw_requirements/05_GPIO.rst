@@ -1,6 +1,6 @@
 .. _06_GPIOl:
 
-06. GPIO
+05. GPIO
 =========================
 
 The following chapter describes all requirements for `GPIO`.

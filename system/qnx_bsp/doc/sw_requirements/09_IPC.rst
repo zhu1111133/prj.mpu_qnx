@@ -1,6 +1,6 @@
 .. _10_IPC:
 
-10. IPC
+09. IPC
 =========================
 
 The following chapter describes all requirements for `IPC`.

@@ -1,6 +1,6 @@
 .. _07_I2C:
 
-07. I2C
+06. I2C
 =========================
 
 The following chapter describes all requirements for `I2C`.

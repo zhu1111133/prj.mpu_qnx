@@ -22,10 +22,9 @@ Software Requirements Summary
     02_Memory_allocation.rst
     03_Partition.rst
     04_Startup.rst
-    05_Pinctrl.rst
-    06_GPIO.rst
-    07_I2C.rst
-    08_eMMC_driver.rst
-    09_Ethernet_driver.rst
-    10_IPC.rst
-    11_Camera_service.rst
+    05_GPIO.rst
+    06_I2C.rst
+    07_eMMC_driver.rst
+    08_Ethernet_driver.rst
+    09_IPC.rst
+    10_Camera_service.rst
