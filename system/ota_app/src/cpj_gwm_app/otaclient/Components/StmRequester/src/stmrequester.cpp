@@ -446,8 +446,8 @@ void StmRequester::funcSystemRebootReq(const Message& msg)
     // ECU reset temp solution for SW install post steps
     Log_Info(m_paraRef.log) << "Sleep 3s and request reset gwm.";
     std::this_thread::sleep_for(std::chrono::seconds(3));
-    const Int32 ret = system("reboot");
-    static_cast<void>(ret);
+    const Int32 ret = system("reboot"); // PRQA S 5031, 5368, 5024 EOF
+    static_cast<void>(ret); /* PRQA S 3242 # Intentionally discard return value to suppress warn_unused_result */
 }
 
 }  // namespace otaclient

@@ -268,9 +268,9 @@ bool execCpCmd(const std::string& src, const std::string& dst) {
     return ok && !ec;
 }
 
-bool deletesrcFile(const std::string& src)
+bool deletesrcFile(const std::string& src)/* PRQA S 2642 # Local helper intentionally kept in source file. */
 {
-    int ret = std::remove(src.c_str());
+    int ret = std::remove(src.c_str());/* PRQA S 4117, 5228 # Cleanup call pattern is intentional in this path. */
     return (ret == 0);
 }
 
