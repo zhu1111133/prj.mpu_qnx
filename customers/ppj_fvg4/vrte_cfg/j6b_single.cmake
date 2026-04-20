@@ -31,8 +31,15 @@ file(GLOB_RECURSE PHM_COM_ARXML
         )
 
 # This is a globbing expression, it adds all .arxml file in the project to the lis ${PA3_ARXML}
+if("$ENV{RB_BUILD_TYPE}" STREQUAL "release")
+  message(STATUS "Build type is Release, Deploy arxml files from ${EXECUTION_TARGET_PREFIX}/ExecutionManifest_sec")
+  file(GLOB_RECURSE PLATFORM "${EXECUTION_TARGET_PREFIX}/ExecutionManifest_sec/*.arxml")
+elseif("$ENV{RB_BUILD_TYPE}" STREQUAL "debug")
+  message(STATUS "Build type is Debug, Deploy arxml files from ${EXECUTION_TARGET_PREFIX}/ExecutionManifest")
+  file(GLOB_RECURSE PLATFORM "${EXECUTION_TARGET_PREFIX}/ExecutionManifest/*.arxml")
+endif()
 
-file(GLOB_RECURSE PLATFORM "${EXECUTION_TARGET_PREFIX}/ExecutionManifest/*.arxml")
+
 file(GLOB_RECURSE PERSISTENCY_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/persistency_manager/arxml/*.arxml")
 file(GLOB_RECURSE M_BASE  "${EXECUTION_TARGET_PREFIX}/machine_manifest/*.arxml")
 
