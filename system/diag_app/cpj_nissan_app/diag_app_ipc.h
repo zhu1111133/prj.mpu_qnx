@@ -60,7 +60,10 @@ namespace diagapp
     constexpr std::uint8_t SUBFUNC_HARD_RESET = 0x01;
 
     // subfunction for read dtc - Report DTC By Status Mask
-    constexpr uint8_t SUBFUNC_READ_REPORT_DTC_BY_STATUS_MASK = 0x02; 
+    constexpr uint8_t SUBFUNC_READ_REPORT_DTC_BY_STATUS_MASK = 0x02;
+
+    // subfunction for read dtc - Report DTC Snapshot Record By DTC Number
+    constexpr uint8_t SUBFUNC_READ_REPORT_DTC_SNAPSHOT_RECORD_BY_DTC_NUM = 0x04;
 
     // subfunction for read dtc - Report Supported DTC
     constexpr uint8_t SUBFUNC_READ_REPORT_SUPPORTED_DTC = 0x0A; 

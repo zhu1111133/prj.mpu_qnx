@@ -34,7 +34,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
 
     ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise{};
     ara::diag::GenericUDSService::OperationOutput output{};
-    std::vector<uint8_t> response(3U);
+    std::vector<uint8_t> response{};
     // std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
 
     if (request_data.size() > 0) 
@@ -45,10 +45,22 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
             response.push_back(t_subFunction);
             response.push_back(static_cast<std::uint8_t>(request_data[1])); // DTCStatusMask
         }
-        else 
+        else if (SUBFUNC_READ_REPORT_DTC_SNAPSHOT_RECORD_BY_DTC_NUM == t_subFunction) 
+        {
+            response.push_back(t_subFunction);
+            response.push_back(static_cast<std::uint8_t>(request_data[1])); // DTC Number
+            response.push_back(static_cast<std::uint8_t>(request_data[2])); // DTC Number
+            response.push_back(static_cast<std::uint8_t>(request_data[3])); // DTC Number
+            response.push_back(static_cast<std::uint8_t>(0x00)); // statusOfDTC
+        }
+        else if (SUBFUNC_READ_REPORT_SUPPORTED_DTC == t_subFunction)
         {
             response.push_back(t_subFunction);
             response.push_back(0x00); // No DTCs reported
+        }
+        else
+        {
+            promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
         }
 
         output.responseData = response;
