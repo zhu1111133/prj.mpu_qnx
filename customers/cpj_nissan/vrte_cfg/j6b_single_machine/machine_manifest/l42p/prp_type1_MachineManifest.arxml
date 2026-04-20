@@ -1435,33 +1435,10 @@
                               <SDG-CAPTION>
                                 <SHORT-NAME>DIA_0</SHORT-NAME>
                               </SDG-CAPTION>
-                              <SD GID="doIpProtocolVersion">3</SD>
+                              <SD GID="doIpProtocolVersion">2</SD>
                               <SD GID="oemSpecificRoutingActivationResponseBytesUsed">true</SD>
                               <SD GID="vin">0</SD>
                               <SD GID="tcpBufferSize">2097172</SD>
-                              <SDG GID="GenericTpConnection">
-                                <SDG-CAPTION>
-                                  <SHORT-NAME>GenericTpConnection_0</SHORT-NAME>
-                                </SDG-CAPTION>
-                                <SD GID="numEchoBytesDiagAckNack">0</SD>
-                                <SD GID="sourceAddress">3712</SD>
-                              </SDG>
-                              <SDG GID="GenericTpConnection">
-                                <SDG-CAPTION>
-                                  <SHORT-NAME>GenericTpConnection_1</SHORT-NAME>
-                                </SDG-CAPTION>
-                                <SD GID="numEchoBytesDiagAckNack">0</SD>
-                                <SD GID="priority">0</SD>
-                                <SD GID="sourceAddress">3840</SD>
-                              </SDG>
-                              <SDG GID="GenericTpConnection">
-                                <SDG-CAPTION>
-                                  <SHORT-NAME>GenericTpConnection_2</SHORT-NAME>
-                                </SDG-CAPTION>
-                                <SD GID="numEchoBytesDiagAckNack">0</SD>
-                                <SD GID="priority">1</SD>
-                                <SD GID="sourceAddress">3713</SD>
-                              </SDG>
                               <SDG GID="DoIpServerThread">
                                 <SDG-CAPTION>
                                   <SHORT-NAME>DoIpServerThread_3</SHORT-NAME>
@@ -1471,26 +1448,42 @@
                               </SDG>
                               <SDG GID="GenericTpConnection">
                                 <SDG-CAPTION>
-                                  <SHORT-NAME>GenericTpConnection_3</SHORT-NAME>
+                                  <SHORT-NAME>GenericTpConnection_0</SHORT-NAME>
                                 </SDG-CAPTION>
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
-                                <SD GID="priority">2</SD>
-                                <SD GID="sourceAddress">3585</SD>
+                                <SD GID="routeActivationType">0</SD>
+                                <SD GID="sourceAddress">3712</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_1</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="routeActivationType">1</SD>
+                                <SD GID="sourceAddress">3712</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_2</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="routeActivationType">224</SD>
+                                <SD GID="sourceAddress">3712</SD>
                               </SDG>
                             </SDG>
                           </SDG>
                         </SDGS>
                       </ADMIN-DATA>
-                      <EID>2548291338251</EID>
+                      <EID>187723572641798</EID>
                       <GID>0</GID>
                       <LOGICAL-ADDRESS>128</LOGICAL-ADDRESS>
                       <MAX-REQUEST-BYTES>2097172</MAX-REQUEST-BYTES>
                       <NETWORK-INTERFACES>
                         <DO-IP-NETWORK-CONFIGURATION>
-                          <MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>0.1</MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>
+                          <MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>0.01</MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>
                           <NETWORK-CONFIGURATION-REF DEST="PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION">/RB/VRTE/FotaModuleEthernetEndpointConfiguration</NETWORK-CONFIGURATION-REF>
                           <TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>0.5</TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>
-                          <TCP-GENERAL-INACTIVITY-TIME>300.0</TCP-GENERAL-INACTIVITY-TIME>
+                          <TCP-GENERAL-INACTIVITY-TIME>10.0</TCP-GENERAL-INACTIVITY-TIME>
                           <TCP-INITIAL-INACTIVITY-TIME>2.0</TCP-INITIAL-INACTIVITY-TIME>
                           <VEHICLE-ANNOUNCEMENT-COUNT>3</VEHICLE-ANNOUNCEMENT-COUNT>
                           <VEHICLE-ANNOUNCEMENT-INTERVAL>0.5</VEHICLE-ANNOUNCEMENT-INTERVAL>
@@ -1532,33 +1525,10 @@
                               <SDG-CAPTION>
                                 <SHORT-NAME>DIA_0</SHORT-NAME>
                               </SDG-CAPTION>
-                              <SD GID="doIpProtocolVersion">3</SD>
+                              <SD GID="doIpProtocolVersion">2</SD>
                               <SD GID="oemSpecificRoutingActivationResponseBytesUsed">true</SD>
                               <SD GID="vin">0</SD>
                               <SD GID="tcpBufferSize">2097172</SD>
-                              <SDG GID="GenericTpConnection">
-                                <SDG-CAPTION>
-                                  <SHORT-NAME>GenericTpConnection_0</SHORT-NAME>
-                                </SDG-CAPTION>
-                                <SD GID="numEchoBytesDiagAckNack">0</SD>
-                                <SD GID="sourceAddress">3712</SD>
-                              </SDG>
-                              <SDG GID="GenericTpConnection">
-                                <SDG-CAPTION>
-                                  <SHORT-NAME>GenericTpConnection_1</SHORT-NAME>
-                                </SDG-CAPTION>
-                                <SD GID="numEchoBytesDiagAckNack">0</SD>
-                                <SD GID="priority">0</SD>
-                                <SD GID="sourceAddress">3840</SD>
-                              </SDG>
-                              <SDG GID="GenericTpConnection">
-                                <SDG-CAPTION>
-                                  <SHORT-NAME>GenericTpConnection_2</SHORT-NAME>
-                                </SDG-CAPTION>
-                                <SD GID="numEchoBytesDiagAckNack">0</SD>
-                                <SD GID="priority">1</SD>
-                                <SD GID="sourceAddress">3713</SD>
-                              </SDG>
                               <SDG GID="DoIpServerThread">
                                 <SDG-CAPTION>
                                   <SHORT-NAME>DoIpServerThread_3</SHORT-NAME>
@@ -1568,26 +1538,42 @@
                               </SDG>
                               <SDG GID="GenericTpConnection">
                                 <SDG-CAPTION>
-                                  <SHORT-NAME>GenericTpConnection_3</SHORT-NAME>
+                                  <SHORT-NAME>GenericTpConnection_0</SHORT-NAME>
                                 </SDG-CAPTION>
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
-                                <SD GID="priority">2</SD>
-                                <SD GID="sourceAddress">3585</SD>
+                                <SD GID="routeActivationType">0</SD>
+                                <SD GID="sourceAddress">3712</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_1</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="routeActivationType">1</SD>
+                                <SD GID="sourceAddress">3712</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_2</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="routeActivationType">224</SD>
+                                <SD GID="sourceAddress">3712</SD>
                               </SDG>
                             </SDG>
                           </SDG>
                         </SDGS>
                       </ADMIN-DATA>
-                      <EID>2548291338251</EID>
+                      <EID>187723572641798</EID>
                       <GID>0</GID>
                       <LOGICAL-ADDRESS>128</LOGICAL-ADDRESS>
                       <MAX-REQUEST-BYTES>2097172</MAX-REQUEST-BYTES>
                       <NETWORK-INTERFACES>
                         <DO-IP-NETWORK-CONFIGURATION>
-                          <MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>0.1</MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>
+                          <MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>0.01</MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>
                           <NETWORK-CONFIGURATION-REF DEST="PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION">/RB/VRTE/DiagGwModuleEthernetEndpointConfiguration</NETWORK-CONFIGURATION-REF>
                           <TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>0.5</TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>
-                          <TCP-GENERAL-INACTIVITY-TIME>300.0</TCP-GENERAL-INACTIVITY-TIME>
+                          <TCP-GENERAL-INACTIVITY-TIME>10.0</TCP-GENERAL-INACTIVITY-TIME>
                           <TCP-INITIAL-INACTIVITY-TIME>2.0</TCP-INITIAL-INACTIVITY-TIME>
                           <VEHICLE-ANNOUNCEMENT-COUNT>3</VEHICLE-ANNOUNCEMENT-COUNT>
                           <VEHICLE-ANNOUNCEMENT-INTERVAL>0.5</VEHICLE-ANNOUNCEMENT-INTERVAL>
@@ -1629,33 +1615,10 @@
                               <SDG-CAPTION>
                                 <SHORT-NAME>DIA_0</SHORT-NAME>
                               </SDG-CAPTION>
-                              <SD GID="doIpProtocolVersion">3</SD>
+                              <SD GID="doIpProtocolVersion">2</SD>
                               <SD GID="oemSpecificRoutingActivationResponseBytesUsed">true</SD>
                               <SD GID="vin">0</SD>
                               <SD GID="tcpBufferSize">2097172</SD>
-                              <SDG GID="GenericTpConnection">
-                                <SDG-CAPTION>
-                                  <SHORT-NAME>GenericTpConnection_0</SHORT-NAME>
-                                </SDG-CAPTION>
-                                <SD GID="numEchoBytesDiagAckNack">0</SD>
-                                <SD GID="sourceAddress">3712</SD>
-                              </SDG>
-                              <SDG GID="GenericTpConnection">
-                                <SDG-CAPTION>
-                                  <SHORT-NAME>GenericTpConnection_1</SHORT-NAME>
-                                </SDG-CAPTION>
-                                <SD GID="numEchoBytesDiagAckNack">0</SD>
-                                <SD GID="priority">0</SD>
-                                <SD GID="sourceAddress">3840</SD>
-                              </SDG>
-                              <SDG GID="GenericTpConnection">
-                                <SDG-CAPTION>
-                                  <SHORT-NAME>GenericTpConnection_2</SHORT-NAME>
-                                </SDG-CAPTION>
-                                <SD GID="numEchoBytesDiagAckNack">0</SD>
-                                <SD GID="priority">1</SD>
-                                <SD GID="sourceAddress">3713</SD>
-                              </SDG>
                               <SDG GID="DoIpServerThread">
                                 <SDG-CAPTION>
                                   <SHORT-NAME>DoIpServerThread_3</SHORT-NAME>
@@ -1665,26 +1628,42 @@
                               </SDG>
                               <SDG GID="GenericTpConnection">
                                 <SDG-CAPTION>
-                                  <SHORT-NAME>GenericTpConnection_3</SHORT-NAME>
+                                  <SHORT-NAME>GenericTpConnection_0</SHORT-NAME>
                                 </SDG-CAPTION>
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
-                                <SD GID="priority">2</SD>
-                                <SD GID="sourceAddress">3585</SD>
+                                <SD GID="routeActivationType">0</SD>
+                                <SD GID="sourceAddress">3712</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_1</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="routeActivationType">1</SD>
+                                <SD GID="sourceAddress">3712</SD>
+                              </SDG>
+                              <SDG GID="GenericTpConnection">
+                                <SDG-CAPTION>
+                                  <SHORT-NAME>GenericTpConnection_2</SHORT-NAME>
+                                </SDG-CAPTION>
+                                <SD GID="numEchoBytesDiagAckNack">0</SD>
+                                <SD GID="routeActivationType">224</SD>
+                                <SD GID="sourceAddress">3712</SD>
                               </SDG>
                             </SDG>
                           </SDG>
                         </SDGS>
                       </ADMIN-DATA>
-                      <EID>2548291338251</EID>
+                      <EID>187723572641798</EID>
                       <GID>0</GID>
                       <LOGICAL-ADDRESS>128</LOGICAL-ADDRESS>
                       <MAX-REQUEST-BYTES>2097172</MAX-REQUEST-BYTES>
                       <NETWORK-INTERFACES>
                         <DO-IP-NETWORK-CONFIGURATION>
-                          <MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>0.1</MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>
+                          <MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>0.01</MAX-INITIAL-VEHICLE-ANNOUNCEMENT-TIME>
                           <NETWORK-CONFIGURATION-REF DEST="PLATFORM-MODULE-ETHERNET-ENDPOINT-CONFIGURATION">/RB/VRTE/DiagDtoolModuleEthernetEndpointConfiguration</NETWORK-CONFIGURATION-REF>
                           <TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>0.5</TCP-ALIVE-CHECK-RESPONSE-TIMEOUT>
-                          <TCP-GENERAL-INACTIVITY-TIME>300.0</TCP-GENERAL-INACTIVITY-TIME>
+                          <TCP-GENERAL-INACTIVITY-TIME>10.0</TCP-GENERAL-INACTIVITY-TIME>
                           <TCP-INITIAL-INACTIVITY-TIME>2.0</TCP-INITIAL-INACTIVITY-TIME>
                           <VEHICLE-ANNOUNCEMENT-COUNT>3</VEHICLE-ANNOUNCEMENT-COUNT>
                           <VEHICLE-ANNOUNCEMENT-INTERVAL>0.5</VEHICLE-ANNOUNCEMENT-INTERVAL>
