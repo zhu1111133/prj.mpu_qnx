@@ -20,137 +20,113 @@
               <SHORT-NAME>MPC</SHORT-NAME>
               <ELEMENTS>
                 <STD-CPP-IMPLEMENTATION-DATA-TYPE>
-                  <SHORT-NAME>iSAMapInformation</SHORT-NAME>
+                  <SHORT-NAME>iSAMapPosition</SHORT-NAME>
                   <CATEGORY>STRUCTURE</CATEGORY>
                   <SUB-ELEMENTS>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemTimeStamp</SHORT-NAME>
+                      <SHORT-NAME>m_timestamp</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Strt_TimeStamp</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
                     </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemMapStatus</SHORT-NAME>
+                      <SHORT-NAME>m_mapStatus</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Strt_MapStatus</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
                     </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemPosition</SHORT-NAME>
+                      <SHORT-NAME>m_position</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Position_arr_DataType</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
                     </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemSegment</SHORT-NAME>
-                      <TYPE-REFERENCE>
-                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Segment_arr_DataType</TYPE-REFERENCE-REF>
-                      </TYPE-REFERENCE>
-                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemStub</SHORT-NAME>
-                      <TYPE-REFERENCE>
-                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Stub_arr_DataType</TYPE-REFERENCE-REF>
-                      </TYPE-REFERENCE>
-                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemProfileShort</SHORT-NAME>
-                      <TYPE-REFERENCE>
-                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/ProfileShort_arr_DataType</TYPE-REFERENCE-REF>
-                      </TYPE-REFERENCE>
-                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemProfileLong</SHORT-NAME>
-                      <TYPE-REFERENCE>
-                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/ProfileLong_arr_DataType</TYPE-REFERENCE-REF>
-                      </TYPE-REFERENCE>
-                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemMetaData</SHORT-NAME>
+                      <SHORT-NAME>m_metaData</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Strt_MetaData</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
                     </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemIsaReserved1</SHORT-NAME>
+                      <SHORT-NAME>m_isaReserved1</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved1_arr_DataType</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
                     </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemIsaReserved2</SHORT-NAME>
+                      <SHORT-NAME>m_isaReserved2</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved2_arr_DataType</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
                     </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemIsaReserved3</SHORT-NAME>
+                      <SHORT-NAME>m_isaReserved3</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved3_arr_DataType</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
                     </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemIsaReserved4</SHORT-NAME>
+                      <SHORT-NAME>m_isaReserved4</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved4_arr_DataType</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
                     </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemIsaReserved5</SHORT-NAME>
+                      <SHORT-NAME>m_isaReserved5</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved5_arr_DataType</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
                     </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemIsaReserved6</SHORT-NAME>
+                      <SHORT-NAME>m_isaReserved6</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved6_arr_DataType</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
                     </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemIsaReserved7</SHORT-NAME>
+                      <SHORT-NAME>m_isaReserved7</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved7_arr_DataType</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
                     </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemIsaReserved8</SHORT-NAME>
+                      <SHORT-NAME>m_isaReserved8</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved8_strt_DataType</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
                     </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemIsaReserved9</SHORT-NAME>
+                      <SHORT-NAME>m_isaReserved9</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved9_strt_DataType</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
                     </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemIsaReserved10</SHORT-NAME>
+                      <SHORT-NAME>m_isaReserved10</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved10_strt_DataType</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
                     </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemIsaReserved11</SHORT-NAME>
+                      <SHORT-NAME>m_isaReserved11</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved11_strt_DataType</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
                     </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemIsaReserved12</SHORT-NAME>
+                      <SHORT-NAME>m_isaReserved12</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved12_strt_DataType</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
                     </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemIsaReserved13</SHORT-NAME>
+                      <SHORT-NAME>m_isaReserved13</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved13_strt_DataType</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
                     </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_MemIsaReserved14</SHORT-NAME>
+                      <SHORT-NAME>m_isaReserved14</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved14_strt_DataType</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
@@ -200,98 +176,6 @@
                   <SUB-ELEMENTS>
                     <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
                       <SHORT-NAME>m_position</SHORT-NAME>
-                      <TYPE-REFERENCE>
-                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/DataUint64</TYPE-REFERENCE-REF>
-                      </TYPE-REFERENCE>
-                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                  </SUB-ELEMENTS>
-                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
-                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
-                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
-                  <SHORT-NAME>Segment_arr_DataType</SHORT-NAME>
-                  <CATEGORY>VECTOR</CATEGORY>
-                  <TEMPLATE-ARGUMENTS>
-                    <CPP-TEMPLATE-ARGUMENT>
-                      <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Strt_Segment</TEMPLATE-TYPE-REF>
-                    </CPP-TEMPLATE-ARGUMENT>
-                  </TEMPLATE-ARGUMENTS>
-                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
-                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
-                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
-                  <SHORT-NAME>Strt_Segment</SHORT-NAME>
-                  <CATEGORY>STRUCTURE</CATEGORY>
-                  <SUB-ELEMENTS>
-                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_segment</SHORT-NAME>
-                      <TYPE-REFERENCE>
-                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/DataUint64</TYPE-REFERENCE-REF>
-                      </TYPE-REFERENCE>
-                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                  </SUB-ELEMENTS>
-                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
-                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
-                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
-                  <SHORT-NAME>Stub_arr_DataType</SHORT-NAME>
-                  <CATEGORY>VECTOR</CATEGORY>
-                  <TEMPLATE-ARGUMENTS>
-                    <CPP-TEMPLATE-ARGUMENT>
-                      <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Strt_Stub</TEMPLATE-TYPE-REF>
-                    </CPP-TEMPLATE-ARGUMENT>
-                  </TEMPLATE-ARGUMENTS>
-                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
-                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
-                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
-                  <SHORT-NAME>Strt_Stub</SHORT-NAME>
-                  <CATEGORY>STRUCTURE</CATEGORY>
-                  <SUB-ELEMENTS>
-                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_stub</SHORT-NAME>
-                      <TYPE-REFERENCE>
-                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/DataUint64</TYPE-REFERENCE-REF>
-                      </TYPE-REFERENCE>
-                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                  </SUB-ELEMENTS>
-                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
-                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
-                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
-                  <SHORT-NAME>ProfileShort_arr_DataType</SHORT-NAME>
-                  <CATEGORY>VECTOR</CATEGORY>
-                  <TEMPLATE-ARGUMENTS>
-                    <CPP-TEMPLATE-ARGUMENT>
-                      <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Strt_ProfileShort</TEMPLATE-TYPE-REF>
-                    </CPP-TEMPLATE-ARGUMENT>
-                  </TEMPLATE-ARGUMENTS>
-                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
-                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
-                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
-                  <SHORT-NAME>Strt_ProfileShort</SHORT-NAME>
-                  <CATEGORY>STRUCTURE</CATEGORY>
-                  <SUB-ELEMENTS>
-                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_profileShort</SHORT-NAME>
-                      <TYPE-REFERENCE>
-                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/DataUint64</TYPE-REFERENCE-REF>
-                      </TYPE-REFERENCE>
-                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                  </SUB-ELEMENTS>
-                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
-                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
-                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
-                  <SHORT-NAME>ProfileLong_arr_DataType</SHORT-NAME>
-                  <CATEGORY>VECTOR</CATEGORY>
-                  <TEMPLATE-ARGUMENTS>
-                    <CPP-TEMPLATE-ARGUMENT>
-                      <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Strt_ProfileLong</TEMPLATE-TYPE-REF>
-                    </CPP-TEMPLATE-ARGUMENT>
-                  </TEMPLATE-ARGUMENTS>
-                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
-                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
-                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
-                  <SHORT-NAME>Strt_ProfileLong</SHORT-NAME>
-                  <CATEGORY>STRUCTURE</CATEGORY>
-                  <SUB-ELEMENTS>
-                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
-                      <SHORT-NAME>m_profileLong</SHORT-NAME>
                       <TYPE-REFERENCE>
                         <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/DataUint64</TYPE-REFERENCE-REF>
                       </TYPE-REFERENCE>
@@ -455,9 +339,22 @@
                   <CATEGORY>VECTOR</CATEGORY>
                   <TEMPLATE-ARGUMENTS>
                     <CPP-TEMPLATE-ARGUMENT>
-                      <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Strt_IsaReserved6</TEMPLATE-TYPE-REF>
+                      <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Strt_IsaReserved7</TEMPLATE-TYPE-REF>
                     </CPP-TEMPLATE-ARGUMENT>
                   </TEMPLATE-ARGUMENTS>
+                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                  <SHORT-NAME>Strt_IsaReserved7</SHORT-NAME>
+                  <CATEGORY>STRUCTURE</CATEGORY>
+                  <SUB-ELEMENTS>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_isaReserved7</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Str_Reserved</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                  </SUB-ELEMENTS>
                   <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
                 </STD-CPP-IMPLEMENTATION-DATA-TYPE>
                 <STD-CPP-IMPLEMENTATION-DATA-TYPE>
@@ -665,6 +562,369 @@
                           <VT>OtherFault</VT>
                         </COMPU-CONST>
                       </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <SHORT-LABEL>Reserved</SHORT-LABEL>
+                        <SYMBOL>Reserved</SYMBOL>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">6</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">6</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>Reserved</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <SHORT-LABEL>Reserved_2</SHORT-LABEL>
+                        <SYMBOL>Reserved_2</SYMBOL>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">7</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">7</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>Reserved_2</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                  <SHORT-NAME>iSAMapHorizonData</SHORT-NAME>
+                  <CATEGORY>STRUCTURE</CATEGORY>
+                  <SUB-ELEMENTS>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_timestamp</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Strt_TimeStamp</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_updateMethod</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Enum_UpdateMethod</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_segment</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Segment_arr_DataType</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_stub</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Stub_arr_DataType</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_profileShort</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/ProfileShort_arr_DataType</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_profileLong</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/ProfileLong_arr_DataType</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_isaMapReserved1</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved1_arr_DataType</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_isaMapReserved2</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved2_arr_DataType</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_isaMapReserved3</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved3_arr_DataType</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_isaMapReserved4</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved4_arr_DataType</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_isaMapReserved5</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved5_arr_DataType</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_isaMapReserved6</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved6_arr_DataType</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_isaMapReserved7</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved7_arr_DataType</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_isaMapReserved8</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved8_strt_DataType</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_isaMapReserved9</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved9_strt_DataType</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_isaMapReserved10</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved10_strt_DataType</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_isaMapReserved11</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved11_strt_DataType</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_isaMapReserved12</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved12_strt_DataType</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_isaMapReserved13</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved13_strt_DataType</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_isaMapReserved14</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/IsaReserved14_strt_DataType</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                  </SUB-ELEMENTS>
+                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                  <SHORT-NAME>Enum_UpdateMethod</SHORT-NAME>
+                  <CATEGORY>TYPE_REFERENCE</CATEGORY>
+                  <SW-DATA-DEF-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/RB/VRTE/MPC/Enum_UpdateMethod_CM</COMPU-METHOD-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </SW-DATA-DEF-PROPS>
+                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                  <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-REFERENCE-REF>
+                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                <COMPU-METHOD>
+                  <SHORT-NAME>Enum_UpdateMethod_CM</SHORT-NAME>
+                  <CATEGORY>TEXTTABLE</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <SHORT-LABEL>Invalid</SHORT-LABEL>
+                        <SYMBOL>Invalid</SYMBOL>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>Invalid</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <SHORT-LABEL>Full</SHORT-LABEL>
+                        <SYMBOL>Full</SYMBOL>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">1</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">1</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>Full</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <SHORT-LABEL>Increment</SHORT-LABEL>
+                        <SYMBOL>Increment</SYMBOL>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">2</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">2</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>Increment</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                  <SHORT-NAME>Segment_arr_DataType</SHORT-NAME>
+                  <CATEGORY>VECTOR</CATEGORY>
+                  <TEMPLATE-ARGUMENTS>
+                    <CPP-TEMPLATE-ARGUMENT>
+                      <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Strt_Segment</TEMPLATE-TYPE-REF>
+                    </CPP-TEMPLATE-ARGUMENT>
+                  </TEMPLATE-ARGUMENTS>
+                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                  <SHORT-NAME>Strt_Segment</SHORT-NAME>
+                  <CATEGORY>STRUCTURE</CATEGORY>
+                  <SUB-ELEMENTS>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_segment</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/DataUint64</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                  </SUB-ELEMENTS>
+                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                  <SHORT-NAME>Stub_arr_DataType</SHORT-NAME>
+                  <CATEGORY>VECTOR</CATEGORY>
+                  <TEMPLATE-ARGUMENTS>
+                    <CPP-TEMPLATE-ARGUMENT>
+                      <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Strt_Stub</TEMPLATE-TYPE-REF>
+                    </CPP-TEMPLATE-ARGUMENT>
+                  </TEMPLATE-ARGUMENTS>
+                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                  <SHORT-NAME>Strt_Stub</SHORT-NAME>
+                  <CATEGORY>STRUCTURE</CATEGORY>
+                  <SUB-ELEMENTS>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_stub</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/DataUint64</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                  </SUB-ELEMENTS>
+                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                  <SHORT-NAME>ProfileShort_arr_DataType</SHORT-NAME>
+                  <CATEGORY>VECTOR</CATEGORY>
+                  <TEMPLATE-ARGUMENTS>
+                    <CPP-TEMPLATE-ARGUMENT>
+                      <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Strt_ProfileShort</TEMPLATE-TYPE-REF>
+                    </CPP-TEMPLATE-ARGUMENT>
+                  </TEMPLATE-ARGUMENTS>
+                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                  <SHORT-NAME>Strt_ProfileShort</SHORT-NAME>
+                  <CATEGORY>STRUCTURE</CATEGORY>
+                  <SUB-ELEMENTS>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_profileShort</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/DataUint64</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                  </SUB-ELEMENTS>
+                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                  <SHORT-NAME>ProfileLong_arr_DataType</SHORT-NAME>
+                  <CATEGORY>VECTOR</CATEGORY>
+                  <TEMPLATE-ARGUMENTS>
+                    <CPP-TEMPLATE-ARGUMENT>
+                      <TEMPLATE-TYPE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/Strt_ProfileLong</TEMPLATE-TYPE-REF>
+                    </CPP-TEMPLATE-ARGUMENT>
+                  </TEMPLATE-ARGUMENTS>
+                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                  <SHORT-NAME>Strt_ProfileLong</SHORT-NAME>
+                  <CATEGORY>STRUCTURE</CATEGORY>
+                  <SUB-ELEMENTS>
+                    <CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                      <SHORT-NAME>m_profileLong</SHORT-NAME>
+                      <TYPE-REFERENCE>
+                        <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/DataUint64</TYPE-REFERENCE-REF>
+                      </TYPE-REFERENCE>
+                    </CPP-IMPLEMENTATION-DATA-TYPE-ELEMENT>
+                  </SUB-ELEMENTS>
+                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                  <SHORT-NAME>iSAMapFullDataReq</SHORT-NAME>
+                  <CATEGORY>TYPE_REFERENCE</CATEGORY>
+                  <SW-DATA-DEF-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/RB/VRTE/MPC/iSAMapFullDataReq_CM</COMPU-METHOD-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </SW-DATA-DEF-PROPS>
+                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                  <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-REFERENCE-REF>
+                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                <COMPU-METHOD>
+                  <SHORT-NAME>iSAMapFullDataReq_CM</SHORT-NAME>
+                  <CATEGORY>TEXTTABLE</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <SHORT-LABEL>invalid</SHORT-LABEL>
+                        <SYMBOL>invalid</SYMBOL>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>invalid</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <SHORT-LABEL>req</SHORT-LABEL>
+                        <SYMBOL>req</SYMBOL>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">1</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">1</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>req</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                    </COMPU-SCALES>
+                  </COMPU-INTERNAL-TO-PHYS>
+                </COMPU-METHOD>
+                <STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                  <SHORT-NAME>iSAMapFullDataResp</SHORT-NAME>
+                  <CATEGORY>TYPE_REFERENCE</CATEGORY>
+                  <SW-DATA-DEF-PROPS>
+                    <SW-DATA-DEF-PROPS-VARIANTS>
+                      <SW-DATA-DEF-PROPS-CONDITIONAL>
+                        <COMPU-METHOD-REF DEST="COMPU-METHOD">/RB/VRTE/MPC/iSAMapFullDataResp_CM</COMPU-METHOD-REF>
+                      </SW-DATA-DEF-PROPS-CONDITIONAL>
+                    </SW-DATA-DEF-PROPS-VARIANTS>
+                  </SW-DATA-DEF-PROPS>
+                  <TYPE-EMITTER>TYPE_EMITTER_ARA</TYPE-EMITTER>
+                  <TYPE-REFERENCE-REF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/AUTOSAR/StdTypes/uint8_t</TYPE-REFERENCE-REF>
+                </STD-CPP-IMPLEMENTATION-DATA-TYPE>
+                <COMPU-METHOD>
+                  <SHORT-NAME>iSAMapFullDataResp_CM</SHORT-NAME>
+                  <CATEGORY>TEXTTABLE</CATEGORY>
+                  <COMPU-INTERNAL-TO-PHYS>
+                    <COMPU-SCALES>
+                      <COMPU-SCALE>
+                        <SHORT-LABEL>invalid</SHORT-LABEL>
+                        <SYMBOL>invalid</SYMBOL>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">0</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">0</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>invalid</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
+                      <COMPU-SCALE>
+                        <SHORT-LABEL>received</SHORT-LABEL>
+                        <SYMBOL>received</SYMBOL>
+                        <LOWER-LIMIT INTERVAL-TYPE="CLOSED">1</LOWER-LIMIT>
+                        <UPPER-LIMIT INTERVAL-TYPE="CLOSED">1</UPPER-LIMIT>
+                        <COMPU-CONST>
+                          <VT>received</VT>
+                        </COMPU-CONST>
+                      </COMPU-SCALE>
                     </COMPU-SCALES>
                   </COMPU-INTERNAL-TO-PHYS>
                 </COMPU-METHOD>
@@ -686,10 +946,31 @@
                   </NAMESPACES>
                   <EVENTS>
                     <VARIABLE-DATA-PROTOTYPE>
-                      <SHORT-NAME>EventiSAMapNotify</SHORT-NAME>
-                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/iSAMapInformation</TYPE-TREF>
+                      <SHORT-NAME>EventiSAMapPositionNotify</SHORT-NAME>
+                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/iSAMapPosition</TYPE-TREF>
+                    </VARIABLE-DATA-PROTOTYPE>
+                    <VARIABLE-DATA-PROTOTYPE>
+                      <SHORT-NAME>EventiSAMapHorizonDataNotify</SHORT-NAME>
+                      <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/iSAMapHorizonData</TYPE-TREF>
                     </VARIABLE-DATA-PROTOTYPE>
                   </EVENTS>
+                  <METHODS>
+                    <CLIENT-SERVER-OPERATION>
+                      <SHORT-NAME>iSAMapFullDataRR</SHORT-NAME>
+                      <ARGUMENTS>
+                        <ARGUMENT-DATA-PROTOTYPE>
+                          <SHORT-NAME>param</SHORT-NAME>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/iSAMapFullDataReq</TYPE-TREF>
+                          <DIRECTION>IN</DIRECTION>
+                        </ARGUMENT-DATA-PROTOTYPE>
+                        <ARGUMENT-DATA-PROTOTYPE>
+                          <SHORT-NAME>ret</SHORT-NAME>
+                          <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/MPC/iSAMapFullDataResp</TYPE-TREF>
+                          <DIRECTION>OUT</DIRECTION>
+                        </ARGUMENT-DATA-PROTOTYPE>
+                      </ARGUMENTS>
+                    </CLIENT-SERVER-OPERATION>
+                  </METHODS>
                 </SERVICE-INTERFACE>
               </ELEMENTS>
             </AR-PACKAGE>

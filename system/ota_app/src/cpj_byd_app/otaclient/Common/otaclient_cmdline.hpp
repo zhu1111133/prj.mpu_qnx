@@ -1,0 +1,293 @@
+/// ==============================================================================
+/// C O P Y R I G H T
+/// ------------------------------------------------------------------------------
+/// Copyright (c) 2023 by Robert Bosch GmbH. All rights reserved.
+///
+/// The reproduction, distribution and utilization of this file as
+/// well as the communication of its contents to others without express
+/// authorization is prohibited. Offenders will be held liable for the
+/// payment of damages. All rights reserved in the event of the grant
+/// of a patent, utility model or design.
+/// ==============================================================================
+
+/// @file         src/lib/app/otaclient_cmdline.hpp
+/// @brief
+/// @copyright    Robert Bosch GmbH 2024
+/// @author       IGE1SZH
+/// @version
+/// @remarks
+
+#ifndef OTACLIENT_CMDLINE_HPP
+#define OTACLIENT_CMDLINE_HPP
+
+#include "typesdefine.hpp"
+#include <fcntl.h>
+#include <string.h> // PRQA S 1014 # strlen/strcmp from <cstring> used directly in this file; explicit include required for portability
+#include <unistd.h>
+// PRQA S 5029, 5017 EOF # strlen/strcmp from <cstring> used for bounded JSON field parsing
+// PRQA S 2839, 5223 EOF # The cmdline is explicitly marked as ending with '\0'
+// PRQA S 1068, 2303 EOF # local static, safe for this function
+// PRQA S 3137 EOF # The actual content of proc/cmdline is text
+// PRQA S 3600 EOF # Use O_RDONLY is a POSIX recommended writing style
+// PRQA S 3840 EOF # array decays to pointer, safe usage
+// PRQA S 4117 EOF # variable is intentionally immutable, it serves as a safe intermediate
+// PRQA S 4677 EOF # This is an intentionally designed output parameter to meet the function interface
+// PRQA S 2336 EOF # Static local variables are required for caching across calls
+namespace bosch
+{
+namespace bsw
+{
+namespace otaclient
+{
+// cmdline paths
+constexpr Char CMDLINE_PATH[] = "/sys/class/boardinfo/cmdline";
+constexpr Char SECUREBOOT_OPTION[] = "hobotboot.secureboot";
+constexpr Char SLOT_SUFFIX_OPTION[] = "hobotboot.slot_suffix";
+
+//Parse error code enumeration
+enum class CmdlineParseError : int32_t {
+    Success = 0,        // Parse successful
+    OpenFailed = -1,    // Failed to open /proc/cmdline
+    CacheFailed = -2,   // Cache initialization failed
+    OptionTooLong = -3, // Option name is too long
+    InvalidOption = -4, // Specified option not found
+    InvalidValue = -5,  // Option value format is invalid
+    BufferTooSmall = -6 // Output buffer is too small
+};
+
+struct CmdlineResult {
+    const char* cmdline;
+    size_t len;
+    CmdlineParseError error;
+};
+
+struct ParseIntResult {
+    bool success;
+    int32_t value;
+    CmdlineParseError error;
+};
+
+struct ParseStrResult {
+    bool success;
+    std::string value;
+    CmdlineParseError error;
+};
+
+struct GetCurSlotResult {
+    bool success;
+    int32_t slot;
+    CmdlineParseError error;
+};
+
+struct IsSecurebootResult {
+    bool is_secureboot;
+    CmdlineParseError error;
+};
+
+//Searching for substrings in a finite length string
+//@return pointer to location where the needle first appeared or return nullptr if not found
+inline const char* strnstr(const char* haystack, const char* needle, size_t n) {
+    // When an empty string is used as the search target, the original string is directly returned
+    if (needle[0] == '\0') {
+        return haystack;
+    }
+    
+    // Traverse the haystack, but do not exceed the range of n
+    for (size_t i = 0; i < n && haystack[i] != '\0'; i++) {
+        size_t j = 0;
+        
+        // Compare the substring while checking the boundaries
+        while (needle[j] != '\0' && 
+               i + j < n && 
+               haystack[i + j] == needle[j]) {
+            j++;
+        }
+        
+        // If all characters of needle match successfully
+        if (needle[j] == '\0') {
+            return &haystack[i];
+        }
+    }
+    
+    return nullptr;
+}
+
+//Get cached cmdline content (avoid repeated file reads)
+//@return struct containing pointer to cmdline, its length, and error code
+inline CmdlineResult ota_get_cached_cmdline()
+{
+    static char cmdline_cache[2048] = {0};
+    static size_t cmdline_len = 0;
+    static bool cache_initialized = false;
+    if (!cache_initialized) {
+        int32_t fd = open(CMDLINE_PATH, O_RDONLY);
+        if (fd >= 0) {
+            ssize_t count = read(fd, cmdline_cache, sizeof(cmdline_cache) - 1U);
+            if (count > 0) {
+                cmdline_cache[count] = '\0';
+                cmdline_len = static_cast<size_t>(count);
+            } else {
+                cmdline_cache[0] = '\0';
+                cmdline_len = 0;
+            }
+            if (close(fd) != 0) {
+                //Do nothing if failed to close, since this is just a cache initialization read
+            }
+            cache_initialized = true;
+        } else {
+            return {nullptr, 0, CmdlineParseError::OpenFailed};
+        }
+    }
+    
+    return {cmdline_cache, cmdline_len, CmdlineParseError::Success};
+}
+
+//Parse an integer option value from cmdline
+//param option_name Option name (e.g., "hobotboot.secureboot")
+//param default_val Default value (used when option is missing or parse fails)
+//param error Output parameter: error information (optional, may be nullptr)
+//@return struct containing parse success flag, parsed value, and error code
+inline ParseIntResult ota_parse_cmdline_int(const char* option_name, int32_t default_val)
+{
+    // Parameter validation
+    if (option_name == nullptr) {
+        return {false, default_val, CmdlineParseError::InvalidOption};
+    }
+    
+    // Get cached cmdline
+    CmdlineResult cmdline_result = ota_get_cached_cmdline();
+    if (cmdline_result.cmdline == nullptr) {
+        return {false, default_val, cmdline_result.error};
+    }
+    
+    // Build full option string: "option_name="
+    char search_str[512] = {0};
+    int32_t ret = snprintf(search_str, sizeof(search_str), "%s=", option_name);
+    if (ret < 0 || static_cast<size_t>(ret) >= sizeof(search_str)) {
+        return {false, default_val, CmdlineParseError::OptionTooLong};
+    }
+    
+    // Find option
+    const char* c_option = strnstr(cmdline_result.cmdline, search_str, cmdline_result.len);
+    if (c_option == nullptr) {
+        return {false, default_val, CmdlineParseError::InvalidOption};
+    }
+    
+    // Move to value position
+    size_t search_len = strnlen(search_str, sizeof(search_str));
+    const char* p = &c_option[search_len];
+    
+    // Skip leading spaces
+    while (*p == ' ' || *p == '\t') {
+        p++;
+    }
+    
+    // Parse number
+    char* endptr = nullptr;
+    int64_t temp = strtol(p, &endptr, 0);
+    if (temp > INT32_MAX || temp < INT32_MIN) {
+        return {false, default_val, CmdlineParseError::InvalidValue};
+    }
+    int32_t value = static_cast<int32_t>(temp);
+    
+    // Check parse success
+    if (endptr == p) {
+        return {false, default_val, CmdlineParseError::InvalidValue};
+    }
+    
+    // Parse successful
+    return {true, static_cast<int32_t>(value), CmdlineParseError::Success};
+}
+
+
+//Parse a string option value from cmdline
+//param option_name Option name
+//@return struct containing parse success flag, parsed value, and error code
+inline ParseStrResult ota_parse_cmdline_str(const char* option_name)
+{
+    // Parameter validation
+    if (option_name == nullptr) {
+        return {false, "", CmdlineParseError::InvalidOption};
+    }
+    
+    // Get cached cmdline
+    CmdlineResult cmdline_result = ota_get_cached_cmdline();
+    if (cmdline_result.cmdline == nullptr) {
+        return {false, "", cmdline_result.error};
+    }
+    const char* cmdline = cmdline_result.cmdline;
+    size_t cmdline_len = cmdline_result.len;
+    
+    // Build full option string: "option_name="
+    char search_str[512] = {0};
+    int32_t ret = snprintf(search_str, sizeof(search_str), "%s=", option_name);
+    if (ret < 0 || static_cast<size_t>(ret) >= sizeof(search_str)) {
+        return {false, "", CmdlineParseError::OptionTooLong};
+    }
+    
+    // Find option
+    const char* c_option = strnstr(cmdline, search_str, cmdline_len);
+    if (c_option == nullptr) {
+        return {false, "", CmdlineParseError::InvalidOption};
+    }
+    
+    // Move to value position
+    size_t search_len = strnlen(search_str, sizeof(search_str));
+    const char* p = &c_option[search_len];
+    
+    // Skip leading spaces
+    while (*p == ' ' || *p == '\t') {
+        p++;
+    }
+    
+    // Copy value until whitespace or end of string
+    std::string value;
+    while (*p != '\0' && *p != ' ' && *p != '\t') {
+        value.push_back(*p);
+        p++;
+    }
+    
+    return {true, value, CmdlineParseError::Success};
+}
+
+//Get current boot slot (specifically handles _a/_b/_c format)
+//@return struct containing parse success flag, slot value, and error code
+inline GetCurSlotResult ota_get_cur_slot()
+{
+    auto parse_result = ota_parse_cmdline_str(SLOT_SUFFIX_OPTION);
+    
+    if (!parse_result.success) {
+        return {false, 0, parse_result.error};
+    }
+    
+    const std::string& slot_suffix = parse_result.value;
+    
+    if (slot_suffix == "_a") {
+        return {true, 0, CmdlineParseError::Success};
+    } else if (slot_suffix == "_b") {
+        return {true, 1, CmdlineParseError::Success};
+    } else if (slot_suffix == "_c") {
+        return {true, 2, CmdlineParseError::Success};
+    } else {
+        return {false, 0, CmdlineParseError::InvalidValue};
+    }
+}
+
+//Check whether current mode is secureboot (convenience function)
+//@return struct containing secureboot flag and error code
+inline IsSecurebootResult ota_is_secureboot()
+{
+    auto result = ota_parse_cmdline_int(SECUREBOOT_OPTION, 0);
+    
+    if (result.success) {
+        return {result.value == 1, CmdlineParseError::Success};
+    }
+    
+    return {false, result.error};
+}
+
+}  // namespace otaclient
+}  // namespace bsw
+}  // namespace bosch
+
+#endif// OTACLIENT_CMDLINE_HPP
