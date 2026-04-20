@@ -725,6 +725,16 @@ Future<DID_F0A0_FotaStatusReadAck> DiagProvider::diagF0A0Read()
     Promise<DID_F0A0_FotaStatusReadAck> p;
     Future<DID_F0A0_FotaStatusReadAck> f = p.get_future();
 
+    // Workaround for F0A0 Idle state
+    if (m_DiagSession == 0x02)
+    {
+        DID_F0A0_FotaStatusReadAck ack{};
+        ack.data[0] = static_cast<UInt8>(DiagFOTAStatus::DiagFOTAStatusDef::kIdle);
+        p.set_value(ack);
+        Log_Debug(m_paraRef.log) << "In 1002, return Idle directly without querying NSM";
+        return f;
+    }
+
     auto msgPtr = std::make_unique<GetNissanStateReq>();
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
     safeMapEmplace(id, std::move(p));
