@@ -23,8 +23,8 @@ using diagapp::NRC_78;
 
 namespace diagapp { 
 //PRQA S 4632,4331,2008,1800,2427,4117,3803,4208,4070,4102,2017,2323 EOF
-GenericClearDtcUdsServiceAppl::GenericClearDtcUdsServiceAppl(const ara::core::StringView& root_ctx)
-   : ara::diag::GenericUDSService(ara::core::InstanceSpecifier(ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_CustomService_0x14"))
+GenericClearDtcUdsServiceAppl::GenericClearDtcUdsServiceAppl(const ara::core::StringView& context)
+   : ara::diag::GenericUDSService(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_CustomService_0x14"))
 {
     std::cout << "[INFO] clear dtc constructor called" << std::endl;
 }
@@ -86,38 +86,45 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtc
         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         return promise.get_future();*/
 
-    int result = ipc_request_response(request_msg, response_msg);
-      std::vector<uint8_t> response = {};
-   if (result > 0 && response_msg[0] == NRC_78)
+    const int result = ipc_request_response(request_msg, response_msg);
+    if (result > 0 && response_msg[0] == NRC_78)
     {
-      txid = response_msg[1]; 
-      std::vector<uint8_t> poll_response(MAX_RESP_BUFFER_SIZE);
+        txid = response_msg[1];
+        std::vector<uint8_t> poll_response(MAX_RESP_BUFFER_SIZE);
 
-       while (true) 
-       {
-        std::vector<uint8_t> poll_msg;
-        poll_msg.push_back(0x14);
-        poll_msg.push_back(txid);
-        int poll_result = ipc_request_response(poll_msg, poll_response);
-        std::ignore = poll_result;
-        if (poll_response[0] == NRC_78) {
-            // Still pending
-            std::this_thread::sleep_for(std::chrono::milliseconds(10));
-        } else if (poll_response[0] == POS_RESP_CLEAR_DTC) {
-            
-            break;
+        while (true)
+        {
+            std::vector<uint8_t> poll_msg;
+            poll_msg.push_back(0x14);
+            poll_msg.push_back(txid);
+            const int poll_result = ipc_request_response(poll_msg, poll_response);
+            std::ignore = poll_result;
+            if (poll_response[0] == NRC_78)
+            {
+                // Still pending
+                std::this_thread::sleep_for(std::chrono::milliseconds(10));
+            }
+            else if (poll_response[0] == POS_RESP_CLEAR_DTC)
+            {
+                break;
+            }
+            else
+            {
+                // Unexpected response
+                break;
+            }
         }
-      }
-       ara::diag::GenericUDSService::OperationOutput output;
+        ara::diag::GenericUDSService::OperationOutput output;
+        std::vector<uint8_t> response = {};
         output.responseData = response;
         promise.set_value(output);
         return promise.get_future();
-   } 
-   else
-   {
-    promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
-    return promise.get_future();
-   }
+    }
+    else
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        return promise.get_future();
+    }
 }
 
 /*void GenericUdsServiceAppl::setCancellationHandlerTest( CancellationHandlerTest* cancellation_handler_test )
@@ -128,3 +135,4 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtc
 
 
 } // namespace diagapp
+

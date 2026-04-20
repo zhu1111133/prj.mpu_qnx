@@ -22,9 +22,11 @@ public:
 
    ~GenericClearDtcUdsServiceAppl() override;
 
-   virtual ara::core::Future<ara::diag::GenericUDSService::OperationOutput>HandleMessage( std::uint8_t sid, ara::core::Span<const std::uint8_t> request_data,
-                                                             const ara::diag::MetaInfo& meta_info,
-                                                             ara::diag::CancellationHandler cancellation_handler ) override;
+   ara::core::Future<ara::diag::GenericUDSService::OperationOutput> HandleMessage(
+       std::uint8_t sid,
+       ara::core::Span<const std::uint8_t> request_data,
+       const ara::diag::MetaInfo& meta_info,
+       ara::diag::CancellationHandler cancellation_handler) override;
 
    //! To record the CancellationHandler status for BT
    //! Status is:
@@ -38,8 +40,7 @@ private:
 
 
 
-} // namespace diag
+} // namespace diagapp
 
+#endif // DIAG_APP_CLEARDTC_H
 
-
-#endif // DIAG_APP_REPORTSUPPORTDTC_H

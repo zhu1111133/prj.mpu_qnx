@@ -69,9 +69,9 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
     request_msg.push_back(SUBFUNC_SOFT_RESET); // Soft-reset subfunction
  
 
-    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
     // Send request over IPC and wait for the response buffer to be filled
-    int result = ipc_request_response(request_msg, response_msg);
+    const int result = ipc_request_response(request_msg, response_msg);
       
     // On POSITIVE RESPONSE for ECU Reset, store
     // the transaction id (tx_id) that will be acknowledged later in ExecuteReset.

@@ -31,7 +31,7 @@ public:
 
   
 private:
-   uint8_t tx_id_from_response = 0;
+   uint8_t tx_id_from_response{0};
 };
 
 } // namespace diagapp

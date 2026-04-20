@@ -15,8 +15,8 @@
 
 namespace diagapp { 
 //PRQA S 2017,2323,4632,4331,2008,1800,4117,4102,3008,3010 EOF
-GenericControlDtcSettingUdsServiceAppl::GenericControlDtcSettingUdsServiceAppl(const ara::core::StringView& root_ctx)
-   : ara::diag::GenericUDSService(ara::core::InstanceSpecifier(ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_CustomService_0x85"))
+GenericControlDtcSettingUdsServiceAppl::GenericControlDtcSettingUdsServiceAppl(const ara::core::StringView& context)
+   : ara::diag::GenericUDSService(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_CustomService_0x85"))
 {
     std::cout << "[INFO] Control DTC setting constructor called" << std::endl;
 }
@@ -57,7 +57,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
            request_msg.push_back(SID_CONTROL_DTC); //SID for control DTC setting
            request_msg.push_back(subFunction);
 
-           std::int32_t result = ipc_request_response(request_msg, response_msg);
+           const std::int32_t result = ipc_request_response(request_msg, response_msg);
            if (result > 0 && response_msg[0] == POS_RESP_CONTROL_DTC)
            {
                 ara::diag::GenericUDSService::OperationOutput output;
@@ -78,6 +78,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
     {
         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kSubfunctionNotSupported));
     }
-    return promise.get_future();
+   return promise.get_future();
 }
 } // namespace diagapp
+

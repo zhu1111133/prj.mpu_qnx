@@ -35,6 +35,9 @@ EcuResetHardResetHandler::~EcuResetHardResetHandler()
 
 ara::core::Future<void> EcuResetHardResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
+    std::ignore = enable;
+    std::ignore = metaInfo;
+    std::ignore = cancellationHandler;
     std::cout << "EnableRapidShutdown called (dummy success)." << std::endl;
     ara::core::Promise<void> promise;
     promise.set_value();
@@ -44,8 +47,10 @@ ara::core::Future<void> EcuResetHardResetHandler::EnableRapidShutdown( bool enab
 ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
-  
-     std::cout << "[INFO] EcuResetHardResetHandler::RequestReset called, resetType: "
+    std::ignore = resetType;
+    std::ignore = id;
+    std::ignore = cancellationHandler;
+    std::cout << "[INFO] EcuResetHardResetHandler::RequestReset called, resetType: "
               << static_cast<uint32_t>(resetType) << ", id: ";
 
     if (id.has_value()) {
@@ -55,11 +60,6 @@ ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::Reset
         std::cout << "N/A";
     }
     std::cout << std::endl;
-
-
-
-    std::ignore = metaInfo;
-    std::ignore = cancellationHandler;
 
     ara::core::Promise<void> promise {};
     promise.set_value();

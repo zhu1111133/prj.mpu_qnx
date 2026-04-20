@@ -21,14 +21,14 @@ namespace diag {
 namespace swc1 {
 
 SecurityAccessAppl::SecurityAccessAppl( ara::core::String context )
-   : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl1"))
+   : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl1")),
+     m_OEMSeed{},
+     m_OEMKey{}
 {
    m_getSeedCalled = 0U;
 }
 
-SecurityAccessAppl::~SecurityAccessAppl()
-{
-}
+SecurityAccessAppl::~SecurityAccessAppl() = default;
 
 ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ara::core::Span<const std::uint8_t> security_access_data_record,
                                                                               const ara::diag::MetaInfo&          meta_info,
@@ -49,11 +49,11 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
    request_msg.push_back(static_cast<uint8_t>(subfunc_to_request));
 
    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-   int result = ipc_request_response(request_msg, response_msg);
+   const int result = ipc_request_response(request_msg, response_msg);
 
    m_OEMSeed = {response_msg[2], response_msg[3]}; 
 
-   ara::core::Span<std::uint8_t> getSeed_output( m_OEMSeed.data(), m_OEMSeed.size() );
+   const ara::core::Span<std::uint8_t> getSeed_output( m_OEMSeed.data(), m_OEMSeed.size() );
    
    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS)
    {
@@ -93,7 +93,7 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
       request_msg.push_back(key[0]);
       request_msg.push_back(key[1]);
 
-      int result = ipc_request_response(request_msg, response_msg);
+      const int result = ipc_request_response(request_msg, response_msg);
 
       if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS && response_msg[ARRAY_INDEX_1] == subfunc_to_request)
       {
