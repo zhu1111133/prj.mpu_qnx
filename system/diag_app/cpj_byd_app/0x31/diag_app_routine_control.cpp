@@ -152,6 +152,10 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
                 promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
             }
 
+            // Try to set OTA flag
+            const int ret = system("sh -c 'echo ABFC > /ota/ota_mode_signature.txt'"); //PRQA S 2427, 5024, 5031, 5368
+            g_reset_flag = true;
+
             break;
         }
         default:
