@@ -64,7 +64,7 @@ public:
 
     void start() override;
     void stop() override;
-
+    void SecureVerification(const Message &msg);
     void init();
     ComponentParameterRef& m_paraRef;
 
@@ -73,7 +73,7 @@ private:
     static constexpr std::size_t kSecureHeaderSizeBytes{4096U};
     static constexpr std::size_t kSecurePayloadCopyBufferSizeBytes{4096U};
     static constexpr std::size_t kSecureHeaderCrcSizeBytes{4U};
-    static constexpr std::size_t kSecureHeaderEcdsaSizeBytes{351U};
+    static constexpr std::size_t kSecureHeaderEcdsaSizeBytes{343U};
     static constexpr std::size_t kSecureHeaderIvSizeBytes{16U};
     static constexpr std::size_t kSecureHeaderContainerHashSizeBytes{32U};
     static constexpr std::size_t kSecureHeaderIvOffsetBytes{0xF00U};
@@ -97,7 +97,6 @@ private:
     bool ExtractContainerHashFromSecureHeader(const String& headerPath,
                                               Array<UInt8, kSecureHeaderContainerHashSizeBytes>& containerHash) const;
     UInt32 CalculateCrc32(const Vector<UInt8>& data, std::size_t length) const;
-    void SecureVerification(const Message &msg);
     /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
     inline const Char* logComponentName() const { return "SecRequester"; }  // PRQA S 1724 # RB_DEVIATION_PJ-W3_rcma_1724
 

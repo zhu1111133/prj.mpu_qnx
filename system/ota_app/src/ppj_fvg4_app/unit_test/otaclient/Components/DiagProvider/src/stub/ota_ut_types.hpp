@@ -16,6 +16,8 @@
 #include <string>
 #include <tuple>
 #include <utility>
+#include <optional>
+#include <stdexcept>
 #include <variant>
 #include <vector>
 
@@ -164,6 +166,9 @@ public:
     virtual ara::core::Future<OperationOutput>
     Start(std::uint16_t, ara::core::Span<const std::uint8_t>,
           const MetaInfo&, CancellationHandler) = 0;
+    virtual ara::core::Future<OperationOutput>
+    RequestResults(std::uint16_t, ara::core::Span<const std::uint8_t>,
+                   const MetaInfo&, CancellationHandler) = 0;
     int Offer() { return 0; }
     void StopOffer() {}
 };
@@ -200,7 +205,14 @@ using Int8 = std::int8_t;
 using Int32 = std::int32_t;
 using Char = char;
 using String = std::string;
-template<typename T> using Vector = std::vector<T>;
+template<typename T>
+class Vector : public std::vector<T> {
+public:
+    using std::vector<T>::vector;
+    Vector() = default;
+    Vector(const std::vector<T>& other) : std::vector<T>(other) {}
+    Vector(std::vector<T>&& other) : std::vector<T>(std::move(other)) {}
+};
 template<typename K, typename V> using Map = std::map<K, V>;
 template<typename... Ts> using Variant = std::variant<Ts...>;
 template<typename T, typename E = ara::core::ErrorCode>
@@ -225,6 +237,8 @@ constexpr UInt16 DID_HASH_VALUE = 0xF0F4;
 constexpr UInt16 RID_PROGRAM_DEPENDENCY_CHECK = 0xFF01;
 constexpr UInt16 RID_SECURITY_SIGNATURE_VERIFY = 0xDD02;
 constexpr UInt16 RID_VERSION_INSTALLATION = 0xDD03;
+constexpr UInt16 RID_PARTITION_SWITCH = 0xDD04;
+constexpr UInt16 RID_BLOCK_PARTITION_SWITCH = 0xDD0F;
 
 inline const char* SW_VERSION_FILE_PATH = "/tmp/sw_version.txt";
 
@@ -303,6 +317,7 @@ enum class MsgId {
     kDiagGetActiveBootChain,
     kDiagVehicleStatusCheck,
     kDiagSecurityVerify,
+    kDiagChangeBootChain,
 };
 
 class Message {
@@ -312,6 +327,7 @@ public:
     MsgId getMsgId() const { return msgId_; }
     SeqId getSeqId() const { return seqId_; }
     void setSeqId(SeqId id) { seqId_ = id; }
+    void setErrCode(ara::diag::DiagUdsNrcErrc) { error_ = true; }
     bool error_{false};
     MsgId msgId_{};
     SeqId seqId_{0};
@@ -320,12 +336,70 @@ public:
 class Event {
 public:
     using Ptr = std::shared_ptr<Event>;
-    SeqId setMsgId(Message&) { return seqId_++; }
-    void sendEvent(EventId, std::unique_ptr<Message>) {}
+    struct SentEvent {
+        SeqId seqId;
+        EventId eventId;
+        std::unique_ptr<Message> message;
+    };
+
+    SeqId setMsgId(Message& msg) {
+        const SeqId assigned = seqId_++;
+        msg.setSeqId(assigned);
+        return assigned;
+    }
+
+    void sendEvent(EventId eventId, std::unique_ptr<Message> msg) {
+        SeqId seq = seqId_;
+        if (msg) {
+            seq = msg->getSeqId();
+            if (seq == 0U) {
+                seq = setMsgId(*msg);
+            }
+        }
+        else {
+            seq = seqId_++;
+        }
+        record(seq, eventId, std::move(msg));
+    }
+
+    void sendEvent(SeqId seq, EventId eventId, std::unique_ptr<Message> msg) {
+        if (msg && msg->getSeqId() == 0U) {
+            msg->setSeqId(seq);
+        }
+        record(seq, eventId, std::move(msg));
+    }
+
+    void setThrowOnNextSend(bool flag) { throwOnNextSend_ = flag; }
+    void setThrowUnknownOnNextSend(bool flag) { throwUnknownNextSend_ = flag; }
+    void clearSentEvents() { sentEvents.clear(); }
+
+    std::vector<SentEvent> sentEvents;
+
+private:
+    void record(SeqId seq, EventId eventId, std::unique_ptr<Message> msg) {
+        sentEvents.push_back(SentEvent{seq, eventId, std::move(msg)});
+        if (throwOnNextSend_) {
+            throwOnNextSend_ = false;
+            throw std::runtime_error("stub event forced failure");
+        }
+        if (throwUnknownNextSend_) {
+            throwUnknownNextSend_ = false;
+            throw 0;
+        }
+    }
+
+    bool throwOnNextSend_{false};
+    bool throwUnknownNextSend_{false};
     SeqId seqId_{1};
 };
 
-enum class UpgradeResultType : std::uint16_t { kSuccess = 0 };
+enum class UpgradeResultType : std::uint16_t {
+    kSuccess = 0,
+    kInstallSucceed = 1,
+    kActivateSucceed = 2,
+    kFinalSucceed = 3,
+    kCloneSucceed = 4
+};
 
 }  // namespace com
 }  // namespace swupdate
@@ -360,14 +434,17 @@ namespace app {
 
 class EventService {
 public:
-    EventService(com::Event::Ptr, const std::string&) {}
+    EventService(com::Event::Ptr eventPtr, const std::string&)
+        : m_eventPtr(eventPtr != nullptr ? eventPtr : std::make_shared<com::Event>())
+        , m_event(*m_eventPtr) {}
     virtual ~EventService() = default;
     virtual void start() {}
     virtual void stop() {}
     void registerEventCallback(com::MsgId, std::function<void(com::Message&)>) {}
     com::Event& getEvent() { return m_event; }
 protected:
-    com::Event m_event;
+    com::Event::Ptr m_eventPtr;
+    com::Event& m_event;
 };
 
 }  // namespace app
@@ -382,13 +459,16 @@ namespace bosch {
 namespace bsw {
 namespace otaclient {
 
+class DataMgr;
+
 struct ComponentParameterRef {
     ComponentParameterRef(swupdate::log::Logger::Ptr& l,
                           swupdate::per::Persistence::Ptr& p,
                           swupdate::per::Persistence::Ptr&)
-        : log(l), persistence(p) {}
+        : log(l), persistence(p), dataMgr(std::make_shared<DataMgr>()) {}
     swupdate::log::Logger::Ptr& log;
     swupdate::per::Persistence::Ptr& persistence;
+    std::shared_ptr<DataMgr> dataMgr;
 };
 
 }  // namespace otaclient
@@ -573,16 +653,46 @@ class DiagVerifyRes : public Message {
 public:
     Bool getVerifyResult() const { return true; }
 };
-class DiagGetVehicleStatusReq : public Message {};
-class DiagGetVehicleStatusRes : public Message {
+class DiagGetVehicleStatusReq : public swupdate::com::Message {
 public:
+    DiagGetVehicleStatusReq() { msgId_ = swupdate::com::MsgId::kDiagVehicleStatusCheck; }
+};
+class DiagGetVehicleStatusRes : public swupdate::com::Message {
+public:
+    DiagGetVehicleStatusRes() { msgId_ = swupdate::com::MsgId::kDiagVehicleStatusCheck; }
     Bool getVehicleStatus() const { return true; }
 };
-class DiagGetActiveBootChainReq : public Message {};
-class DiagGetActiveBootChainRes : public Message {
+
+class DiagGetActiveBootChainReq : public swupdate::com::Message {
 public:
-    String getActiveBootChain() const { return "A"; }
+    DiagGetActiveBootChainReq() { msgId_ = swupdate::com::MsgId::kDiagGetActiveBootChain; }
 };
+class DiagGetActiveBootChainRes : public swupdate::com::Message {
+public:
+    explicit DiagGetActiveBootChainRes(const String& activeBootChain = "A")
+        : activeBootChain_(activeBootChain) {
+        msgId_ = swupdate::com::MsgId::kDiagGetActiveBootChain;
+    }
+    const String& getActiveBootChain() const { return activeBootChain_; }
+private:
+    String activeBootChain_;
+};
+
+class DiagChangeBootChainReq : public swupdate::com::Message {
+public:
+    DiagChangeBootChainReq() { msgId_ = swupdate::com::MsgId::kDiagChangeBootChain; }
+};
+class DiagChangeBootChainRes : public swupdate::com::Message {
+public:
+    explicit DiagChangeBootChainRes(Bool result = false)
+        : switchResult_(result) {
+        msgId_ = swupdate::com::MsgId::kDiagChangeBootChain;
+    }
+    Bool getSwitchResult() const { return switchResult_; }
+private:
+    Bool switchResult_{false};
+};
+
 class StmEnterUpdateModeReq : public Message {};
 class DiagSecurityVerifyReq : public Message {};
 class DiagSecurityVerifyRes : public Message {
@@ -653,13 +763,60 @@ struct RID_DD03_VersionInstallationStartAck {
     explicit RID_DD03_VersionInstallationStartAck(IndicatesType) {}
     Vector<UInt8> getPayload() const { return {}; }
 };
+struct RID_DD04_PartitionSwitchStart {
+    Bool deserialzeMsg(const Vector<UInt8>&) { return true; }
+};
+struct RID_DD04_PartitionSwitchStartAck {
+    enum class IndicatesType : UInt8 { Success = 0x00, Failure = 0x01, Pending = 0x02 };
+    RID_DD04_PartitionSwitchStartAck() = default;
+    explicit RID_DD04_PartitionSwitchStartAck(IndicatesType indicates) : indicates_{indicates} {}
+    Vector<UInt8> getPayload() const { return {static_cast<UInt8>(indicates_)}; }
+    UInt8 getIndicates() const { return static_cast<UInt8>(indicates_); }
+private:
+    IndicatesType indicates_{IndicatesType::Success};
+};
+struct RID_DD04_PartitionSwitchResultAck {
+    enum class IndicatesType : UInt8 { Completed = 0x00, Failed = 0x01, InProgress = 0x02 };
+    RID_DD04_PartitionSwitchResultAck() = default;
+    explicit RID_DD04_PartitionSwitchResultAck(IndicatesType indicates) : indicates_{indicates} {}
+    Vector<UInt8> getPayload() const { return {static_cast<UInt8>(indicates_)}; }
+    UInt8 getIndicates() const { return static_cast<UInt8>(indicates_); }
+private:
+    IndicatesType indicates_{IndicatesType::Completed};
+};
+struct RID_DD0F_BlockPartitionSwitchStart {
+    Bool deserialzeMsg(const Vector<UInt8>&) { return true; }
+};
+struct RID_DD0F_BlockPartitionSwitchStartAck {
+    enum class IndicatesType : UInt8 { Successful = 0x00, AlreadySet = 0x01 };
+    RID_DD0F_BlockPartitionSwitchStartAck() = default;
+    explicit RID_DD0F_BlockPartitionSwitchStartAck(IndicatesType indicates) : indicates_{indicates} {}
+    Vector<UInt8> getPayload() const { return {static_cast<UInt8>(indicates_)}; }
+    UInt8 getIndicates() const { return static_cast<UInt8>(indicates_); }
+private:
+    IndicatesType indicates_{IndicatesType::Successful};
+};
 struct SecurityVerifyStartAck {
     enum class IndicatesType : UInt8 { Successful = 0, ProcessSecureContainerHeader_FAIL = 0x01 };
+    static inline UInt8 stubIndicates = static_cast<UInt8>(IndicatesType::Successful);
     SecurityVerifyStartAck() = default;
-    explicit SecurityVerifyStartAck(IndicatesType) {}
+    explicit SecurityVerifyStartAck(IndicatesType indicates)
+    {
+        stubIndicates = static_cast<UInt8>(indicates);
+    }
     Vector<UInt8> getPayload() const { return {}; }
-    uint8_t getIndicates() const { return 0; }
+    uint8_t getIndicates() const { return stubIndicates; }
 };
+
+inline void stubSetSecurityVerifyIndicates(SecurityVerifyStartAck::IndicatesType indicates)
+{
+    SecurityVerifyStartAck::stubIndicates = static_cast<UInt8>(indicates);
+}
+
+inline void stubResetSecurityVerifyIndicates()
+{
+    stubSetSecurityVerifyIndicates(SecurityVerifyStartAck::IndicatesType::Successful);
+}
 
 }  // namespace otaclient
 }  // namespace bsw
@@ -716,8 +873,27 @@ namespace otaclient {
 
 using result_type = ara::core::future_status;
 
+namespace detail {
+struct OtaPersistenceOverrides {
+    std::optional<Bool> needNotifyResultFlag;
+    std::optional<Bool> blockPartitionSwitchFlag;
+    std::optional<UInt8> secureBootMode;
+};
+
+inline OtaPersistenceOverrides& otaPersistenceOverrides() {
+    static OtaPersistenceOverrides overrides{};
+    return overrides;
+}
+}  // namespace detail
+
 class OtaPersistence {
 public:
+    static void resetOverrides() {
+        detail::otaPersistenceOverrides() = detail::OtaPersistenceOverrides{};
+    }
+    static void setSecureBootModeOverride(UInt8 value) {
+        detail::otaPersistenceOverrides().secureBootMode = value;
+    }
     static UInt16 getOTAState(swupdate::per::Persistence::Ptr&, UInt16 d) { return d; }
     static Bool getEnableRollbackFlag(swupdate::per::Persistence::Ptr&, Bool d) { return d; }
     static Bool getStartActivateFlag(swupdate::per::Persistence::Ptr&, Bool d) { return d; }
@@ -734,13 +910,38 @@ public:
     static UInt32 getProgrammingDependencyCheckCounter(swupdate::per::Persistence::Ptr&, UInt32 d) { return d; }
     static String getPackageHashA(swupdate::per::Persistence::Ptr&, const String& d) { return d; }
     static String getPackageHashB(swupdate::per::Persistence::Ptr&, const String& d) { return d; }
-    static UInt8 getSecureBootMode(const swupdate::per::Persistence::Ptr&, UInt8 d) { return d; }
+    static UInt8 getSecureBootMode(const swupdate::per::Persistence::Ptr&, UInt8 d) {
+        auto& store = detail::otaPersistenceOverrides();
+        return store.secureBootMode.value_or(d);
+    }
+    static Bool getNeedNotifyResultFlag(swupdate::per::Persistence::Ptr&, Bool d) {
+        auto& store = detail::otaPersistenceOverrides();
+        return store.needNotifyResultFlag.value_or(d);
+    }
+    static void setNeedNotifyResultFlag(swupdate::per::Persistence::Ptr&, Bool value) {
+        detail::otaPersistenceOverrides().needNotifyResultFlag = value;
+    }
+    static Bool getBlockPartitionSwitchFlag(swupdate::per::Persistence::Ptr&, Bool d) {
+        auto& store = detail::otaPersistenceOverrides();
+        return store.blockPartitionSwitchFlag.value_or(d);
+    }
+    static void setBlockPartitionSwitchFlag(swupdate::per::Persistence::Ptr&, Bool value) {
+        detail::otaPersistenceOverrides().blockPartitionSwitchFlag = value;
+    }
 };
 
 inline DiagGetResultInd::DiagGetResultDef upgradeResultType2DiagResult(
     swupdate::com::UpgradeResultType, Bool, Bool) {
     return DiagGetResultInd::DiagGetResultDef::kInstalling;
 }
+
+class DataMgr {
+public:
+    swupdate::com::UpgradeResultType getUpgradeResult() const { return upgradeResult_; }
+    void setUpgradeResult(swupdate::com::UpgradeResultType result) { upgradeResult_ = result; }
+private:
+    swupdate::com::UpgradeResultType upgradeResult_{swupdate::com::UpgradeResultType::kSuccess};
+};
 
 }  // namespace otaclient
 }  // namespace bsw

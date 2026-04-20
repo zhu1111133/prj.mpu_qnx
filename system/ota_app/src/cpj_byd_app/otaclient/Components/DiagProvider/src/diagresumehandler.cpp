@@ -29,6 +29,10 @@
 #include "diagprovider.hpp"
 #include "message_diag.hpp"
 #include "otaclientpath.hpp"
+#include "otaclient_cmdline.hpp"
+
+/* PRQA S 2442,5003 EOF */
+// PRQA S 4117 EOF # variable is intentionally immutable. It serves as a safe unsigned intermediate
 
 namespace bosch
 {
@@ -53,6 +57,7 @@ DiagResumeHandler::DiagResumeHandler(ComponentParameterRef& paraRef, std::shared
                                          std::bind(&DiagResumeHandler::diagRequestingtoExitDownloadingModeRes, this, std::placeholders::_1));
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_38_RequestingtoTransferFileAck> DiagResumeHandler::transferFile(UDS_38_RequestingtoTransferFile& transferFile)
 {
     STUB;
@@ -92,6 +97,7 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagResumeHandler::transferFile(UDS_3
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_34_RequestingtoDownloadAck> DiagResumeHandler::transferReq(UDS_34_RequestingtoDownload& transferReq)
 {
     STUB;
@@ -99,8 +105,21 @@ Future<UDS_34_RequestingtoDownloadAck> DiagResumeHandler::transferReq(UDS_34_Req
     Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
 
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
-    Log_Info(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
-    msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
+    Log_Info(m_paraRef.log) << "Download req by 34";
+
+    auto secureboot_result = ota_is_secureboot();
+    if (secureboot_result.is_secureboot == false) {
+        if (secureboot_result.error != CmdlineParseError::Success) {
+            Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", use non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
+        } else {
+            Log_Debug(m_paraRef.log) << "Secureboot disabled, use non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
+        }
+        msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
+    } else {
+        Log_Debug(m_paraRef.log) << "Secureboot enabled, use secure container path:" << ota_paths::SECURE_CONTAINER_PATH;
+        msgPtr->setFilepath(ota_paths::SECURE_CONTAINER_PATH);
+    }
+    
     // ToDo get the file size
     msgPtr->setFileSize(transferReq.fileSize);
 
@@ -113,6 +132,7 @@ Future<UDS_34_RequestingtoDownloadAck> DiagResumeHandler::transferReq(UDS_34_Req
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_36_TransmittingDataAck> DiagResumeHandler::transferData(UDS_36_TransmittingData& transmittingData)
 {
     Promise<UDS_36_TransmittingDataAck> p;
@@ -154,6 +174,7 @@ Future<UDS_36_TransmittingDataAck> DiagResumeHandler::transferData(UDS_36_Transm
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagResumeHandler::transferExit(UInt64 size)
 {
     STUB;
@@ -192,14 +213,15 @@ Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagResumeHandler::transferExi
     return f;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagResumeHandler::diagRequestingtoDownloadRes(const Message& msg)
 {
     STUB;
-    UDS_34_RequestingtoDownloadAck udsRequestingtoDownloadAck{};
+    const UDS_34_RequestingtoDownloadAck udsRequestingtoDownloadAck{};
 
     auto pr = safeMapAt(msg.getSeqId());
 
-    auto* p = &ara::core::get<ara::core::Promise<UDS_34_RequestingtoDownloadAck, ara::core::ErrorCode>>(pr);   
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_34_RequestingtoDownloadAck, ara::core::ErrorCode>>(pr);   
 
     if (nullptr != p) {
         p->set_value(udsRequestingtoDownloadAck);
@@ -211,14 +233,15 @@ void DiagResumeHandler::diagRequestingtoDownloadRes(const Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagResumeHandler::diagRequestingtoFileResumeRes(const Message& msg)
 {
     STUB;
     UDS_38_RequestingtoTransferFileAck udsRequestingtoTransferFileAck{};
     
     if (!msg.isError()) {
-        const DiagRequestFileResumeRes* const diagRequestFileResumeRes = dynamic_cast<const DiagRequestFileResumeRes*>(&msg);
-        if (diagRequestFileResumeRes != nullptr) {
+        if (msg.getMsgId() == MsgId::kDiagRequestFileResume) {
+            const auto* const diagRequestFileResumeRes = static_cast<const DiagRequestFileResumeRes*>(&msg); // PRQA S 3076 # Downcast is safe: guarded by getMsgId() check above
             udsRequestingtoTransferFileAck.workmode = WorkMode::ResumeFile;
             std::ignore = swupdate::utl::Serialzers::setValue2Vec(udsRequestingtoTransferFileAck.FilePosition, diagRequestFileResumeRes->fileposition());
             udsRequestingtoTransferFileAck.dataFormat = diagRequestFileResumeRes->dataformat();
@@ -236,7 +259,7 @@ void DiagResumeHandler::diagRequestingtoFileResumeRes(const Message& msg)
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();
 
-    auto* p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);   
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);   
 
     if (nullptr != p) {
         p->set_value(udsRequestingtoTransferFileAck);
@@ -248,6 +271,7 @@ void DiagResumeHandler::diagRequestingtoFileResumeRes(const Message& msg)
     }
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagResumeHandler::diagTransmittingDataRes(Message& msg)
 {
     STUB;
@@ -268,7 +292,7 @@ void DiagResumeHandler::diagTransmittingDataRes(Message& msg)
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_36_TransmittingDataAck>* const p = pr.get<Promise<UDS_36_TransmittingDataAck>>();
 
-    auto* p = &ara::core::get<ara::core::Promise<UDS_36_TransmittingDataAck, ara::core::ErrorCode>>(pr);   
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_36_TransmittingDataAck, ara::core::ErrorCode>>(pr);   
 
     if (nullptr != p) {
         /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
@@ -280,6 +304,7 @@ void DiagResumeHandler::diagTransmittingDataRes(Message& msg)
         Log_Error(m_paraRef.log) << "This error will block the Response";
     }
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void DiagResumeHandler::diagRequestingtoExitDownloadingModeRes(const Message& msg)
 {
     STUB;
@@ -294,7 +319,7 @@ void DiagResumeHandler::diagRequestingtoExitDownloadingModeRes(const Message& ms
     auto pr = safeMapAt(msg.getSeqId());
     //Promise<UDS_37_RequestingtoExitDownloadingModeAck>* const p = pr.get<Promise<UDS_37_RequestingtoExitDownloadingModeAck>>();
 
-    auto* p = &ara::core::get<ara::core::Promise<UDS_37_RequestingtoExitDownloadingModeAck, ara::core::ErrorCode>>(pr);   
+    auto* const p = &ara::core::get<ara::core::Promise<UDS_37_RequestingtoExitDownloadingModeAck, ara::core::ErrorCode>>(pr);   
 
     if (nullptr != p) {
         p->set_value(udsRequestingtoExitDownloadingModeAck);

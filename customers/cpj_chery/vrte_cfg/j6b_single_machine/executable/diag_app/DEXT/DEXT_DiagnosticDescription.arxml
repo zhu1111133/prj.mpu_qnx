@@ -539,6 +539,15 @@
                     <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_1_SecurityAccess</SECURITY-LEVEL-REF>
                   </SECURITY-LEVEL-REFS>
                 </DIAGNOSTIC-ACCESS-PERMISSION>
+                <DIAGNOSTIC-ACCESS-PERMISSION>
+                  <SHORT-NAME>AP_Programming_Lev3</SHORT-NAME>
+                  <DIAGNOSTIC-SESSION-REFS>
+                    <DIAGNOSTIC-SESSION-REF DEST="DIAGNOSTIC-SESSION">/Diagnostic_Description/DCM/AccessPermissions/Sessions/Programming</DIAGNOSTIC-SESSION-REF>
+                  </DIAGNOSTIC-SESSION-REFS>
+                  <SECURITY-LEVEL-REFS>
+                    <SECURITY-LEVEL-REF DEST="DIAGNOSTIC-SECURITY-LEVEL">/Diagnostic_Description/SECA_LEV_3_SecurityAccess</SECURITY-LEVEL-REF>
+                  </SECURITY-LEVEL-REFS>
+                </DIAGNOSTIC-ACCESS-PERMISSION>
               </ELEMENTS>
               <AR-PACKAGES>
                 <AR-PACKAGE>

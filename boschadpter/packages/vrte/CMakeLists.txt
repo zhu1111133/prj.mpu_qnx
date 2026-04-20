@@ -52,7 +52,10 @@ endif()
 if("$ENV{RB_BUILD_TYPE}" STREQUAL "debug")
   message(STATUS "Deploy VRTE target files from $ENV{VRTE_TARGET_ROOT}/opt/vrte")
   install(DIRECTORY $ENV{VRTE_TARGET_ROOT}/opt/vrte DESTINATION opt USE_SOURCE_PERMISSIONS)
+  include(${RB_CFG_PATH}/j6b_single.cmake)
+elseif("$ENV{RB_BUILD_TYPE}" STREQUAL "release")
+  include(${RB_CFG_PATH}/j6b_single_sec.cmake)
 endif()
 
-include(${RB_CFG_PATH}/j6b_single.cmake)
+
 

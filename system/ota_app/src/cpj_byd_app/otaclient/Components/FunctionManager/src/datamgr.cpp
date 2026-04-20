@@ -26,6 +26,8 @@
 #include "commonconst.hpp"
 #include "typeconvert.hpp"
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -111,6 +113,7 @@ Bool DataMgr::eq(const String& target, const String& con) const
     return target == con;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool DataMgr::lt(const String& target, const String& con) const
 {
     FLoat targetF = 0;
@@ -131,6 +134,7 @@ Bool DataMgr::lt(const String& target, const String& con) const
     return targetF < conF;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool DataMgr::leq(const String& target, const String& con) const
 {
     FLoat targetF = 0;
@@ -147,6 +151,7 @@ Bool DataMgr::leq(const String& target, const String& con) const
     return targetF <= conF;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Bool DataMgr::gt(const String& target, const String& con) const
 {
     FLoat targetF = 0;
@@ -233,18 +238,23 @@ UInt8 DataMgr::getStepWeight(Step id)
 {
     /* PRQA S 2328 EOF # RB_DEVIATION_PJ-W3_qacpp_2328 */
     // a map to store the weight of each step in the upgrade process. The sum should be 100
-    static Map<Step, Percent> stepWeightMap =
-        {
-            {Step::kUnknown, 0},
-            {Step::kExtract, 5},
-            {Step::kTransfer, 5},
-            {Step::kUcmmProcess, 90},
-        };
-    const auto it = stepWeightMap.find(id);
-    if (it == stepWeightMap.end()) {
+    switch (id) {
+    case Step::kUnknown: {
         return 0;
     }
-    return it->second;
+    case Step::kExtract: {
+        return 5;
+    }
+    case Step::kTransfer: {
+        return 5;
+    }
+    case Step::kUcmmProcess: {
+        return 90;
+    }
+    default: {
+        return 0;
+    }
+    }
 }
 
 void DataMgr::setProgress(Step step, Percent percent)

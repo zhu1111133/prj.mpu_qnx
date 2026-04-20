@@ -10,6 +10,8 @@ else
 	echo "APP: start not found"
 fi
 
+ifconfig dwceqos0 delete 10.44.0.28
+ifconfig dwceqos0 0.0.0.0 netmask 255.255.255.0 up
 ifconfig vlan2 create
 if_up -p vlan2
 ifconfig vlan2 vlan 2 vlandev dwceqos0
@@ -21,6 +23,23 @@ pfctl -d
 
 # Temporary remount to rw : to be fixed
 mount -o remount,rw /opt/ /opt/
+
+REBOOT_GAP_FILE="/ota/bsw/persist/reboot_gap"
+if [ ! -f "$REBOOT_GAP_FILE" ]; then
+	echo "0" > "$REBOOT_GAP_FILE"
+	echo "REBOOT_GAP: created $REBOOT_GAP_FILE with 0"
+fi
+GAP_VAL=$(cat "$REBOOT_GAP_FILE")
+if [ "$GAP_VAL" != "0" ]; then
+	GAP_VAL=$((GAP_VAL + 1))
+	echo "$GAP_VAL" > "$REBOOT_GAP_FILE"
+	echo "REBOOT_GAP: incremented to $GAP_VAL"
+fi
+
+if [ "$GAP_VAL" -eq 2 ]; then
+	echo "REBOOT_GAP: GAP_VAL=2, vlan2 down"
+	ifconfig vlan2 destroy
+fi
 
 if [ -f /opt/vrte/etc/startup.sh ]; then
 	echo "VRTE: startup found, executing..."

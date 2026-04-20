@@ -26,7 +26,9 @@
 //#include "ara/stm_inculdes.h" /*PRQA S 1012 ++*/
 #include "message_stm.hpp"
 #include "message_diag.hpp"
+/* coverity[include_recursion] Circular include guarded by header guards; required for type access. */
 #include "security_otacontainer_signatureverify.hpp"
+/* coverity[include_recursion] Circular include guarded by header guards; required for type access. */
 #include "security_otacontainer_decrypt.hpp"
 
 namespace bosch
@@ -94,6 +96,7 @@ private:
     bool ExtractSecureHeaderEcdsa(const String& headerPath, const String& ecdsaPath);
     bool ExtractIvFromSecureHeader(const String& headerPath,
                                    Array<UInt8, kSecureHeaderIvSizeBytes>& iv) const;
+    bool isDummySecurityContainer(const Array<UInt8, kSecureHeaderIvSizeBytes>& iv) const;
     bool ExtractContainerHashFromSecureHeader(const String& headerPath,
                                               Array<UInt8, kSecureHeaderContainerHashSizeBytes>& containerHash) const;
     UInt32 CalculateCrc32(const Vector<UInt8>& data, std::size_t length) const;

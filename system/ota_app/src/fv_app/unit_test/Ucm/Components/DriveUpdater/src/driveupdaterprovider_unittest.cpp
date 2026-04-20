@@ -376,16 +376,13 @@ TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertSucceeds)
 
     bosch::bsw::ucm::FuncCancelAsRevertReq req(1U, 42U);
     provider->fmRevert(req);
-
-    std::this_thread::sleep_for(std::chrono::milliseconds(3000));
-    provider->stopUpgradeThread();
+    provider->m_endPercent = true;
+    bosch::bsw::swupdate::utl::Thread::join_all_detached();
 
     ASSERT_EQ(event->sentEvents.size(), 1U);
     auto* res = dynamic_cast<bosch::bsw::ucm::FuncCancelAsRevertRes*>(event->sentEvents.front().message.get());
     ASSERT_NE(res, nullptr);
     EXPECT_EQ(res->revertResult, bosch::bsw::ucm::FuncCancelAsRevertRes::RevertResultType::kSucceed);
-    provider->m_endPercent = true;
-    bosch::bsw::swupdate::utl::Thread::join_all_detached();
 }
 
 TEST_F(DriveUpdaterProviderTest, FmRollbackNullMessage)
@@ -504,14 +501,16 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeploySucceeds)
     bosch::bsw::ucm::FuncStartUpdatingReq req(1U, 42U, "/tmp/test.zip");
     provider->fmProcessSwPackage(req);
     provider->stopUpgradeThread();
-    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    bosch::bsw::swupdate::utl::Thread::join_all_detached();
 
     ASSERT_FALSE(event->sentEvents.empty());
-    auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
+    bosch::bsw::ucm::FuncStartUpdatingRes* res = nullptr;
+    for (auto& e : event->sentEvents) {
+        res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(e.message.get());
+        if (res != nullptr) { break; }
+    }
     ASSERT_NE(res, nullptr);
     EXPECT_TRUE(res->success);
-    provider->m_endPercent = true;
-    bosch::bsw::swupdate::utl::Thread::join_all_detached();
 }
 
 TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailed)
@@ -525,15 +524,17 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailed)
     bosch::bsw::ucm::FuncStartUpdatingReq req(1U, 42U, "/tmp/test.zip");
     provider->fmProcessSwPackage(req);
     provider->stopUpgradeThread();
-    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    bosch::bsw::swupdate::utl::Thread::join_all_detached();
 
     ASSERT_FALSE(event->sentEvents.empty());
-    auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
+    bosch::bsw::ucm::FuncStartUpdatingRes* res = nullptr;
+    for (auto& e : event->sentEvents) {
+        res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(e.message.get());
+        if (res != nullptr) { break; }
+    }
     ASSERT_NE(res, nullptr);
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::DeployFailed);
-    provider->m_endPercent = true;
-    bosch::bsw::swupdate::utl::Thread::join_all_detached();
 }
 
 TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailedForTestFlag)
@@ -547,15 +548,17 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailedForTestFlag)
     bosch::bsw::ucm::FuncStartUpdatingReq req(1U, 42U, "/tmp/test.zip");
     provider->fmProcessSwPackage(req);
     provider->stopUpgradeThread();
-    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    bosch::bsw::swupdate::utl::Thread::join_all_detached();
 
     ASSERT_FALSE(event->sentEvents.empty());
-    auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
+    bosch::bsw::ucm::FuncStartUpdatingRes* res = nullptr;
+    for (auto& e : event->sentEvents) {
+        res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(e.message.get());
+        if (res != nullptr) { break; }
+    }
     ASSERT_NE(res, nullptr);
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::DeployFailed);
-    provider->m_endPercent = true;
-    bosch::bsw::swupdate::utl::Thread::join_all_detached();
 }
 
 TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailed)
@@ -570,15 +573,17 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailed)
     bosch::bsw::ucm::FuncStartUpdatingReq req(1U, 42U, "/tmp/test.zip");
     provider->fmProcessSwPackage(req);
     provider->stopUpgradeThread();
-    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    bosch::bsw::swupdate::utl::Thread::join_all_detached();
 
     ASSERT_FALSE(event->sentEvents.empty());
-    auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
+    bosch::bsw::ucm::FuncStartUpdatingRes* res = nullptr;
+    for (auto& e : event->sentEvents) {
+        res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(e.message.get());
+        if (res != nullptr) { break; }
+    }
     ASSERT_NE(res, nullptr);
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::SetNextBootChainFailed);
-    provider->m_endPercent = true;
-    bosch::bsw::swupdate::utl::Thread::join_all_detached();
 }
 
 TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailedForTestFlag)
@@ -593,15 +598,17 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailedForTest
     bosch::bsw::ucm::FuncStartUpdatingReq req(1U, 42U, "/tmp/test.zip");
     provider->fmProcessSwPackage(req);
     provider->stopUpgradeThread();
-    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    bosch::bsw::swupdate::utl::Thread::join_all_detached();
 
     ASSERT_FALSE(event->sentEvents.empty());
-    auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
+    bosch::bsw::ucm::FuncStartUpdatingRes* res = nullptr;
+    for (auto& e : event->sentEvents) {
+        res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(e.message.get());
+        if (res != nullptr) { break; }
+    }
     ASSERT_NE(res, nullptr);
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::SetNextBootChainFailed);
-    provider->m_endPercent = true;
-    bosch::bsw::swupdate::utl::Thread::join_all_detached();
 }
 
 TEST_F(DriveUpdaterProviderTest, CreateInactiveBootChainFileWritesAWhenActiveIsB)
@@ -695,14 +702,16 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageProgressThreadBreaksAt100)
     bosch::bsw::ucm::FuncStartUpdatingReq req(1U, 42U, "/tmp/test.zip");
     provider->fmProcessSwPackage(req);
     provider->stopUpgradeThread();
-    std::this_thread::sleep_for(std::chrono::milliseconds(200));
+    bosch::bsw::swupdate::utl::Thread::join_all_detached();
 
     ASSERT_FALSE(event->sentEvents.empty());
-    auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
+    bosch::bsw::ucm::FuncStartUpdatingRes* res = nullptr;
+    for (auto& e : event->sentEvents) {
+        res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(e.message.get());
+        if (res != nullptr) { break; }
+    }
     ASSERT_NE(res, nullptr);
     EXPECT_TRUE(res->success);
-    provider->m_endPercent = true;
-    bosch::bsw::swupdate::utl::Thread::join_all_detached();
 }
 
 TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertFails)
@@ -716,9 +725,8 @@ TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertFails)
 
     bosch::bsw::ucm::FuncCancelAsRevertReq req(1U, 42U);
     provider->fmRevert(req);
-
-    std::this_thread::sleep_for(std::chrono::milliseconds(3000));
-    provider->stopUpgradeThread();
+    provider->m_endPercent = true;
+    bosch::bsw::swupdate::utl::Thread::join_all_detached();
 
     ASSERT_GE(event->sentEvents.size(), 1U);
     bosch::bsw::ucm::FuncCancelAsRevertRes* found = nullptr;
@@ -732,8 +740,6 @@ TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertFails)
     ASSERT_NE(found, nullptr);
     EXPECT_EQ(found->revertResult, bosch::bsw::ucm::FuncCancelAsRevertRes::RevertResultType::kCloneError);
     std::remove(bosch::bsw::ucm::ota_paths::CLONE_ZIP.c_str());
-    provider->m_endPercent = true;
-    bosch::bsw::swupdate::utl::Thread::join_all_detached();
 }
 
 }  // namespace

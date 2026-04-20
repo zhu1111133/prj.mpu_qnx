@@ -116,10 +116,15 @@ function install_package()
 
     #DV_ test variant overrides the init.sh
     if [ "$DV_TEST" = "y" ]; then
-        copy_any "arch/$TARGET_ARCHITECTURE/init_dv.sh" "${RB_INSTALL_PATH}/opt/init.sh"
-        
-        ensure_dir "${RB_INSTALL_PATH}/opt/camera_dv_test/"
-        copy_any "${ROOT_PROJECT_PATH}/test/camera_dv_test/." "${RB_INSTALL_PATH}/opt/camera_dv_test/"
+        if [ "$RB_CUSTOMER_NAME" = "cpj_chery" ]; then
+            copy_any -f arch/$TARGET_ARCHITECTURE/init_dv.sh ${RB_INSTALL_PATH}/opt/init.sh
+            ensure_dir -p ${RB_INSTALL_PATH}/opt/camera_dv_test/
+            copy_any -rfP "${ROOT_PROJECT_PATH}/test/camera_dv_test_cpj_chery_e0va/." "${RB_INSTALL_PATH}/opt/camera_dv_test/"
+        else
+            copy_any -f arch/$TARGET_ARCHITECTURE/init_dv.sh ${RB_INSTALL_PATH}/opt/init.sh
+            ensure_dir -p ${RB_INSTALL_PATH}/opt/camera_dv_test/
+            copy_any -rfP "${ROOT_PROJECT_PATH}/test/camera_dv_test/." "${RB_INSTALL_PATH}/opt/camera_dv_test/"
+        fi
     fi
 
     echo "End of Installing VRTE target files to ${RB_INSTALL_PATH}/opt/vrte/"
@@ -129,11 +134,11 @@ function update_software_version()
 {   
     if [[ "$CONSUME_MCU_BINS_FROM_CONAN" == "False" ]]; then
         if [ "$DV_TEST" = "y" ]; then
-            HEADER_FILE="../../../../../mcubin/${RB_CUSTOMER_NAME}_dv/build_version_info.h"
+            HEADER_FILE="../../../mcubin/${RB_CUSTOMER_NAME}_dv/build_version_info.h"
         elif [ "$SERIES" = "true" ]; then
-            HEADER_FILE="../../../../../mcubin/${RB_CUSTOMER_NAME}_series/build_version_info.h"
+            HEADER_FILE="../../../mcubin/${RB_CUSTOMER_NAME}_series/build_version_info.h"
         else
-            HEADER_FILE="../../../../../mcubin/${RB_CUSTOMER_NAME}/build_version_info.h"
+            HEADER_FILE="../../../mcubin/${RB_CUSTOMER_NAME}/build_version_info.h"
         fi
     else
         HEADER_FILE="${APP_1B_MCU_BIN_PATH}/vInfo.h"
