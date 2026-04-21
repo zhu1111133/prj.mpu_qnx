@@ -671,10 +671,10 @@ namespace Executable
                                        "PPortPrototype_SecaLvl29",
                                        SEC_LEVEL29_SUBFUN_29,
                                        SEC_LEVEL29_SUBFUN_2A)
-			, mGenericCommunicationControlUdsServiceAppl(root_ctx)
-			, mGenericControlDtcSettingUdsServiceAppl(root_ctx)
-			, mGenericReadDtcUdsServiceAppl(root_ctx)
-			, mGenericClearDtcUdsServiceAppl(root_ctx)
+            , mGenericReadDtcUdsServiceAppl(root_ctx)
+            , mGenericClearDtcUdsServiceAppl(root_ctx)
+            , mGenericCommunicationControlUdsServiceAppl(root_ctx)
+            , mGenericControlDtcSettingUdsServiceAppl(root_ctx)
         {
             printf("[INFO] App constructor called\n");   
         }

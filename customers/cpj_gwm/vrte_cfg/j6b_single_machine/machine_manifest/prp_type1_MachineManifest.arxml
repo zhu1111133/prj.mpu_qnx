@@ -1433,6 +1433,7 @@
                                 </SDG-CAPTION>
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
                                 <SD GID="sourceAddress">3712</SD>
+                                <SD GID="routeActivationType">226</SD>
                               </SDG>
                               <SDG GID="GenericTpConnection">
                                 <SDG-CAPTION>
@@ -1441,6 +1442,7 @@
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
                                 <SD GID="priority">0</SD>
                                 <SD GID="sourceAddress">3840</SD>
+                                <SD GID="routeActivationType">226</SD>
                               </SDG>
                               <SDG GID="GenericTpConnection">
                                 <SDG-CAPTION>
@@ -1449,6 +1451,7 @@
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
                                 <SD GID="priority">1</SD>
                                 <SD GID="sourceAddress">4096</SD>
+                                <SD GID="routeActivationType">226</SD>
                               </SDG>
                               <SDG GID="DoIpServerThread">
                                 <SDG-CAPTION>
@@ -1464,13 +1467,14 @@
                                 <SD GID="numEchoBytesDiagAckNack">0</SD>
                                 <SD GID="priority">2</SD>
                                 <SD GID="sourceAddress">4097</SD>
+                                <SD GID="routeActivationType">226</SD>
                               </SDG>
                             </SDG>
                           </SDG>
                         </SDGS>
                       </ADMIN-DATA>
                       <EID>2505430597728</EID>
-                      <GID>0</GID>
+                      <GID>2505430597680</GID>
                       <LOGICAL-ADDRESS>4410</LOGICAL-ADDRESS>
                       <MAX-REQUEST-BYTES>4195304</MAX-REQUEST-BYTES>
                       <NETWORK-INTERFACES>
