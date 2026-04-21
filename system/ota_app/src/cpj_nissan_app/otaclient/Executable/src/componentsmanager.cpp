@@ -38,6 +38,7 @@ void ComponentsManager::startNissan(NissanStateMachine::Ptr nissanStateManager)
 {
     m_nissanStateMechine = std::move(nissanStateManager);
     m_nissanStateMechine->start();
+    m_diagProvider->syncFromNissanState();
 }
 
 /* PRQA S 2008 EOF #RB_DEVIATION_PJ-W3_qacpp_2008 */
