@@ -134,7 +134,6 @@ include_patterns = [
     "doc_symlink/tools/taco_mpu/docs/**",
     "doc_symlink/system/persistency_manager/doc/**",
     "doc_symlink/system/security/doc/**",
-    "doc_symlink/system/security/security_policy/doc/**",
     "doc_symlink/system/qnx_bsp/doc/**",
     "doc_symlink/system/ota_app/doc/**",
     "doc_symlink/arch/doc/**",
