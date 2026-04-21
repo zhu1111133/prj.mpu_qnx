@@ -32,15 +32,13 @@ namespace bsw
 {
 namespace otaclient
 {
-using bosch::bsw::swupdate::com::EventId;
-using bosch::bsw::swupdate::com::SeqId;
 /* PRQA S 2009 EOF #RB_DEVIATION_PJ-W3_qacpp_2009 */
 DiagDeleteHandler::DiagDeleteHandler(ComponentParameterRef& paraRef, std::shared_ptr<DiagProvider> providerPtr)
     : DiagHandlerBase{paraRef}
     , m_providerPtr{providerPtr}
 {
-    m_providerPtr->registerEventCallback(MsgId::kDiagSlaveFileTransferDelete,
-                                         std::bind(&DiagDeleteHandler::slaveFileTransferDeleteRes, this, std::placeholders::_1));
+    // Reserved for future event callback registration.
+    static_cast<void>(m_providerPtr);
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -57,28 +55,31 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagDeleteHandler::transferFile(UDS_3
     ack.workmode = static_cast<WorkMode>(transferFile.workmode);
     const String filePath{transferFile.filePath.begin(), transferFile.filePath.end()};
 
-    if (isInWhilteList(m_pathSlaveWhileList, filePath)) {
-        auto msgPtr = std::make_unique<DiagFileTransferDeleteReq>();
-        Log_Info(m_paraRef.log) << "the path that send by 38 delete mode, use the path:" << filePath;
-        msgPtr->setFilepath(filePath);
-        // send the event
-        const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
-        safeMapEmplace(id, std::move(p));
-        m_providerPtr->getEvent().sendEvent(EventId::EventDiagSlaveRequester, std::move(msgPtr));
-        f.wait();
+    if (isInWhilteList(m_pathMasterWhileList, filePath)) {
+        // std::filesystem::remove() maps to POSIX unlink() which is synchronous and atomic.
+        // Returns true only when the directory entry has been successfully removed.
+        // No additional polling verification is needed: a true return is a sufficient guarantee
+        // that the file is no longer accessible via this path.
+        const bool removed = std::filesystem::remove(filePath.c_str());
+        if (!removed) {
+            // File does not exist - return NRC 31 (RequestOutOfRange)
+            Log_Warn(m_paraRef.log) << "38 delete: File not found: " << filePath;
+            ack.setError(UDSMessage::UDSErrorDef::UDSNG);
+            ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
+        }
+        else {
+            // File successfully removed
+            Log_Info(m_paraRef.log) << "38 delete: File successfully deleted: " << filePath;
+        }
+        /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
+        p.set_value(ack);
         return f;
     }
-    else if (isInWhilteList(m_pathMasterWhileList, filePath)) {
-        {
-            const bool deleted = std::filesystem::remove(filePath.c_str());
-            if (!deleted) {
-                ack.setError(UDSMessage::UDSErrorDef::UDSNG);
-            }
-        }
-    }
     else {
-        Log_Info(m_paraRef.log) << "the path: " << filePath << "is not in whitelist";
+        Log_Error(m_paraRef.log) << "38 delete: Path not in whitelist: " << filePath;
         ack.setError(UDSMessage::UDSErrorDef::UDSNG);
+        // NRC 31: RequestOutOfRange - path not authorized/in valid range
+        ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
     }
 
     /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
@@ -113,63 +114,15 @@ Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagDeleteHandler::transferExi
     Future<UDS_37_RequestingtoExitDownloadingModeAck> f = p.get_future();
     return f;
 }
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
-void DiagDeleteHandler::slaveFileTransferDeleteRes(Message& msg)
-{
-    STUB;
-    UDS_38_RequestingtoTransferFileAck udsDeleteFileAck{};
-    udsDeleteFileAck.workmode = WorkMode::DeleteFile;
-
-    // coco begin validated: dynamic_cast type guaranteed by registerEventCallback binding; msg.isError() handler placeholder.
-    if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagFileTransferDeleteRes* const diagdeleteFileRes = dynamic_cast<DiagFileTransferDeleteRes*>(&msg);
-        if (diagdeleteFileRes != nullptr) {
-            // coco begin validated: stub getdeleteResult always returns true; delete-failure branch unreachable in UT.
-            if (!diagdeleteFileRes->getdeleteResult()) {
-                udsDeleteFileAck.setError(UDSMessage::UDSErrorDef::UDSNG);
-            }
-            // coco end
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not DiagFileTransferDeleteRes msg";
-        }
-    }
-    else {
-        // ToDo Error handler
-    }
-    // coco end
-    auto pr = safeMapAt(msg.getSeqId());
-    //Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();
-    auto* const p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);  
-    // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
-    if (nullptr != p) {
-        /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
-        p->set_value(udsDeleteFileAck);
-        safeMapErase(msg.getSeqId());
-    }
-    else {
-        // ToDo Error handler
-        Log_Error(m_paraRef.log) << "This error will block the Response";
-    }
-    // coco end
-}
-
 /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
 Bool DiagDeleteHandler::isInWhilteList(const Vector<String>& whiltelist, const String& filePath)
 {
-    Bool isInWhiteList = false;
     for (const auto& validpath : whiltelist) {
-        if (validpath.size() >= filePath.size()) {
-            continue;
-        }
-        const String tmpstr = filePath.substr(0, validpath.size());
-        if (0 == tmpstr.compare(validpath)) {
-            isInWhiteList = true;
-            break;
+        if (0 == validpath.compare(filePath)) {
+            return true;
         }
     }
-    return isInWhiteList;
+    return false;
 }
 
 }  // namespace otaclient
