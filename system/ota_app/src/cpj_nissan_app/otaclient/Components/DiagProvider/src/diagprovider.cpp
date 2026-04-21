@@ -1090,28 +1090,70 @@ Future<RID_C000_StartAck> DiagProvider::diag_RID_C000_Start(const Vector<UInt8>&
     Promise<RID_C000_StartAck> p;
     Future<RID_C000_StartAck> f = p.get_future();
 
-    // Check if SW_PACKAGE_PATH is a valid ZIP file by reading the 4-byte local file header signature.
-    // A ZIP file always starts with: 50 4B 03 04 (PK\x03\x04). No extraction is performed.
     RID_C000_StartAck::IndicatesType indicate{RID_C000_StartAck::IndicatesType::Failure};
-    std::ifstream zipStream(ota_paths::SW_PACKAGE_PATH.c_str(), std::ios::binary);
+    std::ifstream zipStream(ota_paths::SW_PACKAGE_PATH.c_str(), std::ios::binary | std::ios::ate);
     if (zipStream.is_open()) {
+        // --- 1. File size check ---
+        const std::streampos endPos = zipStream.tellg();
+        const UInt64 actualFileSize = (endPos != std::streampos(-1)) ? static_cast<UInt64>(endPos) : 0U;
+        const UInt64 expectedFileSize = OtaPersistence::getFileDownloadedSize(m_paraRef.persistence, static_cast<UInt64>(0));
+        const bool sizeValid = (actualFileSize > 0U) && (expectedFileSize > 0U) && (actualFileSize == expectedFileSize);
+        Log_Debug(m_paraRef.log) << "C000: actualSize=" << actualFileSize
+                                 << ", expectedSize=" << expectedFileSize
+                                 << ", sizeValid=" << sizeValid;
+
+        // --- 2. ZIP magic check (local file header: PK\x03\x04) ---
+        zipStream.seekg(0, std::ios::beg);
         unsigned char magic[4] = {0, 0, 0, 0};
         zipStream.read(reinterpret_cast<char*>(magic), sizeof(magic));
-        const bool isValidZip = (zipStream.gcount() == 4)
-                                && (magic[0] == 0x50U)   // 'P'
-                                && (magic[1] == 0x4BU)   // 'K'
-                                && (magic[2] == 0x03U)
-                                && (magic[3] == 0x04U);
-        zipStream.close();
-        Log_Debug(m_paraRef.log) << "C000: file=" << ota_paths::SW_PACKAGE_PATH
-                                 << " magic=[" << std::hex
+        const bool isValidMagic = (zipStream.gcount() == 4)
+                                  && (magic[0] == 0x50U)   // 'P'
+                                  && (magic[1] == 0x4BU)   // 'K'
+                                  && (magic[2] == 0x03U)
+                                  && (magic[3] == 0x04U);
+        Log_Debug(m_paraRef.log) << "C000: magic=[" << std::hex
                                  << static_cast<UInt32>(magic[0]) << " "
                                  << static_cast<UInt32>(magic[1]) << " "
                                  << static_cast<UInt32>(magic[2]) << " "
                                  << static_cast<UInt32>(magic[3]) << "]"
-                                 << " isValidZip=" << isValidZip;
-        if (isValidZip) {
+                                 << " isValidMagic=" << isValidMagic;
+
+        // --- 3. ZIP End-of-Central-Directory (EOCD) check ---
+        // EOCD signature 50 4B 05 06 must exist in the last 65557 bytes (22-byte min EOCD + 65535-byte max comment).
+        // Searching backward confirms the ZIP is structurally complete (not truncated).
+        bool eocdFound = false;
+        if (actualFileSize >= 22U) {
+            constexpr UInt64 kEocdMaxSearchSize = 65557U;  // 22 + 65535
+            const UInt64 searchSize = std::min(actualFileSize, kEocdMaxSearchSize);
+            zipStream.clear();
+            zipStream.seekg(-static_cast<std::streamoff>(searchSize), std::ios::end);
+            std::vector<unsigned char> tailBuf(static_cast<std::size_t>(searchSize));
+            zipStream.read(reinterpret_cast<char*>(tailBuf.data()), static_cast<std::streamsize>(searchSize));
+            const std::streamsize bytesRead = zipStream.gcount();
+            // Search backward for EOCD signature: 50 4B 05 06
+            for (std::streamsize i = bytesRead - 4; i >= 0; --i) {
+                if (tailBuf[static_cast<std::size_t>(i)]     == 0x50U &&
+                    tailBuf[static_cast<std::size_t>(i) + 1] == 0x4BU &&
+                    tailBuf[static_cast<std::size_t>(i) + 2] == 0x05U &&
+                    tailBuf[static_cast<std::size_t>(i) + 3] == 0x06U) {
+                    eocdFound = true;
+                    break;
+                }
+            }
+        }
+        Log_Debug(m_paraRef.log) << "C000: eocdFound=" << eocdFound;
+
+        zipStream.close();
+
+        if (sizeValid && isValidMagic && eocdFound) {
             indicate = RID_C000_StartAck::IndicatesType::Successful;
+            Log_Info(m_paraRef.log) << "C000: file consistency check PASSED";
+        }
+        else {
+            Log_Error(m_paraRef.log) << "C000: file consistency check FAILED"
+                                     << " sizeValid=" << sizeValid
+                                     << " isValidMagic=" << isValidMagic
+                                     << " eocdFound=" << eocdFound;
         }
     }
     else {
