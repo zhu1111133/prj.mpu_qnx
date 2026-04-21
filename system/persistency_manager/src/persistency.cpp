@@ -262,7 +262,7 @@ namespace Executable
 	{
 
 	public:
-		PersistencyApp(const ara::core::StringView &root_ctx) // PRQA S 2000 # Constructor is defined within class scope and used for object initialization; no impact on design or safety.
+		PersistencyApp(const ara::core::StringView &root_ctx) // PRQA S 2000, 2203 # Constructor is intentionally defined in-class and non-explicit to support ara::core::StringView initialization and implicit conversion at call sites.
 		// Placeholder file for ara::per bring-up; please refer to the note above.
 		{
 			std::cout << "[INFO] PersistencyApp constructor called with context: " << root_ctx.data() << std::endl;
@@ -323,7 +323,7 @@ namespace Executable
 		static_cast<void>(signal); // PRQA S 3242 # Suppress unused parameter warning; signal parameter is required by the signal handler signature but not used in the function body.
 		// PRQA S 3854 ++ # Signal handler accesses shared objects (std::cout and volatile std::atomic stopMain). Justified: stopMain is std::atomic which provides atomic access suitable for signal handlers; std::cout access is acceptable in this placeholder bring-up application for informational shutdown logging.
 		// Placeholder file for ara::per bring-up; please refer to the note above.
-		std::cout << "[INFO] Received signal, shutting down..." << std::endl;
+		std::cout << "[INFO] Received signal, shutting down..." << std::endl; // PRQA S 4632 # Called from noexcept signal handler for best-effort shutdown logging in placeholder bring-up flow; any exception is non-recoverable and handled by process termination policy.
 		Executable::stopMain = true;
 		// PRQA S 3854 --
 	}
