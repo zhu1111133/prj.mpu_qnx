@@ -73,8 +73,8 @@ type pwr_mgmt_t;
 type safety_check_t;
 
 ability iofunc/dup allow { root };
-ability smmu/attach allow { root };
-ability smmu/target allow { root };
+ability smmu/attach allow { root nonroot };
+ability smmu/target allow { root nonroot};
 ability network/privport allow { root };
 ability network/rawsocket allow { root };
 ability network/reuseport allow { root };
