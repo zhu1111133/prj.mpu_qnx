@@ -200,10 +200,7 @@ jobs:
 
           MARKER="<!-- UNIT_TEST_CHECK_COMMENT -->"
           HEADER="### C/C++ Unit Test Status Update"
-          COMMENT_WITH_HEADER="${MARKER}
-${HEADER}
-
-${COMMENT_BODY}"
+          COMMENT_WITH_HEADER=$(printf '%s\n%s\n\n%s' "$MARKER" "$HEADER" "$COMMENT_BODY")
 
           ESCAPED_COMMENT=$(jq -Rs . <<< "$COMMENT_WITH_HEADER")
 
