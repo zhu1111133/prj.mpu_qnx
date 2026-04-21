@@ -30,6 +30,20 @@ else
 	echo "VRTE: startup not found"
 fi
 
+wait_for_if_up() {
+    local iface="$1"
+    local timeout=100
+    local count=0
+    while ! ifconfig "$iface" | grep -q "status: active"; do
+        count=$((count + 1))
+        if [ "$count" -ge "$timeout" ]; then
+            echo "ERROR: $iface not up after $timeout seconds" >&2
+            return 1
+        fi
+    done
+    return 0
+}
+
 # Enable ARP on a specific VLAN interface if present
 enable_vlan_arp() {
     local vlan_id="$1"
@@ -37,11 +51,12 @@ enable_vlan_arp() {
 
     if ifconfig "$vlan_if" > /dev/null 2>&1; then
         # Ensure interface is up before enabling ARP
-        if ! ifconfig "$vlan_if" | grep -q "UP"; then
-            ifconfig "$vlan_if" up
-        fi
-        if ! ifconfig "$vlan_if" arp; then
+        if wait_for_if_up "$vlan_if"; then
+          if ! ifconfig "$vlan_if" arp; then
             echo "WARN: failed to enable ARP on $vlan_if" >&2
+          fi
+        else
+          echo "WARN: VLAN interface $vlan_if not ready" >&2
         fi
     else
         echo "WARN: VLAN interface $vlan_if not found" >&2
@@ -55,7 +70,7 @@ add_arp_entry() {
 	local vlan_id="$3"
 
 	enable_vlan_arp "$vlan_id"
-	arp -d "$ip" > /dev/null 2>&1
+  
 	if arp -s "$ip" "$mac"; then
 		echo "ARP entry added: $ip -> $mac"
 	else
