@@ -803,28 +803,43 @@ int main(int argc, char **argv)
     SMManager::ControllerInstance().SetStateChangeCallback(
         [](const std::string& state, bool in_transition)
         {
-            // Track previous state across calls using a thread-safe atomic.
-            // ControllerSmState is uint8_t-backed so fits in atomic<uint8_t>.
+            // Track previous stable state across calls using a thread-safe atomic.
+            // s_prev is only updated once a transition is complete (in_transition==false)
+            // to avoid the two-call pattern (in_transition=true then false) consuming
+            // the kUnknown->kStartup gate prematurely.
             static std::atomic<std::uint8_t> s_prev{
                 static_cast<std::uint8_t>(ControllerSmState::kUnknown)};
+
+            // Ignore intermediate transition-in-progress callbacks to preserve s_prev
+            // until the state is stable and the notification can actually be sent.
+            if (in_transition)
+            {
+                return;
+            }
 
             const ControllerSmState curr = ParseControllerSmState(state);
             const ControllerSmState prev = static_cast<ControllerSmState>(
                 s_prev.exchange(static_cast<std::uint8_t>(curr),
                                 std::memory_order_acq_rel));
 
-            // Detect Init (kUnknown: not yet seen) -> Running (kStartup: S_Startup
-            // is the SM_CORE operational state per MachineManifest ARXML).
+            // Detect first-ever stable entry into S_Startup (kUnknown -> kStartup).
+            // kUnknown is the initial value before any state has been observed.
+            // S_Startup is the SM_CORE operational state per MachineManifest ARXML.
             if ((prev == ControllerSmState::kUnknown) &&
-                (curr == ControllerSmState::kStartup) &&
-                !in_transition)
+                (curr == ControllerSmState::kStartup))
             {
                 const std::vector<std::uint8_t> running_msg{
                     kStmRunningNotificationByte};
-                if (stm_ipc_send_msg(running_msg) >= 0)
+                const int send_ret = stm_ipc_send_msg(running_msg);
+                if (send_ret >= 0)
                 {
                     printf("[STM-IPC] SM_CORE entered S_Startup (kStartup). "
                            "Running notification (stm_apuSoc0OnRunning_e=2) sent to MCU.\n");
+                }
+                else
+                {
+                    printf("[STM-IPC] ERROR: Failed to send running notification to MCU (ret=%d).\n",
+                           send_ret);
                 }
             }
         });
