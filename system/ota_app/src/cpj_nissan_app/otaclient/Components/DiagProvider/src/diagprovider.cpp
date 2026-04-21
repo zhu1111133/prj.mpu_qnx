@@ -292,6 +292,7 @@ UDS_34_RequestingtoDownloadAck DiagProvider::handlerDiagRequestingtoDownload(con
 
     if (udsdownloadreq.deserialzeMsg(payload)) {
         Log_Debug(m_paraRef.log) << toString(udsdownloadreq);
+        m_TransferRequest = TransferRequest::kService34;
         m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
         if (m_diagHandler) {
             uDS_34_RequestingtoTransferFileAck = m_diagHandler->transferReq(udsdownloadreq).get(); /*PRQA S 0469 ++*/
@@ -321,7 +322,8 @@ UDS_38_RequestingtoTransferFileAck DiagProvider::handlerDiagRequestingtoTransfer
 
     if (udstransfile.deserialzeMsg(payload)) {
         Log_Debug(m_paraRef.log) << toString(udstransfile);
-        
+        m_TransferRequest = TransferRequest::kService38;
+
         switch (static_cast<WorkMode>(udstransfile.workmode)) {
         case WorkMode::AddFile: {
             m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
@@ -774,10 +776,20 @@ Future<DID_F0A1_ResumeFlagAndAddressReadAck> DiagProvider::diagF0A1Read()
         // Get total compressed file size from persistence (set by service 38 at download start)
         const UInt64 compressedFileSize = OtaPersistence::getFileDownloadedSize(m_paraRef.persistence, static_cast<UInt64>(0));
 
-        ack.memoryAddressOrFileInfo = filePosition;
+        // infoField depends on which download service was last used:
+        // - service 38: fixed ASCII "TECU.bin" (8 bytes, byte0='T')
+        // - service 34: memoryAddress from the $34 request
+        if (m_TransferRequest == TransferRequest::kService38) {
+            ack.memoryAddressOrFileInfo = F0A1_TECU_BIN_VAL;
+        }
+        else {
+            ack.memoryAddressOrFileInfo = filePosition;
+        }
         ack.remainedSize = (compressedFileSize > filePosition) ? (compressedFileSize - filePosition) : 0;
 
-        Log_Info(m_paraRef.log) << "F0A1: resumeFlag=1, filePosition=" << filePosition
+        Log_Info(m_paraRef.log) << "F0A1: resumeFlag=1, source=" << static_cast<UInt32>(m_TransferRequest)
+                                << ", memoryAddressOrFileInfo=0x" << std::hex << ack.memoryAddressOrFileInfo << std::dec
+                                << ", filePosition=" << filePosition
                                 << ", compressedFileSize=" << compressedFileSize
                                 << ", remainedSize=" << ack.remainedSize;
     }
