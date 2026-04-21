@@ -44,6 +44,12 @@ namespace diagapp
     // Service identifier for Read DID service
     constexpr std::uint8_t SID_ECU_RESET = 0x11;
 
+    //Service identifier for clear dtc service
+    constexpr uint8_t SID_CLEAR_DTC = 0x14;
+
+    //Service identifier for read dtc service
+    constexpr uint8_t SID_READ_DTC = 0x19;
+
     // subfunction for soft reset
     constexpr std::uint8_t SUBFUNC_SOFT_RESET = 0x03;
 
@@ -53,6 +59,15 @@ namespace diagapp
     // subfunction for hard reset
     constexpr std::uint8_t SUBFUNC_HARD_RESET = 0x01;
 
+    // subfunction for read dtc - Report DTC By Status Mask
+    constexpr uint8_t SUBFUNC_READ_REPORT_DTC_BY_STATUS_MASK = 0x02;
+
+    // subfunction for read dtc - Report DTC Snapshot Record By DTC Number
+    constexpr uint8_t SUBFUNC_READ_REPORT_DTC_SNAPSHOT_RECORD_BY_DTC_NUM = 0x04;
+
+    // subfunction for read dtc - Report Supported DTC
+    constexpr uint8_t SUBFUNC_READ_REPORT_SUPPORTED_DTC = 0x0A; 
+
     // POSITIVE RESPONSE for Read DID
     constexpr std::uint8_t POS_RESP_READ_DID = 0x62;
 
@@ -61,6 +76,12 @@ namespace diagapp
 
     // POSITIVE RESPONSE for ECU Reset
     constexpr std::uint8_t POS_RESP_ECU_RESET = 0x51;
+
+    //POSITIVE RESPONSE for CLEAR DTC
+    constexpr uint8_t POS_RESP_CLEAR_DTC = 0x54;
+
+    //POSITIVE RESPONSE for READ DTC
+    constexpr uint8_t POS_RESP_READ_DTC = 0x59;
 
     // Acknowledgement SID used when sending ACK messages (used by reset handlers)
     constexpr std::uint8_t SID_ACK = 0xA0u;
