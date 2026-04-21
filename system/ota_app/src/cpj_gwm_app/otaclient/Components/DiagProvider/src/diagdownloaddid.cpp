@@ -263,17 +263,15 @@ void DiagDownloadDid::handleSwVersionRead(String& data)
 }
 
 bool execCpCmd(const std::string& src, const std::string& dst) {
-    //std::string cmd = "cp " + src + " " + dst;
-    //int ret = system(cmd.c_str());
-    //// if (ret != 0) Log_Error(m_paraRef.log) << "cp failed: " << src << " -> " << dst;
-    //return ret == 0;
-    
-    // avoid use of system() for better security and reliability, 
-    // use std::filesystem instead (C++17)
     std::error_code ec;
     const bool ok = std::filesystem::copy_file(src, dst, std::filesystem::copy_options::overwrite_existing, ec);
-    // if (!ok) Log_Error(m_paraRef.log) << "copy failed: " << src << " -> " << dst << ", ec=" << ec.message();
     return ok && !ec;
+}
+
+bool deletesrcFile(const std::string& src)/* PRQA S 2642 # Local helper intentionally kept in source file. */
+{
+    int ret = std::remove(src.c_str());/* PRQA S 4117, 5228 # Cleanup call pattern is intentional in this path. */
+    return (ret == 0);
 }
 
 UInt32 getFileSize(const std::string& filePath) {
@@ -641,22 +639,25 @@ case DID_SW_VERSION_gwm: {
                 Log_Info(m_paraRef.log) << "Start() DID_LOGFILE_INFORMATION 1";
 
                 Vector<SingleLogFileInfo> logFiles = {
-                    // otaclient.log:151KB=154624 bytes
-                    {0x2A2F, 0x00000000,0, "otaclien.log", 0x2F2A},
-                    // pkg_manager.log:30KB=30720 bytes
-                    {0x2A2F, 0x00010000,0, "pkg_manage.log", 0x2F2A},
-                    // vpkg_manager.log:34KB=34816 bytes
-                    {0x2A2F, 0x00020000,0, "vpkg_manage.log", 0x2F2A}
+                    // otaclient.log
+                    {0x2A2F, 0x00000000,0, "gwmotaclient.log", 0x2F2A},
+                    // pkg_manager.log
+                    {0x2A2F, 0x00010000,0, "gpkg_manager.log", 0x2F2A},
+                    // vpkg_manager.log
+                    {0x2A2F, 0x00020000,0, "vpkg_manager.log", 0x2F2A},
+                    {0x2A2F, 0x00030000,0, "gwmota_rb_dm.log", 0x2F2A}
                 };
                 Vector<std::string> log1Paths = {
                     "/ota/bsw/log/otaclient.log1",
                     "/ota/bsw/log/pkg_manager.log1",
-                    "/ota/bsw/log/vpkg_manager.log1"
+                    "/ota/bsw/log/vpkg_manager.log1",
+                    "/ota/bsw/log/rb_dm.log1"
                 };
                 execCpCmd("/ota/bsw/log/otaclient.log", log1Paths[0]);
                 execCpCmd("/ota/bsw/log/pkg_manager.log", log1Paths[1]);
                 execCpCmd("/ota/bsw/log/vpkg_manager.log", log1Paths[2]);
-
+                execCpCmd("/ota/bsw/log/rb_dm.log", log1Paths[3]);
+                deletesrcFile("/ota/bsw/log/rb_dm.log");// rm rb_dm.log after upload
                 for (size_t i = 0; i < logFiles.size(); ++i) {
                     UInt32 actualSize = getFileSize(log1Paths[i]);
                     if (actualSize > 0) {

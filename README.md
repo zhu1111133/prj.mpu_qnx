@@ -80,6 +80,7 @@ No further changes in hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin and hbbin/m
 ```sh
 git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/enable_bosch_adapter.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/provide_cpj_nissan.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/add_calibration_lib_build.patch --whitespace=nowarn
 
 ```
 ## Arch patches
