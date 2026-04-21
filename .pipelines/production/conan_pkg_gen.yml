@@ -5,7 +5,7 @@
 #  Trigger  : Manual only
 #  Flow     :
 #    Stage 1 — SW Build      : ./build.sh -P <customer>
-#    Stage 2 — Conan Package : make_sdk_package.sh (conan1 / conan2 / both)
+#    Stage 2 — Conan Package : make_sdk_package.sh <SDK_VERSION>_conan1/2
 #    Stage 3 — Conan Upload  : conan upload → Artifactory mpc4-develop
 #
 #=================================================================================
@@ -61,6 +61,16 @@ parameters:
       - cpj_nissan
       - ppj_fvg4
 
+  # ── SDK version — passed to make_sdk_package.sh as $1 ───────────────────
+  # The _conan1 / _conan2 suffix is automatically appended per stage.
+  # Example: entering "0.8.0.trim_1.2.0" results in:
+  #   Conan 1 → make_sdk_package.sh 0.8.0.trim_1.2.0_conan1
+  #   Conan 2 → make_sdk_package.sh 0.8.0.trim_1.2.0_conan2
+  - name: SDK_VERSION
+    displayName: "SDK Version (without _conan1/_conan2 suffix)"
+    type: string
+    default: "0.8.0.trim_1.2.0"
+
   # ── Conan version ────────────────────────────────────────────────────────
   - name: CONAN_VERSION
     displayName: "Conan Version"
@@ -100,7 +110,8 @@ stages:
           - script: |
               echo "================================================"
               echo " SW Build"
-              echo " Customer : ${{ parameters.CUSTOMER }}"
+              echo " Customer    : ${{ parameters.CUSTOMER }}"
+              echo " SDK Version : ${{ parameters.SDK_VERSION }}"
               echo "================================================"
               chmod +x ./build.sh
               ./build.sh -P ${{ parameters.CUSTOMER }}
@@ -110,12 +121,20 @@ stages:
               ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
 
   # =========================================================================
-  # STAGE 2 — Conan Package Creation
+  # STAGE 2a — Conan 1 Package Creation
+  #
+  # Passes SDK_VERSION with _conan1 suffix as first arg to make_sdk_package.sh
+  # Script does:
+  #   SDK_VERSION="${1:-0.8.0.trim_1.2.0_conan1}"
+  #   export SDK_VERSION
+  #   conan install ... -e SDK_VERSION="${SDK_VERSION}" ...   ← Conan 1 -e flag
+  #   conan package / conan export-pkg
+  # conanfile_sdk.py reads: os.environ.get("SDK_VERSION", "0.8.0.trim_1.2.0_conan1")
   # =========================================================================
 
   # ── Conan 1 ──────────────────────────────────────────────────────────────
   - stage: Conan1_Package
-    displayName: "Stage 2a — Conan 1 Package"
+    displayName: "Stage 2a — Conan 1 Package (${{ parameters.SDK_VERSION }}_conan1)"
     dependsOn: SW_Build
     condition: |
       and(
@@ -127,7 +146,7 @@ stages:
       )
     jobs:
       - job: Create_Conan1_Package
-        displayName: "conan1/make_sdk_package.sh"
+        displayName: "conan1/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan1"
         container: default_image
         pool: $(default_pool)
         steps:
@@ -137,10 +156,11 @@ stages:
           - script: |
               echo "================================================"
               echo " Conan 1 — Package Creation"
-              echo " Script : $(sdk_tools_root)/conan1/make_sdk_package.sh"
+              echo " SDK Version : ${{ parameters.SDK_VERSION }}_conan1"
+              echo " Script      : $(sdk_tools_root)/conan1/make_sdk_package.sh"
               echo "================================================"
 
-              # Activate Conan 1 virtualenv (not the container default)
+              # Activate Conan 1 virtualenv — not the container default
               source /opt/python/conan1/bin/activate
 
               echo "Conan version: $(conan --version)"
@@ -152,14 +172,16 @@ stages:
                 conan user -r $(remote_name) ${USER}@bosch.com
               fi
 
-              # Run the existing script — creates package in local conan cache
+              # Pass SDK version as first argument ($1) to the script.
+              # Inside the script: SDK_VERSION="${1:-0.8.0.trim_1.2.0_conan1}"
+              # The script exports it and passes via -e flag to conan install.
               chmod +x $(sdk_tools_root)/conan1/make_sdk_package.sh
-              $(sdk_tools_root)/conan1/make_sdk_package.sh
+              $(sdk_tools_root)/conan1/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan1
 
               echo "--- Packages in cache ---"
               conan search j6bsdk
 
-              # Capture package reference for upload stage
+              # Capture full package reference for upload stage
               PKG_REF=$(conan search j6bsdk --raw 2>/dev/null | head -1 | tr -d '[:space:]')
               echo "Package reference: ${PKG_REF}"
               echo "##vso[task.setvariable variable=CONAN1_PKG_REF;isOutput=true]${PKG_REF}"
@@ -170,9 +192,19 @@ stages:
             env:
               CONAN_USER_HOME: $(Pipeline.Workspace)/.conan1
 
-  # ── Conan 2 ──────────────────────────────────────────────────────────────
+  # =========================================================================
+  # STAGE 2b — Conan 2 Package Creation
+  #
+  # Passes SDK_VERSION with _conan2 suffix as first arg to make_sdk_package.sh
+  # Script does:
+  #   SDK_VERSION="${1:-0.8.0.trim_1.2.0_conan2}"
+  #   export SDK_VERSION                    ← Conan 2 inherits from shell env
+  #   conan install ...                     ← no -e flag needed in Conan 2
+  #   conan export-pkg
+  # conanfile_sdk.py reads: os.environ.get("SDK_VERSION", "0.8.0.trim_1.2.0_conan2")
+  # =========================================================================
   - stage: Conan2_Package
-    displayName: "Stage 2b — Conan 2 Package"
+    displayName: "Stage 2b — Conan 2 Package (${{ parameters.SDK_VERSION }}_conan2)"
     dependsOn: SW_Build
     condition: |
       and(
@@ -184,7 +216,7 @@ stages:
       )
     jobs:
       - job: Create_Conan2_Package
-        displayName: "conan2/make_sdk_package.sh"
+        displayName: "conan2/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan2"
         container: default_image
         pool: $(default_pool)
         steps:
@@ -194,28 +226,32 @@ stages:
           - script: |
               echo "================================================"
               echo " Conan 2 — Package Creation"
-              echo " Script : $(sdk_tools_root)/conan2/make_sdk_package.sh"
+              echo " SDK Version : ${{ parameters.SDK_VERSION }}_conan2"
+              echo " Script      : $(sdk_tools_root)/conan2/make_sdk_package.sh"
               echo " (Conan 2 is the container default)"
               echo "================================================"
 
               echo "Conan version: $(conan --version)"
 
               # Add remote if missing
-              # Note: Conan 2 uses 'remote login' not 'user'
+              # Conan 2 uses 'remote login' not 'user'
               if ! conan remote list | grep -q "$(remote_name)"; then
                 echo "Adding remote: $(remote_name)"
                 conan remote add $(remote_name) $(artifactory_conan_url)
                 conan remote login $(remote_name) ${USER}@bosch.com
               fi
 
-              # Run the existing script — creates package in local conan cache
+              # Pass SDK version as first argument ($1) to the script.
+              # Inside the script: SDK_VERSION="${1:-0.8.0.trim_1.2.0_conan2}"
+              # The script exports it — Conan 2 inherits from shell env automatically.
+              # No -e flag needed unlike Conan 1.
               chmod +x $(sdk_tools_root)/conan2/make_sdk_package.sh
-              $(sdk_tools_root)/conan2/make_sdk_package.sh
+              $(sdk_tools_root)/conan2/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan2
 
               echo "--- Packages in cache ---"
               conan search j6bsdk
 
-              # Capture package reference for upload stage
+              # Capture full package reference for upload stage
               PKG_REF=$(conan list j6bsdk --format=text 2>/dev/null | grep "j6bsdk" | head -1 | tr -d '[:space:]')
               echo "Package reference: ${PKG_REF}"
               echo "##vso[task.setvariable variable=CONAN2_PKG_REF;isOutput=true]${PKG_REF}"
@@ -225,7 +261,8 @@ stages:
               CONAN_HOME: $(Pipeline.Workspace)/.conan2
 
   # =========================================================================
-  # STAGE 3 — Conan Upload to Artifactory
+  # STAGE 3a — Upload Conan 1 to Artifactory
+  # Conan 1: conan upload --all (uploads recipe + all binaries)
   # =========================================================================
 
   # ── Upload Conan 1 ────────────────────────────────────────────────────────
@@ -258,7 +295,7 @@ stages:
 
               source /opt/python/conan1/bin/activate
 
-              # Authenticate
+              # Authenticate with technical user token
               conan user -r $(remote_name) \
                 -p $(technical-user-token-bdc-artifactory-02) \
                 ${USER}@bosch.com
@@ -272,7 +309,10 @@ stages:
             env:
               CONAN_USER_HOME: $(Pipeline.Workspace)/.conan1
 
-  # ── Upload Conan 2 ────────────────────────────────────────────────────────
+  # =========================================================================
+  # STAGE 3b — Upload Conan 2 to Artifactory
+  # Conan 2: no --all flag, uses remote login for auth
+  # =========================================================================
   - stage: Upload_Conan2
     displayName: "Stage 3b — Upload Conan 2 → Artifactory"
     dependsOn: Conan2_Package
@@ -300,7 +340,7 @@ stages:
               echo " Package ref : $(CONAN2_PKG_REF)"
               echo "================================================"
 
-              # Authenticate (Conan 2 uses remote login)
+              # Authenticate — Conan 2 uses remote login not user
               conan remote login $(remote_name) ${USER}@bosch.com \
                 --password $(technical-user-token-bdc-artifactory-02)
 
