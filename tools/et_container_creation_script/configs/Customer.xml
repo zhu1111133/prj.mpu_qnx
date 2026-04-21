@@ -33,7 +33,7 @@
     </INFO>
   </PROJECT_DATA>
     <SECURITY>
-        <HSM_BOOT>TRUE</HSM_BOOT>					<!-- TO BE MODIFIED ACCORDING CUSTOMER --> 
+        <HSM_BOOT>FALSE</HSM_BOOT>					<!-- TO BE MODIFIED ACCORDING CUSTOMER --> 
         <SLOT_ID> </SLOT_ID>			            <!-- WILL BE PROVIDED BY MPC4 SECURITY TEAM -->
     </SECURITY>
   <FILES>
@@ -47,7 +47,7 @@
   <COM_BUS_INFO>
         <TSW>
         <BUS_TYPE comment="Supported: CAN">CAN</BUS_TYPE>
-        <BUS_CHANNEL comment="Chassis=3">3</BUS_CHANNEL>		<!-- Do not modify: Flashing is done via Chassis CAN for all projects -->
+        <BUS_CHANNEL comment="Chassis=3">5</BUS_CHANNEL>		<!-- Do not modify: Flashing is done via Chassis CAN for all projects -->
         </TSW>
         <CSW>
         <BUS_TYPE comment="Supported: CAN, BR">BR</BUS_TYPE>							<!-- TO BE MODIFIED ACCORDING CUSTOMER (Diagnostics-Channel) -->
