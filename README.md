@@ -6,6 +6,27 @@ Refer below link for WSL2 setup and Linux configuration,
 
 [Setup_Development_environment](https://inside-docupedia.bosch.com/confluence2/spaces/MPC4/pages/766664427/Onboarding#Onboarding-%F0%9F%8C%B1Developmentenvironment)
 
+# prj_mpu_qnx
+
+## Documentation
+This section provides an overview of documentation for platform and customer projects:
+
+**Customer Variants:**
+| Project  | Documentation                                                                                      |
+|----------|----------------------------------------------------------------------------------------------------|
+| Nissan   | [🔗 Link](https://mpc4.xc.justdocs.bosch.tech/mpc4-mpu-qnx/customers/cpj_nissan/latest/)          |
+| MSIL     | [🔗 Link](https://mpc4.xc.justdocs.bosch.tech/mpc4-mpu-qnx/customers/cpj_msil/latest/)            |
+| Isuzu    | [🔗 Link](https://mpc4.xc.justdocs.bosch.tech/mpc4-mpu-qnx/customers/cpj_isuzu/latest/)           |
+| Chery    | [🔗 Link](https://mpc4.xc.justdocs.bosch.tech/mpc4-mpu-qnx/customers/cpj_chery/latest/)           |
+| GWM      | [🔗 Link](https://mpc4.xc.justdocs.bosch.tech/mpc4-mpu-qnx/customers/cpj_gwm/latest/)             |
+| Jetour   | [🔗 Link](https://mpc4.xc.justdocs.bosch.tech/mpc4-mpu-qnx/customers/cpj_jetour/latest/)          |
+| BYD      | [🔗 Link](https://mpc4.xc.justdocs.bosch.tech/mpc4-mpu-qnx/customers/cpj_byd/latest/)             |
+
+**Direct Variant:**
+| Project    | Documentation                                                                              |
+|------------|--------------------------------------------------------------------------------------------|
+| PPJ FVG4   | [🔗 Link](https://mpc4.xc.justdocs.bosch.tech/mpc4-mpu-qnx/ppj_fvg4/latest/)             |
+
 
 Preparing chipcode/j6b_sdk
 ==========================
