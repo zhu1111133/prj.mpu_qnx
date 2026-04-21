@@ -34,6 +34,22 @@ public:
         ara::diag::CancellationHandler cancellation_handler) override;
 };
 
+class GwmReadWrite : public ara::diag::GenericDataIdentifier {
+public:
+     GwmReadWrite(const ara::core::StringView& root_ctx);
+    
+    ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> Read(
+        std::uint16_t data_identifier,
+        const ara::diag::MetaInfo& meta_info,
+        ara::diag::CancellationHandler cancellation_handler) override;
+
+    ara::core::Future<void> Write(
+        std::uint16_t data_identifier,
+        ara::core::Span<const std::uint8_t> request_data,
+        const ara::diag::MetaInfo& meta_info,
+        ara::diag::CancellationHandler cancellation_handler) override;
+};
+
 //ETH Device Master/Slave status read
 // bool Read_ETH_Device_Status();
 
