@@ -21,3 +21,63 @@ if [ -f /opt/vrte/etc/startup.sh ]; then
 else
 	echo "VRTE: startup not found"
 fi
+
+# Enable ARP on a specific VLAN interface if present
+enable_vlan_arp() {
+    local vlan_id="$1"
+    local vlan_if="vlan${vlan_id}"
+
+    if ifconfig "$vlan_if" > /dev/null 2>&1; then
+        # Ensure interface is up before enabling ARP
+        if ! ifconfig "$vlan_if" | grep -q "UP"; then
+            ifconfig "$vlan_if" up
+        fi
+        if ! ifconfig "$vlan_if" arp; then
+            echo "WARN: failed to enable ARP on $vlan_if" >&2
+        fi
+    else
+        echo "WARN: VLAN interface $vlan_if not found" >&2
+    fi
+}
+
+# Helper function to add static ARP entry
+add_arp_entry() {
+	local ip="$1"
+	local mac="$2"
+	local vlan_id="$3"
+
+	enable_vlan_arp "$vlan_id"
+	arp -d "$ip" > /dev/null 2>&1
+	if arp -s "$ip" "$mac"; then
+		echo "ARP entry added: $ip -> $mac"
+	else
+		echo "ERROR: failed to add ARP entry for $ip -> $mac" >&2
+	fi
+}
+
+# ARP setup based on project variant
+buildinfo_file="/opt/buildinfo.txt"
+if [ ! -r "$buildinfo_file" ]; then
+	echo "ERROR: cannot read $buildinfo_file" >&2
+else
+	customer=$(grep '^CUSTOMER=' "$buildinfo_file" | cut -d= -f2)
+	case "$customer" in
+		pk2c)
+			echo "Setting up ARP entries for variant $customer"
+			add_arp_entry "192.168.12.1"  "AA:BB:CC:DD:00:01" "120"
+			add_arp_entry "192.168.18.1" "AA:BB:CC:DD:00:01" "180"
+			add_arp_entry "172.31.11.4"  "AA:BB:CC:DD:00:04" "110"
+			add_arp_entry "172.31.11.10" "AA:BB:CC:DD:00:10" "110"
+			add_arp_entry "172.31.14.4"  "AA:BB:CC:DD:00:04" "140"
+			;;
+		l42p)
+			echo "Setting up ARP entries for variant $customer"
+			add_arp_entry "172.31.18.4"  "AA:BB:CC:DD:00:04" "180"
+			add_arp_entry "172.31.11.10" "AA:BB:CC:DD:00:10" "110"
+			add_arp_entry "172.31.14.4"  "AA:BB:CC:DD:00:04" "140"
+			;;
+		*)
+			echo "ERROR: unsupported customer variant: $customer" >&2
+			;;
+	esac
+fi
