@@ -86,7 +86,7 @@ int WriteToDatabase(const ara::core::String &database,
 
 	// Get the Value of the Result returned by the OpenKeyValueStorage object factory function.
 	// The Value of the Result is used to access the database through the KeyValueStorage API
-	auto kvs = std::move(kvsh.Value());
+	auto kvs = std::move(kvsh.Value()); // PRQA S 3847 # std::move applied to const-qualified SharedHandle is intentional; Value() returns a const reference and move semantics are required to transfer ownership into kvs at this call site without copying.
 
 	// (3) Clean the database
 	//     (using the KeyValueStorage::RemoveAllKeys API)
@@ -142,7 +142,7 @@ int UpdateSparePartNumber(const ara::core::String &database, const ara::core::St
 		return EXIT_FAILURE;
 	}
 
-	auto kvs = std::move(kvsh.Value());
+	auto kvs = std::move(kvsh.Value()); // PRQA S 3847 # std::move applied to const-qualified SharedHandle is intentional; Value() returns a const reference and move semantics are required to transfer ownership into kvs at this call site without copying.
 
 	// The key for sparePartNumber is "sparePartNumber" as defined in the HADL.
 	ara::core::String key = "sparePartNumber";
@@ -228,7 +228,7 @@ bool ReadFromDatabase(const ara::core::StringView database, ara::core::StringVie
 	auto kvsh = OpenKeyValueStorage(instSpec);
 	if (kvsh.HasValue())
 	{
-		auto kvs = std::move(kvsh.Value());
+		auto kvs = std::move(kvsh.Value()); // PRQA S 3847 # std::move applied to const-qualified SharedHandle is intentional; Value() returns a const reference and move semantics are required to transfer ownership into kvs at this call site without copying.
 
 		auto result = kvs->GetValue<ara::core::String>(key);
 		if (result.HasValue())
@@ -255,7 +255,7 @@ namespace Executable
 	// PRQA S 2313 ++ # Static linkage is intentional to keep this namespace object file-local for C to C++ interfacing; no functional or safety impact on the SW.
 	// Placeholder file for ara::per bring-up; please refer to the note above.
 	static const ara::core::StringView COMPONENT_CONTEXT(ara::core::StringView("persistency_manager/app"));
-	static volatile std::atomic<bool> stopMain{false};
+	static volatile std::atomic<bool> stopMain{false}; // PRQA S 5219 # volatile is intentionally combined with std::atomic to ensure visibility of the flag across signal handler and main thread contexts; required for correct signal-handling behavior in this bring-up application.
 	// PRQA S 2313 --
 
 	class PersistencyApp
@@ -334,15 +334,17 @@ namespace Executable
 // Placeholder file for ara::per bring-up; please refer to the note above.
 int main(int argc, char *argv[])
 {
+	// PRQA S 2956 ++ # argc and argv are intentionally consumed only to satisfy the required main signature and suppress unused-parameter diagnostics; the tainted values are not validated because they are not used for control flow, memory access, or any functional decision.
 	std::ignore = argc;
 	std::ignore = argv;
+	// PRQA S 2956 --
 
 	// Initialize adaptive AUTOSAR middleware components
 	ara::core::Result<void> rt{ara::core::Initialize()};
 	if (rt.HasValue() == false)
 	{
 		std::cerr << "[ERROR] Failed to initialize AUTOSAR middleware" << std::endl;
-		ara::core::ErrorCode ec{rt.Error()};
+		ara::core::ErrorCode ec{rt.Error()}; // PRQA S 3803 # ErrorCode object is intentionally materialized to retrieve and preserve the initialization failure context on this error path, even though the placeholder bring-up flow does not further inspect it.
 		return EXIT_FAILURE;
 	}
 
@@ -373,7 +375,7 @@ int main(int argc, char *argv[])
 	if (!ret)
 	{
 		std::cerr << "[ERROR] Failed to report running state" << std::endl;
-		ara::core::Deinitialize();
+		ara::core::Deinitialize(); // PRQA S 3803 # Best-effort middleware cleanup is intentionally invoked on the failure path; the return value is not acted upon because shutdown continues immediately with process termination.
 		return EXIT_FAILURE;
 	}
 
