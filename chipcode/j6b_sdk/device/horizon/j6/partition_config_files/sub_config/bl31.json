@@ -1,0 +1,16 @@
+{
+	"bl31_common": {
+		"components":["${TARGET_DEPLOY_DIR}/bl31/bl31.img.bin:2m"],
+		"pre_cmd": [
+			"mk_hb_img.py ${TARGET_DEPLOY_DIR}/bl31/bl31.bin ${TARGET_DEPLOY_DIR}/bl31/bl31.img.bin ${PART_COMMON_HEADER_PRIV_KEY} 0xA0100000 1 ${PART_COMMON_HEADER_PUB_KEY} 0 0 3 BL31"
+		],
+		"fs_type": null,
+		"medium": "emmc",
+		"load_addr": "0xA0100000",
+		"ota_update_mode": "image",
+		"ota_is_update": true,
+		"part_type": "AB",
+		"magic": "BL31",
+		"size": "2m"
+	}
+}

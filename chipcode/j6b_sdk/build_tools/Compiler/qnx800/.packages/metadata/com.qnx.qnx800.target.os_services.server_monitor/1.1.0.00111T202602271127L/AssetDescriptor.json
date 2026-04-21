@@ -1,0 +1,66 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.os_services.server_monitor/1.1.0.00111T202602271127L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1309",
+      "digestSHA512": "fQVCBjsdrUGsQ+NNSiB7gXjFwCFx52785Y4NcNKga4DkI/CvspgNi0PijvfQqsZOjTqhqtWKGp027BN568eFeg=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.os_services.server_monitor/1.1.0.00111T202602271127L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "206",
+      "digestSHA512": "tHY1Hffn0q6ovrTQwCDqmXOKQHNIpvh7gDS92knk5L07IN596Tp5hsyCZMtOQdVGh5CFQnfVlJQejI6FUru1vQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/server-monitor.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "74200",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "epPyvZ0T8Xx3yPQClZvVTXh6oa4koEMXFOprQTxJN0n+jGyGylU/IGQxGSvBXr+AY4lQy7nbsBo7rU5hnTeW/w=="
+    },
+    {
+      "name": "target/qnx/x86_64/sbin/server-monitor",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "27880",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "KvEZOGAgcCkRQRMr3DNQZb7pyPZ2grhns27wAeLexLw/YE6BtOTotv10iYxR5GculCzbCWoTGoZq7Fb3XECJqQ==",
+      "buildID": "5feb2a71bc11f41fe9a9e888c6675b92",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/server-monitor.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "75936",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "CVZ9SjNEaxHhNV2YGLEZU7BVRYZgI910LiEOAiEcifu4kYFphWdMK2xoi0Ny1S14k5XA+8Q7pYB7aBf/JvQ/bQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/sbin/server-monitor",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "28784",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "j65KoCL+gQVDO6Yy8E+6zzv9Zm+ggjfyvy29t4wyPfCuGxIJGj9FAS9KoRoEj1IAutxHOcYgAjG1MR6iK4BALg==",
+      "buildID": "e306e73e1571e0a9c431c99b84632ae3",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.os_services.server_monitor/1.1.0.00111T202602271127L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "5826",
+      "digestSHA512": "Lp27wZrNG91536pX6HlT1IRnhb4OtZcCEQB3S5iVFPykeii1oiTOBrxxxeC/PzqGvuOHONGyVkAaN4YcWtXoUA=="
+    }
+  ]
+}

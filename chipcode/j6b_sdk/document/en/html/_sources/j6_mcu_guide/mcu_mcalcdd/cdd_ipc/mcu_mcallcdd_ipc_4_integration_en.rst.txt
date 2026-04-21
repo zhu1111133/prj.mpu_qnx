@@ -1,0 +1,447 @@
+Integration Guide
+=====================================================================
+
+MCU IPC_ShmCfgInstances0 - Ipc_ShmCfgInstances10 are open to users and configurable via EB tools. Other instances are used by MCU system services and not open to users. Modifications to related code are required if users want to use these reserved instances.
+
++-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
+|   MCU ipc instance      | EB configurable |      Using modules   |               Interrupt Handling Function                |    Opposite end    |
++=========================+=================+======================+==========================================================+====================+
+| Ipc_ShmCfgInstances0-10 |        Yes      |          User        | ISR(Ipc_CpuIpc0Ch0-10Isr):Ipc_Driver_CpuIpc0Ch0-10Isr()  | acore instance0-10 |
++-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
+| Ipc_PrivShmCfgInstance0 |        No       |        Crypto        |  ISR(Ipc_HsmIpc1Ch4Isr): Ipc_Driver_HSMIpc1Ch4Isr()      |         HSM        |
++-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
+| Ipc_PrivShmCfgInstance1 |        No       |       HSM Diag       |  ISR(Ipc_HsmIpc1Ch5Isr): Ipc_Driver_HSMIpc1Ch5Isr()      |         HSM        |
++-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
+| Ipc_PrivShmCfgInstance2 |        No       |         Ota          |  ISR(Ipc_CpuIpc0Ch11Isr): Ipc_Driver_CpuIpc0Ch11()       |  acore ota         |
++-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
+| Ipc_PrivShmCfgInstance3 |        No       |         QGA          |  ISR(Ipc_CpuIpc0Ch12Isr): Ipc_Driver_CpuIpc0Ch12()       |  acore qga         |
++-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
+| Ipc_PrivShmCfgInstance4 |        No       |       Safetylib      |  ISR(Ipc_CpuIpc0Ch13Isr): Ipc_Driver_CpuIpc0Ch13()       |  acore stl         |
++-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
+| Ipc_PrivShmCfgInstance5 |        No       |       Safetylib      |  ISR(Ipc_CpuIpc0Ch14Isr): Ipc_Driver_CpuIpc0Ch14()       |  acore stl         |
++-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
+|      Housekeeping       |        No       |      Housekeeping    |  ISR(Ipc_CpuIpc1Ch0Isr): Housekeeping_IrqHandler()       | acore Housekeeping |
++-------------------------+-----------------+----------------------+----------------------------------------------------------+--------------------+
+
+
+
+EB Configuration
+---------------------------------------------------------------------
+Each channel's bufnum cannot exceed 8, and buffer size cannot exceed 32K.
+
+Example: IpcGeneral
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Enable or disable corresponding functions in the IPC driver by selecting options in IpcGeneral.
+
+.. image:: media_en/IpcGeneral_J6b.png
+    :align: center
+
+* Ipc Development Error Detection : Indicates whether to enable DET error reporting
+* IpcMuticoreReceiveEn : Indicates whether to enable multi-core support
+* IpcStaticEn : Indicates whether to enable IPC statistics
+* Provide Ipc VersionInfo Api : Indicates whether to provide version query interface
+
+Example: IpcInstance
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Set various parameters in IpcInstance to determine the functionality of the current instance.
+
+.. image:: media_en/IpcInstance_General_J6b.png
+    :align: center
+
+.. image:: media_en/IpcInstance_Detail_J6b.png
+    :align: center
+
+Configure "Use Receive Irq", "Async Send" etc. in IpcInstance based on requirements.
+
+* HardwareId : Hardware channel number used by the instance
+* Instance usage : Label for user to note instance purpose
+* Use Receive Irq: Indicates whether to use interrupts.
+* Async Send: Indicates whether to send asynchronously.
+* ReceiveCoreid : In multi-core scenarios, indicates the core ID of this instance
+* TotalBufNum : Number of buffers consumed, automatically calculated based on user buf num configuration
+* TotalBufMemSize : Size of data area consumed, automatically calculated based on user buf configuration
+
+Example: IpcChannel
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Set various parameters in IpcChannel to determine the functionality of the current channel.
+
+.. image:: media_en/IpcChannel_General_J6b.png
+    :align: center
+
+.. image:: media_en/IpcChannel_Detail_J6b.png
+    :align: center
+
+Configure "Receive Callback", "BufNum", "BufSize" etc. in IpcChannel based on requirements.
+
+* ChannelID: Channel ID number
+* PoolNum: Memory pool count, fixed at 1
+* Receive Callback: Receive callback function
+* Receive Callback Argument: Custom parameter for receive callback function
+* Mailbox send Error Callback: Send failure callback function
+* Send Error Callback Argument: Custom parameter for send failure callback function
+* BufNum: Buffer count, must match ACore configuration
+* BufSize: Buffer size, must match ACore configuration
+* ChanBufMemSize: Data area size consumed by channel, calculated based on Buf num and Buf Size
+
+
+Initialization and Scheduling
+---------------------------------------------------------------------
+Each IPC instance is initialized by its application. IPC initialization function must be called after DMA module initialization.
+The IPC module has no functions that require scheduling.
+
+Sequence Diagrams
+---------------------------------------------------------------------
+The following diagrams show the sequence for sending and receiving data using IPC.
+
+Sending Data with Poll Receive
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media_en/Ipc_Poll_Recv_j6b.png
+    :align: center
+
+Sending Data with Interrupt Receive
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media_en/Ipc_irq_recv_j6b.png
+    :align: center
+
+
+Memory Mapping
+---------------------------------------------------------------------
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+|             Section name              |  Type of section   |                                                Description                                                     |     |
++=======================================+====================+================================================================================================================+=====+
+| Ipc_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration Data | Start of Memory Section for Config Data                                                                        |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration Data | End of Memory Section for Config Data                                                                          |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_START_SEC_CODE                    | Code               | Start of memory Section for Code                                                                               |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_STOP_SEC_CODE                     | Code               | End of memory Section for Code                                                                                 |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_START_SEC_VAR_CLEARED_UNSPECIFIED | Variable           | Used for variables, structures, arrays. These variables are initialized with zero after every reset.           |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_STOP_SEC_VAR_CLEARED_UNSPECIFIED  | Variable           | End of above section.                                                                                          |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_START_SEC_VAR_CONST_UNSPECIFIED   | Constant           | Start of Memory Section for Constant Data                                                                      |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_STOP_SEC_VAR_CONST_UNSPECIFIED    | Constant           | End of Memory Section for Constant Data                                                                        |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_START_SEC_VAR_INIT_UNSPECIFIED    | Variable           | Used for variables, structures, arrays. These variables are initialized with certain values after every reset. |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_STOP_SEC_VAR_INIT_UNSPECIFIED     | Variable           | End of above section.                                                                                          |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_START_SEC_MDMA_UNSPECIFIED        | Variable           | Used for MDMA default buf                                                                                      |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+| Ipc_STOP_SEC_MDMA_UNSPECIFIED         | Variable           | End of above section.                                                                                          |     |
++---------------------------------------+--------------------+----------------------------------------------------------------------------------------------------------------+-----+
+
+
+
+Multi-core Support
+---------------------------------------------------------------------
+Limitations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* All three cores support IPC transmission/reception
+
+* IPC transmission is active and doesn't require interrupts
+
+* IPC reception is passive and requires binding IPC interrupts to corresponding cores
+
+EB Multi-core Configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Enable IpcMdmaMuticoreReceiveEn
+
+.. image:: media_en/Ipc_Muticore_J6b_0.png
+    :align: center
+
+* Configure core for instances:
+
+.. image:: media_en/Ipc_Muticore_J6b_1.png
+    :align: center
+
+IPC Interrupt Core Binding
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Bind instance's IPC interrupt to its configured core.
+
+Critical Section Protection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Primarily protects ACore power-down flags. Example implementation:
+
+.. code:: c
+
+    void SchM_Enter_Ipc_ExclusiveZone_00(void)
+    {
+        OsHal_SuspendAllInterrupts();
+    }
+
+
+IPC Buffer Management
+---------------------------------------------------------------------
+Data Structures
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Buffers are managed through BufHandler and BufRing:
+
+    BufHandler represents a single buffer
+
+    BufRing manages groups of buffers
+
+.. image:: media_en/Ipc_Append0.png
+    :align: center
+
+BufHandler structure:
+
+.. code:: c
+
+    typedef struct {
+        uint16 PoolId;    /* Memory pool ID */
+        uint16 BufId;     /* Buffer ID within pool */
+        uint32 DataSize;  /* Data size in buffer */
+    } Ipc_ShmBufHandlerType;
+
+Ring structure:
+
+  * Front == Rear indicates empty ring
+
+  * Front + 1 % size == Rear indicates full ring
+
+  * Push operation modifies Front, pop operation modifies Rear
+
+.. code:: c
+
+    typedef struct {
+        volatile uint32 Front; /**< Front index */
+        volatile uint32 Rear;  /**< Rear index */
+    } Ipc_RingType;
+
+Each IPC channel has two buffer ring types:
+
+.. image:: media_en/Ipc_Append1.png
+    :align: center
+
+**Pool Buffer Ring:** 
+    Manages idle buffers in the channel. Sender pops free buffer before transmission; receiver pushes buffer back after release.
+
+**Channel Buffer Ring:** 
+    Manages buffers in transmission. Sender: pops buffer from Pool Ring → pushes to Channel Ring → notifies receiver via mailbox. Receiver: pops from Channel Ring → uses buffer → pushes back to Pool Ring.
+    Channel Buffer Ring manages buffers during IPC transmission; Pool Buffer Ring manages idle buffers.
+
+**Ring types have local/remote distinction:**
+    Local: MCU can read/write, ACore read-only
+
+    Remote: ACore can read/write, MCU read-only
+
+Buffer Flow
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+**Example: MCU transmission, ACore reception**
+
+1. Initial state
+
+    Each channel has 4 buffers:
+
+    Pool Buffer Ring has 4 available buffers
+
+    Channel Buffer Ring is empty (no transmission)
+
+.. image:: media_en/Ipc_Append2.png
+    :align: center
+
+2. MCU transmission
+
+    Pop free buffer from Pool Buffer Ring → Pool Local Ring Rear++
+
+    Push buffer to Channel Buffer Ring → Channel Local Ring Front++
+
+.. image:: media_en/Ipc_Append3.png
+    :align: center
+
+3. ACore reception and release
+
+    Pop buffer from Channel Buffer Ring → Channel Remote Ring Rear++
+
+    After use, push buffer back to Pool Buffer Ring → Pool Remote Ring Front++
+
+.. image:: media_en/Ipc_Append4.png
+    :align: center
+
+
+
+
+
+IPC Debugging Methods
+---------------------------------------------------------------------
+
+Environment Requirements:
+
+    Software: Trace32
+
+    Hardware: Lauterbach
+
+View IPC Configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Examine Ipc_Lld_ShmPrivData array. Each element represents an instance. InstanceCfg points to instance configuration.
+Example: Locate Instance3 configuration
+
+.. image:: media_en/Ipc_Append5.png
+    :align: center
+
+Check Instance Readiness
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+* MCU Side:
+
+Check ShmState.State value in Ipc_Lld_ShmPrivData for corresponding instance:
+
+0x49504346 ("IPCF") indicates instance ready
+
+.. image:: media_en/Ipc_Append6.png
+    :align: center
+
+* ACore Side:
+
+Check first 4 bytes at RemoteCtlAddr = 0x49504346
+
+.. image:: media_en/Ipc_Append7.png
+    :align: center
+
+.. image:: media_en/Ipc_Append8.png
+    :align: center
+
+View Idle Buffer Usage
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Idle buffers managed by Channels.Pools.HandlerQueue in Ipc_Lld_ShmPrivData:
+
+.. code:: c
+
+    typedef struct {
+        Ipc_RingType *LocalRing;    /* MCU-operated ring */
+        Ipc_RingType *RemoteRing;   /* ACore-operated ring */
+        uint16 BufHandlerNum;       /* Max buffers managed by ring */
+        uint16 BufHandlerSize;      /* Size of each buffer handler */
+    } Ipc_QueueType;
+
+.. image:: media_en/Ipc_Append9.png
+    :align: center
+
+* MCU → ACore idle buffers:
+
+MCU pops idle buffer → sends to ACore → ACore pushes back after use
+
+ .. note::
+
+    MCU pop: LocalRing → Rear++
+
+    ACore push: RemoteRing → Front++
+
+    Pool full: (RemoteRing->Front + 1) % BufHandlerNum == LocalRing->Rear
+
+    Pool empty: RemoteRing->Front == LocalRing->Rear
+
+Example: RemoteRing->Front + 1 == LocalRing->Rear → pool full
+
+.. image:: media_en/Ipc_Append10.png
+    :align: center
+
+* ACore → MCU idle buffers:
+
+ACore pops idle buffer → sends to MCU → MCU pushes back after use
+
+ .. note::
+
+    MCU push: LocalRing → Front++
+
+    ACore pop: RemoteRing → Rear++
+
+    Pool full: (LocalRing->Front + 1) % BufHandlerNum == RemoteRing->Rear
+
+    Pool empty: LocalRing->Front == RemoteRing->Rear
+
+Example: (LocalRing->Front + 1) % 9 == RemoteRing->Rear → pool full
+
+.. image:: media_en/Ipc_Append11.png
+    :align: center
+
+View Buffer Data
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Key: Find channel's buffer start address via Ipc_InstancexChanArray. Each element represents a channel.
+
+Example: Instance3 channel3 → Ipc_Instance3ChanArray[3]
+
+.. image:: media_en/Ipc_Append12.png
+    :align: center
+
+* MCU → ACore:
+
+Buffer start address: Ipc_Instance3ChanArray[3].Pools.LocalDataAddr
+
+.. image:: media_en/Ipc_Append13.png
+    :align: center
+
+* ACore → MCU:
+
+Buffer start address: Ipc_Instance3ChanArray[3].Pools.RemoteDataAddr
+
+.. image:: media_en/Ipc_Append14.png
+    :align: center
+
+
+View IPC Statistics
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Enable IpcStaticEn in EB
+
+.. image:: media_en/Ipc_Append15_j6b.png
+    :align: center
+
+* Run ipc_instance_info <instance_id>. Example: ipc_instance_info 3
+
+.. code:: c
+
+    horizon:/$ ipc_instance_info 3
+    [059.347069 0]InstanceId:3 info:                        //Instance info
+    [059.347258 0]    ipc_success_interrupt :198038         //IPC interrupt success count
+    [059.347790 0]    ipc_failed_interrupt  :0              //IPC interrupt failure count
+    [059.353218 0]Channel:0 Info:                           //Channel info
+    [059.353554 0]    success_send_count    :0              //Successful send count
+    [059.354031 0]    failed_send_count     :0              //Failed send count
+    [059.354509 0]    success_receive_count :198036         //Successful receive count
+    [059.355093 0]    failed_receive_count  :0              //Failed receive count
+    [059.355518 0]    MCU   -> ACore : 8/8(Total/Free)      //MCU->ACore buffers: total/free
+    [059.356082 0]    ACore -> MCU   : 8/8(Total/Free)      //ACore->MCU buffers: total/free
+
+Common IPC Error Codes
+---------------------------------------------------------------------
+* IPC_E_PARAM_ERROR (0x3u)
+
+Meaning: Parameter error
+
+* IPC_E_DRIVER_NOT_INIT (0x2u)
+
+Meaning: IPC driver not initialized
+
+* IPC_E_CHANNEL_NOT_OPEN (0x5u)
+
+Meaning: Instance not open
+
+* IPC_E_NO_BUF_ERROR (0x7u)
+
+Meaning: No free buffers available
+
+* IPC_E_INSTANCE_NOT_READY_ERROR (0x9u)
+
+Meaning: Remote IPC not ready
+
+* IPC_E_TIMEOUT_ERROR (0xBu)
+
+Meaning: Transmission timeout
+
+* IPC_E_DEVICE_BUSY (0xCu)
+
+Meaning: IPC instance busy
+
+
+Other
+---------------------------------------------------------------------
+N/A

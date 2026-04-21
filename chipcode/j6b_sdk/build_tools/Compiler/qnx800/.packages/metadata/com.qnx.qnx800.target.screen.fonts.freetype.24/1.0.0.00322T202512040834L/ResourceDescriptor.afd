@@ -1,0 +1,45 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.screen.fonts.freetype.24",
+  "name": "QNX® SDP 8.0 Font Engine",
+  "version": "1.0.0.00322T202512040834L",
+  "locale": "en",
+  "properties": {
+    "f.subsystem": "Fonts",
+    "f.swtype": "III",
+    "runtime": "true",
+    "com.qnx.category": "Fonts",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 322 - December 4, 2025",
+    "com.qnx.buildTag": "jenkins-fonts_br-8.0.0-release_be-800-322",
+    "com.qnx.buildNumber": "322",
+    "com.qnx.buildTimestamp": "202512040834",
+    "product": "QNX Software Development Platform",
+    "f.support": "Limited"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.target.screen.fonts.freetype.24 (8.0.322)",
+    "library: libfontconfig.so.1 (1.0.0.0322202512040834)",
+    "library: libfreetype.so.24 (1.0.0.0322202512040834)",
+    "primary: com.qnx.qnx800.target.screen.fonts.freetype.24 (1.0.0.0322202512040834)"
+  ],
+  "requires": [
+    "api: freetype (>24)",
+    "eula: qdl (0.4)",
+    "library: libz.so.2",
+    "library: libxml2.so.2",
+    "library: libfreetype.so.24",
+    "library: libiconv.so.1",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1",
+    "library: libbz2.so.1",
+    "library: libpng16.so.16"
+  ]
+}

@@ -1,0 +1,25 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Hobot mailbox drivers
+#
+
+comment "Hobot Mailbox Drivers"
+
+menu "mailbox"
+
+config HB_PKG_MAILBOX
+    depends on  HB_COMP_HARDWARE
+    select HB_PKG_LIBMISCFS
+    select HB_PKG_LIBOF
+    select HB_PKG_LIBFUSA
+    select HB_PKG_LIBHBPOWERCTL
+    select HB_PKG_DYNAMIC_DEBUG
+    bool "Build Mailbox Driver"
+    default y
+
+config HB_PKG_MAILBOX_PATH
+    depends on HB_PKG_MAILBOX
+    string "Path to mailbox driver"
+    default "hardware/basesys-common/mailbox"
+
+endmenu

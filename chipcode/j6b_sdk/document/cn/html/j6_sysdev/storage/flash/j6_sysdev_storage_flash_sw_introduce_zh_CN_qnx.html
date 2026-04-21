@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>15.4.2. Acore如何操作虚拟xSPI NOR Flash</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../search.html" />
+    <link rel="next" title="16. Log系统介绍" href="../../log/index.html" />
+    <link rel="prev" title="15.4.1. J6X虚拟xSPI NOR Flash流程框图介绍" href="j6_sysdev_storage_flash_controller_introduce_zh_CN.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_sysdev/storage/flash/j6_sysdev_storage_flash_sw_introduce_zh_CN_qnx" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 15.4.2. Acore如何操作虚拟xSPI NOR Flash </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X系统软件开发手册</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">15. </span>存储</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">15.4. </span>虚拟xSPI NOR Flash使用指南</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev_overview.html" class="md-nav__link">1. 概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev_development_environment.html" class="md-nav__link">2. 开发环境准备</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../build/index.html" class="md-nav__link">3. Build与生成镜像</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../download/index.html" class="md-nav__link">4. 刷写方案</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../boot/index.html" class="md-nav__link">5. Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../ota/index.html" class="md-nav__link">6. OTA</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../soc/index.html" class="md-nav__link">7. SOC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../lbus/index.html" class="md-nav__link">8. 低速总线</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../eth/index.html" class="md-nav__link">9. ETH</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../ipc/index.html" class="md-nav__link">11. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../timesync/index.html" class="md-nav__link">12. 时间同步方案</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../exposure_sync/index.html" class="md-nav__link">13. 曝光同步</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../bpu/index.html" class="md-nav__link">14. BPU</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">15. 存储</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../ddr/index.html" class="md-nav__link">15.1. DDR</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../emmc/index.html" class="md-nav__link">15.2. eMMC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../norflash/index.html" class="md-nav__link">15.3. flash</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">15.4. 虚拟xSPI NOR Flash使用指南</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_storage_flash_controller_introduce_zh_CN.html" class="md-nav__link">15.4.1. J6X虚拟xSPI NOR Flash流程框图介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 15.4.2. Acore如何操作虚拟xSPI NOR Flash </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">15.4.2. Acore如何操作虚拟xSPI NOR Flash</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-storage-flash-j6-sysdev-storage-flash-sw-introduce-zh-cn-qnx--page-root" class="md-nav__link">15.4.2. Acore如何操作虚拟xSPI NOR Flash</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#uboot" class="md-nav__link">15.4.2.1. uboot</a>
+        </li>
+        <li class="md-nav__item"><a href="#kernel" class="md-nav__link">15.4.2.2. kernel</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../log/index.html" class="md-nav__link">16. Log系统介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../initrc/index.html" class="md-nav__link">17. Initrc介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../board_id/index.html" class="md-nav__link">18. Board ID</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-storage-flash-j6-sysdev-storage-flash-sw-introduce-zh-cn-qnx--page-root" class="md-nav__link">15.4.2. Acore如何操作虚拟xSPI NOR Flash</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#uboot" class="md-nav__link">15.4.2.1. uboot</a>
+        </li>
+        <li class="md-nav__item"><a href="#kernel" class="md-nav__link">15.4.2.2. kernel</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="acorexspi-nor-flash">
+<h1 id="j6-sysdev-storage-flash-j6-sysdev-storage-flash-sw-introduce-zh-cn-qnx--page-root"><span class="section-number">15.4.2. </span>Acore如何操作虚拟xSPI NOR Flash<a class="headerlink" href="#j6-sysdev-storage-flash-j6-sysdev-storage-flash-sw-introduce-zh-cn-qnx--page-root" title="Link to this heading">¶</a></h1>
+<p>该小节主要介绍uboot、kernel下如何操作flash。</p>
+<section id="uboot">
+<h2 id="uboot"><span class="section-number">15.4.2.1. </span>uboot<a class="headerlink" href="#uboot" title="Link to this heading">¶</a></h2>
+<ul>
+<li><p>进入uboot命令行后，输入mtd list，virt-xspi驱动才会加载，同时会打印出分区信息。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Hobot$<span class="w"> </span>mtd<span class="w"> </span>list
+hb_vspiflash<span class="w"> </span>mtd0:<span class="w"> </span>send:<span class="w"> </span>cmd:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>ipcaddr:<span class="w"> </span><span class="m">0000000041200000</span>,<span class="w"> </span>ipcbuflen:<span class="w"> </span><span class="m">32</span>
+hb_vspiflash<span class="w"> </span>mtd0:<span class="w"> </span><span class="k">done</span>:<span class="w"> </span>ret:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>datalen:<span class="w"> </span><span class="m">504</span>,<span class="w"> </span>ipcaddr:<span class="w"> </span><span class="m">0000000041408000</span>,<span class="w"> </span>ipcbuflen:<span class="w"> </span><span class="m">536</span>
+List<span class="w"> </span>of<span class="w"> </span>MTD<span class="w"> </span>devices:
+*<span class="w"> </span>hb_vspiflash
+-<span class="w"> </span>device:<span class="w"> </span>mtd0
+-<span class="w"> </span>parent:<span class="w"> </span>mtd0
+-<span class="w"> </span>driver:<span class="w"> </span>hb_vspiflash
+-<span class="w"> </span>path:<span class="w"> </span>unavailable
+-<span class="w"> </span>type:<span class="w"> </span>NOR<span class="w"> </span>flash
+-<span class="w"> </span>block<span class="w"> </span>size:<span class="w"> </span>0x800<span class="w"> </span>bytes
+-<span class="w"> </span>min<span class="w"> </span>I/O:<span class="w"> </span>0x4<span class="w"> </span>bytes
+-<span class="w"> </span>0x000000000000-0x000001908000<span class="w"> </span>:<span class="w"> </span><span class="s2">"hb_vspiflash"</span>
+<span class="w">    </span>-<span class="w"> </span>0x000000000000-0x000000008800<span class="w"> </span>:<span class="w"> </span><span class="s2">"fpt"</span>
+<span class="w">    </span>-<span class="w"> </span>0x000000008000-0x000000010800<span class="w"> </span>:<span class="w"> </span><span class="s2">"IVF"</span>
+<span class="w">    </span>-<span class="w"> </span>0x000000010000-0x000000018800<span class="w"> </span>:<span class="w"> </span><span class="s2">"IVF_bak"</span>
+<span class="w">    </span>-<span class="w"> </span>0x000000018000-0x000000020800<span class="w"> </span>:<span class="w"> </span><span class="s2">"HB_APDP"</span>
+<span class="w">    </span>-<span class="w"> </span>0x000000020000-0x000000028800<span class="w"> </span>:<span class="w"> </span><span class="s2">"keystorage"</span>
+<span class="w">    </span>-<span class="w"> </span>0x000000028000-0x000000088800<span class="w"> </span>:<span class="w"> </span><span class="s2">"HSM_FW_a"</span>
+<span class="w">    </span>-<span class="w"> </span>0x000000088000-0x0000000e8800<span class="w"> </span>:<span class="w"> </span><span class="s2">"HSM_FW_b"</span>
+<span class="w">    </span>-<span class="w"> </span>0x0000000e8000-0x0000000f0800<span class="w"> </span>:<span class="w"> </span><span class="s2">"keyimage_a"</span>
+<span class="w">    </span>-<span class="w"> </span>0x0000000f0000-0x0000000f8800<span class="w"> </span>:<span class="w"> </span><span class="s2">"keyimage_b"</span>
+<span class="w">    </span>-<span class="w"> </span>0x0000000f8000-0x0000001b8800<span class="w"> </span>:<span class="w"> </span><span class="s2">"SBL_a"</span>
+<span class="w">    </span>-<span class="w"> </span>0x0000001b8000-0x000000278800<span class="w"> </span>:<span class="w"> </span><span class="s2">"SBL_b"</span>
+<span class="w">    </span>-<span class="w"> </span>0x000000278000-0x0000002d8800<span class="w"> </span>:<span class="w"> </span><span class="s2">"spl_a"</span>
+<span class="w">    </span>-<span class="w"> </span>0x0000002d8000-0x000000338800<span class="w"> </span>:<span class="w"> </span><span class="s2">"spl_b"</span>
+<span class="w">    </span>-<span class="w"> </span>0x000000338000-0x0000008b8800<span class="w"> </span>:<span class="w"> </span><span class="s2">"MCU_a"</span>
+<span class="w">    </span>-<span class="w"> </span>0x0000008b8000-0x000000e38800<span class="w"> </span>:<span class="w"> </span><span class="s2">"MCU_b"</span>
+<span class="w">    </span>-<span class="w"> </span>0x000000e38000-0x000001000800<span class="w"> </span>:<span class="w"> </span><span class="s2">"noota"</span>
+<span class="w">    </span>-<span class="w"> </span>0x000001000000-0x000001708800<span class="w"> </span>:<span class="w"> </span><span class="s2">"recovery"</span>
+<span class="w">    </span>-<span class="w"> </span>0x000001708000-0x000001908000<span class="w"> </span>:<span class="w"> </span><span class="s2">"flashcmd"</span>
+</pre></div>
+</div>
+</li>
+<li><p>这里列出了flash里所有的分区信息，第一列是分区的起始地址，第二列是分区的结束地址，第三列是分区名称。
+这里分区末尾2k地址范围不对应flash的实际偏移，这部分区域是为了签名数据空出来的长度，实际签名的数据也不会写入flash。</p></li>
+<li><p>flashcmd分区，是特殊分区，不对应具体flash memory空间，uboot下不支持操作。读写操作这个分区，不会实际读写flash对应区域。</p></li>
+<li><p>通过mtd层对flash进行读写操作。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 参考命令如下</span>
+<span class="c1"># 从MCU_b分区0偏移处读出0x100000长度的数据放到ddr 0x90000000的位置</span>
+Hobot$<span class="w"> </span>mtd<span class="w"> </span><span class="nb">read</span><span class="w"> </span>MCU_b<span class="w"> </span>0x90000000<span class="w"> </span>0x0<span class="w"> </span>0x100000
+Reading<span class="w"> </span><span class="m">1048576</span><span class="w"> </span>byte<span class="o">(</span>s<span class="o">)</span><span class="w"> </span>at<span class="w"> </span>offset<span class="w"> </span>0x00000000
+hb_vspiflash<span class="w"> </span>mtd0:<span class="w"> </span>read:<span class="w"> </span>offset:<span class="w"> </span><span class="m">9142272</span>,<span class="w"> </span>len:<span class="w"> </span><span class="m">1048576</span>
+hb_vspiflash<span class="w"> </span>mtd0:<span class="w"> </span>send:<span class="w"> </span>cmd:<span class="w"> </span><span class="m">3</span>,<span class="w"> </span>ipcaddr:<span class="w"> </span><span class="m">0000000041200000</span>,<span class="w"> </span>ipcbuflen:<span class="w"> </span><span class="m">32</span>
+hb_vspiflash<span class="w"> </span>mtd0:<span class="w"> </span><span class="k">done</span>:<span class="w"> </span>ret:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>datalen:<span class="w"> </span><span class="m">1048576</span>,<span class="w"> </span>ipcaddr:<span class="w"> </span><span class="m">0000000041408000</span>,<span class="w"> </span>ipcbuflen:<span class="w"> </span><span class="m">1048608</span>
+
+<span class="c1"># 将ddr 0x90000000的位置数据写入到MCU_b分区0偏移处，长度为0x100000</span>
+Hobot$<span class="w"> </span>mtd<span class="w"> </span>write<span class="w"> </span>MCU_b<span class="w"> </span>0x90000000<span class="w"> </span>0x0<span class="w"> </span>0x100000
+Writing<span class="w"> </span><span class="m">1048576</span><span class="w"> </span>byte<span class="o">(</span>s<span class="o">)</span><span class="w"> </span>at<span class="w"> </span>offset<span class="w"> </span>0x00000000
+hb_vspiflash<span class="w"> </span>mtd0:<span class="w"> </span>write:<span class="w"> </span>offset:<span class="w"> </span><span class="m">9142272</span>,<span class="w"> </span>len:<span class="w"> </span><span class="m">1048576</span>
+hb_vspiflash<span class="w"> </span>mtd0:<span class="w"> </span>send:<span class="w"> </span>cmd:<span class="w"> </span><span class="m">2</span>,<span class="w"> </span>ipcaddr:<span class="w"> </span><span class="m">0000000041200000</span>,<span class="w"> </span>ipcbuflen:<span class="w"> </span><span class="m">1048608</span>
+hb_vspiflash<span class="w"> </span>mtd0:<span class="w"> </span><span class="k">done</span>:<span class="w"> </span>ret:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>datalen:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span>ipcaddr:<span class="w"> </span><span class="m">0000000041408000</span>,<span class="w"> </span>ipcbuflen:<span class="w"> </span><span class="m">32</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p>注意：</p>
+<ul class="simple">
+<li><p>只支持read、write命令，不支持erase命令。</p></li>
+<li><p>写入操作需要对齐NOR Flash擦除块大小，一般为64KB或32KB。</p></li>
+<li><p>uboot下写命令不需要鉴权，可以直接写入。</p></li>
+<li><p>因为IPC共享内存大小限制，单笔写入数据不能超过2M。</p></li>
+</ul>
+</section>
+<section id="kernel">
+<h2 id="kernel"><span class="section-number">15.4.2.2. </span>kernel<a class="headerlink" href="#kernel" title="Link to this heading">¶</a></h2>
+<ul>
+<li><p>进入kernel后，virt-xspi驱动程序hobot_vspi会自动加载。如果是non secure启动，则默认关闭写入验签。如果是secure启动，则默认开启写入验签。通过执行echo 0 &gt; /sys/class/vspiflash/secure可以关闭写入验签，仅供调试使用。</p></li>
+<li><p>通过cat /sys/class/vspiflash/part可以看到详细的分区信息。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:/#<span class="w"> </span>cat<span class="w"> </span>/sys/class/vspiflash/part
+dev:<span class="w">    </span>size<span class="w">    </span>offset<span class="w">    </span>name
+mtd0:<span class="w"> </span><span class="m">01708800</span><span class="w"> </span><span class="m">00000000</span><span class="w"> </span><span class="s2">"hb_vspiflash"</span>
+mtd1:<span class="w"> </span><span class="m">00008800</span><span class="w"> </span><span class="m">00000000</span><span class="w"> </span><span class="s2">"fpt"</span>
+mtd2:<span class="w"> </span><span class="m">00008800</span><span class="w"> </span><span class="m">00008000</span><span class="w"> </span><span class="s2">"IVF"</span>
+mtd3:<span class="w"> </span><span class="m">00008800</span><span class="w"> </span><span class="m">00010000</span><span class="w"> </span><span class="s2">"IVF_bak"</span>
+mtd4:<span class="w"> </span><span class="m">00008800</span><span class="w"> </span><span class="m">00018000</span><span class="w"> </span><span class="s2">"HB_APDP"</span>
+mtd5:<span class="w"> </span><span class="m">00008800</span><span class="w"> </span><span class="m">00020000</span><span class="w"> </span><span class="s2">"keystorage"</span>
+mtd6:<span class="w"> </span><span class="m">00060800</span><span class="w"> </span><span class="m">00028000</span><span class="w"> </span><span class="s2">"HSM_FW_a"</span>
+mtd7:<span class="w"> </span><span class="m">00060800</span><span class="w"> </span><span class="m">00088000</span><span class="w"> </span><span class="s2">"HSM_FW_b"</span>
+mtd8:<span class="w"> </span><span class="m">00008800</span><span class="w"> </span>000e8000<span class="w"> </span><span class="s2">"keyimage_a"</span>
+mtd9:<span class="w"> </span><span class="m">00008800</span><span class="w"> </span>000f0000<span class="w"> </span><span class="s2">"keyimage_b"</span>
+mtd10:<span class="w"> </span>000c0800<span class="w"> </span>000f8000<span class="w"> </span><span class="s2">"SBL_a"</span>
+mtd11:<span class="w"> </span>000c0800<span class="w"> </span>001b8000<span class="w"> </span><span class="s2">"SBL_b"</span>
+mtd12:<span class="w"> </span><span class="m">00060800</span><span class="w"> </span><span class="m">00278000</span><span class="w"> </span><span class="s2">"spl_a"</span>
+mtd13:<span class="w"> </span><span class="m">00060800</span><span class="w"> </span>002d8000<span class="w"> </span><span class="s2">"spl_b"</span>
+mtd14:<span class="w"> </span><span class="m">00580800</span><span class="w"> </span><span class="m">00338000</span><span class="w"> </span><span class="s2">"MCU_a"</span>
+mtd15:<span class="w"> </span><span class="m">00580800</span><span class="w"> </span>008b8000<span class="w"> </span><span class="s2">"MCU_b"</span>
+mtd16:<span class="w"> </span>001c8800<span class="w"> </span>00e38000<span class="w"> </span><span class="s2">"noota"</span>
+mtd17:<span class="w"> </span><span class="m">00708800</span><span class="w"> </span><span class="m">01000000</span><span class="w"> </span><span class="s2">"recovery"</span>
+mtd18:<span class="w"> </span><span class="m">00200000</span><span class="w"> </span><span class="m">01708000</span><span class="w"> </span><span class="s2">"flashcmd"</span>
+</pre></div>
+</div>
+</li>
+<li><p>这里列出了flash里所有的分区信息，第一列是设备节点名称，第二列是设备节点长度，第三列是起始地址，第四列是分区名称。
+这里每个分区会多2K长度，这部分区域是为了签名数据空出来的长度，实际签名的数据也不会写入flash。</p></li>
+<li><p>关闭写入验签时，通过dd命令操作设备节点，对flash进行读写操作。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 从MCU_b（mtd15）分区读数据。</span>
+root@hobot:~#<span class="w"> </span>dd<span class="w"> </span><span class="k">if</span><span class="o">=</span>/dev/mtd15<span class="w"> </span><span class="nv">of</span><span class="o">=</span>/dev/null<span class="w"> </span><span class="nv">bs</span><span class="o">=</span>64k<span class="w"> </span><span class="nv">count</span><span class="o">=</span><span class="m">1</span>
+<span class="m">1</span>+0<span class="w"> </span>records<span class="w"> </span><span class="k">in</span>
+<span class="m">1</span>+0<span class="w"> </span>records<span class="w"> </span>out
+<span class="m">65536</span><span class="w"> </span>bytes<span class="w"> </span><span class="o">(</span><span class="m">66</span><span class="w"> </span>kB,<span class="w"> </span><span class="m">64</span><span class="w"> </span>KiB<span class="o">)</span><span class="w"> </span>copied,<span class="w"> </span><span class="m">0</span>.245099<span class="w"> </span>s,<span class="w"> </span><span class="m">267</span><span class="w"> </span>kB/s
+
+<span class="c1"># 往MCU_b（mtd15）分区写数据。</span>
+root@hobot:~#<span class="w"> </span>dd<span class="w"> </span><span class="k">if</span><span class="o">=</span>/dev/zero<span class="w"> </span><span class="nv">of</span><span class="o">=</span>/dev/mtd15<span class="w"> </span><span class="nv">bs</span><span class="o">=</span>64k<span class="w"> </span><span class="nv">count</span><span class="o">=</span><span class="m">1</span>
+<span class="m">1</span>+0<span class="w"> </span>records<span class="w"> </span><span class="k">in</span>
+<span class="m">1</span>+0<span class="w"> </span>records<span class="w"> </span>out
+<span class="m">65536</span><span class="w"> </span>bytes<span class="w"> </span><span class="o">(</span><span class="m">66</span><span class="w"> </span>kB,<span class="w"> </span><span class="m">64</span><span class="w"> </span>KiB<span class="o">)</span><span class="w"> </span>copied,<span class="w"> </span><span class="m">0</span>.459819<span class="w"> </span>s,<span class="w"> </span><span class="m">143</span><span class="w"> </span>kB/s
+</pre></div>
+</div>
+</li>
+</ul>
+<p>注意：</p>
+<ul class="simple">
+<li><p>写入操作需要对齐NOR Flash擦除块大小，一般为64KB或32KB。</p></li>
+<li><p>关闭写入验签时，写设备节点不需要鉴权，可以直接写入。</p></li>
+<li><p>开启写入验签时，写设备节点需要鉴权，写入数据需要包含2KB签名。</p></li>
+<li><p>受限于IPC共享内存大小限制，单笔写入数据不能超过2M，如果超过2M需要分笔写入，比如写入4M，可以设置bs=2M，count=2。</p></li>
+<li><p>flashcmd分区，是特殊分区，用于OTA服务向MCU发送一些操作指令，不对应具体flash memory空间。读写操作这个分区，不会实际读写flash对应区域。</p></li>
+</ul>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_sysdev_storage_flash_controller_introduce_zh_CN.html" title="15.4.1. J6X虚拟xSPI NOR Flash流程框图介绍"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">15.4.1. </span>J6X虚拟xSPI NOR Flash流程框图介绍 </span>
+              </div>
+            </a>
+          
+          
+            <a href="../../log/index.html" title="16. Log系统介绍"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">16. </span>Log系统介绍 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

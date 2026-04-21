@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.14. Store HSM log to flash Sample</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="1.15. Crypto Keystore Sample" href="sample_doc_platform_samples_mcu_crypto_keystore_sample_en.html" />
+    <link rel="prev" title="1.13. MCU Provision Sample" href="sample_doc_platform_samples_mcu_provision_sample_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#sample_doc/platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 1.14. Store HSM log to flash Sample </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Sample User Guide</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>Platform Sample</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Sample User Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. Platform Sample</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_sample_en.html" class="md-nav__link">1.1. camera sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_diag_sample_en.html" class="md-nav__link">1.2. camera diag sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_partial_good_and_recovery_sample_en.html" class="md-nav__link">1.3. camera partial good and recovery sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_sample_en.html" class="md-nav__link">1.4. gdc sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_correctness_sample_en.html" class="md-nav__link">1.5. gdc correctness sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_scenario_sample_qnx_en.html" class="md-nav__link">1.6. vio scenario sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_full_link_sample_qnx_en.html" class="md-nav__link">1.7. vio full link sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_ipc_sample_en.html" class="md-nav__link">1.8. IPC Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_high_temperature_sample_en.html" class="md-nav__link">1.9. high temperature sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_diagnose_sample_qnx_en.html" class="md-nav__link">1.10. Diagnose Sample (Acore)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_camsys_en.html" class="md-nav__link">1.11. 4V surround view quick launch sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_construction_sample_en.html" class="md-nav__link">1.12. mcu construction sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_provision_sample_en.html" class="md-nav__link">1.13. MCU Provision Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.14. Store HSM log to flash Sample </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.14. Store HSM log to flash Sample</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-mcu-store-hsmlog-to-flash-en--page-root" class="md-nav__link">1.14. Store HSM log to flash Sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">1.14.1. Overview</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#software-architecture-description" class="md-nav__link">1.14.1.1. Software Architecture Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#hardware-data-flow-description" class="md-nav__link">1.14.1.2. Hardware Data Flow Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#code-location-and-directory-structure" class="md-nav__link">1.14.1.3. Code Location and Directory Structure</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sample-code-location-and-directory-structure-on-the-mcu-side" class="md-nav__link">1.14.1.3.1. Sample Code Location and Directory Structure on the MCU Side</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#api-flow-description" class="md-nav__link">1.14.1.4. API Flow Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#flash-layout" class="md-nav__link">1.14.1.5. flash layout</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#compilation" class="md-nav__link">1.14.2. Compilation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#compilation-environment" class="md-nav__link">1.14.2.1. Compilation Environment</a>
+        </li>
+        <li class="md-nav__item"><a href="#compilation-instructions" class="md-nav__link">1.14.2.2. Compilation Instructions</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#running-instructions" class="md-nav__link">1.14.3. Running Instructions</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#supported-platforms" class="md-nav__link">1.14.3.1. Supported Platforms</a>
+        </li>
+        <li class="md-nav__item"><a href="#running-guide" class="md-nav__link">1.14.3.2. Running Guide</a>
+        </li>
+        <li class="md-nav__item"><a href="#running-result-description" class="md-nav__link">1.14.3.3. Running Result Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#notes" class="md-nav__link">1.14.3.4. Notes</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#more" class="md-nav__link">1.14.4. More</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#overview" class="md-nav__link">1.14.1. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#compilation" class="md-nav__link">1.14.2. Compilation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#running-instructions" class="md-nav__link">1.14.3. Running Instructions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#more" class="md-nav__link">1.14.4. More</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_crypto_keystore_sample_en.html" class="md-nav__link">1.15. Crypto Keystore Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_display_sample_qnx_en.html" class="md-nav__link">1.16. display sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_pym_sample_en.html" class="md-nav__link">1.17. pym sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_isp_sample_qnx_en.html" class="md-nav__link">1.18. ISP Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_decoder_sample_en.html" class="md-nav__link">1.19. Codec Decoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_encoder_sample_en.html" class="md-nav__link">1.20. Codec Encoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_hbmem_sample_qnx_en.html" class="md-nav__link">1.21. Hbmem Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_can_sample_qnx_en.html" class="md-nav__link">1.22. Can Transfer Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_timesync_sample_qnx_en.html" class="md-nav__link">1.23. timesync sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vdsp_sample_en.html" class="md-nav__link">1.24. VDSP sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_safetylib_sample_qnx_en.html" class="md-nav__link">1.25. MCU SafetyLib sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_chip_log_sample_qnx_en.html" class="md-nav__link">1.26. Chip Log Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_power_control_qnx_en.html" class="md-nav__link">1.27. Power Management Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypto_sample_qnx_en.html" class="md-nav__link">1.28. Crypto Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_cert_sample_qnx_en.html" class="md-nav__link">1.29. Cert Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_secure_storage_sample_qnx_en.html" class="md-nav__link">1.30. Secure Storage Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypted_file_sample_qnx_en.html" class="md-nav__link">1.31. Crypted File Sample</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-mcu-store-hsmlog-to-flash-en--page-root" class="md-nav__link">1.14. Store HSM log to flash Sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">1.14.1. Overview</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#software-architecture-description" class="md-nav__link">1.14.1.1. Software Architecture Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#hardware-data-flow-description" class="md-nav__link">1.14.1.2. Hardware Data Flow Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#code-location-and-directory-structure" class="md-nav__link">1.14.1.3. Code Location and Directory Structure</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sample-code-location-and-directory-structure-on-the-mcu-side" class="md-nav__link">1.14.1.3.1. Sample Code Location and Directory Structure on the MCU Side</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#api-flow-description" class="md-nav__link">1.14.1.4. API Flow Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#flash-layout" class="md-nav__link">1.14.1.5. flash layout</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#compilation" class="md-nav__link">1.14.2. Compilation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#compilation-environment" class="md-nav__link">1.14.2.1. Compilation Environment</a>
+        </li>
+        <li class="md-nav__item"><a href="#compilation-instructions" class="md-nav__link">1.14.2.2. Compilation Instructions</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#running-instructions" class="md-nav__link">1.14.3. Running Instructions</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#supported-platforms" class="md-nav__link">1.14.3.1. Supported Platforms</a>
+        </li>
+        <li class="md-nav__item"><a href="#running-guide" class="md-nav__link">1.14.3.2. Running Guide</a>
+        </li>
+        <li class="md-nav__item"><a href="#running-result-description" class="md-nav__link">1.14.3.3. Running Result Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#notes" class="md-nav__link">1.14.3.4. Notes</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#more" class="md-nav__link">1.14.4. More</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="store-hsm-log-to-flash-sample">
+<h1 id="sample-doc-platform-samples-sample-doc-platform-samples-mcu-store-hsmlog-to-flash-en--page-root"><span class="section-number">1.14. </span>Store HSM log to flash Sample<a class="headerlink" href="#sample-doc-platform-samples-sample-doc-platform-samples-mcu-store-hsmlog-to-flash-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="overview">
+<h2 id="overview"><span class="section-number">1.14.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>The sample implementation in this document stores HSM logs (written to MCU SRAM by the HSM) to the log partition in flash.</p>
+<section id="software-architecture-description">
+<h3 id="software-architecture-description"><span class="section-number">1.14.1.1. </span>Software Architecture Description<a class="headerlink" href="#software-architecture-description" title="Link to this heading">¶</a></h3>
+<p>Sample Software Architecture</p>
+<img alt="" class="align-center" src="../../_images/struct.png"/>
+<p>In the sample software architecture diagram, the MCU calls the interfaces provided by the driver to read the logs written by the HSM from the MCU’s SRAM, then writes them to the corresponding partition in flash.</p>
+</section>
+<section id="hardware-data-flow-description">
+<h3 id="hardware-data-flow-description"><span class="section-number">1.14.1.2. </span>Hardware Data Flow Description<a class="headerlink" href="#hardware-data-flow-description" title="Link to this heading">¶</a></h3>
+<p>Sample Data Flow</p>
+<img alt="" class="align-center" src="../../_images/dataflow.png"/>
+<p>In the sample implementation, the HSM writes logs to the MCU SRAM. The MCU then reads the logs from the MCU SRAM and writes them to flash.</p>
+</section>
+<section id="code-location-and-directory-structure">
+<h3 id="code-location-and-directory-structure"><span class="section-number">1.14.1.3. </span>Code Location and Directory Structure<a class="headerlink" href="#code-location-and-directory-structure" title="Link to this heading">¶</a></h3>
+<section id="sample-code-location-and-directory-structure-on-the-mcu-side">
+<h4 id="sample-code-location-and-directory-structure-on-the-mcu-side"><span class="section-number">1.14.1.3.1. </span>Sample Code Location and Directory Structure on the MCU Side<a class="headerlink" href="#sample-code-location-and-directory-structure-on-the-mcu-side" title="Link to this heading">¶</a></h4>
+<p>Code Path</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#Sample source code path</span>
+mcu/samples/HsmLog
+</pre></div>
+</div>
+<p>目录结构</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#Sample source code path</span>
+.
+├──<span class="w"> </span>SConscript<span class="w">  </span><span class="c1">#Sample compilation file</span>
+└──<span class="w"> </span>src
+<span class="w">        </span>└──<span class="w"> </span>Sample_HsmLog.c<span class="w"> </span><span class="c1">#Sample source code file</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="api-flow-description">
+<h3 id="api-flow-description"><span class="section-number">1.14.1.4. </span>API Flow Description<a class="headerlink" href="#api-flow-description" title="Link to this heading">¶</a></h3>
+<img alt="" class="align-center" src="../../_images/perislog.png"/>
+<ul class="simple">
+<li><p>The number of log bytes in SRAM can be obtained through Log_HsmSramLogSizeGet.</p></li>
+<li><p>The size of all logs in the flash log partition can be obtained through Log_HsmFlashLogSizeGet.</p></li>
+<li><p>The MCU calls the Log_HsmLogRead interface to obtain HSM logs from the MCU SRAM.</p></li>
+<li><p>Call Log_HsmLogWriteFlash to write HSM logs to flash.</p></li>
+</ul>
+</section>
+<section id="flash-layout">
+<h3 id="flash-layout"><span class="section-number">1.14.1.5. </span>flash layout<a class="headerlink" href="#flash-layout" title="Link to this heading">¶</a></h3>
+<img alt="" class="align-center" src="../../_images/flashlayout.png"/>
+<ul class="simple">
+<li><p>The first 256 bytes of the log partition are the partition header, occupying a fixed 256 bytes.</p></li>
+<li><p>Each log entry has a 16-byte header, with actual log content not exceeding 240 bytes. Each log entry occupies a fixed 256 bytes. Even when the actual content is shorter than 240 bytes, the log entry still consumes 256 bytes. Each write to flash consists of the log header plus the actual log content.</p></li>
+</ul>
+</section>
+</section>
+<section id="compilation">
+<h2 id="compilation"><span class="section-number">1.14.2. </span>Compilation<a class="headerlink" href="#compilation" title="Link to this heading">¶</a></h2>
+<section id="compilation-environment">
+<h3 id="compilation-environment"><span class="section-number">1.14.2.1. </span>Compilation Environment<a class="headerlink" href="#compilation-environment" title="Link to this heading">¶</a></h3>
+<p>The MCU-side compilation environment uses the greenhills build tool.</p>
+</section>
+<section id="compilation-instructions">
+<h3 id="compilation-instructions"><span class="section-number">1.14.2.2. </span>Compilation Instructions<a class="headerlink" href="#compilation-instructions" title="Link to this heading">¶</a></h3>
+<p>MCU-side compilation commands</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#The Sample's execution depends on the specific OS scheduling. Please adapt this Sample to your OS according to your OS deployment before compiling and running it.</span>
+<span class="c1">#Currently, Horizon's compilation method is:</span>
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>product<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>j6b<span class="w"> </span><span class="c1">#Take EVM OneBox as an example</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="running-instructions">
+<h2 id="running-instructions"><span class="section-number">1.14.3. </span>Running Instructions<a class="headerlink" href="#running-instructions" title="Link to this heading">¶</a></h2>
+<section id="supported-platforms">
+<h3 id="supported-platforms"><span class="section-number">1.14.3.1. </span>Supported Platforms<a class="headerlink" href="#supported-platforms" title="Link to this heading">¶</a></h3>
+<p>J6B Evm</p>
+</section>
+<section id="running-guide">
+<h3 id="running-guide"><span class="section-number">1.14.3.2. </span>Running Guide<a class="headerlink" href="#running-guide" title="Link to this heading">¶</a></h3>
+<p>MCU-side command for reading logs from flash</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hl_getflashlog
+</pre></div>
+</div>
+<p>MCU Command to Erase Flash Logs</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>hl_eraseflash
+</pre></div>
+</div>
+</section>
+<section id="running-result-description">
+<h3 id="running-result-description"><span class="section-number">1.14.3.3. </span>Running Result Description<a class="headerlink" href="#running-result-description" title="Link to this heading">¶</a></h3>
+<p>Note: The following log is for reference only. Actual runtime logs from the user’s environment may have minor differences compared to the log in this document. Rely on your actual output for definitive results.</p>
+<p>MCU Runtime Output for Reading Flash Logs</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">horizon:/$ </span>hl_getflashlog
+<span class="go">[0340.080290 0][HSM:1970:1:1:0:5:36:858318] [Hsm_ImportSymKeyRaw, 403]fail SlotId=7</span>
+
+<span class="go">[0340.082117 0][HSM:1970:1:1:0:5:36:859356] [Hsm_KeyImportSym, 1605]Hsm_ImportSymKeyRaw fail(268447765)</span>
+
+<span class="go">[0340.084138 0][HSM:1970:1:1:0:5:36:860180] [Hsm_KmKeyImport, 120]fail(0x10003015)</span>
+
+<span class="go">[0340.085951 0][HSM:1970:1:1:0:5:36:862194] [Hsm_ImportSymKeyRaw, 403]fail SlotId=7</span>
+
+<span class="go">[0340.087753 0][HSM:1970:1:1:0:5:36:863232] [Hsm_KeyImportSym, 1605]Hsm_ImportSymKeyRaw fail(268447765)</span>
+
+<span class="go">[0340.089799 0][HSM:1970:1:1:0:5:36:864056] [Hsm_KmKeyImport, 120]fail(0x10003015)</span>
+</pre></div>
+</div>
+<p>Program output result description</p>
+<ul class="simple">
+<li><p>This command retrieves and prints all logs stored in the flash log partition.</p></li>
+</ul>
+<p>MCU Runtime Output During Flash Log Erasure</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">horizon:/$ </span>hl_eraseflash
+
+<span class="gp">horizon:/$ </span><span class="o">[</span><span class="m">08</span>.759974<span class="w"> </span><span class="m">0</span><span class="o">]</span>Start<span class="w"> </span>to<span class="w"> </span>earse<span class="w"> </span>hsm<span class="w"> </span>log<span class="w"> </span>partition
+<span class="go">[09.049134 0]Erase hsm log partition Done</span>
+<span class="go">[09.415393 0]Rewrite the HSM log partition header.</span>
+</pre></div>
+</div>
+<p>Program output result description</p>
+<ul class="simple">
+<li><p>This command deletes all logs stored in the flash log partition.</p></li>
+</ul>
+</section>
+<section id="notes">
+<h3 id="notes"><span class="section-number">1.14.3.4. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p>The presence of logs in flash depends on whether the HSM generates logs. Therefore, when the MCU issues a command to read logs from flash, there may be no valid logs available.</p></li>
+<li><p>The current sample’s runtime period is 100ms. If the logs generated by the HSM within this period exceed the MCU SRAM size, log loss may occur. In such cases, try reducing the sample’s runtime period.</p></li>
+<li><p>This sample requires a secure boot environment to run. Under non-secure boot, this sample cannot function properly.</p></li>
+<li><p>In secure boot scenarios, when the following log appears on the MCU serial port, it indicates an anomaly in the HSM logs in the MCU SRAM. At this time, the MCU will report an error, discard all logs in the current MCU SRAM, and the logs in flash may be incomplete. In non-secure boot scenarios, ignore the following log.</p>
+<blockquote>
+<div><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">[0540.714905 0]HSM logs out of order, discard</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>If the following log appears during startup, it indicates that the HSM log flash partition is missing a partition header. This sample successfully rewrites the partition header.</p>
+<blockquote>
+<div><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">Rewrite the HSM log partition header.</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>If the log shown below appears when using hl_getflashlog, it indicates that the HSM has not reported any errors, which is a normal behavior.</p>
+<blockquote>
+<div><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">horizon:/$ </span>hl_getflashlog
+<span class="go">[0136.959198 0]There is no hsm log</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>If the following log appears, it indicates that the HSM log flash partition is full. At this point, new HSM error logs cannot be saved to the flash, and the user needs to actively erase the flash.</p>
+<blockquote>
+<div><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">[00.525854 0]hsm log flash is full.</span>
+<span class="go">[00.636148 0]hsm log flash is full.</span>
+<span class="go">[00.746402 0]hsm log flash is full.</span>
+<span class="go">[00.856681 0]hsm log flash is full.</span>
+<span class="go">[00.968193 0]hsm log flash is full.</span>
+<span class="go">[01.078469 0]hsm log flash is full.</span>
+<span class="go">[01.187529 0]hsm log flash is full.</span>
+<span class="go">[01.297802 0]hsm log flash is full.</span>
+<span class="go">[01.408070 0]hsm log flash is full.</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>When the following log appears after using hl_eraseflash, it indicates that the log partition header was not written back to FLASH after flash erasure — this is expected behavior. Simply write the log partition header back to FLASH. For details, refer to the  <a class="reference internal" href="../../j6_mcu_guide/mcu_mcalcdd/crypto/mcu_mcallcdd_crypto_4_integration_en.html#section-hlerase-en"><span class="std std-ref">Erase Log Partition</span></a>  section.</p>
+<blockquote>
+<div><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">horizon:/$ </span><span class="o">[</span><span class="m">0126</span>.105713<span class="w"> </span><span class="m">0</span><span class="o">]</span>Start<span class="w"> </span>to<span class="w"> </span>earse<span class="w"> </span>hsm<span class="w"> </span>log<span class="w"> </span>partition
+<span class="go">[0126.434688 0]Erase hsm log partition Done</span>
+<span class="go">[0126.532215 0]Get Flash log size fail Ret = 0x2.</span>
+
+<span class="gp">horizon:/$ </span><span class="o">[</span><span class="m">0126</span>.632475<span class="w"> </span><span class="m">0</span><span class="o">]</span>Get<span class="w"> </span>Flash<span class="w"> </span>log<span class="w"> </span>size<span class="w"> </span>fail<span class="w"> </span><span class="nv">Ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x2.
+
+<span class="gp">horizon:/$ </span><span class="o">[</span><span class="m">0126</span>.732736<span class="w"> </span><span class="m">0</span><span class="o">]</span>Get<span class="w"> </span>Flash<span class="w"> </span>log<span class="w"> </span>size<span class="w"> </span>fail<span class="w"> </span><span class="nv">Ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x2.
+<span class="go">[0126.832994 0]Get Flash log size fail Ret = 0x2.</span>
+
+<span class="gp">horizon:/$ </span><span class="o">[</span><span class="m">0126</span>.933255<span class="w"> </span><span class="m">0</span><span class="o">]</span>Get<span class="w"> </span>Flash<span class="w"> </span>log<span class="w"> </span>size<span class="w"> </span>fail<span class="w"> </span><span class="nv">Ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x2.
+<span class="go">[0127.033509 0]Get Flash log size fail Ret = 0x2.</span>
+
+<span class="gp">horizon:/$ </span><span class="o">[</span><span class="m">0127</span>.133770<span class="w"> </span><span class="m">0</span><span class="o">]</span>Get<span class="w"> </span>Flash<span class="w"> </span>log<span class="w"> </span>size<span class="w"> </span>fail<span class="w"> </span><span class="nv">Ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x2.
+
+<span class="gp">horizon:/$ </span><span class="o">[</span><span class="m">0127</span>.234029<span class="w"> </span><span class="m">0</span><span class="o">]</span>Get<span class="w"> </span>Flash<span class="w"> </span>log<span class="w"> </span>size<span class="w"> </span>fail<span class="w"> </span><span class="nv">Ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x2.
+<span class="go">[0127.334285 0]Get Flash log size fail Ret = 0x2.</span>
+
+<span class="gp">horizon:/$ </span><span class="o">[</span><span class="m">0127</span>.434545<span class="w"> </span><span class="m">0</span><span class="o">]</span>Get<span class="w"> </span>Flash<span class="w"> </span>log<span class="w"> </span>size<span class="w"> </span>fail<span class="w"> </span><span class="nv">Ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>0x2.
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ul>
+</section>
+</section>
+<section id="more">
+<h2 id="more"><span class="section-number">1.14.4. </span>More<a class="headerlink" href="#more" title="Link to this heading">¶</a></h2>
+<p>In this sample, the MCU-side functionality is placed in Core0_OsTask_BswBg_10ms of the current system. If you do not use this sample functionality, you can delete the corresponding functions.</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TASK</span><span class="p">(</span><span class="n">Core0_OsTask_BswBg_10ms</span><span class="p">)</span><span class="c1">//may not 10ms scheduling</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="c1">// Other unrelated functions omitted.</span>
+<span class="w">        </span><span class="c1">// The following content implements this sample functionality. Modify it as needed based on your actual requirements. If you do not use this functionality, you can delete the following content.</span>
+<span class="w">        </span><span class="cp">#if (defined(HORIZON_HSM_FLASH_LOG_ENABLE) &amp;&amp; (STD_ON == HORIZON_HSM_FLASH_LOG_ENABLE))</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Task_Counter_au32</span><span class="p">[</span><span class="mi">12</span><span class="p">]</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">10U</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0U</span><span class="p">)</span><span class="w"> </span><span class="c1">// Run the sample once every 10 iterations.</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Sam_PeristHsmLog</span><span class="p">();</span>
+<span class="w">                </span><span class="n">EraseHsmFlashLog</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="cp">#ifdef MULTI_ACCESS_FLASH</span>
+<span class="w">        </span><span class="n">MemAcc_MainFunction</span><span class="p">();</span>
+<span class="w">        </span><span class="cp">#else</span>
+<span class="w">        </span><span class="k">while</span><span class="p">(</span><span class="n">MEMIF_IDLE</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Fls_GetStatus</span><span class="p">())</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Fls_MainFunction</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="cp">#endif</span>
+<span class="w">        </span><span class="cp">#endif</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="sample_doc_platform_samples_mcu_provision_sample_en.html" title="1.13. MCU Provision Sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.13. </span>MCU Provision Sample </span>
+              </div>
+            </a>
+          
+          
+            <a href="sample_doc_platform_samples_mcu_crypto_keystore_sample_en.html" title="1.15. Crypto Keystore Sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.15. </span>Crypto Keystore Sample </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Mar 24, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

@@ -1,0 +1,528 @@
+camera sample
+^^^^^^^^^^^^^
+
+Function Overview
+-------------------
+
+The demo sample in this document implements single or multi-channel Camera access and processing. This section mainly introduces the implementation and usage of this sample.
+
+Software Architecture Description
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+This sample is implemented based on the VIO API, calling the APIs provided by libvio. It also supports single or multiple Camera access verification through configuration files and allows dumping the received image data to the file system for image data validation. Additionally, it supports an optional hbplayer display function for viewing the Camera input images.
+
+|image0|
+
+Hardware Data Flow Description
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+
+This sample is based on the J6B Evm hardware, with its hardware connections and data flow paths as follows:
+
+
+|image1|
+
+The above is a brief hardware structure and data flow diagram. By default, after the data is received from the MIPI RX and processed by the CIM module into DDR, the basic data path access verification is completed. This data can be directly dumped to the file system, and the correctness of the Camera input data can be verified by checking the data file.
+
+This annotation only illustrates the use of 1 MIPI RX interface as an example, but in reality, it is not limited to 1 RX, nor is it limited to which RX. It supports the access verification of any RX and combination methods.
+
+For the convenience of viewing Camera access data, this sample also supports using the hbplayer tool to view the data stream online (add the -s 1 parameter).
+
+MIPI RX data also supports being bypassed to MIPI TX via IDI, connecting to an external RX device.
+
+
+Code Location and Directory Structure
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+The sample code location is as follows:
+
+======================= ===================================================================================== =======================================================================================================
+\                       Description                                                                           Notes
+sample name             camera_sample
+Code location           {sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/camera_sample
+Code structure          camera_sample  
+
+                        ├── aarch64                                                                          
+
+                        ├── camera_sample.use                                                                  
+
+                        ├── cfg                                                                                            
+
+                        ├── common.mk                                                                         common.mk is the build rule, including deployment;
+
+                        ├── extra.mk
+
+                        ├── Kconfig                                                                           Kconfig is the build system configuration, which can be configured to be included in the overall build;
+
+                        ├── Makefile
+
+                        ├── Makefile.in
+
+                        ├── Makefile.qnx
+
+                        ├── scripts 
+
+                        └── src                                                                               src contains the sample source code, with the entry point being main();
+                             ├── camera_sample.c 
+
+                             └── Makefile
+
+
+Board Deployment         /app/sample/S83_Sample/S83E04_Module/camera_sample/bin/
+Example Configuration    /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus
+======================= ===================================================================================== =======================================================================================================
+
+API Process Description
+>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+The following is the API call process within the sample:
+
+|image2|
+
+The hb_cam_start/hb_cam_stop here are optional calls, currently not directly used in the sample. If there is a need to be compatible with the original VIO API process, they are still supported for continued use.
+
+Compilation
+-------------
+
+Compilation Environment
+>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+The compilation environment for this sample uses the build tools in the SDK. Please refer to： :ref:`Build Environment Setup <Build Environment Setup>` chapter.
+
+Compilation Instructions
+>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+This sample primarily relies on the VIO API header files provided by libvio. Additionally, if using hbplayer functionality, it also depends on the header files from libhbplayer:
+
+.. code:: c
+
+        #include "hb_vin_data_info.h"
+        #include "hb_vpm_data_info.h"
+        #include "hb_vio_interface.h"
+        #ifdef ENABLE_HBPLAYER
+        #include "hb_tool_server.h"
+        #endif
+
+The libraries required for compilation are as follows:
+
+
+.. code:: makefile
+
+        LIBS += cjson alog vio vpf hbmem gdcbin camera hbplayer
+
+Compilation command:
+
+.. code:: bash
+
+        # enter SDK Path {sdk_dir}，source the build environment(see above).
+        # build this sample:
+        bdm camera-sample
+        # output files:
+        {sdk_dir}/install/aarch64le/sample/S83_Sample/S83E04_Module/camera_sample
+
+Run
+----
+
+Supported Platforms
+>>>>>>>>>>>>>>>>>>>>>>
+
+
+Supports J6B Evm.
+
+
+
+Hardware Environment Setup
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+
+For the J6B Plus Evm hardware platform, its connector terminal definitions are as follows:
+
+
+|image3|
+
+
+
+
+
+
+The default example uses the following modules and connection relationships:
+
+
+======= ======== ======================= ================== ===========
+RX Port LINK      Sensor                  Description        Notes
+RX0      C        LCE-OVX8D Fov120        3840x2160 RAW12
+\        D        LCE-IMX632 Fov60        1920x1536 RAW12
+RX4      A-D      LONGHORN-ISX031 Fov200  1920x1536 YUV422
+======= ======== ======================= ================== ===========
+
+Operation Guide
+>>>>>>>>>>>>>>>>>
+
+Running Method
+1V test command: 1V_OVX8D_RX0
+
+.. code:: bash
+
+        # Execute it outside the case directory, for example, in /userdata：
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus 1V_OVX8D_RX0 tb26
+        # OR run directly:
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -c /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_OVX8D_RX0/hb_j6dev.json -v /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_OVX8D_RX0/vpm_config.json -r 10 -t b26
+
+
+2V test command: 2V_1xOVX8D_1xIMX623_RX0
+
+.. code:: bash
+
+        # Execute it outside the case directory, for example, in /userdata：
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus 2V_1xOVX8D_1xIMX623_RX0 tb26
+        # OR run directly:
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -c /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/2V_1xOVX8D_1xIMX623_RX0/hb_j6dev.json -v /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/2V_1xOVX8D_1xIMX623_RX0/vpm_config.json -r 10 -t b26
+
+4V test command: 4V_4xISX031_RX4
+
+.. code:: bash
+
+         # Execute it outside the case directory, for example, in /userdata：
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus 4V_4xISX031_RX4 tb25
+         # OR run directly:
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -c /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4/hb_j6dev.json -v /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4/vpm_config.json -r 10 -t b25
+
+
+Explanation of Runtime Parameters
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+The sample runtime parameters are as follows:
+
+========== =============================================================================== ============ ====================
+Parameter   Description                                                                      Required     Remarks
+-c          Specifies the Camera configuration file, default is ./hb_j6dev.json                   No       If not in the current directory, specify the path
+-e          Specifies which Cameras can be reset                                                  No
+-v          Specifies the VIO configuration file, default is ./vpm_config.json                    No       If not in the current directory, specify the path
+-p          Specifies the number of camera channels to run, default is auto-detection             No       If not all are to be run, specify the number
+-M          Specifies the mask for running camera channels, default is auto-detection             No       If not all are to be run, you can specify the mask
+-t          Specifies the type of data to be acquired, by bit mask, default is CIM_RAW            No       If acquiring YUV or ROI data, specify the type
+     
+            Supports configuration using the b# method, such as:
+     
+            CIM_RAW:b24,CIM_YUV:b25,CIM_ROI:b26
+     
+-d          Enable the dump function, which dumps data to the current running directory           No       To dump data, this option needs to be enabled
+     
+            Supports setting the dump quantity, e.g., -d 10 for the first 10 frames
+-s          Enables the hbplayer display function                                                 No       To view, enabling is required
+-S          Configures the port for hbplayer display, default 0 uses the default port             No
+-l          Specifies log print information, configured through a bit mask, default is 1,         NO
+
+            which prints only fps statistics:
+
+            0-fps statistics, b1-frame grabbing information, b2-basic frame information, 
+
+            b3-detailed frame information, b4-display sending information;
+     
+-r          Specifies the runtime, default is 0, which exits immediately after                   Yes       To run for a longer time, you need to specify
+            
+            configuration validation.   
+-E          Registers diagnostic event callback test                                              No
+-V          Gets sample version information                                                       No
+-h          Views help information                                                                No
+========== =============================================================================== ============ ====================
+
+You can view the help with the -h parameter:
+
+.. code:: bash
+
+        root@hobot:/# /app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -h
+        Usage: camera_sample [-c/-v/-p/-M/-t/-d/-s/-l/-r/-E/-V/-h]
+          -c --cam_config    camera config json file path
+          -e --cam_reset     camera reset enable with mask
+          -v --vio_config    vio config json file path
+          -p --vflow_pipe    vio pipe number, default auto
+          -M --vflow_mask    vio pipe mask, default auto
+          -t --type          enable datatype: #/b#/#p#/b#p#, b-bit, p-pipe
+          -d --dump          enable dump: >0 as count, <0 as add
+          -s --show          enable hbplayer show for frame: 1 for every
+          -S --show_port     enable hbplayer show with port: 0 as default
+          -l --log           enable log info show: b0-fps,b1-get,b2-info,b3-detail,b4-show
+          -r --run_time      time second to run, 0 forever
+          -E --diag_event    set event callback of diag
+          -V --version       get the version info
+          -h --help          show this help tips
+
+
+Explanation of the Operation Results
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+The following is a log of the above 1V running normally:
+
+.. code:: text
+
+        [camera_sample]:cam_cfg_file = /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_OVX8D_RX0/hb_j6dev.json
+        [camera_sample]:vio_cfg_file = /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_OVX8D_RX0/vpm_config.json
+        [camera_sample]:vflow_type = 0x4000000
+        [camera_sample]:run_time = 10
+        [camera_sample]:camera_sample start
+        [camera_sample]:hb_vio_init(/app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_OVX8D_RX0/vpm_config.json) ...
+        [camera_sample]:hb_cam_init(0, /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_OVX8D_RX0/hb_j6dev.json) ...
+        [camera_sample]:  auto get 1 pipe mask 0x1 good 0xffffffff
+        [camera_sample]:hb_vio_start_pipeline(0) ...
+        [camera_sample]:1 vflow_mask = 0x1...cam_goodmask = 0xffffffff, cam_resetmask = 0,reset_mask = 0
+        [camera_sample]:thread cam0:CIM_ROI work
+        [camera_sample]:camera flow0:t26-CIM_ROI frame 30: fps 30.00
+        [camera_sample]:camera flow0:t26-CIM_ROI frame 60: fps 30.00
+        [camera_sample]:camera flow0:t26-CIM_ROI frame 90: fps 30.00
+        [camera_sample]:camera flow0:t26-CIM_ROI frame 120: fps 30.00
+        [camera_sample]:camera flow0:t26-CIM_ROI frame 150: fps 30.00
+        [camera_sample]:camera flow0:t26-CIM_ROI frame 180: fps 30.00
+        [camera_sample]:camera flow0:t26-CIM_ROI frame 210: fps 30.00
+        [camera_sample]:camera flow0:t26-CIM_ROI frame 240: fps 30.00
+        [camera_sample]:camera flow0:t26-CIM_ROI frame 270: fps 30.00
+        [camera_sample]:camera flow0:t26-CIM_ROI frame 300: fps 30.00
+        [camera_sample]:thread cam0:CIM_ROI exit
+        [camera_sample]:hb_vio_stop_pipeline(0) ...
+        [camera_sample]:hb_cam_deinit() ...
+        [camera_sample]:hb_vio_deinit() ...
+        [camera_sample]:camera_sample end 0 --> PASS
+
+During the operation, you can also use the following command to view the frame rate information:
+
+.. code:: bash
+
+        cat /sys/class/vps/flow/fps
+
+
+There is the following: Since the data only goes up to the CIM module, only the frame rate information for vin is available here.
+
+.. code:: text
+
+        -------------------------------------------------------------------
+                                      Flow0 FPS
+        -------------------------------------------------------------------
+          vin0 ctx 0: | ich0  30 | och0   0 | och1   0 | och3   0 | och4  30 |
+
+Notices
+>>>>>>>>
+
+This sample is based on a specified platform and channel for demonstration, but it actually does not restrict the use of hardware and connection scenarios. The test run mainly relies on the adaptation of the configuration JSON files for the Camera and VIO. The Deserial device and Camera module used must correspond to the actual hardware being used.
+
+More
+------
+
+dump image
+>>>>>>>>>>>>>
+
+This sample supports dumping data to the file system for viewing and verification. You just need to add: `-d 10` (dump the first 10 frames) when running the command.
+
+.. code:: bash
+
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus 1V_OVX8D_RX0 tb26 d10 
+        # or execute the bin:
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -c /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_OVX8D_RX0/hb_j6dev.json -v /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/1V_OVX8D_RX0/vpm_config.json -r 10 -t b26 d10
+
+After running, the following will occur: The first 10 frames of image data will be dumped to the current directory (please ensure that the current directory is writable and has sufficient free space, otherwise the dump will fail).
+
+|image4|
+
+You can view and use the above raw data.
+
+If you need to dump the normal brightness raw image from the CIM, you need to configure the CIM DDR to ISP in the vpm_config.json. For specific configuration of vpm_config.json, refer to :ref:`VPS Channel Configuration <vps_channel_configuration>`.
+
+cim ddr to isp configuration file reference is as follows:
+
+.. code:: bash
+
+
+	{
+		"pipeline0": {
+			"bind": [
+				{
+					"source": "vin_node0",
+					"src_out_channel": 0,
+					"destination": "isp_node0",
+					"dst_input_channel": 0
+				}
+			],
+			"vin_node0": {
+				"cim": {
+					"input": {
+						"mipi": {
+							"enable": 1,
+							"width": 3840,
+							"height": 2160,
+							"format": 44,
+							"rx_index": 0,
+							"vc_index": 0,
+							"channels": 1,
+							"function": {
+								"enable_pattern": 0,
+								"enable_frame_id": 1,
+								"set_init_frame_id": 1
+							}
+						},
+						"ddr_in": {
+							"rdma_en": 0,
+							"wstride": 0,
+							"buf_num": 6
+						}
+					},
+					"output": {
+						"cim_isp": {
+							"cim_isp_flyby": 0,
+							"ddr_enable": 1,
+							"buf_num": 6,
+							"format": 44,
+							"wstride": 0,
+							"roi": {
+								"roi_en": 0,
+								"roi_x": 0,
+								"roi_y": 0,
+								"roi_width": 1920,
+								"roi_height": 1080
+							},
+							"rawds": {
+								"rawds_en": 0,
+								"rawds_mode": 0
+							}
+						},
+						"cim_pym": {
+							"cim_pym_flyby": 0
+						},
+						"roi": {
+							"roi_en": 0,
+							"roi_x": 0,
+							"roi_y": 0,
+							"roi_width": 1280,
+							"roi_height": 720,
+							"format": 44,
+							"wstride": 0
+						},
+						"emb": {
+							"roi": {
+								"roi_en": 0,
+								"roi_x": 0,
+								"roi_y": 0,
+								"roi_width": 0,
+								"roi_height": 0
+							},
+							"emb_en": 0,
+							"embeded_dependence": 1,
+							"embeded_width": 3840,
+							"embeded_height": 2,
+							"format": 44,
+							"wstride": 0
+						}
+					}
+				}
+			},
+			"isp_node0": {
+				"hw_id": 0,
+				"slot_id": 4,
+				"sched_mode": 1,
+				"hdr_mode": 1,
+				"width": 3840,
+				"height": 2160,
+				"frame_rate": 30,
+				"input_crop_enable": 0,
+				"input_crop_x": 0,
+				"input_crop_y": 0,
+				"input_crop_width": 0,
+				"input_crop_height": 0,
+				"output_crop_enable": 0,
+				"output_crop_x": 0,
+				"output_crop_y": 0,
+				"output_crop_width": 0,
+				"output_crop_height": 0,
+				"isp_stream_output": 0,
+				"isp_dma_output_format": 9,
+				"isp_algo_state": 1,
+				"buf_num": 6
+			}
+		}
+	}
+
+
+hbplayer display
+>>>>>>>>>>>>>>>>>>>>>
+
+This sample supports sending data over the network to a PC, which can be viewed in real-time using the hbplayer tool. To do this, simply add the following to the command when running:
+-s 1 (if you want to run for a longer period, you can adjust the runtime with -r).
+
+.. code:: bash
+
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus 4V_4xISX031_RX4 tb25 r100 S
+        # or execute the bin:
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -c /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4/hb_j6dev.json -v /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4/vpm_config.json -r 100 -t b25 -s 1
+
+After running, it will automatically acquire the image and send it to hbplayer.
+
+On the PC, you need to open the hbplayer.exe tool and configure it as follows:
+
+|image5| 
+
+After the [connect] connection, you can view the data stream in the window.
+
+Typical Path Testing
+>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+This sample defaults to a data path that only needs to reach the DDR under CIM to complete basic access function verification. The provided example configuration also only goes up to the CIM module. However, for quick verification of longer data path access effects, it also supports running full path configuration verification (this is only for testing and verifying access configurations, no example configurations are directly provided; for more information, please refer to: :doc:`vio scenario sample <./sample_doc_platform_samples_vio_scenario_sample_qnx_en>`).
+
+It is assumed here that there is a typical data path configuration for a set of Camera data ultimately reaching PYM in the current directory: ./hb_j6dev.json, ./vpm_config.json.
+
+.. code:: bash
+
+        # Basic connectivity test: run for 10 seconds
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -c ./hb_j6dev.json -v ./vpm_config.json -t b22 -r 10
+        # Dump the PYM output data, first 10 frames:
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -c ./hb_j6dev.json -v ./vpm_config.json -t b22 -r 10
+        # Use hbplayer watch PYM data，run100s：
+        /app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -c ./hb_j6dev.json -v ./vpm_config.json -t b22 -r 100 -s 1
+
+
+Note: This function is only used for basic validation of the typical Camera access pathway configuration and is not an example for composite scenarios.
+
+
+Bypass Testing
+>>>>>>>>>>>>>>>
+
+This sample supports outputting MIPI RX data through MIPI TX Bypass, allowing external counterpart MIPI RX to receive and verify the data. It can also be looped back to J6 RX for verification. The reference configuration hb_j6dev.json is provided as follows:
+
+.. code:: bash
+
+        "txser_0": {
+                "txser_name": "tmax96717",      // Serializer library name
+                "txser_addr": "0x40",           // Serializer I2C address
+                "lane_mode": "0x2",             // Serializer lane configuration
+                "mipi": {
+                        "dev": {
+                                "enable": 1,            // MIPI TX enable: 1 for TX0, 2 for TX1
+                                "mipiclk": 5000,        // MIPI TX output mipiclk
+                                "lane": 2,              // Lane configuration
+                                "vpg": 0,               // VPG disabled
+                                "idi_enable": 1,        // idi_bypass enabled
+                                "rx_select": 4,         // Configure idi bypass to use RX4 data
+                                "vc_mask": 12           // Configure VC mask; VC2 and VC3 are filtered here
+                        }
+                },
+                "extra_mode": 4,                        // Serializer pipeline configuration
+                "csi0_from": 2                          // Configure data source, corresponding to the camera port
+        }
+
+You can perform receive verification using an external MIPI RX on the peer device, or loop it back to the J6 RX for validation.
+
+
+.. |image0| image:: media_en/camera_sample/image1.png
+
+
+.. |image1| image:: media_en/camera_sample/image2_6b.png
+
+
+.. |image2| image:: media_en/camera_sample/image3.png
+
+
+.. |image3| image:: media_en/camera_sample/evmplus6b.png
+
+   
+.. |image4| image:: media_en/camera_sample/image5_6b.png
+
+.. |image5| image:: media_en/camera_sample/image6.png
+
+

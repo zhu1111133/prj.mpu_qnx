@@ -1,0 +1,50 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.microkernel.core",
+  "name": "QNX® SDP 8.0 Kernel and libc",
+  "version": "2.4.0.00111T202602271127L",
+  "locale": "en",
+  "properties": {
+    "f.support": "Full",
+    "f.swtype": "I",
+    "f.engage": "A",
+    "com.qnx.category": "Microkernel",
+    "f.subsystem": "Microkernel",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 111 - February 27, 2026",
+    "com.qnx.buildTag": "jenkins-QNXOS_qos804-111",
+    "com.qnx.buildNumber": "111",
+    "com.qnx.buildTimestamp": "202602271127",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "removed: libc_no_fpu.a (2.4.0.00111T202602271127L)",
+    "removed: libmod_contextid.a",
+    "removed: libstringsa64.so.1",
+    "removed: libcatalog.so.1",
+    "removed: libregex.so.1",
+    "removed: libforksafe_mutex.so.1",
+    "buildversion: com.qnx.qnx800.target.microkernel.core (8.0.111)",
+    "library: libc.so.6 (2.4.0.0111202602271127)",
+    "library: ldqnx_64.so.2 (2.4.0.0111202602271127)",
+    "binary: procnto_smp_instr (2.4.0.0111202602271127)",
+    "primary: com.qnx.qnx800.target.microkernel.core (2.4.0.0111202602271127)"
+  ],
+  "requires": [
+    "library: libc_no_fpu.a (==2.4.0.00111T202602271127L)",
+    "library: libmod_contextid.a",
+    "library: libstringsa64.so.1",
+    "library: libcatalog.so.1",
+    "library: libregex.so.1",
+    "library: libforksafe_mutex.so.1",
+    "eula: qdl (0.4)",
+    "library: libgcc_s.so.1"
+  ]
+}

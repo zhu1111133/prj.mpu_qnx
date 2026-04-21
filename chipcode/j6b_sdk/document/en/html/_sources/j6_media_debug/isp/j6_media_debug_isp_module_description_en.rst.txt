@@ -1,0 +1,59 @@
+ISP Module Overview
+=========================
+The ISP (Image Signal Processor) is an engine specifically designed for image signal processing. Its functions include applying various algorithms to raw images, performing image characteristic statistics, color space conversion, and TDMF (Time Division Multiplexed Frames) control. Resulting in clearer, more accurate, and higher-quality images.
+
+ISP Hardware Features
+---------------------------
+The key features of ISP hardware include:
+  - Multi-camera support: Each ISP hardware IP supports 16 channels. The software can connect up to 12 channels of sensor, with the remaining 4 channels reserved for safety slots. Thus, each ISP hardware IP can support up to 12 sensor inputs.
+
+
+  - Maximum resolution of 5696 * 3328。
+
+
+  - Flexible Color Filter Array (CFA) pattern support:
+	RGGB
+
+	RCCB
+
+	RCCG
+
+	RYYCy
+
+  - Sensor data format:
+	Linear data: Raw 8, 10, 12, 14, 16, 20, 22, 24-bit.
+
+	Companded data: Raw 8, 10, 12, 14, 16-bit. Decompanding: Log-1, PWL.
+
+  -  Safety features:
+	Built-in self-test (BIST).
+
+	Continuous checking with dedicated safety circuits.
+
+	Fault interrupt controller.
+
+
+  - The J6B integrates one ISP IP.
+
+
+ISP Pipeline Introduction
+------------------------------ 
+
+
+The ISP pipeline is structured as follows (see figure).
+The front-end and back-end modules of the ISP IP are CIM and PYM.
+ISP input supports two direct CIM-to-ISP channels and eight memory inputs.
+ISP output supports both streaming and offline output modes, and both modes can operate concurrently.
+
+
+.. image:: media_en/ISP_IMAGE1.png
+
+MCFE:
+	Multi-Context Front End: Handles multi-channel scheduling and buffer management for the ISP, processing multi-camera images one by one.
+RAW Domain:
+	This domain handles raw image processing and includes modules for: input port (with input cropping capability), channel switch, input formatter, sensor offset linear, digital gain, gamma FE(decompander), gamma_sqrt, raw frontend, static defect pixel, sinter, chromatic aberration, gamma_sq, gamma BE, static white balance, radial shading correction, mesh shading correction, digital gain iridix, iridix, demosaic, etc.
+RGB Domain:
+	This domain handles RGB image processing and includes modules for: purple fringe correction, color matrix, gamma RGB forward SQ, crop, CNR, gamma RGB reverse SQ, RGB gamma, etc.
+Output Formatter:
+	Color Space (CS) conversion converts RGB channel data into YUV and other formats.
+	Output control manages the output process.

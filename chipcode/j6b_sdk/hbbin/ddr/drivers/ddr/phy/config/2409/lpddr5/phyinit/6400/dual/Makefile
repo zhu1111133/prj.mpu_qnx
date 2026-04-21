@@ -1,0 +1,10 @@
+obj-y += snps_ddrp_phyinit_config_head.o
+obj-y += snps_ddrp_phyinit_config_psloop.o
+obj-y += snps_ddrp_phyinit_config_seq0bdly.o
+obj-y += snps_ddrp_phyinit_dmem_head.o
+obj-y += snps_ddrp_phyinit_pie.o
+obj-y += snps_ddrp_phyinit_pie_l.o
+obj-y += snps_ddrp_phyinit_pie_m.o
+obj-y += snps_ddrp_phyinit_pie_pstate.o
+obj-y += snps_ddrp_phyinit_pie_pstate_l.o
+obj-y += snps_ddrp_phyinit_pie_training.o

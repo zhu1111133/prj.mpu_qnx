@@ -1,0 +1,40 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.os_services.libjson",
+  "name": "QNX® SDP 8.0 OS Services - JSON Library",
+  "description": "Provides the JSON Library (libjson)",
+  "version": "0.4.0.03063T202511271306L",
+  "locale": "en",
+  "properties": {
+    "f.support": "Full",
+    "f.swtype": "I",
+    "f.engage": "A",
+    "com.qnx.category": "OS Services",
+    "f.subsystem": "OS Services",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 3063 - November 27, 2025",
+    "com.qnx.buildTag": "jenkins-QNXOS_803-3063",
+    "com.qnx.buildNumber": "3063",
+    "com.qnx.buildTimestamp": "202511271306",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "implementation: libjson",
+    "buildversion: com.qnx.qnx800.target.os_services.libjson (8.0.3063)",
+    "library: libjson.so.1 (0.4.0.03063202511271306)",
+    "primary: com.qnx.qnx800.target.os_services.libjson (0.4.0.03063202511271306)"
+  ],
+  "requires": [
+    "removed: libjson",
+    "eula: qdl (0.4)",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1"
+  ]
+}

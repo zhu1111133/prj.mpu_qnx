@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>6.2. GDC软件功能</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="6.3. 应用场景" href="j6_media_debug_gdc_application_scenario_scheme.html" />
+    <link rel="prev" title="6.1. GDC模块概述" href="j6_media_debug_gdc_module_description.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_media_debug/gdc/j6_media_debug_gdc_software_interface" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 6.2. GDC软件功能 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X图像媒体模块调试手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">6. </span>GDC</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../camera/index.html" class="md-nav__link">1. Camera</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cim/index.html" class="md-nav__link">2. CIM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../isp/index.html" class="md-nav__link">3. ISP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../display/index.html" class="md-nav__link">4. IDE</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pym/index.html" class="md-nav__link">5. PYM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">6. GDC</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_gdc_module_description.html" class="md-nav__link">6.1. GDC模块概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 6.2. GDC软件功能 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">6.2. GDC软件功能</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-gdc-j6-media-debug-gdc-software-interface--page-root" class="md-nav__link">6.2. GDC软件功能</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">6.2.1. GDC控制接口</a>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">6.2.2. API调用流程</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">6.2.2.1. 回灌流程</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">6.2.2.2. 模块间处理流程</a>
+        </li>
+        <li class="md-nav__item"><a href="#gdc-driverpym-driver" class="md-nav__link">6.2.2.3. GDC driver与PYM driver底层联动功能</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">6.2.3. 数据结构</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">6.2.3.1. 控制相关</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#frame-format-t" class="md-nav__link">6.2.3.1.1. frame_format_t</a>
+        </li>
+        <li class="md-nav__item"><a href="#resolution-t" class="md-nav__link">6.2.3.1.2. resolution_t</a>
+        </li>
+        <li class="md-nav__item"><a href="#param-t" class="md-nav__link">6.2.3.1.3. param_t</a>
+        </li>
+        <li class="md-nav__item"><a href="#rect-t" class="md-nav__link">6.2.3.1.4. rect_t</a>
+        </li>
+        <li class="md-nav__item"><a href="#point-t" class="md-nav__link">6.2.3.1.5. point_t</a>
+        </li>
+        <li class="md-nav__item"><a href="#transformation-t" class="md-nav__link">6.2.3.1.6. transformation_t</a>
+        </li>
+        <li class="md-nav__item"><a href="#custom-tranformation-t" class="md-nav__link">6.2.3.1.7. custom_tranformation_t</a>
+        </li>
+        <li class="md-nav__item"><a href="#window-t" class="md-nav__link">6.2.3.1.8. window_t</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">6.2.4. 控制接口返回值</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">6.2.4.1. 返回值定义</a>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">6.2.4.2. 错误说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">6.2.5. 配置文件说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">6.2.6. 变换模式说明</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">6.2.1. GDC控制接口</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#api" class="md-nav__link">6.2.2. API调用流程</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id4" class="md-nav__link">6.2.3. 数据结构</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id7" class="md-nav__link">6.2.4. 控制接口返回值</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id11" class="md-nav__link">6.2.5. 配置文件说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id12" class="md-nav__link">6.2.6. 变换模式说明</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_gdc_application_scenario_scheme.html" class="md-nav__link">6.3. 应用场景</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_gdc_module_debug.html" class="md-nav__link">6.4. 调试方法</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_gdc_module_note.html" class="md-nav__link">6.5. 注意事项</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../video/index.html" class="md-nav__link">7. CODEC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../vio_config/index.html" class="md-nav__link">8. 视频通路配置指南</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-gdc-j6-media-debug-gdc-software-interface--page-root" class="md-nav__link">6.2. GDC软件功能</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">6.2.1. GDC控制接口</a>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">6.2.2. API调用流程</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">6.2.2.1. 回灌流程</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">6.2.2.2. 模块间处理流程</a>
+        </li>
+        <li class="md-nav__item"><a href="#gdc-driverpym-driver" class="md-nav__link">6.2.2.3. GDC driver与PYM driver底层联动功能</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">6.2.3. 数据结构</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">6.2.3.1. 控制相关</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#frame-format-t" class="md-nav__link">6.2.3.1.1. frame_format_t</a>
+        </li>
+        <li class="md-nav__item"><a href="#resolution-t" class="md-nav__link">6.2.3.1.2. resolution_t</a>
+        </li>
+        <li class="md-nav__item"><a href="#param-t" class="md-nav__link">6.2.3.1.3. param_t</a>
+        </li>
+        <li class="md-nav__item"><a href="#rect-t" class="md-nav__link">6.2.3.1.4. rect_t</a>
+        </li>
+        <li class="md-nav__item"><a href="#point-t" class="md-nav__link">6.2.3.1.5. point_t</a>
+        </li>
+        <li class="md-nav__item"><a href="#transformation-t" class="md-nav__link">6.2.3.1.6. transformation_t</a>
+        </li>
+        <li class="md-nav__item"><a href="#custom-tranformation-t" class="md-nav__link">6.2.3.1.7. custom_tranformation_t</a>
+        </li>
+        <li class="md-nav__item"><a href="#window-t" class="md-nav__link">6.2.3.1.8. window_t</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">6.2.4. 控制接口返回值</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">6.2.4.1. 返回值定义</a>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">6.2.4.2. 错误说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">6.2.5. 配置文件说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">6.2.6. 变换模式说明</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="gdc">
+<h1 id="j6-media-debug-gdc-j6-media-debug-gdc-software-interface--page-root"><span class="section-number">6.2. </span>GDC软件功能<a class="headerlink" href="#j6-media-debug-gdc-j6-media-debug-gdc-software-interface--page-root" title="Link to this heading">¶</a></h1>
+<section id="id1">
+<h2 id="id1"><span class="section-number">6.2.1. </span>GDC控制接口<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>GDC相关API有hb_vio_gen_gdc_cfg，hb_vio_set_gdc_cfg，hb_vio_free_gdc_cfg，hb_vio_run_gdc，hb_vio_free_gdcbuf，hb_vio_set_gdc_cfg_opt，hb_vio_run_gdc_opt，hb_vio_run_gdc_adv，hb_vio_run_gdc_adv_user。
+详细解释参考 <a class="reference internal" href="../../api/media_api/api_media_video.html#vio-interface"><span class="std std-ref">视频处理系统API</span></a> 。</p>
+</section>
+<section id="api">
+<h2 id="api"><span class="section-number">6.2.2. </span>API调用流程<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
+<section id="id2">
+<h3 id="id2"><span class="section-number">6.2.2.1. </span>回灌流程<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>回灌流程，指的是从系统存储中读取文件，将读取数据作为GDC的输入图像，进行处理。典型调用流程图如下：</p>
+<img alt="" class="align-center" src="../../_images/gdc_feedback_flow.png"/>
+<p>使用hb_vio_run_gdc_adv与hb_vio_run_gdc的区别主要是：前者可同时完成hb_vio_set_gdc_cfg接口的工作。</p>
+<p>调用流程图如下：</p>
+<img alt="" class="align-center" src="../../_images/gdc_feedback_selfcfg_flow.png"/>
+<p>使用自定义GDC配置，加上层分配输出buffer的调用流程图如下：</p>
+<img alt="" class="align-center" src="../../_images/gdc_feedback_selfcfg_selfbuf_flow.png"/>
+</section>
+<section id="id3">
+<h3 id="id3"><span class="section-number">6.2.2.2. </span>模块间处理流程<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>模块间处理流程，指的是从其他硬件IP模块输出的数据拿来作为GDC的输入图像，进行处理。</p>
+<p>典型示例是将PYM输出某一层的YUV数据拿来作为GDC图像处理的输入。处理流程图如下：</p>
+<img alt="" class="align-center" src="../../_images/gdc_pym_flow.png"/>
+</section>
+<section id="gdc-driverpym-driver">
+<h3 id="gdc-driverpym-driver"><span class="section-number">6.2.2.3. </span>GDC driver与PYM driver底层联动功能<a class="headerlink" href="#gdc-driverpym-driver" title="Link to this heading">¶</a></h3>
+<p>GDC、PYM等各个模块都以node体现，如需要node与node之间bind，需要在bind配置里面描述。bind的作用是指明模块之间的强连接关系，如果模块之间是offline连接，则用户层看不到它们的buffer。</p>
+<p>PYM bind GDC有关的JSON配置如下：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"pipeline0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"bind"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"pym_node0"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src_out_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"destination"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gdc_node0"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"dst_input_channel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"pym_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"common"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"hw_id"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"pym_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"output_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"layer_num_trans_next"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"chn"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"src_in_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src_in_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src_in_stride_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"src_in_stride_uv"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"ds_roi_en"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"ds_roi_uv_bypass"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"ds_roi"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                    </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"ds_roi_layer"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_sel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_start_top"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_start_left"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_region_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_region_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_wstride_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_wstride_uv"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_out_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_out_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"ds_roi_layer"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_sel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_start_top"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_start_left"</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_region_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">900</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_region_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_wstride_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">700</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_wstride_uv"</span><span class="p">:</span><span class="w"> </span><span class="mi">700</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_out_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">700</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_out_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"ds_roi_layer"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_sel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_start_top"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_start_left"</span><span class="p">:</span><span class="w"> </span><span class="mi">48</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_region_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">720</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_region_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">480</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_wstride_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_wstride_uv"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_out_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">640</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_out_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">320</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"ds_roi_layer"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_sel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_start_top"</span><span class="p">:</span><span class="w"> </span><span class="mi">18</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_start_left"</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_region_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">520</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_region_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">450</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_wstride_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">320</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_wstride_uv"</span><span class="p">:</span><span class="w"> </span><span class="mi">320</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_out_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">320</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_out_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">160</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"ds_roi_layer"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_sel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_start_top"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_start_left"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_region_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">520</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_region_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">450</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_wstride_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">512</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_wstride_uv"</span><span class="p">:</span><span class="w"> </span><span class="mi">512</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_out_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">512</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_out_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">240</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"ds_roi_layer"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_sel"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_start_top"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_start_left"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_region_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">520</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_region_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">450</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_wstride_y"</span><span class="p">:</span><span class="w"> </span><span class="mi">122</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_wstride_uv"</span><span class="p">:</span><span class="w"> </span><span class="mi">122</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_out_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">122</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"ds_roi_out_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">32</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">]</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"gdc_node0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"input_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"input_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"output_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"output_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1080</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"fb_buf_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>更详细的bind等VPS配置文件说明请参考：
+<a class="reference internal" href="../vio_config/j6_media_debug_vio_config_video_scenario_vpm.html"><span class="doc">VPM配置</span></a> 。</p>
+<p>在已生成GDC binary的情况下，实际软件工作流程如下：</p>
+<img alt="" class="align-center" src="../../_images/gdc_flow_with_bin.png"/>
+</section>
+</section>
+<section id="id4">
+<h2 id="id4"><span class="section-number">6.2.3. </span>数据结构<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<section id="id5">
+<h3 id="id5"><span class="section-number">6.2.3.1. </span>控制相关<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<section id="frame-format-t">
+<h4 id="frame-format-t"><span class="section-number">6.2.3.1.1. </span>frame_format_t<a class="headerlink" href="#frame-format-t" title="Link to this heading">¶</a></h4>
+<p>【结构定义】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">FMT_UNKNOWN</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FMT_LUMINANCE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FMT_PLANAR_444</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FMT_PLANAR_420</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FMT_SEMIPLANAR_420</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FMT_GDC_MAX</span>
+<span class="p">}</span><span class="w"> </span><span class="n">frame_format_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>【功能描述】</p>
+<p>数据处理格式。</p>
+<p>【成员说明】</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>成员</p></th>
+<th class="head"><p>含义</p></th>
+<th class="head"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>FMT_UNKNOWN</p></td>
+<td><p>暂不支持</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>FMT_LUMINANCE</p></td>
+<td><p>暂不支持</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>FMT_PLANAR_444</p></td>
+<td><p>暂不支持</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>FMT_PLANAR_420</p></td>
+<td><p>暂不支持</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>FMT_SEMIPLANAR_420</p></td>
+<td><p>nv12格式使用该项</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>FMT_GDC_MAX</p></td>
+<td><p>枚举的最大值</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>J6中仅使用FMT_SEMIPLANAR_420类型，若图像类型使用不当会造成输出异常。</p>
+</div>
+</section>
+<section id="resolution-t">
+<h4 id="resolution-t"><span class="section-number">6.2.3.1.2. </span>resolution_t<a class="headerlink" href="#resolution-t" title="Link to this heading">¶</a></h4>
+<p>【结构定义】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">w</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">h</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">resolution_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>【功能描述】</p>
+<p>分辨率。</p>
+<p>【成员说明】</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>成员</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>uint32_t  w</p></td>
+<td><p>宽度</p></td>
+</tr>
+<tr class="row-odd"><td><p>uint32_t  h</p></td>
+<td><p>高度</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="param-t">
+<h4 id="param-t"><span class="section-number">6.2.3.1.3. </span>param_t<a class="headerlink" href="#param-t" title="Link to this heading">¶</a></h4>
+<p>【结构定义】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">frame_format_t</span><span class="w"> </span><span class="n">format</span><span class="p">;</span>
+<span class="w">    </span><span class="n">resolution_t</span><span class="w"> </span><span class="n">in</span><span class="p">;</span>
+<span class="w">    </span><span class="n">resolution_t</span><span class="w"> </span><span class="n">out</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">x_offset</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">y_offset</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">diameter</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">fov</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">param_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>【功能描述】</p>
+<p>GDC基本参数结构体。</p>
+<p>【成员说明】</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>成员</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>frame_format_t
+format</p></td>
+<td><p>处理图像格式</p></td>
+</tr>
+<tr class="row-odd"><td><p>resolution_t in</p></td>
+<td><p>实际输入图像尺寸</p></td>
+</tr>
+<tr class="row-even"><td><p>resolution_t
+out</p></td>
+<td><p>实际输出图像尺寸</p></td>
+</tr>
+<tr class="row-odd"><td><p>int32_t
+x_offset</p></td>
+<td><p>输入区域沿X轴偏移的像素数。建议：default 0</p></td>
+</tr>
+<tr class="row-even"><td><p>int32_t
+y_offset</p></td>
+<td><p>输入区域沿Y轴偏移的像素数。建议：default 0</p></td>
+</tr>
+<tr class="row-odd"><td><p>int32_t
+diameter</p></td>
+<td><p>定义矩形输入图像上包含实际鱼眼照片的输入圆形区域的像素直径</p></td>
+</tr>
+<tr class="row-even"><td><p>double fov</p></td>
+<td><p>视场定义输入图像的可视角度，影响源网格的曲率。视场越大，透视变形越大</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>一般情况下diameter应与输入图像的高保持一致。</p>
+</div>
+</section>
+<section id="rect-t">
+<h4 id="rect-t"><span class="section-number">6.2.3.1.4. </span>rect_t<a class="headerlink" href="#rect-t" title="Link to this heading">¶</a></h4>
+<p>【结构定义】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">w</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">h</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">rect_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>【功能描述】</p>
+<p>区域信息结构体。</p>
+<p>【成员说明】</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>成员</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>int32_t  x</p></td>
+<td><p>开始的x轴坐标</p></td>
+</tr>
+<tr class="row-odd"><td><p>int32_t  y</p></td>
+<td><p>开始的y轴坐标</p></td>
+</tr>
+<tr class="row-even"><td><p>int32_t  w</p></td>
+<td><p>宽度</p></td>
+</tr>
+<tr class="row-odd"><td><p>int32_t  h</p></td>
+<td><p>高度</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="point-t">
+<h4 id="point-t"><span class="section-number">6.2.3.1.5. </span>point_t<a class="headerlink" href="#point-t" title="Link to this heading">¶</a></h4>
+<p>【结构定义】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">point_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>【功能描述】</p>
+<p>坐标点信息结构体。</p>
+<p>【成员说明】</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>成员</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>double x</p></td>
+<td><p>x轴坐标</p></td>
+</tr>
+<tr class="row-odd"><td><p>double y</p></td>
+<td><p>y轴坐标</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="transformation-t">
+<span id="transformation-index"></span><h4 id="transformation-t"><span class="section-number">6.2.3.1.6. </span>transformation_t<a class="headerlink" href="#transformation-t" title="Link to this heading">¶</a></h4>
+<p>【结构定义】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">PANORAMIC</span><span class="p">,</span>
+<span class="w">    </span><span class="n">CYLINDRICAL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">STEREOGRAPHIC</span><span class="p">,</span>
+<span class="w">    </span><span class="n">UNIVERSAL</span><span class="p">,</span>
+<span class="w">    </span><span class="n">CUSTOM</span><span class="p">,</span>
+<span class="w">    </span><span class="n">AFFINE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">DEWARP_KEYSTONE</span>
+<span class="p">}</span><span class="w"> </span><span class="n">transformation_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>【功能描述】</p>
+<p>转换模式的枚举。</p>
+<p>【成员说明】</p>
+<table id="id6">
+<thead>
+<tr class="row-odd"><th class="head"><p>成员</p></th>
+<th class="head"><p>对应GUI tool变换模式</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>PANORAMIC</p></td>
+<td><p>Equisolid</p></td>
+<td><p>全景变换</p></td>
+</tr>
+<tr class="row-odd"><td><p>CYLINDRICAL</p></td>
+<td><p>NA</p></td>
+<td><p>NA</p></td>
+</tr>
+<tr class="row-even"><td><p>STEREOGRAPHIC</p></td>
+<td><p>Equisolid(cylinder)</p></td>
+<td><p>畸变校正与全景变换相同，但输出图像是圆柱全景图，而不是平面图</p></td>
+</tr>
+<tr class="row-odd"><td><p>UNIVERSAL</p></td>
+<td><p>Equidistant</p></td>
+<td><p>Equidistant等距变换</p></td>
+</tr>
+<tr class="row-even"><td><p>CUSTOM</p></td>
+<td><p>Custom</p></td>
+<td><p>用户定制的变换，可定制用于变换的网格</p></td>
+</tr>
+<tr class="row-odd"><td><p>AFFINE</p></td>
+<td><p>Affine</p></td>
+<td><p>线性变换</p></td>
+</tr>
+<tr class="row-even"><td><p>DEWARP_KEYSTONE</p></td>
+<td><p>Keystone+dewarping</p></td>
+<td><p>相对于等距变换，可以选择非等距，等距变换equidistant只是它特殊参数的一种</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="custom-tranformation-t">
+<h4 id="custom-tranformation-t"><span class="section-number">6.2.3.1.7. </span>custom_tranformation_t<a class="headerlink" href="#custom-tranformation-t" title="Link to this heading">¶</a></h4>
+<p>【结构定义】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">uint8_t</span><span class="w"> </span><span class="n">full_tile_calc</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">tile_incr_x</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">uint16_t</span><span class="w"> </span><span class="n">tile_incr_y</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">w</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">h</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">centerx</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">centery</span><span class="p">;</span>
+<span class="w">    </span><span class="n">point_t</span><span class="o">*</span><span class="w"> </span><span class="n">points</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">custom_tranformation_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>【功能描述】</p>
+<p>定制变换的信息。</p>
+<p>【成员说明】</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>成员</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>uint8_t  full_tile_calc</p></td>
+<td><p>full tile标志位</p></td>
+</tr>
+<tr class="row-odd"><td><p>uint16_t tile_incr_x</p></td>
+<td><p>tile x轴方向的增量</p></td>
+</tr>
+<tr class="row-even"><td><p>uint16_t tile_incr_y</p></td>
+<td><p>tile y轴方向的增量</p></td>
+</tr>
+<tr class="row-odd"><td><p>int32_t  w</p></td>
+<td><p>自定义转换网格中水平方向上的数字或点</p></td>
+</tr>
+<tr class="row-even"><td><p>int32_t  h</p></td>
+<td><p>自定义转换网格中垂直方向的数字或点</p></td>
+</tr>
+<tr class="row-odd"><td><p>double   centerx</p></td>
+<td><p>x轴方向中心点</p></td>
+</tr>
+<tr class="row-even"><td><p>double   centery</p></td>
+<td><p>y轴方向中心点</p></td>
+</tr>
+<tr class="row-odd"><td><p>point_t*points</p></td>
+<td><p>config.txt转换序列,                 数量 = w*h</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="window-t">
+<h4 id="window-t"><span class="section-number">6.2.3.1.8. </span>window_t<a class="headerlink" href="#window-t" title="Link to this heading">¶</a></h4>
+<p>【结构定义】</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">rect_t</span><span class="w"> </span><span class="n">out_r</span><span class="p">;</span>
+<span class="w">    </span><span class="n">transformation_t</span><span class="w"> </span><span class="n">transform</span><span class="p">;</span>
+<span class="w">    </span><span class="n">rect_t</span><span class="w"> </span><span class="n">input_roi_r</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">pan</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">tilt</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">zoom</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">strength</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">strengthY</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">angle</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">elevation</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">azimuth</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">keep_ratio</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">FOV_h</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">FOV_w</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">cylindricity_y</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">cylindricity_x</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="n">custom_file</span><span class="p">[</span><span class="mi">128</span><span class="p">];</span>
+<span class="w">    </span><span class="n">custom_tranformation_t</span><span class="w"> </span><span class="n">custom</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">trapezoid_left_angle</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">trapezoid_right_angle</span><span class="p">;</span>
+<span class="p">}</span><span class="w"> </span><span class="n">window_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>【功能描述】</p>
+<p>变换窗口的信息</p>
+<p>【成员说明】</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>成员</p></th>
+<th class="head"><p>含义</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>rect_t out_r</p></td>
+<td><p>输出窗口的位置和大小</p></td>
+</tr>
+<tr class="row-odd"><td><p>transformation_t
+transform</p></td>
+<td><p>已使用的转换</p></td>
+</tr>
+<tr class="row-even"><td><p>rect_t input_roi_r</p></td>
+<td><p>roi 区域</p></td>
+</tr>
+<tr class="row-odd"><td><p>int32_t pan</p></td>
+<td><p>沿变换曲面沿水平方向以给定数量的像素偏移变换网格</p></td>
+</tr>
+<tr class="row-even"><td><p>int32_t tilt</p></td>
+<td><p>沿变换曲面沿垂直方向将变换网格偏移给定数量的像素</p></td>
+</tr>
+<tr class="row-odd"><td><p>zoom</p></td>
+<td><p>按提供的因子缩放转换输出</p></td>
+</tr>
+<tr class="row-even"><td><p>double strength</p></td>
+<td><p>沿X轴的变换强度（非负参数）</p></td>
+</tr>
+<tr class="row-odd"><td><p>double strengthY</p></td>
+<td><p>沿Y轴的变换强度（非负参数）</p></td>
+</tr>
+<tr class="row-even"><td><p>double
+angle(rotation)</p></td>
+<td><p>区域将在其轴上旋转的角度</p></td>
+</tr>
+<tr class="row-odd"><td><p>double elevation</p></td>
+<td><p>指定主投影轴的角度（度）</p></td>
+</tr>
+<tr class="row-even"><td><p>double azimuth</p></td>
+<td><p>指定主投影轴的角度，从北向（正向东）顺时针计数</p></td>
+</tr>
+<tr class="row-odd"><td><p>int32_t keep_ratio</p></td>
+<td><p>在水平和垂直方向上保持相同的拉伸强度（enable/disable）</p></td>
+</tr>
+<tr class="row-even"><td><p>double FOV_h</p></td>
+<td><p>垂直尺寸输出视场的大小（度）</p></td>
+</tr>
+<tr class="row-odd"><td><p>double FOV_w</p></td>
+<td><p>水平尺寸输出视场的大小（度）</p></td>
+</tr>
+<tr class="row-even"><td><p>double
+cylindricity_y</p></td>
+<td><p>垂直方向目标投影形状的圆柱度水平</p></td>
+</tr>
+<tr class="row-odd"><td><p>double
+cylindricity_x</p></td>
+<td><p>水平方向目标投影形状的圆柱度水平</p></td>
+</tr>
+<tr class="row-even"><td><p>char
+custom_file[128]</p></td>
+<td><p>包含自定义转换描述的文件的文件名</p></td>
+</tr>
+<tr class="row-odd"><td><p>custom_tranformation_t
+custom</p></td>
+<td><p>自定义转换结构</p></td>
+</tr>
+<tr class="row-even"><td><p>double
+trapezoid_left_angle</p></td>
+<td><p>左侧梯形底座和支腿之间的锐角（以度为单位）</p></td>
+</tr>
+<tr class="row-odd"><td><p>double
+trapezoid_right_angle</p></td>
+<td><p>右侧梯形底座和支腿之间的锐角（以度为单位）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+<section id="id7">
+<span id="id8"></span><h2 id="id7"><span class="section-number">6.2.4. </span>控制接口返回值<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<section id="id9">
+<h3 id="id9"><span class="section-number">6.2.4.1. </span>返回值定义<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">//GDC ERR INFO</span>
+<span class="cp">#define  HB_VIO_GDC_OPEN_DEV_FAIL                          (7000)</span>
+<span class="cp">#define  HB_VIO_GDC_UPDATE_FAIL                            (7003)</span>
+<span class="cp">#define  HB_VIO_GDC_BAD_VALUE                              (7012)</span>
+<span class="cp">#define  HB_VIO_GDC_NULL_POINTER                           (7013)</span>
+<span class="cp">#define  HB_VIO_GDC_PROCESS_FAIL                           (7014)</span>
+<span class="cp">#define  HB_VIO_GDC_INVALID_CONFIG                         (7016)</span>
+<span class="cp">#define  HB_VIO_GDC_SET_CFG_NULL                           (7020)</span>
+<span class="cp">#define  HB_VIO_GDC_SET_CFG_SIZE_INVALID                   (7021)</span>
+<span class="cp">#define  HB_VIO_GDC_RUN_SRC_BUF_NULL                       (7022)</span>
+<span class="cp">#define  HB_VIO_GDC_RUN_INVALID_DEGREE                     (7024)</span>
+<span class="cp">#define  HB_VIO_GDC_RUN_INVALID_BUF                        (7025)</span>
+<span class="cp">#define  HB_VIO_GDC_RUN_ADV_CFG_NULL                       (7026)</span>
+<span class="cp">#define  HB_VIO_GDC_GEN_BAD_VALUE                          (7027)</span>
+<span class="cp">#define  HB_VIO_GDC_GEN_NULL_POINTER                       (7028)</span>
+<span class="cp">#define  HB_VIO_GDC_GEN_INIT_FAIL                          (7029)</span>
+<span class="cp">#define  HB_VIO_GDC_ALLOC_BUF_FAIL                         (7030)</span>
+<span class="cp">#define  HB_VIO_GDC_INVALID_DATATYPE                       (7032)</span>
+<span class="cp">#define  HB_VIO_GDC_GET_BUF_FAIL                           (7033)</span>
+<span class="cp">#define  HB_VIO_GDC_FREE_BUF_FAIL                          (7034)</span>
+<span class="cp">#define  HB_VIO_GDC_ALLOC_BIN_FAIL                         (7035)</span>
+<span class="cp">#define  HB_VIO_GDC_CFG_BIN_NULL                           (7036)</span>
+<span class="cp">#define  HB_VIO_GDC_INVALID_HW_ID                          (7037)</span>
+<span class="cp">#define  HB_VIO_GDC_RUN_DST_BUF_NULL                       (7038)</span>
+<span class="cp">#define  HB_VIO_GDC_GEN_WIN_NUM_ZERO                       (7039)</span>
+<span class="cp">#define  HB_VIO_GDC_GEN_PARAM_NULL                         (7040)</span>
+<span class="cp">#define  HB_VIO_GDC_GEN_WINDOW_NULL                        (7041)</span>
+<span class="cp">#define  HB_VIO_GDC_GEN_CFG_NULL                           (7042)</span>
+<span class="cp">#define  HB_VIO_GDC_GEN_CFG_SIZE_NULL                      (7043)</span>
+<span class="cp">#define  HB_VIO_GDC_GEN_INVALID_PARAMETER                  (7044)</span>
+<span class="cp">#define  HB_VIO_GDC_FORCE_STOP_FAIL                        (7047)</span>
+<span class="cp">#define  HB_VIO_GDC_HANDLE_NULL_POINTER                    (7048)</span>
+<span class="cp">#define  HB_VIO_GDC_BUF_MANAGER_NULL_POINTER               (7049)</span>
+<span class="cp">#define  HB_VIO_GDC_GET_OUTPUT_BUF_FAIL                    (7050)</span>
+<span class="cp">#define  HB_VIO_GDC_BUF_NULL                               (7051)</span>
+<span class="cp">#define  HB_VIO_GDC_BUF_PLANE_COUNT_INVALID                (7052)</span>
+<span class="cp">#define  HB_VIO_GDC_JSON_ROOT_NULL_POINTER                 (7054)</span>
+<span class="cp">#define  HB_VIO_GDC_CFG_NULL_POINTER                       (7055)</span>
+<span class="cp">#define  HB_VIO_GDC_ALLOC_BINARY_FAIL                      (7056)</span>
+<span class="cp">#define  HB_VIO_GDC_ALLOC_FEEDBACK_BUF_FAIL                (7057)</span>
+<span class="cp">#define  HB_VIO_GDC_INVALID_USEER_MODE                     (7059)</span>
+<span class="cp">#define  HB_VIO_GDC_SRC_BIND_GROUP_FAIL                    (7060)</span>
+<span class="cp">#define  HB_VIO_GDC_GET_VNODE_NULL                         (7061)</span>
+<span class="cp">#define  HB_VIO_GDC_GET_VNODE_MGR_NULL                     (7062)</span>
+</pre></div>
+</div>
+</section>
+<section id="id10">
+<h3 id="id10"><span class="section-number">6.2.4.2. </span>错误说明<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<p>以下表格列出GDC API可能出现的错误返回值及原因。</p>
+<p><strong>int32_t hb_vio_free_gdcbuf(uint32_t pipeline_id, hb_vio_buffer_t *
+dst_img_info)</strong></p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>可能产生的返回值码</p></th>
+<th class="head"><p>错误码说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HB_VIO_GDC_BUF_NULL</p></td>
+<td><p>输入的GDC buffer参数指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
+<td><p>输入的pipeline id非法</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_PIPELINE_NULL_POINTER</p></td>
+<td><p>配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_INVALID_OPERATION</p></td>
+<td><p>操作Pipeline的状态不对</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_NULL_POINTER</p></td>
+<td><p>GDC实例体指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_INVALID_DATATYPE</p></td>
+<td><p>数据类型无效</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_INVALID_DATATYPE</p></td>
+<td><p>获取GDC数据的时候，设置的数据类型是无效的</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_BUF_TYPE_INVALID</p></td>
+<td><p>无效的内存类型</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_BUF_NO_MARK_IN_USER_QUEUE</p></td>
+<td><p>未在GDC内存user队列找到对应的buffer</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GET_PEEK_BUF_NULL</p></td>
+<td><p>获取GDC内存user队列的buffer失败</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_BUF_MANAGER_NULL_POINTER</p></td>
+<td><p>GDC的buffer管理器指针为空</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>int32_t hb_vio_run_gdc(uint32_t pipeline_id, hb_vio_buffer_t *
+src_img_info, hb_vio_buffer_t * dst_img_info, int32_t rotate)</strong></p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>可能产生的返回值码</p></th>
+<th class="head"><p>错误码说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HB_VIO_GDC_SET_CFG_NULL</p></td>
+<td><p>输入GDC配置内存的指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
+<td><p>输入的pipeline id非法</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_PIPELINE_NULL_POINTER</p></td>
+<td><p>配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_INVALID_OPERATION</p></td>
+<td><p>操作Pipeline 的状态不对</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_NULL_POINTER</p></td>
+<td><p>GDC实例体指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_RUN_SRC_BUF_NULL</p></td>
+<td><p>GDC源内存指针为空</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_RUN_DST_BUF_NULL</p></td>
+<td><p>GDC目标内存指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_RUN_INVALID_DEGREE</p></td>
+<td><p>输入的GDC旋转角度无效</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_BUF_MGR_FAIL</p></td>
+<td><p>获取GDC输出buffer失败</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_RUN_INVALID_BUF</p></td>
+<td><p>GDC的buffer信息配置不对</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_GET_OUTPUT_BUF_FAIL</p></td>
+<td><p>获取GDC的输出buffer失败</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_BUF_PLANE_COUNT_INVALID</p></td>
+<td><p>GDC内存的plane count非法</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_PROCESS_FAIL</p></td>
+<td><p>GDC 底层设备处理失败</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>int32_t hb_vio_gen_gdc_cfg(param_t *gdc_parm, window_t *wnds,
+uint32_t wnd_num, void **cfg_buf, uint64_t *cfg_size)</strong></p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>可能产生的返回值码</p></th>
+<th class="head"><p>错误码说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HB_VIO_GDC_GEN_PARAM_NULL</p></td>
+<td><p>输入的GDC参数的指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_GEN_WINDOW_NULL</p></td>
+<td><p>输入的GDC窗口指针为空</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_GEN_CFG_NULL</p></td>
+<td><p>输入的GDC配置内存的指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_GEN_CFG_SIZE_NULL</p></td>
+<td><p>输入的GDC配置大小的指针为空</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_GEN_INVALID_PARAMETER</p></td>
+<td><p>GDC参数的不对</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_GEN_WIN_NUM_ZERO</p></td>
+<td><p>输入的窗口数量为0</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_GEN_NULL_POINTER</p></td>
+<td><p>输入的GDC窗口的custom指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_GEN_INIT_FAIL</p></td>
+<td><p>GDC初始化失败</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>int32_t hb_vio_set_gdc_cfg(uint32_t pipeline_id, uint32_t* cfg_buf,
+uint64_t cfg_size)</strong></p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>可能产生的返回值码</p></th>
+<th class="head"><p>错误码说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HB_VIO_GDC_SET_CFG_NULL</p></td>
+<td><p>输入GDC配置内存的指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
+<td><p>输入的pipeline id非法</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_PIPELINE_NULL_POINTER</p></td>
+<td><p>配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_INVALID_OPERATION</p></td>
+<td><p>操作Pipeline的状态不对</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_NULL_POINTER</p></td>
+<td><p>GDC实例体指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_SET_CFG_SIZE_INVALID</p></td>
+<td><p>GDC输入的配置size大小非法</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_CFG_BIN_NULL</p></td>
+<td><p>GDC配置的bin文件指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_UPDATE_FAIL</p></td>
+<td><p>GDC配置bin文件刷新失败</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>int32_t hb_vio_set_gdc_cfg_opt(uint32_t pipeline_id, uint32_t*
+cfg_buf, uint64_t cfg_size)</strong></p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>可能产生的返回值码</p></th>
+<th class="head"><p>错误码说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HB_VIO_GDC_SET_CFG_NULL</p></td>
+<td><p>输入GDC配置内存的指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
+<td><p>输入的pipeline id非法</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_PIPELINE_NULL_POINTER</p></td>
+<td><p>配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_INVALID_OPERATION</p></td>
+<td><p>操作Pipeline的状态不对</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_NULL_POINTER</p></td>
+<td><p>GDC实例体指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_SET_CFG_SIZE_INVALID</p></td>
+<td><p>GDC输入的配置size大小非法</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_CFG_BIN_NULL</p></td>
+<td><p>GDC配置的bin文件指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_UPDATE_FAIL</p></td>
+<td><p>GDC配置bin文件刷新失败</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_INVALID_HW_ID</p></td>
+<td><p>无效的GDC硬件id</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>int32_t hb_vio_run_gdc_opt(uint32_t pipeline_id, uint32_t gdc_id,
+hb_vio_buffer_t * src_img_info, hb_vio_buffer_t * dst_img_info,
+int32_t rotate)</strong></p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>可能产生的返回值码</p></th>
+<th class="head"><p>错误码说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HB_VIO_GDC_SET_CFG_NULL</p></td>
+<td><p>输入GDC配置内存的指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
+<td><p>输入的pipeline id非法</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_PIPELINE_NULL_POINTER</p></td>
+<td><p>配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_INVALID_OPERATION</p></td>
+<td><p>操作Pipeline的状态不对</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_NULL_POINTER</p></td>
+<td><p>GDC实例体指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_INVALID_HW_ID</p></td>
+<td><p>无效的GDC硬件id</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_RUN_SRC_BUF_NULL</p></td>
+<td><p>GDC源内存指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_RUN_DST_BUF_NULL</p></td>
+<td><p>GDC目标内存指针为空</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_RUN_INVALID_DEGREE</p></td>
+<td><p>输入的GDC旋转角度无效</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_BUF_MGR_FAIL</p></td>
+<td><p>获取GDC输出buffer失败</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_RUN_INVALID_BUF</p></td>
+<td><p>GDC的buffer信息配置不对</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_GET_OUTPUT_BUF_FAIL</p></td>
+<td><p>获取GDC的输出buffer失败</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_BUF_PLANE_COUNT_INVALID</p></td>
+<td><p>GDC内存的plane count非法</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_PROCESS_FAIL</p></td>
+<td><p>GDC 底层设备处理失败</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>int32_t hb_vio_run_gdc_adv(uint32_t pipeline_id, uint32_t gdc_id,
+const gdc_config_t *gdc_cfg, hb_vio_buffer_t *src_img_info,
+hb_vio_buffer_t *dst_img_info, int32_t rotate)</strong></p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>可能产生的返回值码</p></th>
+<th class="head"><p>错误码说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HB_VIO_GDC_SET_CFG_NULL</p></td>
+<td><p>输入GDC配置内存的指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
+<td><p>输入的pipeline id 非法</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_PIPELINE_NULL_POINTER</p></td>
+<td><p>配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_INVALID_OPERATION</p></td>
+<td><p>操作Pipeline的状态不对</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_NULL_POINTER</p></td>
+<td><p>GDC实例体指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_INVALID_HW_ID</p></td>
+<td><p>无效的GDC硬件id</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_RUN_SRC_BUF_NULL</p></td>
+<td><p>GDC源内存指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_RUN_DST_BUF_NULL</p></td>
+<td><p>GDC目标内存指针为空</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_RUN_INVALID_DEGREE</p></td>
+<td><p>输入的GDC旋转角度无效</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_BUF_MGR_FAIL</p></td>
+<td><p>获取GDC输出buffer失败</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_RUN_INVALID_BUF</p></td>
+<td><p>GDC的buffer信息配置不对</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_GET_OUTPUT_BUF_FAIL</p></td>
+<td><p>获取GDC的输出buffer失败</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_BUF_PLANE_COUNT_INVALID</p></td>
+<td><p>GDC内存的plane count非法</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_PROCESS_FAIL</p></td>
+<td><p>GDC底层设备处理失败</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_RUN_ADV_CFG_NULL</p></td>
+<td><p>GDC输入的高级配置的指针为空</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>int32_t hb_vio_run_gdc_adv_user(uint32_t pipeline_id, uint32_t gdc_id,
+const gdc_config_t *gdc_cfg, hb_vio_buffer_t *src_img_info,
+hb_vio_buffer_t *dst_img_info, int32_t rotate)</strong></p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>可能产生的返回值码</p></th>
+<th class="head"><p>错误码说明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>HB_VIO_GDC_SET_CFG_NULL</p></td>
+<td><p>输入GDC配置内存的指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_PIPELINE_ID_INVALID</p></td>
+<td><p>输入的pipeline id非法</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_PIPELINE_NULL_POINTER</p></td>
+<td><p>配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_INVALID_OPERATION</p></td>
+<td><p>操作Pipeline的状态不对</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_NULL_POINTER</p></td>
+<td><p>GDC实例体指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_INVALID_HW_ID</p></td>
+<td><p>无效的GDC硬件id</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_RUN_SRC_BUF_NULL</p></td>
+<td><p>GDC源内存指针为空</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_RUN_DST_BUF_NULL</p></td>
+<td><p>GDC目标内存指针为空</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_RUN_INVALID_DEGREE</p></td>
+<td><p>输入的GDC旋转角度无效</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_BUF_MGR_FAIL</p></td>
+<td><p>获取GDC输出buffer失败</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_RUN_INVALID_BUF</p></td>
+<td><p>GDC的buffer信息配置不对</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_GET_OUTPUT_BUF_FAIL</p></td>
+<td><p>获取GDC的输出buffer失败</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_BUF_PLANE_COUNT_INVALID</p></td>
+<td><p>GDC内存的plane count非法</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_VIO_GDC_PROCESS_FAIL</p></td>
+<td><p>GDC 底层设备处理失败</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_VIO_GDC_RUN_ADV_CFG_NULL</p></td>
+<td><p>GDC输入的高级配置的指针为空</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id11">
+<h2 id="id11"><span class="section-number">6.2.5. </span>配置文件说明<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
+<p>GDC配置文件有layout.json和vpm_config.json。layout.json详细说明见 <a class="reference internal" href="../../pc_tools/gdc_gui_tool/j6_media_debug_gdc_GDC_GUI_TOOL_debug.html#config-file-introduct"><span class="std std-ref">配置文件说明及效果</span></a> 章节，vpm_config.json详细说明见 <a class="reference internal" href="../vio_config/j6_media_debug_vio_config_video_scenario_vpm.html"><span class="doc">VPM配置</span></a>，其中GDC部分如下：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="s2">"gdc_node0"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="s2">"input_width"</span>:<span class="w"> </span><span class="m">640</span>,<span class="w">        </span><span class="c1">#GDC输入图像宽，需要16 bit对齐</span>
+<span class="w">    </span><span class="s2">"input_height"</span>:<span class="w"> </span><span class="m">480</span>,<span class="w">       </span><span class="c1">#GDC输入图像高</span>
+<span class="w">    </span><span class="s2">"output_width"</span>:<span class="w"> </span><span class="m">640</span>,<span class="w">       </span><span class="c1">#GDC输出图像宽</span>
+<span class="w">    </span><span class="s2">"output_height"</span>:<span class="w"> </span><span class="m">480</span>,<span class="w">      </span><span class="c1">#GDC输出图像高</span>
+<span class="w">    </span><span class="s2">"buf_num"</span>:<span class="w"> </span><span class="m">8</span>,<span class="w">              </span><span class="c1">#GDC输出buffer数量</span>
+<span class="w">    </span><span class="s2">"fb_buf_num"</span>:<span class="w"> </span><span class="m">8</span>,<span class="w">           </span><span class="c1">#GDC输入buffer数量</span>
+<span class="w">    </span><span class="s2">"format"</span>:<span class="w"> </span><span class="m">1</span><span class="w">                </span><span class="c1">#GDC输入输出y_plane的像素格式：0表示每个像素的有效位为8bit，1为10bit，2为12bit（没有该字段时，format默认为0；当format为1或2时，y_plane每个像素占用2个字节，且都是MSB（高位有效））</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+<p>如果旋转90度或者270度：</p>
+<p>1、output_width和output_height，相对于input需要对调，与layout.json对齐。</p>
+<p>2、GDC的layout.json里面的outputRes节点的宽和高及position节点的宽和高需要对调，这个两个都是输出相关节点的配置。</p>
+<p>3、如果用的不是hb_vio_run_gdc，而是hb_vio_run_gdc_adv_user接口，gdc user cfg里面的输出的宽和高需要对调，并且stride需要16位对齐；对应的用户分配的输出buffer也需要修改。</p>
+</section>
+<section id="id12">
+<h2 id="id12"><span class="section-number">6.2.6. </span>变换模式说明<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h2>
+<p>共有Affine，Equisolid，Equisolid（cylinder），Equidistant，Custom，Keystone+dewarping六种变换供选择，
+各模式的说明请参考 <a class="reference internal" href="../../pc_tools/gdc_gui_tool/j6_media_debug_gdc_GDC_GUI_TOOL_debug.html"><span class="doc">GDC GUI TOOL</span></a> 中相关章节。</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_media_debug_gdc_module_description.html" title="6.1. GDC模块概述"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">6.1. </span>GDC模块概述 </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_media_debug_gdc_application_scenario_scheme.html" title="6.3. 应用场景"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">6.3. </span>应用场景 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

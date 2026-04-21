@@ -1,0 +1,9 @@
+System Version Check
+---------------------------------------------------------------------------
+
+Check the current system version using the following command:
+
+.. code:: shell
+
+        root@hobot:/root# cat /etc/version
+        QNX-PL4.0-DB-20241216 debug 20241216-220426

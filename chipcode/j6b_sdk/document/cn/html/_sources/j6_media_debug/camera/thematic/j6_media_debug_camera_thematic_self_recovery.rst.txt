@@ -1,0 +1,378 @@
+Camera专题: 自恢复功能使用说明
+=================================
+
+.. _简述-5:
+
+简述
+-------
+
+针对带SerDes接入场景的硬件特殊性，其运行过程中可能偶发断开链路的情况，为增强系统健壮性，尽快恢复数据流，增加了Camera自恢复功能，实现链路断开后快速重连与恢复的能力。
+
+该自恢复功能为可选功能，默认关闭，可通过配置使能。
+
+同时使用上有所限制，需要诊断及Sensor库的支持：
+
+-  诊断需支持正确识别链接断开与恢复，并触发相应的恢复机制。
+
+-  Sensor库需实现Ser/Des的配置分离，单路恢复不能影响其他路正常运行，恢复时尽量少操作公共的 Deserializer。
+
+基于以上使用上的限制与依赖要求，目前该自恢复功能默认在新标准Sensor库(lib<sensor>std.so)内支持，在原Sensor库(lib<sensor>.so)内默认不支持，使用时请注意。
+
+.. tip::
+
+	本专题中的自恢复功能，虽可覆盖部分场景中的热插拔恢复需求，但热插拔动作本身是不安全的操作行为，基于硬件可靠性考虑，避免损坏硬件，原则上\ **不建议带电热插拔**\ 操作。
+
+
+硬件需求
+-----------
+
+本camera自恢复功能，主要针对带有SerDes的使用场景，其硬件连接一般有如下：
+
+|image84|
+
+对于MAXIM的DES的LINK LOCK，其功能描述:
+
+-  Link Lock用于指示:上电启动后所有通路线缆已插入并工作正常。
+
+-  有一个开漏的LOCK pin及寄存器状态指示该状态。
+
+-  对于96712: 所有Link状态都LOCK之后才指示，每个Link有独立的状态寄存器指示。
+
+-  对于9296: 有Link LOCK状态指示，但默认未区分Link。
+
+为满足本功能实现，此处有硬件连接要求：
+
+-  DES与J6之间要有LOCK pin连接，可监测LINK状态变化。
+
+-  默认使用可中断的GPIO，若扩展IO则需轮询GPIO状态实现监测。
+
+-  DES与J6之间有I2C连接，能通过寄存器识别具体哪个LINK的状态发生变化。
+
+-  此为强需求，若无法I2C访问，则无法诊断状态，不能实现监测与自恢复功能。
+
+
+.. tip::
+
+	若DES与J6间无LOCK pin的连接，也可以通过I2C轮询状态寄存器实现LOCK状态监测，但需要DES的诊断做相应配置设计以实现。
+
+
+.. _软件方案-2:
+
+软件方案
+-----------
+
+软件架构
+~~~~~~~~~~~
+
+本自恢复功能基于诊断功能实现，其软件架构如下：
+
+|image85|
+
+主要包括以下几个部分实现：
+
+-  LOCK状态监测：
+
+	-  该部分主要依赖camera诊断机制，要求能监测出每路的LINK LOCK状态，并在状态变化时报出。
+
+	-  在诊断报出时，判断为LINK类型诊断，通知自恢复模块LINK状态变化。
+
+-  自恢复实现主体：
+
+	-  有可配置的开关: 默认关闭状态，本机制不起作用，要使用时需显性的打开配置。
+
+	-  在所有通路正常初始之后才进行自恢复机制初始化，并在start完成之后才开始工作。
+
+	-  对所有通路按i2c bus起不同的自恢复线程，处理其LINK变化及自恢复功能。
+
+	-  有可选的超时机制：对于LINK DOWN后超时LINKUP的，不做恢复。
+
+	-  有可配的重试机制: 对于可恢复的通路，若本次恢复失败，会有重试，次数可配。
+
+	-  自恢复的硬件操作主体为hb_cam_reset()接口，其完成Sensor相关的硬件重新初始化操作。
+
+-  状态维护与对外接口：
+
+	-  将维护各通路是否正在做恢复的标志：
+
+		-  LINK DOWN之后即进入恢复状态，置位标志。
+
+		-  LINK UP之后才真正进行自恢复实际操作，并在恢复完成后复位标志。
+
+	-  对外提供状态获取接口与单路复位操作接口。
+
+主体实现
+~~~~~~~~~~~
+
+本自恢复机制在 libcam.so 库内实现，源码位于: hbre/camsys/libcam/src/recov/cam_recov.c 。
+
+::
+
+	// hb_cam_init()调用，初始化recov模块。
+	int32_t cam_recov_init(void);
+	// hb_cam_deinit()调用，退出recov功能并销毁模块。
+	int32_t cam_recov_deinit(void);
+	// hb_cam_start()调用，使能对应port的恢复机制。
+	int32_t cam_recov_enable(int32_t port);
+	// hb_cam_stop()调用，退出对应port的恢复机制。
+	int32_t cam_recov_disable(int32_t port);
+	// hb_cam_get_status()调用，获取link状态/恢复状态。
+	int32_t cam_recov_status(int32_t port, uint32_t *link_status, uint32_t *recoving);
+	// 供diag reporter调用，通知link状态变化。
+	void cam_recov_link_notify(uint32_t port_mask, int32_t link_status);
+
+上述函数的内部使用具体见下：:ref:`调用流程 <call_h>`。
+
+.. _lib_intf:
+
+库内接口
+~~~~~~~~~~~
+
+本 libcam.so 库不直接对外，提供接口给libvio封装使用：
+
+::
+
+	struct cam_statinfo {
+		uint32_t inited;
+		uint32_t started;
+		uint32_t diag_enable;
+		uint32_t recov_enable;
+		uint32_t link_status;
+		uint32_t recoving;
+	};
+
+
+.. _使用说明-1:
+
+使用说明
+-----------
+
+对外接口
+~~~~~~~~~~~
+
+该功能通过libvio提供API接口，辅助完成相应的应用功能：hb_vio_interface.h 。
+
+::
+
+	/**
+	* hb_cam_get_status: get camera runtime status.
+	* param[in] port: cam port: which cam port you want to choose;
+	* param[out] statinfo: struct to store camera runtime status.
+	*/
+	int32_t hb_cam_get_status(uint32_t port, struct cam_statinfo *statinfo);
+	/**
+	* hb_cam_reset : reset cam, include sensor, serdes.
+	* param[in] port: camera port, which cam you want to choose;
+	*/
+	int32_t hb_cam_reset(uint32_t port);
+
+
+其中struct cam_statinfo结构定义见上 :ref:`库内接口 <lib_intf>`。
+
+此处主要提供有2个接口:
+
+-  hb_cam_get_status
+
+	-  获取当前指定通路的运行状态，主要与自恢复功能相关的状态为: recoving 。
+
+	-  该接口需在应用取图失败后调用，用于分辨是否正在做自恢复操作。
+
+	-  cam_statinfo中link_status成员需要在recov_enable, diag_enable都为1后才有效。
+
+-  hb_cam_reset
+
+	-  该接口为扩展功能接口，支持指定通路的独立恢复操作(故障时可尝试单路恢复，一般情况不使用)。
+
+.. _call_h:
+
+调用流程
+~~~~~~~~~~~
+
+以下为应用调用VIO相关接口的通用流程，其中本自恢复功能在整个流程中的位置：
+
+|image86|
+
+此处若要使能本自恢复功能，应用相对原有VIO流程，需要增加部分处理机制：
+
+取流失败后: 需调用hb_cam_get_status()获取当前状态，并相应处理：
+
+- 若正在恢复(recoving != 0)，则重新尝试取流（或sleep后再次获取状态）。
+
+	- 该操作是为了避免正在恢复过程中，被应用重新初始化，浪费恢复时间。
+
+	- 内部识别到Link Down之后就会进行恢复状态，直到Link Up并恢复完成，或timeout(默认3s)。
+
+- 若未在恢复，则应用自行处理该断流错误：
+
+	- (可选) 对于支持单路恢复的，应用可尝试调用hb_cam_reset()尝试恢复，恢复失败则进行如下。
+
+	- (原恢复流程) 整个vio/cam重新初始化，进行恢复。
+
+
+配置说明
+~~~~~~~~~~~
+
+本自恢复功能默认为关闭状态，即断链并不会进行自恢复。
+
+** 若需要使用本自恢复功能，需要在camera配置中显性的配置使能 ** ，配置说明如下：
+
+::
+
+	{
+		"global":{
+			"recov_enable":1,     // 自恢复功能使能: 初始化时创建恢复线程
+			"recov_timeout":3000, // 拔插恢复超时时间ms，若超时不恢复，不配默认3000
+			"recov_retry":3,      // 恢复重试次数，恢复失败将重试，不配默认3次
+			...
+		}
+	}
+
+
+使用示例
+~~~~~~~~~~~
+
+使用示例可参考测试用例: 
+
+::
+
+	void *pym_data_recov_worker_thread(void *arg)
+	{
+	        int32_t ret;
+	        struct cam_statinfo s = {0};
+	        vpm_test_context *context = (vpm_test_context *) arg;
+	        work_info_t *info = &context->work_info;
+	        vio_gtest_dbg("pipe(%u)Test(%s)pym_data_recov_worker_thread Ready !\n",
+	                        info->pipe_id, buf_name[info->data_type]);
+	        if (measure_fps_start[info->pipe_id] == 0) {
+	                vpm_test_calculate_fps(1, 0, info->pipe_id);/*PRQA S 1035,1036*/
+	                measure_fps_start[info->pipe_id] = 1;
+	        }
+	        while (info->running) {
+	                ret = pym_data_worker_func(context);
+	                if (ret < 0) {
+	                        ret = hb_cam_get_status(info->pipe_id, &s);
+	                        if (ret == 0) {
+	                                vio_gtest_dbg("hb_cam_get_status(%d, &s) done:\n");
+	                                vio_gtest_dbg(" s.inited = %u\n", s.inited);
+	                                vio_gtest_dbg(" s.started = %u\n", s.started);
+	                                vio_gtest_dbg(" s.diag_enable = %u\n", s.diag_enable);
+	                                vio_gtest_dbg(" s.recov_enable = %u\n", s.recov_enable);
+	                                vio_gtest_dbg(" s.link_status = %u\n", s.link_status);
+	                                vio_gtest_dbg(" s.recoving = %u\n", s.recoving);
+	                                if (s.recoving != 0U) {
+	                                        vio_gtest_warn("pipe(%u)Test(%s)pym_data_worker failed, recovering...\n",
+	                                                        info->pipe_id, buf_name[info->data_type]);
+	                                        usleep(TEST_SLEEP_TIME);
+	                                        continue;
+	                                }
+	                        }
+	                        context->error[info->data_type]++;
+	                        vio_gtest_err("pipe(%u)Test(%s)pym_data_worker failed, total %u \\n",
+	                                        info->pipe_id, buf_name[info->data_type], context->error[info->data_type]);
+	                } else if (s.recoving != 0U) {
+	                        vio_gtest_info("pipe(%u)Test(%s)pym_data_worker recov done\n",
+	                                        info->pipe_id, buf_name[info->data_type]);
+	                        s.recoving = 0U;
+	                }
+	                usleep(TEST_SLEEP_TIME);
+	        }
+	        if (measure_fps_start[info->pipe_id] == 1) {
+	                vpm_test_calculate_fps(0, 1, info->pipe_id);/*PRQA S 1035,1036*/
+	                measure_fps_start[info->pipe_id] = 0;
+	        }
+	        vio_gtest_dbg("pipe(%u)Test(%s)pym_data_recov_worker_thread quit !\n",
+	                        info->pipe_id, buf_name[info->data_type]);
+	        return NULL;
+	}
+	TEST_F(VpmScenarioTest, vpm_scenario_pym_data_recov)
+	{
+	        // ...
+	        ret = pthread_create(&TestContext.work_info.thid,
+	                        NULL,
+	                        pym_data_recov_worker_thread,
+	                        (void *)(&TestContext));
+	        // ...
+	}
+
+此处使用主要关注点:
+
+-  在取图失败时增加hb_cam_get_status()调用。
+
+-  判断取得状态中 s.recoving 非0表示当前正在进行恢复操作，上述示例中不认为是错，重新取图。
+
+-  对于实际应用可参考上述逻辑，正在恢复时不做重新初始化或退出，而是重新取图。
+
+测试方法
+-----------
+
+参考上述配置说明使能自恢复功能运行，并在运行过程中通过POC操作电源将Sensor断电再恢复上电，来模拟断链再恢复的操作，测试目标为：最后能自动恢复，重新取图成功。
+
+此处POC的操作可参考如下：
+
+::
+
+	bus=0;
+	echo 'poc down'; i2cset -y -f $bus 0x28 0x01 0x00; sleep 1; echo 'poc up'; i2cset -y -f $bus 0x28 0x01 0x1f;
+
+
+.. tip::
+
+	自恢复功能默认不使能，要测试使用该功能，需要显性的配置使能。
+
+	此处测试用例的配置了相关参数如下：
+
+	-  "recov_enable": 1,
+
+	-  "recov_timeout": 3000,
+
+	-  "recov_retry": 3,
+
+	可通过slog2info查看该功能状态及运行情况:
+
+	slog2info \|grep recov
+
+
+.. _注意事项-1:
+
+注意事项
+-----------
+
+-  自恢复功能编译时由CAM_RECOV控制: 见hbre/camsys/libcam/src/Makefile。
+
+-  本功能依赖Camera诊断功能，因此还需编译时配置使能CAM_DIAG。
+
+-  本功能的恢复实现依赖具体Sensor库中的SerDes配置分离实现，目前支持lib<sensor>std.so类。
+
+-  运行时由配置文件中"recov_enable"字段控制使能，默认为禁止状态。
+
+-  默认恢复有超时时间控制，由"recov_timeout"字段控制，若不限制超时，可配置为-1。
+
+-  该功能只有初始化并正常开流完成之后才运行，对于未能完成初始化的场景不适配。
+
+-  MAX9296A芯片特性：
+
+	-  MAX9296A的Link LOCK不能区分具体Link，目前暂不支持同时接2路的单独自恢复。
+
+	-  MAX9296A双路接入时，若一路拔出断链，另一路也会影响，会同时断开。
+
+-  MAX96712芯片特性：
+
+	-  在多路场景下，若所有预定的路都断链，则需所有路都恢复才会出流并恢复。
+
+	-  如接有4路，若保留至少1路在线，其他有路若断链，在恢复后可自动恢复输出。
+
+	-  但若4路全断链，则此时某路恢复链接也无法恢复出流，需全部4路链接都恢复之后，才能全恢复。
+
+	-  对于此类特殊场景(全断，但未全恢复)，暂无法支持自恢复，需应用级的重新初始化覆盖。
+
+	-  如接有4路，若保留至少1路在线，其他几路若断链，当在恢复后，如恢复链路数小于断链数，则解串器有可能不出流。
+
+
+.. |image84| image:: media/image84.jpeg
+   
+   
+.. |image85| image:: media/image85.jpeg
+   
+   
+.. |image86| image:: media/image86.jpeg
+   
+   

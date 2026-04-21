@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.4.7. CheckList</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="1.5. Debug Configuration" href="../j6_media_debug_camera_user_guide_debug_configuration_en.html" />
+    <link rel="prev" title="1.4.6. More Feature Support" href="j6_media_debug_camera_development_sensor_guide_support_more_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_media_debug/camera/development/j6_media_debug_camera_development_sensor_guide_checklist_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 1.4.7. CheckList </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X Media Module Debugging Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">1. </span>Camera</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1.4. </span>Sensor Connection Development</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">1. Camera</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_introduction_en.html" class="md-nav__link">1.1. Preface</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_sensor_support_list_en.html" class="md-nav__link">1.2. Module List</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_quick_start_manual_en.html" class="md-nav__link">1.3. Quick Connection Configuration</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1.4. Sensor Connection Development</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_introduction_en.html" class="md-nav__link">1.4.1. Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_background_knowledge_en.html" class="md-nav__link">1.4.2. Background Knowledge</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_debug_tools_en.html" class="md-nav__link">1.4.3. Debugging Tools</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_bringup_en.html" class="md-nav__link">1.4.4. Module Bringup</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_tuning_adaptation_en.html" class="md-nav__link">1.4.5. Tuning Adaptation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_support_more_en.html" class="md-nav__link">1.4.6. More Feature Support</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.4.7. CheckList </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.4.7. CheckList</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+  <ul class="md-nav__list" data-md-scrollfix="">
+  </ul>
+</nav>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_debug_configuration_en.html" class="md-nav__link">1.5. Debug Configuration</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../thematic/index.html" class="md-nav__link">1.6. Function Topic</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_faq_en.html" class="md-nav__link">1.7. FAQ</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../cim/index.html" class="md-nav__link">2. CIM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../isp/index.html" class="md-nav__link">3. ISP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../display/index.html" class="md-nav__link">4. IDE</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pym/index.html" class="md-nav__link">5. PYM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../gdc/index.html" class="md-nav__link">6. GDC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../video/index.html" class="md-nav__link">7. Video Codec</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vio_config/index.html" class="md-nav__link">8. Video Channel Configuration Guide</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+  <ul class="md-nav__list" data-md-scrollfix="">
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="checklist">
+<h1 id="j6-media-debug-camera-development-j6-media-debug-camera-development-sensor-guide-checklist-en--page-root"><span class="section-number">1.4.7. </span>CheckList<a class="headerlink" href="#j6-media-debug-camera-development-j6-media-debug-camera-development-sensor-guide-checklist-en--page-root" title="Link to this heading">¶</a></h1>
+<p>During the debugging phase of sensor bringup, refer to previous experience and perform checks on the implemented sensor library to avoid known issues and improve code quality.</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>Check point</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"><p>Remark</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>1</strong></p></td>
+<td><p><strong>Sensor Library Implementation</strong></p></td>
+<td></td>
+<td><p><strong>Points to consider when writing the sensor library</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>1.1</p></td>
+<td><p>When adding a new sensor library, use <strong>config_index</strong> and <strong>extra_mode</strong> consistently;</p></td>
+<td><p>For standard sensor design, custom configuration should consist of:
+extra_mode:  Differentiation of different modules;</p>
+<p>config_index: Different functional attributes mask;</p>
+</td>
+<td><p><strong>Requirement</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>1.2</p></td>
+<td><p>Check the custom parameters passed in the <strong>json configuration</strong>, it is necessary to <strong>check</strong> and report an error for unsupported configurations.</p></td>
+<td><p>To avoid running with incorrect settings, it is important to check the configuration for any issues and errors.</p></td>
+<td><p>Recommendation</p></td>
+</tr>
+<tr class="row-odd"><td><p>1.3</p></td>
+<td><p>Any modifications or additions to the custom configuration of the sensor should be synchronized with the <strong>updated configuration documentation</strong>:</p></td>
+<td><p>This includes mainly the config_index,extra_mode.</p>
+<p>Code and documents are synchronized for easy user access.</p>
+</td>
+<td><p><strong>Requirement</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>1.4</p></td>
+<td><p>When implementing or modifying, consider the scenario of <strong>multiple inputs</strong>.</p></td>
+<td><p>Do not assume that the module is only connected to one channel input, as it should be adaptable to various application scenarios.</p></td>
+<td><p><strong>Requirement</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>1.5</p></td>
+<td><p>For multiple inputs, also consider the <strong>use of multiple processes</strong> and try to use the sensor switch stream on/off.</p></td>
+<td><p>In multi-input and multi-process scenarios, avoid interference between stream on and off when connected to the same DES.</p></td>
+<td><p>Recommendation</p></td>
+</tr>
+<tr class="row-even"><td><p>1.6</p></td>
+<td><p>When implementing the stop function, <strong>stop the stream as early as possible</strong> to complete it quickly.</p></td>
+<td><p>For sensors that cannot guarantee a complete stream-off, the stream-off mechanism in the FE will rely on this implementation.</p></td>
+<td><p><strong>Requirement</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>1.7</p></td>
+<td><p>The <strong>sensor_info-&gt;port</strong> should not be used as a basis for determining configuration differences.</p></td>
+<td><p>The port refers to the pipeline, and unless there are specific requirements, the sensor should be able to connect to any pipe.</p></td>
+<td><p><strong>Mandatory</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>1.8</p></td>
+<td><p>For hardware with POC, it is recommended to perform a power reset by <strong>disconnecting and re-connecting power</strong> before initializing.</p></td>
+<td><p>This removes any historical effects and ensures that the current initialization is performed in a clean state for normal startup.</p></td>
+<td><p>Recommendation</p></td>
+</tr>
+<tr class="row-odd"><td><p>1.9</p></td>
+<td><p>For sensors with a RESET connection, it is recommended to perform a <strong>hard reset</strong> operation using SER’s GPIO.</p></td>
+<td><p>This avoids potential timing issues with power reset for certain sensors, which could lead to occasional boot abnormalities.</p></td>
+<td><p>Recommendation</p></td>
+</tr>
+<tr class="row-even"><td><p>1.10</p></td>
+<td><p>Before using the <strong>deserial_info</strong> structure pointer, check <strong>whether it is NULL</strong>.</p></td>
+<td><p>This pointer is specified in the json and may be NULL if the DES is not specified, so it should be avoided to prevent coredump.</p></td>
+<td><p><strong>Mandatory</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>1.11</p></td>
+<td><p>When performing write operations on I2C, check the return value for <strong>exceptions</strong> and recommend <strong>adding a retry mechanism</strong>.</p></td>
+<td><p>Errors must be accurately identified and reported, and occasional write operation exceptions can be ensured through retries to maintain functionality.</p></td>
+<td><p><strong>Requirement</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>1.12</p></td>
+<td><p>Use <strong>vin_pr</strong> universally and use the <strong>sensor name</strong> as the pr_fmt <strong>TAG</strong>. <strong>Log printing</strong> should be done at different levels as needed.</p></td>
+<td><p>This allows for effective distinction of information from different sensor libraries and enables printing of different levels of logs for debugging purposes.</p></td>
+<td><p><strong>Requirement</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>1.13</p></td>
+<td><p>For scenarios where the <strong>same DES is used by multiple processes</strong>, the sensor library should try to <strong>avoid mutual interference</strong>.</p></td>
+<td><p>This includes the impact of the same DES but different Links: removing the sensor may affect the output stream, and independent start/stop may cause frame loss errors.</p></td>
+<td><p><strong>Requirement</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>1.14</p></td>
+<td><p>If a library has started threads, ensure that <strong>they are properly exited</strong> to avoid exceptions.</p></td>
+<td><p>If the threads do not exit while the library is being closed, it can lead to application coredump and overall abnormalities.</p></td>
+<td><p><strong>Mandatory</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>1.15</p></td>
+<td><p>For scenarios where the <strong>same DES is used with dual CSI</strong>, the PRE operation should be done in the same sequence to <strong>avoid deadlocks</strong>.</p></td>
+<td><p>The same DES is initialized only once, and if dual CSI is used, having two PRE operations crossing each other may result in low probability deadlock.</p></td>
+<td><p><strong>Mandatory</strong></p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>2</strong></p></td>
+<td><p><strong>SerDes Configuration</strong></p></td>
+<td></td>
+<td><p><strong>Some points to note when configuring SerDes</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>2.1</p></td>
+<td><p>It is recommended to configure the DES to <strong>ignore the first frame</strong> in the configuration: max9296: 0x325.b7=1; max96712: 0x435.b3-0&gt;=1;</p></td>
+<td><p>Some sensors may have an abnormal first frame, which can be filtered out using DES.</p></td>
+<td><p>Recommendation</p></td>
+</tr>
+<tr class="row-odd"><td><p>2.2</p></td>
+<td><p>The configuration differences on <strong>different Links</strong> of the DES can be distinguished using the existing <strong>deserial_port</strong>.</p></td>
+<td><p>Correct configuration is required for shared configuration parameters to avoid introducing unnecessary custom configurations.</p></td>
+<td><p><strong>Requirement</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>2.3</p></td>
+<td><p>The <strong>Link reset</strong> for the DES should have sufficient delay, preferably <strong>100ms</strong>.</p></td>
+<td><p>It takes some time for the Link to be reestablished between SerDes, so as to avoid instability and exceptions.</p></td>
+<td><p><strong>Requirement</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>2.4</p></td>
+<td><p><strong>MAX96717(F) LDO configuration</strong> item (0x10.bit2/0x12.bit4),configured according to the hardware design.</p></td>
+<td><p>If wrong configuration,it may cause an error of 0x1d=0x20 VDD overflow.</p></td>
+<td><p><strong>Requirement</strong></p></td>
+</tr>
+<tr class="row-even"><td><p></p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p><strong>3</strong></p></td>
+<td><p><strong>MIPI Configuration</strong></p></td>
+<td></td>
+<td><p><strong>Some points to note when configuring MIPI</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>3.1</p></td>
+<td><p>Configure the <strong>mipiclk</strong> to match the actual MIPI rate as much as possible (if there is a DES, it is the output of the DES).</p></td>
+<td><p>This avoids issues caused by mismatched frequency and configuration and facilitates verification.</p></td>
+<td><p><strong>Requirement</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>3.2</p></td>
+<td><p>If there is no possibility of multiple inputs, set <strong>vc_num</strong> to the <strong>maximum value required</strong>, instead of setting it to 4 unnecessarily.</p></td>
+<td><p>Confirming unused IPIs can be disabled to avoid unnecessary power consumption.</p></td>
+<td><p>Recommendation</p></td>
+</tr>
+<tr class="row-even"><td><p>3.3</p></td>
+<td><p>If not specifically needed, it is recommended to keep the default relationship between VC and IPI: <strong>vc0~3_index=0~3</strong>.</p></td>
+<td><p>This default relationship is smoother for usage and understanding, reducing communication costs.</p></td>
+<td><p><strong>Requirement</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p></p></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>When debugging and modifying the sensor connection, please go through the above check list to verify that known issues mentioned above do not exist.</p>
+</div>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_media_debug_camera_development_sensor_guide_support_more_en.html" title="1.4.6. More Feature Support"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.4.6. </span>More Feature Support </span>
+              </div>
+            </a>
+          
+          
+            <a href="../j6_media_debug_camera_user_guide_debug_configuration_en.html" title="1.5. Debug Configuration"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.5. </span>Debug Configuration </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Mar 24, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

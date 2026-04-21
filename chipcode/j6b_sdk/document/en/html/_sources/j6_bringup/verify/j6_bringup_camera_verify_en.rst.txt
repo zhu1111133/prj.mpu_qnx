@@ -1,0 +1,90 @@
+Camera Access Verification
+**************************
+
+Hardware Environment Setup
+============================
+
+For the J6B Evm hardware platform, the terminal connection definitions are as follows:
+
+.. image:: ../media_en/evmplus6b.png
+
+
+As an example, the module connection information for running on this hardware platform with 6V is as follows:
+
+============ ================== ======================== ===================
+ RX index         LINK port           sensor                  duty_time 
+============ ================== ======================== ===================
+ 0            C                  LCE-OVX8D  Fov120        3840x2160 RAW12
+ 0            D                  LCE-IMX623 Fov60         1920x1536 RAW12
+ 4            A-D                LONGHORN-ISX031 Fov200   1920x1536 YUV422
+============ ================== ======================== ===================
+
+Running Example
+=================
+
+Board-side execution of case test cases, the command is as follows:
+
+Please provide the specific command or further text for translation.
+
+.. code:: bash
+
+    cd /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus
+
+1V test command: 1V_OVX8D_RX0
+
+.. code:: bash
+
+     /app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -c ./1V_OVX8D_RX0/hb_j6dev.json -v ./1V_OVX8D_RX0/vpm_config.json -r 10 -t b26
+
+1V test command: 1V_IMX623_RX0
+
+.. code:: bash
+
+    /app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -c ./1V_IMX623_RX0/hb_j6dev.json -v ./1V_IMX623_RX0/vpm_config.json -r 10 -t b26
+
+4V test command: 4V_4xISX031_RX4
+
+.. code:: bash
+
+    /app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -c ./4V_4xISX031_RX4/hb_j6dev.json -v ./4V_4xISX031_RX4/vpm_config.json -r 10 -t b25
+
+The following is the normal log for 1Vcase:
+
+.. code:: bash
+
+    >> /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus#      /app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -c ./1V_OVX8D_RX0/hb_j6dev.json -v ./1V_OVX8D_RX0/vpm_config.json -r 10 -t b26
+    [camera_sample]:cam_cfg_file = ./1V_OVX8D_RX0/hb_j6dev.json
+    [camera_sample]:vio_cfg_file = ./1V_OVX8D_RX0/vpm_config.json
+    [camera_sample]:run_time = 10
+    [camera_sample]:vflow_type = 0x4000000
+    [camera_sample]:camera_sample start
+    [camera_sample]:hb_vio_init(./1V_OVX8D_RX0/vpm_config.json) ...
+    [camera_sample]:hb_cam_init(0, ./1V_OVX8D_RX0/hb_j6dev.json) ...
+    [camera_sample]:  auto get 1 pipe mask 0x1 good 0xffffffff
+    [camera_sample]:hb_vio_start_pipeline(0) ...
+    [camera_sample]:1 vflow_mask = 0x1...cam_goodmask = 0xffffffff, cam_resetmask = 0,reset_mask = 0
+    [camera_sample]:thread cam0:CIM_ROI work
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 34: fps 34.00
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 64: fps 30.00
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 94: fps 30.00
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 124: fps 30.00
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 154: fps 30.00
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 184: fps 30.00
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 214: fps 30.00
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 244: fps 30.00
+    [camera_sample]:camera flow0:t26-CIM_ROI frame 274: fps 30.00
+    [camera_sample]:thread cam0:CIM_ROI exit
+    [camera_sample]:hb_vio_stop_pipeline(0) ...
+    [camera_sample]:hb_cam_deinit() ...
+    [camera_sample]:hb_vio_deinit() ...
+    [camera_sample]:camera_sample end 0 --> PASS
+
+
+The running process can be viewed for frame rate using the following command:
+
+.. code:: bash
+
+    cat /sys/class/vps/flow/fps
+
+For more example explanations, refer to :doc:`camera sample <../../sample_doc/platform_samples/sample_doc_platform_samples_camera_sample_en>`
+

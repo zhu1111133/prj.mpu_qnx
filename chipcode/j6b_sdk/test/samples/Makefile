@@ -1,0 +1,1 @@
+../../hardware/minsys-qnx/Makefile.recursive

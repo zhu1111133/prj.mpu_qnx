@@ -1,0 +1,40 @@
+Overview
+=============================================
+
+This implementation stores HSM logs into the log partition for easy viewing and analysis.
+
+Implementation Description
+====================================================
+
+Currently, only HSM logs generated after the HSM log service starts are stored. Previous HSM logs are not saved. The storage process for HSM logs is as follows:
+
+|image1|
+
+After the kernel starts, the HSM log service is launched. It initializes the log buffer and notifies the HSM to write the logs. The HSM log service periodically calls the OP-TEE interface to retrieve the logs. OP-TEE fetches the logs from DDR and returns them. The HSM log service then stores the logs in the /log partition.
+
+Usage Instructions
+=====================================================
+
+The HSM logs are stored in the /log/hsm/ directory. The /log/hsm/message file contains the current logs, while the /log/hsm/archive/ directory stores the previous HSM logs from the board.
+
+You can check the status of the HSM log service using the following command:
+
+.. code:: shell
+
+    root@hobot:/# ps -ef |grep hsm
+    0    2195513          1  - 00:00 ?        00:00:00 /bin/sh /system/bin/hobot-log-start hsm
+    0    2236482    2195513  - 00:00 ?        00:01:43 hsm_log -f /log/hsm/message -r 1024 -n 30
+    0 1375977547    1249329  - 23:21 ?        00:00:00 grep hsm
+
+To view the current HSM logs, you can use the following command:
+
+.. code:: shell
+
+    root@hobot:/userdata# cat /log/hsm/message 
+    [HSM:1970:1:1:0:0:26:265689] [Hsm_Log_Init, 438]Hsm_Log_Init, end
+
+
+.. |image1| image:: ./media_en/image1.jpeg
+   
+   
+

@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.1. Xplorer Project Import Guide</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="J6X Sample User Guide" href="../../sample_doc/index.html" />
+    <link rel="prev" title="3. VDSP Cadence Tool" href="index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#pc_tools/vdsp_cadence_tool/j6_media_debug_vdsp_xplorer_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 3.1. Xplorer Project Import Guide </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Platform PC Tools User Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3. </span>VDSP Cadence Tool</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../tuning_tool/index.html" class="md-nav__link">1. Camera Tuning Tool</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gdc_gui_tool/index.html" class="md-nav__link">2. GDC GUI Tool User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3. VDSP Cadence Tool</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.1. Xplorer Project Import Guide </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.1. Xplorer Project Import Guide</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#pc-tools-vdsp-cadence-tool-j6-media-debug-vdsp-xplorer-en--page-root" class="md-nav__link">3.1. Xplorer Project Import Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#xplorer-installation-take-windows-as-an-example" class="md-nav__link">3.1.1. Xplorer Installation (Take Windows as an example)</a>
+        </li>
+        <li class="md-nav__item"><a href="#license-installation" class="md-nav__link">3.1.2. License Installation</a>
+        </li>
+        <li class="md-nav__item"><a href="#creating-a-new-project" class="md-nav__link">3.1.3. Creating a New Project</a>
+        </li>
+        <li class="md-nav__item"><a href="#import-the-existing-project" class="md-nav__link">3.1.4. Import the Existing Project</a>
+        </li>
+        <li class="md-nav__item"><a href="#add-project-files" class="md-nav__link">3.1.5. Add Project Files</a>
+        </li>
+        <li class="md-nav__item"><a href="#property-settings" class="md-nav__link">3.1.6. Property Settings</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#linker-property-settings" class="md-nav__link">3.1.6.1. Linker Property Settings</a>
+        </li>
+        <li class="md-nav__item"><a href="#librarys-property-settings" class="md-nav__link">3.1.6.2. Librarys Property Settings</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#cores-installation-take-vision-q8-as-an-example" class="md-nav__link">3.1.7. Cores Installation (Take Vision_Q8 as an example)</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#tools-installation" class="md-nav__link">3.1.7.1. Tools Installation</a>
+        </li>
+        <li class="md-nav__item"><a href="#builds-installation" class="md-nav__link">3.1.7.2. Builds Installation</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#compilation" class="md-nav__link">3.1.8. Compilation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#select-the-project-to-be-compiled" class="md-nav__link">3.1.8.1. Select the Project to Be Compiled</a>
+        </li>
+        <li class="md-nav__item"><a href="#select-the-supported-packages" class="md-nav__link">3.1.8.2. Select the Supported Packages</a>
+        </li>
+        <li class="md-nav__item"><a href="#license-registration" class="md-nav__link">3.1.8.3. License Registration</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.1.8.4. Compilation</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#q-a" class="md-nav__link">3.1.9. Q & A</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#xplorer-installation-take-windows-as-an-example" class="md-nav__link">3.1.1. Xplorer Installation (Take Windows as an example)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#license-installation" class="md-nav__link">3.1.2. License Installation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#creating-a-new-project" class="md-nav__link">3.1.3. Creating a New Project</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#import-the-existing-project" class="md-nav__link">3.1.4. Import the Existing Project</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#add-project-files" class="md-nav__link">3.1.5. Add Project Files</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#property-settings" class="md-nav__link">3.1.6. Property Settings</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#cores-installation-take-vision-q8-as-an-example" class="md-nav__link">3.1.7. Cores Installation (Take Vision_Q8 as an example)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#compilation" class="md-nav__link">3.1.8. Compilation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#q-a" class="md-nav__link">3.1.9. Q & A</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#pc-tools-vdsp-cadence-tool-j6-media-debug-vdsp-xplorer-en--page-root" class="md-nav__link">3.1. Xplorer Project Import Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#xplorer-installation-take-windows-as-an-example" class="md-nav__link">3.1.1. Xplorer Installation (Take Windows as an example)</a>
+        </li>
+        <li class="md-nav__item"><a href="#license-installation" class="md-nav__link">3.1.2. License Installation</a>
+        </li>
+        <li class="md-nav__item"><a href="#creating-a-new-project" class="md-nav__link">3.1.3. Creating a New Project</a>
+        </li>
+        <li class="md-nav__item"><a href="#import-the-existing-project" class="md-nav__link">3.1.4. Import the Existing Project</a>
+        </li>
+        <li class="md-nav__item"><a href="#add-project-files" class="md-nav__link">3.1.5. Add Project Files</a>
+        </li>
+        <li class="md-nav__item"><a href="#property-settings" class="md-nav__link">3.1.6. Property Settings</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#linker-property-settings" class="md-nav__link">3.1.6.1. Linker Property Settings</a>
+        </li>
+        <li class="md-nav__item"><a href="#librarys-property-settings" class="md-nav__link">3.1.6.2. Librarys Property Settings</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#cores-installation-take-vision-q8-as-an-example" class="md-nav__link">3.1.7. Cores Installation (Take Vision_Q8 as an example)</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#tools-installation" class="md-nav__link">3.1.7.1. Tools Installation</a>
+        </li>
+        <li class="md-nav__item"><a href="#builds-installation" class="md-nav__link">3.1.7.2. Builds Installation</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#compilation" class="md-nav__link">3.1.8. Compilation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#select-the-project-to-be-compiled" class="md-nav__link">3.1.8.1. Select the Project to Be Compiled</a>
+        </li>
+        <li class="md-nav__item"><a href="#select-the-supported-packages" class="md-nav__link">3.1.8.2. Select the Supported Packages</a>
+        </li>
+        <li class="md-nav__item"><a href="#license-registration" class="md-nav__link">3.1.8.3. License Registration</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">3.1.8.4. Compilation</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#q-a" class="md-nav__link">3.1.9. Q & A</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="xplorer-project-import-guide">
+<span id="xplorer-guide"></span><h1 id="pc-tools-vdsp-cadence-tool-j6-media-debug-vdsp-xplorer-en--page-root"><span class="section-number">3.1. </span>Xplorer Project Import Guide<a class="headerlink" href="#pc-tools-vdsp-cadence-tool-j6-media-debug-vdsp-xplorer-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="xplorer-installation-take-windows-as-an-example">
+<h2 id="xplorer-installation-take-windows-as-an-example"><span class="section-number">3.1.1. </span>Xplorer Installation (Take Windows as an example)<a class="headerlink" href="#xplorer-installation-take-windows-as-an-example" title="Link to this heading">¶</a></h2>
+<p>Double-click on the installation file and click <strong>Next</strong>.</p>
+<img alt="" class="align-center" src="../../_images/import_1.png"/>
+<p>Click <strong>Agree</strong> to the license agreement and click <strong>Next</strong>.</p>
+<img alt="" class="align-center" src="../../_images/import_2.png"/>
+<p>You can customize the installation path if desired and click <strong>Next</strong>.</p>
+<img alt="" class="align-center" src="../../_images/import_3.png"/>
+<p>You can use the default configuration and click <strong>Next</strong>.</p>
+<img alt="" class="align-center" src="../../_images/import_4.png"/>
+<p>Click <strong>Next</strong> to proceed.</p>
+<img alt="" class="align-center" src="../../_images/import_5.png"/>
+<p>Confirm the size of the installation and available disk space, then click <strong>Next</strong> after confirming.</p>
+<img alt="" class="align-center" src="../../_images/import_6.png"/>
+<p>Confirm the installation path.</p>
+<img alt="" class="align-center" src="../../_images/import_7.png"/>
+<p>Click <strong>Next</strong>.</p>
+<img alt="" class="align-center" src="../../_images/import_8.png"/>
+<p>Finally, click <strong>Next</strong> to confirm the installation.</p>
+<img alt="" class="align-center" src="../../_images/import_9.png"/>
+<p>Confirm the installation information, then click <strong>OK</strong>.</p>
+<img alt="" class="align-center" src="../../_images/import_10.png"/>
+<p>Click <strong>Finish</strong> to complete the installation.</p>
+<img alt="" class="align-center" src="../../_images/import_11.png"/>
+</section>
+<section id="license-installation">
+<h2 id="license-installation"><span class="section-number">3.1.2. </span>License Installation<a class="headerlink" href="#license-installation" title="Link to this heading">¶</a></h2>
+<p>After the successful installation of Xplorer, it is still necessary to configure the License properly before it can be used normally. You can open the License by clicking on the menu bar <strong>Help-&gt;Xplorer License Keys</strong>
+In the status viewing window, make sure that the License status prompt contains the words <strong>OK</strong>. For detailed steps on the authorization and installation of the Xplorer License, please contact the Horizon sales service staff for acquisition</p>
+<img alt="" class="align-center" src="../../_images/import_39.jpg"/>
+<p>License status viewing window</p>
+<img alt="" class="align-center" src="../../_images/import_40.jpg"/>
+</section>
+<section id="creating-a-new-project">
+<h2 id="creating-a-new-project"><span class="section-number">3.1.3. </span>Creating a New Project<a class="headerlink" href="#creating-a-new-project" title="Link to this heading">¶</a></h2>
+<p>Open Xplorer and Create a New Project in the Blank Area of the Project Explorer</p>
+<img alt="" class="align-center" src="../../_images/import_12.png"/>
+<p>Select <strong>Xtensa C/C++ Project</strong> and Click <strong>Next</strong>.</p>
+<img alt="" class="align-center" src="../../_images/import_13.png"/>
+<p>Enter the Project Name and Click <strong>Finish</strong> to Complete the Project Creation</p>
+<img alt="" class="align-center" src="../../_images/import_14.png"/>
+</section>
+<section id="import-the-existing-project">
+<h2 id="import-the-existing-project"><span class="section-number">3.1.4. </span>Import the Existing Project<a class="headerlink" href="#import-the-existing-project" title="Link to this heading">¶</a></h2>
+<p>Open Xplorer, Right-click on the blank area on the Project Explorer side and Click <strong>Import Project</strong></p>
+<img alt="" class="align-center" src="../../_images/import_41.png"/>
+<p>Select the project type: <strong>Existing Projects into Workspace</strong> or <strong>Import Xtensa Xplorer Workspace</strong></p>
+<img alt="" class="align-center" src="../../_images/import_42.png"/>
+<p>Select the directory where the project is located and choose the project you need to import</p>
+<img alt="" class="align-center" src="../../_images/import_43.png"/>
+<p>Click the <strong>Finish</strong> button to complete the import of the project</p>
+<img alt="" class="align-center" src="../../_images/import_44.png"/>
+</section>
+<section id="add-project-files">
+<h2 id="add-project-files"><span class="section-number">3.1.5. </span>Add Project Files<a class="headerlink" href="#add-project-files" title="Link to this heading">¶</a></h2>
+<img alt="" class="align-center" src="../../_images/import_15.png"/>
+<p>Click on the <strong>Advanced</strong> Option</p>
+<img alt="" class="align-center" src="../../_images/import_16.png"/>
+<p>Select <strong>Link to alternate location</strong> and Click <strong>Browse</strong> to Add the Project Folder</p>
+<p><strong>Note: The added folder is linked, so modifying files in Xplorer will sync with the source files.</strong></p>
+<img alt="" class="align-center" src="../../_images/import_17.png"/>
+<p>Once added, it will appear as shown in the following image.</p>
+<img alt="" class="align-center" src="../../_images/import_18.png"/>
+</section>
+<section id="property-settings">
+<h2 id="property-settings"><span class="section-number">3.1.6. </span>Property Settings<a class="headerlink" href="#property-settings" title="Link to this heading">¶</a></h2>
+<section id="linker-property-settings">
+<h3 id="linker-property-settings"><span class="section-number">3.1.6.1. </span>Linker Property Settings<a class="headerlink" href="#linker-property-settings" title="Link to this heading">¶</a></h3>
+<p>Right-click on the Project in the Left Pane and Select <strong>Build Properties</strong></p>
+<img alt="" class="align-center" src="../../_images/import_19.png"/>
+<p>Select the <strong>&gt;&gt;</strong> Symbol, then Choose <strong>Linker</strong>. In the <strong>Custom LSP path</strong> Field, Click <strong>Browse</strong> to Add the Path of the <strong>q8-min-rt</strong> Folder in the VDSP Code</p>
+<img alt="" class="align-center" src="../../_images/import_20.png"/>
+<img alt="" class="align-center" src="../../_images/import_21.png"/>
+<p><strong>Note: select the LSP actually in use.</strong></p>
+<img alt="" class="align-center" src="../../_images/import_22.png"/>
+<p>If not running on the board and only using simulation, select <strong>Standard</strong> for the LSP.</p>
+<img alt="" class="align-center" src="../../_images/import_23.png"/>
+</section>
+<section id="librarys-property-settings">
+<h3 id="librarys-property-settings"><span class="section-number">3.1.6.2. </span>Librarys Property Settings<a class="headerlink" href="#librarys-property-settings" title="Link to this heading">¶</a></h3>
+<p>Click on the <strong>&gt;&gt;</strong> Symbol and Select <strong>Libraries</strong></p>
+<img alt="" class="align-center" src="../../_images/import_24.png"/>
+<p>Click on the <strong>Add</strong> Button and Select the idma-os, xos, and xtutil Libraries. Pay Attention to the Order of the Libraries, with idma-os at the Top. Click <strong>Apply</strong> and <strong>OK</strong></p>
+<img alt="" class="align-center" src="../../_images/import_25.png"/>
+</section>
+</section>
+<section id="cores-installation-take-vision-q8-as-an-example">
+<h2 id="cores-installation-take-vision-q8-as-an-example"><span class="section-number">3.1.7. </span>Cores Installation (Take Vision_Q8 as an example)<a class="headerlink" href="#cores-installation-take-vision-q8-as-an-example" title="Link to this heading">¶</a></h2>
+<p>Installing cores involves two steps: installing tools and installing builds. The names of tools and builds may vary for each version.</p>
+<section id="tools-installation">
+<h3 id="tools-installation"><span class="section-number">3.1.7.1. </span>Tools Installation<a class="headerlink" href="#tools-installation" title="Link to this heading">¶</a></h3>
+<img alt="" class="align-center" src="../../_images/import_26.png"/>
+<img alt="" class="align-center" src="../../_images/import_27.png"/>
+</section>
+<section id="builds-installation">
+<h3 id="builds-installation"><span class="section-number">3.1.7.2. </span>Builds Installation<a class="headerlink" href="#builds-installation" title="Link to this heading">¶</a></h3>
+<p>Install Vision_Q8</p>
+<img alt="" class="align-center" src="../../_images/import_28.png"/>
+<p>After installation, you can see the installed builds.</p>
+<img alt="" class="align-center" src="../../_images/import_29.png"/>
+<p id="vdsp-ide-linux-install-cmd">Command for installing in Linux:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>tar<span class="w"> </span>-zxvf<span class="w"> </span>Vision_Q8_linux.tgz<span class="w"> </span><span class="se">\</span>
+<span class="w">   </span><span class="o">&amp;&amp;</span><span class="w"> </span>mv<span class="w"> </span>RI-2023.11-linux/Vision_Q8/<span class="w"> </span>/opt/xtensa/XtDevTools/install/builds/RI-2023.11-linux/<span class="w"> </span><span class="se">\</span>
+<span class="w">   </span><span class="o">&amp;&amp;</span><span class="w"> </span>rm<span class="w"> </span>-rf<span class="w"> </span>RI-2023.11-linux
+
+/opt/xtensa/XtDevTools/install/builds/RI-2023.11-linux/Vision_Q8/install<span class="w"> </span>--xtensa-tools<span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>/opt/xtensa/XtDevTools/install/tools/RI-2023.11-linux/XtensaTools/
+</pre></div>
+</div>
+</section>
+</section>
+<section id="compilation">
+<h2 id="compilation"><span class="section-number">3.1.8. </span>Compilation<a class="headerlink" href="#compilation" title="Link to this heading">¶</a></h2>
+<section id="select-the-project-to-be-compiled">
+<h3 id="select-the-project-to-be-compiled"><span class="section-number">3.1.8.1. </span>Select the Project to Be Compiled<a class="headerlink" href="#select-the-project-to-be-compiled" title="Link to this heading">¶</a></h3>
+<img alt="" class="align-center" src="../../_images/import_30.png"/>
+</section>
+<section id="select-the-supported-packages">
+<h3 id="select-the-supported-packages"><span class="section-number">3.1.8.2. </span>Select the Supported Packages<a class="headerlink" href="#select-the-supported-packages" title="Link to this heading">¶</a></h3>
+<img alt="" class="align-center" src="../../_images/import_31.png"/>
+</section>
+<section id="license-registration">
+<h3 id="license-registration"><span class="section-number">3.1.8.3. </span>License Registration<a class="headerlink" href="#license-registration" title="Link to this heading">¶</a></h3>
+<img alt="" class="align-center" src="../../_images/import_32.png"/>
+<img alt="" class="align-center" src="../../_images/import_33.png"/>
+<p>Enter the license number.</p>
+</section>
+<section id="id1">
+<h3 id="id1"><span class="section-number">3.1.8.4. </span>Compilation<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p>First, right-click on the project and select <strong>Build Properties</strong>.</p>
+<img alt="" class="align-center" src="../../_images/import_34.png"/>
+<p>Select <strong>Symbols</strong> and click on the <strong>Add</strong> button.</p>
+<img alt="" class="align-center" src="../../_images/import_35.png"/>
+<p>Feed CONFIG_VDSP0 or CONFIG_VDSP1 based on the VDSP core to be compiled, then click <strong>OK</strong>, <strong>Apply</strong>, and <strong>OK</strong> sequentially.</p>
+<img alt="" class="align-center" src="../../_images/import_36.png"/>
+<p><strong>Note: If there are folders added to the project afterwards, CONFIG_VDSP needs to be added separately since the added folders do not inherit the macro definitions.</strong></p>
+<p>If you need to use the vdsp_test command to execute the case test, you need to add the CONFIG_TEST_CASE macro definition, following the same steps as adding the CONFIG_VDSP0 macro above.</p>
+<p>Start the compilation.</p>
+<img alt="" class="align-center" src="../../_images/import_37.png"/>
+<p>The compilation output will be located at: workspace\test\bin\Vision_Q8\Debug</p>
+<p><strong>Note: If you encounter a dangerous relocation error during the compilation, add the -mlongcalls parameter to the compilation command.</strong></p>
+<img alt="" class="align-center" src="../../_images/import_38.png"/>
+<p id="vdsp-linux-build-cmd">Compilation command in Linux:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>vdsp_fw
+bash<span class="w"> </span>make.sh
+</pre></div>
+</div>
+</section>
+</section>
+<section id="q-a">
+<h2 id="q-a"><span class="section-number">3.1.9. </span>Q &amp; A<a class="headerlink" href="#q-a" title="Link to this heading">¶</a></h2>
+<p>Q: <strong>dangerous relocation: call8: call target out of range</strong> during compilation</p>
+<p>A: Add the -mlongcalls option to the compilation flags.</p>
+<p>If you encounter a prompt for a missing <em>buildinfo.h</em> header file while developing and compiling on Windows, you can manually create the include/buildinfo.h.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1">#ifndef VDSP_COMPILE_INFO_</span>
+<span class="c1">#define VDSP_COMPILE_INFO_</span>
+<span class="c1">#define VDSP_VERSION "VDSP0_V1.1.1_1.0_20240511102432_debug"</span>
+<span class="c1">#define COMPILE_TIME "20240511102432"</span>
+<span class="c1">#define GIT_SHA_ID "4c666e79bbc21d18fcb91a4cea383560f963d432"</span>
+<span class="c1">#endif</span>
+</pre></div>
+</div>
+<p>Q: Differences in installation and engineering construction between Windows and Linux platforms</p>
+<p>A: Under Windows, it is mainly built based on Xplorer IDE. Under Linux, it is mainly built through the command line. The command line reference is <a class="reference internal" href="#vdsp-ide-linux-install-cmd"><span class="std std-ref">Command for installing in Linux</span></a> and
+<a class="reference internal" href="#vdsp-linux-build-cmd"><span class="std std-ref">Compilation command in Linux</span></a></p>
+<p>Q: What compiler version does Vision_Q8 and Vision_130 Horizon use?</p>
+<p>A: The default Builds version of Horizon Vision_Q8 is RI-2023.11, the Xplorer version is Xplorer-10.1.11, the default Builds version of Vision_130 is RJ-2025.5, and the Xplorer version is Xplorer-11.1.5.</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="index.html" title="3. VDSP Cadence Tool"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3. </span>VDSP Cadence Tool </span>
+              </div>
+            </a>
+          
+          
+            <a href="../../sample_doc/index.html" title="J6X Sample User Guide"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> J6X Sample User Guide </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Mar 24, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

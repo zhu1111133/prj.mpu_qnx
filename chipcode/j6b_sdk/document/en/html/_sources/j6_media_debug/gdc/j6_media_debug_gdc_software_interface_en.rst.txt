@@ -1,0 +1,770 @@
+Software Functions
+==================
+
+Control Interface
+-----------------
+
+The relevant APIs are hb_vio_gen_gdc_cfg, hb_vio_set_gdc_cfg, hb_vio_free_gdc_cfg, hb_vio_run_gdc, hb_vio_free_gdcbuf, hb_vio_set_gdc_cfg_opt, hb_vio_run_gdc_opt, hb_vio_run_gdc_adv, and hb_vio_run_gdc_adv_user.
+For detailed explanations, refer to :ref:`Video Processing System API <vio_interface>`.
+
+API Calling Process
+-------------------
+
+Feedback Process
+~~~~~~~~~~~~~~~~
+
+Feedback process, refers to the process of reading a file from the system storage and using it as the input image for GDC processing. The typical call flow diagram is as follows:
+
+.. image:: ./media_en/gdc_feedback_flow.png
+   :align: center
+   :alt: 
+
+The main difference between hb_vio_run_gdc_adv and hb_vio_run_gdc lies in that the former can simultaneously complete the tasks of the hb_vio_set_gdc_cfg interface.
+
+The call flow diagram is as follows:
+
+.. image:: ./media_en/gdc_feedback_selfcfg_flow.png
+   :align: center
+   :alt: 
+
+The call flow diagram for using custom GDC configuration, along with the allocation of output buffer by the layer, is as follows:
+
+.. image:: ./media_en/gdc_feedback_selfcfg_selfbuf_flow.png
+   :align: center
+   :alt: 
+
+Processing between modules
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The processing between modules refers to taking data output from other hardware IP modules as the input image for GDC processing.
+
+A typical example is taking YUV data output from PYM layer as the input for GDC image processing. The processing flow diagram is as follows:
+
+.. image:: ./media_en/gdc_pym_flow.png
+   :align: center
+   :alt: 
+
+Underlying Linkage between GDC Driver and PYM Driver
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Modules such as GDC and PYM are represented as nodes. If binding between nodes is required, it needs to be described in the bind configuration. Binding is to specify the strong connection relationship between modules. If the modules are connected offline, their buffers will not be visible at the user level.
+
+The related JSON configuration for PYM binding with GDC is as follows:
+
+.. code:: json
+
+    {
+        "pipeline0": {
+            "bind": [
+                {
+                    "source": "pym_node0",
+                    "src_out_channel": 0,
+                    "destination": "gdc_node0",
+                    "dst_input_channel": 0
+                }
+            ],
+            "pym_node0": {
+                "common": {
+                    "hw_id": 0,
+                    "pym_mode": 3,
+                    "output_buf_num": 6,
+                    "layer_num_trans_next": 0
+                },
+                "chn": {
+                    "src_in_width": 1920,
+                    "src_in_height": 1080,
+                    "src_in_stride_y": 1920,
+                    "src_in_stride_uv": 1920,
+                    "ds_roi_en": 1,
+                    "ds_roi_uv_bypass": 0,
+                    "ds_roi": [
+                        {
+                            "ds_roi_layer": 0,
+                            "ds_roi_sel": 0,
+                            "ds_roi_start_top": 0,
+                            "ds_roi_start_left": 0,
+                            "ds_roi_region_width": 1920,
+                            "ds_roi_region_height": 1080,
+                            "ds_roi_wstride_y": 1920,
+                            "ds_roi_wstride_uv": 1920,
+                            "ds_roi_out_width": 1920,
+                            "ds_roi_out_height": 1080
+                        },
+                        {
+                            "ds_roi_layer": 0,
+                            "ds_roi_sel": 0,
+                            "ds_roi_start_top": 20,
+                            "ds_roi_start_left": 16,
+                            "ds_roi_region_width": 900,
+                            "ds_roi_region_height": 600,
+                            "ds_roi_wstride_y": 700,
+                            "ds_roi_wstride_uv": 700,
+                            "ds_roi_out_width": 700,
+                            "ds_roi_out_height": 500
+                        },
+                        {
+                            "ds_roi_layer": 0,
+                            "ds_roi_sel": 0,
+                            "ds_roi_start_top": 8,
+                            "ds_roi_start_left": 48,
+                            "ds_roi_region_width": 720,
+                            "ds_roi_region_height": 480,
+                            "ds_roi_wstride_y": 640,
+                            "ds_roi_wstride_uv": 640,
+                            "ds_roi_out_width": 640,
+                            "ds_roi_out_height": 320
+                        },
+                        {
+                            "ds_roi_layer": 0,
+                            "ds_roi_sel": 0,
+                            "ds_roi_start_top": 18,
+                            "ds_roi_start_left": 24,
+                            "ds_roi_region_width": 520,
+                            "ds_roi_region_height": 450,
+                            "ds_roi_wstride_y": 320,
+                            "ds_roi_wstride_uv": 320,
+                            "ds_roi_out_width": 320,
+                            "ds_roi_out_height": 160
+                        },
+                        {
+                            "ds_roi_layer": 0,
+                            "ds_roi_sel": 0,
+                            "ds_roi_start_top": 0,
+                            "ds_roi_start_left": 0,
+                            "ds_roi_region_width": 520,
+                            "ds_roi_region_height": 450,
+                            "ds_roi_wstride_y": 512,
+                            "ds_roi_wstride_uv": 512,
+                            "ds_roi_out_width": 512,
+                            "ds_roi_out_height": 240
+                        },
+                        {
+                            "ds_roi_layer": 0,
+                            "ds_roi_sel": 0,
+                            "ds_roi_start_top": 0,
+                            "ds_roi_start_left": 10,
+                            "ds_roi_region_width": 520,
+                            "ds_roi_region_height": 450,
+                            "ds_roi_wstride_y": 122,
+                            "ds_roi_wstride_uv": 122,
+                            "ds_roi_out_width": 122,
+                            "ds_roi_out_height": 32
+                        }
+                    ]
+                }
+            },
+            "gdc_node0": {
+                "input_width": 1920,
+                "input_height": 1080,
+                "output_width": 1920,
+                "output_height": 1080,
+                "buf_num": 8,
+                "fb_buf_num": 8
+            }
+        }
+    }
+
+For more detailed explanation of bind and other VPS configuration files, refer to :doc:`VPM configuration <../vio_config/j6_media_debug_vio_config_video_scenario_vpm_en>`.
+
+With the generated GDC binary, the actual software workflow is as follows:
+
+.. image:: ./media_en/gdc_flow_with_bin.png
+   :align: center
+   :alt: 
+
+Data Structure
+--------------
+
+Control
+~~~~~~~~~~~
+
+frame_format_t
+^^^^^^^^^^^^^^^^^^^^^^
+
+[Structure Definition]
+
+.. code:: c
+
+    typedef enum {
+        FMT_UNKNOWN,
+        FMT_LUMINANCE,
+        FMT_PLANAR_444,
+        FMT_PLANAR_420,
+        FMT_SEMIPLANAR_420,
+        FMT_GDC_MAX
+    } frame_format_t;
+
+[Function Description]
+
+Data processing format.
+
+[Member Description]
+
+=================== =================================================================================
+Member              Description
+=================== =================================================================================
+FMT_UNKNOWN         Not supported yet
+FMT_LUMINANCE       Not supported yet
+FMT_PLANAR_444      Not supported yet
+FMT_PLANAR_420      Not supported yet
+FMT_SEMIPLANAR_420  Used for nv12 format
+FMT_GDC_MAX         The maximum value of this enum
+=================== =================================================================================
+
+.. attention::
+
+   FMT_SEMIPLANAR_420 is the only format used in J6. If the image type is used improperly, it may result in abnormal output.
+
+resolution_t
+^^^^^^^^^^^^^^^^^^^^
+
+[Structure Definition]
+
+.. code:: c
+
+    typedef struct {
+        uint32_t w;
+        uint32_t h;
+    } resolution_t;
+
+[Function Description]
+
+Resolution.
+
+[Member Description]
+
+============ =================
+Member       Description
+============ ================= 
+uint32_t  w  Width
+uint32_t  h  Height
+============ =================
+
+param_t
+^^^^^^^^^^^^^^^
+
+[Structure Definition]
+
+.. code:: c
+
+    typedef struct {
+        frame_format_t format;
+        resolution_t in;
+        resolution_t out;
+        int32_t x_offset;
+        int32_t y_offset;
+        int32_t diameter;
+        double fov;
+    } param_t;
+
+[Function Description]
+
+GDC basic parameter structure.
+
+[Member Description]
+
++------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|          Member        |                                                                                    Description                                                                                       |
++========================+======================================================================================================================================================================================+
+| frame_format_t         | Format for processed image.                                                                                                                                                          |
+| format                 |                                                                                                                                                                                      |
++------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| resolution_t in        | Actual input image resolution.                                                                                                                                                       |
++------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| resolution_t           | Actual output image resolution.                                                                                                                                                      |
+| out                    |                                                                                                                                                                                      |
++------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| int32_t                | Number of pixels the input region is offset along the X-axis. Recommended: default 0.                                                                                                |
+| x_offset               |                                                                                                                                                                                      |
++------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| int32_t                | Number of pixels the input region is offset along the Y-axis. Recommended: default 0.                                                                                                |
+| y_offset               |                                                                                                                                                                                      |
++------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| int32_t                | Defines the diameter of the circular region in the rectangular input image that contains the actual fisheye image.                                                                   |
+| diameter               |                                                                                                                                                                                      |
++------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| double fov             | Field of view that defines the visible angle of the input image, influencing the curvature of the source grid. The larger the field of view, the greater the perspective distortion. |
++------------------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+
+.. attention::
+
+    In general, the diameter should be kept consistent with the input height.
+
+rect_t
+^^^^^^^^^^^^^^
+
+[Structure Definition]
+
+.. code:: c
+
+    typedef struct {
+        int32_t x;
+        int32_t y;
+        int32_t w;
+        int32_t h;
+    } rect_t;
+
+[Function Description]
+
+Region information structure.
+
+[Member Description]
+
+============== ==================
+Member         Description
+============== ==================
+int32_t  x     Start x coordinate
+int32_t  y     Start y coordinate
+int32_t  w     Width
+int32_t  h     Height
+============== ==================
+
+point_t
+^^^^^^^^^^^^^^^
+
+[Structure Definition]
+
+.. code:: c
+
+    typedef struct {
+        double x;
+        double y;
+    } point_t;
+
+[Function Description]
+
+Coordinate point information structure.
+
+[Member Description]
+
+============ ============
+ Member      Description
+============ ============
+double x     x coordinate
+double y     y coordinate
+============ ============
+
+transformation_t
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+[Structure Definition]
+
+.. code:: c
+
+    typedef enum {
+        PANORAMIC,
+        CYLINDRICAL,
+        STEREOGRAPHIC,
+        UNIVERSAL,
+        CUSTOM,
+        AFFINE,
+        DEWARP_KEYSTONE
+    } transformation_t;
+
+[Function Description]
+
+Transformation mode enumeration.
+
+[Member Description]
+
+.. _transformation_t:
+
++-------------------+-------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------+
+|       Member      | GUI Tool Transformation Mode  |                                                               Description                                                                     |
++===================+===============================+===============================================================================================================================================+
+| PANORAMIC         | Equisolid                     | Panoramic transformation.                                                                                                                     |
+|                   |                               |                                                                                                                                               |
++-------------------+-------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------+
+| CYLINDRICAL       | NA                            | NA                                                                                                                                            |
+|                   |                               |                                                                                                                                               |
++-------------------+-------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------+
+| STEREOGRAPHIC     | Equisolid(cylinder)           | Distortion correction is the same as panoramic transformation, but the output image is a cylindrical panoramic image, not a planar image.     |
+|                   |                               |                                                                                                                                               |
++-------------------+-------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------+
+| UNIVERSAL         | Equidistant                   | Equidistant transformation.                                                                                                                   |
+|                   |                               |                                                                                                                                               |
++-------------------+-------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------+
+| CUSTOM            | Custom                        | User-customized transformation with the option to customize the grid used for transformation.                                                 |
++-------------------+-------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------+
+| AFFINE            | Affine                        | Linear transformation.                                                                                                                        |
++-------------------+-------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------+
+| DEWARP_KEYSTONE   | Keystone+dewarping            | Can choose non-equidistant transformation relative to equidistant transformation. Equidistant transformation is just one special parameter.   |
+|                   |                               |                                                                                                                                               |
++-------------------+-------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------+
+
+custom_tranformation_t
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[Structure Definition]
+
+.. code:: c
+
+    typedef struct {
+        uint8_t full_tile_calc;
+        uint16_t tile_incr_x;
+        uint16_t tile_incr_y;
+        int32_t w;
+        int32_t h;
+        double centerx;
+        double centery;
+        point_t* points;
+    } custom_tranformation_t;
+
+[Function Description]
+
+Custom transformation information.
+
+[Member Description]
+
+======================== ==============================================================================
+Member                   Description
+======================== ==============================================================================
+uint8_t  full_tile_calc  Full tile calculation flag
+uint16_t tile_incr_x     Tile increment in x
+uint16_t tile_incr_y     Tile increment in y
+int32_t  w               Number or points in the horizontal direction in the custom transformation grid
+int32_t  h               Number or points in the vertical direction in the custom transformation grid
+double   centerx         Center along x-axis
+double   centery         Center along y-axis
+point_t\*points          config.txt conversion sequence quantity = w\*h
+======================== ==============================================================================
+
+window_t
+^^^^^^^^^^^^^^^^
+
+[Structure Definition]
+
+.. code:: c
+
+    typedef struct {
+        rect_t out_r;
+        transformation_t transform;
+        rect_t input_roi_r;
+        int32_t pan;
+        int32_t tilt;
+        double zoom;
+        double strength;
+        double strengthY;
+        double angle;
+        double elevation;
+        double azimuth;
+        int32_t keep_ratio;
+        double FOV_h;
+        double FOV_w;
+        double cylindricity_y;
+        double cylindricity_x;
+        char custom_file[128];
+        custom_tranformation_t custom;
+        double trapezoid_left_angle;
+        double trapezoid_right_angle;
+    } window_t;
+
+[Function Description]
+
+Transformation window information.
+
+[Member Description]
+
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+|         Member              |                                                   Description                                                       |
++=============================+=====================================================================================================================+
+| rect_t out_r                | Position and size of the output window.                                                                             |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| transformation_t            | Transformation used.                                                                                                |
+| transform                   |                                                                                                                     |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| rect_t input_roi_r          | ROI region.                                                                                                         |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| int32_t pan                 | Offsets the transformation grid along the horizontal direction by a given number of pixels on the curved surface.   |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| int32_t tilt                | Offsets the transformation grid along the vertical direction by a given number of pixels on the curved surface.     |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| zoom                        | Scales the transformed output by the provided factor.                                                               |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| double strength             | Strength of the transformation along the X-axis (non-negative parameter).                                           |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| double strengthY            | Strength of the transformation along the Y-axis (non-negative parameter).                                           |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| double                      | Angle by which the region will be rotated on its axis.                                                              |
+| angle(rotation)             |                                                                                                                     |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| double elevation            | Angle (in degrees) specifying the main projection axis.                                                             |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| double azimuth              | Angle (in degrees) specifying the main projection axis, counting clockwise from north (positive toward east).       |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| int32_t keep_ratio          | Enable/disable maintaining equal stretching strength in the horizontal and vertical directions.                     |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| double FOV_h                | Size (in degrees) of the output field of view in the vertical dimension.                                            |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| double FOV_w                | Size (in degrees) of the output field of view in the horizontal dimension.                                          |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| double                      | Cylindricity in the vertical direction of the target projection shape.                                              |
+| cylindricity_y              |                                                                                                                     |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| double                      | Cylindricity in the horizontal direction of the target projection shape.                                            |
+| cylindricity_x              |                                                                                                                     |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| char                        | File name of the file containing the description of the custom transformation.                                      |
+| custom_file[128]            |                                                                                                                     |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| custom_tranformation_t      | Custom transformation structure.                                                                                    |
+| custom                      |                                                                                                                     |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| double                      | Acute angle between the bottom of the left trapezoid and the leg (in degrees).                                      |
+| trapezoid_left_angle        |                                                                                                                     |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+| double                      | Acute angle between the bottom of the right trapezoid and the leg (in degrees).                                     |
+| trapezoid_right_angle       |                                                                                                                     |
++-----------------------------+---------------------------------------------------------------------------------------------------------------------+
+
+.. _Control Interface口-1:
+
+Control Interface Return Values
+-------------------------------
+
+Return Value Definitions
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: c
+
+   //GDC ERR INFO
+   #define  HB_VIO_GDC_OPEN_DEV_FAIL                          (7000)
+   #define  HB_VIO_GDC_UPDATE_FAIL                            (7003)
+   #define  HB_VIO_GDC_BAD_VALUE                              (7012)
+   #define  HB_VIO_GDC_NULL_POINTER                           (7013)
+   #define  HB_VIO_GDC_PROCESS_FAIL                           (7014)
+   #define  HB_VIO_GDC_INVALID_CONFIG                         (7016)
+   #define  HB_VIO_GDC_SET_CFG_NULL                           (7020)
+   #define  HB_VIO_GDC_SET_CFG_SIZE_INVALID                   (7021)
+   #define  HB_VIO_GDC_RUN_SRC_BUF_NULL                       (7022)
+   #define  HB_VIO_GDC_RUN_INVALID_DEGREE                     (7024)
+   #define  HB_VIO_GDC_RUN_INVALID_BUF                        (7025)
+   #define  HB_VIO_GDC_RUN_ADV_CFG_NULL                       (7026)
+   #define  HB_VIO_GDC_GEN_BAD_VALUE                          (7027)
+   #define  HB_VIO_GDC_GEN_NULL_POINTER                       (7028)
+   #define  HB_VIO_GDC_GEN_INIT_FAIL                          (7029)
+   #define  HB_VIO_GDC_ALLOC_BUF_FAIL                         (7030)
+   #define  HB_VIO_GDC_INVALID_DATATYPE                       (7032)
+   #define  HB_VIO_GDC_GET_BUF_FAIL                           (7033)
+   #define  HB_VIO_GDC_FREE_BUF_FAIL                          (7034)
+   #define  HB_VIO_GDC_ALLOC_BIN_FAIL                         (7035)
+   #define  HB_VIO_GDC_CFG_BIN_NULL                           (7036)
+   #define  HB_VIO_GDC_INVALID_HW_ID                          (7037)
+   #define  HB_VIO_GDC_RUN_DST_BUF_NULL                       (7038)
+   #define  HB_VIO_GDC_GEN_WIN_NUM_ZERO                       (7039)
+   #define  HB_VIO_GDC_GEN_PARAM_NULL                         (7040)
+   #define  HB_VIO_GDC_GEN_WINDOW_NULL                        (7041)
+   #define  HB_VIO_GDC_GEN_CFG_NULL                           (7042)
+   #define  HB_VIO_GDC_GEN_CFG_SIZE_NULL                      (7043)
+   #define  HB_VIO_GDC_GEN_INVALID_PARAMETER                  (7044)
+   #define  HB_VIO_GDC_FORCE_STOP_FAIL                        (7047)
+   #define  HB_VIO_GDC_HANDLE_NULL_POINTER                    (7048)
+   #define  HB_VIO_GDC_BUF_MANAGER_NULL_POINTER               (7049)
+   #define  HB_VIO_GDC_GET_OUTPUT_BUF_FAIL                    (7050)
+   #define  HB_VIO_GDC_BUF_NULL                               (7051)
+   #define  HB_VIO_GDC_BUF_PLANE_COUNT_INVALID                (7052)
+   #define  HB_VIO_GDC_JSON_ROOT_NULL_POINTER                 (7054)
+   #define  HB_VIO_GDC_CFG_NULL_POINTER                       (7055)
+   #define  HB_VIO_GDC_ALLOC_BINARY_FAIL                      (7056)
+   #define  HB_VIO_GDC_ALLOC_FEEDBACK_BUF_FAIL                (7057)
+   #define  HB_VIO_GDC_INVALID_USEER_MODE                     (7059)
+   #define  HB_VIO_GDC_SRC_BIND_GROUP_FAIL                    (7060)
+   #define  HB_VIO_GDC_GET_VNODE_NULL                         (7061)
+   #define  HB_VIO_GDC_GET_VNODE_MGR_NULL                     (7062)
+
+Error Descriptions
+~~~~~~~~~~~~~~~~~~
+
+The following table lists the possible error return values and their reasons that may occur in the GDC API.
+
+**int32_t hb_vio_free_gdcbuf(uint32_t pipeline_id, hb_vio_buffer_t \*
+dst_img_info)**
+
+====================================== ===========================================================================================================================================================
+Possible Return Value                  Description
+====================================== ===========================================================================================================================================================
+HB_VIO_GDC_BUF_NULL         	       The pointer of the input GDC buffer parameter is null.
+HB_VIO_PIPELINE_ID_INVALID             The input pipeline ID is invalid.
+HB_VIO_PIPELINE_NULL_POINTER           The data management pointer corresponding to the configured pipeline ID is null, which generally means that the input pipeline ID has not been initialized.
+HB_VIO_INVALID_OPERATION               Invalid operation of the pipeline.
+HB_VIO_GDC_NULL_POINTER                The pointer to the GDC instance is null.
+HB_VIO_INVALID_DATATYPE                The data type is invalid.
+HB_VIO_GDC_INVALID_DATATYPE            The data type set when getting GDC data is invalid.
+HB_VIO_BUF_TYPE_INVALID                Invalid memory type.
+HB_VIO_BUF_NO_MARK_IN_USER_QUEUE       The corresponding buffer is not found in the GDC user memory queue. 
+HB_VIO_GET_PEEK_BUF_NULL               Failed to get the buffer from the GDC user memory queue.
+HB_VIO_GDC_BUF_MANAGER_NULL_POINTER    The pointer to the GDC buffer manager is null.
+====================================== ===========================================================================================================================================================
+
+**int32_t hb_vio_run_gdc(uint32_t pipeline_id, hb_vio_buffer_t \*
+src_img_info, hb_vio_buffer_t \* dst_img_info, int32_t rotate)**
+
+=================================== ==============================================================================================================================================================
+Possible Return Value               Description
+=================================== ==============================================================================================================================================================
+HB_VIO_GDC_SET_CFG_NULL             The pointer to the input GDC configuration memory is null.
+HB_VIO_PIPELINE_ID_INVALID          The input pipeline ID is invalid.
+HB_VIO_PIPELINE_NULL_POINTER        The data management pointer corresponding to the configured pipeline ID is null, which generally means that the input pipeline ID has not been initialized.
+HB_VIO_INVALID_OPERATION            Invalid operation of the pipeline.
+HB_VIO_GDC_NULL_POINTER             The pointer to the GDC instance is null.
+HB_VIO_GDC_RUN_SRC_BUF_NULL         The pointer to the source memory of GDC is null
+HB_VIO_GDC_RUN_DST_BUF_NULL         The pointer to the destination memory of GDC is null.
+HB_VIO_GDC_RUN_INVALID_DEGREE       Invalid input rotation angle for GDC.
+HB_VIO_GDC_BUF_MGR_FAIL             Failed to get the output buffer of GDC.
+HB_VIO_GDC_RUN_INVALID_BUF          Incorrect configuration of GDC buffer information.
+HB_VIO_GDC_GET_OUTPUT_BUF_FAIL      Failed to get the output buffer of GDC.
+HB_VIO_GDC_BUF_PLANE_COUNT_INVALID  Invalid plane count of GDC memory.
+HB_VIO_GDC_PROCESS_FAIL             Failed to process GDC on the underlying device. 
+=================================== ============================================================================================================================================================== 
+
+**int32_t hb_vio_gen_gdc_cfg(param_t \*gdc_parm, window_t \*wnds,
+uint32_t wnd_num, void \**cfg_buf, uint64_t \*cfg_size)**
+
+================================= =================================================================================================================================================================
+Possible Return Value             Description
+================================= =================================================================================================================================================================
+HB_VIO_GDC_GEN_PARAM_NULL         The pointer of the input GDC parameter is null.
+HB_VIO_GDC_GEN_WINDOW_NULL        The pointer of the input GDC window is null.
+HB_VIO_GDC_GEN_CFG_NULL           The pointer of the input GDC configuration memory is null.
+HB_VIO_GDC_GEN_CFG_SIZE_NULL      The pointer of the input GDC configuration size is null.
+HB_VIO_GDC_GEN_INVALID_PARAMETER  Invalid GDC parameter.
+HB_VIO_GDC_GEN_WIN_NUM_ZERO       The number of input windows is 0.
+HB_VIO_GDC_GEN_NULL_POINTER       The custom pointer of the input GDC window is null.
+HB_VIO_GDC_GEN_INIT_FAIL          Failed to initialize GDC.
+================================= =================================================================================================================================================================
+
+**int32_t hb_vio_set_gdc_cfg(uint32_t pipeline_id, uint32_t\* cfg_buf,
+uint64_t cfg_size)**
+
+================================= ==================================================================================================================================================================
+Possible Return Value             Description
+================================= ==================================================================================================================================================================
+HB_VIO_GDC_SET_CFG_NULL           The pointer to the input GDC configuration memory is null.
+HB_VIO_PIPELINE_ID_INVALID        The input pipeline ID is invalid.
+HB_VIO_PIPELINE_NULL_POINTER      The data management pointer corresponding to the configured pipeline ID is null, which generally means that the input pipeline ID has not been initialized.
+HB_VIO_INVALID_OPERATION          Invalid operation of the pipeline.
+HB_VIO_GDC_NULL_POINTER           The pointer to the GDC instance is null.
+HB_VIO_GDC_SET_CFG_SIZE_INVALID   The size of the input GDC configuration is invalid.
+HB_VIO_GDC_CFG_BIN_NULL           The pointer to the GDC configuration bin file is null.
+HB_VIO_GDC_UPDATE_FAIL            Failed to refresh the GDC configuration bin file.
+================================= ==================================================================================================================================================================
+
+**int32_t hb_vio_set_gdc_cfg_opt(uint32_t pipeline_id, uint32_t\*
+cfg_buf, uint64_t cfg_size)**
+
+================================= ===================================================================================================================================================================
+Possible Return Value             Description
+================================= ===================================================================================================================================================================
+HB_VIO_GDC_SET_CFG_NULL           The pointer to the input GDC configuration memory is null.
+HB_VIO_PIPELINE_ID_INVALID        The input pipeline ID is invalid.
+HB_VIO_PIPELINE_NULL_POINTER      The data management pointer corresponding to the configured pipeline ID is null, which generally means that the input pipeline ID has not been initialized.
+HB_VIO_INVALID_OPERATION          Invalid operation of the pipeline.
+HB_VIO_GDC_NULL_POINTER           The pointer to the GDC instance is null.
+HB_VIO_GDC_SET_CFG_SIZE_INVALID   The size of the input GDC configuration is invalid.
+HB_VIO_GDC_CFG_BIN_NULL           The pointer to the GDC configuration bin file is null.
+HB_VIO_GDC_UPDATE_FAIL            Failed to refresh the GDC configuration bin file.
+HB_VIO_GDC_INVALID_HW_ID          Invalid GDC hardware ID.
+================================= ===================================================================================================================================================================
+
+**int32_t hb_vio_run_gdc_opt(uint32_t pipeline_id, uint32_t gdc_id,
+hb_vio_buffer_t \* src_img_info, hb_vio_buffer_t \* dst_img_info,
+int32_t rotate)**
+
+=================================== ==================================================================================================================================================================
+Possible Return Value               Description
+=================================== ==================================================================================================================================================================
+HB_VIO_GDC_SET_CFG_NULL             The pointer to the input GDC configuration memory is null.
+HB_VIO_PIPELINE_ID_INVALID          The input pipeline ID is invalid.
+HB_VIO_PIPELINE_NULL_POINTER        The data management pointer corresponding to the configured pipeline ID is null, which generally means that the input pipeline ID has not been initialized.
+HB_VIO_INVALID_OPERATION            Invalid operation of the pipeline.
+HB_VIO_GDC_NULL_POINTER             The pointer to the GDC instance is null.
+HB_VIO_GDC_INVALID_HW_ID            Invalid GDC hardware ID.
+HB_VIO_GDC_RUN_SRC_BUF_NULL         The pointer to the source memory of GDC is null.
+HB_VIO_GDC_RUN_DST_BUF_NULL         The pointer to the destination memory of GDC is null.
+HB_VIO_GDC_RUN_INVALID_DEGREE       Invalid input rotation angle for GDC.
+HB_VIO_GDC_BUF_MGR_FAIL             Failed to get the output buffer of GDC.
+HB_VIO_GDC_RUN_INVALID_BUF          Incorrect configuration of GDC buffer information.
+HB_VIO_GDC_GET_OUTPUT_BUF_FAIL      Failed to get the output buffer of GDC.
+HB_VIO_GDC_BUF_PLANE_COUNT_INVALID  Invalid plane count of GDC memory.
+HB_VIO_GDC_PROCESS_FAIL             Failed to process GDC on the underlying device.
+=================================== ================================================================================================================================================================== 
+
+**int32_t hb_vio_run_gdc_adv(uint32_t pipeline_id, uint32_t gdc_id,
+const gdc_config_t \*gdc_cfg, hb_vio_buffer_t \*src_img_info,
+hb_vio_buffer_t \*dst_img_info, int32_t rotate)**
+
+=================================== ====================================================================================================================================================================
+Possible Return Value               Description
+=================================== ====================================================================================================================================================================
+HB_VIO_GDC_SET_CFG_NULL             The pointer to the input GDC configuration memory is null.
+HB_VIO_PIPELINE_ID_INVALID          The input pipeline ID is invalid.
+HB_VIO_PIPELINE_NULL_POINTER        The data management pointer corresponding to the configured pipeline ID is null, which generally means that the input pipeline ID has not been initialized.
+HB_VIO_INVALID_OPERATION            Invalid operation of the pipeline.
+HB_VIO_GDC_NULL_POINTER             The pointer to the GDC instance is null.
+HB_VIO_GDC_INVALID_HW_ID            Invalid GDC hardware ID.
+HB_VIO_GDC_RUN_SRC_BUF_NULL         The pointer to the source memory of GDC is null.
+HB_VIO_GDC_RUN_DST_BUF_NULL         The pointer to the destination memory of GDC is null.
+HB_VIO_GDC_RUN_INVALID_DEGREE       Invalid input rotation angle for GDC.
+HB_VIO_GDC_BUF_MGR_FAIL             Failed to get the output buffer of GDC.
+HB_VIO_GDC_RUN_INVALID_BUF          Incorrect configuration of GDC buffer information.
+HB_VIO_GDC_GET_OUTPUT_BUF_FAIL      Failed to get the output buffer of GDC.
+HB_VIO_GDC_BUF_PLANE_COUNT_INVALID  Invalid plane count of GDC memory.
+HB_VIO_GDC_PROCESS_FAIL             Failed to process GDC on the underlying device. 
+HB_VIO_GDC_RUN_ADV_CFG_NULL			The pointer to the advanced configuration of GDC is null.
+=================================== ====================================================================================================================================================================
+
+**int32_t hb_vio_run_gdc_adv_user(uint32_t pipeline_id, uint32_t gdc_id,
+const gdc_config_t \*gdc_cfg, hb_vio_buffer_t \*src_img_info,
+hb_vio_buffer_t \*dst_img_info, int32_t rotate)**
+
+=================================== =====================================================================================================================================================================
+Possible Return Value               Description
+=================================== =====================================================================================================================================================================
+HB_VIO_GDC_SET_CFG_NULL             The pointer to the input GDC configuration memory is null.
+HB_VIO_PIPELINE_ID_INVALID          The input pipeline ID is invalid.
+HB_VIO_PIPELINE_NULL_POINTER        The data management pointer corresponding to the configured pipeline ID is null, which generally means that the input pipeline ID has not been initialized.
+HB_VIO_INVALID_OPERATION            Invalid operation of the pipeline.
+HB_VIO_GDC_NULL_POINTER             GThe pointer to the GDC instance is null.
+HB_VIO_GDC_INVALID_HW_ID            Invalid GDC hardware ID.
+HB_VIO_GDC_RUN_SRC_BUF_NULL         The pointer to the source memory of GDC is null.
+HB_VIO_GDC_RUN_DST_BUF_NULL         The pointer to the destination memory of GDC is null.
+HB_VIO_GDC_RUN_INVALID_DEGREE       Invalid input rotation angle for GDC.
+HB_VIO_GDC_BUF_MGR_FAIL             Failed to get the output buffer of GDC.
+HB_VIO_GDC_RUN_INVALID_BUF          Incorrect configuration of GDC buffer information.
+HB_VIO_GDC_GET_OUTPUT_BUF_FAIL      Failed to get the output buffer of GDC.
+HB_VIO_GDC_BUF_PLANE_COUNT_INVALID  Invalid plane count of GDC memory.
+HB_VIO_GDC_PROCESS_FAIL             Failed to process GDC on the underlying device. 
+HB_VIO_GDC_RUN_ADV_CFG_NULL			The pointer to the advanced configuration of GDC is null.
+=================================== =====================================================================================================================================================================
+
+VPM Configuration File Description
+----------------------------------
+
+The GDC configuration file consists of layout.json and vpm_config.json.
+For details about layout.json, refer to :ref:`Configuration File Description and Effects <config_file_introduct>`. For details about vpm_config.json, refer to :doc:`VPM configuration <../vio_config/j6_media_debug_vio_config_video_scenario_vpm_en>`. The GDC-related section is as follows:
+
+.. code:: bash
+
+    "gdc_node0": {
+        "input_width": 640,        -- GDC output image width, which needs to be 16-bit aligned.
+        "input_height": 480,       -- GDC output image height.
+        "output_width": 640,       -- GDC output image width.
+        "output_height": 480,      -- GDC output image height.
+        "buf_num": 8,              -- Number of GDC output buffers.
+        "fb_buf_num": 8,           -- Number of GDC input buffers.
+        "format": 1                -- The pixel format of GDC input and output y_plane: 0 indicates that the valid bits of each pixel are 8 bits, 1 is 10 bits, and 2 is 12 bits. (Format defaults to 0 when this field is not present; When format is 1 or 2, y_plane takes 2 bytes per pixel, and both are MSB (High bit valid).
+    }
+
+If rotating 90 degrees or 270 degrees:
+
+1. The output_width and output_height need to be swapped relative to the input to align with the layout.json file.
+
+2. In the layout.json file for GDC, the width and height in the outputRes and position nodes need to be swapped. Both of these nodes are related to the output configuration.
+
+3. If you are not using hb_vio_run_gdc but the hb_vio_run_gdc_adv_user interface, the width and height in the GDC user cfg output need to be swapped, and the stride should be 16-bit aligned. The user-allocated output buffer needs to be modified accordingly.
+
+Description of transformation mode
+------------------------------------
+
+There are six transformations to choose from: Affine, Equisolid, Equisolid (cylinder), Equidistant, Custom, Keystone+dewarping.
+For the instructions of each mode, please refer to :doc:`GDC GUI TOOL <../../pc_tools/gdc_gui_tool/j6_media_debug_gdc_GDC_GUI_TOOL_debug_en>` .

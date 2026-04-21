@@ -1,0 +1,268 @@
+J6X OTA 实现详解
+==================
+
+
+OTA流程
+-------
+
+以下流程以ota_tool中实现为例（开发者实现可参考此工具）。
+升级阶段：
+
+.. figure:: ./media/ota_tool_sequence_step1.png
+   :alt:
+
+升级阶段：
+
+.. figure:: ./media/ota_tool_sequence_step2.png
+   :alt:
+
+重启阶段：
+
+.. figure:: ./media/ota_tool_sequence_step3.png
+   :alt:
+
+OTA 状态机
+----------
+
+升级包的状态
+~~~~~~~~~~~~
+
+状态存储在OTA进程空间，以下是流程说明：
+
+.. code:: c
+
+   /**
+    * @enum otahl_update_result
+    * @brief ota upgrade result
+    * @NO{S21E03C02}
+    */
+   typedef enum otahl_update_result {
+       OTA_UPGRADE_NOT_START = 0, /**< OTA upgrade not start */
+       OTA_UPGRADE_IN_PROGRESS, /**< OTA upgrading */
+       OTA_UPGRADE_SUCCESS, /**< OTA upgrade success*/
+       OTA_UPGRADE_FAILED, /**< OTA upgrade failed*/
+   } otahl_update_result_e;
+
+.. figure:: ./media/ota_package_state.png
+   :alt:
+
+OTA升级流程的状态
+~~~~~~~~~~~~~~~~~
+
+状态存储在veeprom，以下是流程说明：
+
+.. code:: c
+
+   typedef enum ota_update_flag {
+       OTA_FLAG_NORMAL = 0,     // normal状态
+       OTA_FLAG_BURN,           // 烧写状态
+       OTA_FLAG_VERIFY,         // 待验证状态
+       OTA_FLAG_VERIFIED,       // 已验证状态
+   } ota_update_flag_e;
+
+.. figure:: ./media/ota_upgrade_state.png
+   :alt:
+
+
+
+IVF （ABR状态机）
+~~~~~~~~~~~~~~~~~
+
+
+AB结构体数据
+^^^^^^^^^^^^
+
+.. code:: c
+
+   typedef struct ota_ivf{
+      uint8_t		ivf_flag; /* 0xD8U */
+      uint8_t		rsvd;
+      uint16_t	ivf_version;
+      uint32_t	jump_flag; 	/* 0xCD319AA6: slot_a primary slot, 0x32CE6559:slot_b primary slot, others: corrupted */
+      uint32_t	slot_a_validity; /* 0xCD319AA6: slot_a valid, 0x32CE6559:slot_a invalid, others: corrupted */
+      uint32_t	slot_b_validity; /* 0xCD319AA6: slot_b valid, 0x32CE6559:slot_b invalid, others: corrupted */
+      uint32_t	slot_r_validity; /* 0xCD319AA6: slot_r valid, 0x32CE6559:slot_r invalid, others: corrupted */
+      uint8_t		try_limit;	/* slot try max cnt from 0 to 6 */
+      uint8_t		rsvd2[23];
+      uint32_t	crc32;
+      uint8_t		cmac[16];
+   }ota_ivf;
+
+状态机说明
+^^^^^^^^^^
+
+-  jump_flag: 设置从A或B启动，当corrupted，运行OTA会报错，重启即可完成重建工作。
+
+-  slot_x_validity: 是否能正常启动。
+
+-  try_limit: 默认为3，代表每个slot的重试次数。
+
+-  crc32：计算结构体在crc32之前的数据的crc值，用于数据完整性校验。
+
+-  cmac: 由HSM计算，安全启动时，用于校验ivf分区完整性。
+
+
+
+veeprom区域
+~~~~~~~~~~~
+
+OTA升级的状态机存储在此区域，以下是OTA中对此区域的应用：
+
+.. code:: c
+
+   #define VEEPROM_OTA_STAT_OFFSET \
+       (1024) /**< offset 0f OTA status in the veeprom partition */
+   #define VEEPROM_OTA_STAT_SIZE \
+       (2048) /**< size of OTA status in the veeprom partition */
+
+   #define VEEPROM_RECOVERY_STAT_OFFSET \
+       (VEEPROM_OTA_STAT_OFFSET +   \
+        VEEPROM_OTA_STAT_SIZE) /**< offset 0f recovery information in the veeprom partition */
+   #define VEEPROM_RECOVERY_STAT_SIZE \
+       (128) /**< size 0f recovery information in the veeprom partition */
+
+
+OTA区域
+^^^^^^^
+
+起始位置：1024 bytes
+
+大小：2048 bytes
+
+作用：OTA状态存储
+
+存储数据如下：
+
+.. code:: c
+
+   /**
+    * @ota_status_t
+    * @brief ota status
+    * @NO{S21E03C04U}
+    */
+   typedef struct ota_status_s {
+       uint32_t           magic;               /**< magic number */
+       ota_update_flag_e  up;
+       ota_update_flag_e  up_system;           /**< system partition update flag */
+       ota_update_flag_e  up_backup;           /**< system partition update flag */
+       ota_update_flag_e  up_app;              /**< system partition update flag */
+       ota_update_flag_e  up_middleware;       /**< system partition update flag */
+       ota_update_flag_e  up_param;            /**< system partition update flag */
+       ota_update_owner_e owner;
+       uint32_t           next_slot;           /**< expect slot for next boot */
+       update_part_t      update_part;
+       uint8_t            reserved[ARRAY_32];
+       uint32_t           crc32_le;            /**< crc verify value */
+   } ota_status_t;
+
+
+启动状态切换
+------------
+
+下图说明正常启动时A/B slot是如何切换的（有没有OTA都是这个流程）
+
+
+.. figure:: ./media/boot_slot_select_j6b.png
+   :alt:
+
+
+
+
+-  OTA启动验证成功时该slot标记为successboot，启动失败时该slot标记为已损坏
+
+-  从未标记successboot的slot启动时将会消耗一次重试次数，重试次数为0或被标记损坏会跳过此slot
+
+重启验证与回滚
+--------------
+
+J6X参考实现中，OTA升级完重启之后起到内核会触发systemd的OTA服务来执行重启检查，来完成完整的OTA流程（实际上是执行ota_tool -b）
+
+.. figure:: ./media/ota_boot_check_state.png
+   :alt:
+
+分区烧写方式
+---------------
+
+J6X OTA以分区为单位来进行升级，每个要升级的分区都有自己的镜像，升级时主要是将该镜像写入到外部存储器对应的分区上。在镜像类型上又分为全镜像与差分镜像两种形式。
+
+全镜像升级
+~~~~~~~~~~~~~
+
+-  全镜像指的是提供的目标分区完整镜像，升级时将镜像直接写到外部存储器对应分区的方式。
+
+差分镜像升级
+~~~~~~~~~~~~~~~
+
+-  差分镜像是通过差分算法对原始镜像和目标镜像进行差分计算得到的镜像。差分一般会提取目标镜像与原始镜像之间的差异信息，精简冗余信息。通过差分得到的镜像大小一般会远远小于目标镜像（具体大小取决于原始与目标之间的差异度，差异越小，镜像越小），可用于节省流量。
+-  当差分升级时，J6X OTA会根据差分镜像和板端原始分区数据通过逆差分还原成目标镜像，并写入到对应的外部存储器分区，完成最终的升级。
+-  J6X 上使用的是开源的差分算法工具hdiffz/hpatch，详细信息请参考：https://github.com/sisong/HDiffPatch。
+
+
+
+J6X OTA 安全保护措施
+----------------------
+
+OTA版本校验
+~~~~~~~~~~~~~~
+
+除了镜像的防回滚之外，J6X OTA也支持升级前对升级包的version版本校验，验证升级包的版本是否低于系统的版本，如果低于系统版本，则停止升级。
+
+-  OTA 升级包中的版本：OTA配置文件data.json中包含版本信息字段sys_version。
+-  升级设备的version版本号：目标板子上含有/etc/version文件，通过解析这个文件得到当前系统的version版本。
+
+注：如果用户拥有root权限，可通过修改 `echo a b 20200101-000000 > /userdata/version` 来临时解锁降级的能力。该文件为启动过程中从/etc/version复制而来。
+
+
+分区校验
+~~~~~~~~~~~
+
+J6X OTA支持对镜像中的fpt/GPT分区文件校验，通过与当前系统的fpt/GPT分区进行对比，验证fpt/GPT分区表是否有调整，如果fpt/GPT分区有调整，则停止升级。
+
+-  OTA升级包含有通过编译系统生成的分区文件gpt.conf，具体内容格式如下：
+
+.. code:: c
+
+
+      fpt:0:32767:0
+      IVF:32768:65535:0
+      IVF_bak:65536:98303:0
+      HB_APDP:98304:131071:0
+      keystorage:131072:163839:0
+      HSM_FW_a:163840:557055:0
+      HSM_FW_b:557056:950271:0
+     ...
+
+
+-  由于J6X 分区支持最后一个分区的自动扩展，其结束地址会动态变化，所以校验GPT只校验到\ **userdata**\ 分区，且最后一个分区一般不含镜像，不影响正常使用。
+
+典型升级流程
+------------
+
+1. OTA Service 从云端下载并校验升级包，并调用otaInitLib初始化动态库。
+
+2. 调用otaRequestStart发起升级。该API会解压升级包中的ota_process程序，并fork一个进程，执行ota_process程序进行实际烧写。同时，该API还会创建文件锁（防止同时存在多次升级）、创建pipe文件（用于和ota_process通信）。另外，该API还会创建一个线程，用于定期读取pipe，获取实时升级进度、升级结果、升级分区等信息。
+
+3. 子进程升级阶段，OTA Service可以调用otaGetResult获取升级结果、调用otaGetProgress获取升级进度、调用otaGetUpdatingImageName获取正在升级的镜像。
+
+4. 当otaGetResult返回OTA_UPGRADE_SUCCESS时，代表镜像烧写成功，需要进入校验阶段。
+
+5. 调用otaSetPartition将下次启动分区设置为对向分区，并执行重启流程。
+
+6. 重启后，OTA Service 调用otaGetOwnerFlag获取升级owner，如果owner为OTA Service，则 OTA Service 为该次升级的校验负责，进入校验流程。
+
+7. 调用otaCheckUpdate，获取升级结果。该API主要会检查镜像是否完整写入、是否从期望AB slot、Backup slot启动。
+
+8. 调用otaMarkOTASuccessful，标记当前分区启动成功。该API操作AB状态机，将本slot标记为boot_successful，保证后续从该slot启动。若在此步骤前发生任何重启，则下次将从旧版本镜像所在slot启动，升级失败。
+
+9. 调用otaPartitionSync，进行分区同步。
+
+
+10. 调用otaClearFlags清除升级标记，结束升级。
+
+.. image:: media/otaservice.png
+   :align: center
+   :alt: Framework
+
+
+.. |e8ad620095004159669aafe95a28846f.png| image:: media/e8ad620095004159669aafe95a28846f.png
+        :class: img-zoomable

@@ -1,0 +1,43 @@
+Introduction
+=====================================================================
+
+This user document aims to provide information about the CRC driver, including features, configuration parameters, APIs, and integration guidance.
+
+It applies to Horizon J6X chips.
+
+Scope
+---------------------------------------------------------------------
+This document mainly describes the following items related to the CRC implementation:
+
+- Driver file structure.
+- Configuration of driver parameters.
+- Driver API descriptions.
+- Integration guide.
+
+Abbreviations
+---------------------------------------------------------------------
++-----------------+------------------------------------------------------+
+| Term/Acronym    | Definition & Abbreviated Terms                       |
++=================+======================================================+
+| CRC             | Cyclic Redundancy Check                              |
++-----------------+------------------------------------------------------+
+| ECU             | Electronic Control Unit                              |
++-----------------+------------------------------------------------------+
+| MCU             | Microcontroller Unit                                 |
++-----------------+------------------------------------------------------+
+| API             | Application Programming Interface                    |
++-----------------+------------------------------------------------------+
+| MCAL            | Microcontroller Abstraction Layer                    |
++-----------------+------------------------------------------------------+
+
+References
+---------------------------------------------------------------------
++-----+----------------------------------+---------+
+| No. |              Title               | Version |
++=====+==================================+=========+
+| 1   | List of Basic Software Modules   | R4.4.0  |
+|     | AUTOSAR_TR_BSWModuleList.pdf     |         |
++-----+----------------------------------+---------+
+| 2   | Specification of Standard Types, | R4.4.0  |
+|     | AUTOSAR_SWS_StandardTypes.pdf    |         |
++-----+----------------------------------+---------+

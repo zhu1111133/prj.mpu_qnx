@@ -1,0 +1,42 @@
+Kdump Introduction
+====================
+
+This section mainly introduces how Kdump generates and parses dump information. When a QNX system undergoes a shutdown, we can analyze the shutdown log together with the BlackBerry documentation (see: `kdump info <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.technotes/topic/proc_dump.html>`_).
+However, the shutdown logs alone are often insufficient to clearly identify the root cause. Therefore, we need to integrate BlackBerry’s kdumper-mem functionality and, together with symbol files, obtain additional information such as call stacks.
+
+Preparation
+===============
+
+1. Obtain BlackBerry’s ``kdumper-mem`` binary and place it in ``build_tools/Compiler/qnx800/target/qnx/aarch64le/boot/sys/kdumper-mem`` (it must be placed in this exact path).
+
+2. Uncomment the kdumper and kdumper-mem line of dump kernel panic region in hobot_j6b.build.
+
+3. Uncomment the ``hobot_qnx_kdump`` service in ``init_qnx.rc``.
+
+4. Reserve 32MB starting at 0xB0000000 as kdump_region in ``qnxdts/hobot-j6b-soc.dtsi`` and change the status from disabled to okay.
+
+5. Note: kdump is disabled by default because it requires 32MB of reserved DDR memory. Please enable it manually when debugging is required.
+
+Working Principle
+===================
+
+After completing the above preparations, when a QNX panic is triggered, ``kdumper-mem`` writes the dump information to the designated memory region. After the system restarts, the hobot_qnx_kdump service detects that the previous reboot was caused by a kpanic, retrieves and parses the dump data from memory, and saves the resulting dump file to the /log/kdump directory.
+
+Dump Analysis
+===============
+
+First, decode the uuencoded Kdump file to obtain kdump.elf
+
+.. code:: text
+
+    uudecode kdump.uuencoded
+    gunzip  kdump.elf.gz
+
+
+Use the kernel symbol table ``procnto-smp-instr.sym`` for GDB debugging (adjust the tool path according to your project directory).
+
+.. code:: text
+
+    build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/aarch64-nto-qnx8.0.0-gdb-14.2 hardware/minsys-qnx/images/procnto-smp-instr.sym
+
+    target remote | build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/kdserver kdump.elf

@@ -1,0 +1,10 @@
+.. generated toc file
+
+SOC
+====
+
+.. toctree::
+   :caption: Contents:
+
+   ./gpio/index.rst
+   ./watchdog/index.rst

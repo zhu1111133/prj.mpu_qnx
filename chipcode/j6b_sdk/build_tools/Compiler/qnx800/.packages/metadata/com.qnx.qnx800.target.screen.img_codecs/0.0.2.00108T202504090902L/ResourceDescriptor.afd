@@ -1,0 +1,58 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.screen.img_codecs",
+  "name": "QNX® SDP 8.0 Image Codecs",
+  "description": "Image manipulation library with image codecs",
+  "version": "0.0.2.00108T202504090902L",
+  "locale": "en",
+  "properties": {
+    "f.subsystem": "Image Codecs",
+    "f.swtype": "III",
+    "runtime": "true",
+    "com.qnx.category": "Image Codecs",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 108 - April 9, 2025",
+    "com.qnx.buildTag": "jenkins-800-Imaging-108",
+    "com.qnx.buildNumber": "108",
+    "com.qnx.buildTimestamp": "202504090902",
+    "product": "QNX Software Development Platform",
+    "f.support": "Limited"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.target.screen.img_codecs (8.0.108)",
+    "library: img_codec_bmp.so (0.0.2.0108202504090902)",
+    "library: img_codec_gif.so (0.0.2.0108202504090902)",
+    "library: img_codec_jpg.so (0.0.2.0108202504090902)",
+    "library: img_codec_pcx.so (0.0.2.0108202504090902)",
+    "library: img_codec_png.so (0.0.2.0108202504090902)",
+    "library: img_codec_sgi.so (0.0.2.0108202504090902)",
+    "library: img_codec_tga.so (0.0.2.0108202504090902)",
+    "library: img_codec_tif.so (0.0.2.0108202504090902)",
+    "library: img_codec_wbmp.so (0.0.2.0108202504090902)",
+    "library: libimg.so.1 (0.0.2.0108202504090902)",
+    "library: libjpeg.so.9 (0.0.2.0108202504090902)",
+    "library: libgif.so.7 (0.0.2.0108202504090902)",
+    "library: libpng16.so.16 (0.0.2.0108202504090902)",
+    "library: libtiff.so.5 (0.0.2.0108202504090902)",
+    "primary: com.qnx.qnx800.target.screen.img_codecs (0.0.2.0108202504090902)"
+  ],
+  "requires": [
+    "eula: qdl (0.4)",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1",
+    "library: libgif.so.7",
+    "library: libjpeg.so.9",
+    "library: libpng16.so.16",
+    "library: libz.so.2",
+    "library: libtiff.so.5",
+    "library: libm.so.3",
+    "library: liblzma.so.5"
+  ]
+}

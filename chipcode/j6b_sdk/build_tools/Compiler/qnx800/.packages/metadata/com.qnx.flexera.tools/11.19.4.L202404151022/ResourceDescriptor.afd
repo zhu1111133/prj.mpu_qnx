@@ -1,0 +1,28 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.flexera.tools",
+  "name": "Floating License Tools (Windows, Linux)",
+  "description": "Floating License Tools package for all hosts. Install this package to configure a floating license client",
+  "version": "11.19.4.L202404151022",
+  "locale": "en",
+  "properties": {
+    "product": "Floating License Utilities",
+    "f.subsystem": "Not Runtime",
+    "f.swtype": "N/A",
+    "com.qnx.category": "Tools",
+    "com.qnx.status": "lookup",
+    "com.qnx.buildTag": "jenkins-flexera11.19_packages-42",
+    "com.qnx.buildNumber": "42",
+    "com.qnx.buildTimestamp": "202404151022",
+    "f.support": "None"
+  },
+  "provides": [
+    "binary: lmutil (11.19.4.0202404151022)",
+    "buildversion: com.qnx.flexera.tools (11.19.4.1)",
+    "primary: com.qnx.flexera.tools (11.19.4.0202404151022)"
+  ]
+}

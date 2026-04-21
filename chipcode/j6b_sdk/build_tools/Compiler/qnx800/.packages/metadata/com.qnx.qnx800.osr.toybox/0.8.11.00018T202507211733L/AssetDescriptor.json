@@ -1,0 +1,70 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.osr.toybox/0.8.11.00018T202507211733L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1253",
+      "digestSHA512": "3GsL4xKF1rK5zfvDWCwyA1PboAMj/k78/UAxFpB7EJ6Y2RIVre6ANtkJkq5NlYNwzTm7OrVqN0fVCGCT2DA+bg=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.osr.toybox/0.8.11.00018T202507211733L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "186",
+      "digestSHA512": "yB5orgeD1OK7pP/ae9hFIrN/XI166mdyWAYHGha3Zo749C34KUarMRGKcV3VrQ7ujMf44E+6wJ8BXPjR1VqidQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/toybox.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "2276976",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "A27II8mRJOHM3qjVb6iuRSH4hxYmVE5DcRPqX6Zcmzy8vmxsl8BQWs4DsU+7swYZqc8EbGxV7GKtUta1PQJcMg==",
+      "buildID": "49f5bedc72a5f0315f45e75316ff29cd",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/toybox",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "444112",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "AMdpkMIZ+7BB3H3etgFm1bXOqCemeVuhoorW0OjN4FqqAi57D0jl+xY07BOYQNHQ8teqoHMgKTYfvmui9FFFdg==",
+      "buildID": "49f5bedc72a5f0315f45e75316ff29cd",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/toybox.sym",
+      "arch": "x86_64",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "2131920",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "iSNRk9Cniwl8SVEqjFNIIV5jkWTJpSC+pjRaHBhhE/BJDSW+A9BZdK94d/wOVDWGqRQc3woXBBVN8dWPzhahcA==",
+      "buildID": "72e0857e855e0f2ab4c5721a1e1d86ed",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/toybox",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "395056",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "/5EdijXyQuk62VAkbDgWUstSP1IDtjkPePNJ2d7xNAC3fRDOjjLIvr4o4DBGiK2QI3P1ehhbaXQ3dCkLvLtGHQ==",
+      "buildID": "72e0857e855e0f2ab4c5721a1e1d86ed",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.osr.toybox/0.8.11.00018T202507211733L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "175",
+      "digestSHA512": "JSBNuUdpxcHXV4vWwNFOldGZ2n6A/zF4V0NqtI50t/k2EzOEOvY5jQWDASTsSKQw2WxOiZqr6X+uUEvGEBeiLw=="
+    }
+  ]
+}

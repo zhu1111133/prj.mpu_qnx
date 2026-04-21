@@ -1,0 +1,159 @@
+# Makefile build
+
+OUTPUT_DIR := $(if $(OUTPUT_BUILD_DIR),$(OUTPUT_BUILD_DIR)/vdsp_fw,$(TOP_PATH)/output)
+TARGET_DIRNAME=$(VDSP_TARGET_NAME)-$(VDSP_TARGET_BUILD_TYPE)/$(PLATFORM_TYPE)
+LIBDIR=$(OUTPUT_DIR)/$(TARGET_DIRNAME)
+OBJDIR=$(LIBDIR)/obj
+BINDIR=$(SRC_PATH)/$(TARGET_DIRNAME)
+DIST_LIBDIR=$(TOP_PATH)/library/$(TARGET_DIRNAME)
+
+DIRS += $(shell find $(SRC_PATH) -type d)
+
+SRCS_C += $(foreach dir, $(DIRS), $(wildcard $(dir)/*.c))
+SRCS_CXX += $(foreach dir, $(DIRS), $(wildcard $(dir)/*.cpp))
+SRCS_s += $(foreach dir, $(DIRS), $(wildcard $(dir)/*.s))
+SRCS_S += $(foreach dir, $(DIRS), $(wildcard $(dir)/*.S))
+
+OBJS_C = $(patsubst $(TOP_PATH)/%.c, $(OBJDIR)/%.o, $(SRCS_C))
+OBJS_CXX = $(patsubst $(TOP_PATH)/%.cpp, $(OBJDIR)/%.o, $(SRCS_CXX))
+OBJS_s = $(patsubst $(TOP_PATH)/%.s, $(OBJDIR)/%.o, $(SRCS_s))
+OBJS_S = $(patsubst $(TOP_PATH)/%.S, $(OBJDIR)/%.o, $(SRCS_S))
+
+VPATH = $(DIRS)
+
+VDSP_TARGET_BUILD_TYPES="debug,release,releaseO3"
+ifeq ("$(VDSP_TARGET_BUILD_TYPE)","debug")
+CFLAGS += -g -O0
+else ifeq ("$(VDSP_TARGET_BUILD_TYPE)","release")
+CFLAGS += -O2
+else ifeq ("$(VDSP_TARGET_BUILD_TYPE)","releaseO3")
+CFLAGS += -O3
+ifeq ("$(HR_TARGET_PROJECT)", "j6b")
+# CFLAGS += -LNO:simd
+else
+CFLAGS += -LNO:simd
+endif
+else
+$(error "unsupport target build type:${VDSP_TARGET_BUILD_TYPE}, support-list:$(VDSP_TARGET_BUILD_TYPES)")
+endif
+
+CFLAGS += $(INCS)
+CFLAGS += -mlongcalls
+CFLAGS += -fmessage-length=0
+CFLAGS += -Werror
+
+CFLAGS += -DPROC_$(XTENSA_CORE)
+CFLAGS += -DCONFIG_$(XTENSA_CORE)
+
+VDSP_TARGET_IDS = "0 1"
+ifeq ($(findstring $(VDSP_TARGET_ID), $(VDSP_TARGET_IDS)), $(VDSP_TARGET_ID))
+CFLAGS += -DCONFIG_VDSP$(VDSP_TARGET_ID)
+MNAME = vdsp$(VDSP_TARGET_ID)
+SNAME = lib$(MNAME).a
+BNAME = $(MNAME)$(BNAME_SUFFIX)
+else
+$(error "unsupport target id:${VDSP_TARGET_NAME}, support-list:$(VDSP_TARGET_IDS)")
+endif
+
+ifeq ("$(VDSP_TARGET_TEST_CASE)","yes")
+CFLAGS += -DCONFIG_TEST_CASE
+endif
+
+ifeq ("$(VDSP_J6X_SPARKLER)", "yes")
+CFLAGS += -DCONFIG_J6X_SPARKLER
+endif
+
+ifeq ("$(HR_TARGET_PROJECT)", "j6b")
+LDFLAGS += -lxtlx_stl
+else ifeq ("$(VDSP_J6X_SPARKLER)", "yes")
+LDFLAGS += -lxtnx_stl_sparkler
+else
+LDFLAGS += -lxtnx_stl
+endif
+
+CFLAGS += --xtensa-system=$(XTENSA_CONFIG)
+CFLAGS += --xtensa-core=$(XTENSA_CORE)
+CFLAGS += --xtensa-params=
+
+ifeq ("$(HR_TARGET_PROJECT)","j6p")
+CFLAGS += -DCONFIG_ARCH_HOBOT_SOC_SIGIP=1
+else ifeq ("$(HR_TARGET_PROJECT)","j6b")
+CFLAGS += -DCONFIG_ARCH_HOBOT_SOC_SIGIB=1
+else # default is SIGIE
+CFLAGS += -DCONFIG_ARCH_HOBOT_SOC_SIGIE=1
+endif
+
+ifeq ("$(HR_TARGET_PROJECT)", "j6b")
+CFLAGS += -safety
+LDFLAGS += -safety
+endif
+
+LDFLAGS += -mlsp=$(MLSP)
+LDFLAGS += -L$(DIST_LIBDIR)
+LDFLAGS += -L$(TOP_PATH)/bsp_project/stllib/lib
+LDFLAGS += -lidma-os
+LDFLAGS += -lxos
+LDFLAGS += -lxtutil
+
+OBJECTS=$(OBJS_s) $(OBJS_S) $(OBJS_C) $(OBJS_CXX)
+
+Q = @
+ifneq ("$(origin V)", "undefined")
+  ifeq ($(V),1)
+    Q =
+  endif
+endif
+
+all: prebuild $(TARGET_TYPE) postbuild
+
+lib: $(LIBDIR)/$(SNAME) ln_lib
+
+bin: $(BINDIR)/$(BNAME) ln_bin
+
+ln_lib:
+	ln -sfv $(TOP_PATH)/library/$(TARGET_DIRNAME)/$(SNAME) $(OUTPUT_DIR)/
+ln_bin:
+	ln -sfv $(SRC_PATH)/$(TARGET_DIRNAME)/$(BNAME) $(OUTPUT_DIR)/
+
+$(LIBDIR)/$(SNAME): $(OBJECTS)
+	@echo AR $@
+	$(Q)$(AR) rcs $@ $^
+	cp $@ $(DIST_LIBDIR)
+
+$(BINDIR)/$(BNAME): $(OBJECTS)
+	@echo LD $@
+	$(Q)$(CXX) $^ -Wl,-Map,$(LIBDIR)/$(BNAME).Map $(LDFLAGS) -o $@
+
+clean:
+	@echo RM $(LIBDIR) $(OBJDIR)
+	$(Q)rm -rf $(LIBDIR) $(OBJDIR)
+	@echo 'RM OBJS *.Map'
+	$(Q)rm -rf $(OBJS_s) $(OBJS_S) $(OBJS_C) $(OBJS_CXX) *.Map
+
+prebuild:
+	@mkdir -p $(LIBDIR) $(OBJDIR)
+	@mkdir -p $(DIST_LIBDIR)
+
+postbuild:
+
+$(OBJS_s):$(OBJDIR)/%.o : $(TOP_PATH)/%.s
+	@echo CC $@
+	@mkdir -p $(shell dirname $@)
+	$(Q)$(CC) -c $(CFLAGS) $< -o $@
+
+$(OBJS_S):$(OBJDIR)/%.o : $(TOP_PATH)/%.S
+	@echo CC $@
+	@mkdir -p $(shell dirname $@)
+	$(Q)$(CC) -c $(CFLAGS) $< -o $@
+
+$(OBJS_C):$(OBJDIR)/%.o : $(TOP_PATH)/%.c
+	@echo CC $@
+	@mkdir -p $(shell dirname $@)
+	$(Q)$(CC) -c $(CFLAGS) $< -o $@
+
+$(OBJS_CXX):$(OBJDIR)/%.o : $(TOP_PATH)/%.cpp
+	@echo CXX $@
+	@mkdir -p $(shell dirname $@)
+	$(Q)$(CXX) -c $(CFLAGS) $< -o $@
+
+.PHONY: prebuild postbuild all clean lib bin

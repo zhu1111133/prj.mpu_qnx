@@ -1,0 +1,20 @@
+menu "libvio-full-link-sample"
+
+config HB_PKG_LIBVIO_FULL_LINK_SAMPLE
+    depends on HB_COMP_SAMPLE
+    select HB_PKG_LIBVIO
+    select HB_PKG_LIBBPU
+    select HB_PKG_LIBMM
+    select HB_PKG_LIBHBPLAYER
+    select HB_PKG_LIBVPFHL
+		select HB_PKG_LIBIPCFHAL
+		select HB_PKG_LIBVDSP
+    bool "Build libvio full link sample"
+    default y
+
+config HB_PKG_LIBVIO_FULL_LINK_SAMPLE_PATH
+    depends on HB_PKG_LIBVIO_FULL_LINK_SAMPLE
+    string "Path to libvio full link sample"
+    default "test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/"
+
+endmenu

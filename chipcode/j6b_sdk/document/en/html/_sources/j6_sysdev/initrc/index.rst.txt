@@ -1,0 +1,9 @@
+.. generated toc file
+
+Initrc introduce
+=================
+
+.. toctree::
+   :caption: Contents:
+
+   ./j6_sysdev_initrc_en.rst

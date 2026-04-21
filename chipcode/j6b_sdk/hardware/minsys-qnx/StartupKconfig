@@ -1,0 +1,12 @@
+menu "startup"
+
+config HB_PKG_STARTUP
+    bool "Build startup"
+    default y
+
+config HB_PKG_STARTUP_PATH
+    depends on HB_PKG_STARTUP
+    string "Path to startup"
+    default "hardware/minsys-qnx/startup"
+
+endmenu

@@ -1,0 +1,167 @@
+Crypto Sample
+====================================================================================
+
+Function Overview
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This demo sample utilizes the HSM hardware engine via the user layer to perform calculations for symmetric, hash, MAC, AEAD, asymmetric, and key negotiation algorithms.
+
+
+Software Architecture Description
+------------------------------------------------------------------------
+Both libhb_crypto and the OpenSSL provider access OP-TEE by calling a Trusted Application (TA), and OP-TEE then forwards the request to the HSM for execution via IPC (Inter-Process Communication).
+For the specific supported algorithms, refer to: :doc:`Supported Algorithms <../../j6_security/crypto_algo/j6_security_crypto_algo_interface_en>`.
+
+The software architecture block diagram of libhb_crypto is shown below:
+
+.. image:: ./media_en/libhb_crypto_sample.png
+
+The software architecture block diagram of the OpenSSL provider is shown below:
+
+.. image:: ./media_en/openssl_provider_sample.png
+
+Code Location and Directory Structure
+---------------------------------------------------------------------------------------------------
+
+The code is located at:
+
+.. code:: shell
+
+	$HR_TOP_DIR/test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/
+
+The directory structure is as follows:
+
+.. code:: shell
+
+	.
+    ├── Kconfig
+    ├── libhb_crypto_sample
+        ├── Kconfig.qnx                 #Compilation framework configuration
+        ├── Makefile                    #Compilation framework configuration
+        ├── libhb_crypto_sample.use     #Compilation framework configuration
+        ├── Makefile.in                 #Compilation framework configuration
+        ├── Makefile.lnx                #Compilation framework configuration
+        ├── common.mk                   #Compilation framework configuration
+        ├── extra.mk                    #Compilation framework configuration
+        ├── aarch64                     #Compilation framework configuration
+            ├── le                      #Compilation framework configuration
+                ├── Makefile            #Compilation framework configuration
+            ├── Makefile                #Compilation framework configuration
+        └── src
+            ├── ecies_sample.c          #ECIES sample
+            ├── gmac_sample.c           #GMAC sample
+            ├── libhb_crypto_sample.h   #Common header file
+            ├── main.c                  #Sample main function
+            └── Makefile.lnx            #Compilation framework configuration
+    ├── openssl_provider_sample
+        ├── aarch64                     #Compilation framework configuration
+            ├── le                      #Compilation framework configuration
+                ├── Makefile            #Compilation framework configuration
+            ├── Makefile                #Compilation framework configuration
+        ├── common.mk                   #Compilation framework configuration
+        ├── extra.mk                    #Compilation framework configuration
+        ├── Kconfig                     #Compilation framework configuration
+        ├── Kconfig.qnx                 #Compilation framework configuration
+        ├── Makefile                    #Compilation framework configuration
+        ├── Makefile.in                 #Compilation framework configuration
+        ├── Makefile.lnx                #Compilation framework configuration
+        ├── Makefile.qnx                #Compilation framework configuration
+        ├── openssl_provider_sample.use #Compilation framework configuration
+        └── src
+            ├── ccm_sample.c            #CCM sample
+            ├── curve25519_sample.c     #Curve25519 sample
+            ├── digest_sample.c         #Digest sample
+            ├── hmac_sample.c           #HMAC sample
+            ├── load_provider_sample.c  #Provider load function
+            ├── main.c                  #Sample main function
+            ├── Makefile.lnx            #Compilation framework configuration
+            ├── openssl_provider_sample.h #Common header file
+            ├── rsa_sample.c            #RSA sample
+            └── skcipher_sample.c       #Skcipher sample
+
+Compilation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Compilation Environment
+--------------------------------------------------
+
+The compilation environment for this sample uses the build tools from the SDK. Please refer to: :doc:`Build Environment Setup <../../j6_sysdev/build/j6_sysdev_build_qnx_en>`.
+
+Compilation Command:
+
+.. code:: bash
+
+        # Go to the SDK root directory {sdk_dir} and source the build environment (see above).
+        # Compile this sample:
+        bdm libhb-crypto-sample
+        bdm openssl_provider_sample
+        # Output file:
+        {sdk_dir}/install/aarch64le/sample/S83_Sample/S83E08_Crypto/libhb_crypto_sample/bin/libhb_crypto_sample
+        {sdk_dir}/install/aarch64le/sample/S83_Sample/S83E08_Crypto/openssl_provider_sample/bin/openssl_provider_sample
+
+Running Instructions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Supported Platforms
+---------------------------------------------------------------------------
+
+J6B Evm
+
+Running Guide
+-----------------------------------------------------------------------
+
+Running Environment Setup
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+1.Confirm the SOC software version and update it to the latest released version.
+
+2.Upgrade the full SOC package, ensuring that the /app partition is upgraded.
+
+
+Running the Sample
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+Run the libhb_crypto sample:
+
+.. code:: shell
+
+        /app/sample/S83_Sample/S83E08_Crypto/libhb_crypto_sample/bin/libhb_crypto_sample
+	
+Run the openssl_provider sample:
+
+.. code:: shell
+
+        /app/sample/S83_Sample/S83E08_Crypto/openssl_provider_sample/bin/openssl_provider_sample
+
+Execution Result
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+libhb_crypto sample:
+
+.. code:: shell
+
+	root@hobot:~# /app/sample/S83_Sample/S83E08_Crypto/libhb_crypto_sample/bin/libhb_crypto_sample
+	gmac sample success
+	ECIES decrypted text is:
+	The quick brown fox jumps over the lazy dog
+	ecies sample success
+	libhb_crypto sample all success
+
+openssl_provider_sample:
+
+.. code:: shell
+	
+	root@hobot:/# /app/sample/S83_Sample/S83E08_Crypto/openssl_provider_sample/bin/openssl_provider_sample
+	hash sample success
+	hmac sample success
+	Decrypted text is:
+	The quick brown fox jumps over the lazy dog
+	skcipher sample success
+	Decrypted text is:
+	The quick brown fox jumps over the lazy dog
+	ccm sample success
+	Decrypted text is:
+	Testing RSA functions with EVP_PKEY_encrypt and EVP_PKEY_decrypt
+	rsa sample success
+	ed25519 sample success
+	x25519 exchange success key1 id 205
+	x25519 exchange success key2 id 206
+	x25519 sample success
+	openssl provider sample all success	

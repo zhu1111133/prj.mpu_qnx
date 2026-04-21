@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>4.6. IDU配置文件</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="4.7. 调试方法" href="j6_media_debug_display_debug_qnx_file_zh_CN.html" />
+    <link rel="prev" title="4.5. 加串器诊断功能" href="j6_media_debug_display_serial_diag_function_zh_CN.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_media_debug/display/j6_media_debug_display_config_file_qnx_zh_CN" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 4.6. IDU配置文件 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X图像媒体模块调试手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">4. </span>IDE</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../camera/index.html" class="md-nav__link">1. Camera</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cim/index.html" class="md-nav__link">2. CIM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../isp/index.html" class="md-nav__link">3. ISP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">4. IDE</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_display_introduce_qnx_zh_CN.html" class="md-nav__link">4.1. IDE介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_display_display_application_scenario_zh_CN.html" class="md-nav__link">4.2. 显示应用场景</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_display_application_solution_zh_CN.html" class="md-nav__link">4.3. 应用方案</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_display_diagnose_function_zh_CN.html" class="md-nav__link">4.4. IDU诊断功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_display_serial_diag_function_zh_CN.html" class="md-nav__link">4.5. 加串器诊断功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 4.6. IDU配置文件 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">4.6. IDU配置文件</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-display-j6-media-debug-display-config-file-qnx-zh-cn--page-root" class="md-nav__link">4.6. IDU配置文件</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#timing" class="md-nav__link">4.6.1. 关于timing配置的说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">4.6.2. 关于通道的配置说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">4.6.3. 关于输出的配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">4.6.4. IDU详细配置说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#vpm" class="md-nav__link">4.6.5. 关于绑定场景vpm配置文件说明</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#timing" class="md-nav__link">4.6.1. 关于timing配置的说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">4.6.2. 关于通道的配置说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id3" class="md-nav__link">4.6.3. 关于输出的配置</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id4" class="md-nav__link">4.6.4. IDU详细配置说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#vpm" class="md-nav__link">4.6.5. 关于绑定场景vpm配置文件说明</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_display_debug_qnx_file_zh_CN.html" class="md-nav__link">4.7. 调试方法</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pym/index.html" class="md-nav__link">5. PYM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gdc/index.html" class="md-nav__link">6. GDC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../video/index.html" class="md-nav__link">7. CODEC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../vio_config/index.html" class="md-nav__link">8. 视频通路配置指南</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-display-j6-media-debug-display-config-file-qnx-zh-cn--page-root" class="md-nav__link">4.6. IDU配置文件</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#timing" class="md-nav__link">4.6.1. 关于timing配置的说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">4.6.2. 关于通道的配置说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">4.6.3. 关于输出的配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">4.6.4. IDU详细配置说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#vpm" class="md-nav__link">4.6.5. 关于绑定场景vpm配置文件说明</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="idu">
+<h1 id="j6-media-debug-display-j6-media-debug-display-config-file-qnx-zh-cn--page-root"><span class="section-number">4.6. </span>IDU配置文件<a class="headerlink" href="#j6-media-debug-display-j6-media-debug-display-config-file-qnx-zh-cn--page-root" title="Link to this heading">¶</a></h1>
+<p id="idu-configuration-description">IDU配置文件如下。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
+<span class="w">     </span><span class="s2">"idu0"</span>:
+<span class="w">     </span><span class="o">{</span>
+<span class="w">             </span><span class="s2">"channel0_config"</span>:
+<span class="w">             </span><span class="o">{</span>
+<span class="w">                     </span><span class="s2">"ch_en"</span>:<span class="w"> </span><span class="m">1</span>,
+<span class="w">                     </span><span class="s2">"pri"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                     </span><span class="s2">"src_width"</span>:<span class="w"> </span><span class="m">1920</span>,
+<span class="w">                     </span><span class="s2">"src_height"</span>:<span class="w"> </span><span class="m">1080</span>,
+<span class="w">                     </span><span class="s2">"format"</span>:<span class="w"> </span><span class="m">11</span>,
+<span class="w">                     </span><span class="s2">"xpos"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                     </span><span class="s2">"ypos"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                     </span><span class="s2">"alpha_sel"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                     </span><span class="s2">"alpha_en"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                     </span><span class="s2">"crop_x"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                     </span><span class="s2">"crop_y"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                     </span><span class="s2">"crop_width"</span>:<span class="w"> </span><span class="m">1920</span>,
+<span class="w">                     </span><span class="s2">"crop_height"</span>:<span class="w"> </span><span class="m">1080</span>,
+<span class="w">                     </span><span class="s2">"rotation"</span>:<span class="w"> </span><span class="m">0</span>
+<span class="w">             </span><span class="o">}</span>,
+<span class="w">             </span><span class="s2">"timing_config"</span>:
+<span class="w">             </span><span class="o">{</span>
+<span class="w">                     </span><span class="s2">"hbp"</span>:<span class="w"> </span><span class="m">822</span>,
+<span class="w">                     </span><span class="s2">"hfp"</span>:<span class="w"> </span><span class="m">1000</span>,
+<span class="w">                     </span><span class="s2">"hs"</span>:<span class="w"> </span><span class="m">5</span>,
+<span class="w">                     </span><span class="s2">"vbp"</span>:<span class="w"> </span><span class="m">31</span>,
+<span class="w">                     </span><span class="s2">"vfp"</span>:<span class="w"> </span><span class="m">205</span>,
+<span class="w">                     </span><span class="s2">"vs"</span>:<span class="w"> </span><span class="m">5</span>,
+<span class="w">                     </span><span class="s2">"vfp_cnt"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                     </span><span class="s2">"pixel_rate"</span>:<span class="w"> </span><span class="m">148500</span>
+<span class="w">             </span><span class="o">}</span>,
+<span class="w">             </span><span class="s2">"outputconfig"</span>:
+<span class="w">             </span><span class="o">{</span>
+<span class="w">                     </span><span class="s2">"output_mode"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                     </span><span class="s2">"enable"</span>:<span class="w"> </span><span class="m">1</span>,
+<span class="w">                     </span><span class="s2">"panel_width"</span>:<span class="w"> </span><span class="m">1920</span>,
+<span class="w">                     </span><span class="s2">"panel_height"</span>:<span class="w"> </span><span class="m">1080</span>,
+<span class="w">                     </span><span class="s2">"fps"</span>:<span class="w"> </span><span class="m">30</span>,
+<span class="w">                     </span><span class="s2">"out_format"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                     </span><span class="s2">"one_shot"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                     </span><span class="s2">"csi_tx_channel"</span>:
+<span class="w">                     </span><span class="o">{</span>
+<span class="w">                             </span><span class="s2">"enable"</span>:<span class="w"> </span><span class="m">1</span>,
+<span class="w">                             </span><span class="s2">"lanes"</span>:<span class="w"> </span><span class="m">2</span>,
+<span class="w">                             </span><span class="s2">"fps"</span>:<span class="w"> </span><span class="m">30</span>,
+<span class="w">                             </span><span class="s2">"datatype"</span>:<span class="w"> </span><span class="m">2</span>,
+<span class="w">                             </span><span class="s2">"mipiclk"</span>:<span class="w"> </span><span class="m">4800</span>,
+<span class="w">                             </span><span class="s2">"width"</span>:<span class="w"> </span><span class="m">1920</span>,
+<span class="w">                             </span><span class="s2">"height"</span>:<span class="w"> </span><span class="m">1080</span>,
+<span class="w">                             </span><span class="s2">"linelenth"</span>:<span class="w"> </span><span class="m">4000</span>,
+<span class="w">                             </span><span class="s2">"framelenth"</span>:<span class="w"> </span><span class="m">2500</span>,
+<span class="w">                             </span><span class="s2">"ipi_lines"</span>:<span class="w"> </span><span class="m">1321</span>,
+<span class="w">                             </span><span class="s2">"vpg"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                             </span><span class="s2">"channel_num"</span>:<span class="w"> </span><span class="m">1</span>,
+<span class="w">                             </span><span class="s2">"lpclk_mode"</span>:<span class="w"> </span><span class="m">1</span>,
+<span class="w">                     </span><span class="o">}</span>,
+<span class="w">                     </span><span class="s2">"board"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                             </span><span class="s2">"board_type"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                             </span><span class="s2">"config"</span>:<span class="w"> </span><span class="s2">"NULL"</span>
+<span class="w">                     </span><span class="o">}</span>
+
+<span class="w">             </span><span class="o">}</span>
+<span class="w">     </span><span class="o">}</span>
+<span class="w"> </span><span class="o">}</span>
+</pre></div>
+</div>
+<section id="timing">
+<span id="id1"></span><h2 id="timing"><span class="section-number">4.6.1. </span>关于timing配置的说明<a class="headerlink" href="#timing" title="Link to this heading">¶</a></h2>
+<p>目前默认IDU时钟是600M，支持小数分频，理论上任意频率都可以通过配置分频系数获得，当需要的帧率已知时，可以根据如下公式计算blanking的大小。</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">fps</span><span class="o">=</span>pclk*1000000/<span class="o">((</span>hfp+hbp+hs+width<span class="o">)</span>*<span class="o">(</span>height+vfp+vbp+vs<span class="o">))</span>
+</pre></div>
+</div>
+<p>1080P@30fps的参考timing配置如下：</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>width</p></th>
+<th class="head"><p>height</p></th>
+<th class="head"><p>hfp</p></th>
+<th class="head"><p>hbp</p></th>
+<th class="head"><p>hs</p></th>
+<th class="head"><p>vfp</p></th>
+<th class="head"><p>vbp</p></th>
+<th class="head"><p>vs</p></th>
+<th class="head"><p>pclk(MHz)</p></th>
+<th class="head"><p>fps</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1920</p></td>
+<td><p>1080</p></td>
+<td><p>81</p></td>
+<td><p>4002</p></td>
+<td><p>83</p></td>
+<td><p>544</p></td>
+<td><p>545</p></td>
+<td><p>22</p></td>
+<td><p>400</p></td>
+<td><p>30</p></td>
+</tr>
+</tbody>
+</table>
+<div class="line-block">
+<div class="line">硬件上这6个blanking参数均为12bit，因此最大可配置值均为4095，超过该值会报错。</div>
+</div>
+<p>推荐使用自动计算timing方式进行配置，可省略”timing_config”和”ipi_lines”，通过”outputconfig”中”fps”、”panel_width”、”panel_height”自动计算timing参数和”ipi_lines”。</p>
+</section>
+<section id="id2">
+<h2 id="id2"><span class="section-number">4.6.2. </span>关于通道的配置说明<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<ul>
+<li><p>图层使能和关闭</p>
+<p>运行时关闭不使用的图层(“enable”字段配置为0)，以节省系统带宽。只要通道使能，不管是否使用，硬件都会周期性地通过AXI总线到DDR上取该层数据。</p>
+</li>
+</ul>
+</section>
+<section id="id3">
+<h2 id="id3"><span class="section-number">4.6.3. </span>关于输出的配置<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>output_mode：0表示默认MIPI CSI输出</p></li>
+<li><p>out_format：默认配置成0，仅支持YUV422格式输出</p></li>
+<li><p>输出配置中包含MIPI CSI TX、以及子板的配置，其中子板非必需项。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2 id="id4"><span class="section-number">4.6.4. </span>IDU详细配置说明<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>更多详细配置参考： <a class="reference internal" href="../../api/media_api/api_media_display.html#idu-config-description"><span class="std std-ref">显示子系统配置文件说明</span></a></p>
+</section>
+<section id="vpm">
+<h2 id="vpm"><span class="section-number">4.6.5. </span>关于绑定场景vpm配置文件说明<a class="headerlink" href="#vpm" title="Link to this heading">¶</a></h2>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
+<span class="w">        </span><span class="s2">"pipeline0"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span><span class="s2">"bind"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">                </span><span class="o">{</span>
+<span class="w">                        </span><span class="s2">"source"</span>:<span class="w"> </span><span class="s2">"pym_node0"</span>,
+<span class="w">                        </span><span class="s2">"src_out_channel"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                        </span><span class="s2">"destination"</span>:<span class="w"> </span><span class="s2">"idu_node0"</span>,
+<span class="w">                        </span><span class="s2">"dst_input_channel"</span>:<span class="w"> </span><span class="m">0</span>
+<span class="w">                </span><span class="o">}</span>
+<span class="w">                </span><span class="o">]</span>,
+<span class="w">                </span><span class="s2">"pym_node0"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span><span class="s2">"common"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                        </span><span class="s2">"hw_id"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                        </span><span class="s2">"pym_mode"</span>:<span class="w"> </span><span class="m">3</span>,
+<span class="w">                        </span><span class="s2">"output_buf_num"</span>:<span class="w"> </span><span class="m">6</span>,
+<span class="w">                        </span><span class="s2">"layer_num_trans_next"</span>:<span class="w"> </span><span class="m">0</span>
+<span class="w">                </span><span class="o">}</span>,
+<span class="w">                </span><span class="s2">"chn"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                        </span><span class="s2">"src_in_width"</span>:<span class="w"> </span><span class="m">1920</span>,
+<span class="w">                        </span><span class="s2">"src_in_height"</span>:<span class="w"> </span><span class="m">1080</span>,
+<span class="w">                        </span><span class="s2">"src_in_stride_y"</span>:<span class="w"> </span><span class="m">1920</span>,
+<span class="w">                        </span><span class="s2">"src_in_stride_uv"</span>:<span class="w"> </span><span class="m">1920</span>,
+<span class="w">                        </span><span class="s2">"ds_roi_en"</span>:<span class="w"> </span><span class="m">1</span>,
+<span class="w">                        </span><span class="s2">"ds_roi_uv_bypass"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                        </span><span class="s2">"ds_roi"</span>:<span class="w"> </span><span class="o">[</span>
+<span class="w">                        </span><span class="o">{</span>
+<span class="w">                                </span><span class="s2">"ds_roi_layer"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_sel"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_start_top"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_start_left"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_region_width"</span>:<span class="w"> </span><span class="m">1920</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_region_height"</span>:<span class="w"> </span><span class="m">1080</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_wstride_y"</span>:<span class="w"> </span><span class="m">1920</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_wstride_uv"</span>:<span class="w"> </span><span class="m">1920</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_out_width"</span>:<span class="w"> </span><span class="m">1920</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_out_height"</span>:<span class="w"> </span><span class="m">1080</span>
+<span class="w">                        </span><span class="o">}</span>,
+<span class="w">                        </span><span class="o">{</span>
+<span class="w">                                </span><span class="s2">"ds_roi_layer"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_sel"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_start_top"</span>:<span class="w"> </span><span class="m">20</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_start_left"</span>:<span class="w"> </span><span class="m">16</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_region_width"</span>:<span class="w"> </span><span class="m">900</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_region_height"</span>:<span class="w"> </span><span class="m">600</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_wstride_y"</span>:<span class="w"> </span><span class="m">700</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_wstride_uv"</span>:<span class="w"> </span><span class="m">700</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_out_width"</span>:<span class="w"> </span><span class="m">700</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_out_height"</span>:<span class="w"> </span><span class="m">500</span>
+<span class="w">                        </span><span class="o">}</span>,
+<span class="w">                        </span><span class="o">{</span>
+<span class="w">                                </span><span class="s2">"ds_roi_layer"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_sel"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_start_top"</span>:<span class="w"> </span><span class="m">8</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_start_left"</span>:<span class="w"> </span><span class="m">48</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_region_width"</span>:<span class="w"> </span><span class="m">720</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_region_height"</span>:<span class="w"> </span><span class="m">480</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_wstride_y"</span>:<span class="w"> </span><span class="m">640</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_wstride_uv"</span>:<span class="w"> </span><span class="m">640</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_out_width"</span>:<span class="w"> </span><span class="m">640</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_out_height"</span>:<span class="w"> </span><span class="m">320</span>
+<span class="w">                        </span><span class="o">}</span>,
+<span class="w">                        </span><span class="o">{</span>
+<span class="w">                                </span><span class="s2">"ds_roi_layer"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_sel"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_start_top"</span>:<span class="w"> </span><span class="m">18</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_start_left"</span>:<span class="w"> </span><span class="m">24</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_region_width"</span>:<span class="w"> </span><span class="m">520</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_region_height"</span>:<span class="w"> </span><span class="m">450</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_wstride_y"</span>:<span class="w"> </span><span class="m">320</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_wstride_uv"</span>:<span class="w"> </span><span class="m">320</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_out_width"</span>:<span class="w"> </span><span class="m">320</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_out_height"</span>:<span class="w"> </span><span class="m">160</span>
+<span class="w">                        </span><span class="o">}</span>,
+<span class="w">                        </span><span class="o">{</span>
+<span class="w">                                </span><span class="s2">"ds_roi_layer"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_sel"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_start_top"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_start_left"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_region_width"</span>:<span class="w"> </span><span class="m">520</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_region_height"</span>:<span class="w"> </span><span class="m">450</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_wstride_y"</span>:<span class="w"> </span><span class="m">512</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_wstride_uv"</span>:<span class="w"> </span><span class="m">512</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_out_width"</span>:<span class="w"> </span><span class="m">512</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_out_height"</span>:<span class="w"> </span><span class="m">240</span>
+<span class="w">                        </span><span class="o">}</span>,
+<span class="w">                        </span><span class="o">{</span>
+<span class="w">                                </span><span class="s2">"ds_roi_layer"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_sel"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_start_top"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_start_left"</span>:<span class="w"> </span><span class="m">10</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_region_width"</span>:<span class="w"> </span><span class="m">520</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_region_height"</span>:<span class="w"> </span><span class="m">450</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_wstride_y"</span>:<span class="w"> </span><span class="m">122</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_wstride_uv"</span>:<span class="w"> </span><span class="m">122</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_out_width"</span>:<span class="w"> </span><span class="m">122</span>,
+<span class="w">                                </span><span class="s2">"ds_roi_out_height"</span>:<span class="w"> </span><span class="m">32</span>
+<span class="w">                        </span><span class="o">}</span>
+<span class="w">                        </span><span class="o">]</span>
+<span class="w">                </span><span class="o">}</span>
+<span class="w">                </span><span class="o">}</span>,
+<span class="w">                </span><span class="s2">"idu_node0"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                        </span><span class="s2">"idu_node_id"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                        </span><span class="s2">"hw_id"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                        </span><span class="s2">"cfg_file"</span>:<span class="w"> </span><span class="s2">"/path/to/idu_config.json"</span>
+<span class="w">                </span><span class="o">}</span>
+<span class="w">        </span><span class="o">}</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>bind配置”dst_input_channel”字段：IDU输入图层，可配置0，需要根据前级模块输出格式，选择对应的图层格式设置。</p></li>
+<li><p>idu_node0配置”hw_id”字段：IDU硬件编号，可配置0</p></li>
+</ul>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_media_debug_display_serial_diag_function_zh_CN.html" title="4.5. 加串器诊断功能"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">4.5. </span>加串器诊断功能 </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_media_debug_display_debug_qnx_file_zh_CN.html" title="4.7. 调试方法"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">4.7. </span>调试方法 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

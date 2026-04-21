@@ -1,0 +1,12 @@
+.. generated toc file
+
+关键外部器件和接口的配置
+=========================
+
+.. toctree::
+   :caption: Contents:
+
+   ./j6_bringup_storage_system_config.rst
+   ./j6_bringup_eth_config.rst
+   ./j6_bringup_camera_configure.rst
+   ./j6_bringup_mipitx_config.rst

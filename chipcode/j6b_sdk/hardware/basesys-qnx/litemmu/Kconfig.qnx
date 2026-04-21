@@ -1,0 +1,19 @@
+menu "litemmu"
+
+config HB_PKG_LITEMMU
+    depends on  HB_COMP_HARDWARE
+    select HB_PKG_LIBFUSA
+    select HB_PKG_LIBREGMAP
+    select HB_PKG_LIBMISCFS
+    select HB_PKG_LIBGLOBALTIME
+    select HB_PKG_LIBHBPOWERCTL
+    select HB_PKG_LIBOF
+    bool "Build litemmu driver"
+    default y
+
+config HB_PKG_LITEMMU_PATH
+    depends on HB_PKG_LITEMMU
+    string "Path to litemmu driver"
+    default "hardware/basesys-qnx/litemmu"
+
+endmenu

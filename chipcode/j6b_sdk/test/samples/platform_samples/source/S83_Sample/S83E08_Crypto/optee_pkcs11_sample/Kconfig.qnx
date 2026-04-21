@@ -1,0 +1,13 @@
+menu "optee_pkcs11_sample"
+
+config HB_PKG_OPTEE_PKCS11_SAMPLE
+    depends on HB_COMP_SAMPLE
+    bool "Build optee_pkcs11 sample"
+    default y
+
+config HB_PKG_OPTEE_PKCS11_SAMPLE_PATH
+    depends on HB_PKG_OPTEE_PKCS11_SAMPLE
+    string "Path to optee_pkcs11 sample"
+    default "test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/optee_pkcs11_sample"
+
+endmenu

@@ -1,0 +1,46 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.net.modsphy",
+  "name": "QNX® SDP 8.0 Networking - io-sock PHY Drivers",
+  "description": "PHY Drivers for io-sock",
+  "version": "0.3.0.00600T202507302003L",
+  "locale": "en",
+  "properties": {
+    "f.support": "Full",
+    "f.swtype": "I",
+    "f.engage": "A",
+    "com.qnx.category": "Networking",
+    "f.subsystem": "Networking",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 600 - July 30, 2025",
+    "com.qnx.buildTag": "jenkins-QNXOS_803-600",
+    "com.qnx.buildNumber": "600",
+    "com.qnx.buildTimestamp": "202507302003",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "removed: devs_marvell_phy.so",
+    "removed: devs_marvell_phy_diag.so",
+    "removed: devs_rt9010phy.so",
+    "removed: devs_rt9010phy_diag.so",
+    "buildversion: com.qnx.qnx800.target.net.modsphy (8.0.600)",
+    "library: mods_phy.so (0.3.0.0600202507302003)",
+    "library: mods_phy_diag.so (0.3.0.0600202507302003)",
+    "library: mods_phy_fdt.so (0.3.0.0600202507302003)",
+    "library: mods_phy_fdt_diag.so (0.3.0.0600202507302003)",
+    "primary: com.qnx.qnx800.target.net.modsphy (0.3.0.0600202507302003)"
+  ],
+  "requires": [
+    "api: iosock (1.0.2)",
+    "eula: qdl (0.4)",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1"
+  ]
+}

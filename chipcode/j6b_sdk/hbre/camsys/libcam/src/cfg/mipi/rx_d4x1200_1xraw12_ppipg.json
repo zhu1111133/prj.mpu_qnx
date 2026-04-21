@@ -1,0 +1,9 @@
+{
+	"host": {
+		"enable": 1,
+		"lane": 4,
+		"datatype": "0x2c",
+		"mipiclk": 4800,
+		"ppi_pg": 1
+	}
+}

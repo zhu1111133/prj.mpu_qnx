@@ -1,0 +1,14 @@
+menu "libhbmem"
+
+config HB_PKG_LIBHBMEM
+    depends on HB_COMP_HBRE
+    select HB_PKG_EXTERNAL
+    bool "Build package libhbmem"
+    default y
+
+config HB_PKG_LIBHBMEM_PATH
+    depends on HB_PKG_LIBHBMEM
+    string "Path to libhbmem driver"
+    default "hbre/libhbmem"
+
+endmenu

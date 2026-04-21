@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.16. MCU Provision Sample</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="1.17. Store HSM log to flash Sample" href="sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html" />
+    <link rel="prev" title="1.15. Crypto Keystore Sample" href="sample_doc_platform_samples_mcu_crypto_keystore_sample.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#sample_doc/platform_samples/sample_doc_platform_samples_mcu_provision_sample" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1.16. MCU Provision Sample </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Sample用户手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>平台Sample</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Sample用户手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. 平台Sample</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_sample.html" class="md-nav__link">1.1. camera sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_diag_sample.html" class="md-nav__link">1.2. camera diag sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html" class="md-nav__link">1.3. camera partial good and recovery sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_sample.html" class="md-nav__link">1.4. gdc sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_correctness_sample.html" class="md-nav__link">1.5. gdc correctness sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_decoder_sample.html" class="md-nav__link">1.6. Codec Decoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_encoder_sample.html" class="md-nav__link">1.7. Codec Encoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_scenario_sample_qnx.html" class="md-nav__link">1.8. vio scenario sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_full_link_sample_qnx.html" class="md-nav__link">1.9. vio full link sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_ipc_sample.html" class="md-nav__link">1.10. ipc sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_high_temperature_sample.html" class="md-nav__link">1.11. high temperature sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_diagnose_sample_qnx.html" class="md-nav__link">1.12. Diagnose Sample(acore)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_camsys.html" class="md-nav__link">1.13. 4V surround view quick lunch sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_construction_sample.html" class="md-nav__link">1.14. mcu construction sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_crypto_keystore_sample.html" class="md-nav__link">1.15. Crypto Keystore Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.16. MCU Provision Sample </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.16. MCU Provision Sample</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-mcu-provision-sample--page-root" class="md-nav__link">1.16. MCU Provision Sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.16.1. 功能概述</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.16.1.1. 软件架构说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.16.1.2. 硬件数据流说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.16.1.3. 代码位置与目录结构</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mcusample" class="md-nav__link">1.16.1.3.1. MCU侧sample代码位置与目录结构</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.16.1.4. API流程说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.16.2. 编译</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.16.2.1. 编译环境</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.16.2.2. 编译说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.16.3. 运行</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.16.3.1. 支持平台</a>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.16.3.2. 硬件环境搭建</a>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.16.3.3. 运行指南</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.16.3.4. 运行结果说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.16.3.5. 注意事项</a>
+        </li>
+        <li class="md-nav__item"><a href="#efuse" class="md-nav__link">1.16.3.6. eFuse电源控制</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">1.16.4. 更多</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">1.16.1. 功能概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id5" class="md-nav__link">1.16.2. 编译</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id8" class="md-nav__link">1.16.3. 运行</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id14" class="md-nav__link">1.16.4. 更多</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html" class="md-nav__link">1.17. Store HSM log to flash Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_display_sample_qnx.html" class="md-nav__link">1.18. display sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_pym_sample_qnx.html" class="md-nav__link">1.19. pym sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_isp_sample_qnx.html" class="md-nav__link">1.20. isp sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_hbmem_sample_qnx.html" class="md-nav__link">1.21. hbmem sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_can_sample_qnx.html" class="md-nav__link">1.22. Can transfer sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_timesync_sample_qnx.html" class="md-nav__link">1.23. timesync sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vdsp_sample.html" class="md-nav__link">1.24. VDSP sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_safetylib_sample_qnx.html" class="md-nav__link">1.25. MCU SafetyLib Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_chip_log_sample_qnx.html" class="md-nav__link">1.26. Chip log sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_power_control_qnx.html" class="md-nav__link">1.27. Power Management Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypto_sample_qnx.html" class="md-nav__link">1.28. Crypto Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_cert_sample_qnx.html" class="md-nav__link">1.29. Cert Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_secure_storage_sample_qnx.html" class="md-nav__link">1.30. Secure Storage Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypted_file_sample_qnx.html" class="md-nav__link">1.31. crypted file sample</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-mcu-provision-sample--page-root" class="md-nav__link">1.16. MCU Provision Sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.16.1. 功能概述</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.16.1.1. 软件架构说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.16.1.2. 硬件数据流说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.16.1.3. 代码位置与目录结构</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mcusample" class="md-nav__link">1.16.1.3.1. MCU侧sample代码位置与目录结构</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.16.1.4. API流程说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.16.2. 编译</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.16.2.1. 编译环境</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.16.2.2. 编译说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.16.3. 运行</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.16.3.1. 支持平台</a>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.16.3.2. 硬件环境搭建</a>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.16.3.3. 运行指南</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.16.3.4. 运行结果说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.16.3.5. 注意事项</a>
+        </li>
+        <li class="md-nav__item"><a href="#efuse" class="md-nav__link">1.16.3.6. eFuse电源控制</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">1.16.4. 更多</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="mcu-provision-sample">
+<h1 id="sample-doc-platform-samples-sample-doc-platform-samples-mcu-provision-sample--page-root"><span class="section-number">1.16. </span>MCU Provision Sample<a class="headerlink" href="#sample-doc-platform-samples-sample-doc-platform-samples-mcu-provision-sample--page-root" title="Link to this heading">¶</a></h1>
+<section id="id1">
+<h2 id="id1"><span class="section-number">1.16.1. </span>功能概述<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>本文的sample在MCU侧提供命令实现provision功能。</p>
+<section id="id2">
+<h3 id="id2"><span class="section-number">1.16.1.1. </span>软件架构说明<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>Sample软件架构</p>
+<img alt="" class="align-center" src="../../_images/struct.png"/>
+<p>Sample软件架构图中MCU调用service中提供的接口，通过Crypto和HSM通信，实现provision功能。</p>
+</section>
+<section id="id3">
+<h3 id="id3"><span class="section-number">1.16.1.2. </span>硬件数据流说明<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>Sample的数据流</p>
+<img alt="" class="align-center" src="../../_images/data_flow.png"/>
+<ul class="simple">
+<li><p>MCU调用service中的接口，通过Crypto和HSM通信，实现eFuse读写。</p></li>
+<li><p>MCU调用service中的接口，通过FLS驱动，实现flash读写。</p></li>
+<li><p>MCU调用service中的接口，通过Crypto和HSM通信，实现镜像的重加密。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h3 id="id4"><span class="section-number">1.16.1.3. </span>代码位置与目录结构<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<section id="mcusample">
+<h4 id="mcusample"><span class="section-number">1.16.1.3.1. </span>MCU侧sample代码位置与目录结构<a class="headerlink" href="#mcusample" title="Link to this heading">¶</a></h4>
+<p>代码路径</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#Sample源码文件路径</span>
+mcu/samples/Provision
+</pre></div>
+</div>
+<p>目录结构</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#源码目录结构</span>
+.
+├──<span class="w"> </span>SConscript<span class="w">  </span><span class="c1">#Sample编译文件</span>
+└──<span class="w"> </span>src
+<span class="w">        </span>└──<span class="w"> </span>Sam_Prov.c<span class="w"> </span><span class="c1">#Sample源码文件</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="api">
+<h3 id="api"><span class="section-number">1.16.1.4. </span>API流程说明<a class="headerlink" href="#api" title="Link to this heading">¶</a></h3>
+<img alt="" class="align-center" src="../../_images/api.png"/>
+<ul class="simple">
+<li><p>通过Provision_SetMode设置当前属于debug模式还是normal模式。debug模式下，eFuse操作不会真实的写到eFuse硬件中。normal模式下，eFuse操作会真实写到eFuse硬件中，无法恢复。</p></li>
+<li><p>Debug模式下，通过Provision_KeepReset保证当前的eFuse操作在重启后依然生效。</p></li>
+<li><p>通过Provision_GetLifecycle接口获取当前lifecycle。</p></li>
+<li><p>Debug模式下，通过Provision_ImageEfuse完成provision流程。</p></li>
+</ul>
+</section>
+</section>
+<section id="id5">
+<h2 id="id5"><span class="section-number">1.16.2. </span>编译<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<section id="id6">
+<h3 id="id6"><span class="section-number">1.16.2.1. </span>编译环境<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<p>MCU侧编译环境使用build工具greenhills。</p>
+</section>
+<section id="id7">
+<h3 id="id7"><span class="section-number">1.16.2.2. </span>编译说明<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<p>MCU侧编译命令</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#Sample运行依赖于具体的OS调度，请根据您的OS选型部署情况，将该Sample适配至您的OS上，然后才可编译运行。</span>
+<span class="c1">#目前地平线的编译方式是：</span>
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>product<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>j6b<span class="w"> </span><span class="c1">#以evm onebox为例</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id8">
+<h2 id="id8"><span class="section-number">1.16.3. </span>运行<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<section id="id9">
+<h3 id="id9"><span class="section-number">1.16.3.1. </span>支持平台<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<p>J6B Evm</p>
+</section>
+<section id="id10">
+<h3 id="id10"><span class="section-number">1.16.3.2. </span>硬件环境搭建<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<p>使用对应平台的硬件即可</p>
+</section>
+<section id="id11">
+<h3 id="id11"><span class="section-number">1.16.3.3. </span>运行指南<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<p>MCU侧提供以下命令：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>prov_eFusepwron<span class="w"> </span><span class="c1">#Provision前使用此命令给eFuse上电，仅在J6B Plus Evm镜像中提供。</span>
+
+prov_eFusepwroff<span class="w"> </span><span class="c1">#Provision前使用此命令给eFuse下电，仅在J6B Plus Evm镜像中提供。</span>
+
+prov_setmode<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="c1">#设置当前属于debug模式，eFuse操作不会实际烧写eFuse硬件，供功能开发调试使用</span>
+
+prov_setmode<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="c1">#设置当前属于normal模式，eFuse操作会实际烧写eFuse硬件</span>
+
+prov_startprov<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="c1">#以非一机一密的方案，准备开始provision流程</span>
+
+prov_startprov<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="c1">#以一机一密的方案，准备开始provision流程</span>
+
+prov_confirmstartprov<span class="w"> </span><span class="c1"># 执行完prov_startprov指令后，需要再执行此指令确认进行provision</span>
+
+prov_getlifecycle<span class="w"> </span><span class="c1">#获取lifecycle</span>
+
+prov_keepautosense<span class="w"> </span><span class="c1">#Debug模式下，保证当前的eFuse操作在重启后依然生效</span>
+</pre></div>
+</div>
+</section>
+<section id="id12">
+<h3 id="id12"><span class="section-number">1.16.3.4. </span>运行结果说明<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
+<p>注意，如下log仅供参考，用户实际运行的log和本文log可能会有一些差异，以实际运行为主。</p>
+<p>MCU侧模式设置</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">horizon:/$ </span>prov_setmode<span class="w"> </span><span class="m">0</span>
+<span class="go">[013.438882 0][Prov Sam] Start setting the mode to debug mode.</span>
+<span class="go">[HSM:1970:1:1:0:0:13:494391] [HSM_Efuse_Lld_SetAutoDebugMode, 429]HSM: Set Efuse To Autosense Debug Mode(429) ok</span>
+<span class="go">[HSM:1970:1:1:0:0:13:495764] [HSM_FwProv_SetMode, 939]Switch Prov Mode to Debug</span>
+<span class="go">[013.441697 0][Prov Sam] Set Mode to debug mode ok</span>
+<span class="go">Return: 0, 0x00000000</span>
+</pre></div>
+</div>
+<p>程序输出结果的说明</p>
+<ul class="simple">
+<li><p>将当前模式设置为debug模式</p></li>
+</ul>
+<p>MCU侧获取lifecycle</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">horizon:/$ </span>prov_getlifecycle
+<span class="go">[0226.423871 0][Prov Sam] Start to get lifecycle.</span>
+<span class="go">[0226.424276 0][Prov Sam] Lifecycle is LIFECYCLE_ATE (0)</span>
+<span class="go">Return: 0, 0x00000000</span>
+</pre></div>
+</div>
+<p>程序输出结果的说明</p>
+<ul class="simple">
+<li><p>此命令会获取当前的lifecycle。上述log含义为当前硬件的lifecycle为0，即 <code class="docutils literal notranslate"><span class="pre">LIFECYCLE_ATE</span></code>。</p></li>
+</ul>
+<p>MCU侧debug模式下保持eFuse操作</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">horizon:/$ </span>prov_keepautosense
+<span class="go">[07251.306885 0][Prov Sam] Start to keep autosense.</span>
+<span class="go">[HSM:1970:1:1:2:0:51:365361] [HSM_AutoSense_KeepReset, 224]HSM_AutoSense_KeepReset 224: AutoSense Keep Reset</span>
+<span class="go">[07251.308657 0][Prov Sam] keep autosense ok</span>
+<span class="go">Return: 0, 0x00000000</span>
+</pre></div>
+</div>
+<p>程序输出结果的说明</p>
+<ul class="simple">
+<li><p>此命令可以在debug模式下保存调试用的eFuse值（debug模式下这些值不会写入到eFuse硬件中）。此时reboot后，上次调试用的eFuse值还会生效。</p></li>
+</ul>
+<p>MCU侧给eFuse上电（仅供J6B Plus Evm板子使用）</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">horizon:/$ </span>prov_eFusepwron
+<span class="go">[036.408101 0][Prov Sam] eFuse is powered on.</span>
+<span class="go">Return: 0, 0x00000000</span>
+</pre></div>
+</div>
+<p>程序输出结果的说明</p>
+<ul class="simple">
+<li><p>此命令可以给eFuse上电。此sample中使用delay固定时间确保硬件已上电，推荐使用ADC等功能确认硬件是否上电。</p></li>
+</ul>
+<p>MCU侧给eFuse下电（仅供J6B Plus Evm板子使用）</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">horizon:/$ </span>prov_eFusepwroff
+<span class="go">[020.946511 0][Prov Sam] eFuse is powered off.</span>
+<span class="go">Return: 0, 0x00000000</span>
+</pre></div>
+</div>
+<p>程序输出结果的说明</p>
+<ul class="simple">
+<li><p>此命令可以给eFuse下电。此sample中使用delay固定时间确保硬件已下电，推荐使用ADC等功能确认硬件是否下电。</p></li>
+</ul>
+<p>MCU侧开始非一机一密provision</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">horizon:/$ </span>prov_startprov<span class="w"> </span><span class="m">0</span>
+<span class="go">[019.330281 0]!!!!!!! Attention: !!!!!!!!!</span>
+<span class="go">[019.330582 0]Provisioning will be performed using a non-unique key per device scheme in debug mode.</span>
+<span class="go">[019.331690 0]If you confirm to proceed with provisioning, please continue by entering the prov_confirmstartprov command.</span>
+<span class="go">Return: 0, 0x00000000</span>
+
+<span class="gp">horizon:/$ </span>prov_confirmstartprov
+<span class="go">[042.272782 0]start provisioning using a non-unique key per device scheme in debug mode.</span>
+<span class="go">Return: 1, 0x00000001</span>
+
+<span class="gp">horizon:/$ </span><span class="o">[</span><span class="m">075</span>.182098<span class="w"> </span><span class="m">0</span><span class="o">][</span>Prov<span class="w"> </span>Sam<span class="o">]</span><span class="w"> </span>Start<span class="w"> </span>to<span class="w"> </span>provision<span class="w"> </span>image<span class="w"> </span>and<span class="w"> </span>eFuse.
+<span class="go">[HSM:1970:1:1:0:1:15:241733] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-3ff81ca8</span>
+<span class="go">[HSM:1970:1:1:0:1:15:243075] [HSM_HostProv_IpcDist, 386]HSM_HostProv_IpcDist 386:efusemap Fw Addr 0x3ff81ca8, Paddr 0x3ff81ca8, size 0xe0, crc 0xa4290f56</span>
+<span class="go">[HSM:1970:1:1:0:1:15:244937] [HSM_HCK_prov, 325]HCK provision start</span>
+<span class="go">[HSM:1970:1:1:0:1:15:245761] Flag = 0x0</span>
+<span class="go">                                [HSM:1970:1:1:0:1:15:246188] [HSM_HRK_prov, 623]HRK was fixed</span>
+<span class="go">[HSM:1970:1:1:0:1:15:246921] Flag = 0x0</span>
+<span class="go">                                [HSM:1970:1:1:0:1:15:247348] [HSM_HUK_prov, 649]HUK was fixed</span>
+<span class="go">[HSM:1970:1:1:0:1:15:248080] [HSM_FwProv_ProvFipsHuk, 572]Fips crc is empty</span>
+<span class="go">[HSM:1970:1:1:0:1:15:249271] [HSM_HostProv_IpcDist, 444]HOST_PROV_IPC_CMD_EFUSEMAP ending</span>
+<span class="go">[HSM:1970:1:1:0:1:15:251468] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:15:258029] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x8000, crc 0x683ea7d2</span>
+<span class="go">[HSM:1970:1:1:0:1:15:259677] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:15:260806] [HSM_FwUpdate_RecyptDist, 539]HSM_FwUpdate_RecyptDist FwType = 208 lifecycle = 2</span>
+<span class="go">[HSM:1970:1:1:0:1:15:354619] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:15:420263] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x60fe57b2</span>
+<span class="go">[HSM:1970:1:1:0:1:15:421911] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:15:423040] [HSM_FwUpdate_RecyptDist, 539]HSM_FwUpdate_RecyptDist FwType = 210 lifecycle = 2</span>
+<span class="go">[HSM:1970:1:1:0:1:15:424230] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:15:467108] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:16:426000] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:16:491553] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x60fe57b2</span>
+<span class="go">[HSM:1970:1:1:0:1:16:493201] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:16:494330] [HSM_FwUpdate_RecyptDist, 539]HSM_FwUpdate_RecyptDist FwType = 210 lifecycle = 2</span>
+<span class="go">[HSM:1970:1:1:0:1:16:495520] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:16:538398] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:17:509681] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:17:575691] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0xfb20a108</span>
+<span class="go">[HSM:1970:1:1:0:1:17:577339] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:17:578468] [HSM_FwUpdate_RecyptDist, 539]HSM_FwUpdate_RecyptDist FwType = 210 lifecycle = 2</span>
+<span class="go">[HSM:1970:1:1:0:1:17:579658] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:17:622536] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:18:583076] [HSM_FwProv_ProvFwFinish, 491]CUSTOMER_LOCKBANK: 0</span>
+<span class="go">[HSM:1970:1:1:0:1:18:584846] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:18:591408] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x8000, crc 0x5ec31311</span>
+<span class="go">[HSM:1970:1:1:0:1:18:593086] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:18:594215] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 212 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:18:595375] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:18:596474] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:18:598732] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:18:676706] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:18:683267] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x8000, crc 0x5ec31311</span>
+<span class="go">[HSM:1970:1:1:0:1:18:684915] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:18:686044] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 212 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:18:687234] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:18:688333] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:18:690561] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:18:769023] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:18:775584] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x8000, crc 0x850c7caa</span>
+<span class="go">[HSM:1970:1:1:0:1:18:777232] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:18:778361] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 212 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:18:779551] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:18:780650] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:18:782908] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:18:884198] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:19:37720] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0xc0000, crc 0xd5131861</span>
+<span class="go">[HSM:1970:1:1:0:1:19:39368] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:19:40497] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 213 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:19:41657] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:19:42725] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:19:109437] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:21:40405] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:21:170412] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0xc0000, crc 0xd5131861</span>
+<span class="go">[HSM:1970:1:1:0:1:21:172091] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:21:173220] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 213 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:21:174379] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:21:175478] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:21:242160] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:23:186861] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:23:316776] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0xc0000, crc 0xc6e19faf</span>
+<span class="go">[HSM:1970:1:1:0:1:23:318424] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:23:319553] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 213 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:23:320744] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:23:321842] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:23:388494] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:25:269016] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:25:334568] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x25f3279f</span>
+<span class="go">[HSM:1970:1:1:0:1:25:336216] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:25:337345] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 218 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:25:338536] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:25:339634] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:25:341008] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:26:286564] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:26:352208] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x25f3279f</span>
+<span class="go">[HSM:1970:1:1:0:1:26:353886] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:26:355015] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 218 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:26:356175] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:26:357274] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:26:358647] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:27:307163] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:27:372716] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x163ad138</span>
+<span class="go">[HSM:1970:1:1:0:1:27:374394] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:27:375523] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 218 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:27:376714] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:27:377782] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:27:379186] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:28:377965] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:28:722574] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x200000, crc 0xb5cf3a15</span>
+<span class="go">[HSM:1970:1:1:0:1:28:724222] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:28:725382] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 217 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:28:726542] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:28:727640] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:28:729013] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:33:791697] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:34:160036] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x200000, crc 0xb5cf3a15</span>
+<span class="go">[HSM:1970:1:1:0:1:34:161714] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:34:162844] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 217 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:34:164034] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:34:165132] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:34:166506] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:39:133058] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:39:477942] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x200000, crc 0x4a3b4434</span>
+<span class="go">[HSM:1970:1:1:0:1:39:479620] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:39:480750] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 217 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:39:481940] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:39:483038] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:39:484412] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:44:336247] [HSM_FwProv_ProvFwFinish, 491]CUSTOMER_LOCKBANK: 0</span>
+<span class="go">[0104.280329 0][Prov Sam] Provision image and eFuse Done.</span>
+</pre></div>
+</div>
+<p>程序输出结果的说明</p>
+<ul class="simple">
+<li><p>此命令会实现非一机一密provision的完整流程。Provision流程使用的eFuse map为数组形式固化到MCU sample代码中，客户可以根据实际情况进行适配。</p></li>
+</ul>
+<p>MCU侧开始一机一密provision</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">horizon:/$ </span>prov_startprov<span class="w"> </span><span class="m">1</span>
+<span class="go">[026.094313 0]!!!!!!! Attention: !!!!!!!!!</span>
+<span class="go">[026.094614 0]Provisioning will be performed using the unique key per device scheme in debug mode.</span>
+<span class="go">[026.095700 0]If you confirm to proceed with provisioning, please continue by entering the prov_confirmstartprov command.</span>
+<span class="go">Return: 0, 0x00000000</span>
+
+<span class="gp">horizon:/$ </span>prov_confirmstartprov
+<span class="go">[033.925226 0]start provisioning using the unique key per device scheme in debug mode.</span>
+<span class="go">Return: 1, 0x00000001</span>
+
+<span class="gp">horizon:/$ </span><span class="o">[</span><span class="m">092</span>.317966<span class="w"> </span><span class="m">0</span><span class="o">][</span>Prov<span class="w"> </span>Sam<span class="o">]</span><span class="w"> </span>Start<span class="w"> </span>to<span class="w"> </span>provision<span class="w"> </span>image<span class="w"> </span>and<span class="w"> </span>eFuse.
+<span class="go">[HSM:1970:1:1:0:1:32:374394] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-3ff81bc8</span>
+<span class="go">[HSM:1970:1:1:0:1:32:375737] [HSM_HostProv_IpcDist, 386]HSM_HostProv_IpcDist 386:efusemap Fw Addr 0x3ff81bc8, Paddr 0x3ff81bc8, size 0xe0, crc 0xd81b0e95</span>
+<span class="go">[HSM:1970:1:1:0:1:32:377599] [HSM_HCK_prov, 325]HCK provision start</span>
+<span class="go">[HSM:1970:1:1:0:1:32:378423] Flag = 0x3000000</span>
+<span class="go">                                        [HSM:1970:1:1:0:1:32:378911] [HSM_HRK_prov, 626]HRK is random</span>
+<span class="go">[HSM:1970:1:1:0:1:32:379643] Flag = 0x3000000</span>
+<span class="go">                                        [HSM:1970:1:1:0:1:32:380132] [HSM_HUK_prov, 652]HUK is random</span>
+<span class="go">[HSM:1970:1:1:0:1:32:381261] [HSM_HostProv_IpcDist, 444]HOST_PROV_IPC_CMD_EFUSEMAP ending</span>
+<span class="go">[HSM:1970:1:1:0:1:32:383367] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:32:389928] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x8000, crc 0x683ea7d2</span>
+<span class="go">[HSM:1970:1:1:0:1:32:391606] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:32:392736] [HSM_FwUpdate_RecyptDist, 539]HSM_FwUpdate_RecyptDist FwType = 208 lifecycle = 2</span>
+<span class="go">[HSM:1970:1:1:0:1:32:487128] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:32:552711] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x60fe57b2</span>
+<span class="go">[HSM:1970:1:1:0:1:32:554359] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:32:555519] [HSM_FwUpdate_RecyptDist, 539]HSM_FwUpdate_RecyptDist FwType = 210 lifecycle = 2</span>
+<span class="go">[HSM:1970:1:1:0:1:32:556678] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:32:599587] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:33:566902] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:33:632912] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x60fe57b2</span>
+<span class="go">[HSM:1970:1:1:0:1:33:634591] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:33:635720] [HSM_FwUpdate_RecyptDist, 539]HSM_FwUpdate_RecyptDist FwType = 210 lifecycle = 2</span>
+<span class="go">[HSM:1970:1:1:0:1:33:636910] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:33:679788] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:34:654763] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:34:720346] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0xfb20a108</span>
+<span class="go">[HSM:1970:1:1:0:1:34:721994] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:34:723124] [HSM_FwUpdate_RecyptDist, 539]HSM_FwUpdate_RecyptDist FwType = 210 lifecycle = 2</span>
+<span class="go">[HSM:1970:1:1:0:1:34:724314] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:34:767222] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:35:712656] [HSM_FwProv_ProvFwFinish, 491]CUSTOMER_LOCKBANK: 0</span>
+<span class="go">[HSM:1970:1:1:0:1:35:714548] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:35:721109] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x8000, crc 0x5ec31311</span>
+<span class="go">[HSM:1970:1:1:0:1:35:722788] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:35:723917] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 212 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:35:725077] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:35:726175] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:35:728434] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:35:807170] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:35:813762] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x8000, crc 0x5ec31311</span>
+<span class="go">[HSM:1970:1:1:0:1:35:815410] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:35:816539] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 212 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:35:817729] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:35:818797] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:35:821056] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:35:897778] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:35:904370] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x8000, crc 0x850c7caa</span>
+<span class="go">[HSM:1970:1:1:0:1:35:906018] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:35:907147] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 212 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:35:908337] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:35:909436] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:35:911694] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:36:38239] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:36:168428] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0xc0000, crc 0xd5131861</span>
+<span class="go">[HSM:1970:1:1:0:1:36:170076] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:36:171236] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 213 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:36:172396] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:36:173494] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:36:240176] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:38:167696] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:38:297642] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0xc0000, crc 0xd5131861</span>
+<span class="go">[HSM:1970:1:1:0:1:38:299320] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:38:300449] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 213 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:38:301609] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:38:302708] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:38:369450] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:40:326054] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:40:456030] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0xc0000, crc 0xc6e19faf</span>
+<span class="go">[HSM:1970:1:1:0:1:40:457678] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:40:458807] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 213 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:40:459997] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:40:461096] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:40:527808] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:42:408574] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:42:474158] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x25f3279f</span>
+<span class="go">[HSM:1970:1:1:0:1:42:475806] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:42:476935] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 218 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:42:478125] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:42:479224] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:42:480597] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:43:448339] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:43:514014] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x25f3279f</span>
+<span class="go">[HSM:1970:1:1:0:1:43:515662] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:43:516791] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 218 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:43:517982] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:43:519080] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:43:520453] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:44:487067] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:44:552742] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x60000, crc 0x163ad138</span>
+<span class="go">[HSM:1970:1:1:0:1:44:554420] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:44:555549] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 218 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:44:556709] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:44:557808] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:44:559181] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:45:566627] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:45:911511] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x200000, crc 0xb5cf3a15</span>
+<span class="go">[HSM:1970:1:1:0:1:45:913190] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:45:914349] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 217 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:45:915509] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:45:916608] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:45:917981] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:50:973432] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:51:341343] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x200000, crc 0xb5cf3a15</span>
+<span class="go">[HSM:1970:1:1:0:1:51:343022] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:51:344151] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 217 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:51:345341] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:51:346440] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:51:347813] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:56:351414] [HSM_PhysAddrLitemmuTrans, 95]HSM_PhysAddrLitemmuTrans 95:Ptr 0x0-42700000</span>
+<span class="go">[HSM:1970:1:1:0:1:56:695932] [HSM_FwUpdate_IpcDist, 165]HSM_FwUpdate_IpcDist 165:Recrypt Fw Addr 0x42700000, Paddr 0x42700000, size 0x200000, crc 0x4a3b4434</span>
+<span class="go">[HSM:1970:1:1:0:1:56:697610] [HSM_FwUpdate_RecyptDist, 520]HSM_FwUpdate_RecyptDist 520:*******HERE*******</span>
+<span class="go">[HSM:1970:1:1:0:1:56:698740] [HSM_FwUpdate_RecyptDist, 566]HSM_FwUpdate_RecyptDist FwType = 217 lifecycle = 3</span>
+<span class="go">[HSM:1970:1:1:0:1:56:699930] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:1:56:701028] [HSM_FwUpdate_GcmFwHeaderCrypto, 589]HSM_FwUpdate_GcmFwHeaderCrypto use 0 to decrypt keyimage</span>
+<span class="go">[HSM:1970:1:1:0:1:56:702402] [HSM_FwUpdate_GcmFwHeaderCrypto, 566]HSM_FwUpdate_GcmFwHeaderCrypto fips</span>
+<span class="go">[HSM:1970:1:1:0:2:1:560249] [HSM_FwProv_ProvFwFinish, 491]CUSTOMER_LOCKBANK: 0</span>
+<span class="go">[0121.509737 0][Prov Sam] Provision image and eFuse Done.</span>
+</pre></div>
+</div>
+<p>程序输出结果的说明</p>
+<ul class="simple">
+<li><p>此命令会实现一机一密provision的完整流程。Provision流程使用的eFuse map为数组形式固化到MCU sample代码中，客户可以根据实际情况进行适配。</p></li>
+</ul>
+</section>
+<section id="id13">
+<h3 id="id13"><span class="section-number">1.16.3.5. </span>注意事项<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>此sample默认不编译进镜像。如果需要使用此sample，可以修改 <code class="docutils literal notranslate"><span class="pre">Target/Target_J6B/Target-hobot/target/SoftwareFeatures.h</span></code> 文件，将下述宏改成STD_ON。</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* mcu provision support */</span>
+<span class="cp">#define HORIZON_PROVISION_ENABLE        (STD_OFF)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Normal模式下，所有的eFuse操作都是不可逆的。实际操作前请确保待写入值是正确的。</p></li>
+<li><p>软件调试阶段，可以使用Provision_SetMode接口将当前模式设置为debug模式。</p></li>
+<li><p>Provision_ImageEfuse接口中包含大量的flash读写操作，耗时较长。推荐放在低优任务中调用。Flash有使用限制（见flash文档的 <a class="reference internal" href="../../j6_mcu_guide/mcu_mcalcdd/fls/mcu_mcallcdd_fls_1_overview.html#section-fls-constraints"><span class="std std-ref">假设和限制</span></a> 章节和 <a class="reference internal" href="../../j6_mcu_guide/mcu_mcalcdd/fls/mcu_mcallcdd_fls_4_integration.html#section-fls-multicore"><span class="std std-ref">多核支持</span></a> 章节），因此provision功能需要和其他flash操作放到同一个task里。</p></li>
+<li><p>Provision功能依赖多个模块，使用provision功能时需要确保以下接口成功调用。具体调用方式可以参考 <code class="docutils literal notranslate"><span class="pre">Target/Target_J6B/Target-hobot/target/HorizonBswTask.c</span></code>。对于OTA模块，provision功能仅依赖MCU OTA在初始化阶段获取的分区表，和Acore的OTA无关。</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Fls_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+<span class="n">OtaFlashIpc_Init</span><span class="p">();</span>
+<span class="n">Ipc_Init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Ipc_PrivShmCfgInstance0</span><span class="p">,</span><span class="w"> </span><span class="n">IpcConf_Priv_IpcInstance_IpcInstance_0</span><span class="p">);</span>
+<span class="n">Crypto_Init</span><span class="p">(</span><span class="n">NULL_PTR</span><span class="p">);</span>
+<span class="n">OtaFlash_MainFunction</span><span class="p">();</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>此sample中使用的eFuse map是以数组形式固化到MCU代码中。客户也可以通过其他方式从外部接收eFuse map进行provision。根据实际需求进行适配改造即可。</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/*非一机一密方式下使用的数据*/</span>
+<span class="k">static</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="n">EfuseMapBin</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="mh">0xD8</span><span class="p">,</span><span class="w"> </span><span class="mh">0x07</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x27</span><span class="p">,</span><span class="w"> </span><span class="mh">0xAC</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6A</span><span class="p">,</span><span class="w"> </span><span class="mh">0x51</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x81</span><span class="p">,</span><span class="w"> </span><span class="mh">0x77</span><span class="p">,</span><span class="w"> </span><span class="mh">0x66</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0C</span><span class="p">,</span><span class="w"> </span><span class="mh">0x13</span><span class="p">,</span><span class="w"> </span><span class="mh">0x9D</span><span class="p">,</span><span class="w"> </span><span class="mh">0xFE</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF6</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x19</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x52</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0E</span><span class="p">,</span><span class="w"> </span><span class="mh">0xE3</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x13</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD3</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1D</span><span class="p">,</span><span class="w"> </span><span class="mh">0xAB</span><span class="p">,</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF7</span><span class="p">,</span><span class="w"> </span><span class="mh">0x76</span><span class="p">,</span><span class="w"> </span><span class="mh">0x87</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2C</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0xF1</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5C</span><span class="p">,</span><span class="w"> </span><span class="mh">0xAD</span><span class="p">,</span><span class="w"> </span><span class="mh">0x74</span><span class="p">,</span><span class="w"> </span><span class="mh">0xA9</span><span class="p">,</span><span class="w"> </span><span class="mh">0xEC</span><span class="p">,</span><span class="w"> </span><span class="mh">0xB1</span><span class="p">,</span><span class="w"> </span><span class="mh">0x69</span><span class="p">,</span><span class="w"> </span><span class="mh">0xCF</span><span class="p">,</span><span class="w"> </span><span class="mh">0xDA</span><span class="p">,</span><span class="w"> </span><span class="mh">0x27</span><span class="p">,</span><span class="w"> </span><span class="mh">0x8D</span><span class="p">,</span><span class="w"> </span><span class="mh">0x22</span><span class="p">,</span><span class="w"> </span><span class="mh">0xBF</span><span class="p">,</span><span class="w"> </span><span class="mh">0xA2</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0xCE</span><span class="p">,</span><span class="w"> </span><span class="mh">0x25</span><span class="p">,</span><span class="w"> </span><span class="mh">0xE4</span><span class="p">,</span><span class="w"> </span><span class="mh">0x88</span><span class="p">,</span><span class="w"> </span><span class="mh">0xB8</span><span class="p">,</span><span class="w"> </span><span class="mh">0x63</span><span class="p">,</span><span class="w"> </span><span class="mh">0x86</span><span class="p">,</span><span class="w"> </span><span class="mh">0x51</span><span class="p">,</span><span class="w"> </span><span class="mh">0xB2</span><span class="p">,</span><span class="w"> </span><span class="mh">0x41</span><span class="p">,</span><span class="w"> </span><span class="mh">0x98</span><span class="p">,</span><span class="w"> </span><span class="mh">0xE3</span><span class="p">,</span><span class="w"> </span><span class="mh">0x28</span><span class="p">,</span><span class="w"> </span><span class="mh">0x9F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x07</span><span class="p">,</span><span class="w"> </span><span class="mh">0x16</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x2C</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF4</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD0</span><span class="p">,</span><span class="w"> </span><span class="mh">0x25</span><span class="p">,</span><span class="w"> </span><span class="mh">0x7B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2D</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x49</span><span class="p">,</span><span class="w"> </span><span class="mh">0x82</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2A</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD2</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD1</span><span class="p">,</span><span class="w"> </span><span class="mh">0x48</span><span class="p">,</span><span class="w"> </span><span class="mh">0xBD</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x25</span><span class="p">,</span><span class="w"> </span><span class="mh">0xC0</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD4</span><span class="p">,</span><span class="w"> </span><span class="mh">0xA8</span><span class="p">,</span><span class="w"> </span><span class="mh">0xC6</span><span class="p">,</span><span class="w"> </span><span class="mh">0x55</span><span class="p">,</span><span class="w"> </span><span class="mh">0x18</span><span class="p">,</span><span class="w"> </span><span class="mh">0x8E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x48</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2D</span><span class="p">,</span><span class="w"> </span><span class="mh">0x69</span><span class="p">,</span><span class="w"> </span><span class="mh">0xE1</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF8</span><span class="p">,</span><span class="w"> </span><span class="mh">0x75</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5A</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD4</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x61</span><span class="p">,</span><span class="w"> </span><span class="mh">0x16</span><span class="p">,</span><span class="w"> </span><span class="mh">0x53</span><span class="p">,</span><span class="w"> </span><span class="mh">0xDE</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF8</span><span class="p">,</span><span class="w"> </span><span class="mh">0xAC</span><span class="p">,</span><span class="w"> </span><span class="mh">0x63</span><span class="p">,</span><span class="w"> </span><span class="mh">0x92</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6C</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF8</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2F</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD1</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1C</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD8</span><span class="p">,</span><span class="w"> </span><span class="mh">0x9F</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x67</span><span class="p">,</span><span class="w"> </span><span class="mh">0x17</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x58</span><span class="p">,</span><span class="w"> </span><span class="mh">0x29</span><span class="p">,</span><span class="w"> </span><span class="mh">0x52</span><span class="p">,</span><span class="w"> </span><span class="mh">0xE4</span><span class="p">,</span><span class="w"> </span><span class="mh">0xCB</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5D</span><span class="p">,</span><span class="w"> </span><span class="mh">0xA5</span><span class="p">,</span><span class="w"> </span><span class="mh">0x69</span><span class="p">,</span><span class="w"> </span><span class="mh">0xEE</span><span class="p">,</span><span class="w"> </span><span class="mh">0xFD</span><span class="p">,</span><span class="w"> </span><span class="mh">0x99</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6A</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4C</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0xF9</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1F</span><span class="p">,</span><span class="w"> </span><span class="mh">0xAA</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3C</span><span class="p">,</span><span class="w"> </span><span class="mh">0x9F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span><span class="w"> </span><span class="mh">0xBB</span><span class="p">,</span><span class="w"> </span><span class="mh">0x89</span><span class="p">,</span><span class="w"> </span><span class="mh">0x47</span><span class="p">,</span><span class="w"> </span><span class="mh">0x92</span><span class="p">,</span><span class="w"> </span><span class="mh">0x7F</span><span class="p">,</span><span class="w"> </span><span class="mh">0xED</span><span class="p">,</span><span class="w"> </span><span class="mh">0x86</span><span class="p">,</span><span class="w"> </span><span class="mh">0xED</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2E</span><span class="p">,</span><span class="w"> </span><span class="mh">0xDB</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x3A</span><span class="p">,</span><span class="w"> </span><span class="mh">0x26</span><span class="p">,</span><span class="w"> </span><span class="mh">0x78</span><span class="p">,</span><span class="w"> </span><span class="mh">0x51</span><span class="p">,</span><span class="w"> </span><span class="mh">0x84</span><span class="p">,</span><span class="w"> </span><span class="mh">0x87</span><span class="p">,</span><span class="w"> </span><span class="mh">0xB2</span><span class="p">,</span><span class="w"> </span><span class="mh">0x45</span><span class="p">,</span><span class="w"> </span><span class="mh">0xAB</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x95</span><span class="p">,</span><span class="w"> </span><span class="mh">0x9F</span><span class="p">,</span><span class="w"> </span><span class="mh">0xB5</span><span class="p">,</span><span class="w"> </span><span class="mh">0x54</span><span class="p">,</span><span class="w"> </span><span class="mh">0x54</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x0E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x57</span><span class="p">,</span><span class="w"> </span><span class="mh">0x48</span><span class="p">,</span><span class="w"> </span><span class="mh">0x07</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6C</span><span class="p">,</span><span class="w"> </span><span class="mh">0x7A</span><span class="p">,</span><span class="w"> </span><span class="mh">0xE9</span><span class="p">,</span><span class="w"> </span><span class="mh">0x52</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF9</span><span class="p">,</span><span class="w"> </span><span class="mh">0x7C</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x26</span><span class="p">,</span><span class="w"> </span><span class="mh">0x40</span><span class="p">,</span><span class="w"> </span><span class="mh">0x9E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x96</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3C</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x0F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x28</span><span class="p">,</span><span class="w"> </span><span class="mh">0x37</span><span class="p">,</span><span class="w"> </span><span class="mh">0x25</span><span class="p">,</span><span class="w"> </span><span class="mh">0xC2</span><span class="p">,</span><span class="w"> </span><span class="mh">0xCA</span><span class="p">,</span><span class="w"> </span><span class="mh">0xFE</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x27</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2B</span><span class="p">,</span><span class="w"> </span><span class="mh">0xED</span><span class="p">,</span><span class="w"> </span><span class="mh">0x89</span><span class="p">,</span><span class="w"> </span><span class="mh">0xDF</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x07</span><span class="p">,</span><span class="w"> </span><span class="mh">0x11</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x39</span><span class="p">,</span><span class="w"> </span><span class="mh">0x95</span><span class="p">,</span><span class="w"> </span><span class="mh">0x18</span><span class="p">,</span><span class="w"> </span><span class="mh">0x45</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x93</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5A</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0A</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD6</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x70</span><span class="p">,</span><span class="w"> </span><span class="mh">0x7B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x33</span><span class="p">,</span><span class="w"> </span><span class="mh">0xB4</span><span class="p">,</span><span class="w"> </span><span class="mh">0xDB</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x60</span><span class="p">,</span><span class="w"> </span><span class="mh">0xFC</span><span class="p">,</span><span class="w"> </span><span class="mh">0x44</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD5</span><span class="p">,</span><span class="w"> </span><span class="mh">0xCC</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2E</span><span class="p">,</span><span class="w"> </span><span class="mh">0xB4</span><span class="p">,</span><span class="w"> </span><span class="mh">0x57</span><span class="p">,</span><span class="w"> </span><span class="mh">0xAC</span><span class="p">,</span><span class="w"> </span><span class="mh">0xDD</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF5</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5C</span><span class="p">,</span><span class="w"> </span><span class="mh">0x8F</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF8</span><span class="p">,</span><span class="w"> </span><span class="mh">0x07</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6A</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="cm">/*一机一密方式下使用的数据*/</span>
+<span class="k">static</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="n">EfuseMapBinUniqueKey</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="mh">0xD8</span><span class="p">,</span><span class="w"> </span><span class="mh">0x07</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x27</span><span class="p">,</span><span class="w"> </span><span class="mh">0xAC</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6A</span><span class="p">,</span><span class="w"> </span><span class="mh">0x51</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x81</span><span class="p">,</span><span class="w"> </span><span class="mh">0x77</span><span class="p">,</span><span class="w"> </span><span class="mh">0x66</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0C</span><span class="p">,</span><span class="w"> </span><span class="mh">0x13</span><span class="p">,</span><span class="w"> </span><span class="mh">0x9D</span><span class="p">,</span><span class="w"> </span><span class="mh">0xFE</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF6</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x19</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x52</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0E</span><span class="p">,</span><span class="w"> </span><span class="mh">0xE3</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x13</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD3</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1D</span><span class="p">,</span><span class="w"> </span><span class="mh">0xAB</span><span class="p">,</span><span class="w"> </span><span class="mh">0x04</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF7</span><span class="p">,</span><span class="w"> </span><span class="mh">0x76</span><span class="p">,</span><span class="w"> </span><span class="mh">0x87</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2C</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0xF1</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5C</span><span class="p">,</span><span class="w"> </span><span class="mh">0xAD</span><span class="p">,</span><span class="w"> </span><span class="mh">0x74</span><span class="p">,</span><span class="w"> </span><span class="mh">0xA9</span><span class="p">,</span><span class="w"> </span><span class="mh">0xEC</span><span class="p">,</span><span class="w"> </span><span class="mh">0xB1</span><span class="p">,</span><span class="w"> </span><span class="mh">0x69</span><span class="p">,</span><span class="w"> </span><span class="mh">0xCF</span><span class="p">,</span><span class="w"> </span><span class="mh">0xDA</span><span class="p">,</span><span class="w"> </span><span class="mh">0x27</span><span class="p">,</span><span class="w"> </span><span class="mh">0x8D</span><span class="p">,</span><span class="w"> </span><span class="mh">0x22</span><span class="p">,</span><span class="w"> </span><span class="mh">0xBF</span><span class="p">,</span><span class="w"> </span><span class="mh">0xA2</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0xCE</span><span class="p">,</span><span class="w"> </span><span class="mh">0x25</span><span class="p">,</span><span class="w"> </span><span class="mh">0xE4</span><span class="p">,</span><span class="w"> </span><span class="mh">0x88</span><span class="p">,</span><span class="w"> </span><span class="mh">0xB8</span><span class="p">,</span><span class="w"> </span><span class="mh">0x63</span><span class="p">,</span><span class="w"> </span><span class="mh">0x86</span><span class="p">,</span><span class="w"> </span><span class="mh">0x51</span><span class="p">,</span><span class="w"> </span><span class="mh">0xB2</span><span class="p">,</span><span class="w"> </span><span class="mh">0x41</span><span class="p">,</span><span class="w"> </span><span class="mh">0x98</span><span class="p">,</span><span class="w"> </span><span class="mh">0xE3</span><span class="p">,</span><span class="w"> </span><span class="mh">0x28</span><span class="p">,</span><span class="w"> </span><span class="mh">0x9F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x07</span><span class="p">,</span><span class="w"> </span><span class="mh">0x16</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x2C</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF4</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD0</span><span class="p">,</span><span class="w"> </span><span class="mh">0x25</span><span class="p">,</span><span class="w"> </span><span class="mh">0x7B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2D</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x49</span><span class="p">,</span><span class="w"> </span><span class="mh">0x82</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2A</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD2</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD1</span><span class="p">,</span><span class="w"> </span><span class="mh">0x48</span><span class="p">,</span><span class="w"> </span><span class="mh">0xBD</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x25</span><span class="p">,</span><span class="w"> </span><span class="mh">0xC0</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD4</span><span class="p">,</span><span class="w"> </span><span class="mh">0xA8</span><span class="p">,</span><span class="w"> </span><span class="mh">0xC6</span><span class="p">,</span><span class="w"> </span><span class="mh">0x55</span><span class="p">,</span><span class="w"> </span><span class="mh">0x18</span><span class="p">,</span><span class="w"> </span><span class="mh">0x8E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x48</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2D</span><span class="p">,</span><span class="w"> </span><span class="mh">0x69</span><span class="p">,</span><span class="w"> </span><span class="mh">0xE1</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF8</span><span class="p">,</span><span class="w"> </span><span class="mh">0x75</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5A</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD4</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x61</span><span class="p">,</span><span class="w"> </span><span class="mh">0x16</span><span class="p">,</span><span class="w"> </span><span class="mh">0x53</span><span class="p">,</span><span class="w"> </span><span class="mh">0xDE</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF8</span><span class="p">,</span><span class="w"> </span><span class="mh">0xAC</span><span class="p">,</span><span class="w"> </span><span class="mh">0x63</span><span class="p">,</span><span class="w"> </span><span class="mh">0x92</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6C</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF8</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2F</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD1</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1C</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD8</span><span class="p">,</span><span class="w"> </span><span class="mh">0x9F</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x67</span><span class="p">,</span><span class="w"> </span><span class="mh">0x17</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x58</span><span class="p">,</span><span class="w"> </span><span class="mh">0x29</span><span class="p">,</span><span class="w"> </span><span class="mh">0x52</span><span class="p">,</span><span class="w"> </span><span class="mh">0xE4</span><span class="p">,</span><span class="w"> </span><span class="mh">0xCB</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5D</span><span class="p">,</span><span class="w"> </span><span class="mh">0xA5</span><span class="p">,</span><span class="w"> </span><span class="mh">0x69</span><span class="p">,</span><span class="w"> </span><span class="mh">0xEE</span><span class="p">,</span><span class="w"> </span><span class="mh">0xFD</span><span class="p">,</span><span class="w"> </span><span class="mh">0x99</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6A</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4C</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x29</span><span class="p">,</span><span class="w"> </span><span class="mh">0x54</span><span class="p">,</span><span class="w"> </span><span class="mh">0xBF</span><span class="p">,</span><span class="w"> </span><span class="mh">0x64</span><span class="p">,</span><span class="w"> </span><span class="mh">0x8C</span><span class="p">,</span><span class="w"> </span><span class="mh">0x92</span><span class="p">,</span><span class="w"> </span><span class="mh">0x65</span><span class="p">,</span><span class="w"> </span><span class="mh">0x48</span><span class="p">,</span><span class="w"> </span><span class="mh">0x34</span><span class="p">,</span><span class="w"> </span><span class="mh">0x25</span><span class="p">,</span><span class="w"> </span><span class="mh">0xBB</span><span class="p">,</span><span class="w"> </span><span class="mh">0xB4</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x7E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x82</span><span class="p">,</span><span class="w"> </span><span class="mh">0x7A</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0xD2</span><span class="p">,</span><span class="w"> </span><span class="mh">0x57</span><span class="p">,</span><span class="w"> </span><span class="mh">0xDF</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF3</span><span class="p">,</span><span class="w"> </span><span class="mh">0x48</span><span class="p">,</span><span class="w"> </span><span class="mh">0xCE</span><span class="p">,</span><span class="w"> </span><span class="mh">0x74</span><span class="p">,</span><span class="w"> </span><span class="mh">0xDA</span><span class="p">,</span><span class="w"> </span><span class="mh">0x27</span><span class="p">,</span><span class="w"> </span><span class="mh">0xDC</span><span class="p">,</span><span class="w"> </span><span class="mh">0xDB</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD2</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0D</span><span class="p">,</span><span class="w"> </span><span class="mh">0x01</span><span class="p">,</span><span class="w"> </span><span class="mh">0x44</span><span class="p">,</span><span class="w"> </span><span class="mh">0x23</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x1B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x7C</span><span class="p">,</span><span class="w"> </span><span class="mh">0xAF</span><span class="p">,</span><span class="w"> </span><span class="mh">0x38</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD7</span><span class="p">,</span><span class="w"> </span><span class="mh">0x80</span><span class="p">,</span><span class="w"> </span><span class="mh">0x53</span><span class="p">,</span><span class="w"> </span><span class="mh">0x2E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x5D</span><span class="p">,</span><span class="w"> </span><span class="mh">0x26</span><span class="p">,</span><span class="w"> </span><span class="mh">0x99</span><span class="p">,</span><span class="w"> </span><span class="mh">0xB9</span><span class="p">,</span><span class="w"> </span><span class="mh">0x00</span><span class="p">,</span><span class="w"> </span><span class="mh">0x9A</span><span class="p">,</span><span class="w"> </span><span class="mh">0xBB</span><span class="p">,</span><span class="w"> </span><span class="mh">0x88</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x34</span><span class="p">,</span><span class="w"> </span><span class="mh">0x63</span><span class="p">,</span><span class="w"> </span><span class="mh">0xBA</span><span class="p">,</span><span class="w"> </span><span class="mh">0xE3</span><span class="p">,</span><span class="w"> </span><span class="mh">0x8F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x10</span><span class="p">,</span><span class="w"> </span><span class="mh">0xA4</span><span class="p">,</span><span class="w"> </span><span class="mh">0x8D</span><span class="p">,</span><span class="w"> </span><span class="mh">0x89</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD9</span><span class="p">,</span><span class="w"> </span><span class="mh">0x88</span><span class="p">,</span><span class="w"> </span><span class="mh">0x54</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x09</span><span class="p">,</span><span class="w"> </span><span class="mh">0x42</span><span class="p">,</span><span class="w"> </span><span class="mh">0x97</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x4B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x7C</span><span class="p">,</span><span class="w"> </span><span class="mh">0xA0</span><span class="p">,</span><span class="w"> </span><span class="mh">0xAA</span><span class="p">,</span><span class="w"> </span><span class="mh">0xBD</span><span class="p">,</span><span class="w"> </span><span class="mh">0x64</span><span class="p">,</span><span class="w"> </span><span class="mh">0x06</span><span class="p">,</span><span class="w"> </span><span class="mh">0x34</span><span class="p">,</span><span class="w"> </span><span class="mh">0xEE</span><span class="p">,</span><span class="w"> </span><span class="mh">0x17</span><span class="p">,</span><span class="w"> </span><span class="mh">0xA8</span><span class="p">,</span><span class="w"> </span><span class="mh">0x8B</span><span class="p">,</span><span class="w"> </span><span class="mh">0x51</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0D</span><span class="p">,</span><span class="w"> </span><span class="mh">0xBA</span><span class="p">,</span><span class="w"> </span><span class="mh">0x3D</span><span class="p">,</span>
+<span class="w">        </span><span class="mh">0x18</span><span class="p">,</span><span class="w"> </span><span class="mh">0x6F</span><span class="p">,</span><span class="w"> </span><span class="mh">0x90</span><span class="p">,</span><span class="w"> </span><span class="mh">0xEB</span><span class="p">,</span><span class="w"> </span><span class="mh">0x9D</span><span class="p">,</span><span class="w"> </span><span class="mh">0xD5</span><span class="p">,</span><span class="w"> </span><span class="mh">0xB7</span><span class="p">,</span><span class="w"> </span><span class="mh">0xF3</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1E</span><span class="p">,</span><span class="w"> </span><span class="mh">0x17</span><span class="p">,</span><span class="w"> </span><span class="mh">0xE6</span><span class="p">,</span><span class="w"> </span><span class="mh">0xB5</span><span class="p">,</span><span class="w"> </span><span class="mh">0x71</span><span class="p">,</span><span class="w"> </span><span class="mh">0x90</span><span class="p">,</span><span class="w"> </span><span class="mh">0x81</span><span class="p">,</span><span class="w"> </span><span class="mh">0x1A</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>基于此sample使用非一机一密方式进行provision调试时，J6B Base Evm板子可以使用以下命令组合。</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>prov_getlifecycle<span class="w">      </span><span class="c1"># 获取当前lifecycle，当前lifecycle应该是0</span>
+prov_setmode<span class="w"> </span><span class="m">0</span><span class="w">         </span><span class="c1"># 设置当前为debug模式</span>
+prov_startprov<span class="w"> </span><span class="m">0</span><span class="w">       </span><span class="c1"># 准备使用非一机一密方式进行provision</span>
+prov_confirmstartprov<span class="w">  </span><span class="c1"># 执行完prov_startprov指令后，需要再执行此指令确认进行provision</span>
+prov_getlifecycle<span class="w">      </span><span class="c1"># 获取当前lifecycle，当前lifecycle应该是4</span>
+prov_keepautosense<span class="w">     </span><span class="c1"># debug模式下保持reboot后之前的eFuse操作依旧生效</span>
+mcureboot<span class="w">              </span><span class="c1"># reboot</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>基于此sample使用一机一密方式进行provision调试时，J6B Base Evm板子可以使用以下命令组合。</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>prov_getlifecycle<span class="w">      </span><span class="c1"># 获取当前lifecycle，当前lifecycle应该是0</span>
+prov_setmode<span class="w"> </span><span class="m">0</span><span class="w">         </span><span class="c1"># 设置当前为debug模式</span>
+prov_startprov<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="c1"># 准备使用一机一密方式进行provision</span>
+prov_confirmstartprov<span class="w">  </span><span class="c1"># 执行完prov_startprov指令后，需要再执行此指令确认进行provision</span>
+prov_getlifecycle<span class="w">      </span><span class="c1"># 获取当前lifecycle，当前lifecycle应该是4</span>
+prov_keepautosense<span class="w">     </span><span class="c1"># debug模式下保持reboot后之前的eFuse操作依旧生效</span>
+mcureboot<span class="w">              </span><span class="c1"># reboot</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>基于此sample使用非一机一密方式进行正式provision时，J6B Base Evm板子可以使用以下命令组合。</p></li>
+</ul>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>正式provision会烧写eFuse硬件，不可恢复，请确保使用的eFuse map数据正确。</p>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>prov_getlifecycle<span class="w">      </span><span class="c1"># 获取当前lifecycle，当前lifecycle应该是0</span>
+prov_setmode<span class="w"> </span><span class="m">1</span><span class="w">         </span><span class="c1"># 设置当前为normal模式</span>
+prov_startprov<span class="w"> </span><span class="m">0</span><span class="w">       </span><span class="c1"># 准备使用非一机一密方式进行provision</span>
+prov_confirmstartprov<span class="w">  </span><span class="c1"># 执行完prov_startprov指令后，需要再执行此指令确认进行provision</span>
+prov_getlifecycle<span class="w">      </span><span class="c1"># 获取当前lifecycle，当前lifecycle应该是4</span>
+mcureboot<span class="w">              </span><span class="c1"># reboot</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>基于此sample使用一机一密方式进行正式provision时，J6B Base Evm板子可以使用以下命令组合。</p></li>
+</ul>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>正式provision会烧写eFuse硬件，不可恢复，请确保使用的eFuse map数据正确。</p>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>prov_getlifecycle<span class="w">      </span><span class="c1"># 获取当前lifecycle，当前lifecycle应该是0</span>
+prov_setmode<span class="w"> </span><span class="m">1</span><span class="w">         </span><span class="c1"># 设置当前为normal模式</span>
+prov_startprov<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="c1"># 准备使用非一机一密方式进行provision</span>
+prov_confirmstartprov<span class="w">  </span><span class="c1"># 执行完prov_startprov指令后，需要再执行此指令确认进行provision</span>
+prov_getlifecycle<span class="w">      </span><span class="c1"># 获取当前lifecycle，当前lifecycle应该是4</span>
+mcureboot<span class="w">              </span><span class="c1"># reboot</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>基于此sample使用非一机一密方式进行provision调试时，J6B Plus Evm板子可以使用以下命令组合。</p></li>
+</ul>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>J6B Plus Evm板子的eFuse需要使用GPIO进行上下电，因此在provision前后需要使用 <cite>prov_eFusepwron</cite> 、 <cite>prov_eFusepwroff</cite> 命令给eFuse上下电。</p>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>prov_getlifecycle<span class="w">      </span><span class="c1"># 获取当前lifecycle，当前lifecycle应该是0</span>
+prov_setmode<span class="w"> </span><span class="m">0</span><span class="w">         </span><span class="c1"># 设置当前为debug模式</span>
+prov_eFusepwron<span class="w">        </span><span class="c1"># 给eFuse上电</span>
+prov_startprov<span class="w"> </span><span class="m">0</span><span class="w">       </span><span class="c1"># 准备使用非一机一密方式进行provision</span>
+prov_confirmstartprov<span class="w">  </span><span class="c1"># 执行完prov_startprov指令后，需要再执行此指令确认进行provision</span>
+prov_getlifecycle<span class="w">      </span><span class="c1"># 获取当前lifecycle，当前lifecycle应该是4</span>
+prov_eFusepwroff<span class="w">       </span><span class="c1"># 给eFuse下电</span>
+prov_keepautosense<span class="w">     </span><span class="c1"># debug模式下保持reboot后之前的eFuse操作依旧生效</span>
+mcureboot<span class="w">              </span><span class="c1"># reboot</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>基于此sample使用一机一密方式进行provision调试时，J6B Plus Evm板子可以使用以下命令组合。</p></li>
+</ul>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>J6B Plus Evm板子的eFuse需要使用GPIO进行上下电，因此在provision前后需要使用 <cite>prov_eFusepwron</cite> 、 <cite>prov_eFusepwroff</cite> 命令给eFuse上下电。</p>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>prov_getlifecycle<span class="w">      </span><span class="c1"># 获取当前lifecycle，当前lifecycle应该是0</span>
+prov_setmode<span class="w"> </span><span class="m">0</span><span class="w">         </span><span class="c1"># 设置当前为debug模式</span>
+prov_eFusepwron<span class="w">        </span><span class="c1"># 给eFuse上电</span>
+prov_startprov<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="c1"># 准备使用一机一密方式进行provision</span>
+prov_confirmstartprov<span class="w">  </span><span class="c1"># 执行完prov_startprov指令后，需要再执行此指令确认进行provision</span>
+prov_getlifecycle<span class="w">      </span><span class="c1"># 获取当前lifecycle，当前lifecycle应该是4</span>
+prov_eFusepwroff<span class="w">       </span><span class="c1"># 给eFuse下电</span>
+prov_keepautosense<span class="w">     </span><span class="c1"># debug模式下保持reboot后之前的eFuse操作依旧生效</span>
+mcureboot<span class="w">              </span><span class="c1"># reboot</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>基于此sample使用非一机一密方式进行正式provision时，J6B Plus Evm板子可以使用以下命令组合。</p></li>
+</ul>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>J6B Plus Evm板子的eFuse需要使用GPIO进行上下电，因此在provision前后需要使用 <cite>prov_eFusepwron</cite> 、 <cite>prov_eFusepwroff</cite> 命令给eFuse上下电。正式provision会烧写eFuse硬件，不可恢复，请确保使用的eFuse map数据正确。</p>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>prov_getlifecycle<span class="w">      </span><span class="c1"># 获取当前lifecycle，当前lifecycle应该是0</span>
+prov_setmode<span class="w"> </span><span class="m">1</span><span class="w">         </span><span class="c1"># 设置当前为normal模式</span>
+prov_eFusepwron<span class="w">        </span><span class="c1"># 给eFuse上电</span>
+prov_startprov<span class="w"> </span><span class="m">0</span><span class="w">       </span><span class="c1"># 准备使用非一机一密方式进行provision</span>
+prov_confirmstartprov<span class="w">  </span><span class="c1"># 执行完prov_startprov指令后，需要再执行此指令确认进行provision</span>
+prov_eFusepwroff<span class="w">       </span><span class="c1"># 给eFuse下电</span>
+prov_getlifecycle<span class="w">      </span><span class="c1"># 获取当前lifecycle，当前lifecycle应该是4</span>
+mcureboot<span class="w">              </span><span class="c1"># reboot</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>基于此sample使用一机一密方式进行正式provision时，J6B Plus Evm板子可以使用以下命令组合。</p></li>
+</ul>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>J6B Plus Evm板子的eFuse需要使用GPIO进行上下电，因此在provision前后需要使用 <cite>prov_eFusepwron</cite> 、 <cite>prov_eFusepwroff</cite> 命令给eFuse上下电。正式provision会烧写eFuse硬件，不可恢复，请确保使用的eFuse map数据正确。</p>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>prov_getlifecycle<span class="w">      </span><span class="c1"># 获取当前lifecycle，当前lifecycle应该是0</span>
+prov_setmode<span class="w"> </span><span class="m">1</span><span class="w">         </span><span class="c1"># 设置当前为normal模式</span>
+prov_eFusepwron<span class="w">        </span><span class="c1"># 给eFuse上电</span>
+prov_startprov<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="c1"># 准备使用非一机一密方式进行provision</span>
+prov_confirmstartprov<span class="w">  </span><span class="c1"># 执行完prov_startprov指令后，需要再执行此指令确认进行provision</span>
+prov_eFusepwroff<span class="w">       </span><span class="c1"># 给eFuse下电</span>
+prov_getlifecycle<span class="w">      </span><span class="c1"># 获取当前lifecycle，当前lifecycle应该是4</span>
+mcureboot<span class="w">              </span><span class="c1"># reboot</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>如果板端有recovery分区，provision功能要求板端已成功烧写A/B/R三个分区的镜像，否则provision功能可能会有异常。如果板端没有recovery分区，provision功能要求板端已成功烧写A/B两个分区的镜像，否则provision功能可能会有异常。</p></li>
+<li><p>当前provision功能使用分区名查找各分区参数，如果分区名有改动，需要修改以下宏。代码路径： <code class="docutils literal notranslate"><span class="pre">Service/Provision/inc/Provision.h</span></code>。</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define XSPI_IVT_NAME               ((uint8 *)"fpt")</span>
+<span class="cp">#define XSPI_HSM_A_NAME             ((uint8 *)"HSM_FW_a")</span>
+<span class="cp">#define XSPI_HSM_B_NAME             ((uint8 *)"HSM_FW_b")</span>
+<span class="cp">#define XSPI_KEYIMAGE_A_NAME        ((uint8 *)"keyimage_a")</span>
+<span class="cp">#define XSPI_KEYIMAGE_B_NAME        ((uint8 *)"keyimage_b")</span>
+<span class="cp">#define XSPI_SBL_A_NAME             ((uint8 *)"SBL_a")</span>
+<span class="cp">#define XSPI_SBL_B_NAME             ((uint8 *)"SBL_b")</span>
+<span class="cp">#define XSPI_SPL_A_NAME             ((uint8 *)"spl_a")</span>
+<span class="cp">#define XSPI_SPL_B_NAME             ((uint8 *)"spl_b")</span>
+<span class="cp">#define XSPI_MCU_A_NAME             ((uint8 *)"MCU_a")</span>
+<span class="cp">#define XSPI_MCU_B_NAME             ((uint8 *)"MCU_b")</span>
+<span class="cp">#define XSPI_RECOVERY_NAME          ((uint8 *)"recovery")</span>
+</pre></div>
+</div>
+</section>
+<section id="efuse">
+<span id="section-efusepwr"></span><h3 id="efuse"><span class="section-number">1.16.3.6. </span>eFuse电源控制<a class="headerlink" href="#efuse" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>在使用该sample进行provision操作时，由于过程中涉及eFuse的烧写，必须确保eFuse模块已稳定上电。请客户根据具体的板级电气设计，提前拉高相应的eFuse电源使能管脚，
+并按照需求增加必要的上电延时，确保eFuse电源达到稳定状态后再执行后续操作。</p></li>
+<li><p>在此sample中，J6B Plus Evm使用扩展IO控制eFuse上下电，即下述宏。用户需要根据自己实现的硬件设计确认具体的IO。同时在此sample中，实现了Sam_OperateIO函数，用于控制GPIO状态。这个接口属于实现示例，用户需要根据实现情况参考此函数进行适配。
+如果使用的是J6 MCU的GPIO，可以调用Dio_WriteChannel接口控制GPIO输出电平；如果使用的是扩展GPIO，需要参考TCA9539_WriteChannel实现扩展GPIO的控制驱动。</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/*The GPIO number controls the eFuse power sequencing.It must be adapted to the actual hardware configuration.*/</span>
+
+<span class="cp">#define SAM_EFUSE_POWER_IO    (75U)</span>
+
+<span class="cm">/*</span>
+<span class="cm">This function is a sample implementation.</span>
+<span class="cm">If controlling the eFuse power via the MCU's GPIO, the correct pin ID (PinId) must be provided</span>
+<span class="cm">according to the actual hardware configuration. If using expanded GPIO to control the eFuse power,</span>
+<span class="cm">the expanded GPIO driver adaptation must be implemented independently.</span>
+<span class="cm">*/</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Sam_OperateIO</span><span class="p">(</span><span class="n">uint32</span><span class="w"> </span><span class="n">PinId</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="n">Level</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="n">RetVal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">E_NOT_OK</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Level</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">STD_LOW</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">Level</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">STD_HIGH</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">PinId</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">J6_GPIO_MCU_CHANNEL_NUM</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">J6_GPIO_AON_CHANNEL_NUM</span><span class="p">)</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                        </span><span class="c1">// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01</span>
+<span class="w">                        </span><span class="n">Dio_WriteChannel</span><span class="p">(</span><span class="n">PinId</span><span class="p">,</span><span class="w"> </span><span class="n">Level</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">RetVal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">E_OK</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">PinId</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">J6_GPIO_MCU_CHANNEL_NUM</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">J6_GPIO_AON_CHANNEL_NUM</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">TCA9539_CHANNEL_NUM</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">uint8</span><span class="p">)</span><span class="n">TCA9539_DEVICE_MAX</span><span class="p">)</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                        </span><span class="cm">/*If using expanded GPIO to control the eFuse power, the expanded GPIO driver adaptation must be implemented independently.*/</span>
+<span class="w">                        </span><span class="n">PinId</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">J6_GPIO_MCU_CHANNEL_NUM</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">J6_GPIO_AON_CHANNEL_NUM</span><span class="p">;</span>
+<span class="w">                        </span><span class="c1">// coverity[misra_c_2012_rule_10_5_violation:SUPPRESS], ## violation reason SYSSW_V_10.5_01</span>
+<span class="w">                        </span><span class="c1">// coverity[misra_c_2012_rule_10_8_violation:SUPPRESS], ## violation reason SYSSW_V_10.8_01</span>
+<span class="w">                        </span><span class="n">TCA9539_DEVICE</span><span class="w"> </span><span class="n">DeviceId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">TCA9539_DEVICE</span><span class="p">)(</span><span class="n">PinId</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">16U</span><span class="p">);</span>
+<span class="w">                        </span><span class="c1">// coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_01</span>
+<span class="w">                        </span><span class="n">uint8</span><span class="w"> </span><span class="n">TCA9539_PinId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PinId</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">16U</span><span class="p">;</span>
+<span class="w">                        </span><span class="n">RetVal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TCA9539_WriteChannel</span><span class="p">(</span><span class="n">DeviceId</span><span class="p">,</span><span class="w"> </span><span class="n">TCA9539_PinId</span><span class="p">,</span><span class="w"> </span><span class="n">Level</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="k">else</span>
+<span class="w">                </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">RetVal</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">E_NOT_OK</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">RetVal</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>在此sample中，控制eFuse上电后，delay 5ms后便认为硬件完成上电；控制eFuse下电后，delay 5ms后便认为硬件完成下电。</p></li>
+</ul>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>在实际量产中不推荐使用delay固定时长的方案，推荐使用ADC等方式检查硬件是否真正完成上下电。在确认硬件真正完成上下电后再执行后续流程。</p>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/*</span>
+<span class="cm">Power-on/off delay time.</span>
+<span class="cm">Due to hardware characteristics, a delay is required after operating the GPIO</span>
+<span class="cm">for power switching to ensure the power state transition is fully completed.</span>
+<span class="cm">This waiting period must be adjusted according to the actual hardware.</span>
+<span class="cm">It is recommended to use hardware such as ADC to verify power state completion, rather than relying solely on a fixed delay.</span>
+<span class="cm">*/</span>
+<span class="cp">#define SAM_EFUSE_PWROP_DELAY (5*1000U)</span><span class="cm">/*5000us*/</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>在此sample中，对于J6B Plus Evm硬件使用 <code class="docutils literal notranslate"><span class="pre">prov_eFusepwron</span></code> 、 <code class="docutils literal notranslate"><span class="pre">prov_eFusepwroff</span></code> 实现eFuse上下电。在 <code class="docutils literal notranslate"><span class="pre">prov_startprov</span></code> 和 <code class="docutils literal notranslate"><span class="pre">prov_confirmstartprov</span></code> 命令里检查是否运行过 <code class="docutils literal notranslate"><span class="pre">prov_eFusepwron</span></code> ，只有运行过 <code class="docutils literal notranslate"><span class="pre">prov_eFusepwron</span></code> ，才允许继续provision。通过这种方式确保provision开始前eFuse已正确上电。用户也可以使用状态机等其他方案实现此逻辑。</p></li>
+</ul>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>Provision运行前后需要确保eFuse供电状态正常，在确认硬件真正完成上下电后再执行后续流程。Provision和eFuse上下电示意：</p>
+</div>
+<img alt="" class="align-center" src="../../_images/efuse_on_off_flow.png"/>
+<ul class="simple">
+<li><p>J6B支持从acore侧或MCU侧执行provision操作，但二者只能选其一，不允许同时从acore和MCU侧进行provision。</p></li>
+</ul>
+</section>
+</section>
+<section id="id14">
+<h2 id="id14"><span class="section-number">1.16.4. </span>更多<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h2>
+<p>此sample中MCU侧将功能放到了当前系统中Core0_OsTask_BswBg_10ms中。如果不使用此sample功能，可以删除对应的函数。</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TASK</span><span class="p">(</span><span class="n">Core0_OsTask_BswBg_10ms</span><span class="p">)</span><span class="c1">//may not 10ms scheduling</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="c1">//省略其他无关函数</span>
+<span class="w">        </span><span class="c1">//以下内容实现此Sample功能。可以根据实际需求进行修改。如果不用此功能也可以删掉。</span>
+<span class="w">        </span><span class="cp">#if (defined(HORIZON_PROVISION_ENABLE) &amp;&amp; (STD_ON == HORIZON_PROVISION_ENABLE))</span>
+<span class="w">        </span><span class="n">Sam_ProvImageEfuse</span><span class="p">();</span>
+<span class="w">        </span><span class="cp">#ifdef MULTI_ACCESS_FLASH</span>
+<span class="w">        </span><span class="n">MemAcc_MainFunction</span><span class="p">();</span>
+<span class="w">        </span><span class="cp">#else</span>
+<span class="w">        </span><span class="k">while</span><span class="p">(</span><span class="n">MEMIF_IDLE</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">Fls_GetStatus</span><span class="p">())</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Fls_MainFunction</span><span class="p">();</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="cp">#endif</span>
+<span class="w">        </span><span class="cp">#endif</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="sample_doc_platform_samples_mcu_crypto_keystore_sample.html" title="1.15. Crypto Keystore Sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.15. </span>Crypto Keystore Sample </span>
+              </div>
+            </a>
+          
+          
+            <a href="sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html" title="1.17. Store HSM log to flash Sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.17. </span>Store HSM log to flash Sample </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

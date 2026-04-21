@@ -1,0 +1,88 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.os_services.libjson/0.4.0.03063T202511271306L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1247",
+      "digestSHA512": "+ztqOqw7EKE0EdMJea8PZIcftZWWEZuB7/f+vo/X6XmztlRdnN9/N9ZgWMryqHisuJY/Xx5Bhdzg8/QEM6+hoA=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.os_services.libjson/0.4.0.03063T202511271306L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "297",
+      "digestSHA512": "SneMijCHzf+r3JjjtKm7qY7QcMaPfbYS7G+4r8IMbamYpeoDX8QFGd+Y19eFRQFos0tvjz/oeF9sgo6KMLZb6Q=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libjson.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "138096",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "OB3trKQvXoGX5mhujf9qPpi/x4qRclzavWfaXhm9mzAoofzIsVzIfydLYW7N06RZIk1G/11DwsQNBTOEKNF5qw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libjson.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "46952",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "lDVRzf013PWw6WFsZZfkWqxiBS5HEKhk4k87moR+xaxiGGiGQiVmhrzvL7o/sGkYDZTsbhBy4HFpiANaQrremw==",
+      "buildID": "870f977c22357165f72891df515ceb21",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libjson.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "147592",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "jSvcep3BOMwqTMzJi+hIHYdyouH3RENPKZiyh/CGiUMeUdobnWXS+veb0mBamyP8kfWnfNTwRXQ5DQR3EnolDQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libjson.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "52064",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "WncoWtzM+Vj93E5aRRdXnjIb0SnoRIAA20AHqZWsTjwIo6K5sBpZa30sDH+oAMhvtNODA0iN0hljEAYbauFtWg==",
+      "buildID": "93eaaeff0ed9ac279612868300940a5a",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/json.h",
+      "runtime": "false",
+      "size": "65787",
+      "digestSHA512": "ISXjXmmUUIV0TRJu1FYTPR4YU9J8ncLeHQyIapblVfilCxBueZMQrOOfbSU07E7rrPXYr+8kKbXBhDJVQzWQAw=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.os_services.libjson/0.4.0.03063T202511271306L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "5823",
+      "digestSHA512": "x9PiLqGPeBjVSdDlqKH4tf/EHeVs1oj7gjX7Jr9WYE8zaWLfrf9AEPHf3iO0vmkuSRa9XBo9zHIYQ17JeeYsbQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libjson.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "46872",
+      "linkto": "libjson.so.1",
+      "digestSHA512": "WMuMx7b6uu+Om8S6Z2WB2pYTq41PvB0FMZ7atr9JbDaPuD+H0VeujsAlMltYvA57q5htcJZXjJYXbTZamXqCzg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libjson.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "51984",
+      "linkto": "libjson.so.1",
+      "digestSHA512": "WMuMx7b6uu+Om8S6Z2WB2pYTq41PvB0FMZ7atr9JbDaPuD+H0VeujsAlMltYvA57q5htcJZXjJYXbTZamXqCzg=="
+    }
+  ]
+}

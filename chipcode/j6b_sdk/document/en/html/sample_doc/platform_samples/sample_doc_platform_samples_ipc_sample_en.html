@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.8. IPC Sample</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="1.9. high temperature sample" href="sample_doc_platform_samples_high_temperature_sample_en.html" />
+    <link rel="prev" title="1.7. vio full link sample" href="sample_doc_platform_samples_vio_full_link_sample_qnx_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#sample_doc/platform_samples/sample_doc_platform_samples_ipc_sample_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 1.8. IPC Sample </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Sample User Guide</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>Platform Sample</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Sample User Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. Platform Sample</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_sample_en.html" class="md-nav__link">1.1. camera sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_diag_sample_en.html" class="md-nav__link">1.2. camera diag sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_partial_good_and_recovery_sample_en.html" class="md-nav__link">1.3. camera partial good and recovery sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_sample_en.html" class="md-nav__link">1.4. gdc sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_correctness_sample_en.html" class="md-nav__link">1.5. gdc correctness sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_scenario_sample_qnx_en.html" class="md-nav__link">1.6. vio scenario sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_full_link_sample_qnx_en.html" class="md-nav__link">1.7. vio full link sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.8. IPC Sample </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.8. IPC Sample</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-ipc-sample-en--page-root" class="md-nav__link">1.8. IPC Sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">1.8.1. Overview</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#software-architecture-description" class="md-nav__link">1.8.1.1. Software Architecture Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#hardware-data-flow-description" class="md-nav__link">1.8.1.2. Hardware Data Flow Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#code-location-and-directory-structure" class="md-nav__link">1.8.1.3. Code Location and Directory Structure</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#acore-side-sample-code-location-and-directory-structure" class="md-nav__link">1.8.1.3.1. Acore-side Sample Code Location and Directory Structure</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu-side-sample-code-location-and-directory-structure" class="md-nav__link">1.8.1.3.2. MCU-side Sample Code Location and Directory Structure</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#api-flow-description" class="md-nav__link">1.8.1.4. API Flow Description</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#compilation" class="md-nav__link">1.8.2. Compilation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#compilation-environment" class="md-nav__link">1.8.2.1. Compilation Environment</a>
+        </li>
+        <li class="md-nav__item"><a href="#compilation-instructions" class="md-nav__link">1.8.2.2. Compilation Instructions</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#running-instructions" class="md-nav__link">1.8.3. Running Instructions</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#supported-platforms" class="md-nav__link">1.8.3.1. Supported Platforms</a>
+        </li>
+        <li class="md-nav__item"><a href="#hardware-environment-setup" class="md-nav__link">1.8.3.2. Hardware Environment Setup</a>
+        </li>
+        <li class="md-nav__item"><a href="#running-guide" class="md-nav__link">1.8.3.3. Running Guide</a>
+        </li>
+        <li class="md-nav__item"><a href="#running-parameter-description" class="md-nav__link">1.8.3.4. Running Parameter Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#running-result-description" class="md-nav__link">1.8.3.5. Running Result Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#notes" class="md-nav__link">1.8.3.6. Notes</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#more" class="md-nav__link">1.8.4. More</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#channel-configuration" class="md-nav__link">1.8.4.1. Channel Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#adding-channels" class="md-nav__link">1.8.4.2. Adding Channels</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#overview" class="md-nav__link">1.8.1. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#compilation" class="md-nav__link">1.8.2. Compilation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#running-instructions" class="md-nav__link">1.8.3. Running Instructions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#more" class="md-nav__link">1.8.4. More</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_high_temperature_sample_en.html" class="md-nav__link">1.9. high temperature sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_diagnose_sample_qnx_en.html" class="md-nav__link">1.10. Diagnose Sample (Acore)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_camsys_en.html" class="md-nav__link">1.11. 4V surround view quick launch sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_construction_sample_en.html" class="md-nav__link">1.12. mcu construction sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_provision_sample_en.html" class="md-nav__link">1.13. MCU Provision Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_store_hsmlog_to_flash_en.html" class="md-nav__link">1.14. Store HSM log to flash Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_crypto_keystore_sample_en.html" class="md-nav__link">1.15. Crypto Keystore Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_display_sample_qnx_en.html" class="md-nav__link">1.16. display sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_pym_sample_en.html" class="md-nav__link">1.17. pym sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_isp_sample_qnx_en.html" class="md-nav__link">1.18. ISP Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_decoder_sample_en.html" class="md-nav__link">1.19. Codec Decoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_encoder_sample_en.html" class="md-nav__link">1.20. Codec Encoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_hbmem_sample_qnx_en.html" class="md-nav__link">1.21. Hbmem Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_can_sample_qnx_en.html" class="md-nav__link">1.22. Can Transfer Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_timesync_sample_qnx_en.html" class="md-nav__link">1.23. timesync sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vdsp_sample_en.html" class="md-nav__link">1.24. VDSP sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_safetylib_sample_qnx_en.html" class="md-nav__link">1.25. MCU SafetyLib sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_chip_log_sample_qnx_en.html" class="md-nav__link">1.26. Chip Log Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_power_control_qnx_en.html" class="md-nav__link">1.27. Power Management Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypto_sample_qnx_en.html" class="md-nav__link">1.28. Crypto Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_cert_sample_qnx_en.html" class="md-nav__link">1.29. Cert Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_secure_storage_sample_qnx_en.html" class="md-nav__link">1.30. Secure Storage Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypted_file_sample_qnx_en.html" class="md-nav__link">1.31. Crypted File Sample</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-ipc-sample-en--page-root" class="md-nav__link">1.8. IPC Sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overview" class="md-nav__link">1.8.1. Overview</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#software-architecture-description" class="md-nav__link">1.8.1.1. Software Architecture Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#hardware-data-flow-description" class="md-nav__link">1.8.1.2. Hardware Data Flow Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#code-location-and-directory-structure" class="md-nav__link">1.8.1.3. Code Location and Directory Structure</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#acore-side-sample-code-location-and-directory-structure" class="md-nav__link">1.8.1.3.1. Acore-side Sample Code Location and Directory Structure</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu-side-sample-code-location-and-directory-structure" class="md-nav__link">1.8.1.3.2. MCU-side Sample Code Location and Directory Structure</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#api-flow-description" class="md-nav__link">1.8.1.4. API Flow Description</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#compilation" class="md-nav__link">1.8.2. Compilation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#compilation-environment" class="md-nav__link">1.8.2.1. Compilation Environment</a>
+        </li>
+        <li class="md-nav__item"><a href="#compilation-instructions" class="md-nav__link">1.8.2.2. Compilation Instructions</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#running-instructions" class="md-nav__link">1.8.3. Running Instructions</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#supported-platforms" class="md-nav__link">1.8.3.1. Supported Platforms</a>
+        </li>
+        <li class="md-nav__item"><a href="#hardware-environment-setup" class="md-nav__link">1.8.3.2. Hardware Environment Setup</a>
+        </li>
+        <li class="md-nav__item"><a href="#running-guide" class="md-nav__link">1.8.3.3. Running Guide</a>
+        </li>
+        <li class="md-nav__item"><a href="#running-parameter-description" class="md-nav__link">1.8.3.4. Running Parameter Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#running-result-description" class="md-nav__link">1.8.3.5. Running Result Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#notes" class="md-nav__link">1.8.3.6. Notes</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#more" class="md-nav__link">1.8.4. More</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#channel-configuration" class="md-nav__link">1.8.4.1. Channel Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#adding-channels" class="md-nav__link">1.8.4.2. Adding Channels</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="ipc-sample">
+<h1 id="sample-doc-platform-samples-sample-doc-platform-samples-ipc-sample-en--page-root"><span class="section-number">1.8. </span>IPC Sample<a class="headerlink" href="#sample-doc-platform-samples-sample-doc-platform-samples-ipc-sample-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="overview">
+<h2 id="overview"><span class="section-number">1.8.1. </span>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
+<p>This IPC Sample implements IPC (inter-process communication) between Acore and MCU, demonstrating the use of multiple IPC instances, channels, and threads.</p>
+<section id="software-architecture-description">
+<h3 id="software-architecture-description"><span class="section-number">1.8.1.1. </span>Software Architecture Description<a class="headerlink" href="#software-architecture-description" title="Link to this heading">¶</a></h3>
+<p>IPC Sample Software Architecture Between Acore and MCU</p>
+<img alt="" class="align-center" src="../../_images/sampleframeware_qnx.png"/>
+<p>In the sample software architecture diagram, Acore uses the libipcfhal interface for data transmission and reception, with the underlying layer based on the IPCF driver. The MCU directly uses the IPCF interface for transmission and reception. Since Acore has multiple IPC interfaces, they are distinguished as IPCFHAL, RPMSG, and IPCF, whereas the MCU has only one IPC interface, so IPCF is uniformly referred to as IPC in the MCU documentation.</p>
+</section>
+<section id="hardware-data-flow-description">
+<h3 id="hardware-data-flow-description"><span class="section-number">1.8.1.2. </span>Hardware Data Flow Description<a class="headerlink" href="#hardware-data-flow-description" title="Link to this heading">¶</a></h3>
+<p>Shared Memory Data Flow and Interrupt Signal Flow in the Sample</p>
+<img alt="" class="align-center" src="../../_images/sampledataflow.png"/>
+<p>In the sample, Acore and MCU exchange data via shared memory and use mailbox interrupts to notify each other.</p>
+</section>
+<section id="code-location-and-directory-structure">
+<h3 id="code-location-and-directory-structure"><span class="section-number">1.8.1.3. </span>Code Location and Directory Structure<a class="headerlink" href="#code-location-and-directory-structure" title="Link to this heading">¶</a></h3>
+<section id="acore-side-sample-code-location-and-directory-structure">
+<h4 id="acore-side-sample-code-location-and-directory-structure"><span class="section-number">1.8.1.3.1. </span>Acore-side Sample Code Location and Directory Structure<a class="headerlink" href="#acore-side-sample-code-location-and-directory-structure" title="Link to this heading">¶</a></h4>
+<p>Code Path</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#Sample source code path</span>
+test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/
+
+<span class="c1">#Sample output path</span>
+<span class="c1">#Board-side configuration file path</span>
+/app/sample/S83_Sample/S83E02_Communication/ipc_sample/testsuite/ipcfhal_sample_config.json
+
+<span class="c1">#Board-side executable file path</span>
+/app/sample/S83_Sample/S83E02_Communication/ipc_sample/bin/libipcf_hal_sample
+</pre></div>
+</div>
+<p>Directory Structure</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#Source directory structure (excluding compilation framework files such as Makefile, Kconfig, etc.)</span>
+./
+└──<span class="w"> </span>src
+<span class="w">        </span>├──<span class="w"> </span>ipcfhal_sample_config.json<span class="w"> </span><span class="c1">#Sample configuration file</span>
+<span class="w">        </span>├──<span class="w"> </span>libipcfhal_sample.cpp<span class="w"> </span><span class="c1">#Sample source code</span>
+</pre></div>
+</div>
+</section>
+<section id="mcu-side-sample-code-location-and-directory-structure">
+<h4 id="mcu-side-sample-code-location-and-directory-structure"><span class="section-number">1.8.1.3.2. </span>MCU-side Sample Code Location and Directory Structure<a class="headerlink" href="#mcu-side-sample-code-location-and-directory-structure" title="Link to this heading">¶</a></h4>
+<p>Code Path</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#Sample source code directory</span>
+mcu/samples/Ipc/Ipc_Sample
+</pre></div>
+</div>
+<p>Directory Structure</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#Source Code Directory Structure</span>
+.
+├──<span class="w"> </span>Ipc_Sample
+├──<span class="w"> </span>├──<span class="w"> </span>Ipc_Sample_J6X.c<span class="w"> </span><span class="c1">#Sample source code file</span>
+├──<span class="w"> </span>└──<span class="w"> </span>Ipc_Sample.h<span class="w"> </span><span class="c1">#Sample source code header file</span>
+└──<span class="w"> </span>SConscript<span class="w"> </span><span class="c1">#Sample compilation file</span>
+
+<span class="c1">#Configuration File Directory Structure</span>
+.
+├──<span class="w"> </span>inc
+├──<span class="w"> </span>├──<span class="w"> </span>Ipc_Cfg.h<span class="w"> </span><span class="c1">#Sample configuration header file</span>
+├──<span class="w"> </span>└──<span class="w"> </span>Ipc_PrivateCfg.h<span class="w"> </span><span class="c1">#Sample configuration header file</span>
+├──<span class="w"> </span>SConscript<span class="w"> </span><span class="c1">#Sample compilation file</span>
+└──<span class="w"> </span>src
+<span class="w">        </span>├──<span class="w"> </span>Ipc_Cfg.c<span class="w"> </span><span class="c1">#Sample configuration source file</span>
+<span class="w">        </span>└──<span class="w"> </span>Ipc_PrivateCfg.c<span class="w"> </span><span class="c1">#Sample configuration source file</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="api-flow-description">
+<h3 id="api-flow-description"><span class="section-number">1.8.1.4. </span>API Flow Description<a class="headerlink" href="#api-flow-description" title="Link to this heading">¶</a></h3>
+<p>API Sample Operation Flowchart Between Acore and MCU (IRQ Mode)</p>
+<img alt="" class="align-center" src="../../_images/sampleirqapij6b.png"/>
+<p>API Sample Operation Flowchart Between Acore and MCU (POLL Mode)</p>
+<img alt="" class="align-center" src="../../_images/samplepollapij6b.png"/>
+<p>After the Acore Sample completes the initialization of libipcfhal, it creates 4 sending threads and 4 receiving threads. Once the MCU receives the first frame, bidirectional communication with the Acore begins. For the MCU polling mode, the Sample uses instance7channel0 and instance7channel1 for bidirectional communication. For the MCU interrupt mode, instance8channel0 and instance8channel1 are used for bidirectional communication. By default, the Sample sends single packets of 1024 bytes at a 10 ms interval, and the Sample runs for 10 seconds.</p>
+</section>
+</section>
+<section id="compilation">
+<h2 id="compilation"><span class="section-number">1.8.2. </span>Compilation<a class="headerlink" href="#compilation" title="Link to this heading">¶</a></h2>
+<section id="compilation-environment">
+<h3 id="compilation-environment"><span class="section-number">1.8.2.1. </span>Compilation Environment<a class="headerlink" href="#compilation-environment" title="Link to this heading">¶</a></h3>
+<p>The Acore-side Sample compilation environment uses the build tools provided in the SDK. Please refer to: <a class="reference internal" href="../../j6_sysdev/build/j6_sysdev_build_qnx_en.html#build-environment-setup"><span class="std std-ref">Build Environment Setup</span></a>.</p>
+<p>The MCU-side compilation environment uses the greenhills tool.</p>
+</section>
+<section id="compilation-instructions">
+<h3 id="compilation-instructions"><span class="section-number">1.8.2.2. </span>Compilation Instructions<a class="headerlink" href="#compilation-instructions" title="Link to this heading">¶</a></h3>
+<p>Acore-side Compilation Commands</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#Compilation command. The lunch number can be selected according to the actual scenario</span>
+make<span class="w"> </span>lunch
+<span class="m">1</span>
+<span class="nb">source</span><span class="w"> </span>envsetup.sh
+bdm<span class="w"> </span>libipcfhal-sample
+</pre></div>
+</div>
+<p>MCU-side Compilation Commands</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#The Sample's operation depends on the specific OS scheduling. Please adapt the Sample to your OS environment according to your OS deployment before compiling and running.</span>
+<span class="c1">#When integrating the sample cases, place Ipc_SampleTestInit in the initialization section, Ipc_SampleSend in the 10ms task, and Ipc_SamplePoll in the 1ms task.</span>
+<span class="c1">#The current compilation method used by Horizon is:</span>
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>product<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>j6b
+</pre></div>
+</div>
+</section>
+</section>
+<section id="running-instructions">
+<h2 id="running-instructions"><span class="section-number">1.8.3. </span>Running Instructions<a class="headerlink" href="#running-instructions" title="Link to this heading">¶</a></h2>
+<section id="supported-platforms">
+<h3 id="supported-platforms"><span class="section-number">1.8.3.1. </span>Supported Platforms<a class="headerlink" href="#supported-platforms" title="Link to this heading">¶</a></h3>
+<p>J6B Evm</p>
+</section>
+<section id="hardware-environment-setup">
+<h3 id="hardware-environment-setup"><span class="section-number">1.8.3.2. </span>Hardware Environment Setup<a class="headerlink" href="#hardware-environment-setup" title="Link to this heading">¶</a></h3>
+<p>NA</p>
+</section>
+<section id="running-guide">
+<h3 id="running-guide"><span class="section-number">1.8.3.3. </span>Running Guide<a class="headerlink" href="#running-guide" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E02_Communication/ipc_sample/bin/libipcf_hal_sample
+</pre></div>
+</div>
+</section>
+<section id="running-parameter-description">
+<h3 id="running-parameter-description"><span class="section-number">1.8.3.4. </span>Running Parameter Description<a class="headerlink" href="#running-parameter-description" title="Link to this heading">¶</a></h3>
+<p>NA</p>
+</section>
+<section id="running-result-description">
+<h3 id="running-result-description"><span class="section-number">1.8.3.5. </span>Running Result Description<a class="headerlink" href="#running-result-description" title="Link to this heading">¶</a></h3>
+<p>Acore serial log during Sample operation</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:~#<span class="w"> </span>/app/sample/S83_Sample/S83E02_Communication/ipc_sample/bin/libipcf_hal_sample
+<span class="o">[</span>INFO<span class="o">][</span>hb_ipcf_hal.cpp:282<span class="o">]</span><span class="w"> </span><span class="o">[</span>channel<span class="o">]</span><span class="w"> </span>cpu2mcu_ins7ch0<span class="w"> </span><span class="o">[</span>ins<span class="o">]</span><span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">[</span>id<span class="o">]</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>init<span class="w"> </span>success.
+<span class="o">[</span>INFO<span class="o">][</span>hb_ipcf_hal.cpp:333<span class="o">]</span><span class="w"> </span><span class="o">[</span>channel<span class="o">]</span><span class="w"> </span>cpu2mcu_ins7ch0<span class="w"> </span><span class="o">[</span>ins<span class="o">]</span><span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">[</span>id<span class="o">]</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>config<span class="w"> </span>success.
+<span class="o">[</span>INFO<span class="o">][</span>hb_ipcf_hal.cpp:282<span class="o">]</span><span class="w"> </span><span class="o">[</span>channel<span class="o">]</span><span class="w"> </span>cpu2mcu_ins7ch1<span class="w"> </span><span class="o">[</span>ins<span class="o">]</span><span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">[</span>id<span class="o">]</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>init<span class="w"> </span>success.
+<span class="o">[</span>INFO<span class="o">][</span>hb_ipcf_hal.cpp:333<span class="o">]</span><span class="w"> </span><span class="o">[</span>channel<span class="o">]</span><span class="w"> </span>cpu2mcu_ins7ch1<span class="w"> </span><span class="o">[</span>ins<span class="o">]</span><span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">[</span>id<span class="o">]</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>config<span class="w"> </span>success.
+<span class="o">[</span>INFO<span class="o">][</span>hb_ipcf_hal.cpp:282<span class="o">]</span><span class="w"> </span><span class="o">[</span>channel<span class="o">]</span><span class="w"> </span>cpu2mcu_ins8ch0<span class="w"> </span><span class="o">[</span>ins<span class="o">]</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="o">[</span>id<span class="o">]</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>init<span class="w"> </span>success.
+<span class="o">[</span>INFO<span class="o">][</span>hb_ipcf_hal.cpp:333<span class="o">]</span><span class="w"> </span><span class="o">[</span>channel<span class="o">]</span><span class="w"> </span>cpu2mcu_ins8ch0<span class="w"> </span><span class="o">[</span>ins<span class="o">]</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="o">[</span>id<span class="o">]</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>config<span class="w"> </span>success.
+<span class="o">[</span>INFO<span class="o">][</span>hb_ipcf_hal.cpp:282<span class="o">]</span><span class="w"> </span><span class="o">[</span>channel<span class="o">]</span><span class="w"> </span>cpu2mcu_ins8ch1<span class="w"> </span><span class="o">[</span>ins<span class="o">]</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="o">[</span>id<span class="o">]</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>init<span class="w"> </span>success.
+<span class="o">[</span>INFO<span class="o">][</span>hb_ipcf_hal.cpp:333<span class="o">]</span><span class="w"> </span><span class="o">[</span>channel<span class="o">]</span><span class="w"> </span>cpu2mcu_ins8ch1<span class="w"> </span><span class="o">[</span>ins<span class="o">]</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="o">[</span>id<span class="o">]</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>config<span class="w"> </span>success.
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">100</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">100</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">100</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">100</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">100</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">100</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">100</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">100</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">100</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">100</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">100</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">100</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">200</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">200</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">200</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">200</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">200</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">200</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">200</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">200</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">200</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">200</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">200</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">200</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">300</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">300</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">300</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">300</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">300</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">300</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">300</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">300</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">300</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">300</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">300</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">300</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">400</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">400</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">400</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">400</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">400</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">400</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">400</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">400</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">400</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">400</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">400</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">400</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">500</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">500</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">500</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">500</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">500</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">500</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">500</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">500</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">500</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">500</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">500</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">500</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">600</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">600</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">600</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">600</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">600</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">600</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">600</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">600</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">600</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">600</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">600</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">600</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">700</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">700</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">700</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">700</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">700</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">700</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">700</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">700</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">700</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">700</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">700</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">700</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">800</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">800</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">800</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">800</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">800</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">800</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">800</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">800</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">800</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">800</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">800</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">800</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">900</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">900</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">900</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">     </span>TxCnt<span class="o">[</span><span class="m">900</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">  </span>-------
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">900</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">900</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">900</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">900</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">900</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">900</span><span class="o">]</span>
+<span class="w">        </span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span><span class="w">                             </span>-------<span class="w"> </span>RxCnt<span class="o">[</span><span class="m">900</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">900</span><span class="o">]</span>
+<span class="o">[</span>SampleEnd<span class="o">]</span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span>TxCnt<span class="o">[</span><span class="m">994</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span>
+<span class="o">[</span>SampleEnd<span class="o">]</span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span>RxCnt<span class="o">[</span><span class="m">995</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">995</span><span class="o">]</span>
+<span class="o">[</span>INFO<span class="o">][</span>hb_ipcf_hal.cpp:549<span class="o">]</span><span class="w"> </span><span class="o">[</span>channel<span class="o">]</span><span class="w"> </span>cpu2mcu_ins7ch0<span class="w"> </span><span class="o">[</span>ins<span class="o">]</span><span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">[</span>id<span class="o">]</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>deinit<span class="w"> </span>success.
+<span class="o">[</span>SampleEnd<span class="o">]</span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span>TxCnt<span class="o">[</span><span class="m">995</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span>
+<span class="o">[</span>SampleEnd<span class="o">]</span>Ins<span class="o">[</span><span class="m">7</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span>RxCnt<span class="o">[</span><span class="m">996</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">996</span><span class="o">]</span>
+<span class="o">[</span>INFO<span class="o">][</span>hb_ipcf_hal.cpp:549<span class="o">]</span><span class="w"> </span><span class="o">[</span>channel<span class="o">]</span><span class="w"> </span>cpu2mcu_ins7ch1<span class="w"> </span><span class="o">[</span>ins<span class="o">]</span><span class="w"> </span><span class="m">7</span><span class="w"> </span><span class="o">[</span>id<span class="o">]</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>deinit<span class="w"> </span>success.
+<span class="o">[</span>SampleEnd<span class="o">]</span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span>TxCnt<span class="o">[</span><span class="m">996</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span>
+<span class="o">[</span>SampleEnd<span class="o">]</span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">0</span><span class="o">]</span>RxCnt<span class="o">[</span><span class="m">997</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">997</span><span class="o">]</span>
+<span class="o">[</span>INFO<span class="o">][</span>hb_ipcf_hal.cpp:549<span class="o">]</span><span class="w"> </span><span class="o">[</span>channel<span class="o">]</span><span class="w"> </span>cpu2mcu_ins8ch0<span class="w"> </span><span class="o">[</span>ins<span class="o">]</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="o">[</span>id<span class="o">]</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>deinit<span class="w"> </span>success.
+<span class="o">[</span>SampleEnd<span class="o">]</span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span>TxCnt<span class="o">[</span><span class="m">997</span><span class="o">]</span>TxFailCnt<span class="o">[</span><span class="m">0</span><span class="o">]</span>
+<span class="o">[</span>SampleEnd<span class="o">]</span>Ins<span class="o">[</span><span class="m">8</span><span class="o">]</span>Ch<span class="o">[</span><span class="m">1</span><span class="o">]</span>RxCnt<span class="o">[</span><span class="m">998</span><span class="o">]</span>RxRollCnt<span class="o">[</span><span class="m">998</span><span class="o">]</span>
+<span class="o">[</span>INFO<span class="o">][</span>hb_ipcf_hal.cpp:549<span class="o">]</span><span class="w"> </span><span class="o">[</span>channel<span class="o">]</span><span class="w"> </span>cpu2mcu_ins8ch1<span class="w"> </span><span class="o">[</span>ins<span class="o">]</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="o">[</span>id<span class="o">]</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>deinit<span class="w"> </span>success.
+<span class="o">[</span>ipc-sample<span class="o">]</span><span class="w"> </span>ipc<span class="w"> </span>sample<span class="w"> </span>running<span class="w"> </span>success
+</pre></div>
+</div>
+<p>Program Output Description</p>
+<p>The output log consists of three parts: channel initialization logs, channel send/receive count logs, and channel deinitialization logs. Among these, the send/receive count logs display the counts of the Acore sending threads and receiving threads. Each time the Sample program runs, the send and receive counts start from 1.</p>
+</section>
+<section id="notes">
+<h3 id="notes"><span class="section-number">1.8.3.6. </span>Notes<a class="headerlink" href="#notes" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>This Sample uses instance7 and instance8 only. Other instances are not supported.</p></li>
+<li><p>After updating the MCU and Acore images, if the network is functioning properly, you can mount the app partition using the mount command.</p></li>
+<li><p>If the network is not functioning properly, you can flash the app partition to the board using the released image, then update the MCU Sample image to begin testing.</p></li>
+<li><p>If the network is not functioning properly, you can use serial port transfer via the sz and rz commands, to replace the executable file or JSON configuration file of Acore’s Sample.</p></li>
+<li><p>If the Acore Sample executable file does not have execution permissions, you can use the chmod command to modify the file permissions.</p></li>
+<li><p>The JSON configuration file and executable file of the Acore Sample must be placed in the default paths.</p></li>
+<li><p>This Sample supports only instance7channel0, instance7channel1, instance8channel0, and instance8channel1 in the configuration files. To add more channels, you must modify the configuration files on both the Acore and MCU sides.</p></li>
+</ul>
+</section>
+</section>
+<section id="more">
+<h2 id="more"><span class="section-number">1.8.4. </span>More<a class="headerlink" href="#more" title="Link to this heading">¶</a></h2>
+<section id="channel-configuration">
+<h3 id="channel-configuration"><span class="section-number">1.8.4.1. </span>Channel Configuration<a class="headerlink" href="#channel-configuration" title="Link to this heading">¶</a></h3>
+<p>JSON File Channel Configuration</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="o">{</span>
+<span class="w">        </span><span class="s2">"log_level"</span>:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span><span class="c1">#Log level, can be omitted</span>
+<span class="w">        </span><span class="s2">"config_num"</span>:<span class="w"> </span><span class="m">4</span>,<span class="w"> </span><span class="c1">#Number of configured channels</span>
+<span class="w">        </span><span class="s2">"config_num_max"</span>:256,<span class="w"> </span><span class="c1">#Maximum number of configurable channels</span>
+<span class="w">        </span><span class="s2">"config_0"</span>:<span class="w"> </span><span class="o">{</span><span class="w"> </span><span class="c1">#Channel configuration</span>
+<span class="w">                </span><span class="s2">"name"</span>:<span class="w"> </span><span class="s2">"cpu2mcu_ins7ch0"</span>,<span class="w"> </span><span class="c1">#Channel name</span>
+<span class="w">                </span><span class="s2">"instance"</span>:<span class="w"> </span><span class="m">7</span>,<span class="w"> </span><span class="c1">#Instance ID</span>
+<span class="w">                </span><span class="s2">"channel"</span>:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span><span class="c1">#Channel ID</span>
+<span class="w">                </span><span class="s2">"pkg_size_max"</span>:<span class="w"> </span><span class="m">4096</span>,<span class="w"> </span><span class="c1">#Maximum sending packet size in bytes, recommended to be less than or equal to 4096 Bytes</span>
+<span class="w">                </span><span class="s2">"fifo_size"</span>:<span class="w"> </span><span class="m">64000</span>,<span class="w"> </span><span class="c1">#FIFO buffer size, based on required buffer count</span>
+<span class="w">                </span><span class="s2">"fifo_type"</span>:<span class="w"> </span><span class="m">0</span>,<span class="w"> </span><span class="c1">#FIFO buffer type, only supports 0</span>
+<span class="w">                </span><span class="s2">"ipcf_dev_path"</span>:<span class="s2">"/dev/ipcdrv"</span>,<span class="w"> </span><span class="c1">#Character device driver, only supports /dev/ipcdrv</span>
+<span class="w">                </span><span class="s2">"ipcf_dev_name"</span>:<span class="s2">"ipcdrv"</span><span class="w"> </span><span class="c1">#Character device driver name, only supports ipcdrv</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"config_1"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span><span class="s2">"name"</span>:<span class="w"> </span><span class="s2">"cpu2mcu_ins7ch1"</span>,
+<span class="w">                </span><span class="s2">"instance"</span>:<span class="w"> </span><span class="m">7</span>,
+<span class="w">                </span><span class="s2">"channel"</span>:<span class="w"> </span><span class="m">1</span>,
+<span class="w">                </span><span class="s2">"pkg_size_max"</span>:<span class="w"> </span><span class="m">4096</span>,
+<span class="w">                </span><span class="s2">"fifo_size"</span>:<span class="w"> </span><span class="m">64000</span>,
+<span class="w">                </span><span class="s2">"fifo_type"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"ipcf_dev_path"</span>:<span class="s2">"/dev/ipcdrv"</span>,
+<span class="w">                </span><span class="s2">"ipcf_dev_name"</span>:<span class="s2">"ipcdrv"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"config_2"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span><span class="s2">"name"</span>:<span class="w"> </span><span class="s2">"cpu2mcu_ins8ch0"</span>,
+<span class="w">                </span><span class="s2">"instance"</span>:<span class="w"> </span><span class="m">8</span>,
+<span class="w">                </span><span class="s2">"channel"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"pkg_size_max"</span>:<span class="w"> </span><span class="m">4096</span>,
+<span class="w">                </span><span class="s2">"fifo_size"</span>:<span class="w"> </span><span class="m">64000</span>,
+<span class="w">                </span><span class="s2">"fifo_type"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"ipcf_dev_path"</span>:<span class="s2">"/dev/ipcdrv"</span>,
+<span class="w">                </span><span class="s2">"ipcf_dev_name"</span>:<span class="s2">"ipcdrv"</span>
+<span class="w">        </span><span class="o">}</span>,
+<span class="w">        </span><span class="s2">"config_3"</span>:<span class="w"> </span><span class="o">{</span>
+<span class="w">                </span><span class="s2">"name"</span>:<span class="w"> </span><span class="s2">"cpu2mcu_ins8ch1"</span>,
+<span class="w">                </span><span class="s2">"instance"</span>:<span class="w"> </span><span class="m">8</span>,
+<span class="w">                </span><span class="s2">"channel"</span>:<span class="w"> </span><span class="m">1</span>,
+<span class="w">                </span><span class="s2">"pkg_size_max"</span>:<span class="w"> </span><span class="m">4096</span>,
+<span class="w">                </span><span class="s2">"fifo_size"</span>:<span class="w"> </span><span class="m">64000</span>,
+<span class="w">                </span><span class="s2">"fifo_type"</span>:<span class="w"> </span><span class="m">0</span>,
+<span class="w">                </span><span class="s2">"ipcf_dev_path"</span>:<span class="s2">"/dev/ipcdrv"</span>,
+<span class="w">                </span><span class="s2">"ipcf_dev_name"</span>:<span class="s2">"ipcdrv"</span>
+<span class="w">        </span><span class="o">}</span>
+<span class="o">}</span>
+</pre></div>
+</div>
+</section>
+<section id="adding-channels">
+<h3 id="adding-channels"><span class="section-number">1.8.4.2. </span>Adding Channels<a class="headerlink" href="#adding-channels" title="Link to this heading">¶</a></h3>
+<p>You can increase the number of channels (config_num) in the JSON file and add the channel information. However, this Sample does not support adding channels. To add channels, you need to modify the configuration files on both the Acore and MCU sides.</p>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="sample_doc_platform_samples_vio_full_link_sample_qnx_en.html" title="1.7. vio full link sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.7. </span>vio full link sample </span>
+              </div>
+            </a>
+          
+          
+            <a href="sample_doc_platform_samples_high_temperature_sample_en.html" title="1.9. high temperature sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.9. </span>high temperature sample </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Mar 24, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

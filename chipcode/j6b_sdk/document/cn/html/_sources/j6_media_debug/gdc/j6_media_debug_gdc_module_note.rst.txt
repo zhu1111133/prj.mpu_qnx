@@ -1,0 +1,127 @@
+注意事项
+===============
+GDC内存越界访问拦截
+----------------------------------
+J6B 缺少smmu，无法对内存越界进行拦截。对GDC而言，当gdcbin中的input/output resolution大于gdc的input/output buffer时，会发生内存的越界访问。\
+可参考如下代码对两者进行size_check，防止越界访问的发生（代码截取自gdc_sample）：
+
+.. code:: c
+
+    if (gdc_parse_json(json, &gdc_param, &windows, &wnd_num)) {
+        gdc_print_err("ERROR: Can't process json\n");
+        ret = RUN_ERR;
+        goto clean;
+    }
+
+    ......
+
+    ret = hb_vio_get_param(g_gdc_default_pipe, HB_VIO_GDC_BUF_INFO, (void *)(&gdc_buf_info));
+    if (ret != 0) {
+        gdc_print_err("hb_vio_get_param failed with returned value: %d.\n", ret);
+        ret = RUN_ERR;
+	    goto clean;
+    }
+
+    if (gdc_buf_info.ibuf.buf_num > 0 && gdc_buf_info.ibuf.buf[0].format != MEM_PIX_FMT_NV12) {
+	stride_multiplier = 2u;
+    }
+
+    if (gdc_buf_info.ibuf.buf_num < 1 || gdc_buf_info.obuf.buf_num < 1 ||
+        gdc_buf_info.ibuf.buf[0].stride < gdc_param.in.w * stride_multiplier || gdc_buf_info.ibuf.buf[0].vstride < gdc_param.in.h ||
+        gdc_buf_info.obuf.buf[0].stride < gdc_param.out.w * stride_multiplier || gdc_buf_info.obuf.buf[0].vstride < gdc_param.out.h) {
+        gdc_print_err("buffer size is less than gdcbin required size, "
+		      "ibuf size: %dx%d, buf_num: %d; obuf size: %dx%d, buf_num: %d; "
+		      "gdcbin ibuf size: %dx%d, obuf size: %dx%d.",
+		      gdc_buf_info.ibuf.buf[0].stride, gdc_buf_info.ibuf.buf[0].vstride, gdc_buf_info.ibuf.buf_num,
+		      gdc_buf_info.obuf.buf[0].stride, gdc_buf_info.obuf.buf[0].vstride, gdc_buf_info.obuf.buf_num,
+		      gdc_param.in.w, gdc_param.in.h,
+		      gdc_param.out.w, gdc_param.out.h);
+        ret = RUN_ERR;
+	    goto clean;
+    }
+
+J6X GDC相比于J5的差异
+----------------------------------
+
+- gdc bin config中的地址原先是物理地址，现在需要改为虚拟地址：
+
+例如修改前：
+
+.. code:: c
+
+    gdc_config_t gdc_user_cfg;
+    ......
+
+    gdc_user_cfg.total_planes = 2;
+    gdc_user_cfg.config_size = config_size;
+    gdc_cfg_vaddr = hb_common_buf.virt_addr;
+    gdc_user_cfg.config_addr = (uint64_t)hb_common_buf.phys_addr;
+
+修改后：
+
+.. code:: c
+
+    gdc_config_t gdc_user_cfg;
+    ......
+
+    gdc_user_cfg.total_planes = 2;
+    gdc_user_cfg.config_size = config_size;
+    gdc_cfg_vaddr = hb_common_buf.virt_addr;
+    gdc_user_cfg.config_addr = (uint64_t)hb_common_buf.virt_addr;
+
+- GDC配置文件中：
+
+.. code:: json
+
+    "gdc_node0": {
+        "input_width": 640,
+        "input_height": 480,
+        "output_width": 640,
+        "output_height": 480,
+        "buf_num": 8,
+        "fb_buf_num": 8
+    }
+
+当使用GDC adv user接口时，"buf_num"需配置为0。
+
+- 旋转90度时，J5中output_width和output_height不要求对调，在J6X中为了与layout.json对齐，需要对调：
+
+.. code:: json
+
+    "gdc_node0": {
+        "input_width": 1920,
+        "input_height": 1080,
+        "output_width": 1080,
+        "output_height": 1920,
+        "buf_num": 8,
+        "fb_buf_num": 8
+    }
+
+
+- 使用GDC adv user接口时，分配的dst buffer fd需要赋值：
+
+.. code:: c
+
+    // 赋值
+    dst_buf.img_info.fd[0] = grap_buffer.fd[0];
+    dst_buf.img_info.fd[1] = grap_buffer.fd[1];
+
+    dst_buf.img_info.planeCount = grap_buffer.plane_cnt;
+    dst_buf.img_info.pipeline_id = 0;
+    dst_buf.img_addr.width = width;
+    dst_buf.img_addr.stride_size = stride;
+    dst_buf.img_addr.height = height;
+    dst_buf.img_addr.addr[0] = (char *)grap_buffer.virt_addr[0];
+    dst_buf.img_addr.paddr[0] = grap_buffer.phys_addr[0];
+    dst_buf.img_info.size[0] = grap_buffer.size[0];
+    dst_buf.img_addr.addr[1] = (char *)grap_buffer.virt_addr[1];
+    dst_buf.img_addr.paddr[1] = grap_buffer.phys_addr[1];
+    dst_buf.img_info.size[1] = grap_buffer.size[1];
+
+    printf("dst graph buffer wxh=%dx%d,fd:%d,%d,size =%d,%d,addr=%p,%p,paddr=%lx,%lx,\n", width, height,
+            dst_buf.img_info.fd[0], dst_buf.img_info.fd[1], dst_buf.img_info.size[0],
+            dst_buf.img_info.size[1], dst_buf.img_addr.addr[0], dst_buf.img_addr.addr[1],
+            dst_buf.img_addr.paddr[0], dst_buf.img_addr.paddr[1]);
+    for (int j = 0; j < get_loops; j++) {
+        hb_vio_run_gdc_adv_user(pipe_id, gdc_id, gdc_cfg, &src_buf, &dst_buf, rotate);
+    }

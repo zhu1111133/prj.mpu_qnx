@@ -1,0 +1,45 @@
+Debug Information
+================================================
+
+Hbmem supports querying related debug information via sys nodes.
+
+How to View Current ION Memory Allocation
+----------------------------------------------------------------------------------
+.. code:: shell
+
+  cat /sys/kernel/debug/ion/heaps/ion_cma
+  cat /sys/kernel/debug/ion/heaps/cma_reserved
+  cat /sys/kernel/debug/ion/heaps/carveout
+  cat /sys/kernel/debug/ion/heaps/all_heap_info
+
+How to View and Change the Current File Descriptor Limit of the Driver Process
+--------------------------------------------------------------------------------------------------
+.. code:: shell
+
+  #View current File descriptor(FD) limit of the ion process.
+  cat  /sys/kernel/debug/ion/ion_ulimit
+  dmesg | grep ulimit
+
+  #Modify current FD limit of the ion process to a target value.
+  echo 2000 > /sys/kernel/debug/ion/ion_ulimit
+
+
+How to Read and Write Memory Directly
+----------------------------------------------------------------------------------------------------------
+
+Direct Memory Write
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: shell
+
+    root@hobot:/# devmem 0xE0000000 0x12345678
+    Read back: 0xe0000000=0x12345678
+
+
+Memory Read
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: shell
+
+    root@hobot:/# devmem 0xE0000000
+    0xe0000000=0x12345678

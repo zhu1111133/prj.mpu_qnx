@@ -1,0 +1,7 @@
+JOB_NAME=tools_mkxfs_be-800
+BUILD_NUMBER=11
+GIT_URL=git@gitlab.rim.net:qnx/products/tools/mkxfs.git
+GIT_BRANCH=origin/8.0.0/main
+GIT_COMMIT=680278724b0dc63fd6cfae5b8da6903c669cfa02
+CODE_LOCATION=git@gitlab.rim.net:qnx/products/tools/mkxfs.git
+CODE_REVISION=680278724b0dc63fd6cfae5b8da6903c669cfa02

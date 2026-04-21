@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.4. 工具功能介绍</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="2. GDC GUI工具使用指南" href="../gdc_gui_tool/index.html" />
+    <link rel="prev" title="1.3. tuning参数编译" href="pc_tools_tuning_tool_parameter_compilation.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#pc_tools/tuning_tool/pc_tools_tuning_tool_function_zh_CN" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1.4. 工具功能介绍 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X平台PC工具使用手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>摄像头调优工具</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. 摄像头调优工具</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="pc_tools_tuning_tool_start_up_zh_CN.html" class="md-nav__link">1.1. 启动Tuning工具</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="pc_tools_tuning_tool_instructions.html" class="md-nav__link">1.2. control-tool使用说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="pc_tools_tuning_tool_parameter_compilation.html" class="md-nav__link">1.3. tuning参数编译</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.4. 工具功能介绍 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.4. 工具功能介绍</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#pc-tools-tuning-tool-pc-tools-tuning-tool-function-zh-cn--page-root" class="md-nav__link">1.4. 工具功能介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#control-tool" class="md-nav__link">1.4.1. control-tool</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.4.1.1. 寄存器参数调整</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.4.1.2. 算法参数调整</a>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.4.1.3. API参数调整</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.4.1.4. control-tool页面重建</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#hbplayer" class="md-nav__link">1.4.2. hbplayer</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#control-tool" class="md-nav__link">1.4.1. control-tool</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#hbplayer" class="md-nav__link">1.4.2. hbplayer</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gdc_gui_tool/index.html" class="md-nav__link">2. GDC GUI工具使用指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../vdsp_cadence_tool/index.html" class="md-nav__link">3. VDSP Cadence 工具</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#pc-tools-tuning-tool-pc-tools-tuning-tool-function-zh-cn--page-root" class="md-nav__link">1.4. 工具功能介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#control-tool" class="md-nav__link">1.4.1. control-tool</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.4.1.1. 寄存器参数调整</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.4.1.2. 算法参数调整</a>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">1.4.1.3. API参数调整</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.4.1.4. control-tool页面重建</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#hbplayer" class="md-nav__link">1.4.2. hbplayer</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="id1">
+<h1 id="pc-tools-tuning-tool-pc-tools-tuning-tool-function-zh-cn--page-root"><span class="section-number">1.4. </span>工具功能介绍<a class="headerlink" href="#pc-tools-tuning-tool-pc-tools-tuning-tool-function-zh-cn--page-root" title="Link to this heading">¶</a></h1>
+<section id="control-tool">
+<h2 id="control-tool"><span class="section-number">1.4.1. </span>control-tool<a class="headerlink" href="#control-tool" title="Link to this heading">¶</a></h2>
+<p>control-tool
+可以查阅/修改ISP的hardware寄存器，API参数及calibration-lut表参数。contorl-tool界面如下图所示，分别点击对应的框体即可进入对应的控制栏。该工具除保存上文介绍的calibration参数亦可保存hardware寄存器参数，api参数，方法同保存calibration方式，保存文件为json格式。寄存器参数保存为settings.json
+文件，api参数保存为api-values.json，该参数可在debug异常状态时使用。保存hardware寄存器参数，api参数保存示意如图所示，点击图标1，打开对话框，选择图标2对应的项。</p>
+<p><img alt="image12" src="../../_images/image12_qnx.png"/></p>
+<p>control-tool界面示意图</p>
+<p><img alt="image13" src="../../_images/image133.png"/></p>
+<p>参数保存示意图</p>
+<section id="id2">
+<h3 id="id2"><span class="section-number">1.4.1.1. </span>寄存器参数调整<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>点击图中图标1（Hardware）进入寄存器修改页，在图中图标2中输入索引项可以查找相应的参数，图中图标3为该页不同子模块的索引。</p>
+<p><img alt="image14" src="../../_images/image14_qnx.png"/></p>
+<p>寄存器调试页面示意图</p>
+<p>寄存器参数标为蓝色该寄存器参数可读可写，寄存器参数标为黑色该寄存器参数可读。如图中图标1表示该寄存器为可读可写，图中图标2表示该寄存器为可读，图中（0x）高亮时表示以16进制显示，点击图中图标4（<img alt="image16" src="../../_images/image161.png"/>）会对该寄存器进行刷新。</p>
+<p><img alt="image17" src="../../_images/image17_qnx.png"/></p>
+<p>寄存器参数示意图</p>
+<p>寄存器参数类型可以分为布尔类型，数值类型和LUT类型。图中图标1表示布尔类型参数，复选框选中时取1，未选中取0。图中图标2表示数值类型参数，参数的取值范围使用bit位限制，修改参数敲击回车后会更新该参数。图中图标3表示LUT类型，点击小书页（<img alt="image18" src="../../_images/image181.png"/>）可以批量修改。</p>
+<p><img alt="image19" src="../../_images/image19_qnx.png"/></p>
+<p>寄存器类型示意图</p>
+</section>
+<section id="id3">
+<h3 id="id3"><span class="section-number">1.4.1.2. </span>算法参数调整<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>点击图中图标1（*calibraition）进入寄存器修改页，在图中图标2罗列了不同的calibration参数索引项，图中图标3为具体的calibration参数。点击（<img alt="image20" src="../../_images/image201.png"/>）刷新calibration参数。用户可以点击（<img alt="image21" src="../../_images/image211.png"/>）批量修改参数。批量修改页面用户点击load from text file导入本地txt中文件，点击reload重新更新参数，点击Apply将修改后的参数作用于系统。</p>
+<p><img alt="image22" src="../../_images/image22_qnx.png"/></p>
+<p>算法参数调试页面示意图</p>
+<p><img alt="image23" src="../../_images/image23_qnx.png"/></p>
+<p>批量参数修改示意图</p>
+</section>
+<section id="api">
+<h3 id="api"><span class="section-number">1.4.1.3. </span>API参数调整<a class="headerlink" href="#api" title="Link to this heading">¶</a></h3>
+<p>点击图中API选择TREGISTERS页面，REGISTERS_SOURCE_ID切到SENSOR源可以读写sensor寄存器，每次读写一个字节数据。REGISTERS_ADDRESS_ID填写寄存器地址，REGISTERS_VALUE_ID显示寄存器值。点击（<img alt="image24" src="../../_images/image242.png"/>）时，读取寄存器值，更新REGISTERS_VALUE_ID并敲回车写入寄存器。</p>
+<p><img alt="image25" src="../../_images/image25_qnx.png"/></p>
+<p>读写寄存器操作示意图</p>
+<p>点击图中API选择TGENERAL页面，可以切换显示不同pipeline通路的状态信息。CONTEXT_NUMBER表示当前系统最多支持多少个通路，ACTIVE_CONTEXT表示当前显示的通路。当调试多路时，通过ACTIVE_CONTEXT选择对应的项目调试。</p>
+<p><img alt="image26" src="../../_images/image26_qnx.png"/></p>
+<p>多路切换操作示意图</p>
+<p>点击图中API选择LOGLIST页面，可以选择不同模块的不同打印等级。打印等级有DEBUG(D),
+INFO(I), NOTICE(N), WARNING(W), ERROR(E), CRITICAL(C), ALERT(A), 不同状态。其中DEBUG打印所有LOG信息，NOTHING不打印任何信息。打印模块有AWB,
+AE, IRIDIX等模块。当用户选中该模块且选中对应的打印等级会打印相应的LOG信息，用户可以根据需求选择不同模块和不同等级。</p>
+<p><img alt="image27" src="../../_images/image27_qnx.png"/></p>
+<p>LOG打印控制操作示意图</p>
+<p><img alt="image28" src="../../_images/image282.png"/></p>
+<p>LOG打印示意图</p>
+</section>
+<section id="id4">
+<h3 id="id4"><span class="section-number">1.4.1.4. </span>control-tool页面重建<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>点击图中Upload New XML
+File可以从本地导入*.XML文件重建hardware页面，点击图中Upload New
+Software API从本地导入command.json文件重建API页面和*.calibration页面。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>1.发布的工具默认不需要用户重建页面。</p>
+<p>2.重建页面*.xml和command.json文件可以从control-tool/content/文件夹获取。</p>
+</div>
+<p><img alt="image29" src="../../_images/image292.png"/></p>
+<p>页面重建示意图</p>
+</section>
+</section>
+<section id="hbplayer">
+<h2 id="hbplayer"><span class="section-number">1.4.2. </span>hbplayer<a class="headerlink" href="#hbplayer" title="Link to this heading">¶</a></h2>
+<p>hbplayer版本以项目发布为准，版本向前兼容，高版本会包含更多的功能。hbplayer可以预览保存yuv及raw图像信息。工具界面示意如图所示。图中各配置选项的说明如表所示。</p>
+<p><img alt="image30" src="../../_images/image30.png"/></p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>编号</p></td>
+<td><p>说明</p></td>
+<td><p>备注</p></td>
+</tr>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>设备IP 和端口号</p></td>
+<td><p>端口号一般情况下不修改</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>设置online模式raw的pack方式</p></td>
+<td><p>NA</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>配置raw图hsb/lsb类型</p></td>
+<td><p>hsb为高位对齐，lsb为低位对齐</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>打开配置页面</p></td>
+<td><p>NA</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>网络传输链接/断开链接</p></td>
+<td><p>dynamic-displayer 模式下，连接板侧server.</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>查看raw图，最多支持dol4</p></td>
+<td><p>传输RAW时可用</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>保存raw/yuv 图像信息</p></td>
+<td><p>先设置保存的数量，然后再点击enable</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>保存yuv 图像信息为bmp/jpg</p></td>
+<td><p>该项支持单张图像保存，格式转换使用opencv</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>配置信息保存</p></td>
+<td><p>配置信息保存后才可以生效</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>raw_type 类型</p></td>
+<td><p>支持不同pattern的rggb格式</p></td>
+</tr>
+</tbody>
+</table>
+<p>hbplayer可以查看静态图像信息。点击图标1(static-display)，配置图标2(file
+config)信息后点击apply，同时点击图标3选择需要查看的图片即可显示图片。参数配置示意如图所示，该工具支持不同格式的raw/yuv/bmp/jpg图像查看。查看静态图像时可按ctrl+滚轮对图像进行放大缩小。静态图像信息的配置选项说明如表所示。</p>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>打开raw/yuv图像时，用户需要正确配置该图像的具体参数信息，否则会无法正确打开或显示错误。</p>
+</div>
+<p><img alt="image31" src="../../_images/image312.png"/></p>
+<p>参数配置示意图</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>编号</p></th>
+<th class="head"><p>说明</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>切换静态图像显示/动态传输显示</p></td>
+<td><p>在static-display 模式下支持静态图像，在dynamic-display 模式下支持显示数据流。</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>配置打开图像的信息</p></td>
+<td><p>只支持框体中可选择的项，图像信息与实际图像不符合显示会异常</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>显示图像的大小信息</p></td>
+<td><p>打开需要显示的文件</p></td>
+</tr>
+</tbody>
+</table>
+<p>查看静态参数需要配置相应的图像参数，图像参数配置说明如表所示。</p>
+<table>
+<tbody>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">pic_type</div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">pic_raw</div>
+<div class="line"><br/></div>
+<div class="line">pic_yuv</div>
+<div class="line"><br/></div>
+<div class="line">pic_jpg</div>
+<div class="line"><br/></div>
+<div class="line">pic_bmp</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">该字段设置需要打开的图像类型</div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">raw_type</div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">pack_raw</div>
+<div class="line"><br/></div>
+<div class="line">unpack_raw</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">该字段设置raw图是pack还是unpack类型。unpack以uint16_t 数据类型保存一个pixel。</div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">pixel_length</div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">raw_bit_8</div>
+<div class="line"><br/></div>
+<div class="line">raw_bit_10</div>
+<div class="line"><br/></div>
+<div class="line">raw_bit_12</div>
+<div class="line"><br/></div>
+<div class="line">raw_bit_14</div>
+<div class="line"><br/></div>
+<div class="line">raw_bit_16</div>
+<div class="line"><br/></div>
+<div class="line">raw_comp_bit_10</div>
+<div class="line"><br/></div>
+<div class="line">raw_comp_bit_12</div>
+<div class="line"><br/></div>
+<div class="line">raw_comp_bit_14</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">raw_bit_10/12/16 是mipi格式。</div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line">raw_comp _bit_10/12/16是连续存储格式。</div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+</div>
+</td>
+</tr>
+<tr class="row-even"><td><div class="line-block">
+<div class="line">yuv_type</div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">yuv_nv12</div>
+<div class="line"><br/></div>
+<div class="line">yuv_nv16</div>
+<div class="line"><br/></div>
+<div class="line">yuv_444</div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">-</div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+</div>
+</td>
+</tr>
+<tr class="row-odd"><td><p>width</p></td>
+<td></td>
+<td><p>图像宽度</p></td>
+</tr>
+<tr class="row-even"><td><p>height</p></td>
+<td></td>
+<td><p>图像高度</p></td>
+</tr>
+<tr class="row-odd"><td><div class="line-block">
+<div class="line">stride</div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+<div class="line"><br/></div>
+</div>
+</td>
+<td><div class="line-block">
+<div class="line">pic_raw 时使用，主要用于pic_raw 每行后有若干nop 字符填充。</div>
+<div class="line"><br/></div>
+<div class="line">stride &gt;= width * pix_length / 8。</div>
+<div class="line"><br/></div>
+<div class="line">当该字段不填充时，自动填充（width * pix_length / 8）</div>
+<div class="line"><br/></div>
+<div class="line">eg. raw10 时，stride &gt;= width * 10 / 8</div>
+<div class="line"><br/></div>
+<div class="line">note: stride 大于width 主要原因是sif/cim 写ddr 行数据需要16字节对齐。</div>
+<div class="line"><br/></div>
+<div class="line">eg. 4000个pixels 的raw10 数据共5000个字节，5000/16 = 312.5 ，为符合sif/cim 写ddr 规范，故需要设置stride 为5008。</div>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p>hbplayer可以批量转换raw图及yuv数据格式。yuv数据支持转为jpg/bmp格式。raw数据支持不同格式互相转换。图像转换示意如图所示。转换配置信息如表所示。</p>
+<p><img alt="image34" src="../../_images/image34_qnx.png"/></p>
+<p>参数配置示意图</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>编号</p></th>
+<th class="head"><p>说明</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>data_type</p></td>
+<td><p>转换图像类型，支持raw_data和yuv_data</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>src_type</p></td>
+<td><p>源数据格式，支持MIPI_PACK，LSB_UNPACK，COMP_PACK，MSB_UNPACK</p>
+<p>MIPI_PACK：MIPI数据格式存储</p>
+<p>LSB_UNPACK：低位对齐16bits存储</p>
+<p>COMP_PACK：pixel-by-pixel方式存储</p>
+<p>MSB_UNPACK：高位对齐16bits存储</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>dst_type</p></td>
+<td><p>目标数据格式，</p>
+<p>note：相关说明同src_type</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>pixel_length</p></td>
+<td><p>pixel数据长度</p>
+<p>PIXEL_8：一个pixel为8bits</p>
+<p>PIXEL_10：一个pixel为10bits</p>
+<p>PIXEL_12：一个pixel为12bits</p>
+<p>PIXEL_14：一个pixel为14bits</p>
+<p>PIXEL_16：一个pixel为16bits</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>width</p></td>
+<td><p>宽</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>height</p></td>
+<td><p>高</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>input_stride</p></td>
+<td><p>源数据stride</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>output_stride</p></td>
+<td><p>目标数据stride</p></td>
+</tr>
+</tbody>
+</table>
+<p>hbplayer支持离线查看rgb图的某一块的r/g/b/y统计。点击图标打开static_stats_information显示界面, 配置需要打开图片格式并打开图片，选中某一块区域点击histogram，即可显示选中区域的r/g/b/y信息。</p>
+<p><img alt="image35" src="../../_images/image351.png"/></p>
+<p>rgb图统计信息显示示意图</p>
+<p>hbplayer支持查看实时查看ISP统计信息。点击图标打开stats_display显示界面并选择AE/AWB即可显示统计数据。J6统计数据显示支持AE统计(1024bin)显示和AWB统计信息显示。</p>
+<p><img alt="image36" src="../../_images/image361.png"/></p>
+<p>ISP图统计信息显示示意图</p>
+<p>在线模式下点击load_image_from_board按钮可以获取实时数据流图片，点击AWB按钮可以打开AWB统计显示页面。AWB统计数据可以显示统计落地，选择显示普朗克曲线并可以三选一显示分块落点标记，显示权重和显示落点标记。
+当勾选show_weight是显示权重，当勾选show_flag时显示落点标记（普朗克曲线落点标记，额外点周围标记，非白点标记），当show_weight和show_flag都不勾选时，点击图像对应的分块区域可以显示该块对应落点位置。</p>
+<p><img alt="image39" src="../../_images/image391.png"/></p>
+<p>AWB统计信息显示示意图</p>
+<p>hbplayer查看静态图像时支持简单的图像显示调整功能。点击图标打开calculation显示并输入相应的参数，点击enable即可对图像进行简单调整。</p>
+<p><img alt="image37" src="../../_images/image371.png"/></p>
+<p>静态图像显示调整示意图</p>
+<p>hbplayer支持显示ISP的metadata参数。启动数据流，在板端执行下面命令开启metadata信息采集。用户可以勾选需要显示的参数，同时点击“开始保存”会将metadata参数存入excel表格中。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/class/misc/ac_isp/param/metadata_2a_info
+</pre></div>
+</div>
+<p><img alt="image42" src="../../_images/image421.png"/></p>
+<p>参数显示示意图</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="pc_tools_tuning_tool_parameter_compilation.html" title="1.3. tuning参数编译"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.3. </span>tuning参数编译 </span>
+              </div>
+            </a>
+          
+          
+            <a href="../gdc_gui_tool/index.html" title="2. GDC GUI工具使用指南"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">2. </span>GDC GUI工具使用指南 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

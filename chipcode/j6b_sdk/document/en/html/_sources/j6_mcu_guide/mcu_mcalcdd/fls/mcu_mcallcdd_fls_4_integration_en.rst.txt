@@ -1,0 +1,427 @@
+Integration Guide
+=====================================================================
+
+Configurations
+---------------------------------------------------------------------
+
+Example: FlsGeneral
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Select the corresponding function in FlsGeneral to determine whether the corresponding function is enabled in the FLS driver. The following figure is an example:
+
+.. image:: media_en/image2.png
+    :align: center
+
+Example: FlsConfigSet
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Configure corresponding configuration items in FlsConfigSet. The following figure is an example:
+
+.. image:: media_en/image3.png
+    :align: center
+
+
+Example: FlsSector
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Step 1. Click the + sign in the upper right corner of the page to add a FlsSector configuration.
+
+.. image:: media_en/image4.png
+    :align: center
+
+Step 2. Double-click the index on the left of each FlsSector to go to the configuration of each FlsSector, and configure the corresponding configuration based on actual requirements. The following figure is an example:
+
+.. image:: media_en/image5.png
+    :align: center
+
+Example: ControllerCfg
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The following labels show the configuration of the Xspi controller. User can configure the XSPI controller based on actual requirements. Only one list is supported.
+
+.. image:: media_en/image6.png
+    :align: center
+
+Example: FlsMemCfg
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The following labels are Flash configurations. User can configure them based on actual requirements.
+
+.. image:: media_en/image7.png
+    :align: center
+
+Example: FlsMemInfo
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The following labels are related to Flash hardware information. User can configure the labels based on actual requirements.
+
+.. image:: media_en/image8.png
+    :align: center
+
+Example: FlsLldCfg
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The following labels are fls lld common configurations. User can configure them based on actual requirements. Only one list is supported.
+
+.. image:: media_en/image9.png
+    :align: center
+
+Example: How to Change the Configuration of the Xspi Controller
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Changing Controller Output clk Frequency
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+At present, there are four frequency points that the controller can set: 200M/150M/125M/40M. Each frequency point can be divided independently, with 2 frequency division coefficients available: 0 for no division, 1 for half-division. Select the corresponding option from the dropdown list.
+
+.. image:: media_en/image10.png
+    :align: center
+
+Using the Interrupt Mode
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Poll mode is used by default. If you want to use interrupt mode, select UseIntr node.
+
+.. image:: media_en/image11.png
+    :align: center
+
+Time Sequence Adjustment Configurations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RdDelSel: Set this parameter based on the actual board delay. For details, see the Xspi manual.
+DqsDropEn: This configuration depends on when Flash data is sent.
+
+.. image:: media_en/image12.png
+    :align: center
+
+Micron Technology's MT35, dqs and data are sent at the clk falling edge, and the data is sent half a beat ahead, requiring a dqsDropEn.
+
+.. image:: media_en/image13.png
+    :align: center
+
+Infineon's S28, dqs and data are sent at the clk rising edge, the data is not half a beat ahead, and no dqsDropEn is required.
+
+CsdaDelay/CseotDelay/CssotDelay:
+This parameter can be configured in the controller to adjust the cs signal time sequence.
+
+.. image:: media_en/image14.png
+    :align: center
+
+TxDly/RxDly: This parameter is used to set the phase of input txdelay and rxdelay. If phy is in normal mode, 0 to 255 is a period that can be adjusted.
+
+In bypass mode, the delay is txdelay/rxdelay multiplied by dll cell delay.
+
+UserDlyEn: This setting is used to select whether to use the user-configured TxDly/RxDly values. If selected, the user-configured values ​​will be used; otherwise, the default configuration will be used.
+
+.. image:: media_en/image15.png
+    :align: center
+
+Controller PHY Mode Configuration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+To adjust the phy mode of the Xspi, set the DllMode to bypass mode or normal mode, as shown in the following figure:
+
+.. image:: media_en/image16.png
+    :align: center
+
+Changing the Controller Processing Timeout
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The controller has a unified timeout setting node, TimeoutUs (unit: us), for handling internal state waits, as shown in the figure below:
+
+.. image:: media_en/image17.png
+    :align: center
+
+Example: How to Adapt a New Flash Particle
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Adding a New FlsMemCfg Node
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Create a new FlsMemCfg node label, as shown in the following figure:
+
+.. image:: media_en/image18.png
+    :align: center
+
+Type: Flash type, such as NOR_FLASH selected from the dropdown list.
+
+Cmd ext type: Extended command codes in the Flash 8-line DDR mode. Write according to the Flash manual, such as the repetition of instructions, or the flipping.
+
+Current proto: Indicates the mode of Flash operation, generally 8D-8D-8D.
+
+DqsEn: Whether to use the DQS signal, typically high-speed Flash uses DQS, so it can be set to 1.
+
+DropEn: This parameter is related to the time when Flash data is sent. Generally, Micron and GigaDevice require it to be set to 1, while Infineon sets it to 0.
+
+AddrWidth: Address mode, usually 4 addresses.
+
+FlashPulseTime/FlashRecoveryTime: Fill in based on the Flash information. Unit is microseconds (us).
+
+.. image:: media_en/image19.png
+    :align: center
+
+AddrBytesReg: Address bit-width configuration register. For details, see the Flash manual.
+
+ReadDummyReg: Dummy cycle count configuration register. For details, see the Flash manual.
+
+IoModeReg: IO mode configuration register. For details, see the Flash manual.
+
+AddrBytesVal: The value to be written to the address bit-width configuration register.
+
+ReadDummyVal: The value to be written to the dummy cycle count configuration register.
+
+IoModeVal: The value to be written to the IO mode configuration register.
+
+WriteVregOpcode/ReadVregOpcode: Command for configuring the register. For details, see the Flash manual.
+
+The above three configuration registers are important parameters for configuring Flash to enter high-speed mode. If there are additional configurations for the Flash to enter high-speed mode, you can use the ReservedNRegx or ReservedVRegx fields for configuration.
+
+.. image:: media_en/image20.png
+    :align: center
+
+After entering the high-speed mode, you need to configure read, write, and erase commands.
+
+EraseOpCode: Erase command.
+
+ReadOpcode: Read command.
+
+ProgramOpCode: Program command.
+
+ReadDummy: The number of dummy cycles required by the read command.
+
+ReadSrAddrBytes: Read status register address bit width. Some Flash read status register commands also need to send address information. Set to 0 if not needed.
+
+ReadSrdummy: The number of dummy cycles required for reading the status register.
+
+ReadSrDataBytes: Read status register data bit width, usually 2.
+
+ReadIdAddrBytes: The width of the read ID address bit. Some Flash read ID commands also need to send the address information. Set to 0 if not needed.
+
+ReadIdDummy: The number of dummy cycles required for reading the ID.
+
+.. image:: media_en/image21.png
+    :align: center
+
+Info: Hardware information about the corresponding Flash ID. A new FlsMemInfo node will be introduced below, and you can just link to this node here.
+
+XspiDsCfg: This parameter is not used. You can select any node.
+
+
+
+Fls EB supports WRSR operations. The configuration of the Status Register must strictly adhere to the specifications outlined in the corresponding Flash datasheet; for instance, with certain Flash devices, the Status Register can be used to configure parameters such as the Flash chip's drive strength.
+
+WrsrCmd can only be configured sequentially—specifically, WrsrCmd0; WrsrCmd0 & WrsrCmd1; or WrsrCmd0 & WrsrCmd1 & WrsrCmd2.
+
+Each set of SrVal entries can only be configured sequentially—for example, you may configure Sr0Val0; Sr0Val0 & Sr0Val1; or Sr0Val0 & Sr0Val1 & Sr0Val2.
+
+.. image:: media_en/wrsr.png
+    :align: center
+
+
+
+Adding a New FlsMemInfo Node
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For example, Flash ID table needs to be added for Flash adaptation in linux, and relevant information needs to be filled in here. First, add a node label, as shown in the following figure:
+
+.. image:: media_en/image22.png
+    :align: center
+
+FlashName: Flash identifier. For example, the Flash of Infineon's s28hs512 signal is configured here.
+
+Id[x]: Here fill in the Flash manual in turn. The actual Flash ID can be identified by filling in the first three bytes.
+
+IdLen: The actual ID length, such as 3.
+
+.. image:: media_en/image23.png
+    :align: center
+
+EraseSize: Erase granularity, such as 256k for Infineon Flashes. Enter the actual length 262144.
+
+SectorSize: Sector size.
+
+Nsectors: Total sector quantity.
+
+PageSize: Typically 256 bytes.
+
+Flags: If the flag is 1, the corresponding switch to 4 address mode, will use the general commands to achieve. Do not need to configure FlsMemCfg->AddrBytesReg.
+
+.. image:: media_en/image24.png
+    :align: center
+
+Selecting the Specified Flash Particle
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+If the specified Flash is selected, the code will only match the Flash information. If the matching succeeds, this parameter is used. Otherwise, it fails. It will not match other Flash information.
+
+.. image:: media_en/image26.png
+    :align: center
+
+Example: How to Configure the Fls Sector Size to 4K
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+As shown in the figure below, take FlsSector_0 in FlsSector as an example, and set the Fls Sector Size to 4096 (4K). Note: The Fls Sector Size value for each FlsSector should be configured consistently. Please ignore any inconsistencies in the configuration shown in the figure below.
+
+.. image:: media_en/image31.png
+    :align: center
+
+As shown in the figure below, take FlsMemInfo_0 in FlsMemInfo as an example, and set both EraseSize and SectorSize to 4096.
+
+.. image:: media_en/image32.png
+    :align: center
+
+As shown in the figure below, take gd25lx512me as an example, and set the EraseOpCode value of FlsMemCfg_0 in FlsMemCfg to 0x21.
+
+.. image:: media_en/image33.png
+    :align: center
+
+
+
+Example: How to configure Flash compatibility.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+As shown in the figure below, if Fls Cfg Selectd By FlashId is enabled, the MCU will start by reading the Flash ID and matching the corresponding Flash & Xspi parameters;
+
+.. image:: media_en/fls_switchid.png
+    :align: center
+
+
+Example: How to configure NoDqs Flash.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+As shown in the figure below, configure DqsSel to LPBK_DQS, meaning that the external Flash DQS is not used, and disable DqsDropEn and UserDlyEn, so that the RxDly configured below is no longer used.
+
+.. image:: media_en/nodqs.png
+    :align: center
+
+
+Example: How to configure Qspi Flash.
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+As shown below, select FLASH_PROTO_4_4_4 for Current Proto. Generally, only read operations on QSPI Flash support double-trigger transmission(4s-4d-4d). If Flash read operations support double-trigger transmission, enable Fls Only Read In Double Transfer Rate and configure the corresponding ReadOpCode and ReadDummy to match the cmd & dummy of Dtr Read.
+
+.. image:: media_en/qspi.png
+    :align: center
+
+
+
+Due to differences in operations such as reading the Flash ID and enabling QSPI for different QSPI Flash devices, to ensure compatibility, a `Fls_FlashTable` has been added in `McalCdd\\Fls\\src\\flash\\Fls_Lld_NorCore.c`. This table uses the Flash ID to match the corresponding operations for compatibility. Therefore, in addition to adapting the EB (Embedded Bootloader), QSPI Flash devices also require adaptation of the `Fls_FlashTable`.
+For MXIC's QSPI Flash, you can refer to MX25U25645G; for other QSPI Flash devices, you can refer to GD25LF256FBARR.
+
+Before adaptation:
+
+.. code:: c
+
+	static Fls_FlashTable_t Fls_FlashTable[] =
+	{
+		{{0xc8, 0x63, 0x19, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, GD25LF256FBARR_FLASH_INDEX},   // GD25LF256FBARR
+		{{0xC2, 0x25, 0x39, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, MX25U25645G_FLASH_INDEX},   // MX25U25645G
+	};
+
+After adaptation:
+
+.. code:: c
+
+	static Fls_FlashTable_t Fls_FlashTable[] =
+	{
+		{{0xc8, 0x63, 0x19, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, GD25LF256FBARR_FLASH_INDEX},  // GD25LF256FBARR
+		{{0xC2, 0x25, 0x39, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, MX25U25645G_FLASH_INDEX},     // MX25U25645G
+		{{0xc8, 0x63, 0x18, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, GD25LF256FBARR_FLASH_INDEX},  // GD25LF128J
+	};
+
+
+
+
+Configuration Notes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Ensuring the Sector Size Configuration is Consistent
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+As shown in the figure below, the Fls Sector Size configured in FlsSector needs to be consistent.
+
+.. image:: media_en/image34.png
+    :align: center
+
+As shown in the figure below, the Fls Sector Size configured in FlsSector needs to be consistent.
+
+.. image:: media_en/image36.png
+    :align: center
+
+.. image:: media_en/image35.png
+    :align: center
+
+In addition, 1. and 2. marked in red in the above figure also need to be consistent, otherwise an error will be reported.
+
+Ensuring the Selected Flash Configuration is Consistent with the Actual Board
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+If the specified Flash configuration is selected as shown in the figure below, the code will only match this Flash information. If successful, this parameter will be used, otherwise the initialization will fail.
+
+.. image:: media_en/image26.png
+    :align: center
+
+Initialization
+---------------------------------------------------------------------
+The sequence diagram below is from AUTOSAR_SWS_FlashDriver.pdf.
+
+.. image:: media_en/image27.png
+    :align: center
+
+Sequence
+---------------------------------------------------------------------
+
+The sequence diagram below is from AUTOSAR_SWS_FlashDriver.pdf.
+
+Synchronous Functions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/image28.png
+    :align: center
+
+Asynchronous Functions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/image29.png
+    :align: center
+
+Canceling a Running Job
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/image30.png
+    :align: center
+
+Memmap
+---------------------------------------------------------------------
++---------------------------------------+---------------+-------------------------+
+| **Section name**                      | **Type of     | **Description**         |
+|                                       | section**     |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       |               | Start of Memory Section |
+| FLS_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration | for Config Data         |
+|                                       | Data          |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       |               | End of Memory Section   |
+| FLS_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data         |
+|                                       | Data          |                         |
++---------------------------------------+---------------+-------------------------+
+| FLS_START_SEC_CODE                    | Code          | Start of memory Section |
+|                                       |               | for Code                |
++---------------------------------------+---------------+-------------------------+
+| FLS_STOP_SEC_CODE                     | Code          | End of memory Section   |
+|                                       |               | for Code                |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | Used for variables,     |
+| FLS_START_SEC_VAR_CLEARED_UNSPECIFIED |               | structures, arrays.     |
+|                                       |               | These variables are     |
+|                                       |               | initialized with zero   |
+|                                       |               | after every reset.      |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | End of above section.   |
+| FLS_STOP_SEC_VAR_CLEARED_UNSPECIFIED  |               |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       | Constant      | Start of Memory Section |
+| FLS_START_SEC_VAR_CONST_UNSPECIFIED   |               | for Constant Data       |
++---------------------------------------+---------------+-------------------------+
+|                                       | Constant      | End of Memory Section   |
+| FLS_STOP_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data       |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | Used for variables,     |
+| FLS_START_SEC_VAR_INIT_UNSPECIFIED    |               | structures, arrays.     |
+|                                       |               | These variables are     |
+|                                       |               | initialized with        |
+|                                       |               | certain values after    |
+|                                       |               | every reset.            |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | End of above section.   |
+| FLS_STOP_SEC_VAR_INIT_UNSPECIFIED     |               |                         |
++---------------------------------------+---------------+-------------------------+
+
+.. _section-fls-Multicore-en:
+
+Multicore Support
+---------------------------------------------------------------------
+FLS currently only supports deployment on the same core.
+
+
+Other
+---------------------------------------------------------------------
+None.

@@ -1,0 +1,429 @@
+.. _Xplorer_guide:
+
+Xplorer Project Import Guide
+===============================
+
+
+
+Xplorer Installation (Take Windows as an example)
+---------------------------------------------------------------------
+
+Double-click on the installation file and click **Next**.
+
+.. image:: ./media_en/image_import/import_1.png
+   :align: center 
+   :alt: 
+  
+Click **Agree** to the license agreement and click **Next**.
+
+.. image:: ./media_en/image_import/import_2.png
+   :align: center 
+   :alt:  
+
+You can customize the installation path if desired and click **Next**.
+
+.. image:: ./media_en/image_import/import_3.png
+   :align: center 
+   :alt: 
+
+..
+
+You can use the default configuration and click **Next**.
+
+.. image:: ./media_en/image_import/import_4.png
+   :align: center 
+   :alt:  
+
+Click **Next** to proceed.
+
+.. image:: ./media_en/image_import/import_5.png
+   :align: center 
+   :alt:  
+
+Confirm the size of the installation and available disk space, then click **Next** after confirming.
+
+.. image:: ./media_en/image_import/import_6.png
+   :align: center 
+   :alt:  
+
+Confirm the installation path.
+
+.. image:: ./media_en/image_import/import_7.png
+   :align: center 
+   :alt:  
+
+Click **Next**.
+
+.. image:: ./media_en/image_import/import_8.png
+   :align: center 
+   :alt: 
+
+Finally, click **Next** to confirm the installation.
+
+.. image:: ./media_en/image_import/import_9.png
+   :align: center 
+   :alt:  
+
+Confirm the installation information, then click **OK**.
+
+.. image:: ./media_en/image_import/import_10.png
+   :align: center 
+   :alt:  
+
+Click **Finish** to complete the installation.
+
+.. image:: ./media_en/image_import/import_11.png
+   :align: center 
+   :alt: 
+
+
+License Installation
+------------------------
+
+After the successful installation of Xplorer, it is still necessary to configure the License properly before it can be used normally. You can open the License by clicking on the menu bar **Help->Xplorer License Keys**
+In the status viewing window, make sure that the License status prompt contains the words **OK**. For detailed steps on the authorization and installation of the Xplorer License, please contact the Horizon sales service staff for acquisition
+
+.. image:: ./media_en/image_import/import_39.jpg
+   :align: center
+   :alt:
+
+License status viewing window
+
+.. image:: ./media_en/image_import/import_40.jpg
+   :align: center
+   :alt:
+
+
+Creating a New Project
+-------------------------
+
+
+
+Open Xplorer and Create a New Project in the Blank Area of the Project Explorer
+
+
+.. image:: ./media_en/image_import/import_12.png
+   :align: center 
+   :alt:  
+
+
+
+Select **Xtensa C/C++ Project** and Click **Next**.
+
+
+.. image:: ./media_en/image_import/import_13.png
+   :align: center 
+   :alt: 
+
+
+
+Enter the Project Name and Click **Finish** to Complete the Project Creation
+
+
+.. image:: ./media_en/image_import/import_14.png
+   :align: center 
+   :alt: 
+
+
+Import the Existing Project
+--------------------------------------
+
+Open Xplorer, Right-click on the blank area on the Project Explorer side and Click **Import Project**
+
+
+.. image:: ./media_en/image_import/import_41.png
+   :align: center 
+   :alt: 
+
+Select the project type: **Existing Projects into Workspace** or **Import Xtensa Xplorer Workspace**
+
+
+.. image:: ./media_en/image_import/import_42.png
+   :align: center 
+   :alt: 
+
+Select the directory where the project is located and choose the project you need to import
+
+
+.. image:: ./media_en/image_import/import_43.png
+   :align: center 
+   :alt: 
+
+Click the **Finish** button to complete the import of the project
+
+
+.. image:: ./media_en/image_import/import_44.png
+   :align: center 
+   :alt: 
+
+
+
+Add Project Files
+--------------------
+
+.. image:: ./media_en/image_import/import_15.png
+   :align: center 
+   :alt: 
+
+
+
+Click on the **Advanced** Option
+
+
+.. image:: ./media_en/image_import/import_16.png
+   :align: center 
+   :alt:  
+
+
+
+Select **Link to alternate location** and Click **Browse** to Add the Project Folder
+
+
+**Note: The added folder is linked, so modifying files in Xplorer will sync with the source files.**
+
+.. image:: ./media_en/image_import/import_17.png
+   :align: center 
+   :alt:  
+
+Once added, it will appear as shown in the following image.
+
+.. image:: ./media_en/image_import/import_18.png
+   :align: center 
+   :alt:  
+
+
+
+Property Settings
+--------------------
+
+
+
+Linker Property Settings
+```````````````````````````
+
+
+
+Right-click on the Project in the Left Pane and Select **Build Properties**
+
+
+.. image:: ./media_en/image_import/import_19.png
+   :align: center 
+   :alt:  
+
+
+
+Select the **>>** Symbol, then Choose **Linker**. In the **Custom LSP path** Field, Click **Browse** to Add the Path of the **q8-min-rt** Folder in the VDSP Code
+
+
+.. image:: ./media_en/image_import/import_20.png
+   :align: center 
+   :alt: 
+
+.. image:: ./media_en/image_import/import_21.png
+   :align: center 
+   :alt:  
+
+**Note: select the LSP actually in use.**
+
+.. image:: ./media_en/image_import/import_22.png
+   :align: center 
+   :alt:  
+
+If not running on the board and only using simulation, select **Standard** for the LSP.
+
+.. image:: ./media_en/image_import/import_23.png
+   :align: center 
+   :alt:  
+
+
+
+Librarys Property Settings
+````````````````````````````
+
+
+
+Click on the **>>** Symbol and Select **Libraries**
+
+
+.. image:: ./media_en/image_import/import_24.png
+   :align: center 
+   :alt:  
+
+
+
+Click on the **Add** Button and Select the idma-os, xos, and xtutil Libraries. Pay Attention to the Order of the Libraries, with idma-os at the Top. Click **Apply** and **OK**
+
+
+.. image:: ./media_en/image_import/import_25.png
+   :align: center 
+   :alt: 
+
+
+
+Cores Installation (Take Vision_Q8 as an example)
+------------------------------------------------------------
+
+Installing cores involves two steps: installing tools and installing builds. The names of tools and builds may vary for each version.
+
+
+
+Tools Installation
+````````````````````
+
+.. image:: ./media_en/image_import/import_26.png
+   :align: center 
+   :alt:  
+
+.. image:: ./media_en/image_import/import_27.png
+   :align: center 
+   :alt:  
+
+
+
+Builds Installation
+`````````````````````
+
+Install Vision_Q8
+
+.. image:: ./media_en/image_import/import_28.png
+   :align: center 
+   :alt: 
+
+After installation, you can see the installed builds.
+
+.. image:: ./media_en/image_import/import_29.png
+   :align: center 
+   :alt: 
+
+.. _vdsp_ide_linux_install_cmd:
+
+Command for installing in Linux:
+
+.. code-block:: shell
+
+   tar -zxvf Vision_Q8_linux.tgz \
+      && mv RI-2023.11-linux/Vision_Q8/ /opt/xtensa/XtDevTools/install/builds/RI-2023.11-linux/ \
+      && rm -rf RI-2023.11-linux
+
+   /opt/xtensa/XtDevTools/install/builds/RI-2023.11-linux/Vision_Q8/install --xtensa-tools \
+      /opt/xtensa/XtDevTools/install/tools/RI-2023.11-linux/XtensaTools/
+
+
+
+Compilation
+--------------
+
+
+
+Select the Project to Be Compiled
+````````````````````````````````````
+
+.. image:: ./media_en/image_import/import_30.png
+   :align: center 
+   :alt: 
+
+
+
+Select the Supported Packages
+````````````````````````````````
+
+.. image:: ./media_en/image_import/import_31.png
+   :align: center 
+   :alt: 
+
+
+
+License Registration
+```````````````````````
+
+.. image:: ./media_en/image_import/import_32.png
+   :align: center 
+   :alt:  
+
+.. image:: ./media_en/image_import/import_33.png
+   :align: center 
+   :alt:  
+
+Enter the license number.
+
+
+
+Compilation
+``````````````
+
+First, right-click on the project and select **Build Properties**.
+
+.. image:: ./media_en/image_import/import_34.png
+   :align: center 
+   :alt:  
+
+Select **Symbols** and click on the **Add** button.
+
+.. image:: ./media_en/image_import/import_35.png
+   :align: center 
+   :alt:  
+
+Feed CONFIG_VDSP0 or CONFIG_VDSP1 based on the VDSP core to be compiled, then click **OK**, **Apply**, and **OK** sequentially.
+
+.. image:: ./media_en/image_import/import_36.png
+   :align: center 
+   :alt: 
+
+**Note: If there are folders added to the project afterwards, CONFIG_VDSP needs to be added separately since the added folders do not inherit the macro definitions.**
+
+If you need to use the vdsp_test command to execute the case test, you need to add the CONFIG_TEST_CASE macro definition, following the same steps as adding the CONFIG_VDSP0 macro above.
+
+Start the compilation.
+
+.. image:: ./media_en/image_import/import_37.png
+   :align: center 
+   :alt: 
+
+The compilation output will be located at: workspace\\test\\bin\\Vision_Q8\\Debug
+
+**Note: If you encounter a dangerous relocation error during the compilation, add the -mlongcalls parameter to the compilation command.**
+
+.. image:: ./media_en/image_import/import_38.png
+   :align: center 
+   :alt: 
+
+.. _vdsp_linux_build_cmd:
+
+Compilation command in Linux:
+
+
+.. code-block:: shell
+
+   cd vdsp_fw
+   bash make.sh
+
+
+
+Q & A
+--------
+
+Q: **dangerous relocation: call8: call target out of range** during compilation
+
+A: Add the -mlongcalls option to the compilation flags.
+
+If you encounter a prompt for a missing *buildinfo.h* header file while developing and compiling on Windows, you can manually create the include/buildinfo.h.
+
+.. code:: 
+
+	#ifndef VDSP_COMPILE_INFO_
+	#define VDSP_COMPILE_INFO_
+	#define VDSP_VERSION "VDSP0_V1.1.1_1.0_20240511102432_debug"
+	#define COMPILE_TIME "20240511102432"
+	#define GIT_SHA_ID "4c666e79bbc21d18fcb91a4cea383560f963d432"
+	#endif
+
+
+Q: Differences in installation and engineering construction between Windows and Linux platforms
+
+A: Under Windows, it is mainly built based on Xplorer IDE. Under Linux, it is mainly built through the command line. The command line reference is :ref:`Command for installing in Linux <vdsp_ide_linux_install_cmd>` and
+:ref:`Compilation command in Linux <vdsp_linux_build_cmd>`
+
+Q: What compiler version does Vision_Q8 and Vision_130 Horizon use?
+
+A: The default Builds version of Horizon Vision_Q8 is RI-2023.11, the Xplorer version is Xplorer-10.1.11, the default Builds version of Vision_130 is RJ-2025.5, and the Xplorer version is Xplorer-11.1.5.
+

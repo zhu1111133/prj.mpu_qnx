@@ -1,0 +1,37 @@
+VDSP工作状态检查
+-------------------
+
+参考以下方法检查VDSP工作状态和当前运行的VDSP firmware的版本：
+
+检查VDSP工作状态：
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+检查VDSP工作状态命令如下，如果显示running，则表示VDSP正常运行；如果显示offline，则表示VDSP没有正常工作。
+
+.. code:: shell
+
+	#J6X VDSP0
+	cat /sys/class/remoteproc/remoteproc1/state
+
+检查VDSP firmware的版本：
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+需要先加载启动VDSP，再卸载停止VDSP。
+
+.. note::
+   在下面命令中，vdsp_fwpath为fw存放的目录，例如：/app/testcase/S05_VDSP/testsuite；vdsp_fwname为fw文件名，例如：vdspsample。
+
+.. code:: shell
+
+	#J6X VDSP0
+	echo -n {vdsp_fwpath} > /sys/module/firmware_class/parameters/path
+	echo {vdsp_fwname} > /sys/class/remoteproc/remoteproc1/firmware
+	echo start > /sys/class/remoteproc/remoteproc1/state
+	echo stop > /sys/class/remoteproc/remoteproc1/state
+
+查看VDSP固件的版本号信息：
+
+.. code:: shell
+
+	#J6X VDSP0
+	cat /sys/class/remoteproc/remoteproc1/version

@@ -1,0 +1,3 @@
+#!/bin/ksh
+
+cat /sys/class/boardinfo/soc_uid

@@ -1,0 +1,425 @@
+集成指导
+=====================================================================
+
+配置
+---------------------------------------------------------------------
+
+示例：FlsGeneral
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+通过勾选FlsGeneral中相应功能与否，决定对应的功能是否在Fls驱动中开启，如下图是一种示例:
+
+.. image:: media/image2.png
+    :align: center
+
+示例：FlsConfigSet
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+在FlsConfigSet 中可选择配置对应的配置项，如下图是一种示例:
+
+.. image:: media/image3.png
+    :align: center
+
+
+示例：FlsSector
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+step1.点击页面右上角的+号添加一个FlsSector配置。
+
+.. image:: media/image4.png
+    :align: center
+
+step2.双击每个FlsSector左侧index，进入到每个FlsSector的配置，根据实际需求做对应的配置，如下图是一种示例:
+
+.. image:: media/image5.png
+    :align: center
+
+示例：ControllerCfg
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+如下标签是Xspi控制器的配置，用户可以根据实际需求做对应的配置。只支持一个列表。
+
+.. image:: media/image6.png
+    :align: center
+
+示例：FlsMemCfg
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+如下标签是Flash的配置，用户可以根据实际需求做对应的配置。
+
+.. image:: media/image7.png
+    :align: center
+
+示例：FlsMemInfo
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+如下标签是Flash硬件相关的信息，用户可以根据实际需求做对应的配置。
+
+.. image:: media/image8.png
+    :align: center
+
+示例：FlsLldCfg
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+如下标签是fls lld公共配置，用户可以根据实际需求做对应的配置。只支持一个列表。
+
+.. image:: media/image9.png
+    :align: center
+
+示例：如何更改Xspi控制器的配置。
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+更改控制器输出clk频率
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+目前控制器可设置的频点有四个：200M/150M/125M/40M，每个频点可以单独分频，分频系数只支持2种，0对应不分频，1对应二分频。对应下拉选择即可。
+
+.. image:: media/image10.png
+    :align: center
+
+使用中断方式
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+默认使用poll模式，需要使用中断模式，选中UseIntr节点即可。
+
+.. image:: media/image11.png
+    :align: center
+
+时序调整相关配置
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RdDelSel: 该配置根据实际board delay来设置，具体参考Xspi手册。
+DqsDropEn: 该配置取决于Flash的数据送出的时机。
+
+.. image:: media/image12.png
+    :align: center
+
+镁光的MT35，dqs和数据是在clk下降沿送出，数据提前半拍送出，需要dqsDropEn。
+
+.. image:: media/image13.png
+    :align: center
+
+英飞凌S28，dqs和数据是在clk上升沿送出，数据没有提前半拍，不需要dqsDropEn。
+
+CsdaDelay/CseotDelay/CssotDelay:
+该参数配置到控制器中可以调整cs信号时序。
+
+.. image:: media/image14.png
+    :align: center
+
+TxDly/RxDly: 用来设置输入txdelay和rxdelay相位，如果phy是normal模式，这里0~255刚好是一个周期可调节。
+
+如果是bypass模式，则延迟量为txdelay/rxdelay值乘以dll cell时延。
+
+UserDlyEn:该配置用来选择是否使用用户配置的TxDly/RxDly。如果选中表示使用，不选择，则使用默认的配置。
+
+.. image:: media/image15.png
+    :align: center
+
+控制器phy模式配置
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+如果要调整Xspi内部phy的模式可以设置DllMode为bypass模式或者normal模式，如下图：
+
+.. image:: media/image16.png
+    :align: center
+
+更改控制器处理超时时间
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+控制器内部一些状态等待等有一个统一的超时时间设置节点TimeoutUs，单位是us，如下图所示：
+
+.. image:: media/image17.png
+    :align: center
+
+Example：如何适配一款新的Flash颗粒。
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+新增一个FlsMemCfg节点
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+先新建一个FlsMemCfg节点标签，如下图所示：
+
+.. image:: media/image18.png
+    :align: center
+
+Type: Flash类型，如下拉选择NOR_FLASH。
+
+Cmd ext type: Flash 8线ddr模式下扩展的指令码。根据Flash手册实际情况写入，如指令的重复或者翻转。
+
+Current proto: 指示Flash工作的模式，一般为8d-8d-8d。
+
+DqsEn: 是否使用dqs信号，一般高速Flash都有dqs，可以选择1。
+
+DropEn: 这个参数和Flash数据送出的时机有关。一般镁光和兆易的需要置1，英飞凌的置0。
+
+AddrWidth: 地址模式，一般4地址。
+
+FlashPulseTime/FlashRecoveryTime: 参考Flash的信息填写。单位是us。
+
+.. image:: media/image19.png
+    :align: center
+
+AddrBytesReg: 地址位宽配置寄存器，参考Flash手册。
+
+ReadDummyReg: dummy cycle数量配置寄存器，参考Flash手册。
+
+IoModeReg: io模式配置寄存器，参考Flash手册。
+
+AddrBytesVal: 地址位宽配置寄存器需要写入的值。
+
+ReadDummyVal: dummy cycle数量配置寄存器需要写入的值。
+
+IoModeVal: io模式配置寄存器需要写入的值。
+
+WriteVregOpcode/ReadVregOpcode：配置寄存器的指令，参考Flash手册。
+
+以上三个配置寄存器是配置Flash进入高速模式的重要参数。如果Flash进入高速模式还有其他配置的话，可以使用ReservedNRegx或ReservedVRegx域进行配置。
+
+.. image:: media/image20.png
+    :align: center
+
+进入高速模式后，需要配置读写擦等指令码。
+
+EraseOpCode: 擦指令。
+
+ReadOpcode: 读指令。
+
+ProgramOpCode：编程指令。
+
+ReadDummy: 读指令需要的dummy cycle数。
+
+ReadSrAddrBytes: 读状态寄存器地址位宽，有些Flash读状态寄存器指令也需要发送地址信息。不需要的配0。
+
+ReadSrdummy: 读状态寄存器需要的dummy cycle数。
+
+ReadSrDataBytes: 读状态寄存器数据位宽，一般为2。
+
+ReadIdAddrBytes: 读id地址位宽，有些Flash读id指令也需要发送地址信息，不需要的配0。
+
+ReadIdDummy: 读id需要的dummy cycle数。
+
+.. image:: media/image21.png
+    :align: center
+
+Info: 对应的Flash一些ID硬件信息。下面会介绍新增一个FlsMemInfo的节点，这里链接到这个节点即可。
+
+XspiDsCfg: 该参数暂不使用，可以随便选择一个节点。
+
+
+Fls EB 提供 WRSR 操作，Status Register的配置需要严格按照对应Flash手册进行配置，如部分flash可通过 Status Register配置FLASH颗粒驱动能力等。
+
+WrsrCmd只能顺序配置，即可配置WrsrCmd0 或 WrsrCmd0 & WrsrCmd1 或 WrsrCmd0&WrsrCmd1&WrsrCmd2；
+
+每组SrVal只能顺序配置，如可以配置Sr0Val0 或 Sr0Val0&Sr0Val1 或 Sr0Val0&Sr0Val1&Sr0Val2；
+
+.. image:: media/wrsr.png
+    :align: center
+
+
+新增一个FlsMemInfo节点
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+如linux中适配Flash需要新增Flash Id表一样，这里也有相关的信息需要填写，首先新增一个节点标签，如下图所示：
+
+.. image:: media/image22.png
+    :align: center
+
+FlashName: Flash的标识，如这里配置的是英飞凌的s28hs512信号的Flash。
+
+Id[x]: 这里按照Flash手册依次填入，实际Id填写前三个字节就可以识别了。
+
+IdLen: 实际填入的id长度，如3。
+
+.. image:: media/image23.png
+    :align: center
+
+EraseSize: 擦除粒度，如英飞凌都是256k擦。填写实际长度262144。
+
+SectorSize: Sector大小。
+
+Nsectors: 总共sector数量。
+
+PageSize: 一般为256字节。
+
+Flags: 该标志如果为1，则对应切4地址模式，会使用通用指令来实现，不需要再配置FlsMemCfg->AddrBytesReg。
+
+.. image:: media/image24.png
+    :align: center
+
+选择指定Flash颗粒
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+如果选中指定的Flash，则代码只会匹配这个Flash信息，如果配成功就使用该参数，否则失败。不会再去匹配其他Flash信息。
+
+.. image:: media/image26.png
+    :align: center
+
+Example：如何配置Fls Sector Size为4k的操作。
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+如下图，以FlsSector中FlsSector_0为例,将Fls Sector Size设置为4096(4K)。注意：需要将每个FlsSector的Fls Sector Size值配置成一致。下图里的配置不一致请忽略。
+
+.. image:: media/image31.png
+    :align: center
+
+如下图，以FlsMemInfo中FlsMemInfo_0为例，将EraseSize和SectorSize也需要配置成4096。
+
+.. image:: media/image32.png
+    :align: center
+
+如下图，以gd25lx512me为例，将FlsMemCfg中FlsMemCfg_0的EraseOpCode值配置成0x21。
+
+.. image:: media/image33.png
+    :align: center
+
+
+
+Example：如何配置Flash兼容。
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+如下图，使能 Fls Cfg Selectd By FlashId，mcu启动会通过读取 Flash Id，匹配对应Flash & Xspi参数；
+
+.. image:: media/fls_switchid.png
+    :align: center
+
+
+Example：如何配置 NoDqs Flash。
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+如下图，将DqsSel配置为 LPBK_DQS，即不使用外部Flash Dqs，并将DqsDropEn使能去掉，将 UserDlyEn使能去掉 ，不在使用下方配置的RxDly。
+
+.. image:: media/nodqs.png
+    :align: center
+
+
+Example：如何配置 Qspi Flash。
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+如下图，将Current Proto 配置选择FLASH_PROTO_4_4_4。一般 Qspi Flash只有read支持双边触发传输，如果Flash read 支持双边触发传输（4s-4d-4d），可以使能 Fls Only Read In Double Transfer Rate，并将对应ReadOpCode以及ReadDummy配置为和Dtr Read匹配的cmd & dummy。
+
+.. image:: media/qspi.png
+    :align: center
+
+
+由于Qspi Flash读FlashId、Qspi使能等操作存在差异，为了兼容不同Qspi Flash，在McalCdd\\Fls\\src\\flash\\Fls_Lld_NorCore.c中添加Fls_FlashTable，通过FlashId匹配对应操作进行兼容，因此对于Qspi Flash除了需要适配EB，还需要增加Fls_FlashTable的适配。
+对于MXIC的Qspi Flash可以参考MX25U25645G，其他Qspi Flash可以参考GD25LF256FBARR。
+
+例如增加一颗GD25LF128J Flash适配，由于GD25LF128J和GD25LF256FBARR读FlashId以及使能Qspi方式相同，所以在Fls_FlashTable中增加GD25LF128J FlashId并将Fls_Index设置和GD25LF256FBARR相同即可。
+
+适配前：
+
+.. code:: c
+
+	static Fls_FlashTable_t Fls_FlashTable[] =
+	{
+		{{0xc8, 0x63, 0x19, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, GD25LF256FBARR_FLASH_INDEX},   // GD25LF256FBARR
+		{{0xC2, 0x25, 0x39, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, MX25U25645G_FLASH_INDEX},   // MX25U25645G
+	};
+
+适配后：
+
+.. code:: c
+
+	static Fls_FlashTable_t Fls_FlashTable[] =
+	{
+		{{0xc8, 0x63, 0x19, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, GD25LF256FBARR_FLASH_INDEX},  // GD25LF256FBARR
+		{{0xC2, 0x25, 0x39, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, MX25U25645G_FLASH_INDEX},     // MX25U25645G
+		{{0xc8, 0x63, 0x18, 0, 0, 0, 0, 0, 0, 0, 0 ,0, 0, 0, 0, 0}, 3, GD25LF256FBARR_FLASH_INDEX},  // GD25LF128J
+	};
+
+
+
+配置注意事项
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+Sector Size相关配置需要保持一致
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+如下图所示，FlsSector中配置的Fls Sector Size需要保持一致。
+
+.. image:: media/image34.png
+    :align: center
+
+如下图所示，FlsSector中配置的Fls Sector Size需要保持一致。
+
+.. image:: media/image36.png
+    :align: center
+
+.. image:: media/image35.png
+    :align: center
+
+另外如上图红框标注的1.和2.也需要保持一致，否则会报错。
+
+选择指定的Flash配置需要和实际板子一致
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+如下图选中指定的Flash配置，则代码只会匹配这个Flash信息，如果成功就使用该参数，否则会初始化失败。
+
+.. image:: media/image26.png
+    :align: center
+
+初始化
+---------------------------------------------------------------------
+如下序列图来自AUTOSAR_SWS_FlashDriver.pdf。
+
+.. image:: media/image27.png
+    :align: center
+
+时序图
+---------------------------------------------------------------------
+
+如下序列图来自AUTOSAR_SWS_FlashDriver.pdf。
+
+Synchronous functions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media/image28.png
+    :align: center
+
+Asynchronous functions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media/image29.png
+    :align: center
+
+Canceling a running job
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media/image30.png
+    :align: center
+
+Memmap
+---------------------------------------------------------------------
++---------------------------------------+---------------+-------------------------+
+| **Section name**                      | **Type of     | **Description**         |
+|                                       | section**     |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       |               | Start of Memory Section |
+| FLS_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration | for Config Data         |
+|                                       | Data          |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       |               | End of Memory Section   |
+| FLS_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data         |
+|                                       | Data          |                         |
++---------------------------------------+---------------+-------------------------+
+| FLS_START_SEC_CODE                    | Code          | Start of memory Section |
+|                                       |               | for Code                |
++---------------------------------------+---------------+-------------------------+
+| FLS_STOP_SEC_CODE                     | Code          | End of memory Section   |
+|                                       |               | for Code                |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | Used for variables,     |
+| FLS_START_SEC_VAR_CLEARED_UNSPECIFIED |               | structures, arrays.     |
+|                                       |               | These variables are     |
+|                                       |               | initialized with zero   |
+|                                       |               | after every reset.      |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | End of above section.   |
+| FLS_STOP_SEC_VAR_CLEARED_UNSPECIFIED  |               |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       | Constant      | Start of Memory Section |
+| FLS_START_SEC_VAR_CONST_UNSPECIFIED   |               | for Constant Data       |
++---------------------------------------+---------------+-------------------------+
+|                                       | Constant      | End of Memory Section   |
+| FLS_STOP_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data       |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | Used for variables,     |
+| FLS_START_SEC_VAR_INIT_UNSPECIFIED    |               | structures, arrays.     |
+|                                       |               | These variables are     |
+|                                       |               | initialized with        |
+|                                       |               | certain values after    |
+|                                       |               | every reset.            |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | End of above section.   |
+| FLS_STOP_SEC_VAR_INIT_UNSPECIFIED     |               |                         |
++---------------------------------------+---------------+-------------------------+
+
+.. _section-fls-Multicore:
+
+多核支持
+---------------------------------------------------------------------
+Fls 相关操作只支持部署在同一个核上。
+
+
+其他
+---------------------------------------------------------------------
+无。

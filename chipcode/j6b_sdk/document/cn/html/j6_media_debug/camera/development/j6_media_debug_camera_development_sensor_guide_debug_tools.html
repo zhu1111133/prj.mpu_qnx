@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.4.3. 调试工具</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../search.html" />
+    <link rel="next" title="1.4.4. 模组点亮" href="j6_media_debug_camera_development_sensor_guide_bringup.html" />
+    <link rel="prev" title="1.4.2. 背景知识" href="j6_media_debug_camera_development_sensor_guide_background_knowledge.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_media_debug/camera/development/j6_media_debug_camera_development_sensor_guide_debug_tools" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1.4.3. 调试工具 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X图像媒体模块调试手册</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">1. </span>Camera</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1.4. </span>Sensor接入开发</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">1. Camera</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_introduction.html" class="md-nav__link">1.1. 前言</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_sensor_support_list.html" class="md-nav__link">1.2. 支持模组列表</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_quick_start_manual.html" class="md-nav__link">1.3. 快速接入配置</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1.4. Sensor接入开发</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_introduction.html" class="md-nav__link">1.4.1. 前言</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_background_knowledge.html" class="md-nav__link">1.4.2. 背景知识</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.4.3. 调试工具 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.4.3. 调试工具</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-camera-development-j6-media-debug-camera-development-sensor-guide-debug-tools--page-root" class="md-nav__link">1.4.3. 调试工具</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#camera-sample" class="md-nav__link">1.4.3.1. camera_sample</a>
+        </li>
+        <li class="md-nav__item"><a href="#tuning-bin" class="md-nav__link">1.4.3.2. tuning_bin</a>
+        </li>
+        <li class="md-nav__item"><a href="#dump-server" class="md-nav__link">1.4.3.3. dump server</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#libhbplayer-so-1" class="md-nav__link">1.4.3.3.1. libhbplayer.so.1</a>
+        </li>
+        <li class="md-nav__item"><a href="#hbplayer-exe" class="md-nav__link">1.4.3.3.2. hbplayer.exe</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#tuning" class="md-nav__link">1.4.3.4. tuning脚本</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#yuv" class="md-nav__link">1.4.3.4.1. YUV运行</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#vpm-case" class="md-nav__link">1.4.3.5. VPM case</a>
+        </li>
+        <li class="md-nav__item"><a href="#i2c-tools" class="md-nav__link">1.4.3.6. i2c-tools</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#i2cdetect" class="md-nav__link">1.4.3.6.1. 设备扫描: i2cdetect</a>
+        </li>
+        <li class="md-nav__item"><a href="#dump-i2cdump" class="md-nav__link">1.4.3.6.2. 寄存器dump: i2cdump</a>
+        </li>
+        <li class="md-nav__item"><a href="#i2cget-i2cset" class="md-nav__link">1.4.3.6.3. 寄存器读写: i2cget/i2cset</a>
+        </li>
+        <li class="md-nav__item"><a href="#i2ctransfer" class="md-nav__link">1.4.3.6.4. 寄存器操作: i2ctransfer</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_bringup.html" class="md-nav__link">1.4.4. 模组点亮</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_tuning_adaptation.html" class="md-nav__link">1.4.5. tuning适配</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_support_more.html" class="md-nav__link">1.4.6. 更多功能支持</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_checklist.html" class="md-nav__link">1.4.7. CheckList</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_debug_configuration.html" class="md-nav__link">1.5. 调试配置说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../thematic/index.html" class="md-nav__link">1.6. 功能专题</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_faq.html" class="md-nav__link">1.7. FAQ</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../cim/index.html" class="md-nav__link">2. CIM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../isp/index.html" class="md-nav__link">3. ISP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../display/index.html" class="md-nav__link">4. IDE</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pym/index.html" class="md-nav__link">5. PYM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../gdc/index.html" class="md-nav__link">6. GDC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../video/index.html" class="md-nav__link">7. CODEC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vio_config/index.html" class="md-nav__link">8. 视频通路配置指南</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-camera-development-j6-media-debug-camera-development-sensor-guide-debug-tools--page-root" class="md-nav__link">1.4.3. 调试工具</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#camera-sample" class="md-nav__link">1.4.3.1. camera_sample</a>
+        </li>
+        <li class="md-nav__item"><a href="#tuning-bin" class="md-nav__link">1.4.3.2. tuning_bin</a>
+        </li>
+        <li class="md-nav__item"><a href="#dump-server" class="md-nav__link">1.4.3.3. dump server</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#libhbplayer-so-1" class="md-nav__link">1.4.3.3.1. libhbplayer.so.1</a>
+        </li>
+        <li class="md-nav__item"><a href="#hbplayer-exe" class="md-nav__link">1.4.3.3.2. hbplayer.exe</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#tuning" class="md-nav__link">1.4.3.4. tuning脚本</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#yuv" class="md-nav__link">1.4.3.4.1. YUV运行</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#vpm-case" class="md-nav__link">1.4.3.5. VPM case</a>
+        </li>
+        <li class="md-nav__item"><a href="#i2c-tools" class="md-nav__link">1.4.3.6. i2c-tools</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#i2cdetect" class="md-nav__link">1.4.3.6.1. 设备扫描: i2cdetect</a>
+        </li>
+        <li class="md-nav__item"><a href="#dump-i2cdump" class="md-nav__link">1.4.3.6.2. 寄存器dump: i2cdump</a>
+        </li>
+        <li class="md-nav__item"><a href="#i2cget-i2cset" class="md-nav__link">1.4.3.6.3. 寄存器读写: i2cget/i2cset</a>
+        </li>
+        <li class="md-nav__item"><a href="#i2ctransfer" class="md-nav__link">1.4.3.6.4. 寄存器操作: i2ctransfer</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="id1">
+<h1 id="j6-media-debug-camera-development-j6-media-debug-camera-development-sensor-guide-debug-tools--page-root"><span class="section-number">1.4.3. </span>调试工具<a class="headerlink" href="#j6-media-debug-camera-development-j6-media-debug-camera-development-sensor-guide-debug-tools--page-root" title="Link to this heading">¶</a></h1>
+<section id="camera-sample">
+<h2 id="camera-sample"><span class="section-number">1.4.3.1. </span>camera_sample<a class="headerlink" href="#camera-sample" title="Link to this heading">¶</a></h2>
+<p>由上系统架构可知，Sensor接入调试实际主要工具是编写并调试Camera模块内的lib&lt;sensor&gt;.so，因此主要依赖Camera lib即可， <strong>建议初学或熟悉Camera lib时使用(若已熟悉，可直接使用下文中tuning环境调试Sensor接入)</strong> 。</p>
+<p>为尽量少的对其他如VIO/VPM模块的依赖(当然也就只有最小的功能)，系统提供有只用于Camera接入调试的工具：camera_sample，可用于最简单的接入调试场景。</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>类型</p></th>
+<th class="head"><p>内容</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>调试命令</p></td>
+<td><p>camera_sample</p></td>
+<td><p>主要功能:</p>
+<p>Camera接入调试，仅调用Camera lib及部分ISP功能。</p>
+<p>直接CIM出图，可使用hbplayer查看RAW出图。</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>调用脚本</p></td>
+<td><p>camera_sample.sh</p></td>
+<td><p>封装上述命令，简化调用参数</p></td>
+</tr>
+<tr class="row-even"><td><p>源码路径</p></td>
+<td><p>test/samples/platform_samples/source/S83_Sample/S83E04_Module/camera_sample</p></td>
+<td><p>camera_sample.c 查看具体实现</p></td>
+</tr>
+<tr class="row-odd"><td><p>部署位置</p></td>
+<td><p>/app/sample/S83_Sample/S83E04_Module/camera_sample/</p></td>
+<td><p>测试用工具，位于app分区</p></td>
+</tr>
+<tr class="row-even"><td><p>基本原理</p></td>
+<td><p>最简单的Camera基本流程:</p>
+<p>hb_cam_init -&gt; hb_cam_start -&gt;</p>
+<p>(CIM: hb_vio_get_data) -&gt;</p>
+<p>hb_cam_stop -&gt; hb_cam_deinit</p>
+</td>
+<td><p>对于CIM下DDR场景，仅调用Camera lib中的API即可完成Sensor接入调试。</p>
+<p>对于CIM-DDR场景，可实现看图。</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>使用建议</p></td>
+<td><p>初学者接入Camera流时使用</p></td>
+<td><p>优点: 代码简单，依赖少，只需要了解Camera lib即可使用调试</p>
+<p>缺点: 功能单一，仅可验证流正常，不涉及ISP效果及后处理</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p>使用示例： 查看默认支持case及所用配置。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># 查看配置case, 以J6B Plus Evm 为例: /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus</span>
+
+<span class="c1"># 可通过参数 x 列出case选择:</span>
+
+<span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">sample</span><span class="o">/</span><span class="n">S83_Sample</span><span class="o">/</span><span class="n">S83E04_Module</span><span class="o">/</span><span class="n">camera_sample</span><span class="o">/</span><span class="n">scripts</span><span class="o">/</span><span class="n">camera_sample</span><span class="o">.</span><span class="n">sh</span> <span class="n">evm_plus</span> <span class="n">x</span>
+
+<span class="c1"># 选择列表中的9，查看其待运行的命令与配置:</span>
+
+<span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">sample</span><span class="o">/</span><span class="n">S83_Sample</span><span class="o">/</span><span class="n">S83E04_Module</span><span class="o">/</span><span class="n">camera_sample</span><span class="o">/</span><span class="n">scripts</span><span class="o">/</span><span class="n">camera_sample</span><span class="o">.</span><span class="n">sh</span> <span class="n">evm_plus</span> <span class="mi">9</span> <span class="n">n</span>
+
+<span class="c1"># 直接执行:</span>
+
+<span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">sample</span><span class="o">/</span><span class="n">S83_Sample</span><span class="o">/</span><span class="n">S83E04_Module</span><span class="o">/</span><span class="n">camera_sample</span><span class="o">/</span><span class="n">scripts</span><span class="o">/</span><span class="n">camera_sample</span><span class="o">.</span><span class="n">sh</span> <span class="n">evm_plus</span> <span class="mi">9</span> <span class="n">tb25</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>camera_sample.sh脚本及工具代码简单，依赖的库及配置文件清晰，使用简单。</p>
+<p>同时可指定自定义配置路径，具备初级的看图与验证功能，建议初学者熟悉流程及基本功能接入使用。</p>
+<p>更多可参考: <a class="reference internal" href="../../../sample_doc/platform_samples/sample_doc_platform_samples_camera_sample.html"><span class="doc">camera_sample</span></a></p>
+</div>
+</section>
+<section id="tuning-bin">
+<h2 id="tuning-bin"><span class="section-number">1.4.3.2. </span>tuning_bin<a class="headerlink" href="#tuning-bin" title="Link to this heading">¶</a></h2>
+<p>上述camera_sample主要针对Camera部分调试测试，功能较为单一，不能集成完整的ISP功能验证，为调试ISP Tuning适配相关的工作，则需要使用vcs_test工具，通过构建的Tuning环境来调试， <strong>建议已熟悉Camera功能并进行Tuning适配时使用</strong> 。</p>
+<p>该tuning_bin具备相对较完整的ISP功能支持，但同时也依赖更多模块。</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>类型</p></th>
+<th class="head"><p>内容</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>调试命令</p></td>
+<td><p>tuning</p></td>
+<td><p>主要功能(只描述本文用到的Tuning环境中使用的):
+Camera与VPS的初始化配置，可用ISP的全功能，并通过dump service支持从ISP查看RAW与YUV，完成ISP Tuning及适配工作的调试与确认。</p></td>
+</tr>
+<tr class="row-odd"><td><p>调用脚本</p></td>
+<td><p>run_tuning.sh</p></td>
+<td><p>封装上述命令，按模组信息进行菜单化，统一Tuning入口</p></td>
+</tr>
+<tr class="row-even"><td><p>源码路径</p></td>
+<td><p>tools/viotool/tuning_tool/src</p></td>
+<td><p>tuning_tool.c 查看具体实现</p></td>
+</tr>
+<tr class="row-odd"><td><p>部署位置</p></td>
+<td><p>/app/utils/tuning_tool/</p></td>
+<td><p>测试用工具，位于app分区</p></td>
+</tr>
+<tr class="row-even"><td><p>基本原理</p></td>
+<td><p>完整的cam(Camera)+vio(VPS)流程</p></td>
+<td><p>调用Camera+VPS接入数据，并通过dump server，实现从ISP取图网络查看的功能</p></td>
+</tr>
+<tr class="row-odd"><td><p>使用建议</p></td>
+<td><p>接入调试及Tuning适配使用</p></td>
+<td><p>优点: 功能较完整，支持ISP Tuning完整功能与验证</p>
+<p>缺点: 依赖模块多，需vpm配置，默认仅支持1路接入</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>tuning_bin还具备其他测试功能，本文中不详细讨论，有兴趣可直接查看源码。</p>
+<p>Camera接入调试不直接调用该tuning_bin命令，全由tuning脚本封装，使用说明见 <a class="reference internal" href="#tuning-sh"><span class="std std-ref">tuning脚本</span></a>。</p>
+</div>
+</section>
+<section id="dump-server">
+<span id="id2"></span><h2 id="dump-server"><span class="section-number">1.4.3.3. </span>dump server<a class="headerlink" href="#dump-server" title="Link to this heading">¶</a></h2>
+<p>为确认Camera接入图像是否正常，使用dump图像文件再查看的方式不方便，为方便动态取图实时查看接入的数据流，开发提供有dump server库及配套的PC端工具hbplayer.exe。</p>
+<section id="libhbplayer-so-1">
+<h3 id="libhbplayer-so-1"><span class="section-number">1.4.3.3.1. </span>libhbplayer.so.1<a class="headerlink" href="#libhbplayer-so-1" title="Link to this heading">¶</a></h3>
+<p>该libhbplayer.so.1为板端service实现，可供其他应用工具调用：</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>类型</p></th>
+<th class="head"><p>内容</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>库文件</p></td>
+<td><p>libhbplayer.so.1</p></td>
+<td><p>主要功能：
+取ISP输出的RAW/YUV数据，通过网络发送给PC端hbplayer工具，实现网络看图，验证Camera接入正常</p></td>
+</tr>
+<tr class="row-odd"><td><p>调用关系</p></td>
+<td><p>camera_sample -&gt; libhbplayer.so.1</p>
+<p>tuning_bin -&gt; libhbplayer.so.1</p>
+</td>
+<td><p>上述camera_sample与tuning_bin都有调用。</p>
+<p>主要与PC上hbplayer工具通过网络传输图像数据，看图使用</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>源码路径</p></td>
+<td><p>tools/viotool/libhbplayer/src/server/src</p></td>
+<td><p>hb_tool_server.c 查看具体实现</p></td>
+</tr>
+<tr class="row-odd"><td><p>部署位置</p></td>
+<td><p>/system/lib/</p></td>
+<td><p>应用层库文件，位于system分区</p></td>
+</tr>
+<tr class="row-even"><td><p>基本原理</p></td>
+<td><p>取图，通过网络通信发送</p></td>
+<td><p>同时支持RAW/YUV取图发送功能</p></td>
+</tr>
+<tr class="row-odd"><td><p>使用建议</p></td>
+<td><p>由上述命令自动调用</p></td>
+<td><p>需配合PC工具hbplayer.exe使用</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="hbplayer-exe">
+<span id="hbplayer"></span><h3 id="hbplayer-exe"><span class="section-number">1.4.3.3.2. </span>hbplayer.exe<a class="headerlink" href="#hbplayer-exe" title="Link to this heading">¶</a></h3>
+<p>hbplayer获取: 请联系AE提供。</p>
+<p>安装：直接解压上述压缩包即可。</p>
+<p>运行：hbplayer.exe</p>
+<ul class="simple">
+<li><p>yuv查看</p></li>
+</ul>
+<p>camera_sample运行case默认为raw查看，tuning脚本的默认运行配置，为yuv查看方式。</p>
+<p>直接使用hbplayer配置IP后连接:</p>
+<p><img alt="image25" src="../../../_images/image27.png"/></p>
+<p>正常连接后，运行打印如下(下同不再赘述)，hbplayer主窗口将有正常显示。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="mi">21</span><span class="p">:</span><span class="mi">09</span><span class="p">:</span><span class="mi">24</span><span class="p">]</span><span class="n">dump_server_thread_start</span><span class="p">[</span><span class="mi">286</span><span class="p">]</span> <span class="n">viomonitor</span> <span class="n">L</span><span class="p">:</span> <span class="n">wait</span> <span class="n">new</span> <span class="n">socket</span> <span class="n">connect</span><span class="o">.</span>
+
+<span class="p">[</span><span class="mi">21</span><span class="p">:</span><span class="mi">09</span><span class="p">:</span><span class="mi">24</span><span class="p">]</span><span class="n">server_thread_client_process</span><span class="p">[</span><span class="mi">220</span><span class="p">]</span> <span class="n">viomonitor</span> <span class="n">L</span><span class="p">:</span> <span class="n">read</span> <span class="n">success</span><span class="p">,</span> <span class="nb">len</span> <span class="o">=</span> <span class="mi">24</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>raw查看</p></li>
+</ul>
+<p>仅tuning脚本方式支持raw查看，运行方法见下文，运行后使用hbplayer连接：</p>
+<p><img alt="image26" src="../../../_images/image28.png"/></p>
+<p>正常连接后，可在主窗口看到yuv数据，在弹出的小窗口可看到raw数据。</p>
+<ul class="simple">
+<li><p>查看dump RAW</p></li>
+</ul>
+<p>除上述动态查看流的方式外，上文中camera_sample场景中，dump的RAW图数据，也可通过该工具查看。</p>
+<p><img alt="image27" src="../../../_images/image291.png"/></p>
+</section>
+</section>
+<section id="tuning">
+<span id="tuning-sh"></span><h2 id="tuning"><span class="section-number">1.4.3.4. </span>tuning脚本<a class="headerlink" href="#tuning" title="Link to this heading">¶</a></h2>
+<p>tuning脚本是为ISP tuning各类模组构建的统一入口，采用菜单形式供使用，该脚本会迭代更新，本文是基于特定版本的示例说明。</p>
+<p>其主要由2个脚本及一些配置文件构成：</p>
+<ul class="simple">
+<li><p>run_tuning.sh – 统一入口脚本</p></li>
+<li><p>tuning_menu.sh – 各模组的菜单引用配置</p></li>
+</ul>
+<p>该tuning脚本作为模组点亮验证的主要工具，默认部署在板侧位置: /app/utils/tuning_tool/scripts/run_tuning.sh</p>
+<p>可直接运行：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># 运行tuning脚本:</span>
+
+<span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">utils</span><span class="o">/</span><span class="n">tuning_tool</span><span class="o">/</span><span class="n">scripts</span><span class="o">/</span><span class="n">run_tuning</span><span class="o">.</span><span class="n">sh</span>
+
+<span class="c1"># 默认将弹出已支持的模组选项菜单：按提示选择即可(此处输出仅为示意，请以板上实际运行为准)</span>
+
+<span class="n">Folder</span><span class="p">:</span> <span class="n">j6b</span>
+<span class="o">&gt;&gt;</span> <span class="n">please</span> <span class="n">select</span> <span class="n">item</span> <span class="n">by</span> <span class="mi">1</span><span class="o">-</span><span class="mi">12</span><span class="p">:</span>
+ <span class="o">@</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">AR0233_RGGB</span>
+   <span class="mi">2</span> <span class="o">-</span> <span class="n">AR0820_RGGB</span>
+   <span class="mi">3</span> <span class="o">-</span> <span class="n">Feedback</span>
+   <span class="mi">4</span> <span class="o">-</span> <span class="n">Feedback_RGBIR</span>
+   <span class="mi">5</span> <span class="o">-</span> <span class="n">IMX623_RGGB</span>
+   <span class="mi">6</span> <span class="o">-</span> <span class="n">IMX728_RCCG</span>
+   <span class="mi">7</span> <span class="o">-</span> <span class="n">IMX728_RGGB</span>
+   <span class="mi">8</span> <span class="o">-</span> <span class="n">OV2311_RGGB</span>
+   <span class="mi">9</span> <span class="o">-</span> <span class="n">OVX3C_RGGB</span>
+   <span class="mi">10</span> <span class="o">-</span> <span class="n">OVX5B_RGBIR</span>
+   <span class="mi">11</span> <span class="o">-</span> <span class="n">OVX8B_RGGB</span>
+   <span class="mi">12</span> <span class="o">-</span> <span class="n">OVX8D_RGGB</span>
+<span class="o">-&gt;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>上述tuning脚本作为一个完整的ISP通路验证工具，基本具备接入调试需要的所有功能，同时也作为点亮完成的验收环境，因此需重点关注。</p>
+<p>所涉及的相关工具及配置等都已标出其SDK源码目录，过程中有所疑问或调试需求，可直接到源码目录查看或修改对应源码。</p>
+</div>
+<section id="yuv">
+<h3 id="yuv"><span class="section-number">1.4.3.4.1. </span>YUV运行<a class="headerlink" href="#yuv" title="Link to this heading">¶</a></h3>
+<p>直接运行即可，如OVX8D:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span> <span class="c1"># 直接索引菜单运行: 12 7  (此处索引号仅为示意，请以板上实际运行为准)</span>
+
+<span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">utils</span><span class="o">/</span><span class="n">tuning_tool</span><span class="o">/</span><span class="n">scripts</span><span class="o">/</span><span class="n">run_tuning</span><span class="o">.</span><span class="n">sh</span> <span class="mi">12</span> <span class="mi">7</span>
+
+<span class="n">Folder</span><span class="p">:</span> <span class="n">j6b</span>
+<span class="o">&lt;&lt;</span> <span class="n">item</span><span class="p">:</span> <span class="mi">12</span> <span class="o">-</span> <span class="n">OVX8D_RGGB</span>
+<span class="o">&lt;&lt;</span> <span class="n">module</span><span class="p">:</span> <span class="mi">7</span> <span class="o">-</span> <span class="n">Pwl12_OF_Fov121</span>
+<span class="o">==</span> <span class="mi">12</span> <span class="mi">7</span><span class="p">:</span> <span class="n">OVX8D_RGGB_Pwl12_OF_Fov121</span>
+ <span class="o">-</span> <span class="n">OVX8D_RGGB</span><span class="p">()</span>
+ <span class="o">+</span> <span class="n">OVX8D_RGGB_Pwl12_OF_Fov121</span><span class="p">()</span>
+<span class="p">[[</span> <span class="n">ovx8d</span> <span class="n">rggb</span> <span class="n">OF</span> <span class="n">pwl</span> <span class="n">raw12</span> <span class="n">Fov121</span> <span class="p">]]</span>
+<span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">utils</span><span class="o">/</span><span class="n">tuning_tool</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">tuning_bin</span> <span class="o">-</span><span class="n">m</span> <span class="mi">1</span> <span class="o">-</span><span class="n">v</span> <span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">utils</span><span class="o">/</span><span class="n">tuning_tool</span><span class="o">/</span><span class="n">cfg</span><span class="o">//</span><span class="n">j6b</span><span class="o">/</span><span class="n">tuning_ovx8dofFov121_cim_isp_4k</span><span class="o">/</span><span class="n">vpm_config</span><span class="o">.</span><span class="n">json</span> <span class="o">-</span><span class="n">p</span> <span class="mi">0</span> <span class="o">-</span><span class="n">c</span> <span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">utils</span><span class="o">/</span><span class="n">tuning_tool</span><span class="o">/</span><span class="n">cfg</span><span class="o">//</span><span class="n">j6b</span><span class="o">/</span><span class="n">tuning_ovx8dofFov121_cim_isp_4k</span><span class="o">/</span><span class="n">hb_j6dev</span><span class="o">.</span><span class="n">json</span> <span class="o">-</span><span class="n">i</span> <span class="mi">0</span> <span class="o">-</span><span class="n">r</span> <span class="mi">2147483647</span> <span class="o">-</span><span class="n">E</span> <span class="mi">1</span>
+<span class="n">start_hbplayer_thread</span> <span class="n">start</span> <span class="n">success</span><span class="o">.</span> <span class="n">pid</span> <span class="mi">2</span>
+<span class="n">create_socket_listen</span><span class="o">---</span><span class="mi">179</span><span class="p">,</span> <span class="n">listern</span> <span class="mi">3</span><span class="n">b97e0cb00</span>
+<span class="n">create</span> <span class="n">a</span> <span class="n">listener</span><span class="p">,</span> <span class="n">port</span> <span class="ow">is</span> <span class="mi">10086</span>
+<span class="n">create_socket_event</span><span class="o">---</span><span class="mi">204</span><span class="p">,</span> <span class="n">t_base</span> <span class="mi">23419</span><span class="n">d8690</span> <span class="n">event</span> <span class="n">base</span> <span class="ow">is</span> <span class="mi">3</span><span class="n">b97e0c340</span><span class="p">,</span> <span class="n">listener</span> <span class="mi">3</span><span class="n">b97e0cb00</span>
+<span class="p">[</span><span class="mf">235812.749312</span><span class="p">]</span><span class="n">start_callback_service</span><span class="p">[</span><span class="mi">538</span><span class="p">]</span> <span class="n">hbplayer</span> <span class="n">L</span><span class="p">:</span> <span class="n">start_dump_server_thread</span> <span class="n">start</span> <span class="n">success</span><span class="o">.</span>
+
+<span class="p">[</span><span class="mf">235812.749312</span><span class="p">][</span><span class="n">Tuning</span><span class="p">]:[</span><span class="n">parse_opts</span><span class="p">][</span><span class="mi">1473</span><span class="p">]</span><span class="o">====</span> <span class="n">work_mode</span><span class="p">:</span> <span class="mi">1</span>
+<span class="p">[</span><span class="mf">235812.749312</span><span class="p">][</span><span class="n">Tuning</span><span class="p">]:[</span><span class="n">parse_opts</span><span class="p">][</span><span class="mi">1477</span><span class="p">]</span><span class="o">====</span> <span class="n">vpm_file</span><span class="p">:</span> <span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">utils</span><span class="o">/</span><span class="n">tuning_tool</span><span class="o">/</span><span class="n">cfg</span><span class="o">//</span><span class="n">j6b</span><span class="o">/</span><span class="n">tuning_ovx8dofFov121_cim_isp_4k</span><span class="o">/</span><span class="n">vpm_config</span><span class="o">.</span><span class="n">json</span>
+<span class="p">[</span><span class="mf">235812.749312</span><span class="p">][</span><span class="n">Tuning</span><span class="p">]:[</span><span class="n">parse_opts</span><span class="p">][</span><span class="mi">1537</span><span class="p">]</span><span class="o">====</span> <span class="n">pipe_id</span><span class="p">:</span> <span class="mi">0</span>
+<span class="p">[</span><span class="mf">235812.749312</span><span class="p">][</span><span class="n">Tuning</span><span class="p">]:[</span><span class="n">parse_opts</span><span class="p">][</span><span class="mi">1481</span><span class="p">]</span><span class="o">====</span> <span class="n">vin_file</span><span class="p">:</span> <span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">utils</span><span class="o">/</span><span class="n">tuning_tool</span><span class="o">/</span><span class="n">cfg</span><span class="o">//</span><span class="n">j6b</span><span class="o">/</span><span class="n">tuning_ovx8dofFov121_cim_isp_4k</span><span class="o">/</span><span class="n">hb_j6dev</span><span class="o">.</span><span class="n">json</span>
+<span class="p">[</span><span class="mf">235812.749312</span><span class="p">][</span><span class="n">Tuning</span><span class="p">]:[</span><span class="n">parse_opts</span><span class="p">][</span><span class="mi">1545</span><span class="p">]</span><span class="o">====</span> <span class="n">camera_index</span><span class="p">:</span> <span class="mi">0</span>
+<span class="p">[</span><span class="mf">235812.749312</span><span class="p">][</span><span class="n">Tuning</span><span class="p">]:[</span><span class="n">parse_opts</span><span class="p">][</span><span class="mi">1485</span><span class="p">]</span><span class="o">====</span> <span class="n">run_time</span><span class="p">:</span> <span class="mi">2147483647</span>
+<span class="p">[</span><span class="mf">235812.749312</span><span class="p">][</span><span class="n">Tuning</span><span class="p">]:[</span><span class="n">parse_opts</span><span class="p">][</span><span class="mi">1493</span><span class="p">]</span><span class="o">====</span> <span class="n">en_hbplayer</span><span class="p">:</span> <span class="mi">1</span>
+<span class="p">[</span><span class="mf">235813.011456</span><span class="p">][</span><span class="n">Tuning</span><span class="p">]:[</span><span class="n">isp_sensor_tool</span><span class="p">][</span><span class="mi">1086</span><span class="p">]</span><span class="n">hb_cam_init</span> <span class="n">success</span>
+<span class="p">[</span><span class="mf">235813.027840</span><span class="p">][</span><span class="n">Tuning</span><span class="p">]:[</span><span class="n">isp_scanf_thread</span><span class="p">][</span><span class="mi">322</span><span class="p">]</span><span class="n">press</span> <span class="n">scanf</span> <span class="p">[</span><span class="mi">1</span><span class="o">-</span><span class="mi">5</span><span class="p">]</span> <span class="n">to</span> <span class="n">dump</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="vpm-case">
+<h2 id="vpm-case"><span class="section-number">1.4.3.5. </span>VPM case<a class="headerlink" href="#vpm-case" title="Link to this heading">¶</a></h2>
+<p>Camera接入与点亮工作，使用上述工具已足够，但上述默认都只运行一路。</p>
+<p>对于Camera接入后需适配实际使用的多路等更复杂的使用场景，可使用VPM的测试工具及case脚本等，更多参见: <a class="reference internal" href="../../../sample_doc/platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx.html"><span class="doc">vio_scenario_sample</span></a>。</p>
+</section>
+<section id="i2c-tools">
+<h2 id="i2c-tools"><span class="section-number">1.4.3.6. </span>i2c-tools<a class="headerlink" href="#i2c-tools" title="Link to this heading">¶</a></h2>
+<p>系统集成了i2c-tools工具集，可用于Sensor的i2c操作调试，常用命令有:</p>
+<section id="i2cdetect">
+<h3 id="i2cdetect"><span class="section-number">1.4.3.6.1. </span>设备扫描: i2cdetect<a class="headerlink" href="#i2cdetect" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># 扫描总线上的设备: I2C0</span>
+
+<span class="n">i2cdetect</span> <span class="o">-</span><span class="n">y</span> <span class="o">-</span><span class="n">r</span> <span class="mi">0</span>
+
+<span class="c1"># 示例有: 0x48-MAX9296A, 0x28-MAX20087(POC), 0x40-MAX9295A, 0x10-SENSOR</span>
+
+     <span class="mi">0</span>  <span class="mi">1</span>  <span class="mi">2</span>  <span class="mi">3</span>  <span class="mi">4</span>  <span class="mi">5</span>  <span class="mi">6</span>  <span class="mi">7</span>  <span class="mi">8</span>  <span class="mi">9</span>  <span class="n">a</span>  <span class="n">b</span>  <span class="n">c</span>  <span class="n">d</span>  <span class="n">e</span>  <span class="n">f</span>
+
+<span class="mi">00</span><span class="p">:</span>          <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span>
+
+<span class="mi">10</span><span class="p">:</span> <span class="mi">10</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span>
+
+<span class="mi">20</span><span class="p">:</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="mi">28</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span>
+
+<span class="mi">30</span><span class="p">:</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span>
+
+<span class="mi">40</span><span class="p">:</span> <span class="mi">40</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="mi">48</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span>
+
+<span class="mi">50</span><span class="p">:</span> <span class="mi">50</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="mi">58</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span>
+
+<span class="mi">60</span><span class="p">:</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span>
+
+<span class="mi">70</span><span class="p">:</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span> <span class="o">--</span>
+</pre></div>
+</div>
+</section>
+<section id="dump-i2cdump">
+<h3 id="dump-i2cdump"><span class="section-number">1.4.3.6.2. </span>寄存器dump: i2cdump<a class="headerlink" href="#dump-i2cdump" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span># 仅支持单字节寄存器地址的设备，如POC: 0x28
+
+i2cdump -y -f 0 0x28
+
+# 有:
+
+     0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f 0123456789abcdef
+
+00: 00 1f 21 10 00 00 00 0c 00 00 XX XX XX XX XX XX .?!?...?..XXXXXX
+
+10: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XXXXXXXXXXXXXXXX
+
+20: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XXXXXXXXXXXXXXXX
+
+...
+
+f0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XXXXXXXXXXXXXXXX
+</pre></div>
+</div>
+</section>
+<section id="i2cget-i2cset">
+<h3 id="i2cget-i2cset"><span class="section-number">1.4.3.6.3. </span>寄存器读写: i2cget/i2cset<a class="headerlink" href="#i2cget-i2cset" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># 仅支持单字节寄存器地址的设备，如POC: 0x28</span>
+
+<span class="c1"># POC全下电: I2C0:0x28, 0x01寄存器[3:0]控制</span>
+
+<span class="n">i2cset</span> <span class="o">-</span><span class="n">y</span> <span class="o">-</span><span class="n">f</span> <span class="mi">0</span> <span class="mh">0x28</span> <span class="mh">0x01</span> <span class="mh">0x00</span>
+
+<span class="c1"># POC全上电: I2C0:0x28, 0x01寄存器[3:0]控制</span>
+
+<span class="n">i2cset</span> <span class="o">-</span><span class="n">y</span> <span class="o">-</span><span class="n">f</span> <span class="mi">0</span> <span class="mh">0x28</span> <span class="mh">0x01</span> <span class="mh">0x1f</span>
+
+<span class="c1"># 查看寄存器值: I2C0:0x28，0x01寄存器</span>
+
+<span class="n">i2cget</span> <span class="o">-</span><span class="n">y</span> <span class="o">-</span><span class="n">f</span> <span class="mi">0</span> <span class="mh">0x28</span> <span class="mh">0x01</span>
+</pre></div>
+</div>
+</section>
+<section id="i2ctransfer">
+<h3 id="i2ctransfer"><span class="section-number">1.4.3.6.4. </span>寄存器操作: i2ctransfer<a class="headerlink" href="#i2ctransfer" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># 支持灵活的读写操作: 下述w/r结构可多个;</span>
+
+<span class="c1"># 写: wN@DEV V1 .. VN -- N:写N字节(内容为V1 .. VN), DEV:设备地址;</span>
+
+<span class="c1"># 读: rN@DEV -- N:读N字节, DEV: 设备地址;</span>
+
+<span class="c1"># MAX96712复位: I2C0:0x29，写: 0x0013 = 0x75</span>
+
+<span class="n">i2ctransfer</span> <span class="o">-</span><span class="n">y</span> <span class="o">-</span><span class="n">f</span> <span class="mi">0</span> <span class="n">w3</span><span class="o">@</span><span class="mh">0x29</span> <span class="mh">0x00</span> <span class="mh">0x13</span> <span class="mh">0x75</span>
+
+<span class="c1"># MAX96712读状态: I2C0:0x29，读: 0x0108</span>
+
+<span class="n">i2ctransfer</span> <span class="o">-</span><span class="n">y</span> <span class="o">-</span><span class="n">f</span> <span class="mi">0</span> <span class="n">w2</span><span class="o">@</span><span class="mh">0x29</span> <span class="mh">0x01</span> <span class="mh">0x08</span> <span class="n">r1</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_media_debug_camera_development_sensor_guide_background_knowledge.html" title="1.4.2. 背景知识"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.4.2. </span>背景知识 </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_media_debug_camera_development_sensor_guide_bringup.html" title="1.4.4. 模组点亮"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.4.4. </span>模组点亮 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

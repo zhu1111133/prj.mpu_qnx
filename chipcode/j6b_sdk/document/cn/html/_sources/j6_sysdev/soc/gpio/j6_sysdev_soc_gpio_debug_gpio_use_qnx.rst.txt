@@ -1,0 +1,163 @@
+
+
+GPIO使用
+===========
+J6B芯片中共有2个sys有gpio设备，分别是peri，cam。每个设备最多有32个gpio引脚，并且每个gpio引脚都支持中断。
+
+.. image:: ./media/gpio_devs_j6b.png
+   :align: left
+   :scale: 200 %
+   :alt:
+
+驱动层使用
+-------------
+
+
+GPIO驱动API
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+包含头文件
+
+.. code:: c
+
+   #include <libgpio.h>
+
+
+从设备树中获取释放gpio
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. code:: c
+
+   int32_t gpio_get_direction(uint32_t gpio);
+
+   int32_t gpio_get_value(uint32_t gpio);
+
+   int32_t gpio_set_value(uint32_t gpio, int32_t value);
+
+   int32_t gpio_direction_input(uint32_t gpio);
+
+   int32_t gpio_direction_output(uint32_t gpio, int32_t value);
+
+   int32_t gpio_request(uint32_t gpio);
+
+   int32_t gpio_free(uint32_t gpio);
+
+
+
+gpio中断相关
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+.. code:: c
+
+   int32_t gpio_config_intr_trigger_mode(uint32_t gpio, int32_t mode);
+
+   int32_t gpio_enable_intr(uint32_t gpio, uint32_t enable_flag);
+
+   int32_t gpio_to_irq(uint32_t gpio);
+
+   int32_t gpio_clear_interrupt(uint32_t gpio);
+
+   int32_t gpio_irq_status(uint32_t gpio);
+
+   int32_t gpio_irq_register(uint32_t gpio_num, int mode, void (*handle)(void *), void *__arg);
+
+   void gpio_irq_unregister(uint32_t gpio_num, uint32_t index);
+
+direction
+^^^^^^^^^^^^
+
+其中direction表示gpio端口的方向（0-output， 1-input）。
+
+value
+^^^^^^^^
+
+当设置dir为in时，返回值表示输入的值（0-低，1-高）。
+当设置dir为out时，value表示输入的值（0-低，1-高）。
+
+mode
+^^^^^^^^
+
+设置中断时，direction需要设置为in，然后向mode中设置相应的值。
+
+======== ======== ==========================
+值        类型      含义
+======== ======== ==========================
+0        none     表示引脚为输入，不是中断引脚
+1        rising   表示引脚为中断输入，上升沿触发
+2        falling  表示引脚为中断输入，下降沿触发
+3        both     表示引脚为中断输入，边沿触发
+4        high     表示引脚为中断输入，高电平触发
+8        low      表示引脚为中断输入，低电平触发
+======== ======== ==========================
+
+.. note::
+
+   - 扩展io的中断模式只有边沿触发，没有高低电平触发。
+   - gpio_irq_register注册会返回gpio对应的index值，gpio_irq_unregister时需要填入对应的index值
+
+
+
+
+用户层使用
+-------------
+
+在用户层可以使用/sys/kernel/debug/gpio/request节点来进行相关gpio的request引脚的查看。
+
+在sys节点下存在如下节点：
+
+.. code:: shell
+
+   root@hobot:/userdata# cat /sys/kernel/debug/gpio/request
+
+以下示例为申请的GPIO存在时的打印
+
+.. code:: shell
+
+      root@hobot:/userdata# cat /sys/kernel/debug/gpio/request
+      gpio[503] request, Dir:[in], value:[0], irq:[enable], mode:[IRQF_TRIGGER_FALLING]
+
+
+GPIO测试工具
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+用户层中使用gpio_debug工具去测试gpio的功能。
+
+使用说明
+^^^^^^^^
+
+use gpio_debug查看gpio_debug的使用说明：
+
+.. code:: shell
+
+   root@hobot:/userdata# use gpio_debug
+   GPIO Driver Debug App
+   ...
+
+
+打印gpio的属性
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+示例
+
+.. code:: shell
+
+   root@hobot:/userdata# gpio_debug -l peri0
+   Num:[480], Group:[peri0], mux:[0x3], cfg:[0x32](lo), Dir:[out], value:[1]
+   Num:[481], Group:[peri0], mux:[0x3], cfg:[0x32](lo), Dir:[in], value:[0], irq:[disable]
+   ...
+
+**mux**
+
+代表了引脚复用的值，其中0x3代表gpio功能。
+
+**cfg**
+
+代表了电气属性的值，hi代表上拉，lo代表下拉。
+
+**dir**
+
+代表gpio的方向，设置为in才有对应的中断属性。
+
+
+

@@ -1,0 +1,20 @@
+menu "provision_tool"
+
+config HB_PKG_PROVISION_TOOL
+	select HB_PKG_LIBLOG
+	select HB_PKG_LIBLIFECYCLE
+	select HB_PKG_LIBHSM_PROV
+	select HB_PKG_LIBHOST_PROV
+	select HB_PKG_LIBAUTOSENSE
+	select HB_PKG_LIBEFUSE
+	select HB_PKG_EXTERNAL
+        bool "Build provision tool"
+        default y
+
+config HB_PKG_PROVISION_TOOL_PATH
+	depends on HB_PKG_PROVISION_TOOL
+	string "Path to provision tool"
+	default "tools/misc_tools/provision_tool/provision_tool"
+
+
+endmenu

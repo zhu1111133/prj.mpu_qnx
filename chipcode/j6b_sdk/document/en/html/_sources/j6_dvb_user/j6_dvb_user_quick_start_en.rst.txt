@@ -1,0 +1,324 @@
+Quick Deployment Guide
+============================================================
+
+The Quick Deployment Guide introduces the rapid deployment steps for some development boards and products. For detailed information, please refer to the following chapters.
+
+PC Environment Setup
+----------------------------------------------------
+
+Serial Port / Network Port Connection Software
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The PC needs to be equipped with software that supports the following two communication methods to achieve connection with the development board:
+
+1. Communicate with the development board through USB serial port.
+
+2. Communicate with the development board via SSH protocol through the network port.
+
+When using Windows to connect J6X development board via serial port, Please note the following matters:
+
+1. Need to install the corresponding driver, driver download link: \ http://www.ftdichip.cn/Drivers/VCP.htm\ .
+
+2. Four COM ports identified after driver installation, the corresponding COM ports are numbered starting from one, the third one is used for ACORE, the last one is used for MCU.
+
+3. Serial port baudrate: 921600.
+
+Horizon Burning Tool
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The Horizon burning tool will be used to burn the system onto the core board of the development board.
+
+For detailed information, please refer to :doc:`Image Burning Tool Usage <./j6_dvb_user_image_burning/index>`.
+
+TFTP Server Setup and File Transfer
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+TFTP Server on Windows
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Use "tftp_win32" or any TFTP server program available for Windows.
+
+TFTP Server on Linux
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Install the TFTP program and create a directory:
+
+.. code:: shell
+
+	sudo apt-get install tftpd-hpa
+	sudo mkdir /tftpboot
+
+Edit the tftpd-hpa settings.
+
+.. code:: shell
+
+	sudo vi /etc/default/tftpd-hpa
+
+After entering the vi editing interface,  type the following content into the file, and the server root folder will be set to: "/tftpboot".
+
+.. code:: shell
+
+	TFTP_USERNAME="tftp"
+	TFTP_DIRECTORY="/tftpboot"
+	TFTP_ADDRESS="[::]:69"
+	TFTP_OPTIONS="-l -c -s"
+
+Configure the PC's IP address as xx.xx.xx.xx, preferably in the same subnet as the board:
+
+.. code:: shell
+
+	ifconfig {eth_device} xx.xx.xx.xx
+
+Restart the TFTP server and apply the configuration:
+
+.. code:: shell
+
+	sudo service tftpd-hpa restart
+
+Place the kernel-related images in the /tftpboot directory.
+
+Board-side TFTP Download
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+U-Boot command line
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+.. code:: shell
+
+	setenv serverip xx.xx.xx.xx #IP address of the PC
+	setenv ipaddr xx.xx.xx.xx #IP address in the same subnet as the PC
+	setenv gatewayip xx.xx.xx.1 #Gateway corresponding to the IP address
+	tftpboot <target addr> <relative file path>
+
+In some network environments, the MAC address needs to be set. You can use the following commands:
+
+.. code:: shell
+
+	env del -f ethaddr  # del ethaddr env
+	setenv ethaddr xx:xx:xx:xx:xx:xx  # set ethaddr env
+
+
+
+NFS Server Setup and File Transfer
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+NFS Server on Windows
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Configure an NFS server on the PC using any available NFS server program.
+
+NFS Server on Linux
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Install NFS:
+
+.. code:: shell
+
+	sudo apt-get install nfs-kernel-server
+
+Configure NFS:
+
+.. code:: shell
+
+	cd ~
+	mkdir nfs
+	sudo vim /etc/exports
+	/home/$USER/nfs xx.xx.*.*(sync,rw,no_root_squash)
+	sudo exportfs -a
+
+Restart the rpcbind service:
+
+.. code:: shell
+
+	sudo service rpcbind restart
+
+Restart the NFS service:
+
+.. code:: shell
+
+	sudo service nfs-kernel-server restart
+
+Mounting the NFS Server on the Board
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+Configure the IP address. Assuming the enabled network device is dwceqos1, the specific network device used should be based on the actual network configuration:
+
+.. code:: shell
+
+	ifconfig dwceqos1 inet xx.xx.xx.xx netmask xx.xx.xx.xx
+
+In some network scenarios, it is necessary to configure the MAC address. The configuration method is as follows:
+
+.. code:: shell
+
+	ifconfig dwceqos1 down
+	ifconfig dwceqos1 ether xx:xx:xx:xx:xx:xx
+	ifconfig dwceqos1 up
+
+
+Mount the PC server folder to a specified directory, for example, "/map/nfs":
+
+.. code:: shell
+
+	mkdir -p /map/nfs
+	fs-nfs3 xx.xx.xx.xx:/home/$USER/nfs /map/nfs
+
+After a successful mount, the files in the nfs folder on the PC can be directly read, written, and executed on the board (after permission configuration).
+
+J6X Platform Overview
+-----------------------------------------------------------------
+
+Hardware Environment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Main Domain:
+
+- Supports 2 MIPI CSI RX interfaces
+
+- Supports 1 MIPI CSI TX interface
+
+- Supports 4 I2C interfaces
+
+- Supports 1 UART interface
+
+- Supports 2 x 1Gb Ethernet interfaces with TSN support
+
+- Supports 4 LPWM interfaces for exposure synchronization
+
+- Supports 1 EMMC interface
+
+- Supports 32-bit LPDDR5/4/4x memory interface
+
+MCU Domain:
+
+- Supports 1 x 1Gb Ethernet interface
+
+- Supports 2 SPI master interfaces
+
+- Supports 6 CAN-FD interfaces
+
+- Supports 2 I2C interfaces
+
+- Supports 2 UART interfaces
+
+- Supports 1 LIN interface
+
+- Supports 9 ADC interfaces
+
+- Flash Supports 1 xSPI interface connected to NOR Flash
+
+
+Software Environment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+The following three sections respectively introduce the software directory structure and the setup of the compilation environments for ACORE and VDSP. For detailed compilation methods, please refer to: :doc:`Building and Image Generation <../j6_sysdev/build/index>`.
+
+Software Directory Structure
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+========================== ====================================================
+**Directory Name**         **Description**
+build_tools                Directory for build tools
+build_tools/hobot_tools    Horizon tools directory
+build_tools/kbuild_tools   kbuild tools directory
+document                   Chip development documentation
+device                     Compilation configuration directory
+device/common              Common configuration directory
+device/horizon             Project configuration directory
+external                   Third-party executable program source code directory
+hbbin                      Non-open-source binary files
+hbre                       Directory for storing application-level projects
+hardware                   Driver directory
+prebuilt                   Third-party tools and libraries
+uboot                      SPL and U-Boot source code directory
+test                       Sample programs
+tools                      Horizon self-developed tools directory
+vdsp_fw                    vdsp_fw module source code
+========================== ====================================================
+
+MCU Image Compilation Environment Setup
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. Since the MCU-related environment and development content are extensive, please refer directly to :doc:`MCU Development Manual <../j6_mcu_guide/mcu_os_dev_guide/index_en>`.
+
+ACORE Image Compilation Environment Setup
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Before starting the compilation, you need to configure the QNX license and toolchain, for example, by executing: source build_tools/Compiler/qnx800/qnxsdp-env.sh.
+
+Go to the root directory of the code, run the make lunch command to select the appropriate option, and afterward run the source envsetup.sh command.
+
+
+Docker compilation
+
+.. code:: shell
+
+	user.name@hz-server-1:~/work/J6/soc$ bdall
+
+Non-Docker compilation
+
+.. code:: shell
+
+	user.name@hz-server-1:~/work/J6/soc$ ./build.sh all
+
+
+VDSP Image Compilation Environment Setup
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+VDSP needs to be compiled on a PC with Cadence VDSP License, xplorer, and VDSP configuration cores installed. The specific compilation commands are as follows:
+
+.. code:: shell
+
+	cd vdsp_fw
+	bash make.sh
+
+.. _section-9:
+
+.. |image0| image:: ./media_en/image1.png
+   
+   
+.. |image1| image:: ./media_en/image2.png
+   
+   
+.. |image2| image:: ./media_en/image3.png
+   
+   
+.. |image3| image:: ./media_en/image4.jpeg
+   
+   
+.. |image4| image:: ./media_en/image5.jpg
+   
+   
+.. |image6| image:: ./media_en/image7.png
+   
+   
+.. |image7| image:: ./media_en/image8.png
+   
+   
+.. |image8| image:: ./media_en/image9.png
+   
+   
+.. |image9| image:: ./media_en/image10.jpg
+   
+   
+.. |image10| image:: ./media_en/image11.jpg
+   
+   
+.. |image11| image:: ./media_en/image12.png
+   
+   
+.. |image12| image:: ./media_en/image29.png
+
+
+.. |image13| image:: ./media_en/image30.jpeg
+   
+
+.. |image14| image:: ./media_en/image31.jpeg
+   
+
+.. |image15| image:: ./media_en/image32.png
+   
+
+.. |image16| image:: ./media_en/image_arch_j6p.png

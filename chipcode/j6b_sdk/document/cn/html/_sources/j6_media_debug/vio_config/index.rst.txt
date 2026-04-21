@@ -1,0 +1,12 @@
+.. generated toc file
+
+视频通路配置指南
+=================
+
+.. toctree::
+   :caption: Contents:
+
+   ./j6_media_debug_vio_config_video_scenario_overview.rst
+   ./j6_media_debug_vio_config_video_scenario_vin.rst
+   ./j6_media_debug_vio_config_video_scenario_vpm.rst
+   ./j6_media_debug_vio_config_video_scenario_idu.rst

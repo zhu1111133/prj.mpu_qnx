@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>14.1. BPU sysfs接口说明</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="14.2. BPU 使用注意事项" href="j6_bpu_notes.html" />
+    <link rel="prev" title="14. BPU" href="index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_sysdev/bpu/j6_sysdev_bpu_sysfs" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 14.1. BPU sysfs接口说明 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X系统软件开发手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">14. </span>BPU</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_overview.html" class="md-nav__link">1. 概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_development_environment.html" class="md-nav__link">2. 开发环境准备</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../build/index.html" class="md-nav__link">3. Build与生成镜像</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../download/index.html" class="md-nav__link">4. 刷写方案</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../boot/index.html" class="md-nav__link">5. Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">6. OTA</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lbus/index.html" class="md-nav__link">8. 低速总线</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../timesync/index.html" class="md-nav__link">12. 时间同步方案</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. 曝光同步</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">14. BPU</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 14.1. BPU sysfs接口说明 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">14.1. BPU sysfs接口说明</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root" class="md-nav__link">14.1. BPU sysfs接口说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sysfs" class="md-nav__link">14.1.1. sysfs节点说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">14.1.2. 使用示例</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#bpu-core" class="md-nav__link">14.1.2.1. bpu core 操作说明</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#sysfs" class="md-nav__link">14.1.1. sysfs节点说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">14.1.2. 使用示例</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_bpu_notes.html" class="md-nav__link">14.2. BPU 使用注意事项</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../storage/index.html" class="md-nav__link">15. 存储</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">16. Log系统介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root" class="md-nav__link">14.1. BPU sysfs接口说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sysfs" class="md-nav__link">14.1.1. sysfs节点说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">14.1.2. 使用示例</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#bpu-core" class="md-nav__link">14.1.2.1. bpu core 操作说明</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="bpu-sysfs">
+<h1 id="j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root"><span class="section-number">14.1. </span>BPU sysfs接口说明<a class="headerlink" href="#j6-sysdev-bpu-j6-sysdev-bpu-sysfs--page-root" title="Link to this heading">¶</a></h1>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>对于J6X芯片请结合实际存在的bpu节点来进行相应的操作。</p>
+</div>
+<section id="sysfs">
+<h2 id="sysfs"><span class="section-number">14.1.1. </span>sysfs节点说明<a class="headerlink" href="#sysfs" title="Link to this heading">¶</a></h2>
+<p>BPU sysfs节点地址：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/devices/system/bpu
+/sys/devices/system/bpu/
+<span class="w">   </span>frw<span class="w">   </span>ratio
+<span class="w">   </span>frw<span class="w">   </span>core_num
+<span class="w">   </span>frw<span class="w">   </span>group
+<span class="w">   </span>frw<span class="w">   </span>users
+<span class="w">   </span>frw<span class="w">   </span>bpu0
+</pre></div>
+</div>
+<p>各个文件节点可以使用“cat”命令进行获取信息、“echo”命令进行设置；bpu0对应bpu的第一个Core，每个目录内的节点设置如下（以BPU0为例）：</p>
+<ul class="simple">
+<li><p>bpu0目录：</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/devices/system/bpu/bpu0
+/sys/devices/system/bpu/bpu0/
+<span class="w">   </span>frw<span class="w">   </span>ratio
+<span class="w">   </span>frw<span class="w">   </span>fw_version
+<span class="w">   </span>frw<span class="w">   </span>queue
+<span class="w">   </span>frw<span class="w">   </span>task_time
+<span class="w">   </span>frw<span class="w">   </span>task_running
+<span class="w">   </span>frw<span class="w">   </span>thres
+<span class="w">   </span>frw<span class="w">   </span>power_enable
+<span class="w">   </span>frw<span class="w">   </span>hotplug
+<span class="w">   </span>frw<span class="w">   </span>users
+<span class="w">   </span>frw<span class="w">   </span>limit
+<span class="w">   </span>frw<span class="w">   </span>hw_prio_en
+<span class="w">   </span>frw<span class="w">   </span>hw_debug
+<span class="w">   </span>frw<span class="w">   </span>fw_debug
+<span class="w">   </span>frw<span class="w">   </span>mem_heap_size
+<span class="w">   </span>frw<span class="w">   </span>trace
+<span class="w">   </span>frw<span class="w">   </span>trace_spu
+<span class="w">   </span>frw<span class="w">   </span><span class="nb">test</span>
+<span class="w">   </span>frw<span class="w">   </span>use_iommu
+<span class="w">   </span>frw<span class="w">   </span>bufcnt_info
+<span class="w">   </span>frw<span class="w">   </span>core_lock_info
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>power_enable：读写文件，该Core核心开关，用于开启/关闭对应BPU核心硬件电源。</p></li>
+<li><p>limit：读写文件，用于设置本核相关的buffer个数，默认为0，任何大于0的值都是实际数量，与优先级有关，
+正值越小，优先级越高，任务越早被调度执行，但任务切换的效率也会相应降低。你可以根据实际情况进行设置。</p></li>
+<li><p>users：只读文件，用于获取使用该Core的用户信息。详细信息请参考下文users一项。</p></li>
+<li><p>queue：只读文件，获取驱动当前可设置的task数量。</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/devices/system/bpu/bpu0/queue
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>ratio：只读文件，获取Core 0核心的使用率信息。</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/devices/system/bpu/bpu0/ratio
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>task_time：只读文件，获取该Core上处理过的task任务信息，对应每一个任务有如下子项：</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>cat<span class="w"> </span>/sys/devices/system/bpu/bpu0/task_time
+<span class="w"> </span>index<span class="w">   </span>id:hwid<span class="w"> </span><span class="nb">type</span><span class="w">    </span>group<span class="w">   </span>prio<span class="w">    </span>s_time<span class="w">  </span>e_time<span class="w">  </span>r_time
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176015</span><span class="w">  </span><span class="m">176015</span><span class="w">  </span>412us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176015</span><span class="w">  </span><span class="m">176016</span><span class="w">  </span>409us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176016</span><span class="w">  </span><span class="m">176016</span><span class="w">  </span>406us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176016</span><span class="w">  </span><span class="m">176017</span><span class="w">  </span>410us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176017</span><span class="w">  </span><span class="m">176017</span><span class="w">  </span>409us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176017</span><span class="w">  </span><span class="m">176017</span><span class="w">  </span>408us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176017</span><span class="w">  </span><span class="m">176018</span><span class="w">  </span>412us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176018</span><span class="w">  </span><span class="m">176018</span><span class="w">  </span>416us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176018</span><span class="w">  </span><span class="m">176019</span><span class="w">  </span>412us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176019</span><span class="w">  </span><span class="m">176019</span><span class="w">  </span>416us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176019</span><span class="w">  </span><span class="m">176020</span><span class="w">  </span>409us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176020</span><span class="w">  </span><span class="m">176020</span><span class="w">  </span>405us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176020</span><span class="w">  </span><span class="m">176020</span><span class="w">  </span>406us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176020</span><span class="w">  </span><span class="m">176021</span><span class="w">  </span>414us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176021</span><span class="w">  </span><span class="m">176021</span><span class="w">  </span>413us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176021</span><span class="w">  </span><span class="m">176022</span><span class="w">  </span>406us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176022</span><span class="w">  </span><span class="m">176022</span><span class="w">  </span>408us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176022</span><span class="w">  </span><span class="m">176023</span><span class="w">  </span>405us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176023</span><span class="w">  </span><span class="m">176023</span><span class="w">  </span>414us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176023</span><span class="w">  </span><span class="m">176024</span><span class="w">  </span>415us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176024</span><span class="w">  </span><span class="m">176024</span><span class="w">  </span>406us
+<span class="w"> </span><span class="m">1</span><span class="w">       </span><span class="m">1</span>:1<span class="w">     </span><span class="m">2</span><span class="w">       </span><span class="m">0</span>:1441<span class="w">  </span><span class="m">0</span><span class="w">       </span><span class="m">176024</span><span class="w">  </span><span class="m">176024</span><span class="w">  </span>407us
+
+-<span class="w">  </span>index<span class="w"> </span>：该任务位于BPU硬件FIFO中的位置。
+-<span class="w">  </span>id<span class="w">    </span>：用户设置的中断id。
+-<span class="w">  </span>hwid<span class="w">  </span>：底层驱动维护的中断id。
+-<span class="w">  </span><span class="nb">type</span><span class="w">  </span>：task对应的类型。
+-<span class="w">  </span>group<span class="w"> </span>：用户设置的组id，用户进程号。
+-<span class="w">  </span>prio<span class="w">  </span>：任务优先级。
+-<span class="w">  </span>s_time：任务处理开始的时间戳。
+-<span class="w">  </span>e_time：任务处理结束的时间戳。
+-<span class="w">  </span>r_time：任务被处理的总耗时。
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>core_num：只读文件，BPU中核心Core的数量。</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/devices/system/bpu/core_num
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>group：只读文件，运行在BPU上的任务组信息。通过“cat group”可得：</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/devices/system/bpu/group
+group<span class="w">           </span>prop<span class="w">    </span>ratio
+
+-<span class="w">  </span>group：用户设置的组id和进程号。
+-<span class="w">  </span>prop<span class="w"> </span>：当前group用户设置的比例值。
+-<span class="w">  </span>ratio：当前group实际的运行占用率。
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>ratio：只读文件，所有BPU Core平均的使用率。</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/devices/system/bpu/ratio
+<span class="m">99</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>users：只读文件，当前使用BPU的用户信息，用户会被归类为通过BPU框架设置任务的用户和指定各个Core设置任务的用户。通过“cat
+users”可得：</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/devices/system/bpu/users
+*User<span class="w"> </span>via<span class="w"> </span>BPU<span class="w"> </span>Bus*
+user<span class="w">            </span>ratio
+*User<span class="w"> </span>via<span class="w"> </span>BPU<span class="w"> </span>Core<span class="o">(</span><span class="m">0</span><span class="o">)</span>*
+
+-<span class="w">  </span>user：用户进程号。
+-<span class="w">  </span>ratio：该用户对应Core上的占用率。
+</pre></div>
+</div>
+</section>
+<section id="id1">
+<h2 id="id1"><span class="section-number">14.1.2. </span>使用示例<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>下文所有案例均以BPU0为目标，所有命令可以在运行模型应用后执行。</p>
+<section id="bpu-core">
+<h3 id="bpu-core"><span class="section-number">14.1.2.1. </span>bpu core 操作说明<a class="headerlink" href="#bpu-core" title="Link to this heading">¶</a></h3>
+<p>执行以下命令：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>//打开<span class="w"> </span>BPU<span class="w"> </span>Core<span class="w"> </span><span class="m">0</span>
+<span class="nb">echo</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/devices/system/bpu/bpu0/power_enable
+//关闭<span class="w"> </span>BPU<span class="w"> </span>Core<span class="w"> </span><span class="m">0</span>
+<span class="nb">echo</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/devices/system/bpu/bpu0/power_enable
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="index.html" title="14. BPU"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">14. </span>BPU </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_bpu_notes.html" title="14.2. BPU 使用注意事项"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">14.2. </span>BPU 使用注意事项 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

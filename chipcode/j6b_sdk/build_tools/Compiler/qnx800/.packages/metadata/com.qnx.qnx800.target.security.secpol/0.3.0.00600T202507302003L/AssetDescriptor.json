@@ -1,0 +1,192 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.secpol/0.3.0.00600T202507302003L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1379",
+      "digestSHA512": "cCmHXWvIrVhWHhcpx0eCZlYUHj33811pCcXuZQ/Mq3Wz97WBrYuOBHPqio104US//xKrdZZWkSASOqTEBCPOQQ=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.secpol/0.3.0.00600T202507302003L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "784",
+      "digestSHA512": "ZBFQKVCu73sqoKkk4ZKGTllWilarMh3nR4J9ZSH40v5uprOdUcjAtKt5z6mhqnULU9T6klc2slWQs5P+gGSdKw=="
+    },
+    {
+      "name": "target/qnx/usr/include/secpol/ids.h",
+      "runtime": "false",
+      "size": "6514",
+      "digestSHA512": "5TBubfLsX/TzngL8RPquUWOUyB4UmHliZ6cfgnTfpR26QVD7kvVz5o4bt8pLEYcL2mgfjlPR9ld+4wzxtcVMRw=="
+    },
+    {
+      "name": "target/qnx/usr/include/secpol/secpol.h",
+      "runtime": "false",
+      "size": "27939",
+      "digestSHA512": "dwCvYuBcJw4WOyAE58Tv6sYGG1cGocp5zMVVrwJ7BgNd4HPIhqiLiDp2TuXQPLXiHOLmK9/dn/vXRvUHE6bikQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/secpol/secpolev.h",
+      "runtime": "false",
+      "size": "10986",
+      "digestSHA512": "pWCEMTz0KaFB+4VOil/JQuFIKD9FdPOcXcIyGGmMRgRpcBrakvqdzkSN1slrl1ko/bb/Eyi16PRa+vxeWF6ZhA=="
+    },
+    {
+      "name": "target/qnx/x86_64/bin/secpolpush.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "77160",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fOVo9If9J1h74BPVFeyZRDyxU9oWTG1q4/B7SsiBY0Mjk6dcQMCW3OzBVNjHnyx67Lch3p7MLxI2gX3TXzcSgw=="
+    },
+    {
+      "name": "target/qnx/x86_64/bin/secpolpush",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "22080",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "RmFoyKrsC36lzIFDDVnSFsDX1/Pc4gGxBZ9pXljXLzqUF1UjQeBzP42WC3pWX0/Cu1exKoxdtd7FjJhjoXLvMw==",
+      "buildID": "09ca3f1b0bb0eeb031fb34f7fc886d93",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/secpolpush.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "79224",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "mds556PQqAdWgc+FuUFlvr3gn0Q4am1ZUsltiwaK+qrSSx7I9J2i7Ej/n7RRdu7g47h2qZ2D1dX/2bz19Rwbyw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/secpolpush",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "23224",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "oMspbQq5D0D9R9mZ4Koht50AeCmwBbS16Qdub9Y+o1UmgTFv2QcmxJOmqiPcPCQuBhfNF31ne8CT1lbdgDSm0Q==",
+      "buildID": "1c2e094ef14d9212b55cffe8abff5891",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libsecpol.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "114520",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "yUfLoGh0QjPCHFfkpflB5eaP8amLmT+OwW1Ju7+wlXIiICukm6vM5Gek5JdFdu+sT6sOcRKZuzICTD0ema8g8w=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libsecpol.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "26984",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "OQC55/wb0YszPgVef10tQcPIYxnkQHbY4CwBPT/zJOyXmY65Fa/CF3JyJVT9yfUhyT8XgsqKGNRqBSvMxS8E4g==",
+      "buildID": "13b8c58beb6d6731f51a32369c309355",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libsecpol.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "111032",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "rL38d6hCIwltMcCOy4dAQnCcKk8ztXD0+9qJeMuIp4MLfog/NHc83kyLGX5AM2078VyR9+ObyMDjjwvS91bJSw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libsecpol.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "27640",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "cDnhC8DPoGx3brXpYO+ijsKnW1E/p3k8yMZlcR1lRh2I6VtVZFWID7sOJemIUFz8En127q1ck/wdH3owQOOjmg==",
+      "buildID": "50114546c0729ba18437ae09a5fc6895",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libsecpolev.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "134392",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "8KcnqW2QoLJ6eBC0BJiDy87ZIYsrIiAUO6+2yySQW/acc++E3oBVykGi1plk08GGV8s/6ccSfrUGbgQthhxb2g=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libsecpolev.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "40696",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "DlBWSFSl9QJcXEXACD1cCLjSDytz3Two5QXxeYX3fxPv8PIvYBr3n6Mg55mgcUNxoQUcZn1YUtDCt80aczwKTg==",
+      "buildID": "358b8d5bfd37c566d60507df2f346509",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libsecpolev.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "137040",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "mlj0fySlfKjyzAFPijEVbaDa+VcI2DhhTjnPiP+U5WixNxqdLednHbqYxRBfooHxpaVB/SsCAtNv6swbAOz/CA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libsecpolev.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "46112",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "aJ1aiwNk7h830J8apqQvR9J6PxeG8ghyd0np96c/KpUGoBnW+Kk5DPx/J1/dVyF5GnZjlSL3ZcUnFBew1O2a4w==",
+      "buildID": "bf59a68c62fb608066d1f3383f584ac9",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.secpol/0.3.0.00600T202507302003L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "3636",
+      "digestSHA512": "SwnoRtq0kQCJrKuweGzNrhugkZDYxRlB1MwwPN2UxUiCy56I4QTSscb45pVnpqP9Fcsc68aUJIWujnke7AJwSQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libsecpol.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "26904",
+      "linkto": "libsecpol.so.1",
+      "digestSHA512": "31U8WaFZBl0uzQ319GWQQGfTRRsA/OVY5h+zXHfc9VmKHpCF/5kNX3p2QLx2EjKLHK0L7HStSXuSTXfSpkmIhw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libsecpol.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "27560",
+      "linkto": "libsecpol.so.1",
+      "digestSHA512": "31U8WaFZBl0uzQ319GWQQGfTRRsA/OVY5h+zXHfc9VmKHpCF/5kNX3p2QLx2EjKLHK0L7HStSXuSTXfSpkmIhw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libsecpolev.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "40616",
+      "linkto": "libsecpolev.so.1",
+      "digestSHA512": "1AmYPCjvE2YX/c+Bcbs7bjFmi+sZ46ZCtbWlZJ4qRwsN3NcIEXP94xqaBPUqz/1r8PdLmTJl4X7GAvD5RfoGlg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libsecpolev.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "46032",
+      "linkto": "libsecpolev.so.1",
+      "digestSHA512": "1AmYPCjvE2YX/c+Bcbs7bjFmi+sZ46ZCtbWlZJ4qRwsN3NcIEXP94xqaBPUqz/1r8PdLmTJl4X7GAvD5RfoGlg=="
+    }
+  ]
+}

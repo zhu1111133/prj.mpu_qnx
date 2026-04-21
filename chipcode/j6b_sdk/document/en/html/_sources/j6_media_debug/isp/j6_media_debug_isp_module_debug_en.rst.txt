@@ -1,0 +1,17 @@
+
+Debugging Methods
+======================
+- Check ISP operating status:
+	``cat /proc/hb_isp``
+
+- Check the tuning parameter library in use:
+	``cat /sys/class/misc/ac_isp/param/calib_info``
+- Check status in Combine mode:
+	Switch the displayed flow_id channel ``echo * > /sys/class/misc/ac_isp/param/flow_id``
+
+	View the status using ``cat /sys/class/misc/ac_isp/param/combine_perfor_info``
+- Check the current logging level:
+	``cat /sys/class/misc/ac_isp/param/log_level``
+- Check the current logging modules:
+	``cat /sys/class/misc/ac_isp/param/log_mask``
+

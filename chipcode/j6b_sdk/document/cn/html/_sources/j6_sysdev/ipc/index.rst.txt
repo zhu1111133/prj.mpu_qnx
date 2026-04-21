@@ -1,0 +1,11 @@
+.. generated toc file
+
+IPC
+====
+
+.. toctree::
+   :caption: Contents:
+
+   ./j6_sysdev_ipc_introduce.rst
+   ./j6_sysdev_ipcfhal_usage.rst
+   ./j6_sysdev_rpmsg_usage.rst

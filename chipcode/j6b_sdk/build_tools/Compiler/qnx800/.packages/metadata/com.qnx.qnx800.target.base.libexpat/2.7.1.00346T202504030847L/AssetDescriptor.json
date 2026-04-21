@@ -1,0 +1,114 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.libexpat/2.7.1.00346T202504030847L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1364",
+      "digestSHA512": "v1blLgy6FylQSNODtPfz4Ni3/v6PxXf2MMNuethHovidADGDqBE1zNf0AFUFc1IxPjXRui5IokIt6exvNVDO7Q=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.libexpat/2.7.1.00346T202504030847L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "479",
+      "digestSHA512": "UNSLmkLNcUXtYvW75QQKPm/RbuFCOxLFmf3MJRuKcFo8QfW8UTs61ClJcNnhNA02I3AN7umJ5+K/eUjPh2eqHA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libexpat.a",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "832142",
+      "digestSHA512": "zFRYhNjbkpPfrAKRIOPGIF6e3oxpPvHNGdR29ouVfScVvVBZE6+QbMOfobvBqNGE3jsJQ2VLknjxvFzCEljkDA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libexpat.a",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "883430",
+      "digestSHA512": "xBTM+4q9AmBBDb8u1jSLMY4I8LwmdlASq1jrxVEaqRrqMdJJIg/J7ZNicXXxVO1S1lheyHw/v2ZTwoUYSJIxBA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libexpat.so.2.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "664416",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fR78T6mvR9rdHhxJCRiDlXNfFuCXP4xeUATfrEoO3qGQyWf+UBfkvFT9v6RRzvucMt3hXwEy1h/dufku8UDtqg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libexpat.so.2",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "198504",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "5ngb1jyfjO9gdidp0XAl78d/ysWWEdX6igrnLrVp19Vlb0UAq6Xwy7kr3h49qowKDdq7dXiqF3yem+Mlk9Dcvg==",
+      "buildID": "20543da165b60328d022f6509ddcc6c7",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libexpat.so.2.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "552720",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "jAZj2+X5QUPbG5xsHSGOqZn1wd055LP4cawJaAKB4VQNDUZAvGfANPRlL0lbfte3Ut0c+iTrLckw8Y16uQlpqw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libexpat.so.2",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "191592",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "P913EO9tBQuUjdt85ORZq7Qt2gGu9RtIw3T2Ao0rX6nSYW+JzjB0jOSaOoqdZuIU1x5GdTZHWcjJaj/WtpxGyw==",
+      "buildID": "5bc9ebddf3c3fb2a30b395e96188c6f0",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/expat_config.h",
+      "runtime": "false",
+      "size": "4032",
+      "digestSHA512": "2CBtoJvk31JSVNeEufIaixT11m1a6PmjX68IRquo6oGQGEAfC3bDo7/EG450NZotwb051pe/qxqCDpjymMQNUw=="
+    },
+    {
+      "name": "target/qnx/usr/include/expat.h",
+      "runtime": "false",
+      "size": "44120",
+      "digestSHA512": "v3z/CDnVPPiNxRLlG3vHBFLU1m0YPJRLMrW6LA+2XJPmNgNTMjZ6UNGKMGWUYT/c2nnAFhj+V8Aqfz2687cS0g=="
+    },
+    {
+      "name": "target/qnx/usr/include/expat_external.h",
+      "runtime": "false",
+      "size": "6029",
+      "digestSHA512": "Nf0zLT4JHnV34DiU2zVzYtNP7d7Pq4Tmd7rcWUQTh28p+XNmDiKa2aJYDbpgR/Aim+px9A7QCThLyrnI+ZCqZA=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.libexpat/2.7.1.00346T202504030847L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "175",
+      "digestSHA512": "3cUfHqtI2tk7MSLYBU/si4jnQILtLJKDl8BqkvPOLHYZ1h5AcQOr17jf4z52jHWPyUM8oXoMzPXb68rGul2EFg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libexpat.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "198432",
+      "linkto": "libexpat.so.2",
+      "digestSHA512": "Px6y1gdlsFWZehFlrVlmwmgqFXOG0v8gPKFKAtYHvVeYnHMbX2AMLy7+A4CVtT8ZNFlfCBCkS2QLFVEExYk/6w=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libexpat.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "191520",
+      "linkto": "libexpat.so.2",
+      "digestSHA512": "Px6y1gdlsFWZehFlrVlmwmgqFXOG0v8gPKFKAtYHvVeYnHMbX2AMLy7+A4CVtT8ZNFlfCBCkS2QLFVEExYk/6w=="
+    }
+  ]
+}

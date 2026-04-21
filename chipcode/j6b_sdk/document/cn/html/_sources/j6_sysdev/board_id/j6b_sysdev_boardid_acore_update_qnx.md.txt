@@ -1,0 +1,125 @@
+J6X Acore Board ID 修改适配
+=================================
+
+Acore U-Boot 修改适配
+-------------------------
+
+- 文件路径： ``uboot/arch/arm/dts/Makefile``
+
+- 功能说明：新增一组board的U-Boot DTS文件， 并添加对应的U-Boot DTB至编译系统。
+
+- 添加说明：在uboot/arch/arm/dts/文件夹下新增一组U-Boot DTS，并在Makefile文件中添加对应的编译DTB。
+
+  ```
+  dtb-$(CONFIG_HOBOT_J6B) += hobot-j6b-evm.dtb
+      ......
+  ```
+
+
+
+- 文件路径： ``uboot/configs/hobot_j6b_defconfig``
+
+- 功能说明：在`CONFIG_OF_LIST`中添加对应的U-Boot DTB。
+
+- 添加说明：新增一组U-Boot DTB至`CONFIG_OF_LIST`中（注意：当前of list最多支持添加10个DTB，所以能复用尽量复用。不能复用请把前面用不到的DTB删掉）。
+
+  ```
+  CONFIG_OF_LIST="hobot-j6b-evm"
+  ```
+
+
+
+- 文件路径： ``uboot/arch/arm/dts/hobot-j6b-boardcfg.dtsi``
+
+- 功能说明：添加对应的boardid以及main域的启动配置。
+
+- 添加说明：新增一组boardid以及main域启动配置。
+
+如（以下仅供参考）：
+
+  ```
+   / {
+          board_cfg {
+          u-boot,dm-spl;
+          #address-cells = <2>;
+          #size-cells = <2>;
+          j6b_evm_1_0 {
+              u-boot,dm-spl;
+              boardid = <0x0000007>;            /* adc0 adc1 adc2 adc4 adc5 adc6 adc7 */
+              soc_name = "J6B";                 /* soc name: no more than 7 characters */
+              hw_name = "EVM_ONEBOX";           /* hw_name: board hardware name. no more than 15 characters */
+              version = "V1.0";                 /* version: board version. no more than 15 characters */
+              fdt_feat = "hobot-j6b-evm";    /* fdt_feat: the selected U-Boot DTB. no more than 31 characters */
+              pxe_label = "j6b-evm-onebox-kernel";  /* pxe_label: the kernel boot label in extlinux conf. no more than 31 characters */
+              bootsrc = "emmc";             /* bootsrc: support <strappin> <emmc>. no more than 15 characters */
+          };
+  ```
+
+
+
+Acore Build系统修改适配
+-------------------------
+
+- 文件路径： ``device/horizon/j6/extlinux/extlinux.conf``
+
+- 功能说明：U-Boot通过boardid判断板子类型，选择出的label，获取内核启动相关参数配置。
+
+- 添加说明：新增一个对应boardid的label，并提供内核启动相关参数配置。
+
+如（以下仅供参考）：
+
+  ```
+  label j6b-evm-onebox-kernel
+          kernel /ifs-hobot-j6b.bin
+          fdt /hobot/hobot-j6b-evm-onebox.dtb
+  ```
+
+
+
+QNX DTS修改适配
+-------------------------
+
+- 文件路径： ``hbbin/qnxdts``
+
+- 功能说明：通过boardid判断板子类型获取的内核启动相关参数，提供对应名称的DTS文件。
+
+- 添加说明：新增一个j6b_extqnx中对应DTB名称的DTS文件，并在build.sh中添加新DTS对应编译命令。
+
+如（以下仅供参考）：
+
+  ```
+  build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-evm-onebox.dts
+  ```
+
+Acore Build系统增加MCU镜像
+--------------------------------
+
+- 文件路径： ``hbbin/mcubin/j6b_mcubin.json``
+- 功能说明：使用Build系统打包，根据json文件打包对应MCU镜像
+- 添加说明：添加对应MCU镜像
+
+如（以下仅供参考）：
+
+		[
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_EVM_ONEBOX_V1.0.bin:5656k:J6B_EVM_ONEBOX_V1.0",
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_EVM_ONEBOX_V2.0.bin:5656k:J6B_EVM_ONEBOX_V2.0",
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_EVM_PLUS_V1.0.bin:5656k:J6B_EVM_PLUS_V1.0",
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_EVM_PLUS_V2.0.bin:5656k:J6B_EVM_PLUS_V2.0",
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_LEMON_V1.0.bin:5656k:J6B_LEMON_V1.0"
+    ]
+
+
+- 文件路径： ``hbbin/mcubin/j6b_mcubin_r.json``
+- 功能说明：使用Build系统打包，根据json文件打包对应MCU镜像生成Recovery镜像
+- 添加说明：添加对应MCU镜像
+
+如（以下仅供参考）：
+
+    [
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_EVM_ONEBOX_V1.0.bin:5656k:J6B_EVM_ONEBOX_V1.0",
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_EVM_ONEBOX_V2.0.bin:5656k:J6B_EVM_ONEBOX_V2.0",
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_EVM_PLUS_V1.0.bin:5656k:J6B_EVM_PLUS_V1.0",
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_EVM_PLUS_V2.0.bin:5656k:J6B_EVM_PLUS_V2.0",
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_LEMON_V1.0.bin:5656k:J6B_LEMON_V1.0"
+    ]
+

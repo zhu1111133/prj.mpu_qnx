@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.16.4. 集成指导</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../search.html" />
+    <link rel="next" title="3.17. PVT用户手册" href="../cdd_pvt/index.html" />
+    <link rel="prev" title="3.16.3. 应用程序接口" href="mcu_mcalcdd_firewall_api.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_mcalcdd/cdd_firewall/mcu_mcalcdd_firewall_usage" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 3.16.4. 集成指导 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU指导手册</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE开发手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.16. </span>Firewall用户手册</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X MCU指导手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_os_dev_guide/index.html" class="md-nav__link">1. MCU系统开发指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_intergration.html" class="md-nav__link">2. MCU功能集成指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE开发手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../adc/index.html" class="md-nav__link">3.1. ADC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../can_pro/index.html" class="md-nav__link">3.2. CAN_Pro用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto/index.html" class="md-nav__link">3.3. Crypto用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../dio/index.html" class="md-nav__link">3.4. DIO用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">3.5. ETH用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pwm/index.html" class="md-nav__link">3.6. PWM用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fls/index.html" class="md-nav__link">3.7. FLS用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gpt/index.html" class="md-nav__link">3.8. GPT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../icu/index.html" class="md-nav__link">3.9. ICU用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">3.10. MCU用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../port/index.html" class="md-nav__link">3.11. PORT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../spi/index.html" class="md-nav__link">3.12. SPI用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../wdg/index.html" class="md-nav__link">3.13. WDG用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_cpusys/index.html" class="md-nav__link">3.14. CPUSYS用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3.16. Firewall用户手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_firewall_introduction.html" class="md-nav__link">3.16.1. 简介</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_firewall_instance.html" class="md-nav__link">3.16.2. Firewall实例说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_firewall_api.html" class="md-nav__link">3.16.3. 应用程序接口</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.16.4. 集成指导 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.16.4. 集成指导</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-cdd-firewall-mcu-mcalcdd-firewall-usage--page-root" class="md-nav__link">3.16.4. 集成指导</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.16.4.1. 硬件行为</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.16.4.2. 软件行为</a>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">3.16.4.3. API使用</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.16.4.4. 常见问题</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_uart/index.html" class="md-nav__link">3.19. UART用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_rtc/index.html" class="md-nav__link">3.20. RTC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_i2c/index.html" class="md-nav__link">3.21. I2C用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_crc/index.html" class="md-nav__link">3.22. CRC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eb_installation/index.html" class="md-nav__link">3.23. J6 EB 安装指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_boot/index.html" class="md-nav__link">3.24. MCU Boot 用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power_management/index.html" class="md-nav__link">3.25. 电源管理用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">3.26. OTA用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log 用户手册</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-cdd-firewall-mcu-mcalcdd-firewall-usage--page-root" class="md-nav__link">3.16.4. 集成指导</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.16.4.1. 硬件行为</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.16.4.2. 软件行为</a>
+        </li>
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">3.16.4.3. API使用</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.16.4.4. 常见问题</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="id1">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-cdd-firewall-mcu-mcalcdd-firewall-usage--page-root"><span class="section-number">3.16.4. </span>集成指导<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-cdd-firewall-mcu-mcalcdd-firewall-usage--page-root" title="Link to this heading">¶</a></h1>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>Firewall模块不会提供EB工具配置界面。</p>
+</div>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>Firewall不支持在系统工作过程中变更配置，可能会导致异常。标准做法是在启动流程的早期配置完，系统运行过程中保持不变。</p>
+</div>
+<section id="id2">
+<h2 id="id2"><span class="section-number">3.16.4.1. </span>硬件行为<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>MCU上电后，MCU各个Firewall的每个region都默认开放secure master读写权限；non-secure master无读写权限。</p></li>
+<li><p>MCU这边的Firewall所有的master默认都被remap到ID31。如果要单独控制某个master的访问权限，需要先将其remap到一个新的单独的Remap_ID上。</p></li>
+<li><p>Acore在启动过程中，在BL31/U-Boot阶段是secure master；进入kernel之后会变成non-secure master。</p></li>
+<li><p>Firewall的region首地址需要4KB对齐，同时整个region保护的范围需要是4KB整数倍。保护的范围是[start， end+4KB)，这里start和end表示从region寄存器读出来的值。</p></li>
+<li><p>一个master对一个地址空间的访问，经过的firewall可能有多个，访问链路上任何一个firewall对该master的权限检测不通过，访问就会失败。</p></li>
+<li><p>如果一个master是secure master，那么就只判断该master是否有读写权限；如果一个master是non-secure master，既要判断该master是否有读写权限，也要看该区域non-secure master读写权限是否也检查通过。</p></li>
+<li><p>如果firewall配置上两个region重叠了一部分区域，这个重叠部分区域的权限会是按照两者中更严格的权限进行判断；比如可读可写和只读，就会按照只读权限判断。</p></li>
+<li><p>Firewall上可以锁一个region的寄存器，这种情况除非reset，否则该region的寄存器不可再修改。也可以锁某个firewall的整体寄存器，这种情况可通过相关API解锁。</p></li>
+</ol>
+<p>权限检测不通过的访问被称为违例访问。当保护memory的Firewall发现违例访问后，会产生一个fusa中断，但是不会有异常产生；当保护寄存器的Firewall发现违例访问之后，会产生fusa中断，同时产生异常。</p>
+</section>
+<section id="id3">
+<h2 id="id3"><span class="section-number">3.16.4.2. </span>软件行为<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>在地平线的软件中，会在OS启动之前配置好Firewall，这部分代码在权限限制如下：</p>
+<ol class="arabic simple">
+<li><p>MCU的代码、数据所在地址空间，Acore不能写。</p></li>
+<li><p>MCU和Acore共享数据的地址空间，Acore可读可写。</p></li>
+<li><p>MCU寄存器地址空间，Acore进入kernel都无法访问。</p></li>
+<li><p>MCU域内的master对MCU地址空间默认都能读写。</p></li>
+</ol>
+<p>更细节的说明参考 <a class="reference internal" href="../../mcu_os_dev_guide/j6_sysdev_mcu.html#mculayout"><span class="std std-ref">MCU镜像layout</span></a></p>
+</section>
+<section id="api">
+<h2 id="api"><span class="section-number">3.16.4.3. </span>API使用<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
+<p>一个Firewall的配置，包括各个region配置以及该firewall共有的部分寄存器设置。</p>
+<p>对于一个Firewall来说，要配置region的起止地址，同时还有这段空间对non-secure和secure master的读写权限是什么。</p>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>如下的SRAM_START_ADDR这种地址是从链接脚本中获取，如果你要设置的起始地址本身就已经符合对齐要求，就不需要经过一些算术上的运算来保证对齐。</p>
+</div>
+<p>典型的配置过程如下：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Firewall_RegionIndex</span><span class="w"> </span><span class="n">index</span><span class="p">;</span>
+<span class="n">Firewall_RegionNonSecureAccessAttr</span><span class="w"> </span><span class="n">attr</span><span class="p">;</span>
+
+<span class="n">Firewall_Init</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">);</span>
+
+<span class="c1">// 把master remap到其他Remap_ID上，以便于单独控制权限，这个remap是对该firewall整体生效</span>
+<span class="n">Firewall_RemapMasterId</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE0</span><span class="p">,</span><span class="w"> </span><span class="n">REMAP_ID0</span><span class="p">);</span>
+<span class="n">Firewall_RemapMasterId</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE1</span><span class="p">,</span><span class="w"> </span><span class="n">REMAP_ID1</span><span class="p">);</span>
+<span class="n">Firewall_RemapMasterId</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE2</span><span class="p">,</span><span class="w"> </span><span class="n">REMAP_ID2</span><span class="p">);</span>
+<span class="n">Firewall_RemapMasterId</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE3</span><span class="p">,</span><span class="w"> </span><span class="n">REMAP_ID3</span><span class="p">);</span>
+
+<span class="c1">// 将这几个master设置成对REGION0保护的地址空间只有读权限，没有写权限</span>
+<span class="n">Firewall_SetRegionMasterAccess</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE0</span><span class="p">,</span><span class="w"> </span><span class="n">MASTER_WR_DISABLE</span><span class="o">|</span><span class="n">MASTER_RD_ENABLE</span><span class="p">);</span>
+<span class="n">Firewall_SetRegionMasterAccess</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE1</span><span class="p">,</span><span class="w"> </span><span class="n">MASTER_WR_DISABLE</span><span class="o">|</span><span class="n">MASTER_RD_ENABLE</span><span class="p">);</span>
+<span class="n">Firewall_SetRegionMasterAccess</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE2</span><span class="p">,</span><span class="w"> </span><span class="n">MASTER_WR_DISABLE</span><span class="o">|</span><span class="n">MASTER_RD_ENABLE</span><span class="p">);</span>
+<span class="n">Firewall_SetRegionMasterAccess</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE3</span><span class="p">,</span><span class="w"> </span><span class="n">MASTER_WR_DISABLE</span><span class="o">|</span><span class="n">MASTER_RD_ENABLE</span><span class="p">);</span>
+
+<span class="c1">// 设置REGION0保护的起止地址范围，MCU_APB0_AXI1_FW是AXI Firewall所以要配置</span>
+<span class="n">Firewall_RegionAddress</span><span class="w"> </span><span class="n">addr</span><span class="p">;</span>
+<span class="n">addr</span><span class="p">.</span><span class="n">Address_High</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0</span><span class="p">;</span>
+
+<span class="c1">// 注意起始地址需要是4KB对齐的</span>
+<span class="n">addr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">uint32</span><span class="p">)</span><span class="n">SRAM_START_ADDR</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4096</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
+<span class="n">Firewall_SetRegionStartAddr</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">addr</span><span class="p">);</span>
+
+<span class="c1">// 注意region的end和start得到的长度需要是4KB的整数倍</span>
+<span class="n">addr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">uint32</span><span class="p">)</span><span class="n">NON_SECURE_START_ADDR</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4096</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
+<span class="n">Firewall_SetRegionEndAddr</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">addr</span><span class="p">);</span>
+
+<span class="c1">// 对non-secure master，设置它们对这段空间只有读权限，没有写权限</span>
+<span class="n">attr</span><span class="p">.</span><span class="n">NonSecure_AccessAttr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NONSECURE_RD_ENABLE</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">NONSECURE_WR_DISABLE</span><span class="p">;</span>
+<span class="n">Firewall_SetRegionNonSecureAccess</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">attr</span><span class="p">);</span>
+
+<span class="c1">// 接下来如果必要可以调用锁firewall或者锁region的函数</span>
+<span class="c1">// Firewall_LockInstance(MCU_APB0_AXI1_FW);</span>
+<span class="c1">// Firewall_LockRegion(MCU_APB0_AXI1_FW, REGION0);</span>
+</pre></div>
+</div>
+<p>一个region的配置，也可以直接调用一个函数就完成：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Firewall_RegionIndex</span><span class="w"> </span><span class="n">index</span><span class="p">;</span>
+<span class="n">Firewall_RegionNonSecureAccessAttr</span><span class="w"> </span><span class="n">attr</span><span class="p">;</span>
+
+<span class="n">Firewall_Init</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">);</span>
+
+<span class="c1">// 把master remap到其他Remap_ID上，以便于单独控制权限，这个remap是对该firewall整体生效</span>
+<span class="n">Firewall_RemapMasterId</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE0</span><span class="p">,</span><span class="w"> </span><span class="n">REMAP_ID0</span><span class="p">);</span>
+<span class="n">Firewall_RemapMasterId</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE1</span><span class="p">,</span><span class="w"> </span><span class="n">REMAP_ID1</span><span class="p">);</span>
+<span class="n">Firewall_RemapMasterId</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE2</span><span class="p">,</span><span class="w"> </span><span class="n">REMAP_ID2</span><span class="p">);</span>
+<span class="n">Firewall_RemapMasterId</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE3</span><span class="p">,</span><span class="w"> </span><span class="n">REMAP_ID3</span><span class="p">);</span>
+
+<span class="n">Firewall_RegionInfo</span><span class="w"> </span><span class="n">setting</span><span class="p">;</span>
+<span class="c1">// 各个master对应的读权限，bit0对应remap到ID0的master读权限，</span>
+<span class="c1">// bit1对应remap到ID1的master读权限。为0表示对应有读权限，为1表示没有读权限；</span>
+<span class="n">setting</span><span class="p">.</span><span class="n">ReadAttr</span><span class="p">.</span><span class="n">ID_Attr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00000000</span><span class="p">;</span>
+<span class="c1">// 各个master对应的写权限，bit0对应remap到ID0的master写权限，</span>
+<span class="c1">// bit1对应remap到ID1的master写权限。为0表示对应有写权限，为1表示没有写权限；</span>
+<span class="n">setting</span><span class="p">.</span><span class="n">WriteAttr</span><span class="p">.</span><span class="n">ID_Attr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0000000F</span><span class="p">;</span>
+
+<span class="n">setting</span><span class="p">.</span><span class="n">RegionStartAddr</span><span class="p">.</span><span class="n">Address_High</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0</span><span class="p">;</span>
+<span class="c1">// 注意起始地址需要是4KB对齐的</span>
+<span class="n">setting</span><span class="p">.</span><span class="n">RegionStartAddr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">uint32</span><span class="p">)</span><span class="n">SRAM_START_ADDR</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4096</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
+
+<span class="n">setting</span><span class="p">.</span><span class="n">RegionEndAddr</span><span class="p">.</span><span class="n">Address_High</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0</span><span class="p">;</span>
+<span class="c1">// 注意region的end和start得到的长度需要是4KB的整数倍</span>
+<span class="n">setting</span><span class="p">.</span><span class="n">RegionEndAddr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">uint32</span><span class="p">)</span><span class="n">NON_SECURE_START_ADDR</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4096</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
+
+<span class="c1">// bit0对应non-secure master读的权限配置；bit1对应non-secure master写权限配置</span>
+<span class="c1">// bit0为0表示non-secure master有读权限；bit1为1表示non-secure master没有写权限</span>
+<span class="n">setting</span><span class="p">.</span><span class="n">NoneSecureAccessAttr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">;</span>
+
+<span class="c1">// 这个函数内部会在配置完region，给region上锁</span>
+<span class="n">Firewall_ConfigureRegion</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">setting</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>对比上面两者实现相同功能的代码，可以看到：</p>
+<ol class="arabic simple">
+<li><p>Firewall_ConfigureRegion这个接口可以一次设置一个region，但是在配置时，master读写权限或者non-secure权限是裸数据，开发者需要关注每个bit的含义。</p></li>
+<li><p>如果调用各个单独API去配置，则region的每个配置，无论是起止地址，还是master读写权限等都有对应API，调用的API会多一些。</p></li>
+</ol>
+<p>两者都可以实现相同功能，可以根据自己对Firewall的熟悉程度自己决定使用；推荐使用前一种，后一种bit设置时容易搞错对应bit位。后一种主要用在不同region属性配置相同的情况，能够少调用API。</p>
+</section>
+<section id="id4">
+<h2 id="id4"><span class="section-number">3.16.4.4. </span>常见问题<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><dl class="simple">
+<dt>配置某个master对某段地址空间读或者写权限，看起来没有生效</dt><dd><ul class="simple">
+<li><p>确认一下对应Firewall region是不是已经被锁住了。</p></li>
+<li><p>确认调用的Firewall函数是否有返回错误。</p></li>
+<li><p>看看地址空间是否被多个firewall保护，是否都配置了。</p></li>
+<li><p>如果是单独限制某个master，确认master是不是已经单独remap到某个ID上。</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Firewall影响导致MCU访问Main域的地址空间出现异常</dt><dd><ul class="simple">
+<li><p>确定Main域对应地址空间上的firewall是否阻止了MCU的访问。</p></li>
+<li><p>确认是不是访问位置在firewall上配置上有重叠，导致权限变严格。</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>手动确认Firewall配置</dt><dd><ul class="simple">
+<li><p>如果有地平线的芯片文档，则可以直接去读取对应Firewall寄存器并和自己的预期对比。</p></li>
+<li><p>通过Firewall_DumpRegister接口可以dump想要的寄存器数据。</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>想在运行时动态修改Firewall寄存器配置</dt><dd><ul class="simple">
+<li><p>会导致系统异常。</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ol>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="mcu_mcalcdd_firewall_api.html" title="3.16.3. 应用程序接口"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.16.3. </span>应用程序接口 </span>
+              </div>
+            </a>
+          
+          
+            <a href="../cdd_pvt/index.html" title="3.17. PVT用户手册"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.17. </span>PVT用户手册 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

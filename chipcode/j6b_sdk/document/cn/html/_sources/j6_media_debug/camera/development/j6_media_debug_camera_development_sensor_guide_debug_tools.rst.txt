@@ -1,0 +1,366 @@
+调试工具
+===========
+
+camera_sample
+-------------
+
+由上系统架构可知，Sensor接入调试实际主要工具是编写并调试Camera模块内的lib<sensor>.so，因此主要依赖Camera lib即可， **建议初学或熟悉Camera lib时使用(若已熟悉，可直接使用下文中tuning环境调试Sensor接入)** 。
+
+为尽量少的对其他如VIO/VPM模块的依赖(当然也就只有最小的功能)，系统提供有只用于Camera接入调试的工具：camera_sample，可用于最简单的接入调试场景。
+
+=========== =============================================================================== =============================================================================
+   类型        内容                                                                         描述
+=========== =============================================================================== =============================================================================
+   调试命令    camera_sample                                                                主要功能:
+												                                            
+                                                                                            Camera接入调试，仅调用Camera lib及部分ISP功能。
+												                                            
+                                                                                            直接CIM出图，可使用hbplayer查看RAW出图。
+												                                            
+   调用脚本    camera_sample.sh                                                             封装上述命令，简化调用参数
+   源码路径    test/samples/platform_samples/source/S83_Sample/S83E04_Module/camera_sample  camera_sample.c 查看具体实现
+   部署位置    /app/sample/S83_Sample/S83E04_Module/camera_sample/                          测试用工具，位于app分区
+   基本原理    最简单的Camera基本流程:                                                      对于CIM下DDR场景，仅调用Camera lib中的API即可完成Sensor接入调试。
+
+               hb_cam_init -> hb_cam_start ->                                               对于CIM-DDR场景，可实现看图。
+
+               (CIM: hb_vio_get_data) ->
+
+               hb_cam_stop -> hb_cam_deinit
+   使用建议    初学者接入Camera流时使用                                                     优点: 代码简单，依赖少，只需要了解Camera lib即可使用调试
+
+                                                                                            缺点: 功能单一，仅可验证流正常，不涉及ISP效果及后处理
+=========== =============================================================================== =============================================================================
+
+..
+
+使用示例： 查看默认支持case及所用配置。
+
+::
+
+   # 查看配置case, 以J6B Plus Evm 为例: /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus
+
+   # 可通过参数 x 列出case选择: 
+
+   /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus x
+
+   # 选择列表中的9，查看其待运行的命令与配置:
+
+   /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus 9 n
+
+   # 直接执行:
+   
+   /app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus 9 tb25
+
+.. note::
+   camera_sample.sh脚本及工具代码简单，依赖的库及配置文件清晰，使用简单。
+   
+   同时可指定自定义配置路径，具备初级的看图与验证功能，建议初学者熟悉流程及基本功能接入使用。
+   
+   更多可参考: :doc:`camera_sample <../../../sample_doc/platform_samples/sample_doc_platform_samples_camera_sample>`
+
+
+tuning_bin
+-----------
+
+上述camera_sample主要针对Camera部分调试测试，功能较为单一，不能集成完整的ISP功能验证，为调试ISP Tuning适配相关的工作，则需要使用vcs_test工具，通过构建的Tuning环境来调试， **建议已熟悉Camera功能并进行Tuning适配时使用** 。
+
+该tuning_bin具备相对较完整的ISP功能支持，但同时也依赖更多模块。
+
+=========== ======================================== =========================================================================================================================
+   类型        内容                                     描述
+=========== ======================================== =========================================================================================================================
+   调试命令    tuning                                   主要功能(只描述本文用到的Tuning环境中使用的):
+                                                        Camera与VPS的初始化配置，可用ISP的全功能，并通过dump service支持从ISP查看RAW与YUV，完成ISP Tuning及适配工作的调试与确认。
+   调用脚本    run_tuning.sh                            封装上述命令，按模组信息进行菜单化，统一Tuning入口
+   源码路径    tools/viotool/tuning_tool/src            tuning_tool.c 查看具体实现
+   部署位置    /app/utils/tuning_tool/                  测试用工具，位于app分区
+   基本原理    完整的cam(Camera)+vio(VPS)流程           调用Camera+VPS接入数据，并通过dump server，实现从ISP取图网络查看的功能
+   使用建议    接入调试及Tuning适配使用                 优点: 功能较完整，支持ISP Tuning完整功能与验证
+
+                                                        缺点: 依赖模块多，需vpm配置，默认仅支持1路接入
+=========== ======================================== =========================================================================================================================
+
+.. note::
+   tuning_bin还具备其他测试功能，本文中不详细讨论，有兴趣可直接查看源码。
+   
+   Camera接入调试不直接调用该tuning_bin命令，全由tuning脚本封装，使用说明见 :ref:`tuning脚本 <tuning_sh>`。
+
+
+..
+
+.. _dump_server:
+
+dump server
+--------------
+
+为确认Camera接入图像是否正常，使用dump图像文件再查看的方式不方便，为方便动态取图实时查看接入的数据流，开发提供有dump server库及配套的PC端工具hbplayer.exe。
+
+libhbplayer.so.1
+`````````````````
+
+该libhbplayer.so.1为板端service实现，可供其他应用工具调用：
+
+=========== =========================================== ===========================================================================================
+   类型        内容                                        描述
+=========== =========================================== ===========================================================================================
+   库文件      libhbplayer.so.1                            主要功能：
+                                                           取ISP输出的RAW/YUV数据，通过网络发送给PC端hbplayer工具，实现网络看图，验证Camera接入正常
+   调用关系    camera_sample -> libhbplayer.so.1           上述camera_sample与tuning_bin都有调用。
+
+               tuning_bin -> libhbplayer.so.1              主要与PC上hbplayer工具通过网络传输图像数据，看图使用
+   源码路径    tools/viotool/libhbplayer/src/server/src    hb_tool_server.c 查看具体实现
+   部署位置    /system/lib/                                应用层库文件，位于system分区
+   基本原理    取图，通过网络通信发送                      同时支持RAW/YUV取图发送功能
+   使用建议    由上述命令自动调用                          需配合PC工具hbplayer.exe使用
+=========== =========================================== ===========================================================================================
+
+.. _hbplayer:
+
+hbplayer.exe
+```````````````
+
+hbplayer获取: 请联系AE提供。
+
+安装：直接解压上述压缩包即可。
+
+运行：hbplayer.exe
+
+- yuv查看
+
+camera_sample运行case默认为raw查看，tuning脚本的默认运行配置，为yuv查看方式。
+
+直接使用hbplayer配置IP后连接:
+
+|image25|
+
+
+正常连接后，运行打印如下(下同不再赘述)，hbplayer主窗口将有正常显示。
+
+::
+
+   [21:09:24]dump_server_thread_start[286] viomonitor L: wait new socket connect.
+
+   [21:09:24]server_thread_client_process[220] viomonitor L: read success, len = 24
+
+
+- raw查看
+
+仅tuning脚本方式支持raw查看，运行方法见下文，运行后使用hbplayer连接：
+
+|image26|
+
+
+正常连接后，可在主窗口看到yuv数据，在弹出的小窗口可看到raw数据。
+
+
+- 查看dump RAW
+
+除上述动态查看流的方式外，上文中camera_sample场景中，dump的RAW图数据，也可通过该工具查看。
+
+|image27|
+
+.. _tuning_sh:
+
+tuning脚本
+-------------
+
+tuning脚本是为ISP tuning各类模组构建的统一入口，采用菜单形式供使用，该脚本会迭代更新，本文是基于特定版本的示例说明。
+
+其主要由2个脚本及一些配置文件构成：
+
+- run_tuning.sh -- 统一入口脚本
+
+- tuning_menu.sh -- 各模组的菜单引用配置
+
+该tuning脚本作为模组点亮验证的主要工具，默认部署在板侧位置: /app/utils/tuning_tool/scripts/run_tuning.sh
+
+可直接运行：
+
+::
+
+   # 运行tuning脚本:
+
+   /app/utils/tuning_tool/scripts/run_tuning.sh
+
+   # 默认将弹出已支持的模组选项菜单：按提示选择即可(此处输出仅为示意，请以板上实际运行为准)
+
+   Folder: j6b
+   >> please select item by 1-12:
+    @ 1 - AR0233_RGGB
+      2 - AR0820_RGGB
+      3 - Feedback
+      4 - Feedback_RGBIR
+      5 - IMX623_RGGB
+      6 - IMX728_RCCG
+      7 - IMX728_RGGB
+      8 - OV2311_RGGB
+      9 - OVX3C_RGGB
+      10 - OVX5B_RGBIR
+      11 - OVX8B_RGGB
+      12 - OVX8D_RGGB
+   ->
+
+
+.. note::
+   上述tuning脚本作为一个完整的ISP通路验证工具，基本具备接入调试需要的所有功能，同时也作为点亮完成的验收环境，因此需重点关注。
+
+   所涉及的相关工具及配置等都已标出其SDK源码目录，过程中有所疑问或调试需求，可直接到源码目录查看或修改对应源码。
+
+
+YUV运行
+``````````
+
+直接运行即可，如OVX8D: 
+
+::
+   
+    # 直接索引菜单运行: 12 7  (此处索引号仅为示意，请以板上实际运行为准)
+
+   /app/utils/tuning_tool/scripts/run_tuning.sh 12 7
+
+   Folder: j6b
+   << item: 12 - OVX8D_RGGB
+   << module: 7 - Pwl12_OF_Fov121
+   == 12 7: OVX8D_RGGB_Pwl12_OF_Fov121
+    - OVX8D_RGGB()
+    + OVX8D_RGGB_Pwl12_OF_Fov121()
+   [[ ovx8d rggb OF pwl raw12 Fov121 ]]
+   /app/utils/tuning_tool/bin/tuning_bin -m 1 -v /app/utils/tuning_tool/cfg//j6b/tuning_ovx8dofFov121_cim_isp_4k/vpm_config.json -p 0 -c /app/utils/tuning_tool/cfg//j6b/tuning_ovx8dofFov121_cim_isp_4k/hb_j6dev.json -i 0 -r 2147483647 -E 1
+   start_hbplayer_thread start success. pid 2
+   create_socket_listen---179, listern 3b97e0cb00
+   create a listener, port is 10086
+   create_socket_event---204, t_base 23419d8690 event base is 3b97e0c340, listener 3b97e0cb00
+   [235812.749312]start_callback_service[538] hbplayer L: start_dump_server_thread start success. 
+
+   [235812.749312][Tuning]:[parse_opts][1473]==== work_mode: 1
+   [235812.749312][Tuning]:[parse_opts][1477]==== vpm_file: /app/utils/tuning_tool/cfg//j6b/tuning_ovx8dofFov121_cim_isp_4k/vpm_config.json
+   [235812.749312][Tuning]:[parse_opts][1537]==== pipe_id: 0
+   [235812.749312][Tuning]:[parse_opts][1481]==== vin_file: /app/utils/tuning_tool/cfg//j6b/tuning_ovx8dofFov121_cim_isp_4k/hb_j6dev.json
+   [235812.749312][Tuning]:[parse_opts][1545]==== camera_index: 0
+   [235812.749312][Tuning]:[parse_opts][1485]==== run_time: 2147483647
+   [235812.749312][Tuning]:[parse_opts][1493]==== en_hbplayer: 1
+   [235813.011456][Tuning]:[isp_sensor_tool][1086]hb_cam_init success
+   [235813.027840][Tuning]:[isp_scanf_thread][322]press scanf [1-5] to dump
+
+
+
+
+VPM case
+-----------
+
+Camera接入与点亮工作，使用上述工具已足够，但上述默认都只运行一路。
+
+对于Camera接入后需适配实际使用的多路等更复杂的使用场景，可使用VPM的测试工具及case脚本等，更多参见: :doc:`vio_scenario_sample <../../../sample_doc/platform_samples/sample_doc_platform_samples_vio_scenario_sample_qnx>`。
+
+i2c-tools
+------------
+
+系统集成了i2c-tools工具集，可用于Sensor的i2c操作调试，常用命令有:
+
+设备扫描: i2cdetect
+``````````````````````
+
+::
+
+   # 扫描总线上的设备: I2C0
+
+   i2cdetect -y -r 0
+
+   # 示例有: 0x48-MAX9296A, 0x28-MAX20087(POC), 0x40-MAX9295A, 0x10-SENSOR
+
+        0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+
+   00:          -- -- -- -- -- -- -- -- -- -- -- -- --
+
+   10: 10 -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+   20: -- -- -- -- -- -- -- -- 28 -- -- -- -- -- -- --
+
+   30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+   40: 40 -- -- -- -- -- -- -- 48 -- -- -- -- -- -- --
+
+   50: 50 -- -- -- -- -- -- -- 58 -- -- -- -- -- -- --
+
+   60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+   70: -- -- -- -- -- -- -- --
+
+
+寄存器dump: i2cdump
+``````````````````````
+
+::
+
+   # 仅支持单字节寄存器地址的设备，如POC: 0x28
+
+   i2cdump -y -f 0 0x28
+
+   # 有:
+
+        0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f 0123456789abcdef
+
+   00: 00 1f 21 10 00 00 00 0c 00 00 XX XX XX XX XX XX .?!?...?..XXXXXX
+
+   10: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XXXXXXXXXXXXXXXX
+
+   20: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XXXXXXXXXXXXXXXX
+
+   ...
+
+   f0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XXXXXXXXXXXXXXXX
+
+
+寄存器读写: i2cget/i2cset
+````````````````````````````
+
+::
+
+   # 仅支持单字节寄存器地址的设备，如POC: 0x28
+
+   # POC全下电: I2C0:0x28, 0x01寄存器[3:0]控制
+
+   i2cset -y -f 0 0x28 0x01 0x00
+
+   # POC全上电: I2C0:0x28, 0x01寄存器[3:0]控制
+
+   i2cset -y -f 0 0x28 0x01 0x1f
+
+   # 查看寄存器值: I2C0:0x28，0x01寄存器
+
+   i2cget -y -f 0 0x28 0x01
+
+
+寄存器操作: i2ctransfer
+``````````````````````````
+
+::
+
+   # 支持灵活的读写操作: 下述w/r结构可多个;
+
+   # 写: wN@DEV V1 .. VN -- N:写N字节(内容为V1 .. VN), DEV:设备地址;
+
+   # 读: rN@DEV -- N:读N字节, DEV: 设备地址;
+
+   # MAX96712复位: I2C0:0x29，写: 0x0013 = 0x75
+
+   i2ctransfer -y -f 0 w3@0x29 0x00 0x13 0x75
+
+   # MAX96712读状态: I2C0:0x29，读: 0x0108
+
+   i2ctransfer -y -f 0 w2@0x29 0x01 0x08 r1
+
+
+.. |image25| image:: media/image27.png
+   
+   
+.. |image26| image:: media/image28.png
+   
+   
+.. |image27| image:: media/image29.png
+   
+   
+.. |image28| image:: media/image30.jpeg
+   
+   

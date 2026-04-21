@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>10.3. 软件说明</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="10.4. Debug信息" href="j6_sysdev_hbmem_debug_qnx.html" />
+    <link rel="prev" title="10.2. 硬件信息" href="j6_sysdev_hbmem_hardware_qnx.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_sysdev/hbmem/j6_sysdev_hbmem_software" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 10.3. 软件说明 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X系统软件开发手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">10. </span>HBMEM</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_overview.html" class="md-nav__link">1. 概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_development_environment.html" class="md-nav__link">2. 开发环境准备</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../build/index.html" class="md-nav__link">3. Build与生成镜像</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../download/index.html" class="md-nav__link">4. 刷写方案</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../boot/index.html" class="md-nav__link">5. Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">6. OTA</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lbus/index.html" class="md-nav__link">8. 低速总线</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">10. HBMEM</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_hbmem_introduce_qnx.html" class="md-nav__link">10.1. 功能说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_hbmem_hardware_qnx.html" class="md-nav__link">10.2. 硬件信息</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 10.3. 软件说明 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">10.3. 软件说明</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-hbmem-j6-sysdev-hbmem-software--page-root" class="md-nav__link">10.3. 软件说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">10.3.1. API</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">10.3.2. 内存分配属性说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#buffer" class="md-nav__link">10.3.3. buffer类型说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#heap" class="md-nav__link">10.3.4. heap介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">10.3.5. 内存分配原则</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">10.3.6. 头文件说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">10.3.7. 静态库和动态库说明</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#api" class="md-nav__link">10.3.1. API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">10.3.2. 内存分配属性说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#buffer" class="md-nav__link">10.3.3. buffer类型说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#heap" class="md-nav__link">10.3.4. heap介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id3" class="md-nav__link">10.3.5. 内存分配原则</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id4" class="md-nav__link">10.3.6. 头文件说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id5" class="md-nav__link">10.3.7. 静态库和动态库说明</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_hbmem_debug_qnx.html" class="md-nav__link">10.4. Debug信息</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_hbmem_FAQ.html" class="md-nav__link">10.5. FAQ</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../timesync/index.html" class="md-nav__link">12. 时间同步方案</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. 曝光同步</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../bpu/index.html" class="md-nav__link">14. BPU</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../storage/index.html" class="md-nav__link">15. 存储</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">16. Log系统介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. 电源管理</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-hbmem-j6-sysdev-hbmem-software--page-root" class="md-nav__link">10.3. 软件说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#api" class="md-nav__link">10.3.1. API</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">10.3.2. 内存分配属性说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#buffer" class="md-nav__link">10.3.3. buffer类型说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#heap" class="md-nav__link">10.3.4. heap介绍</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">10.3.5. 内存分配原则</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">10.3.6. 头文件说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">10.3.7. 静态库和动态库说明</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="id1">
+<h1 id="j6-sysdev-hbmem-j6-sysdev-hbmem-software--page-root"><span class="section-number">10.3. </span>软件说明<a class="headerlink" href="#j6-sysdev-hbmem-j6-sysdev-hbmem-software--page-root" title="Link to this heading">¶</a></h1>
+<section id="api">
+<h2 id="api"><span class="section-number">10.3.1. </span>API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h2>
+<p>非root用户无法使用Hbmem的api。</p>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>源文件</p></td>
+<td><p>提供对外接口函数</p></td>
+<td><p>说明</p></td>
+</tr>
+<tr class="row-even"><td><p>基础接口:hb_mem_manager.c</p></td>
+<td><p>hb_mem_get_version</p></td>
+<td><p>获取版本信息</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_module_open</p></td>
+<td><p>打开模块</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_module_close</p></td>
+<td><p>关闭模块</p></td>
+</tr>
+<tr class="row-odd"><td><p>内存分配功能接口:hb_mem_allocator.c</p></td>
+<td><p>hb_mem_alloc_com_buf</p></td>
+<td><p>申请com_buf内存</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_com_buf</p></td>
+<td><p>通过fd获取对应的com_buf信息</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_alloc_graph_buf</p></td>
+<td><p>申请graph_buf内存</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_graph_buf</p></td>
+<td><p>通过fd获取graph_buf信息</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_free_buf</p></td>
+<td><p>释放对应的buffer</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_invalidate_buf</p></td>
+<td><p>使buffer对应cache无效</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_flush_buf</p></td>
+<td><p>将buffer刷新到内存中</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_is_valid_buf</p></td>
+<td><p>判断buffer信息是否有效</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_get_phys_addr</p></td>
+<td><p>获取buffer的物理地址</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_buf_info</p></td>
+<td><p>获取buffer相关信息</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_free_buf_with_vaddr</p></td>
+<td><p>通过虚拟地址释放buffer内存</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_invalidate_buf_with_vaddr</p></td>
+<td><p>通过虚拟地址使buffer对应cache无效</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_flush_buf_with_vaddr</p></td>
+<td><p>通过虚拟地址将buffer刷新到内存中</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_com_buf_with_vaddr</p></td>
+<td><p>通过虚拟地址获取com_buf</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_get_graph_buf_with_vaddr</p></td>
+<td><p>通过虚拟地址获取graph_buf</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_share_info</p></td>
+<td><p>获取共享内存信息</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_get_share_info_with_vaddr</p></td>
+<td><p>通过虚拟地址获取共享信息</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_wait_share_status</p></td>
+<td><p>等待获取共享内存信息</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_wait_share_status_with_vaddr</p></td>
+<td><p>通过虚拟地址等待获取共享信息</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_buffer_process_info</p></td>
+<td><p>通过虚拟地址获取持有该buffer的进程pid</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_get_buffer_process_info_with_share_id</p></td>
+<td><p>通过share_id获取持有该buffer的进程pid</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_consume_info</p></td>
+<td><p>获取buffer的consume count</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_get_consume_info_with_vaddr</p></td>
+<td><p>通过虚拟地址获取buffer的consume count</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_wait_consume_status</p></td>
+<td><p>等待consume count小于等于指定值</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_wait_consume_status_with_vaddr</p></td>
+<td><p>通过虚拟地址等待consume count小于等于指定值</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_alloc_graph_buf_group</p></td>
+<td><p>申请graphic buffer group</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_get_graph_buf_group</p></td>
+<td><p>通过fd获取graphic buffer group</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_graph_buf_group_with_vaddr</p></td>
+<td><p>通过虚拟地址获取graphic buffer group</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_get_buf_and_type_with_vaddr</p></td>
+<td><p>通过虚拟地址获取buffer和buffer类型</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_get_buf_type_with_vaddr</p></td>
+<td><p>通过虚拟地址获取buffer类型</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_get_buf_type_and_buf_with_vaddr</p></td>
+<td><p>获取buffer和类型，支持类型转换</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_inc_user_consume_cnt</p></td>
+<td><p>通过fd增加buffer用户态引用计数</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_dec_user_consume_cnt</p></td>
+<td><p>通过fd减少buffer用户态引用计数</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_inc_user_consume_cnt_with_vaddr</p></td>
+<td><p>通过虚拟地址增加buffer用户态引用计数</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_dec_user_consume_cnt_with_vaddr</p></td>
+<td><p>通过虚拟地址减少buffer用户态引用计数</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_set_buf_rw_permission</p></td>
+<td><p>通过fd设置该buffer在其他进程的权限</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_set_buf_gid</p></td>
+<td><p>通过fd修改该buffer的owner的gid</p></td>
+</tr>
+<tr class="row-even"><td><p>内存池功能接口:hb_mem_pool.c</p></td>
+<td><p>hb_mem_pool_create</p></td>
+<td><p>创建内存池</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_pool_destroy</p></td>
+<td><p>销毁内存池</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_pool_alloc_buf</p></td>
+<td><p>在内存池上分配buffer</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_pool_free_buf</p></td>
+<td><p>释放在内存池上分配的内存</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_pool_get_info</p></td>
+<td><p>获取内存池信息</p></td>
+</tr>
+<tr class="row-odd"><td><p>共享内存池功能接口:hb_mem_share_pool.c</p></td>
+<td><p>hb_mem_share_pool_create</p></td>
+<td><p>创建共享内存池</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_share_pool_destroy</p></td>
+<td><p>销毁共享内存池</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_share_pool_alloc_buf</p></td>
+<td><p>在共享内存池上分配buffer</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_share_pool_free_buf</p></td>
+<td><p>释放在共享内存池上分配的内存</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_share_pool_get_info</p></td>
+<td><p>获取共享内存池信息</p></td>
+</tr>
+<tr class="row-even"><td><p>内存队列功能接口:hb_mem_queue.c</p></td>
+<td><p>hb_mem_create_buf_queue</p></td>
+<td><p>创建queue</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_destroy_buf_queue</p></td>
+<td><p>销毁queue</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_dequeue_buf</p></td>
+<td><p>取出queue中的空闲可用slot</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_queue_buf</p></td>
+<td><p>在queue中插入buffer</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_request_buf</p></td>
+<td><p>在queue中请求buffer</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_release_buf</p></td>
+<td><p>释放queue中请求的buffer</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_cancel_buf</p></td>
+<td><p>取消对queue的操作</p></td>
+</tr>
+<tr class="row-odd"><td><p>内存共享功能接口:hb_mem_share.c</p></td>
+<td><p>hb_mem_import_com_buf</p></td>
+<td><p>共享 com_buf</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_import_graph_buf</p></td>
+<td><p>共享 graph buffer</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_inc_com_buf_consume_cnt</p></td>
+<td><p>增加com buffer consume count</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_dec_consume_cnt</p></td>
+<td><p>减少consume count</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_dec_consume_cnt_with_vaddr</p></td>
+<td><p>通过虚拟地址减少consume count</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_inc_graph_buf_consume_cnt</p></td>
+<td><p>增加graph buffer consume count</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_import_com_buf_with_paddr</p></td>
+<td><p>通过物理地址进行import操作</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_import_graph_buf_group</p></td>
+<td><p>共享 graphic buffer group</p></td>
+</tr>
+<tr class="row-odd"><td></td>
+<td><p>hb_mem_inc_graph_buf_group_consume_cnt</p></td>
+<td><p>增加graphic buffer group consume count</p></td>
+</tr>
+<tr class="row-even"><td></td>
+<td><p>hb_mem_dma_copy</p></td>
+<td><p>dma 拷贝</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id2">
+<h2 id="id2"><span class="section-number">10.3.2. </span>内存分配属性说明<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>数据项</p></td>
+<td><p>描述</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_CPU_READ_NEVER</p></td>
+<td><p>CPU不会读该内存，内存将不会被分配读属性</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_CPU_READ_OFTEN</p></td>
+<td><p>CPU经常读该内存，内存将被分配读属性</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_CPU_READ_MASK</p></td>
+<td><p>用于获取read相关属性的掩码，HB_MEM_USAGE_CPU_READ_OFTEN属性优先级高于HB_MEM_USAGE_CPU_READ_NEVER</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_CPU_WRITE_NEVER</p></td>
+<td><p>CPU不会写该内存，内存将不会被分配写属性</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_CPU_WRITE_OFTEN</p></td>
+<td><p>CPU经常写该内存，内存将被分配写属性，该属性会自动添加读属性</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_CPU_WRITE_MASK</p></td>
+<td><p>用于获取write相关属性的掩码，HB_MEM_USAGE_CPU_WRITE_OFTEN
+属性优先级高于HB_MEM_USAGE_CPU_WRITE_NEVER</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_HW_CIM</p></td>
+<td><p>表明该内存用于 camera interface module相关模块，不影响内存分配，用于
+debug信息</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_HW_PYRAMID</p></td>
+<td><p>表明该内存用于pyramid相关模块，不影响内存分配，用于debug信息</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_HW_GDC</p></td>
+<td><p>表明该内存用于geometric distortion correction相关模块输入
+buffer，不影响内存分配，用于debug信息</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_HW_GDC_OUT</p></td>
+<td><p>表明该内存用于geometric distortion correction相关模块输出
+buffer，不影响内存分配，用于debug信息</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_HW_STITCH</p></td>
+<td><p>表明该内存用于stitch相关模块，不影响内存分配，用于debug信息
+J6B 不支持Stitch功能，此属性仅作兼容保留。</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_HW_OPTICAL_FLOW</p></td>
+<td><p>表明该内存用于optical flow相关模块，不影响内存分配，用于debug信息</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_HW_BPU</p></td>
+<td><p>表明该内存用于BPU模块，不影响内存分配，用于debug信息</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_HW_ISP</p></td>
+<td><p>表明该内存用于ISP模块，不影响内存分配，用于debug信息</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_HW_DISPLAY</p></td>
+<td><p>表明该内存用于Display相关模块，不影响内存分配，用于debug信息</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_HW_VIDEO_CODEC</p></td>
+<td><p>表明该内存用于video codec相关模块，不影响内存分配，用于debug信息</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_HW_JPEG_CODEC</p></td>
+<td><p>表明该内存用于jpeg codec相关模块，不影响内存分配，用于debug信息</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_HW_VDSP</p></td>
+<td><p>表明该内存用于vdsp相关模块，不影响内存分配，用于debug信息</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_HW_IPC</p></td>
+<td><p>表明该内存用于ipc相关模块，不影响内存分配，用于debug信息</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_HW_PCIE</p></td>
+<td><p>表明该内存用于PCIe相关模块，不影响内存分配，用于debug信息
+J6B 不支持 PCIe功能，此属性仅作兼容保留。</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_HW_YNR</p></td>
+<td><p>表明该内存用于YNR相关模块，不影响内存分配，用于debug信息
+J6B 不支持 YNR 功能，此属性仅作兼容保留。</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_HW_MASK</p></td>
+<td><p>用于获取硬件相关属性的掩码，该掩码下的属性互斥，从上到下优先级依次降低，当指定多个属性或指定为非上述值时，默认指定成“other”</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_MAP_INITIALIZED</p></td>
+<td><p>需要初始化该内存，内存分配后被初始化为0，当未指定MAP_INITIALIZED和
+MAP_UNINITIALIZED时， DMA heap会被默认初始化，RESERVED heap
+不会被初始化，该属性和HB_MEM_USAGE_MAP_UNINITIALIZED互斥，且优先级较高</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_MAP_UNINITIALIZED</p></td>
+<td><p>不需要初始化该内存，内存分配后不被初始化为0，该属性和
+HB_MEM_USAGE_MAP_INITIALIZED互斥，且优先级较低</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_CACHED</p></td>
+<td><p>表明该块buffer具有cache属性</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_GRAPHIC_CONTIGUOUS_BUF</p></td>
+<td><p>指定graph_buf分配连续的物理内存</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_MEM_POOL</p></td>
+<td><p>用于表明该buffer用于memory pool，用户分配buffer时无需指定该参数，即使指定该参数，内部默认忽略</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_MEM_SHAREPOOL</p></td>
+<td><p>用于表明该buffer用于memory share pool，用户分配buffer时无需指定该参数，
+即使指定该参数，内部默认忽略</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_STRICT_RW_PERMISSION</p></td>
+<td><p>当该flag设置时，在import buffer时，如果输入权限大于该buffer在当前进程的权限则会返回错误；如果不设置，则只会有相应的WARNING打印</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_TRIVIAL_MASK</p></td>
+<td><p>用于获取杂项相关属性的掩码，该掩码下的属性，除了
+HB_MEM_USAGE_MAP_INITIALIZED 和HB_MEM_USAGE_MAP_UNINITIALIZED互斥，
+其他可以并存</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_PRIV_HEAP_DMA</p></td>
+<td><p>指定从DMA heap分配内存</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_PRIV_HEAP_RESERVERD</p></td>
+<td><p>指定从Carveout heap分配内存，原始定义（兼容客户已使用的枚举），不建议使用</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_PRIV_HEAP_RESERVED</p></td>
+<td><p>指定从Carveout heap分配内存，最新定义，建议使用</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_PRIV_HEAP_2_RESERVERD</p></td>
+<td><p>指定从Carveout heap2分配内存，是原始定义（兼容客户已使用的枚举），不建议使用</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_USAGE_PRIV_HEAP_2_RESERVED</p></td>
+<td><p>指定从Carveout heap2分配内存，最新定义，建议使用</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_USAGE_PRIV_MASK</p></td>
+<td><p>用于获取私有属性的掩码，该掩码下的属性互斥，从上到下优先级依次降低，当指定多个属性时，默认选用高优属性，当指定为非上述值时，默认从DMA heap分配
+buffer</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="buffer">
+<h2 id="buffer"><span class="section-number">10.3.3. </span>buffer类型说明<a class="headerlink" href="#buffer" title="Link to this heading">¶</a></h2>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>枚举量</p></td>
+<td><p>含义</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_BUFFER_TYPE_COMMON</p></td>
+<td><p>common buffer</p></td>
+</tr>
+<tr class="row-odd"><td><p>HB_MEM_BUFFER_TYPE_GRAPHIC</p></td>
+<td><p>graphic buffer</p></td>
+</tr>
+<tr class="row-even"><td><p>HB_MEM_BUFFER_TYPE_GRAPHIC_GROUP</p></td>
+<td><p>graphic buffer group</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="heap">
+<h2 id="heap"><span class="section-number">10.3.4. </span>heap介绍<a class="headerlink" href="#heap" title="Link to this heading">¶</a></h2>
+<table>
+<tbody>
+<tr class="row-odd"><td><p>dts_name</p></td>
+<td><p>dts_compatible</p></td>
+<td><p>heap_mask</p></td>
+<td><p>heap_id</p></td>
+<td><p>flag_mask</p></td>
+<td><p>debug_node</p></td>
+</tr>
+<tr class="row-even"><td><p>reserved1</p></td>
+<td><p>ion-pool</p></td>
+<td><p>ION_HEAP_CARVEOUT_MASK</p></td>
+<td><p>ION_HEAP_TYPE_CARVEOUT</p></td>
+<td><p>HB_MEM_USAGE_PRIV_HEAP_RESERVERD/HB_MEM_USAGE_PRIV_HEAP_RESERVED</p></td>
+<td><p>carveout</p></td>
+</tr>
+<tr class="row-odd"><td><p>reserved2</p></td>
+<td><p>ion-carveout</p></td>
+<td><p>ION_HEAP_TYPE_CMA_RESERVED_MASK</p></td>
+<td><p>ION_HEAP_TYPE_CMA_RESERVED</p></td>
+<td><p>HB_MEM_USAGE_PRIV_HEAP_2_RESERVERD/HB_MEM_USAGE_PRIV_HEAP_2_RESERVED</p></td>
+<td><p>cma_reserved</p></td>
+</tr>
+<tr class="row-even"><td><p>ion_cma</p></td>
+<td><p>ion-cma</p></td>
+<td><p>ION_HEAP_TYPE_DMA_MASK</p></td>
+<td><p>ION_HEAP_TYPE_DMA</p></td>
+<td><p>HB_MEM_USAGE_PRIV_HEAP_DMA</p></td>
+<td><p>ion_cma</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h2 id="id3"><span class="section-number">10.3.5. </span>内存分配原则<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>Hbmem在ION驱动中分配内存时，首先会去预期的heap上查询是否剩余足够内存。如果没有，则需要从其他heap进行分配。具体分配逻辑如下：
+（如果期望在cma_reserved heap上分配内存，若不足则在cma heap上分配；如果期望在carveout heap上分配内存，若不足则在cma heap上分配）。</p>
+</section>
+<section id="id4">
+<h2 id="id4"><span class="section-number">10.3.6. </span>头文件说明<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>libhbmem的对外头文件为hb_mem_mgr.h，hbmem.h和hb_mem_err.h。
+其中hb_mem_mgr.h为libhbmem主要的对外接口文件，其中定义了libhbmem相关操作的所有接口；hbmem.h中为一些兼容接口，新开发应用推荐使用对外头文件hb_mem_mgr.h；
+hb_mem_err.h中定义了libhbmem返回的错误码。</p>
+</section>
+<section id="id5">
+<h2 id="id5"><span class="section-number">10.3.7. </span>静态库和动态库说明<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>libhbmem编译输出一个静态库文件libhbmem.a，和两个动态库文件libhbmem.so.1, libhbmem.so.</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_sysdev_hbmem_hardware_qnx.html" title="10.2. 硬件信息"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">10.2. </span>硬件信息 </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_sysdev_hbmem_debug_qnx.html" title="10.4. Debug信息"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">10.4. </span>Debug信息 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

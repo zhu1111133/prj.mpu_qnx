@@ -1,0 +1,96 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.libforksafe_mutex/2.4.0.00111T202602271127L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1281",
+      "digestSHA512": "mdynA2bvIDP/buo0Yj+Qx+h1f1V8pUU7YEfyN9WWgPHyW9+g1r+i8pXKuxEJbl1BT/GbR+iG+SGhfOGTj16q1Q=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.libforksafe_mutex/2.4.0.00111T202602271127L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "442",
+      "digestSHA512": "QC81iHW+OANbt7Q92YfrG3TAcNscKzQ+pauQ4SXBKmigBwGDL/IaqWhfamY7JWayg+7CBf+VRRx3tU7JcjREtA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libforksafe_mutex.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "34416",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "4b8MId51dV6xggmskj5LOmVvosU1eyC/6ucEUbaQPWzluWglAwP0Topgu+adAE/DMK36smVqp+yqtZLZvBM+sg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libforksafe_mutex.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "12472",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ogN7JCVhcCyWc+4fFeh+q0yWA2d/RI3VPCBsFZaX0SM41P4leKASncR6B4gMkIDNDO7/6Bz5HLV/HRnYJs0zHQ==",
+      "buildID": "e0962dbb5923acb39933364c374d1519",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libforksafe_mutex.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "34088",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "JFyGnEfpfIae2n6pFK2oRQArbwjp4KKyJQxJD31D/7pG4BopPQA1R7p6xWONi6mUs696r2IWueNHi6+YiXf0/g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libforksafe_mutex.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "13344",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "WpcEgaN09nciScwAiWAavBLdR2PtXVDH/tMGdFuW1yxmEIxKnBc+gumYqc3tvyM4mSqGERoHiEeuHIoBvLECPg==",
+      "buildID": "e0876f1cf6cbe1d4d49c29b8916d3028",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libforksafe_mutex.a",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "38810",
+      "digestSHA512": "LF+1INBVv1bvG2Rg3NGKzQPsoj0OCV0/yKEMRMlCrv6JXBrYWNDOiv6ACtae85FVOjMhqGDA5SDwWrvKOFyoUQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libforksafe_mutex.a",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "37290",
+      "digestSHA512": "dqCZj9N3ipRLTN8yY6AB5ll1xUdKZixCcSWRBnP+Tm0Xuz29uRpzlLhr8louu2C0W0KoJ3jbnbTV0ECkqjSZow=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.base.libforksafe_mutex/2.4.0.00111T202602271127L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "5826",
+      "digestSHA512": "Lp27wZrNG91536pX6HlT1IRnhb4OtZcCEQB3S5iVFPykeii1oiTOBrxxxeC/PzqGvuOHONGyVkAaN4YcWtXoUA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libforksafe_mutex.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "12384",
+      "linkto": "libforksafe_mutex.so.1",
+      "digestSHA512": "ie8Wka5He4oXCkvYGgViVmGCPb0xrLkc38AF5eoGX3Jd0Du+2OtTSBGCiMfRN16bx/4pb/CzWFM4VGv23LR7tg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libforksafe_mutex.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "13256",
+      "linkto": "libforksafe_mutex.so.1",
+      "digestSHA512": "ie8Wka5He4oXCkvYGgViVmGCPb0xrLkc38AF5eoGX3Jd0Du+2OtTSBGCiMfRN16bx/4pb/CzWFM4VGv23LR7tg=="
+    }
+  ]
+}

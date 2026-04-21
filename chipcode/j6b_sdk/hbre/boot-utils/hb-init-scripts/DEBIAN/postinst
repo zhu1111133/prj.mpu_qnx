@@ -1,0 +1,142 @@
+#!/bin/bash -e
+
+
+# init systemd env
+echo 'DefaultEnvironment="PATH=/usr/sbin:/usr/bin:/sbin:/bin:/usr/hobot/bin:/app/bin:/middleware/bin:/var/busybox:/var/toybox:/usr/local/sbin:/usr/local/bin:/usr/games:/usr/local/games"' >> /etc/systemd/system.conf
+echo 'DefaultEnvironment="LD_LIBRARY_PATH=/usr/hobot/lib:/usr/hobot/lib/sensor:/usr/lib/aarch64-linux-gnu:/lib/aarch64-linux-gnu:/app/lib:/app/pub/lib:/middleware/lib:/middleware/pub/lib:/usr/lib/gstreamer"' >> /etc/systemd/system.conf
+echo 'DefaultEnvironment="TZ=CST-08:00"' >> /etc/systemd/system.conf
+echo 'DefaultEnvironment="LOGLEVEL=5"' >> /etc/systemd/system.conf
+echo 'DefaultEnvironment="LD_HWCAP_MASK=0x00000000"' >> /etc/systemd/system.conf
+echo 'DumpCore=yes' >> /etc/systemd/system.conf
+echo 'DefaultLimitCORE=infinity' >> /etc/systemd/system.conf
+echo 'ShutdownWatchdogSec=0' >> /etc/systemd/system.conf
+[[ ${HR_TARGET_MODE} == "release" ]] && echo 'DefaultEnvironment="LOGLEVEL=3"' >> /etc/systemd/system.conf || echo 'DefaultEnvironment="LOGLEVEL=5"' >> /etc/systemd/system.conf
+[[ ${HR_TARGET_MODE} == "release" ]] && echo LOGLEVEL=3 >> /etc/environment || echo LOGLEVEL=5 >> /etc/environment
+
+#config /etc/sysctl.conf
+sed -i 's/^kernel.printk/#kernel.printk/' /etc/sysctl.conf
+
+#fix dbus.srvice failed
+mkdir -p /etc/selinux/targeted/contexts/
+echo '<busconfig><selinux></selinux></busconfig>' > /etc/selinux/targeted/contexts/dbus_contexts
+
+mkdir -p /etc/systemd/system/basic.target.wants
+mkdir -p /etc/systemd/system/suspend.target.wants
+mkdir -p /etc/systemd/system/hibernate.target.wants
+mkdir -p /etc/systemd/system/hybrid-sleep.target.wants
+mkdir -p /etc/systemd/system/reboot.target.wants
+mkdir -p /etc/systemd/system/halt.target.wants
+mkdir -p /etc/systemd/system/shutdown.target.wants
+
+#disable unnecessary services
+rm -rf /etc/systemd/system/multi-user.target.wants/wpa_supplicant.service
+rm -rf /etc/systemd/system/multi-user.target.wants/NetworkManager.service
+rm -rf /etc/systemd/system/multi-user.target.wants/sysstat.service
+# systemctl disable systemd-timesyncd.service
+
+#loadko
+echo "start load ko service ..."
+ln -sf /lib/systemd/system/hobot-loadko.service /etc/systemd/system/sysinit.target.wants/hobot-loadko.service
+
+#mount
+echo "start mount service ..."
+ln -sf /lib/systemd/system/hobot-mount.service /etc/systemd/system/sysinit.target.wants/hobot-mount.service
+#not umount in umount.target, will umount when shutdown
+for mountpoint in $(cat /etc/hb-fstab | grep -v "^#" | awk '{print $2}' | sed 's#^/##g' | sed 's#/$##g' | sed 's#/#-#g'); do
+    cp /lib/systemd/system/mountpoint.mount /lib/systemd/system/${mountpoint}.mount
+done
+
+#defaultip
+echo "start defaultip service ..."
+ln -sf /lib/systemd/system/hobot-defaultip.service /etc/systemd/system/sysinit.target.wants/hobot-defaultip.service
+
+#powerinit
+echo "start powerinit service ..."
+ln -sf /lib/systemd/system/hobot-powerinit.service /etc/systemd/system/sysinit.target.wants/hobot-powerinit.service
+
+#ota
+echo "start ota tool service ..."
+ln -sf /lib/systemd/system/hobot-otatool.service /etc/systemd/system/sysinit.target.wants/hobot-otatool.service
+
+#appinit
+echo "start appinit service ..."
+ln -sf /lib/systemd/system/hobot-appinit.service /etc/systemd/system/sysinit.target.wants/hobot-appinit.service
+
+#middleware init
+echo "start middleware service ..."
+ln -sf /lib/systemd/system/hobot-middleware.service /etc/systemd/system/sysinit.target.wants/hobot-middleware.service
+
+#adbd init
+echo "start adbd service ..."
+ln -sf /lib/systemd/system/hobot-adbd.service /etc/systemd/system/sysinit.target.wants/hobot-adbd.service
+
+#log
+echo "start log daemon service ..."
+rm -rf /etc/systemd/system/sysinit.target.wants/systemd-pstore.service
+rm -rf /etc/systemd/system/basic.target.wants/hobot-log-dsp1.service
+ln -sf /lib/systemd/system/hobot-log-daemon.service /etc/systemd/system/basic.target.wants/hobot-log-daemon.service
+ln -sf /lib/systemd/system/hobot-log-klogd.service /etc/systemd/system/basic.target.wants/hobot-log-klogd.service
+ln -sf /lib/systemd/system/hobot-log-syslogd.service /etc/systemd/system/basic.target.wants/hobot-log-syslogd.service
+ln -sf /lib/systemd/system/hobot-log-logcat.service /etc/systemd/system/basic.target.wants/hobot-log-logcat.service
+ln -sf /lib/systemd/system/hobot-log-bl31.service /etc/systemd/system/basic.target.wants/hobot-log-bl31.service
+ln -sf /lib/systemd/system/hobot-log-optee.service /etc/systemd/system/basic.target.wants/hobot-log-optee.service
+ln -sf /lib/systemd/system/hobot-log-dsp0.service /etc/systemd/system/basic.target.wants/hobot-log-dsp0.service
+ln -sf /lib/systemd/system/hobot-log-bpu0.service /etc/systemd/system/basic.target.wants/hobot-log-bpu0.service
+ln -sf /lib/systemd/system/hobot-log-mcu.service /etc/systemd/system/basic.target.wants/hobot-log-mcu.service
+ln -sf /lib/systemd/system/hobot-log-hsm.service /etc/systemd/system/basic.target.wants/hobot-log-hsm.service
+ln -sf /lib/systemd/system/hobot-log-rename.service /etc/systemd/system/basic.target.wants/hobot-log-rename.service
+if [[ x"${J6P}" == x"y" ]]; then
+    ln -sf /lib/systemd/system/hobot-log-dsp1.service /etc/systemd/system/basic.target.wants/hobot-log-dsp1.service
+    ln -sf /lib/systemd/system/hobot-log-bpu1.service /etc/systemd/system/basic.target.wants/hobot-log-bpu1.service
+    ln -sf /lib/systemd/system/hobot-log-bpu2.service /etc/systemd/system/basic.target.wants/hobot-log-bpu2.service
+    ln -sf /lib/systemd/system/hobot-log-bpu3.service /etc/systemd/system/basic.target.wants/hobot-log-bpu3.service
+fi
+if [[ x"${HB_PKG_LANTINHV}" == x"y" ]]; then
+    ln -sf /lib/systemd/system/hobot-log-lantin.service /etc/systemd/system/basic.target.wants/hobot-log-lantin.service
+fi
+
+#stackdump
+echo "start stackdump service ..."
+ln -sf /lib/systemd/system/hobot-stackdump.service /etc/systemd/system/basic.target.wants/hobot-stackdump.service
+
+#minidump
+echo "start minidump service ..."
+ln -sf /lib/systemd/system/hobot-minidump.service /etc/systemd/system/basic.target.wants/hobot-minidump.service
+
+#lantin
+if [[ x"${HB_PKG_LANTINHV}" == x"y" ]]; then
+	echo "start lantin service ..."
+	ln -sf /lib/systemd/system/hobot-lantin-vptp.service /etc/systemd/system/basic.target.wants/hobot-lantin-vptp.service
+fi
+#hbst
+ln -sf /lib/systemd/system/hobot-hbst.service /etc/systemd/system/multi-user.target.wants/hobot-hbst.service
+
+#hobot-optee-reefs-reinit
+ln -sf /lib/systemd/system/hobot-optee-reefs-reinit.service /etc/systemd/system/multi-user.target.wants/hobot-optee-reefs-reinit.service
+
+ln -sf /lib/systemd/system/hobot-crypttab.service /etc/systemd/system/multi-user.target.wants/hobot-crypttab.service
+
+#hobot-rproc-ts
+ln -sf /lib/systemd/system/hobot-rproc-ts.service /etc/systemd/system/basic.target.wants/hobot-rproc-ts.service
+
+#bl31 log timesync
+ln -sf /lib/systemd/system/hobot-log-bl31-timesync.service /etc/systemd/system/basic.target.wants/hobot-log-bl31-timesync.service
+
+#qga
+ln -sf /lib/systemd/system/hobot-qemu-guest-agent.service /etc/systemd/system/basic.target.wants/hobot-qemu-guest-agent.service
+
+#stl_service
+ln -sf /lib/systemd/system/hobot-stl.service /etc/systemd/system/basic.target.wants/hobot-stl.service
+
+#reboot
+ln -sf /lib/systemd/system/hobot-reboot.service /etc/systemd/system/reboot.target.wants/hobot-reboot.service
+ln -sf /lib/systemd/system/hobot-reboot.service /etc/systemd/system/halt.target.wants/hobot-reboot.service
+ln -sf /lib/systemd/system/hobot-reboot.service /etc/systemd/system/shutdown.target.wants//hobot-reboot.service
+
+#multiuser
+ln -sf /lib/systemd/system/hobot-multiuser.service /etc/systemd/system/basic.target.wants/hobot-multiuser.service
+
+#powman service
+ln -sf /lib/systemd/system/hb_powman_server.service /etc/systemd/system/basic.target.wants/hb_powman_server.service
+
+exit 0

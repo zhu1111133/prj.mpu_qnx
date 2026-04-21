@@ -1,0 +1,366 @@
+# provision\_tool Function Overview
+
+## Introduction
+
+### Brief
+
+This document introduces provision_tool, a new concept launched for the production line. It is a programming tool with the following functions:
+
+- Burn customer eFuse
+- Re-encrypt hsmfw and keyimage and place them in flash
+- Evolve lifecycle: ATE--->RKG--->OHP
+
+The directory tree based on the software SDK is defined as follows.
+
+```bash
+  # device configuration directory
+  config_Dir={sdk_dir}/device/horizon/j6/
+```
+
+### Glossary
+
+| Term/Acronym | Definition & Abbreviated Terms |
+| :------------------------- | :----------------------------------------------------------------------------------------------- |
+| 1\.s                       | Bootmode 1, serial boot                                                                          |
+| 1\.f                       | Bootmode 1, flash boot                                                                           |
+| KTK                        | Keyimage transport key, the key used to encrypt the keyimage                                     |
+| lifecycle                  | An area in eFuse representing different chip stages; see [J6X Lifecycle Overview](../lifecycle/j6_lifecycle_op_en.html) for details |
+| ATE                        | ATE stage of lifecycle: the stage when customers receive Horizon’s secure chip                   |
+| RKG                        | RKG stage of lifecycle: the stage after customer eFuse burning is complete                       |
+| OHP                        | OHP stage of lifecycle: the stage after re-encryption is complete                                |
+| keyimage                   | Image storing a series of customer keys; customer asset, encrypted by the customer               |
+| HSM_FW                     | HSM firmware; Horizon asset, encrypted and closed-source                                         |
+| autosense                  | Can be simply understood as eFuse cache; eFuse values are loaded into autosense at each boot     |
+
+### Hardware Forms
+
+In the table below, y means the function is enabled, n means it is disabled.
+
+| Stage               | strap: boot_mode                                      | strap: hsm/global_sec_boot | eFuse: keys   | eFuse: hsm/global_sec_boot | eFuse: oscca_sel | eFuse:testkey_dis | Applicable Scope                                                                                                          |
+| ------------------ | ----------------------------------------------------- | -------------------------- | ------------------ | ------------------------- | ---------------- | ----------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Early Dev Form (Optional) | Normal boot: bootmode3.f<br />uart flash: bootmode3.s.uart | n/n                        | hck, hrk           | y/n                       | fips             | disabled          | Early development, A-sample and earlier                                                                           |
+| Mid Dev Form       | Normal boot: bootmode1.f<br />uart flash: bootmode1.s.uart | n/n                        | hck, hrk           | y/n                       | fips             | disabled          | Mid development, after A-sample and before C-sample, e.g. B-sample board.<br />Same form as mass production.<br />HSM will start, upper-layer development can call HSM functions |
+| Mass Prod Form     | Normal boot: bootmode1.f<br />uart flash: bootmode1.s.uart | n/n                        | hck, hrk, huk,ktk  | y/y                       | fips             | disabled          | Mass production form, C-sample and later<br />After customer key injection                                        |
+
+#### Early Development Form
+
+* The customer production line does not need a dedicated station for provision_tool.
+
+  ![img](media_en/p1_j6pb_en.png)
+
+#### Mid Development Form
+
+* The customer production line does not need a dedicated station for provision_tool.
+
+ ![img](media_en/p1_j6pb_en.png)
+
+#### Mass Production Form
+
+* This stage adds a "provision_tool" station to burn HUK/KTK/HRK etc. into eFuse and re-encrypt hsmfw/keyimage.
+
+ ![img](media_en/p3_j6pb.png)
+
+## Detailed Solution
+
+### Customer Production Line Provision Overview
+
+#### Flow Chart
+
+  ![img](media_en/j6b_1.jpeg)
+
+- **Customers must ensure the integrity of the entire flow; after eFuse burning succeeds, the re-encryption operation must be executed. The 0-encrypted keyimage must not be leaked.**
+- Before starting the provision flow, transfer the efuse\_map.bin.enc file to the board over the network. Then proceed as follows:
+
+1. Burn eFuse
+   1. Initial state: a board that has already been flashed can boot normally before going through the provision\_tool production flow.
+   2. Burn eFuse: execute the eFuse burn command to burn customer eFuse.
+   3. Upgrade lifecycle: when eFuse burning succeeds, lifecycle automatically changes to RKG.
+2. Re-encrypt
+   1. Execute the re-encryption command to decrypt hsmfw and keyimage and re-encrypt them with another key, then write to flash.
+   2. After re-encryption finishes, execute the finish command; lifecycle will upgrade to OHP.
+3. Power-cycle reboot.
+
+#### Key Change Table
+
+| provision stage | provision operation | lifecycle | lifecycle       | eFuse  | eFuse  | eFuse  | eFuse  | hsm sram   | hsm sram        | hsm sram          |
+| --------------- | ------------------- | --------- | --------------- | ------ | ------ | ------ | ------ | ---------- | --------------  | ----------------- |
+|                 |                     | eFuse     | active(autosense) | HRK    | HCK    | HUK    | KTK    | HUK-derived key | key for HSM_FW encryption | key for keyimage encryption |
+| burn eFuse      | initial state       | ATE       | ATE             | 0      | 0      | 0      | 0      | none       | HCK6            | 0                 |
+|                 | burn eFuse          | ATE       | ATE             | burned | burned | burned | burned | none       | HCK6            | 0                 |
+|                 | upgrade lifecycle   | RKG       | ATE             | burned | burned | burned | burned | none       | HCK6            | 0                 |
+| re-encrypt      | perform re-encrypt  | RKG     | RKG             | burned | burned | burned | burned | none       | HCK6            | 0                 |
+|                 | upgrade lifecycle   | HIP       | RKG             | burned | burned | burned | burned | none       | HCK6            | 0                 |
+|                 | perform re-encrypt  | HIP     | HIP             | burned | burned | burned | burned | present    | HRK2            | HUK2              |
+|                 | upgrade lifecycle   | OHP       | HIP             | burned | burned | burned | burned | present    | HRK2            | HUK2              |
+|                 | reboot              | OHP       | OHP             | burned | burned | burned | burned | present    | HRK2            | HUK2              |
+
+#### eFuse Burning
+
+![img](media_en/2_j6b.png)
+
+- The purpose of this step is to program the customer-area eFuses; initially the lifecycle state is ATE.
+- After this step finishes and the device reboots, the lifecycle becomes RKG; all customer-area eFuses—including KTK, HUK, and HRK—are programmed, and the derived keys for HUK and HRK have been generated.
+
+##### Procedure Description
+
+- Generate efuse_map.bin.enc as described below and send this file to the board over the network.
+- efuse_map.bin.enc is transferred into the eFuse for burning via the CA-PTA-IPC-HSM path.
+- After burning, the lifecycle upgrades to RKG; upon reboot, the derived keys required for the next re-encryption step are generated.
+
+##### Customer eFuse Area Introduction
+
+- One bank contains 32 bits.
+- Banks 33–60 belong to the customer eFuse bank area; HUK is also in the customer-defined area, and its content corresponds to the efuse_keyregion.json file. Please fill in efuse_keyregion.json according to the table.
+- Special note: the last row, FLAGS, is not content to be burned into eFuse; it is only debug and per-device-unique control flags. See the table for usage.
+
+| Bank number     | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | Region name                                                                                                                             |
+| :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------- |
+| bank33-bank36   | bank33, bank34, bank35, bank36                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | BDCD                                                                                                                                    |
+| bank37-bank44   | secure(tee) coresight debug auth passwd/key; refer to [secure debug](../secure_debug/j6_security_secure_debug_en.html) for details                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 | secure_csight_auth_passwd                                                                                                            |
+| bank45-bank48   | Must match the key in Customer KTK and device/horizon/j6/secure_keys_files/keyimage/header_keyimage_aes128_ohp.key                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | KTK                                                                                                                                     |
+| bank49-bank52   | Reserved for customer                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Customer Key 4                                                                                                                          |
+| bank53-bank56   | Reserved for customer                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | Customer Key 5                                                                                                                          |
+| bank57         | [0]: 1'b0 enables BootMode1.F; others disable BootMode1.F<br />[1]: 1'b0 enables BootMode1.S; others disable BootMode1.S <br />[2]: 1'b0 enables BootMode3.F; others disable BootMode3.F <br />[3]: 1'b0 enables BootMode3.S; others disable BootMode3.S <br />[4]: 1'b0 enables UART download interface; others disable UART download interface <br />[5]: 1'b0 enables CAN download interface; others disable CAN download interface <br />[8:6]: reserved <br />[21:9]: see [secure debug](../secure_debug/j6_security_secure_debug_en.html) <br />[31:22]: reserved <br />                       **Note: for bits [3:2], 3.f, 3.s must be disabled in mass production, otherwise there is a risk of hacker attack** <br />**bits [1:0] must remain 0** | CustomerConfBank57                                                                                                                     |
+| bank58         | Reserved for customer                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | CustomerCrcFillStatus                                                                                                                   |
+| bank59         | Keep default disable and false                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | CustomerCrcFillStatus                                                                                                                   |
+| bank60         | bit0–bit31: lock control for banks 33–59<br />0 = not locked, 1 = locked; bit0 corresponds to bank33, bit1 to bank34, and so on                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | These two banks are not shown in efuse_keyregion.json; the parsing tool will automatically generate their values based on the lock configuration in the json file. |
+| HCK             | 4 banks, 128 bits total; HCK6 (derived from HCK) is used for re-encryption when the lifecycle is less than OHP or during a serial boot. For IVT and HSCP re-encryption, HCK4 (derived from HCK) is used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | HCKRegion                                                                                                                               |
+| HUK             | 4 banks, 128 bits total; used during keyimage re-encryption to derive HUK2<br />HUK can be a custom key, or generated by TRNG when HUK_unique_flag is set.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | HUKRegion                                                                                                                               |
+| HRK             | 8 banks, 256 bits total; after lifecycle is upgraded to OHP, the HSMFW is decrypted with a key derived from HRK<br />HRK is a customer-defined key.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | HRKRegion                                                                                                                               |
+| FLAGS           | This is not a value to be burned into eFuse, so there is no corresponding eFuse bank.<br />These are software flags. Definitions:<br />HUK_unique_flag: 0x0 means HUK is not per-device unique; any other value means per-device unique                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | FLAGRegion                                                                                                                              |
+
+
+##### Customer eFuse Region Parsing Tool Introduction
+
+- This tool requires Python 3.
+
+1. Use the efuse_keyregion.json file below to manage the customer's eFuse values; the customer must fill in this JSON file. When filling in the JSON file, **pay special attention to the following points**:
+
+- In RegionName_Comment, the KeyRaw type is filled as follows. Take KTK as an example: suppose
+
+  ```bash
+  The key in device/horizon/j6/secure_keys_files/keyimage/header_keyimage_aes128_ohp.key is "c1099b208e9db2b1aec771f98fc3ac67"
+  We perform the following conversion in 4-byte units; see the KTK content in the JSON file:
+   "0x20, 0x9b, 0x09, 0xc1, 0xb1, 0xb2, 0x9d, 0x8e, 0xf9, 0x71, 0xc7, 0xae, 0x67, 0xac, 0xc3, 0x8f"
+  ```
+- RegionType is “Index” region; each Index is treated as uint32, and Bank57, 58 are likewise treated as uint32 and written directly to eFuse. For example:
+
+  ```bash
+  The goal for bank105 is to set bit0-3 to 0, bit4-9 to 1, and the rest to 0:
+  { "CustomerConfBank57" :"0x0", "lock" : false},
+  ```
+- KTK, HUK, and HRK must be filled in.
+
+- HCK is filled in as needed.
+
+  ```json
+  {
+	"ChipType": "Fips",
+	"KeyRegion_Comment" : "For Index type, it will be written directly to the eFuse bank as uint32. For Raw type, it will combine 4 bytes as uint32, and then convert it to little endian before writing",
+	"KeyRegion": [
+		{
+			"RegionName_Comment" : "BDCD",
+			"RegionNum" : 0 ,
+			"RegionType" : "Index" ,
+			"Index0" :"0x0",
+			"Index1" :"0x0",
+			"Index2" :"0x0",
+			"Index3" :"0x0",
+			"Lock" : false
+		},
+		{
+			"RegionName_Comment" : "hostdebug_auth_passwd_L, type must be KeyRaw, keylen 32bytes",
+			"RegionNum" : 1 ,
+			"RegionType" : "KeyStr" ,
+			"KeyStr" : "0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00",
+			"Lock" : false
+		},
+		{
+			"RegionName_Comment" : "hostdebug_auth_passwd_H, type must be KeyRaw, keylen 32bytes",
+			"RegionNum" : 2 ,
+			"RegionType" : "KeyStr" ,
+			"KeyStr" : "0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00",
+			"Lock" : false
+		},
+		{
+			"RegionName_Comment" : "KTK, type must be KeyRaw, keylen 32bytes" ,
+			"RegionNum" : 3,
+			"RegionType" : "KeyStr" ,
+			"KeyStr" : "0x47, 0x65, 0x84, 0xde, 0x46, 0x39, 0x0d, 0x43, 0x6a, 0x33, 0x6b, 0xef, 0xce, 0xac, 0x65, 0x72",
+			"Lock" : false
+		},
+		{
+			"RegionName_Comment" : "Customer Key 4",
+			"RegionNum" : 4 ,
+			"RegionType" : "Index" ,
+			"Index0" :"0x0",
+			"Index1" :"0x0",
+			"Index2" :"0x0",
+			"Index3" :"0x0",
+			"Lock" : false
+		},
+		{
+			"RegionName_Comment" : "Customer Key 5",
+			"RegionNum" : 5 ,
+			"RegionType" : "Index" ,
+			"Index0" :"0x0",
+			"Index1" :"0x0",
+			"Index2" :"0x0",
+			"Index3" :"0x0",
+			"Lock" : false
+		}
+	],
+	"ConfRegion": [
+		{ "CustomerConfBank57" :"0x0", "lock" : false},
+		{ "CustomerConfBank58" :"0x0", "lock" : false}
+	],
+	"HUKRegion": [
+		{
+			"RegionName_Comment" : "Horizon unique key, type must be KeyRaw, keylen 16bytes",
+			"RegionType" : "KeyStr" ,
+			"KeyStr" : "0xbe, 0x36, 0x61, 0xc8, 0xf2, 0xe7, 0x32, 0x55, 0xc2, 0x2b, 0x5b, 0x1e, 0x18, 0x9f, 0xdc, 0x07",
+			"Lock" : false
+		}
+	],
+	"FLAGRegion": [
+		{
+			"RegionName_Comment" : "HUK_HRK_unique_flag",
+			"RegionType" : "KeyStr" ,
+			"KeyStr" : "0x0"
+		}
+	],
+	"HRKRegion": [
+		{
+			"RegionName_Comment" : "Hrk, type must be KeyRaw, keylen 32bytes",
+			"RegionType" : "KeyStr" ,
+			"KeyStr" : "0xd1, 0x64, 0xb3, 0xf0, 0xa3, 0x01, 0xfe, 0x69, 0x8a, 0x38, 0xe4, 0xf0, 0xd9, 0x3c, 0xf8, 0x2a, 0xa0, 0x17, 0xef, 0x65, 0x0e, 0xab, 0x4a, 0xb1, 0x18, 0x70, 0xd9, 0x2d, 0x36, 0x2e, 0xeb, 0xd0",
+			"Lock" : false
+		}
+	],
+	"HCKRegion": [
+		{
+			"RegionName_Comment" : "Hck, type must be KeyRaw, keylen 16bytes",
+			"RegionType" : "KeyStr" ,
+			"KeyStr" : "0x84, 0xe3, 0x1d, 0xe4, 0x73, 0xf9, 0xd9, 0x0b, 0x7b, 0x0b, 0x4f, 0x24, 0xc7, 0x01, 0x5d, 0x53",
+			"Lock" : false
+		}
+	]
+  }
+  ```
+
+2. After filling in efuse_keyregion.json, build the entire code.
+3. Horizon provides a tool to parse the above JSON file: efusemap_parse_tool. This is a PC-side executable that parses the JSON file and packages it into an encrypted output: efuse_map.bin.enc.
+4. Usage:
+
+   After filling in the json file, cd to “{sdk_dir}/tools/misc\_tools/provision\_tool/efusemap\_parse\_tool” (in the SDK package the path is img\_packages/provision\_tool/efusemap\_parse\_tool) and run `./run.sh`; the file efuse\_map.bin.enc will be generated.
+5. efuse\_map.bin.enc is ciphertext; its format is shown below
+
+![img](media_en/j6b_efuse_map.jpeg)
+
+##### Confidentiality protection for customer keys in eFuse on the production line
+
+   Some banks in the customer’s eFuse are used to store customer keys, so we must ensure the confidentiality of customer eFuse on the production line. The method to guarantee confidentiality is as follows:
+
+1. In {sdk_dir}/tools/misc\_tools/provision\_tool/efusemap\_parse\_tool/efusemap\_pack.py the key shown in the code below is the one used to encrypt efuse\_map.bin.enc and must be identical to the efusemap key in keyimage; customers need to change it themselves.
+
+   File containing the efusemap key in keyimage:
+
+   {config_Dir}/secure\_keys\_files/keyimage/sym/AES\_256\_for\_efusemap\_in\_keyimage.txt
+
+```python
+def main(efusemap_path):
+    file_hash = calculate_sha256(efusemap_path)
+    print(f"SHA-256 Hash: {file_hash.hex()}")
+    append_hash_to_file(efusemap_path, file_hash)
+
+    # The key must same as "{config_Dir}/secure_keys_files/keyimage/sym/AES_256_for_efusemap_in_keyimage.txt"
+    key = "7e6ef65edb4f5ef665f47f78d957d772618876118ed5d536d2edecc3e6de22f8"
+
+    # Note: don't change IV
+    iv = "50faa2625cc7d9124e0804e539c50d53"
+
+```
+
+2. efusemap\_parse\_tool parses the json file into the bin file efuse\_plain, calculates the SHA-256 of this bin file to obtain HASH, treats efuse\_plain and HASH as a whole, and encrypts them with the efusemap key using AES-CBC-256 to generate efuse\_map.bin.enc.
+3. When provision_tool burns eFuse, efuse\_map.bin.enc is passed into hsmfw; the HSM calls the efusemap key from keyimage, decrypts efuse\_map.bin.enc with AES-CBC-256,
+   calculates the SHA-256 of efuse\_plain, compares the result with HASH, and if they match burns the eFuse value into the corresponding bank.
+
+#### Re-encryption
+
+![img](media_en/4_j6b.png)
+
+- At this point the customer’s eFuse has been burned, and the derived keys used during re-encryption have already been generated.
+- The current lifecycle is RKG; after this flow it becomes OHP.
+
+##### Scheme description
+
+- The tool reads the hsmfw, fpt, keyimage, SBL, SPL and MCU images from the corresponding mtd nodes, rewrites them to automatically trigger re-encryption, and writes the re-encrypted images to the corresponding flash partitions.
+- Execute the finish command; the lifecycle will be upgraded to OHP.
+- A successful power-cycle reboot means the entire flow is complete; otherwise use the remedial measures below to recover.
+
+##### Remedial Methods for Provisioning Failures
+
+- If a power failure or mis-operation during the entire provision process causes the system to fail to boot, the only recovery is to re-flash via fastboot.
+- **Although a remedy exists, customers are still required to ensure correct operation, stable eFuse power supply, and to avoid power or network interruption to prevent unexpected situations.**
+
+1. Check the Acore log; if the lifecycle is OHP, use `python3 xmodem_sbl_boot.py -mp <mcu uart port> -ap <acore uart port> -dm uboot -m MCU_J6B_EVM_ONEBOX_V1.0.img -c j6b_secure_xmodem_config.json -se` to enter fastboot and then flash (select the correct mcu image file according to board type).
+2. Check the Acore log. If the lifecycle is RKG or HIP, use the following command to enter u-boot: `python3 xmodem_sbl_boot.py -mp <mcu uart port> -ap <acore uart port> -dm uboot -m MCU_J6B_EVM_ONEBOX_V1.0.img -c j6b_secure_xmodem_config.json -se` (ensure all instances of `_L0` are removed from `j6b_secure_xmodem_config.json` and the correct MCU image file is selected based on the board type). Once in u-boot, execute boot to enter the OS, then run `provision_tool --prov-finish; provision_tool --get-lifecycle`. If the lifecycle remains HIP after execution, run the command once more to upgrade it to OHP. Finally, apply the remedial method provided below.
+3. If the lifecycle has already been upgraded to OHP, use the script `python3 xmodem_sbl_boot.py -mp <mcu uart port> -ap <acore uart port> -dm uboot -m MCU_J6B_EVM_ONEBOX_V1.0_ohp.img -c j6b_secure_ohp_xmodem_config.json -se` to enter fastboot for flashing; at this time choose `keyimage_ohp.img` as the keyimage.
+4. After flashing the images and booting, use the provision\_tool command to check the lifecycle status.
+   1. If it is ATE, repeat the entire flow from the beginning.
+
+## provision\_tool command description
+
+Note: Customers must not modify the implementation of this command:
+
+  ```bash
+  provision_tool --get-lifecycle
+  ```
+
+### autosense test
+
+- This method is used during development; following the steps below, data is not actually written into eFuse but into autosense. After power-cycle reboot the data in autosense disappears.
+- After completing the steps below, power-cycle reboot will fail because hsmfw and keyimage have been re-encrypted. Use the 1.s uart download method with `python3 xmodem_sbl_boot.py -mp <mcu uart port> -ap <acore uart port> -dm uboot -m MCU_J6B_EVM_ONEBOX_V1.0.img -c j6b_secure_xmodem_config.json -se` to re-flash (select the correct mcu image file according to board type).
+- REEFS generation check depends on the secure storage service; if the customer does not start the secure storage service, the check mechanism needs to be modified.
+- Even if the board was booting from partition B before provision, after provision it will boot from partition A.
+
+**Note**: When doing provision, if there is a recovery partition, it will be re-encrypted. If the recovery image is not burned at this time, the recovery re-encryption will fail and an exception log will be printed.
+
+  ```bash
+  #eFuse burn
+  provision_tool --prov-set-mode debug          # set debug mode
+  provision_tool --get-lifecycle                # lifecycle should be 0
+  provision_tool --prov-efusemap ./efuse_map.bin.enc  # burn eFuse and re-encrypt
+  provision_tool --keep-autosense-reset         # this step configures that data in autosense will not be overwritten by eFuse after reboot
+  reboot
+  ```
+
+### Formal eFuse Burning
+
+- With this method, the eFuse values are actually burned and the lifecycle is truly upgraded to OHP; the values will not revert after power loss.
+- REEFS generation checks depend on the secure-storage service. If the customer does not start the secure-storage service, the check mechanism must be modified.
+
+**Note**: When doing provision, if there is a recovery partition, it will be re-encrypted. If the recovery image is not burned at this time, the recovery re-encryption will fail and an exception log will be printed.
+
+  ```bash
+  # eFuse burn
+  provision_tool --prov-set-mode release        # set release mode
+  echo 1 > /sys/kernel/debug/pd_notify/gpio_notify
+  provision_tool --get-lifecycle                # lifecycle should be 0
+  provision_tool --prov-efusemap ./efuse_map.bin.enc  # burn eFuse and re-encrypt
+  echo 0 > /sys/kernel/debug/pd_notify/gpio_notify
+  reboot
+  ```
+
+### Upgrading to IFD Lifecycle
+
+- Customers may choose the appropriate moment to upgrade the lifecycle from OHP to IFD using provision_tool. Once the lifecycle reaches IFD, host-side JTAG debug functions can only be opened after successful authentication.
+
+```bash
+provision_tool --get-lifecycle                # lifecycle should be 4 (OHP)
+provision_tool --set-lifecycle LIFECYCLE_IFD  # upgrade lifecycle to IFD
+reboot
+provision_tool --get-lifecycle                # should return 5 (IFD)
+```
+
+

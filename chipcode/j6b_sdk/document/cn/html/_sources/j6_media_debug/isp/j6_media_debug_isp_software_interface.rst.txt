@@ -1,0 +1,355 @@
+ISP软件功能
+===========
+
+ISP软件系统整体框架
+------------------------------
+
+如下图所示，ISP软件框架包括：
+
+- ISP Driver：实现对hardware的访问、多路调度管理、中断处理、buffer管理、Calibration加载、Sensor回调、fsm处理、Tuning tool connection、ISP工作线程、ISP回灌与dump、功能安全、ISP debug等。
+
+- ISP HAL：实现ISP API、2A Lib、Calibration Lib、Tuning server等。
+
+- ISP User：通过使用VPF Lib，实现user app对ISP API的调用，为用户提供对ISP 的控制与数据流初始化。
+
+- Tuning tool：Tuning tool包括Control Tool、Calibration Tool、Hobotplayer。
+
+.. image:: media/ISP_IMAGE2.png
+
+ISP软件top overview
+---------------------
+
+如下图所示：
+
+- PC端运行Hobotplayer、Control Tool、Calibration tool。
+  
+  其中，Hobotplayer通过VPS Streaming获取数据流，实现在线显示、snapshot、统计数据分析等功能。
+  Control tool通过Tuning package访问Tuning server，实现对ISP的在线调试。
+
+- 板端运行VPS Streaming、Tuning package等应用。
+- ISP software为VPS Streaming、Tuning package提供ISP各项tuning所需功能。
+
+.. image:: media/ISP_IMAGE3.png
+
+ISP系统工作流程
+------------------------------
+
+如下图所示：
+
+- 数据流：以单路online数据举例。
+
+  Sensor->MIPI RX->CIM->ISP->PYM。
+
+- 控制流：
+
+  - Tuning Tool提供对Sensor和ISP的访问。
+  - ISP SW与CIM、PYM提供frame id & timestamps的传递、以及多路对应参数的同步切换。
+  - ISP SW为user app提供访问接口。
+
+.. image:: media/ISP_IMAGE4.png
+
+ISP软件API使用流程
+------------------------------
+
+如下图所示：
+
+- ISP API为用户应用提供接口，实现用户应用对ISP的访问与控制。
+
+- 对外API的访问与数据流控制进程可以分离，方便用户多进程访问。
+
+.. image:: media/ISP_IMAGE5.png
+
+ISP软件基本功能
+------------------------------
+
+支持ISP多通道配置和数据流控制
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ISP支持修改配置json文件来选择不同的通道和数据流控制。
+
+其中主要的json参数为：
+
+.. code:: none
+
+        "isp_node0": {
+            "hw_id": 0,
+            "slot_id": 0,
+            "sched_mode": 1,
+            "hdr_mode": 1,
+            "width": 3840,
+            "height": 2160,
+            "frame_rate": 30,
+            "input_crop_enable": 0,
+            "input_crop_x": 0,
+            "input_crop_y": 0,
+            "input_crop_width": 0,
+            "input_crop_height": 0,
+            "output_crop_enable": 0,
+            "output_crop_x": 0,
+            "output_crop_y": 0,
+            "output_crop_width": 0,
+            "output_crop_height": 0,
+            "isp_stream_output": 0,
+            "isp_dma_output_format": 9,
+            "isp_algo_state": 1,
+            "buf_num": 3
+        }
+
+- hw_id/slot_id：
+	（1）CIM直连ISP：
+		hw_id需要与cim的rx_index一一对应。
+		在sched_mode配置为1的情况下，CIM online ISP slot_id取值0 ~ 3，与cim vc_index一一对应。
+		在sched_mode配置为2的情况下，slot_id固定为0，cim vc_index可视Sensor实际接入情况设置为0 ~ 3。
+	（2）CIM DDR连接ISP：
+		hw_id无限制，可视Sensor实际接入情况和项目需要选择hw_id。
+		slot id只需从4开始到11即可。
+		注意：在多路压力场景下，采用CIM DDR的连接方式情况时，大分辨率的Sensor通路连接尽量选择slot id取值较小的ISP通道上，可保证对Sensor实时控制。
+
+- sched mode：
+	ISP的工作模式，1-表示manual，软件调度的方式；2-表示passthru模式，全online独占ISP的工作模式。
+
+- width/height/frame_rate：
+	保持跟Sensor输出的一致即可，其中frame_rate无实际效果。
+
+- input_crop_enable/input_crop_x/input_crop_y/input_crop_width/input_crop_height：
+	input crop只有online输入才能支持。
+
+	enable后，x/y代表的是起始点，width/height代表的是尺寸。
+
+- output_crop_enable/output_crop_x/output_crop_y/output_crop_width/output_crop_height：
+	output crop所有工作模式和工作通路均可支持。
+
+- isp_algo_state：
+	该参数为2a的开关参数。
+ 
+支持在线tuning
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- 提供PC工具Control tool在线调试tuning参数，需要在板端手动把服务跑起来。多路调试时，通过设置Control tool中ACTIVE_FLOW_ID_CONTEXT的value，实现各路分别调试。
+- .. image:: media/ISP_IMAGE7.png
+
+支持tuning参数部署与生效
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- 调试生成*_dynamic.json和*_static.json（Calibration_tool标定生成）参数。
+- 编译生成tuning参数库*.so文件，放到板端 ``/usr/hobot/lib/sensor`` 目录。
+- 启动数据流时camera驱动会自动加载模组对应的tuning参数库文件。
+- 若用户期望替换参数库，在camera配置文件中修改对应的配置即可。
+- 用户可以通过 ``cat /sys/class/misc/ac_isp/param/calib_info`` 查看不同flow使用的tuning参数库。
+
+
+支持2A图像功能调节
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- 2A指的是AE（自动曝光）和AWB（自动白平衡）。
+- AE使用的统计数据是1024bin直方图，目前默认获取AE统计数据的节点在Gamma_fe_sqrt模块后。硬件上将统计区域分成不同zone（最多支持225块，默认15x15），支持用户通过tuning参数对每个zone设置不同的权重。
+- AWB使用的统计数据将统计区域分成不同的zone（最多支持225块，默认15x15），每个zone分别统计的R/G和B/G，目前默认获取AWB统计数据的节点在Demosaic模块后。
+
+支持Auto/manual 2A
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+ISP提供2种方式进行manual 2A:
+
+- Tuning时，可使用Control tool通过manual 2A的方式手动设置2A参数与Sensor联调。
+- 系统开发时，可通过组合API的方式进行调节：
+    首先通过hb_isp_pause_algo，将ISP算法2A更新关闭。
+
+    通过hb_isp_set_ae_info/hb_isp_set_awb_info对需要更改的2A参数进行设置。
+
+    通过hb_isp_get_ae_info/hb_isp_get_awb_info对设置的参数进行验证是否生效。
+
+    最后通过hb_isp_run_algo，将ISP算法的2A更新再次打开。
+
+支持AE/AWB info设置与获取
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- 支持通过API获取/设置AE控制信息和AWB控制信息，2组api为hb_isp_set_ae_info/hb_isp_get_ae_info，hb_isp_set_awb_info/hb_isp_get_awb_info。
+- AE控制信息包括isp_gain、sensor_again、sensor_dgain、system_exposure、ae_exposure、cur_lux。
+  
+	.. code:: c
+
+		typedef struct ae_info_s {
+			uint32_t ae_exposure; 
+			uint32_t again; 
+			uint32_t dgain;
+			uint32_t ispgain; 
+			uint32_t sys_exposure; 
+			uint32_t status_info_exp_log2;
+			uint32_t cur_lux; 
+		} ae_info_t;
+
+  - isp_gain表示isp的数字增益。
+  - sensor_again表示Sensor的模拟增益。
+  - sensor_dgain表示Sensor的数字增益。
+  - ae_exposure表示曝光时间，单位us，在驱动中会适配Sensor转化成曝光行。
+  - sys_exposure表示系统曝光量，是gain和exposure经过内部转换所得。
+  - status_info_exp_log2表示ev值。
+  - cur_lux是当前的照度情况，lux通过根据事先标定的ev与lux的关系，获取当前状态下的照度信息lux(cur_lux只支持获取，不支持设置，在manual 2A状态下的cur_lux值不可靠)。
+
+- AWB控制信息包括awb_red_gain、awb_blue_gain、awb_cct。
+  
+  .. code:: c
+  
+	typedef struct awb_info_s {
+          uint32_t rgain;
+          uint32_t bgain;
+          uint32_t cct;
+	} awb_info_t;
+
+  - awb_red_gain表示rgain。
+  - awb_blue_gain表示bgain。
+  - awb_cct表示色温。
+  - 由于AWB同时调节Sensor和isp参数会异常，所以会在其他tuning参数中指定调节的是Sensor的awb参数还是isp的awb参数。
+ 
+支持raw数据回灌
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- 在ISP的调试过程中有各种raw图回灌的需求，根据现有需求，提供了3种回灌方式。
+- Sensor info回灌：
+
+  - 将Sensor特性参数下发到ISP驱动，回灌时从采集的第一帧开始连续灌raw，开启2A，之后进行收敛，每一帧都可以完全还原通路场景。
+  - 优点是可以百分百还原，可以tuning。
+  - 缺点是需要从采集的第一帧开始回灌。
+
+- Ae info回灌：
+
+  - 将Sensor所有参数设置好，把2A设置成Manual模式，开始连续灌raw和AE参数。之后进行收敛，在一段时间后可以基本还原场景，不能达到百分百还原。
+  - 优点是还原度高，可以tuning，不依赖第一帧。
+  - 缺点是不能百分百还原，30帧之前还原度较低。
+
+- Context回灌：
+
+
+  - 不依赖任何2A配置和效果库，在采集时把ISP所有寄存器dump下来，回灌context数据后灌raw图，单帧可以百分百还原（passthru模式不保证MD5）。
+
+
+  - 优点是单帧回灌就可以实现百分百还原，可以查看子pipeline寄存器状态。
+  - 缺点是不可tuning；采集时需要消耗CPU来进行context存储。
+  
+支持获取多类型ISP输出的图像数据
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- ISP支持设置不同的ISP的online output和axi output。
+
+
+  - 其中online output通过json字段“isp_stream_output”进行开关，J6B中的output format为YUV422。
+
+
+  - 使用的json字段为“isp_dma_output_format”，支持的配置信息如下：
+    
+
+	.. code:: c
+
+		typedef enum tag_isp_axi_output_mode_e {
+			AXI_OUTPUT_MODE_DISABLE = 0,
+			AXI_OUTPUT_MODE_RGB888 = 1,
+			AXI_OUTPUT_MODE_RAW8 = 2,
+			AXI_OUTPUT_MODE_RAW10 = 3,
+			AXI_OUTPUT_MODE_RAW12 = 4,
+			AXI_OUTPUT_MODE_RAW16 = 5,
+			AXI_OUTPUT_MODE_RAW24 = 6,
+			AXI_OUTPUT_MODE_YUV444 = 7,
+			AXI_OUTPUT_MODE_YUV422 = 8, /* yuv422 */
+			AXI_OUTPUT_MODE_YUV420 = 9, /* yuv420 */
+			AXI_OUTPUT_MODE_IR8 = 10,
+			AXI_OUTPUT_MODE_YUV420_RAW12 = 11, /* yuv420 & raw12 */
+			AXI_OUTPUT_MODE_YUV422_RAW12 = 12, /* yuv422 & raw12 */
+			AXI_OUTPUT_MODE_YUV420_RAW16 = 13, /* yuv420 & raw16 */
+			AXI_OUTPUT_MODE_YUV422_RAW16 = 14, /* yuv422 & raw16 */
+			AXI_OUTPUT_MODE_RAW16_LSB = 15, /* raw16 lsb */
+			AXI_OUTPUT_MODE_YUV420_RAW16_LSB = 16, /* yuv420 & raw16 lsb */
+			AXI_OUTPUT_MODE_YUV422_RAW16_LSB = 17, /* yuv422 & raw16 lsb */
+			AXI_OUTPUT_MODE_YUV420_10_8_8 = 18,
+			AXI_OUTPUT_MODE_YUV420_12_8_8 = 19,
+			AXI_OUTPUT_MODE_YUV422_10_8_8 = 20,
+			AXI_OUTPUT_MODE_YUV422_12_8_8 = 21,
+
+			AXI_OUTPUT_MODE_BUTT
+		} isp_axi_output_mode_e;
+
+
+
+  - 当online output即isp_stream_output为1时，axi的output yuv的格式需要一一对应，比如：
+	isp_stream_output为1，axi的yuv输出只能为YUV422系列。
+
+
+  - 如需获取ISP的output，需要通过如下接口：
+
+    - hb_vio_get_data(pipe_id, data_type, &buf)，其中data_type = HB_VIO_ISP_YUV_DATA；
+    - ISP的axi output数据为3个plane，Y+UV plane，如配置raw output，raw数据会放置在第三个plane；
+
+ISP支持RAW输出位置配置
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+- ISP支持RAW输出位置选择，使用的json字段为“output_raw_level”
+
+  - 支持的配置信息如下：
+     
+	.. code:: c
+
+		typedef enum enum_isp_output_mode_e {
+			ISP_OUTPUT_RAW_LEVEL_SENSOR_DATA = 0, /* the raw data after companded Sensor data, it means the unprocessed raw data from Sensor */
+			ISP_OUTPUT_RAW_LEVEL_FRAME_STITCH = 1, /* the raw data after frame stitch */
+			ISP_OUTPUT_RAW_LEVEL_GAMMA_FE = 2, /* the raw data after post gamma fe companding curve*/
+			ISP_OUTPUT_RAW_LEVEL_TONE_MAPPED = 3, /* the raw data after tone mapped*/
+			ISP_OUTPUT_RAW_LEVEL_POST_GAMMA_FE_LUT = 4, /* the raw data after post gamma fe lockup table*/
+			ISP_OUTPUT_RAW_LEVEL_POST_SHADING = 5, /* the raw data after post shading*/
+			ISP_OUTPUT_RAW_LEVEL_BUTT
+		} isp_output_raw_level_e;
+
+  - 由于硬件设计的原因，ISP_OUTPUT_RAW_LEVEL_FRAME_STITCH  暂不支持。
+  - 根据架构图可知，每个点的bit位宽是不一样的，因此该功能结合isp_axi_output_mode_e一同使用，参数使用不对时，接口报错，导致程序无法运行。
+
+    - isp_output_raw_level_e = 0的时候，尺寸根据Sensor的支持，不做校验。
+    - isp_output_raw_level_e = 2/3的时候，只支持16bit raw的，因此isp_axi_output_mode_e 需要设置为带raw16的参数。
+    - isp_output_raw_level_e = 4/5的时候，只支持24bit raw的，因此isp_axi_output_mode_e 需要设置为带raw24的参数。
+	
+支持获取ISP相关统计数据
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- ISP支持通过配置json文件打开统计数据的buffer轮转功能，从而给上层提供获取统计数据的能力。
+- 使用的json字段为isp_sw_ctrl，默认值为7，默认ae/awb/ae5bin，由于ctx数据对性能损失较大，因此默认关闭。
+
+	.. code:: c
+
+		typedef struct isp_sw_ctrl_s {
+			uint32_t ae_stat_buf_en;
+			uint32_t awb_stat_buf_en;
+			uint32_t ae5bin_stat_buf_en;
+			uint32_t ctx_buf_en;
+		} isp_sw_ctrl_t;
+
+- 开关打开后，则可通过对外的api进行获取：
+
+.. code:: c
+
+  extern int32_t hb_isp_get_ae_statistics(uint32_t pipeline_id, isp_statistics_t *ae_statistics, int32_t time_out)
+  extern int32_t hb_isp_release_ae_statistics(uint32_t pipeline_id, isp_statistics_t *ae_statistics)
+  extern int32_t hb_isp_get_awb_statistics(uint32_t pipeline_id, isp_statistics_t *awb_statistics, int32_t time_out)
+  extern int32_t hb_isp_release_awb_statistics(uint32_t pipeline_id, isp_statistics_t *awb_statistics)
+
+- 具体使用上的细节请参考 :ref:`ISP 应用处理接口 <isp_api>` 。
+
+提供丰富的对外ISP软件API接口
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+ISP除了提供2a相关的对外api还提供了一些功能api，2种api配合使用，丰富ISP的对外能力。
+
+- hb_isp_run_algo/hb_isp_pause_algo，ISP提供该接口进行对2A算法的开关控制，用户可通过该接口实现对2A参数的手动输入控制和自动控制的切换。
+- hb_isp_set_module_control/hb_isp_get_module_control：该组接口主要用于调试，可通过接口实现对ISP pipeline的子模块进行bypass操作。
+- hb_isp_command：该接口可实现对ISP的功能调度，具体的command可参考代码。
+- hb_isp_get_version：用于获取ISP驱动，2a和Calibration的版本。
+- hb_isp_set_hist_thresh_info/hb_isp_get_hist_thresh_info/hb_isp_get_zone_info：ae5bin相关的接口配置。
+- hb_isp_set_calibration_param/hb_isp_get_calibration_param/hb_isp_set_command_param/hb_isp_get_command_param/
+  hb_isp_get_command_range/hb_isp_get_hardware_param/hb_isp_set_hardware_param/hb_isp_get_hardware_range：自动化tuning的接口。
+  通过这组接口可实现自动化tuning。
+
+
+支持动态获取ISP工作信息
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- ISP提供丰富的调试和debug能力，其中最主要的是通过 ``cat /proc/hb_isp`` 查看ISP的通路。
+- 设备节点的信息如下：
+- .. image:: media/ISP_IMAGE8.png
+- 首先展示的是全局信息，包含当前工作的通路、工作模式以及safety slot的工作状态。
+- 然后会依次展开ISP所支持的12路信息，slot id分别从0到11。
+- 以slot 0为例，包含flowid，iova地址及物理地址，位宽，output个数，尺寸，连接方式，输入输出帧数以及帧率等信息。
+- .. image:: media/ISP_IMAGE9.png

@@ -1,0 +1,10 @@
+.. generated toc file
+
+J6X Sample用户手册
+===================
+
+.. toctree::
+   :numbered:
+   :caption: Contents:
+
+   ./platform_samples/index.rst

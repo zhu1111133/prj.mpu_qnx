@@ -1,0 +1,482 @@
+IPCFHAL Development Guide
+===========================================================================
+
+Typical IPC Usage Scenarios
+----------------------------------------------------------------------------------------------------
+
+.. image:: ./media_en/imageipcscen.png
+   :align: center
+   :alt: 
+
+Typical IPC application scenarios include the OTA module, diagnostic module, planning and control, and CANHAL.
+
+IPC Instance Allocation Scheme
+----------------------------------------------------------------------------------------------------
+
+The IPC instance ID range on the Acore side is 0-34, including: instances 0-15 for communication between Acore and MCU, instances 22-24 for communication between Acore and VDSP, instance 32 for communication between Acore and BPU, and the remaining instances are reserved for other private uses. Customers can use instances 0-10 for communication between Acore and MCU. All other instances are reserved for internal use by Horizon.
+
+The IPC instance ID range on the VDSP side is 0-2, used for communication between VDSP and Acore (corresponding to Acore instances 22-24). The remaining instances are reserved for private use.
+
+
+Acore-side Instance Configuration Method
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Instances on the Acore side can be configured through the device tree file. The configuration path is:
+
+.. code:: bash
+
+	hbbin/qnxdts/hobot-j6b-ipc.dtsi
+	hbbin/qnxdts/include/hobot_j6b_ipc.h
+
+Device tree configuration information is as follows (for reference only):
+
+.. code:: bash
+
+	ipcfhal_cfg: ipcfhal_cfg {
+		status = "okay";
+		compatible = "hobot,hobot-ipcfhal";
+
+		/*******************instance-------num_chans--num_bufs--buf_size*******************/
+		ipc-ins =	<&ipc_instance0		8	8	0x2000>, #Acore & MCU, available for user configuration
+				<&ipc_instance1		8	8	0x1000>, #Acore & MCU, available for user configuration
+				<&ipc_instance2		8	8	0x1000>, #Acore & MCU, available for user configuration
+				<&ipc_instance3		8	8	0x1000>, #Acore & MCU, available for user configuration
+				<&ipc_instance4		8	8	0x1000>, #Acore & MCU, available for user configuration
+				<&ipc_instance5		8	8	0x1000>, #Acore & MCU, available for user configuration
+				<&ipc_instance6		8	8	0x1000>, #Acore & MCU, available for user configuration
+				<&ipc_instance7		8	8	0x1000>, #Acore & MCU, available for user configuration
+				<&ipc_instance8		8	8	0x1000>, #Acore & MCU, available for user configuration
+				<&ipc_instance9		8	8	0x1000>, #Acore & MCU, available for user configuration
+				<&ipc_instance10	1	5	0x200>, #Acore & MCU, available for user configuration
+				<&ipc_instance22	8	8	0x1000>, #Acore & VDSP, not open to customers
+				<&ipc_instance23	8	8	0x1000>, #Acore & VDSP, not open to customers
+				<&ipc_instance24	8	8	0x1000>; #Acore & VDSP, not open to customers
+	};
+
+Device Tree Configuration Description
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The ipcfhal_cfg node in the device tree is preconfigured with the attributes of certain instances by default. The first column in the attributes represents the instance ID, which must be unique and within the valid range. The second column indicates the number of channels assigned to the instance. This can be configured by the user, with a maximum of 32 channels.
+The third column specifies the number of buffers per channel. This value is configurable by the user, with a maximum of 1024, though it is constrained by the available control space. The fourth column defines the buffer size in bytes. This is also user-configurable. However, the total memory required - calculated as number of channels * number of buffers * buffer size - must not exceed 0.5 MB. (each instance is currently pre-allocated 1MB of data space with no current expansion planned).
+
+The device tree node for a single instance is as follows:
+
+.. code:: bash
+
+	#Not used, User can apply for it
+	ipc_instance3: ipc_instance3 {
+		status = "okay"; #Node status, no changes needed.
+		compatible = "hobot,hobot-ipc"; #Node attribute, cannot be changed.
+		mbox-names = "mbox-chan"; #Mailbox name attribute, cannot be changed.
+		mboxes = <&mailbox0 3 19 3>; #Mailbox communication direction. Instances 5 and 6 need to be modified and other instances do not need to be changed.
+		instance = <3>; #Instance ID, no changes needed.
+		data_local_addr = /bits/ 64 <IPC_INS3_DATA_LOCAL>; #Acore data section. Instances 5 and 6 need to be modified and other instances do not need to be changed.
+		data_remote_addr = /bits/ 64 <IPC_INS3_DATA_REMOTE>; #MCU data section. Instances 5 and 6 need to be modified and other instances do not need to be changed.
+		data_size = <IPC_SINGLE_DATA_SIZE>; #Data section size, cannot be changed, in bytes.
+		ctrl_local_addr = /bits/ 64 <IPC_INS3_CTRL_LOCAL>; #Acore control section. Instances 5 and 6 need to be modified and other instances do not need to be changed.
+		ctrl_remote_addr = /bits/ 64 <IPC_INS3_CTRL_REMOTE>; #MCU control section. Instances 5 and 6 need to be modified and other instances do not need to be changed.
+		ctrl_size = <IPC_SINGLE_CTRL_SIZE>; #Data section size, cannot be changed, in bytes.
+	};
+
+Since instances 5 and 6 are used internally for testing, external customers who need to use them must configure them themselves. The configuration information are as follows and does not require any changes.
+
+.. code:: bash
+
+	ipc_instance5: ipc_instance5 {
+		status = "okay";
+		compatible = "hobot,hobot-ipc";
+		mbox-names = "mbox-chan";
+		mboxes = <&mailbox0 5 21 5>;
+		instance = <5>;
+		data_local_addr = /bits/ 64 <IPC_INS5_DATA_LOCAL>;
+		data_remote_addr = /bits/ 64 <IPC_INS5_DATA_REMOTE>;
+		data_size = <IPC_SINGLE_DATA_SIZE>;
+		ctrl_local_addr = /bits/ 64 <IPC_INS5_CTRL_LOCAL>;
+		ctrl_remote_addr = /bits/ 64 <IPC_INS5_CTRL_REMOTE>;
+		ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+	};
+
+	ipc_instance6: ipc_instance6 {
+		status = "okay";
+		compatible = "hobot,hobot-ipc";
+		mbox-names = "mbox-chan";
+		mboxes = <&mailbox0 6 22 6>;
+		instance = <6>;
+		data_local_addr = /bits/ 64 <IPC_INS6_DATA_LOCAL>;
+		data_remote_addr = /bits/ 64 <IPC_INS6_DATA_REMOTE>;
+		data_size = <IPC_SINGLE_DATA_SIZE>;
+		ctrl_local_addr = /bits/ 64 <IPC_INS6_CTRL_LOCAL>;
+		ctrl_remote_addr = /bits/ 64 <IPC_INS6_CTRL_REMOTE>;
+		ctrl_size = <IPC_SINGLE_CTRL_SIZE>;
+	};
+
+Device Tree Configuration Precautions
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+-  Instances 0~10 have a default data segment pre-allocated with 1MB space. Acore uses 0.5MB and MCU uses 0.5MB. Therefore, (number of channels)*(number of buffers)*(buffer size) must be less than or equal to 0.5MB.
+-  Instances 0~10 have a default control segment pre-allocated with 5KB space. Acore uses 2.5KB and MCU uses 2.5KB. This segment stores control and status information for the ring buffers. Thus, "(number of buffers + 2) * 16 * number of channels + 8" must be less than or equal to 2.5KB,
+-  Instances 5~6 are used internally by Horizon for testing. Users can configure them by modifying the device tree nodes according to the above rules.
+-  The number of channels per instance must be less than or equal to 32; the number of buffers must be less than or equal to 1024, and both must satisfy the above formulas.
+-  Using multiple services on different channels of the same instance or on different instances has little impact on transmission. The main considerations are whether the buffer size and buffer count fit the service needs and ease of development and maintenance.
+-  The underlying mailbox interrupt assignment cannot be modified.
+-  The number of channels, number of buffers, and buffer sizes between Acore and MCU must be consistent. The local and remote addresses of the data and control segments must be configured in reverse.
+-  The starting address of an instance's control segment stores its initialization status, which can be used to determine whether the instance has been initialized. On the Acore side, initialization is completed by default during kernel startup.
+-  If users want to manually allocate data and control segments, they need to modify the Acore device tree file, U-Boot device tree file, and MCU configuration files (including MCU EB configuration).
+
+How to Use the User-Space JSON Configuration File
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Please refer to: :doc:`IPC Sample <../../sample_doc/platform_samples/sample_doc_platform_samples_ipc_sample_en>`.
+
+
+IPCFHAL Interface Usage Sequence
+--------------------------------------------------------------------------------
+
+.. image:: ./media_en/imageipcfhalapi.png
+   :align: center
+   :alt: 
+
+During Acore and MCU communication via IPCFHAL, MCU-side users utilize the IPCF interface.
+
+IPCFHAL Usage Notes
+--------------------------------------------------------------------------------
+
+-  IPCFHAL does not support multiple processes using the same channel. If multiple threads are used for sending and receiving, the timing and logic of the communication must be ensured by the user.
+-  The interrupt priority corresponding to each instance on the Acore side is not configurable, while MCU side priority can be configured.
+-  If the application is sensitive to fluctuations in system scheduling latency, the scheduling policy can be adjusted to SCHED_FIFO for the application.
+-  After killing the application, make sure that the channel's fd (file descriptor) resources are properly released before the channel can be used again.
+
+IPCFHAL Debugging Methods
+--------------------------------------------------------------------------------
+
+Debug Logs
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+IPCFHAL and its underlying IPCF and Mailbox drivers provide extensive log information. If there are any debugging issues, you can check the log output to help locate the problem.
+
+Error Codes (API Return Values)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+IPCFHAL defines a range of error codes that cover common types of errors. You can use the interface hb_ipcfhal_trans_err to convert these error codes into error descriptions.
+
+Sysfs Debug Nodes (Acore Side)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Statistic Debug Node
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+It prints communication statistics, including pkg, pkg_len, err_acq, err_shm_tx, and err_cb.
+
+[Node Path]
+
+.. code:: c
+
+	//ins-X represents the instance ID. If the instance ID is 5, it will be ins-5.
+	/sys/kernel/debug/ipcdrv-ins-5/statistic
+
+[Node Function]
+
+.. code:: c
+
+	//Count the received and sent messages for all channels on a per-instance basis
+	struct ipc_statistic_t {
+		uint32_t acq_cnt;/**< tx: acquire buf count*/
+		uint32_t shm_tx_cnt;/**< tx: send count*/
+		uint32_t cb_cnt;/**< rx: callback count*/
+		uint32_t err_acq;/**< tx: error acquire buf count*/
+		uint32_t err_shm_tx;/**< tx: error send count*/
+		uint32_t err_cb;/**< rx: error callback count*/
+
+		uint32_t packages;/**< tx/rx: packages count*/
+		uint64_t datalen;/**< tx/rx: datalen*/
+	};
+
+[Node Usage]
+
+.. code:: c
+
+	//Method 1: Directly operate on the sys node
+	//Enable when the channel has completed initialization and no data has been sent/received
+	echo 0 > /sys/kernel/debug/ipcdrv-ins-5/statistic
+	//Get after data has been sent and received and the channel has not been de-initialized
+	cat /sys/kernel/debug/ipcdrv-ins-5/statistic
+
+
+	//Method 2: Use open/write/read/close operations
+	fd= open(/sys/kernel/debug/ipcdrv-ins-5/statistic, O_RDWR);
+	write(fd, buf, 1024);
+	//tx/rx: perform data transmission
+	read(fd, buf, 1024);
+	close(fd);
+
+
+[log]
+
+.. code:: c
+
+	DataLink:
+					pkg              pkg_len    err_acq err_shm_tx     err_cb
+		INS5CH0 TX:              1                   32          0          0          0
+		INS5CH0 RX:              1                   32          0          0          0
+		INS5CH1 TX:              0                    0          0          0          0
+		INS5CH1 RX:              0                    0          0          0          0
+		INS5CH2 TX:              0                    0          0          0          0
+		INS5CH2 RX:              0                    0          0          0          0
+		INS5CH3 TX:              0                    0          0          0          0
+		INS5CH3 RX:              0                    0          0          0          0
+		INS5CH4 TX:              0                    0          0          0          0
+		INS5CH4 RX:              0                    0          0          0          0
+		INS5CH5 TX:              0                    0          0          0          0
+		INS5CH5 RX:              0                    0          0          0          0
+		INS5CH6 TX:              0                    0          0          0          0
+		INS5CH6 RX:              0                    0          0          0          0
+		INS5CH7 TX:              0                    0          0          0          0
+		INS5CH7 RX:              0                    0          0          0          0
+
+
+tsdump Debug Node
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+It prints timestamps during data transmission and reception on a per-channel basis.
+
+[Node Path]
+
+.. code:: c
+
+	//ins-X represents the instance ID. If the instance ID is 5, it will be ins-5.
+	/sys/kernel/debug/ipcdrv-ins-5/tsdump
+
+[Node Function]
+
+.. code:: c
+
+	//Enable timestamp logging during data transmission and reception on a per-channel basis
+	int32_t tsdump;/**< >=0: enable timestamp logging for the specified channel; <0: disable timestamp logging*/
+
+[Node Usage]
+
+.. code:: c
+
+	//Method 1: Directly operate on the sys node
+	//Enable when the channel has completed initialization and no data has been sent/received
+	echo 0 > /sys/kernel/debug/ipcdrv-ins-5/tsdump
+	//During data transmission and reception, timestamp logs will be printed.
+	//Get after data has been sent and received and the channel has not been de-initialized
+	cat /sys/kernel/debug/ipcdrv-ins-5/tsdump
+
+
+	//Method 2: Use open/write/read/close operations
+	fd= open(/sys/kernel/debug/ipcdrv-ins-5/tsdump, O_RDWR);
+	write(fd, buf, 1024);
+	//tx/rx: print timestamp logs
+	read(fd, buf, 1024);
+	close(fd);
+
+
+[log]
+
+.. code:: c
+
+	[ 1173.246630] ipc-shm-hal: dev_print_timestamp()[515]: [5][0] tx wt sta: 1717558158.887241446
+	[ 1173.246642] ipc-shm-hal: dev_print_timestamp()[515]: [5][0] tx wt end: 1717558158.887253646
+	[ 1173.246717] ipc-shm-hal: dev_print_timestamp()[515]: [5][0] rx cb sta: 1717558158.887327971
+	[ 1173.246723] ipc-shm-hal: dev_print_timestamp()[515]: [5][0] rx cb end: 1717558158.887334796
+	[ 1173.246725] ipc-shm-hal: dev_print_timestamp()[515]: [5][0] rx rd sta: 1717558158.887336446
+	[ 1173.246727] ipc-shm-hal: dev_print_timestamp()[515]: [5][0] rx sm sta: 1717558158.887338496
+	[ 1173.246729] ipc-shm-hal: dev_print_timestamp()[515]: [5][0] rx sm end: 1717558158.887340121
+	[ 1173.246730] ipc-shm-hal: dev_print_timestamp()[515]: [5][0] rx rd end: 1717558158.887341646
+	libipcfhal-test: TestBody() [2328] info :
+	tsdump: 0
+
+	libipcfhal-test: TestBody() [2329] info :
+	tsdump: 0
+
+
+wdump Debug Node
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+It prints the sent data on a per-channel basis.
+
+[Node Path]
+
+.. code:: c
+
+	//ins-X represents the instance ID. If the instance ID is 5, it will be ins-5.
+	/sys/kernel/debug/ipcdrv-ins-5/wdump
+
+[Node Function]
+
+.. code:: c
+
+	//Enable data dump for transmission on a per-channel basis, printing the sent data
+	//The length of the printed data depends on dumplen. If dumplen is not set, it defaults to printing all data.
+	int32_t wdump;/**< =chan_id: enable transmission dump; otherwise, disable transmission dump*/
+
+[Node Usage]
+
+.. code:: c
+
+	//Method 1: Directly operate on the sys node
+	//Enable when the channel has completed initialization and no data has been sent
+	echo 0 > /sys/kernel/debug/ipcdrv-ins-5/wdump
+	//During data transmission, the sent data will be printed
+	//Get after data has been sent and received and the channel has not been de-initialized
+	cat /sys/kernel/debug/ipcdrv-ins-5/wdump
+
+
+	//Method 2: Use open/write/read/close operations
+	fd= open(/sys/kernel/debug/ipcdrv-ins-5/wdump, O_RDWR);
+	write(fd, buf, 1024);
+	//tx/rx: print the sent data
+	read(fd, buf, 1024);
+	close(fd);
+
+
+[log]
+
+.. code:: c
+
+	[ 1022.271650] ipc-shm-hal: hal_ipc_shm_write()[926]: [5][0] tx size 32
+	[ 1022.271666] ipc-shm-hal: ipcf_dump_data()[519]: dump info: tx data len[32] mul[1] remain[0]
+	[ 1022.271700] ipc-shm-hal: ipcf_dump_data()[522]: 0x0000: 00 01 02 03 04 05 06 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+	[ 1022.273489] ipc-shm-hal: hal_ipc_shm_write()[926]: [6][0] tx size 32
+	[ 1022.273505] ipc-shm-hal: ipcf_dump_data()[519]: dump info: tx data len[32] mul[1] remain[0]
+	[ 1022.273733] ipc-shm-hal: ipcf_dump_data()[522]: 0x0000: 00 01 02 03 04 05 06 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+	libipcfhal-test: TestBody() [2403] info :
+	wdump: 0
+
+	libipcfhal-test: TestBody() [2404] info :
+	wdump: 0
+
+
+rdump Debug Node
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+It prints the received data on a per-channel basis.
+
+[Node Path]
+
+.. code:: c
+
+	//ins-X represents the instance ID. If the instance ID is 5, it will be ins-5.
+	/sys/kernel/debug/ipcdrv-ins-5/rdump
+
+[Node Function]
+
+.. code:: c
+
+	//Enable data dump for reception on a per-channel basis, printing the received data
+	//The printed length depends on dumplen. If dumplen is not configured, all data is printed by default
+	uint32_t rdump;/**< =chan_id: enable reception dump; otherwise, disable reception dump*/
+
+[Node Usage]
+
+.. code:: c
+
+	//Method 1: Directly operate on the sys node
+	//Enable when the channel has completed initialization and no data has been sent/received
+	echo 0 > /sys/kernel/debug/ipcdrv-ins-5/rdump
+	//During data transmission, the sent data will be printed
+	//Get after data has been sent and received and the channel has not been de-initialized
+	cat /sys/kernel/debug/ipcdrv-ins-5/rdump
+
+
+	//Method 2: Use open/write/read/close operations
+	fd= open(/sys/kernel/debug/ipcdrv-ins-5/rdump, O_RDWR);
+	write(fd, buf, DEV_README_BUFSIZE);
+	//tx/rx: print the received data
+	read(fd, buf, DEV_README_BUFSIZE);
+	close(fd);
+
+
+[log]
+
+.. code:: c
+
+	[  983.730497] ipc-shm-hal: data_callback()[803]: [6][0] callback size 32
+	[  983.730524] ipc-shm-hal: ipcf_dump_data()[519]: dump info: callback rx len[32] mul[1] remain[0]
+	[  983.730540] ipc-shm-hal: ipcf_dump_data()[522]: 0x0000: 00 01 02 03 04 05 06 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+	[  983.731415] ipc-shm-hal: data_callback()[803]: [5][0] callback size 32
+	[  983.731431] ipc-shm-hal: ipcf_dump_data()[519]: dump info: callback rx len[32] mul[1] remain[0]
+	[  983.731443] ipc-shm-hal: ipcf_dump_data()[522]: 0x0000: 00 01 02 03 04 05 06 07 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+	libipcfhal-test: TestBody() [2478] info :
+	rdump: 0
+
+	libipcfhal-test: TestBody() [2479] info :
+	rdump: 0
+
+
+dumplen Debug Node
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+It configures the length of dumped data on a per-channel basis.
+
+[Node Path]
+
+.. code:: c
+
+	//ins-X represents the instance ID. If the instance ID is 5, it will be ins-5.
+	/sys/kernel/debug/ipcdrv-ins-5/dumplen
+
+[Node Function]
+
+.. code:: c
+
+	//Configure the length of dump data on a per-channel basis
+	//Effective only when dumplen>0 and dumplen<data_len
+	//The prerequisite is that wdump or rdump must be enabled
+	uint32_t dumplen;/**< Number of bytes to print when dumping data*/
+
+[Node Usage]
+
+.. code:: c
+
+	//Method 1: Directly operate on the sys node
+	//Enable when the channel has completed initialization and no data has been sent
+	echo 0 > /sys/kernel/debug/ipcdrv-ins-5/dumplen
+	//During data transmission, the sent data will be printed
+	//Get after data has been sent and received and the channel has not been de-initialized
+	cat /sys/kernel/debug/ipcdrv-ins-5/dumplen
+
+
+	//Method 2: Use open/write/read/close operations
+	fd= open(/sys/kernel/debug/ipcdrv-ins-5/dumplen, O_RDWR);
+	write(fd, buf, DEV_README_BUFSIZE);
+	//tx/rx: print the sent data
+	read(fd, buf, DEV_README_BUFSIZE);
+	close(fd);
+
+
+[log]
+
+.. code:: c
+
+	[  852.898250] ipc-shm-hal: hal_ipc_shm_write()[926]: [5][0] tx size 32
+	[  852.898283] ipc-shm-hal: ipcf_dump_data()[519]: dump info: tx data len[16] mul[0] remain[16]
+	[  852.898315] ipc-shm-hal: ipcf_dump_data()[539]: 0x0000: 00 01 02 03 04 05 06 07 00 00 00 00 00 00 00 00
+	[  852.898519] ipc-shm-hal: data_callback()[803]: [6][0] callback size 32
+	[  852.898542] ipc-shm-hal: ipcf_dump_data()[519]: dump info: callback rx len[16] mul[0] remain[16]
+	[  852.898571] ipc-shm-hal: ipcf_dump_data()[539]: 0x0000: 00 01 02 03 04 05 06 07 00 00 00 00 00 00 00 00
+	[  853.900076] ipc-shm-hal: hal_ipc_shm_write()[926]: [6][0] tx size 32
+	[  853.900112] ipc-shm-hal: ipcf_dump_data()[519]: dump info: tx data len[16] mul[0] remain[16]
+	[  853.900143] ipc-shm-hal: ipcf_dump_data()[539]: 0x0000: 00 01 02 03 04 05 06 07 00 00 00 00 00 00 00 00
+	[  853.900359] ipc-shm-hal: data_callback()[803]: [5][0] callback size 32
+	[  853.900373] ipc-shm-hal: ipcf_dump_data()[519]: dump info: callback rx len[16] mul[0] remain[16]
+	[  853.900401] ipc-shm-hal: ipcf_dump_data()[539]: 0x0000: 00 01 02 03 04 05 06 07 00 00 00 00 00 00 00 00
+	libipcfhal-test: TestBody() [2576] info :
+	dumplen: 16
+
+	libipcfhal-test: TestBody() [2577] info :
+	dumplen: 16
+
+	libipcfhal-test: TestBody() [2584] info :
+	rdump: 0
+
+	libipcfhal-test: TestBody() [2585] info :
+	rdump: 0
+
+	libipcfhal-test: TestBody() [2592] info :
+	wdump: 0
+
+	libipcfhal-test: TestBody() [2593] info :
+	wdump: 0

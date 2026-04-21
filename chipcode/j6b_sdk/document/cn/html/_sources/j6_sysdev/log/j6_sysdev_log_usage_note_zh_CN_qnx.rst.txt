@@ -1,0 +1,162 @@
+Log使用注意
+==============
+
+Log调试注意点
+----------------
+
+1. 调试时大量日志可以单独保存，防止丢失，方便查看
+
+   -  驱动日志：slog2info -w | grep -v ALOG > /userdata/slog2info_drv.log &
+
+   -  ALOG日志：slog2info -w | grep ALOG > /userdata/alog.log &
+
+2. 每个转存周期（10min）内产生超过rotate数量的日志会造成日志丢失
+
+   -  首先应只输出必要的日志
+
+   -  如果输出较多log，在设置rotate的数量时候，要考虑好所需大小
+
+3. 不要在串口、ssh窗口实时查看日志。可能会发现丢日志，原因是输出慢，覆盖导致。如果必须，建议ssh窗口实时查看日志。
+
+   -  可以通过设置环境变量增大log缓冲区大小：
+
+      .. code:: bash
+
+         export QH_LOG_CONFIG_SLOG2__xxx="high:pages=16,min_sev=warning;low:pages=128;flags:discard_newline"
+
+      其中“xxx”为进程名，根据场景需要调节high和low等级的log缓冲区的page个数。
+
+4. J6X 日志写入存储设备保存。考虑到存储设备的寿命有限和大量存储日志对
+   IO/CPU性能的影响，应只输出必要的日志，正式版本不应输出大量调试日志。
+
+   -  比如当 J6X 存储设备是 eMMC（64GB、MLC、3000次擦写）时，若每分钟写入
+      10MB 日志，则连续工作十年消耗27%寿命，考虑写入放大，消耗更多。
+
+Slog2info使用
+-------------
+
+1. 参考QNX官方手册，或通过“use slog2info”命令查看使用说明：
+
+      .. code:: console
+
+         root@hobot:/# use slog2info
+         slog2info [options]
+
+         If no options are specified then all the logs are displayed.
+
+         Options:
+
+         -w / -W             Wait mode, listens for new prints. Ctrl-C to stop.
+                           [-w] Prints all available older logs prior to live
+                                 streaming.
+                           [-W] Ignores all older logs and starts live streaming
+                                 from the current moment.
+
+         -l filename         Specify a specific buffer_set file to parse.  This allows
+                           selection of PID-specific buffer_set.  Choose one of the
+                           files under /dev/shmem/slogger2/.
+
+         -b bset1,bset2,...  Only parse logs with that match one of the list of buffer
+                           set names.
+                           Alternative permitted usage: -b bset1 -b bset2 -b ...
+
+         -i                  Display information about a buffer_set file specified by -l
+
+         -r resetfilename    Display the pre-reset logs contained in a special file that
+                           slogger2 may have generated during startup when slogger2
+                           was invoked with the -d/-D option.
+
+                           slog2info will unpack the file into separate buffer set
+                           files and place them in a temporary directory:
+                           /dev/shmem/slog2info
+
+                           slog2info will remove all temporary directories and files
+                           that it creates.
+
+         -c                  Clears the live slog2 buffers. Can be used with -b to
+                           clear target buffer sets.
+
+         -s / -S             [-s] Show the numeric severity level for each log line.
+                           [-S] Show the severity level for each log line as one of:
+                           SLOG2_[SHUTDOWN|CRITICAL|ERROR|WARNING|NOTICE|INFO|DEBUG1
+                           |DEBUG2]
+
+         -e code1,code2,...  Only parse logs that match one of the specified event
+                           code names.
+
+         -t                  Display thread id.
+
+         -n                  Newline '\n' characters will be discarded from logs and
+                           each log line in a multiline log will appear as a
+                           separate log line in the output.
+
+         -a                  Highlight logs with ANSI terminal color-codes.  Logs of
+                           different severity levels are shown with different
+                           text/background colors for readability.  Note - this
+                           may not format correctly on all terminals/emulators.
+
+         -d path             Directory containing slogger2 buffer sets. This is only
+                           for static snapshots.
+
+         -v                  Parse buffers that were registered with the
+                           SLOG2_HINT_SKIP_BUFFER_x series of flags.
+
+         -V <verbosity>      Ask slogger2 to change the verbosity on buffer sets.
+
+                           - Combined with [-b]: by name.
+                           - Combined with [-l]: by filename.
+                           - With neither [-b] nor [-l]: all buffer sets.
+
+                           Permissions are checked against the ACLs on the shmem files.
+                           A user can thus safely ask for all buffer sets, but
+                           slogger2 will only modify the verbosity on the ones created
+                           by that specific user/group.
+
+                           root can change the verbosity on all buffers.
+
+                           Valid <verbosity> values include the range from 0
+                           (SLOG2_SHUTDOWN) to 7 (SLOG2_DEBUG2) and the value
+                           -2 (SLOG2_NO_LOG_VERBOSITY).
+
+                           This only has an effect on buffer sets created with the
+                           SLOG2_DYNAMIC_VERBOSITY flag (either globally or for the
+                           buffer set itself).
+
+                           In the case slogger2 runs with the -G flag, setting the
+                           verbosity this way is subject to the same restrictions as
+                           calling slog2_set_verbosity().
+                           See slogger2's -G option for details.
+
+         -f                  Format the timestamp as: epoch_seconds.milliseconds
+
+         Examples:
+
+         Dump all logs for a live system:
+            slog2info
+
+         Dump the logs only from a given buffer_set file:
+            slog2info -l /dev/shmem/slogger2/my_test_buff.86749364
+
+         Dump the logs from all buffer_sets with a matching name:
+            slog2info -b my_test_buff
+
+         Dump all logs from the latest reset:
+            slog2info -r
+
+         Dump the logs from all buffer_sets with a matching name
+         from the latest reset:
+            slog2info -r -b my_test_buff
+
+         Dump information pertaining to a given buffer_set_file:
+            slog2info -i -l <buffer_set_filename>
+
+         Dump all logs from a live system and wait:
+            slog2info -w
+
+         Set verbosity to CRITICAL for all instances of the my_test program
+         that use the my_test buffer set name, owned by the current user:
+            slog2info -V1 -b my_test
+
+         Set verbosity to INFO for the one instance of the my_test program
+         with PID 1234 that uses the my_test buffer set name:
+            slog2info -V5 -l my_test.1234

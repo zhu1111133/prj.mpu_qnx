@@ -1,0 +1,115 @@
+{
+	"common_config": "common.json",
+	"img_lists": {
+		"hsmfw": {
+			"info": {
+				"enc": "gcm_enc",
+				"sign_key": "ecdsa-private-key.pem",
+				"csig": true,
+				"iv": "random",
+				"raw_img": "${RAW_IMG_DIR}/hsmfw",
+				"base_name": "hsmfw",
+				"out_dir": "${TARGET_DEPLOY_DIR}/hsm"
+			},
+			"keys": {
+				"L0": {
+					"key": "hck6_0",
+					"dir_suffix": "",
+					"img_suffix": "_se_L0.pkg"
+				},
+				"L2": {
+					"key": "hck6",
+					"dir_suffix": "",
+					"img_suffix": "_se.pkg"
+				},
+				"L4": {
+					"key": "hck6",
+					"dir_suffix": "_ohp",
+					"img_suffix": "_se.pkg"
+				}
+			},
+			"layout": "nor_img_header_v2",
+			"data": {
+				"tag": "TAG_HSMFW",
+				"rsvd1": 0,
+				"version": 1,
+				"image_exec_addr": "0x08008400",
+				"code_entry_addr": 0,
+				"hsig_len": 512,
+				"hpubkey_len": 512,
+				"csig_len": 512,
+				"cpubkey_len": 512
+			}
+		},
+		"cmd_load": {
+			"info": {
+				"enc": "cmac",
+				"iv": "common",
+				"raw_img": "${TARGET_DEPLOY_DIR}/hsm/hsmfw_se.pkg",
+				"base_name": "cmd_load_hsmfw",
+				"out_dir": "${TARGET_DEPLOY_DIR}/hsm"
+			},
+			"keys": {
+				"L0": {
+					"key": "hck4_0",
+					"dir_suffix": "",
+					"img_suffix": "_L0"
+				},
+				"L2": {
+					"key": "hck4",
+					"dir_suffix": "",
+					"img_suffix": ""
+				},
+				"L4": {
+					"key": "hck4",
+					"dir_suffix": "_ohp",
+					"img_suffix": ""
+				}
+			},
+			"layout": "cmd_load",
+			"data": {
+				"tag": "TAG_CMD",
+				"text": {
+					"layout": "cmd_load_header",
+					"data": {
+						"cmd_type": "CMD_TYPE_DOWNLOAD_IMG",
+						"tag": "TAG_HSMFW",
+						"load_size": 0,
+						"load_addr": "0x3FE00000"
+					}
+				}
+			}
+		},
+		"cmd_exit": {
+			"info": {
+				"enc": "cmac",
+				"iv": "common",
+				"raw_img": null,
+				"base_name": "cmd_exit_hsmfw",
+				"out_dir": "${TARGET_DEPLOY_DIR}/hsm"
+			},
+			"keys": {
+				"L0": {
+					"key": "hck4_0",
+					"dir_suffix": "",
+					"img_suffix": "_L0"
+				},
+				"L2": {
+					"key": "hck4",
+					"dir_suffix": "",
+					"img_suffix": ""
+				},
+				"L4": {
+					"key": "hck4",
+					"dir_suffix": "_ohp",
+					"img_suffix": ""
+				}
+			},
+			"layout": "cmd_exit",
+			"data": {
+				"tag": "TAG_CMD",
+				"cmd_type": "CMD_TYPE_EXIT"
+			}
+		}
+	}
+}

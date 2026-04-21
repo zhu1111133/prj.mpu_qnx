@@ -1,0 +1,6843 @@
+视频处理系统
+===============
+
+视频处理系统API
+------------------
+
+.. _vio_interface:
+
+VIO 应用处理接口
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. _hb_vio_init:
+
+hb_vio_init
+^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_init(const char \*cfg_file);
+
+【参数描述】
+
+- [IN] const char \*cfg_file：VIO各模块配置文件，表示json配置文件的路径。
+
+【返回值】
+
+- 成功：HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+初始化VIO模块，包括cim & isp & pym &
+gdc，初始化配置文件配置的所有pipeline，多路场景时配置文件对应包含多路配置，vio
+init必须最先调用，再调用hb_cam_init。该API非线程安全，用户多线程调用需要加锁保护。
+
+配置文件不向下兼容。
+
+【示例代码】见 :ref:`参考代码 <sample_code>` 。
+
+hb_vio_deinit
+^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_deinit(void);
+
+【参数描述】
+
+- 无。
+
+【返回值】
+
+- 成功：HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+释放init中用到的各种资源，内存等。该API非线程安全，用户多线程调用需要加锁保护。
+
+
+
+
+
+
+
+【示例代码】见 :ref:`参考代码 <sample_code>` 。
+
+hb_vio_start_pipeline
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_start_pipeline(uint32_t pipeline_id);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：表示要设置的软件数据通路，需要是对应使能的通路，范围0 ~ 23。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+启动vio pipe通路工作，对应初始化中的数据通路。
+
+
+【示例代码】见 :ref:`参考代码 <sample_code>` 。
+
+hb_vio_stop_pipeline
+^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_stop_pipeline(uint32_t pipeline_id);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：表示要设置的软件数据通路，需要是对应使能的通路，范围0 ~ 23。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+关闭vio对应pipe
+id通路工作，对应初始化中的数据通路，如果数据通路包含hb_vio_start_pipeline所打开的，退出时需要先关闭camera数据。
+
+
+【示例代码】见 :ref:`参考代码 <sample_code>` 。
+
+
+
+
+hb_vio_set_param
+^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_set_param(uint32_t pipeline_id, VIO_INFO_TYPE_E
+info_type, void \*info);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，表示要设置的软件数据通路，需要是对应使能的通路。
+
+- [IN] VIO_INFO_TYPE_E info_type：info_type设置的消息类型。
+
+- [IN] void \*info：设置下去的参数，具体参数的数据结构，根据info_type区分。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+根据对应info_type，执行对应设置操作。
+
+ 此功能暂时未开发，只有接口。
+
+hb_vio_get_param
+^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_get_param(uint32_t pipeline_id, VIO_INFO_TYPE_E
+info_type, void \*info);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，表示要设置的软件数据通路，需要是对应使能的通路。
+
+- [IN] VIO_INFO_TYPE_E info_type：info_type获取的消息类型。
+
+- [OUT] void\* info：表示等待到的数据，具体参数的数据结构，根据info_type区分。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+通过type类型，执行不同的实际操作，得到对应type类型的数据结构，对应set_info支持的信息。
+
+- HB_VIO_CALLBACK_ENABLE = 0： 获取目前回调控制状态，目前不支持。
+
+- HB_VIO_CALLBACK_DISABLE： 获取目前回调控制状态，目前不支持。
+
+- HB_VIO_ISP_IMG_INFO： 获取ISP 图像信息。
+
+- HB_VIO_PYM_V2_IMG_INFO： 获取pym各个层的图像信息，J6X不支持。
+
+- HB_VIO_PYM_V3_IMG_INFO： 获取pym各个层的图像信息。
+
+- HB_VIO_GDC_BUF_INFO： 获取gdc输入输出buffer的信息。
+
+【示例代码】
+
+.. code:: shell
+      
+   VIO_INFO_TYPE_E info_type = HB_VIO_PYM_V3_IMG_INFO;
+   uint32_t pipeline = 0;
+   PYM_LAYER_TYPE pym_layer = PYM_SRC_DATA;
+   chn_img_info_t pym_info[HB_VIO_PYM_MAX_LAYER];
+   memset(pym_info, 0x00, sizeof(pym_info));
+   ret = hb_vio_get_param(pipeline, info_type, &pym_info);
+   if (ret < 0) {
+      vio_gtest_dbg("hb_vio_get_param failed\n");
+      return ret;
+   }
+   vio_gtest_dbg("pym layer(%d)info.buf count %d size = %d x %d\n",
+      (int)pym_layer,
+      pym_info[pym_layer].buf_count,
+      pym_info[pym_layer].width,
+      pym_info[pym_layer].height);
+   vio_buf_info_t gdc_buf_info = {0};
+   ret = hb_vio_get_param(pipeline, HB_VIO_GDC_BUF_INFO, (void *)(&gdc_buf_info));
+   if (ret != 0) {
+      vio_gtest_dbg("hb_vio_get_param failed with returned value: %d.\n", ret);
+      return ret;
+   }
+
+.. _hb_vio_get_data:
+
+hb_vio_get_data
+^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_get_data(uint32_t pipeline_id, VIO_DATA_TYPE_E
+info_type, void\* data);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，获取对应pipeline_id的数据。
+
+- [IN] VIO_DATA_TYPE_E info_type：表示等待获取的信息类型。
+
+- [OUT] void \*data：表示等待到的数据，具体参数的数据结构，根据info_type区分。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+指定pipeline_id，通过type类型，执行不同的实际操作，得到对应type类型的数据结构，获取到的yuv图像地址默认是连续的。
+
+Type 类型说明：
+
+HB_VIO_PYM_DATA_V3：获取pym处理结果，该结果为J6X最常使用类型；
+
+HB_VIO_PYM_DATA_V2：J6X不支持；
+
+HB_VIO_PYM_COMMON_DATA：J6X不支持；
+
+HB_VIO_PYM_FEEDBACK_SRC_DATA：获取pym回灌地址，用来写入需要回灌的数据（nv12），给hb_vio_run_pym使用；
+
+HB_VIO_GDC_DATA：获取gdc处理结果；
+
+HB_VIO_GDC_FEEDBACK_SRC_DATA：获取gdc回灌地址，用来写入需要回灌的数据，给gdc进行畸变矫正；
+
+HB_VIO_ISP_YUV_DATA：获取isp output yuv data，需要配置文件配置isp output为yuv；
+
+HB_VIO_ISP_RAW_DATA：获取isp output raw data，需要配置文件配置isp output为raw；
+
+HB_VIO_SIF_FEEDBACK_SRC_DATA：获取isp raw回灌地址，用来写入需要回灌的raw数据，给hb_vio_run_raw使用。
+
+
+
+
+
+
+
+
+【示例代码】普通情况见 :ref:`参考代码 <sample_code>` 。
+
+获取ISP 2A信息的代码见如下：
+
+.. code:: shell
+
+	TEST_F(VpmScenarioTest, mp_multi_streams_pym_gdc)
+	{
+		vio_gtest_dbg("------- Test case VpmPymTest mp_multi_streams_pym_gdc -----\n");
+		int32_t ret;
+		ASSERT_NE(pipe_mask, (uint32_t)0);
+		vpm_test_context TestContext[HB_VIO_PIPELINE_MAX];
+		int32_t need_loop = 0;
+		uint32_t *cfg_buf[HB_VIO_PIPELINE_MAX];
+		uint64_t config_size[HB_VIO_PIPELINE_MAX];
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			vio_gtest_dbg("Test prepare pipe TestContext(%d).\n", id);
+			memset(&TestContext[id], 0x0, sizeof(vpm_test_context));
+			TestContext[id].run_time = 10;
+			TestContext[id].need_dump = 0;
+			TestContext[id].need_gdc_process = 0;
+			TestContext[id].need_pym_process = 0;
+			TestContext[id].work_info.pipe_id = id;
+			TestContext[id].work_info.data_type = HB_VIO_PYM_DATA_V3;
+			TestContext[id].work_info.running = 1;
+			context_info_check(&TestContext[id]);
+		}
+
+		ASSERT_EQ(hb_vio_init(vio_cfg_file), 0);
+		if (cam_cfg_file != NULL) {
+			ASSERT_EQ(hb_cam_init(cam_index, cam_cfg_file), 0);
+		}
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			ASSERT_EQ(hb_vio_start_pipeline(id), 0);
+			if (cam_cfg_file != NULL) {
+				ASSERT_EQ(hb_cam_start(id), 0);
+			}
+		}
+
+		ASSERT_EQ(hb_vio_start_pipeline(4), 0);
+
+		for (uint32_t id = 0; id < 1; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			TestContext[id].work_info.running = 1;
+			TestContext[id].work_info.work_count = 0;
+			TestContext[id].error[TestContext[id].work_info.data_type] = 0;
+			(void)pthread_create(&TestContext[id].work_info.thid, NULL, pym_gdc_data_worker_thread,
+						 (void *)(&TestContext[id]));
+			vio_gtest_dbg("pipe(%d)Test pym work thread %lu---running.\n", id, TestContext[id].work_info.thid);
+		}
+
+		for (uint32_t id = 0; id < 1; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			TestContext[id].work_info.running = 0;
+			vio_gtest_dbg("pipe(%d)Test pym work thread %lu---try stop.\n", id, TestContext[id].work_info.thid);
+		}
+
+		for (uint32_t id = 0; id < 1; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			pthread_join(TestContext[id].work_info.thid, NULL);
+			vio_gtest_dbg("pipe(%d)Test pym work thread %lu---join done.\n", id, TestContext[id].work_info.thid);
+			/*
+				* pym stop do ndone wake up may dq failed one frame
+				* so allow little dq fails
+				*/
+			EXPECT_LE(TestContext[id].error[TestContext[id].work_info.data_type], (uint32_t)0);
+		}
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			if (cam_cfg_file != NULL) {
+				ASSERT_EQ(hb_cam_stop(id), 0);
+			}
+			ASSERT_EQ(hb_vio_stop_pipeline(id), 0);
+		}
+
+		ASSERT_EQ(hb_vio_stop_pipeline(4), 0);
+
+		if (cam_cfg_file != NULL) {
+			ASSERT_EQ(hb_cam_deinit(cam_index), 0);
+		}
+		ASSERT_EQ(hb_vio_deinit(), 0);
+		if (1 == frame_info_check_enable) {
+			vpm_frame_check_show(pipe_id, pipe_mask);
+			//ASSERT_EQ(vpm_frame_info_case_judge(pipe_id, pipe_mask), (uint32_t)0);
+		}
+	}
+	void *pym_gdc_data_worker_thread(void *arg)
+	{
+		int32_t ret = 0;
+		ae_info_t get_ae_info;
+		awb_info_t get_awb_info;
+		vpm_test_context *context = (vpm_test_context *)arg;
+		work_info_t *info = &context->work_info;
+		pym_buffer_v3_t pym_buf;
+		gdc_config_t gdc_user_cfg;
+		int32_t gdc_pipe_id = 4;
+		uint32_t *cfg_buf = NULL;
+		uint64_t config_size = 0;
+		void *gdc_cfg_vaddr = NULL;
+		hb_mem_common_buf_t hb_common_buf;
+		int64_t alloc_flags = 0;
+		memset(&hb_common_buf, 0, sizeof(hb_mem_common_buf_t));
+
+		alloc_flags = HB_MEM_USAGE_PRIV_HEAP_2_RESERVED | HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN |
+				  HB_MEM_USAGE_CACHED;
+
+		char gdc_cfg_file[80] = "/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json";
+		const char *gdc_cfg = gdc_cfg_file;
+		if (context->gdc_cfg != NULL) {
+			gdc_cfg = context->gdc_cfg;
+			if (context->need_gdc_process == 0 || context->need_gdc_process == 180) {
+				gdc_user_cfg.input_width = 640;
+				gdc_user_cfg.input_height = 480;
+				gdc_user_cfg.input_stride = 640;
+				gdc_user_cfg.output_width = 640;
+				gdc_user_cfg.output_height = 480;
+				gdc_user_cfg.output_stride = 640;
+			} else if (context->need_gdc_process == 90 || context->need_gdc_process == 270) {
+				gdc_user_cfg.input_width = 640;
+				gdc_user_cfg.input_height = 480;
+				gdc_user_cfg.input_stride = 640;
+				gdc_user_cfg.output_width = 480; //swap gdc output w & h and make sure width was 16 align
+				gdc_user_cfg.output_height = 640;
+				gdc_user_cfg.output_stride = 480;
+			} else {
+				vio_gtest_dbg("Wrong gdc rotate %d was set", context->need_gdc_process);
+				EXPECT_EQ(1, 0);
+			}
+
+		} else {
+			if (context->need_gdc_process == 0 || context->need_gdc_process == 180) {
+				gdc_user_cfg.input_width = 1920;
+				gdc_user_cfg.input_height = 1080;
+				gdc_user_cfg.input_stride = 1920;
+				gdc_user_cfg.output_width = 1920;
+				gdc_user_cfg.output_height = 1080;
+				gdc_user_cfg.output_stride = 1920;
+			} else if (context->need_gdc_process == 90 || context->need_gdc_process == 270) {
+				gdc_user_cfg.input_width = 1920;
+				gdc_user_cfg.input_height = 1080;
+				gdc_user_cfg.input_stride = 1920;
+				gdc_user_cfg.output_width = 1080; //swap gdc output w & h and make sure width was 16 align
+				gdc_user_cfg.output_height = 1920;
+				gdc_user_cfg.output_stride = 1088;
+			} else {
+				vio_gtest_dbg("Wrong gdc rotate %d was set", context->need_gdc_process);
+				EXPECT_EQ(1, 0);
+			}
+		}
+		vio_gtest_dbg("Test pipe %d using gdc_cfg %s \n", pipe_id, gdc_cfg);
+
+		gdc_cfg_bin_gen(gdc_cfg, NULL, (void **)&cfg_buf, &config_size);
+
+		gdc_user_cfg.div_width = 0;
+		gdc_user_cfg.div_height = 0;
+		gdc_user_cfg.sequential_mode = 0;
+		gdc_user_cfg.total_planes = 2;
+		gdc_user_cfg.config_size = config_size;
+		EXPECT_EQ(hb_mem_alloc_com_buf(config_size, alloc_flags, &hb_common_buf), 0);
+		gdc_cfg_vaddr = hb_common_buf.virt_addr;
+		gdc_user_cfg.config_addr = (uint64_t)hb_common_buf.virt_addr;
+
+		vio_gtest_dbg("pipe(%d)Test gdc cfg fd %d vaddr 0x%x paddr 0x%lx  size %u.\n", gdc_pipe_id, hb_common_buf.fd,
+				  gdc_cfg_vaddr, gdc_user_cfg.config_addr, gdc_user_cfg.config_size);
+		memcpy(gdc_cfg_vaddr, cfg_buf, config_size);
+		EXPECT_EQ(hb_mem_flush_buf_with_vaddr((uint64_t)hb_common_buf.virt_addr, config_size), 0);
+
+		while (context->work_info.work_count < context->loop_cnt) {
+			info = &context->work_info;
+			info->work_count++;
+			uint32_t pym_id = context->pym_id;
+			PYM_LAYER_TYPE pym_layer_type = (PYM_LAYER_TYPE)context->pym_show_layer;
+
+			for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+				if (((pipe_mask >> id) & 0x0001) == 0)
+					continue;
+
+				info->pipe_id = id;
+				vio_gtest_dbg("Try to get Pipe(%u) data type(%d)(%s)\n", info->pipe_id, info->data_type,
+						  buf_name[info->data_type]);
+				ret = hb_vio_get_data(info->pipe_id, info->data_type, &pym_buf);
+				if (ret < 0) {
+					if (ret == -24) {
+						vio_gtest_dbg("==== %d hb_vio_get_data(%d) no available buf ret %d\n", __LINE__,
+								  info->pipe_id, ret);
+						usleep(10 * 1000);
+						continue;
+					} else {
+						vio_gtest_err("==== %d hb_vio_get_data(%d) fail ret %d\n", __LINE__,
+								  info->pipe_id, ret);
+						EXPECT_EQ(ret, 0);
+						break;
+					}
+				} else {
+					pym_buf_info_print(&pym_buf);
+				}
+
+				// get 2a
+				ret = hb_isp_get_ae_info(info->pipe_id, &get_ae_info);
+				if (ret < 0) {
+					vio_gtest_err("pipe%d,hb_isp_get_ae_info failed.\n", info->pipe_id);
+					EXPECT_EQ(ret, 0);
+					break;
+				}
+
+				vio_gtest_info(
+					"pipe%d, ae_info.ae_exposure = %d,ae_info.again=%d,ae_info.dgain = %d,%d,%d,%d,%d\n",
+					info->pipe_id, get_ae_info.ae_exposure, get_ae_info.again, get_ae_info.dgain,
+					get_ae_info.ispgain, get_ae_info.sys_exposure, get_ae_info.status_info_exp_log2,
+					get_ae_info.cur_lux);
+
+				ret = hb_isp_get_awb_info(info->pipe_id, &get_awb_info);
+				if (ret < 0) {
+					vio_gtest_err("pipe%d,hb_isp_get_awb_info failed.\n", info->pipe_id);
+					EXPECT_EQ(ret, 0);
+					break;
+				}
+				vio_gtest_info("pipe%d, awb_info.bgain = %d,awb_info.rgain=%d\n", info->pipe_id,
+						   get_awb_info.bgain, get_awb_info.rgain);
+
+				if (1 == context->need_dump) {
+					//worker thread dump
+					dp_info_t dump_info;
+					dump_info.pipe_id = info->pipe_id;
+					dump_info.enable = PYM_BUF_DUMP;
+					memcpy(&dump_info.pym_buf, &pym_buf, sizeof(pym_buffer_v3_t));
+					dp_worker_data_process(&dump_info);
+				} else if (2 == context->need_dump) {
+					//local dump
+					dump_pym_buf(info->pipe_id, pym_id, &pym_buf, info->work_count);
+				}
+
+				if (context->need_gdc_process >= 0) {
+					hb_vio_buffer_t temp_buf;
+					hb_vio_buffer_t dst_buf;
+					memset(&temp_buf, 0, sizeof(hb_vio_buffer_t));
+					ret = get_img_info_from_pym(pym_layer_type, &pym_buf, &temp_buf);
+					if (ret < 0) {
+						vio_gtest_dbg("get_img_info_from_pym HB_VIO_PYM_DATA_V3 error!\n");
+						ret = hb_vio_free_pymbuf(info->pipe_id, HB_VIO_PYM_DATA_V3, &pym_buf);
+						EXPECT_EQ(ret, 0);
+						break;
+					}
+					ret = hb_vio_run_gdc_adv(gdc_pipe_id, 0, &gdc_user_cfg, &temp_buf, &dst_buf,
+								 context->need_gdc_process);
+					if (ret < 0) {
+						vio_gtest_dbg("hb_vio_run_gdc pipe: %d failed: %d\n", gdc_pipe_id, ret);
+						EXPECT_EQ(ret, 0);
+						break;
+					}
+					if (context->need_dump) {
+						char file_name[100];
+						snprintf(file_name, sizeof(file_name), "./gdc_out_%d_%d_%d_pipein%d.yuv",
+							 dst_buf.img_addr.width, dst_buf.img_addr.height,
+							 context->work_info.work_count, info->pipe_id);
+						dumpToFile2plane(file_name, dst_buf.img_addr.addr[0], dst_buf.img_addr.addr[1],
+								 dst_buf.img_addr.width * dst_buf.img_addr.height,
+								 dst_buf.img_addr.width * dst_buf.img_addr.height / 2);
+					}
+					ret = hb_vio_free_gdcbuf(gdc_pipe_id, &dst_buf);
+					if (ret < 0) {
+						vio_gtest_err("pipe(%u)gdc frame%d buf%d free failed.\n", gdc_pipe_id,
+								  dst_buf.img_info.frame_id, dst_buf.img_info.buf_index);
+					}
+				}
+
+				ret = hb_vio_free_pymbuf(info->pipe_id, info->data_type, &pym_buf);
+				if (ret < 0) {
+					vio_gtest_err("vpp pym free failed.\n");
+					EXPECT_EQ(ret, 0);
+					break;
+				}
+				vio_gtest_dbg("Put pipe(%u) data type(%d)(%s) frame(%d) buf_idx(%d) done.\n", info->pipe_id,
+						  info->data_type, buf_name[info->data_type], pym_buf.pym_img_info.frame_id,
+						  pym_buf.pym_img_info.buf_index);
+				vio_gtest_dbg("pipe(%d)Test pym_data  func loop %d.\n", pipe_id, context->work_info.work_count);
+			}
+
+			if (ret < 0) {
+				if (ret != -24) {
+					break;
+				}
+			}
+		}
+
+		hb_vio_free_gdc_cfg(cfg_buf);
+		hb_mem_free_buf_with_vaddr((uint64_t)gdc_cfg_vaddr);
+		if (measure_fps_start[info->pipe_id] == 1) {
+			vpm_test_calculate_fps(0, 1, info->pipe_id); /*PRQA S 1035,1036*/
+			measure_fps_start[info->pipe_id] = 0;
+		}
+		return NULL;
+	}
+
+
+对ISP BUF格式对应输出详细说明如下：
+
+\ **ISP输出格式**
+
++----------------------------------------------+------------------------------------------------------------------------------+
+| isp\_dma\_output\_format                     | 说明                                                                         |
++----------------------------------------------+------------------------------------------------------------------------------+
+| 0（AXI\_OUTPUT\_MODE\_DISABLE）              | 关掉ISP数据输出                                                              |
++----------------------------------------------+------------------------------------------------------------------------------+
+| 1（AXI\_OUTPUT\_MODE\_RGB888）               | 输出RGB888模式                                                               |
++----------------------------------------------+------------------------------------------------------------------------------+
+| 2（AXI\_OUTPUT\_MODE\_RAW8）                 | 输出RAW8数据                                                                 |
++----------------------------------------------+------------------------------------------------------------------------------+
+| 3（AXI\_OUTPUT\_MODE\_RAW10）                | 输出RAW10数据                                                                |
++----------------------------------------------+------------------------------------------------------------------------------+
+| 4（AXI\_OUTPUT\_MODE\_RAW12）                | 输出RAW12数据                                                                |
++----------------------------------------------+------------------------------------------------------------------------------+
+| 5（AXI\_OUTPUT\_MODE\_RAW16）                | 输出RAW16数据                                                                |
++----------------------------------------------+------------------------------------------------------------------------------+
+| 6（AXI\_OUTPUT\_MODE\_RAW24）                | 输出RAW24数据                                                                |
++----------------------------------------------+------------------------------------------------------------------------------+
+| 7（AXI\_OUTPUT\_MODE\_YUV444）               | 输出YUV444数据                                                               |
++----------------------------------------------+------------------------------------------------------------------------------+
+| 8（AXI\_OUTPUT\_MODE\_YUV422）               | 输出YUV422数据                                                               |
++----------------------------------------------+------------------------------------------------------------------------------+
+| 9（AXI\_OUTPUT\_MODE\_YUV420）               | 输出YUV420数据                                                               |
++----------------------------------------------+------------------------------------------------------------------------------+
+| 10（AXI\_OUTPUT\_MODE\_IR8）                 | 输出IR8数据 （注：VPS暂不支持该类型获取）                                    |
++----------------------------------------------+------------------------------------------------------------------------------+
+| 11（AXI\_OUTPUT\_MODE\_YUV420\_RAW12）       | 同时输出YUV420+RAW12数据（RAW数据放在buf结构最后一个plane，见buf结构信息）   |
++----------------------------------------------+------------------------------------------------------------------------------+
+| 12（AXI\_OUTPUT\_MODE\_YUV422\_RAW12）       | 同时输出YUV422+RAW12数据                                                     |
++----------------------------------------------+------------------------------------------------------------------------------+
+| 13（AXI\_OUTPUT\_MODE\_YUV420\_RAW16）       | 同时输出YUV420+RAW16数据                                                     |
++----------------------------------------------+------------------------------------------------------------------------------+
+| 14（AXI\_OUTPUT\_MODE\_YUV422\_RAW16）       | 同时输出YUV422+RAW16数据                                                     |
++----------------------------------------------+------------------------------------------------------------------------------+
+| 15（AXI\_OUTPUT\_MODE\_RAW16\_LSB）          | RAW16输出，数据格式为高位补零，有效数据低位对齐                              |
++----------------------------------------------+------------------------------------------------------------------------------+
+| 16（AXI\_OUTPUT\_MODE\_YUV420\_RAW16\_LSB）  | 同时输出YUV420和RAW16，其中RAW16数据格式为高位补零，有效数据低位对齐         |
++----------------------------------------------+------------------------------------------------------------------------------+
+| 17（AXI\_OUTPUT\_MODE\_YUV422\_RAW16\_LSB）  | 同时输出YUV422和RAW16，其中RAW16数据格式为高位补零，有效数据低位对齐         |
++----------------------------------------------+------------------------------------------------------------------------------+
+
+hb_vio_get_data_conditional
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_get_data_conditional(uint32_t pipeline_id, VIO_DATA_TYPE_E
+data_type, void \*data, int32_t times);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，获取对应pipeline_id的数据。
+
+- [IN] VIO_DATA_TYPE_E data_type：设置的数据类型。
+
+- [OUT] void \*data：表示等待到的数据，具体参数的数据结构，根据data_type区分。
+
+- [IN] int32_t times：表示获取满足time要求的帧数据，获取的帧始终满足time_need >= time_curr - diff。
+
+   =0： 立即清空queue，等待下一帧;
+
+   >0：查找queue中时间“大于等于”当前时间-time要求，“最早”的一帧;
+   
+   <0：立即清空queue，等待下一个时间“大于等于”当前时间+time的一帧。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+根据对应data_type，time，有条件的执行对应读取操作，如果需要同时获取pym和isp数据，建议开两个线程分别获取。
+
+type 类型说明：
+
+HB_VIO_PYM_DATA_V2：J6X不支持；
+
+HB_VIO_PYM_COMMON_DATA：J6X不支持；
+
+HB_VIO_ISP_YUV_DATA：获取isp yuv数据；
+
+HB_VIO_ISP_RAW_DATA：获取isp raw数据；
+
+HB_VIO_PYM_DATA_V3：获取pym处理结果，该结果为J6X最常使用类型。
+
+
+【示例代码】
+
+pym单独获取：
+
+.. code:: shell
+
+	TEST_F(VpmPymTest, vin_pym_cond)
+	{
+		vio_gtest_dbg("------- Test case VpmPymTest vin_pym_cond -----\n");
+		int32_t ret;
+
+		vpm_test_context TestContext;
+		memset(&TestContext, 0x0, sizeof(vpm_test_context));
+		TestContext.run_time = 10;
+		TestContext.need_dump = 0;
+		TestContext.need_gdc_process = -1;
+		TestContext.need_pym_process = 0;
+		TestContext.work_info.pipe_id = pipe_id;
+		TestContext.work_info.data_type = HB_VIO_PYM_DATA_V3;
+		TestContext.work_info.running = 1;
+		TestContext.condition_time = 0; //ms
+		context_info_check(&TestContext);
+
+		ASSERT_EQ(hb_vio_init(vio_cfg_file), 0);
+		if (cam_cfg_file != NULL) {
+			ASSERT_EQ(hb_cam_init(cam_index, cam_cfg_file), 0);
+		}
+
+		ASSERT_EQ(hb_vio_start_pipeline(pipe_id), 0);
+		if (cam_cfg_file != NULL) {
+			ASSERT_EQ(hb_cam_start(pipe_id), 0);
+		}
+
+		//run loop count
+		if (TestContext.loop_cnt > 0) {
+			while (TestContext.work_info.work_count < TestContext.loop_cnt) {
+				EXPECT_EQ(pym_data_cond_worker_func(&TestContext), (int32_t)0);
+				vio_gtest_dbg("pipe(%d)Test pym_data cond func loop %d.\n", pipe_id,
+						  TestContext.work_info.work_count);
+				vin_handle_loop_do(0x1 << pipe_id);
+			}
+		} else {
+			//run work thread for seconds
+			ret = pthread_create(&TestContext.work_info.thid, NULL, pym_data_cond_worker_thread,
+						 (void *)(&TestContext));
+			ASSERT_EQ(ret, 0);
+			vio_gtest_dbg("pipe(%d)Test pym work thread%lu---running.\n", pipe_id, TestContext.work_info.thid);
+
+			//vin_handle_init(0x1 << pipe_id);
+			sleep(TestContext.run_time);
+			//vin_handle_deinit();
+
+			TestContext.work_info.running = 0;
+			vio_gtest_dbg("pipe(%d)Test pym work thread%lu---try stop.\n", pipe_id, TestContext.work_info.thid);
+			pthread_join(TestContext.work_info.thid, NULL);
+			EXPECT_EQ(TestContext.error[TestContext.work_info.data_type], (uint32_t)0);
+		}
+		if (cam_cfg_file != NULL) {
+			ASSERT_EQ(hb_cam_stop(pipe_id), 0);
+		}
+		ASSERT_EQ(hb_vio_stop_pipeline(pipe_id), 0);
+		if (cam_cfg_file != NULL) {
+			ASSERT_EQ(hb_cam_deinit(cam_index), 0);
+		}
+		ASSERT_EQ(hb_vio_deinit(), 0);
+	}
+	int pym_data_cond_worker_func(vpm_test_context *context)
+	{
+		int32_t ret = 0;
+		work_info_t *info;
+		pym_buffer_v3_t pym_buf;
+
+		info = &context->work_info;
+		info->work_count++;
+		uint32_t pym_id = context->pym_id;
+		int cond_time = context->condition_time;
+
+		vio_gtest_dbg("Try to get Pipe(%u) data type(%d) (%s) condition time %d\n", info->pipe_id, info->data_type,
+				  buf_name[info->data_type], cond_time);
+
+		ret = hb_vio_get_data_conditional(info->pipe_id, info->data_type, &pym_buf, cond_time);
+		if (ret < 0) {
+			vio_gtest_dbg("pipe(%u)get data type(%d) failed!\n", info->pipe_id, info->data_type);
+			return -1;
+		} else {
+			pym_buf_info_print(&pym_buf);
+		}
+
+		uint32_t water_mark_line = pym_buf.pym_img_info.water_mark_line;
+		if (1 == context->need_dump) {
+			//worker thread dump
+			dp_info_t dump_info = {0};
+			dump_info.pipe_id = info->pipe_id;
+			dump_info.enable = PYM_BUF_DUMP;
+			memcpy(&dump_info.pym_buf, &pym_buf, sizeof(pym_buffer_v3_t));
+			dp_worker_data_process(&dump_info);
+		} else if (2 == context->need_dump) {
+			//local dump
+			dump_pym_buf(info->pipe_id, pym_id, &pym_buf, info->work_count);
+		}
+
+		//pre interrupt buf should not put back to driver
+		if (water_mark_line < PYM_FULL_DATA_WATER_LINE) {
+			vio_gtest_dbg(
+				"SKIP Free ! We get pre-done buf water_mark_line (%u) !!! pipe(%u) data type(%d)(%s) frame(%d) buf_idx(%d) \n",
+				pym_buf.pym_img_info.water_mark_line, info->pipe_id, info->data_type, buf_name[info->data_type],
+				pym_buf.pym_img_info.frame_id, pym_buf.pym_img_info.buf_index);
+
+		} else {
+			ret = hb_vio_free_pymbuf(info->pipe_id, info->data_type, &pym_buf);
+			if (ret < 0) {
+				vio_gtest_dbg("vpp pym free failed.\n");
+				return -1;
+			}
+			vio_gtest_dbg("Put pipe(%u) data type(%d)(%s) frame(%d) buf_idx(%d) done.\n", info->pipe_id,
+					  info->data_type, buf_name[info->data_type], pym_buf.pym_img_info.frame_id,
+					  pym_buf.pym_img_info.buf_index);
+		}
+		return 0;
+	}
+
+
+pym和isp同时获取：
+
+.. code:: shell
+
+	TEST_F(VpmScenarioTest, multi_streams_pym_condition)
+	{
+		vio_gtest_dbg("------- Test case VpmPymTest multi_streams_pym_condition -----\n");
+		int32_t ret;
+		ASSERT_NE(pipe_mask, (uint32_t)0);
+		vpm_test_context TestContext[HB_VIO_PIPELINE_MAX] = {0};
+		int32_t need_loop = 0;
+		uint32_t *cfg_buf[HB_VIO_PIPELINE_MAX];
+		uint64_t config_size[HB_VIO_PIPELINE_MAX];
+		int32_t need_bpu = 0;
+
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			vio_gtest_dbg("Test prepare pipe TestContext(%d).\n", id);
+			memset(&TestContext[id], 0x0, sizeof(vpm_test_context));
+			TestContext[id].run_time = 10;
+			TestContext[id].need_dump = 0;
+			TestContext[id].need_gdc_process = -1;
+			TestContext[id].need_pym_process = 0;
+			TestContext[id].work_info.pipe_id = id;
+			TestContext[id].work_info.data_type = HB_VIO_PYM_DATA_V3;
+			TestContext[id].work_info.running = 1;
+			context_info_check(&TestContext[id]);
+
+			vio_gtest_info("TestContext[id].sleep_time = %d\n", TestContext[id].sleep_time);
+
+			if (((bpu_enable_mask >> id) & 0x0001) == 1) {
+				TestContext[id].need_bpu_process = 1;
+				need_bpu = TestContext[id].need_bpu_process;
+				vio_gtest_dbg("bpu_enable_mask = %d pipe %d bpu process enable.\n", bpu_enable_mask, id);
+			} else {
+				TestContext[id].need_bpu_process = 0;
+			}
+
+	#ifdef ENABLE_HBPLAYER
+			TestContext[id].hb_event = vpm_scenario_event;
+			vio_gtest_info("Test prepare  TestContext event (%p).\n", TestContext[id].hb_event);
+	#endif
+
+
+	#ifdef ENABLE_DISPLAY
+			if (TestContext[id].iar_display > 0) {
+				ASSERT_EQ(start_iar_display(&TestContext[id]), (int32_t)0);
+			}
+	#endif
+		}
+
+	#ifdef ENABLE_BPU
+		if (need_bpu == 1) {
+			vio_gtest_info("------- Test case bpu_init_with_model-----\n");
+			ASSERT_EQ(bpu_dnn_init(bpu_hbm_file), 0);
+		}
+	#endif
+
+		ASSERT_EQ(hb_vio_init(vio_cfg_file), 0);
+		if (cam_cfg_file != NULL) {
+			ASSERT_EQ(hb_cam_init(cam_index, cam_cfg_file), 0);
+		}
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+
+			if (TestContext[id].need_gdc_process >= 0) {
+				ASSERT_EQ(gdc_cfg_bin_gen(TestContext[id].gdc_cfg, NULL, (void **)&cfg_buf[id],
+							  &config_size[id]),
+					  0);
+				ASSERT_EQ(hb_vio_set_gdc_cfg(id, cfg_buf[id], config_size[id]), 0);
+				hb_vio_free_gdc_cfg(cfg_buf[id]);
+			}
+		}
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			ASSERT_EQ(hb_vio_start_pipeline(id), 0);
+			if (cam_cfg_file != NULL) {
+				ASSERT_EQ(hb_cam_start(id), 0);
+			}
+		}
+
+	loop:
+		need_loop = 0;
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			TestContext[id].work_info.running = 1;
+			TestContext[id].work_info.work_count = 0;
+			TestContext[id].error[TestContext[id].work_info.data_type] = 0;
+			(void)pthread_create(&TestContext[id].work_info.thid, NULL, pym_data_cond_worker_thread,
+						 (void *)(&TestContext[id]));
+			vio_gtest_info("pipe(%d)Test pym work thread %lu---running.\n", id, TestContext[id].work_info.thid);
+
+			if (TestContext[id].isp_show > 0 && id == 0) {
+				(void)pthread_create(&TestContext[id].work_info.thid_second, NULL,
+							 isp_data_condition_worker_thread, (void *)(&TestContext[id]));
+				vio_gtest_info("pipe(%d)Test isp work thread %lu---running.\n", id,
+						   TestContext[id].work_info.thid_second);
+			}
+		}
+
+		//vin_handle_init(pipe_mask);
+		//sleep(TestContext[0].run_time);
+		sleep(run_time);
+		//vin_handle_deinit();
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			TestContext[id].work_info.running = 0;
+			vio_gtest_dbg("pipe(%d)Test pym work thread %lu---try stop.\n", id, TestContext[id].work_info.thid);
+		}
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+
+			pthread_join(TestContext[id].work_info.thid, NULL);
+			vio_gtest_info("pipe(%d)Test pym work thread %lu---join done.\n", id, TestContext[id].work_info.thid);
+
+			if (TestContext[id].isp_show > 0) {
+				pthread_join(TestContext[id].work_info.thid_second, NULL);
+				vio_gtest_info("pipe(%d)Test pym work thread %lu---join done.\n", id,
+						   TestContext[id].work_info.thid_second);
+			}
+
+			/*
+			 * pym stop do ndone wake up may dq failed one frame
+			 * so allow little dq fails
+			 */
+			EXPECT_LE(TestContext[id].error[TestContext[id].work_info.data_type], (uint32_t)0);
+		}
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			if (TestContext[id].cam_start_stop) {
+				printf("pipe%d cam stop\n", id);
+				if (cam_cfg_file != NULL) {
+					ASSERT_EQ(hb_cam_stop(id), (int32_t)0);
+				}
+			}
+			if (TestContext[id].vio_start_stop) {
+				printf("pipe%d vio stop\n", id);
+				ASSERT_EQ(hb_vio_stop_pipeline(id), (int32_t)0);
+			}
+			if (TestContext[id].vio_start_stop) {
+				printf("pipe%d vio start\n", id);
+				ASSERT_EQ(hb_vio_start_pipeline(id), (int32_t)0);
+				TestContext[id].vio_start_stop--;
+				need_loop = 1;
+			}
+			if (TestContext[id].cam_start_stop) {
+				printf("pipe%d cam start\n", id);
+				if (cam_cfg_file != NULL) {
+					ASSERT_EQ(hb_cam_start(id), 0);
+				}
+				TestContext[id].cam_start_stop--;
+				need_loop = 1;
+			}
+		}
+		if (need_loop) {
+			goto loop;
+		}
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			if (cam_cfg_file != NULL) {
+				ASSERT_EQ(hb_cam_stop(id), 0);
+			}
+			ASSERT_EQ(hb_vio_stop_pipeline(id), 0);
+		}
+
+	#ifdef ENABLE_BPU
+		if (need_bpu == 1) {
+			bpu_dnn_deinit();
+		}
+	#endif
+
+		if (cam_cfg_file != NULL) {
+			ASSERT_EQ(hb_cam_deinit(cam_index), 0);
+		}
+		ASSERT_EQ(hb_vio_deinit(), 0);
+		if (1 == frame_info_check_enable) {
+			vpm_frame_check_show(pipe_id, pipe_mask);
+			ASSERT_EQ(vpm_frame_info_case_judge(pipe_id, pipe_mask), (uint32_t)0);
+		}
+	}
+	int pym_data_cond_worker_func(vpm_test_context *context)
+	{
+		int32_t ret = 0;
+		work_info_t *info;
+		pym_buffer_v3_t pym_buf;
+
+		info = &context->work_info;
+		info->work_count++;
+		uint32_t pym_id = context->pym_id;
+		int cond_time = context->condition_time;
+
+		vio_gtest_dbg("Try to get Pipe(%u) data type(%d) (%s) condition time %d\n", info->pipe_id, info->data_type,
+				  buf_name[info->data_type], cond_time);
+
+		ret = hb_vio_get_data_conditional(info->pipe_id, info->data_type, &pym_buf, cond_time);
+		if (ret < 0) {
+			vio_gtest_dbg("pipe(%u)get data type(%d) failed!\n", info->pipe_id, info->data_type);
+			return -1;
+		} else {
+			pym_buf_info_print(&pym_buf);
+		}
+
+		uint32_t water_mark_line = pym_buf.pym_img_info.water_mark_line;
+
+		if (1 == context->need_dump) {
+			//worker thread dump
+			dp_info_t dump_info = {0};
+			dump_info.pipe_id = info->pipe_id;
+			dump_info.enable = PYM_BUF_DUMP;
+			memcpy(&dump_info.pym_buf, &pym_buf, sizeof(pym_buffer_v3_t));
+			dp_worker_data_process(&dump_info);
+		} else if (2 == context->need_dump) {
+			//local dump
+			dump_pym_buf(info->pipe_id, pym_id, &pym_buf, info->work_count);
+		}
+
+		//pre interrupt buf should not put back to driver
+		if (water_mark_line < PYM_FULL_DATA_WATER_LINE) {
+			vio_gtest_dbg(
+				"SKIP Free ! We get pre-done buf water_mark_line (%u) !!! pipe(%u) data type(%d)(%s) frame(%d) buf_idx(%d) \n",
+				pym_buf.pym_img_info.water_mark_line, info->pipe_id, info->data_type, buf_name[info->data_type],
+				pym_buf.pym_img_info.frame_id, pym_buf.pym_img_info.buf_index);
+
+		} else {
+			ret = hb_vio_free_pymbuf(info->pipe_id, info->data_type, &pym_buf);
+			if (ret < 0) {
+				vio_gtest_dbg("vpp pym free failed.\n");
+				return -1;
+			}
+			vio_gtest_dbg("Put pipe(%u) data type(%d)(%s) frame(%d) buf_idx(%d) done.\n", info->pipe_id,
+					  info->data_type, buf_name[info->data_type], pym_buf.pym_img_info.frame_id,
+					  pym_buf.pym_img_info.buf_index);
+		}
+		return 0;
+	}
+	int isp_data_condition_worker_func(vpm_test_context *context)
+	{
+		int32_t ret = 0;
+		work_info_t *info;
+		hb_vio_buffer_t buf;
+		int cond_time = context->condition_time;
+		info = &context->work_info;
+		info->work_count++;
+		if (context->isp_show > 0) {
+			//coverity[overrun-buffer-val:SUPPRESS]
+			ret = hb_vio_get_data_conditional(info->pipe_id, (VIO_DATA_TYPE_E)context->isp_show, &buf, cond_time);
+			if (ret < 0) {
+				vio_gtest_dbg("pipe(%u)get data type(%d) failed!\n", info->pipe_id, context->isp_show);
+				return ret;
+			} else {
+				normal_buf_info_print(&buf);
+			}
+			if (1 == context->need_dump) {
+				//worker thread dump
+				dp_info_t dump_info;
+				dump_info.pipe_id = info->pipe_id;
+				dump_info.enable = NORMAL_BUF_DUMP;
+				memcpy(&dump_info.buf, &buf, sizeof(hb_vio_buffer_t));
+				dp_worker_data_process(&dump_info);
+			} else if (2 == context->need_dump) {
+				//local dump
+				char file_name[100];
+				struct timeval time_now;
+				struct timeval time_next;
+				int size = -1;
+				size = buf.img_addr.stride_size * buf.img_addr.height;
+				vio_gtest_dbg("yuv stride_size(%u) w x h%u x %u, size %d\n", buf.img_addr.stride_size,
+						  buf.img_addr.width, buf.img_addr.height, size);
+				if (HB_YUV422 == buf.img_info.img_format) {
+					snprintf(file_name, sizeof(file_name), "s%d_isp_type%d_index%d_%03d.yuv422", info->pipe_id,
+						 info->data_type, buf.img_info.buf_index, info->work_count);
+					gettimeofday(&time_now, NULL);
+					dumpToFile2plane(file_name, buf.img_addr.addr[0], buf.img_addr.addr[1], size, size);
+				} else if (HB_YUV420SP == buf.img_info.img_format) {
+					snprintf(file_name, sizeof(file_name), "s%d_isp_type%d_index%d_%03d.yuv420sp", info->pipe_id,
+						 info->data_type, buf.img_info.buf_index, info->work_count);
+					gettimeofday(&time_now, NULL);
+					dumpToFile2plane(file_name, buf.img_addr.addr[0], buf.img_addr.addr[1], size, size / 2);
+				} else if (buf.img_info.img_format >= HB_RAW &&
+					   buf.img_info.img_format <= HB_RAW24) {
+					snprintf(file_name, sizeof(file_name), "s%d_isp_type%d_index%d_%03d.raw", info->pipe_id,
+						 info->data_type, buf.img_info.buf_index, info->work_count);
+					gettimeofday(&time_now, NULL);
+					dumpToFile(file_name, buf.img_addr.addr[0], size);
+				} else {
+					vio_gtest_err(" Pipe(%u) Wrong ISP type(%d) image format(%d)\n", info->pipe_id, info->data_type,
+							  buf.img_info.img_format);
+					hb_vio_free_ispbuf(info->pipe_id, &buf);
+					vio_gtest_dbg("Pipe(%u)isp free data type(%d) (%s) done.\n", info->pipe_id, info->data_type,
+							  buf_name[info->data_type]);
+					return -1;
+				}
+				gettimeofday(&time_next, NULL);
+				int time_cost = time_cost_ms(&time_now, &time_next);
+				vio_gtest_dbg("pipe(%u)dumpToFile isp image format %s cost time %d ms\n", info->pipe_id,
+						  buf_format[buf.img_info.img_format], time_cost);
+			}
+			ret = hb_vio_free_ispbuf(info->pipe_id, &buf);
+		}
+
+		return ret;
+
+	}
+
+
+hb_vio_run_pym
+^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_run_pym(uint32_t pipeline_id, hb_vio_buffer_t \*
+src_img_info);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，表示要设置的软件数据通路，需要是已经初始化并使能的通路。
+
+- [IN] hb_vio_buffer_t \* src_img_info：表示需要pym处理的原图信息，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+设置对应pipeline的pym模块，并使能pym处理传入的src数据。
+
+
+.. _pym_sample_code:
+
+【示例代码】
+
+.. code:: shell
+
+	TEST_F(VpmPymTest, feedback_pym)
+	{
+		vio_gtest_info("------- Test case VpmPymTest feedback_pym start -----\n");
+		int32_t ret;
+		vpm_test_context TestContext;
+		memset(&TestContext, 0x0, sizeof(vpm_test_context));
+		TestContext.run_time = 10;
+		TestContext.need_dump = 0;
+		TestContext.need_gdc_process = -1;
+		TestContext.need_pym_process = 0;
+		TestContext.work_info.pipe_id = pipe_id;
+		TestContext.work_info.data_type = HB_VIO_PYM_DATA_V3;
+		TestContext.work_info.running = 1;
+		context_info_check(&TestContext);
+		if (((bpu_enable_mask) & 0x0001) == 1) {
+			TestContext.need_bpu_process = 1;
+		} else {
+			TestContext.need_bpu_process = 0;
+		}
+
+		ASSERT_EQ(hb_vio_init(vio_cfg_file), 0);
+
+		char gdc_cfg_file[80] = "/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json";
+		const char *gdc_cfg = gdc_cfg_file;
+		if (TestContext.gdc_cfg != NULL) {
+			gdc_cfg = TestContext.gdc_cfg;
+			vio_gtest_dbg("Test pipe %d using gdc_cfg %s \n", pipe_id, gdc_cfg);
+		}
+
+		if (TestContext.need_gdc_process >= 0) {
+			ASSERT_EQ(gdc_cfg_bin_update(TestContext.work_info.pipe_id, gdc_cfg), 0);
+			vio_gtest_dbg("pipe(%u)gdc_cfg_bin_update cfg (%s) in first time.\n", TestContext.work_info.pipe_id,
+					  gdc_cfg);
+		}
+
+		ASSERT_EQ(hb_vio_start_pipeline(pipe_id), 0);
+		if (TestContext.loop_cnt != 0) {
+			while (TestContext.work_info.work_count < TestContext.loop_cnt) {
+				EXPECT_EQ(pym_feedback_worker_func(&TestContext), (int32_t)0);
+				vio_gtest_dbg("pipe(%d)Test pym feedback work loop %d.\n", pipe_id,
+						  TestContext.work_info.work_count);
+			}
+		} else {
+			ret = pthread_create(&TestContext.work_info.thid, NULL, pym_feedback_worker_thread,
+						 (void *)(&TestContext));
+			ASSERT_EQ(ret, 0);
+			vio_gtest_dbg("pipe(%d)Test pym work thread(%lu)---running.\n", pipe_id, TestContext.work_info.thid);
+
+			sleep(TestContext.run_time);
+			TestContext.work_info.running = 0;
+
+			vio_gtest_dbg("pipe(%d)Test pym work thread(%lu)---try stop.\n", pipe_id, TestContext.work_info.thid);
+			pthread_join(TestContext.work_info.thid, NULL);
+			EXPECT_EQ(TestContext.error[TestContext.work_info.data_type], (uint32_t)0);
+		}
+		ASSERT_EQ(hb_vio_stop_pipeline(pipe_id), 0);
+		ASSERT_EQ(hb_vio_deinit(), 0);
+	}
+	int pym_feedback_worker_func(vpm_test_context *context)
+	{
+		int ret = 0;
+		work_info_t *info = &context->work_info;
+		char src_input_file[MAX_VIO_FILE_NAME] = "/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv";
+		char fb_src_file[MAX_VIO_FILE_NAME];
+		char file_name[MAX_VIO_FILE_NAME];
+
+		hb_vio_buffer_t src_vpm_buf;
+		pym_buffer_v3_t pym_buf;
+
+		const char *src_pic = src_input_file;
+		if (context->pym_src_pic != NULL) {
+			src_pic = context->pym_src_pic;
+		}
+		VIO_DATA_TYPE_E fb_data_type;
+		VIO_DATA_TYPE_E pym_data_type;
+		uint32_t pym_id = context->pym_id;
+		info->work_count++;
+
+		fb_data_type = HB_VIO_PYM_FEEDBACK_SRC_DATA;
+		pym_data_type = HB_VIO_PYM_DATA_V3;
+		PYM_LAYER_TYPE pym_layer_type = (PYM_LAYER_TYPE)context->pym_show_layer;
+
+		ret = hb_vio_get_data(info->pipe_id, fb_data_type, &src_vpm_buf);
+		if (ret < 0) {
+			vio_gtest_dbg("Pipe(%u)can't get fd src buf(%s), retry...\n", info->pipe_id, buf_name[info->data_type]);
+			return -1;
+		}
+
+		if (context->need_dump) {
+			snprintf(fb_src_file, sizeof(fb_src_file), "pym_fb_src_loop%d.yuv", info->work_count);
+			dumpToFile2plane(fb_src_file, src_vpm_buf.img_addr.addr[0], src_vpm_buf.img_addr.addr[1],
+					 src_vpm_buf.img_info.size[0], src_vpm_buf.img_info.size[1]);
+		}
+		ret = hb_vio_run_pym(info->pipe_id, &src_vpm_buf);
+
+		if (ret < 0) {
+			hb_vio_free_pymbuf(info->pipe_id, fb_data_type, &src_vpm_buf);
+			vio_gtest_dbg("pipe(%u)hb_vio_run_pym failed\n", info->pipe_id);
+			return -1;
+		}
+		ret = hb_vio_get_data(info->pipe_id, pym_data_type, &pym_buf);
+		if (ret < 0) {
+			hb_vio_free_pymbuf(info->pipe_id, fb_data_type, &src_vpm_buf);
+			vio_gtest_dbg("Pipe(%u) HB_VIO_PYM_ADV_DATA get failed\n", info->pipe_id);
+			return -1;
+		}
+		pym_buf_info_print(&pym_buf);
+
+		if (1 == context->need_dump) {
+			//worker thread dump
+			dp_info_t dump_info = {0};
+			dump_info.pipe_id = info->pipe_id;
+			dump_info.enable = PYM_BUF_DUMP;
+			memcpy(&dump_info.pym_buf, &pym_buf, sizeof(pym_buffer_v3_t));
+			dp_worker_data_process(&dump_info);
+		} else if (2 == context->need_dump) {
+			//local dump
+			dump_pym_buf(info->pipe_id, pym_id, &pym_buf, info->work_count);
+		}
+
+		ret = hb_vio_free_pymbuf(info->pipe_id, fb_data_type, &src_vpm_buf);
+		if (ret < 0) {
+			vio_gtest_dbg("pipe(%u)pym frame%d src buf%d free failed.\n", info->pipe_id,
+					  src_vpm_buf.img_info.frame_id, src_vpm_buf.img_info.buf_index);
+		}
+		ret |= hb_vio_free_pymbuf(info->pipe_id, pym_data_type, &pym_buf);
+		if (ret < 0) {
+			vio_gtest_dbg("pipe(%u)pym frame%d buf%d free failed.\n", info->pipe_id, pym_buf.pym_img_info.frame_id,
+					  pym_buf.pym_img_info.buf_index);
+		}
+		return ret;
+	}
+
+hb_vio_free_ipubuf
+^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_free_ipubuf(uint32_t pipeline_id, hb_vio_buffer_t \*dst_img_info);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，表示要设置的软件数据通路，需要是已经初始化并使能的通路。
+
+- [IN] hb_vio_buffer_t \* dst_img_info：需要释放的buffer信息，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+ 此功能暂时未开发，只有接口。
+
+
+【示例代码】无。
+
+hb_vio_free_ispbuf
+^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_free_ispbuf(uint32_t pipeline_id, hb_vio_buffer_t
+\*dst_img_info);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，表示要设置的软件数据通路，需要是已经初始化并使能的通路。
+
+- [IN] hb_vio_buffer_t \* dst_img_info：需要释放的isp buffer信息，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+释放isp模块的输出buffer，与hb_vio_get_data成对使用。
+
+
+.. _isp_sample_code:
+
+【示例代码】
+
+.. code:: shell
+	
+	TEST_F(VapiIspModuleTest, multi_isp_raw_feedback)
+	{
+		vio_gtest_dbg("------- Test case VapiIspModuleTest multi_isp_raw_feedback -----\n");
+		int32_t ret;
+		ASSERT_NE(pipe_mask, (uint32_t)0);
+		vpm_test_context TestContext[HB_VIO_PIPELINE_MAX];
+		uint32_t run_time = 0;
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			vio_gtest_dbg("Test prepare pipe TestContext(%d).\n", id);
+			memset(&TestContext[id], 0x0, sizeof(vpm_test_context));
+			TestContext[id].run_time = 10;
+			TestContext[id].need_dump = 0;
+			TestContext[id].need_gdc_process = -1;
+			TestContext[id].need_pym_process = 0;
+			TestContext[id].work_info.pipe_id = id;
+			TestContext[id].work_info.data_type = HB_VIO_ISP_YUV_DATA;
+			TestContext[id].work_info.running = 1;
+			context_info_check(&TestContext[id]);
+			run_time = TestContext[id].run_time;
+		}
+
+		ASSERT_EQ(hb_vio_init(vio_cfg_file), 0);
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+
+			ASSERT_EQ(hb_vio_start_pipeline(id), 0);
+			vio_gtest_dbg("------- id = %d -pipe_mask-%d---\n", id, pipe_mask);
+
+			ret = pthread_create(&TestContext[id].work_info.thid, NULL, vapi_isp_file_feedback_worker_thread,
+						 (void *)(&TestContext[id]));
+			if (ret < 0) {
+				vio_gtest_dbg("pipe(%d)Test isp work thread %lu---running.\n", id,
+						  TestContext[id].work_info.thid);
+				return;
+			}
+		}
+
+		sleep(run_time);
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			TestContext[id].work_info.running = 0;
+			vio_gtest_dbg("pipe(%d)Test pym work thread %lu---try stop.\n", id, TestContext[id].work_info.thid);
+		}
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			pthread_join(TestContext[id].work_info.thid, NULL);
+			vio_gtest_dbg("pipe(%d)Test pym work thread %lu---join done.\n", id, TestContext[id].work_info.thid);
+			EXPECT_EQ(TestContext[id].error[TestContext[id].work_info.data_type], (uint32_t)0);
+		}
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			ASSERT_EQ(hb_vio_stop_pipeline(id), 0);
+		}
+
+		ASSERT_EQ(hb_vio_deinit(), 0);
+	}
+	void *vapi_isp_file_feedback_worker_thread(void *arg)
+	{
+		int32_t ret;
+		vpm_test_context *context = (vpm_test_context *)arg;
+		work_info_t *info = &context->work_info;
+
+		vio_gtest_dbg("pipe(%u)Test isp_file_feedback_worker_thread Ready !\n", info->pipe_id);
+
+		while (info->running) {
+			ret = vapi_isp_file_feedback_worker_func(context);
+			if (ret < 0) {
+				context->error[info->data_type]++;
+				vio_gtest_err("pipe(%u)Test isp_file_feedback_worker_func failed, total %u \n", info->pipe_id,
+						  context->error[info->data_type]);
+				break;
+			}
+			usleep(TEST_SLEEP_TIME);
+		}
+
+		vio_gtest_dbg("pipe(%u)Test isp_file_feedback_worker_thread quit !\n", info->pipe_id);
+
+		return NULL;
+	}
+	int vapi_isp_file_feedback_worker_func(vpm_test_context *context)
+	{
+		int32_t ret;
+		work_info_t *info;
+
+		hb_vio_buffer_t fb_buf;
+		hb_vio_buffer_t buf;
+		isp_statistics_t get_awb_statistics;
+
+		info = &context->work_info;
+		info->work_count++;
+		char src_input_file[80] = "/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.raw";
+
+		const char *src_pic = src_input_file;
+		if (context->isp_src_pic != NULL) {
+			src_pic = context->isp_src_pic;
+		}
+
+		vio_gtest_dbg("Try to get Pipe(%u) FEEDBACK_SRC_DATA\n", info->pipe_id);
+
+		memset(&fb_buf, 0, sizeof(hb_vio_buffer_t));
+
+		ret = hb_vio_get_data(info->pipe_id, HB_VIO_SIF_FEEDBACK_SRC_DATA, &fb_buf);
+		if (ret < 0) {
+			vio_gtest_err("pipe(%u)get raw feedback src failed!\n", info->pipe_id);
+			return -1;
+		} else {
+			vio_gtest_info("Get pipe(%u) raw feedback src done !\n", info->pipe_id);
+		}
+
+		normal_buf_info_print(&fb_buf);
+
+		uint32_t size = fb_buf.img_info.size[0];
+		vio_gtest_dbg("Get pipe(%u) raw feedback size %d.\n", info->pipe_id, size);
+
+		ret = load_file_2_buff(src_pic, fb_buf.img_addr.addr[0], size);
+		if (ret <= 0) {
+			vio_gtest_err("pipe(%u)load_file_2_buff failed!\n", info->pipe_id);
+			return -1;
+		}
+
+		//time out now is invalid param
+		ret = hb_vio_run_raw(info->pipe_id, &fb_buf, 1000);
+		if (ret < 0) {
+			vio_gtest_err("Get pipe(%u) raw feedback failed. !\n", info->pipe_id);
+			return -1;
+		}
+
+		ret = hb_vio_get_data(info->pipe_id, info->data_type, &buf);
+		if (ret < 0) {
+			vio_gtest_err("pipe(%u)get isp data failed!\n", info->pipe_id);
+			return -1;
+		} else {
+			vio_gtest_info("Get pipe(%u) isp data done !\n", info->pipe_id);
+		}
+
+		hb_mem_graphic_buf_t grap_buffer[2];
+		vio_buffer_to_graph_buffer(&buf, grap_buffer);
+
+		// get awb statistics
+		memset(&get_awb_statistics, 0x00, sizeof(isp_statistics_t));
+		//ret = hb_isp_get_ae_statistics(info->pipe_id, &get_awb_statistics, time_out);
+		if (ret) {
+			vio_gtest_err("pipe_id %d get_awb_statistics failed ret = %d.\n", info->pipe_id, ret);
+			//return -1;
+		}
+
+		if (1 == context->need_dump) {
+			//worker thread dump
+			dp_info_t dump_info;
+			dump_info.pipe_id = info->pipe_id;
+			dump_info.enable = NORMAL_BUF_DUMP;
+			memcpy(&dump_info.buf, &buf, sizeof(hb_vio_buffer_t));
+			dp_worker_data_process(&dump_info);
+		} else if (2 == context->need_dump) {
+			//local dump
+			char file_name[100];
+			struct timeval time_now;
+			struct timeval time_next;
+			int size = -1;
+
+			size = buf.img_addr.stride_size * buf.img_addr.height;
+
+			vio_gtest_dbg("yuv stride_size(%u) w x h%u x %u, size %d\n", buf.img_addr.stride_size,
+					  buf.img_addr.width, buf.img_addr.height, size);
+
+			if (MEM_PIX_FMT_YUV422P == buf.img_info.img_format) {
+				snprintf(file_name, sizeof(file_name), "s%d_isp_type%d_index%d_%03d.yuv422", info->pipe_id,
+					 info->data_type, buf.img_info.buf_index, info->work_count);
+				gettimeofday(&time_now, NULL);
+				dumpToFile2plane(file_name, buf.img_addr.addr[0], buf.img_addr.addr[1], size, size);
+			} else if (MEM_PIX_FMT_NV12 == buf.img_info.img_format) {
+				snprintf(file_name, sizeof(file_name), "s%d_isp_type%d_index%d_%03d.yuv420sp", info->pipe_id,
+					 info->data_type, buf.img_info.buf_index, info->work_count);
+				gettimeofday(&time_now, NULL);
+				dumpToFile2plane(file_name, buf.img_addr.addr[0], buf.img_addr.addr[1], size, size / 2);
+			} else if (buf.img_info.img_format >= MEM_PIX_FMT_RAW8 &&
+				   buf.img_info.img_format <= MEM_PIX_FMT_RAW24) {
+				snprintf(file_name, sizeof(file_name), "s%d_isp_type%d_index%d_%03d.raw", info->pipe_id,
+					 info->data_type, buf.img_info.buf_index, info->work_count);
+				gettimeofday(&time_now, NULL);
+				dumpToFile(file_name, buf.img_addr.addr[0], size);
+			} else {
+				vio_gtest_dbg(" Pipe(%u) Wrong ISP type(%d) image format(%d)\n", info->pipe_id, info->data_type,
+						  buf.img_info.img_format);
+				hb_vio_free_ispbuf(info->pipe_id, &buf);
+				vio_gtest_dbg("Pipe(%u)isp free data type(%d) (%s) done.\n", info->pipe_id, info->data_type,
+						  buf_name[info->data_type]);
+				return -1;
+			}
+			gettimeofday(&time_next, NULL);
+			int time_cost = time_cost_ms(&time_now, &time_next);
+			vio_gtest_dbg("pipe(%u)dumpToFile isp image format %s cost time %d ms\n", info->pipe_id,
+					  buf_format[buf.img_info.img_format], time_cost);
+		}
+
+		ret = hb_vio_free_ispbuf(info->pipe_id, &buf);
+		vio_gtest_dbg("Pipe(%u)isp free data type(%d) (%s) done.\n", info->pipe_id, info->data_type,
+				  buf_name[info->data_type]);
+
+		//ret = hb_isp_release_ae_statistics(info->pipe_id, &get_awb_statistics);
+		if (ret)
+			vio_gtest_dbg("pipe_id %d hb_isp_release_awb_statistics failed ret = %d !\n", info->pipe_id, ret);
+		return 0;
+	}
+
+
+hb_vio_free_pymbuf
+^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_free_pymbuf(uint32_t pipeline_id, VIO_DATA_TYPE_E
+data_type, void \*img_info);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，表示要设置的软件数据通路，需要是已经初始化并使能的通路。
+
+- [IN] VIO_DATA_TYPE_E data_type：表示需要释放的信息类型（类型说明参考 :ref:`hb_vio_get_data<hb_vio_get_data>` ）。
+
+- [IN] hb_vio_buffer_t \*img_info：需要释放的pym结果，和hb_vio_get_data获取的结果对应，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+释放对应pipeline_id pym通过hb_vio_get_data 获取的buffer信息。
+
+
+
+
+
+
+
+【示例代码】见 :ref:`示例代码 <pym_sample_code>` 。
+
+hb_vio_gen_gdc_cfg
+^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_gen_gdc_cfg(param_t \*gdc_parm, window_t \*wnds, uint32_t
+wnd_num, void \**cfg_buf, uint64_t \*cfg_size);
+
+【参数描述】
+
+- [IN] param_t \*gdc_parm：gdc对应参数，包括分辨率，格式等，数据结构参考 :ref:`param_t <param_t>` 。
+
+- [IN] window_t \*wnds：gdc内部区域参数，数据结构参考 :ref:`window_t <window_t>` 。
+
+- [IN] uint32_t wnd_num：window数目，取值范围为1到65536。
+
+- [OUT] void \**cfg_buf：生成的gdc cfg bin，内部分配。
+
+- [OUT] uint64_t \*cfg_size：gdc cfg bin文件的大小。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+生成gdc模块的工作所需的cfg bin文件。
+
+.. _gdc_sample1_code:
+
+【示例代码】
+
+.. code:: shell
+	
+	TEST_F(VpmGdcTest, multi_gdc_feedback)
+	{
+		vio_gtest_dbg("------- Test case VpmGdcTest multi_Gdc_feedback -----\n");
+		int32_t ret;
+		ASSERT_NE(pipe_mask, (uint32_t)0);
+		vpm_test_context TestContext[HB_VIO_PIPELINE_MAX] = {0};
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			vio_gtest_dbg("Test prepare pipe TestContext(%d).\n", id);
+			memset(&TestContext[id], 0x0, sizeof(vpm_test_context));
+			TestContext[id].run_time = 10;
+			TestContext[id].need_dump = 0;
+			TestContext[id].work_info.pipe_id = id;
+			TestContext[id].work_info.data_type = HB_VIO_GDC_DATA;
+			TestContext[id].work_info.running = 1;
+			context_info_check(&TestContext[id]);
+		}
+		ASSERT_EQ(hb_vio_init(vio_cfg_file), 0);
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+
+			ASSERT_EQ(hb_vio_start_pipeline(id), 0);
+			vio_gtest_dbg("------- id = %d -pipe_mask-%d---\n", id, pipe_mask);
+
+			ret = pthread_create(&TestContext[id].work_info.thid, NULL, gdc_feedback_worker_thread,
+						 (void *)(&TestContext[id]));
+			ASSERT_EQ(ret, 0);
+			vio_gtest_dbg("pipe(%d)Test gdc work thread %lu---running.\n", id, TestContext[id].work_info.thid);
+		}
+
+		sleep(TestContext[0].run_time);
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			TestContext[id].work_info.running = 0;
+			vio_gtest_dbg("pipe(%d)Test gdc work thread %lu---try stop.\n", id, TestContext[id].work_info.thid);
+		}
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			pthread_join(TestContext[id].work_info.thid, NULL);
+			vio_gtest_dbg("pipe(%d)Test gdc work thread %lu---join done.\n", id, TestContext[id].work_info.thid);
+			EXPECT_EQ(TestContext[id].error[TestContext[id].work_info.data_type], (uint32_t)0);
+		}
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((pipe_mask >> id) & 0x0001) == 0)
+				continue;
+			ASSERT_EQ(hb_vio_stop_pipeline(id), 0);
+		}
+		ASSERT_EQ(hb_vio_deinit(), 0);
+	}
+	void *gdc_feedback_worker_thread(void *arg)
+	{
+		int32_t ret;
+		vpm_test_context *context = (vpm_test_context *)arg;
+		work_info_t *info = &context->work_info;
+
+		vio_gtest_dbg("pipe(%u)Test(%s)gdc_feedback_worker_thread Ready !\n", info->pipe_id, buf_name[info->data_type]);
+
+		while (info->running) {
+			ret = gdc_feedback_func(context);
+			if (ret < 0) {
+				context->error[info->data_type]++;
+				vio_gtest_dbg("pipe(%u)Test(%s)gdc_data_worker faild, total %u \n", info->pipe_id,
+						  buf_name[info->data_type], context->error[info->data_type]);
+			}
+			usleep(TEST_SLEEP_TIME);
+		}
+
+		vio_gtest_dbg("pipe(%u)Test(%s)gdc_data_worker_thread quit !\n", info->pipe_id, buf_name[info->data_type]);
+
+		return NULL;
+	}
+	int gdc_feedback_func(vpm_test_context *context)
+	{
+		int ret = 0;
+		char file_name[100];
+		hb_vio_buffer_t buf;
+		hb_vio_buffer_t dst_buf;
+
+		char src_input_file[80] = "/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv";
+		const char *src_pic = src_input_file;
+		if (context->gdc_src_pic != NULL) {
+			src_pic = context->gdc_src_pic;
+		}
+
+		char gdc_cfg_file[80] = "/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json";
+		const char *gdc_cfg = gdc_cfg_file;
+		if (context->gdc_cfg != NULL) {
+			gdc_cfg = context->gdc_cfg;
+		}
+
+		work_info_t *info = &context->work_info;
+
+		if (info->work_count == 0) {
+			vio_gtest_dbg("pipe(%u)gdc_cfg_bin_update in first run : cfg (%s)!\n", info->pipe_id, gdc_cfg);
+			ret = gdc_cfg_bin_update(info->pipe_id, gdc_cfg);
+			if (ret < 0) {
+				return -1;
+			}
+		}
+
+		info->work_count++;
+
+		ret = hb_vio_get_data(info->pipe_id, HB_VIO_GDC_FEEDBACK_SRC_DATA, &buf);
+		if (ret < 0) {
+			vio_gtest_dbg("hb_vio_get_data GDC_FEEDBACK error!\n");
+			return -1;
+		}
+		vio_gtest_dbg("pipe(%u)gdc fb buf(%d)img_addr.w = %d, h = %d, stride = %d\n", info->pipe_id,
+				  buf.img_info.buf_index, buf.img_addr.width, buf.img_addr.height, buf.img_addr.stride_size);
+
+		int size = buf.img_addr.stride_size * buf.img_addr.height;
+		if ((context->read_file_once & (1 << buf.img_info.buf_index)) == 0) {
+			context->read_file_once |= 1 << buf.img_info.buf_index;
+			read_yuv420_file(src_pic, buf.img_addr.addr[0], buf.img_addr.addr[1], size);
+		}
+		if (context->need_dump) {
+			snprintf(file_name, sizeof(file_name), "./gdc_src_%d_%d_%d.yuv", buf.img_addr.width,
+				 buf.img_addr.height, info->work_count);
+
+			dumpToFile2plane(file_name, buf.img_addr.addr[0], buf.img_addr.addr[1],
+					 buf.img_addr.width * buf.img_addr.height,
+					 buf.img_addr.width * buf.img_addr.height / 2);
+		}
+
+		vio_gtest_dbg("hb_vio_gdc_process start, rotate %d\n", context->need_gdc_process);
+		pthread_mutex_lock(&GdcTest_lock);
+		ret = hb_vio_run_gdc(info->pipe_id, &buf, &dst_buf, context->need_gdc_process);
+		pthread_mutex_unlock(&GdcTest_lock);
+
+		if (ret < 0) {
+			vio_gtest_dbg("hb_vio_gdc_process failed.\n");
+			hb_vio_free_gdcbuf(info->pipe_id, &buf);
+			return -1;
+		}
+		normal_buf_info_print(&dst_buf);
+
+		if (context->need_dump) {
+			snprintf(file_name, sizeof(file_name), "./gdc_out_%d_%d_%d.yuv", dst_buf.img_addr.stride_size,
+				 dst_buf.img_addr.height, info->work_count);
+
+			dumpToFile2plane(file_name, dst_buf.img_addr.addr[0], dst_buf.img_addr.addr[1],
+					 dst_buf.img_addr.stride_size * dst_buf.img_addr.height,
+					 dst_buf.img_addr.stride_size * dst_buf.img_addr.height / 2);
+		}
+		if (context->md5_check) {
+			uint8_t md5_value[MD5_LEN];
+			memset(md5_value, 0, MD5_LEN);
+			if (info->work_count == 1) {
+				/* save md5 value of first frame */
+				buf_md5_sum(&dst_buf, HB_VIO_GDC_DATA, context->md5_data);
+				vio_gtest_dbg("Pipe(%u)GDC init md5.\n", info->pipe_id);
+				print_hash(context->md5_data);
+			} else {
+				buf_md5_sum(&dst_buf, HB_VIO_GDC_DATA, md5_value);
+				if (memcmp(md5_value, context->md5_data, MD5_LEN)) {
+					vio_gtest_dbg("Pipe(%u)md5 check fail ,free gdc buf.\n", info->pipe_id);
+					vio_gtest_dbg("Pipe(%u)md5 stand value.\n", info->pipe_id);
+					print_hash(context->md5_data);
+					vio_gtest_dbg("Pipe(%u)md5 check value.\n", info->pipe_id);
+					print_hash(md5_value);
+					hb_vio_free_gdcbuf(info->pipe_id, &buf);
+					hb_vio_free_gdcbuf(info->pipe_id, &dst_buf);
+					return -55555;
+				}
+			}
+		}
+		hb_vio_free_gdcbuf(info->pipe_id, &buf);
+		hb_vio_free_gdcbuf(info->pipe_id, &dst_buf);
+		vio_gtest_dbg("gdc_fb process done rotate %d.\n", context->need_gdc_process);
+		return 0;
+	}
+	int gdc_cfg_bin_update(uint32_t pipe_id, const char *layout_file)
+	{
+		int ret = 0;
+		uint32_t *cfg_buf = NULL;
+		uint64_t config_size = 0;
+		ret = gdc_cfg_bin_gen(layout_file, (char *)"./gdc.bin", (void **)&cfg_buf, &config_size);
+
+		if (ret == 0) {
+			vio_gtest_dbg("pipe(%u) cfg_buf(%p) size(%lu)\n", pipe_id, cfg_buf, config_size);
+			ret = hb_vio_set_gdc_cfg(pipe_id, cfg_buf, config_size);
+			if (cfg_buf) {
+				hb_vio_free_gdc_cfg(cfg_buf);
+				vio_gtest_dbg("free config_buf %p size(%lu)\n", cfg_buf, config_size);
+				cfg_buf = NULL;
+			}
+			if (ret < 0) {
+				vio_gtest_dbg("gdc cfg bin set failed.\n");
+				return -1;
+			}
+		} else {
+			vio_gtest_dbg("gdc cfg bin gen failed.\n");
+			return -1;
+		}
+		vio_gtest_dbg("pipe(%u)gdc bin update done.File %s size %lu\n", pipe_id, layout_file, config_size);
+		return ret;
+	}
+	int gdc_cfg_bin_gen(const char *layout_file, char *config_file, void **cfg_buf, uint64_t *config_size)
+	{
+		int ret = 0;
+		window_t *windows = NULL;
+		uint32_t wnd_num = 0;
+		param_t gdc_param;
+		size_t json_sz;
+		FILE *f = fopen(layout_file, "r");
+		if (!f) {
+			vio_gtest_err("Can't open gdc layout cfg file %s\n", layout_file);
+			return -1;
+		}
+
+		fseek(f, 0, SEEK_END);
+		errno = 0;
+		long ftell_ret = ftell(f);
+
+		if (ftell_ret == -1) {
+			fclose(f);
+			return -1;
+		}
+		else
+			json_sz = ftell_ret;
+
+		char *json = (char *)malloc(json_sz + 1);
+		rewind(f);
+		json[fread(json, sizeof(char), json_sz, f)] = 0;
+		fclose(f);
+
+		memset(&gdc_param, 0, sizeof(gdc_param));
+
+		if (gdc_parse_json(json, &gdc_param, &windows, &wnd_num)) {
+			vio_gtest_err("ERROR: Can't process json\n");
+			gdc_parse_json_clean(&windows, wnd_num);
+			free(json);
+			return -1;
+		}
+
+		free(json);
+		json = NULL;
+
+		if (gdc_param.format == FMT_UNKNOWN) {
+			vio_gtest_err("Can't process json: unknown frame format.\n");
+			gdc_parse_json_clean(&windows, wnd_num);
+			return -1;
+		}
+
+		if (wnd_num == 0) {
+			vio_gtest_err("Warning: no windows are specified.\n");
+			gdc_parse_json_clean(&windows, wnd_num);
+			return -1;
+		}
+
+		ret = hb_vio_gen_gdc_cfg(&gdc_param, windows, wnd_num, cfg_buf, config_size);
+
+		if (ret == 0 && config_file != NULL) {
+			FILE *f = fopen(config_file, "wb");
+			if (f != NULL) {
+				fwrite(*cfg_buf, sizeof(char), *config_size, f);
+				fclose(f);
+			}
+		}
+		vio_gtest_dbg("gdc gen cfg_buf %p, size %lu \n", *cfg_buf, *config_size);
+		gdc_parse_json_clean(&windows, wnd_num);
+		return ret;
+	}
+
+
+hb_vio_set_gdc_cfg
+^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_set_gdc_cfg(uint32_t pipeline_id, uint32_t\* cfg_buf,
+uint64_t cfg_size);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+- [IN] uint32_t \*cfg_buf：gdc cfg bin的buf。
+
+- [IN] uint64_t cfg_size：gdc cfg bin文件的大小，取值范围1到65536。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+设置gdc模块的cfg bin。
+
+【示例代码】见 :ref:`示例代码 <gdc_sample1_code>` 。
+
+hb_vio_set_gdc_cfg_opt
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_set_gdc_cfg_opt(uint32_t pipeline_id, uint32_t gdc_id,
+uint32_t \*cfg_buf, uint64_t cfg_size);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+
+- [IN] uint32_t gdc_id：gdc硬件标识号，取值0或1（J6B只支持0）。
+
+
+- [IN] uint32_t \*cfg_buf：gdc cfg bin的buf。
+
+- [IN] uint64_t cfg_size：gdc cfg bin文件的大小，取值范围1到65536。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+设置gdc模块的cfg bin。此API不推荐使用，可用hb_vio_set_gdc_cfg替换。
+
+硬件：J6X。
+
+【示例代码】见 :ref:`示例代码 <gdc_sample1_code>` 。
+
+和上面的参考代码差异点在gdc_cfg_bin_update函数里面，如下：
+
+.. code:: shell	
+
+	int gdc_cfg_bin_update(uint32_t pipe_id, const char *layout_file)
+	{
+		int ret = 0;
+		uint32_t *cfg_buf = NULL;
+		uint64_t config_size = 0;
+		ret = gdc_cfg_bin_gen(layout_file, (char *)"./gdc.bin", (void **)&cfg_buf, &config_size);
+
+		if (ret == 0) {
+			vio_gtest_dbg("pipe(%u) cfg_buf(%p) size(%lu)\n", pipe_id, cfg_buf, config_size);
+			//different point
+			ret = hb_vio_set_gdc_cfg_opt(pipe_id, 0, cfg_buf, config_size);
+			if (cfg_buf) {
+				hb_vio_free_gdc_cfg(cfg_buf);
+				vio_gtest_dbg("free config_buf %p size(%lu)\n", cfg_buf, config_size);
+				cfg_buf = NULL;
+			}
+			if (ret < 0) {
+				vio_gtest_dbg("gdc cfg bin set failed.\n");
+				return -1;
+			}
+		} else {
+			vio_gtest_dbg("gdc cfg bin gen failed.\n");
+			return -1;
+		}
+		vio_gtest_dbg("pipe(%u)gdc bin update done.File %s size %lu\n", pipe_id, layout_file, config_size);
+		return ret;
+	}
+
+
+hb_vio_free_gdc_cfg
+^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+void hb_vio_free_gdc_cfg(uint32_t\* cfg_buf);
+
+【参数描述】
+
+- [IN] uint32_t\* cfg_buf：gdc cfg bin的buf。
+
+【返回值】
+
+- 无。
+
+【功能描述】
+
+释放生成gdc模块cfg bin的内存。
+
+
+【示例代码】见 :ref:`示例代码 <gdc_sample1_code>` 。
+
+hb_vio_run_gdc
+^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_run_gdc(uint32_t pipeline_id, hb_vio_buffer_t \*src_img_info,
+hb_vio_buffer_t \*dst_img_info, int32_t rotate);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+- [IN] hb_vio_buffer_t \*src_img_info：需要处理gdc的buffer信息，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
+
+- [OUT] hb_vio_buffer_t \*dst_img_info：gdc处理完成的图片信息，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
+
+- [IN] int32_t rotate：表示需要处理的旋转角度，支持角度0，90，180，270。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+使能gdc处理（gdc offline模式使用，运行前需要设置gdc对应cfg bin）。
+
+
+【示例代码】见 :ref:`示例代码 <gdc_sample1_code>` 。
+
+hb_vio_run_gdc_opt
+^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_run_gdc_opt(uint32_t pipeline_id, uint32_t gdc_id,
+hb_vio_buffer_t \* src_img_info,
+hb_vio_buffer_t \* dst_img_info,
+int32_t rotate);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+
+- [IN] uint32_t gdc_id：gdc硬件标识号，取值0或1（J6B只支持0）。
+
+
+- [IN] hb_vio_buffer_t \*src_img_info：需要处理gdc的buffer信息，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
+
+- [OUT] hb_vio_buffer_t \*dst_img_info：gdc处理完成的图片信息，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
+
+- [IN] int32_t rotate：表示需要处理的旋转角度，支持角度0，90，180，270。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+
+使能gdc进行处理（gdc offline模式使用，运行前需要设置gdc对应cfg bin，J6B只支持gdc id 0）。此API不推荐使用，可用hb_vio_run_gdc替换。
+
+
+【示例代码】见 :ref:`示例代码 <gdc_sample1_code>` 。
+
+差异点如下：
+
+.. code:: shell	
+
+	pthread_mutex_lock(&GdcTest_lock);
+	//ret = hb_vio_run_gdc(info->pipe_id, &buf, &dst_buf, context->need_gdc_process);
+	ret = hb_vio_run_gdc_opt(info->pipe_id, 0, &buf, &dst_buf, context->need_gdc_process);
+	pthread_mutex_unlock(&GdcTest_lock);
+	
+	
+
+hb_vio_run_gdc_adv
+^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_run_gdc_adv(uint32_t pipeline_id, uint32_t gdc_id, const
+gdc_config_t \*gdc_cfg,
+hb_vio_buffer_t \* src_img_info,
+hb_vio_buffer_t \* dst_img_info,
+int32_t rotate);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+
+- [IN] uint32_t gdc_id：gdc硬件标识号，取值0或1（J6B只支持0）。
+
+
+- [IN] const gdc_config_t \*gdc_cfg：用户自定义的gdc配置，layout json文件的输入输出不需要16bit对齐，但是这里需要保证输入和输出的宽的16bit对齐，数据结构参考 :ref:`gdc_config_t <gdc_config_t>` 。
+
+- [IN] hb_vio_buffer_t \*src_img_info：需要处理gdc的buffer信息，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
+
+- [OUT] hb_vio_buffer_t \*dst_img_info：gdc处理完成的图片信息，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
+
+- [IN] int32_t rotate：表示需要处理的旋转角度，支持角度0，90，180，270。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+
+使能gdc进行处理（gdc offline模式使用，并传入cfg bin 参数，J6B只支持gdc id 0）。
+
+
+【示例代码】
+
+.. code:: shell	
+
+	TEST_F(VpmGdcTest, gdc_process_adv)
+	{
+		vio_gtest_dbg("Test case VpmGdcTest gdc_process_adv.\n");
+		gdc_config_t gdc_user_cfg;
+		hb_vio_buffer_t src_buf;
+		hb_vio_buffer_t dst_buf;
+		uint32_t *cfg_buf = NULL;
+		uint64_t config_size = 0;
+		void *gdc_cfg_vaddr = NULL;
+
+		hb_mem_common_buf_t hb_common_buf;
+		int64_t alloc_flags = 0;
+
+		memset(&hb_common_buf, 0, sizeof(hb_mem_common_buf_t));
+
+		alloc_flags = HB_MEM_USAGE_PRIV_HEAP_2_RESERVED | HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN |
+				  HB_MEM_USAGE_CACHED;
+
+		vpm_test_context TestContext;
+		memset(&TestContext, 0x0, sizeof(vpm_test_context));
+		TestContext.run_time = 0;
+		TestContext.need_dump = 0;
+		TestContext.need_gdc_process = 0;
+		TestContext.need_pym_process = 0;
+		TestContext.loop_cnt = 10;
+		TestContext.gdc_id = 0;
+		TestContext.work_info.pipe_id = pipe_id;
+		TestContext.work_info.work_count = 0;
+		TestContext.work_info.data_type = HB_VIO_GDC_DATA;
+		context_info_check(&TestContext);
+
+		char src_input_file[80] = "/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv";
+		const char *src_pic = src_input_file;
+		if (TestContext.gdc_src_pic != NULL) {
+			src_pic = TestContext.gdc_src_pic;
+		}
+
+		char gdc_cfg_file[80] = "/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json";
+		const char *gdc_cfg = gdc_cfg_file;
+		if (TestContext.gdc_cfg != NULL) {
+			gdc_cfg = TestContext.gdc_cfg;
+		}
+
+		ASSERT_EQ(hb_vio_init(vio_cfg_file), 0);
+		ASSERT_EQ(hb_vio_start_pipeline(pipe_id), 0);
+
+		ASSERT_EQ(hb_vio_get_data(pipe_id, HB_VIO_GDC_FEEDBACK_SRC_DATA, &src_buf), 0);
+		int size = src_buf.img_addr.stride_size * src_buf.img_addr.height;
+
+		vio_gtest_info("gdc src buffer size = %d,src_buf.img_addr.addr[0] =%p,src_buf.img_addr.addr[1]=%p\n", size,
+				   src_buf.img_addr.addr[0], src_buf.img_addr.addr[1]);
+
+		read_yuv420_file(src_pic, src_buf.img_addr.addr[0], src_buf.img_addr.addr[1], size);
+
+		hb_mem_flush_buf_with_vaddr((uint64_t)src_buf.img_addr.addr[0], src_buf.img_info.size[0]);
+		hb_mem_flush_buf_with_vaddr((uint64_t)src_buf.img_addr.addr[1], src_buf.img_info.size[1]);
+
+		if (TestContext.need_dump) {
+			char file_name[100];
+			snprintf(file_name, sizeof(file_name), "./gdc_src_%d_%d_%d.yuv", src_buf.img_addr.width,
+				 src_buf.img_addr.height, TestContext.work_info.work_count);
+			dumpToFile2plane(file_name, src_buf.img_addr.addr[0], src_buf.img_addr.addr[1],
+					 src_buf.img_addr.width * src_buf.img_addr.height,
+					 src_buf.img_addr.width * src_buf.img_addr.height / 2);
+		}
+
+		gdc_cfg_bin_gen(gdc_cfg, NULL, (void **)&cfg_buf, &config_size);
+
+		if (TestContext.need_gdc_process == 0 || TestContext.need_gdc_process == 180) {
+			gdc_user_cfg.input_width = 1920;
+			gdc_user_cfg.input_height = 1080;
+			gdc_user_cfg.input_stride = 1920;
+			gdc_user_cfg.output_width = 1920;
+			gdc_user_cfg.output_height = 1080;
+			gdc_user_cfg.output_stride = 1920;
+		} else if (TestContext.need_gdc_process == 90 || TestContext.need_gdc_process == 270) {
+			gdc_user_cfg.input_width = 1920;
+			gdc_user_cfg.input_height = 1080;
+			gdc_user_cfg.input_stride = 1920;
+			gdc_user_cfg.output_width = 1080; //swap gdc output w & h and make sure width was 16 align
+			gdc_user_cfg.output_height = 1920;
+			gdc_user_cfg.output_stride = 1088;
+		} else {
+			vio_gtest_dbg("Wrong gdc rotate %d was set", TestContext.need_gdc_process);
+			ASSERT_EQ(1, 0);
+		}
+		gdc_user_cfg.div_width = 0;
+		gdc_user_cfg.div_height = 0;
+		gdc_user_cfg.sequential_mode = 0;
+		gdc_user_cfg.total_planes = 2;
+		gdc_user_cfg.config_size = config_size;
+
+		ASSERT_EQ(hb_mem_alloc_com_buf(config_size, alloc_flags, &hb_common_buf), 0);
+
+		gdc_cfg_vaddr = hb_common_buf.virt_addr;
+		gdc_user_cfg.config_addr = (uint64_t)hb_common_buf.virt_addr;
+
+		vio_gtest_info("pipe(%d) lmd Test gdc cfg fd %d vaddr 0x%lx paddr 0x%lx  size %u.\n", pipe_id, hb_common_buf.fd,
+			   (uintptr_t)gdc_cfg_vaddr, hb_common_buf.phys_addr, gdc_user_cfg.config_size);
+
+		ASSERT_NE(gdc_cfg_vaddr, (void *)NULL);
+		memcpy(gdc_cfg_vaddr, cfg_buf, config_size);
+
+		ASSERT_EQ(hb_mem_flush_buf_with_vaddr((uint64_t)hb_common_buf.virt_addr, config_size), 0);
+
+		while (TestContext.work_info.work_count < TestContext.loop_cnt) {
+			TestContext.work_info.work_count++;
+			ASSERT_EQ(hb_vio_run_gdc_adv(pipe_id, TestContext.gdc_id, &gdc_user_cfg, &src_buf, &dst_buf,
+							 TestContext.need_gdc_process),
+				  (int)0);
+
+			if (TestContext.need_dump) {
+				char file_name[100];
+				snprintf(file_name, sizeof(file_name), "./gdc_out_%d_%d_%d_pipe%d.yuv",
+					 dst_buf.img_addr.stride_size, dst_buf.img_addr.height,
+					 TestContext.work_info.work_count, pipe_id);
+				dumpToFile2plane(file_name, dst_buf.img_addr.addr[0], dst_buf.img_addr.addr[1],
+						 dst_buf.img_addr.stride_size * dst_buf.img_addr.height,
+						 dst_buf.img_addr.stride_size * dst_buf.img_addr.height / 2);
+			}
+			ASSERT_EQ(hb_vio_free_gdcbuf(pipe_id, &dst_buf), 0);
+		}
+		ASSERT_EQ(hb_vio_free_gdcbuf(pipe_id, &src_buf), 0);
+		hb_vio_free_gdc_cfg(cfg_buf);
+		hb_mem_free_buf_with_vaddr((uint64_t)gdc_cfg_vaddr);
+		ASSERT_EQ(hb_vio_stop_pipeline(pipe_id), 0);
+		ASSERT_EQ(hb_vio_deinit(), 0);
+	}
+
+
+
+hb_vio_free_gdcbuf
+^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_free_gdcbuf(uint32_t pipeline_id, hb_vio_buffer_t
+\*dst_img_info);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+- [IN] hb_vio_buffer_t \* dst_img_info：需要释放的gdc buffer信息，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+释放gdc模块的输出buffer。
+
+
+【示例代码】见 :ref:`示例代码 <gdc_sample1_code>` 。
+
+hb_vio_run_raw
+^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_run_raw(uint32_t pipeline_id,
+hb_vio_buffer_t \*feedback_src, int32_t timeout);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识；
+
+- [IN] hb_vio_buffer_t \* feedback_src：指向需要回灌buffer指针。数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` ；
+
+- [IN] int32_t timeout：
+
+  当timeout = -1时，非阻塞，可以连续灌多帧；
+
+  当timeout = 0时，一帧处理完之后再回灌下一帧，不能回灌的时候一直等；
+
+  当timeout > 0时，一帧处理完之后再回灌下一帧，等待timeout时间后返回，timeout是一帧处理的时间；
+
+  J6X系列timeout参数未使用。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+视频系统初始化后，通过hb_vio_get_data获取isp raw回灌地址并将外部RAW图像回灌到获取的地址中，使能isp对回灌数据进行处理。
+
+
+【示例代码】见 :ref:`参考代码 <isp_sample_code>`。
+
+hb_vio_pause_pipeline
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_pause_pipeline(uint32_t pipeline_id);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，表示要暂停视频数据的pipeline。
+
+【返回值】
+
+- 成功：正常为 HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+视频系统初始化后，暂停指定pipeline的视频数据输出，必须与api函数hb_vio_resume_pipeline成对调用，中间不能插入其他start stop相关的api函数。
+
+注：pipeline暂停输出数据，sysfs节点的fps统计数据也暂停更新，在连续两次cat查看且未更新才会清零。
+
+
+
+
+
+
+【示例代码】
+
+.. code:: c
+
+	int32_t hb_cam_test(void)
+	{
+		int32_t ret = 0, port = 0;
+		int32_t cam_index = 0;
+		char *cam_cfg_file = "/etc/cam/hb_j6dev.json";
+		char *vio_cfg_file = "./vpm_config.json";
+		ret = hb_vio_init(vio_cfg_file);
+		if(ret < 0){
+			printf("vio init fail\n");
+			return -1;
+		}	
+		ret = hb_cam_init(cam_index, cam_cfg_file);
+		if(ret < 0){
+			printf("cam init fail\n");
+			return -1;
+		}
+		ret = hb_vio_start_pipeline(port);
+		if(ret < 0){
+			printf("vio start fail, do cam deinit\n");
+			hb_cam_deinit(cam_index);
+			hb_vio_deinit();
+			return -1;
+		}
+		ret = hb_cam_start(port);
+		if(ret < 0){
+			printf("cam start fail, do cam deinit\n");
+			hb_cam_deinit(cam_index);
+			hb_vio_deinit();
+			return -1;
+		}
+		sleep(5);
+		ret = hb_vio_pause_pipeline(port);
+		if(ret < 0){
+			printf("hb_vio_pause_pipeline failed\n");
+			hb_cam_deinit(cam_index);
+			hb_vio_deinit();
+			return -1;
+		}
+		sleep(5);
+		ret = hb_vio_resume_pipeline(port);
+		if(ret < 0){
+			printf("hb_vio_resume_pipeline failed\n");
+			hb_cam_deinit(cam_index);
+			hb_vio_deinit();
+			return -1;
+		}
+		hb_cam_stop(port);
+		hb_vio_stop_pipeline(port);
+		hb_cam_deinit(cam_index);
+		hb_vio_deinit();
+	}
+
+hb_vio_resume_pipeline
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_resume_pipeline(uint32_t pipeline_id);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，表示要恢复视频数据的pipeline。
+
+【返回值】
+
+- 成功：正常为 HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+视频系统初始化后，恢复指定pipeline的视频数据输出，和hb_vio_pause_pipeline结合使用。
+
+
+
+
+
+
+
+【示例代码】
+
+.. code:: c
+
+	int32_t hb_cam_test(void)
+	{
+		int32_t ret = 0, port = 0;
+		int32_t cam_index = 0;
+		char *cam_cfg_file = "/etc/cam/hb_j6dev.json";
+		char *vio_cfg_file = "./vpm_config.json";
+		ret = hb_vio_init(vio_cfg_file);
+		if(ret < 0){
+			printf("vio init fail\n");
+			return -1;
+		}	
+		ret = hb_cam_init(cam_index, cam_cfg_file);
+		if(ret < 0){
+			printf("cam init fail\n");
+			return -1;
+		}
+		ret = hb_vio_start_pipeline(port);
+		if(ret < 0){
+			printf("vio start fail, do cam deinit\n");
+			hb_cam_deinit(cam_index);
+			hb_vio_deinit();
+			return -1;
+		}
+		ret = hb_cam_start(port);
+		if(ret < 0){
+			printf("cam start fail, do cam deinit\n");
+			hb_cam_deinit(cam_index);
+			hb_vio_deinit();
+			return -1;
+		}
+		sleep(5);
+		ret = hb_vio_pause_pipeline(port);
+		if(ret < 0) {
+			printf("hb_vio_pause_pipeline failed\n");
+		}
+		sleep(5);
+		ret = hb_vio_resume_pipeline(port);
+		if(ret < 0) {
+			printf("hb_vio_resume_pipeline failed\n");
+		}
+		hb_cam_stop(port);
+		hb_vio_stop_pipeline(port);
+		hb_cam_deinit(cam_index);
+		hb_vio_deinit();	
+	}
+
+
+
+hb_vio_run_gdc_adv_user
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_run_gdc_adv_user(uint32_t pipeline_id,
+uint32_t gdc_id,
+const gdc_config_t \*gdc_cfg,
+const hb_vio_buffer_t \* src_img_info,
+hb_vio_buffer_t \* dst_img_info,
+int32_t rotate);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+
+- [IN] uint32_t gdc_id：对应gdc模块id，取值0（J6B只支持0）。
+
+
+- [IN] const gdc_config_t \*gdc_cfg：用户自定义的gdc配置，layout json文件的输入输出不需要16bit对齐，但是这里需要保证输入和输出的宽的16bit对齐，数据结构参考 :ref:`gdc_config_t <gdc_config_t>` 。
+
+- [IN] hb_vio_buffer_t \*src_img_info：需要处理gdc的buffer信息，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
+
+- [IN] hb_vio_buffer_t \*dst_img_info：gdc处理完成的图片信息，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
+
+- [IN] int32_t rotate：表示需要处理的旋转角度，支持角度0，90，180，270，当设置了旋转90/270时，需要注意旋转后的输出参数即dst_img_info的设置宽高要和输入即src_img_info的宽高对调，且dst_img_info的宽也需要16bit对齐。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+
+使能gdc进行处理（gdc offline模式使用，并传入cfg bin 参数，J6B只支持gdc id 0），用户需要通过 hb_mem 相关接口或hb_vio_get_data对应
+
+HB_VIO_GDC_FEEDBACK_SRC_DATA获取需要处理数据写入地址src_img_info，通过
+hb_mem相关接口获取处理结果地址dst_img_info，gdc处理完成的结果会存入dst_img_info中。
+
+
+【示例代码】
+
+.. code:: shell
+      
+	TEST_F(VpmGdcTest, gdc_process_adv_user)
+	{
+		vio_gtest_info("Test case VpmGdcTest gdc_process_adv_user.\n");
+		gdc_config_t gdc_user_cfg;
+		hb_vio_buffer_t src_buf;
+		hb_vio_buffer_t dst_buf = { 0 };
+		uint32_t *cfg_buf = NULL;
+		uint64_t config_size = 0;
+		void *gdc_cfg_vaddr = NULL;
+
+		hb_mem_common_buf_t hb_common_buf;
+		int64_t alloc_flags = 0;
+		hb_mem_graphic_buf_t grap_buffer;
+
+		memset(&hb_common_buf, 0, sizeof(hb_mem_common_buf_t));
+		memset(&grap_buffer, 0, sizeof(hb_mem_graphic_buf_t));
+
+		alloc_flags = HB_MEM_USAGE_PRIV_HEAP_2_RESERVED | HB_MEM_USAGE_CPU_READ_OFTEN | HB_MEM_USAGE_CPU_WRITE_OFTEN |
+				  HB_MEM_USAGE_CACHED;
+
+		vpm_test_context TestContext;
+		memset(&TestContext, 0x0, sizeof(vpm_test_context));
+		TestContext.run_time = 0;
+		TestContext.need_dump = 0;
+		TestContext.need_gdc_process = 0;
+		TestContext.need_pym_process = 0;
+		TestContext.loop_cnt = 10;
+		TestContext.gdc_id = 0;
+		TestContext.work_info.pipe_id = pipe_id;
+		TestContext.gdc_src_pic = "/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv";
+		TestContext.gdc_cfg = "/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json";
+		TestContext.work_info.work_count = 0;
+		TestContext.work_info.data_type = HB_VIO_GDC_DATA;
+		context_info_check(&TestContext);
+
+		ASSERT_EQ(hb_vio_init(vio_cfg_file), 0);
+		ASSERT_EQ(hb_vio_start_pipeline(pipe_id), 0);
+		ASSERT_EQ(hb_vio_get_data(pipe_id, HB_VIO_GDC_FEEDBACK_SRC_DATA, &src_buf), 0);
+		int size = src_buf.img_addr.stride_size * src_buf.img_addr.height;
+
+		vio_gtest_info("gdc src buffer size = %d,src_buf.img_addr.addr[0] =%p,src_buf.img_addr.addr[1]=%p\n", size,
+				   src_buf.img_addr.addr[0], src_buf.img_addr.addr[1]);
+
+		read_yuv420_file(TestContext.gdc_src_pic, src_buf.img_addr.addr[0], src_buf.img_addr.addr[1], size);
+
+		gdc_cfg_bin_gen(TestContext.gdc_cfg, NULL, (void **)&cfg_buf, &config_size);
+
+		if (TestContext.need_gdc_process == 0 || TestContext.need_gdc_process == 180) {
+			gdc_user_cfg.input_width = 1920;
+			gdc_user_cfg.input_height = 1080;
+			gdc_user_cfg.input_stride = 1920;
+			gdc_user_cfg.output_width = 1920;
+			gdc_user_cfg.output_height = 1080;
+			gdc_user_cfg.output_stride = 1920;
+		} else if (TestContext.need_gdc_process == 90 || TestContext.need_gdc_process == 270) {
+			gdc_user_cfg.input_width = 1920;
+			gdc_user_cfg.input_height = 1080;
+			gdc_user_cfg.input_stride = 1920;
+			gdc_user_cfg.output_width = 1080; //swap gdc output w & h and make sure width was 16 align
+			gdc_user_cfg.output_height = 1920;
+			gdc_user_cfg.output_stride = 1088;
+		} else {
+			vio_gtest_dbg("Wrong gdc rotate %d was set", TestContext.need_gdc_process);
+			ASSERT_EQ(1, 0);
+		}
+		gdc_user_cfg.div_width = 0;
+		gdc_user_cfg.div_height = 0;
+		gdc_user_cfg.sequential_mode = 0;
+		gdc_user_cfg.total_planes = 2;
+		gdc_user_cfg.config_size = config_size;
+
+		memset(&hb_common_buf, 0, sizeof(hb_mem_common_buf_t));
+		ASSERT_EQ(hb_mem_alloc_com_buf(config_size, alloc_flags, &hb_common_buf), 0);
+
+		gdc_cfg_vaddr = hb_common_buf.virt_addr;
+		gdc_user_cfg.config_addr = (uint64_t)hb_common_buf.virt_addr;
+
+		vio_gtest_dbg("pipe(%d)Test gdc cfg fd %d vaddr 0x%x paddr 0x%lx  size %u.\n", pipe_id, hb_common_buf.fd,
+				  gdc_cfg_vaddr, gdc_user_cfg.config_addr, gdc_user_cfg.config_size);
+
+		ASSERT_NE(gdc_cfg_vaddr, (void *)NULL);
+		memcpy(gdc_cfg_vaddr, cfg_buf, config_size);
+
+		ASSERT_EQ(hb_mem_flush_buf_with_vaddr((uint64_t)hb_common_buf.virt_addr, config_size), 0);
+
+		alloc_flags = 0;
+		int32_t format = MEM_PIX_FMT_NV12;
+		int32_t width, height, stride;
+		width = gdc_user_cfg.output_width;
+		height = gdc_user_cfg.output_height;
+		stride = gdc_user_cfg.output_stride;
+
+		vpm_hb_mem_init();
+
+		alloc_flags = HB_MEM_USAGE_MAP_INITIALIZED | HB_MEM_USAGE_PRIV_HEAP_2_RESERVERD | HB_MEM_USAGE_CPU_READ_OFTEN |
+				  HB_MEM_USAGE_CPU_WRITE_OFTEN;
+		alloc_flags = alloc_flags | HB_MEM_USAGE_CACHED;
+
+		ASSERT_EQ(hb_mem_alloc_graph_buf(width, height, format, alloc_flags, stride, height, &grap_buffer), 0);
+
+		dst_buf.img_info.fd[0] = grap_buffer.fd[0];
+		dst_buf.img_info.fd[1] = grap_buffer.fd[1];
+		dst_buf.img_info.planeCount = grap_buffer.plane_cnt;
+		dst_buf.img_info.pipeline_id = 0;
+		dst_buf.img_addr.width = width;
+		dst_buf.img_addr.stride_size = stride;
+		dst_buf.img_addr.height = height;
+		dst_buf.img_addr.addr[0] = (char *)grap_buffer.virt_addr[0];
+		dst_buf.img_addr.paddr[0] = grap_buffer.phys_addr[0];
+		dst_buf.img_info.size[0] = grap_buffer.size[0];
+		dst_buf.img_addr.addr[1] = (char *)grap_buffer.virt_addr[1];
+		dst_buf.img_addr.paddr[1] = grap_buffer.phys_addr[1];
+		dst_buf.img_info.size[1] = grap_buffer.size[1];
+
+		vio_gtest_info("dst graph buffer wxh=%dx%d,fd:%d,%d,size =%d,%d,addr=%p,%p,paddr=%lx,%lx,\n", width, height,
+				   dst_buf.img_info.fd[0], dst_buf.img_info.fd[1], dst_buf.img_info.size[0],
+				   dst_buf.img_info.size[1], dst_buf.img_addr.addr[0], dst_buf.img_addr.addr[1],
+				   dst_buf.img_addr.paddr[0], dst_buf.img_addr.paddr[1]);
+
+		while (TestContext.work_info.work_count < TestContext.loop_cnt) {
+			TestContext.work_info.work_count++;
+			ASSERT_EQ(hb_vio_run_gdc_adv_user(pipe_id, TestContext.gdc_id, &gdc_user_cfg, &src_buf, &dst_buf,
+							  TestContext.need_gdc_process),
+				  (int)0);
+
+			if (TestContext.need_dump) {
+				char file_name[100];
+				snprintf(file_name, sizeof(file_name), "./gdc_out_%d_%d_%d.yuv", dst_buf.img_addr.width,
+					 dst_buf.img_addr.height, TestContext.work_info.work_count);
+				dumpToFile2plane(file_name, dst_buf.img_addr.addr[0], dst_buf.img_addr.addr[1],
+						 dst_buf.img_addr.width * dst_buf.img_addr.height,
+						 dst_buf.img_addr.width * dst_buf.img_addr.height / 2);
+			}
+		}
+		ASSERT_EQ(hb_vio_free_gdcbuf(pipe_id, &src_buf), 0);
+		hb_vio_free_gdc_cfg(cfg_buf);
+		hb_mem_free_buf_with_vaddr((uint64_t)gdc_cfg_vaddr);
+
+		hb_mem_free_buf(grap_buffer.fd[0]);
+		vpm_hb_mem_deinit();
+
+		ASSERT_EQ(hb_vio_stop_pipeline(pipe_id), 0);
+		ASSERT_EQ(hb_vio_deinit(), 0);
+	}
+	  
+hb_vio_raw_dump
+^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_raw_dump(uint32_t pipeline_id, hb_vio_buffer_t \*raw_img, hb_vio_buffer_t \*yuv);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，表示要设置的软件数据通路，需要是已经初始化并使能的通路。
+
+- [IN] hb_vio_buffer_t \* raw_img：buffer信息，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
+
+- [IN] hb_vio_buffer_t \* yuv：buffer信息，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+ 此功能暂时未开发，只有接口。
+
+
+【示例代码】无。
+
+
+hb_vio_raw_feedback
+^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_vio_raw_feedback(uint32_t pipeline_id, hb_vio_buffer_t \*feedback_src, hb_vio_buffer_t \*isp_dst_yuv);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，表示要设置的软件数据通路，需要是已经初始化并使能的通路。
+
+- [IN] hb_vio_buffer_t \* feedback_src：buffer信息。数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
+
+- [IN] hb_vio_buffer_t \* isp_dst_yuv：buffer信息。数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
+
+【返回值】
+
+- 成功：正常为HB_VIO_NO_ERR 0。
+
+- 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
+
+【功能描述】
+
+ 此功能暂时未开发，只有接口。
+
+
+【示例代码】无。
+
+ 
+Cam 应用处理接口
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. _hb_cam_init1:
+
+hb_cam_init
+^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_init(uint32_t cfg_index, const char \*cfg_file);
+
+【参数描述】
+
+- [IN] uint32_t cfg_index：设置为0，其它数值暂不支持，兼容J5。
+
+- [IN] const char \*cfg_file：表示json配置文件的路径。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+初始化cam模块中的sensor & mipi rx（mipi tx）。该API非线程安全，用户多线程调用需要加锁保护。
+
+
+
+.. _hb_cam_init:
+
+【示例代码】
+
+.. code:: shell
+
+	int32_t ret = 0, port = 0;
+	int32_t cam_index = 0;
+	int32_t fps = 0;
+	int32_t enable = 0;
+	CAM_DATA_TYPE_E cim_type = HB_VIO_CIM_RAW_DATA;
+	void *pget;
+	char *cam_cfg_file = "/etc/cam/hb_j6dev.json";
+	char *vio_cfg_file = "./vpm_config.json";
+	ret = hb_vio_init(vio_cfg_file);
+	if(ret < 0){
+		printf("vio init fail\n");
+		return -1;
+	}	
+	ret = hb_cam_init(cam_index, cam_cfg_file);
+	if(ret < 0){
+		printf("cam init fail\n");
+		return -1;
+	}
+	ret = hb_cam_get_fps(port, &fps);
+	if(ret < 0){
+		printf("cam get fps fail\n");
+		hb_cam_deinit(cam_index);
+		return -1;
+	}
+	ret = hb_cam_bypass_enable(port, enable);
+	if(ret < 0){
+		printf("cam set bypass control fail\n");
+		hb_cam_deinit(cam_index);
+		return -1;
+	}
+	
+	ret = hb_vio_start_pipeline(port);
+	if(ret < 0){
+		printf("vio start fail, do cam deinit\n");
+		hb_cam_deinit(cam_index);
+		hb_vio_deinit();
+		return -1;
+	}
+	ret = hb_cam_start(port);
+	if(ret < 0){
+		printf("cam start fail, do cam deinit\n");
+		hb_cam_deinit(cam_index);
+		hb_vio_deinit();
+		return -1;
+	}
+	ret = hb_cam_get_data(port, cim_type, pget);
+	if (ret < 0) {
+	  printf("cam get data fail\n");
+	  hb_cam_deinit(cam_index);
+	  return -1;
+	}
+	ret = hb_cam_free_data(port, cim_type, pget);
+	if (ret < 0) {
+		printf("cam free data fail\n");
+		hb_cam_deinit(cam_index);
+		return -1;
+	}
+
+	ret = hb_cam_reset(port);
+	if(ret < 0){
+		printf("hb cam reset fail, do cam deinit\n");
+		hb_cam_stop(port);
+		hb_cam_deinit(cam_index);
+		return -1;
+	}
+	hb_cam_stop(port);
+	hb_vio_stop_pipeline(port);
+	hb_cam_deinit(cam_index);
+	hb_vio_deinit();
+
+hb_cam_deinit
+^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_deinit(uint32_t cfg_index);
+
+【参数描述】
+
+- [IN] uint32_t cfg_index：对应cam init中的cfg_index，表示需要释放的cam配置，设置为0，其它数值暂不支持。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+释放camera模块资源，和hb_cam_init对应。该API非线程安全，用户多线程调用需要加锁保护。
+
+
+
+
+
+
+
+【示例代码】请参见hb_cam_init的 :ref:`示例代码 <hb_cam_init>` 。
+
+hb_cam_start
+^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_start(uint32_t port);
+
+【参数描述】
+
+- [IN] uint32_t port：表示需要打开哪一路sensor，port和对应配置文件port_*对应，取值范围0到23。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+启动sensor数据流。
+
+
+
+
+
+
+
+【示例代码】请参见hb_cam_init的 :ref:`示例代码 <hb_cam_init>` 。
+
+hb_cam_stop
+^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_stop(uint32_t port);
+
+【参数描述】
+
+- [IN] uint32_t port：表示需要关闭的sensor，port和对应配置文件port_*对应，取值范围0到23。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+关闭sensor数据流。
+
+
+
+
+
+
+
+【示例代码】请参见hb_cam_init的 :ref:`示例代码 <hb_cam_init>` 。
+
+hb_cam_start_all
+^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_start_all(void);
+
+【参数描述】
+
+- 无。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+ 此功能暂时未开发，只有接口。
+
+【示例代码】无。
+
+hb_cam_stop_all
+^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_stop_all(void);
+
+【参数描述】
+
+- 无。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+ 此功能暂时未开发，只有接口。
+
+【示例代码】无。
+
+hb_cam_reset
+^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_reset(uint32_t port);
+
+【参数描述】
+
+- [IN] uint32_t port：表示需要复位的camera，port和对应配置文件port*对应，取值范围0到23。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+如果解串器有控制复位的GPIO pin，可通过此api进行camera复位。
+
+
+
+
+
+
+
+【示例代码】请参见hb_cam_init的 :ref:`示例代码 <hb_cam_init>` 。
+
+hb_cam_power_on
+^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_power_on(uint32_t port);
+
+【参数描述】
+
+- [IN] uint32_t port：表示需要上电的camera，port和对应配置文件port*对应，取值范围0到23。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+camera的上电，目前J6X上sensor没有gpio管脚控制上下电。
+
+ 此功能暂时未开发，只有接口。
+
+【示例代码】无。
+
+hb_cam_power_off
+^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_power_off(uint32_t port);
+
+【参数描述】
+
+- [IN] uint32_t port：表示需要下电的camera，port和对应配置文件port*对应，取值范围0到23。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+camera的下电，目前J6X上sensor没有gpio管脚控制上下电。
+
+ 此功能暂时未开发，只有接口。
+
+【示例代码】无。
+
+hb_cam_get_fps
+^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_get_fps(uint32_t port, uint32_t \*fps);
+
+【参数描述】
+
+- [IN] uint32_t port：表示哪一路sensor，和配置文件中设置的port相对应，取值范围0到23。
+
+- [OUT] unit32_t \*fps：取得帧率值的存储地址。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+ 此功能暂时未开发，只有接口。
+
+
+
+【示例代码】无。
+
+hb_cam_get_data
+^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_get_data(uint32_t port, CAM_DATA_TYPE_E data_type, void\*
+data);
+
+【参数描述】
+
+- [IN] uint32_t port：表示哪一路sensor，和配置文件中设置的port相对应，取值范围0到23。
+
+- [IN] CAM_DATA_TYPE_E data_type：设置需要获取的info type。
+
+- [OUT] void\* data：输出对应type的结果。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+获取对应port的cim的数据。
+
+Type 说明：
+
+HB_CAM_RAW_DATA：获取cam raw数据（raw sensor）；
+
+HB_CAM_YUV_DATA：获取cam yuv数据（yuv sensor）；
+
+HB_CAM_EMB_DATA：获取原始EMB数据；
+
+HB_CAM_EMB_INFO：获取解析后的EMB数据；
+
+HB_CAM_ROI_DATA：获取raw数据的roi数据。
+
+
+
+
+
+
+
+【示例代码】请参见hb_cam_init的 :ref:`示例代码 <hb_cam_init>` 。
+
+hb_cam_free_data
+^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_free_data (uint32_t port, CAM_DATA_TYPE_E data_type,
+void\* data);
+
+【参数描述】
+
+- [IN] uint32_t port：表示哪一路sensor，和配置文件中设置的port 相对应，取值范围0到23。
+
+- [IN] CAM_DATA_TYPE_E data_type：设置需要free的info type，和hb_cam_get_data 对应使用。
+
+- [IN] void\* data：对应的数据，和hb_cam_get_data 对应使用。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+释放对应hb_cam_get_data 的结果。
+
+
+
+【示例代码】请参见hb_cam_init的 :ref:`示例代码 <hb_cam_init>` 。
+
+
+
+hb_cam_dynamic_switch
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_dynamic_switch(uint32_t port, uint32_t fps, uint32_t
+resolution);
+
+【参数描述】
+
+- [IN] uint32_t port：表示要操作的sensor，port和对应配置文件port_*对应，取值范围0到23。
+
+- [IN] uint32_t fps：待切换的目标帧率配置，0表示使用默认帧率，取值范围1到480。
+
+- [IN] uint32_t resolution：待切换的目标分辨率配置，0表示使用默认分辨率，取值范围1到3840。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+ 此功能暂时未开发，只有接口。
+
+【示例代码】无。
+
+hb_cam_dynamic_switch_fps
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_dynamic_switch_fps(uint32_t port, uint32_t fps);
+
+【参数描述】
+
+- [IN] uint32_t port：表示要访问的sensor，port和对应配置文件port_*对应，取值范围0到23。
+
+- [IN] uint32_t fps：表示要切换的帧率，取值范围1到480。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+ 此功能移除，暂不支持，只有接口。
+
+【示例代码】无 。
+
+hb_cam_dynamic_switch_mode
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_dynamic_switch_mode(uint32_t port, uint32_t mode);
+
+【参数描述】
+
+- [IN] uint32_t port：表示要访问的sensor，port和对应配置文件port_*对应，取值范围0到23。
+
+- [IN] uint32_t mode：表示要切换的模式。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+sensor工作模式切换。
+
+ 此功能暂时未开发，只有接口。
+
+【示例代码】无。
+
+hb_cam_set_mclk
+^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_set_mclk(uint32_t entry_num, uint32_t mclk);
+
+【参数描述】
+
+- [IN] uint32_t entry_num：表示对应的mipi_host。
+
+- [IN] uint32_t mclk：mclk值，单位Hz。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+ 此功能暂时未开发，只有接口。
+
+【示例代码】无。
+
+hb_cam_enable_mclk
+^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_enable_mclk(uint32_t entry_num);
+
+【参数描述】
+
+- [IN] uint32_t entry_num：表示对应的mipi_host。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+ 此功能暂时未开发，只有接口。
+
+
+【示例代码】无。
+
+hb_cam_disable_mclk
+^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_disable_mclk(uint32_t entry_num);
+
+【参数描述】
+
+- [IN] uint32_t entry_num：表示对应的mipi_host。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+ 此功能暂时未开发，只有接口。
+
+
+【示例代码】无。
+
+
+hb_cam_i2c_read
+^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_i2c_read(uint32_t port, uint32_t reg_addr);
+
+【参数描述】
+
+- [IN] uint32_t port：表示要访问的sensor，port和对应配置文件port_*对应，取值范围0到23。
+
+- [IN] uint32_t reg_addr：表示要读取的寄存器地址，取值范围由sensor决定，一般长度是16bit（65535），超过会报错。
+
+【返回值】
+
+- 成功：正常为读取的值。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+通过i2c访问sensor。
+
+
+.. _hb_cam_i2c_read:
+
+【示例代码】
+
+.. code:: shell
+
+	int32_t ret = 0, port = 0;
+	int32_t cam_index = 0, value;
+	char read_buffer[4] = {0};
+	char buffer = {0x36, 0x37, 0x38, 0x39};
+	uint32_t size = 4;
+	char *cam_cfg_file = "/etc/cam/hb_j6dev.json";
+	char *vio_cfg_file = "./vpm_config.json";
+	ret = hb_vio_init(vio_cfg_file);
+	if(ret < 0){
+		printf("vio init fail\n");
+		return -1;
+	}	
+	ret = hb_cam_init(cam_index, cam_cfg_file);
+	if(ret < 0){
+		printf("cam init fail\n");
+		return -1;
+	}
+	ret = hb_vio_start_pipeline(port);
+	if(ret < 0){
+		printf("vio start fail, do cam deinit\n");
+		hb_cam_deinit(cam_index);
+		hb_vio_deinit();
+		return -1;
+	}
+	ret = hb_cam_start(port);
+	if(ret < 0){
+		printf("cam start fail, do cam deinit\n");
+		hb_cam_deinit(cam_index);
+		hb_vio_deinit();
+		return -1;
+	}
+	value = hb_cam_i2c_read(port, 0x3018);
+	if(value < 0){
+		printf("hb_cam_i2c_read fail, do cam deinit\n");
+		hb_cam_stop(port);
+		hb_cam_deinit(cam_index);
+		return -1;
+	}
+	hb_cam_stop(port);
+	hb_vio_stop_pipeline(port);
+	hb_cam_deinit(cam_index);
+	hb_vio_deinit();
+
+hb_cam_i2c_read_byte
+^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_i2c_read_byte(uint32_t port, uint32_t reg_addr);
+
+【参数描述】
+
+- [IN] uint32_t port：表示需要访问的sensor，port和对应配置文件port_*对应，取值范围0到23。
+
+- [IN] uint32_t reg_addr：表示读取的寄存器地址，取值范围由sensor决定，一般长度是16bit（65535），超过会报错。
+
+【返回值】
+
+- 成功：正常为读取的值。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+ 此功能暂时未开发，只有接口。
+
+
+【示例代码】无。
+
+hb_cam_i2c_write
+^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_i2c_write(uint32_t port, uint32_t reg_addr, uint16_t
+value);
+
+【参数描述】
+
+- [IN] uint32_t port：表示要访问的sensor，port和对应配置文件port_*对应，取值范围0到23。
+
+- [IN] uint32_t reg_addr：表示写入的寄存器地址，取值范围0到4294967295。
+
+- [IN] uint16_t value：表示写入的值，取值范围0到65536。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+
+
+【功能描述】
+
+通过I2C写单字节数据到sensor寄存器。
+
+
+
+
+【示例代码】
+
+.. code:: shell
+
+	#include "hb_vio_interface.h"
+	#include "hb_vpm_data_info.h"
+	#include "hb_camera_interface.h"
+
+	int32_t main() {
+		int32_t ret;
+		int32_t pipe_id = 0;
+		char reg_buffer;
+		uint32_t reg_addr;
+
+		ret = hb_vio_init(vio_cfg_file);
+		if (ret < 0) {
+			return ret;
+		}
+		ret = hb_cam_init(0, cam_cfg_file);
+		if (ret < 0) {
+			return ret;
+		}
+		ret = hb_vio_start_pipeline(pipe_id);
+		if (ret < 0) {
+			return ret;
+		}
+		reg_addr = 0x3501;
+		ret = hb_cam_i2c_write(0, reg_addr，reg_buffer);
+		if (ret < 0) {
+			return ret;
+		}
+		printf("read sensor addr %x: %d\n", reg_addr, reg_buffer)；
+		(void)hb_vio_stop_pipeline(pipe_id);
+		(void)hb_cam_deinit(0);
+		(void)hb_vio_deinit();
+	}
+
+
+hb_cam_i2c_write_byte
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_i2c_write_byte(uint32_t port, uint32_t reg_addr, uint16_t
+value);
+
+【参数描述】
+
+- [IN] uint32_t port：表示要访问的sensor，port和对应配置文件port_*对应，取值范围0到23。
+
+- [IN] uint32_t reg_addr：表示写入的寄存器地址，取值范围0到4294967295。
+
+- [IN] uint16_t value：表示写入的值，取值范围0到65536。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+ 此功能暂时未开发，只有接口。
+
+【示例代码】无。
+
+hb_cam_i2c_block_write
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_i2c_block_write(uint32_t port, uint32_t subdev, uint32_t
+reg_addr, char \*buffer, uint32_t size);
+
+【参数描述】
+
+- [IN] uint32_t port：表示要访问的sensor，port和对应配置文件port_*对应，取值范围0到23。
+
+- [IN] uint32_t subdev：指访问设备类型，目前支持sensor、外置isp、sensor内部eeprom或IMU，取值范围0到1。
+
+- [IN] uint32_t reg_addr：表示需要操作的寄存器地址，取值范围0到4294967295。
+
+- [IN] char \*buffer：写入的值。
+
+- [IN] uint32_t size：写入的数据长度，取值范围1到4294967295。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+
+
+对指定的port的sensor的寄存器或者eeprom设备的寄存器进行连续写操作。
+
+
+
+【示例代码】
+
+.. code:: shell
+
+	#include "hb_vio_interface.h"
+	#include "hb_vpm_data_info.h"
+	#include "hb_camera_interface.h"
+	int32_t main() {
+		int32_t ret;
+		int32_t pipe_id = 0;
+		uint32_t reg_addr;
+		char reg_buffer[2];
+
+		reg_addr = 0x3501;
+		reg_buffer[0] = 0x01;
+		reg_buffer[1] = 0x23;
+		ret = hb_vio_init(vio_cfg_file);
+		if (ret < 0) {
+			return ret;
+		}
+		ret = hb_cam_init(0, cam_cfg_file);
+		if (ret < 0) {
+			return ret;
+		}
+		ret = hb_vio_start_pipeline(pipe_id);
+		if (ret < 0) {
+			return ret;
+		}
+		ret = hb_cam_i2c_block_write(0, 0, reg_addr, reg_buffer, 2);
+		if (ret < 0) {
+			return ret;
+		}
+		(void)hb_vio_stop_pipeline(pipe_id);
+		(void)hb_cam_deinit(0);
+		(void)hb_vio_deinit();
+	}
+
+
+hb_cam_i2c_block_read
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_i2c_block_read(uint32_t port, uint32_t subdev, uint32_t
+reg_addr, char \*buffer, uint32_t size);
+
+【参数描述】
+
+- [IN] uint32_t port：表要访问的sensor，port和对应配置文件port_*对应，取值范围0到23。
+
+- [IN] uint32_t subdev：指访问设备类型，目前支持sensor、外置isp、sensor内部eeprom或IMU，取值范围0到1。
+
+- [IN] uint32_t reg_addr：表示需要读取的寄存器地址，取值范围0到4294967295。
+
+- [OUT] char \*buffer：读取的值。
+
+- [IN] uint32_t size：读取的数据长度，取值范围1到4294967295。
+
+【返回值】
+
+- 成功：正常为读取的值。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+
+对指定port的sensor的寄存器或者eeprom的寄存器进行连续读操作。
+
+
+
+【示例代码】
+
+.. code:: shell
+
+	#include "hb_vio_interface.h"
+	#include "hb_vpm_data_info.h"
+	#include "hb_camera_interface.h"
+
+	int32_t main() {
+		int32_t ret;
+		int32_t pipe_id = 0;
+		char reg_buffer[2];
+		uint32_t reg_addr;
+
+		ret = hb_vio_init(vio_cfg_file);
+		if (ret < 0) {
+			return ret;
+		}
+		ret = hb_cam_init(0, cam_cfg_file);
+		if (ret < 0) {
+			return ret;
+		}
+		ret = hb_vio_start_pipeline(pipe_id);
+		if (ret < 0) {
+			return ret;
+		}
+		//sensor
+		reg_addr = 0x3501;
+		ret = hb_cam_i2c_block_read(0, 0, reg_addr, reg_buffer, 2);
+		if (ret < 0) {
+			return ret;
+		}
+		printf("block read sensor addr %x: %d %d\n", reg_addr, reg_buffer[0], reg_buffer[1]);
+		//e2prom
+		reg_addr = 0x0018;
+		ret = hb_cam_i2c_block_read(0, 1, reg_addr, reg_buffer, 2);
+		if (ret < 0) {
+			return ret;
+		}
+		printf("block read e2prom addr %x: %d %d\n", reg_addr, reg_buffer[0], reg_buffer[1]);
+		(void)hb_vio_stop_pipeline(pipe_id);
+		(void)hb_cam_deinit(0);
+		(void)hb_vio_deinit();
+	}
+
+
+hb_cam_ipi_reset
+^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_ipi_reset(uint32_t entry_num, uint32_t ipi_index,
+uint32_t enable);
+
+【参数描述】
+
+- [IN] uint32_t entry_num：mipi host索引，有效值： 0~3。
+
+- [IN] uint32_t ipi_index：mipi host内ipi索引，有效值：0~3。
+
+- [IN] uint32_t enable：ipi开关状态：0-关，1-开。
+
+【返回值】
+
+- 成功：正常为读取的值。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+ 此功能暂时未开发，只有接口。
+
+【示例代码】无。
+
+hb_cam_get_stat_info
+^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_get_stat_info(uint32_t port, struct vio_statinfo \*statinfo);
+
+【参数描述】
+
+- [IN] uint32_t port：表示要操作的sensor，port和对应配置文件port_*对应。
+
+- [OUT] vio_statinfo \*statinfo：帧信息地址。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+ 此功能暂时未开发，只有接口。
+
+【示例代码】无。
+
+
+hb_cam_set_fps_ctrl
+^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_set_fps_ctrl(uint32_t port, uint32_t skip_frame, uint32_t
+in_fps, uint32_t out_fps);
+
+【参数描述】
+
+- [IN] uint32_t port：表示要操作的sensor，port和对应配置文件port_*对应，取值范围0到23。
+
+- [IN] uint32_t skip_frame：1表示使能跳帧，0表示不跳帧，取值范围0到1。
+
+- [IN] uint32_t in_fps：和out_fps配合使用，举例：in_fps等于30，out_fps等于15；表示30帧中跳帧15帧，取值范围1到480。
+
+- [IN] uint32_t out_fps：和in_fps配合使用，取值范围1到480。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+sensor的跳帧设置。
+
+注意：高帧率切换到低帧率时，有概率出现预期内断流诊断上报，可忽略。
+
+【示例代码】
+
+.. code:: shell
+
+	int32_t hb_cam_test(void)
+	{
+		int32_t ret = 0, port = 0;
+		int32_t cam_index = 0;
+		char *cam_cfg_file = "/etc/cam/hb_j6dev.json";
+		char *vio_cfg_file = "./vpm_config.json";
+		ret = hb_vio_init(vio_cfg_file);
+		if(ret < 0){
+			printf("vio init fail\n");
+			return -1;
+		}	
+		ret = hb_cam_init(cam_index, cam_cfg_file);
+		if(ret < 0){
+			printf("cam init fail\n");
+			return -1;
+		}
+		ret = hb_vio_start_pipeline(port);
+		if(ret < 0){
+			printf("vio start fail, do cam deinit\n");
+			hb_cam_deinit(cam_index);
+			hb_vio_deinit();
+			return -1;
+		}
+		ret = hb_cam_start(port);
+		if(ret < 0){
+			printf("cam start fail, do cam deinit\n");
+			hb_cam_deinit(cam_index);
+			hb_vio_deinit();
+			return -1;
+		}
+		ret = hb_cam_set_fps_ctrl(port, 1, 30, 15);
+		if(ret < 0){
+			printf("cam set event callback fail\n");
+			hb_cam_deinit(cam_index);
+			return -1;
+		}
+		hb_cam_stop(port);
+		hb_vio_stop_pipeline(port);
+		hb_cam_deinit(cam_index);
+		hb_vio_deinit();
+
+	}
+
+
+hb_cam_parse_embed_data
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_parse_embed_data(uint32_t port, char \*embed_raw, struct embed_data_info_s \*embed_info);
+
+【参数描述】
+
+- [IN] uint32_t port：表示要操作的sensor，port和对应配置文件port_*对应，取值范围0到23。
+
+- [IN] char \*embed_raw：待解析的数据。
+
+- [OUT] struct embed_data_info_s \*embed_info：解析好的数据信息。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+获取sensor信息曝光参数等。
+
+
+【示例代码】
+
+.. code:: shell
+	
+	int32_t hb_cam_test(void)
+	{
+		int32_t ret = 0, port = 0;
+		int32_t cam_index = 0;
+		char *cam_cfg_file = "/etc/cam/hb_j6dev.json";
+		struct embed_data_info_s emb_info;
+		char emb_raw[600] = {
+		0x4c, 0x02, 0x10, 0x00, 0xa6, 0xfe, 0xc0, 0xb9, 0x23, 0x06, 0x01, 0x11, 0x08, 0x30, 0x62, 0x10, 0x17,
+		0x16, 0x69, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xec, 0x04, 0x00, 0xec,
+		0x04, 0x00, 0x06, 0x0f, 0x0b, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x15, 0x07, 0x0f, 0x07, 0x00, 0x00, 0x00, 0x00, 0x00, 0xe0, 0x01, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x00, 0x10, 0x00, 0xff, 0xff, 0x04, 0x00, 0xff, 0xff, 0xa0, 0x0a, 0xf0, 0x00, 0xa0,
+		0x00, 0x00, 0x00, 0xe5, 0x0c, 0x1c, 0x07, 0x59, 0x04, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0xec, 0x04,
+		0x00, 0xec, 0x04, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xcc, 0xfa, 0x94, 0x03, 0x00, 0x00, 0x00,
+		0x00, 0xf9, 0x00, 0x0a, 0x00, 0x0b, 0x01, 0x2a, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x00, 0x04, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00,
+		0x01, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1c, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x40, 0x00, 0xd0, 0x07, 0x00, 0x00, 0x10, 0x05, 0x00, 0x00, 0x00, 0x00, 0x80, 0x07, 0x00,
+		0x06, 0x80, 0x07, 0x00, 0x05, 0x00, 0x00, 0x00, 0x00, 0x37, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00,
+		0xca, 0x08, 0x00, 0x00, 0x78, 0x05, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x11,
+		0x00, 0x00, 0x00, 0x21, 0x60, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x03, 0x00,
+		0x27, 0x30, 0x10, 0x00, 0x00, 0x00, 0xe4, 0x00, 0x00, 0x00, 0x22, 0x02, 0x00, 0x01, 0x00, 0x01, 0x0f,
+		0x02, 0x01, 0xf0, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x01, 0x00, 0x10, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0xcb, 0xff, 0xe5, 0xff,
+		0xf2, 0xff, 0xe6, 0xff, 0xd9, 0xff, 0xd8, 0xff, 0xe0, 0xff, 0xe0, 0xff, 0x57, 0xfd, 0x64, 0xfd, 0x58,
+		0xfd, 0x51, 0xfd, 0xd1, 0xff, 0xd6, 0xff, 0xce, 0xff, 0xca, 0xff, 0x4a, 0x01, 0x49, 0x01, 0x49, 0x01,
+		0x51, 0x01, 0x29, 0x00, 0x2a, 0x00, 0x23, 0x00, 0x23, 0x00, 0xad, 0x02, 0xa0, 0x02, 0xac, 0x02, 0xb4,
+		0x02, 0x58, 0x00, 0x52, 0x00, 0x56, 0x00, 0x5c, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0xc1, 0x72, 0x03, 0xf6, 0x71, 0x03, 0x59, 0x71, 0x03, 0x5e, 0x73, 0x03, 0xda, 0x9c, 0x01, 0x51, 0xa2,
+		0x01, 0x86, 0xa2, 0x01, 0x67, 0x9f, 0x01, 0x1e, 0x69, 0x19, 0x00, 0x00, 0x00, 0x00, 0x00, 0xdd, 0xa3,
+		0x17, 0x00, 0x00, 0x00, 0x00, 0x00, 0x5f, 0xc7, 0x17, 0x00, 0x00, 0x00, 0x00, 0x00, 0x6e, 0xb3, 0x16,
+		0x00, 0x00, 0x00, 0x00, 0x00, 0x60, 0x38, 0x53, 0x38, 0x49, 0x38, 0x6a, 0x38, 0xfd, 0x1e, 0x66, 0x1f,
+		0x6a, 0x1f, 0x2e, 0x1f, 0xa6, 0x44, 0x1f, 0xe9, 0x16, 0x1d, 0x9b, 0x42, 0x1d, 0x0e, 0xef, 0x1b, 0x00,
+		0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x1c, 0x00, 0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x00, 0x3d, 0x00, 0x0f, 0x07, 0x07, 0x03, 0x3b, 0x2c, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
+		0x00, 0x9d, 0x84, 0xed, 0x38
+		};
+		char *vio_cfg_file = "./vpm_config.json";
+		ret = hb_vio_init(vio_cfg_file);
+		if(ret < 0){
+			printf("vio init fail\n");
+			return -1;
+		}	
+		ret = hb_cam_init(cam_index, cam_cfg_file);
+		if(ret < 0){
+			printf("cam init fail\n");
+			return -1;
+		}
+		ret = hb_vio_start_pipeline(port);
+		if(ret < 0){
+			printf("vio start fail, do cam deinit\n");
+			hb_cam_deinit(cam_index);
+			hb_vio_deinit();
+			return -1;
+		}
+		ret = hb_cam_start(port);
+		if(ret < 0){
+			printf("cam start fail, do cam deinit\n");
+			hb_cam_deinit(cam_index);
+			hb_vio_deinit();
+			return -1;
+		}
+		ret = hb_cam_parse_embed_data(0, emb_raw, &emb_info);
+		if(ret < 0){
+			printf("hb_cam_parse_embed_data fail\n");
+			hb_cam_stop(port);
+			hb_cam_deinit(cam_index);
+			return -1;
+		}
+		hb_cam_stop(port);
+		hb_vio_stop_pipeline(port);
+		hb_cam_deinit(cam_index);
+		hb_vio_deinit();
+
+	}
+
+.. _hb_cam_set_event_callback:
+
+hb_cam_set_event_callback
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_set_event_callback(uint32_t port,
+void (* \event_callback) \(cam_event_t* \fault_info));
+
+【参数描述】
+
+- [IN] uint32_t port：表示要操作的sensor，port和对应配置文件port_*对应，取值范围0到23。
+
+- [IN] void (* \event_callback)(cam_event_t* \fault_info)：处理函数。
+
+【返回值】
+
+- 成功：正常为HB_OK 0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+添加hb_cam_set_event_callback接口，用于注册获取sensor/serdes diag信息的handler。
+
+
+【示例代码】
+
+.. code:: shell
+
+
+	void listen_event_callback(cam_event_t* fault_info)
+	{
+		vin_info("port%d, status %d, event_id 0x%x, module_id 0x%x, event_type %d\n",
+			fault_info->port,
+			fault_info->status,
+			fault_info->event_id,
+			fault_info->module_id,
+			fault_info->event_type);
+	}
+	int32_t hb_cam_test(void)
+	{
+		int32_t ret = 0, port = 0;
+		int32_t cam_index = 0;
+		char *cam_cfg_file = "/etc/cam/hb_j6dev.json";
+		char *vio_cfg_file = "./vpm_config.json";
+		ret = hb_vio_init(vio_cfg_file);
+		if(ret < 0){
+			printf("vio init fail\n");
+			return -1;
+		}	
+		ret = hb_cam_init(cam_index, cam_cfg_file);
+		if(ret < 0){
+			printf("cam init fail\n");
+			return -1;
+		}
+		ret = hb_cam_set_event_callback(port, listen_event_callback);
+		if(ret < 0){
+		  printf("cam set event callback fail\n");
+		  hb_cam_deinit(cam_index);
+		  return -1;
+		}
+		ret = hb_vio_start_pipeline(port);
+		if(ret < 0){
+			printf("vio start fail, do cam deinit\n");
+			hb_cam_deinit(cam_index);
+			hb_vio_deinit();
+			return -1;
+		}
+		ret = hb_cam_start(port);
+		if(ret < 0){
+			printf("cam start fail, do cam deinit\n");
+			hb_cam_deinit(cam_index);
+			return -1;
+		}
+		hb_cam_stop(port);
+		hb_vio_stop_pipeline(port);
+		hb_cam_deinit(cam_index);
+		hb_vio_deinit();
+
+	}
+
+hb_cam_get_sns_info
+^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_get_sns_info(uint32_t dev_port, cam_parameter_t \*sp,
+uint8_t type);
+
+【参数描述】
+
+- [IN] dev_port: cam port，选择你需要获取sns info的cam port，取值范围0到23。
+
+- [out] cam_parameter_t \*sp: 需要从sensor 或者 eeprom 中获取的sns info，如cam 内参等。
+
+- [IN] uint8_t type: 获取 sns info方式，0：从sensor中读取，1：从eeprom中读取，3：从sensor & eeprom中读取。
+
+【返回值】
+
+- 成功：0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+获取对应port
+cam的相关info，读取的info内容由sensor或者eeprom写入信息而定，不同sensor
+可能不同，该接口暂时不支持多进程。
+
+
+【示例代码】
+
+.. code:: shell
+
+   	int32_t hb_cam_test(void)
+	{
+		int32_t ret = 0, port = 0;
+		int32_t cam_index = 0;
+		cam_parameter_t sp;
+		camera_param_type_t type = CAMERA_SENSOR_PARAM;
+		char *cam_cfg_file = "/etc/cam/hb_j6dev.json";
+		char *vio_cfg_file = "./vpm_config.json";
+		ret = hb_vio_init(vio_cfg_file);
+		if(ret < 0){
+			printf("vio init fail\n");
+			return -1;
+		}	
+		ret = hb_cam_init(cam_index, cam_cfg_file);
+		if(ret < 0){
+			printf("cam init fail\n");
+			return -1;
+		}
+		ret = hb_vio_start_pipeline(port);
+		if(ret < 0){
+			printf("vio start fail, do cam deinit\n");
+			hb_cam_deinit(cam_index);
+			hb_vio_deinit();
+			return -1;
+		}
+		ret = hb_cam_start(port);
+		if(ret < 0){
+			printf("cam start fail, do cam deinit\n");
+			hb_cam_deinit(cam_index);
+			hb_vio_deinit();
+			return -1;
+		}
+		ret = hb_cam_get_sns_info(port, &sp, type);
+		if (ret < 0) {
+			printf("==== :%d hb_cam_get_sns_info fail\n", __LINE__);
+			return ret;
+		}
+
+		hb_cam_stop(port);
+		hb_vio_stop_pipeline(port);
+		hb_cam_deinit(cam_index);
+		hb_vio_deinit();
+
+	}
+
+hb_cam_get_status
+^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_cam_get_status(uint32_t port, struct cam_statinfo \*statinfo);
+
+【参数描述】
+
+- [IN] uint32_t port：选择你需要获取status的cam port，取值范围0到23。
+
+- [out] struct cam_statinfo \*statinfo：存储相机运行时状态的数据结构指针。
+
+【返回值】
+
+- 成功：0。
+
+- 失败：异常为负值错误码，参考 :ref:`Cam返回值说明 <cam_return>` 。
+
+【功能描述】
+
+获取对应port的camera相关的状态，可用于自恢复。
+cam_statinfo中link_status成员需要在recov_enable，diag_enable都为1后才有效。
+
+
+【示例代码】
+
+.. code:: shell
+
+
+	int32_t hb_cam_test(void)
+	{
+		int32_t ret = 0, port = 0;
+		int32_t cam_index = 0;
+		char *cam_cfg_file = "/etc/cam/hb_j6dev.json";
+		char *vio_cfg_file = "./vpm_config.json";
+		struct cam_statinfo s;
+		ret = hb_vio_init(vio_cfg_file);
+		if(ret < 0){
+			printf("vio init fail\n");
+			return -1;
+		}	
+		ret = hb_cam_init(cam_index, cam_cfg_file);
+		if(ret < 0){
+			printf("cam init fail\n");
+			return -1;
+		}
+		ret = hb_vio_start_pipeline(port);
+		if(ret < 0){
+			printf("vio start fail, do cam deinit\n");
+			hb_cam_deinit(cam_index);
+			hb_vio_deinit();
+			return -1;
+		}
+		ret = hb_cam_start(port);
+		if(ret < 0){
+			printf("cam start fail, do cam deinit\n");
+			hb_cam_deinit(cam_index);
+			hb_vio_deinit();
+			return -1;
+		}
+		ret = hb_cam_get_status(port, &s);
+		if(ret < 0){
+			printf("cam set event callback fail\n");
+			hb_cam_deinit(cam_index);
+			return -1;
+		}
+		hb_cam_stop(port);
+		hb_vio_stop_pipeline(port);
+		hb_cam_deinit(cam_index);
+		hb_vio_deinit();
+
+	}
+
+.. _isp_api:
+
+ISP 应用处理接口
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+hb_isp_set_module_control
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_set_module_control(uint32_t pipeline_id, const
+isp_module_ctrl_u \*mod_ctrl);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+- [IN] isp_module_ctrl_u \*mod_ctrl：控制mod_ctrl的对应bit位bypass某个子模块。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+控制当前slot的isp的pipeline子模块bypass与否，bypass特定模块后会出现fusa错误，可参考fusa相关文档将ISP的fusa检查关闭。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+
+【示例代码】
+
+请参见hb_isp_get_module_control的 :ref:`示例代码 <hb_isp_get_module_control>`。
+
+hb_isp_get_module_control
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_get_module_control(uint32_t pipeline_id,
+isp_module_ctrl_u \*mod_ctrl);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+- [OUT] isp_module_ctrl_u \*mod_ctrl：isp子模块bypass状态。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+获取当前pipeline_id 对应isp pipeline子模块bypass状态。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+
+.. _hb_isp_get_module_control:
+
+【示例代码】
+
+
+.. code:: shell
+
+
+	api_test_hb_isp_module_control(VpmISPApiTest, vpm_api_test_hb_isp_module_control)
+	{
+
+		isp_module_ctrl_u unModCtrl;
+		isp_module_ctrl_u get_unModCtrl;
+
+		ASSERT_EQ(hb_vio_init(vio_cfg_file), 0);
+		ASSERT_EQ(hb_vio_start_pipeline(pipe_id), 0);
+
+		// not set_module_control
+		EXPECT_EQ(hb_isp_get_module_control(0, &unModCtrl), HB_SUCCESS);
+
+		// normal
+		unModCtrl.isp_module_ctrl_reg1.u32Key = 0xb967ffe4;
+		EXPECT_EQ(hb_isp_set_module_control(0, &unModCtrl), HB_SUCCESS);
+		EXPECT_EQ(hb_isp_get_module_control(0, &get_unModCtrl), HB_SUCCESS);
+		EXPECT_EQ(unModCtrl.isp_module_ctrl_reg1.u32Key, get_unModCtrl.isp_module_ctrl_reg1.u32Key);
+		EXPECT_EQ(unModCtrl.isp_module_ctrl_reg2.u32Key, get_unModCtrl.isp_module_ctrl_reg2.u32Key);
+
+		// repeat
+		unModCtrl.isp_module_ctrl_reg1.bitBypassInputFormatter = 1;
+		unModCtrl.isp_module_ctrl_reg2.bitBypassPFCorrection = 1;
+		EXPECT_EQ(hb_isp_set_module_control(0, &unModCtrl), HB_SUCCESS);
+
+		EXPECT_EQ(hb_isp_set_module_control(0, NULL), -HB_VIO_ISP_NULL_POINTER);
+		EXPECT_EQ(hb_isp_get_module_control(0, NULL), -HB_VIO_ISP_NULL_POINTER);
+
+		EXPECT_EQ(hb_isp_set_module_control(24, &unModCtrl), -HB_VIO_ISP_ILLEGAL_PARAM);
+		EXPECT_EQ(hb_isp_get_module_control(24, &unModCtrl), -HB_VIO_ISP_ILLEGAL_PARAM);
+
+		EXPECT_EQ(hb_isp_set_module_control(7, &unModCtrl), -HB_VIO_ISP_NOT_INIT);
+
+		ASSERT_EQ(hb_vio_stop_pipeline(pipe_id), 0);
+		ASSERT_EQ(hb_vio_deinit(), 0);
+
+		EXPECT_EQ(hb_isp_set_module_control(0, &unModCtrl), -HB_VIO_ISP_NOT_INIT);
+	}
+
+
+hb_isp_get_ae_statistics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_get_ae_statistics(uint32_t pipeline_id, isp_statistics_t
+\*isp_statistics, int32_t time_out);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，表示要设置的软件数据通路，需要是对应使能的通路。
+
+- [OUT] isp_statistics_t \*isp_statistics：获取得到的AE统计数据。
+
+- [IN] int32_t time_out：获取数据超时值，超时失败返回，单位ms，取值范围0到4294967295。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+获取AE统计数据。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+
+【示例代码】
+
+.. code:: shell
+
+   int32_t i;
+   int32_t ret = -1;
+   isp_statistics_t isp_statistics;
+   uint32_t ae[HB_ISP_FULL_HISTOGRAM_SIZE];
+   isp_statistics.crc_en = 1;
+   memset(ae, 0, sizeof(ae));
+   ret = hb_isp_get_ae_statistics(pipeline_id, &isp_statistics, 1000);
+   if (ret != 0) {
+      printf("GET AE METE DATA ERROR!\n");
+      break;
+   }
+   for(i = 0; i < ae_statistics.len; i += 4)
+   {
+      printf("AeStat get[%p]:%#x\n", (uint32_t
+         *)((uint64_t)ae_statistics.data + i), *(uint32_t
+         *)((uint64_t)ae_statistics.data + i));
+   }
+   printf("ae_statistics.timestamp = 0x%lx\n",
+      ae_statistics.timestamp);
+   for (i = 0; i < HB_ISP_FULL_HISTOGRAM_SIZE; i++) {
+   }
+   hb_isp_release_ae_statistics(pipeline_id, &isp_statistics);
+
+hb_isp_release_ae_statistics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_release_ae_statistics(uint32_t pipeline_id,
+isp_statistics_t \*isp_statistics);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，表示要设置的软件数据通路，需要是对应使能的通路。
+
+- [IN] isp_statistics_t \*isp_statistics：释放AE统计数据。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+释放AE统计数据。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+
+【示例代码】
+
+.. code:: shell
+
+   int32_t i;
+   int32_t ret = -1;
+   isp_statistics_t isp_statistics;
+   uint32_t ae[HB_ISP_FULL_HISTOGRAM_SIZE];
+   isp_statistics.crc_en = 1;
+   memset(ae, 0, sizeof(ae));
+   ret = hb_isp_get_ae_statistics(pipeline_id, &isp_statistics, 1000);
+   if (ret != 0) {
+      printf("GET AE METE DATA ERROR!\n");
+      break;
+   }
+   for(i = 0; i < ae_statistics.len; i += 4)
+   {
+      printf("AeStat get[%p]:%#x\n", (uint32_t
+         *)((uint64_t)ae_statistics.data + i), *(uint32_t
+         *)((uint64_t)ae_statistics.data + i));
+   }
+   printf("ae_statistics.timestamp = 0x%lx\n",
+      ae_statistics.timestamp);
+   for (i = 0; i < HB_ISP_FULL_HISTOGRAM_SIZE; i++) {
+   }
+   hb_isp_release_ae_statistics(pipeline_id, &isp_statistics);
+
+hb_isp_get_awb_statistics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_get_awb_statistics(uint32_t pipeline_id, isp_statistics_t
+\*isp_statistics, int32_t time_out);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，表示要设置的软件数据通路，需要是对应使能的通路。
+
+- [OUT] isp_statistics_t \*isp_statistics：获取得到的AWB统计数据。
+
+- [IN] int32_t time_out：获取数据超时值，超时失败返回，单位ms，取值范围0到4294967295。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+获取AWB统计数据。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+
+【示例代码】
+
+.. code:: shell
+
+   int32_t i = 0;
+   int32_t ret = -1;
+   isp_statistics_t isp_statistics;
+   isp_awb_statistics_s awb[HB_ISP_MAX_AWB_ZONES];
+   isp_statistics.crc_en = 1;
+   memset(awb, 0, sizeof(awb));
+   ret = hb_isp_get_awb_statistics(pipeline_id, &isp_statistics, 1000);
+   if (ret != 0) {
+      printf("GET AWB METE DATA ERROR!\n");
+      break;
+   }
+   memcpy(awb, isp_statistics.data, isp_statistics.len);
+   printf("n--AWB--\n");
+   for(i = 0; i < awb_statistics.len; i += 4)
+   {
+      printf("AwbStat get[%p]:%#x\n", (uint32_t
+         *)((uint64_t)awb_statistics.data + i), *(uint32_t
+         *)((uint64_t)awb_statistics.data + i));
+   }
+   printf("n---rg end---\n");
+   hb_isp_release_awb_statistics(pipeline_id, &isp_statistics);
+
+hb_isp_release_awb_statistics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_release_awb_statistics(uint32_t pipeline_id,
+isp_statistics_t \*isp_statistics);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，表示要设置的软件数据通路，需要是对应使能的通路。
+
+- [IN] isp_statistics_t \*isp_statistics：释放AWB统计数据。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+释放AWB统计数据。接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+【示例代码】
+
+.. code:: shell
+
+   int32_t i = 0;
+   int32_t ret = -1;
+   isp_statistics_t isp_statistics;
+   isp_awb_statistics_s awb[HB_ISP_MAX_AWB_ZONES];
+   isp_statistics.crc_en = 1;
+   memset(awb, 0, sizeof(awb));
+   ret = hb_isp_get_awb_statistics(pipeline_id, &isp_statistics, 1000);
+   if (ret != 0) {
+      printf("GET AWB METE DATA ERROR!\n");
+      break;
+   }
+   memcpy(awb, isp_statistics.data, isp_statistics.len);
+   printf("n--AWB--\n");
+   for(i = 0; i < awb_statistics.len; i += 4)
+   {
+      printf("AwbStat get[%p]:%#x\n", (uint32_t
+         *)((uint64_t)awb_statistics.data + i), *(uint32_t
+         *)((uint64_t)awb_statistics.data + i));
+   }
+   printf("n---rg end---\n");
+   hb_isp_release_awb_statistics(pipeline_id, &isp_statistics);
+
+
+hb_isp_command
+^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_command(uint32_t pipeline_id, isp_cmd_api_t \*cmd_api);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+- [IN] isp_cmd_api_t \*cmd_api：cmd的属性类型，值，方向。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+利用command api获取或设置command api相关参数。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+
+【示例代码】
+
+.. code:: shell
+
+   memset(&cmd_api, 0x00, sizeof(isp_cmd_api_t));
+   cmd_api.cmd_type = ISP_CMD_TYPE_TSELFTEST;
+   cmd_api.cmd = ISP_CMD_FW_REVISION;
+   cmd_api.dir = ISP_CMD_DIR_GET;
+   PAUSE("hb_isp_command");
+   EXPECT_EQ(hb_isp_command(pipeline_id, &cmd_api), HB_SUCCESS);
+
+hb_isp_set_context
+^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_set_context(uint32_t pipeline_id, const isp_context_t
+\*ptx);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+- [IN] isp_context_t \*ptx：ISP上下文数据。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+设置ISP上下文数据，使用单帧raw图回灌context数据还原场景。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+
+【示例代码】
+
+.. code:: shell
+
+   isp_context_t ptx;
+   ptx.ptr = malloc(LEN_ADDR_ISP);
+   if (!ptx.ptr) {
+      printf("alloc mem failed\n");
+      return -1;
+   }
+   hb_isp_set_context(pipeline_id, &ptx);
+   free(ptx.ptr);
+
+hb_isp_get_context
+^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_get_context(uint32_t pipeline_id, isp_context_t \*ptx);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：表示要设置的软件数据通路，需要是对应使能的通路，取值范围0到23。
+
+- [OUT] isp_context_t \*ptx：ISP上下文数据。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+获取ISP上下文数据。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+
+【示例代码】
+
+.. code:: shell
+
+   isp_context_t ptx;
+   ptx.ptr = malloc(LEN_ADDR_ISP);
+   if (!ptx.ptr) {
+      printf("alloc mem failed\n");
+      return -1;
+   }
+   hb_isp_get_context(pipeline_id, &ptx);
+   for(i = 0; i < 200; i++)
+   {
+      printf("[%p]:%#x\n", ((uint32_t *)ptx.ptr) + i, *(((uint32_t
+      *)ptx.ptr) + i));
+      *(((uint32_t *)ptx.ptr) + i) += 1;
+   }
+   free(ptx.ptr);
+
+hb_isp_set_ae_info
+^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_set_ae_info(uint32_t pipeline_id, const ae_info_t
+\*ae_info);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+- [IN] const ae_info_t \*ae_info：手动曝光参数设置。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+手动设置ae属性相关的参数，但是log2曝光总量和cur lux不支持设置。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+接模组时如果设置的增益值超过模组最大增益，会被覆写为模组最大增益。
+
+
+
+
+
+【示例代码】
+
+.. code:: shell
+
+   ae_info_s ae_info;
+   ae_info.ae_exposure = 1;
+   ae_info.again = 1;
+   ae_info.dgain = 1;
+   ae_info.ispgain = 1;
+   ae_info.sys_exposure = 1;
+   EXPECT_EQ(hb_isp_set_ae_info(pipeline_id, &ae_info), HB_SUCCESS);
+
+hb_isp_get_ae_info
+^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_get_ae_info(uint32_t pipeline_id, ae_info_t \*ae_info);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+- [OUT] ae_info_t \*ae_info：ae信息参数。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+获取ae info对应参数，包含ae exposure，again，dgain，ispgain，sys
+exposure，curlux，log2 exposure。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+
+【示例代码】
+
+.. code:: shell
+
+   uint32_t pipeline_id = 0;
+   ae_info_s ae_info;
+   EXPECT_EQ(hb_isp_get_ae_info(pipeline_id, &ae_info), HB_SUCCESS);
+
+
+
+hb_isp_run_algo
+^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_run_algo(uint32_t pipeline_id);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+2a firmware runtime 时，调用hb_isp_run_algo可使参数调节回到auto模式。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+.. _hb_isp_run_algo_index:
+
+【示例代码】
+
+.. code:: shell
+
+	uint32_t pipeline_id = 0;
+
+	PAUSE("hb_isp_run_algo");
+	EXPECT_EQ(hb_isp_run_algo(pipeline_id), HB_SUCCESS);
+
+	PAUSE("hb_isp_pause_algo");
+	EXPECT_EQ(hb_isp_pause_algo(pipeline_id), HB_SUCCESS);
+
+
+
+hb_isp_pause_algo
+^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_pause_algo(uint32_t pipeline_id);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+2a firmware runtime 时，暂停2a算法调节，使2a处于manual控制状态，可调用hb_isp_set_ae_info、hb_isp_set_awb_info进行控制2a。
+在暂停情况下，亦可使用hb_isp_run_algo切换2a控制方式为2a firmware auto控制模式。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+【示例代码】
+
+请参见hb_isp_run_algo的 :ref:`示例代码 <hb_isp_run_algo_index>`。
+
+
+hb_isp_set_awb_info
+^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_set_awb_info(uint32_t pipeline_id, const awb_info_t
+\*awb_info);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+- [IN] awb_info_t \*awb_info：awb信息。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+设置白平衡调节参数。需要在2a firmware runtime 时，暂停2a。
+算法调节，使2a处于manual控制状态。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+色温参数只支持获取，设置时会被覆写为2a实际计算出的色温值。
+
+
+
+
+
+
+【示例代码】
+
+.. code:: shell
+
+   awb_info_t awb_info;
+   memset(&awb_info, 0x00, sizeof(awb_info_t));
+   EXPECT_EQ(hb_isp_set_awb_info(pipeline_id, &awb_info), HB_FAILURE);
+
+hb_isp_get_awb_info
+^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_get_awb_info(uint32_t pipeline_id, awb_info_t \*awb_info);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+- [OUT] awb_info_t \*awb_info：awb信息。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+获取awb信息。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+
+【示例代码】
+
+.. code:: shell
+
+   awb_info_t awb_info;
+   EXPECT_EQ(hb_isp_get_awb_info(pipeline_id, &awb_info), HB_SUCCESS);
+   printf("wb_info.rgain = %d\n", awb_info.rgain);
+   printf("wb_info.bgain = %d\n", awb_info.bgain);
+   printf("wb_info.cct = %d\n", awb_info.cct);
+
+hb_isp_get_2a_info
+^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_get_2a_info(uint32_t pipeline_id, isp_info_t \*isp_info,
+int32_t time_out);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+- [OUT] isp_info_t \*isp_info：包括frame_id、timestamp、对应的isp寄存器地址空间、统计信息空间等。
+
+- [IN] int32_t time_out：接口超时时间，范围：[0, 2147483647]， 默认值：3000。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+获取2a信息，该接口与其他的统计数据接口（ae/awb/ae5bin/context）存在互斥关系，不能同时使用，J6X不支持获取af info和lumval信息。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+
+【示例代码】
+
+.. code:: shell
+
+	memset(&isp_info, 0x00, sizeof(isp_info_t));
+	isp_info.isp_context.ptr = malloc(LEN_ADDR_ISP);
+	memset(isp_info.isp_context.ptr, 0x00, LEN_ADDR_ISP);
+	isp_info.ae_5bin_ptr = malloc(ISP_AE_5BIN_LEN);
+	memset(isp_info.ae_5bin_ptr, 0x00, ISP_AE_5BIN_LEN);
+	isp_info.awb_ptr = malloc(AWB_BUFFER_SIZE_BYTES);
+	memset(isp_info.awb_ptr, 0x00, AWB_BUFFER_SIZE_BYTES);
+	isp_info.ae_ptr = malloc(HISTOGRAM_BUFFER_SIZE_BYTES);
+	memset(isp_info.ae_ptr, 0x00, HISTOGRAM_BUFFER_SIZE_BYTES);
+
+	printf("isp_info.isp_context.ptr = %p\n", isp_info.isp_context.ptr);
+	printf("pipeline_id = %d\n", pipe_id);
+
+	//TEST_OBJECTIVES("pipeline_id is uninitialized");
+	//EXPECT_EQ(hb_isp_command(1, &cmd_api), -HB_VIO_ISP_NOT_INIT);
+
+	//ASSERT_EQ(hb_cam_init(cam_index, cam_cfg_file), 0);
+	ASSERT_EQ(hb_vio_init(vio_cfg_file), 0);
+	ASSERT_EQ(hb_vio_start_pipeline(pipe_id), 0);
+	//ASSERT_EQ(hb_cam_start(pipe_id), 0);
+
+
+	if (TestContext.loop_cnt > 0) {
+		while (TestContext.work_info.work_count < TestContext.loop_cnt) {
+			EXPECT_EQ(vapi_isp_file_feedback_worker_func(&TestContext), (int32_t)0);
+			vio_gtest_dbg("pipe(%d)Test isp work loop %d.\n", pipe_id, TestContext.work_info.work_count);
+		}
+	}
+	EXPECT_EQ(hb_isp_get_2a_info(pipe_id, &isp_info, time_out), HB_SUCCESS);
+	free(isp_info.isp_context.ptr);
+	free(isp_info.ae_ptr);
+	free(isp_info.awb_ptr);
+	free(isp_info.ae_5bin_ptr);
+	//ASSERT_EQ(hb_cam_stop(pipe_id), 0);
+	ASSERT_EQ(hb_vio_stop_pipeline(pipe_id), 0);
+	//ASSERT_EQ(hb_cam_deinit(cam_index), 0);
+	ASSERT_EQ(hb_vio_deinit(), 0);
+	
+
+hb_isp_set_calibration_param
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_set_calibration_param(uint32_t pipeline, const char
+\*name, uint32_t param_type, uint32_t param_size, void \*ptr);
+
+【参数描述】
+
+- [IN] uint32_t pipeline：pipeline，取值范围0到23。
+
+- [IN] const char \*name：calibration参数名字，参考calibration相关json文件中name。
+
+- [IN] uint32_t param_type：数据类型所占字节，参考calibration相关json文件中width，取值范围0到4294967295。
+
+- [IN] uint32_t param_size：参数个数，为calibration相关json文件中rows*cols，取值范围0到4294967295。
+
+- [IN] void\* ptr：参数所在内存首地址，需按type和size申请出足够内存。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+自动tuning api，设置calibration参数值。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+
+【示例代码】
+
+参考 :ref:`hb_isp_get_calibration_param <hb_isp_get_calibration_param>` 。
+
+.. _hb_isp_get_calibration_param:
+
+hb_isp_get_calibration_param
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_get_calibration_param(uint32_t pipeline, const char
+\*name, uint32_t param_type, uint32_t param_size, void \*ptr);
+
+【参数描述】
+
+- [IN] uint32_t pipeline：pipeline，取值范围0到23。
+
+- [IN] const char \*name：calibration参数名字，参考calibration相关json文件中name。
+
+- [IN] uint32_t param_type：数据类型所占字节，参考calibration相关json文件中width，取值范围0到4294967295。
+
+- [IN] uint32_t param_size：参数个数，为calibration相关json文件中rows*cols，取值范围0到4294967295。
+
+- [OUT] void \*ptr：参数存放内存的首地址，需按type和size申请出足够内存。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+自动tuning api，获取calibration参数值。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+
+【示例代码】
+
+.. code:: shell
+
+   ptr_u16_set = (uint16_t *)set;
+   *ptr_u16_set = 100;
+   ret = hb_isp_set_calibration_param(0, "CALIBRATION_AWB_ZONE_WGHT_HOR", 2, 17, set);
+   if(ret)
+        printf("CALIBRATION_AWB_ZONE_WGHT_HOR set failed\n");
+   EXPECT_EQ(ret, HB_SUCCESS);
+   ret = hb_isp_get_calibration_param(0, "CALIBRATION_AWB_ZONE_WGHT_HOR", 2, 17, get);
+   if(ret)
+        printf("CALIBRATION_AWB_ZONE_WGHT_HOR get failed\n");
+   EXPECT_EQ(ret, HB_SUCCESS);
+   ptr_u16_get = (uint16_t *)get;
+   EXPECT_EQ(*ptr_u16_set, *ptr_u16_get);
+
+hb_isp_get_command_range
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_get_command_range(uint32_t pipeline, uint32_t section, uint32_t
+command, uint32_t \*max, uint32_t \*min);
+
+【参数描述】
+
+- [IN] uint32_t pipeline：pipeline，取值范围0到23。
+
+- [IN] uint32_t section：command固定值，参考command相关json文件中的section，取值范围0到4294967295。
+
+- [IN] uint32_t command：固定值，参考command相关json文件中的command，取值范围0到4294967295。
+
+- [OUT] uint32_t \*max：参数最大值存放地址。
+
+- [OUT] uint32_t \*min：参数最小值存放地址。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+自动tuning api，获取对应command参数取值范围。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+【示例代码】
+
+.. code:: shell
+
+   uint32_t i = 0;
+   int32_t ret = 0;
+   uint32_t max = 0;
+   uint32_t min = 0;
+   uint32_t j = 0;
+
+   for (i = 29; i < 70; i++) {
+		for(j = 0; j < 5; j++)
+                        if(i == unsupport[j])
+                                break;
+       		if(j != 5 )
+                        continue;
+		ret = hb_isp_get_command_range(0, 3, i, &max, &min);
+		if(ret)
+			printf("command:%d, section:3, get command range failed\n", i);
+		EXPECT_EQ(ret, HB_SUCCESS);
+   }
+
+hb_isp_set_command_param
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_set_command_param(uint32_t pipeline, uint32_t section,
+uint32_t command, uint32_t data);
+
+【参数描述】
+
+- [IN] uint32_t pipeline：pipeline，取值范围0到23。
+
+- [IN] uint32_t section：command固定值，参考command相关json文件中的section，取值范围0到4294967295。
+
+- [IN] uint32_t command：固定值，参考command相关json文件中的command，取值范围0到4294967295。
+
+- [IN] uint32_t data：参数存放地址。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+自动tuning api，设置对应command的value。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+【示例代码】
+
+请参见hb_isp_get_command_param的 :ref:`示例代码 <hb_isp_get_command_param>` 。
+
+hb_isp_get_command_param
+^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_get_command_param(uint32_t pipeline, uint32_t section, uint32_t
+command, uint32_t \*data);
+
+【参数描述】
+
+- [IN] uint32_t pipeline：pipeline，取值范围0到23。
+
+- [IN] uint32_t section：command固定值，参考command相关json文件中的section，取值范围0到4294967295。
+
+- [IN] uint32_t command：固定值，参考command相关json文件中的command，取值范围0到4294967295。
+
+- [OUT] uint32_t\* data：参数存放地址。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+自动tuning api，获取command参数值。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+.. _hb_isp_get_command_param:
+
+【示例代码】
+
+.. code:: shell
+
+   uint32_t i = 0;
+   int32_t ret = 0;
+   uint32_t max = 0;
+   uint32_t min = 0;
+   uint32_t section = 0;
+   uint32_t command = 0;
+   uint32_t get_data = 0;
+
+   ret = hb_isp_get_command_param(0, section, command, get_data);
+   if(ret)
+           printf("command:%d, section:%d, get command param failed\n", command, section);
+   EXPECT_EQ(ret, HB_SUCCESS);
+   ret = hb_isp_get_command_range(0, 3, i, &max, &min);
+   if(ret)
+           printf("command:%d, section:3, get command range failed\n", i);
+   EXPECT_EQ(ret, HB_SUCCESS);
+
+   ret = hb_isp_set_command_param(0, 3, i, max);
+   if(ret)
+           printf("command:%d, section:3, set command param failed\n", i);
+   EXPECT_EQ(ret, HB_SUCCESS);
+
+hb_isp_get_hardware_range
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_get_hardware_range(uint32_t pipeline, const char \*name,
+uint32_t \*max, uint32_t \*min);
+
+【参数描述】
+
+- [IN] uint32_t pipeline：pipeline id，范围0 ~ 23。
+
+- [IN] const char \*name：hardware参数名，参考hardware相关json文件中的name。
+
+- [OUT] uint32_t \*max：参数最大值存放地址。
+
+- [OUT] uint32_t \*min：参数最小值存放地址。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+自动tuning api，获取指定的isp hardware参数对应的取指参数范围。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+【示例代码】
+
+.. code:: c
+
+        uint32_t i = 0;
+        int32_t ret = 0;
+        uint32_t max = 0;
+        uint32_t min = 0;
+
+        for(i = 0; i< hardware_size; i++) {
+                ret = hb_isp_get_hardware_range(0, hardware_name[i], &max, &min);
+                if(ret)
+                        printf("%s:max %d, min %d\n", hardware_name[i], max, min);
+                EXPECT_EQ(ret, HB_SUCCESS);
+        }
+
+hb_isp_set_hardware_param
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_set_hardware_param(uint32_t pipeline, const char \*name,
+uint32_t param_size, uint32_t \*ptr);
+
+【参数描述】
+
+- [IN] uint32_t pipeline：pipeline，取值范围0到23。
+
+- [IN] const char \*name：hardware参数名，参考hardware相关json文件中的name。
+
+- [IN] uint32_t param_size：u32数据个数，参考hardware相关json文件中的value数量，取值范围0到4294967295。
+
+- [IN] uint32_t \*ptr：参数地址，参数需在hb_isp_get_hardware_param获取的范围内。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+自动tuning api，设置isp 指定的hardware参数值。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+【示例代码】
+
+参考 :ref:`hb_isp_get_hardware_param <hb_isp_get_hardware_param>` 。
+
+.. _hb_isp_get_hardware_param:
+
+hb_isp_get_hardware_param
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_get_hardware_param(uint32_t pipeline, const char \*name,
+uint32_t param_size, uint32_t \*ptr);
+
+【参数描述】
+
+- [IN] uint32_t pipeline：pipeline，取值范围0到23。
+
+- [IN] const char \*name：hardware参数名，参考hardware相关json文件中的name。
+
+- [IN] uint32_t param_size：u32数据个数，参考hardware相关json文件中的value数量，取值范围0到4294967295。
+
+- [OUT] uint32_t \*ptr：获取参数存放内存首地址，需根据size申请好足够大的内存。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+自动tuning api，获取指定的isp hardware参数对应的value。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+【示例代码】
+
+.. code:: shell
+
+   uint32_t i = 0;
+   int32_t ret = 0;
+   uint32_t size;
+   uint32_t* data_set;
+   uint32_t* data_get;
+
+   ret = hb_isp_set_hardware_param(0, hardware_name[i], size, data_set);
+   if(ret) {
+   printf("%d: %s set data failed\n", i, hardware_name[i]);
+   }
+   EXPECT_EQ(ret, HB_SUCCESS);
+   ret = hb_isp_get_hardware_param(0, hardware_name[i], size, data_get);
+   if(ret)
+   printf("%d: %s get data failed\n", i, hardware_name[i]);
+   EXPECT_EQ(ret, HB_SUCCESS);
+
+hb_isp_get_version
+^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_get_version(uint32_t pipeline_id, char\* isp_ver, char\*
+algo_ver, char\* calib_ver);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+- [OUT] char\* isp_ver：对应系统的ISP驱动版本，申请的size需要>=100byte。
+
+- [OUT] char \*algo_ver：对应系统的algo版本，申请的size需要>=100byte。
+
+- [OUT] char \*calib_ver：对应系统的calib版本，申请的size需要>=100byte。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+获取对应得版本信息的描述。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+
+【示例代码】
+
+.. code:: shell
+
+   uint32_t pipeline_id = 0;
+   uint32_t pipeline_id = 0;
+   char isp_ver[100] = {0};
+   char algo_ver[100] = {0};
+   char calib_ver[100] = {0};
+   EXPECT_EQ(hb_isp_get_version(pipeline_id, isp_ver, algo_ver,
+          calib_ver), HB_SUCCESS);
+
+hb_isp_get_zone_info
+^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_get_zone_info(uint32_t pipeline_id, isp_info_type_e\* type, isp_zone_info_t\*
+zoneinfo);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+- [IN] isp_info_type_e\* type：对应ISP info的类型。
+
+- [OUT] isp_zone_info_t \*zoneinfo：对应ISP info类型的zone信息。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+获取对应ISP info type的zone 划分信息。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+
+【示例代码】
+
+请参见hb_isp_get_ae5bin_statistics的 :ref:`示例代码 <hb_isp_get_ae5bin_statistics>` 。
+
+hb_isp_set_hist_thresh_info
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_set_hist_thresh_info(uint32_t pipeline_id, isp_hist_thresh_info_t\* isp_hist_thresh_info);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+- [IN] isp_hist_thresh_info_t\* isp_hist_thresh_info：对应ISP AE5bin的hist thresh 信息。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>`。
+
+【功能描述】
+
+设置对应ISP pipeline_id的AE5bin thresh信息。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+
+【示例代码】
+
+请参见hb_isp_get_ae5bin_statistics的 :ref:`示例代码 <hb_isp_get_ae5bin_statistics>` 。
+
+hb_isp_get_hist_thresh_info
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_get_hist_thresh_info(uint32_t pipeline_id, isp_hist_thresh_info_t\* isp_hist_thresh_info);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+- [OUT] isp_hist_thresh_info_t\* isp_hist_thresh_info：对应ISP AE5bin的hist thresh 信息。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+获取对应ISP pipeline_id的AE5bin thresh信息。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+
+【示例代码】
+
+请参见hb_isp_get_ae5bin_statistics的 :ref:`示例代码 <hb_isp_get_ae5bin_statistics>` 。
+
+hb_isp_get_ae5bin_statistics
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【函数声明】
+
+int32_t hb_isp_get_ae5bin_statistics(uint32_t pipeline_id, isp_ae5bin_stats_t\* isp_ae5bin_stats);
+
+【参数描述】
+
+- [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
+
+- [OUT] isp_ae5bin_stats_t\* isp_ae5bin_stats：对应ISP AE5bin的统计数据，其中AE5bin统计数据的size为ISP_AE_5BIN_LEN (1856 Bytes)。
+
+【返回值】
+
+- 成功：正常为HB_SUCCESS 0。
+
+- 失败：异常为负数错误值，参考 :ref:`ISP ERR INFO <vio_isp_return>` 。
+
+【功能描述】
+
+获取对应ISP pipeline_id的AE5bin 统计数据。
+接口需要在hb_vio_start_pipeline后调用，否则报错。
+
+
+
+
+
+
+.. _hb_isp_get_ae5bin_statistics:
+
+【示例代码】
+
+.. code:: shell
+
+   int ret = 0;
+   isp_info_t *isp_statistics = (isp_info_t*)malloc(sizeof(isp_info_t));
+   isp_ae5bin_stats_t isp_ae5bin_stats;
+   isp_ae5bin_stats.ae_5bin_ptr = (void *)malloc(ISP_AE_5BIN_LEN);
+   isp_hist_thresh_info_t szz_isp_hist_thresh_info;
+   uint32_t pipeline_id = 0;
+   isp_zone_info_t szz_zoneinfo;
+
+   szz_isp_hist_thresh_info.hist_01 = 16;
+   szz_isp_hist_thresh_info.hist_12 = 1950;
+   szz_isp_hist_thresh_info.hist_34 = 2550;
+   szz_isp_hist_thresh_info.hist_45 = 3050;
+   hb_isp_set_hist_thresh_info(pipeline_id, &szz_isp_hist_thresh_info);
+   hb_isp_get_zone_info(pipeline_id, ISP_AE_5BIN, &szz_zoneinfo);
+   hb_isp_get_hist_thresh_info(pipeline_id, &szz_isp_hist_thresh_info);
+
+   memset(isp_statistics, 0x00, sizeof(isp_info_t));
+   isp_statistics->isp_context.ptr = malloc(LEN_ADDR_ISP);
+   if (!isp_statistics->isp_context.ptr) {
+     printf("ERR: pipe%d malloc isp_context.ptr failed!\n", pipeline_id);
+     free(isp_statistics);
+     return;
+   }
+   memset(isp_statistics->isp_context.ptr, 0x00, LEN_ADDR_ISP);
+
+   ret = hb_isp_get_ae5bin_statistics(pipeline_id, &isp_ae5bin_stats);
+   if (ret < 0) {
+     printf("ERR: pipe%d get ae5bin_statistics failed\n", pipeline_id);
+     free(isp_statistics->isp_context.ptr);
+     free(isp_statistics);
+     return;
+   }
+
+   free(isp_statistics->isp_context.ptr);
+   free(isp_statistics);
+   return;
+
+
+
+数据结构定义及说明
+---------------------
+
+.. _vio_struct:
+
+VIO 数据结构及说明
+~~~~~~~~~~~~~~~~~~~~~
+
+**address_info_s**
+
+.. code:: c
+
+   typedef struct address_info_s {
+      uint16_t width;//图像数据宽度
+      uint16_t height;//图像数据高度
+      uint16_t stride_size;//图像数据内存stride(实际内存存储的一行宽度)
+      char *addr[HB_VIO_BUFFER_MAX_PLANES];//虚拟地址，按照yuv plane数存放
+      uint64_t paddr[HB_VIO_BUFFER_MAX_PLANES];//物理地址，按照yuv plane数存放
+      int32_t fd[HB_VIO_BUFFER_MAX_PLANES];//ion buffer fd句柄
+   } address_info_t;
+
+**image_info_s**
+
+.. code:: c
+
+   /** info :
+    * y,uv 2 plane
+    * raw 1 plane
+    * raw, raw 2 plane(dol2)
+    * raw, raw, raw 3 plane(dol3)
+   **/
+   typedef struct image_info_s {
+      uint16_t sensor_id;//sensor id号
+      uint32_t pipeline_id;//对应数据通道号
+      uint32_t frame_id;//数据帧号
+      uint64_t time_stamp;//获取到的buffer的硬件时间，时钟源是CLOCK_MONOTONIC_RAW，CPU 64 bit system counter，不受时间同步影响，单位ns。
+      struct timeval tv;//获取到的buffer的系统时间；单位，tv.tv_sec是秒，tv.tv_usec是微秒，两个相加是总的时间；时钟源可选，默认是RTC，受时间同步影响 。
+      int32_t buf_index;//获取到的数据buffer的index
+      int32_t img_format;//数据格式
+      int32_t fd[HB_VIO_BUFFER_MAX_PLANES];//ion buf fd句柄
+      uint32_t size[HB_VIO_BUFFER_MAX_PLANES];//对应plane的size
+      uint32_t planeCount;//image含有的plane数目
+      uint32_t dynamic_flag;//动态标志
+      uint32_t water_mark_line;//暂时无效
+      VIO_DATA_TYPE_E data_type; //image的数据类型
+      buffer_state_e state; //buffer状态，J6X无效
+      uint64_t desc;//用于isp raw feedback的描述，未使用。
+      struct timeval trig_tv;//记录lpwm trigger时间，时间域和单位同上面的tv成员。
+   } image_info_t;
+
+关于时钟源的选择详见 :ref:`全局时间源配置 <global_time>`。
+
+关于trig_tv的详细说明见 :ref:`LPWM trigger time <LPWM_trigger_time>`。
+
+**chn_img_info_s**
+
+.. code:: c
+
+   typedef struct chn_img_info_s {
+      uint16_t width;//图像数据宽度
+      uint16_t height;//图像数据高度
+      uint16_t format;//图像数据格式
+      uint16_t buf_count;//图像buffer数量
+   } chn_img_info_t;
+
+**VIO_DATA_TYPE_S**
+
+.. code:: c
+
+	typedef enum VIO_DATA_TYPE_S {
+	  HB_VIO_DATA_TYPE_INVALID = -1,//无效的枚举值
+	  HB_VIO_IPU_DS0_DATA = 0,//ipu ds0 通道数据类型，兼容XJ3，J6X不支持
+	  HB_VIO_IPU_DS1_DATA,//ipu ds1 通道数据类型，兼容XJ3，J6X不支持
+	  HB_VIO_IPU_DS2_DATA,//ipu ds2 通道数据类型，兼容XJ3，J6X不支持
+	  HB_VIO_IPU_DS3_DATA,//ipu ds3 通道数据类型，兼容XJ3，J6X不支持
+	  HB_VIO_IPU_DS4_DATA,//ipu ds4 通道数据类型，兼容XJ3，J6X不支持
+	  HB_VIO_IPU_US_DATA,//ipu us 通道数据类型，兼容XJ3，J6X不支持
+	  HB_VIO_PYM_FEEDBACK_SRC_DATA,//金字塔回灌源数据类型，兼容xj2&xj3&J6X
+	  HB_VIO_PYM_DATA,//金字塔输出数据（完全数据），兼容XJ3，J6X不支持
+	  HB_VIO_SIF_FEEDBACK_SRC_DATA, //J6X获取isp raw回灌源数据类型
+	  HB_VIO_SIF_RAW_DATA,//内部定义sif raw数据，兼容XJ3，J6X不支持
+	  HB_VIO_SIF_YUV_DATA,//内部定义sif yuv数据，兼容XJ3，J6X不支持
+	  HB_VIO_ISP_YUV_DATA,//内部定义isp yuv数据，回灌后获取，兼容XJ3
+	  HB_VIO_GDC_DATA,//gdc输出数据类型
+	  HB_VIO_GDC1_DATA,//gdc1输出数据类型，暂不支持
+	  HB_VIO_IARWB_DATA, //iar显示数据类型，兼容XJ3，J6X暂不支持
+	  HB_VIO_GDC_FEEDBACK_SRC_DATA,//回灌处理gdc的源buf，获取后可填充
+	  HB_VIO_GDC1_FEEDBACK_SRC_DATA,//回灌处理gdc1的源buf，暂不支持
+	  HB_VIO_PYM_LAYER_DATA,//PYM 子层数据类型,兼容XJ3，J6X暂支持MD数据信息
+	  HB_VIO_MD_DATA,//兼容XJ3, J6X暂不支持MD数据信息
+	  HB_VIO_ISP_RAW_DATA,// J6X获取isp raw data
+	  HB_VIO_PYM_COMMON_DATA,//J5兼容XJ3部分金字塔基础层数据
+	  HB_VIO_PYM_DATA_V2,//J5获取pym结果
+	  HB_VIO_PYM_DATA_V3,//J6X获取pym结果
+	  HB_VIO_CIM_FEEDBACK_SRC_DATA,//J6X获取cim raw input data
+	  HB_VIO_CIM_RAW_DATA,//J6X获取cim raw output data
+	  HB_VIO_CIM_YUV_DATA,//J6X获取cim yuv output data
+	  HB_VIO_CIM_ROI_DATA,//J6X获取cim raw roi data
+	  HB_VIO_EMBED_DATA,//J6X获取sensor embed data(需要sensor支持)
+	  HB_VIO_EMBED_INFO,//J6X获取sensor embed data信息(需要sensor支持)
+	  HB_VIO_DATA_TYPE_MAX
+	} VIO_DATA_TYPE_E;
+
+.. _hb_vio_buffer_t:
+
+**hb_vio_buffer_t**
+
+.. code:: c
+
+   /*
+   * buf type fd[num] size[num] addr[num]
+   *
+   * sif buf : fd[0(raw)] size[0(raw)] addr[0(raw)]
+   * sif dol2: fd[0(raw),1(raw)] size[0(raw),1(raw)]
+   addr[0(raw),1(raw)]
+   * sif dol3: fd[0(raw),1(raw),2(raw)] size[0(raw),1(raw),2(raw)]
+   addr[0(raw),1(raw),2(raw)]
+   * ipu buf : fd[0(y),1(c)] size[0(y),1(c)] addr[0(y),1(c)]
+   * pym buf : fd[0(all channel)] size[0(all output)] addr[0(y),1(c)]
+   * 24
+   * */
+   // normal capture buffer type, one image data output
+   typedef struct hb_vio_buffer_s {
+      image_info_t img_info//图像信息;
+      address_info_t img_addr//图像地址相关;
+   } hb_vio_buffer_t;
+
+
+**pym_buffer_v3_t**
+
+.. code:: c
+
+   //use in J6X, pym buffer struct
+   typedef struct pym_buffer_v3_s {
+      image_info_t pym_img_info; //pym图像信息结构体
+      address_info_t ds_out[HB_VIO_PYM_DS_LAYER];//pym ds层信息结构体
+   } pym_buffer_v3_t;
+
+.. _param_t:
+
+**param_t**
+
+.. code:: c
+
+   // special buffer type, multi image data output,
+   /**
+   * gdc Common parameters
+   */
+   typedef struct {
+      frame_format_t format;//帧格式
+      resolution_t in;//输入帧分辨率
+      resolution_t out;//输出帧分辨率
+      int32_t x_offset;//离中心点x轴上的偏移
+      int32_t y_offset;//离中心点x轴上的偏移
+      int32_t diameter;//等效180视场的直径（以像素为单位）
+      double fov;//视野范围
+   } param_t;
+
+.. _window_t:
+
+**window_t**
+
+.. code:: c
+
+   /**
+   * Window definition and transformation parameters
+   * For parameters meaning read GDC guide
+   */
+   typedef struct {
+      rect_t out_r;//输出数据大小信息< Output window position and size
+      transformation_t transform;//使用的转换模式< Used transformation
+      rect_t input_roi_r;//数据输入大小信息
+      int32_t pan;//以输出图像为中心的水平方向目标位移（像素单位）< Target shift in horizontal direction from centre of the output image in pixels
+      int32_t tilt;//以输出图像为中心的垂直方向目标位移（像素单位）< Target shift in vertical direction from centre of the output image in pixels
+      double zoom;//目标缩放系数< Target zoom dimensionless coefficient (must not be bigger than zero)
+      double strength;//x方向变换的非负变换强度参数< Dimensionless non-negative parameter defining the strength of transformation along X axis
+      double strengthY;//y方向变换的非负变换强度参数< Dimensionless non-negative parameter defining the strength of transformation along X axis
+      double angle;//主投影轴绕自身旋转的角度< Angle of main projection axis rotation around itself in degrees
+      // universal transformation
+      double elevation;//指定主投影轴的角度< Angle in degrees which specify the main projection axis
+      double azimuth;//指定主投影轴的角度，从北方向顺时针计数< Angle in degrees which specify the main projection axis, counted clockwise from North direction (positive to East)
+      int32_t keep_ratio;//在水平方向和垂直方向保持相同的拉伸强度< Keep the same stretching strength in both horizontal and vertical directions
+      double FOV_h;//输出视场的垂直尺寸以度数表示< Size of output field of view in vertical dimension in degrees
+      double FOV_w;//输出视场的水平尺寸以度数表示< Size of output field of view in horizontal dimension in degrees
+      double cylindricity_y;//目标在垂直方向上的投影形状的圆柱度水平< Level of cylindricity for target projection shape in vertical direction
+      double cylindricity_x;//目标在水平方向上的投影形状的圆柱度水平< Level of cylindricity for target projection shape in horizontal direction
+      char custom_file[128];//custom 模式下的自定义转换描述文件< File name of the file containing custom transformation description
+      custom_tranformation_t custom;//自定义模式下的转换信息< Parsed custom transformation structure
+      double trapezoid_left_angle;//梯形底与斜边之间的左锐角< Left Acute angle in degrees between trapezoid base and leg
+      double trapezoid_right_angle;//梯形底与斜边之间的右锐角< Right Acute angle in degrees between trapezoid base and leg 
+   } window_t;
+
+.. _gdc_config_t:
+
+**gdc_config_t**
+
+.. code:: c
+
+   typedef struct gdc_config {
+      uint64_t config_addr;//gdc配置bin地址
+      uint32_t config_size;//gdc配置bin大小
+      uint32_t input_width;//gdc输入宽度
+      uint32_t input_height;//gdc输入高度
+      uint32_t input_stride;//gdc输入stride
+      uint32_t output_width;//gdc输出宽度
+      uint32_t output_height;//gdc输出高度
+      uint32_t output_stride;//gdc输出stride
+      uint8_t div_width;//用于划分UV维度
+      uint8_t div_height;//用于划分UV维度
+      uint32_t total_planes;//gdc buffer plane数量
+      uint8_t sequential_mode;//顺序模式
+   } gdc_config_t;
+
+ISP数据结构定义及说明
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+示例代码用到的宏：
+
+.. code:: shell
+   
+	#define ISP_AE_5BIN_ADDR_OFFSET (0xd000u) //aebin的地址偏移
+	#define ISP_AE_5BIN_LEN (1856u) //ae5bin的大小 1856字节
+	#define ISP_AWB_ADDR_OFFSET (ISP_AE_5BIN_ADDR_OFFSET + ISP_AE_5BIN_LEN) //awb的地址偏移
+	#define HISTOGRAM_BUFFER_SIZE_BYTES (2096) //ae5bin的大小 2096字节
+	#define LEN_ADDR_ISP (0x20000u)
+
+
+统计数据结构体定义：
+
+.. code:: c
+
+   typedef struct{
+      bool crc_en;//crc打开状态
+      void *data;//统计数据
+      uint32_t len;//统计数据长度
+      uint32_t frame_id;//统计数据帧号
+      uint64_t timestamp;//统计数据时间戳
+      uint32_t buf_idx;//统计数据buf的索引号
+   } isp_statistics_t;
+
+ISP上下文数据结构体定义：
+
+.. code:: c
+
+   typedef struct {
+      uint32_t frame_id;//context数据的帧号
+      uint64_t timestamp;//context数据的时间戳
+      uint16_t crc16;//context数据的crc16值
+      void *ptr;//context数据的内容
+      uint32_t len;//context数据的长度
+   } isp_context_t;
+
+.. code:: c
+
+   isp的更多参数请参考对外发布的头文件hb_comm_isp.h信息
+
+Cam数据结构定义及说明
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: c
+
+	typedef enum CAM_DATA_TYPE_S {
+		HB_CAM_RAW_DATA = 0,//raw data类型
+		HB_CAM_YUV_DATA = 1,//yuv data类型
+		HB_CAM_EMB_DATA = 2,//embed data类型
+		HB_CAM_EMB_INFO = 3,//embed data信息类型
+		HB_CAM_ROI_DATA = 4,//raw roi data类型
+		HB_CAM_MAX = 5,
+	} CAM_DATA_TYPE_E;
+
+	typedef struct {
+	  uint32_t frame_length;//数据帧长度
+	  uint32_t line_length;//数据一行的长度
+	  uint32_t width;//宽度
+	  uint32_t height;//高度
+	  float fps;//帧率
+	  uint32_t pclk;//像素时钟
+	  uint32_t exp_num;//exp数量信息
+	  uint32_t lines_per_second;//每秒的数据行数
+	  char version[10];//版本信息
+	  char vendor[LEN_VENDOR_STR];//厂家信息
+	  char sensor_name[LEN_SENSOR_NAME_STR];//模组名字
+	  char fov[LEN_FOV_STR];//视野信息
+	  char bayer_pattern[LEN_PATTERN_STR];//raw数据格式
+	  char calb_name[LEN_CALB_NAME_STR];//校准名字
+	  char sensor_hw_version[LEN_HW_VER_STR];//模组硬件版本信息
+	  char reserved[64];//保留位
+	} sensor_parameter_t;
+
+	typedef struct {
+	  uint8_t major_version; // Major version of module information
+	  uint8_t minor_version; // Minor version of module information
+	  uint16_t vendor_id; // Vendor id of module information
+	  uint16_t module_id; // Module id of module information
+	  uint32_t module_serial; // Serial number of moudle information
+	  uint16_t year; // Year of module information
+	  uint8_t month; // Month of module information
+	  uint8_t day; // Day of moudle information
+	  uint8_t cam_type; // Cam type,for example 0=MAIN 1=NARROW 2=FISHEYE 3=FRONT_LEFT 4=FRONT_RIGHT 5=REAR_LEFT 6=REAR_RIGHT 7=REAR
+	  uint8_t module_falg; // flag of module parameter,0 means no param, 1 means yes
+	  uint8_t efl_flag; // flag of effective focal length, 0 means no param, 1 means yes
+	  uint8_t cod_flag; // flag of center of distortion, 0 means no param, 1 means yes
+	  uint8_t pp_flag; // flag of principal point,0 means no param, 1 means yes
+	  uint8_t distortion_flag; // flag of distortion, 0 means no param, 1 means yes
+	  uint16_t image_height; // effective pixel of image height
+	  uint16_t image_width; // effective pixel of image width
+	  uint32_t crc32_1; // crc32 of page0
+	  uint32_t crc_group1; // crc32 of page1~page6
+	  uint8_t distort_params; // The number of distortion parameters.
+	  uint8_t distort_model_type; // Distortion model type, fisheye mode currently is fixed with value 3.
+	  uint8_t serial_num[40]; // serial number of module.for example:X01-360201238AQ21701217000001N00
+	  double pp_x; // Absolute coordinates X of the optical main focus on the sensor pixel plane
+	  double pp_y; // Absolute coordinates Y of the optical main focus on the sensor pixel plane
+	  double cam_skew; // The main lens bore sight point error in the x direction(pixel)
+	  double focal_u; // Actual focal length of lens on X direction
+	  double focal_v; // Actual focal length of lens on Y direction
+	  double center_u; // Offset value on the image sensor width direction of the imaging center
+	  double center_v; // Offset value on the image sensor height direction of the imaging center
+	  double hfov; // horizontal field of view
+	  double k1; // Radial distortion coefficients
+	  double k2; // Radial distortion coefficients
+	  double p1; // tangential distortion coefficients
+	  double p2; // tangential distortion coefficients
+	  double k3; // Radial distortion coefficients
+	  double k4; // Radial distortion coefficients
+	  double k5; // Radial distortion coefficients
+	  double k6; // Radial distortion coefficients
+	  double k7; // Radial distortion coefficients
+	  double k8; // Radial distortion coefficients
+	  double k9; // Radial distortion coefficients
+	  double k10; // Radial distortion coefficients
+	  double k11; // Radial distortion coefficients
+	  double k12; // Radial distortion coefficients
+	  double k13; // Radial distortion coefficients
+	  double k14; // Radial distortion coefficients
+	  double focal_u_2; // Actual focal length of lens on X direction (equidistant mode)
+	  double focal_v_2; // Actual focal length of lens on Y direction (equidistant mode)
+	  double center_u_2; // Offset value on the image sensor width direction of the imaging center (equidistant mode)
+	  double center_v_2; // Offset value on the image sensor height direction of the imaging center (equidistant mode)
+	  double k1_2; // Radial distortion coefficients KB-Model Theta1 of equidistant mode
+	  double k2_2; // Radial distortion coefficients KB-Model Theta2 of equidistant mode
+	  double k3_2; // Radial distortion coefficients KB-Model Theta3 of equidistant mode
+	  double k4_2; // Radial distortion coefficients KB-Model Theta4 of equidistant mode
+	} sensor_intrinsic_parameter_t;
+
+	typedef struct {
+	  sensor_parameter_t sns_param;//sensor参数
+	  sensor_intrinsic_parameter_t sns_intrinsic_param;//sensor内部参数
+	} cam_parameter_t;
+
+	struct statinfo {
+		uint32_t framid;//帧号
+		uint64_t g_tv_sec;//时间单位秒
+		uint64_t g_tv_usec;//时间单位微秒
+	};
+
+	struct vio_statinfo {
+		struct statinfo stat[MAX_DELAY_FRAMES][STAT_NUM];//sensor状态信息
+	};
+
+	typedef struct embed_data_cust_info_s {
+	  const char *name;//数据名称
+	  uint32_t size;//数据大小
+	  void *info;//数据信息
+	} embed_data_cust_info_t;
+
+	typedef struct embed_data_info_s {
+	  uint32_t port;//端口号
+	  uint32_t dev_port;//设备端口号
+	  uint32_t frame_count;//帧计数
+	  uint32_t line[MAX_COMBINE_FRAME];//行数
+	  uint32_t height;//高度
+	  uint32_t width;//宽度
+	  uint32_t exposure;//曝光值
+	  int32_t temperature;//温度
+	  uint32_t check_state;//检验状态
+	  uint32_t num_exp;//曝光数量
+	  uint32_t exposures[MAX_COMBINE_FRAME];//曝光信息
+	  uint32_t num_temp;//温度数量
+	  int32_t temperatures[MAX_TEMPERATURE_NUM];//温度信息
+	  uint32_t frame_id;//帧号
+	  uint64_t time_stamp;//硬件时间戳
+	  struct timeval tv;//获取到数据的系统时间
+	  int32_t reserved[16];//保留位
+	  struct embed_data_cust_info_s cust;//embed定制的数据信息
+	} embed_data_info_t;
+	
+	typedef struct cam_statinfo {
+		uint32_t inited;//是否初始化
+		uint32_t started;//是否启动
+		uint32_t diag_enable;//诊断标志使能位
+		uint32_t recov_enable;//恢复标志使能位
+		uint32_t link_status;//链接状态
+		uint32_t recoving;//恢复状态
+	} camera_staus_t;
+
+	typedef struct camera_ae_info_s {
+		uint32_t line;//数据行
+		uint32_t again;//模拟增益值
+		uint32_t dgain;//数字增益值
+	} camera_ae_info_t;
+
+	typedef enum CAM_EVENT_TYPE_S {
+		HB_CAM_EVENT_DIAG = 0,//事件类型
+	} CAM_EVENT_TYPE_E;
+
+	typedef struct hb_cam_event_s {
+		uint32_t port;//端口号
+		uint32_t status;//状态号
+		uint32_t event_id;//时间id号
+		uint32_t module_id;//模块id
+		uint32_t event_type;//事件类型
+	} cam_event_t;
+
+
+返回值说明
+-------------
+
+.. _VIO_return:
+
+VIO 返回值说明
+~~~~~~~~~~~~~~~~~
+
+.. code:: c
+
+   #define HB_VIO_NO_ERR 0
+
+**VIO INTERFACE ERR INFO**
+
+.. code:: c
+
+	#define HB_VIO_FLAG_OPEN_FAIL (101) //打开失败
+	#define HB_VIO_FLAG_READ_FAIL (102) //读取失败
+	#define HB_VIO_PARAM_NULL (103) //参数为空
+	#define HB_VIO_BAD_PARAM (104) //错误的参数
+	#define HB_VIO_CHECK_OPEN_CFG_FAIL (105) //打开配置失败
+	#define HB_VIO_CHECK_PARSER_FAIL (110) //解析失败
+	#define HB_VIO_CHECK_VIN_CFG_NULL (111) //vin配置为空
+	#define HB_VIO_CHECK_VIN_CFG_FAIL (112) //vin配置失败
+	#define HB_VIO_CHECK_CIM_CFG_NULL (113) //cim配置为空
+	#define HB_VIO_CHECK_CIM_CFG_FAIL (114) //cim配置失败
+	#define HB_VIO_CHECK_VPM_CFG_NULL (115) //vpm配置为空
+	#define HB_VIO_CHECK_VPM_CFG_FAIL (116) //vpm配置失败
+	#define HB_VIO_CHECK_VIN_CHECK_FAIL (117) //vin参数检查失败
+	#define HB_VIO_CHECK_CIM_CHECK_FAIL (118) //cim参数检查失败
+	#define HB_VIO_CHECK_ISP_CHECK_FAIL (119) //isp参数检查失败
+	#define HB_VIO_CHECK_PYM_CHECK_FAIL (120) //pym参数检查失败
+	#define HB_VIO_CHECK_GDC_CHECK_FAIL (121) //gdc参数检查失败
+	#define HB_VIO_CHECK_CIM_ISP_CHECK_FAIL (122) //cim和isp联动参数检查失败
+	#define HB_VIO_CHECK_ISP_PYM_CHECK_FAIL (123) //isp和pym联动参数检查失败
+	#define HB_VIO_CHECK_PYM_GDC_CHECK_FAIL (124) //pym和gdc联动参数检查失败
+	#define HB_VIO_NOT_SUPPORT_FUNC (125) //不支持的函数
+
+
+**VIO ERR INFO**
+
+.. code:: c
+
+	#define HB_VIO_PAESER_FAIL (301) //解析配置文件失败
+	#define HB_VIO_OPEN_CFG_FAIL (302) //打开配置文件失败
+	#define HB_VIO_INIT_FAIL (303) //初始化失败
+	#define HB_VIO_START_FAIL (304) //启动失败
+	#define HB_VIO_STOP_FAIL (305) //停止失败
+	#define HB_VIO_PIPELINE_ID_INVALID (306) //非法的pipeline id
+	#define HB_VIO_NULL_POINTER (307) //空指针
+	#define HB_VIO_INVALID_OPERATION (310) //非法的操作
+	#define HB_VIO_CFG_FILE_NULL (313) //配置文件空
+	#define HB_VIO_NO_MEMORY_FAIL (314) //没有可用内存
+	#define HB_VIO_PIPELINE_NULL_POINTER (315) //pipeline 指针为空
+	#define HB_VIO_INVALID_DATATYPE (316) //非法的数据类型
+	#define HB_VIO_GET_INFO_NULL (318) //获取信息为空
+	#define HB_VIO_INVALID_INFO_TYPE (319) //非法的信息类型
+	#define HB_VIO_JSON_CFG_PIPELINE_NULL (320) //json文件对应的pipeline配置为空
+	#define HB_VIO_PIPE_ENTITY_NULL_POINTER (321) //pipe 实体为空
+	#define HB_VIO_JSON_ROOT_NULL_POINTER (323) //json文件对应的root节点为空
+	#define HB_VIO_BIND_INIT_FAIL (324) //绑定失败
+	#define HB_VIO_VNODE_INIT_FAIL (325) //vnode节点初始化失败
+	#define HB_VIO_GET_BUFFER_NULL_POINTER (326) //获取buffer为空
+	#define HB_VIO_RUN_INVALID_INPUT_BUF (327) //非法的输入buffer
+	#define HB_VIO_BUF_PLANE_COUNT_INVALID (328) //plane count非法
+	#define HB_VIO_GET_CAMERA_HANDLE_FAIL (329) //获取camera句柄失败
+	#define HB_VIO_PIPE_ALREADY_EXIST (330) //pipe已存在
+	#define HB_VIO_GET_HBMEM_BUFFER_FAIL (331) //获取hbmem buffer失败
+	#define HB_VIO_FREE_HBMEM_BUFFER_FAIL (332) //释放hbmem buffer失败
+	#define HB_VIO_PAUSE_FAIL (333) //数据流暂停失败
+	#define HB_VIO_RESUME_FAIL (334) //数据流恢复失败
+
+
+**CIM ERR INFO**
+
+.. code:: c
+
+	#define HB_VIO_CIM_OPEN_DEV_FAIL (3100) //打开节点失败
+	#define HB_VIO_CIM_INIT_FAIL (3101) //初始化失败
+	#define HB_VIO_CIM_DEINIT_FAIL (3102) //反初始化失败
+	#define HB_VIO_CIM_UPDATE_FAIL (3103) //更新失败
+	#define HB_VIO_CIM_STOP_FAIL (3104) //停止失败
+	#define HB_VIO_CIM_START_FAIL (3105) //启动失败
+	#define HB_VIO_CIM_PARSER_FAIL (3106) //解析失败
+	#define HB_VIO_CIM_EPOLL_CREATE_FAIL (3107) //查询失败
+	#define HB_VIO_CIM_EPOLL_CTL_FAIL (3108) //查询控制失败
+	#define HB_VIO_CIM_EPOLL_WAIT_FAIL (3109) //查询等待失败
+	#define HB_VIO_CIM_STOP_WORKING (3110) //停止工作
+	#define HB_VIO_CIM_BAD_VALUE (3111) //错误的数值
+	#define HB_VIO_CIM_TIME_OUT (3112) //超时失败返回
+	#define HB_VIO_CIM_INVALID_OPERATION (3113) //非法的操作
+	#define HB_VIO_CIM_INVALID_CONFIG (3114) //非法的配置
+	#define HB_VIO_CIM_NULL_POINT (3115) //空指针
+	#define HB_VIO_CIM_BUF_MGR_FAIL (3116) //内存管理器为空
+
+
+**VIN ERR INFO**
+
+.. code:: c
+
+	#define HB_VIO_VIN_OPEN_DEV_FAIL (3500) //打开节点失败
+	#define HB_VIO_VIN_INIT_FAIL (3501) //初始化失败
+	#define HB_VIO_VIN_DEINIT_FAIL (3502) //反初始化失败
+	#define HB_VIO_VIN_UPDATE_FAIL (3503) //更新失败
+	#define HB_VIO_VIN_STOP_FAIL (3504) //停止失败
+	#define HB_VIO_VIN_START_FAIL (3505) //启动失败 
+	#define HB_VIO_VIN_PARSER_FAIL (3506) //解析失败
+	#define HB_VIO_VIN_EPOLL_CREATE_FAIL (3507) //查询失败
+	#define HB_VIO_VIN_EPOLL_CTL_FAIL (3508) //查询控制失败
+	#define HB_VIO_VIN_EPOLL_WAIT_FAIL (3509) //查询等待失败
+	#define HB_VIO_VIN_STOP_WORKING (3510) //停止工作
+	#define HB_VIO_VIN_BAD_VALUE (3511) //错误的数值
+	#define HB_VIO_VIN_TIME_OUT (3512) //超时失败返回
+	#define HB_VIO_VIN_INVALID_OPERATION (3513) //非法的操作
+	#define HB_VIO_VIN_INVALID_CONFIG (3514) //非法的配置
+	#define HB_VIO_VIN_NULL_POINT (3515) //空指针
+	#define HB_VIO_VIN_BUF_MGR_FAIL (3516) //内存管理器为空
+	#define HB_VIO_VIN_ALLOC_FEEDBACK_BUF_FAIL (3517) //分配回灌buffer失败
+	#define HB_VIO_VIN_FREE_BUF_FAIL (3518) //释放buffer失败
+	#define HB_VIO_VIN_NULL_POINTER (3519) //空指针
+	#define HB_VIO_VIN_BUF_NULL (3520) //空buffer指针
+	#define HB_VIO_VIN_INVALID_DATATYPE (3521) //非法的数据类型
+	#define HB_VIO_VIN_BUF_MGR_NULL (3522) //内存管理器为空
+	#define HB_VIO_VIN_GET_BUF_FAIL (3523) //获取buffer失败
+	#define HB_VIO_VIN_GET_VNODE_NULL (3524) //获取节点为空
+	#define HB_VIO_VIN_GET_VNODE_MGR_NULL (3525) //获取节点内存管理器为空
+	#define HB_VIO_VIN_GET_FRAME_FAIL (3526) //获取帧为空
+	#define HB_VIO_VIN_TYPE_MISSMATCH (3527) //数据类型不匹配
+
+
+.. _vio_isp_return:
+
+**ISP ERR INFO**
+
+.. code:: c
+
+	#define HB_VIO_ISP_OPEN_DEV_FAIL (5000) //打开设备节点失败
+	#define HB_VIO_ISP_INVALID_DATATYPE (5001) //非法的数据类型
+	#define HB_VIO_ISP_FREE_DATA_INPUT_BUF_NULL (5002) //释放数据时输入buffer为空指针
+	#define HB_VIO_ISP_GET_DATA_INPUT_BUF_NULL (5003) //获取数据时输入buffer为空指针
+	#define HB_VIO_ISP_FEEDBACK_BUF_NULL (5004) //回灌buffer为空指针
+	#define HB_VIO_ISP_GET_BUF_FAIL (5006) //获取buffer失败
+	#define HB_VIO_ISP_FREE_BUF_FAIL (5007) //释放buffer失败
+	#define HB_VIO_ISP_BAD_HW_ID (5008) //错误的硬件id
+	#define HB_VIO_ISP_BAD_CTX_ID (5009) //错误的context id
+	#define HB_VIO_ISP_BAD_SCHED_MODE (5010) //错误的调度模式
+	#define HB_VIO_ISP_FRAME_DROP (5011) //帧丢失
+	#define HB_VIO_ISP_DEINIT_FAIL (5012) //反初始化失败
+	#define HB_VIO_ISP_INIT_FAIL (5013) //初始化失败
+	#define HB_VIO_ISP_INVALID_CONFIG (5014) //非法的配置
+	#define HB_VIO_ISP_STOP_FAIL (5015) //启动失败
+	#define HB_VIO_ISP_START_FAIL (5016) //停止失败
+	#define HB_VIO_ISP_STOP_WORKING (5017) //停止工作
+	#define HB_VIO_ISP_UPDATE_FAIL (5018) //更新失败
+	#define HB_VIO_ISP_NULL_POINTER (5019) //空指针
+	#define HB_VIO_ISP_ILLEGAL_PARAM (5020) //非法的参数
+	#define HB_VIO_ISP_NOT_SUPPORT (5021) //不支持
+	#define HB_VIO_ISP_NOT_INIT (5022) //未初始化
+	#define HB_VIO_ISP_SNS_UNREGISTER (5023) //sensor没有注册
+	#define HB_VIO_ISP_INVALID_ADDR (5024) //非法的地址
+	#define HB_VIO_ISP_NOMEM (5025) //没有内存
+	#define HB_VIO_ISP_INVAILD_VALUE (5026) //非法的数值
+	#define HB_VIO_ISP_TIMEOUT (5027) //获取数据超时
+	#define HB_VIO_ISP_SET_OUTPUT_ATTR_FAIL (5028) //设置输出属性失败
+	#define HB_VIO_ISP_SET_PUB_ATTR_FAIL (5029) //设置公共属性失败
+	#define HB_VIO_ISP_PIPE_INIT_FAIL (5030) //pipe 初始化失败
+	#define HB_VIO_ISP_GET_PUB_ATTR_FAIL (5031) //获取公共属性失败
+	#define HB_VIO_ISP_CHECK_PUB_ATTR_FAIL (5033) //检查公共属性失败
+	#define HB_VIO_ISP_CALIB_NULL_POINTER (5034) //校准库空指针
+	#define HB_VIO_ISP_JSON_ROOT_NULL_POINTER (5035) //配置文件root节点没有
+	#define HB_VIO_ISP_CFG_NULL_POINTER (5036) //配置文件空指针
+	#define HB_VIO_ISP_PIEP_STOP_FAIL (5037) //pipe停止失败
+	#define HB_VIO_ISP_ALGO_STOP_FAIL (5038) //算法停止失败
+	#define HB_VIO_ISP_IMAGE_INFO_NULL (5039) //图像信息空指针
+	#define HB_VIO_ISP_ALGO_START_FAIL (5040) //算法启动失败
+	#define HB_VIO_ISP_BUF_NULL (5042) //buffer空指针
+	#define HB_VIO_ISP_IMAGE_FORMAT_INVALID (5043) //非法的数据格式
+	#define HB_VIO_ISP_BUF_MANAGER_NULL (5044) //内存管理器为空指针
+	#define HB_VIO_ISP_RPOCESS_FAIL (5045) //处理失败
+	#define HB_VIO_ISP_LOOP_BACK (5300) //回环
+	#define HB_VIO_ISP_ALLOC_FEEDBACK_BUF_FAIL (5301) //分配回灌buffer失败
+	#define HB_VIO_ISP_BUF_MGR_NULL (5302) //内存控制器为空
+	#define HB_VIO_ISP_GET_VNODE_NULL (5303) //获取节点为空
+	#define HB_VIO_ISP_GET_VNODE_MGR_NULL (5304) //节点管理器为空
+
+**PYM ERR INFO**
+
+.. code:: c
+
+	#define HB_VIO_PYM_OPEN_DEV_FAIL (6000) //打开设备节点失败
+	#define HB_VIO_PYM_PARSER_FAIL (6006) //解析失败
+	#define HB_VIO_PYM_TIME_OUT (6013) //获取数据超时
+	#define HB_VIO_PYM_INVALID_CONFIG (6015) //非法的配置
+	#define HB_VIO_PYM_NULL_POINTER (6016) //空指针
+	#define HB_VIO_PYM_BUF_MGR_NULL (6019) //内存管理器为空指针
+	#define HB_VIO_PYM_ALLOC_BUF_FAIL (6020) //分配buffer失败
+	#define HB_VIO_PYM_BUF_MAP_FAIL (6021) //内存映射失败
+	#define HB_VIO_PYM_RUN_INVALID_BUF (6025) //非法的buffer
+	#define HB_VIO_PYM_GET_BUF_FAIL (6028) //获取buffer失败
+	#define HB_VIO_PYM_FREE_BUF_FAIL (6029) //释放buffer失败
+	#define HB_VIO_PYM_SET_PARAMETER_FAIL (6030) //设置参数失败
+	#define HB_VIO_PYM_FLUSH_BUF_FAIL (6031) //冲刷buffer失败
+	#define HB_VIO_PYM_INVALID_CACHE_FAIL (6032) //cache invalid失败
+	#define HB_VIO_PYM_INVALID_DATATYPE (6033) //非法的数据类型
+	#define HB_VIO_PYM_NO_MEMORY_FAIL (6034) //没有可用内存
+	#define HB_VIO_PYM_BUF_MGR_INIT_FAIL (6035) //初始化失败
+	#define HB_VIO_PYM_BUF_UNMAP_FAIL (6036) //内存反映射失败
+	#define HB_VIO_PYM_START_STREAM_SRC_FAIL (6037) //设置source 流失败
+	#define HB_VIO_PYM_START_STREAM_CAP_FAIL (6038) //设置capture流失败
+	#define HB_VIO_PYM_STOP_STREAM_SRC_FAIL (6039) //停止source流失败
+	#define HB_VIO_PYM_STOP_STREAM_CAP_FAIL (6040) //停止capture流失败
+	#define HB_VIO_PYM_CFG_NULL (6041) //配置为空指针
+	#define HB_VIO_PYM_BUF_INDEX_INVALID (6042) //buffer索引非法
+	#define HB_VIO_PYM_BUF_INFO_NULL (6043) //buffer信息为空指针
+	#define HB_VIO_PYM_IO_FLUSH_FRAME_FAIL (6044) //冲刷帧失败
+	#define HB_VIO_PYM_FD_INVALID (6045) //非法的句柄
+	#define HB_VIO_PYM_BUF_NULL (6046) //buffer为孔指针
+	#define HB_VIO_PYM_CFG_JSON_ROOT_NULL (6047) //配置文件root节点没有
+	#define HB_VIO_PYM_IMG_INFO_NULL (6048) //图像信息空指针
+	#define HB_VIO_PYM_SRC_BIND_GROUP_FAIL (6049) //绑定source失败
+	#define HB_VIO_PYM_CAP_BIND_GROUP_FAIL (6050) //绑定capture失败
+	#define HB_VIO_PYM_SRC_IOC_INIT_FAIL (6051) //source初始化失败
+	#define HB_VIO_PYM_CAP_IOC_INIT_FAIL (6052) //capture初始化失败
+	#define HB_VIO_PYM_GET_VNODE_NULL (6053) //获取节点为空
+	#define HB_VIO_PYM_ALLOC_FEEDBACK_BUF_FAIL (6055) //节点管理器为空
+	#define HB_VIO_PYM_SEND_FRAME_FAIL (6056) //发送帧失败
+
+**DEV IOTCL ERR INFO**
+
+.. code:: c
+
+	#define HB_VIO_BUF_INFO_NULL (6500) //图像信息空指针
+	#define HB_VIO_FRAME_INFO_NULL (6501) //帧信息空指针
+	#define HB_VIO_FD_INVALID (6502) //非法的句柄
+	#define HB_VIO_POLL_ERROR (6503) //查询失败
+	#define HB_VIO_POLL_TIMEOUT (6504) //查询超时
+	#define HB_VIO_POLL_FRAME_DROP (6505) //帧丢失
+	#define HB_VIO_PLANE_COUNT_INVALID (6506) //非法的plane计数
+	#define HB_VIO_PYM_PULL_HUP (6507) //pym查询到已停止
+	#define HB_VIO_MANAGER_NULL (6508) //内存控制器为空
+	#define HB_VIO_BUF_NULL (6509) //图像为指针
+	#define HB_VIO_BUF_TYPE_INVALID (6510) //非法的buffer类型
+	#define HB_VIO_BUF_NO_MARK_IN_USER_QUEUE (6511) //buffer不在用户队列
+	#define HB_VIO_GET_PEEK_BUF_NULL (6512) //获取buffer失败
+	#define HB_VIO_BUF_INVALID (6513) //非法的buffer
+
+**GDC ERR INFO**
+
+.. code:: c
+
+	#define HB_VIO_GDC_OPEN_DEV_FAIL (7000) //打开设备节点失败
+	#define HB_VIO_GDC_UPDATE_FAIL (7003) //更新失败
+	#define HB_VIO_GDC_BAD_VALUE (7012) //错误的数值
+	#define HB_VIO_GDC_NULL_POINTER (7013) //实体空指针
+	#define HB_VIO_GDC_PROCESS_FAIL (7014) //处理失败
+	#define HB_VIO_GDC_INVALID_CONFIG (7016) //非法的配置
+	#define HB_VIO_GDC_SET_CFG_NULL (7020) //设置配置失败
+	#define HB_VIO_GDC_SET_CFG_SIZE_INVALID (7021) //非法的配置大小
+	#define HB_VIO_GDC_RUN_SRC_BUF_NULL (7022) //source buffer空指针
+	#define HB_VIO_GDC_RUN_INVALID_DEGREE (7024) //非法的角度
+	#define HB_VIO_GDC_RUN_INVALID_BUF (7025) //非法的buffer
+	#define HB_VIO_GDC_RUN_ADV_CFG_NULL (7026) //配置为空指针
+	#define HB_VIO_GDC_GEN_BAD_VALUE (7027) //产生配置的时候错误的数值
+	#define HB_VIO_GDC_GEN_NULL_POINTER (7028) //产生配置的时候空指针
+	#define HB_VIO_GDC_GEN_INIT_FAIL (7029) //产生配置时候失败
+	#define HB_VIO_GDC_ALLOC_BUF_FAIL (7030) //分配buffer失败
+	#define HB_VIO_GDC_INVALID_DATATYPE (7032) //非法的数据类型
+	#define HB_VIO_GDC_GET_BUF_FAIL (7033) //获取buffer失败
+	#define HB_VIO_GDC_FREE_BUF_FAIL (7034) //释放buffer失败
+	#define HB_VIO_GDC_ALLOC_BIN_FAIL (7035) //分配bin失败
+	#define HB_VIO_GDC_CFG_BIN_NULL (7036) //bin空指针
+	#define HB_VIO_GDC_INVALID_HW_ID (7037) //非法的硬件id
+	#define HB_VIO_GDC_RUN_DST_BUF_NULL (7038) //目标图像空指针
+	#define HB_VIO_GDC_GEN_WIN_NUM_ZERO (7039) //窗口为0
+	#define HB_VIO_GDC_GEN_PARAM_NULL (7040) //参数为空指针
+	#define HB_VIO_GDC_GEN_WINDOW_NULL (7041) //窗口为空指针
+	#define HB_VIO_GDC_GEN_CFG_NULL (7042) //产生bin的时候的配置为空
+	#define HB_VIO_GDC_GEN_CFG_SIZE_NULL (7043) //配置大小的信息为空指针
+	#define HB_VIO_GDC_GEN_INVALID_PARAMETER (7044) //非法的参数
+	#define HB_VIO_GDC_FORCE_STOP_FAIL (7047) //强制停止失败
+	#define HB_VIO_GDC_HANDLE_NULL_POINTER (7048) //处理空指针
+	#define HB_VIO_GDC_BUF_MANAGER_NULL_POINTER (7049) //内存管理器为空指针
+	#define HB_VIO_GDC_GET_OUTPUT_BUF_FAIL (7050) //获取输出buffer失败
+	#define HB_VIO_GDC_BUF_NULL (7051) //buffer为空指针
+	#define HB_VIO_GDC_BUF_PLANE_COUNT_INVALID (7052) //非法的plane计数
+	#define HB_VIO_GDC_JSON_ROOT_NULL_POINTER (7054) //json文件对应的root节点为空
+	#define HB_VIO_GDC_CFG_NULL_POINTER (7055) //配置为空指针
+	#define HB_VIO_GDC_ALLOC_BINARY_FAIL (7056) //分配bin失败
+	#define HB_VIO_GDC_ALLOC_FEEDBACK_BUF_FAIL (7057) //分配回灌buffer失败
+	#define HB_VIO_GDC_INVALID_USEER_MODE (7059) //非法的用户模式
+	#define HB_VIO_GDC_SRC_BIND_GROUP_FAIL (7060) //绑定失败
+	#define HB_VIO_GDC_GET_VNODE_NULL (7061) //获取vnode节点失败
+	#define HB_VIO_GDC_GET_VNODE_MGR_NULL (7062) //内存控制器为空
+
+.. _cam_return:
+
+Cam返回值说明
+~~~~~~~~~~~~~~~~
+
+.. code:: c
+
+	#define HB_VIO_CAM_CFG_FILE_NULL (3600) //配置为空指针
+	#define HB_VIO_CAM_INIT_FAIL (3601) //初始化失败
+	#define HB_VIO_CAM_CFG_INDEX_INVALID (3602) //非法的配置索引
+	#define HB_VIO_CAM_PORT_ID_INVALID (3603) //非法的port id
+	#define HB_VIO_CAM_SET_CALLBACK_FAIL (3604) //设置回调失败
+	#define HB_VIO_CAM_RAED_I2C_FAIL (3605) //读取i2c失败
+	#define HB_VIO_CAM_CHANGE_FPS_FAIL (3606) //改变帧率失败
+	#define HB_VIO_CAM_RESET_FAIL (3607) //复位失败
+	#define HB_VIO_CAM_GET_SNS_FAIL (3608) //获取sensor信息失败
+	#define HB_VIO_CAM_GET_STATUS_FAIL (3609) //获取状态失败
+	#define HB_VIO_CAM_PARSE_EMB_FAIL (3610) //解析embed数据失败
+
+.. _stitch_return:
+
+
+.. _sample_code:
+
+参考代码
+-----------
+
+需要链接的库有：
+
+.. code:: shell
+
+	LIBS += -lvio -lpthread -lalog -lhbmem
+
+.. code:: c
+
+	#include <unistd.h>
+	#include <stdio.h>
+	#include <stdlib.h>
+	#include <fcntl.h>
+	#include <unistd.h>
+	#include <getopt.h>
+	#include <dirent.h>
+	#include <signal.h>
+	#include <sys/ioctl.h>
+	#include <pthread.h>
+	#include <limits.h>
+	#include <sys/stat.h>
+	#include <sys/mman.h>
+	#include <sys/time.h>
+	#include "hb_vin_data_info.h"
+	#include "hb_vpm_data_info.h"
+	#include "hb_vio_interface.h"
+
+	char g_cam_config[256] = "no input cam json";    // cam config_file
+	char g_vpm_config[256] = "no input vpm json";
+	char g_gdc_config[256] = "no input gdc json";
+	char g_yuv_file[256] = "no input yuv file";
+	int g_cam_index = 0;          // cam index --> mipi host/dev
+	int g_yuv_x_size = 0;
+	int g_yuv_y_size = 0;
+	int g_out_x_size = 0;
+	int g_out_y_size = 0;
+	int g_pym_save = 0;
+	int g_port_mask = 0;
+	int g_loop_count = INT_MAX;
+	int g_exec_time = INT_MAX;
+	static int g_process_status = 1;
+	struct timeval start_time;
+
+	#define vio_print_err(format, ...) printf("[ERR] pym: " format, ##__VA_ARGS__)
+	#define vio_print_info(format, ...) printf("[INFO] pym: " format, ##__VA_ARGS__)
+	#define vio_print_dbg(format, ...) printf("[DBG] pym: " format, ##__VA_ARGS__)
+
+	static void get_exit_signal(int signal) {
+		if (signal == SIGINT) {
+			vio_print_info("\nCtrl+C Exit pym test...\n");
+			g_process_status = 0;
+			g_loop_count = 0;
+		}
+	}
+
+	static void start_timer() {
+		gettimeofday(&start_time, NULL);
+	}
+
+	static int elapsed_time() {
+		struct timeval current_time;
+		gettimeofday(&current_time, NULL);
+		return (current_time.tv_sec - start_time.tv_sec) * 1000 + (current_time.tv_usec - start_time.tv_usec) / 1000;
+	}
+
+	static void print_opts(const char *prog)
+	{
+		printf("\n**********************show help**********************\n");
+		printf("Usage: %s \n", prog);
+		puts("  -v --vpm_config_file          vpm.json\n"
+			 "  -c --cam_config_file          hb_j6dev.json\n"
+			 "  -m --port_mask                every bit corresponds pipe id(ex: 3 means pipe 0 and pipe 1)\n"
+			 "  -l --loop_count               loop count for every pipe running\n"
+			 "  -s --save_to_yuvfile          0: off, 1: save 1 yuv file\n"
+			 "  -t --exec_time                execution time in milliseconds(ms)\n"
+			 "Example: \n"
+			 "   ./pym_test -v -v vpm.json -y 1080p.yuv -m 1 -l 10 -s 1 -t 2000\n");
+			 printf("********************show help end********************\n");
+		exit(1);
+	}
+
+	int get_opts_for_vio(int argc, char *argv[])
+	{
+		int ret = 0;
+
+		if (argc < 2) {
+			print_opts(argv[0]);
+			return -1;
+		}
+
+		while (1) {
+			static const char short_options[] =
+			"v:c:m:l:s:t:";
+			static const struct option long_options[] = {
+				{"vpm_config_file",     1, 0, 'v'},
+				{"cam_config_file",     1, 0, 'c'},
+				{"port_mask",           1, 0, 'm'},
+				{"loop_count",          1, 0, 'l'},
+				{"save_to_yuvfile",     1, 0, 's'},
+				{"exec_time",           1, 0, 't'},
+				{NULL, 0, 0, 0},
+			};
+
+			int cmd_ret;
+			cmd_ret =
+				getopt_long(argc, argv, short_options, long_options, NULL);
+			if (cmd_ret == -1) {
+				break;
+			}
+
+			switch (cmd_ret) {
+			case 'v':
+				realpath(optarg, g_vpm_config);
+				// printf("vpm_config_file = %s\n", g_vpm_config);
+				break;
+			case 'c':
+				realpath(optarg, g_cam_config);
+				// printf("cam_config_file = %s\n", g_vpm_config);
+				break;
+			case 's':
+				g_pym_save = atoi(optarg);
+				// printf("save_to_yuvfile = %d\n", g_pym_save);
+				break;
+			case 'm':
+				g_port_mask = atoi(optarg);
+				// printf("g_port_mask = %d\n", g_port_mask);
+				break;
+			case 'l':
+				g_loop_count = atoi(optarg);
+				// printf("g_loop_count = %d\n", g_loop_count);
+				break;
+			case 't':
+				g_exec_time = atoi(optarg);
+				// printf("g_exec_time = %d\n", g_exec_time);
+				break;
+			default:
+				print_opts(argv[0]);
+				break;
+			}
+		}
+
+		return ret;
+	}
+
+	int read_yuv420_file(const char *filename, char *addr0, char *addr1, uint32_t y_size)
+	{
+		if (filename == NULL || addr0 == NULL || y_size == 0) {
+			vio_print_err("ERR(%s):null param.\n", __func__);
+			return -1;
+		}
+
+		FILE *Fd = NULL;
+		Fd = fopen(filename, "r");
+		char *buffer = NULL;
+
+		if (Fd == NULL) {
+			vio_print_err("ERR(%s):open(%s) fail\n", __func__, filename);
+			return -1;
+		}
+
+		buffer = (char *)malloc(y_size + y_size / 2);
+
+		if (buffer == NULL) {
+			fclose(Fd);
+			vio_print_err("ERR(%s):no memory\n", __func__);
+			return -1;
+		}
+
+		if (fread(buffer, 1, y_size, Fd) != y_size) {
+			fclose(Fd);
+			free(buffer);
+			vio_print_err("read bin(%s) to addr fail #1\n", filename);
+			return -1;
+		}
+
+		if (fread(buffer + y_size, 1, y_size / 2, Fd) != y_size / 2) {
+			fclose(Fd);
+			free(buffer);
+			vio_print_err("read bin(%s) to addr fail #2\n", filename);
+			return -1;
+		}
+
+		memcpy(addr0, buffer, y_size);
+		memcpy(addr1, buffer + y_size, y_size / 2);
+
+		fflush(Fd);
+
+		if (Fd)
+			fclose(Fd);
+		if (buffer)
+			free(buffer);
+
+		vio_print_dbg("(%s):file read(%s), size(%d)\n", __func__, filename, y_size);
+		return 0;
+	}
+
+	int dumpToFile2plane(char *filename, char *srcBuf, char *srcBuf1, unsigned int size, unsigned int size1)
+	{
+		FILE *yuvFd = NULL;
+		char *buffer = NULL;
+
+		yuvFd = fopen(filename, "w+");
+
+		if (yuvFd == NULL) {
+			vio_print_err("open(%s) fail", filename);
+			return -1;
+		}
+
+		buffer = (char *)malloc(size + size1);
+
+		if (buffer == NULL) {
+			vio_print_err("ERR:malloc file");
+			fclose(yuvFd);
+			return -1;
+		}
+
+		memcpy(buffer, srcBuf, size);
+		memcpy(buffer + size, srcBuf1, size1);
+
+		fflush(stdout);
+
+		fwrite(buffer, 1, size + size1, yuvFd);
+
+		fflush(yuvFd);
+
+		if (yuvFd)
+			fclose(yuvFd);
+		if (buffer)
+			free(buffer);
+
+		vio_print_dbg("filedump(%s, size(%d) is successed\n", filename, size);
+
+		return 0;
+	}
+
+	int dumpToFile(char *filename, char *srcBuf, unsigned int size)
+	{
+		FILE *yuvFd = NULL;
+		char *buffer = NULL;
+
+		yuvFd = fopen(filename, "w+");
+
+		if (yuvFd == NULL) {
+			vio_print_err("ERRopen(%s) fail", filename);
+			return -1;
+		}
+
+		buffer = (char *)malloc(size);
+
+		if (buffer == NULL) {
+			vio_print_err(":malloc file");
+			fclose(yuvFd);
+			return -1;
+		}
+
+		memcpy(buffer, srcBuf, size);
+
+		fflush(stdout);
+
+		fwrite(buffer, 1, size, yuvFd);
+
+		fflush(yuvFd);
+
+		if (yuvFd)
+			fclose(yuvFd);
+		if (buffer)
+			free(buffer);
+
+		vio_print_dbg("filedump(%s, size(%d) is successed\n", filename, size);
+
+		return 0;
+	}
+
+	void dump_pym_buf(uint32_t pipe_id, pym_buffer_v3_t *pym_buf, int count)
+	{
+		char file_name[128];
+		int size;
+		int32_t loop_count = count;
+
+		if (pym_buf == NULL) {
+			vio_print_err("dump_pym_buf buf null.\n");
+			return;
+		}
+
+		for (int32_t i = 0; i < 6; i++) {
+			snprintf(file_name, sizeof(file_name), "%dx%d_pipe%u_pym_ds%d_f%u_roi_%d.yuv",
+				 pym_buf->ds_out[i].stride_size, pym_buf->ds_out[i].height, pipe_id, i,
+				 pym_buf->pym_img_info.frame_id, loop_count);
+			size = pym_buf->ds_out[i].height * pym_buf->ds_out[i].stride_size;
+			if (pym_buf->ds_out[i].addr[0] != NULL) {
+				if (pym_buf->ds_out[i].addr[1] != NULL) {
+					dumpToFile2plane(file_name, pym_buf->ds_out[i].addr[0], pym_buf->ds_out[i].addr[1],
+							 size, size / 2);
+				} else {
+					dumpToFile(file_name, pym_buf->ds_out[i].addr[0], size);
+				}
+				vio_print_dbg("ds%d w%dxh%d %s\n", i, pym_buf->ds_out[i].stride_size, pym_buf->ds_out[i].height,
+						  file_name);
+			}
+		}
+	}
+
+	int vio_worker_func(uint32_t pipe_id, int loop_count)
+	{
+		int ret = 0;
+
+		pym_buffer_v3_t pym_buf;
+		VIO_DATA_TYPE_E pym_data_type;
+		pym_data_type = HB_VIO_PYM_DATA_V3;
+
+		ret = hb_vio_get_data(pipe_id, pym_data_type, &pym_buf);
+		if (ret < 0) {
+			vio_print_err("Pipe(%u) HB_VIO_PYM_ADV_DATA get failed\n", pipe_id);
+			goto err;
+		}
+
+		ret = hb_vio_free_pymbuf(pipe_id, pym_data_type, &pym_buf);
+		if (ret < 0) {
+			vio_print_err("pipe(%u)pym frame%d buf%d free failed.\n", pipe_id, pym_buf.pym_img_info.frame_id,
+					  pym_buf.pym_img_info.buf_index);
+			goto err;
+		}
+
+		if (g_pym_save >= loop_count)
+			dump_pym_buf(pipe_id, &pym_buf, loop_count);
+
+	err:
+		return ret;
+	}
+
+	void *vio_worker_thread(void *arg)
+	{
+		int32_t ret;
+		uint32_t pipe_id;
+		int32_t run_count = 0;
+
+		pipe_id = *(int32_t *)arg;
+		vio_print_dbg("pipe(%u) pym feedback worker_thread Ready !\n", pipe_id);
+
+		while (run_count < g_loop_count && elapsed_time() < g_exec_time) {
+			run_count++;
+			ret = vio_worker_func(pipe_id, run_count);
+			if (ret < 0) {
+				vio_print_err("pipe(%u) pym_feedback_worker faild\n", pipe_id);
+				break;
+			}
+			usleep(100);
+		}
+
+		if (run_count == g_loop_count) {
+			vio_print_dbg("Reach maximum loops: %d\n", g_loop_count);
+		}
+		else if (g_loop_count != 0) {
+			vio_print_dbg("Reach maximum execution time: %dms.\n", g_exec_time);
+		}
+
+		vio_print_dbg("pipe(%u) pym feedback worker thread quit !\n", pipe_id);
+
+		return NULL;
+	}
+	int main(int argc, char *argv[])
+	{
+		int ret = 0;
+		pthread_t thid[HB_VIO_PIPELINE_MAX];
+		uint32_t pipe_id[HB_VIO_PIPELINE_MAX];
+
+		signal(SIGINT, get_exit_signal);
+
+			// get opts
+		ret = get_opts_for_vio(argc, argv);
+		if (ret < 0) {
+			vio_print_err("get opts err!\n");
+			return -1;
+		}
+
+		ret = hb_vio_init(g_vpm_config);
+		if (ret < 0) {
+			vio_print_err("hb_vio_init");
+			goto err;
+		}
+
+		ret = hb_cam_init(0, g_cam_config);
+		if (ret < 0) {
+			hb_vio_deinit();
+			vio_print_err("hb_cam_init");
+			goto err;
+		}
+
+		start_timer();
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((g_port_mask >> id) & 0x0001) == 0)
+				continue;
+
+			ret = hb_vio_start_pipeline(id);
+			if (ret < 0) {
+				hb_cam_deinit(0);
+				hb_vio_deinit();
+				vio_print_err("hb_vio_start_pipeline");
+				goto err;
+			}
+			ret = hb_cam_start(id);
+			if (ret < 0) {
+				hb_vio_stop_pipeline(id);
+				hb_cam_deinit(0);
+				hb_vio_deinit();
+				vio_print_err("hb_cam_start");
+				goto err;
+			}
+
+			pipe_id[id] = id;
+			(void)pthread_create(&thid[id], NULL, vio_worker_thread,
+						 (void *)(&pipe_id[id]));
+
+			vio_print_dbg("pipe(%d)Test vio work thread---running.\n", id);
+		}
+
+		sleep(1);
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((g_port_mask >> id) & 0x0001) == 0)
+				continue;
+			vio_print_dbg("pipe(%d)Test vio work thread---try stop.\n", id);
+		}
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((g_port_mask >> id) & 0x0001) == 0)
+				continue;
+			pthread_join(thid[id], NULL);
+			vio_print_dbg("pipe(%d)Test vio work thread---join done.\n", id);
+		}
+
+		for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+			if (((g_port_mask >> id) & 0x0001) == 0)
+				continue;
+
+			ret = hb_cam_stop(id);
+			if (ret < 0) {
+				hb_vio_stop_pipeline(id);
+				hb_cam_deinit(0);
+				hb_vio_deinit();
+				vio_print_err("hb_cam_stop");
+				goto err;
+			}
+			ret = hb_vio_stop_pipeline(id);
+			if (ret < 0) {
+				hb_cam_deinit(0);
+				hb_vio_deinit();
+				vio_print_err("hb_vio_stop_pipeline");
+				goto err;
+			}
+
+		}
+
+		ret = hb_cam_deinit(0);
+		ret |= hb_vio_deinit();
+
+	err:
+		return ret;
+	}
+
+
+VIO API流程
+---------------
+
+
+VPM提供管理相关硬件IP的通路控制，信息以及数据获取，最终的数据以及信息会通过上层的image
+module传递给使用者BPU以及MEDIA进行相应处理。
+
+VPM下的硬件IP的输入输出可以有不同工作模式，部分IP可以支持OTF（online）/DMA（offline）两种方式，部分IP只能工作在online模式，部分IP可以工作在online或offline模式，整体的数据通路参考 :ref:`视频通路硬件示意 <vio_scenario_hardware>` 。通过选择不同的模块连接方式，可以组成不同的使用场景，以支持不同输入数据处理。
+
+
+================= =================== ====================
+ IP                输入方式             输出方式
+================= =================== ====================
+ MIPI    		       OTF                  OTF
+ CIM               OTF  		            OTF/DMA
+ ISP（0）          OTF/DMA		          OTF/DMA
+ PYM（0）          OTF/DMA              DMA
+ PYM 4             DMA  		            DMA
+ GDC               DMA                  DMA
+================= =================== ====================
+
+
+下面4个章节是典型的api调用流程展示，推荐用户参照API调用顺序使用，避免引入其他问题。
+
+pym或者gdc单路offline模式
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+典型通路：
+
+1、yuv data->pym->yuv data。
+
+2、yuv data->gdc->yuv data。
+
+流程图如下：
+
+|image8|
+
+单路视频流模式
+~~~~~~~~~~~~~~~~~~~
+
+典型通路：
+
+1、sensor->cim->isp->pym->yuv data。
+
+2、sensor->cim->isp->yuv data。
+
+流程图如下：
+
+|image9|
+
+多路视频流模式
+~~~~~~~~~~~~~~~~~~~
+
+典型通路：
+
+1、sensor->cim->isp->pym->yuv data。
+
+2、sensor->cim->isp->yuv data。
+
+流程图如下：
+
+|image10|
+
+更多软件通路的流程也和单路流程一样，用pipe_id区分相关的API调用。
+
+单路视频流模式+单路回灌
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+典型通路：
+
+1、sensor->cim->isp->yuv data->pym->yuv data。
+
+2、sensor->cim->isp->pym->yuv data->gdc->yuv data。
+
+3、sensor->cim->isp->yuv data->gdc->yuv data。
+
+流程图如下：
+
+|image11|
+
+
+.. |image1| image:: ./media/image1.png
+   
+   
+.. |image2| image:: ./media/image2.png
+   
+   
+.. |image3| image:: ./media/image3.png
+   
+   
+.. |image4| image:: ./media/image4.png
+   
+   
+.. |image5| image:: ./media/image5.png
+   
+   
+.. |image6| image:: ./media/image6.png
+   
+   
+.. |image7| image:: ./media/image7.png
+   
+   
+.. |image8| image:: ./media/image8.png
+   
+   
+.. |image9| image:: ./media/image9.png
+   
+   
+.. |image10| image:: ./media/image10.png
+   
+   
+.. |image11| image:: ./media/image11.png
+   
+   

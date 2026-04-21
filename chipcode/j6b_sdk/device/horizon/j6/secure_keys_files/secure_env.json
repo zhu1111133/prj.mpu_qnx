@@ -1,0 +1,83 @@
+{
+	"ia_mode": 0,
+	"ia": {
+		"sign": "${PART_CRYPT_KEY_PATH}/ia_p256_private.pem"
+	},
+	"ota": {
+		"sign-img": "${PART_CRYPT_KEY_PATH}/ota/ota_p256_private.pem",
+		"sign-pkg": "${PART_CRYPT_KEY_PATH}/ota/private_key.pem"
+	},
+	"MCU": {
+		"fips": "aes128",
+		"ohp": "aes128-ohp",
+		"keys": {
+			"aes128": "${PART_CRYPT_KEY_PATH}/mcu/header_mcu_aes128.key",
+			"aes128-ohp": "${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_aes128_ohp.key"
+		}
+	},
+	"MCU_r": {
+		"fips": "aes128",
+		"keys": {
+			"aes128": "${PART_CRYPT_KEY_PATH}/mcu/header_mcu_aes128.key"
+		}
+	},
+	"spl": {
+		"fips": "aes128",
+		"ohp": "aes128-ohp",
+		"keys": {
+			"aes128": "${PART_CRYPT_KEY_PATH}/spl/header_spl_aes128.key",
+			"aes128-ohp": "${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_aes128_ohp.key"
+		}
+	},
+	"spl_r": {
+		"fips": "aes128",
+		"keys": {
+			"aes128": "${PART_CRYPT_KEY_PATH}/spl/header_spl_aes128.key"
+		}
+	},
+	"keyimage": {
+		"fips": "aes128",
+		"ohp": "aes128-ohp",
+		"oscca": "sm4-gcm",
+		"keys": {
+			"aes128-ohp": "${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_aes128_ohp.key",
+			"aes128": "${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_aes128.key",
+			"sm4-gcm": "${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_sm4.key"
+		}
+	},
+	"keyimage_r": {
+		"fips": "aes128",
+		"oscca": "sm4-gcm",
+		"keys": {
+			"aes128": "${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_r_aes128.key",
+			"sm4-gcm": "${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_r_sm4.key"
+		}
+	},
+	"SBL": {
+		"fips": "aes128",
+		"ohp": "aes128-ohp",
+		"keys": {
+			"aes128-ohp": "${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_aes128_ohp.key",
+			"aes128": "${PART_CRYPT_KEY_PATH}/keyimage/header_keyimage_aes128.key",
+			"sm4-gcm": "${PART_CRYPT_KEY_PATH}/sbl/header_sbl_sm4.key"
+		}
+	},
+	"soc": "${HR_TARGET_PROJECT}",
+	"format": {
+		"j6e": {
+			"reserved": 52,
+			"header": "<BBHIIIII32s16s16s52s4sIII"
+		},
+		"j6p": {
+			"reserved": 20,
+			"header": "<BBHIIIII32s16s16sIIIIIIII20s4sIII"
+		},
+		"j6b": {
+			"reserved": 20,
+			"header": "<BBHIIIII32s16s16sIIIIIIII20s4sIII"
+		}
+	},
+	"type": {"aes128": "aes128", "aes128-ohp": "aes128", "aes256": "aes256", "sm4-gcm": "SM4-GCM"},
+	"norimg_IA_white_list": [],
+	"tag": {"ivt": 208, "HSCP": 209, "HSM_FW": 210, "HSM_RCA": 211, "keyimage": 212, "SBL": 213, "IVF": 216, "MCU": 217, "spl": 218, "HSM_FW_r": "210", "keyimage_r": 212, "SBL_r": 213, "spl_r": 218, "MCU_r": 217}
+}

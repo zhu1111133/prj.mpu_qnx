@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>19.3. J6X PMIC适配</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="20. Recovery 功能" href="../recovery_mode/index.html" />
+    <link rel="prev" title="19.2. J6X电源状态控制" href="j6_sysdev_powerctl_qnx.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_sysdev/power/j6_sysdev_pmic" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 19.3. J6X PMIC适配 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X系统软件开发手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">19. </span>电源管理</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_overview.html" class="md-nav__link">1. 概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_development_environment.html" class="md-nav__link">2. 开发环境准备</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../build/index.html" class="md-nav__link">3. Build与生成镜像</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../download/index.html" class="md-nav__link">4. 刷写方案</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../boot/index.html" class="md-nav__link">5. Boot</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">6. OTA</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lbus/index.html" class="md-nav__link">8. 低速总线</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../timesync/index.html" class="md-nav__link">12. 时间同步方案</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. 曝光同步</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../bpu/index.html" class="md-nav__link">14. BPU</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../storage/index.html" class="md-nav__link">15. 存储</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">16. Log系统介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc介绍</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">19. 电源管理</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_powerstate_qnx.html" class="md-nav__link">19.1. J6X电源状态</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_powerctl_qnx.html" class="md-nav__link">19.2. J6X电源状态控制</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 19.3. J6X PMIC适配 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">19.3. J6X PMIC适配</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-power-j6-sysdev-pmic--page-root" class="md-nav__link">19.3. J6X PMIC适配</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sbl" class="md-nav__link">19.3.1. SBL</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">19.3.2. MCU</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">19.3.2.1. 初始化</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mcupmic" class="md-nav__link">19.3.2.1.1. MCU相关PMIC初始化</a>
+        </li>
+        <li class="md-nav__item"><a href="#mainpmic" class="md-nav__link">19.3.2.1.2. Main相关PMIC初始化</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">19.3.2.2. 参数预设</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">19.3.2.3. 运行场景</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#shutdown" class="md-nav__link">19.3.2.3.1. Shutdown</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#sbl" class="md-nav__link">19.3.1. SBL</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#mcu" class="md-nav__link">19.3.2. MCU</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery 功能</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump介绍</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-power-j6-sysdev-pmic--page-root" class="md-nav__link">19.3. J6X PMIC适配</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#sbl" class="md-nav__link">19.3.1. SBL</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">19.3.2. MCU</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">19.3.2.1. 初始化</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mcupmic" class="md-nav__link">19.3.2.1.1. MCU相关PMIC初始化</a>
+        </li>
+        <li class="md-nav__item"><a href="#mainpmic" class="md-nav__link">19.3.2.1.2. Main相关PMIC初始化</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">19.3.2.2. 参数预设</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">19.3.2.3. 运行场景</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#shutdown" class="md-nav__link">19.3.2.3.1. Shutdown</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="j6x-pmic">
+<h1 id="j6-sysdev-power-j6-sysdev-pmic--page-root"><span class="section-number">19.3. </span>J6X PMIC适配<a class="headerlink" href="#j6-sysdev-power-j6-sysdev-pmic--page-root" title="Link to this heading">¶</a></h1>
+<p>由于在一些场景中，J6X 配套PMIC驱动仅做参考使用。在这个前提下，就需要对PMIC驱动添加各自的实现代码，下文将针对这种情况，说明需要适配的PMIC相关实现内容及位置。</p>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>注意以下章节中的具体实现，在不同的版本上可能会有一些差异，只要关键信息部分一致即可。</p>
+</div>
+<section id="sbl">
+<h2 id="sbl"><span class="section-number">19.3.1. </span>SBL<a class="headerlink" href="#sbl" title="Link to this heading">¶</a></h2>
+<p>依据硬件设计，如果需要在DFU启动时对Main域供电，则需要在SBL中添加Main PMIC上电控制（拉高GPIO），如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mcu/BootLoader/Sys/src/Sys_InitSocEarly.c
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">Sys_Lld_SetPmicGpio</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">boardid</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="mi">0</span><span class="no">xXX</span><span class="p">:</span>
+<span class="w">                </span><span class="cm">/** control PMIC EN*/</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">                </span><span class="p">...</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>SBL操作GPIO方法可以参考：<a class="reference internal" href="../../j6_mcu_guide/mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_gpio.html#bootgpio"><span class="std std-ref">MCU Boot操作GPIO说明</span></a>。</p>
+<p>SBL中的DDR初始化，Flash擦除等操作会比较耗时，依据硬件使用情况，若需要在SBL阶段操作外置WDT，则需要在SBL中添加对应的操作函数，如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>BootLoader/BoardId/sys/J6B/src/Board_EVM_OneBox.c
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">BoardData_Type</span><span class="w"> </span><span class="n">EVM_OneBox_Data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">.</span><span class="n">Handler_General_Init</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Handler_EVM_OneBox_Init</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">Handler_Pmic_Init</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Handler_EVM_OneBox_PmicInit</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">Handler_p_Feed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Handler_EVM_OneBox_Feed</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">Handler_p_CloseDog</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Handler_EVM_OneBox_CloseDog</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">Handler_Pmic_Deinit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Handler_EVM_OneBox_PmicDeinit</span><span class="p">,</span>
+<span class="w">        </span><span class="p">.</span><span class="n">Handler_General_Deinit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Handler_EVM_OneBox_Deinit</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>对应的驱动函数都需要根据PMIC设备自行实现，对应文件提供了MPQ70170的实现代码作为参考。</p>
+<p>对应功能使用宏 <code class="docutils literal notranslate"><span class="pre">SBL_PMIC_WDT_ENABLE</span></code> 进行控制，若需要使用则需在编译配置中定义该宏，使用地点参考：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">Handler_EVM_OneBox_Init</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="n">arg</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="cp">#ifdef SBL_PMIC_WDT_ENABLE</span>
+<span class="w">        </span><span class="n">I2c_Init</span><span class="p">(</span><span class="o">&amp;</span><span class="n">I2c_ConfigEVM_OneBox</span><span class="p">);</span>
+<span class="w">        </span><span class="n">Handler_EVM_OneBox_PmicInit</span><span class="p">(</span><span class="nb">NULL</span><span class="p">);</span>
+<span class="cp">#endif</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>调用方式参考：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>BootLoader/Src/main.c
+</pre></div>
+</div>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Board_Data</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">Board_Data</span><span class="o">-&gt;</span><span class="n">Handler_General_Init</span><span class="w"> </span><span class="o">!=</span><span class="nb">NULL</span><span class="p">)</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">                </span><span class="n">Board_Data</span><span class="o">-&gt;</span><span class="n">Handler_General_Init</span><span class="p">((</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="p">...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="mcu">
+<h2 id="mcu"><span class="section-number">19.3.2. </span>MCU<a class="headerlink" href="#mcu" title="Link to this heading">¶</a></h2>
+<section id="id1">
+<h3 id="id1"><span class="section-number">19.3.2.1. </span>初始化<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p>在MCU初始化阶段，目前主要将PMIC初始化分为了MCU及Main两个步骤。</p>
+<section id="mcupmic">
+<h4 id="mcupmic"><span class="section-number">19.3.2.1.1. </span>MCU相关PMIC初始化<a class="headerlink" href="#mcupmic" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>调用时机：MCU core0初始化前期，I2C初始化之后，CAN或ETH Switch等依赖PMIC供电的初始化之前。</p></li>
+<li><p>调用内容：</p>
+<ol class="arabic simple">
+<li><p>一级电源初始化，主要负责MCU及MCU外设的电源状态初始化。</p></li>
+<li><p>MCU外设电源初始化，根据硬件要求时序操作上电，主要为各PMIC EN引脚拉高，部分需要通过I2C访问寄存器操作。</p></li>
+<li><p>上电时序参考硬件设计手册。</p></li>
+</ol>
+</li>
+</ul>
+</section>
+<section id="mainpmic">
+<h4 id="mainpmic"><span class="section-number">19.3.2.1.2. </span>Main相关PMIC初始化<a class="headerlink" href="#mainpmic" title="Link to this heading">¶</a></h4>
+</section>
+</section>
+<section id="id2">
+<h3 id="id2"><span class="section-number">19.3.2.2. </span>参数预设<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>为满足系统硬件设计需求，支持对板载PMIC寄存器参数进行预配置。配置文件路径如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Config/McalCdd/gen_boardname/PwrIf/inc/PwrM_Cfg.h<span class="w"> </span><span class="c1"># 头文件（配置声明）</span>
+Config/McalCdd/gen_boardname/PwrIf/src/PwrM_Cfg.c<span class="w"> </span><span class="c1"># 源文件（配置实现）</span>
+</pre></div>
+</div>
+<p>头文件配置 <code class="docutils literal notranslate"><span class="pre">PwrM_Cfg.h</span></code>：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* 预配置功能使能开关：</span>
+<span class="cm"> * - STD_ON：         启用</span>
+<span class="cm"> * - STD_OFF/未定义：  禁用</span>
+<span class="cm"> */</span>
+<span class="cp">#define PMIC_PRECONFIG_SUPPORT            (STD_ON)</span>
+
+<span class="cm">/* 预配置版本标识符（按需扩展） */</span>
+<span class="cp">#define PMIC_PRECONFIG_ID_SETTING0        ((uint32)0)</span>
+<span class="cp">#define PMIC_PRECONFIG_ID_SETTING1        ((uint32)1)</span>
+
+<span class="cm">/* 最大支持版本数量 */</span>
+<span class="cp">#define PMIC_PRECONFIG_SETTING_MAX_NUM    ((uint32)2)</span>
+
+<span class="cm">/* 实际生效的配置版本 */</span>
+<span class="cp">#define PMIC_PRECONFIG_SETTING_USED       PMIC_PRECONFIG_ID_SETTING0</span>
+</pre></div>
+</div>
+<p>源文件配置 <code class="docutils literal notranslate"><span class="pre">PwrM_Cfg.c</span></code>：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#if (STD_ON == PMIC_PRECONFIG_SUPPORT)</span>
+
+<span class="cm">/* 版本0寄存器配置表：</span>
+<span class="cm"> * Site - PmicDevConfig0数组中注册的PMIC设备ID</span>
+<span class="cm"> * DevAddr - PMIC设备I2C地址</span>
+<span class="cm"> * RegAddr - 目标寄存器地址</span>
+<span class="cm"> * RegData - 目标寄存器写入数据</span>
+<span class="cm"> * Size - 写入数据长度，单位字节</span>
+<span class="cm"> */</span>
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Pmic_PreConfigType</span><span class="w"> </span><span class="n">PmicPreConfig_Setting0</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="cm">/*                        Site DevAddr RegAddr RegData Size*/</span>
+<span class="w">        </span><span class="n">DECLARE_PMIC_PRECONFIG_SET</span><span class="p">(</span><span class="mi">2U</span><span class="p">,</span><span class="w"> </span><span class="mh">0x13</span><span class="p">,</span><span class="w">   </span><span class="mh">0x409U</span><span class="p">,</span><span class="w"> </span><span class="mh">0x0U</span><span class="p">,</span><span class="w">   </span><span class="mi">1U</span><span class="p">),</span>
+<span class="w">        </span><span class="n">DECLARE_PMIC_PRECONFIG_SET</span><span class="p">(</span><span class="mi">2U</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4c</span><span class="p">,</span><span class="w">   </span><span class="mh">0x19U</span><span class="p">,</span><span class="w">  </span><span class="mh">0x3U</span><span class="p">,</span><span class="w">   </span><span class="mi">1U</span><span class="p">),</span>
+<span class="w">        </span><span class="n">DECLARE_PMIC_PRECONFIG_SET</span><span class="p">(</span><span class="mi">2U</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4c</span><span class="p">,</span><span class="w">   </span><span class="mh">0x1bU</span><span class="p">,</span><span class="w">  </span><span class="mh">0x3U</span><span class="p">,</span><span class="w">   </span><span class="mi">1U</span><span class="p">),</span>
+<span class="p">};</span>
+
+<span class="cm">/* 版本1寄存器配置表 */</span>
+<span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">Pmic_PreConfigType</span><span class="w"> </span><span class="n">PmicPreConfig_Setting1</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="cm">/*                        Site DevAddr RegData RegData Size*/</span>
+<span class="w">        </span><span class="n">DECLARE_PMIC_PRECONFIG_SET</span><span class="p">(</span><span class="mi">2U</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4c</span><span class="p">,</span><span class="w">   </span><span class="mh">0x18U</span><span class="p">,</span><span class="w">  </span><span class="mh">0x2U</span><span class="p">,</span><span class="w">   </span><span class="mi">1U</span><span class="p">),</span>
+<span class="w">        </span><span class="n">DECLARE_PMIC_PRECONFIG_SET</span><span class="p">(</span><span class="mi">2U</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4c</span><span class="p">,</span><span class="w">   </span><span class="mh">0x19U</span><span class="p">,</span><span class="w">  </span><span class="mh">0x2U</span><span class="p">,</span><span class="w">   </span><span class="mi">1U</span><span class="p">),</span>
+<span class="w">        </span><span class="n">DECLARE_PMIC_PRECONFIG_SET</span><span class="p">(</span><span class="mi">2U</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4c</span><span class="p">,</span><span class="w">   </span><span class="mh">0x1aU</span><span class="p">,</span><span class="w">  </span><span class="mh">0x2U</span><span class="p">,</span><span class="w">   </span><span class="mi">1U</span><span class="p">),</span>
+<span class="w">        </span><span class="n">DECLARE_PMIC_PRECONFIG_SET</span><span class="p">(</span><span class="mi">2U</span><span class="p">,</span><span class="w"> </span><span class="mh">0x4c</span><span class="p">,</span><span class="w">   </span><span class="mh">0x1bU</span><span class="p">,</span><span class="w">  </span><span class="mh">0x2U</span><span class="p">,</span><span class="w">   </span><span class="mi">1U</span><span class="p">),</span>
+<span class="p">};</span>
+
+<span class="cm">/* 预配置版本映射表（版本数量需与PMIC_PRECONFIG_SETTING_MAX_NUM匹配） */</span>
+<span class="k">const</span><span class="w"> </span><span class="n">Pmic_PreConfigSettingType</span><span class="w"> </span><span class="n">Pmic_PreConfig</span><span class="p">[</span><span class="n">PMIC_PRECONFIG_SETTING_MAX_NUM</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="p">[</span><span class="n">PMIC_PRECONFIG_ID_SETTING0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">                </span><span class="p">.</span><span class="n">PreConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PmicPreConfig_Setting0</span><span class="p">,</span>
+<span class="w">                </span><span class="p">.</span><span class="n">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">PmicPreConfig_Setting0</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Pmic_PreConfigType</span><span class="p">),</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="p">[</span><span class="n">PMIC_PRECONFIG_ID_SETTING1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span>
+<span class="w">        </span><span class="p">{</span>
+<span class="w">                </span><span class="p">.</span><span class="n">PreConfig</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PmicPreConfig_Setting1</span><span class="p">,</span>
+<span class="w">                </span><span class="p">.</span><span class="n">Size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">PmicPreConfig_Setting1</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">Pmic_PreConfigType</span><span class="p">),</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="p">};</span>
+
+<span class="cp">#endif </span><span class="cm">/* PMIC_PRECONFIG_SUPPORT */</span>
+</pre></div>
+</div>
+<p>寄存器预配置在 <code class="docutils literal notranslate"><span class="pre">Pmic_Init</span></code> 初始化流程中执行，调用关系如下：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Pmic_Init()
+        └──Pmic_Lld_Init()
+                └──Pmic_PreConfigSet()  // 预配置实施点
+</pre></div>
+</div>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt>预配置功能由宏 <code class="docutils literal notranslate"><span class="pre">PMIC_PRECONFIG_SUPPORT</span></code> 控制：</dt><dd><ul>
+<li><p>启用：定义为 <code class="docutils literal notranslate"><span class="pre">STD_ON</span></code></p></li>
+<li><p>禁用：定义为 <code class="docutils literal notranslate"><span class="pre">STD_OFF</span></code> 或移除定义</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>启用时需确保：</dt><dd><ol class="arabic simple">
+<li><p>版本标识符连续定义（如 SETTING0, SETTING1）</p></li>
+<li><p>配置表大小与 <code class="docutils literal notranslate"><span class="pre">PMIC_PRECONFIG_SETTING_MAX_NUM</span></code> 一致</p></li>
+</ol>
+</dd>
+</dl>
+</li>
+</ul>
+</div>
+</section>
+<section id="id3">
+<h3 id="id3"><span class="section-number">19.3.2.3. </span>运行场景<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>在目前场景设计中，主要有下面几个场景会进行PMIC相关操作：</p>
+<section id="shutdown">
+<h4 id="shutdown"><span class="section-number">19.3.2.3.1. </span>Shutdown<a class="headerlink" href="#shutdown" title="Link to this heading">¶</a></h4>
+<p>在整机关机过程中，需要根据硬件要求时序依次控制J6X芯片及外设相关PMIC下电，并最终控制一级电源下电。
+涉及接口：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Pmic_PowerModeEnter</span><span class="p">(</span><span class="n">PWR_CTL_DEV_DISABLE</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>调用位置：</p>
+<p>实现内容：
+根据硬件下电时序对板级所有PMIC进行断电操作，并控制一级电源关闭。</p>
+</section>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_sysdev_powerctl_qnx.html" title="19.2. J6X电源状态控制"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">19.2. </span>J6X电源状态控制 </span>
+              </div>
+            </a>
+          
+          
+            <a href="../recovery_mode/index.html" title="20. Recovery 功能"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">20. </span>Recovery 功能 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

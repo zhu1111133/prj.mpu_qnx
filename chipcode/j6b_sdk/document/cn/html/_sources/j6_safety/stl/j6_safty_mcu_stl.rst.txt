@@ -1,0 +1,559 @@
+J6X MCU域STL功能和集成介绍
+=====================================================================
+
+MCU SafetyLib主要功能介绍
+---------------------------------------------------------------------
+
+
+FCHM初始化配置
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+FCHM初始化主要分为两部分：
+
+（1）MCU域L2FCHM和RFCHM初始化：在MCU StartUp阶段直接进行初始化
+
+（2）Main域 L2FCHM，及其相关的初始化：由电源管理模块控制，MCU SafetyLib提供电源管理模块回调函数，在回调函数中对L2FCHM进行初始化
+
+.. figure:: ./media/Main_Domain_Fchm_Init.png
+   :align: center
+   :alt:
+
+
+开机故障注入自检
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+开机故障注入自检，是在系统启动阶段执行，在运行业务之前或某些设备打开前，进行硬件通路检查，验证硬件功能安全。
+故障注入自检，依赖各个模块STL驱动执行相关功能，用以验证IP硬件功能安全。
+
+MCU SafetyLib开机故障注入自检主要包括三部分内容：
+
+（1）以Module为粒度对故障进行错误注入
+
+（2）FCHM中断处理程序读取ErrCode，并调用IP STL提供的函数清除中断源
+
+（3）开机故障注入自检Task，周期性检测所有的Module自检状态，检测属于该Module的所有错误是否都已经触发
+
+.. figure:: ./media/MCU_Domain_BootSelfCheck.png
+   :align: center
+   :alt:
+
+运行时故障检测和处理
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Main域的CF处理流程
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+（1）Main域 IP产生或模拟注入CF错误，触发RFCHM CF中断处理函数
+
+（2）RFCHM CF中断处理从寄存器中读取FchmId
+
+（3）中断处理函数从L2FCHM寄存器中读取ErrCode信息
+
+（4）根据前两步读取到的FchmId和ErrCode，结合SafetyLib对所有错误的配置信息，获取该错误所属的ModuleId
+
+（5）根据ModuleId，调用StlLib提供的CF中断处理函数
+
+（6）映射IP STL发送的Event信息，调用相应的CustomHandle处理函数
+
+.. attention::
+    对于Main域的CF，推荐采用SoC复位策略。如采用Main域复位策略，除底层软件需要适配外，上层软件也需要相应的适配，存在一定的风险。
+
+.. figure:: ./media/Main_Domain_Cf_Process_Flow.png
+   :align: center
+   :alt:
+
+.. hint::
+
+    客户可以根据自己的处理策略，修改相应的CustomHandle处理函数，具体可参考 :doc:`J6X FuSa错误集成策略 <./j6_safty_stl_handler_strategy>` 相关章节内容。
+
+MCU域的CF处理流程
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+MCU域的CF处理流程和Main域 CF处理流程基本一致，详细请参考上一节介绍的Main域 CF处理流程。
+
+.. attention::
+    J6X MCU作为整个SoC的安全岛，因此MCU域的CF，推荐直接采用SoC复位策略。
+
+.. figure:: ./media/MCU_Domain_Cf_Process_Flow.png
+   :align: center
+   :alt:
+
+.. hint::
+
+    客户可以根据自己的处理策略，修改相应的CustomHandle处理函数，具体可参考 :doc:`J6X FuSa错误集成策略 <./j6_safty_stl_handler_strategy>` 相关章节内容。
+
+MCU域的NCF处理流程
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+（1）MCU域 IP产生或模拟注入NCF错误，触发RFCHM NCF中断处理函数
+
+（2）RFCHM NCF中断处理从寄存器中读取FchmId
+
+（3）中断处理函数从MCU域 L2FCHM寄存器中读取ErrCode信息
+
+（4）中断处理程序将读取到的FchmId和ErrCode发送到一个FIFO中，中断处理程序退出
+
+（5）Diag Task周期性从FIFO中获取FchmId和ErrCode，然后再调用相应IP的STL进行处理
+
+（6）映射IP STL发送的Event信息，调用相应的CustomHandle处理函数
+
+.. figure:: ./media/MCU_Domain_Ncf_Process_Flow.png
+   :align: center
+   :alt:
+
+.. hint::
+
+    客户可以根据自己的处理策略，修改相应的CustomHandle处理函数，具体可参考 :doc:`FuSa错误集成策略 <./j6_safty_stl_handler_strategy>` 相关章节内容。
+
+软件周期性安全检测机制
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+软件周期性安全检测机制目的是保障整个J6X上电周期内的功能安全。J6X SoC上电后，StlFramework提供周期检测函数，调用所有已上电的Module的周期检测函数。
+OS集成时周期性调用StlFramework检测函数，当IP STL检测函数返回异常，即IP 周期自检失败，StlFramework会及时将该错误上报至上层。
+
+.. figure:: ./media/MCU_PeriodCheck.png
+   :align: center
+   :alt:
+
+
+MCU SafetyLib故障注入测试示例
+---------------------------------------------------------------------
+
+J6X SoC对输出到FCHM的大多数FuSa错误提供模拟错误注入方法。
+
+.. attention::
+    少量的FuSa错误，无错误注入方法。
+
+MCU SafetyLib提供故障注入函数，对支持模拟错误注入的FuSa错误进行模拟故障注入。
+
+.. figure:: ./media/MCU_FaultInject.png
+   :align: center
+   :alt:
+
+
+.. code:: c
+    :linenos:
+
+    Std_ReturnType Stl_FaultInjectEntrance(const uint16 FchmId, const uint16 ErrCode, const uint16 ErrSource);
+
+地平线本地验证时，注册一个stl_faultinject Shell命令调用故障注入接口，对FuSa错误进行模拟故障注入测试。
+
+
+.. attention::
+    故障注入接口仅用于验证故障处理流程，禁止频繁调用。建议两次调用之间的时间间隔不小于 100 ms，以防对系统运行造成影响。
+
+    故障注入产生的MCU日志主要用于Debug使用，高频故障注入可能会导致FuSa日志丢失，属于正常现象。
+
+
+.. attention::
+    stl_faultinject是本地验证时集成的指令，客户需要根据自己需要重新集成。
+
+    Shell和Shell命令注册机制也是客户自己负责和实现。
+
+**例如**
+
+对示例的FuSa错误进行模拟故障注入。
+
++-----------------------------------------------------------+---------------------------------------------+
+| CMD                                                       | 功能描述                                    |
++===========================================================+=============================================+
+| stl_faultinject 1  1  0                                   | 注入(1, 1)硬件FuSa错误码                    |
++-----------------------------------------------------------+---------------------------------------------+
+| stl_faultinject 12  1  0                                  | 注入(12, 1)硬件FuSa错误码                   |
++-----------------------------------------------------------+---------------------------------------------+
+| stl_faultinject 12  2  0                                  | 注入(12, 2)硬件FuSa错误码                   |
++-----------------------------------------------------------+---------------------------------------------+
+
+注入结果示例：
+
+
+.. code:: text
+
+        horizon:/$ stl_faultinject 1 1 0 //注入Main Domain CF示例
+        [010570.529467 0]Inject fault, FchmId:1, ErrCode:1, ErrSrc:0
+        [010570.578461 0][M][time_1: 010570 s, 530 ms] Fchm Info occur (1, 1, 100, 96)
+        [010570.579329 0][M][time_2: 010570 s, 530 ms] 96-1-CF Occur (1, 1, 100), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+        [010570.580761 0]Customer handle(40, 1, 2)
+
+        horizon:/$ stl_faultinject 12 1 0 //注入MCU Domain CF示例
+        [010587.271448 0]Inject fault, FchmId:12, ErrCode:1, ErrSrc:0
+        [010587.321478 0][M][time_1: 010587 s, 272 ms] Fchm Info occur (12, 1, 710, 108)
+        [010587.322368 0][M][time_2: 010587 s, 272 ms] 108-1-CF Occur (12, 1, 710), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+        [010587.323823 0]Customer handle(57, 1, 2)
+
+        horizon:/$ stl_faultinject 12 2 0 //注入MCU Domain NCF示例
+        [010593.557360 0]Inject fault, FchmId:12, ErrCode:2, ErrSrc:0
+        [010593.587651 0][M][time_1: 010593 s, 558 ms] Fchm SxInfo occur (12, 2, 27)
+        [010593.588497 0][M][time_2: 010593 s, 567 ms] 108-1-NCF Occur (12, 2, 27), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+        [010593.589951 0]Customer handle(0, 65535, 2)
+        [010593.637724 0][M][time_3: 010593 s, 567 ms] 108-1-NCF Fixed (12, 2, 27), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+        [010593.639180 0]Customer handle(0, 65535, 1)
+
+        故障处理日志中：
+                CF错误码time_1日志中，字段(1, 1, 100, 96)依次表示FchmId、ErrCode、FaultSeq、ModuleId。
+
+                NCF错误码time_1日志中，字段(12, 2, 27)依次表示FchmId、ErrCode、FaultSeq。
+
+                FaultSeq表示当前系统自启动以来，累计触发CF或NCF的次数。
+
+                96-1-CF/108-1-NCF日志中，96和108表示ModuleId, 1表示EventId。
+
+
+CMD参数说明：
+
++-----------------+------------------------------------------------------------------------------+
+| 参数            | 参数描述                                                                     |
++=================+==============================================================================+
+| stl_faultinject | J6X 为MCU域提供的FuSa硬件错误注入工具示例                                    |
++-----------------+------------------------------------------------------------------------------+
+| 第一个参数      | FchmId，l1_fchm错误码                                                        |
++-----------------+------------------------------------------------------------------------------+
+| 第二个参数      | ErrCode，l2_fchm错误码                                                       |
++-----------------+------------------------------------------------------------------------------+
+| 第三个参数      | ErrSource，仅对有错误源合并或多种注入方式的错误有效，默认填写为0即可         |
++-----------------+------------------------------------------------------------------------------+
+
+.. attention::
+    本节提供的错误码仅仅是一个示例，客户使用的代码中，示例的错误码配置可能改变，从而导致示例Log信息改变，此处不再更新。
+
+MCU SafetyLib Sample
+---------------------------------------------------------------------
+ :doc:`MCU SafetyLib Sample <./../../sample_doc/platform_samples/sample_doc_platform_samples_safetylib_sample_qnx>`
+
+MCU SafetyLib集成
+---------------------------------------------------------------------
+
+.. attention::
+    MCU SafetyLib仅提供相关接口和集成说明，客户根据自己的OS实现，参考集成说明，将MCU SafetyLib集成在自己工程中。
+
+MCU SafetyLib接口介绍
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+MCU SafetyLib提供的接口文件路径为：
+
+    {mcu_sdk}/SafetyLib/Common/Safety_Extern.h
+
+主要接口如下：
+
+.. code:: c
+    :linenos:
+
+    /*MCU域 FCHM relative init*/
+    extern void Safety_FchmRelatedInit(void);
+    /*Monitor init*/
+    extern void Safety_MonitorInit(void);
+
+
+    /*Interrupt: Interrupt handling function for serious faults inside SoC
+     *CF is a relatively urgent and serious problem and is handled directly in the interrupt.
+    */
+    extern void Safety_CfIsrFun(void);
+    /*Interrupt: Interrupt handling function for non-serious faults inside SoC.
+     * Obtain Fault information from the hardware and place this information into fifo. This information is processed in the task.
+     */
+    extern void Safety_NcfIsrFun(void);
+
+
+    /*This task requires high-quality operation, and it is used to implement functions such as heartbeat, NCF processing, boot fault injection self-test, etc*/
+    extern void SafetyTask_NeedHighPriority(void);
+    /*This task is relatively low-optimized and is used to implement periodic self-test, log output, etc*/
+    extern void SafetyTask_RelativelyLowPriority(void);
+
+
+    /*Ipc callback for Acore cf event*/
+    extern void IpcCbk_AcoreCfEvent(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+    /*Ipc callback for Acore ncf event*/
+    extern void IpcCbk_AcoreNcfEvent(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+    /*Ipc callback for Acore tros event*/
+    extern void IpcCbk_AcoreTrosDiag(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+    /*Ipc callback for Acore heartbeat*/
+    extern void IpcCbk_McuToAcoreHeartBeat(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+    /*Ipc callback for HSM*/
+    extern void IpcCbk_HsmDiag(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+
+
+    /*The poweron callback function provided to powerlib*/
+    extern void SafetyLib_ReportPowerOnEventCallback(uint32 PowerSite);
+    /*The poweroff callback function provided to powerlib*/
+    extern void SafetyLib_ReportPowerOffEventCallback(uint32 PowerSite);
+    /*The ResetAssert callback function provided to powerlib*/
+    extern void SafetyLib_ReportResetAssertEventCallback(uint32 ResetSite);
+    /*The ResetDeassert callback function provided to powerlib*/
+    extern void SafetyLib_ReportResetDeassertEventCallback(uint32 ResetSite);
+
+
+MCU应用程序可以通过包含EventSend.h头文件，来调用SafetyLib提供的诊断消息发送接口函数。
+
+    {mcu_sdk}/SafetyLib/Upper/inc/EventSend.h
+
+接口函数如下：
+
+.. code:: c
+    :linenos:
+
+    /*EventState define*/
+    #define EventFixed     1U               // error recovery
+    #define EventOccure    2U               // error happened
+
+    /**
+     * @brief Used by upper layer users to send Event
+     *
+     * @param[in] ModuleId: User-defined moduleId, range 0xfff-0xffff,transparently transmitted
+     * @param[in] EventId: Directly transparently transmitted
+     * @param[in] EventState: Describes Event status, occurrence, and recovery
+     *
+     * @return E_NOT_OK or E_OK
+     */
+    Std_ReturnType Hb_Safety_SendEvent(uint16 ModuleId, uint16 EventId, uint8 EventState);
+
+    /**
+     * @brief Used by upper layer users to send Event with payload(max len is EVENT_PAYLOAD_FIXED_LEN, 16Byte)
+     *
+     * @param[in] ModuleId: User-defined moduleId, range 0xfff-0xffff,transparently transmitted
+     * @param[in] EventId: Directly transparently transmitted
+     * @param[in] EventState: Describes Event status, occurrence, and recovery
+     * @param[in] Payload: Pointer to the payload, Directly transparently transmitted
+     * @param[in] PayloadLen: Payload Len
+     *
+     * @return E_NOT_OK or E_OK
+     */
+    Std_ReturnType Hb_Safety_SendEventWithPayload(uint16 ModuleId, uint16 EventId, uint8 EventState, uint8 *Payload, uint16 PayloadLen);
+
+.. attention::
+
+    MCU应用程序诊断消息的ModuleId范围为：0xfff-0xffff，且消息内容会被透传给MiddleWare的Customer处理函数。
+
+MCU SafetyLib集成介绍
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. attention::
+
+    客户需要结合实际使用的OS，集成初始化、中断处理、周期调度相关函数。
+
+
+初始化相关集成
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+在MCU StartUp函数中，调用SafetyLib初始化函数。
+
+地平线本地验证时，集成示例如下：
+
+.. code:: c
+    :linenos:
+
+    TASK(OsTask_SysCore_Startup)  /*MCU启动代码*/
+    {
+        /*其它初始化代码*/
+
+    #if (STD_ON == SOC_ENABLE_SAFETYLIB)
+        Safety_FchmRelatedInit();
+    #endif
+
+        /*其它初始化代码*/
+
+    #if (STD_ON == SOC_ENABLE_SAFETYLIB)
+        Safety_MonitorInit();
+    #endif
+
+        /*其它初始化代码*/
+    }
+
+.. attention::
+
+    Safety_MonitorInit与Main域状态强相关，为便于集成，MainDomainInit函数中已经替您调用执行，此处仅做示意，请勿重复调用。
+
+
+中断相关集成
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+J6X提供两个FCHM中断，用于处理FCHM相关FuSa错误。
+
+用户集成时，需要对相应的中断号进行相应的初始化，并使能该中断号。然后在中断处理函数中调用MCU SafetyLib提供的中断函数。
+
+地平线本地验证时，集成示例如下：
+
+.. code:: c
+    :linenos:
+
+    /*OS定义的中断处理函数*/
+    ISR(Fchm_NcfIntIsr) {
+    #if (STD_ON == SOC_ENABLE_SAFETYLIB)
+        /*调用SafetyLib提供的中断函数*/
+        Safety_NcfIsrFun();
+    #endif
+    }
+
+    /*OS定义的中断处理函数*/
+    ISR(Fchm_CfIntIsr) {
+    #if (STD_ON == SOC_ENABLE_SAFETYLIB)
+        /*调用SafetyLib提供的中断函数*/
+        Safety_CfIsrFun();
+    #endif
+    }
+
+Task相关集成
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+
+地平线本地验证时，集成示例如下：
+
+.. code:: c
+    :linenos:
+
+    TASK(OsTask_SysCore_BSW_10ms)
+    {
+        ......
+    #if (SOC_ENABLE_SAFETYLIB == STD_ON)
+        SafetyTask_NeedHighPriority();
+    #endif
+        ......
+    }
+
+    TASK(OsTask_SysCore_ASW_25ms)
+    {
+        ......
+    #if (SOC_ENABLE_SAFETYLIB == STD_ON)
+        SafetyTask_RelativelyLowPriority();
+    #endif
+        ......
+    }
+
+
+
+IPC相关集成
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+SafetyLib通过IPC和Main域、HSM进行通信，除了做必要的初始化之外，还需要提供相应的Callback函数供IPC进行回调。
+回调函数的具体使用方法，可参考 :doc:`3.18.5. 集成指导 <./../../j6_mcu_guide/mcu_mcalcdd/cdd_ipc/mcu_mcallcdd_ipc_4_integration>` 相关章节内容。
+
+.. hint::
+
+    默认情况下，IPC配置文件已经做了集成，用户不用再做其它配置。
+
+
+.. code:: c
+    :linenos:
+
+    /*Ipc callback for Acore cf event*/
+    extern void IpcCbk_AcoreCfEvent(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+
+    /*Ipc callback for Acore ncf event*/
+    extern void IpcCbk_AcoreNcfEvent(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+
+    /*Ipc callback for Acore tros event*/
+    extern void IpcCbk_AcoreTrosDiag(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+
+    /*Ipc callback for Acore heartbeat*/
+    extern void IpcCbk_McuToAcoreHeartBeat(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+
+    /*Ipc callback for HSM*/
+    extern void IpcCbk_HsmDiag(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+
+电源管理相关集成
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Main域 FCHM的初始化受电源管理模块控制，因此SafetyLib提供了电源管理模块相关回调函数，供电源管理模块进行调用。
+
+.. hint::
+
+    默认情况下，电源管理模块已集成这些回调函数，用户不用再做其它配置。
+
+
+.. code:: c
+    :linenos:
+
+    /*The poweron callback function provided to powerlib*/
+    extern void SafetyLib_ReportPowerOnEventCallback(uint32 PowerSite);
+
+    /*The poweroff callback function provided to powerlib*/
+    extern void SafetyLib_ReportPowerOffEventCallback(uint32 PowerSite);
+
+    /*The ResetAssert callback function provided to powerlib*/
+    extern void SafetyLib_ReportResetAssertEventCallback(uint32 ResetSite);
+
+    /*The ResetDeassert callback function provided to powerlib*/
+    extern void SafetyLib_ReportResetDeassertEventCallback(uint32 ResetSite);
+
+
+MCU应用程序发送Event示例
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+在MCU应用程序中，根据需要，使用SafetyLib提供的接口发送诊断消息，然后在ModuleMain_MappedCustomerNcfCustomHandle中进行统一处理。
+
+.. code:: c
+    :linenos:
+
+    #include "SendEvent.h"
+
+    Std_ReturnType Test_Hb_Safety_SendEvent(void)
+    {
+        Std_ReturnType RetVal = (Std_ReturnType)E_OK;
+        uint8 Payload[EVENT_PAYLOAD_FIXED_LEN] = {0U};
+
+        /*ModuleId_XXX为用户自定义的ModuleId，EventId_XXX为用户自定义的EventId*/
+        RetVal = Hb_Safety_SendEvent(ModuleId_XXX, EventId_XXX, EventStaFail);
+        if (RetVal == (Std_ReturnType)E_NOT_OK)
+        {
+            /*fail log*/
+        }
+
+        payload[0] = 0U;  /* payload[16], one example */
+        payload[1] = 1U;
+        payload[2] = 2U;
+        payload[3] = 3U;
+
+        /*ModuleId_YYY为用户自定义的ModuleId，EventId_YYY为用户自定义的EventId*/
+        RetVal = Hb_Safety_SendEventWithPayload(ModuleId_YYY, EventId_YYY, EventStaFail, Payload, EVENT_PAYLOAD_FIXED_LEN);
+        if (RetVal == (Std_ReturnType)E_NOT_OK)
+        {
+            /*fail log*/
+        }
+    }
+
+MCU SafetyLib配置
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. attention::
+
+    MCU SafetyLib的配置修改，是在集成已完成的基础上的，根据需要修改某些配置。
+
+    MCU SafetyLib的配置，更多用于调试功能，在产品发布阶段不建议修改。
+
+MCU SafetyLib提供的配置文件路径为：
+
+    {mcu_sdk}/SafetyLib/Config/gen/inc/SafetyLib_Cfg.h
+
+禁用MCU SafetyLib
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+直接将配置文件中“SOC_ENABLE_SAFETYLIB”修改为STD_OFF，重新编译即可。
+
+.. code:: c
+    :linenos:
+
+    /* Compile switch to enable and disable the safetylib */
+    #define SOC_ENABLE_SAFETYLIB  (STD_OFF)
+
+
+禁用开机故障注入自检
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+直接将配置文件中“SAFETY_ENABLE_BIST”修改为STD_OFF，重新编译即可。
+
+.. code:: c
+    :linenos:
+
+    /* Compile switch to enable and disable the bootup self test (BIST) */
+    #define SAFETY_ENABLE_BIST  (STD_OFF)
+
+禁用周期自检
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+直接将配置文件中“SAFETY_ENABLE_MODULE_PERIODIC_CHECK”修改为STD_OFF，重新编译即可。
+
+.. code:: c
+    :linenos:
+
+    /* Compile switch to enable and disable the periodic check */
+    #define SAFETY_ENABLE_MODULE_PERIODIC_CHECK  (STD_OFF)
+

@@ -1,0 +1,59 @@
+Firewall实例说明
+==================
+
+AXI Firewall
+----------------
++-------------------+-----------+------------------------------+---------------------------------+--------+
+| Firewall名称      |Region数量 |   region编号/功能            |保护范围                         |ID remap|
++===================+===========+==============================+=================================+========+
+|MCU_APB0_AXI3_FW   |4          |  main访问MCU地址空间保护     |0x20000000~0x209FFFFF            |  Yes   |
+|                   |           |                              |0x40000000~0x7FFFFFFF            |        |
++-------------------+-----------+------------------------------+---------------------------------+--------+
+|MCU_APB0_AXI2_FW   |1          | TCM区域                      |0x09000000~0x0A107FFF            |  Yes   |
++-------------------+-----------+------------------------------+---------------------------------+--------+
+|MCU_APB0_AXI1_FW   |3          | MCU SRAM前1M                 |0x3FE00000~0x3FEFFFFF            |  Yes   |
++-------------------+-----------+------------------------------+---------------------------------+--------+
+|MCU_APB0_AXI4_FW   |3          | MCU SRAM后1M                 |0x3FF00000~0x3FFFFFFF            |  Yes   |
++-------------------+-----------+------------------------------+---------------------------------+--------+
+|MCU_APB0_AXI0_FW   |2          |  XSPI区域                    |0x18000000~0x1FFFFFFF            |  Yes   |
++-------------------+-----------+------------------------------+---------------------------------+--------+
+|MCU_APB0_APB0_FW   |4          |  寄存器区域                  |0x20000000~0x203E1FFF            |  Yes   |
++-------------------+-----------+------------------------------+---------------------------------+--------+
+|MCU_APB1_APB1_FW   |4          |  寄存器区域                  |0x20400000~0x206900FF            |  Yes   |
++-------------------+-----------+------------------------------+---------------------------------+--------+
+|MCU_DDR_AXI_FW     |4          |  asil-d ddr区域              |0x40000000~0x7FFFFFFF            |  Yes   |
++-------------------+-----------+------------------------------+---------------------------------+--------+
+
+
+如下是一个AXI Firewall的使用示例：
+
+.. code:: c
+
+    // 给secure master对MCU sram读、写权限打开
+    // 将non-secure master对MCU sram读、写权限关闭
+    Firewall_RegionInfo region0_cfg;
+    
+    if (E_NOT_OK == Firewall_Init(MCU_APB0_AXI1_FW)) {
+    	LogSync("SRAM Firewall already initialized\r\n");
+    	return E_NOT_OK;
+    }
+
+    region0_cfg.RegionStartAddr.Address_High = 0x0;
+    region0_cfg.RegionStartAddr.Address_Low = 0x3FE00000;
+    region0_cfg.RegionEndAddr.Address_High = 0x0;
+    region0_cfg.RegionEndAddr.Address_Low = 0x3FEFFFFF;
+    
+    // all master default map to REMAP_ID31, bit31 for REMAP_ID31 has read access
+    region0_cfg.ReadAttr.ID_Attr[0] = 0x7FFFFFFF;
+    // bit31 for REMAP_ID31 has write access
+    region0_cfg.WriteAttr.ID_Attr[0] = 0x7FFFFFFF;
+    
+    // disable non-secure master access
+    region0_cfg.NoneSecureAccessAttr.NonSecure_AccessAttr = NONSECURE_WR_DISABLE|NONSECURE_RD_DISABLE;
+    
+    if (E_NOT_OK == Firewall_ConfigureRegion(MCU_APB0_AXI1_FW, REGION0, &region0_cfg)) {
+    	LogSync("configure region0 failed\r\n");
+    	LogSync("Firewall_region_full_set_test failed\r\n");
+    	return E_NOT_OK;
+    }
+

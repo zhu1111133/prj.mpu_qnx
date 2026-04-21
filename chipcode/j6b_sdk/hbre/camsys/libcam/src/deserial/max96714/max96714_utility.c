@@ -1,0 +1,1813 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/***************************************************************************
+* COPYRIGHT NOTICE
+* Copyright 2019 Horizon Robotics.
+* All rights reserved.
+***************************************************************************/
+#define pr_fmt(fmt)		"[max96714]:[%s][%d]" fmt, __func__, __LINE__
+
+#include <string.h>
+#include <stdbool.h>
+
+#include "hb_vin.h"
+#include "hb_cam_utility.h"
+#include "hb_i2c.h"
+#include "./max96714_setting.h"
+#include "./max_common.h"
+
+#define INIT_STATE 1
+#define DEINIT_STATE 2
+#define DES_RESET_DELAY 2000
+#define LINK_MAX	1
+#define VC_MAX		2
+#define MAX_BIT_NUM		8U
+#define LINK_ALL_FLAG	0x0fU
+#define LINK_MASK_ALL	0x1
+#define INVALID_DESERIAL_ADDR 0xff
+#define SETTING_SIZE	128
+
+typedef struct pipe_info_s {
+	uint32_t pipe_num;
+	uint32_t pipe_config_index;
+	uint32_t pipe_datatype[DES_LINK_NUM_MAX];
+	uint32_t pipe_to_csi[DES_LINK_NUM_MAX];
+	int32_t pipe_vc_arry[LINK_MAX][VC_MAX];
+	uint32_t pdata[LINK_MAX][SETTING_SIZE];
+	uint32_t setting_size[LINK_MAX];
+// coverity[misra_c_2012_rule_5_6_violation:SUPPRESS], ## violation reason SYSSW_V_5.6_01
+}pipe_info_t;
+
+
+// PRQA S 3206++
+
+static inline int32_t max96714_addr_check(uint32_t deserial_addr)
+{
+	return ((deserial_addr == (uint32_t)INVALID_DESERIAL_ADDR) ? -1 : 0);
+}
+
+static int32_t max96714_reset(deserial_info_t *deserial_if)
+{
+	int32_t ret = RET_OK;
+	uint32_t bus = deserial_if->bus_num;
+	uint8_t slave_addr = (uint8_t)deserial_if->deserial_addr;
+
+	ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr,
+			RESET_REG, RESET_VAL);
+	if (ret < 0) {
+		vin_err("write %d@0x%x reg 0x%x val 0x%x\n", bus, slave_addr,
+				RESET_REG, RESET_VAL);
+		return ret;
+	}
+	(void)usleep(100*1000);
+	return ret;
+}
+
+static int32_t max96714_get_deserial_link_info(deserial_info_t *deserial_if,
+					       pipe_info_t *pipe_info)
+{
+	int32_t ret = RET_OK;
+	int32_t i;
+	uint32_t tmp = 0;
+	uint32_t csi_index = 0;
+
+	for (i = 0; i < LINK_MAX; i++) {
+		if (deserial_if->sensor_info[i] != NULL) {
+			if (((sensor_info_t *)(deserial_if->sensor_info[i]))->sensor_ops != NULL) {
+				// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+				// coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+				// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+				tmp |= (1 << SENSOR_INFO(i)->deserial_port);
+				ret = vin_sensor_emode_parse(SENSOR_INFO(i), 'D');
+				if (ret < 0) {
+					vin_err("sensor%d %s datatype parse fail\n",
+						SENSOR_INFO(i)->port, SENSOR_INFO(i)->sensor_name);
+					return ret;
+				}
+				pipe_info->pipe_datatype[i] = (uint32_t)ret;
+				csi_index = deserial_if->deserial_csi[SENSOR_INFO(i)->deserial_port];
+				if (csi_index > (uint32_t)CSI_NUM) {
+					vin_err("deserial%d %s deserial_csi value only support 0 or 1\n",
+						deserial_if->index, deserial_if->deserial_name);
+					return -1;
+				} else {
+					pipe_info->pipe_to_csi[i] = csi_index;
+				}
+			}
+			pipe_info->pipe_num++;
+		} else if (deserial_if->port_desp[i] != NULL) {
+			// coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+			// coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+			// coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+			tmp |= (1 << i);
+			ret = vin_string_parse(deserial_if->port_desp[i], 'D');
+			if (ret < 0) {
+				vin_err("deserial%d %s port_desp[%d] %s datatype parse fail\n",
+					deserial_if->index, deserial_if->deserial_name, i, deserial_if->port_desp[i]);
+				return ret;
+			}
+			pipe_info->pipe_datatype[i] = (uint32_t)ret;
+			csi_index = deserial_if->deserial_csi[i];
+			if (csi_index > (uint32_t)CSI_NUM) {
+				vin_err("deserial%d %s deserial_csi value only support 0 or 1\n",
+					deserial_if->index, deserial_if->deserial_name);
+				return -1;
+			} else {
+				pipe_info->pipe_to_csi[i] = csi_index;
+			}
+			pipe_info->pipe_num++;
+		}
+	}
+	pipe_info->pipe_config_index = tmp;
+
+	return RET_OK;
+}
+
+static void max96714_get_pipe_vc(deserial_info_t *deserial_if, pipe_info_t *pipe_info)
+{
+	int32_t ret = RET_OK;
+	int32_t i;
+	int32_t vc = 0;
+	int32_t link_vc_arry[LINK_MAX][VC_MAX];
+
+	for (i = 0; i < LINK_MAX; i ++) {
+		if (deserial_if->sensor_info[i] != NULL) {
+			link_vc_arry[i][0] = vc++;
+			// coverity[misra_c_2012_rule_12_2_violation:SUPPRESS],, ## violation reason SYSSW_V_12.2_01
+			if (SENSOR_INFO(i)->config_index & BIT(B_DUAL_ROI))
+				link_vc_arry[i][1] = vc++;
+			else
+				link_vc_arry[i][1] = -1;
+			continue;
+		}
+		if (deserial_if->port_desp[i] != NULL) {
+			link_vc_arry[i][0] = vc++;
+			ret = vin_string_parse(deserial_if->port_desp[i], PDESP_F_SEN_CONFIG_INDEX);
+            // coverity[misra_c_2012_rule_12_2_violation:SUPPRESS], ## violation reason SYSSW_V_12.2_01
+            // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+            // coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+            if ((ret >= 0) && (ret & BIT(B_DUAL_ROI)))
+				link_vc_arry[i][1] = vc++;
+			else
+				link_vc_arry[i][1] = -1;
+			continue;
+		}
+		link_vc_arry[i][0] = -1;
+		link_vc_arry[i][1] = -1;
+	}
+	(void)memcpy(pipe_info->pipe_vc_arry, link_vc_arry, sizeof(link_vc_arry));
+	return;
+}
+
+static void max96714_change_pipe_csi_map(uint32_t *pdata, uint32_t csi_index)
+{
+	if (csi_index == 1U)
+		pdata[3] = PIPE_MAP_TO_CSI1;
+	else
+		pdata[3] = PIPE_MAP_TO_CSI0;
+}
+
+static int32_t max96714_change_pipe_setting(uint32_t *pdata, pipe_info_t *pipe_info,
+					   uint32_t setting_size, int32_t pipe_index,
+					   uint32_t vc_idx, uint32_t vc_num)
+{
+	deserial_change_pipe_vc(pdata, (int32_t)vc_idx, (int32_t)vc_num);
+	max96714_change_pipe_csi_map(pdata, pipe_info->pipe_to_csi[pipe_index]);
+	if ((uint32_t)SETTING_SIZE - pipe_info->setting_size[pipe_index] < setting_size / (uint32_t)sizeof(uint32_t)) {
+		vin_err("The setting size is more than %d\n", SETTING_SIZE);
+		return -1;
+	}
+	(void)memcpy(pipe_info->pdata[pipe_index] + pipe_info->setting_size[pipe_index],
+	       pdata, setting_size);
+	pipe_info->setting_size[pipe_index] += (uint32_t)(setting_size / sizeof(uint32_t));
+	return 0;
+}
+
+// coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
+static int32_t max96714_get_pipe_setting(pipe_info_t *pipe_info)
+{
+	int32_t ret = RET_OK;
+	uint32_t tmp_size, i;
+
+	for (i = 0; i < (uint32_t)LINK_MAX; i++) {
+		if (((uint32_t)1 << i) & pipe_info->pipe_config_index) {
+			if ((pipe_info->pipe_datatype[i]) == (uint32_t)EMODE_RAW12) {
+				pipe_info->setting_size[i] = 0;
+				if(pipe_info->pipe_vc_arry[i][0] >= 0) {        // override vc0 to dst vc
+					tmp_size = (uint32_t)sizeof(max96714_raw_pipe_setting[i]);
+					ret = max96714_change_pipe_setting(max96714_raw_pipe_setting[i], pipe_info, tmp_size,
+									(int32_t)i, PIPE_VC0_SETTING_IDX, (uint32_t)pipe_info->pipe_vc_arry[i][0]);
+					if (ret < 0) {
+						vin_err("max96714 change pipe setting fail\n");
+						return ret;
+					}
+				}
+				if(pipe_info->pipe_vc_arry[i][1] >= 0) {        // override vc1 to dst vc
+					tmp_size = (uint32_t)sizeof(max96714_raw_pipe_vc1_setting[i]);
+					ret = max96714_change_pipe_setting(max96714_raw_pipe_vc1_setting[i], pipe_info, tmp_size,
+									(int32_t)i, PIPE_VC1_SETTING_IDX, (uint32_t)pipe_info->pipe_vc_arry[i][1]);
+					if (ret < 0) {
+						vin_err("max96714 change pipe setting fail\n");
+						return ret;
+					}
+				}
+			} else if ((pipe_info->pipe_datatype[i]) == (uint32_t)EMODE_YUV422) {
+				pipe_info->setting_size[i] = 0;
+				if(pipe_info->pipe_vc_arry[i][0] >= 0) {        // override vc0 to dst vc
+					tmp_size = (uint32_t)sizeof(max96714_yuv_pipe_setting[i]);
+					ret = max96714_change_pipe_setting(max96714_yuv_pipe_setting[i], pipe_info, tmp_size,
+									(int32_t)i, PIPE_VC0_SETTING_IDX, (uint32_t)pipe_info->pipe_vc_arry[i][0]);
+					if (ret < 0) {
+						vin_err("max96714 change pipe setting fail\n");
+						return ret;
+					}
+				}
+			} else {
+				vin_err("Don't support datatype %d\n", pipe_info->pipe_datatype[i]);
+				return -1;
+			}
+		}
+		vin_dbg("setting_size[%d] = %d\n", i, pipe_info->setting_size[i]);
+	}
+	return 0;
+}
+
+static int32_t max96714_gmsl_speed_init(deserial_info_t *deserial_if, uint32_t link_num)
+{
+	int32_t ret = RET_OK;
+	int8_t gmsl_speed, gmsl_val;
+	uint8_t val = 0;
+	int16_t gmsl_reg = GMSL_REG;
+	uint32_t bus = deserial_if->bus_num;
+	uint8_t slave_addr = (uint8_t)deserial_if->deserial_addr;
+
+	ret = deserial_get_gmsl_speed(deserial_if, &gmsl_speed, LINK_MAX);
+	if (ret < 0) {
+		vin_err("deserial%d %s get gmsl speed fail\n",
+			deserial_if->index, deserial_if->deserial_name);
+		return ret;
+	}
+
+	if (gmsl_speed == GMSL_MODE3) {
+		gmsl_val = GMSL_3GBPS;
+	} else if (gmsl_speed == GMSL_MODE6) {
+		gmsl_val = GMSL_6GBPS;
+	} else {
+		vin_err("deserial%d %s don't support gmsl speed %dgbps\n",
+			deserial_if->index, deserial_if->deserial_name, gmsl_speed);
+		return -1;
+	}
+	ret = hb_vin_i2c_read_reg16_data8(bus, slave_addr, (uint16_t)gmsl_reg);
+	if (ret < 0) {
+		vin_err("deserial%d %s read gmsl speed reg 0x%x fail\n",
+			deserial_if->index, deserial_if->deserial_name, gmsl_reg);
+		return -1;
+	}
+	val = (uint8_t)((uint32_t)(ret) & SHIFT_8BIT);
+	if ((val & GMSL_MASK) == (uint8_t)gmsl_val) {  // The current speed is the same as the speed to be set
+		vin_info("deserial%d %s the rate has already been configured\n",
+			deserial_if->index, deserial_if->deserial_name);
+		return RET_OK;
+	}
+	val &= (uint8_t)(~GMSL_MASK);
+	val |= (uint8_t)gmsl_val;
+	vin_info("deserial%d %s gmsl speed = %d, gmsl_reg = 0x%x\n",
+		deserial_if->index, deserial_if->deserial_name, val, gmsl_reg);
+	ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, (uint16_t)gmsl_reg, val);
+	if (ret < 0) {
+		vin_err("write %d@0x%x reg 0x%x val 0x%x fail\n", bus,
+			slave_addr, gmsl_reg, val);
+		return ret;
+	}
+	return ret;
+}
+static int32_t max96714_link_lock_check(deserial_info_t *deserial_if)
+{
+	int32_t ret = RET_OK;
+	uint32_t bus = deserial_if->bus_num;
+	uint8_t slave_addr = (uint8_t)deserial_if->deserial_addr;
+	int32_t timeout;
+
+	timeout = 0;
+	while (timeout <= LINK_LOCK_TIMEOUT) {
+		ret = hb_vin_i2c_read_reg16_data8(bus, slave_addr, LINK_LOCK_REG);
+		if (ret < 0) {
+			vin_err("deserial%d %s read link lock status fail\n",
+				deserial_if->index, deserial_if->deserial_name);
+			return ret;
+		}
+		if ((uint32_t)(ret) & LINK_LOCK_MASK) {
+			break;
+		}
+		if (timeout + 20 > LINK_LOCK_TIMEOUT) {
+			vin_warn("deserial%d %s link lock timeout %dms, link lock reg val is 0x%x.\n",
+				deserial_if->index, deserial_if->deserial_name, timeout, ret);
+			return -1;
+		}
+		(void)usleep(20*1000);
+		timeout += 20;
+	}
+	vin_info("deserial%d %s link is locked, lock time is %dms\n",
+		deserial_if->index, deserial_if->deserial_name, timeout);
+	return RET_OK;
+}
+
+static int32_t max96714_link_enable(deserial_info_t *deserial_if, uint8_t link_mask)
+{
+	int32_t ret = RET_OK, link_cfg = -1;
+        uint32_t ulink_cfg = 0;
+	uint8_t val = 0;
+	uint32_t bus = deserial_if->bus_num, setting_size = 0;
+	uint8_t slave_addr = (uint8_t)deserial_if->deserial_addr;
+	pipe_info_t pipe_info;
+	uint32_t *pdata = NULL;
+
+	if (max96714_addr_check(deserial_if->deserial_addr) < 0) {
+		vin_dbg("deserial%d %s addr 0x%02x invalid\n",
+			deserial_if->index, deserial_if->deserial_name, deserial_if->deserial_addr);
+		return 0;
+	}
+	pipe_info.pipe_num = 0;
+	pdata = max96714_video_pipe_config;
+	setting_size = sizeof(max96714_video_pipe_config)/sizeof(uint32_t)/2;
+	ret = vin_write_array(bus, slave_addr, REG16_VAL8, setting_size, pdata);
+	if (ret < 0) {
+		vin_err("write max96714 video pipe fail!\n");
+		return ret;
+	}
+
+	ret = max96714_get_deserial_link_info(deserial_if, &pipe_info);
+	if (ret < 0)
+		return ret;
+	if (pipe_info.pipe_num == 2U) {
+		link_mask &= 0x3U;
+		link_cfg = hb_vin_i2c_read_reg16_data8(bus, slave_addr, LINK_EN_REG);
+		val |= link_mask | ONESHOTRESET_MASK;
+		ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, LINK_EN_REG, val);
+		if (ret < 0) {
+			vin_err("deserial%d %s write max96714_link_en_reg fail\n",
+				deserial_if->index, deserial_if->deserial_name);
+			return ret;
+		}
+		(void)usleep(100*1000);
+	}
+	ret = max96714_link_lock_check(deserial_if);
+	if (ret < 0) {
+		if (pipe_info.pipe_num == 2U) {
+			vin_warn("deserial%d %s link lock check ret %d, restore reg 0x%x value 0x%x\n",
+				deserial_if->index, deserial_if->deserial_name, ret, LINK_EN_REG, link_cfg);
+			if (link_mask != (uint8_t)LINK_MASK_ALL) {
+				(void)hb_vin_i2c_write_reg16_data8(bus, slave_addr, LINK_EN_REG, (uint8_t)link_cfg);
+				return -1;
+			}
+			/* LINK_MASK_ALL will retry link check */
+                        ulink_cfg = (uint32_t)link_cfg;
+			ulink_cfg |= ONESHOTRESET_MASK;
+                        link_cfg = (int32_t)ulink_cfg;
+			ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, LINK_EN_REG, (uint8_t)link_cfg);
+			if (ret < 0) {
+				vin_err("deserial%d %s write max96714_link_en_reg fail\n",
+					deserial_if->index, deserial_if->deserial_name);
+				return ret;
+			}
+			(void)usleep(100*1000);
+			ret = max96714_link_lock_check(deserial_if);
+		}
+	}
+	return ret;
+}
+
+static int32_t max96714_get_pipe_info(deserial_info_t *deserial_if, deserial_pipe_info_t *epipe_info)
+{
+	int32_t ret = RET_OK;
+	pipe_info_t pipe_info;
+	if ((deserial_if == NULL) || (epipe_info == NULL))
+		return -1;
+	(void)memset((void *)&pipe_info, 0, sizeof(pipe_info));
+	ret = max96714_get_deserial_link_info(deserial_if, &pipe_info);
+	if (ret < 0)
+		return ret;
+
+	epipe_info->pipe_num = pipe_info.pipe_num;
+	epipe_info->pipe_config_index = pipe_info.pipe_config_index;
+	return RET_OK;
+}
+
+static int32_t max96714_trig_mode_config(deserial_info_t *deserial_if, uint8_t deserial_link, uint8_t gpio_id)
+{
+	int32_t ret = RET_OK;
+	uint8_t val;
+	uint32_t bus = deserial_if->bus_num;
+	uint8_t slave_addr = (uint8_t)deserial_if->deserial_addr;
+	uint32_t trig_pin_num = 0;
+	uint8_t gpio_index;
+	uint16_t reg_addr;
+
+	for (int32_t i = 0; i < DES_LINK_NUM_MAX; i++)
+		if (TRIG_PIN(deserial_if, (uint32_t)i) >= 0)
+			trig_pin_num++;
+
+	if (trig_pin_num == 1U)
+		gpio_index = (uint8_t)(TRIG_PIN(deserial_if, 0U));
+	else
+		gpio_index = (uint8_t)(TRIG_PIN(deserial_if, deserial_link));
+
+	if (gpio_index > (uint8_t)GPIO_INDEX_MAX) {
+		vin_err("deserial%d %s trig_pin is %d, exceeded the maximum value %d\n",
+			deserial_if->index, deserial_if->deserial_name, gpio_index, GPIO_INDEX_MAX);
+		return -1;
+	}
+	val = GPIO_TO_TRIG_VAL;
+	reg_addr = (uint16_t)(REG_ADDR_GPIO((uint16_t)gpio_index));
+	ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, reg_addr, val);
+	if (ret < 0) {
+                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+		vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
+			slave_addr,
+			GPIO_BASE_REG + (gpio_index * 3U),
+			val);
+		return ret;
+	}
+	vin_info("deserial%d %s TX des_addr:0x%x, des_link:%d mfp:%d, reg_addr:0x%04x, val:0x%02x\n",
+			deserial_if->index, deserial_if->deserial_name,
+			slave_addr, deserial_link, gpio_index, reg_addr, val);
+	val = (uint8_t)hb_vin_i2c_read_reg16_data8(bus, slave_addr, (uint16_t)(reg_addr + 1U));
+	val &= (uint8_t)(~GPIO_ID_MASK);
+	val |= (gpio_id + GPIO_ID_OFFSET);
+	ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, (uint16_t)(reg_addr + 1U), val);
+	if (ret < 0) {
+		vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
+			slave_addr, reg_addr + 1U, val);
+		return ret;
+	}
+	vin_info("deserial%d %s TX des_addr:0x%x, des_link:%d mfp:%d, reg_addr:0x%04x, val:0x%02x\n",
+			deserial_if->index, deserial_if->deserial_name,
+			slave_addr, deserial_link, gpio_index, reg_addr + 1U, val);
+	if (gpio_index == 1U) {
+		reg_addr = 0x05;
+		val = (uint8_t)hb_vin_i2c_read_reg16_data8(bus, slave_addr, reg_addr);
+		val &= (uint8_t)(~LOCK_EN);
+		ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, reg_addr, val);
+		if (ret < 0) {
+			vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n",
+				bus, slave_addr, reg_addr, val);
+			return ret;
+		}
+		vin_info("deserial%d %s TX des_addr:0x%x, des_link:%d mfp:%d, reg_addr:0x%04x, val:0x%02x\n",
+			deserial_if->index, deserial_if->deserial_name,
+			slave_addr, deserial_link, gpio_index, reg_addr, val);
+	}
+	if (gpio_index == 5U || gpio_index == 6U) {
+		reg_addr = GMSL_MASK;
+		val = (uint8_t)hb_vin_i2c_read_reg16_data8(bus, slave_addr, reg_addr);
+		val &= (uint8_t)(~UART_1_EN);
+		ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, reg_addr, val);
+		if (ret < 0) {
+			vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n",
+				bus, slave_addr, reg_addr, val);
+			return ret;
+		}
+		vin_info("deserial%d %s TX des_addr:0x%x, des_link:%d mfp:%d, reg_addr:0x%04x, val:0x%02x\n",
+			deserial_if->index, deserial_if->deserial_name,
+			slave_addr, deserial_link, gpio_index, reg_addr, val);
+	}
+	return ret;
+}
+
+static int32_t max96714_diag_mode_config(deserial_info_t *deserial_if, uint8_t deserial_link)
+{
+	int32_t ret = RET_OK;
+	uint8_t val;
+	uint32_t bus = deserial_if->bus_num;
+	uint8_t slave_addr = (uint8_t)deserial_if->deserial_addr;
+	int8_t gpio_index = 0;
+	uint16_t reg_addr;
+
+	gpio_index = (int8_t)(CAMERR_PIN(deserial_if, deserial_link));
+	if (gpio_index < 0) {
+		vin_err("deserial%d %s link%d sensor err pin not set\n",
+			deserial_if->index, deserial_if->deserial_name, deserial_link);
+		return -1;
+	}
+	if (gpio_index > GPIO_INDEX_MAX) {
+		vin_err("deserial%d %s camerr_pin[%d] is %d, exceeded the maximum value %d\n",
+			deserial_if->index, deserial_if->deserial_name,
+			deserial_link, gpio_index, GPIO_INDEX_MAX);
+		return -1;
+	}
+	val = GPIO_BASE_VAL | GPIO_TO_DIAG_VAL;
+	reg_addr = MAX96714_REG_ADDR_GPIO((uint16_t)gpio_index);
+	vin_info("deserial%d %s dev_addr:0x%x, des_link:%d mfp:%d, reg_addr:0x%04x, val:0x%02x\n",
+		deserial_if->index, deserial_if->deserial_name,
+		slave_addr, deserial_link, gpio_index, reg_addr, val);
+	ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, reg_addr, val);
+	if (ret < 0) {
+                // coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
+                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+		vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
+			slave_addr,
+			GPIO_BASE_REG + (gpio_index * 3),
+			val);
+		return ret;
+	}
+	reg_addr = MAX96714_ERRB_GPIO_RX_ADDR((uint16_t)gpio_index);
+	val = (uint8_t)hb_vin_i2c_read_reg16_data8(bus, slave_addr, reg_addr);
+	val &= (uint8_t)(~GPIO_ID_MASK);
+	val |= deserial_link;
+	vin_info("deserial%d %s dev_addr:0x%x, des_link:%d mfp:%d, reg_addr:0x%04x, val:0x%02x\n",
+		deserial_if->index, deserial_if->deserial_name,
+		slave_addr, deserial_link, gpio_index, reg_addr, val);
+	ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, reg_addr, val);
+	if (ret < 0) {
+		vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
+			slave_addr, reg_addr, val);
+		return ret;
+	}
+	// modify max96714 mfp5 uart mode to gpio mode
+	if (gpio_index == 2) {
+		reg_addr = GMSL_MASK;
+		val = (uint8_t)hb_vin_i2c_read_reg16_data8(bus, slave_addr, reg_addr);
+		val &= (uint8_t)(~UART_1_EN);
+		ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, reg_addr, val);
+		if (ret < 0) {
+			vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n",
+				bus, slave_addr, reg_addr, val);
+			return ret;
+		}
+		vin_info("deserial%d %s RX des_addr:0x%x, des_link:%d mfp:%d, reg_addr:0x%04x, val:0x%02x\n",
+			deserial_if->index, deserial_if->deserial_name,
+			slave_addr, deserial_link, gpio_index, reg_addr, val);
+	}
+
+	return ret;
+}
+
+static int32_t max96714_mfp_cfg(deserial_info_t *deserial_if,
+			uint8_t gpio_mode, uint8_t gpio_id, uint8_t deserial_link)
+{
+	int32_t ret = RET_OK;
+
+	if (max96714_addr_check(deserial_if->deserial_addr) < 0) {
+		vin_dbg("deserial%d %s addr 0x%02x invalid\n",
+			deserial_if->index, deserial_if->deserial_name, deserial_if->deserial_addr);
+		return 0;
+	}
+	if (gpio_mode & GPIO_TX_GMSL) {
+		ret = max96714_trig_mode_config(deserial_if, deserial_link, gpio_id);
+	} else if (gpio_mode & GPIO_RX_GMSL) {
+		ret = max96714_diag_mode_config(deserial_if, deserial_link);
+	} else {
+		vin_err("deserial%d %s don't support mfp mode 0x%x\n",
+			deserial_if->index, deserial_if->deserial_name, gpio_mode);
+		return -1;
+	}
+	return ret;
+}
+
+static int32_t max96714_phy_mode_sel_config(deserial_info_t *deserial_if, uint32_t mode)
+{
+	int32_t ret = RET_OK;
+
+	if (mode != 0) {
+		vin_err("deserial%d %s phy mode %u not support\n",
+			deserial_if->index, deserial_if->deserial_name, mode);
+		return -1;
+	}
+
+	return ret;
+}
+
+static int32_t max96714_phy_lane_mode_cfg(deserial_info_t *deserial_if)
+{
+	int32_t ret = RET_OK, i;
+	uint8_t val;
+	uint16_t reg;
+	uint32_t bus = deserial_if->bus_num;
+	uint8_t slave_addr = deserial_if->deserial_addr;
+	uint32_t phy_mode;
+	uint32_t phy_type;
+	uint32_t phy_lane;
+	uint32_t setting_size;
+
+	phy_mode = DES_LANE_MODE_MODE(deserial_if->lane_mode);
+	phy_type = DES_LANE_MODE_CPHY(deserial_if->lane_mode);
+	phy_lane = DES_LANE_MODE_LANE_NUM(deserial_if->lane_mode);
+	vin_info("deserial%d %s %s %s %ulane\n", deserial_if->index, deserial_if->deserial_name,
+		(phy_mode) ? "4x2" : "2x4", (phy_type) ? "cphy" : "dphy", phy_lane);
+	ret = max96714_phy_mode_sel_config(deserial_if, phy_mode);
+	if (ret < 0)
+		return ret;
+	if (phy_type != 0U) {
+		vin_err("deserial%d %s phy type %u not support\n",
+			deserial_if->index, deserial_if->deserial_name, phy_type);
+		return -1;
+	}
+	for (i = 0; i < CSI_NUM; i++) {
+		reg = max96714_phy_lane_reg[i];
+		val = ret = hb_vin_i2c_read_reg16_data8(bus, slave_addr, reg);
+		if (ret < 0) {
+			vin_err("read %d@0x%x reg 0x%x fail\n", bus, slave_addr, reg);
+			return ret;
+		}
+		val &= (~MAXIM_PHYLANE_MASK);
+		val |= ((phy_lane - 1U) << MAXIM_PHYLANE_OFFSET);
+		ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, reg, val);
+		if (ret < 0) {
+			vin_err("bus %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
+				slave_addr, reg, val);
+			return ret;
+		}
+		vin_dbg("%s W16 %d@0x%02x: 0x%04x = 0x%02x\n",
+			deserial_if->deserial_name, bus, slave_addr, reg, val);
+	}
+	return ret;
+}
+
+int32_t max96714_soft_rst_dpll_config(deserial_info_t *deserial_if, uint32_t num)
+{
+	int32_t ret = RET_OK;
+	uint32_t *pdata = NULL;
+	uint32_t setting_size = 0;
+
+	pdata = phy_speed_reset_dpll_config[num];
+	setting_size = sizeof(phy_speed_reset_dpll_config[num]) / sizeof(uint32_t) / 2;
+	ret = vin_write_array(deserial_if->bus_num, deserial_if->deserial_addr,
+						REG16_VAL8, setting_size, pdata);
+	if (ret < 0) {
+		vin_err("deserial%d %s phy speed reset dpll hold reg set fail\n",
+			deserial_if->index, deserial_if->deserial_name);
+		return ret;
+	}
+
+	return ret;
+}
+
+static int32_t max96714_phy_speed_cfg(deserial_info_t *deserial_if, uint32_t link_num)
+{
+	int32_t ret = RET_OK;
+	int8_t val;
+        uint8_t uval = 0;
+	uint16_t reg;
+	uint32_t bus = deserial_if->bus_num;
+	uint8_t slave_addr = (uint8_t)deserial_if->deserial_addr;
+	uint32_t phy_speed;
+	uint32_t deskew;
+	uint32_t setting_size;
+
+	phy_speed = ((deserial_if->lane_speed != 0U) ? deserial_if->lane_speed : 1200U) / 100U;
+	/* if lane_speed <=1.5G do not deskew */
+	deskew = ((phy_speed >= 15U) && (deserial_if->lane_speed != 1500)) ? 1U : 0U;
+	vin_info("deserial%d %s %u link %u00Mbps%s\n", deserial_if->index, deserial_if->deserial_name,
+			link_num, phy_speed, (deskew) ? " deskew" : "");
+	/* phy deskew config */
+	if (deskew == 1U) {
+		setting_size = (uint32_t)(sizeof(max96714_phy_deskew_setting)/sizeof(uint32_t)/2U);
+		ret = vin_write_array(bus, slave_addr, (int)REG16_VAL8,
+				      (int)setting_size, max96714_phy_deskew_setting);
+		if (ret < 0)
+			vin_warn("deserial%d %s phy deskew setting wrong\n",
+				deserial_if->index, deserial_if->deserial_name);
+	}
+
+	/* phy speed config */
+	max96714_soft_rst_dpll_config(deserial_if, MAX96714_DPLL_HOLD);
+	reg = (uint16_t)(MIPICSIA_SPEED_REG);
+	val = (int8_t)hb_vin_i2c_read_reg16_data8(bus, slave_addr, reg);
+	if (val < 0) {
+		vin_err("read %d@0x%x reg 0x%x fail\n", bus, slave_addr, reg);
+		return -1;
+	}
+	uval = (uint8_t)val;
+	uval &= (uint8_t)(~MAXIM_PHYSPEED_MASK);
+	uval |= (uint8_t)phy_speed;
+	val = (int8_t)uval;
+	ret = hb_vin_i2c_write_reg16_data8(bus, slave_addr, reg, (uint8_t)val);
+	if (ret < 0) {
+		vin_err("bus %d@0x%x reg 0x%x val 0x%x write fail\n", bus,
+				slave_addr, reg, val);
+		return -1;
+	}
+	max96714_soft_rst_dpll_config(deserial_if, MAX96714_DPLL_REL);
+
+	return ret;
+}
+
+static int32_t data_intf_init(deserial_info_t *deserial_if, pipe_info_t *pipe_info, uint8_t *intf_init)
+{
+	int32_t ret = RET_OK, intf_type, desport;
+        uint32_t i;
+	uint32_t setting_size = 0;
+	uint32_t *pdata = NULL;
+
+	if(*intf_init == 1U)
+		return RET_OK;
+	vin_dbg("deserial%d %s pipe num = %d, pipe_config_index = %d, intf_init = %d",
+		deserial_if->index, deserial_if->deserial_name,
+		pipe_info->pipe_num, pipe_info->pipe_config_index, *intf_init);
+	for (i = 0; i < (uint32_t)LINK_MAX; i++) {
+                // coverity[misra_c_2012_rule_10_7_violation:SUPPRESS], ## violation reason SYSSW_V_10.7_01
+		if (pipe_info->pipe_config_index & BIT(i)) {
+			desport = (int32_t)i;
+		} else {
+			continue;
+		}
+		if (SENSOR_INFO(desport) != NULL) {
+			intf_type = vin_sensor_emode_parse(SENSOR_INFO(desport), 'I');
+			if (intf_type < 0) {
+				vin_dbg("deserial%d %s sensor data type intf_type = %d is not dvp\n",
+					deserial_if->index, deserial_if->deserial_name, intf_type);
+				continue;
+			}
+			if (intf_type == (int32_t)DVP) {
+				if (pipe_info->pipe_num == 1U) {
+					pdata = max96714_datatype_bpp_mux_init_setting[0];
+				} else {
+					pdata = max96714_datatype_bpp_mux_init_setting[desport];
+				}
+				setting_size = (uint32_t)(sizeof(max96714_datatype_bpp_mux_init_setting[0]) / sizeof(uint32_t) / 3U);
+				ret = vin_i2c_bit_array_write8(deserial_if->bus_num, deserial_if->deserial_addr,
+									REG_WIDTH_16bit, (int)setting_size, pdata);
+				if (ret < 0) {
+					vin_err("deserial%d %s i2c bit array write data fail\n",
+						deserial_if->index, deserial_if->deserial_name);
+					return ret;
+				}
+	    	}
+		}
+		*intf_init = 1;
+	}
+
+	return ret;
+}
+
+static int32_t max96714_tunnel_config(deserial_info_t *deserial_if, pipe_info_t *pipe_info)
+{
+	int32_t ret = RET_OK;
+	int32_t setting_size = 0;
+	uint32_t *pdata = NULL;
+	uint32_t bus = deserial_if->bus_num;
+	uint8_t slave_addr = (uint8_t)deserial_if->deserial_addr;
+
+
+	pdata = max96714_tunnel_mode_config;
+	setting_size = sizeof(max96714_tunnel_mode_config)/sizeof(uint32_t)/2;
+
+	ret = vin_write_array(bus, slave_addr, REG16_VAL8, setting_size, pdata);
+	if (ret < 0) {
+		vin_err("deserial%d %s tunnel mode %d pipe setting fail\n",
+			deserial_if->index, deserial_if->deserial_name, pipe_info->pipe_num);
+		return ret;
+	}
+
+	return ret;
+}
+
+static int32_t max96714_pipe_config(deserial_info_t *deserial_if, pipe_info_t *pipe_info)
+{
+	int32_t ret = RET_OK;
+	uint8_t intf_init = 0;
+	int32_t setting_size = 0;
+	uint32_t usetting_size = 0;
+	uint32_t *pdata = NULL;
+	uint32_t bus = deserial_if->bus_num, i;
+	uint8_t slave_addr = (uint8_t)deserial_if->deserial_addr;
+
+	max96714_get_pipe_vc(deserial_if, pipe_info);
+	ret = max96714_get_pipe_setting(pipe_info);
+	if (ret < 0) {
+		vin_err("deserial%d %s get pipe setting fail\n",
+			deserial_if->index, deserial_if->deserial_name);
+		return ret;
+	}
+
+	pdata = max96714_tunnel_mode_disable;
+	setting_size = sizeof(max96714_tunnel_mode_disable) / sizeof(uint32_t) / 2;
+	ret = vin_write_array(bus, slave_addr, (int)REG16_VAL8, setting_size, pdata);
+	if (ret < 0) {
+		vin_err("deserial%d %s deserial init fail\n",
+			deserial_if->index, deserial_if->deserial_name);
+		return ret;
+	}
+
+	for (i = 0; i < (uint32_t)LINK_MAX; i++) {
+		if (((uint32_t)1 << i) & pipe_info->pipe_config_index) {
+			usetting_size = pipe_info->setting_size[i]/2U;
+                        setting_size = (int32_t)usetting_size;
+			pdata = pipe_info->pdata[i];
+			ret = data_intf_init(deserial_if, pipe_info, &intf_init);
+			if (ret < 0) {
+				vin_err("deserial%d %s parse data intf fail\n",
+					deserial_if->index, deserial_if->deserial_name);
+			}
+			ret = vin_write_array(bus, slave_addr, (int)REG16_VAL8, setting_size, pdata);
+			if (ret < 0) {
+				vin_err("deserial%d %s deserial init fail\n",
+					deserial_if->index, deserial_if->deserial_name);
+				return ret;
+			}
+		}
+	}
+	vin_info("deserial%d %s pipe config done\n",
+		deserial_if->index, deserial_if->deserial_name);
+
+	return ret;
+}
+
+static int32_t deserializer_stream_on(deserial_info_t *max96714_info, uint32_t port)
+{
+	int32_t ret = RET_OK;
+	int32_t setting_size;
+	uint32_t *pdata = NULL;
+
+	if (max96714_addr_check(max96714_info->deserial_addr) < 0) {
+		vin_dbg("deserial%d %s addr 0x%02x invalid\n",
+			max96714_info->index, max96714_info->deserial_name, max96714_info->deserial_addr);
+		return 0;
+	}
+
+	setting_size = sizeof(max96714_stream_on_setting) / sizeof(uint32_t) / 3;
+	pdata = max96714_stream_on_setting;
+
+	ret = vin_i2c_bit_array_write8(max96714_info->bus_num, max96714_info->deserial_addr,
+			      REG_WIDTH_16bit, setting_size, pdata);
+	if (ret < 0)
+		vin_err("deserial%d %s stream on fail\n",
+			max96714_info->index, max96714_info->deserial_name);
+	return ret;
+}
+
+static int32_t deserializer_stream_off(deserial_info_t *max96714_info, uint32_t port)
+{
+	int32_t ret = RET_OK;
+	int32_t setting_size = 0;
+	uint32_t *pdata = NULL;
+
+	if (max96714_addr_check(max96714_info->deserial_addr) < 0) {
+		vin_dbg("deserial%d %s addr 0x%02x invalid\n",
+			max96714_info->index, max96714_info->deserial_name, max96714_info->deserial_addr);
+		return 0;
+	}
+
+	setting_size = sizeof(max96714_stream_off_setting) / sizeof(uint32_t) / 2;
+	pdata = max96714_stream_off_setting;
+	ret = vin_write_array(max96714_info->bus_num, max96714_info->deserial_addr,
+			      (int)REG16_VAL8, setting_size, pdata);
+	if (ret < 0)
+		vin_err("deserial%d %s stream off fail\n",
+			max96714_info->index, max96714_info->deserial_name);
+	return ret;
+}
+
+static int32_t deserializer_stream_off_init(deserial_info_t *max96714_info, uint32_t port)
+{
+	int32_t ret = RET_OK;
+	int32_t setting_size = 0;
+	uint32_t *pdata = NULL;
+
+	if (max96714_addr_check(max96714_info->deserial_addr) < 0) {
+		vin_dbg("deserial%d %s addr 0x%02x invalid\n",
+			max96714_info->index, max96714_info->deserial_name, max96714_info->deserial_addr);
+		return 0;
+	}
+
+	setting_size = sizeof(max96714_stream_off_setting) / sizeof(uint32_t) / 2;
+	pdata = max96714_stream_off_setting;
+	ret = vin_write_array(max96714_info->bus_num, max96714_info->deserial_addr,
+			      (int)REG16_VAL8, setting_size, pdata);
+	if (ret < 0)
+		vin_err("deserial%d %s stream off fail\n",
+			max96714_info->index, max96714_info->deserial_name);
+	return ret;
+}
+
+static int32_t max96714_init(deserial_info_t *deserial_if)
+{
+	int32_t ret = RET_OK;
+	pipe_info_t pipe_info = {0};
+
+	ret = max96714_get_deserial_link_info(deserial_if, &pipe_info);
+	if (ret < 0) {
+		vin_err("deserial%d %s get link mask fail\n",
+			deserial_if->index, deserial_if->deserial_name);
+		return ret;
+	}
+	ret = max96714_reset(deserial_if);
+	if (ret < 0) {
+		vin_err("deserial%d %s reset fail\n",
+			deserial_if->index, deserial_if->deserial_name);
+		return ret;
+	}
+	ret = deserializer_stream_off_init(deserial_if, 0);
+	if (ret < 0)
+		return ret;
+	ret = max96714_gmsl_speed_init(deserial_if, pipe_info.pipe_num);
+	if (ret < 0) {
+		vin_err("deserial%d %s gmsl speed init fail\n",
+			deserial_if->index, deserial_if->deserial_name);
+		return ret;
+	}
+
+	if (deserial_if->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
+		ret = max96714_tunnel_config(deserial_if, &pipe_info);
+	} else {
+		ret = max96714_pipe_config(deserial_if, &pipe_info);
+	}
+	if (ret < 0) {
+		vin_err("deserial%d %s pipe config fail\n",
+			deserial_if->index, deserial_if->deserial_name);
+		return ret;
+	}
+
+	ret = max96714_phy_lane_mode_cfg(deserial_if);
+	if (ret < 0) {
+		vin_err("deserial%d %s phy lane_mode config fail\n",
+			deserial_if->index, deserial_if->deserial_name);
+		return ret;
+	}
+	ret = max96714_phy_speed_cfg(deserial_if, pipe_info.pipe_num);
+	if (ret < 0) {
+		vin_err("deserial%d %s phy speed config fail\n",
+			deserial_if->index, deserial_if->deserial_name);
+		return ret;
+	}
+
+	return ret;
+}
+
+static int32_t deserializer_deinit(deserial_info_t *max96714_info)
+{
+	int32_t ret = RET_OK;
+
+	if (max96714_addr_check(max96714_info->deserial_addr) < 0) {
+		vin_dbg("deserial%d %s addr 0x%02x invalid\n",
+			max96714_info->index, max96714_info->deserial_name, max96714_info->deserial_addr);
+		return 0;
+	}
+	// to do
+	return ret;
+}
+static int32_t deserializer_init(deserial_info_t *max96714_info)
+{
+	int32_t req, ret = RET_OK;
+	sensor_info_t *sensor_info = NULL;
+	uint32_t entry_num = 0;
+
+	if (max96714_info == NULL) {
+		vin_err("no deserial here error\n");
+		return -1;
+	}
+	if (max96714_addr_check(max96714_info->deserial_addr) < 0) {
+		vin_dbg("deserial%d %s addr 0x%02x invalid\n",
+			max96714_info->index, max96714_info->deserial_name, max96714_info->deserial_addr);
+		return 0;
+	}
+	if (is_std_sensorlib(max96714_info, &sensor_info) == 1u) {
+		entry_num = sensor_info->entry_num;
+	} else {
+		return RET_OK;
+	}
+	vin_info("deserial%d %s init begin\n",
+		max96714_info->index, max96714_info->deserial_name);
+	req = hb_vin_mipi_pre_request((uint32_t)entry_num, 0, 0);
+	if (req == 0) {
+		ret = max96714_init(max96714_info);
+		(void)hb_vin_mipi_pre_result((uint32_t)entry_num, 0, (uint32_t)ret);		/* PRQA S 2897 */
+		if(ret < 0) {
+			vin_err("deserial%d %s fail\n",
+				max96714_info->index, max96714_info->deserial_name);
+			return ret;
+		}
+	}
+	return ret;
+}
+
+static int32_t deserializer_start_physical(const deserial_info_t *max96714_info)
+{
+	int32_t ret = RET_OK;
+
+	if (max96714_addr_check(max96714_info->deserial_addr) < 0) {
+		vin_dbg("deserial%d %s addr 0x%02x invalid\n",
+			max96714_info->index, max96714_info->deserial_name, max96714_info->deserial_addr);
+		return 0;
+	}
+	// to do
+	return ret;
+}
+
+static int32_t deserializer_reset(const deserial_info_t *max96714_info)
+{
+	int32_t ret = RET_OK;
+        uint32_t uret;
+	uint32_t gpio;
+
+	if(max96714_info->power_mode == 1u) {
+		for(gpio = 0; gpio < max96714_info->gpio_num; gpio++) {
+			if(max96714_info->gpio_pin[gpio] >=0) {
+				ret = vin_power_ctrl((uint32_t)max96714_info->gpio_pin[gpio],
+							max96714_info->gpio_level[gpio]);
+				if(ret < 0) {
+					vin_err("deserial%d %s vin_power_ctrl fail gpio %d\n",
+						max96714_info->index, max96714_info->deserial_name, gpio);
+					return -RET_ERROR;
+				}
+			}
+		}
+		(void)usleep(DES_RESET_DELAY);
+		for(gpio = 0; gpio < max96714_info->gpio_num; gpio++) {
+			if(max96714_info->gpio_pin[gpio] >= 0) {
+				uret =(uint32_t)ret | (uint32_t)vin_power_ctrl((uint32_t)max96714_info->gpio_pin[gpio],
+							1-max96714_info->gpio_level[gpio]);
+                                ret = (int32_t)uret;
+
+				if(ret < 0) {
+					vin_err("deserial%d %s vin_power_ctrl fail gpio %d\n",
+						max96714_info->index, max96714_info->deserial_name, gpio);
+					return -RET_ERROR;
+				}
+			}
+		}
+	}
+	return ret;
+}
+
+
+#ifdef CAM_DIAG
+
+#ifdef CAMERA_FRAMEWORK_HBN
+#include "poc_diag.h"
+#endif
+
+static int32_t get_enrty_num_of_sen(deserial_info_t *des)
+{
+	uint16_t link;
+	sensor_info_t *sen;
+	for (link = 0; link < (uint16_t)LINK_MAX; link++) {
+		sen = des->sensor_info[link];
+		if (sen)
+			break;
+	}
+	return (int32_t)(sen != NULL ? ((int32_t)sen->entry_num) : -1);
+}
+static void sub_node_init(deserial_info_t *max96714_info, diag_node_info_t *parent_node, node_info_t sub_node)
+{
+	int32_t entry_num;
+	uint32_t i, link, bit_field, link_mask, m_port_mask, m_diag_id;
+	diag_node_info_t *sub_reg_node = NULL;
+	entry_num = get_enrty_num_of_sen(max96714_info);
+	entry_num = (entry_num < 0) ? 0xf : entry_num;
+	for (i = 0, bit_field = 0; i < MAX_BIT_NUM; i++) {
+		if ((sub_node.mask & ((uint8_t)1u << i)) != 0) {
+			link = (sub_node.subevent_id) ? (sub_node.subevent_id + bit_field) : (i+1);
+			m_diag_id = CAM_DES_DIAG_ID(entry_num, link, sub_node.subtype, sub_node.subid);
+			link_mask = (sub_node.subevent_id == LINK_ALL_FLAG) ? LINK_MASK_ALL : BIT(link-1);
+			m_port_mask = vin_port_mask_of_des(max96714_info, link_mask);
+			if (m_port_mask == 0) {
+				bit_field++;
+				vin_info("reg_addr0x%x bit%d, port_mask %d\n", sub_node.reg_addr, i, m_port_mask);
+				continue;
+			}
+			sub_reg_node = cam_diag_get_nodes(1);
+			if (sub_reg_node == NULL) {
+				bit_field++;
+				vin_err("reg_addr0x%x bit%d, get node fail\n", sub_node.reg_addr, i);
+				continue;
+			}
+			sub_reg_node->diag_id = m_diag_id;
+			sub_reg_node->port_mask = m_port_mask;
+			sub_reg_node->diag_status = 0;
+			sub_reg_node->diag_type = CAM_DIAG_REG;
+			sub_reg_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+			sub_reg_node->diag_info.t.reg.reg_bus = max96714_info->bus_num;
+			sub_reg_node->diag_info.t.reg.reg_dev = max96714_info->deserial_addr;
+			sub_reg_node->diag_info.t.reg.reg_addr = sub_node.reg_addr;
+			sub_reg_node->diag_info.t.reg.reg_mask = (uint16_t)1u << i;
+			sub_reg_node->fault_clear = sub_node.fault_clear;
+			sub_reg_node->cb_data = sub_node.cb_data;
+			sub_reg_node->test_fault_inject = sub_node.test_fault_inject;
+			if (sub_node.subtype == DES_UNLOCK) {
+				sub_reg_node->diag_info.t.reg.reg_active = 0;
+				sub_reg_node->diag_flag = DIAG_LINK_LOCK | DIAG_MON_START | DIAG_REPORT_EN;
+			} else {
+				sub_reg_node->diag_info.t.reg.reg_active = (uint16_t)1u << i;  // 1: fault
+				sub_reg_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+			}
+			cam_diag_add_subnode(parent_node, sub_reg_node);
+			bit_field++;
+		}
+	}
+}
+
+static void node_init(deserial_info_t *max96714_info, node_info_t node)
+{
+	int32_t entry_num;
+	uint32_t i, link, bit_field, link_mask, m_port_mask, m_diag_id;
+	diag_node_info_t *reg_node;
+	entry_num = get_enrty_num_of_sen(max96714_info);
+	entry_num = (entry_num < 0) ? 0xf : entry_num;
+	for (i = 0, bit_field = 0; i < MAX_BIT_NUM; i++) {
+		if ((node.mask & ((uint8_t)1u << i)) != 0) {
+			link = (node.subevent_id) ? (node.subevent_id + bit_field) : (i+1);
+			m_diag_id = CAM_DES_DIAG_ID(entry_num, link, node.subtype, node.subid);
+			link_mask = (node.subevent_id == LINK_ALL_FLAG) ? LINK_MASK_ALL : BIT(link-1);
+			m_port_mask = vin_port_mask_of_des(max96714_info, link_mask);
+			if (m_port_mask == 0) {
+				bit_field++;
+				vin_info("reg_addr0x%x bit%d, port_mask %d\n", node.reg_addr, i, m_port_mask);
+				continue;
+			}
+			reg_node = cam_diag_get_nodes(1);
+			if (reg_node == NULL) {
+				bit_field++;
+				vin_err("reg_addr0x%x bit%d, get node fail\n", node.reg_addr, i);
+				continue;
+			}
+			reg_node->diag_id = m_diag_id;
+			reg_node->port_mask = m_port_mask;
+			reg_node->diag_status = 0;
+			reg_node->diag_type = CAM_DIAG_REG;
+			reg_node->diag_info.t.reg.reg_type = DIAG_REG_TYPE(BIT_TYPE, REG16_VAL8);
+			reg_node->diag_info.t.reg.reg_bus = max96714_info->bus_num;
+			reg_node->diag_info.t.reg.reg_dev = max96714_info->deserial_addr;
+			reg_node->diag_info.t.reg.reg_addr = node.reg_addr;
+			reg_node->diag_info.t.reg.reg_mask = (uint16_t)1u << i;  // bit0, linka
+			reg_node->fault_clear = node.fault_clear;
+			reg_node->cb_data = node.cb_data;
+			reg_node->test_fault_inject = node.test_fault_inject;
+			if (node.subtype == DES_UNLOCK) {
+				reg_node->diag_info.t.reg.reg_active = 0;
+				reg_node->diag_flag = DIAG_LINK_LOCK | DIAG_MON_START | DIAG_REPORT_EN;
+			} else if (node.subtype == DES_VID_LOCK) {
+				reg_node->diag_info.t.reg.reg_active = 0;
+				reg_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+			} else {
+				reg_node->diag_info.t.reg.reg_active = (uint16_t)1u << i;  // 1: fault
+				reg_node->diag_flag = DIAG_MON_START | DIAG_REPORT_EN;
+			}
+			cam_diag_node_register(reg_node);
+			bit_field++;
+		}
+	}
+}
+
+static void inject_pf(struct diag_node_info_s * node, int32_t inject)
+{
+	vin_info("diag_id 0x%x, %s\n", node->diag_id, inject ? "inject":"disable");
+}
+static void ser_errg_ctrl(sensor_info_t *sen, int32_t inject)
+{
+	uint16_t value1;
+	value1 = inject ? 0x10 : 0x08;
+	vin_i2c_write_retry(sen->bus_num,
+						sen->serial_addr,
+						REG16_VAL8,
+						SER_ERRG_EN,
+						value1);
+}
+
+static int32_t decode_fault_clear(struct diag_node_info_s * node)
+{
+	uint8_t i;
+	int32_t bus, dev, reg;
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
+
+	for (i = 0; i < MAX_BIT_NUM; i++) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
+			switch (i) {
+			case 0:
+				reg = DEC_ERR_CNT_A_96714REG;
+				break;
+			default:
+				reg = -1;
+				break;
+			}
+			if (reg > 0)
+				vin_i2c_read_retry(bus, dev, REG16_VAL8, reg);
+		}
+	}
+	return 0;
+}
+
+static int32_t test_decode_fault_inject(struct diag_node_info_s * node, int32_t inject)
+{
+	deserial_info_t *des_info = (deserial_info_t*)node->cb_data;
+	uint8_t i;
+	sensor_info_t *sen;
+	uint16_t value1, value2;
+
+	for (i = 0; i < MAX_BIT_NUM; i++) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
+			switch (i) {
+			case 0:
+				sen = (sensor_info_t*)des_info->sensor_info[0];
+				break;
+			default:
+				sen = NULL;
+				break;
+			}
+			if(sen) {
+				inject_pf(node, inject);
+				ser_errg_ctrl(sen, inject);
+			}
+		}
+	}
+	return 0;
+}
+
+static void decode_diag_init(deserial_info_t *max96714_info, diag_node_info_t *parent_node)
+{
+	node_info_t sub_node_info;
+	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
+	sub_node_info.mask = 1;  // bit0
+	sub_node_info.reg_addr = 0x1b;  // DEC_ERR(bit0)
+	sub_node_info.subid = MAX96714_DEC_ERR;
+	sub_node_info.subtype = DES_DEC_ERR_FLAG;
+	sub_node_info.fault_clear = decode_fault_clear;
+	sub_node_info.cb_data = (void*)max96714_info;
+	sub_node_info.test_fault_inject = test_decode_fault_inject;
+	if (parent_node == NULL) {
+		node_init(max96714_info, sub_node_info);
+	} else {
+		sub_node_init(max96714_info, parent_node, sub_node_info);
+	}
+}
+
+static int32_t idle_fault_clear(struct diag_node_info_s * node)
+{
+	uint8_t i;
+	int32_t bus, dev, reg;
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
+	for (i = 0; i < MAX_BIT_NUM; i++) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
+			switch (i) {
+			case 2: {
+					reg = IDLE_ERR_CNT_96714REG;
+					vin_i2c_read_retry(bus, dev, REG16_VAL8, reg);
+				}
+				break;
+			default:
+				break;
+			}
+		}
+	}
+	return 0;
+}
+
+static int32_t test_idle_fault_inject(struct diag_node_info_s * node, int32_t inject)
+{
+	deserial_info_t *des_info = (deserial_info_t*)node->cb_data;
+	uint8_t i;
+	sensor_info_t *sen;
+	uint16_t value1, value2;
+	for (i = 0; i < MAX_BIT_NUM; i++) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
+			switch (i) {
+			case 2:
+				sen = (sensor_info_t*)des_info->sensor_info[0];
+				break;
+			default:
+				sen = NULL;
+				break;
+			}
+			if(sen) {
+				inject_pf(node, inject);
+				ser_errg_ctrl(sen, inject);
+			}
+		}
+	}
+	return 0;
+}
+
+static void idle_word_diag_init(deserial_info_t *max96714_info, diag_node_info_t *parent_node)
+{
+	node_info_t sub_node_info;
+	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
+	sub_node_info.mask = 4;  // bit2
+	sub_node_info.reg_addr = 0x1b;  // IDLE_ERR(bit2)
+	sub_node_info.subid = MAX96714_IDLE_ERR;
+	sub_node_info.subtype = DES_IDLE_ERR_FLAG;
+	sub_node_info.subevent_id = LINK_ALL_FLAG;
+	sub_node_info.fault_clear = idle_fault_clear;
+	sub_node_info.cb_data = (void*)max96714_info;
+	sub_node_info.test_fault_inject = test_idle_fault_inject;
+	if (parent_node == NULL) {
+		node_init(max96714_info, sub_node_info);
+	} else {
+		sub_node_init(max96714_info, parent_node, sub_node_info);
+	}
+}
+
+static int32_t max_rtra_fault_clear(struct diag_node_info_s * node)
+{
+	uint8_t i;
+	int32_t bus, dev, reg;
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
+	for (i = 0; i < MAX_BIT_NUM; i++) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
+			switch (i) {
+			case 3: {
+					reg = MAX_RT_ERR_CNT_96714REG;
+					vin_i2c_read_retry(bus, dev, REG16_VAL8, reg);
+				}
+				break;
+			default:
+				break;
+			}
+		}
+	}
+	return 0;
+}
+
+static int32_t test_max_rtra_fault_inject(struct diag_node_info_s * node, int32_t inject)
+{
+	uint8_t i;
+	int32_t bus, dev;
+	uint16_t value1, value2;
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
+
+	for (i = 0; i < MAX_BIT_NUM; i++) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
+			switch (i) {
+			case 3: {
+					inject_pf(node, inject);
+					if (inject) {
+						value1 = 0x10; value2 = 0x08;
+					} else {
+						value1 = 0x08; value2 = 0x20;
+					}
+					vin_i2c_write_retry(bus,
+										dev,
+										REG16_VAL8,
+										MAX96714_MAX_RT_LIMIT,
+										0x12);
+					vin_i2c_write_retry(bus,
+										dev,
+										REG16_VAL8,
+										MAX96714_ERRG_EN,
+										value1);
+					vin_i2c_write_retry(bus,
+										dev,
+										REG16_VAL8,
+										MAX96714_ERRG_CGF,
+										value2);
+				}
+				break;
+			default:
+				break;
+			}
+		}
+	}
+	return 0;
+}
+
+static void arq_max_rtra_diag_init(deserial_info_t *max96714_info, diag_node_info_t *parent_node)
+{
+	node_info_t sub_node_info;
+	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
+	sub_node_info.mask = 8;  // bit3
+	sub_node_info.reg_addr = 0x1d;  // MAX_RT
+	sub_node_info.subid = MAX96714_MAX_RT;
+	sub_node_info.subevent_id = LINK_ALL_FLAG;
+	sub_node_info.subtype = DES_MAX_RT_FLAG_0;
+	sub_node_info.fault_clear = max_rtra_fault_clear;
+	sub_node_info.test_fault_inject = test_max_rtra_fault_inject;
+	if (parent_node == NULL) {
+		node_init(max96714_info, sub_node_info);
+	} else {
+		sub_node_init(max96714_info, parent_node, sub_node_info);
+	}
+}
+
+static int32_t vid_pxl_crc_fault_clear(struct diag_node_info_s * node)
+{
+	uint8_t i, j, num;
+	int32_t bus, dev, reg;
+	int32_t clear_reg[] = {	VID_PXL_CRC_CNT_X_96714REG,
+							VID_PXL_CRC_CNT_Y_96714REG,
+							VID_PXL_CRC_CNT_Z_96714REG,
+							VID_PXL_CRC_CNT_U_96714REG};
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
+	for (i = 0; i < MAX_BIT_NUM; i++) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
+			switch (i) {
+			case 0: {
+					num = sizeof(clear_reg) / sizeof(clear_reg[0]);
+					for (j = 0; j < num; j++) {
+						vin_i2c_read_retry(bus, dev, REG16_VAL8, clear_reg[j]);
+					}
+				}
+				break;
+			default:
+				break;
+			}
+		}
+	}
+	return 0;
+}
+
+static int32_t test_vid_pxl_crc_fault_inject(struct diag_node_info_s *node, int32_t inject)
+{
+	deserial_info_t *des_info = (deserial_info_t*)node->cb_data;
+	uint8_t i;
+	sensor_info_t *sen;
+	uint16_t value1, value2;
+	for (i = 0; i < MAX_BIT_NUM; i++) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
+			switch (i) {
+			case 0:
+				sen = (sensor_info_t*)des_info->sensor_info[0];
+				if(sen == NULL)
+					sen = (sensor_info_t*)des_info->sensor_info[1];
+				break;
+			default:
+				sen = NULL;
+				break;
+			}
+			if(sen) {
+				inject_pf(node, inject);
+				ser_errg_ctrl(sen, inject);
+			}
+		}
+	}
+	return 0;
+}
+
+static void vid_pxl_crc_diag_init(deserial_info_t *max96714_info, diag_node_info_t *parent_node)
+{
+	node_info_t sub_node_info;
+	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
+	sub_node_info.mask = 1;  // bit0
+	sub_node_info.reg_addr = 0x1f;  // VID_PXL
+	sub_node_info.subid = MAX96714_VID_PXL_CRC;
+	sub_node_info.subtype = DES_VID_PXL_CRC_ERR_0;
+	sub_node_info.subevent_id = LINK_ALL_FLAG;
+	sub_node_info.fault_clear = vid_pxl_crc_fault_clear;
+	sub_node_info.cb_data = (void*)max96714_info;
+	sub_node_info.test_fault_inject = test_vid_pxl_crc_fault_inject;
+	if (parent_node == NULL) {
+		node_init(max96714_info, sub_node_info);
+	} else {
+		sub_node_init(max96714_info, parent_node, sub_node_info);
+	}
+}
+
+static int32_t lcrc_fault_clear(struct diag_node_info_s * node)
+{
+	uint8_t i, j, num;
+	int32_t bus, dev, reg;
+	int32_t clear_reg[] = {	LCRC_ERR_CNT_1_96714REG, LCRC_ERR_CNT_2_96714REG};
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
+	for (i = 0; i < MAX_BIT_NUM; i++) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
+			switch (i) {
+			case 3: {
+					num = sizeof(clear_reg) / sizeof(clear_reg[0]);
+					for (j = 0; j < num; j++) {
+						vin_i2c_read_retry(bus, dev, REG16_VAL8, clear_reg[j]);
+					}
+				}
+				break;
+			default:
+				break;
+			}
+		}
+	}
+	return 0;
+}
+
+static int32_t tun_crc_fault_clear(struct diag_node_info_s * node)
+{
+	uint8_t i, j, num;
+	int32_t bus, dev, reg;
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
+
+	vin_i2c_read_retry(bus, dev, REG16_VAL8, MAX96714_MIPITX_STATUS);
+
+	return 0;
+}
+
+static int32_t test_lcrc_fault_inject(struct diag_node_info_s * node, int32_t inject)
+{
+	uint8_t i;
+	sensor_info_t *sen;
+	deserial_info_t *des_info = (deserial_info_t*)node->cb_data;
+	uint16_t value1;
+	for (i = 0; i < MAX_BIT_NUM; i++) {
+		if ((node->diag_info.t.reg.reg_mask & ((uint8_t)1 << i)) != 0) {
+			switch (i) {
+			case 3:
+			case 5:
+				sen = (sensor_info_t*)des_info->sensor_info[0];
+				if(sen == NULL)
+					sen = (sensor_info_t*)des_info->sensor_info[1];
+				break;
+			default:
+				sen = NULL;
+				break;
+			}
+			if(sen) {
+				inject_pf(node, inject);
+				ser_errg_ctrl(sen, inject);
+			}
+		}
+	}
+	return 0;
+}
+
+static void video_tun_crc_diag_init(deserial_info_t *max96714_info, diag_node_info_t *parent_node)
+{
+	node_info_t sub_node_info;
+	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
+	sub_node_info.mask = 0x20;  // bit5
+	sub_node_info.reg_addr = 0x341;  // tun crc
+	sub_node_info.subid = MAX96714_TUN_CRC_ERR;
+	sub_node_info.subevent_id = LINK_ALL_FLAG;
+	sub_node_info.subtype = DES_VID_PXL_CRC_ERR_0;
+	sub_node_info.fault_clear = tun_crc_fault_clear;
+	sub_node_info.cb_data = (void*)max96714_info;
+	sub_node_info.test_fault_inject = test_lcrc_fault_inject;	//inject fault use serial inject, same as lcrc
+	if (parent_node == NULL) {
+		node_init(max96714_info, sub_node_info);
+	} else {
+		sub_node_init(max96714_info, parent_node, sub_node_info);
+	}
+}
+
+static void video_line_crc_diag_init(deserial_info_t *max96714_info, diag_node_info_t *parent_node)
+{
+	node_info_t sub_node_info;
+	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
+	sub_node_info.mask = 8;  // bit3
+	sub_node_info.reg_addr = 0x1f;  // LCRC
+	sub_node_info.subid = MAX96714_LCRC_ERR;
+	sub_node_info.subevent_id = LINK_ALL_FLAG;
+	sub_node_info.subtype = DES_LCRC_ERR;
+	sub_node_info.fault_clear = lcrc_fault_clear;
+	sub_node_info.cb_data = (void*)max96714_info;
+	sub_node_info.test_fault_inject = test_lcrc_fault_inject;
+	if (parent_node == NULL) {
+		node_init(max96714_info, sub_node_info);
+	} else {
+		sub_node_init(max96714_info, parent_node, sub_node_info);
+	}
+}
+
+static void linka_lock_diag_init(deserial_info_t *max96714_info, diag_node_info_t *parent_node)
+{
+	node_info_t sub_node_info;
+	(void)memset((void *)&sub_node_info, 0, sizeof(sub_node_info));
+	sub_node_info.mask = 8;  // bit3
+	sub_node_info.reg_addr = 0x13;  // link lock
+	sub_node_info.subid = MAX96714_UNLOCK;
+	sub_node_info.subtype = DES_UNLOCK;
+	sub_node_info.subevent_id = 1;
+	if (parent_node == NULL) {
+		node_init(max96714_info, sub_node_info);
+	} else {
+		sub_node_init(max96714_info, parent_node, sub_node_info);
+	}
+}
+
+static int32_t test_line_memory_fault_inject(struct diag_node_info_s * node, int32_t inject)
+{
+	uint8_t i, num;
+	int32_t bus, dev;
+	uint16_t value1;
+	bus = node->diag_info.t.reg.reg_bus;
+	dev = node->diag_info.t.reg.reg_dev;
+	int32_t dpll_reg[] = {	MAX96714_PYH0_DPLL,
+							MAX96714_PYH1_DPLL,
+							MAX96714_PYH2_DPLL,
+							MAX96714_PYH3_DPLL};
+
+	num = sizeof(dpll_reg) / sizeof(dpll_reg[0]);
+	inject_pf(node, inject);
+	value1 = inject ? 0x21 : 0x34;
+	for (i = 0; i < num; i++) {
+		vin_i2c_write_retry(bus,
+							dev,
+							REG16_VAL8,
+							dpll_reg[i],
+							value1);
+	}
+	return 0;
+}
+
+static void line_memory_diag_init(deserial_info_t *max96714_info)
+{
+	node_info_t node_info;
+	(void)memset((void*)&node_info, 0, sizeof(node_info_t));
+	node_info.mask = 6;
+	node_info.reg_addr = 0x312;
+	node_info.subid = MAX96714_LMO_ERR;
+	node_info.subtype = DES_LMO_ERR;
+	node_info.subevent_id = 1;
+	node_info.test_fault_inject = test_line_memory_fault_inject;
+	node_init(max96714_info, node_info);
+}
+
+static int32_t test_video_lock_inject(struct diag_node_info_s * node, int32_t inject)
+{
+	deserial_info_t *des_info = (deserial_info_t*)node->cb_data;
+	uint16_t value, event_id, index, enable_pipe;
+	sensor_info_t *sen = NULL;
+	int32_t intf_type;
+
+	event_id = DIAG_DEVINDEX(node->diag_id);
+	index = event_id & 0x0fu;
+	if (index == 0u)
+		return -1;
+	sen = (sensor_info_t*)des_info->sensor_info[index-1u];
+	if(sen) {
+		intf_type = vin_sensor_emode_parse(sen, 'I');
+		if (intf_type == 1) {
+			enable_pipe = 0x13u;  // pipex
+		} else {
+			enable_pipe = 0x43u;  // pipez
+		}
+		inject_pf(node, inject);
+		value = inject ? 0x03u : enable_pipe;
+		vin_i2c_write_retry(sen->bus_num,
+							sen->serial_addr,
+							REG16_VAL8,
+							0x02u,
+							value);
+	}
+	return 0;
+}
+
+static void video_lock_diag_init(deserial_info_t *max96714_info)
+{
+	node_info_t node_info;
+	pipe_info_t pipe_info = {0};
+	uint32_t pipe_config_index;
+	uint32_t vid_lock_regs[2] = {0x1fc, 0x21c};
+	(void)memset((void*)&node_info, 0, sizeof(node_info_t));
+	int32_t ret = max96714_get_deserial_link_info(max96714_info, &pipe_info);
+	if (ret < 0) {
+		vin_err("max96714 get deserial link info fail!!!\n");
+		return;
+	}
+
+	pipe_config_index = pipe_info.pipe_config_index;
+	for (uint32_t i = 0; i < LINK_MAX; i++) {
+		if (pipe_config_index & (uint32_t)0x01 << i) {
+			node_info.mask = 0x01;  // bit0, vid_lock
+			node_info.reg_addr = vid_lock_regs[i];
+			node_info.subid = MAX96714_VID_LOCK;
+			node_info.subtype = DES_VID_LOCK;
+			node_info.subevent_id = i + 1;
+			node_info.cb_data = (void*)max96714_info;
+			node_info.test_fault_inject = test_video_lock_inject;
+			node_init(max96714_info, node_info);
+		}
+	}
+}
+
+static int32_t max96714_diag_enable(deserial_info_t *max96714_info)
+{
+	int32_t ret = RET_OK;
+	int32_t setting_size = 0;
+	uint32_t *pdata = NULL;
+	uint32_t bus, deserial_addr;
+
+	if (max96714_info == NULL) {
+		vin_err("no deserial here error\n");
+		return -1;
+	}
+
+	bus = max96714_info->bus_num;
+	deserial_addr = max96714_info->deserial_addr;
+	pdata = max96714_diag_cfg;
+	setting_size = sizeof(max96714_diag_cfg)/sizeof(uint32_t)/2;
+	ret = vin_write_array(bus, deserial_addr, REG16_VAL8, setting_size, pdata);
+	if (ret < 0)
+		vin_err("deserial init fail!\n");
+
+	if (max96714_info->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
+		pdata = max96714_tunnel_diag_cfg;
+		setting_size = sizeof(max96714_tunnel_diag_cfg)/sizeof(uint32_t)/2;
+		ret = vin_write_array(bus, deserial_addr, REG16_VAL8, setting_size, pdata);
+		if (ret < 0)
+			vin_err("deserial tunnel diag init fail!\n");
+	}
+
+	return ret;
+}
+
+static int32_t deserializer_diag_nodes_init(deserial_info_t *max96714_info)
+{
+	int32_t entry_num;
+	int32_t ret = RET_OK;
+	int32_t gpio_index = -1;
+	sensor_info_t *sensor_info = NULL;
+	diag_node_info_t *parent_node = NULL;
+	diag_node_info_t *parent_node1 = NULL;
+
+	if (max96714_addr_check(max96714_info->deserial_addr) < 0) {
+		vin_dbg("deserial addr invalid\n");
+		return 0;
+	}
+	if (is_std_sensorlib(max96714_info, &sensor_info) != 1u)
+		return RET_OK;
+	ret = max96714_diag_enable(max96714_info);
+	if(ret < 0) {
+		vin_err("max96714 diag init fail!\n");
+		return ret;
+	}
+	/****************************errb*************************/
+	gpio_index = ERRB_PIN(max96714_info);
+	entry_num = get_enrty_num_of_sen(max96714_info);
+	entry_num = (entry_num < 0) ? 0xf : entry_num;
+	if (gpio_index > 0) {
+		parent_node = cam_diag_get_nodes(1);
+		if (parent_node) {
+			parent_node->diag_id = \
+			CAM_DES_DIAG_ID((uint8_t)entry_num, LINK_ALL_FLAG, DES_ERRB, MAX96714_ERRB);
+			parent_node->port_mask = vin_port_mask_of_des(max96714_info, LINK_MASK_ALL);
+			parent_node->diag_type = CAM_GPIO_TYPE(gpio_index);
+			parent_node->diag_flag = DIAG_MON_START;
+			parent_node->diag_info.t.gpio.gpio_type = CAM_GPIO_TYPE(gpio_index);
+			parent_node->diag_info.t.gpio.gpio_index = (uint32_t)gpio_index;
+			parent_node->diag_info.t.gpio.gpio_active = 0;
+			parent_node->diag_info.t.gpio.gpio_count = 3;
+			cam_diag_node_register(parent_node);
+			vin_dbg("errb pin %d, gpio_type %d, gpio_active %d\n",
+				parent_node->diag_info.t.gpio.gpio_index,
+				parent_node->diag_info.t.gpio.gpio_type,
+				parent_node->diag_info.t.gpio.gpio_active);
+		}
+	}
+	decode_diag_init(max96714_info, parent_node);
+	idle_word_diag_init(max96714_info, parent_node);
+	arq_max_rtra_diag_init(max96714_info, parent_node);
+	vid_pxl_crc_diag_init(max96714_info, parent_node);
+	video_line_crc_diag_init(max96714_info, parent_node);
+	if (max96714_info->deserial_attr & DES_ATTR_TUNNEL_ENABLE) {
+		video_tun_crc_diag_init(max96714_info, parent_node);
+	}
+
+	/****************************link lock*************************/
+	gpio_index = LOCK_PIN(max96714_info);
+	if (gpio_index > 0) {
+		parent_node1 = cam_diag_get_nodes(1);
+		if (parent_node1) {
+			parent_node1->diag_id = \
+			CAM_DES_DIAG_ID((uint8_t)entry_num, LINK_ALL_FLAG, DES_UNLOCK, MAX96714_LOCK);
+			parent_node1->port_mask = vin_port_mask_of_des(max96714_info, LINK_MASK_ALL);
+			parent_node1->diag_type = CAM_GPIO_TYPE(gpio_index);
+			parent_node1->diag_flag = DIAG_MON_START;
+			parent_node1->diag_info.t.gpio.gpio_type = CAM_GPIO_TYPE(gpio_index);
+			parent_node1->diag_info.t.gpio.gpio_index = (uint32_t)gpio_index;
+			parent_node1->diag_info.t.gpio.gpio_active = 0;
+			parent_node1->diag_info.t.gpio.gpio_count = 3;
+			cam_diag_node_register(parent_node1);
+			vin_dbg("lock pin %d, gpio_type %d, gpio_active %d\n",
+				parent_node1->diag_info.t.gpio.gpio_index,
+				parent_node1->diag_info.t.gpio.gpio_type,
+				parent_node1->diag_info.t.gpio.gpio_active);
+		}
+	}
+	linka_lock_diag_init(max96714_info, parent_node1);
+
+	/****************************reg poll*************************/
+	line_memory_diag_init(max96714_info);
+	video_lock_diag_init(max96714_info);
+
+#ifdef CAMERA_FRAMEWORK_HBN
+	if (max96714_info->poc_info == NULL) {
+		if (max96714_info->poc_addr == 0x70) {
+			mpq_poc_diag_init(max96714_info);
+		} else {
+			max_poc_diag_init(max96714_info);
+		}
+	}
+#endif
+
+	vin_info("deserial%d %s diag init end\n",
+		max96714_info->index, max96714_info->deserial_name);
+	return ret;
+}
+#endif  //  #ifdef CAM_DIAG
+
+// coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
+// coverity[misra_c_2012_rule_8_4_violation:SUPPRESS], ## violation reason SYSSW_V_8.4_01
+DESERIAL_MAX_MODULE(max96714, max96714_link_enable, NULL, max96714_mfp_cfg, max96714_get_pipe_info);
+deserial_module_t max96714 = {
+	.module = DESERIAL_MNAME(max96714),
+	.init = deserializer_init,
+	.stream_on = deserializer_stream_on,
+	.stream_off = deserializer_stream_off,
+	.start_physical = deserializer_start_physical,
+	.deinit = deserializer_deinit,
+	.reset = deserializer_reset,
+#if CAM_DIAG
+	.diag_nodes_init = deserializer_diag_nodes_init,
+#endif
+};
+// PRQA S --

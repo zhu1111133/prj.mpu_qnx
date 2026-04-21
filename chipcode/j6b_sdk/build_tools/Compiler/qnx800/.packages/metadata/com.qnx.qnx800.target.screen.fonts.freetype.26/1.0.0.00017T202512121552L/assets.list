@@ -1,0 +1,6 @@
+AssetDescriptor.json
+target/qnx/aarch64le/usr/lib/libfreetype.so.26.sym
+target/qnx/aarch64le/usr/lib/libfreetype.so.26
+target/qnx/x86_64/usr/lib/libfreetype.so.26.sym
+target/qnx/x86_64/usr/lib/libfreetype.so.26
+META-INF/buildinfo

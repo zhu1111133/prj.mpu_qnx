@@ -1,0 +1,4 @@
+Watchdog monitoring solution
+=============================
+
+Watchdog0 is enabled by default to monitor the QNX process scheduling. The wdtkick process is scheduled every 5000ms to perform a watchdog feed. If the scheduling does not execute within 20648ms, a watchdog alarm will be triggered, followed by a reset controlled by the MCU.

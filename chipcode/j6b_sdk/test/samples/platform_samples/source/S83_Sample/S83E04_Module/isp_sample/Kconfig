@@ -1,0 +1,14 @@
+menu "libvio-isp-sample"
+
+config HB_PKG_LIBVIO_ISP_SAMPLE
+    depends on HB_COMP_SAMPLE
+    select HB_PKG_LIBVIO
+    bool "Build libvio isp sample"
+    default y
+
+config HB_PKG_LIBVIO_ISP_SAMPLE_PATH
+    depends on HB_PKG_LIBVIO_ISP_SAMPLE
+    string "Path to libvio isp sample"
+    default "test/samples/platform_samples/source/S83_Sample/S83E04_Module/isp_sample/"
+
+endmenu

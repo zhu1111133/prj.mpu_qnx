@@ -1,0 +1,12 @@
+menu "libhsm-prov"
+
+config HB_PKG_LIBHSM_PROV
+    bool "Build package libhsm-prov"
+    default y
+
+config HB_PKG_LIBHSM_PROV_PATH
+    depends on HB_PKG_LIBHSM_PROV
+    string "Path to package libhsm-prov"
+    default "hbre/libhsm-prov"
+
+endmenu

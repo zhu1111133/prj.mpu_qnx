@@ -1,0 +1,279 @@
+Software Function
+=====================
+
+Overall Framework
+------------------
+
+The MediaCodec subsystem provides encoding and decoding components for audio and video, as well as functions for raw stream encapsulation and video recording. This system encapsulates lower-level codec hardware resources and software decoding libraries to provide encoding and decoding capabilities to higher-level applications.
+Developers can implement H264/H265 video encoding and decoding functionality based on the provided codec interface and utilize video recording functionality to record camera data.
+
+.. image:: ./media_en/image16_j6b_qnx.png
+   :align: center
+   :alt:
+
+API Manual
+------------------
+Refer to :doc:`Codec Interface Description <../../api/media_api/api_media_codec_en>`
+
+
+Bitrate Control Mode
+------------------------
+
+MediaCodec supports bitrate control for H264/H265 protocols. It supports five bitrate control modes for H264/H265 encoding channels, which are CBR, VBR, AVBR, FixQp, and QpMap.
+
+
+CBR Description
+~~~~~~~~~~~~~~~~~~~
+
+CBR stands for Constant Bitrate, which ensures a stable overall encoding bitrate. The following are the meanings of various parameters under CBR mode:
+
++------------------+-------------------------------------------+-----------------+-------------+
+|  **Data Item**   |              **Description**              | **Value Range** | **Default** |
++==================+===========================================+=================+=============+
+| intra_period     | I-frame interval                          | [0,2047]        | 28          |
++------------------+-------------------------------------------+-----------------+-------------+
+| intra_qp         | QP value for I-frame                      | [0,51]          | 0           |
++------------------+-------------------------------------------+-----------------+-------------+
+| bit_rate         | Target average bitrate                    | [0,700000]      | 0           |
+|                  | in kbps                                   |                 |             |
++------------------+-------------------------------------------+-----------------+-------------+
+| frame_rate       | Target frame rate, in fps                 | [1,240]         | 30          |
+|                  |                                           |                 |             |
++------------------+-------------------------------------------+-----------------+-------------+
+| initial_rc_qp    | Initial QP value                          | [0,63]          | 63          |
+|                  | for rate control.                         |                 |             |
+|                  | When the value is not within the range of |                 |             |
+|                  | [0,51], the encoder will determine        |                 |             |
+|                  | the initial value internally.             |                 |             |
++------------------+-------------------------------------------+-----------------+-------------+
+| vb\              | VBV buffer size, in ms.                   | [10,3000]       | 10          |
+| v_buffer_size    | The actual size of VBV buffer             |                 |             |
+|                  | is bit_rate * vbv_buffer_size / 1000(kb). |                 |             |
+|                  | The size of this buffer will affect       |                 |             |
+|                  | the image encoding quality and            |                 |             |
+|                  | bitrate control accuracy. When            |                 |             |
+|                  | the buffer is small, the                  |                 |             |
+|                  | bitrate control accuracy is high          |                 |             |
+|                  | but the image encoding quality is         |                 |             |
+|                  | poor. When the buffer is large,           |                 |             |
+|                  | the image encoding quality                |                 |             |
+|                  | is high but the bitrate fluctuates.       |                 |             |
+|                  |                                           |                 |             |
+|                  |                                           |                 |             |
+|                  |                                           |                 |             |
+|                  |                                           |                 |             |
+|                  |                                           |                 |             |
+|                  |                                           |                 |             |
+|                  |                                           |                 |             |
++------------------+-------------------------------------------+-----------------+-------------+
+| ctu\             | The bitrate control of H264/H265          | [0,1]           | 0           |
+| _level_rc_enable | can work at the CTU level,                |                 |             |
+|                  | achieving higher accuracy in              |                 |             |
+|                  | bitrate control but sacrificing           |                 |             |
+|                  | image encoding quality.                   |                 |             |
+|                  | This mode cannot work                     |                 |             |
+|                  | with ROI encoding. When                   |                 |             |
+|                  | ROI encoding is enabled,                  |                 |             |
+|                  | this feature automatically                |                 |             |
+|                  | becomes invalid.                          |                 |             |
++------------------+-------------------------------------------+-----------------+-------------+
+| min_qp_I         | Minimum QP value for I-frame              | [0,51]          | 8           |
++------------------+-------------------------------------------+-----------------+-------------+
+| max_qp_I         | Maximum QP value for I-frame              | [0,51]          | 51          |
++------------------+-------------------------------------------+-----------------+-------------+
+| min_qp_P         | Minimum QP value for P-frame              | [0,51]          | 8           |
++------------------+-------------------------------------------+-----------------+-------------+
+| max_qp_P         | Maximum QP value for P-frame              | [0,51]          | 51          |
++------------------+-------------------------------------------+-----------------+-------------+
+| min_qp_B         | Minimum QP value for B-frame              | [0,51]          | 8           |
++------------------+-------------------------------------------+-----------------+-------------+
+| max_qp_B         | Maximum QP value for B-frame              | [0,51]          | 51          |
++------------------+-------------------------------------------+-----------------+-------------+
+| hvs_qp_enable    | The bitrate control of H264/H265          | [0,1]           | 1           |
+|                  | can work at the subCTU level,             |                 |             |
+|                  | adjusting the QP value of                 |                 |             |
+|                  | sub-macroblocks to improve                |                 |             |
+|                  | subjective image quality.                 |                 |             |
+|                  |                                           |                 |             |
++------------------+-------------------------------------------+-----------------+-------------+
+| hvs_qp_scale     | When hvs_qp_enable is                     | [0,4]           | 2           |
+|                  | enabled, this value represents            |                 |             |
+|                  | the QP scaling factor.                    |                 |             |
+|                  |                                           |                 |             |
++------------------+-------------------------------------------+-----------------+-------------+
+| max_delta_qp     | When hvs_qp_enable is                     | [0,51]          | 10          |
+|                  | enabled, it specifies the                 |                 |             |
+|                  | maximum deviation range for               |                 |             |
+|                  | hvs_qp values.                            |                 |             |
+|                  |                                           |                 |             |
++------------------+-------------------------------------------+-----------------+-------------+
+| qp_map_enable    | QP map when ROI                           | [0,1]           | 0           |
+|                  | encoding is enabled.                      |                 |             |
++------------------+-------------------------------------------+-----------------+-------------+
+
+
+
+VBR Description
+~~~~~~~~~~~~~~~~~~~
+
+VBR stands for Variable Bitrate. In simple scenes, a larger QP value is allocated, leading to lower compression ratio and higher quality. In complex scenes, a smaller QP value is allocated to ensure stable image quality. The following are the meanings of various parameters under VBR mode:
+
++---------------+-------------------------------+-----------------+-------------+
+| **Data Item** |        **Description**        | **Value Range** | **Default** |
++===============+===============================+=================+=============+
+| intra_period  | I-frame interval              | [0,2047]        | 28          |
++---------------+-------------------------------+-----------------+-------------+
+| intra_qp      | QP value of I-frame           | [0,51]          | 0           |
++---------------+-------------------------------+-----------------+-------------+
+| frame_rate    | Target frame rate, in fps     | [1,240]         | 30          |
+|               |                               |                 |             |
++---------------+-------------------------------+-----------------+-------------+
+| qp_map_enable | Enable QP map of ROI encoding | [0,1]           | 0           |
+|               |                               |                 |             |
++---------------+-------------------------------+-----------------+-------------+
+
+
+AVBR Description
+~~~~~~~~~~~~~~~~~~~
+
+AVBR stands for Average Bitrate. In simple scenes, a lower bitrate is allocated, while in complex scenes, a sufficient bitrate is allocated to ensure reasonable distribution of limited bitrate in different scenarios, similar to VBR. At the same time, the average bitrate over a certain period of time is close to the set target bitrate, allowing control over the output file size, similar to CBR. AVBR can be considered as a compromise between CBR and VBR, producing a bitstream with relatively stable bitrate and image quality. The following are the meanings of various parameters under AVBR mode:
+
++------------------+-------------------------------------------+-----------------+-------------+
+|  **Data Item**   |              **Description**              | **Value Range** | **Default** |
++==================+===========================================+=================+=============+
+| intra_period     | I-frame interval                          | [0,2047]        | 28          |
++------------------+-------------------------------------------+-----------------+-------------+
+| intra_qp         | QP value for I-frame                      | [0,51]          | 0           |
++------------------+-------------------------------------------+-----------------+-------------+
+| bit_rate         | Target average bitrate                    | [0,700000]      | 0           |
+|                  | in kbps                                   |                 |             |
++------------------+-------------------------------------------+-----------------+-------------+
+| frame_rate       | Target frame rate, in fps                 | [1,240]         | 30          |
+|                  |                                           |                 |             |
++------------------+-------------------------------------------+-----------------+-------------+
+| initial_rc_qp    | Initial QP value                          | [0,63]          | 63          |
+|                  | for rate control.                         |                 |             |
+|                  | When the value is not within the range of |                 |             |
+|                  | [0,51], the encoder will determine        |                 |             |
+|                  | the initial value internally.             |                 |             |
++------------------+-------------------------------------------+-----------------+-------------+
+| vb\              | VBV buffer size, in ms.                   | [10,3000]       | 3000        |
+| v_buffer_size    | The actual size of VBV buffer             |                 |             |
+|                  | is bit_rate * vbv_buffer_size / 1000(kb). |                 |             |
+|                  | The size of this buffer will affect       |                 |             |
+|                  | the image encoding quality and            |                 |             |
+|                  | bitrate control accuracy. When            |                 |             |
+|                  | the buffer is small, the                  |                 |             |
+|                  | bitrate control accuracy is high          |                 |             |
+|                  | but the image encoding quality is         |                 |             |
+|                  | poor. When the buffer is large,           |                 |             |
+|                  | the image encoding quality                |                 |             |
+|                  | is high but the bitrate fluctuates.       |                 |             |
+|                  |                                           |                 |             |
+|                  |                                           |                 |             |
+|                  |                                           |                 |             |
+|                  |                                           |                 |             |
+|                  |                                           |                 |             |
+|                  |                                           |                 |             |
+|                  |                                           |                 |             |
++------------------+-------------------------------------------+-----------------+-------------+
+| ctu\             | The bitrate control of H264/H265          | [0,1]           | 0           |
+| _level_rc_enable | can work at the CTU level,                |                 |             |
+|                  | achieving higher accuracy in              |                 |             |
+|                  | bitrate control but sacrificing           |                 |             |
+|                  | image encoding quality.                   |                 |             |
+|                  | This mode cannot work                     |                 |             |
+|                  | with ROI encoding. When                   |                 |             |
+|                  | ROI encoding is enabled,                  |                 |             |
+|                  | this feature automatically                |                 |             |
+|                  | becomes invalid.                          |                 |             |
++------------------+-------------------------------------------+-----------------+-------------+
+| min_qp_I         | Minimum QP value for I-frame              | [0,51]          | 8           |
++------------------+-------------------------------------------+-----------------+-------------+
+| max_qp_I         | Maximum QP value for I-frame              | [0,51]          | 51          |
++------------------+-------------------------------------------+-----------------+-------------+
+| min_qp_P         | Minimum QP value for P-frame              | [0,51]          | 8           |
++------------------+-------------------------------------------+-----------------+-------------+
+| max_qp_P         | Maximum QP value for P-frame              | [0,51]          | 51          |
++------------------+-------------------------------------------+-----------------+-------------+
+| min_qp_B         | Minimum QP value for B-frame              | [0,51]          | 8           |
++------------------+-------------------------------------------+-----------------+-------------+
+| max_qp_B         | Maximum QP value for B-frame              | [0,51]          | 51          |
++------------------+-------------------------------------------+-----------------+-------------+
+| hvs_qp_enable    | The bitrate control of H264/H265          | [0,1]           | 1           |
+|                  | can work at the subCTU level,             |                 |             |
+|                  | adjusting the QP value of                 |                 |             |
+|                  | sub-macroblocks to improve                |                 |             |
+|                  | subjective image quality.                 |                 |             |
+|                  |                                           |                 |             |
++------------------+-------------------------------------------+-----------------+-------------+
+| hvs_qp_scale     | When hvs_qp_enable is                     | [0,4]           | 2           |
+|                  | enabled, this value represents            |                 |             |
+|                  | the QP scaling factor.                    |                 |             |
++------------------+-------------------------------------------+-----------------+-------------+
+| max_delta_qp     | When hvs_qp_enable is                     | [0,51]          | 10          |
+|                  | enabled, it specifies the                 |                 |             |
+|                  | maximum deviation range for               |                 |             |
+|                  | hvs_qp values.                            |                 |             |
+|                  |                                           |                 |             |
++------------------+-------------------------------------------+-----------------+-------------+
+| qp_map_enable    | QP map when ROI                           | [0,1]           | 0           |
+|                  | encoding is enabled.                      |                 |             |
++------------------+-------------------------------------------+-----------------+-------------+
+
+
+
+FixQp Description
+~~~~~~~~~~~~~~~~~~~
+
+FixQp represents fixed QP, and a fixed QP value can be specified for each I-frame, P-frame and B-frame. The following are the meanings of various parameters under FixQp mode:
+
++---------------+-----------------------------+-----------------+-------------+
+| **Data Item** |       **Description**       | **Value Range** | **Default** |
++===============+=============================+=================+=============+
+| intra_period  | I-frame interval            | [0,2047]        | 28          |
++---------------+-----------------------------+-----------------+-------------+
+| frame_rate    | Target frame rate, in fps   | [1,240]         | 30          |
++---------------+-----------------------------+-----------------+-------------+
+| force_qp_I    | QP value for forced I-frame | [0,51]          | 0           |
++---------------+-----------------------------+-----------------+-------------+
+| force_qp_P    | QP value for forced P-frame | [0,51]          | 0           |
+|               |                             |                 |             |
++---------------+-----------------------------+-----------------+-------------+
+| force_qp_B    | QP value for forced B-frame | [0,51]          | 0           |
+|               |                             |                 |             |
++---------------+-----------------------------+-----------------+-------------+
+
+QpMap Description
+~~~~~~~~~~~~~~~~~~~
+
+QpMap means specifying a QP value for each block in a frame of image, where the H265 block size is 32x32 and the H264 block size is 16x16. The following are the meanings of various parameters under QpMap mode:
+
++---------------+-------------------------------------------+------------------+-------------+
+| **Data Item** |              **Description**              | **Value Range**  | **Default** |
++===============+===========================================+==================+=============+
+| intra_period  | I-frame interval                          | [0,2047]         | 28          |
++---------------+-------------------------------------------+------------------+-------------+
+| frame_rate    | Target frame rate, in fps                 | [1,240]          | 30          |
+|               |                                           |                  |             |
++---------------+-------------------------------------------+------------------+-------------+
+| qp_map_array  | Specify the QP map table, you need        | Pointer address  | NULL        |
+|               | to specify a QP value for each macroblock |                  |             |
+|               | or subCTU. Each QP value                  |                  |             |
+|               | occupies one byte and is                  |                  |             |
+|               | sorted according  to                      |                  |             |
+|               | the raster scan direction.                |                  |             |
+|               |                                           |                  |             |
++---------------+-------------------------------------------+------------------+-------------+
+| qp_map_array\ | Size of QP map table                      | [0,              | 0           |
+| _count        |                                           | MC\              |             |
+|               |                                           | _VIDEO_MAX\      |             |
+|               |                                           | _SUB_CTU_NUM]\   |             |
+|               |                                           | &&\              |             |
+|               |                                           | (\               |             |
+|               |                                           | ALIGN64(picWidt\ |             |
+|               |                                           | h)>>5)*(ALIGN64\ |             |
+|               |                                           | (picHeight)>>5)  |             |
++---------------+-------------------------------------------+------------------+-------------+
+
+

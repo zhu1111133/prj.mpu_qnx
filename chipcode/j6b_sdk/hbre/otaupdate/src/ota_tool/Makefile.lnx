@@ -1,0 +1,52 @@
+OUT_DIR = ${MODULE_OUT_DIR}/src/ota_tool
+
+.PHONY: build install clean
+
+OBJ = ota_tool
+OBJ_OUT = ${OUT_DIR}/${OBJ}
+
+ifeq ($(HB_PKG_LIBSSL_VERSION), 1.1.1)
+CFLAGS += -DCONFIG_OPENSSL_VERSION_1
+endif
+CFLAGS += -Wall
+CFLAGS += -DSIGN_PUBKEY_FILE="\"/usr/hobot/share/ota/public_key.pem\""
+CXXFLAGS += -Wall
+CFLAGS_DYNAMIC += -fPIC -shared
+LDFLAGS := -L${OUT_DIR}/../common -L${OUT_DIR}/../ota_apis -L${SRC_PATH}/src/ ${LDFLAGS}
+INCS := -I${SRC_PATH}/include -I${SRC_PATH}/src/inc ${INCS}
+LIBS += -lupdate -lota_common -lalog -lcrypto
+CFLAGS += ${CFLAGS_EXEC}
+
+SRCS	 = $(wildcard *.c)
+OBJS     = $(addprefix ${OUT_DIR}/, $(patsubst %.c, %.o, ${SRCS}))
+
+build: $(OBJ_OUT)
+
+$(OBJ_OUT): $(OBJS)
+	$(Q)mkdir -p $(abspath $(dir $@))
+	$(Q)echo CC $@
+	$(Q)$(CC) $(CFLAGS) $(INCS) $^ $(LDFLAGS) $(LIBS) -o $@
+
+
+${OUT_DIR}/%.o: %.c
+	$(Q)mkdir -p $(abspath $(dir $@))
+	$(Q)echo CC $@
+	${CC} $(CFLAGS) $(INCS) -c $< -o $@
+
+
+clean:
+	rm -rf ${OUT_DIR}/*.o $(OBJ_OUT)
+
+install:
+ifeq ($(HB_PKG_OTAUPDATE_RUNTIME_DEB), y)
+	$(Q)install -d ${MODULE_RUNTIME_DIR}/usr/hobot/bin
+	install $(OBJ_OUT) ${MODULE_RUNTIME_DIR}/usr/hobot/bin
+	$(Q)install -d ${MODULE_RUNTIME_DIR}/usr/hobot/share/ota
+	install ${PART_CRYPT_KEY_PATH}/ota/public_key.pem ${MODULE_RUNTIME_DIR}/usr/hobot/share/ota
+endif
+ifeq ($(HB_PKG_OTAUPDATE_DEV_DEB), y)
+	$(Q)install -d ${MODULE_DEV_DIR}/usr/hobot/bin
+	install $(OBJ_OUT) ${MODULE_DEV_DIR}/usr/hobot/bin
+	$(Q)install -d ${MODULE_DEV_DIR}/usr/hobot/share/ota
+	install ${PART_CRYPT_KEY_PATH}/ota/public_key.pem ${MODULE_DEV_DIR}/usr/hobot/share/ota
+endif

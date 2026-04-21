@@ -1,0 +1,19 @@
+include Makefile.in
+
+.PHONY: all src install deb clean
+all: src install deb
+
+src:
+	$(Q)$(MAKE) -C src
+
+clean:
+	$(Q)$(MAKE) clean -C src
+	rm -f ${PRODUCT_DEB_DIR}/**/libhb_crypto*.deb
+	rm -f ${PRODUCT_DEB_DIR}/**/libhb_crypto*.tar.xz
+
+ifneq (${MODULE_OUT_DIR},)
+	$(Q)rm -rf ${MODULE_OUT_DIR}/*
+endif
+
+install:
+	$(Q)$(MAKE) install -C src

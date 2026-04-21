@@ -1,0 +1,6 @@
+JOB_NAME=networking_drivers_br-qnx-800-803_be-800
+BUILD_NUMBER=104
+CODE LOCATION=git@gitlab.rim.net:qnx/products/networking/drivers.git
+
+CODE REVISION=ea9c264424b7db26f969940ec0e4a22ec0bf193e
+

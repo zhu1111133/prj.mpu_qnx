@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: GPL-2.0
+/*
+ * Hobot J6B SOC Lemon Camsys config source
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+
+#include "hobot-j6b-camsys.dtsi"
+
+&vin_vcon0 {
+	bus = <1>;
+	gpio_des = <0 0 492 490 0 0 453 454 0 0>;
+	lpwm_chn = <0 1>;
+	rx_phy = <1 0>;
+};
+
+&vin_vcon4 {
+	bus = <0 0>;
+	gpio_des = <0 0 493 489 0 0 455 456 481 482>;
+	gpio_ser = <0 0 488>;
+	lpwm_chn = <2>;
+	rx_phy = <1 4>;
+};
+
+&vin_vcon6 {
+	bus = <1>;
+	gpio_ser = <0 0 452>;
+	tx_phy = <1 0>;
+};
+
+&lpwm0 {
+	channel = <1 1 1 0>;
+};

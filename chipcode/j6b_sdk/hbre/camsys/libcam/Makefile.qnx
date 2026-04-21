@@ -1,0 +1,10 @@
+LIST=cpu src
+EXCLUDE_OBJS := camera_i2c.o camera_gpio.o
+ifndef QRECURSE
+QRECURSE=recurse.mk
+ifdef QCONFIG
+QRDIR=$(dir $(QCONFIG))
+endif
+endif
+$(info $(QCONFIG))
+include $(QRDIR)$(QRECURSE)

@@ -1,0 +1,194 @@
+.. _section-lite-introduction:
+
+MCU Lite Image Description
+============================================================
+
+There are two types of MCU Lite images: one based on the ETAS RTA-OS compilation method and the other based on the FreeRTOS compilation method. Both images have the same features, and are built on the Horizon J6X MCU platform, striving to be lightweight while ensuring basic features.
+
+The Lite image is a reference compilation project provided by Horizon. Its purpose is to provide the most basic project (ensuring the MCU and the Main domain can power up and boot correctly), helping to accelerate customer development.
+
+Customers can enhance the Lite image based on their own project management and image compilation methods by adding the required features to the basic features already available in the Lite version, thereby improving development efficiency.
+
+.. attention::
+
+    **The Lite image has limited features and does not support mass production. It serves only as a project construction demo, allowing customers to familiarize themselves with the basic operation of the MCU and the process of booting the Acore.**
+
+
+Compilation Description
+---------------------------------------------------------
+
+Refer to :doc:`MCU Code Compilation Guide <./j6_sysdev_mcu_0_build_en>`.
+
+Existing Function Description
+--------------------------------------------------------------
+
+The Lite version code includes the startup and operation of the MCU, as well as the feature for starting Acore on the MCU, covering:
+
+1. Basic peripheral initialization, such as UART/GPT, etc.
+2. System basic features, such as Shell, boot Acore, OTA service, etc.
+
+.. attention:: 
+
+	By default, CAN, ETH communication, and other features are not included. Customers can refer to the corresponding module development documentation.
+
+
+
+Basic Peripheral Related Functions:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+some initialization need to be done before OS run, these will be in main.c, such as firewall configure and uart init.
+
+others will be in the first task after OS run.
+
+check HorizonBswTask when based ETAS RTA-OS Lite version, HorizonTask.c for FreeRTOS version.
+
+.. code:: c
+
+    Mcu_Init(NULL_PTR);
+    Fls_Init(NULL_PTR);
+
+    I2c_Init(NULL_PTR);
+    // If there is an expanded I/O chip that needs to be controlled via I2C, it must be initialized after the I2C initialization.
+
+    OtaFlashIpc_Init();
+
+    Eth_Init(NULL_PTR);
+    EthTrcv_Init(NULL_PTR);
+    Pmic_Init(NULL);
+    Pvt_Init(&Pvt_Config);
+    PvtM_Init();
+    Gpt_Init(&Gpt_Config);
+
+    Ipc_Init(&Ipc_PrivShmCfgInstance0, IpcConf_Priv_IpcInstance_IpcInstance_0);
+    Crypto_Init(NULL_PTR);
+
+This is the module initialization example for FreeRTOS. Because some module initializations may have dependencies, it is recommended not to change the order.
+
+Firewall Related Functions:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In main.c:
+
+.. code:: c
+
+	// This function cannot be missing. Otherwise, there will be an exception when Acore starts.
+	PreOS_Firewall_Config();
+
+Crypto Related Functions:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+.. code:: c
+
+	// Crypto-related features, depend on IPC communication with HSM
+	// There is a sequence requirement between the two.
+	Ipc_Init(&Ipc_PrivShmCfgInstance0, IpcConf_Priv_IpcInstance_IpcInstance_0);
+	Crypto_Init(NULL_PTR);
+
+In HorizonISR.c:
+
+.. code:: c
+
+    ISR(Ipc_HsmIpc1Ch4Isr) {
+        Ipc_Driver_HSMIpc1Ch4Isr();
+    }
+
+    ISR(Ipc_HsmIpc1Ch5Isr) {
+        Ipc_Driver_HSMIpc1Ch5Isr();
+    }
+
+IPC-related Functions Used by OTA:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+.. code:: c
+
+	// OTA ipc init, run only once
+	OtaFlashIpc_Init();
+
+    // OTA service, periodic run
+	OtaFlash_MainFunction();
+
+
+OTA Related Functions:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+.. code:: c
+
+    //Initialization function, placed in the initialization task
+    Fls_Init(NULL_PTR);
+
+    //Functional function, placed in the loop task
+    OtaFlash_MainFunction();
+    while(MEMIF_IDLE != Fls_GetStatus())
+    {
+        Fls_MainFunction();
+    }
+
+MCU Initialization Related Functions:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+.. code:: c
+
+    Mcu_Init(NULL_PTR);
+
+
+Shell Related Functions:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In main.c:
+
+.. code:: c
+
+    Uart_Init();
+    Log_Init();
+    Shell_Init();
+
+Call in a periodic task:
+
+.. code:: c
+
+    //Functional function, placed in the loop task
+    Shell_Handler();
+
+Acoreboot Related Functions:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: c
+
+    // acoreboot process, run once
+    RunAcoreBoot();
+
+HouseKeeping服务：
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: c
+
+    // run once
+    Housekeeping_WriteMagicNum();
+
+    // isr handle
+    ISR(Ipc_CpuIpc1Ch0Isr) {
+        Housekeeping_IrqHandler();
+    }
+
+This service is critical; its absence will cause issues with Acore's startup.
+
+
+Adding New Functionality
+---------------------------
+
+To add specific functionalities based on a Lite image, you first need to include the relevant function files in the compilation path of the corresponding configuration file, and then invoke the related functional functions.
+
+
+Add files to the compilation path
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You need to add the required compilation paths to the corresponding YAML file. Please refer to the following for guidance: :ref:`Adding/Modifying MCU Image Compilation <section-change-build>` chapter.
+
+Add other functions
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+After the required code path has been added to the compilation path, you can call the corresponding functions—including both Horizon-provided driver functions and your own custom functions—by simply declaring or including the appropriate .h file.

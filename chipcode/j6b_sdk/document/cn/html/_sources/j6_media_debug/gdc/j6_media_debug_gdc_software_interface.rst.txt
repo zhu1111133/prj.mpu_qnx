@@ -1,0 +1,774 @@
+GDC软件功能
+===========
+
+GDC控制接口
+-----------
+
+GDC相关API有hb_vio_gen_gdc_cfg，hb_vio_set_gdc_cfg，hb_vio_free_gdc_cfg，hb_vio_run_gdc，hb_vio_free_gdcbuf，hb_vio_set_gdc_cfg_opt，hb_vio_run_gdc_opt，hb_vio_run_gdc_adv，hb_vio_run_gdc_adv_user。
+详细解释参考 :ref:`视频处理系统API <vio_interface>` 。
+
+API调用流程
+--------------
+
+回灌流程
+~~~~~~~~~~~
+
+回灌流程，指的是从系统存储中读取文件，将读取数据作为GDC的输入图像，进行处理。典型调用流程图如下：
+
+.. image:: ./media/gdc_feedback_flow.png
+   :align: center
+   :alt: 
+
+使用hb_vio_run_gdc_adv与hb_vio_run_gdc的区别主要是：前者可同时完成hb_vio_set_gdc_cfg接口的工作。
+
+调用流程图如下：
+
+.. image:: ./media/gdc_feedback_selfcfg_flow.png
+   :align: center
+   :alt: 
+
+使用自定义GDC配置，加上层分配输出buffer的调用流程图如下：
+
+.. image:: ./media/gdc_feedback_selfcfg_selfbuf_flow.png
+   :align: center
+   :alt: 
+
+模块间处理流程
+~~~~~~~~~~~~~~~~~
+
+模块间处理流程，指的是从其他硬件IP模块输出的数据拿来作为GDC的输入图像，进行处理。
+
+典型示例是将PYM输出某一层的YUV数据拿来作为GDC图像处理的输入。处理流程图如下：
+
+.. image:: ./media/gdc_pym_flow.png
+   :align: center
+   :alt: 
+
+GDC driver与PYM driver底层联动功能
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+GDC、PYM等各个模块都以node体现，如需要node与node之间bind，需要在bind配置里面描述。bind的作用是指明模块之间的强连接关系，如果模块之间是offline连接，则用户层看不到它们的buffer。
+
+PYM bind GDC有关的JSON配置如下：
+
+.. code:: json
+
+    {
+        "pipeline0": {
+            "bind": [
+                {
+                    "source": "pym_node0",
+                    "src_out_channel": 0,
+                    "destination": "gdc_node0",
+                    "dst_input_channel": 0
+                }
+            ],
+            "pym_node0": {
+                "common": {
+                    "hw_id": 0,
+                    "pym_mode": 3,
+                    "output_buf_num": 6,
+                    "layer_num_trans_next": 0
+                },
+                "chn": {
+                    "src_in_width": 1920,
+                    "src_in_height": 1080,
+                    "src_in_stride_y": 1920,
+                    "src_in_stride_uv": 1920,
+                    "ds_roi_en": 1,
+                    "ds_roi_uv_bypass": 0,
+                    "ds_roi": [
+                        {
+                            "ds_roi_layer": 0,
+                            "ds_roi_sel": 0,
+                            "ds_roi_start_top": 0,
+                            "ds_roi_start_left": 0,
+                            "ds_roi_region_width": 1920,
+                            "ds_roi_region_height": 1080,
+                            "ds_roi_wstride_y": 1920,
+                            "ds_roi_wstride_uv": 1920,
+                            "ds_roi_out_width": 1920,
+                            "ds_roi_out_height": 1080
+                        },
+                        {
+                            "ds_roi_layer": 0,
+                            "ds_roi_sel": 0,
+                            "ds_roi_start_top": 20,
+                            "ds_roi_start_left": 16,
+                            "ds_roi_region_width": 900,
+                            "ds_roi_region_height": 600,
+                            "ds_roi_wstride_y": 700,
+                            "ds_roi_wstride_uv": 700,
+                            "ds_roi_out_width": 700,
+                            "ds_roi_out_height": 500
+                        },
+                        {
+                            "ds_roi_layer": 0,
+                            "ds_roi_sel": 0,
+                            "ds_roi_start_top": 8,
+                            "ds_roi_start_left": 48,
+                            "ds_roi_region_width": 720,
+                            "ds_roi_region_height": 480,
+                            "ds_roi_wstride_y": 640,
+                            "ds_roi_wstride_uv": 640,
+                            "ds_roi_out_width": 640,
+                            "ds_roi_out_height": 320
+                        },
+                        {
+                            "ds_roi_layer": 0,
+                            "ds_roi_sel": 0,
+                            "ds_roi_start_top": 18,
+                            "ds_roi_start_left": 24,
+                            "ds_roi_region_width": 520,
+                            "ds_roi_region_height": 450,
+                            "ds_roi_wstride_y": 320,
+                            "ds_roi_wstride_uv": 320,
+                            "ds_roi_out_width": 320,
+                            "ds_roi_out_height": 160
+                        },
+                        {
+                            "ds_roi_layer": 0,
+                            "ds_roi_sel": 0,
+                            "ds_roi_start_top": 0,
+                            "ds_roi_start_left": 0,
+                            "ds_roi_region_width": 520,
+                            "ds_roi_region_height": 450,
+                            "ds_roi_wstride_y": 512,
+                            "ds_roi_wstride_uv": 512,
+                            "ds_roi_out_width": 512,
+                            "ds_roi_out_height": 240
+                        },
+                        {
+                            "ds_roi_layer": 0,
+                            "ds_roi_sel": 0,
+                            "ds_roi_start_top": 0,
+                            "ds_roi_start_left": 10,
+                            "ds_roi_region_width": 520,
+                            "ds_roi_region_height": 450,
+                            "ds_roi_wstride_y": 122,
+                            "ds_roi_wstride_uv": 122,
+                            "ds_roi_out_width": 122,
+                            "ds_roi_out_height": 32
+                        }
+                    ]
+                }
+            },
+            "gdc_node0": {
+                "input_width": 1920,
+                "input_height": 1080,
+                "output_width": 1920,
+                "output_height": 1080,
+                "buf_num": 8,
+                "fb_buf_num": 8
+            }
+        }
+    }
+
+更详细的bind等VPS配置文件说明请参考：
+:doc:`VPM配置 <../vio_config/j6_media_debug_vio_config_video_scenario_vpm>` 。
+
+在已生成GDC binary的情况下，实际软件工作流程如下：
+
+.. image:: ./media/gdc_flow_with_bin.png
+   :align: center
+   :alt: 
+
+数据结构
+-----------
+
+控制相关
+~~~~~~~~~~~
+
+frame_format_t
+^^^^^^^^^^^^^^^^^^^^^^
+
+【结构定义】
+
+.. code:: c
+
+    typedef enum {
+        FMT_UNKNOWN,
+        FMT_LUMINANCE,
+        FMT_PLANAR_444,
+        FMT_PLANAR_420,
+        FMT_SEMIPLANAR_420,
+        FMT_GDC_MAX
+    } frame_format_t;
+
+【功能描述】
+
+数据处理格式。
+
+【成员说明】
+
+==================  ================  ==================================================================
+       成员               含义
+==================  ================  ==================================================================
+FMT_UNKNOWN         暂不支持
+FMT_LUMINANCE       暂不支持
+FMT_PLANAR_444      暂不支持
+FMT_PLANAR_420      暂不支持
+FMT_SEMIPLANAR_420  nv12格式使用该项
+FMT_GDC_MAX         枚举的最大值
+==================  ================  ==================================================================
+
+.. attention::
+
+   J6中仅使用FMT_SEMIPLANAR_420类型，若图像类型使用不当会造成输出异常。
+
+resolution_t
+^^^^^^^^^^^^^^^^^^^^
+
+【结构定义】
+
+.. code:: c
+
+    typedef struct {
+        uint32_t w;
+        uint32_t h;
+    } resolution_t;
+
+【功能描述】
+
+分辨率。
+
+【成员说明】
+
+===========  ==================
+  成员       含义
+===========  ================== 
+uint32_t  w  宽度
+uint32_t  h  高度
+===========  ==================
+
+param_t
+^^^^^^^^^^^^^^^
+
+【结构定义】
+
+.. code:: c
+
+    typedef struct {
+        frame_format_t format;
+        resolution_t in;
+        resolution_t out;
+        int32_t x_offset;
+        int32_t y_offset;
+        int32_t diameter;
+        double fov;
+    } param_t;
+
+【功能描述】
+
+GDC基本参数结构体。
+
+【成员说明】
+
++------------------------+-----------------------------------------------------------------------------------------------------+
+|          成员          |                                                 含义                                                |
++========================+=====================================================================================================+
+| frame_format_t         | 处理图像格式                                                                                        |
+| format                 |                                                                                                     |
++------------------------+-----------------------------------------------------------------------------------------------------+
+| resolution_t in        | 实际输入图像尺寸                                                                                    |
++------------------------+-----------------------------------------------------------------------------------------------------+
+| resolution_t           | 实际输出图像尺寸                                                                                    |
+| out                    |                                                                                                     |
++------------------------+-----------------------------------------------------------------------------------------------------+
+| int32_t                | 输入区域沿X轴偏移的像素数。建议：default 0                                                          |
+| x_offset               |                                                                                                     |
++------------------------+-----------------------------------------------------------------------------------------------------+
+| int32_t                | 输入区域沿Y轴偏移的像素数。建议：default 0                                                          |
+| y_offset               |                                                                                                     |
++------------------------+-----------------------------------------------------------------------------------------------------+
+| int32_t  		 | 定义矩形输入图像上包含实际鱼眼照片的输入圆形区域的像素直径                                          |
+| diameter               |                                                                                                     |
++------------------------+-----------------------------------------------------------------------------------------------------+
+| double fov             | 视场定义输入图像的可视角度，影响源网格的曲率。视场越大，透视变形越大                                |
++------------------------+-----------------------------------------------------------------------------------------------------+
+
+.. attention::
+
+    一般情况下diameter应与输入图像的高保持一致。
+
+rect_t
+^^^^^^^^^^^^^^
+
+【结构定义】
+
+.. code:: c
+
+    typedef struct {
+        int32_t x;
+        int32_t y;
+        int32_t w;
+        int32_t h;
+    } rect_t;
+
+【功能描述】
+
+区域信息结构体。
+
+【成员说明】
+
+===========  ==================
+ 成员          含义
+===========  ==================
+int32_t  x     开始的x轴坐标
+int32_t  y     开始的y轴坐标
+int32_t  w     宽度
+int32_t  h     高度
+===========  ==================
+
+point_t
+^^^^^^^^^^^^^^^
+
+【结构定义】
+
+.. code:: c
+
+    typedef struct {
+        double x;
+        double y;
+    } point_t;
+
+【功能描述】
+
+坐标点信息结构体。
+
+【成员说明】
+
+==========  =============
+ 成员       含义
+==========  =============
+double x     x轴坐标
+double y     y轴坐标
+==========  =============
+
+
+.. _transformation_index:
+
+
+transformation_t
+^^^^^^^^^^^^^^^^^^^^^^^^
+
+【结构定义】
+
+.. code:: c
+
+    typedef enum {
+        PANORAMIC,
+        CYLINDRICAL,
+        STEREOGRAPHIC,
+        UNIVERSAL,
+        CUSTOM,
+        AFFINE,
+        DEWARP_KEYSTONE
+    } transformation_t;
+
+【功能描述】
+
+转换模式的枚举。
+
+【成员说明】
+
+.. _transformation_t:
+
++-------------------+-----------------------+-------------------------------------------------------------------------+
+|  成员             | 对应GUI tool变换模式  |                                  含义                                   |
++===================+=======================+=========================================================================+
+| PANORAMIC         | Equisolid             | 全景变换                                                                |
+|                   |                       |                                                                         |
++-------------------+-----------------------+-------------------------------------------------------------------------+
+| CYLINDRICAL       | NA                    | NA                                                                      |
+|                   |                       |                                                                         |
++-------------------+-----------------------+-------------------------------------------------------------------------+
+| STEREOGRAPHIC     | Equisolid(cylinder)   | 畸变校正与全景变换相同，但输出图像是圆柱全景图，而不是平面图            |
+|                   |                       |                                                                         |
++-------------------+-----------------------+-------------------------------------------------------------------------+
+| UNIVERSAL         | Equidistant           | Equidistant等距变换                                                     |
+|                   |                       |                                                                         |
++-------------------+-----------------------+-------------------------------------------------------------------------+
+| CUSTOM            | Custom                | 用户定制的变换，可定制用于变换的网格                                    |
++-------------------+-----------------------+-------------------------------------------------------------------------+
+| AFFINE            | Affine                | 线性变换                                                                |
++-------------------+-----------------------+-------------------------------------------------------------------------+
+| DEWARP_KEYSTONE   | Keystone+dewarping    | 相对于等距变换，可以选择非等距，等距变换equidistant只是它特殊参数的一种 |
+|                   |                       |                                                                         |
++-------------------+-----------------------+-------------------------------------------------------------------------+
+
+custom_tranformation_t
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+【结构定义】
+
+.. code:: c
+
+    typedef struct {
+        uint8_t full_tile_calc;
+        uint16_t tile_incr_x;
+        uint16_t tile_incr_y;
+        int32_t w;
+        int32_t h;
+        double centerx;
+        double centery;
+        point_t* points;
+    } custom_tranformation_t;
+
+【功能描述】
+
+定制变换的信息。
+
+【成员说明】
+
+=======================  ============================================================
+  成员                   含义
+=======================  ============================================================
+uint8_t  full_tile_calc  full tile标志位
+uint16_t tile_incr_x     tile x轴方向的增量
+uint16_t tile_incr_y     tile y轴方向的增量
+int32_t  w               自定义转换网格中水平方向上的数字或点
+int32_t  h               自定义转换网格中垂直方向的数字或点
+double   centerx         x轴方向中心点
+double   centery         y轴方向中心点
+point_t\*points          config.txt转换序列,                 数量 = w\*h
+=======================  ============================================================
+
+window_t
+^^^^^^^^^^^^^^^^
+
+【结构定义】
+
+.. code:: c
+
+    typedef struct {
+        rect_t out_r;
+        transformation_t transform;
+        rect_t input_roi_r;
+        int32_t pan;
+        int32_t tilt;
+        double zoom;
+        double strength;
+        double strengthY;
+        double angle;
+        double elevation;
+        double azimuth;
+        int32_t keep_ratio;
+        double FOV_h;
+        double FOV_w;
+        double cylindricity_y;
+        double cylindricity_x;
+        char custom_file[128];
+        custom_tranformation_t custom;
+        double trapezoid_left_angle;
+        double trapezoid_right_angle;
+    } window_t;
+
+【功能描述】
+
+变换窗口的信息
+
+【成员说明】
+
++-----------------------------+--------------------------------------------------------+
+|        成员                 |                          含义                          |
++=============================+========================================================+
+| rect_t out_r                | 输出窗口的位置和大小                                   |
++-----------------------------+--------------------------------------------------------+
+| transformation_t            | 已使用的转换                                           |
+| transform                   |                                                        |
++-----------------------------+--------------------------------------------------------+
+| rect_t input_roi_r          | roi 区域                                               |
++-----------------------------+--------------------------------------------------------+
+| int32_t pan                 | 沿变换曲面沿水平方向以给定数量的像素偏移变换网格       |
++-----------------------------+--------------------------------------------------------+
+| int32_t tilt                | 沿变换曲面沿垂直方向将变换网格偏移给定数量的像素       |
++-----------------------------+--------------------------------------------------------+
+| zoom                        | 按提供的因子缩放转换输出                               |
++-----------------------------+--------------------------------------------------------+
+| double strength             | 沿X轴的变换强度（非负参数）                            |
++-----------------------------+--------------------------------------------------------+
+| double strengthY            | 沿Y轴的变换强度（非负参数）                            |
++-----------------------------+--------------------------------------------------------+
+| double                      | 区域将在其轴上旋转的角度                               |
+| angle(rotation)             |                                                        |
++-----------------------------+--------------------------------------------------------+
+| double elevation            | 指定主投影轴的角度（度）                               |
++-----------------------------+--------------------------------------------------------+
+| double azimuth              | 指定主投影轴的角度，从北向（正向东）顺时针计数         |
++-----------------------------+--------------------------------------------------------+
+| int32_t keep_ratio          | 在水平和垂直方向上保持相同的拉伸强度（enable/disable） |
++-----------------------------+--------------------------------------------------------+
+| double FOV_h                | 垂直尺寸输出视场的大小（度）                           |
++-----------------------------+--------------------------------------------------------+
+| double FOV_w                | 水平尺寸输出视场的大小（度）                           |
++-----------------------------+--------------------------------------------------------+
+| double                      | 垂直方向目标投影形状的圆柱度水平                       |
+| cylindricity_y              |                                                        |
++-----------------------------+--------------------------------------------------------+
+| double                      | 水平方向目标投影形状的圆柱度水平                       |
+| cylindricity_x              |                                                        |
++-----------------------------+--------------------------------------------------------+
+| char                        | 包含自定义转换描述的文件的文件名                       |
+| custom_file[128]            |                                                        |
++-----------------------------+--------------------------------------------------------+
+| custom_tranformation_t      | 自定义转换结构                                         |
+| custom                      |                                                        |
++-----------------------------+--------------------------------------------------------+
+| double                      | 左侧梯形底座和支腿之间的锐角（以度为单位）             |
+| trapezoid_left_angle        |                                                        |
++-----------------------------+--------------------------------------------------------+
+| double                      | 右侧梯形底座和支腿之间的锐角（以度为单位）             |
+| trapezoid_right_angle       |                                                        |
++-----------------------------+--------------------------------------------------------+
+
+.. _控制接口-1:
+
+控制接口返回值
+----------------------
+
+返回值定义
+~~~~~~~~~~~~~
+
+.. code:: c
+
+   //GDC ERR INFO
+   #define  HB_VIO_GDC_OPEN_DEV_FAIL                          (7000)
+   #define  HB_VIO_GDC_UPDATE_FAIL                            (7003)
+   #define  HB_VIO_GDC_BAD_VALUE                              (7012)
+   #define  HB_VIO_GDC_NULL_POINTER                           (7013)
+   #define  HB_VIO_GDC_PROCESS_FAIL                           (7014)
+   #define  HB_VIO_GDC_INVALID_CONFIG                         (7016)
+   #define  HB_VIO_GDC_SET_CFG_NULL                           (7020)
+   #define  HB_VIO_GDC_SET_CFG_SIZE_INVALID                   (7021)
+   #define  HB_VIO_GDC_RUN_SRC_BUF_NULL                       (7022)
+   #define  HB_VIO_GDC_RUN_INVALID_DEGREE                     (7024)
+   #define  HB_VIO_GDC_RUN_INVALID_BUF                        (7025)
+   #define  HB_VIO_GDC_RUN_ADV_CFG_NULL                       (7026)
+   #define  HB_VIO_GDC_GEN_BAD_VALUE                          (7027)
+   #define  HB_VIO_GDC_GEN_NULL_POINTER                       (7028)
+   #define  HB_VIO_GDC_GEN_INIT_FAIL                          (7029)
+   #define  HB_VIO_GDC_ALLOC_BUF_FAIL                         (7030)
+   #define  HB_VIO_GDC_INVALID_DATATYPE                       (7032)
+   #define  HB_VIO_GDC_GET_BUF_FAIL                           (7033)
+   #define  HB_VIO_GDC_FREE_BUF_FAIL                          (7034)
+   #define  HB_VIO_GDC_ALLOC_BIN_FAIL                         (7035)
+   #define  HB_VIO_GDC_CFG_BIN_NULL                           (7036)
+   #define  HB_VIO_GDC_INVALID_HW_ID                          (7037)
+   #define  HB_VIO_GDC_RUN_DST_BUF_NULL                       (7038)
+   #define  HB_VIO_GDC_GEN_WIN_NUM_ZERO                       (7039)
+   #define  HB_VIO_GDC_GEN_PARAM_NULL                         (7040)
+   #define  HB_VIO_GDC_GEN_WINDOW_NULL                        (7041)
+   #define  HB_VIO_GDC_GEN_CFG_NULL                           (7042)
+   #define  HB_VIO_GDC_GEN_CFG_SIZE_NULL                      (7043)
+   #define  HB_VIO_GDC_GEN_INVALID_PARAMETER                  (7044)
+   #define  HB_VIO_GDC_FORCE_STOP_FAIL                        (7047)
+   #define  HB_VIO_GDC_HANDLE_NULL_POINTER                    (7048)
+   #define  HB_VIO_GDC_BUF_MANAGER_NULL_POINTER               (7049)
+   #define  HB_VIO_GDC_GET_OUTPUT_BUF_FAIL                    (7050)
+   #define  HB_VIO_GDC_BUF_NULL                               (7051)
+   #define  HB_VIO_GDC_BUF_PLANE_COUNT_INVALID                (7052)
+   #define  HB_VIO_GDC_JSON_ROOT_NULL_POINTER                 (7054)
+   #define  HB_VIO_GDC_CFG_NULL_POINTER                       (7055)
+   #define  HB_VIO_GDC_ALLOC_BINARY_FAIL                      (7056)
+   #define  HB_VIO_GDC_ALLOC_FEEDBACK_BUF_FAIL                (7057)
+   #define  HB_VIO_GDC_INVALID_USEER_MODE                     (7059)
+   #define  HB_VIO_GDC_SRC_BIND_GROUP_FAIL                    (7060)
+   #define  HB_VIO_GDC_GET_VNODE_NULL                         (7061)
+   #define  HB_VIO_GDC_GET_VNODE_MGR_NULL                     (7062)
+
+错误说明
+~~~~~~~~~~~
+
+以下表格列出GDC API可能出现的错误返回值及原因。
+
+**int32_t hb_vio_free_gdcbuf(uint32_t pipeline_id, hb_vio_buffer_t \*
+dst_img_info)**
+
+=====================================  ==================================================================================
+       可能产生的返回值码                      错误码说明
+=====================================  ==================================================================================
+HB_VIO_GDC_BUF_NULL         	       输入的GDC buffer参数指针为空
+HB_VIO_PIPELINE_ID_INVALID             输入的pipeline id非法
+HB_VIO_PIPELINE_NULL_POINTER           配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过
+HB_VIO_INVALID_OPERATION               操作Pipeline的状态不对
+HB_VIO_GDC_NULL_POINTER                GDC实例体指针为空
+HB_VIO_INVALID_DATATYPE                数据类型无效
+HB_VIO_GDC_INVALID_DATATYPE            获取GDC数据的时候，设置的数据类型是无效的
+HB_VIO_BUF_TYPE_INVALID 		       无效的内存类型
+HB_VIO_BUF_NO_MARK_IN_USER_QUEUE       未在GDC内存user队列找到对应的buffer 
+HB_VIO_GET_PEEK_BUF_NULL               获取GDC内存user队列的buffer失败
+HB_VIO_GDC_BUF_MANAGER_NULL_POINTER    GDC的buffer管理器指针为空
+=====================================  ==================================================================================
+
+**int32_t hb_vio_run_gdc(uint32_t pipeline_id, hb_vio_buffer_t \*
+src_img_info, hb_vio_buffer_t \* dst_img_info, int32_t rotate)**
+
+==================================  ==================================================================================
+       可能产生的返回值码                   错误码说明
+==================================  ==================================================================================
+HB_VIO_GDC_SET_CFG_NULL             输入GDC配置内存的指针为空
+HB_VIO_PIPELINE_ID_INVALID          输入的pipeline id非法
+HB_VIO_PIPELINE_NULL_POINTER        配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过
+HB_VIO_INVALID_OPERATION            操作Pipeline 的状态不对
+HB_VIO_GDC_NULL_POINTER             GDC实例体指针为空
+HB_VIO_GDC_RUN_SRC_BUF_NULL         GDC源内存指针为空
+HB_VIO_GDC_RUN_DST_BUF_NULL         GDC目标内存指针为空
+HB_VIO_GDC_RUN_INVALID_DEGREE       输入的GDC旋转角度无效
+HB_VIO_GDC_BUF_MGR_FAIL             获取GDC输出buffer失败
+HB_VIO_GDC_RUN_INVALID_BUF          GDC的buffer信息配置不对
+HB_VIO_GDC_GET_OUTPUT_BUF_FAIL      获取GDC的输出buffer失败
+HB_VIO_GDC_BUF_PLANE_COUNT_INVALID  GDC内存的plane count非法
+HB_VIO_GDC_PROCESS_FAIL             GDC 底层设备处理失败 
+==================================  ================================================================================== 
+
+**int32_t hb_vio_gen_gdc_cfg(param_t \*gdc_parm, window_t \*wnds,
+uint32_t wnd_num, void \**cfg_buf, uint64_t \*cfg_size)**
+
+================================  =====================================================
+       可能产生的返回值码                 错误码说明
+================================  =====================================================
+HB_VIO_GDC_GEN_PARAM_NULL         输入的GDC参数的指针为空
+HB_VIO_GDC_GEN_WINDOW_NULL        输入的GDC窗口指针为空
+HB_VIO_GDC_GEN_CFG_NULL           输入的GDC配置内存的指针为空
+HB_VIO_GDC_GEN_CFG_SIZE_NULL      输入的GDC配置大小的指针为空
+HB_VIO_GDC_GEN_INVALID_PARAMETER  GDC参数的不对
+HB_VIO_GDC_GEN_WIN_NUM_ZERO       输入的窗口数量为0
+HB_VIO_GDC_GEN_NULL_POINTER       输入的GDC窗口的custom指针为空
+HB_VIO_GDC_GEN_INIT_FAIL          GDC初始化失败
+================================  =====================================================
+
+**int32_t hb_vio_set_gdc_cfg(uint32_t pipeline_id, uint32_t\* cfg_buf,
+uint64_t cfg_size)**
+
+================================  ==================================================================================
+       可能产生的返回值码                 错误码说明
+================================  ==================================================================================
+HB_VIO_GDC_SET_CFG_NULL           输入GDC配置内存的指针为空
+HB_VIO_PIPELINE_ID_INVALID        输入的pipeline id非法
+HB_VIO_PIPELINE_NULL_POINTER      配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过
+HB_VIO_INVALID_OPERATION          操作Pipeline的状态不对
+HB_VIO_GDC_NULL_POINTER           GDC实例体指针为空
+HB_VIO_GDC_SET_CFG_SIZE_INVALID   GDC输入的配置size大小非法
+HB_VIO_GDC_CFG_BIN_NULL           GDC配置的bin文件指针为空
+HB_VIO_GDC_UPDATE_FAIL            GDC配置bin文件刷新失败
+================================  ==================================================================================
+
+**int32_t hb_vio_set_gdc_cfg_opt(uint32_t pipeline_id, uint32_t\*
+cfg_buf, uint64_t cfg_size)**
+
+================================  ==================================================================================
+       可能产生的返回值码                 错误码说明
+================================  ==================================================================================
+HB_VIO_GDC_SET_CFG_NULL           输入GDC配置内存的指针为空
+HB_VIO_PIPELINE_ID_INVALID        输入的pipeline id非法
+HB_VIO_PIPELINE_NULL_POINTER      配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过
+HB_VIO_INVALID_OPERATION          操作Pipeline的状态不对
+HB_VIO_GDC_NULL_POINTER           GDC实例体指针为空
+HB_VIO_GDC_SET_CFG_SIZE_INVALID   GDC输入的配置size大小非法
+HB_VIO_GDC_CFG_BIN_NULL           GDC配置的bin文件指针为空
+HB_VIO_GDC_UPDATE_FAIL            GDC配置bin文件刷新失败
+HB_VIO_GDC_INVALID_HW_ID          无效的GDC硬件id
+================================  ==================================================================================
+
+**int32_t hb_vio_run_gdc_opt(uint32_t pipeline_id, uint32_t gdc_id,
+hb_vio_buffer_t \* src_img_info, hb_vio_buffer_t \* dst_img_info,
+int32_t rotate)**
+
+==================================  ==================================================================================
+       可能产生的返回值码                   错误码说明
+==================================  ==================================================================================
+HB_VIO_GDC_SET_CFG_NULL             输入GDC配置内存的指针为空
+HB_VIO_PIPELINE_ID_INVALID          输入的pipeline id非法
+HB_VIO_PIPELINE_NULL_POINTER        配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过
+HB_VIO_INVALID_OPERATION            操作Pipeline的状态不对
+HB_VIO_GDC_NULL_POINTER             GDC实例体指针为空
+HB_VIO_GDC_INVALID_HW_ID            无效的GDC硬件id
+HB_VIO_GDC_RUN_SRC_BUF_NULL         GDC源内存指针为空
+HB_VIO_GDC_RUN_DST_BUF_NULL         GDC目标内存指针为空
+HB_VIO_GDC_RUN_INVALID_DEGREE       输入的GDC旋转角度无效
+HB_VIO_GDC_BUF_MGR_FAIL             获取GDC输出buffer失败
+HB_VIO_GDC_RUN_INVALID_BUF          GDC的buffer信息配置不对
+HB_VIO_GDC_GET_OUTPUT_BUF_FAIL      获取GDC的输出buffer失败
+HB_VIO_GDC_BUF_PLANE_COUNT_INVALID  GDC内存的plane count非法
+HB_VIO_GDC_PROCESS_FAIL             GDC 底层设备处理失败
+==================================  ================================================================================== 
+
+**int32_t hb_vio_run_gdc_adv(uint32_t pipeline_id, uint32_t gdc_id,
+const gdc_config_t \*gdc_cfg, hb_vio_buffer_t \*src_img_info,
+hb_vio_buffer_t \*dst_img_info, int32_t rotate)**
+
+==================================  ==================================================================================
+       可能产生的返回值码                   错误码说明
+==================================  ==================================================================================
+HB_VIO_GDC_SET_CFG_NULL             输入GDC配置内存的指针为空
+HB_VIO_PIPELINE_ID_INVALID          输入的pipeline id 非法
+HB_VIO_PIPELINE_NULL_POINTER        配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过
+HB_VIO_INVALID_OPERATION            操作Pipeline的状态不对
+HB_VIO_GDC_NULL_POINTER             GDC实例体指针为空
+HB_VIO_GDC_INVALID_HW_ID            无效的GDC硬件id
+HB_VIO_GDC_RUN_SRC_BUF_NULL         GDC源内存指针为空
+HB_VIO_GDC_RUN_DST_BUF_NULL         GDC目标内存指针为空
+HB_VIO_GDC_RUN_INVALID_DEGREE       输入的GDC旋转角度无效
+HB_VIO_GDC_BUF_MGR_FAIL             获取GDC输出buffer失败
+HB_VIO_GDC_RUN_INVALID_BUF          GDC的buffer信息配置不对
+HB_VIO_GDC_GET_OUTPUT_BUF_FAIL      获取GDC的输出buffer失败
+HB_VIO_GDC_BUF_PLANE_COUNT_INVALID  GDC内存的plane count非法
+HB_VIO_GDC_PROCESS_FAIL             GDC底层设备处理失败 
+HB_VIO_GDC_RUN_ADV_CFG_NULL			GDC输入的高级配置的指针为空
+==================================  ================================================================================== 
+
+**int32_t hb_vio_run_gdc_adv_user(uint32_t pipeline_id, uint32_t gdc_id,
+const gdc_config_t \*gdc_cfg, hb_vio_buffer_t \*src_img_info,
+hb_vio_buffer_t \*dst_img_info, int32_t rotate)**
+
+==================================  ==================================================================================
+       可能产生的返回值码                   错误码说明
+==================================  ==================================================================================
+HB_VIO_GDC_SET_CFG_NULL             输入GDC配置内存的指针为空
+HB_VIO_PIPELINE_ID_INVALID          输入的pipeline id非法
+HB_VIO_PIPELINE_NULL_POINTER        配置的pipeline id对应的数据管理指针为空，一般是输入的pipeline id没有初始化过
+HB_VIO_INVALID_OPERATION            操作Pipeline的状态不对
+HB_VIO_GDC_NULL_POINTER             GDC实例体指针为空
+HB_VIO_GDC_INVALID_HW_ID            无效的GDC硬件id
+HB_VIO_GDC_RUN_SRC_BUF_NULL         GDC源内存指针为空
+HB_VIO_GDC_RUN_DST_BUF_NULL         GDC目标内存指针为空
+HB_VIO_GDC_RUN_INVALID_DEGREE       输入的GDC旋转角度无效
+HB_VIO_GDC_BUF_MGR_FAIL             获取GDC输出buffer失败
+HB_VIO_GDC_RUN_INVALID_BUF          GDC的buffer信息配置不对
+HB_VIO_GDC_GET_OUTPUT_BUF_FAIL      获取GDC的输出buffer失败
+HB_VIO_GDC_BUF_PLANE_COUNT_INVALID  GDC内存的plane count非法
+HB_VIO_GDC_PROCESS_FAIL             GDC 底层设备处理失败 
+HB_VIO_GDC_RUN_ADV_CFG_NULL			GDC输入的高级配置的指针为空
+==================================  ================================================================================== 
+
+配置文件说明
+------------------
+
+GDC配置文件有layout.json和vpm_config.json。layout.json详细说明见 :ref:`配置文件说明及效果<config_file_introduct>` 章节，vpm_config.json详细说明见 :doc:`VPM配置 <../vio_config/j6_media_debug_vio_config_video_scenario_vpm>`，其中GDC部分如下：
+
+.. code:: bash
+
+    "gdc_node0": {
+        "input_width": 640,        #GDC输入图像宽，需要16 bit对齐
+        "input_height": 480,       #GDC输入图像高
+        "output_width": 640,       #GDC输出图像宽
+        "output_height": 480,      #GDC输出图像高
+        "buf_num": 8,              #GDC输出buffer数量
+        "fb_buf_num": 8,           #GDC输入buffer数量
+        "format": 1                #GDC输入输出y_plane的像素格式：0表示每个像素的有效位为8bit，1为10bit，2为12bit（没有该字段时，format默认为0；当format为1或2时，y_plane每个像素占用2个字节，且都是MSB（高位有效））
+    }
+
+如果旋转90度或者270度：
+
+1、output_width和output_height，相对于input需要对调，与layout.json对齐。
+
+2、GDC的layout.json里面的outputRes节点的宽和高及position节点的宽和高需要对调，这个两个都是输出相关节点的配置。
+
+3、如果用的不是hb_vio_run_gdc，而是hb_vio_run_gdc_adv_user接口，gdc user cfg里面的输出的宽和高需要对调，并且stride需要16位对齐；对应的用户分配的输出buffer也需要修改。
+
+变换模式说明
+------------------
+共有Affine，Equisolid，Equisolid（cylinder），Equidistant，Custom，Keystone+dewarping六种变换供选择，
+各模式的说明请参考 :doc:`GDC GUI TOOL <../../pc_tools/gdc_gui_tool/j6_media_debug_gdc_GDC_GUI_TOOL_debug>` 中相关章节。
+

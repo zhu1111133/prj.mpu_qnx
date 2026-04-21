@@ -1,0 +1,23 @@
+注意事项
+===============
+与J5相比，J6X PYM模块差异包括：
+
+- 新增数据类型 ``pym_buffer_v3_s`` 用于pym数据获取，原先J5 ``pym_buffer_v2_s`` 定义依然在对外头文件中，但是不使用。
+
+.. code:: c
+
+    /**
+    * @struct pym_buffer_v3_s
+    * @brief Define the descriptor of pym v3 buffer.
+    * @NO{S09E06C01U}
+    */
+    typedef struct pym_buffer_v3_s {
+        image_info_t pym_img_info; /**< pym image information struct */
+        address_info_t ds_out[HB_VIO_PYM_DS_LAYER]; /**< pym ds layer struct */
+    } pym_buffer_v3_t;
+
+- 新增枚举类型 ``HB_VIO_PYM_DATA_V3`` ， ``HB_VIO_PYM_DATA_V2`` 与 ``HB_VIO_PYM_COMMON_DATA`` 仍保留，但不可用。
+
+- 新增枚举类型 ``HB_VIO_PYM_V3_IMG_INFO`` ，用于获取pym参数信息， ``HB_VIO_PYM_V2_IMG_INFO`` 仍保留，但不可用。
+
+- PYM只支持DS输出，不支持其他图层。

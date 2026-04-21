@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.9.5. 集成指导</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../search.html" />
+    <link rel="next" title="3.10. MCU用户手册" href="../mcu/index.html" />
+    <link rel="prev" title="3.9.4. 应用程序接口" href="mcu_mcallcdd_icu_3_api.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_mcalcdd/icu/mcu_mcallcdd_icu_4_integration" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 3.9.5. 集成指导 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU指导手册</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE开发手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.9. </span>ICU用户手册</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X MCU指导手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_os_dev_guide/index.html" class="md-nav__link">1. MCU系统开发指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_intergration.html" class="md-nav__link">2. MCU功能集成指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE开发手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../adc/index.html" class="md-nav__link">3.1. ADC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../can_pro/index.html" class="md-nav__link">3.2. CAN_Pro用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto/index.html" class="md-nav__link">3.3. Crypto用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../dio/index.html" class="md-nav__link">3.4. DIO用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">3.5. ETH用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pwm/index.html" class="md-nav__link">3.6. PWM用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fls/index.html" class="md-nav__link">3.7. FLS用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gpt/index.html" class="md-nav__link">3.8. GPT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3.9. ICU用户手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_icu_0_introduction.html" class="md-nav__link">3.9.1. 简介</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_icu_1_overview.html" class="md-nav__link">3.9.2. 概览</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_icu_2_configuration.html" class="md-nav__link">3.9.3. 配置说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_icu_3_api.html" class="md-nav__link">3.9.4. 应用程序接口</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.9.5. 集成指导 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.9.5. 集成指导</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-icu-mcu-mcallcdd-icu-4-integration--page-root" class="md-nav__link">3.9.5. 集成指导</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#eb" class="md-nav__link">3.9.5.1. EB配置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#icugeneral" class="md-nav__link">3.9.5.1.1. IcuGeneral</a>
+        </li>
+        <li class="md-nav__item"><a href="#icuconfigset" class="md-nav__link">3.9.5.1.2. IcuConfigSet</a>
+        </li>
+        <li class="md-nav__item"><a href="#icuoptionalapis" class="md-nav__link">3.9.5.1.3. IcuOptionalApis</a>
+        </li>
+        <li class="md-nav__item"><a href="#icuautosarext" class="md-nav__link">3.9.5.1.4. IcuAutosarExt</a>
+        </li>
+        <li class="md-nav__item"><a href="#icupwm" class="md-nav__link">3.9.5.1.5. IcuPwm</a>
+        </li>
+        <li class="md-nav__item"><a href="#icugpio" class="md-nav__link">3.9.5.1.6. IcuGpio</a>
+        </li>
+        <li class="md-nav__item"><a href="#icuchannel" class="md-nav__link">3.9.5.1.7. IcuChannel</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.9.5.2. 时序图</a>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.9.5.3. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.9.5.4. 中断处理</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.9.5.5. 多核支持</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.9.5.5.1. 限制性说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#icu" class="md-nav__link">3.9.5.5.2. ICU相关中断绑核说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#icueb" class="md-nav__link">3.9.5.5.3. ICU多核EB配置方法</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#other" class="md-nav__link">3.9.5.6. Other</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">3.10. MCU用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../port/index.html" class="md-nav__link">3.11. PORT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../spi/index.html" class="md-nav__link">3.12. SPI用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../wdg/index.html" class="md-nav__link">3.13. WDG用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_cpusys/index.html" class="md-nav__link">3.14. CPUSYS用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_firewall/index.html" class="md-nav__link">3.16. Firewall用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_uart/index.html" class="md-nav__link">3.19. UART用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_rtc/index.html" class="md-nav__link">3.20. RTC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_i2c/index.html" class="md-nav__link">3.21. I2C用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_crc/index.html" class="md-nav__link">3.22. CRC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eb_installation/index.html" class="md-nav__link">3.23. J6 EB 安装指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_boot/index.html" class="md-nav__link">3.24. MCU Boot 用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power_management/index.html" class="md-nav__link">3.25. 电源管理用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">3.26. OTA用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log 用户手册</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-icu-mcu-mcallcdd-icu-4-integration--page-root" class="md-nav__link">3.9.5. 集成指导</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#eb" class="md-nav__link">3.9.5.1. EB配置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#icugeneral" class="md-nav__link">3.9.5.1.1. IcuGeneral</a>
+        </li>
+        <li class="md-nav__item"><a href="#icuconfigset" class="md-nav__link">3.9.5.1.2. IcuConfigSet</a>
+        </li>
+        <li class="md-nav__item"><a href="#icuoptionalapis" class="md-nav__link">3.9.5.1.3. IcuOptionalApis</a>
+        </li>
+        <li class="md-nav__item"><a href="#icuautosarext" class="md-nav__link">3.9.5.1.4. IcuAutosarExt</a>
+        </li>
+        <li class="md-nav__item"><a href="#icupwm" class="md-nav__link">3.9.5.1.5. IcuPwm</a>
+        </li>
+        <li class="md-nav__item"><a href="#icugpio" class="md-nav__link">3.9.5.1.6. IcuGpio</a>
+        </li>
+        <li class="md-nav__item"><a href="#icuchannel" class="md-nav__link">3.9.5.1.7. IcuChannel</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.9.5.2. 时序图</a>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.9.5.3. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.9.5.4. 中断处理</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.9.5.5. 多核支持</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.9.5.5.1. 限制性说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#icu" class="md-nav__link">3.9.5.5.2. ICU相关中断绑核说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#icueb" class="md-nav__link">3.9.5.5.3. ICU多核EB配置方法</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#other" class="md-nav__link">3.9.5.6. Other</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="id1">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-icu-mcu-mcallcdd-icu-4-integration--page-root"><span class="section-number">3.9.5. </span>集成指导<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-icu-mcu-mcallcdd-icu-4-integration--page-root" title="Link to this heading">¶</a></h1>
+<ul>
+<li><p>GPIO模式支持的场景如下:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>上升沿检测</p></li>
+<li><p>下降沿检测</p></li>
+<li><p>双边沿检测</p></li>
+<li><p>边沿计数 (需要中断, 计数值0 - 4294967295循环)</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>PWM模式支持的场景如下:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>边沿时间戳测量 (DMA模式需要保证buffer首地址64字节对齐)</p></li>
+<li><p>占空比和周期测量</p></li>
+<li><p>边沿计数 (不需要中断, 计数值0-65535循环)</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>测量PWM 占空比需要在中断里读取电平状态, 从而判断边沿类型, 因此icu中断需要响应及时, 否则会导致边沿类型判断错误, 导致占空比测量反转。</p></li>
+<li><p>PWM测量周期、占空比和时间戳单位都是tick count，时钟频率可参考：<a class="reference internal" href="../mcu/mcu_mcallcdd_mcu_4_integration.html#clock-config"><span class="std std-ref">参考时钟频率</span></a>。</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">tick的频率</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">时钟源频率</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">分频系数</span>
+<span class="nl">j6b</span><span class="p">:</span><span class="w"> </span><span class="n">默认时钟源频率</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">200</span><span class="n">M</span>
+</pre></div>
+</div>
+<p>分频系数在eb中配置, 分频系数 = 配置的分频系数 + 1:</p>
+<img alt="../../../_images/clock_div.png" class="align-center" src="../../../_images/clock_div.png"/>
+<section id="eb">
+<h2 id="eb"><span class="section-number">3.9.5.1. </span>EB配置<a class="headerlink" href="#eb" title="Link to this heading">¶</a></h2>
+<section id="icugeneral">
+<h3 id="icugeneral"><span class="section-number">3.9.5.1.1. </span>IcuGeneral<a class="headerlink" href="#icugeneral" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/icu_eb_cfg_0.png" class="align-center" src="../../../_images/icu_eb_cfg_0.png"/>
+<p>IcuDevErrorDetect：是否打开Det Error Detect功能。</p>
+<p>IcuDebounceEnable： Gpio模式下，控制是否开启Debounce功能。</p>
+</section>
+<section id="icuconfigset">
+<h3 id="icuconfigset"><span class="section-number">3.9.5.1.2. </span>IcuConfigSet<a class="headerlink" href="#icuconfigset" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/icu_eb_cfg_1.png" class="align-center" src="../../../_images/icu_eb_cfg_1.png"/>
+<p>IcuMaxChannel：配置的最大channel数量，等于IcuChannel模块配置的Channel数量。</p>
+</section>
+<section id="icuoptionalapis">
+<h3 id="icuoptionalapis"><span class="section-number">3.9.5.1.3. </span>IcuOptionalApis<a class="headerlink" href="#icuoptionalapis" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/icu_eb_cfg_2.png" class="align-center" src="../../../_images/icu_eb_cfg_2.png"/>
+<p>AUTOSAR_ECUC标准配置，控制相关Api是否开启。</p>
+</section>
+<section id="icuautosarext">
+<h3 id="icuautosarext"><span class="section-number">3.9.5.1.4. </span>IcuAutosarExt<a class="headerlink" href="#icuautosarext" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/icu_eb_cfg_3.png" class="align-center" src="../../../_images/icu_eb_cfg_3.png"/>
+<p>IcuGetInputLevelApi ：是否开启获取输入的引脚Level相关的Api。</p>
+</section>
+<section id="icupwm">
+<h3 id="icupwm"><span class="section-number">3.9.5.1.5. </span>IcuPwm<a class="headerlink" href="#icupwm" title="Link to this heading">¶</a></h3>
+<p>用来配置pwm模式下的输入捕获功能。</p>
+<img alt="../../../_images/icu_eb_cfg_j6b_4.png" class="align-center" src="../../../_images/icu_eb_cfg_j6b_4.png"/>
+<p>Mcu Core Type ：选择芯片类型。</p>
+<p>Pwm Module Id：选择Pwm 模块Id，同一模块的Pwm Channel共用一个中断。</p>
+<p>Icu operation core Id： Pwm模块所在的核。</p>
+<img alt="../../../_images/icu_eb_cfg_5.png" class="align-center" src="../../../_images/icu_eb_cfg_5.png"/>
+<p>Pwm Channel ：选择channel通道号。</p>
+<p>Update Timestamp In Interrupt ：当捕获边沿时间戳时，选择是否通过中断方式读取时间戳。</p>
+<p>Channel Time Stamp buffer Type：当捕获边沿时间戳并且通过中断方式读取时间戳时，选择Buffer类型，ICU_LINEAR_BUFFER：BUffer满后停止采集，ICU_CIRCULAR_BUFFER：循环模式，Buffer满后，从开始位置重新写。</p>
+<p>Channel DMA Enable：当捕获边沿时间戳时，选择是否通过DMA方式读取时间戳。</p>
+<p>Channel Edge Mode：当捕获边沿时间戳或者捕获边沿数量后，选择边沿类型。</p>
+<p>Channel Interrupt：控制是否开启Channel中断。</p>
+<p>Channel Measure Type：当使用测量功能时，选择测量的参数，周期、占空比、或者高低电平持续时间。</p>
+<p>Channel Interrupt Notification Enable：控制中断模式回调函数是否使能。</p>
+<p>Interrupt Notification Callback function：中断模式回调函数。</p>
+<p>Channel DMA Cplt Notification Enable ：控制DMA模式回调函数是否使能。</p>
+<p>DMA complete Callback function：DMA模式回调函数。</p>
+<p>Channel Glitch Filter Threshold：控制硬件滤波阈值，单位为Pwm Tick。</p>
+<p>Glitch Filter Enable：控制硬件滤波是否开启。</p>
+<p>Channel Clock Div Ratio： Pwm通道时钟分频系数，分频系数 = 配置的分频系数 + 1，时钟源频率参考：<a class="reference internal" href="../mcu/mcu_mcallcdd_mcu_4_integration.html#clock-config"><span class="std std-ref">参考时钟频率</span></a>。</p>
+</section>
+<section id="icugpio">
+<h3 id="icugpio"><span class="section-number">3.9.5.1.6. </span>IcuGpio<a class="headerlink" href="#icugpio" title="Link to this heading">¶</a></h3>
+<p>用来配置Gpio模式下的输入捕获功能。</p>
+<img alt="../../../_images/icu_eb_cfg_j6b_6.png" class="align-center" src="../../../_images/icu_eb_cfg_j6b_6.png"/>
+<p>Mcu Core Type ：选择芯片类型。</p>
+<p>Gpio Module Id：选择Gpio 模块Id，同一模块的Gpio Channel共用一个中断。</p>
+<p>Gpio operation core Id： Gpio模块所在的核。</p>
+<img alt="../../../_images/icu_eb_cfg_7.png" class="align-center" src="../../../_images/icu_eb_cfg_7.png"/>
+<p>Gpio Edge Select: 捕获的边沿类型。</p>
+<p>Gpio Channel ID：选择当前Gpio Module下的Gpio通道。</p>
+<p>Gpio Notification InterruptEnable: 控制是否开启通道回调函数。</p>
+<p>Gpio Notification Callback function：配置通道回调函数名称。</p>
+</section>
+<section id="icuchannel">
+<h3 id="icuchannel"><span class="section-number">3.9.5.1.7. </span>IcuChannel<a class="headerlink" href="#icuchannel" title="Link to this heading">¶</a></h3>
+<p>配置IcuChannel，选择Channel对应的Pwm通道或者Gpio通道。</p>
+<img alt="../../../_images/icu_eb_cfg_8.png" class="align-center" src="../../../_images/icu_eb_cfg_8.png"/>
+</section>
+</section>
+<section id="id2">
+<h2 id="id2"><span class="section-number">3.9.5.2. </span>时序图<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>下面显示了使用Icu模块的一些时序图:</p>
+<p>如下序列图来自 AUTOSAR_SWS_IcuDriver.pdf。</p>
+<p><strong>Icu_Init</strong></p>
+<p><img alt="init" src="../../../_images/init.png"/></p>
+<p><strong>Icu_DeInit</strong></p>
+<p><img alt="deinit" src="../../../_images/deinit.png"/></p>
+<p><strong>Icu_SetActivationCondition</strong></p>
+<p><img alt="setactivation" src="../../../_images/setactivation.png"/></p>
+<p><strong>Icu_DisableNotification</strong></p>
+<p><img alt="disablenotification" src="../../../_images/disablenotification.png"/></p>
+<p><strong>Icu_EnableNotification</strong></p>
+<p><img alt="enablenotification" src="../../../_images/enablenotification.png"/></p>
+<p><img alt="setactivation1" src="../../../_images/setactivation1.png"/></p>
+<p><strong>Icu_GetInputState</strong></p>
+<p><img alt="getinputstate" src="../../../_images/getinputstate.png"/></p>
+<p><strong>Icu Timestamping</strong></p>
+<p><img alt="starttimestamp" src="../../../_images/starttimestamp.png"/></p>
+<p><img alt="timestamps" src="../../../_images/timestamps.png"/></p>
+<p><strong>Icu Edge Counting</strong></p>
+<p><img alt="enableedgecount" src="../../../_images/enableedgecount.png"/></p>
+<p><strong>Icu_GetTimeElapsed</strong></p>
+<p><img alt="gettimeelapsed" src="../../../_images/gettimeelapsed.png"/></p>
+<p><strong>Icu_GetDutyCycleValues</strong></p>
+<p><img alt="gettimeelapsed1" src="../../../_images/gettimeelapsed1.png"/></p>
+</section>
+<section id="memmap">
+<h2 id="memmap"><span class="section-number">3.9.5.3. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>Section name</strong></p></td>
+<td><p><strong>Type of
+section</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>ICU_START_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
+<td><p>Configuration
+Data</p></td>
+<td><p>Start of Memory Section
+for Config Data</p></td>
+</tr>
+<tr class="row-odd"><td><p>ICU_STOP_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
+<td><p>Configuration
+Data</p></td>
+<td><p>End of Memory Section
+for Config Data</p></td>
+</tr>
+<tr class="row-even"><td><p>ICU_START_SEC_CODE</p></td>
+<td><p>Code</p></td>
+<td><p>Start of memory Section
+for Code</p></td>
+</tr>
+<tr class="row-odd"><td><p>ICU_STOP_SEC_CODE</p></td>
+<td><p>Code</p></td>
+<td><p>End of memory Section
+for Code</p></td>
+</tr>
+<tr class="row-even"><td><p>ICU_START_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>Used for variables,
+structures, arrays.
+These variables are
+initialized with zero
+after every reset.</p></td>
+</tr>
+<tr class="row-odd"><td><p>ICU_STOP_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>End of above section.</p></td>
+</tr>
+<tr class="row-even"><td><p>ICU_START_SEC_VAR_CONST_UNSPECIFIED</p></td>
+<td><p>Constant</p></td>
+<td><p>Start of Memory Section
+for Constant Data</p></td>
+</tr>
+<tr class="row-odd"><td><p>ICU_STOP_SEC_VAR_CONST_UNSPECIFIED</p></td>
+<td><p>Constant</p></td>
+<td><p>End of Memory Section
+for Constant Data</p></td>
+</tr>
+<tr class="row-even"><td><p>ICU_START_SEC_VAR_INIT_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>Used for variables,
+structures, arrays.
+These variables are
+initialized with
+certain values after
+every reset.</p></td>
+</tr>
+<tr class="row-odd"><td><p>ICU_STOP_SEC_VAR_INIT_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>End of above section.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h2 id="id3"><span class="section-number">3.9.5.4. </span>中断处理<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<table>
+<tbody>
+<tr class="row-odd"><td><p><strong>ISR Function</strong></p></td>
+<td><p><strong>IRQ</strong></p></td>
+<td><p><strong>Description</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Gpio0_ExtIsr</p></td>
+<td><p>55</p></td>
+<td><p>Gpio Mode</p></td>
+</tr>
+<tr class="row-odd"><td><p>Gpio1_ExtIsr</p></td>
+<td><p>56</p></td>
+<td><p>Gpio Mode</p></td>
+</tr>
+<tr class="row-even"><td><p>Gpio2_ExtIsr</p></td>
+<td><p>171</p></td>
+<td><p>Gpio Mode</p></td>
+</tr>
+<tr class="row-odd"><td><p>Icu_Pwm0Isr</p></td>
+<td><p>78</p></td>
+<td><p>Pwm Mode</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>Pwm模式下中断处理函数有两种: Icu_PwmxIsr和Icu_PwmxChIsr, 其中x代表Pwm Ip编号，Icu_PwmxIsr处理Ip所有channel的中断，Icu_PwmxChIsr处理指定通道的中断。</p>
+<p>如果同一Ip的Pwm所有通道不存在输出，只使用了输入功能，则Icu_PwmxIsr适用。</p>
+<p>如果同一IP的Pwm通道一部分用作Pwm输出，一部分用作Icu输入，则Icu_PwmxChIsr适用，避免和Pwm输出通道冲突，需要注意Icu_PwmxChIsr函数参数是硬件channel号。</p>
+</div>
+</section>
+<section id="id4">
+<h2 id="id4"><span class="section-number">3.9.5.5. </span>多核支持<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<section id="id5">
+<h3 id="id5"><span class="section-number">3.9.5.5.1. </span>限制性说明<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>针对J6B，GPIO共三个IO组，分别为GPIO0，GPIO1，GPIO_AON，同一个GPIO组的IO引脚只能配置到一个核上，不可跨核使用。</p></li>
+<li><p>同一个PWM IP对应的PWM通道只可绑定在一个核上，不可跨核使用。</p></li>
+<li><p>每一个核都可独立运行Icu_Init及Icu_DeInit接口，相互之间不会影响。</p></li>
+<li><p>当客户将特定ICU通道绑定在某个核上时，需保证该通道对应的中断也配置于该核上。</p></li>
+<li><p>客户可通过EB配置工具配置相应的GPIO组或PWM IP运行在指定的核上。</p></li>
+</ul>
+</section>
+<section id="icu">
+<h3 id="icu"><span class="section-number">3.9.5.5.2. </span>ICU相关中断绑核说明<a class="headerlink" href="#icu" title="Link to this heading">¶</a></h3>
+<p>下图介绍一种基于OS配置工具的ICU中断绑核方式，客户可以此做参考</p>
+<img alt="../../../_images/Icu_muticore1.png" class="align-center" src="../../../_images/Icu_muticore1.png"/>
+</section>
+<section id="icueb">
+<span id="id6"></span><h3 id="icueb"><span class="section-number">3.9.5.5.3. </span>ICU多核EB配置方法<a class="headerlink" href="#icueb" title="Link to this heading">¶</a></h3>
+<p>Icu支持EB工具配置不同的GPIO组或PWM IP于指定的核上，配置方式如下图</p>
+<img alt="../../../_images/Icu_muticore2.png" class="align-center" src="../../../_images/Icu_muticore2.png"/>
+<ul class="simple">
+<li><p>上图中，Gpio Module Id代表GPIO组。</p></li>
+<li><p>上图中，Gpio Operation core Id代表指定该GPIO组运行的MCU核。</p></li>
+</ul>
+</section>
+</section>
+<section id="other">
+<h2 id="other"><span class="section-number">3.9.5.6. </span>Other<a class="headerlink" href="#other" title="Link to this heading">¶</a></h2>
+<p>无。</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="mcu_mcallcdd_icu_3_api.html" title="3.9.4. 应用程序接口"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.9.4. </span>应用程序接口 </span>
+              </div>
+            </a>
+          
+          
+            <a href="../mcu/index.html" title="3.10. MCU用户手册"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.10. </span>MCU用户手册 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

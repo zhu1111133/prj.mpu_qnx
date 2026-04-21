@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.5. ETH User Manual</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="3.5.1. Introduction" href="mcu_mcallcdd_eth_0_introduction_en.html" />
+    <link rel="prev" title="3.4.5. Integration Guide" href="../dio/mcu_mcallcdd_dio_4_integration_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_mcalcdd/eth/index" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 3.5. ETH User Manual </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_os_dev_guide/index.html" class="md-nav__link">1. MCU Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_intergration_en.html" class="md-nav__link">2. MCU Functional Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../adc/index.html" class="md-nav__link">3.1. ADC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../can_pro/index.html" class="md-nav__link">3.2. CAN_Pro User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto/index.html" class="md-nav__link">3.3. Crypto User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../dio/index.html" class="md-nav__link">3.4. DIO User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.5. ETH User Manual </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.5. ETH User Manual</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+  <ul class="md-nav__list" data-md-scrollfix="">
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_eth_0_introduction_en.html" class="md-nav__link">3.5.1. Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_eth_1_overview_en.html" class="md-nav__link">3.5.2. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_eth_2_configuration_en.html" class="md-nav__link">3.5.3. Configuration Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_eth_3_api_en.html" class="md-nav__link">3.5.4. API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_eth_4_integration_en.html" class="md-nav__link">3.5.5. Integration Guide</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pwm/index.html" class="md-nav__link">3.6. Pwm User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fls/index.html" class="md-nav__link">3.7. FLS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gpt/index.html" class="md-nav__link">3.8. GPT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../icu/index.html" class="md-nav__link">3.9. Icu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">3.10. Mcu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../port/index.html" class="md-nav__link">3.11. PORT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../spi/index.html" class="md-nav__link">3.12. SPI User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../wdg/index.html" class="md-nav__link">3.13. WDG User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_cpusys/index.html" class="md-nav__link">3.14. CPUSYS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_firewall/index.html" class="md-nav__link">3.16. Firewall User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_uart/index.html" class="md-nav__link">3.19. UART User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_rtc/index.html" class="md-nav__link">3.20. RTC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_i2c/index.html" class="md-nav__link">3.21. I2C User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_crc/index.html" class="md-nav__link">3.22. CRC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eb_installation/index.html" class="md-nav__link">3.23. J6 EB Installation Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_boot/index.html" class="md-nav__link">3.24. MCU Boot User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">3.26. OTA User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+  <ul class="md-nav__list" data-md-scrollfix="">
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="eth-user-manual">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-eth-index--page-root"><span class="section-number">3.5. </span>ETH User Manual<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-eth-index--page-root" title="Link to this heading">¶</a></h1>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="mcu_mcallcdd_eth_0_introduction_en.html">3.5.1. Introduction</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_0_introduction_en.html#scope">3.5.1.1. Scope</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_0_introduction_en.html#abbreviations">3.5.1.2. Abbreviations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_0_introduction_en.html#references">3.5.1.3. References</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mcu_mcallcdd_eth_1_overview_en.html">3.5.2. Overview</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_1_overview_en.html#assumptions-and-limitations">3.5.2.1. Assumptions and Limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_1_overview_en.html#dependencies">3.5.2.2. Dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_1_overview_en.html#file-structure">3.5.2.3. File Structure</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_1_overview_en.html#file-list">3.5.2.3.1. File List</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_1_overview_en.html#file-relationship-diagram">3.5.2.3.2. File Relationship Diagram</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_1_overview_en.html#description">3.5.2.4. Description</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html">3.5.3. Configuration Description</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#configuration-concept">3.5.3.1. Configuration Concept</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#configuration-classes">3.5.3.1.1. Configuration Classes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#variant">3.5.3.1.2. Variant</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#version-parameters">3.5.3.2. Version Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#eb-tresos-configurations">3.5.3.3. EB Tresos Configurations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethgeneral">3.5.3.3.1. Container: EthGeneral</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethdeverrordetect">3.5.3.3.1.1. Parameter: EthDevErrorDetect</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethgetdropcountapi">3.5.3.3.1.2. Parameter: EthGetDropCountApi</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethgettxstatsapi">3.5.3.3.1.3. Parameter: EthGetTxStatsApi</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethgetrxstatsapi">3.5.3.3.1.4. Parameter: EthGetRxStatsApi</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethgettxerrorcountervaluesapi">3.5.3.3.1.5. Parameter: EthGetTxErrorCounterValuesApi</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethglobaltimesupport">3.5.3.3.1.6. Parameter: EthGlobalTimeSupport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethversioninfoapi">3.5.3.3.1.7. Parameter: EthVersionInfoApi</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethindex">3.5.3.3.1.8. Parameter: EthIndex</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethmainfunctionperiod">3.5.3.3.1.9. Parameter: EthMainFunctionPeriod</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethmaxctrlssupported">3.5.3.3.1.10. Parameter: EthMaxCtrlsSupported</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethecucpartitionref">3.5.3.3.1.11. Parameter: EthEcucPartitionRef</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrloffloading">3.5.3.3.2. Container: EthCtrlOffloading</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlenableoffloadchecksumicmp">3.5.3.3.2.1. Parameter: EthCtrlEnableOffloadChecksumICMP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlenableoffloadchecksumipv4">3.5.3.3.2.2. Parameter: EthCtrlEnableOffloadChecksumIPv4</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlenableoffloadchecksumtcp">3.5.3.3.2.3. Parameter: EthCtrlEnableOffloadChecksumTCP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlenableoffloadchecksumudp">3.5.3.3.2.4. Parameter: EthCtrlEnableOffloadChecksumUDP</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethgeneralvendorspecific">3.5.3.3.3. Container: EthGeneralVendorSpecific</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethdisabledemeventdetect">3.5.3.3.3.1. Parameter: EthDisableDemEventDetect</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethenableusermodesupport">3.5.3.3.3.2. Parameter: EthEnableUserModeSupport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethmulticoresupport">3.5.3.3.3.3. Parameter: EthMulticoreSupport</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethupdatephysaddrfilterapi">3.5.3.3.3.4. Parameter: EthUpdatePhysAddrFilterApi</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethconfigset">3.5.3.3.4. Container: EthConfigSet</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlconfig">3.5.3.3.5. Container: EthCtrlConfig</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlenablemii">3.5.3.3.5.1. Parameter: EthCtrlEnableMii</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlenablemmd">3.5.3.3.5.2. Parameter: EthCtrlEnableMmd</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlenablerxinterrupt">3.5.3.3.5.3. Parameter: EthCtrlEnableRxInterrupt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlenabletxinterrupt">3.5.3.3.5.4. Parameter: EthCtrlEnableTxInterrupt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlidx">3.5.3.3.5.5. Parameter: EthCtrlIdx</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlmaclayertype">3.5.3.3.5.6. Parameter: EthCtrlMacLayerType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlmaclayersubtype">3.5.3.3.5.7. Parameter: EthCtrlMacLayerSubType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlmaclayerspeed">3.5.3.3.5.8. Parameter: EthCtrlMacLayerSpeed</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlphyaddress">3.5.3.3.5.9. Parameter: EthCtrlPhyAddress</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#reference-ethctrlecucpartitionref">3.5.3.3.5.10. Reference: EthCtrlEcucPartitionRef</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlvendorspecific">3.5.3.3.6. Container: EthCtrlVendorSpecific</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlconfiggeneral">3.5.3.3.7. Container: EthCtrlConfigGeneral</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethduplexmode">3.5.3.3.7.1. Parameter: EthDuplexMode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethtimestamprequiredaccuracy">3.5.3.3.7.2. Parameter: EthTimeStampRequiredAccuracy</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethppsinterval">3.5.3.3.7.3. Parameter: EthPpsInterval</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethppswidth">3.5.3.3.7.4. Parameter: EthPpsWidth</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlconfigmac">3.5.3.3.8. Container: EthCtrlConfigMac</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-mac-config-crc-stripping">3.5.3.3.8.1. Parameter: MAC_CONFIG_CRC_STRIPPING</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-mac-config-auto-pad">3.5.3.3.8.2. Parameter: MAC_CONFIG_AUTO_PAD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-mac-config-jumbo-pkt-en">3.5.3.3.8.3. Parameter: MAC_CONFIG_JUMBO_PKT_EN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-mac-config-loopback">3.5.3.3.8.4. Parameter: MAC_CONFIG_LOOPBACK</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-mac-config-enable-crs-fd">3.5.3.3.8.5. Parameter: MAC_CONFIG_ENABLE_CRS_FD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-mac-config-disable-receive-own-hd">3.5.3.3.8.6. Parameter: MAC_CONFIG_DISABLE_RECEIVE_OWN_HD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-mac-config-disable-crs-hd">3.5.3.3.8.7. Parameter: MAC_CONFIG_DISABLE_CRS_HD</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-mac-config-disable-retry">3.5.3.3.8.8. Parameter: MAC_CONFIG_DISABLE_RETRY</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-mac-config-deferral-check-hd">3.5.3.3.8.9. Parameter: MAC_CONFIG_DEFERRAL_CHECK_HD</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlconfigpacketfilter">3.5.3.3.9. Container: EthCtrlConfigPacketFilter</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-pkt-filter-recv-all">3.5.3.3.9.1. Parameter: PKT_FILTER_RECV_ALL</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-pkt-filter-hash-or-perfect-filter">3.5.3.3.9.2. Parameter: PKT_FILTER_HASH_OR_PERFECT_FILTER</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-pkt-filter-block-control-pkts">3.5.3.3.9.3. Parameter: PKT_FILTER_BLOCK_CONTROL_PKTS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-pkt-filter-block-pause-pkts">3.5.3.3.9.4. Parameter: PKT_FILTER_BLOCK_PAUSE_PKTS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-pkt-filter-pass-all-control-pkts">3.5.3.3.9.5. Parameter: PKT_FILTER_PASS_ALL_CONTROL_PKTS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-pkt-filter-pass-control-pkts-addr-match">3.5.3.3.9.6. Parameter: PKT_FILTER_PASS_CONTROL_PKTS_ADDR_MATCH</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-pkt-filter-disable-broadcast">3.5.3.3.9.7. Parameter: PKT_FILTER_DISABLE_BROADCAST</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-pkt-filter-pass-all-multicast">3.5.3.3.9.8. Parameter: PKT_FILTER_PASS_ALL_MULTICAST</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-pkt-filter-dst-addr-inv-filter-en">3.5.3.3.9.9. Parameter: PKT_FILTER_DST_ADDR_INV_FILTER_EN</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-pkt-filter-hash-multicast">3.5.3.3.9.10. Parameter: PKT_FILTER_HASH_MULTICAST</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-pkt-filter-hash-unicast">3.5.3.3.9.11. Parameter: PKT_FILTER_HASH_UNICAST</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-pkt-filter-promiscuous-mode">3.5.3.3.9.12. Parameter: PKT_FILTER_PROMISCUOUS_MODE</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlconfigegress">3.5.3.3.10. Container: EthCtrlConfigEgress</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#reference-ethctrlconfigegresslastschedulerref">3.5.3.3.10.1. Reference: EthCtrlConfigEgressLastSchedulerRef</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlconfigegressfifo">3.5.3.3.11. Container: EthCtrlConfigEgressFifo</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlconfigegressfifobuflenbyte">3.5.3.3.11.1. Parameter: EthCtrlConfigEgressFifoBufLenByte</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlconfigegressfifobuftotal">3.5.3.3.11.2. Parameter: EthCtrlConfigEgressFifoBufTotal</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlconfigegressfifoidx">3.5.3.3.11.3. Parameter: EthCtrlConfigEgressFifoIdx</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlconfigegressfifocallback">3.5.3.3.11.4. Parameter: EthCtrlConfigEgressFifoCallback</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlconfigegressfifopriorityassignment">3.5.3.3.11.5. Parameter: EthCtrlConfigEgressFifoPriorityAssignment</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlconfigscheduler">3.5.3.3.12. Container: EthCtrlConfigScheduler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlconfigschedulerpredecessor">3.5.3.3.13. Container: EthCtrlConfigSchedulerPredecessor</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlconfigschedulerpredecessororder">3.5.3.3.13.1. Parameter: EthCtrlConfigSchedulerPredecessorOrder</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#reference-ethctrlconfigschedulerpredecessorref">3.5.3.3.13.2. Reference: EthCtrlConfigSchedulerPredecessorRef</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlconfigschedulerpredecessorvendorspecific">3.5.3.3.14. Container: EthCtrlConfigSchedulerPredecessorVendorSpecific</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethqueuebandwidth">3.5.3.3.14.1. Parameter: EthQueueBandwidth</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlconfigschedulervendorspecific">3.5.3.3.15. Container: EthCtrlConfigSchedulerVendorSpecific</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethtxscheduleralgorithm">3.5.3.3.15.1. Parameter: EthTxSchedulerAlgorithm</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethtotalpacketspercycle">3.5.3.3.15.2. Parameter: EthTotalPacketsPerCycle</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethtotalquantumpercycle">3.5.3.3.15.3. Parameter: EthTotalQuantumPerCycle</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlconfigshaper">3.5.3.3.16. Container: EthCtrlConfigShaper</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlconfigshaperidleslope">3.5.3.3.16.1. Parameter: EthCtrlConfigShaperIdleSlope</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#reference-ethctrlconfigshaperpredecessorfiforef">3.5.3.3.16.2. Reference: EthCtrlConfigShaperPredecessorFifoRef</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlconfigshapervendorspecific">3.5.3.3.17. Container: EthCtrlConfigShaperVendorSpecific</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlconfighicredit">3.5.3.3.17.1. Parameter: EthCtrlConfigHiCredit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlconfiglocredit">3.5.3.3.17.2. Parameter: EthCtrlConfigLoCredit</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlconfigtimeawareshaper">3.5.3.3.18. Container: EthCtrlConfigTimeAwareShaper</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethgateconfigbasetimeinsecond">3.5.3.3.18.1. Parameter: EthGateConfigBaseTimeInSecond</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethgateconfigbasetimeinnanosecond">3.5.3.3.18.2. Parameter: EthGateConfigBaseTimeInNanoSecond</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethgateconfigcycletime">3.5.3.3.18.3. Parameter: EthGateConfigCycleTime</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethgateconfigextendtime">3.5.3.3.18.4. Parameter: EthGateConfigExtendTime</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlenablepreemtion">3.5.3.3.18.5. Parameter: EthCtrlEnablePreemtion</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethreleaseadvancetime">3.5.3.3.18.6. Parameter: EthReleaseAdvanceTime</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethholdadvancetime">3.5.3.3.18.7. Parameter: EthHoldAdvanceTime</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethgatecontrollist">3.5.3.3.19. Container: EthGateControlList</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlconfiginterval">3.5.3.3.19.1. Parameter: EthCtrlConfigInterval</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethgatecontrolfifo">3.5.3.3.20. Container: EthGateControlFifo</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlconfiggatestatus">3.5.3.3.20.1. Parameter: EthCtrlConfigGateStatus</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#reference-ethctrlconfigfiforef">3.5.3.3.20.2. Reference: EthCtrlConfigFifoRef</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethpreemptionclassification">3.5.3.3.21. Container: EthPreemptionClassification</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlconfigpreemptionclassification">3.5.3.3.21.1. Parameter: EthCtrlConfigPreemptionClassification</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#reference-ethpreemptionfiforef">3.5.3.3.21.2. Reference: EthPreemptionFifoRef</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlconfigingress">3.5.3.3.22. Container: EthCtrlConfigIngress</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethctrlconfigingressfifo">3.5.3.3.23. Container: EthCtrlConfigIngressFifo</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlconfigingressfifobuflenbyte">3.5.3.3.23.1. Parameter: EthCtrlConfigIngressFifoBufLenByte</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlconfigingressfifobuftotal">3.5.3.3.23.2. Parameter: EthCtrlConfigIngressFifoBufTotal</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlconfigingressfifoidx">3.5.3.3.23.3. Parameter: EthCtrlConfigIngressFifoIdx</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlconfigingressfifocallback">3.5.3.3.23.4. Parameter: EthCtrlConfigIngressFifoCallback</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#parameter-ethctrlconfigingressfifopriorityassignment">3.5.3.3.23.5. Parameter: EthCtrlConfigIngressFifoPriorityAssignment</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-ethdemeventparameterrefs">3.5.3.3.24. Container: EthDemEventParameterRefs</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#reference-eth-e-access">3.5.3.3.24.1. Reference: ETH_E_ACCESS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#reference-eth-e-rx-frames-lost">3.5.3.3.24.2. Reference: ETH_E_RX_FRAMES_LOST</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#reference-eth-e-crc">3.5.3.3.24.3. Reference: ETH_E_CRC</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#reference-eth-e-undersizeframe">3.5.3.3.24.4. Reference: ETH_E_UNDERSIZEFRAME</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#reference-eth-e-oversizeframe">3.5.3.3.24.5. Reference: ETH_E_OVERSIZEFRAME</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#reference-eth-e-alignment">3.5.3.3.24.6. Reference: ETH_E_ALIGNMENT</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#reference-eth-e-singlecollision">3.5.3.3.24.7. Reference: ETH_E_SINGLECOLLISION</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#reference-eth-e-multiplecollision">3.5.3.3.24.8. Reference: ETH_E_MULTIPLECOLLISION</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#reference-eth-e-latecollision">3.5.3.3.24.9. Reference: ETH_E_LATECOLLISION</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#container-commonpublishedinformation">3.5.3.3.25. Container: CommonPublishedInformation</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#ar-release-major-version">3.5.3.3.25.1. Ar Release Major Version</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#ar-release-minor-version">3.5.3.3.25.2. Ar Release Minor Version</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#ar-release-revision-version">3.5.3.3.25.3. Ar Release Revision Version</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#vendor-id">3.5.3.3.25.4. Vendor Id</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#module-id">3.5.3.3.25.5. Module Id</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#sw-major-version">3.5.3.3.25.6. Sw Major Version</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#sw-minor-version">3.5.3.3.25.7. Sw Minor Version</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_2_configuration_en.html#sw-patch-version">3.5.3.3.25.8. Sw Patch Version</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html">3.5.4. API</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#types">3.5.4.1. Types</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#imported-types">3.5.4.1.1. Imported Types</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#type-definitions">3.5.4.1.2. Type Definitions</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-configtype">3.5.4.1.2.1. Eth_ConfigType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-modetype">3.5.4.1.2.2. Eth_ModeType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-statetype">3.5.4.1.2.3. Eth_StateType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-frametype">3.5.4.1.2.4. Eth_FrameType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-datatype">3.5.4.1.2.5. Eth_DataType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-bufidxtype">3.5.4.1.2.6. Eth_BufIdxType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-rxstatustype">3.5.4.1.2.7. Eth_RxStatusType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-filteractiontype">3.5.4.1.2.8. Eth_FilterActionType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-timestampqualtype">3.5.4.1.2.9. Eth_TimeStampQualType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-timestamptype">3.5.4.1.2.10. Eth_TimeStampType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-timeintdifftype">3.5.4.1.2.11. Eth_TimeIntDiffType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-rateratiotype">3.5.4.1.2.12. Eth_RateRatioType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-macvlantype">3.5.4.1.2.13. Eth_MacVlanType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-countertype">3.5.4.1.2.14. Eth_CounterType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-rxstatstype">3.5.4.1.2.15. Eth_RxStatsType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-txstatstype">3.5.4.1.2.16. Eth_TxStatsType</a></li>
+<li class="toctree-l4"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-txerrorcountervaluestype">3.5.4.1.2.17. Eth_TxErrorCounterValuesType</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#function-definitions">3.5.4.2. Function Definitions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-init">3.5.4.2.1. Eth_Init</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-setcontrollermode">3.5.4.2.2. Eth_SetControllerMode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-getcontrollermode">3.5.4.2.3. Eth_GetControllerMode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-getphysaddr">3.5.4.2.4. Eth_GetPhysAddr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-setphysaddr">3.5.4.2.5. Eth_SetPhysAddr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-updatephysaddrfilter">3.5.4.2.6. Eth_UpdatePhysAddrFilter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-writemii">3.5.4.2.7. Eth_WriteMii</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-readmii">3.5.4.2.8. Eth_ReadMii</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-writemmd">3.5.4.2.9. Eth_WriteMmd</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-readmmd">3.5.4.2.10. Eth_ReadMmd</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-getcountervalues">3.5.4.2.11. Eth_GetCounterValues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-getrxstats">3.5.4.2.12. Eth_GetRxStats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-gettxstats">3.5.4.2.13. Eth_GetTxStats</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-gettxerrorcountervalues">3.5.4.2.14. Eth_GetTxErrorCounterValues</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-getcurrenttime">3.5.4.2.15. Eth_GetCurrentTime</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-enableegresstimestamp">3.5.4.2.16. Eth_EnableEgressTimeStamp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-getegresstimestamp">3.5.4.2.17. Eth_GetEgressTimeStamp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-getingresstimestamp">3.5.4.2.18. Eth_GetIngressTimeStamp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-providetxbuffer">3.5.4.2.19. Eth_ProvideTxBuffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-transmit">3.5.4.2.20. Eth_Transmit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-receive">3.5.4.2.21. Eth_Receive</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-txconfirmation">3.5.4.2.22. Eth_TxConfirmation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-getversioninfo">3.5.4.2.23. Eth_GetVersionInfo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-txtimeawareshaperinit">3.5.4.2.24. Eth_TxTimeAwareShaperInit</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-enablesnapshot">3.5.4.2.25. Eth_EnableSnapshot</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-getsnapshottime">3.5.4.2.26. Eth_GetSnapshotTime</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#callback-notifications">3.5.4.3. Callback Notifications</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-rxirqcallback">3.5.4.3.1. Eth_RxIrqCallback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#eth-txirqcallback">3.5.4.3.2. Eth_TxIrqCallback</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#scheduling-functions">3.5.4.4. Scheduling Functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#exclusive-zones">3.5.4.5. Exclusive Zones</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#error-classification">3.5.4.6. Error Classification</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#error-classification-for-dets">3.5.4.6.1. Error Classification for DETs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_3_api_en.html#error-classification-for-dems">3.5.4.6.2. Error Classification for DEMs</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html">3.5.5. Integration Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#configurations">3.5.5.1. Configurations</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#example-ethgeneral">3.5.5.1.1. Example: EthGeneral</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#example-ethctrlconfig">3.5.5.1.2. Example: EthCtrlConfig</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#example-ethctrlconfigegressfifo">3.5.5.1.3. Example: EthCtrlConfigEgressFifo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#example-ethctrlvendorspecific">3.5.5.1.4. Example: EthCtrlVendorSpecific</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#example-ethctrlconfigshaper">3.5.5.1.5. Example: EthCtrlConfigShaper</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#example-ethctrlconfigtimeawareshaper">3.5.5.1.6. Example: EthCtrlConfigTimeAwareShaper</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#initialization-and-scheduling">3.5.5.2. Initialization and Scheduling</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#sequence">3.5.5.3. Sequence</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#communication-initialization">3.5.5.3.1. Communication Initialization</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#data-transmission-in-polling-mode">3.5.5.3.2. Data Transmission in Polling Mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#data-transmission-in-interrupt-mode">3.5.5.3.3. Data Transmission in Interrupt Mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#data-reception-in-polling-mode">3.5.5.3.4. Data Reception in Polling Mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#data-reception-in-interrupt-mode">3.5.5.3.5. Data Reception in Interrupt Mode</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#memmap">3.5.5.4. Memmap</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#irq">3.5.5.5. IRQ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#multicore-support">3.5.5.6. Multicore Support</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#id1">3.5.5.6.1. Example: EthGeneral</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#example-ethecucpartitionref">3.5.5.6.2. Example: EthEcucPartitionRef</a></li>
+<li class="toctree-l3"><a class="reference internal" href="mcu_mcallcdd_eth_4_integration_en.html#id2">3.5.5.6.3. Example: EthCtrlConfig</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="../dio/mcu_mcallcdd_dio_4_integration_en.html" title="3.4.5. Integration Guide"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.4.5. </span>Integration Guide </span>
+              </div>
+            </a>
+          
+          
+            <a href="mcu_mcallcdd_eth_0_introduction_en.html" title="3.5.1. Introduction"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.5.1. </span>Introduction </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Mar 24, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+; Horizon Robotics
+; Copyright (C) 2024 Horizon Robotics Inc.
+; All rights reserved.
+; @file        sysdebug_part1.cmm
+; @brief
+; @details
+; @author      Base System
+; @date        2024-8-1
+; @version     SIGIE-RTL1.0
+
+RESet
+system.Option EnReset off
+SYStem.CONFIG APBAP1.Base DP:0x5C010000
+SYStem.CONFIG APBAP2.Base DP:0x5C020000
+SYStem.CONFIG APBAP3.Base DP:0x5C030000
+
+SYStem.CONFIG.DAPIRPOST 0
+SYStem.CONFIG.DAPIRPRE  8
+SYStem.CONFIG.DAPDRPRE  2
+SYStem.CONFIG.DAPDRPOST 0
+
+SYStem.Mode Prepare
+
+PER.Set.simple EDBG:0x41000004 %Long 0x50000000
+
+Data.Set APB3:0x20C15060 %Long 0x00000228
+Data.Set APB3:0x20C1506C %Long 0x1
+
+wait 1s
+
+Data.Set APB3:0x20C15060 %Long 0x00000128
+Data.Set APB3:0x20C1506C %Long 0x1
+
+wait 1s
+
+PRINT FORMAT.Hex(8,Data.Long(APB3:0x20C1505C)) FORMAT.Hex(8,Data.Long(APB3:0x20C15058)) FORMAT.Hex(8,Data.Long(APB3:0x20C15054)) FORMAT.Hex(8,Data.Long(APB3:0x20C15050))
+
+ENDDO

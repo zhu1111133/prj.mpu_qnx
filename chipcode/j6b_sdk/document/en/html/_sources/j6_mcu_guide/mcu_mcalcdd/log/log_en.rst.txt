@@ -1,0 +1,572 @@
+MCU Log System
+=====================================================================
+
+Log Instruction
+---------------------------------------------------------------------
+
+LogSync is used for printing logs with lower priority.
+
+	LogSync will output normally to the serial port in the debug image, but will stop serial port output in the release image, retaining only the function of transferring Acore.
+
+LogNotice is used for printing logs with higher priority.
+
+	LogNotice will be output to the serial port and transferred to Acore normally for both debug and release images.
+
+LogAsync is used for asynchronous printing.
+
+	LogAsync will output to the buffer normally in the debug image, but in the release image, it will stop writing to the buffer and only retain the function of transferring to Acore.
+
+BuildPath add Service/Log, Code add the header Log.h (under Service/Log/Common/inc) to call the LogSync, LogAsync and LogNotice interfaces.
+
+	The functions of serial port printing and Acore transfer are controlled by two macros, LOG_SEND_TO_UART and LOG_SEND_TO_ACORE, in Service/Log/Config/inc/Log_Cfg.h:
+
+.. code:: c
+
+	#define LOG_SEND_TO_ACORE  (STD_ON)
+	#ifdef MCU_RELEASE
+		#define LOG_SEND_TO_UART   (STD_OFF)    // LogSync and LogAsync print when the serial port path is closed, and necessary information will be temporarily opened through LogNotice to print.
+	#else
+		#define LOG_SEND_TO_UART   (STD_ON)     // LogSync LogAsync and LogNotice are always enabled when printing to the serial port path.
+	#endif
+
+
+Log Serial Port Printing
+---------------------------------------------------------------------
+
+The Horizon MCU keeps the `LOG_SEND_TO_UART` macro enabled by default in the Log interface.
+
+Log serial port output is implemented by calling the UART interface `Uart_SyncDataTrans`, ultimately sending data through the UART hardware's Transmit FIFO to the terminal.The maximum length of a single log entry is 256 bytes.
+
+.. attention::
+	Since all logs use the same UART hardware, race conditions may occur in multi-core, high-load scenarios, potentially causing log disorder or loss.
+
+1. **Synchronous printing (LogSync and LogNotice)**
+
+.. image:: media_en/LogSync.png
+	:align: center
+
+* Synchronous printing needs to meet the demand for high priority preemption, and the latest logs should be processed first.
+
+* **LogSync** immediately pushes the complete log to the FIFO, then releases the CPU. The UART hardware automatically outputs the log to the terminal.
+
+    Note: This meets log output requirements in normal low-load scenarios.
+
+* **LogNotice** behaves like LogSync in the first half —— pushing data to the FIFO, after that it continues to occupy the CPU and waits for the UART FIFO to empty.
+
+    Note: Some system performance may be sacrificed when waiting for the UART FIFO to empty, but timely output of critical information is ensured.
+
+2. **Asynchronous printing (LogAsync and Log_Output)**
+
+.. image:: media_en/LogAsync.png
+	:align: center
+
+* **LogAsync** stores logs to be printed in a buffer first. **Log_Output** is then called in a periodic task to sequentially output buffered logs to the serial port.
+
+* Since **Log_Output** is called in only one task without preemption, it can output each log completely in order until no new logs are stored.
+
+    Note: Asynchronous logging can be adapted to different load scenarios by adjusting buffer capacity and scheduling period. The Horizon default settings are buffer capacity=64 and scheduling period=10ms.
+
+
+Log Acore Transfer
+---------------------------------------------------------------------
+
+.. image:: media_en/Log_Acore.png
+	:align: center
+
+The log transfer function of the MCU is implemented by using a continuous area of the MCU SRAM as shared memory.
+
+In the above figure,
+
+1. MCU_LOG_ADDR is the starting address macro for the shared SRAM segment.
+
+2. MCU_LOG_SIZE is a macro representing the size of writable memory. Currently, the MCU log SRAM of Horizon is set to 6k Bytes.
+
+3. MCU_LOG_WRITE_INDEX_REG is an address macro that stores the total number of writes. Each time a write is added, the total number is determined by taking the remainder of the shared memory size to determine the address offset. It is also read by the Acore side to determine the write position index, write_index.
+
+4. The Acore side node maintains a read position index, read_index, internally, and reads memory following the changes in the write_index.
+
+
+MCU-side Log Writing
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The MCU-side logic is located in Service/Log/Common/src/Log_Acore.c.
+
+Log_Send_To_Acore continuously updates MCU_LOG_WRITE_INDEX_REG to record the current offset position of the log in the MCU SRAM. After filling 6K, it resets to position 0 and starts over:
+
+.. code:: c
+
+	# Pseudo-code describes the main logic
+	Std_ReturnType Log_Send_To_Acore(uint8 *Data, uint32 Num)
+	{
+		...
+
+		# Determine the starting write position
+		uint32 Pos = (*(volatile uint32 *)(MCU_LOG_WRITE_INDEX_REG)) % MCU_LOG_SIZE;
+
+		while (Remaining > 0U)
+		{
+			# Compare remaining buffer space with remaining write size, confirm writable data size
+			if (MCU_LOG_SIZE - Pos > Remaining)
+			{
+				WriteSize = Remaining;
+			}
+			else
+			{
+				WriteSize = MCU_LOG_SIZE - Pos;
+			}
+			# Calculate the write address
+			Ptr = (uint8 *)(MCU_LOG_ADDR + Pos);
+			# Copy data to the ring buffer
+			Log_Memcpy(Ptr, Data, WriteSize);
+			# Update the remaining write size
+			Remaining -= WriteSize;
+			# Update data pointer
+			Data += WriteSize;
+			# Update write index
+			Pos = (Pos + WriteSize) % MCU_LOG_SIZE;
+			# Update write index register data
+			*(volatile uint32 *)(MCU_LOG_WRITE_INDEX_REG) = *(volatile uint32 *)(MCU_LOG_WRITE_INDEX_REG) + WriteSize;
+		}
+		...
+
+		return E_OK;
+	}
+
+As the MCU Log transfer API to Acore, you only need to include the header file "Log_Acore.h". The API information is shown in the table below:
+
+Log_Send_To_Acore
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++-----------------+--------------------------+--------------------------+
+| **Service       |                          |                          |
+| Name**          | Log_Send_To_Acore        |                          |
++-----------------+--------------------------+--------------------------+
+| **Syntax**      | Std_ReturnType           |                          |
+|                 | Log_Send_To_Acore(       |                          |
+|                 | uint8 \*Data, uint32 Num |                          |
+|                 | )                        |                          |
++-----------------+--------------------------+--------------------------+
+| **Service       | 0x00                     |                          |
+| Id[hex]**       |                          |                          |
++-----------------+--------------------------+--------------------------+
+| **Source**      | Horizon specification    |                          |
++-----------------+--------------------------+--------------------------+
+|                 | Synchronous              |                          |
+| **Sync/Async**  |                          |                          |
++-----------------+--------------------------+--------------------------+
+|                 | No Reentrant             |                          |
+| **Reentrancy**  |                          |                          |
++-----------------+--------------------------+--------------------------+
+| **Parameters    | Data                     | Pointer of stored string |
+| (in):**         |                          |                          |
++-----------------+--------------------------+--------------------------+
+|                 | Num                      | Length of stored string  |
+|                 |                          |                          |
++-----------------+--------------------------+--------------------------+
+| **Parameters    | None                     |                          |
+| (inout)**       |                          |                          |
++-----------------+--------------------------+--------------------------+
+| **Parameters    | None                     |                          |
+| (out)**         |                          |                          |
++-----------------+--------------------------+--------------------------+
+| **Return        | Std_ReturnType           | E_OK: no error has been  |
+| value**         |                          | detected                 |
+|                 |                          |                          |
+|                 |                          | E_NOT_OK: aborted due to |
+|                 |                          | errors                   |
++-----------------+--------------------------+--------------------------+
+| **Description** | Store MCU Log message to Acore by shared sram       |
++-----------------+--------------------------+--------------------------+
+| **Available     | Log_Acore.h              |                          |
+| via**           |                          |                          |
++-----------------+--------------------------+--------------------------+
+
+Note:
+
+1.The default performance for Horizon's log transfer to Acore is a maximum of 6K Bytes/40ms. Exceeding this performance may result in logs being overwritten and discarded due to Acore's delayed retrieval.
+
+This performance metric also depends on the load on your Acore CPU. If the load is too high, causing delayed data retrieval by Acore, the actual performance may fall below this metric.
+
+Additionally, the API has a maximum limit of 4096 Bytes for each log transfer. Log data exceeding this size will be truncated to the first 4096 Bytes for transfer to Acore.
+
+2.This API does not provide atomicity protection internally.
+
+Providing atomicity protection would degrade the performance of this interface, affecting system real-time performance, which would be counterproductive. Therefore, Horizon does not provide atomic protection for log transfer to Acore by default.
+
+Therefore, when multiple tasks on the MCU call this API simultaneously, there may be issues such as disorder and truncation. If necessary, please implement locking outside the API (as shown in the Lock/Unlock example for illustration):
+
+.. code:: c
+
+	# ...
+	Lock();
+		LogSync( ... );
+	Unlock();
+	# ...
+	Lock();
+		Log_Send_To_Acore( ... );
+	Unlock();
+	# ...
+
+
+Acore Side Log Reading
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+
+The Acore side logic is located in the hardware/basesys-common/remoteproc/hobot_mcu_remoteproc.c file of the Acore driver code. On the board side, it is reflected through the sysfs node /sys/class/remoteproc/remoteproc0/log.
+
+
+Acore refreshes the MCU-side logs to the sysfs node by calling the hobot_log_show function:
+
+
+
+.. code:: c
+
+	# Pseudo-code describes the main logic
+	static int hobot_log_show(struct device *dev, struct device_attribute *attr,char *buf)
+	{
+		...
+
+		write_index = read_register(log_write_index_reg)
+
+		if write_index < log_size:
+			# Scenario 1: The index writes do not exceed the buffer size
+			if read_index > write_index:
+				read_index = 0  # Reset reading position
+			copy_data(buf, log_addr + read_index, write_index - read_index)
+			len += (write_index - read_index)
+
+		else:
+			# Situation 2: The write index has been cycled
+			if (write_index - read_index) < log_size:
+
+				# Scenario 2.1: Valid data does not cross rings
+				if (write_index / log_size) == (read_index / log_size):
+					copy_data(buf, log_addr + (read_index % log_size), write_index - read_index)
+					len += (write_index - read_index)
+
+				else:
+					# Scenario 2.2: Data needs to be copied twice across the ring
+					first_chunk = log_size - (read_index % log_size)
+					copy_data(buf, log_addr + (read_index % log_size), first_chunk)
+					len += first_chunk
+					
+					second_chunk = write_index % log_size
+					if second_chunk > 0:
+						copy_data(buf + first_chunk, log_addr, second_chunk)
+						len += second_chunk
+
+			else:
+				# Scenario 3: The buffer is full and requires special handling
+				first_chunk = log_size - (write_index % log_size)
+				copy_data(buf, log_addr + (write_index % log_size), first_chunk)
+				len += first_chunk
+
+				second_chunk = write_index % log_size
+				if second_chunk > 0:
+					copy_data(buf + first_chunk, log_addr, second_chunk)
+					len += second_chunk
+
+		set_read_index_by_pid(pdata, current->pid, write_index);
+
+		...
+
+		# Return the number of bytes read
+		return (int)len;
+	}
+
+
+
+To adjust the cycle for reading the log node, you can modify the usleep duration in the hbre/hbutils/log/hrut_remoteproc_log.c.
+
+However, changing this parameter will impact the CPU usage and also affect the retrieval cycle for other inter-core communication log services (such as bl31/vdsp/bpu):
+
+.. code:: c
+
+	# Pseudo-code describes the main logic
+	int32_t main(int32_t argc, char *argv[]) {
+
+		# Initialize signal handling
+		init_signal();
+
+		# Open log input file
+		g_in_fd = open(g_nodename, O_RDONLY);
+		if (g_in_fd < 0) {
+			printf("ERR: open %s error %d\n", g_nodename, g_in_fd);
+			return g_in_fd;
+		}
+
+		while (1) {
+			# Sleep time, control the log node reading cycle
+			usleep(40000);
+
+			# Reset the count
+			write_count = 0;
+
+			# Reset the file pointer
+			lseek(g_in_fd, 0, SEEK_SET);
+
+			# Obtain log information
+			read_count = read(g_in_fd, read_log, READ_LOG_LEN);
+			if (read_count < 0) {
+				printf("ERR: read log %d\n", read_count);
+				close(g_in_fd);
+				return read_count;
+			}
+
+			# Process log information
+			for (int32_t i = 0; i < read_count; i++) {
+				if (read_log[i] != '\0') {
+					write_log[write_count++] = read_log[i];
+				}
+			}
+
+			# Transfer log data
+			ret = (int32_t)write(g_out_fd, write_log, (uint64_t)write_count);
+			if (ret < 0) {
+				printf("ERR: output to %s %d\n", g_output_filename, ret);
+			}
+		}
+	}
+
+
+
+Log store to FLASH
+---------------------------------------------------------------------
+
+.. _Log Storage:
+
+.. attention::
+
+    This feature serves as a sample for users' reference only.
+    Users can modify the reference code according to their own needs to achieve deeply customized functionalities.
+
+
+Function code path:
+
+- Service/LogStorage
+
+Users can activate functions through a macro defined in:
+
+- Service/Log/Config/inc/Log_Cfg.h
+
+macro (off by default):
+
+.. code:: bash
+
+	#define LOG_SEND_TO_FLASH  (STD_OFF)
+
+
+Layout of logs within the FLASH partition
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media_en/Log_FlashPartitionScheme.png
+    :align: center
+
+Configuration description
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Main configuration macros:
+
+1. The starting address of the FLASH where logs are stored
+(bound to the MCU_LOG_FLASH_ID macro).
+
+
+.. code:: bash
+
+	#define MCU_LOG_FLASH_START_ADDR        (0x00FA0000U)
+
+
+2. The size of the FLASH partition space for storing logs
+(FLASH erasing requires 32K alignment, reading and writing require 8-byte alignment, and Horizon defaults to 64K space).
+
+.. code:: bash
+
+	#define MCU_LOG_FLASH_SIZE              (2U * 32U * 1024U)
+
+3. The number of logs that can be stored in a FLASH partition
+(By default, Horizon retrieves the most recent 6KB of logs from the SRAM buffer in a single operation; a 64KB space is suitable for 10 such retrievals).
+
+.. code:: bash
+
+	#define MCU_LOG_FLASH_SEG_NUM           (10U)
+
+4. The partition ID parameter required by the FLASH driver interface
+(Users can freely configure partitions on the Flash to store logs; by default, Horizon stores them in the test partition).
+
+.. code:: bash
+
+	#define MCU_LOG_FLASH_ID                (MemAccConf_MemAccAddressAreaConfiguration_MemAccTest)
+
+
+User instructions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. Erase the partition to store log data.
+
+.. code:: c
+
+	# Pseudocode demonstrates the main logic.
+	void Log_Clear_On_Flash(void)
+	{
+		...
+		# Get partition head information.
+		RetVal = Log_GetFlashPartitionHeader(&PartHeader);
+		...
+		# Check partition head information.
+		LogFlashState = Log_CheckFlashPartitionHeader(PartHeader);
+
+		# Users can adjust the post-processing actions for the inspection results on their own.
+		switch (LogFlashState)
+		{
+			# Erase repeatedly, do not execute erase.
+			case LOG_FLASH_PART_ERASED:
+				PartHeader.HeaderUnit.HistoryErasedNum = 1U;
+				PartHeader.HeaderUnit.HistoryTotalSegmentNum = 0U;
+				break;
+
+			# The partition typically contains a certain amount of log data; Horizon automatically fulfills the erasure requirements and updates the historical data.
+			case LOG_FLASH_NO_FAULT:
+				PartHeader.HeaderUnit.HistoryErasedNum++;
+				for(i = 0; PartHeader.FlagUnit[i].LogSequenceId == i; i++)
+				{
+					PartHeader.HeaderUnit.HistoryTotalSegmentNum++;
+				}
+				RetVal = Log_EraseFlash(MCU_LOG_FLASH_START_ADDR, MCU_LOG_FLASH_SIZE);
+				...
+				break;
+
+			# In other cases (typically data anomalies), perform an erasure action to reset historical data.
+			default:
+				PartHeader.HeaderUnit.HistoryErasedNum = 1U;
+				PartHeader.HeaderUnit.HistoryTotalSegmentNum = 0U;
+				RetVal = Log_EraseFlash(MCU_LOG_FLASH_START_ADDR, MCU_LOG_FLASH_SIZE);
+				...
+				break;
+		}
+		...
+		# After erasure, header unit information is supplemented to the partition header.
+		# When triggering log records in actual scenarios, the partition location is anchored based on the header information.
+		Log_WritePartitionHeaderUnit(PartHeader);
+		...
+	}
+
+2. After parsing the partition header information, write a new log segment at the corresponding position.
+
+.. code:: c
+
+	# Pseudocode demonstrates the main logic.
+	void Log_Save_To_Flash(uint32 LogSize)
+	{
+		...
+		# Get partition head information.
+		RetVal = Log_GetFlashPartitionHeader(&PartHeader);
+		...
+		# Check partition head information.
+		LogFlashState = Log_CheckFlashPartitionHeader(PartHeader);
+
+		# Users can adjust the post-processing actions for the inspection results on their own.
+		switch (LogFlashState)
+		{
+			# The following three types of data anomalies are reported as errors, and Horizon does not handle them by default.
+			# Users can design their own actions to handle them (such as erasure).
+			case LOG_FLASH_DIRTY_DATA:
+				LogNotice("Dirty data in log flash segment\r\n");
+				break;
+			case LOG_FLASH_WRONG_ADDR:
+				LogNotice("Wrong address value in log flash segment\r\n");
+				break;
+			case LOG_FLASH_WRONG_SIZE:
+				LogNotice("Wrong leftsize value in log flash segment\r\n");
+				break;
+
+			# Reported when Log stores has reached the upper limit, and Horizon does not handle it by default.
+			# Users can design their own actions to handle them (such as erasure).
+			case LOG_FLASH_SPACE_FULL:
+				LogNotice("Full data in log flash space\r\n");
+				break;
+
+			# Write Log, FlagUnit in parttion head first, then Log segment.
+			default:
+				// write partition flag unit & log
+				Log_WritePartitionHeaderNextFlagUnit(LastLogHeader);
+				Log_WriteNextLogSegment(LastLogHeader, LogSize);
+				LogNotice("Log save done\r\n");
+				break;
+		}
+	}
+
+1. After parsing the partition header information, obtain the logs corresponding to the log segment
+
+.. code:: c
+
+	# Pseudocode demonstrates the main logic.
+	void Log_Get_From_Flash(uint32 Sequence, uint32 LogSize, uint8 *dstAddr)
+	{
+		...
+		# According to the sequence, obtain the segment header information of the corresponding log in the partition.
+		# Horizon's default sequence ranges from 0 to 9, with a total of 10 log segments.
+		RetVal = Log_GetSpecifiedFlashSegmentHeader(Sequence, &templogSeghead);
+
+		...
+		# The next segment header pointed by the current segment header has returned to the starting address, indicating that the current segment header is invalid.
+		if (templogSeghead.NextSegHeaderAddr == (MCU_LOG_FLASH_START_ADDR + MCU_LOG_FLASH_PART_HEADER_LEN))
+		{
+			LogNotice("Null flash segment header!\r\n");
+			return;
+		}
+
+		# Read the actual log content after the header offset.
+		Log_ReadFlash(templogSeghead.CurrentSegHeaderAddr + MCU_LOG_FLASH_SEG_HEADER_LEN, dstAddr, LogSize);
+	}
+
+Integrated instructions for log storage
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Integration reference code path:
+
+
+- Target/Target_J6B/Target-hobot/target/HorizonLogStore.h
+- Target/Target_J6B/Target-hobot/target/HorizonLogStore.c
+
+
+.. attention::
+
+    The function of log store to FLASH requires the integration of the relevant CustomHandle interface from the Safety module.
+
+    When the kernel fails to start, it will generally be reported to Safety's corresponding CustomHandle function, then triggering a restart.
+
+    After enabling the log storage function, logs will be stored before the restart.
+
+
+1. When the CustomHandle find that the ACORE side fails to start until the kernel runs, it will set the log storage flag:
+
+.. code:: c
+
+	if (LoadImage_CheckAcoreBootFailed())
+	{
+		Log_TriggerLogStoreBySafety(MappedModuleId, MappedEventId, EventState, Payload, PayLoadLen);
+	}
+
+2. When the MCU detects the log storage flag been set in periodically task, then trigger a restart after log stored.
+
+.. code:: c
+
+	void CustomSaveLogAndReset(void)
+	{
+		if(LogToFlashInfo.NeedLogToFlash == (boolean)TRUE)
+		{
+			LogSync("Log save flash start\r\n");
+			Log_Save_To_Flash(MCU_LOG_FLASH_SEG_SIZE);
+			LogNotice("Log save flash end\r\n");
+			Safety_MainBootSpecialCfTriggerReset(LogToFlashInfo.LogToFlash_MappedModuleId,
+												 LogToFlashInfo.LogToFlash_MappedEventId,
+												 LogToFlashInfo.LogToFlash_EventState,
+												 LogToFlashInfo.LogToFlash_Payload,
+												 LogToFlashInfo.LogToFlash_PayLoadLen);
+			Safety_PutMappedInfoIntoFifo(LogToFlashInfo.LogToFlash_MappedModuleId,
+										 LogToFlashInfo.LogToFlash_MappedEventId,
+										 LogToFlashInfo.LogToFlash_EventState);
+			LogToFlashInfo.NeedLogToFlash = (boolean)FALSE;
+		}
+	}
+

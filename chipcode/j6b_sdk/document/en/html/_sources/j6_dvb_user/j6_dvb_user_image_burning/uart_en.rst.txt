@@ -1,0 +1,119 @@
+UART
+-------
+
+When the board cannot start up normally, it can be booted to U-Boot using UART and then required images can be burned using fastboot.
+
+Preparing For Burning
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. Set the DIP switch on the board to UART boot mode, baud rate 921600, see the :doc:`Quick Deployment Guide <../j6_dvb_user_quick_start_en>` for details.
+
+2. Download and extract the release package.
+
+3. Locate the `xmodem_tools` directory, which contains the following UART download-related files:
+
+.. code:: shell
+
+   xmodem_sbl_boot.py                # XMODEM download script
+   j6b_sbl_xmodem_config.json        # Download configuration file (default)
+   j6b_secure_xmodem_config.json     # Download configuration file for (Secure)pre-OHP versions
+   j6b_secure_ohp_xmodem_config.json # Download configuration file for (Secure)OHP version
+
+This tool can print UART output logs while performing automatic downloads, and is compatible with both Linux and Windows platforms.
+
+Built-in Script Help
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: shell
+
+   python3 xmodem_sbl_boot.py -h
+
+   usage: xmodem_sbl_boot.py [-h] [-m MCU_IMG_NAME] [-c CONFIG_FILE] -mp MCU_UART_PORT -ap
+                          ACORE_UART_PORT [-ml MCU_LOG_PATH] [-al ACORE_LOG_PATH]
+                          [-bp BASE_DIR_PATH] [-dm DOWNLOAD_MODE] [-mt MCU_TEST_TIME]
+                          [-se] [-pr]
+
+   XMODEM SBL loader
+
+   options:
+   -h, --help            show this help message and exit
+   -m MCU_IMG_NAME, --mcu_img_name MCU_IMG_NAME
+                           mcu img name used, if not, it will use the config file.
+   -c CONFIG_FILE, --config_file CONFIG_FILE
+                           config file used, default is j6b_sbl_xmodem_config.json
+   -mp MCU_UART_PORT, --mcu_uart_port MCU_UART_PORT
+                           mcu uart port
+   -ap ACORE_UART_PORT, --acore_uart_port ACORE_UART_PORT
+                           acore uart port
+   -ml MCU_LOG_PATH, --mcu_log_path MCU_LOG_PATH
+                           mcu log storage path
+   -al ACORE_LOG_PATH, --acore_log_path ACORE_LOG_PATH
+                           acore log storage path
+   -bp BASE_DIR_PATH, --base_dir_path BASE_DIR_PATH
+                           image files base path
+   -dm DOWNLOAD_MODE, --download_mode DOWNLOAD_MODE
+                           download mode: kernel/uboot/mcu_only, default is kernel
+   -mt MCU_TEST_TIME, --mcu_test_time MCU_TEST_TIME
+                           mcu test time, if not, it will use the config file
+   -se, --security_mode  if use secure mode
+   -pr, --log_to_screen  if print log to screen when downloading
+
+Programming Blank Boards (ACORE Boots To UBOOT For FLASH Image Programming)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: shell
+
+   # J6B-EVM BASE(no-secure)
+   python3 xmodem_sbl_boot.py -mp <mcu uart port> -ap <acore uart port> -dm uboot -m J6B_MCU_EVM_ONEBOX_V1.0.bin -c j6b_sbl_xmodem_config.json
+   # J6B-EVM BASE(secure)
+   python3 xmodem_sbl_boot.py -mp <mcu uart port> -ap <acore uart port> -dm uboot -m MCU_J6B_EVM_ONEBOX_V1.0.img -c j6b_secure_xmodem_config.json -se
+   # J6B-EVM PLUS(no-secure)
+   python3 xmodem_sbl_boot.py -mp <mcu uart port> -ap <acore uart port> -dm uboot -m J6B_MCU_EVM_PLUS_V1.0.bin -c j6b_sbl_xmodem_config.json
+   # J6B-EVM PLUS(secure)
+   python3 xmodem_sbl_boot.py -mp <mcu uart port> -ap <acore uart port> -dm uboot -m MCU_J6B_EVM_PLUS_V1.0.img -c j6b_secure_xmodem_config.json -se
+
+Usage Examples
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1) Flashing a non-secure onebox board without printing boot logs:
+
+.. code:: shell
+
+   python3 xmodem_sbl_boot.py -mp /dev/evm6b_onebox_v1p0_0_mcu -ap /dev/evm6b_onebox_v1p0_0_acore
+
+Equivalent command:
+
+.. code:: shell
+
+   python3 xmodem_sbl_boot.py -mp /dev/evm6b_onebox_v1p0_0_mcu -ap /dev/evm6b_onebox_v1p0_0_acore -m J6B_MCU_EVM_ONEBOX_V1.0.bin -c j6b_sbl_xmodem_config.json -dm kernel
+
+2) Flashing a secure plus board with boot logs printed to screen:
+
+.. code:: shell
+
+   python3 xmodem_sbl_boot.py -mp /dev/evm6b_plus_v1p0_0_mcu -ap /dev/evm6b_plus_v1p0_0_acore -m MCU_J6B_EVM_PLUS_V1.0.img -se -c j6b_secure_xmodem_config.json -pr
+
+3) Flashing a secure OHP plus board with logs printed to screen and saved to files:
+
+.. code:: shell
+
+   python3 xmodem_sbl_boot.py -mp /dev/evm6b_plus_v1p0_1_mcu -ap /dev/evm6b_plus_v1p0_1_acore -m MCU_J6B_EVM_PLUS_V1.0_ohp.img -se -c j6b_secure_ohp_xmodem_config.json -pr -ml mcu.log -al acore.log
+
+4) Flashing a non-secure onebox board with custom image directory (/home/user):
+
+.. code:: shell
+
+   python3 xmodem_sbl_boot.py -mp /dev/evm6b_onebox_v1p0_0_mcu -ap /dev/evm6b_onebox_v1p0_0_acore -bp /home/user
+
+5) Flashing a non-secure onebox board with ACORE stopped at U-Boot stage:
+
+.. code:: shell
+
+   python3 xmodem_sbl_boot.py -mp /dev/evm6b_onebox_v1p0_0_mcu -ap /dev/evm6b_onebox_v1p0_0_acore -dm uboot
+
+6) Flashing a non-secure onebox board with custom MCU test time (30s) and ACORE disabled:
+
+.. code:: shell
+
+   python3 xmodem_sbl_boot.py -mp /dev/evm6b_onebox_v1p0_0_mcu -ap /dev/evm6b_onebox_v1p0_0_acore -mt 30 -dm mcu_only
+

@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.4.2. Background Knowledge</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="1.4.3. Debugging Tools" href="j6_media_debug_camera_development_sensor_guide_debug_tools_en.html" />
+    <link rel="prev" title="1.4.1. Introduction" href="j6_media_debug_camera_development_sensor_guide_introduction_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_media_debug/camera/development/j6_media_debug_camera_development_sensor_guide_background_knowledge_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 1.4.2. Background Knowledge </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X Media Module Debugging Manual</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">1. </span>Camera</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1.4. </span>Sensor Connection Development</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">1. Camera</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_introduction_en.html" class="md-nav__link">1.1. Preface</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_sensor_support_list_en.html" class="md-nav__link">1.2. Module List</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_quick_start_manual_en.html" class="md-nav__link">1.3. Quick Connection Configuration</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1.4. Sensor Connection Development</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_introduction_en.html" class="md-nav__link">1.4.1. Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.4.2. Background Knowledge </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.4.2. Background Knowledge</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-camera-development-j6-media-debug-camera-development-sensor-guide-background-knowledge-en--page-root" class="md-nav__link">1.4.2. Background Knowledge</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#system-architecture" class="md-nav__link">1.4.2.1. System Architecture</a>
+        </li>
+        <li class="md-nav__item"><a href="#sensor" class="md-nav__link">1.4.2.2. Sensor</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#camera-structure" class="md-nav__link">1.4.2.2.1. Camera Structure</a>
+        </li>
+        <li class="md-nav__item"><a href="#fov" class="md-nav__link">1.4.2.2.2. FOV</a>
+        </li>
+        <li class="md-nav__item"><a href="#sensor-parameters" class="md-nav__link">1.4.2.2.3. Sensor Parameters</a>
+        </li>
+        <li class="md-nav__item"><a href="#bayer-pattern" class="md-nav__link">1.4.2.2.4. Bayer Pattern</a>
+        </li>
+        <li class="md-nav__item"><a href="#resolution" class="md-nav__link">1.4.2.2.5. Resolution</a>
+        </li>
+        <li class="md-nav__item"><a href="#frame-rate" class="md-nav__link">1.4.2.2.6. Frame Rate</a>
+        </li>
+        <li class="md-nav__item"><a href="#data-type" class="md-nav__link">1.4.2.2.7. Data Type</a>
+        </li>
+        <li class="md-nav__item"><a href="#data-width" class="md-nav__link">1.4.2.2.8. Data Width</a>
+        </li>
+        <li class="md-nav__item"><a href="#data-bandwidth" class="md-nav__link">1.4.2.2.9. Data Bandwidth</a>
+        </li>
+        <li class="md-nav__item"><a href="#exposure" class="md-nav__link">1.4.2.2.10. Exposure</a>
+        </li>
+        <li class="md-nav__item"><a href="#reading-order" class="md-nav__link">1.4.2.2.11. Reading Order</a>
+        </li>
+        <li class="md-nav__item"><a href="#hdr" class="md-nav__link">1.4.2.2.12. HDR</a>
+        </li>
+        <li class="md-nav__item"><a href="#companding" class="md-nav__link">1.4.2.2.13. COMPANDING</a>
+        </li>
+        <li class="md-nav__item"><a href="#ae" class="md-nav__link">1.4.2.2.14. AE</a>
+        </li>
+        <li class="md-nav__item"><a href="#awb" class="md-nav__link">1.4.2.2.15. AWB</a>
+        </li>
+        <li class="md-nav__item"><a href="#test-pattern" class="md-nav__link">1.4.2.2.16. TEST PATTERN</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#serdes" class="md-nav__link">1.4.2.3. SerDes</a>
+        </li>
+        <li class="md-nav__item"><a href="#mipi-csi" class="md-nav__link">1.4.2.4. MIPI-CSI</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#protocol-introduction" class="md-nav__link">1.4.2.4.1. Protocol Introduction</a>
+        </li>
+        <li class="md-nav__item"><a href="#protocol-structure" class="md-nav__link">1.4.2.4.2. Protocol Structure</a>
+        </li>
+        <li class="md-nav__item"><a href="#protocol-layer" class="md-nav__link">1.4.2.4.3. Protocol Layer</a>
+        </li>
+        <li class="md-nav__item"><a href="#phy-layer" class="md-nav__link">1.4.2.4.4. PHY Layer</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6-mipi-rx" class="md-nav__link">1.4.2.4.5. J6 MIPI RX</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#cim" class="md-nav__link">1.4.2.5. CIM</a>
+        </li>
+        <li class="md-nav__item"><a href="#exposure-synchronization" class="md-nav__link">1.4.2.6. Exposure Synchronization</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_debug_tools_en.html" class="md-nav__link">1.4.3. Debugging Tools</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_bringup_en.html" class="md-nav__link">1.4.4. Module Bringup</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_tuning_adaptation_en.html" class="md-nav__link">1.4.5. Tuning Adaptation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_support_more_en.html" class="md-nav__link">1.4.6. More Feature Support</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_checklist_en.html" class="md-nav__link">1.4.7. CheckList</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_debug_configuration_en.html" class="md-nav__link">1.5. Debug Configuration</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../thematic/index.html" class="md-nav__link">1.6. Function Topic</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_faq_en.html" class="md-nav__link">1.7. FAQ</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../cim/index.html" class="md-nav__link">2. CIM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../isp/index.html" class="md-nav__link">3. ISP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../display/index.html" class="md-nav__link">4. IDE</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pym/index.html" class="md-nav__link">5. PYM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../gdc/index.html" class="md-nav__link">6. GDC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../video/index.html" class="md-nav__link">7. Video Codec</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vio_config/index.html" class="md-nav__link">8. Video Channel Configuration Guide</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-camera-development-j6-media-debug-camera-development-sensor-guide-background-knowledge-en--page-root" class="md-nav__link">1.4.2. Background Knowledge</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#system-architecture" class="md-nav__link">1.4.2.1. System Architecture</a>
+        </li>
+        <li class="md-nav__item"><a href="#sensor" class="md-nav__link">1.4.2.2. Sensor</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#camera-structure" class="md-nav__link">1.4.2.2.1. Camera Structure</a>
+        </li>
+        <li class="md-nav__item"><a href="#fov" class="md-nav__link">1.4.2.2.2. FOV</a>
+        </li>
+        <li class="md-nav__item"><a href="#sensor-parameters" class="md-nav__link">1.4.2.2.3. Sensor Parameters</a>
+        </li>
+        <li class="md-nav__item"><a href="#bayer-pattern" class="md-nav__link">1.4.2.2.4. Bayer Pattern</a>
+        </li>
+        <li class="md-nav__item"><a href="#resolution" class="md-nav__link">1.4.2.2.5. Resolution</a>
+        </li>
+        <li class="md-nav__item"><a href="#frame-rate" class="md-nav__link">1.4.2.2.6. Frame Rate</a>
+        </li>
+        <li class="md-nav__item"><a href="#data-type" class="md-nav__link">1.4.2.2.7. Data Type</a>
+        </li>
+        <li class="md-nav__item"><a href="#data-width" class="md-nav__link">1.4.2.2.8. Data Width</a>
+        </li>
+        <li class="md-nav__item"><a href="#data-bandwidth" class="md-nav__link">1.4.2.2.9. Data Bandwidth</a>
+        </li>
+        <li class="md-nav__item"><a href="#exposure" class="md-nav__link">1.4.2.2.10. Exposure</a>
+        </li>
+        <li class="md-nav__item"><a href="#reading-order" class="md-nav__link">1.4.2.2.11. Reading Order</a>
+        </li>
+        <li class="md-nav__item"><a href="#hdr" class="md-nav__link">1.4.2.2.12. HDR</a>
+        </li>
+        <li class="md-nav__item"><a href="#companding" class="md-nav__link">1.4.2.2.13. COMPANDING</a>
+        </li>
+        <li class="md-nav__item"><a href="#ae" class="md-nav__link">1.4.2.2.14. AE</a>
+        </li>
+        <li class="md-nav__item"><a href="#awb" class="md-nav__link">1.4.2.2.15. AWB</a>
+        </li>
+        <li class="md-nav__item"><a href="#test-pattern" class="md-nav__link">1.4.2.2.16. TEST PATTERN</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#serdes" class="md-nav__link">1.4.2.3. SerDes</a>
+        </li>
+        <li class="md-nav__item"><a href="#mipi-csi" class="md-nav__link">1.4.2.4. MIPI-CSI</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#protocol-introduction" class="md-nav__link">1.4.2.4.1. Protocol Introduction</a>
+        </li>
+        <li class="md-nav__item"><a href="#protocol-structure" class="md-nav__link">1.4.2.4.2. Protocol Structure</a>
+        </li>
+        <li class="md-nav__item"><a href="#protocol-layer" class="md-nav__link">1.4.2.4.3. Protocol Layer</a>
+        </li>
+        <li class="md-nav__item"><a href="#phy-layer" class="md-nav__link">1.4.2.4.4. PHY Layer</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6-mipi-rx" class="md-nav__link">1.4.2.4.5. J6 MIPI RX</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#cim" class="md-nav__link">1.4.2.5. CIM</a>
+        </li>
+        <li class="md-nav__item"><a href="#exposure-synchronization" class="md-nav__link">1.4.2.6. Exposure Synchronization</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="background-knowledge">
+<h1 id="j6-media-debug-camera-development-j6-media-debug-camera-development-sensor-guide-background-knowledge-en--page-root"><span class="section-number">1.4.2. </span>Background Knowledge<a class="headerlink" href="#j6-media-debug-camera-development-j6-media-debug-camera-development-sensor-guide-background-knowledge-en--page-root" title="Link to this heading">¶</a></h1>
+<p>Before debugging the sensor, a certain knowledge base is required. Firstly, it is necessary to have a basic understanding of the image processing subsystem of J6 and the various modules inside Camera. Here is a brief summary of the background knowledge that needs to be understood at first, which is for reference only and is convenient for the connection debugging work.</p>
+<p><strong>If you are already familiar with the relevant background knowledge, please proceed to the next chapter directly.</strong></p>
+<section id="system-architecture">
+<h2 id="system-architecture"><span class="section-number">1.4.2.1. </span>System Architecture<a class="headerlink" href="#system-architecture" title="Link to this heading">¶</a></h2>
+<p>The sensor connection of J6 belongs to the Camera part of the image processing subsystem, and the structure between modules is as follows:</p>
+<p><img alt="image0" src="../../../_images/image1_6b.png"/></p>
+<p>The Camera part mainly includes: SENSOR, DESERIAL, POC, and TXSER. The system structure is as follows:</p>
+<p><img alt="image1" src="../../../_images/image2.jpeg"/></p>
+<ul>
+<li><p>The user-layer encapsulation is libcam, and its code library is located at: hbre/camsys/libcam.</p></li>
+<li><p>The driver layer is implemented by each submodule driver, and the code is located at: hardware/camsys.</p></li>
+<li><p>There are multiple so libraries in libcam, which are used to flexibly adapt to various sensor connection scenarios:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>libcam.so – the main driver library, which encapsulates common modules and architectural logic such as sensor, deserial, poc, txser, gpio, and i2c.</p></li>
+<li><p>lib&lt;sensor&gt;.so – the sensor driver library, which is a standard implementation of different sensor modules, and is configured and called by libcam.so.</p></li>
+<li><p>lib&lt;serdes&gt;.so – the serdes driver library, which is a standard implementation of the serdes used by each sensor, and is configured and called by libcam.so.</p></li>
+<li><p>lib_&lt;calib&gt;.so – the sensor effect library, which is generated by tuning based on json, and is configured by the libcam library and called by the isp library.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>libvio encapsulates libcam and libvpf for users to call. This document only involves libcam.</p></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>This debugging document is mainly used for new sensor connection debugging, so the focus is on: sensor libs</p>
+<p>It is necessary to complete the writing and debugging of a lib&lt;sensor&gt;.so, and generally two source code files need to be completed:</p>
+<ul class="simple">
+<li><p><strong>hbre/camsys/libcam/src/sensor/&lt;sensor&gt;/*.c</strong> – the main body of the sensor driver library, which generates lib&lt;sensor&gt;.so.</p></li>
+<li><p><strong>hbre/camsys/libcam/src/sensor/&lt;sensor&gt;/inc/*.h</strong> – sensor driver library configuration sequence.</p></li>
+</ul>
+</div>
+<p>A typical VIO process is as follows, where each API is located within the Camera lib:</p>
+<p><img alt="image2" src="../../../_images/image32.jpeg"/></p>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>The main task of the connection debugging is to implement a standard sensor library, which is embedded in the above process and called to complete the connection.</p>
+</div>
+</section>
+<section id="sensor">
+<h2 id="sensor"><span class="section-number">1.4.2.2. </span>Sensor<a class="headerlink" href="#sensor" title="Link to this heading">¶</a></h2>
+<section id="camera-structure">
+<h3 id="camera-structure"><span class="section-number">1.4.2.2.1. </span>Camera Structure<a class="headerlink" href="#camera-structure" title="Link to this heading">¶</a></h3>
+<p>Here is a simple structure of a typical module used in vehicles:</p>
+<p><img alt="image3" src="../../../_images/image413.png"/></p>
+<p>The main components are:</p>
+<ul>
+<li><p>Lens: the module lens directly affects the optical imaging effect, and there are various types of lenses such as long focal length, wide-angle, etc. according to different scenarios.</p></li>
+<li><p>Sensor: the image sensor is the core module, used to convert the optical signal into an electrical signal to capture image information.</p></li>
+<li><p>ISP: the image signal processor is an optional module.</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>J6 has a built-in ISP, which can directly connect to RAW type modules for processing without a built-in camera ISP.</p></li>
+<li><p>If a module with a built-in ISP is used, its output data is YUV, and it can also be directly connected and used without going through the J6 built-in ISP.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>SER (Serializers): serializer, in the vehicle scene, due to the long distance between the module and the SOC, SerDes conversion is required for output.</p></li>
+<li><p>COAX: coaxial cable interface, in order to facilitate long-distance connection, SerDes generally uses COAX as the physical connection channel.</p></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>About the POC (Power Over COAX) for module power supply.</p>
+<p>Since the module is far from the SOC and the core hardware, its power supply is generally provided directly through COAX, namely:</p>
+<ul class="simple">
+<li><p>The power supply is provided from the hardware on the DES (Deserializers) side to the module side.</p></li>
+<li><p>The module data is transmitted backward through COAX: the SER on the module side is modulated and output, and then parsed by DES.</p></li>
+</ul>
+</div>
+</section>
+<section id="fov">
+<h3 id="fov"><span class="section-number">1.4.2.2.2. </span>FOV<a class="headerlink" href="#fov" title="Link to this heading">¶</a></h3>
+<p>The position and shape of the module lens will affect the viewing angle of the sensor:</p>
+<ul class="simple">
+<li><p>The larger the sensor size, the larger the allowable viewing angle.</p></li>
+<li><p>The larger the viewing angle, the shorter the focal length.</p></li>
+</ul>
+<p><img alt="image4" src="../../../_images/image513.png"/></p>
+<p>The Fov parameter of the module has no effect on the connection debugging, but it does have an effect on the effect. Therefore, it is necessary to confirm the module Fov information when connecting.</p>
+</section>
+<section id="sensor-parameters">
+<h3 id="sensor-parameters"><span class="section-number">1.4.2.2.3. </span>Sensor Parameters<a class="headerlink" href="#sensor-parameters" title="Link to this heading">¶</a></h3>
+<p>Sensor refers to a sensor, which does not specifically refer to an image sensor. It is in the Camera subsystem that camera generally refers to a formed module. The main component of the camera module is the Image Sensor. For the convenience of description, Sensor here specifically refers to the Image Sensor inside the Camera module.</p>
+<p><img alt="image5" src="../../../_images/image67.png"/></p>
+<p>The imaging principle of the sensor is described as follows:</p>
+<p><img alt="image6" src="../../../_images/image78.png"/></p>
+<p>Before the light enters the sensor, there is a Filter layer to filter the light so that the sensor only responds to the strength of that type of light.</p>
+<p>The sampled values of the above sensor array are output directly, which is RAW data.</p>
+<p>Therefore, different Filter array arrangements directly affect the acquisition and processing of RAW data, as shown in the <a class="reference internal" href="#bayer-pattern"><span class="std std-ref">bayer pattern</span></a>.</p>
+</section>
+<section id="bayer-pattern">
+<span id="id1"></span><h3 id="bayer-pattern"><span class="section-number">1.4.2.2.4. </span>Bayer Pattern<a class="headerlink" href="#bayer-pattern" title="Link to this heading">¶</a></h3>
+<p>According to the above CFA differences in the sensor hardware design, they are divided into different bayer patterns:</p>
+<ul class="simple">
+<li><p>CCCC</p></li>
+<li><p>RGGB</p></li>
+<li><p>RCCB</p></li>
+<li><p>RCCC</p></li>
+<li><p>RGBIR</p></li>
+<li><p>other types</p></li>
+</ul>
+<p>This bayer pattern is very important for ISP processing imaging and needs to be obtained from the hardware information and configured correctly, otherwise the color will be abnormal.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The above RGB color-based Filter layer in CFA is just one of the commonly used types, and it is not unique.</p>
+</div>
+</section>
+<section id="resolution">
+<h3 id="resolution"><span class="section-number">1.4.2.2.5. </span>Resolution<a class="headerlink" href="#resolution" title="Link to this heading">¶</a></h3>
+<p>Resolution is the main parameter indicator that the sensor focuses on, which represents the number of output pixels that can be produced after capturing.</p>
+<p>This parameter directly affects the clarity of the output image, and also affects data transmission bandwidth. Common resolutions include:</p>
+<ul class="simple">
+<li><p>3840x2160: 8.3M pixel.</p></li>
+<li><p>1920x1080: 2M pixel.</p></li>
+</ul>
+</section>
+<section id="frame-rate">
+<h3 id="frame-rate"><span class="section-number">1.4.2.2.6. </span>Frame Rate<a class="headerlink" href="#frame-rate" title="Link to this heading">¶</a></h3>
+<p>Frame rate refers to the number of frames output per second, and the commonly used frame rate is 30fps.</p>
+</section>
+<section id="data-type">
+<h3 id="data-type"><span class="section-number">1.4.2.2.7. </span>Data Type<a class="headerlink" href="#data-type" title="Link to this heading">¶</a></h3>
+<p>This is mainly defined based on the format of the data output by the camera, which directly relates to the SerDes configuration of the connection debugging and the processing process of the internal VPS module. It is generally judged based on whether the camera has a built-in ISP, and is divided into two categories:</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Data Type</p></th>
+<th class="head"><p>Built-in ISP</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>J6 ISP</p></th>
+<th class="head"><p>Tuning Adaptation</p></th>
+<th class="head"><p>Remark</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RAW</p></td>
+<td><p>No</p></td>
+<td><p>RAW8/RAW10/RAW12/RAW14/RAW16</p></td>
+<td><p>Yes</p></td>
+<td><p>Yes</p></td>
+<td><p>Pattern difference</p></td>
+</tr>
+<tr class="row-odd"><td><p>YUV</p></td>
+<td><p>Yes</p></td>
+<td><p>YUV422 8-bit</p></td>
+<td><p>No</p></td>
+<td><p>No</p></td>
+<td><p>UYVY</p></td>
+</tr>
+</tbody>
+</table>
+<p>The above data types mainly refer to the MIPI protocol definition and can be seen in the following text.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In addition to data connection, the connection work of RAW type modules also includes tuning adaptation, which cooperates with tuning to complete the ISP debugging.</p>
+<p>The connection of YUV type modules is relatively simple, but the byte order should be noted, and only UYVY (or swapped YUYV) is supported.</p>
+</div>
+</section>
+<section id="data-width">
+<h3 id="data-width"><span class="section-number">1.4.2.2.8. </span>Data Width<a class="headerlink" href="#data-width" title="Link to this heading">¶</a></h3>
+<p>This mainly refers to the number of data bits occupied by each pixel output by the sensor:</p>
+<ul class="simple">
+<li><p>RAW8/RAW10/RAW12/RAW14/RAW16: 8 / 10 / 12 / 14 / 16</p></li>
+<li><p>YUV422 8-bit: 16</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The RAW output of the sensor is actually the original sampling value of the array acquisition, so its sampling bit width is the bayer data width. If it is 12, it means that the sampling range of each sensor is 0~4095.</p>
+<p>However, what we generally refer to as RAW12 only refers to the RAW 12-bit format on the MIPI transmission protocol. The RAW data output by sensor sampling may not be 12-bit, and there may be multiple conversions between them, so the differences need to be clarified.</p>
+</div>
+</section>
+<section id="data-bandwidth">
+<h3 id="data-bandwidth"><span class="section-number">1.4.2.2.9. </span>Data Bandwidth<a class="headerlink" href="#data-bandwidth" title="Link to this heading">¶</a></h3>
+<p>Data bandwidth is used to describe the bus bandwidth required to transfer all image data. The calculation method:</p>
+<p>Effective data bandwidth = pixel width (pixel) x pixel height (line) x pixel data width (bit) x frame rate (fps).</p>
+<p>For example, 3840x2160 RAW12 30fps has: bandwidth = 3840 x 2160 x 12 * 30 = 2.99 Gbps.</p>
+<p>Based on the above effective data bandwidth, it is required that each link on the data channel meets the bandwidth requirements (note that there must be some margin).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Generally, it is necessary to confirm the data bandwidth at the solution stage.</p>
+<p>Single channel: <strong>bandwidth = width(pixels) * height(lines) * width(bits/pixel) * fps</strong>.</p>
+<p>Multi-channel: <strong>bandall = bandwidth * channel_num</strong>.</p>
+<p>The LINK rate needs to meet (greater than the single-channel bandwidth plus margin): <strong>LinkSpeed &gt;= bandwidth * 1.x</strong>.</p>
+<p>The MIPI rate needs to meet (total bandwidth*1.2~1.3): <strong>mipiclk &gt;= bandall * 1.2</strong> (or1.3).</p>
+</div>
+</section>
+<section id="exposure">
+<span id="id2"></span><h3 id="exposure"><span class="section-number">1.4.2.2.10. </span>Exposure<a class="headerlink" href="#exposure" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>A single pixel exposure readout process</p></li>
+</ul>
+<p><img alt="image7" src="../../../_images/image88.png"/></p>
+<p>The electric charge at each pixel needs to be cleared before being allowed to accumulate charge for exposure. After the exposure is complete, there is a delay before the data can be read.</p>
+<p>By connecting the output of the pixel amplifier to an AD converter, the RAW value can be obtained.</p>
+<ul class="simple">
+<li><p>Rolling Shutter Exposure</p></li>
+</ul>
+<p>Rolling shutter exposure is a common method of exposure used in CMOS sensors, and its exposure reading process is described below.</p>
+<p><img alt="image8" src="../../../_images/image915.png"/></p>
+<p>Sensor operation can be divided into two key time periods:</p>
+<ul class="simple">
+<li><p>Row Reset: Resets a row of pixels to zero and begins accumulating charge for exposure.</p></li>
+<li><p>Row Read: Reads a row of pixels and begins outputting RAW data (such as through MIPI).</p></li>
+</ul>
+<p>These time points provide information about the sensor’s timing:</p>
+<ul class="simple">
+<li><p>Exposure (integration) time: The time between Row Reset and Row Read, measured in number of rows.</p></li>
+<li><p>Active data (Vact) time: The time between the first Row Read (FS) and the last Row Read (FE), and can be measured through MIPI.</p></li>
+<li><p>Vblank time: The time between the last Row Read of the previous frame and the first Row Read of the current frame. This, along with Vact, can be used to calculate the frame rate.</p></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>This only provides a basic explanation of sensor exposure principles and concepts. For information on more advanced exposure synchronization functions, see the following section.</p>
+</div>
+</section>
+<section id="reading-order">
+<h3 id="reading-order"><span class="section-number">1.4.2.2.11. </span>Reading Order<a class="headerlink" href="#reading-order" title="Link to this heading">¶</a></h3>
+<p>The sensor has a default reading order for RAW data that determines the orientation of the output image.</p>
+<p><img alt="image9" src="../../../_images/image106.png"/></p>
+<p>Generally, the sensor’s reading direction can be configured to flip the image vertically or horizontally to adapt to different installation scenarios.</p>
+</section>
+<section id="hdr">
+<h3 id="hdr"><span class="section-number">1.4.2.2.12. </span>HDR<a class="headerlink" href="#hdr" title="Link to this heading">¶</a></h3>
+<p>HDR (High Dynamic Range), in this context, refers to multi-exposure HDR image acquisition, a technology that captures and fuses multiple exposures of the same object under different exposure settings.</p>
+<p>Most sensors support HDR multi-exposure mode, which can capture images with different exposure durations and output image data. These images are then processed and fused by the ISP to obtain an HDR image that balances brightness and detail:</p>
+<ul class="simple">
+<li><p>Short-exposure images (short frames) focus on capturing light details.</p></li>
+<li><p>Long-exposure images (long frames) focus on capturing dark details.</p></li>
+</ul>
+<p>After certain algorithm fusion processing, the light and dark information is restored at the same time.</p>
+<p><img alt="image10" src="../../../_images/image1113.png"/></p>
+<ul>
+<li><p>In order to achieve HDR, the sensor must output images with different exposures, and there are different options for how to output these images:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Directly output the sampled data from different exposures through different VCs. This method maintains the completeness of the data, but requires a high bandwidth.</p></li>
+<li><p>The sensor can embed a linearization function to linearize the data from multiple exposures and output them through a single VC. This method results in some data loss, but has a lower bandwidth requirement.</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>Since HDR data is more bandwidth-efficient after being linearized, it can achieve higher frame rates. Therefore, HDR that uses this type of linearization compression method usually requires the ISP to have a linearization inverse function.</p></li>
+</ul>
+<p><img alt="image11" src="../../../_images/image1210.png"/></p>
+<p>In the image above, the 12-bit sampled values from four different exposures are linearized and compressed into a 24-bit data format.</p>
+<p>Note: However, this compressed 24-bit data is not the final output yet. It can still be further compressed and converted, as discussed in the following section on <a class="reference internal" href="#companding"><span class="std std-ref">COMPANDING</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The sensor_mode is used in Camera to define the HDR operating mode of the sensor:</p>
+<ul class="simple">
+<li><p>For non-HDR modes that only sample and output one exposure, the mode is defined as NORMAL_M.</p></li>
+<li><p>For HDR modes that directly output different exposure data through multiple VCs, the modes are DOL2_M, DOL3_M, and DOL4_M.</p></li>
+<li><p>For HDR modes that linearize (and PWL-compression) the data from different exposures and output them through a single channel, the mode is PWL_M.</p></li>
+</ul>
+</div>
+</section>
+<section id="companding">
+<span id="id3"></span><h3 id="companding"><span class="section-number">1.4.2.2.13. </span>COMPANDING<a class="headerlink" href="#companding" title="Link to this heading">¶</a></h3>
+<p>For the PWL output of HDR (as discussed earlier), although the multi-exposure data has been linearized to 24-bit (as an example), a large amount of bandwidth is still required for transmission. To reduce bandwidth demand, COMPANDING is used to compress the data.</p>
+<p>This compression method uses a set of PWL (piece-wise linear) curves defined by inflection points to achieve compression:</p>
+<p><img alt="image12" src="../../../_images/image136.png"/></p>
+<p>The conversion curve is defined by a LUT (Look-Up Table), which consists of a set of inflection points. An example of a 20-12 LUT is shown below:</p>
+<p><img alt="image13" src="../../../_images/image145.png"/></p>
+<ul class="simple">
+<li><p>There are registers inside the SENSOR that can configure the LUT table.</p></li>
+<li><p>After enabling COMPANDING, the SENSOR will automatically compress the calculation output using the LUT table, such as 20bit-&gt;12bit.</p></li>
+<li><p>The compressed 12bit data can then be transmitted using MIPI’s RAW12.</p></li>
+<li><p>When processing using the ISP, the corresponding LUT table (must be consistent) is required for reverse decoding to obtain the uncompressed data (there is some loss).</p></li>
+</ul>
+<div class="admonition tip">
+<p class="admonition-title">Tip</p>
+<p>For high-resolution and high-frame-rate scenes, especially when using HDR mode, using PWL compression is necessary, but attention should be paid to the difference in data bit width before and after the above transformations.</p>
+</div>
+</section>
+<section id="ae">
+<h3 id="ae"><span class="section-number">1.4.2.2.14. </span>AE<a class="headerlink" href="#ae" title="Link to this heading">¶</a></h3>
+<p>AE (Auto Exposure) refers to the automatic exposure mechanism in a camera that adjusts the exposure and gain based on the intensity of external light, to prevent overexposure or underexposure.</p>
+<p>As the photosensitive information of the current frame can only be obtained after collection and analysis, the parameters of the sensor’s exposure are adjusted based on the expected brightness. This creates a feedback loop that achieves automatic exposure adjustment, preventing overexposure or underexposure and ensuring stable expected brightness.</p>
+<p>In J6, AE is mainly implemented through ISP statistical brightness information, followed by the calculation of exposure parameters, and then sending it to the sensor driver to set the register value in the module based on the bringup configuration, to achieve automatic exposure control with each frame loop.</p>
+<p>For AE control, the sensor has various means:</p>
+<ul>
+<li><p>Aperture: Adjusting the aperture size can control the amount of light entering the lens, but fixed aperture modules are usually used in AUTO scenes.</p></li>
+<li><p>Exposure time: Exposure time can affect the accumulation of charges (as discussed in <a class="reference internal" href="#exposure"><span class="std std-ref">Exposure</span></a> above), thus achieving the purpose of exposure adjustment.</p></li>
+<li><p>Gain adjustment: The sensor collection principle is to accumulate charges and then amplify them through an amplifier before AD conversion, thus:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Analog Gain (AGAIN): Adjusts the gain factor of the analog amplifier, usually with lower noise and preferred for use.</p></li>
+<li><p>Digital Gain (DGAIN): Digital gain usually has higher accuracy and is mainly used for auxiliary adjustment.</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To connect and debug cameras with RAW data type, tuning adaptation is required to add AE control function to the sensor. See the following section Tuning Adaptation for more details.</p>
+</div>
+</section>
+<section id="awb">
+<h3 id="awb"><span class="section-number">1.4.2.2.15. </span>AWB<a class="headerlink" href="#awb" title="Link to this heading">¶</a></h3>
+<p>AWB (Auto White Balance) is the automatic white balance mechanism in a camera that aims to reduce the influence of external light sources on the true colors of objects (e.g. under low color temperature light sources, white objects appear reddish, and blueish under high color temperature light sources), with the ideal state being that white objects appear true white in any light source.</p>
+<p>AWB is implemented through ISP by analyzing the WB information of the image and adjusting the R/G/B <strong>three color channel gain</strong> based on the white balance algorithm to achieve white balance.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To connect and debug cameras with RAW data type, tuning adaptation for AWB is also required.</p>
+</div>
+</section>
+<section id="test-pattern">
+<h3 id="test-pattern"><span class="section-number">1.4.2.2.16. </span>TEST PATTERN<a class="headerlink" href="#test-pattern" title="Link to this heading">¶</a></h3>
+<p>Most sensors have Test Pattern mode, in which the sensor outputs data according to the predetermined pattern, regardless of the scene and actual shooting conditions. Generally, the Test Pattern includes Color Bar or Gray Scale pattern:</p>
+<p><img alt="image14" src="../../../_images/image155.png"/></p>
+<p>This function is mainly used to verify whether MIPI and other output channels are functioning normally, or for other testing purposes.</p>
+<p>During production testing, this mode may be required for testing. Since the output is fixed, image comparison or md5sum can be used to confirm whether the channel is normal. It is recommended to add adaptation support when connecting and debugging cameras.</p>
+</section>
+</section>
+<section id="serdes">
+<h2 id="serdes"><span class="section-number">1.4.2.3. </span>SerDes<a class="headerlink" href="#serdes" title="Link to this heading">¶</a></h2>
+<p>SerDes is the combined name of SER (Serializer) and DES (Deserializer), which is a serial/deserializer pair for data transmission, here it refers to the image number serializer/deserializer used on the Camera-SOC channel. The following is the GMSL type SerDes structure of Maxim:</p>
+<p><img alt="image15" src="../../../_images/image164.png"/></p>
+<p>The following is an illustration of the structure of SerDes in the system.</p>
+<p><img alt="image16" src="../../../_images/image17.jpeg"/></p>
+<p>The main functions of SER (Serializers) are:</p>
+<ul class="simple">
+<li><p>Connecting I2C to the sensor and supporting mapping of new addresses (to support multiple sensors of the same type).</p></li>
+<li><p>Receiving image data from the sensor (generally MIPI-CSI) and serializing before sending it out through the link protocol.</p></li>
+<li><p>Connecting to some of the sensor’s function IO, which can map GPIO to DES to achieve RESET/FSYNC functions.</p></li>
+<li><p>For some cameras, SER also needs to provide MCLK output for the sensor to use.</p></li>
+</ul>
+<p>The main functions of DES (Deserializers) are:</p>
+<ul class="simple">
+<li><p>Receiving and parsing image data uploaded by the link protocol and sending it out through MIPI-CSI to the SOC.</p></li>
+<li><p>Supporting multiple sensor connections and remapping new VC combinations to output multiple channels of images.</p></li>
+<li><p>Connecting I2C to the SOC, building a control channel with SER, and supporting direct I2C address access to DES/SER/Sensor by SOC.</p></li>
+<li><p>Connecting SOC’s LPWM and GPIO to build a GPIO channel with SER, supporting GPIO interconnection between SOC and sensor.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The link communication protocol between SerDes is a customized protocol standard for each SerDes manufacturer, which is generally not universal, such as TI using FPD-Link and Maxim using GMSL.</p>
+<p>Therefore, different manufacturers’ SerDes are not universal, and since SER is integrated in the camera module, after a certain camera module design is completed, it can only be used with its specified deserializer for connection.</p>
+</div>
+</section>
+<section id="mipi-csi">
+<h2 id="mipi-csi"><span class="section-number">1.4.2.4. </span>MIPI-CSI<a class="headerlink" href="#mipi-csi" title="Link to this heading">¶</a></h2>
+<section id="protocol-introduction">
+<h3 id="protocol-introduction"><span class="section-number">1.4.2.4.1. </span>Protocol Introduction<a class="headerlink" href="#protocol-introduction" title="Link to this heading">¶</a></h3>
+<p>MIPI-CSI is a Camera Serial Interface protocol formulated by the MIPI Alliance, which is mainly used for image data transmission between cameras and SOC processors.</p>
+</section>
+<section id="protocol-structure">
+<h3 id="protocol-structure"><span class="section-number">1.4.2.4.2. </span>Protocol Structure<a class="headerlink" href="#protocol-structure" title="Link to this heading">¶</a></h3>
+<p>The protocol is designed in layers:</p>
+<p><img alt="image17" src="../../../_images/image185.png"/></p>
+<ul class="simple">
+<li><p>The sensor and DES side are both Transmitters, which are the MIPI CSI sending side.</p></li>
+<li><p>SER and J6 are both Receivers, which are the MIPI CSI receiving side.</p></li>
+</ul>
+</section>
+<section id="protocol-layer">
+<h3 id="protocol-layer"><span class="section-number">1.4.2.4.3. </span>Protocol Layer<a class="headerlink" href="#protocol-layer" title="Link to this heading">¶</a></h3>
+<p>The protocol layer is used to break down data transmission and defines virtual channels and data types, which meet the requirements of multi-channel unlimited format image transmission.</p>
+<p><img alt="image18" src="../../../_images/image192.png"/></p>
+<p>Commonly used data types include:</p>
+<p><strong>RAW12(0x2C)</strong>: 2 pixel data are transmitted by 3 bytes, transmitted in LSB format:</p>
+<p><img alt="image19" src="../../../_images/image203.png"/></p>
+<p><strong>YUV422 8bit(0x1E)</strong>: 1 pixel data is transmitted by 2 bytes, byte order is <strong>UYVY</strong>, transmitted in LSB format:</p>
+<p><img alt="image20" src="../../../_images/image219.png"/></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>For more data types, refer to: <a class="reference internal" href="../../vio_config/j6_media_debug_vio_config_video_scenario_vin_en.html"><span class="doc">VIN Configuration</span></a>.</p>
+</div>
+</section>
+<section id="phy-layer">
+<h3 id="phy-layer"><span class="section-number">1.4.2.4.4. </span>PHY Layer<a class="headerlink" href="#phy-layer" title="Link to this heading">¶</a></h3>
+<p>The data transmission is ultimately completed by the PHY layer, which is also the main focus of attention when debugging and connection. J6 uses a 4-lane DPHY and also supports 3-trio CPHY.</p>
+<p>DPHY consists of one pair of CLK LANE and multiple pairs of DATA LANES, and the transmission rate is determined by the CLK LANE frequency.</p>
+<ul class="simple">
+<li><p>Dual-edge sampling, so the maximum speed of a single lane is: 1.25GHz * 2 -&gt; <strong>2.5Gbps/lane</strong>.</p></li>
+<li><p>Supports multiple pairs of DATA LANES to transmit data, with a maximum total bandwidth of: 2.5G * 4 -&gt; <strong>10Gbps</strong>.</p></li>
+<li><p>Due to the limitations of the deserializer’s performance, the actual maximum speed may be only 2.5 Gbps/lane.</p></li>
+</ul>
+<p><img alt="image21" src="../../../_images/image223.png"/></p>
+<p>CPHY consists of a trio of three lines, A, B, and C, with the transmission rate determined by its own flip frequency.</p>
+<ul class="simple">
+<li><p>It supports a maximum of 3 trios, with a total maximum bandwidth of: 2.5G * 2.28 * 3 -&gt; <strong>17.1Gbps</strong>.</p></li>
+<li><p>Due to the limitations of the deserializer’s performance, the actual maximum speed may be only 2.5Gbps/trio.</p></li>
+</ul>
+<p>The basic status of the LANE (which is mainly focused on during debugging and can be measured and confirmed by an oscilloscope) is as follows:</p>
+<ul class="simple">
+<li><p>LP status: <strong>LP0 - 0V, LP1 - 1.2V</strong>.</p></li>
+<li><p>HS status: High-speed differential on <strong>HS0 - N &gt; P, HS1 - P&gt;N</strong>.</p></li>
+</ul>
+<p>SOT (tart-of-Transmission) process: <strong>LP11 -&gt; LP01 -&gt; LP00 -&gt; SoT</strong>.</p>
+<p><img alt="image22" src="../../../_images/image234.png"/></p>
+<p>For more information about the MIPI-CSI protocol, refer to the MIPI Alliance’s protocol documentation.</p>
+</section>
+<section id="j6-mipi-rx">
+<h3 id="j6-mipi-rx"><span class="section-number">1.4.2.4.5. </span>J6 MIPI RX<a class="headerlink" href="#j6-mipi-rx" title="Link to this heading">¶</a></h3>
+<p>J6 has 2 RX devices, and their internal structure is shown below:</p>
+<p><img alt="image23" src="../../../_images/image24_j6b.png"/></p>
+<p>The commonalities and differences of each RX are as follows:</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>RX#</p></th>
+<th class="head"><p>Back-end Module</p></th>
+<th class="head"><p>EMB</p></th>
+<th class="head"><p>To ISP</p></th>
+<th class="head"><p>Dump RAW</p></th>
+<th class="head"><p>To PYM</p></th>
+<th class="head"><p>Bypass</p></th>
+<th class="head"><p>Commonality</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RX0</p></td>
+<td><p>CIM0: IPI0~1</p></td>
+<td><p>Support</p></td>
+<td><p>online ISP0: ctx_id=0~1 / offline 2~9</p></td>
+<td><p>CIM/ISP can dump</p></td>
+<td><p>yuv can only be single-channel if it is online</p></td>
+<td><p>TX0</p></td>
+<td><p>Independent 4lane</p>
+<p>Up to 2.5Gbps/lane</p>
+<p>With 2 channel IPI (2VC) connection</p>
+<p>Up to 4096pixel wide</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>RX4</p></td>
+<td><p>CMI4: IPI0~3</p></td>
+<td><p>Support</p></td>
+<td><p>offline ISP0/1: ctx_id=2~9</p></td>
+<td><p>CIM/ISP can dump</p></td>
+<td><p>yuv can only be multi-channel if it is offline</p></td>
+<td><p>TX0</p></td>
+<td><p>Independent 4lane</p>
+<p>Up to 2.5Gbps/lane</p>
+<p>With 4 channel IPI (4VC) connection</p>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The 2 RX devices on J6 are not exactly the same. The main difference is that they are connected to different modules at the back end.</p>
+<p>When debugging sensor connection, configuration and usage should be based on the actual scenarios in use.</p>
+<p>By default, the tuning scenario uses RX0.</p>
+</div>
+</section>
+</section>
+<section id="cim">
+<h2 id="cim"><span class="section-number">1.4.2.5. </span>CIM<a class="headerlink" href="#cim" title="Link to this heading">¶</a></h2>
+<p>CIM is a module in camera that receives MIPI-CSI RX data. For details, refer to: <a class="reference internal" href="../../cim/index.html"><span class="doc">CIM</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The main focus of CIM debugging includes:</p>
+<p>The MIPI RX and VC configurations must be consistent with the actual connection and configuration:</p>
+<p>pipeline#/cim/input/mipi/rx_index – corresponding to RX index.</p>
+<p>pipeline#/cim/input/mipi/vc_index – corresponding to the IPI (VC) index in RX.</p>
+<p>The resolution needs to be consistent with the Sensor output, configured as:</p>
+<p>pipeline#/cim/input/mipi/width – resolution width: pixel.</p>
+<p>pipeline#/cim/input/mipi/height – resolution height: line.</p>
+<p>For DDR, there are also width and height in output/isp.</p>
+<p>The data format must be consistent with the Sensor output, defined using the MIPI-CSI format and configured as:</p>
+<p>pipeline#/cim/input/mipi/format – format, such as: 44 = 0x2C: RAW12.</p>
+<p>For DDR, there is also format in output.</p>
+</div>
+</section>
+<section id="exposure-synchronization">
+<span id="exposure-sync"></span><h2 id="exposure-synchronization"><span class="section-number">1.4.2.6. </span>Exposure Synchronization<a class="headerlink" href="#exposure-synchronization" title="Link to this heading">¶</a></h2>
+<p>In a multi-channel camera connection scenario, for subsequent fusion and other image processing needs, each sensor is required to perform exposure synchronization.</p>
+<p>This function is accomplished by multiple devices and modules inside and outside working together in concert, with the following:</p>
+<p><img alt="image24" src="../../../_images/image25.jpeg"/></p>
+<p>The modules involved (from the back to the front after triggering):</p>
+<ul class="simple">
+<li><p>GPS: For GPS PPS mode, the GPS device generates a PPS signal and outputs it to J6 and the MCU, triggering synchronization.</p></li>
+<li><p>LiDAR: For LiDAR SYNC mode, the LiDAR device generates a synchronization signal and outputs it to J6 and the MCU, triggering synchronization.</p></li>
+<li><p>MCU: For the AP_SYNC mode, the MCU can generate an AP_SYNC signal and output it to J6, triggering synchronization.</p></li>
+</ul>
+<p>Internal modules in J6:</p>
+<ul class="simple">
+<li><p>ETH PPSx: For ETH PPS mode, ETH0 can generate 4 PPS signals and output them to LPWM for triggering.</p></li>
+<li><p>LPWM: There are 1 LPWM modules, each of which has 4 channels and can choose different trigger modes to generate PWM output for triggering exposure. The PWM-related parameters (offset/period, etc.) can be configured to generate the required trigger signal for various scenarios.</p></li>
+<li><p>CIM: It has a hardware counter that records its value when it receives Frame Start, serving as hardware timestamp.</p></li>
+<li><p>DES Chip: It forwards the LPWM signal (connected to the DES GPIO) from J6 to the SER side via Link.</p></li>
+<li><p>SER Chip: It parses the information uploaded via Link and converts it into GPIO status, which is sent to the Sensor for triggering exposure.</p></li>
+<li><p>Sensor: It runs in the Trigger Slave mode, waiting for the FSYNC signal to trigger exposure, and reads the image after exposure completion.</p></li>
+</ul>
+<p>As the modules run according to the rules, they eventually achieve synchronized exposure for each camera.</p>
+<p>There are multiple ways to synchronize sensors. To ensure that the output image to J6 has consistent timing, it is generally necessary to use the shutter trigger mode, mainly used for simultaneous output reading.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Exposure synchronization requires the coordination of multiple modules. The main tasks during connection and debugging are:</p>
+<p>SerDes configuration: Select GPIO according to the hardware and configure GPIO state forwarding.</p>
+<p>Sensor configuration: Enable the Trigger Slave mode and configure the GPIO used for FSYNC.</p>
+<p>VPM JSON configuration: Enable the LPWM configuration and configure the corresponding parameters such as trigger_mode, offset, period, etc.</p>
+<p>Peripheral configuration: The debugging can use software trigger_mode, but actual verification requires connecting the peripheral to enable synchronization.</p>
+</div>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_media_debug_camera_development_sensor_guide_introduction_en.html" title="1.4.1. Introduction"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.4.1. </span>Introduction </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_media_debug_camera_development_sensor_guide_debug_tools_en.html" title="1.4.3. Debugging Tools"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.4.3. </span>Debugging Tools </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Mar 24, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+.. generated toc file
+
+VDSP Cadence 工具
+==================
+
+.. toctree::
+   :caption: Contents:
+
+   ./j6_media_debug_vdsp_xplorer_CN.rst

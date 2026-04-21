@@ -1,0 +1,107 @@
+crypted file sample
+==================================
+
+功能概述
+~~~~~~~~~~~~~~~~~~~~~~~~~
+
+本文的demo sample实现使用secure storage密钥管理与OpenSSL加解密完成对于文件的加密与解密。
+
+软件架构说明
+-------------------------
+
+本demo调用了secure storage api，与OP-TEE进行交互，实现密钥管理。并且调用了OpenSSL provider接口，进行数据加解密。
+
+软件架构框图如下图所示 ：
+
+.. image:: ./media/secure_storage_sample.png
+
+代码位置及目录结构
+-------------------
+
+代码位置如下：
+
+.. code:: shell
+
+	$HR_TOP_DIR/test/samples/platform_samples/source/S83_Sample/S83E04_Module/crypted_file_sample
+
+目录结构如下：
+
+.. code:: shell
+
+        .
+        ├── aarch64
+        │   ├── le
+        │   │   └── Makefile            #sample编译框架
+        │   └── Makefile                #sample编译框架
+        ├── common.mk                   #sample编译框架
+        ├── crypt.c                     #加密
+        ├── crypted_file_sample.c       #主函数
+        ├── crypted_file_sample.h
+        ├── crypted_file_sample.use     #sample编译框架
+        ├── extra.mk                    #sample编译框架
+        ├── Kconfig.qnx                 #sample编译框架
+        ├── key_ser.c                   #生成密钥
+        └── Makefile                    #sample编译框架
+
+编译
+~~~~~
+
+编译环境
+----------
+
+本sample的编译环境使用SDK中的build工具，请参考: :doc:`Build环境建立 <../../j6_sysdev/build/j6_sysdev_build_qnx>`。
+
+编译命令
+
+.. code:: bash
+
+        # 进入SDK所在目录{sdk_dir}，并source构建环境（参见上）。
+        # 编译本sample:
+        bdm crypted_file_sample
+        # 输出文件:
+        ${sdk_dir}/install/aarch64le/sample/S83_Sample/S83E04_Module/crypted_file_sample/bin/crypted_file_sample
+
+运行
+~~~~~
+
+支持平台
+---------------
+
+J6B Evm
+
+运行指南
+-----------
+
+运行环境搭建
+"""""""""""""""""
+1.确认SOC软件版本，并更新软件版本至当前发版的最新版本；
+
+2.升级SOC的全量包，确保/app分区被升级；
+
+
+执行sample
+"""""""""""""""""
+运行crypted_file_sample：
+
+.. code:: shell
+
+        cd /userdata
+        openssl rand -out key.bin 16
+        /app/sample/S83_Sample/S83E04_Module/crypted_file_sample/bin/crypted_file_sample 0 /app/sample/S83_Sample/S83E04_Module/crypted_file_sample/bin/crypted_file_sample crypted_file_sample_tmp key.bin
+        /app/sample/S83_Sample/S83E04_Module/crypted_file_sample/bin/crypted_file_sample 1 crypted_file_sample_tmp crypted_file_sample_tmp2 key.bin
+        chmod +x crypted_file_sample_tmp2
+        ./crypted_file_sample_tmp2
+
+执行结果
+"""""""""""""""""
+
+.. code:: shell
+
+        root@hobot:/root# cd /userdata
+        root@hobot:/userdata# openssl rand -out key.bin 16
+        root@hobot:/userdata# /app/sample/S83_Sample/S83E04_Module/crypted_file_sample/bin/crypted_file_sample 0 /app/sample/S83_Sample/S83E04_Module/crypted_file_sample/bin/crypted_file_sample crypted_file_sample_tmp key.bin
+        root@hobot:/userdata# /app/sample/S83_Sample/S83E04_Module/crypted_file_sample/bin/crypted_file_sample 1 crypted_file_sample_tmp crypted_file_sample_tmp2 key.bin
+        root@hobot:/userdata# chmod +x crypted_file_sample_tmp2
+        root@hobot:/userdata# ./crypted_file_sample_tmp2
+        ./crypted_file_sample_tmp2 0/1 [src_file_name] [dst_file_name] [key_file_name]
+        0 is encrypt, 1 is decrypt

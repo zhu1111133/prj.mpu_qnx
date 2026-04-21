@@ -1,0 +1,49 @@
+MCU Boot模式
+====================
+
+简介
+-------
+
+MCU Boot模块支持NonSecure/Secure 两种Boot模式，以及Serial/Flash 两种镜像下载方式。
+
+Serial NonSecure Boot
+-----------------------
+
+Serial NonSecure Boot由BootRom直接加载SBL镜像，SBL镜像依次加载SPL、MCU镜像，MCU镜像中启动SPL，由SPL镜像引导Acore Boot。
+
+.. image:: media/Nonsecure_Serial.png
+    :align: center
+
+Serial NonSecure CAN Boot由BootRom直接加载SBL镜像，SBL镜像依次下载SPL、MCU、DTB、BL31、OP-TEE、Uboot镜像，再执行MCU镜像，在MCU镜像中启动SPL，SPL镜像不加载Acore Boot相关镜像，直接执行Acore Boot操作。
+
+.. image:: media/Nonsecure_Serial_CAN.png
+    :align: center
+
+Flash NonSecure Boot
+-----------------------
+
+Flash NonSecure Boot由BootRom直接加载SBL镜像，SBL镜像加载MCU镜像，由MCU加载SPL镜像，最后SPL镜像引导Acore Boot。
+
+.. image:: media/Nonsecure_Flash.png
+    :align: center
+
+Serial Secure Boot
+----------------------
+
+Serial Secure Boot模式下，BootRom先加载HSM FW，由HSM FW加载SBL镜像，SBL镜像再依次加载SPL、MCU镜像，MCU镜像中启动SPL，由SPL镜像引导Acore Boot。
+
+.. image:: media/Secure_Serial.png
+    :align: center
+
+Serial Secure CAN Boot模式下，BootRom先加载HSM FW，由HSM FW加载SBL镜像，SBL镜像依次下载SPL、MCU、DTB、BL31、OP-TEE、Uboot镜像，再执行MCU镜像，在MCU镜像中启动SPL，SPL镜像不加载Acore Boot相关镜像，直接执行Acore Boot操作。
+
+.. image:: media/Secure_Serial_CAN.png
+    :align: center
+
+Flash Secure Boot
+----------------------
+
+Flash Secure Boot模式下，BootRom先加载HSM FW，由HSM FW加载SBL镜像，SBL镜像再依次加载MCU镜像，由MCU加载SPL镜像，最后SPL镜像引导Acore Boot。
+
+.. image:: media/Secure_Flash.png
+    :align: center

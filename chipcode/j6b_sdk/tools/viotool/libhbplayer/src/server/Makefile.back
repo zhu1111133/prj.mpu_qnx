@@ -1,0 +1,60 @@
+include ${SRC_BUILD_DIR}/core/Makefile
+
+ifeq (${BUILD_OUTPUT_PATH},)
+export BUILD_OUTPUT_PATH=$(shell pwd)
+endif
+
+#CROSS_COMPILE=aarch64-linux-gnu-
+HBPLAYER_VERSION_MAJOR := 1
+HBPLAYER_VERSION_MINOR := 0
+HBPLAYER_VERSION_PATCH := 1
+TARGET = ${BUILD_OUTPUT_PATH}/libhbplayer.so.$(HBPLAYER_VERSION_MAJOR).$(HBPLAYER_VERSION_MINOR).$(HBPLAYER_VERSION_PATCH)
+TARGET_PRIME = $(BUILD_OUTPUT_PATH)/libhbplayer.so
+TARGET_MAJOR = $(BUILD_OUTPUT_PATH)/libhbplayer.so.$(HBPLAYER_VERSION_MAJOR)
+TARGET_STATIC = ${BUILD_OUTPUT_PATH}/libhbplayer.a
+
+
+override GCC_SOURCES = src/socket/socket.c src/socket/socket_manager.c src/manager/list_func.c src/manager/buf_manager.c src/manager/receive_buf.c src/hb_tool_server.c
+override GCC_SOURCES += sys/system_mutex.c
+override GCC_SOURCES += ../libevent/buffer.c ../libevent/bufferevent.c ../libevent/bufferevent_filter.c ../libevent/bufferevent_pair.c libevent/bufferevent_ratelim.c libevent/bufferevent_sock.c libevent/event.c libevent/evmap.c libevent/evthread.c libevent/evutil.c libevent/evutil_rand.c libevent/http.c libevent/listener.c libevent/log.c libevent/signal.c libevent/strlcpy.c
+override GCC_SOURCES += libevent/epoll.c libevent/epoll_sub.c libevent/evthread_pthread.c libevent/poll.c libevent/select.c
+
+
+#SRCS = $(wildcard ./src/*.c)
+SRCS = $(GCC_SOURCES)
+OBJS = $(addprefix ${BUILD_OUTPUT_PATH}/, $(SRCS:.c=.o))
+
+INCS += -I. -I./server/include
+INCS += -I./libevent
+INCS += -I./libevent/include
+INCS += -I./libevent/compat
+INCS += -I./libevent/target/build/include
+INCS += -I${SRC_HBRE_DIR}/liblog/include
+
+LDFLAGS += -L./lib
+
+LIBS += -lalog
+LIBS += -lpthread -fPIC -ldl -lcjson -lcjson_utils
+
+.PHONY: all clean
+all:$(TARGET) $(TARGET_STATIC)
+
+$(TARGET_STATIC): $(OBJS)
+	@mkdir -p $(abspath $(dir $@))
+	@echo AR $@
+	@$(AR) $(CFLAGS_STATIC) $@ $^
+
+$(TARGET): $(OBJS)
+	@mkdir -p $(abspath $(dir $@))
+	@echo CC $@
+	@$(CC) $(CFLAGS_DYNAMIC) $^ $(LDFLAGS) $(LIBS) -o $@
+	ln -srf $(TARGET) $(TARGET_PRIME)
+	ln -srf $(TARGET) $(TARGET_MAJOR)
+
+${BUILD_OUTPUT_PATH}/%.o:%.c
+	@mkdir -p $(abspath $(dir $@))
+	@echo CC $@
+	@$(CC) $(CFLAGS) $(INCS) -c $< $(LDFLAGS) $(LIBS) -o $@
+
+clean:
+	rm -rf $(TARGET) $(TARGET_STATIC) $(OBJS) $(TARGET_MAJOR) $(TARGET_PRIME)

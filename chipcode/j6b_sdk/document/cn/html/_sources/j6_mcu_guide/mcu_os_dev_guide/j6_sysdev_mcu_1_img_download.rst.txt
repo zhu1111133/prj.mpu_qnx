@@ -1,0 +1,258 @@
+.. _MCU镜像烧写指南:
+
+MCU镜像烧写指南
+===============
+
+整体的镜像烧写流程（包括Acore镜像）可以参考 :doc:`镜像烧写工具使用 <../../j6_dvb_user/j6_dvb_user_image_burning/index>` 。
+
+本小节更关注MCU的镜像烧写，提供MCU镜像快速烧写方法以及空片烧写/救砖方法。
+
+
+.. attention::
+
+	如下的下载形式都是non-secure烧写方式，如果板子是需要secure烧写方式，参考 :doc:`Secure模式MCU镜像烧写指南 <j6_sysdev_mcu_1_1_img_secure_download>`。
+
+
+1. 参考Serial Uart Non-Secure Boot方式下载到mcu阶段， :ref:`Serial Uart NonSecure Boot <Serial Uart NonSecure Boot>` 。
+
+2. 在Acore串口依次加载dtb、bl31.bin、tee-pager_v2.bin、u-boot.bin文件。
+
+3. 上述流程执行完，从Acore的串口就可以看到uboot启动，在Acore串口 `CTRL+C` 可以进入命令行。
+
+4. 在Acore串口命令行中输入：
+
+	.. code:: bash
+
+		fastboot udp
+
+5. 在发布镜像包的img_packages目录中执行以下命令：
+
+	.. code:: bash
+
+		export ANDROID_SERIAL=udp:xx.xx.xx.xx:5554
+		# Windows 环境使用 Git Bash 执行相关命令
+		fastboot oem interface:mtd
+		# NonSecure模式下烧写A分区SBL.img
+		fastboot flash SBL_a SBL_nose.img
+		# NonSecure模式下烧写B分区SBL.img
+		fastboot flash SBL_b SBL_nose.img
+
+6. 烧写完成后断电，切换拨码回Flash启动模式，然后上电即可正常从Flash加载镜像并启动。
+
+
+更改MCU启动密钥后，更新镜像注意点
+----------------------------------
+本节介绍在Secure Boot情况下更换启动密钥后，镜像打包与更新的注意点。安全启动流程和密钥更换方式参考 :doc:`安全启动 <../../j6_security/secure_boot/index>`。
+SBL镜像会由HSM进行解密与验签，密钥存放在KeyImage中。MCU镜像由SBL进行验签，密钥存放在KeyImage中。因此更换启动密钥涉及到以下镜像的修改。
+
+KeyImage
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. 当前的设计中，校验MCU镜像和校验SBL镜像使用两把密钥。根据实际需要替换KeyImage中对应位置密钥，流程参考 :ref:`KeyImage<keyimage>`。
+2. 重新生成KeyImage。
+
+SBL
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. 如果替换了校验SBL镜像使用的密钥，需要重新编译打包SBL镜像，流程参考 :ref:`打包 <Package>`。
+
+MCU
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. 如果替换了校验MCU镜像使用的密钥，需要替换下面路径中的私钥文件。然后重新编译MCU镜像，得到MCU的img文件。
+
+	.. code:: bash
+
+		mcu/Build/Autosar/package_tools/app/ia_p256_private.pem
+
+FLASH镜像烧写
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+重新烧写更换密钥后生成的新的KeyImage，SBL镜像（如果修改了校验SBL镜像的密钥），MCU镜像（如果修改了校验MCU镜像的密钥）。
+
+- 使用fastboot进行镜像烧写，参考 :ref:`Fastboot <section-Fastboot>`。
+
+- 使用dd命令进行镜像烧写，参考 :ref:`使用dd命令刷写 <section-dd>`。
+
+- 使用OTA进行镜像烧写，参考 :doc:`J6X OTA升级端介绍 <../../j6_sysdev/ota/j6_sysdev_ota_upgrade_part_zh_CN>`。
+
+- 针对于此情境下更新MCU镜像，可以使用flash_secure.py脚本进行镜像刷新，参考 :doc:`Secure模式MCU镜像烧写指南 <j6_sysdev_mcu_1_1_img_secure_download>`。
+
+.. attention::
+
+	无论更新了校验SBL镜像的密钥还是校验MCU镜像的密钥，KeyImage都需要进行更新。
+
+
+使用密钥注入功能后，烧写的注意事项
+-------------------------------------------------
+使用密钥注入功能后，keystore分区中保存了注入的密钥。在烧写镜像时不可以直接烧写flash_disk.img，需要按分区进行镜像升级，否则keystore分区内的数据将会被擦除。
+
+
+使用Lauterbach调试器烧写镜像到NorFlash中
+------------------------------------------------------------
+
+该功能依赖于地平线 MCU 软件包中提供的 Lauterbach Flash 下载工具，工具路径如下：
+
+	.. code::
+
+		mcu/Tools/Lauterbach_Fls_Tool/J6B_FlashDownloadTool.bin
+		mcu/Tools/Lauterbach_Fls_Tool/j6b_flash_tool.cmm
+
+该工具可在serial/flash启动模式下使用。
+
+工具加载过程中若出现如下提示：
+
+	.. code::
+
+		error occurred, id='.EMU_ERRDEBUG'
+
+属于正常现象，不影响工具的正常使用。
+
+工具正常运行时，可以直接通过调试器访问flash内的数据，flash的起始地址0x0被映射为0x1800_0000，支持读取和将数据由1写为0，但不支持在data.dump窗口擦除数据。
+
+.. attention::
+
+	使用本工具时，若系统中包含 **外置看门狗**，需在使用前手动关闭看门狗。否则在板子断电或调试过程中，因无法喂狗会触发系统硬复位，系统将恢复 Flash 启动流程，重新给所有模块上电，并强制退出工具。
+
+工具共包含3种工作模式：
+
+1. MCU 镜像下载模式
+
+    将 MCU 镜像（最大 5.5MB）分别烧写至 SlotA 和 SlotB。
+
+2. 指定地址镜像下载模式
+
+    将指定大小的镜像下载至 NorFlash 的指定地址。
+
+3. Flash 数据读取模式
+
+    从 Flash 的指定地址读取固定长度的数据并保存为本地二进制文件。
+
+工具使用命令说明
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+共包含6个指令：
+
+	.. code::
+
+		[option1]: mode..........工作模式（1/2/3），默认为模式1
+		[option2]: toolpath......工具路径，默认为C:\J6B_FlashDownloadTool.bin
+		[option3]: imgpath.......镜像路径，默认为C:\Ready.img
+		[option4]: flsoffset.....需要下载/读取的Flash起始地址，需输入16进制数据，默认为mcu a分区镜像地址0X338000
+		[option5]: img_size......镜像大小，需输入16进制数据，单位KB，默认为0x1600（5MB）
+		[option6]: reload_tool...是否重新加载工具，默认不加载，加载时指令为 "reload"
+
+使用命令参数使用规则说明：
+
+	若最后一个有效参数之后仍有参数，可直接省略，系统将使用默认值
+
+	若需跳过中间参数并使用默认值，需显式填写 default
+
+	例如，以下两条命令是等价的：
+
+		.. code::
+
+			DO D:\j6b_flash_tool.cmm 1 D:\J6B_FlashDownloadTool.bin D:\MCU_J6B_EVM_PLUS_V1.0.img default 0x560 default
+			DO D:\j6b_flash_tool.cmm 1 D:\J6B_FlashDownloadTool.bin D:\MCU_J6B_EVM_PLUS_V1.0.img default 0x560
+
+	上述命令含义为：
+
+		- 工作模式：1（MCU 镜像下载）
+		- 工具路径：D:\\J6B_FlashDownloadTool.bin
+		- 镜像路径：D:\\MCU_J6B_EVM_PLUS_V1.0.img
+		- Flash 起始地址：默认值 0x338000
+		- 镜像大小：0x560 KB
+		- 不重新加载工具
+
+.. attention::
+
+	在打开一个trace32窗口时，首次执行cmm脚本，就会默认加载工具到mcu中，因此只要mcu不复位，都无需重新加载工具。如果mcu复位，必须重新加载工具，即添加reload选项，或者重新打开trace32界面运行cmm脚本。
+
+工作模式详细说明
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. mcu镜像下载模式
+
+该模式会自动将镜像分别烧写至MCU的A分区和B分区， **不建议在该模式下手动指定 Flash 起始地址**。
+
+命令示例：
+
+	.. code::
+
+		DO D:\J6B_FlashDownloadTool.cmm
+		# 该命令所有参数都使用默认值，将C:\Ready.img镜像下载到Flash中mcu对应的a&b分区中，烧写5MB的数据，多余的数据由0填充。
+
+		DO D:\j6b_flash_tool.cmm 1 D:\J6B_FlashDownloadTool.bin D:\MCU_J6B_EVM_PLUS_V1.0.img default 0x560
+		# 该命令将D:\MCU_J6B_EVM_PLUS_V1.0.img镜像下载到Flash中mcu对应的a&b分区中，烧写0x560KB的数据，并在使用时重新加载工具到mcu中。
+
+现象说明：
+
+	.. image::  ./media/J6BLauterbachDownMCU.png
+
+	上图中为Trace32在该模式下正常工作时的完整log输出。
+
+	.. image::  ./media/J6BLauterbachDownMCU_Uart.png
+
+	若mcu接了串口，在终端可以看到如上图中所示的log输出。
+
+2. 指定地址镜像下载模式
+
+该模式将指定大小的镜像烧写至Flash的指定地址， **flash起始地址需要为4KB的整数倍**。
+
+命令示例：
+
+	.. code::
+
+		DO D:\j6b_flash_tool.cmm 2 D:\J6B_FlashDownloadTool.bin D:\flash_disk_J6B_EVM_PLUS_V1.0.img 0 0x5C20 reload
+		# 该命令将D:\flash_disk_J6B_EVM_PLUS_V1.0.img镜像下载到0开始的Flash地址中，将烧写0x5C20KB大小的镜像数据，并在使用时重新加载工具到mcu中。
+
+现象说明：
+
+	.. image::  ./media/J6BLauterbachDownDisk.png
+
+	上图中为Trace32在该模式下正常工作时的完整log输出，其中error occurred, id='.LOAD_OVERLAP'为正常现象，不影响使用。
+
+	.. image::  ./media/J6BLauterbachDownDisk_Uart.png
+
+	若mcu接了串口，在终端可以看到如上图中所示的log输出。
+
+3. Flash数据读取模式
+
+该模式将从Flash的指定地址读取固定长度的二进制数据保存到本地，地址读取范围需符合flash实际大小， **flash起始地址需要为4KB的整数倍**。
+
+命令示例：
+
+	.. code::
+
+		DO D:\j6b_flash_tool.cmm 3 D:\J6B_FlashDownloadTool.bin D:\disk.img 0 0x5C20
+		# 该命令将Flash以0起始的地址读取0x5C20KB数据下载保存为D:\disk.img文件。
+
+现象说明：
+
+	.. image::  ./media/J6BLauterbachRead.png
+
+	上图中为trace32在该模式下正常工作时的完整log输出。
+
+	该功能串口终端不会打印log。
+
+常用使用场景说明
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+1. 单独烧写mcu镜像：
+
+	.. code::
+
+		DO D:\j6b_flash_tool.cmm 1 D:\J6B_FlashDownloadTool.bin D:\MCU_J6B_EVM_PLUS_V1.0.img default 0x560
+
+2. 烧写完整的flash_disk镜像：
+
+   	.. code::
+
+		DO D:\j6b_flash_tool.cmm 2 D:\J6B_FlashDownloadTool.bin D:\flash_disk_J6B_EVM_PLUS_V1.0.img 0 0x5C20
+
+3. 提取Flash中已有的镜像：
+
+	.. code::
+
+		DO D:\j6b_flash_tool.cmm 3 D:\J6B_FlashDownloadTool.bin D:\disk.img 0 0x5C20
+

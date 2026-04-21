@@ -1,0 +1,241 @@
+集成指导
+=====================================================================
+
+EB 配置
+---------------------------------------------------------------------
+
+General 页面
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Config Variant & Post Build Variant Used
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* 指示配置文件生成的时机是预编译生成、链接时生成还是编译后生成。有效配置项：
+
+- Post Build Variant Used
+- VariantLinkTime
+
+* 如下图示例:
+
+.. image:: media/EB_01.png
+    :align: center
+
+GeneralConfiguration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. image:: media/EB_02.png
+    :align: center
+
+* Uart Timeout Duration （0 -> 4294967295）：代表UartTimeout的范围
+* Uart System Clk （0 -> 4294967295）：代表传给UART的时钟（参考：:ref:`参考时钟频率 <Clock Config>`），用于计算波特率
+* Uart DMA Enable：是否使能DMA传输，关系到DMA的函数是否编译
+* Uart Enable User Mode Support：使能用户模式（预留宏）
+* Uart Multicore Support：多核支持
+* Uart Development Error Detection：错误检测支持
+* Disable Uart Runtime Error Detection：关闭实时错误检测
+* Provide Uart VersionInfo Api：是否提供UART version Api
+* Uart Callback Capability：是否使能回调函数
+* UartCallback：设置回调函数名
+
+值得注意的是，UartCallback设置的回调函数是在中断上下文中调用的，因此在回调函数不建议有耗时长的用户操作。
+
+此外，UART模块的内部状态依赖于中断进行更新，因此在回调函数中反复使用 Uart_StatusGet 接口是无法正确获取UART的内部状态的，并且会造成UART内部异常，是一种典型的集成错误。
+
+UartGlobalConfig
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* 使用默认配置即可。如下图示例:
+
+.. image:: media/EB_03.png
+    :align: center
+
+UartEcucPartitionRef 页面
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media/EB_04.png
+    :align: center
+
+* UartEcucPartitionRef：Partition相关，多核配置需要，具体操作参照： :doc:`Resource/EcuC/Os用户手册 <../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration>`
+
+UartChannel 页面
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media/EB_05.png
+    :align: center
+
+* Name : 名称
+* Uart Channel ID：标识ID
+* Uart Hardware channel：物理通道，对应每一个具体的UART
+* Uart Stop Bit Number：停止位配置
+* Uart Word Length：数据位配置
+* DesireBaudrate：波特率配置
+* UartParity Type：奇偶校验配置
+* Uart Asynchronous Method：中断模式和DMA模式选择
+
+PublishedInformation 页面
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media/EB_06.png
+    :align: center
+
+* UART版本信息相关描述
+
+初始化和调度
+---------------------------------------------------------------------
+使用UART硬件功能依赖PORT模块的初始化 Port_Init() ，来完成UART引脚的相关配置。
+
+UART模块自己的初始化函数为 Uart_Init()。
+
+时序图
+---------------------------------------------------------------------
+下图显示了UART任务传输时序。
+
+UART任务序列
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media/EB_07.png
+    :align: center
+
+传输任务时序
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media/EB_08.png
+    :align: center
+
+Memmap
+---------------------------------------------------------------------
+
++----------------------------------------+---------------+-------------------------+
+| **Section name**                       | **Type of     | **Description**         |
+|                                        | section**     |                         |
++----------------------------------------+---------------+-------------------------+
+|                                        |               | Start of Memory Section |
+| UART_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration | for Config Data.        |
+|                                        | Data          |                         |
++----------------------------------------+---------------+-------------------------+
+|                                        |               | End of Memory Section   |
+| UART_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data.        |
+|                                        | Data          |                         |
++----------------------------------------+---------------+-------------------------+
+| UART_START_SEC_CODE                    | Code          | Start of memory Section |
+|                                        |               | for Code.               |
++----------------------------------------+---------------+-------------------------+
+| UART_STOP_SEC_CODE                     | Code          | End of memory Section   |
+|                                        |               | for Code.               |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | Used for variables,     |
+| UART_START_SEC_VAR_CLEARED_UNSPECIFIED |               | structures, arrays.     |
+|                                        |               | These variables are     |
+|                                        |               | initialized with zero   |
+|                                        |               | after every reset.      |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | End of above section.   |
+| UART_STOP_SEC_VAR_CLEARED_UNSPECIFIED  |               |                         |
++----------------------------------------+---------------+-------------------------+
+|                                        | Constant      | Start of Memory Section |
+| UART_START_SEC_VAR_CONST_UNSPECIFIED   |               | for Constant Data.      |
++----------------------------------------+---------------+-------------------------+
+|                                        | Constant      | End of Memory Section   |
+| UART_STOP_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data.      |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | Used for variables,     |
+| UART_START_SEC_VAR_INIT_UNSPECIFIED    |               | structures, arrays.     |
+|                                        |               | These variables are     |
+|                                        |               | initialized with        |
+|                                        |               | certain values after    |
+|                                        |               | every reset.            |
++----------------------------------------+---------------+-------------------------+
+|                                        | Variable      | End of above section.   |
+| UART_STOP_SEC_VAR_INIT_UNSPECIFIED     |               |                         |
++----------------------------------------+---------------+-------------------------+
+
+.. _UART多核支持:
+
+多核支持
+---------------------------------------------------------------------
+
+限制性说明
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+UART模块多核的使用有一些限制：
+
+* 初始化函数只能调用一次，初始化UART所有通道。
+* UART模块同一个Channel只能在一个核上使用，不能在跨核使用。
+* UART模块不同的Channel可以在不同的核上单独使用。
+* 使用UART异步接口，需要将对应通道的UART中断或DMA中断绑核，详细说明参考：:ref:`UART相关中断绑核说明 <UART相关中断绑核说明>`。
+* UART支持通过EB工具的EcuC和Os模块实现AUTOSAR规范下的多核配置。
+
+.. _UART相关中断绑核说明:
+
+UART相关中断绑核说明
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+UART异步模式分为中断模式和DMA模式两种模式，说明如下：
+
+UART异步中断模式绑核说明
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+中断模式下，需要在OS配置中将对应UART通道的中断绑核，如：
+
+* Core0使用UART0，需要在OS配置中将Uart0_Isr绑定至Core0
+
+* Core1使用UART1，需要在OS配置中将Uart1_Isr绑定至Core1
+
+即在对应的UART中断入口函数中集成对应的UART中断处理函数：
+
+.. code:: c
+
+    ISR(Uart0_Isr)
+    {
+        UART_Lld_IRQHandler(0);
+    }
+
+    ISR(Uart1_Isr)
+    {
+        UART_Lld_IRQHandler(1);
+    }
+
+.. attention::
+    UART0在参考工程中默认被Service的Shell和Log功能使用，已添加绑核。
+
+UART异步DMA模式绑核说明
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+DMA模式下，UART模块的所有通道都固定使用pdmach0，因此只需要将PDMA0_Ch0Isr绑定至任意Core即可。
+
+此外还需要将在PDMA0_Ch0Isr的中断处理函数中集成DMA的中断处理函数：
+
+
+.. code:: c
+
+    ISR(PDMA0_Ch0Isr)
+    {
+        Dma_IrqHandler(MCU_PDMA_UARTx); // Replace 'x' with the actual UART interface number being used
+    }
+
+
+异步接收注意事项
+---------------------------------------------------------------------
+
+.. image:: media/Uart_AsyncDataReceive.png
+    :align: center
+
+sample代码参考 ``mcu/samples/Uart_Async_Receive`` 。
+
+1. Uart_AsyncDataReceive() 会开启UART的接收中断，Rx端等待数据。
+
+2. Rx端在连续收到一段数据后，若4个bit通信时长没有新数据的话，将触发Timeout中断、执行callback。
+
+3. 为了连续完整地获取数据，用户需要在前一轮数据接收结束后、后一轮数据导入前，再度调用 Uart_AsyncDataReceive() 。
+
+4. 建议直接在callback函数内调用 Uart_AsyncDataReceive() ，用户只需注意：从UART中断触发到callback执行结束的时间，要比数据帧间隔时间小。
+
+.. attention::
+
+    由于处在中断上下文中，系统本身也希望callback函数的执行时间尽可能小。
+
+5. Uart_AsyncDataReceive 的入参 BufferSize ，需要大于数据帧长度，否则会导致数据截断。
+
+异步发送注意事项
+---------------------------------------------------------------------
+
+1. Uart_AsyncDataTrans() 会开启UART的空闲中断，Tx端等待数据。
+
+2. Tx端在没有数据写入时，触发空闲中断、在中断处理函数中依次写入待发送的数据。
+
+.. attention::
+
+    空闲中断拉起的瞬间，出现同步数据写入时，中断信号将被拉回，可能导致伪中断问题。
+
+    因此，不建议用户对同一个UART资源混合使用“同步发送”和“异步发送”。
+

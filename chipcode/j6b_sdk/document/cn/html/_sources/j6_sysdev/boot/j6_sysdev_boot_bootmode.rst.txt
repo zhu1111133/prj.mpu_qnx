@@ -1,0 +1,130 @@
+J6X Boot Mode
+===============
+
+Boot Sequence
+----------------
+
+.. image:: ./media/boot.drawio_qnx.png
+
+以上是J6X的启动流程图。
+
+如上图所示，J6X在冷启动时，经过BL1（BootROM），进而一步步启动各个镜像。
+
+支持的启动模式
+-----------------
+J6X支持Flash启动和UART启动两种模式。各个启动模式之间可以通过Strap Pin来控制。
+
+
+.. _boot_mode_table:
+
+启动模式对照表
+~~~~~~~~~~~~~~~~~~
+
+
+请根据下表的配置信息，通过调整SW拨码开关来控制启动模式。
+
+.. csv-table:: J6B Evm Base bootmode
+    :header: "SW", "Pin", "Status", "Define"
+    :widths: 10, 10, 20, 50
+
+    1, 1, "OFF", "Flash boot"
+    1, 1, "ON", "UART boot"
+    1, 2, "OFF", "secure boot"
+    1, 2, "ON", "non secure boot"
+
+.. image:: ./media/j6b_evm_base_bootmode.png
+
+.. csv-table:: J6B Evm Plus bootmode
+    :header: "SW", "Pin", "Status", "Define"
+    :widths: 10, 10, 20, 50
+
+    1, 1, "OFF", "Flash boot"
+    1, 1, "ON", "UART boot"
+    2, 2, "OFF", "secure boot"
+    2, 2, "ON", "non secure boot"
+
+.. image:: ./media/j6b_evm_plus_bootmode.png
+
+
+NOR Flash启动
+-----------------
+
+NOR Flash启动是主要使用的启动模式。镜像写入到NOR Flash之后，配置好相应的Strap Pin，再重新上电后即可使用。
+
+.. .. code:: bash
+
+..     NOTICE:  Speed: 0, BootSrc: 0
+..     NOTICE:  Booting Trusted Firmware
+..     NOTICE:  BL1: v1.4(release):j6_rom_v1.1_rc2
+..     NOTICE:  BL1: Built : 11:06:02, Dec 11 2021
+..     NOTICE:  Waiting connect ...
+..     NOTICE:  Loading image id=1 at address 0x20001000
+..     NOTICE:  Image id=1 loaded: 0x20001000 - 0x20018b17
+..     NOTICE:  BL1: Booting BL2
+..     NOTICE:  Entry point address = 0x20001000
+..     NOTICE:  SPSR = 0x3cd
+
+..     U-Boot SPL 2018.09-00371-gbc63b6151a (Nov 08 2022 - 22:19:25 +0800)
+..     BUILD_FLAGS: M:-1 BM AV:0
+..     SPL: Waiting connect ...
+
+..     mcore boot
+
+UART启动
+-----------
+
+UART启动信息
+~~~~~~~~~~~~~~~
+
+下面的串口输出信息指明了设备是从UART来进行启动的，如下所示：
+
+.. code:: bash
+
+    uart>>>
+    CCCCCCCCCCCCCCC
+
+进入方法
+~~~~~~~~~~~
+
+通过切换Strap Pin进入UART下载模式
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+通过切换Strap Pin的状态，J6X会直接进入UART启动模式。
+
+.. .. attention::
+
+..     使用x-modem-download(Linux平台,在环境配置章节可以找到工具位置)工具会自动reset J6X芯片，可以大大简化这个操作。
+
+.. @TODO
+
+
+.. code:: bash
+
+    uart>>>
+    CCCCCCCCCCCCCCC
+
+环境配置
+~~~~~~~~~~~~
+
+PC环境设置
+^^^^^^^^^^^^^^^^
+
+本节假设用户具备基础知识，如Python依赖库安装及UART权限配置等。如果读者没有掌握这些技能，请学习相应的知识之后再阅读本文档。
+
+进入UART启动模式后，可以使用如下工具来将镜像下载到板子上运行。
+
+**参考工具源码**
+
+发布包中如下位置有参考的工具代码：
+
+.. code:: text
+
+    xmodem_tools/
+
+使用UART启动
+^^^^^^^^^^^^^^^^^^
+
+启动命令参考 :doc:`镜像烧写工具使用 <../../j6_dvb_user/j6_dvb_user_image_burning/index>`。
+
+
+.. @TODO: Add can boot

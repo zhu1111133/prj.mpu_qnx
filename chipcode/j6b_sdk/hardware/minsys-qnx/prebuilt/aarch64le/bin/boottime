@@ -1,0 +1,31 @@
+#!/bin/ksh
+
+mcu_end=$(cat /proc/bootloader_log  | grep "SPL$" | awk '{print $1}' | tr -d ',' | awk '{printf $1/1000000}')
+spl_end=$(cat /proc/bootloader_log  | grep "end phase" | awk '{print $1}' | tr -d ',' | awk '{printf $1/1000000}')
+optee_end=$(cat /proc/bootloader_log  | grep board_init_f | awk '{print $1}' | tr -d ',' | awk '{printf $1/1000000}')
+uboot_end=$(cat /proc/bootloader_log  | grep start_qnx | awk '{print $1}' | tr -d ',' | awk '{printf $1/1000000}')
+kernel_end=$(cat /log/timestamp/mount.log | awk '{print $4}')
+appinit_end=$(cat /log/timestamp/app.log | awk '{print $4}')
+
+
+hsm_sbl_bist_mcu=${mcu_end}
+spl=$(echo "${spl_end} ${mcu_end}" | awk '{print $1-$2}')
+bl31_optee=$(echo "${optee_end} ${spl_end}" | awk '{print $1-$2}')
+uboot=$(echo "${uboot_end} ${optee_end}" | awk '{print $1-$2}')
+kernel=$(echo "${kernel_end} ${uboot_end}" | awk '{print $1-$2}')
+initrc=$(echo "${appinit_end} ${kernel_end}" | awk '{print $1-$2}')
+
+echo -en "${GREEN}boottime: ${kernel_end} s${NC}\n"
+echo -en "${GREEN}boottime_to_appinit: ${appinit_end} s${NC}\n"
+echo "    hsm sbl bist mcu: ${hsm_sbl_bist_mcu} s"
+echo "    spl: ${spl} s"
+echo "    bl31 optee: ${bl31_optee} s"
+echo "    uboot: ${uboot} s"
+echo "    kernel: ${kernel} s"
+echo "    initrc: ${initrc} s"
+
+echo ""
+echo -en "${GREEN}spl to uboot bootstage time:${NC}\n"
+cat /proc/bootloader_log | grep "Timer summary in microseconds" -A 150 | grep -v "Starting QNX"
+
+exit 0

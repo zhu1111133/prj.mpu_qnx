@@ -1,0 +1,14 @@
+MODULE_OUT_DIR_HRUT_DDR = ${MODULE_OUT_DIR}/memtools
+$(shell mkdir -p ${MODULE_OUT_DIR_HRUT_DDR})
+
+.PHONY: all clean install
+all: install
+
+install:
+ifeq ($(HB_PKG_HBUTILS_RUNTIME_DEB), y)
+	$(Q)install -d ${MODULE_RUNTIME_DIR}/usr/hobot/bin/
+	install ion_meminfo memstat ${MODULE_RUNTIME_DIR}/usr/hobot/bin/
+endif
+
+clean:
+	rm -rf ${MODULE_OUT_DIR_HRUT_DDR}/*

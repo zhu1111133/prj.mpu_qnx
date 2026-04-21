@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.23. timesync sample</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="1.24. VDSP sample" href="sample_doc_platform_samples_vdsp_sample.html" />
+    <link rel="prev" title="1.22. Can transfer sample" href="sample_doc_platform_samples_can_sample_qnx.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#sample_doc/platform_samples/sample_doc_platform_samples_timesync_sample_qnx" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1.23. timesync sample </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Sample用户手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>平台Sample</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Sample用户手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. 平台Sample</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_sample.html" class="md-nav__link">1.1. camera sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_diag_sample.html" class="md-nav__link">1.2. camera diag sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_partial_good_and_recovery_sample.html" class="md-nav__link">1.3. camera partial good and recovery sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_sample.html" class="md-nav__link">1.4. gdc sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_correctness_sample.html" class="md-nav__link">1.5. gdc correctness sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_decoder_sample.html" class="md-nav__link">1.6. Codec Decoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_encoder_sample.html" class="md-nav__link">1.7. Codec Encoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_scenario_sample_qnx.html" class="md-nav__link">1.8. vio scenario sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_full_link_sample_qnx.html" class="md-nav__link">1.9. vio full link sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_ipc_sample.html" class="md-nav__link">1.10. ipc sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_high_temperature_sample.html" class="md-nav__link">1.11. high temperature sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_diagnose_sample_qnx.html" class="md-nav__link">1.12. Diagnose Sample(acore)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_camsys.html" class="md-nav__link">1.13. 4V surround view quick lunch sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_construction_sample.html" class="md-nav__link">1.14. mcu construction sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_crypto_keystore_sample.html" class="md-nav__link">1.15. Crypto Keystore Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_provision_sample.html" class="md-nav__link">1.16. MCU Provision Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_store_hsmlog_to_flash.html" class="md-nav__link">1.17. Store HSM log to flash Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_display_sample_qnx.html" class="md-nav__link">1.18. display sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_pym_sample_qnx.html" class="md-nav__link">1.19. pym sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_isp_sample_qnx.html" class="md-nav__link">1.20. isp sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_hbmem_sample_qnx.html" class="md-nav__link">1.21. hbmem sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_can_sample_qnx.html" class="md-nav__link">1.22. Can transfer sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.23. timesync sample </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.23. timesync sample</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-timesync-sample-qnx--page-root" class="md-nav__link">1.23. timesync sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.23.1. 功能概述</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.23.1.1. 软件架构说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">1.23.1.1.1. 时间源接入MCU的单时间域方案</a>
+        </li>
+        <li class="md-nav__item"><a href="#acore" class="md-nav__link">1.23.1.1.2. 时间源接入Acore的单时间域方案</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.23.1.1.3. 时间源接入MCU的双时间域方案</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.23.1.2. 代码位置及目录结构</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.23.2. Acore编译</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.23.2.1. 编译环境</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.23.2.2. 编译说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.23.3. MCU编译</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.23.3.1. 编译环境</a>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.23.3.2. 编译说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.23.3.3. 注意事项</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.23.4. 运行</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.23.4.1. 支持平台</a>
+        </li>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">1.23.4.2. 板端部署及配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">1.23.4.3. 运行指南</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">1.23.4.3.1. 时间源接入MCU的单时间域方案</a>
+        </li>
+        <li class="md-nav__item"><a href="#id17" class="md-nav__link">1.23.4.3.2. 时间源接入Acore的单时间域方案</a>
+        </li>
+        <li class="md-nav__item"><a href="#id18" class="md-nav__link">1.23.4.3.3. 时间源接入MCU的双时间域方案</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">1.23.1. 功能概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id5" class="md-nav__link">1.23.2. Acore编译</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id8" class="md-nav__link">1.23.3. MCU编译</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id12" class="md-nav__link">1.23.4. 运行</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vdsp_sample.html" class="md-nav__link">1.24. VDSP sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_safetylib_sample_qnx.html" class="md-nav__link">1.25. MCU SafetyLib Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_chip_log_sample_qnx.html" class="md-nav__link">1.26. Chip log sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_power_control_qnx.html" class="md-nav__link">1.27. Power Management Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypto_sample_qnx.html" class="md-nav__link">1.28. Crypto Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_cert_sample_qnx.html" class="md-nav__link">1.29. Cert Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_secure_storage_sample_qnx.html" class="md-nav__link">1.30. Secure Storage Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypted_file_sample_qnx.html" class="md-nav__link">1.31. crypted file sample</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-timesync-sample-qnx--page-root" class="md-nav__link">1.23. timesync sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.23.1. 功能概述</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">1.23.1.1. 软件架构说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#mcu" class="md-nav__link">1.23.1.1.1. 时间源接入MCU的单时间域方案</a>
+        </li>
+        <li class="md-nav__item"><a href="#acore" class="md-nav__link">1.23.1.1.2. 时间源接入Acore的单时间域方案</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">1.23.1.1.3. 时间源接入MCU的双时间域方案</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">1.23.1.2. 代码位置及目录结构</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">1.23.2. Acore编译</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">1.23.2.1. 编译环境</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">1.23.2.2. 编译说明</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">1.23.3. MCU编译</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">1.23.3.1. 编译环境</a>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">1.23.3.2. 编译说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">1.23.3.3. 注意事项</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">1.23.4. 运行</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">1.23.4.1. 支持平台</a>
+        </li>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">1.23.4.2. 板端部署及配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">1.23.4.3. 运行指南</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">1.23.4.3.1. 时间源接入MCU的单时间域方案</a>
+        </li>
+        <li class="md-nav__item"><a href="#id17" class="md-nav__link">1.23.4.3.2. 时间源接入Acore的单时间域方案</a>
+        </li>
+        <li class="md-nav__item"><a href="#id18" class="md-nav__link">1.23.4.3.3. 时间源接入MCU的双时间域方案</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="timesync-sample">
+<h1 id="sample-doc-platform-samples-sample-doc-platform-samples-timesync-sample-qnx--page-root"><span class="section-number">1.23. </span>timesync sample<a class="headerlink" href="#sample-doc-platform-samples-sample-doc-platform-samples-timesync-sample-qnx--page-root" title="Link to this heading">¶</a></h1>
+<section id="id1">
+<h2 id="id1"><span class="section-number">1.23.1. </span>功能概述<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>本文主要以J6B Evm板子为例，介绍三个适用于不同场景的时间同步方案，包括单时间域方案和双时间域方案。目前MCU主线默认支持的是时间源接入J6 MCU的单时间域方案。</p>
+<p>注意: 由于gPTP需要在AUTOSAR BSW中实现，因此对于不包括AUTOSAR BSW的地平线交付软件，本文列举的gPTP功能需要客户自行实现，地平线不负责交付。</p>
+<section id="id2">
+<h3 id="id2"><span class="section-number">1.23.1.1. </span>软件架构说明<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<section id="mcu">
+<h4 id="mcu"><span class="section-number">1.23.1.1.1. </span>时间源接入MCU的单时间域方案<a class="headerlink" href="#mcu" title="Link to this heading">¶</a></h4>
+<img alt="../../_images/timesyn_sample1_qnx.png" src="../../_images/timesyn_sample1_qnx.png"/>
+<p>上图时间同步流程总结如下：</p>
+<ul class="simple">
+<li><p>外部gPTP master设备作为整个J6X的时间源；</p></li>
+<li><p>首先通过MCU侧gPTP时间同步将gPTP master的时间同步给MCU侧的Stbm，该过程持续进行；</p></li>
+<li><p>gPTP master的时间同步给Stbm之后，MCU timesync软件将该时间同步给RTC；</p></li>
+<li><p>接下来Acore timesync_sample软件将RTC时间同步到Acore网卡和QNX系统时间;</p></li>
+</ul>
+<p>特性说明：</p>
+<ul class="simple">
+<li><p>RTC硬件实体位于MCU侧，Acore可以通过影子寄存器读取到MCU RTC时间，但是没有写权限；</p></li>
+<li><p>RTC支持给图中的CIM和CAN打硬件时间戳；</p></li>
+<li><p>Acore 网卡可以发出PPS，触发LPWM进行曝光同步；</p></li>
+</ul>
+</section>
+<section id="acore">
+<h4 id="acore"><span class="section-number">1.23.1.1.2. </span>时间源接入Acore的单时间域方案<a class="headerlink" href="#acore" title="Link to this heading">¶</a></h4>
+<img alt="../../_images/timesyn_sample2_qnx.png" src="../../_images/timesyn_sample2_qnx.png"/>
+<p>上图时间同步流程总结如下：</p>
+<ul class="simple">
+<li><p>外部gPTP master设备作为整个J6X的时间源；</p></li>
+<li><p>首先通过ptpd2软件将gPTP master的时间同步给Acore侧的网卡；然后将网卡时间同步给QNX系统时间，该过程持续进行；</p></li>
+<li><p>接下来通过Acore timesync_sample软件将网卡时间同步给MCU侧RTC和Stbm；</p></li>
+</ul>
+<p>特性说明：</p>
+<ul class="simple">
+<li><p>RTC支持给图中的CIM和CAN打硬件时间戳；</p></li>
+<li><p>Acore 网卡可以发出PPS，触发LPWM进行曝光同步；</p></li>
+</ul>
+</section>
+<section id="id3">
+<h4 id="id3"><span class="section-number">1.23.1.1.3. </span>时间源接入MCU的双时间域方案<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h4>
+<img alt="../../_images/timesyn_sample3.png" src="../../_images/timesyn_sample3.png"/>
+<p>上图时间同步流程总结如下：</p>
+<ul class="simple">
+<li><p>gPTP master作为整个J6X的时间源；</p></li>
+<li><p>gPTP master的时间首先通过gPTP同步到MCU的StbmPhc，该过程持续进行；</p></li>
+<li><p>gPTP master的时间同步给StbmPhc之后，MCU侧timesync软件将StbmPhc的时间同步给RTC，该过程只同步一次；</p></li>
+<li><p>之后，Acore timesync_sample软件一边将StbmPhc的时间同步给Acore QNX系统时间，一边将RTC时间同步给Acore网卡时间；</p></li>
+</ul>
+<p>特性说明：</p>
+<ul class="simple">
+<li><p>RTC硬件实体位于MCU侧，Acore可以通过影子寄存器读取到MCU RTC时间，但是没有写权限；</p></li>
+<li><p>RTC支持给图中的CIM和CAN打硬件时间戳；</p></li>
+<li><p>Acore 网卡可以发出PPS，触发LPWM进行曝光同步；</p></li>
+</ul>
+</section>
+</section>
+<section id="id4">
+<h3 id="id4"><span class="section-number">1.23.1.2. </span>代码位置及目录结构<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>Acore侧timesync sample代码位于工程目录：<code class="docutils literal notranslate"><span class="pre">{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample</span></code></p>
+<p>MCU侧timesync sample代码位于工程目录：<code class="docutils literal notranslate"><span class="pre">{mcu_dir}/mcu/Service/TimeSync</span></code></p>
+</section>
+</section>
+<section id="id5">
+<h2 id="id5"><span class="section-number">1.23.2. </span>Acore编译<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<section id="id6">
+<h3 id="id6"><span class="section-number">1.23.2.1. </span>编译环境<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<p>Acore侧本sample的编译环境使用SDK中的build工具，请参考：<a class="reference internal" href="../../j6_sysdev/build/j6_sysdev_build_qnx.html#id1"><span class="std std-ref">Build 环境建立</span></a>。</p>
+</section>
+<section id="id7">
+<h3 id="id7"><span class="section-number">1.23.2.2. </span>编译说明<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入SDK所有目录{sdk_dir}，并source构建环境（参见上）。</span>
+<span class="c1"># 编译本sample:</span>
+bdm<span class="w"> </span>timesync_sample
+<span class="c1"># 输出文件:</span>
+<span class="o">{</span>sdk_dir<span class="o">}</span>/install/aarch64le/sample/S83_Sample/S83E10_Timesync/timesync_sample/bin/timesync_sample
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id8">
+<h2 id="id8"><span class="section-number">1.23.3. </span>MCU编译<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<section id="id9">
+<h3 id="id9"><span class="section-number">1.23.3.1. </span>编译环境<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<p>MCU侧本sample的编译环境使用MCU代码中的build工具，请参考: <a class="reference internal" href="../../j6_mcu_guide/mcu_os_dev_guide/j6_sysdev_mcu_0_build.html"><span class="doc">MCU代码编译指南</span></a>。</p>
+</section>
+<section id="id10">
+<h3 id="id10"><span class="section-number">1.23.3.2. </span>编译说明<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>对于编译product（product镜像是指完整的AUTOSAR产品镜像，需要您根据自己的工程场景自行补充BSW/RTE/SWC等相关源码）</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进入Build/Autosar目录</span>
+python<span class="w"> </span>build_autosar.py<span class="w"> </span>product<span class="w"> </span>evm<span class="w"> </span>onebox<span class="w"> </span>j6b<span class="w"> </span><span class="c1"># 硬件板或者项目名，比如这个的evm onebox j6b表示地平线evm onebox板 j6b代表J6B板子</span>
+</pre></div>
+</div>
+</section>
+<section id="id11">
+<h3 id="id11"><span class="section-number">1.23.3.3. </span>注意事项<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<p>地平线提供的MCU镜像中默认没有打开ptp至RTC连续同步的功能，而是默认ptp至RTC只同步一次时间，这是通过宏 PRODUCT_IMAGE 的定义实现的。这部分的配置在 {mcu_dir}/mcu/Service/TimeSync/src/Hobot_TimeSync.c 文件中，内容如下：</p>
+<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="cp">#ifndef PRODUCT_IMAGE</span>
+<span class="cm">/*Timesync Config Begin*/</span>
+<span class="n">uint8</span><span class="w"> </span><span class="n">ConfigSource</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_STBMPHC_INDEX</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperRTC Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperGPS Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperStbmPhc Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperSpi Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperIPC Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperPHC Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w">  </span><span class="c1">//TimeKeeperGpt Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w">  </span><span class="c1">//TimeKeeperXgmacShadow Source</span>
+<span class="p">};</span>
+
+<span class="kt">_Bool</span><span class="w"> </span><span class="n">EnableTimeKeeper</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">TRUE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">TRUE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="kt">_Bool</span><span class="w"> </span><span class="n">Enable_TimeSync_RTC_Once</span><span class="o">=</span><span class="w"> </span><span class="n">FALSE</span><span class="p">;</span>
+
+<span class="cp">#else</span>
+<span class="cm">/*Timesync Config Begin*/</span>
+<span class="n">uint8</span><span class="w"> </span><span class="n">ConfigSource</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperRTC Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperGPS Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperStbmPhc Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperSpi Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperIPC Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperPHC Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w">  </span><span class="c1">//TimeKeeperGpt Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w">  </span><span class="c1">//TimeKeeperXgmacShadow Source</span>
+<span class="p">};</span>
+
+<span class="kt">_Bool</span><span class="w"> </span><span class="n">EnableTimeKeeper</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="kt">_Bool</span><span class="w"> </span><span class="n">Enable_TimeSync_RTC_Once</span><span class="o">=</span><span class="w"> </span><span class="n">TRUE</span><span class="p">;</span>
+<span class="cp">#endif</span>
+</pre></div>
+</div>
+<p>如果需要打开 ptp 至 RTC 连续同步的功能，在 Hobot_TimeSync.c 文件开头处 undef 宏 PRODUCT_IMAGE。用户可以根据自己需要只保留一组自己需要的配置，时间同步其他场景的配置也是同理。</p>
+</section>
+</section>
+<section id="id12">
+<h2 id="id12"><span class="section-number">1.23.4. </span>运行<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h2>
+<section id="id13">
+<h3 id="id13"><span class="section-number">1.23.4.1. </span>支持平台<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<p>J6B Evm</p>
+</section>
+<section id="id14">
+<h3 id="id14"><span class="section-number">1.23.4.2. </span>板端部署及配置<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<p>需要做好如下准备工作：</p>
+<ul class="simple">
+<li><p>烧写好支持MCU侧时间同步服务的MCU固件。</p></li>
+<li><p>若需要运行gPTP时间同步，需要保证J6X与外部gPTP master设备网络连通。</p></li>
+</ul>
+</section>
+<section id="id15">
+<h3 id="id15"><span class="section-number">1.23.4.3. </span>运行指南<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
+<section id="id16">
+<h4 id="id16"><span class="section-number">1.23.4.3.1. </span>时间源接入MCU的单时间域方案<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h4>
+<p>MCU侧通过宏PRODUCT_IMAGE默认关闭了ptp至RTC连续同步的功能，详细修改方式请参考上述注意事项章节。</p>
+<p>刷写启动后，在QNX控制台执行如下命令，第一条命令设置log等级，允许输出打印到控制台。第三条命令启动时间同步程序，将MCU RTC时间同步到Acore系统时间和网卡时间。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">LOGLEVEL</span><span class="o">=</span><span class="m">15</span>
+
+<span class="nb">cd</span><span class="w"> </span>/app/sample/S83_Sample/S83E10_Timesync/timesync_sample/bin
+
+./timesync_sample<span class="w"> </span>-p<span class="w"> </span><span class="m">1</span><span class="w"> </span>-e<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-w<span class="w"> </span><span class="m">1000000</span><span class="w"> </span>-n<span class="w"> </span><span class="m">100000</span>
+</pre></div>
+</div>
+<p>关键参数说明：</p>
+<p>-s 1：同步系统时间(默认)；       -s 0：不同步系统时间</p>
+<p>-e 1：使用调频机制(默认)；       -e 0：使用调幅机制</p>
+<p>-p 1：同步网卡1的时间；          -p 0：同步网卡0的时间(默认);    板子的网卡硬件存在差异，按照实际使用的情况而定</p>
+<p>-w：设置QNX系统时间误差的报警阈值(默认值1000000，单位：ns)</p>
+<p>-n：设置网卡时间误差的报警阈值(默认值100000，单位：ns)</p>
+<p>Acore 时间同步log如下：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>************************************************
+Monotonic time: second = 49, nanosecond = 923999619
+PPS fetch infobuf time: second = 1706308166, nanosecond = 409824622
+rtc snapshot: sec = 1706308166, nsec = 409826222
+ptp0 snapshot: sec = 1706308166, nsec = 409820502
+ptp0  offset: 5720 ns
+phc0 sync lock. phc offset:5720 ns
+systime offset: 1600 ns
+systime sync locked. systime offset:1600 ns
+time after adjust:
+ptp0: sec = 1706308166, nsec = 620212572
+rtc: sec = 1706308166, nsec = 620217314
+sys: sec = 1706308166, nsec = 620211472
+************************************************
+</pre></div>
+</div>
+<p>Acore log说明：</p>
+<p>“snapshot”字段为MCU网卡发出pps秒脉冲时各个clock对应的硬件时间戳；“PPS fetch infobuf time”字段为Acore pps驱动捕获到的系统时间；
+“offset”字段为Acore系统时间、网卡时间与MCU侧RTC的时间差。</p>
+<p>注意：</p>
+<p>上述命令通过pps机制抓取网卡时间、RTC时间、QNX系统时间在同一时刻的时间戳，计算出offset后对网卡时间和QNX系统时间进行校准，从而将RTC时间持续同步到另外两个clock。注意，当操作系统处于极端负载时，
+由于网卡通过硬件自动抓取时间戳，因此其精度不受到系统中断响应延迟影响。但是QNX系统时间为抽象出来的软件时间，由pps驱动在中断服务程序里面抓取时间快照，因此在大压力下受到中断响应延迟影响存在误差。</p>
+<p>MCU时间同步log如下：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[078147.338808 0]*
+[078147.339857 0]RTC snapshot time:1706384759.555610708
+[078147.340294 0]Stbm(PHC) snapshot time:1706384759.555637723
+[078147.340979 0]TimeKeeperRTC and TimeKeeperStbmPhc Offset : - 0s.27015ns
+[078147.354763 0]EthTsyncSlave Diff 0: 0 0 638
+[078147.355107 0]Stbm(PHC) Time: 0 1706384759 571938043
+[078147.355721 0]Rtc Time: 1706384759s 572487162ns
+[078148.338808 0]*
+</pre></div>
+</div>
+<p>此外还有EthTSync模块的调试log：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[015.723254 0]ptp ori_t: 0 946686871s.707313482ns, cor_t: 0 0s.125718394ns
+[015.793649 0]ptp ori_t: 0 946686871s.832916402ns, cor_t: 0 0s.063100132ns
+[015.853981 0]ptp ori_t: 0 946686871s.958026970ns, cor_t: 0 0s.000992660ns
+[015.974639 0]ptp ori_t: 0 946686872s.083126990ns, cor_t: 0 0s.000238891ns
+[016.105366 0]ptp ori_t: 0 946686872s.208244934ns, cor_t: 0 0s.000302300ns
+</pre></div>
+</div>
+<p>EthTSync的log会在每次接收到ptp报文的时候出现，和时间同步的log没有固定的顺序关系。</p>
+<p>MCU log说明：</p>
+<p>“TimeKeeperRTC and TimeKeeperStbmPhc Offset” 表明 RTC 使用 StbmPHC 时间同步时的offset。</p>
+<p>“EthTsyncSlave Diff” 表示是时间同步的offset；“0: 0 0 638” 分别对应 “负数：secondsHi=0，seconds=0， nanoseconds = 638”, 即时间同步offset为-638ns。</p>
+<p>“Stbm(PHC) Time”表示Stbm(PHC)时间；“0 1706384759 571938043” 分别对应 “secondsHi=0，seconds=1706384759， nanoseconds = 571938043”。</p>
+<p>“Rtc Time” 表示RTC时间；</p>
+<p>“ptp ori_t: 0 946686871s.707313482ns, cor_t: 0 0s.125718394ns” 表示从ptp报文获取的原始时间和偏移校正时间，分别对应“ptp 原始时间：secondsHi=0，seconds=946686871 nanoseconds = 707313482， 校正时间：secondsHi=0，seconds=0 nanoseconds = 125718394”。ptp的原始时间和校正时间两者之和就是ptp报文传递的真实时间。</p>
+<p>注意，实际交付的软件不包含gPTP功能，此处EthTSync 和 Stbm相关的打印，仅为地平线内部功能演示。</p>
+</section>
+<section id="id17">
+<h4 id="id17"><span class="section-number">1.23.4.3.2. </span>时间源接入Acore的单时间域方案<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h4>
+<p>MCU侧在{mcu_dir}/mcu/Service/TimeSync/src/Hobot_TimeSync.c代码中进行如下配置修改：</p>
+<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="cm">/*Timesync Config Begin*/</span>
+<span class="n">uint8</span><span class="w"> </span><span class="n">ConfigSource</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_IPC_INDEX</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperRTC Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperGPS Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_IPC_INDEX</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperStbmPhc Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperSpi Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperIPC Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperPHC Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w">  </span><span class="c1">//TimeKeeperGpt Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w">  </span><span class="c1">//TimeKeeperXgmacShadow Source</span>
+<span class="p">};</span>
+
+<span class="kt">_Bool</span><span class="w"> </span><span class="n">EnableTimeKeeper</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">TRUE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">TRUE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">TRUE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="kt">_Bool</span><span class="w"> </span><span class="n">Enable_TimeSync_RTC_Once</span><span class="o">=</span><span class="w"> </span><span class="n">FALSE</span><span class="p">;</span>
+
+<span class="kt">_Bool</span><span class="w"> </span><span class="n">Enable_HobotTimesync_Debug</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TRUE</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>MCU侧的修改需要注意 PRODUCT_IMAGE 宏的影响，详细内容请参考上述注意事项章节。</p>
+<p>此外，还应该注意的是，此方案中MCU不应该作为Slave接入EthTSync服务或者CanTSync服务，否则会造成Stbm时间异常。</p>
+<p>目前MCU工程默认配置是作为Slave接入EthTSync服务，因此需要在MCU侧的HorizonBswTask.c文件进行如下修改：</p>
+<ul class="simple">
+<li><p>在{mcu_dir}/mcu/Target/Target_J6B/Target-hobot/target/HorizonBswTask.c文件（请根据具体工程查找对应路径）中删除EthTSyn_MainFunction函数。如果没有该函数请忽略即可。</p></li>
+</ul>
+<p>刷写启动后，执行如下命令，第一条命令设置log等级，允许输出打印到控制台；第二条命令启动ptp时间同步，将外部ptp master时间同步到Acore网卡，
+同时将网卡时间同步到QNX系统时间；第四条命令启动时间同步程序，将Acore网卡时间同步给MCU侧RTC和Stbm。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">LOGLEVEL</span><span class="o">=</span><span class="m">15</span>
+ptpd2<span class="w"> </span>-sCPTVi<span class="w"> </span>dwceqos1
+<span class="nb">cd</span><span class="w"> </span>/app/sample/S83_Sample/S83E10_Timesync/timesync_sample/bin
+./timesync_sample<span class="w"> </span>-p<span class="w"> </span><span class="m">1</span><span class="w"> </span>-r
+</pre></div>
+</div>
+<p>关键参数说明：</p>
+<p>-p 1：同步网卡1的时间；          -p 0：同步网卡0的时间(默认);    板子的网卡硬件存在差异，按照实际使用的情况而定</p>
+<p>-r：将Acore网卡时间同步给MCU RTC时间</p>
+<p>Acore时间同步log如下：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>************************************************
+Monotonic time: second = 57, nanosecond = 917467580
+PPS fetch infobuf time: second = 1706311997, nanosecond = 901254712
+rtc snapshot: sec = 1706312034, nsec = 901166022
+ptp0 snapshot: sec = 1706312034, nsec = 901192802
+Timesync Info: timesync ipc send data succeed
+************************************************
+</pre></div>
+</div>
+<p>Acore log说明：
+“snapshot”字段为MCU网卡发出pps秒脉冲时各个clock对应的硬件时间戳；
+“PPS fetch infobuf time”字段为Acore pps驱动捕获到的系统时间；
+“timesync ipc send data succeed”提示说明Acore网卡时间戳成功发送给MCU，由MCU侧进行时间同步，时间同步质量在MCU侧查看。</p>
+<p>MCU时间同步log如下：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[016074.204581 0]*
+[016074.206571 0]RTC snapshot time:1706324048.361455192
+[016074.207008 0]Stbm(PHC) snapshot time:1706324048.361509266
+[016074.207693 0]TimeKeeperRTC and TimeKeeperIPC Offset : - 0s.54179ns
+[016074.208549 0]TimeKeeperStbmPhc and TimeKeeperIPC Offset : - 0s.105ns
+[016074.414946 0]Timesync_RecvCallback.
+[016074.415211 0]Get Time From Acore success 1706324049 361509166
+[016075.091818 0]EthTsyncSlave Diff 0: 1 1 1
+[016075.092140 0]Stbm(PHC) Time: 0 1706324049 249066211
+[016075.092754 0]Rtc Time: 1706324049s 249606722ns
+[016075.204581 0]*
+</pre></div>
+</div>
+<p>此外还有EthTSync模块的调试log：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[015.723254 0]ptp ori_t: 0 946686871s.707313482ns, cor_t: 0 0s.125718394ns
+[015.793649 0]ptp ori_t: 0 946686871s.832916402ns, cor_t: 0 0s.063100132ns
+[015.853981 0]ptp ori_t: 0 946686871s.958026970ns, cor_t: 0 0s.000992660ns
+[015.974639 0]ptp ori_t: 0 946686872s.083126990ns, cor_t: 0 0s.000238891ns
+[016.105366 0]ptp ori_t: 0 946686872s.208244934ns, cor_t: 0 0s.000302300ns
+</pre></div>
+</div>
+<p>EthTSync的log会在每次接收到ptp报文的时候出现，和时间同步的log没有固定的顺序关系。需要注意的是，Acore的单时间域方案中，MCU不从EthTSync获取时间。因此可以忽略EthTSync的log。</p>
+<p>MCU log说明：</p>
+<p>“Get Time From Acore success” 表明 MCU 从 Acore 拿时间成功；</p>
+<p>“TimeKeeperRTC and TimeKeeperIPC Offset” 与 “TimeKeeperStbmPhc and TimeKeeperIPC Offset”，分别表明在同步时，RTC 和 StbmPHC分别使用IPC时间同步时的offset。</p>
+<p>“ptp ori_t: 0 946686871s.707313482ns, cor_t: 0 0s.125718394ns” 表示从ptp报文获取的原始时间和偏移校正时间，分别对应“ptp 原始时间：secondsHi=0，seconds=946686871 nanoseconds = 707313482， 校正时间：secondsHi=0，seconds=0 nanoseconds = 125718394”。ptp的原始时间和校正时间两者之和就是ptp报文传递的真实时间。</p>
+<p>注意，实际交付的软件不包含gPTP功能，此处EthTSync 和 Stbm相关的打印，仅为地平线内部功能演示。</p>
+</section>
+<section id="id18">
+<h4 id="id18"><span class="section-number">1.23.4.3.3. </span>时间源接入MCU的双时间域方案<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h4>
+<p>MCU侧在{mcu_dir}/mcu/Service/TimeSync/src/Hobot_TimeSync.c代码中进行如下配置修改：</p>
+<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="cm">/*Timesync Config Begin*/</span>
+<span class="n">uint8</span><span class="w"> </span><span class="n">ConfigSource</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperRTC Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperGPS Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperStbmPhc Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperSpi Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_STBMPHC_INDEX</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperIPC Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w"> </span><span class="c1">//TimeKeeperPHC Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w">  </span><span class="c1">//TimeKeeperGpt Source</span>
+<span class="w">    </span><span class="n">TIMEKEEPER_NONE</span><span class="p">,</span><span class="w">  </span><span class="c1">//TimeKeeperXgmacShadow Source</span>
+<span class="p">};</span>
+
+<span class="kt">_Bool</span><span class="w"> </span><span class="n">EnableTimeKeeper</span><span class="p">[]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">TRUE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">TRUE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="p">};</span>
+
+<span class="kt">_Bool</span><span class="w"> </span><span class="n">Enable_TimeSync_RTC_Once</span><span class="o">=</span><span class="w"> </span><span class="n">TRUE</span><span class="p">;</span>
+
+<span class="kt">_Bool</span><span class="w"> </span><span class="n">Enable_HobotTimesync_Debug</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">TRUE</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>MCU侧的修改需要注意 PRODUCT_IMAGE 宏的影响，详细内容请参考上述注意事项章节。</p>
+<p>MCU侧在{mcu_dir}/mcu/Service/TimeSync/src/TimeKeeper_RTC.c代码中进行如下配置修改：</p>
+<div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="n">TimeKeeper</span><span class="w"> </span><span class="n">TimeKeeperRTC</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">TimesourceId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Last_Snapshot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">},</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Last_Ref_Snapshot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">},</span>
+<span class="w">    </span><span class="p">.</span><span class="n">SyncCnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PPS_ONETIME_SYNC</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Init</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RTC_Init</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Deinit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NULL_PTR</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">Read_Snapshot</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RTC_Read_Snapshot</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">UpdateTime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">RTC_Time_Update</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">IsTimeSyncSuccess</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">IsBus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">FALSE</span><span class="p">,</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>刷写启动后，执行如下命令，第一条命令设置log等级，允许输出打印到控制台。第三条命令启动时间同步程序，将MCU侧RTC时间和Stbm时间分别同步到Acore网卡时间和系统时间。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">LOGLEVEL</span><span class="o">=</span><span class="m">15</span>
+<span class="nb">cd</span><span class="w"> </span>/app/sample/S83_Sample/S83E10_Timesync/timesync_sample/bin
+./timesync_sample<span class="w"> </span>-b<span class="w"> </span>-p<span class="w"> </span><span class="m">1</span><span class="w"> </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-w<span class="w"> </span><span class="m">1000000</span><span class="w"> </span>-n<span class="w"> </span><span class="m">100000</span>
+</pre></div>
+</div>
+<p>关键参数说明：</p>
+<p>-s 1：同步系统时间(默认)；       -s 0：不同步系统时间</p>
+<p>-b：将MCU侧Stbm时间同步到Acore QNX系统时间</p>
+<p>-e 1：使用调频机制(默认)；       -e 0：使用调相机制</p>
+<p>-p 1：同步网卡1的时间；          -p 0：同步网卡0的时间(默认);    板子的网卡硬件存在差异，按照实际使用的情况而定</p>
+<p>-w：设置报警误差阈值(默认值1000000，单位：ns)</p>
+<p>-n：设置网卡时间误差的报警阈值(默认值100000，单位：ns)</p>
+<p>Acore时间同步log如下：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>************************************************
+Monotonic time: second = 56, nanosecond = 913351000
+PPS fetch infobuf time: second = 1706307429, nanosecond = 960880751
+rtc snapshot: sec = 1706307429, nsec = 960889748
+ptp0 snapshot: sec = 1706307429, nsec = 960887538
+Timesync Info: get ipc timesync pack succeed
+stbm snapshot: sec = 1706307429, nsec = 960875891
+ptp0  offset: 2210 ns
+systime offset: -4860 ns
+time after adjust:
+ptp0: sec = 1706307430, nsec = 171272003
+rtc: sec = 1706307430, nsec = 171236498
+sys: sec = 1706307430, nsec = 171254831
+************************************************
+</pre></div>
+</div>
+<p>Acore log说明：</p>
+<p>“snapshot”字段为MCU网卡发出pps秒脉冲时各个clock对应的硬件时间戳；
+“PPS fetch infobuf time”字段为Acore pps驱动捕获到的系统时间；
+“get ipc timesync pack succeed”说明成功从MCU侧获取到IPC报文，里面包含Stbm时间和RTC时间；
+“offset”字段为Acore系统时间、网卡时间与MCU侧Stbm时间、RTC的时间差。</p>
+<p>MCU侧进行时间同步，时间同步质量在MCU侧查看。</p>
+<p>MCU时间同步log如下：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[0285.214948 0]*
+[0285.219564 0]Stbm(PHC) snapshot time:1706307649.747098714
+[0285.220047 0]Send IPC REF:1706307649 747098714
+[0285.221234 0]Send successfully RetVal 0.
+[0285.229612 0]EthTsyncSlave Diff 0: 0 0 148
+[0285.229933 0]Stbm(PHC) Time: 0 1706307649 762085354
+[0285.230526 0]Rtc Time: 1706307649s 760233898ns
+[0286.214948 0]*
+</pre></div>
+</div>
+<p>此外还有EthTSync模块的调试log：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[015.723254 0]ptp ori_t: 0 946686871s.707313482ns, cor_t: 0 0s.125718394ns
+[015.793649 0]ptp ori_t: 0 946686871s.832916402ns, cor_t: 0 0s.063100132ns
+[015.853981 0]ptp ori_t: 0 946686871s.958026970ns, cor_t: 0 0s.000992660ns
+[015.974639 0]ptp ori_t: 0 946686872s.083126990ns, cor_t: 0 0s.000238891ns
+[016.105366 0]ptp ori_t: 0 946686872s.208244934ns, cor_t: 0 0s.000302300ns
+</pre></div>
+</div>
+<p>EthTSync的log会在每次接收到ptp报文的时候出现，和时间同步的log没有固定的顺序关系。</p>
+<p>MCU log说明：</p>
+<p>“EthTsyncSlave Diff” 表示是时间同步的offset；“0: 0 0 148” 分别对应 “负数：secondsHi=0，seconds=0， nanoseconds = 148”, 即时间同步offset为-148ns。</p>
+<p>“Stbm(PHC) Time”表示Stbm(PHC)时间；“0 1706307649 762085354” 分别对应 “secondsHi=0，seconds=1706307649， nanoseconds = 762085354”。</p>
+<p>“Rtc Time” 表示RTC时间。</p>
+<p>“Send IPC REF”表示MCU通过IPC 将Stbm(PHC)的时间发给了Acore。</p>
+<p>“ptp ori_t: 0 946686871s.707313482ns, cor_t: 0 0s.125718394ns” 表示从ptp报文获取的原始时间和偏移校正时间，分别对应“ptp 原始时间：secondsHi=0，seconds=946686871 nanoseconds = 707313482， 校正时间：secondsHi=0，seconds=0 nanoseconds = 125718394”。ptp的原始时间和校正时间两者之和就是ptp报文传递的真实时间。</p>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>实际交付的软件不包含gPTP功能，此处EthTSync 和 Stbm相关的打印，仅为地平线内部功能演示。</p>
+<p>如上sample中的Log仅供参考，用户实际运行的Log和本文Log可能会有一些小差异，以实际运行为主。</p>
+</div>
+</section>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="sample_doc_platform_samples_can_sample_qnx.html" title="1.22. Can transfer sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.22. </span>Can transfer sample </span>
+              </div>
+            </a>
+          
+          
+            <a href="sample_doc_platform_samples_vdsp_sample.html" title="1.24. VDSP sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.24. </span>VDSP sample </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

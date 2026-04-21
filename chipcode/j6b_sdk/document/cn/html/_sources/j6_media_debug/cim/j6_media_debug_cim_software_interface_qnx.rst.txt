@@ -1,0 +1,86 @@
+CIM软件功能
+===========
+
+CIM功能介绍
+---------------
+1.	J6B CIM0最大支持接入两路sensor接入，cim4最大支持4路sensor接入，支持RAW8、RAW10、RAW12、RAW14、RAW16、RAW20、YUV-8Bit和YUV-10Bit格式的图像；
+
+2.	J6B上有2个CIM，CIM0可以硬件直连otf输出至ISP、PYM，同时支持离线输出至ddr，CIM4支持硬件直连otf输出至PYM以及离线输出；
+
+3.	CIM0的IPI0最大接入宽为5696, IPI1最大接入宽为2592；CIM4的IPI0最大接入宽为4096, 其他IPI最大接入宽为2592；
+
+4.	CIM的每一个IPI通路支持生成testpattern数据（仅供调试使用），支持MIPI-RX接入；
+
+5.	每个IPI支持三个通道输出，分别为主通道、ROI通道和EMB通道，只有主通路可以硬件直连otf输出，除CIM0 IPI0外其他ipi的主通道支持ddr输出，其他通道只支持ddr输出；
+
+6.	每个输出通路支持CROP；
+
+7.	EMB通道支持接收sensor输出的IPI类型的embedded data，另外也支持和图像在一起的embedded data。
+
+
+CIM子模块简介
+---------------
+TPG
+~~~~~~~~~~~~~~
+J6X CIM每个IPI都配置一个独立的TPG，TPG为test pattern generator，可以在不接入sensor的场景下输出pattern数据，方便做通路验证，当前TPG输出的pattern数据为0x0~0xff渐变数据。
+
+ROI
+~~~~~~~~~~~~~~
+J6X CIM每个IPI的三条通路上都配置了ROI模块，可以对图像进行CROP：
+主通路使能ROI之后，输出ddr的图像及online至ISP的图像均会CROP；
+ROI通路使能之后，只能输出ddr，不可以online输出（当输出yuv时，ROI通路硬件自动配置为uv输出，不可以再单独输出ROI图像）；
+EMB通路的ROI用于将嵌入图像内的emb数据作crop，输出至ddr。
+
+EMB
+~~~~~~~~~~~~~~
+J6X CIM每个IPI的最后一个通路为EMB（embedded data）通路，支持ipi类型（0x12）的emb数据和嵌入图像内的emb数据，如果sensor输出的是嵌入图像内的emb数据，需要打开EMB通路的ROI模块，将图像中前几行或者后几行的emb数据crop出来。
+
+
+用户接口
+---------------
+模块初始化及启动
+~~~~~~~~~~~~~~~~~~~~~~~~~
+CIM模块的初始化在VIO链路初始化接口中完成：
+
+.. code:: c
+
+    hb_vio_init(vio_cfg_file)
+    hb_vio_start_pipeline(pipe_id)
+
+    hb_vio_stop_pipeline(pipe_id)
+    hb_vio_deinit()
+
+数据获取
+~~~~~~~~~~~~~~~~~~~~~~~~~
+- 主通道raw数据获取：
+
+.. code:: c
+
+    hb_cam_get_data(pipe_id, HB_CAM_RAW_DATA, &buf)
+    hb_cam_free_data(pipe_id, HB_CAM_RAW_DATA, &buf)
+
+- 主通路yuv数据获取：
+
+.. code:: c
+
+    hb_cam_get_data(pipe_id, HB_CAM_YUV_DATA, &buf)
+    hb_cam_free_data(pipe_id, HB_CAM_YUV_DATA, &buf)
+
+.. note::
+
+    主通路在OTF输出时，支持同时输出DDR，可以通过hb_cam_get_data接口获取到中间数据方便调试。
+
+- ROI通道数据获取：
+
+.. code:: c
+
+    hb_cam_get_data(pipe_id, HB_CAM_ROI_DATA, &buf)
+    hb_cam_free_data(pipe_id, HB_CAM_ROI_DATA, &buf)
+
+- EMB通道数据获取：
+
+.. code:: c
+
+    hb_cam_get_data(pipe_id, HB_CAM_EMB_DATA, &buf)
+    hb_cam_free_data(pipe_id, HB_CAM_EMB_DATA, &buf)
+

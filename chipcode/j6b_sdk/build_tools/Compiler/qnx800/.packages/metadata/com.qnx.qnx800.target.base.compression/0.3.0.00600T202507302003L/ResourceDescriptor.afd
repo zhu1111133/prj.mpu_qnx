@@ -1,0 +1,51 @@
+{
+  "descriptorVersion": "1.1",
+  "type": "component",
+  "payloadFormat": "qnx.sw.fileset",
+  "authorId": "com.qnx",
+  "authorName": "BlackBerry Limited",
+  "id": "com.qnx.qnx800.target.base.compression",
+  "name": "QNX® SDP 8.0 OS Services - Compression Library Package",
+  "description": "The bzip2 compression library (libbz2) and related bzip2 compression utilities (e.g., bzip2).",
+  "version": "0.3.0.00600T202507302003L",
+  "locale": "en",
+  "properties": {
+    "f.support": "Full",
+    "f.swtype": "I",
+    "f.engage": "A",
+    "com.qnx.category": "OS Services",
+    "f.subsystem": "OS Services",
+    "com.qnx.status": "lookup",
+    "com.qnx.marketingVersion": "8.0 Build 600 - July 30, 2025",
+    "com.qnx.buildTag": "jenkins-QNXOS_803-600",
+    "com.qnx.buildNumber": "600",
+    "com.qnx.buildTimestamp": "202507302003",
+    "product": "QNX Software Development Platform"
+  },
+  "baselines": [
+    "qnx800"
+  ],
+  "provides": [
+    "buildversion: com.qnx.qnx800.target.base.compression (8.0.600)",
+    "library: libbz2.so.1 (0.3.0.0600202507302003)",
+    "library: libz.so.2 (0.3.0.0600202507302003)",
+    "library: liblz4.so.1 (0.3.0.0600202507302003)",
+    "library: liblzma.so.5 (0.3.0.0600202507302003)",
+    "library: libzstd.so.1 (0.3.0.0600202507302003)",
+    "binary: bzip2 (0.3.0.0600202507302003)",
+    "binary: bunzip2 (0.3.0.0600202507302003)",
+    "binary: bzcat (0.3.0.0600202507302003)",
+    "binary: bzip2recover (0.3.0.0600202507302003)",
+    "binary: lzmadec (0.3.0.0600202507302003)",
+    "binary: lzmainfo (0.3.0.0600202507302003)",
+    "binary: xz (0.3.0.0600202507302003)",
+    "binary: xzdec (0.3.0.0600202507302003)",
+    "primary: com.qnx.qnx800.target.base.compression (0.3.0.0600202507302003)"
+  ],
+  "requires": [
+    "eula: qdl (0.4)",
+    "library: libc.so.6",
+    "library: libgcc_s.so.1",
+    "library: liblzma.so.5"
+  ]
+}

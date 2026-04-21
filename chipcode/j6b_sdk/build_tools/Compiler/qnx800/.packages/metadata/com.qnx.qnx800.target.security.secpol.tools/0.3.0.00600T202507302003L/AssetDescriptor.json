@@ -1,0 +1,66 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.secpol.tools/0.3.0.00600T202507302003L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1253",
+      "digestSHA512": "3D9zUuP4Y0KGflC+xhBCO3CtPVj26+kh8WmUPQ+D0tsF6jAufg5O5VGhdxNe4u7km8sUFLWbgo7icFlAmChAvA=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.secpol.tools/0.3.0.00600T202507302003L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "194",
+      "digestSHA512": "7RCcsMBkYhY0nFyPKCs5lO5b2RylfiFbHh0pYtdfTW2zZfEkjnQ4xLavwwwK5kTdBdXPTIDUYX8vGvkxVxmoTw=="
+    },
+    {
+      "name": "target/qnx/x86_64/bin/secpollaunch.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "65800",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "aDAo3qlMKMoZFvbBvv0gzIev4LbvZuWY13/GdUSOZiOAjWnx/CDIeeLLPrb3Z0XxCWD5mCSfJAJjoDve2T0Cyg=="
+    },
+    {
+      "name": "target/qnx/x86_64/bin/secpollaunch",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "24320",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "/crs3cbwk+SmeIK1AODeNLR36LETX8GAne9TFRTkIwce25A+gsCLmlwTUDkaeXcjzuuHuvFCg6jLQRIiaQh4WA==",
+      "buildID": "1b11426e5fd5f18639d05229cbd07b33",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/secpollaunch.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "66744",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "wqfZLHu8EszDkYFuObuhV7qXfAta73qFMIxEIQ+LgSDzkEU1YRkYREUweXPvkMR7QxR2tiuuJh9fRuiIly1u6g=="
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/secpollaunch",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "25384",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Gg9CwDntiANqnX2dH6WiU05/kkFt7BXTxy6edYSveWUKfZKV89Vahl+L1N5sgDaiwDXorT+ImVI+z+ClmOYLew==",
+      "buildID": "7ace55ac825d67a18c2c5b6ab9bb2eec",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.security.secpol.tools/0.3.0.00600T202507302003L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "3636",
+      "digestSHA512": "SwnoRtq0kQCJrKuweGzNrhugkZDYxRlB1MwwPN2UxUiCy56I4QTSscb45pVnpqP9Fcsc68aUJIWujnke7AJwSQ=="
+    }
+  ]
+}

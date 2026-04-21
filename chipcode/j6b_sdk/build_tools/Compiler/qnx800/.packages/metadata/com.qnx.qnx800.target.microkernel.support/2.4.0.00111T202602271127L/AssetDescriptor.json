@@ -1,0 +1,49 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.microkernel.support/2.4.0.00111T202602271127L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1206",
+      "digestSHA512": "A0eqbbi5cI0zPI1Dp23C4kMPsX0bNwLbymG8lGQl5IdlnXj17a53Z8UQ9uylJfiP1296Jdp5WGY4MI/ySdF3Tw=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.microkernel.support/2.4.0.00111T202602271127L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "164",
+      "digestSHA512": "GPxqCmG6D45+t0/79DlHgw+KXmhofO1e5TplIlFqBEpWC8i+ZEVPV+jvjDTaY5Z6IN4cuqd4UfkG1lpSyM3oAw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libc-no_fpu.a",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "24089038",
+      "digestSHA512": "dfSt8BPt3tTQH8J22IbfYwlZAAvmxLKveXwIynF20HSKfsFjvB4SM2N26cNKWL8lYaGu82MozZZJPdzpVtuSGw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libc-no_fpu.a",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "24565612",
+      "digestSHA512": "X1bjXEnqOIKmTg6fNhrDF1ocQsHzu+PiGmlnrjf7p7mi4bEnWUhTriSvaS/69nnDHqoyQ3u6wyJynjOxH/Jbig=="
+    },
+    {
+      "name": "target/qnx/aarch64le/boot/sys/libmod_contextid.a",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "373596",
+      "digestSHA512": "G5xRr9Il/E6uL1YJ2ftSLG54bDQ9frcUQzsj4vN11KYTO0uulQjilOrGRIXULcvp+hgCIfVXYot7wcdNrRZNpQ=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.microkernel.support/2.4.0.00111T202602271127L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "5826",
+      "digestSHA512": "Lp27wZrNG91536pX6HlT1IRnhb4OtZcCEQB3S5iVFPykeii1oiTOBrxxxeC/PzqGvuOHONGyVkAaN4YcWtXoUA=="
+    }
+  ]
+}

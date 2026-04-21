@@ -1,0 +1,15 @@
+.. generated toc file
+
+IDE
+====
+
+.. toctree::
+   :caption: Contents:
+
+   ./j6_media_debug_display_introduce_qnx_zh_CN.rst
+   ./j6_media_debug_display_display_application_scenario_zh_CN.rst
+   ./j6_media_debug_display_application_solution_zh_CN.rst
+   ./j6_media_debug_display_diagnose_function_zh_CN.rst
+   ./j6_media_debug_display_serial_diag_function_zh_CN.rst
+   ./j6_media_debug_display_config_file_qnx_zh_CN.rst
+   ./j6_media_debug_display_debug_qnx_file_zh_CN.rst

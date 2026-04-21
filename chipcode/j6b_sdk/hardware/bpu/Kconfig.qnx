@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Hobot bpu drivers
+#
+
+comment "Hobot bpu Drivers"
+
+menu "bpu"
+
+config HB_PKG_BPU
+    depends on  HB_COMP_HARDWARE
+    select HB_PKG_LIBMISCFS
+    select HB_PKG_LIBOF
+    select HB_PKG_LIBFUSA
+    select HB_PKG_ION_CLIENT
+    select HB_PKG_LIBHBPOWERCTL
+    select HB_PKG_PWR_MGMT
+    select HB_PKG_DYNAMIC_DEBUG
+    bool "Build bpu Driver"
+    default y
+
+config HB_PKG_BPU_PATH
+    depends on HB_PKG_BPU
+    string "Path to bpu driver"
+    default "hardware/bpu"
+
+endmenu

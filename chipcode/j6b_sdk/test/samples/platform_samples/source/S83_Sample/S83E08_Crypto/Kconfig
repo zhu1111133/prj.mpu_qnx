@@ -1,0 +1,5 @@
+source "test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/openssl_engine_sample/Kconfig"
+source "test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/libhb_crypto_sample/Kconfig"
+source "test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/key_store_sample/Kconfig"
+source "test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/cert_sample/Kconfig"
+source "test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/tee_engine_sample/Kconfig"

@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.18.5. 集成指导</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../search.html" />
+    <link rel="next" title="3.19. UART用户手册" href="../cdd_uart/index.html" />
+    <link rel="prev" title="3.18.4. 应用程序接口" href="mcu_mcallcdd_ipc_3_api.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_mcalcdd/cdd_ipc/mcu_mcallcdd_ipc_4_integration" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 3.18.5. 集成指导 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU指导手册</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE开发手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.18. </span>Ipc用户手册</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X MCU指导手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_os_dev_guide/index.html" class="md-nav__link">1. MCU系统开发指南</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_intergration.html" class="md-nav__link">2. MCU功能集成指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE开发手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../adc/index.html" class="md-nav__link">3.1. ADC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../can_pro/index.html" class="md-nav__link">3.2. CAN_Pro用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto/index.html" class="md-nav__link">3.3. Crypto用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../dio/index.html" class="md-nav__link">3.4. DIO用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">3.5. ETH用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pwm/index.html" class="md-nav__link">3.6. PWM用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fls/index.html" class="md-nav__link">3.7. FLS用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gpt/index.html" class="md-nav__link">3.8. GPT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../icu/index.html" class="md-nav__link">3.9. ICU用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">3.10. MCU用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../port/index.html" class="md-nav__link">3.11. PORT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../spi/index.html" class="md-nav__link">3.12. SPI用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../wdg/index.html" class="md-nav__link">3.13. WDG用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_cpusys/index.html" class="md-nav__link">3.14. CPUSYS用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_firewall/index.html" class="md-nav__link">3.16. Firewall用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3.18. Ipc用户手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_ipc_0_introduction.html" class="md-nav__link">3.18.1. 简介</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_ipc_1_overview.html" class="md-nav__link">3.18.2. 概览</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_ipc_2_configuration.html" class="md-nav__link">3.18.3. 配置文档</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_ipc_3_api.html" class="md-nav__link">3.18.4. 应用程序接口</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.18.5. 集成指导 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.18.5. 集成指导</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-cdd-ipc-mcu-mcallcdd-ipc-4-integration--page-root" class="md-nav__link">3.18.5. 集成指导</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#eb" class="md-nav__link">3.18.5.1. EB 配置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ipcgeneral" class="md-nav__link">3.18.5.1.1. 示例：IpcGeneral</a>
+        </li>
+        <li class="md-nav__item"><a href="#ipcinstance" class="md-nav__link">3.18.5.1.2. 示例：IpcInstance</a>
+        </li>
+        <li class="md-nav__item"><a href="#ipcchannel" class="md-nav__link">3.18.5.1.3. 示例：IpcChannel</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.18.5.2. 初始化和调度</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.18.5.3. 时序图</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#poll" class="md-nav__link">3.18.5.3.1. 发送数据与poll接收数据</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.18.5.3.2. 发送数据与中断接收数据</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.18.5.4. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.18.5.5. 多核支持</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">3.18.5.5.1. 限制性说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">3.18.5.5.2. EB多核配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#ipc" class="md-nav__link">3.18.5.5.3. Ipc中断绑核</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">3.18.5.5.4. 临界区保护</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ipc-buffer" class="md-nav__link">3.18.5.6. Ipc Buffer管理介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">3.18.5.6.1. 数据结构</a>
+        </li>
+        <li class="md-nav__item"><a href="#buffer" class="md-nav__link">3.18.5.6.2. Buffer流转过程</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">3.18.5.7. Ipc调试方法</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">3.18.5.7.1. 查看Ipc配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#instance" class="md-nav__link">3.18.5.7.2. 查看Instance是否就绪</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.18.5.7.3. 查看空闲Buffer使用情况</a>
+        </li>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">3.18.5.7.4. 查看Buffer数据</a>
+        </li>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">3.18.5.7.5. 查看Ipc收发统计信息</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">3.18.5.8. Ipc常见错误码说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">3.18.5.9. 其它</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_uart/index.html" class="md-nav__link">3.19. UART用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_rtc/index.html" class="md-nav__link">3.20. RTC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_i2c/index.html" class="md-nav__link">3.21. I2C用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_crc/index.html" class="md-nav__link">3.22. CRC用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eb_installation/index.html" class="md-nav__link">3.23. J6 EB 安装指导</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_boot/index.html" class="md-nav__link">3.24. MCU Boot 用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power_management/index.html" class="md-nav__link">3.25. 电源管理用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">3.26. OTA用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log 用户手册</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-cdd-ipc-mcu-mcallcdd-ipc-4-integration--page-root" class="md-nav__link">3.18.5. 集成指导</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#eb" class="md-nav__link">3.18.5.1. EB 配置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ipcgeneral" class="md-nav__link">3.18.5.1.1. 示例：IpcGeneral</a>
+        </li>
+        <li class="md-nav__item"><a href="#ipcinstance" class="md-nav__link">3.18.5.1.2. 示例：IpcInstance</a>
+        </li>
+        <li class="md-nav__item"><a href="#ipcchannel" class="md-nav__link">3.18.5.1.3. 示例：IpcChannel</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">3.18.5.2. 初始化和调度</a>
+        </li>
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">3.18.5.3. 时序图</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#poll" class="md-nav__link">3.18.5.3.1. 发送数据与poll接收数据</a>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">3.18.5.3.2. 发送数据与中断接收数据</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#memmap" class="md-nav__link">3.18.5.4. Memmap</a>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">3.18.5.5. 多核支持</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">3.18.5.5.1. 限制性说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id7" class="md-nav__link">3.18.5.5.2. EB多核配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#ipc" class="md-nav__link">3.18.5.5.3. Ipc中断绑核</a>
+        </li>
+        <li class="md-nav__item"><a href="#id8" class="md-nav__link">3.18.5.5.4. 临界区保护</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#ipc-buffer" class="md-nav__link">3.18.5.6. Ipc Buffer管理介绍</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id9" class="md-nav__link">3.18.5.6.1. 数据结构</a>
+        </li>
+        <li class="md-nav__item"><a href="#buffer" class="md-nav__link">3.18.5.6.2. Buffer流转过程</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">3.18.5.7. Ipc调试方法</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">3.18.5.7.1. 查看Ipc配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#instance" class="md-nav__link">3.18.5.7.2. 查看Instance是否就绪</a>
+        </li>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.18.5.7.3. 查看空闲Buffer使用情况</a>
+        </li>
+        <li class="md-nav__item"><a href="#id13" class="md-nav__link">3.18.5.7.4. 查看Buffer数据</a>
+        </li>
+        <li class="md-nav__item"><a href="#id14" class="md-nav__link">3.18.5.7.5. 查看Ipc收发统计信息</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id15" class="md-nav__link">3.18.5.8. Ipc常见错误码说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#id16" class="md-nav__link">3.18.5.9. 其它</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="id1">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-cdd-ipc-mcu-mcallcdd-ipc-4-integration--page-root"><span class="section-number">3.18.5. </span>集成指导<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-cdd-ipc-mcu-mcallcdd-ipc-4-integration--page-root" title="Link to this heading">¶</a></h1>
+<p>MCU Ipc_ShmCfgInstances0 - Ipc_ShmCfgInstances10对用户开放, 可以通过EB工具配置, 其余Instance MCU系统服务使用, 不对用户开放，用户如果使用需要修改相关代码。</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>MCU ipc instance</p></th>
+<th class="head"><p>EB configurable</p></th>
+<th class="head"><p>Using modules</p></th>
+<th class="head"><p>Interrupt Handling Function</p></th>
+<th class="head"><p>Opposite end</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Ipc_ShmCfgInstances0-10</p></td>
+<td><p>Yes</p></td>
+<td><p>User</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch0-10Isr):Ipc_Driver_CpuIpc0Ch0-10Isr()</p></td>
+<td><p>acore instance0-10</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ipc_PrivShmCfgInstance0</p></td>
+<td><p>No</p></td>
+<td><p>Crypto</p></td>
+<td><p>ISR(Ipc_HsmIpc1Ch4Isr): Ipc_Driver_HSMIpc1Ch4Isr()</p></td>
+<td><p>HSM</p></td>
+</tr>
+<tr class="row-even"><td><p>Ipc_PrivShmCfgInstance1</p></td>
+<td><p>No</p></td>
+<td><p>HSM Diag</p></td>
+<td><p>ISR(Ipc_HsmIpc1Ch5Isr): Ipc_Driver_HSMIpc1Ch5Isr()</p></td>
+<td><p>HSM</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ipc_PrivShmCfgInstance2</p></td>
+<td><p>No</p></td>
+<td><p>Ota</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch11Isr): Ipc_Driver_CpuIpc0Ch11()</p></td>
+<td><p>acore ota</p></td>
+</tr>
+<tr class="row-even"><td><p>Ipc_PrivShmCfgInstance3</p></td>
+<td><p>No</p></td>
+<td><p>QGA</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch12Isr): Ipc_Driver_CpuIpc0Ch12()</p></td>
+<td><p>acore qga</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ipc_PrivShmCfgInstance4</p></td>
+<td><p>No</p></td>
+<td><p>Safetylib</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch13Isr): Ipc_Driver_CpuIpc0Ch13()</p></td>
+<td><p>acore stl</p></td>
+</tr>
+<tr class="row-even"><td><p>Ipc_PrivShmCfgInstance5</p></td>
+<td><p>No</p></td>
+<td><p>Safetylib</p></td>
+<td><p>ISR(Ipc_CpuIpc0Ch14Isr): Ipc_Driver_CpuIpc0Ch14()</p></td>
+<td><p>acore stl</p></td>
+</tr>
+<tr class="row-odd"><td><p>Housekeeping</p></td>
+<td><p>No</p></td>
+<td><p>Housekeeping</p></td>
+<td><p>ISR(Ipc_CpuIpc1Ch0Isr): Housekeeping_IrqHandler()</p></td>
+<td><p>acore Housekeeping</p></td>
+</tr>
+</tbody>
+</table>
+<section id="eb">
+<h2 id="eb"><span class="section-number">3.18.5.1. </span>EB 配置<a class="headerlink" href="#eb" title="Link to this heading">¶</a></h2>
+<p>每个channel的bufnum不能超过8个，buffer size 不能超过32K。</p>
+<section id="ipcgeneral">
+<h3 id="ipcgeneral"><span class="section-number">3.18.5.1.1. </span>示例：IpcGeneral<a class="headerlink" href="#ipcgeneral" title="Link to this heading">¶</a></h3>
+<p>通过勾选IpcGeneral中相应功能与否，决定对应的功能是否在Ipc驱动中开启。</p>
+<img alt="../../../_images/IpcGeneral_J6b.png" class="align-center" src="../../../_images/IpcGeneral_J6b.png"/>
+<ul class="simple">
+<li><p>Ipc Development Error Detection : 表示是否开启DET报错功能。</p></li>
+<li><p>IpcMuticoreReceiveEn : 表示是否开启多核支持。</p></li>
+<li><p>IpcStaticEn : 表示是否开启Ipc统计信息。</p></li>
+<li><p>Provide Ipc VersionInfo Api : 表示是否提供查询version接口。</p></li>
+</ul>
+</section>
+<section id="ipcinstance">
+<h3 id="ipcinstance"><span class="section-number">3.18.5.1.2. </span>示例：IpcInstance<a class="headerlink" href="#ipcinstance" title="Link to this heading">¶</a></h3>
+<p>通过设置IpcInstance中的各项参数，确定当前Instance的各项功能。</p>
+<img alt="../../../_images/IpcInstance_General_J6b.png" class="align-center" src="../../../_images/IpcInstance_General_J6b.png"/>
+<img alt="../../../_images/IpcInstance_Detail_J6b.png" class="align-center" src="../../../_images/IpcInstance_Detail_J6b.png"/>
+<p>在IpcInstance中需要根据需求设置“Use Receive Irq”、“Async Send”等配置项。</p>
+<ul class="simple">
+<li><p>HardwareId : Instance使用的硬件通道号。</p></li>
+<li><p>instance usage : 标签, 用于用户备注Instance用途。</p></li>
+<li><p>Use Receive Irq : 表示是否使用中断。</p></li>
+<li><p>Async Send : 表示是否异步发送。</p></li>
+<li><p>ReceiveCoreid : 多核场景下, 表示此Instance所在的core id。</p></li>
+<li><p>TotalBufNum :  消耗的buffer数量, 根据用户配置的buf num自动计算。</p></li>
+<li><p>TotalBufMemSize : 消耗的数据区域大小, 根据用户的buf配置自动计算。</p></li>
+</ul>
+</section>
+<section id="ipcchannel">
+<h3 id="ipcchannel"><span class="section-number">3.18.5.1.3. </span>示例：IpcChannel<a class="headerlink" href="#ipcchannel" title="Link to this heading">¶</a></h3>
+<p>通过设置IpcChannel中的各项参数，确定当前channel的各项功能。</p>
+<img alt="../../../_images/IpcChannel_General_J6b.png" class="align-center" src="../../../_images/IpcChannel_General_J6b.png"/>
+<img alt="../../../_images/IpcChannel_Detail_J6b.png" class="align-center" src="../../../_images/IpcChannel_Detail_J6b.png"/>
+<p>在IpcChannel中需要根据需求设置“Receive Callback”、“BufNum”、“BufSize”等配置项。</p>
+<ul class="simple">
+<li><p>ChannelID: ChannelID号。</p></li>
+<li><p>PoolNum: 内存池数量, 固定为1。</p></li>
+<li><p>Receive Callback: 接收回调函数。</p></li>
+<li><p>Receive Callback Argument: 接收回调函数用户的自定义入参。</p></li>
+<li><p>Mailbox send Error Callback: 发送失败回调函数。</p></li>
+<li><p>Send Error Callback Argument: 发送失败回调函数用户的自定义入参。</p></li>
+<li><p>BufNum: Buf数量, 需要和acore保持一致。</p></li>
+<li><p>BufSize: Buf Size, 需要和acore保持一致。</p></li>
+<li><p>ChanBufMemSize: Channel消耗的数据区域大小, 根据Buf num和Buf Size计算。</p></li>
+</ul>
+</section>
+</section>
+<section id="id2">
+<h2 id="id2"><span class="section-number">3.18.5.2. </span>初始化和调度<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>Ipc的每个实例由每个应用程序初始化。Ipc初始化函数需要在DMA模块初始化后调用。
+Ipc模块没有需要调度的功能。</p>
+</section>
+<section id="id3">
+<h2 id="id3"><span class="section-number">3.18.5.3. </span>时序图<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>下图显示了使用Ipc发送数据和接收数据的顺序。</p>
+<section id="poll">
+<h3 id="poll"><span class="section-number">3.18.5.3.1. </span>发送数据与poll接收数据<a class="headerlink" href="#poll" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/Ipc_Poll_Recv_j6b.png" class="align-center" src="../../../_images/Ipc_Poll_Recv_j6b.png"/>
+</section>
+<section id="id4">
+<h3 id="id4"><span class="section-number">3.18.5.3.2. </span>发送数据与中断接收数据<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<img alt="../../../_images/Ipc_irq_recv_j6b.png" class="align-center" src="../../../_images/Ipc_irq_recv_j6b.png"/>
+</section>
+</section>
+<section id="memmap">
+<h2 id="memmap"><span class="section-number">3.18.5.4. </span>Memmap<a class="headerlink" href="#memmap" title="Link to this heading">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Section name</p></th>
+<th class="head"><p>Type of section</p></th>
+<th class="head"><p>Description</p></th>
+<th class="head"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Ipc_START_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
+<td><p>Configuration Data</p></td>
+<td><p>Start of Memory Section for Config Data</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Ipc_STOP_SEC_CONFIG_DATA_UNSPECIFIED</p></td>
+<td><p>Configuration Data</p></td>
+<td><p>End of Memory Section for Config Data</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Ipc_START_SEC_CODE</p></td>
+<td><p>Code</p></td>
+<td><p>Start of memory Section for Code</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Ipc_STOP_SEC_CODE</p></td>
+<td><p>Code</p></td>
+<td><p>End of memory Section for Code</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Ipc_START_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>Used for variables, structures, arrays. These variables are initialized with zero after every reset.</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Ipc_STOP_SEC_VAR_CLEARED_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>End of above section.</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Ipc_START_SEC_VAR_CONST_UNSPECIFIED</p></td>
+<td><p>Constant</p></td>
+<td><p>Start of Memory Section for Constant Data</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Ipc_STOP_SEC_VAR_CONST_UNSPECIFIED</p></td>
+<td><p>Constant</p></td>
+<td><p>End of Memory Section for Constant Data</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Ipc_START_SEC_VAR_INIT_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>Used for variables, structures, arrays. These variables are initialized with certain values after every reset.</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Ipc_STOP_SEC_VAR_INIT_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>End of above section.</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Ipc_START_SEC_MDMA_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>Used for MDMA default buf</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Ipc_STOP_SEC_MDMA_UNSPECIFIED</p></td>
+<td><p>Variable</p></td>
+<td><p>End of above section.</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h2 id="id5"><span class="section-number">3.18.5.5. </span>多核支持<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<section id="id6">
+<h3 id="id6"><span class="section-number">3.18.5.5.1. </span>限制性说明<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>三个核均支持Ipc发送接收。</p></li>
+<li><p>Ipc发送为MCU主动发送，因此MCU不需要中断。</p></li>
+<li><p>Ipc接收为被动接收，需要中断，因此需要将Ipc中断绑定到对应的核上。</p></li>
+</ul>
+</section>
+<section id="id7">
+<h3 id="id7"><span class="section-number">3.18.5.5.2. </span>EB多核配置<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>勾选IpcMDMAMuticoreReceiveEn。</p></li>
+</ul>
+<img alt="../../../_images/Ipc_Muticore_J6b_0.png" class="align-center" src="../../../_images/Ipc_Muticore_J6b_0.png"/>
+<ul class="simple">
+<li><p>配置Instance发送通道所属的核：</p></li>
+</ul>
+<img alt="../../../_images/Ipc_Muticore_J6b_1.png" class="align-center" src="../../../_images/Ipc_Muticore_J6b_1.png"/>
+</section>
+<section id="ipc">
+<h3 id="ipc"><span class="section-number">3.18.5.5.3. </span>Ipc中断绑核<a class="headerlink" href="#ipc" title="Link to this heading">¶</a></h3>
+<p>将Instance对应的Ipc中断，绑到Instance对应的核上。</p>
+</section>
+<section id="id8">
+<h3 id="id8"><span class="section-number">3.18.5.5.4. </span>临界区保护<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<p>主要是保护关于acore下电的flag, 全部设置成关中断方式即可：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Enter_Ipc_ExclusiveZone_00</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_SuspendAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Exit_Ipc_ExclusiveZone_00</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_ResumeAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Enter_Ipc_ExclusiveZone_01</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_SuspendAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Exit_Ipc_ExclusiveZone_01</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_ResumeAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Enter_Ipc_ExclusiveZone_02</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_SuspendAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Exit_Ipc_ExclusiveZone_02</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_ResumeAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Enter_Ipc_ExclusiveZone_03</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_SuspendAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Exit_Ipc_ExclusiveZone_03</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_ResumeAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Enter_Ipc_ExclusiveZone_04</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_SuspendAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Exit_Ipc_ExclusiveZone_04</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_ResumeAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Enter_Ipc_ExclusiveZone_05</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_SuspendAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Exit_Ipc_ExclusiveZone_05</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_ResumeAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Enter_Ipc_ExclusiveZone_06</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_SuspendAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Exit_Ipc_ExclusiveZone_06</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_ResumeAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Enter_Ipc_ExclusiveZone_07</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_SuspendAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+<span class="kt">void</span><span class="w"> </span><span class="nf">SchM_Exit_Ipc_ExclusiveZone_07</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">OsHal_ResumeAllInterrupts</span><span class="p">();</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="ipc-buffer">
+<h2 id="ipc-buffer"><span class="section-number">3.18.5.6. </span>Ipc Buffer管理介绍<a class="headerlink" href="#ipc-buffer" title="Link to this heading">¶</a></h2>
+<section id="id9">
+<h3 id="id9"><span class="section-number">3.18.5.6.1. </span>数据结构<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<p>buffer通过BufHandler和BufRing管理，二者关系如下:</p>
+<blockquote>
+<div><p>BufHandler表示一个Buffer。</p>
+<p>BufRing用于管理Buffer。</p>
+</div></blockquote>
+<img alt="../../../_images/Ipc_Append0.png" class="align-center" src="../../../_images/Ipc_Append0.png"/>
+<p>BufHandler的数据结构如下，表示一个Buffer。</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">uint16</span><span class="w"> </span><span class="n">PoolId</span><span class="p">;</span><span class="w">    </span><span class="cm">/*所属的内存池编号 */</span>
+<span class="w">    </span><span class="n">uint16</span><span class="w"> </span><span class="n">BufId</span><span class="p">;</span><span class="w">     </span><span class="cm">/*Buffer在内存池中的编号 */</span>
+<span class="w">    </span><span class="n">uint32</span><span class="w"> </span><span class="n">DataSize</span><span class="p">;</span><span class="w">  </span><span class="cm">/*Buffer中写入的数据大小 */</span>
+<span class="p">}</span><span class="n">Ipc_ShmBufHandlerType</span><span class="p">;</span>
+</pre></div>
+</div>
+<dl class="simple">
+<dt>ring的数据结构如下：</dt><dd><ul class="simple">
+<li><p>Front == Rear代表ring空， Front + 1 % size == Rear 代表ring满</p></li>
+<li><p>push方操作Front，pop方操作Rear。</p></li>
+</ul>
+</dd>
+</dl>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">Front</span><span class="p">;</span><span class="cm">/**&lt; Front index */</span>
+<span class="w">    </span><span class="k">volatile</span><span class="w"> </span><span class="n">uint32</span><span class="w"> </span><span class="n">Rear</span><span class="p">;</span><span class="cm">/**&lt; Rear index */</span>
+<span class="p">}</span><span class="n">Ipc_RingType</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>一个Ipc channel由两种buffer ring组成：</p>
+<img alt="../../../_images/Ipc_Append1.png" class="align-center" src="../../../_images/Ipc_Append1.png"/>
+<dl>
+<dt><strong>Pool buffer ring:</strong></dt><dd><p>用于管理channel中空闲的buffer：发送方发送前，pop操作获取空闲buffer，接收方释放buffer时， push 操作释放buffer。</p>
+</dd>
+<dt><strong>Channel buffer ring：</strong></dt><dd><p>用于管理channel中在传输的buffer：发送方发送数据流程如下，从Pool buffer ring pop空闲buffer，然后向Channel buffer ring push buffer，然后通过mailbox通知接收方接收数据，接收方从Channel buffer ring pop buffer，使用完毕后，向Pool buffer ring push归还buffer。
+从上述过程看，Channel buffer ring管理着Ipc传输的数据，Pool buffer ring 管理着空闲buffer。</p>
+</dd>
+<dt><strong>在此基础上，ring还有remote和local区别:</strong></dt><dd><p>Local代表此数据结构MCU可以读写，acore只读。</p>
+<p>remote代表此数据结构acore可以读写，MCU只读。</p>
+</dd>
+</dl>
+</section>
+<section id="buffer">
+<h3 id="buffer"><span class="section-number">3.18.5.6.2. </span>Buffer流转过程<a class="headerlink" href="#buffer" title="Link to this heading">¶</a></h3>
+<p><strong>以MCU发送，acore接收为例，buffer流转过程如下：</strong></p>
+<ol class="arabic">
+<li><p>初始状态</p>
+<blockquote>
+<div><p>假设用户配置的每个channel buffer数量为四个，buffer ring初始状态如下：</p>
+<p>Pool buffer ring中有四个可用buffer；</p>
+<p>Channel buffer ring中无可用buffer，因为没有数据在传输；</p>
+</div></blockquote>
+</li>
+</ol>
+<img alt="../../../_images/Ipc_Append2.png" class="align-center" src="../../../_images/Ipc_Append2.png"/>
+<ol class="arabic" start="2">
+<li><p>MCU发送</p>
+<blockquote>
+<div><p>从Pool buffer ring获取(pop)一个空闲buffer，然后pool local ring Rear指针++；</p>
+<p>向Channel buffer ring写入（push）buffer，  然后channel local ring Front指针++；</p>
+</div></blockquote>
+</li>
+</ol>
+<img alt="../../../_images/Ipc_Append3.png" class="align-center" src="../../../_images/Ipc_Append3.png"/>
+<ol class="arabic" start="3">
+<li><p>Acore接收，使用完毕后释放</p>
+<blockquote>
+<div><p>从Channel buffer ring获取（pop）MCU发送的buffer，  channel remote ring Rear指针++；</p>
+<p>Buffer使用完毕后，向Pool buffer ring写入（push）buffer，  Pool remote ring Front指针++；</p>
+</div></blockquote>
+</li>
+</ol>
+<img alt="../../../_images/Ipc_Append4.png" class="align-center" src="../../../_images/Ipc_Append4.png"/>
+</section>
+</section>
+<section id="id10">
+<h2 id="id10"><span class="section-number">3.18.5.7. </span>Ipc调试方法<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
+<p>环境依赖：</p>
+<blockquote>
+<div><p>软件：Trace32</p>
+<p>硬件：劳德巴赫</p>
+</div></blockquote>
+<section id="id11">
+<h3 id="id11"><span class="section-number">3.18.5.7.1. </span>查看Ipc配置<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<p>查看数组Ipc_Lld_ShmPrivData，数组中每一个元素代表一个Instance，其中的InstanceCfg指针指向此Instance的配置。</p>
+<p>如下图，就是查找Instance3的配置。</p>
+<img alt="../../../_images/Ipc_Append5.png" class="align-center" src="../../../_images/Ipc_Append5.png"/>
+</section>
+<section id="instance">
+<h3 id="instance"><span class="section-number">3.18.5.7.2. </span>查看Instance是否就绪<a class="headerlink" href="#instance" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>MCU端</p></li>
+</ul>
+<p>查看数组Ipc_Lld_ShmPrivData，查看对应Instance的ShmState.State变量的值：</p>
+<p>0x49504346代表Instance就绪</p>
+<img alt="../../../_images/Ipc_Append6.png" class="align-center" src="../../../_images/Ipc_Append6.png"/>
+<ul class="simple">
+<li><p>acore端</p></li>
+</ul>
+<p>查看从RemoteCtlAddr地址开始，前四个字节是否是0x49504346，如下所示：</p>
+<img alt="../../../_images/Ipc_Append7.png" class="align-center" src="../../../_images/Ipc_Append7.png"/>
+<img alt="../../../_images/Ipc_Append8.png" class="align-center" src="../../../_images/Ipc_Append8.png"/>
+</section>
+<section id="id12">
+<h3 id="id12"><span class="section-number">3.18.5.7.3. </span>查看空闲Buffer使用情况<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h3>
+<p>查看数组Ipc_Lld_ShmPrivData，对应的Instance中的Channels.Pools.HandlerQueue变量管理空闲buffer：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">Ipc_RingType</span><span class="w"> </span><span class="o">*</span><span class="n">LocalRing</span><span class="p">;</span><span class="w">    </span><span class="cm">/*MCU操作的ring*/</span>
+<span class="w">    </span><span class="n">Ipc_RingType</span><span class="w"> </span><span class="o">*</span><span class="n">RemoteRing</span><span class="p">;</span><span class="w">   </span><span class="cm">/*acore操作的ring*/</span>
+<span class="w">    </span><span class="n">uint16</span><span class="w"> </span><span class="n">BufHandlerNum</span><span class="p">;</span><span class="w">       </span><span class="cm">/*ring管理的最大buffer数量*/</span>
+<span class="w">    </span><span class="n">uint16</span><span class="w"> </span><span class="n">BufHandlerSize</span><span class="p">;</span><span class="w">      </span><span class="cm">/*每个buffer Hander的大小*/</span>
+<span class="p">}</span><span class="n">Ipc_QueueType</span><span class="p">;</span>
+</pre></div>
+</div>
+<img alt="../../../_images/Ipc_Append9.png" class="align-center" src="../../../_images/Ipc_Append9.png"/>
+<ul class="simple">
+<li><p>MCU -&gt; acore 空闲buffer查看</p></li>
+</ul>
+<p>MCU向aocre发送: MCU pop空闲buffer，然后发送给acore，acore使用完毕后，push归还空闲buffer。</p>
+<blockquote>
+<div><div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>MCU pop操作  ：LocalRing    -&gt; Rear++</p>
+<p>acore pop操作 :  RemoteRing -&gt; Front++</p>
+<p>pool满的条件： (RemoteRing -&gt;Front + 1) % BufHandlerNum == LocalRing -&gt; Rear</p>
+<p>pool空的条件： RemoteRing -&gt;Front  == LocalRing -&gt; Rear</p>
+</div>
+</div></blockquote>
+<p>从下图看，RemoteRing -&gt;Front + 1 == LocalRing -&gt; Rear，即目前空闲buffer是满的。</p>
+<img alt="../../../_images/Ipc_Append10.png" class="align-center" src="../../../_images/Ipc_Append10.png"/>
+<ul class="simple">
+<li><p>acore -&gt; MCU 空闲buffer查看</p></li>
+</ul>
+<p>acore向MCU发送: acore pop空闲buffer，然后发送给MCU，MCU使用完毕后，push归还空闲buffer。</p>
+<blockquote>
+<div><div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>MCU push操作 ：LocalRing    -&gt; Front++</p>
+<p>acore pop操作 :  RemoteRing -&gt; Rear++</p>
+<p>pool满的条件： (LocalRing  -&gt;Front + 1) % BufHandlerNum == RemoteRing -&gt; Rear</p>
+<p>pool空的条件： LocalRing -&gt;Front  == RemoteRing-&gt;Rear</p>
+</div>
+</div></blockquote>
+<p>从下图看，(LocalRing  -&gt;Front + 1) % 9 == RemoteRing -&gt; Rear，即目前空闲buffer是满的。</p>
+<img alt="../../../_images/Ipc_Append11.png" class="align-center" src="../../../_images/Ipc_Append11.png"/>
+</section>
+<section id="id13">
+<h3 id="id13"><span class="section-number">3.18.5.7.4. </span>查看Buffer数据<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<p>关键是找到channel的buffer起始地址，可以通过查看Ipc_InstancexChanArray数组获取，数组中每一个元素代表Instancex的一个channel的信息。</p>
+<p>例如查看Instance3 channel3信息：即查看Ipc_Instance3ChanArray[3]元素</p>
+<img alt="../../../_images/Ipc_Append12.png" class="align-center" src="../../../_images/Ipc_Append12.png"/>
+<ul class="simple">
+<li><p>MCU -&gt; acore</p></li>
+</ul>
+<p>例如查看Instance3 channel3 buffer起始地址：即查看Ipc_Instance3ChanArray[3].Pools.LocalDataAddr</p>
+<img alt="../../../_images/Ipc_Append13.png" class="align-center" src="../../../_images/Ipc_Append13.png"/>
+<ul class="simple">
+<li><p>acore -&gt; MCU</p></li>
+</ul>
+<p>例如查看Instance3 channel3 buffer起始地址：即查看Ipc_Instance3ChanArray[3].Pools.RemoteDataAddr</p>
+<img alt="../../../_images/Ipc_Append14.png" class="align-center" src="../../../_images/Ipc_Append14.png"/>
+</section>
+<section id="id14">
+<h3 id="id14"><span class="section-number">3.18.5.7.5. </span>查看Ipc收发统计信息<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>EB勾选IpcStaticEn选项</p></li>
+</ul>
+<img alt="../../../_images/Ipc_Append15_j6b.png" class="align-center" src="../../../_images/Ipc_Append15_j6b.png"/>
+<ul class="simple">
+<li><p>执行ipc_instance_info命令查看某个Instance统计信息，例如查看instance3就执行ipc_instance_info 3：</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="nl">horizon</span><span class="p">:</span><span class="o">/</span><span class="n">$</span><span class="w"> </span><span class="n">ipc_instance_info</span><span class="w"> </span><span class="mi">3</span>
+<span class="p">[</span><span class="mf">059.347069</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="n">InstanceId</span><span class="o">:</span><span class="mi">3</span><span class="w"> </span><span class="n">info</span><span class="o">:</span><span class="w">                        </span><span class="c1">//instance 信息</span>
+<span class="p">[</span><span class="mf">059.347258</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="w">    </span><span class="n">Ipc_success_interrupt</span><span class="w"> </span><span class="o">:</span><span class="mi">198038</span><span class="w">         </span><span class="c1">//关于此instance Ipc中断统计信息</span>
+<span class="p">[</span><span class="mf">059.347790</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="w">    </span><span class="n">Ipc_failed_interrupt</span><span class="w">  </span><span class="o">:</span><span class="mi">0</span>
+<span class="p">[</span><span class="mf">059.353218</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="n">Channel</span><span class="o">:</span><span class="mi">0</span><span class="w"> </span><span class="n">Info</span><span class="o">:</span><span class="w">                           </span><span class="c1">//channel 信息</span>
+<span class="p">[</span><span class="mf">059.353554</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="w">    </span><span class="n">success_send_count</span><span class="w">    </span><span class="o">:</span><span class="mi">0</span><span class="w">              </span><span class="c1">//发送包数量统计</span>
+<span class="p">[</span><span class="mf">059.354031</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="w">    </span><span class="n">failed_send_count</span><span class="w">     </span><span class="o">:</span><span class="mi">0</span>
+<span class="p">[</span><span class="mf">059.354509</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="w">    </span><span class="n">success_receive_count</span><span class="w"> </span><span class="o">:</span><span class="mi">198036</span><span class="w">         </span><span class="c1">//接收包数量统计</span>
+<span class="p">[</span><span class="mf">059.355093</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="w">    </span><span class="n">failed_receive_count</span><span class="w">  </span><span class="o">:</span><span class="mi">0</span>
+<span class="p">[</span><span class="mf">059.355518</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="w">    </span><span class="n">MCU</span><span class="w">   </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">Acore</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">8</span><span class="o">/</span><span class="mi">8</span><span class="p">(</span><span class="n">Total</span><span class="o">/</span><span class="n">Free</span><span class="p">)</span><span class="w">      </span><span class="c1">//MCU-&gt;acore方向Ipc总Buffer与空闲Buffer数量</span>
+<span class="p">[</span><span class="mf">059.356082</span><span class="w"> </span><span class="mi">0</span><span class="p">]</span><span class="w">    </span><span class="n">Acore</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">MCU</span><span class="w">   </span><span class="o">:</span><span class="w"> </span><span class="mi">8</span><span class="o">/</span><span class="mi">8</span><span class="p">(</span><span class="n">Total</span><span class="o">/</span><span class="n">Free</span><span class="p">)</span><span class="w">      </span><span class="c1">//acore-&gt;MCU方向Ipc总Buffer与空闲Buffer数量</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id15">
+<h2 id="id15"><span class="section-number">3.18.5.8. </span>Ipc常见错误码说明<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Ipc_E_PARAM_ERROR  (0x3u)</p></li>
+</ul>
+<p>含义：参数错误</p>
+<p>原因：配置参数不对，例如配置的Instance id和channel id无效，MDMA配置为false却调用MDMA发送</p>
+<ul class="simple">
+<li><p>Ipc_E_DRIVER_NOT_INIT  (0x2u)</p></li>
+</ul>
+<p>含义：Ipc驱动未初始化；</p>
+<p>原因：未调用Ipc init函数，或者Ipc init失败</p>
+<ul class="simple">
+<li><p>Ipc_E_CHANNEL_NOT_OPEN   (0x5u)</p></li>
+</ul>
+<p>含义：Instance未open；</p>
+<p>原因：调用了close函数后，未调用open函数重新open；</p>
+<ul class="simple">
+<li><p>Ipc_E_NO_BUF_ERROR    (0x7u)</p></li>
+</ul>
+<p>含义：Ipc发送时，无空闲Buffer可用；</p>
+<p>原因：Ipc临界区保护不当，导致MCU取了过多的buffer，或者acore未释放buffer。</p>
+<ul class="simple">
+<li><p>Ipc_E_INSTANCE_NOT_READY_ERROR  (0x9u)</p></li>
+</ul>
+<p>含义：对端Ipc没有就绪。</p>
+<p>原因：两端Ipc配置不一致，或者对端Ipc没有初始化。</p>
+<ul class="simple">
+<li><p>Ipc_E_TIMEOUT_ERROR  (0xBu)</p></li>
+</ul>
+<p>含义：发送超时；</p>
+<p>原因：同步模式下，acore未回复ack信号，或者Ipc临界区保护函数实现不当。</p>
+<ul class="simple">
+<li><p>Ipc_E_DEVICE_BUSY    (0xCu)</p></li>
+</ul>
+<p>含义：Ipc Instance正在发送数据；</p>
+<p>原因：Ipc Instance正在发送数据，还未结束，此Instance又开始发送数据。</p>
+</section>
+<section id="id16">
+<h2 id="id16"><span class="section-number">3.18.5.9. </span>其它<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h2>
+<p>NA</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="mcu_mcallcdd_ipc_3_api.html" title="3.18.4. 应用程序接口"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.18.4. </span>应用程序接口 </span>
+              </div>
+            </a>
+          
+          
+            <a href="../cdd_uart/index.html" title="3.19. UART用户手册"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.19. </span>UART用户手册 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

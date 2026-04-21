@@ -1,0 +1,564 @@
+J6X MCU Domain STL Function and Integration
+=====================================================================
+
+MCU SafetyLib Main Functions
+---------------------------------------------------------------------
+
+
+FCHM Initialization Configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+FCHM initialization mainly consists of two parts:
+
+(1) MCU domain L2FCHM and RFCHM initialization: Initialized directly during the MCU startup phase.
+
+(2) Main domain L2FCHM and related initialization: Controlled by the power management module. MCU SafetyLib provides a callback function of power management module, which initializes the L2FCHM within the callback function.
+
+.. figure:: ./media_en/Main_Domain_Fchm_Init.png
+   :align: center
+   :alt:
+
+.. hint::
+
+    (1) J6X is generally divided into the Main domain and MCU domain, and each domain is further divided into different subsystems.
+
+
+
+Power-On Fault Injection Self-Test
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Power-on fault injection self-test is performed during the system startup phase, before running any applications or enabling certain devices, to check hardware paths and verify hardware functional safety.
+The fault injection self-test relies on the STL drivers of each module to execute relevant functions, in order to verify the IP hardware functional safety.
+
+MCU SafetyLib power-on fault injection self-test mainly consists of three parts:
+
+(1) Inject faults at the module level.
+
+(2) FCHM interrupt handler reads ErrCode and calls IP STL-provided functions to clear the interrupt source.
+
+(3) Power-on fault injection self-test task periodically checks the self-test status of all modules to verify whether all errors belonging to each module have been triggered.
+
+.. figure:: ./media_en/MCU_Domain_BootSelfCheck.png
+   :align: center
+   :alt:
+
+Runtime Fault Detection and Handling
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+CF Handling Process in Main Domain
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+(1) The Main domain IP generates or simulates an injected CF error, triggering the RFCHM CF interrupt handler.
+
+(2) The RFCHM CF interrupt handler reads the FchmId from the register.
+
+(3) The interrupt handler reads the ErrCode information from the L2FCHM register.
+
+(4) Based on the retrieved FchmId and ErrCode, along with SafetyLib's configuration information for all errors, determine the ModuleId to which the error belongs.
+
+(5) Based on the ModuleId, call the CF interrupt handler function provided by the StlLib.
+
+(6) Map the Event information sent by the IP STL and call the corresponding CustomHandle function.
+
+.. attention::
+    For CF in the Main domain, an SoC reset strategy is recommended. If a Main domain reset strategy is used, both the underlying software and the upper-level software need corresponding adaptation, which carries certain risks.
+
+.. figure:: ./media_en/Main_Domain_Cf_Process_Flow.png
+   :align: center
+   :alt:
+
+.. hint::
+
+    Customers can modify the corresponding CustomHandle functions according to their own handling strategy. For details, refer to :doc:`J6X FuSa Error Integration Strategy <./j6_safty_stl_handler_strategy_en>`.
+
+CF Handling Process in MCU Domain
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The CF handling process in the MCU domain is basically the same as that in the Main domain. For details, please refer to the Main domain CF handling process described in the previous section.
+
+.. attention::
+    Since the J6X MCU acts as the safety island for the entire SoC, it is recommended to adopt the SoC reset strategy directly for CF in the MCU domain.
+
+.. figure:: ./media_en/MCU_Domain_Cf_Process_Flow.png
+   :align: center
+   :alt:
+
+.. hint::
+
+    Customers can modify the corresponding CustomHandle functions according to their own handling strategy. For details, refer to :doc:`J6X FuSa Error Integration Strategy <./j6_safty_stl_handler_strategy_en>`.
+
+NCF Handling Process in MCU Domain
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+(1) The MCU domain IP generates or simulates an injected NCF error, triggering the RFCHM NCF interrupt handler.
+
+(2) The RFCHM NCF interrupt handler reads the FchmId from the register.
+
+(3) The interrupt handler reads the ErrCode information from the MCU domain L2FCHM register.
+
+(4) The interrupt handler sends the retrieved FchmId and ErrCode to a FIFO and then exits.
+
+(5) The Diag Task periodically retrieves the FchmId and ErrCode from the FIFO, and then calls the corresponding IP STL for processing.
+
+(6) Map the Event information sent by the IP STL and call the corresponding CustomHandle function.
+
+.. figure:: ./media_en/MCU_Domain_Ncf_Process_Flow.png
+   :align: center
+   :alt:
+
+.. hint::
+
+    Customers can modify the corresponding CustomHandle functions according to their own handling strategy. For details, refer to :doc:`J6X FuSa Error Integration Strategy <./j6_safty_stl_handler_strategy_en>`.
+
+Software Periodic Safety Check Mechanism
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The purpose of the software periodic safety check mechanism is to ensure functional safety throughout the J6X power-on cycle. After the J6X SoC is powered on, the StlFramework provides a periodic check function that calls the corresponding periodic functions of all powered-on modules.
+During OS integration, the OS periodically calls the StlFramework check function. If an IP STL check function returns an abnormal result, i.e., the IP periodic self-test fails, the StlFramework will promptly report the error to the upper layer.
+
+.. figure:: ./media_en/MCU_PeriodCheck.png
+   :align: center
+   :alt:
+
+
+MCU SafetyLib Fault Injection Test Example
+--------------------------------------------------------------------------------------------
+
+The J6X SoC provides methods to simulate fault injection for most FuSa errors reported to the FCHM.
+
+.. attention::
+    There are no error injection methods for some FuSa errors.
+
+The MCU SafetyLib provides fault injection functions to simulate FuSa errors that support fault injection.
+
+.. figure:: ./media_en/MCU_FaultInject.png
+   :align: center
+   :alt:
+
+
+.. code:: c
+    :linenos:
+
+    Std_ReturnType Stl_FaultInjectEntrance(const uint16 FchmId, const uint16 ErrCode, const uint16 ErrSource);
+
+During local verification at Horizon, a stl_faultinject Shell command is registered to call the fault injection interface, performing simulated fault injection tests for FuSa errors.
+
+.. attention::
+    The fault injection interface is only used for verifying the fault handling process and should not be called frequently. It is recommended that the time interval between two calls be no less than 100 ms to prevent any impact on the system operation.
+
+    The MCU logs generated by fault injection are mainly used for debugging purposes. Frequent fault injection may result in the loss of FuSa logs, which is a normal phenomenon.
+
+
+.. attention::
+    The "stl_faultinject" is an instruction integrated during local verification. The customer needs to re-integrate it according to their own requirements.
+
+    The Shell and Shell command registration mechanism are also the responsibility and implementation of the client themselves.
+
+**Example**
+
+Simulate fault injection for sample FuSa errors.
+
++-----------------------------------------------------------+---------------------------------------------+
+| CMD                                                       | functional description                      |
++===========================================================+=============================================+
+| stl_faultinject 1  1  0                                   | Inject (1, 1) hardware FuSa error code      |
++-----------------------------------------------------------+---------------------------------------------+
+| stl_faultinject 12  1  0                                  | Inject (12, 1) hardware FuSa error code     |
++-----------------------------------------------------------+---------------------------------------------+
+| stl_faultinject 12  2  0                                  | Inject (12, 2) hardware FuSa error code     |
++-----------------------------------------------------------+---------------------------------------------+
+
+Example of Injection Results:
+
+
+.. code:: text
+
+        horizon:/$ stl_faultinject 1 1 0 //Example of injecting Main Domain CF
+        [010570.529467 0]Inject fault, FchmId:1, ErrCode:1, ErrSrc:0
+        [010570.578461 0][M][time_1: 010570 s, 530 ms] Fchm Info occur (1, 1, 100, 96)
+        [010570.579329 0][M][time_2: 010570 s, 530 ms] 96-1-CF Occur (1, 1, 100), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+        [010570.580761 0]Customer handle(40, 1, 2)
+
+        horizon:/$ stl_faultinject 12 1 0 //Example of injecting MCU Domain CF
+        [010587.271448 0]Inject fault, FchmId:12, ErrCode:1, ErrSrc:0
+        [010587.321478 0][M][time_1: 010587 s, 272 ms] Fchm Info occur (12, 1, 710, 108)
+        [010587.322368 0][M][time_2: 010587 s, 272 ms] 108-1-CF Occur (12, 1, 710), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+        [010587.323823 0]Customer handle(57, 1, 2)
+
+        horizon:/$ stl_faultinject 12 2 0 //Example of injecting MCU Domain NCF
+        [010593.557360 0]Inject fault, FchmId:12, ErrCode:2, ErrSrc:0
+        [010593.587651 0][M][time_1: 010593 s, 558 ms] Fchm SxInfo occur (12, 2, 27)
+        [010593.588497 0][M][time_2: 010593 s, 567 ms] 108-1-NCF Occur (12, 2, 27), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+        [010593.589951 0]Customer handle(0, 65535, 2)
+        [010593.637724 0][M][time_3: 010593 s, 567 ms] 108-1-NCF Fixed (12, 2, 27), Payload(00-00-00-00 00-00-00-00 00-00-00-00 00-00-00-00)
+        [010593.639180 0]Customer handle(0, 65535, 1)
+
+        In the fault handling logs:
+		        In the CF error code time_1 log, the fields (1, 1, 100, 96) represent FchmId, ErrCode, FaultSeq, and ModuleId, respectively.
+
+		        In the NCF error code time_1 log, the fields (12, 2, 27) represent FchmId, ErrCode, and FaultSeq, respectively.
+
+		        FaultSeq indicates the cumulative number of times CF or NCF has been triggered since the system started.
+
+		        In the 96-1-CF/108-1-NCF logs, 96 and 108 represent ModuleId, and 1 represents EventId.
+
+
+
+CMD Parameter Descriptions:
+
++----------------------+-----------------------------------------------------------------------------------------------------+
+| Parameter            | Description                                                                                         |
++======================+=====================================================================================================+
+| stl_faultinject      | Example of the FuSa hardware error injection tool provided for the MCU domain in J6X                |
++----------------------+-----------------------------------------------------------------------------------------------------+
+| First Parameter      | FchmId, the internal error code within the L1FCHM                                                   |
++----------------------+-----------------------------------------------------------------------------------------------------+
+| Second Parameter     | ErrCode, the internal error code within the L2FCHM                                                  |
++----------------------+-----------------------------------------------------------------------------------------------------+
+| Third Parameter      | ErrSource, applicable only for errors with merged sources or multiple injection modes, default to 0 |
++----------------------+-----------------------------------------------------------------------------------------------------+
+
+.. attention::
+    The error codes provided in this section are for illustrative purposes only. In the customer's code, the configuration of these sample error codes may vary, which can result in changes to the sample log information. Therefore, updates to this section will not be provided.
+
+MCU SafetyLib Sample
+---------------------------------------------------------------------
+ :doc:`MCU SafetyLib Sample <./../../sample_doc/platform_samples/sample_doc_platform_samples_safetylib_sample_qnx_en>`
+
+MCU SafetyLib Integration
+---------------------------------------------------------------------
+
+.. attention::
+    The MCU SafetyLib only provides relevant interfaces and integration guidelines. Customers should integrate the MCU SafetyLib into their own projects by referring to the integration guidelines and implementing it according to their specific OS.
+
+MCU SafetyLib Interfaces
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The interface file provided by the MCU SafetyLib is located at:
+
+    {mcu_sdk}/SafetyLib/Common/Safety_Extern.h
+
+The main interfaces are as follows:
+
+.. code:: c
+    :linenos:
+
+    /*MCU Domain FCHM relative init*/
+    extern void Safety_FchmRelatedInit(void);
+    /*Monitor init*/
+    extern void Safety_MonitorInit(void);
+
+
+    /*Interrupt: Interrupt handling function for serious faults inside SoC
+     *CF is a relatively urgent and serious problem and is handled directly in the interrupt.
+    */
+    extern void Safety_CfIsrFun(void);
+    /*Interrupt: Interrupt handling function for non-serious faults inside SoC.
+     * Obtain Fault information from the hardware and place this information into fifo. This information is processed in the task.
+     */
+    extern void Safety_NcfIsrFun(void);
+
+
+    /*This task requires high-quality operation, and it is used to implement functions such as heartbeat, NCF processing, boot fault injection self-test, etc*/
+    extern void SafetyTask_NeedHighPriority(void);
+    /*This task is relatively low-optimized and is used to implement periodic self-test, log output, etc*/
+    extern void SafetyTask_RelativelyLowPriority(void);
+
+
+    /*Ipc callback for Acore cf event*/
+    extern void IpcCbk_AcoreCfEvent(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+    /*Ipc callback for Acore ncf event*/
+    extern void IpcCbk_AcoreNcfEvent(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+    /*Ipc callback for Acore tros event*/
+    extern void IpcCbk_AcoreTrosDiag(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+    /*Ipc callback for Acore heartbeat*/
+    extern void IpcCbk_McuToAcoreHeartBeat(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+    /*Ipc callback for HSM*/
+    extern void IpcCbk_HsmDiag(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+
+
+    /*The poweron callback function provided to powerlib*/
+    extern void SafetyLib_ReportPowerOnEventCallback(uint32 PowerSite);
+    /*The poweroff callback function provided to powerlib*/
+    extern void SafetyLib_ReportPowerOffEventCallback(uint32 PowerSite);
+    /*The ResetAssert callback function provided to powerlib*/
+    extern void SafetyLib_ReportResetAssertEventCallback(uint32 ResetSite);
+    /*The ResetDeassert callback function provided to powerlib*/
+    extern void SafetyLib_ReportResetDeassertEventCallback(uint32 ResetSite);
+
+
+The MCU application can include the EventSend.h header file to call the diagnostic message sending interface functions provided by the SafetyLib.
+
+    {mcu_sdk}/SafetyLib/Upper/inc/EventSend.h
+
+The interface functions are as follows:
+
+.. code:: c
+    :linenos:
+
+    /*EventState define*/
+    #define EventFixed     1U               // error recovery
+    #define EventOccure    2U               // error happened
+
+    /**
+     * @brief Used by upper layer users to send Event
+     *
+     * @param[in] ModuleId: User-defined moduleId, range 0xfff-0xffff,transparently transmitted
+     * @param[in] EventId: Directly transparently transmitted
+     * @param[in] EventState: Describes Event status, occurrence, and recovery
+     *
+     * @return E_NOT_OK or E_OK
+     */
+    Std_ReturnType Hb_Safety_SendEvent(uint16 ModuleId, uint16 EventId, uint8 EventState);
+
+    /**
+     * @brief Used by upper layer users to send Event with payload(max len is EVENT_PAYLOAD_FIXED_LEN, 16Byte)
+     *
+     * @param[in] ModuleId: User-defined moduleId, range 0xfff-0xffff,transparently transmitted
+     * @param[in] EventId: Directly transparently transmitted
+     * @param[in] EventState: Describes Event status, occurrence, and recovery
+     * @param[in] Payload: Pointer to the payload, Directly transparently transmitted
+     * @param[in] PayloadLen: Payload Len
+     *
+     * @return E_NOT_OK or E_OK
+     */
+    Std_ReturnType Hb_Safety_SendEventWithPayload(uint16 ModuleId, uint16 EventId, uint8 EventState, uint8 *Payload, uint16 PayloadLen);
+
+.. attention::
+
+    The ModuleId range for diagnostic messages in MCU applications is 0xfff-0xffff, and the message content will be transparently passed to the Customer handling function in the Middleware.
+
+MCU SafetyLib Integration Guide
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. attention::
+
+    Customers need to integrate initialization, interrupt handling, and periodic scheduling functions according to the OS they are using.
+
+
+Initialization Integration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In the MCU StartUp function, call the SafetyLib initialization function.
+
+For Horizon local verification, the integration example is as follows:
+
+.. code:: c
+    :linenos:
+
+    TASK(OsTask_SysCore_Startup)  /*MCU startup code*/
+    {
+        /*Other initialization code*/
+
+    #if (STD_ON == SOC_ENABLE_SAFETYLIB)
+        Safety_FchmRelatedInit();
+    #endif
+
+        /*Other initialization code*/
+
+    #if (STD_ON == SOC_ENABLE_SAFETYLIB)
+        Safety_MonitorInit();
+    #endif
+
+        /*Other initialization code*/
+    }
+
+.. attention::
+
+    Safety_MonitorInit is closely related to the Main domain status. For easier integration, it has already been called and executed within the MainDomainInit function. This example is provided for illustration, please do not call it again.
+
+
+Interrupt Integration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+The J6X provides two FCHM interrupts for handling FCHM-related FuSa errors.
+
+During integration, the user needs to initialize the corresponding interrupt numbers and enable them. Then, within the interrupt handler, call the interrupt functions provided by the MCU SafetyLib.
+
+For Horizon local verification, the integration example is as follows:
+
+.. code:: c
+    :linenos:
+
+    /*OS-defined interrupt handler*/
+    ISR(Fchm_NcfIntIsr) {
+    #if (STD_ON == SOC_ENABLE_SAFETYLIB)
+        /*Call the interrupt function provided by SafetyLib*/
+        Safety_NcfIsrFun();
+    #endif
+    }
+
+    /*OS-defined interrupt handler*/
+    ISR(Fchm_CfIntIsr) {
+    #if (STD_ON == SOC_ENABLE_SAFETYLIB)
+        /*Call the interrupt function provided by SafetyLib*/
+        Safety_CfIsrFun();
+    #endif
+    }
+
+Task Integration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+
+
+For Horizon local verification, the integration example is as follows:
+
+.. code:: c
+    :linenos:
+
+    TASK(OsTask_SysCore_BSW_10ms)
+    {
+        ......
+    #if (SOC_ENABLE_SAFETYLIB == STD_ON)
+        SafetyTask_NeedHighPriority();
+    #endif
+        ......
+    }
+
+    TASK(OsTask_SysCore_ASW_25ms)
+    {
+        ......
+    #if (SOC_ENABLE_SAFETYLIB == STD_ON)
+        SafetyTask_RelativelyLowPriority();
+    #endif
+        ......
+    }
+
+
+
+IPC Integration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+SafetyLib communicates with the Main domain and HSM via IPC. In addition to performing the necessary initialization, it also requires providing corresponding callback functions for IPC.
+For detailed usage of the callback functions, please refer to :doc:`3.18.5. Integration Guide <./../../j6_mcu_guide/mcu_mcalcdd/cdd_ipc/mcu_mcallcdd_ipc_4_integration_en>`.
+
+.. hint::
+
+    By default, the IPC configuration files are already integrated, so no additional configuration is required by the user.
+
+
+.. code:: c
+    :linenos:
+
+    /*Ipc callback for Acore cf event*/
+    extern void IpcCbk_AcoreCfEvent(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+
+    /*Ipc callback for Acore ncf event*/
+    extern void IpcCbk_AcoreNcfEvent(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+
+    /*Ipc callback for Acore tros event*/
+    extern void IpcCbk_AcoreTrosDiag(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+
+    /*Ipc callback for Acore heartbeat*/
+    extern void IpcCbk_McuToAcoreHeartBeat(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+
+    /*Ipc callback for HSM*/
+    extern void IpcCbk_HsmDiag(void *arg, uint32 Instance, uint32 ChanId, void *Buff, uint32 Size);
+
+Power Management Integration
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The initialization of the Main domain FCHM is controlled by the power management module. Therefore, SafetyLib provides related callback functions for power management module calls.
+
+.. note::
+
+    By default, these callback functions are already integrated into the power management module, so no additional configuration is required by the user.
+
+
+.. code:: c
+    :linenos:
+
+    /*The poweron callback function provided to powerlib*/
+    extern void SafetyLib_ReportPowerOnEventCallback(uint32 PowerSite);
+
+    /*The poweroff callback function provided to powerlib*/
+    extern void SafetyLib_ReportPowerOffEventCallback(uint32 PowerSite);
+
+    /*The ResetAssert callback function provided to powerlib*/
+    extern void SafetyLib_ReportResetAssertEventCallback(uint32 ResetSite);
+
+    /*The ResetDeassert callback function provided to powerlib*/
+    extern void SafetyLib_ReportResetDeassertEventCallback(uint32 ResetSite);
+
+
+MCU Application Event Sending Example
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In the MCU application, as needed, use the interfaces provided by SafetyLib to send diagnostic messages, which are then uniformly handled in ModuleMain_MappedCustomerNcfCustomHandle.
+
+.. code:: c
+    :linenos:
+
+    #include "SendEvent.h"
+
+    Std_ReturnType Test_Hb_Safety_SendEvent(void)
+    {
+        Std_ReturnType RetVal = (Std_ReturnType)E_OK;
+        uint8 Payload[EVENT_PAYLOAD_FIXED_LEN] = {0U};
+
+        /*ModuleId_XXX represents a user-defined Module ID, and EventId_XXX represents a user-defined Event ID.*/
+        RetVal = Hb_Safety_SendEvent(ModuleId_XXX, EventId_XXX, EventStaFail);
+        if (RetVal == (Std_ReturnType)E_NOT_OK)
+        {
+            /*fail log*/
+        }
+
+        payload[0] = 0U;  /* payload[16], one example */
+        payload[1] = 1U;
+        payload[2] = 2U;
+        payload[3] = 3U;
+
+        /*ModuleId_YYY represents a user-defined Module ID, and EventId_YYY represents a user-defined Event ID.*/
+        RetVal = Hb_Safety_SendEventWithPayload(ModuleId_YYY, EventId_YYY, EventStaFail, Payload, EVENT_PAYLOAD_FIXED_LEN);
+        if (RetVal == (Std_ReturnType)E_NOT_OK)
+        {
+            /*fail log*/
+        }
+    }
+
+MCU SafetyLib Configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. attention::
+
+    Modifications to the MCU SafetyLib configuration should be made on the basis of a completed integration, adjusting specific settings as needed.
+
+    The MCU SafetyLib configuration is primarily intended for debugging purposes and is not recommended to be modified in the product release phase.
+
+The configuration files provided by MCU SafetyLib are located at:
+
+    {mcu_sdk}/SafetyLib/Config/gen/inc/SafetyLib_Cfg.h
+
+Disabling MCU SafetyLib
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Set "SOC_ENABLE_SAFETYLIB" to STD_OFF in the configuration file and recompile.
+
+.. code:: c
+    :linenos:
+
+    /* Compile switch to enable and disable the safetylib */
+    #define SOC_ENABLE_SAFETYLIB  (STD_OFF)
+
+
+Disabling Power-On Fault Injection Self-Test
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Set "SAFETY_ENABLE_BIST" to STD_OFF in the configuration file and recompile.
+
+.. code:: c
+    :linenos:
+
+    /* Compile switch to enable and disable the bootup self test (BIST) */
+    #define SAFETY_ENABLE_BIST  (STD_OFF)
+
+Disabling Periodic Self-Test
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Set "SAFETY_ENABLE_MODULE_PERIODIC_CHECK" to STD_OFF in the configuration file and recompile.
+
+.. code:: c
+    :linenos:
+
+    /* Compile switch to enable and disable the periodic check */
+    #define SAFETY_ENABLE_MODULE_PERIODIC_CHECK  (STD_OFF)
+

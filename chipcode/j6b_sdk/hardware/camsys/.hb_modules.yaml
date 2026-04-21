@@ -1,0 +1,31 @@
+# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+%YAML 1.2
+---
+
+attrs:
+  coverity: yes
+  build_type: kernel
+
+componments:
+  cam_subsys:
+  codec_node:
+  deserial:
+  gdc:
+  idu:
+  isp:
+  j6_cim:
+  lpwm_j6:
+  mipi:
+  pym-jplus:
+  sensor:
+  stitch:
+  vcon:
+  vin_node:
+  vpf:
+  ynr:
+  stl/cim_stl:
+  stl/gdc_stl:
+  stl/pym_stl:
+  stl/stitch_stl:
+  stl/vio_stl:
+  stl/ynr_stl:

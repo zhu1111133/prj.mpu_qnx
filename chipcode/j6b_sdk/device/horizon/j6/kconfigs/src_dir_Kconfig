@@ -1,0 +1,196 @@
+menu "src directory configuration"
+
+menu "src code directory"
+
+config SRC_HARDWARE_DIR
+	string
+	string "hardware dir" if ADVANCE
+	default "${HR_TOP_DIR}/hardware"
+
+config SRC_INSTALL_DIR
+	string
+	string "install dir" if ADVANCE
+	default "${HR_TOP_DIR}/install/aarch64le"
+
+config SRC_BLD_DIR
+	string
+	string "buildfile dir" if ADVANCE
+	default "${HR_TOP_DIR}/device/horizon/j6/buildfile"
+
+config SRC_HBBIN_DIR
+	string
+	string "hbbin dir" if ADVANCE
+	default "${HR_TOP_DIR}/hbbin"
+
+config SRC_HBRE_DIR
+	string
+	string "hbre dir" if ADVANCE
+	default "${HR_TOP_DIR}/hbre"
+
+config SRC_UBOOT_DIR
+	string
+	string "uboot dir" if ADVANCE
+	default "${HR_TOP_DIR}/uboot"
+
+config SRC_OPTEE_DIR
+	string
+	string "optee dir" if ADVANCE
+	default "${HR_TOP_DIR}/optee"
+
+config SRC_KERNEL_DIR
+	string
+	string "kernel dir" if ADVANCE
+	default "${HR_TOP_DIR}/kernel"
+
+config SRC_EXTERNAL_DIR
+	string
+	string "external dir" if ADVANCE
+	default "${HR_TOP_DIR}/external"
+
+config SRC_ROOTFS_DIR
+	string
+	string "qemu dir" if ADVANCE
+	default "${HR_TOP_DIR}/ubuntu" if ROOTFS_FOCAL
+	default "${HR_TOP_DIR}/ubuntu" if ROOTFS_JAMMY
+	default "${HR_TOP_DIR}/debian" if ROOTFS_BOOKWORM
+
+config SRC_QEMU_DIR
+	string
+	string "freettos dir" if ADVANCE
+	default "${HR_TOP_DIR}/qemu"
+
+config SRC_BUILD_TOOLS_DIR
+	string
+	string "build_tools dir" if ADVANCE
+	default "${HR_TOP_DIR}/build_tools"
+
+config SRC_PREBUILTS_DIR
+	string
+	string "prebuilts dir" if ADVANCE
+	default "${HR_TOP_DIR}/prebuilts"
+
+config SRC_HIJACK_ROOTFS_DIR
+	string
+	string "roothijack dir" if ADVANCE
+	default "${SRC_PREBUILTS_DIR}/root_hijack"
+
+config HR_THIRD_PARTY_PATH
+	string "HR_THIRD_PARTY_PATH"
+	default "${SRC_HIJACK_ROOTFS_DIR}/third_party"
+
+config HR_UBUNTN_ROOTFS_PATH
+	string "HR_UBUNTN_ROOTFS_PATH"
+	default "${SRC_ROOTFS_DIR}/prerootfs"
+
+endmenu
+
+menu "configuration file directory"
+
+config SRC_DEVICE_COMMON_DIR
+	string
+	string "project common configuration files dir" if ADVANCE
+	default "${HR_TOP_DIR}/device/common"
+
+config SRC_DEVICE_CONFIG_DIR
+	string
+	string "project configuration files dir" if ADVANCE
+	default "${HR_TOP_DIR}/device/${HR_TARGET_VENDOR}/${HR_CHIP_DIR}"
+
+config PART_CRYPT_KEY_PATH
+    string "Partition keys path, all keys in this path"
+    default "${SRC_DEVICE_CONFIG_DIR}/secure_keys_files"
+
+config SRC_DEFCONFIG_CONFIG_DIR
+	string
+	string "defconfig dir" if ADVANCE
+	default "${SRC_DEVICE_CONFIG_DIR}/defconfig"
+
+config SRC_GPT_CONFIG_DIR
+	string
+	string "partition config files dir" if ADVANCE
+	default "${SRC_DEVICE_CONFIG_DIR}/partition_config_files"
+
+config SRC_ROOTFS_CONFIG_DIR
+	string
+	string "rootfs config files dir" if ADVANCE
+	default "${SRC_DEVICE_CONFIG_DIR}/rootfs_config_files"
+
+config SRC_SDK_CONFIG_DIR
+	string
+	string "sdk config dir" if ADVANCE
+	default "${SRC_DEVICE_CONFIG_DIR}/SDK_config_files"
+
+endmenu
+
+menu "build tools"
+
+config SRC_ANDROID_TOOLS_DIR
+	string
+	string "android tools dir" if ADVANCE
+	default "${SRC_BUILD_TOOLS_DIR}/android_tools"
+
+config SRC_BUILD_IMAGE_DIR
+	string
+	string "build_image dir" if ADVANCE
+	default "${SRC_ANDROID_TOOLS_DIR}/build_image"
+
+config SRC_HOBOT_TOOLS_DIR
+	string
+	string "hobot tools dir" if ADVANCE
+	default "${SRC_BUILD_TOOLS_DIR}/hobot_tools"
+
+config SRC_SECURE_TOOLS_DIR
+    string "secure tools dir"
+    default "${SRC_HOBOT_TOOLS_DIR}/secure_tools/"
+
+config SRC_AVBTOOLS_DIR
+	string
+	string "avbtools dir" if ADVANCE
+	default "${SRC_SECURE_TOOLS_DIR}/avb"
+
+config SRC_KBUILD_TOOLS_DIR
+	string
+	string "kbuild tools dir" if ADVANCE
+	default "${SRC_BUILD_TOOLS_DIR}/kbuild_tools"
+
+config SRC_CORE_SCRIPTS_DIR
+	string
+	string "build core scripts" if ADVANCE
+	default "${SRC_HOBOT_TOOLS_DIR}/core"
+
+config SRC_PARTITION_TOOLS_DIR
+	string
+	string "partition tools dir" if ADVANCE
+	default "${SRC_HOBOT_TOOLS_DIR}/partition_tools"
+
+config SRC_SDK_TOOLS_DIR
+	string
+	string "sdk tools dir" if ADVANCE
+	default "${SRC_HOBOT_TOOLS_DIR}/sdk_tools"
+
+config SRC_OTA_TOOLS_DIR
+	string
+	string "ota tools dir" if ADVANCE
+	default "${SRC_HOBOT_TOOLS_DIR}/ota_tools"
+
+config SRC_MISC_TOOLS_DIR
+	string
+	string "misc tools dir" if ADVANCE
+	default "${SRC_HOBOT_TOOLS_DIR}/misc_tools"
+
+config SRC_BEAR_TOOLS_DIR
+	string
+	string "bear tool dir" if ADVANCE
+	default "${SRC_HOBOT_TOOLS_DIR}/bear"
+
+endmenu
+
+menu "tools and scripts path"
+
+config COREUTILS_FUNCS
+	string
+	string "core-utils.sh" if ADVANCE
+	default "${SRC_CORE_SCRIPTS_DIR}/core-utils.sh"
+endmenu
+
+endmenu

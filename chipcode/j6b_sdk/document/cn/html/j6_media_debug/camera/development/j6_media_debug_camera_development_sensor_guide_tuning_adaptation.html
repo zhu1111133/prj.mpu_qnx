@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.4.5. tuning适配</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../../genindex.html" />
+    <link rel="search" title="搜索" href="../../../search.html" />
+    <link rel="next" title="1.4.6. 更多功能支持" href="j6_media_debug_camera_development_sensor_guide_support_more.html" />
+    <link rel="prev" title="1.4.4. 模组点亮" href="j6_media_debug_camera_development_sensor_guide_bringup.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_media_debug/camera/development/j6_media_debug_camera_development_sensor_guide_tuning_adaptation" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 1.4.5. tuning适配 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X图像媒体模块调试手册</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">1. </span>Camera</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1.4. </span>Sensor接入开发</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">1. Camera</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_introduction.html" class="md-nav__link">1.1. 前言</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_sensor_support_list.html" class="md-nav__link">1.2. 支持模组列表</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_quick_start_manual.html" class="md-nav__link">1.3. 快速接入配置</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1.4. Sensor接入开发</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_introduction.html" class="md-nav__link">1.4.1. 前言</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_background_knowledge.html" class="md-nav__link">1.4.2. 背景知识</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_debug_tools.html" class="md-nav__link">1.4.3. 调试工具</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_bringup.html" class="md-nav__link">1.4.4. 模组点亮</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.4.5. tuning适配 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.4.5. tuning适配</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-camera-development-j6-media-debug-camera-development-sensor-guide-tuning-adaptation--page-root" class="md-nav__link">1.4.5. tuning适配</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#lut" class="md-nav__link">1.4.5.1. 驱动LUT方式</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.4.5.2. 用户层自定义方式</a>
+        </li>
+        <li class="md-nav__item"><a href="#add-menu-support" class="md-nav__link">1.4.5.3. 增加菜单支持</a>
+        </li>
+        <li class="md-nav__item"><a href="#calib" class="md-nav__link">1.4.5.4. 验证calib库</a>
+        </li>
+        <li class="md-nav__item"><a href="#isp" class="md-nav__link">1.4.5.5. isp调试工具</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_support_more.html" class="md-nav__link">1.4.6. 更多功能支持</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_camera_development_sensor_guide_checklist.html" class="md-nav__link">1.4.7. CheckList</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_debug_configuration.html" class="md-nav__link">1.5. 调试配置说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../thematic/index.html" class="md-nav__link">1.6. 功能专题</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug_camera_user_guide_faq.html" class="md-nav__link">1.7. FAQ</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../cim/index.html" class="md-nav__link">2. CIM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../isp/index.html" class="md-nav__link">3. ISP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../display/index.html" class="md-nav__link">4. IDE</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pym/index.html" class="md-nav__link">5. PYM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../gdc/index.html" class="md-nav__link">6. GDC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../video/index.html" class="md-nav__link">7. CODEC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vio_config/index.html" class="md-nav__link">8. 视频通路配置指南</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-camera-development-j6-media-debug-camera-development-sensor-guide-tuning-adaptation--page-root" class="md-nav__link">1.4.5. tuning适配</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#lut" class="md-nav__link">1.4.5.1. 驱动LUT方式</a>
+        </li>
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">1.4.5.2. 用户层自定义方式</a>
+        </li>
+        <li class="md-nav__item"><a href="#add-menu-support" class="md-nav__link">1.4.5.3. 增加菜单支持</a>
+        </li>
+        <li class="md-nav__item"><a href="#calib" class="md-nav__link">1.4.5.4. 验证calib库</a>
+        </li>
+        <li class="md-nav__item"><a href="#isp" class="md-nav__link">1.4.5.5. isp调试工具</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="tuning">
+<h1 id="j6-media-debug-camera-development-j6-media-debug-camera-development-sensor-guide-tuning-adaptation--page-root"><span class="section-number">1.4.5. </span>tuning适配<a class="headerlink" href="#j6-media-debug-camera-development-j6-media-debug-camera-development-sensor-guide-tuning-adaptation--page-root" title="Link to this heading">¶</a></h1>
+<p>对于RAW类型的Sensor接入，在正常数据接入完成后，还需进行tuning适配，配合ISP实现Sensor的AE/AWB控制，完成完整的接入实现。</p>
+<section id="lut">
+<h2 id="lut"><span class="section-number">1.4.5.1. </span>驱动LUT方式<a class="headerlink" href="#lut" title="Link to this heading">¶</a></h2>
+<p>该类方式的tuning控制操作在kernel space由sensor驱动统一框架内实现，结构如下：</p>
+<p><img alt="image31" src="../../../_images/image33.jpeg"/></p>
+<p>该方式主要用于较为简单标准的控制方式，由Sensor库在init操作内下发tuning相关配置参数，包括LUT表信息等，之后全由内核sensor驱动接管，与ISP交互并通过i2c向Sensor写控制寄存器，实现相应的控制调节。</p>
+<p>该方式主要的实现为：</p>
+<ul class="simple">
+<li><p>init操作:</p>
+<ul>
+<li><p>打开/dev/port_#(由参考dev_port指定)设备。</p></li>
+<li><p>填充并下发tuning参数，主要结构为: sensor_turning_data_t</p></li>
+<li><p>定义详见: hbre/camsys/libcam/src/inc/legacy/inc/cam_common.h</p></li>
+</ul>
+</li>
+<li><p>主要需填充的点有:</p>
+<ul>
+<li><p>Sensor基本信息。</p></li>
+<li><p>AE控制结构信息及相应的LUT表。</p></li>
+<li><p>AWB控制结构信息及相应的LUT表。</p></li>
+</ul>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>该类方式可参考实现: ar0820, ar0233。</p>
+</div>
+</section>
+<section id="id1">
+<h2 id="id1"><span class="section-number">1.4.5.2. </span>用户层自定义方式<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>该类方式的tuning控制操作在user space由sensor库内定制实现，结构如下：</p>
+<p><img alt="image32" src="../../../_images/image34.jpeg"/></p>
+<p>该方式主要用于较为复杂需定制开发的控制方式，Sensor库在init操作内下发tuning相关配置参数，但不配置控制相关参数。</p>
+<p>该方式的主要实现逻辑是: ISP将AE/AWB相关控制信息传递Sensor驱动，Sensor驱动再发给用户层控制线程，其传递的信息有：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">typedef</span> <span class="n">struct</span> <span class="n">sensor_ctrl_info_s</span> <span class="p">{</span>
+
+    <span class="n">uint32_t</span> <span class="n">port</span><span class="p">;</span>
+
+    <span class="n">uint32_t</span> <span class="n">gain_num</span><span class="p">;</span>
+
+    <span class="n">uint32_t</span> <span class="n">gain_buf</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span>
+
+    <span class="n">uint32_t</span> <span class="n">dgain_num</span><span class="p">;</span>
+
+    <span class="n">uint32_t</span> <span class="n">dgain_buf</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span>
+
+    <span class="n">uint32_t</span> <span class="n">en_dgain</span><span class="p">;</span>
+
+    <span class="n">uint32_t</span> <span class="n">line_num</span><span class="p">;</span>
+
+    <span class="n">uint32_t</span> <span class="n">line_buf</span><span class="p">[</span><span class="mi">4</span><span class="p">];</span>
+
+    <span class="n">uint32_t</span> <span class="n">rgain</span><span class="p">;</span>
+
+    <span class="n">uint32_t</span> <span class="n">bgain</span><span class="p">;</span>
+
+    <span class="n">uint32_t</span> <span class="n">grgain</span><span class="p">;</span>
+
+    <span class="n">uint32_t</span> <span class="n">gbgain</span><span class="p">;</span>
+
+    <span class="n">uint32_t</span> <span class="n">af_pos</span><span class="p">;</span>
+
+    <span class="n">uint32_t</span> <span class="n">zoom_pos</span><span class="p">;</span>
+
+    <span class="n">uint32_t</span> <span class="n">mode</span><span class="p">;</span>
+
+    <span class="n">uint32_t</span> <span class="n">color_temper</span><span class="p">;</span>
+
+    <span class="n">uint32_t</span> <span class="n">reserverd</span><span class="p">[</span><span class="mi">8</span><span class="p">];</span>
+
+<span class="p">}</span> <span class="n">sensor_ctrl_info_t</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>用户层根据上述控制目标信息进行控制，要实现一套用户空间控制的API，有：</p>
+<ul>
+<li><p>init操作：</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>打开/dev/port_#(由参考dev_port指定)设备。</p></li>
+<li><p>填充并下发tuning参数，主要结构为: sensor_turning_data_t无需控制及LUT部分。</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>userspace_control操作: 作为用户空间控制的使能开关，可用于建立控制线程。</p></li>
+<li><p>xxx_control操作: 根据Sensor需要实现相应的控制接口，有以下：</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>aexp_gain_control</p></li>
+<li><p>aexp_line_control</p></li>
+<li><p>aexp_line_gain_control</p></li>
+<li><p>awb_control</p></li>
+<li><p>awb_cct_control</p></li>
+<li><p>af_control</p></li>
+<li><p>zoom_control</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>该类方式可参考实现: ovx8b, ovx3c。</p>
+</div>
+</section>
+<section id="add-menu-support">
+<span id="id2"></span><h2 id="add-menu-support"><span class="section-number">1.4.5.3. </span>增加菜单支持<a class="headerlink" href="#add-menu-support" title="Link to this heading">¶</a></h2>
+<p>在完成SENSOR接入支持后，为便于tuning调试验证，需为其环境增加模组支持。</p>
+<p>tuning环境入口由脚本菜单实现，本处简单说明方法:</p>
+<p>在tools/viotool/tuning_tool/cfg/j6b目录下创建一个新的子目录，如:</p>
+<p>tools/viotool/tuning_tool/cfg/j6b/tuning_demoSnrFov100_cim_isp0_4k/</p>
+<p>其下改好对应的配置文件，修改菜单脚本增加调用支持，菜单配置位于:</p>
+<p>tools/viotool/tuning_tool/scripts/tuning_menu.sh</p>
+<p>新类型的Sensor在其尾部增加如下菜单配置:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># demoSnr</span>
+
+<span class="n">ITEM_DEMOSNR_RGGB</span><span class="o">=</span><span class="s2">"module:Pwl12_DEMO_Fov100"</span>
+
+<span class="n">DEMOSNR_RGGB_Pwl12_DEMO_Fov100</span><span class="p">()</span>
+
+<span class="p">{</span>
+
+    <span class="n">IDESC</span><span class="o">=</span><span class="s2">"demoSnr rggb DEMO 3840x2160 pwl raw12 Fov100"</span>
+
+    <span class="n">setup_case</span> <span class="n">tuning_demoSnrFov100_cim_isp0_4k</span>
+
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>之后即可使用菜单方式调用，如下: 新增菜单 DEMOSNR_RGGB。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">utils</span><span class="o">/</span><span class="n">tuning_tool</span><span class="o">/</span><span class="n">scripts</span><span class="o">/</span><span class="n">run_tuning</span><span class="o">.</span><span class="n">sh</span>
+
+<span class="n">Folder</span><span class="p">:</span> <span class="n">j6b</span>
+<span class="o">&gt;&gt;</span> <span class="n">please</span> <span class="n">select</span> <span class="n">item</span> <span class="n">by</span> <span class="mi">1</span><span class="o">-</span><span class="mi">12</span><span class="p">:</span>
+ <span class="o">@</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">AR0233_RGGB</span>
+   <span class="mi">2</span> <span class="o">-</span> <span class="n">AR0820_RGGB</span>
+   <span class="mi">3</span> <span class="o">-</span> <span class="n">Feedback</span>
+   <span class="mi">4</span> <span class="o">-</span> <span class="n">Feedback_RGBIR</span>
+   <span class="mi">5</span> <span class="o">-</span> <span class="n">IMX623_RGGB</span>
+   <span class="mi">6</span> <span class="o">-</span> <span class="n">IMX728_RCCG</span>
+   <span class="mi">7</span> <span class="o">-</span> <span class="n">IMX728_RGGB</span>
+   <span class="mi">8</span> <span class="o">-</span> <span class="n">OV2311_RGGB</span>
+   <span class="mi">9</span> <span class="o">-</span> <span class="n">OVX3C_RGGB</span>
+   <span class="mi">10</span> <span class="o">-</span> <span class="n">OVX5B_RGBIR</span>
+   <span class="mi">11</span> <span class="o">-</span> <span class="n">OVX8B_RGGB</span>
+   <span class="mi">12</span> <span class="o">-</span> <span class="n">OVX8D_RGGB</span>
+<span class="o">-&gt;</span> <span class="mi">12</span>
+<span class="o">&lt;&lt;</span> <span class="n">item</span><span class="p">:</span> <span class="mi">12</span> <span class="o">-</span> <span class="n">OVX8D_RGGB</span>
+<span class="o">&gt;&gt;</span> <span class="n">please</span> <span class="n">select</span> <span class="n">module</span> <span class="n">by</span> <span class="mi">1</span><span class="o">-</span><span class="mi">8</span><span class="p">:</span>
+ <span class="o">@</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">Pwl12_SY_Fov121</span>
+   <span class="mi">2</span> <span class="o">-</span> <span class="n">Pwl12_SY_Fov121_DUAL</span>
+   <span class="mi">3</span> <span class="o">-</span> <span class="n">Pwl12_LCE_Fov121</span>
+   <span class="mi">4</span> <span class="o">-</span> <span class="n">Pwl12_BR_Fov121</span>
+   <span class="mi">5</span> <span class="o">-</span> <span class="n">Pwl12_BR_Fov121_DUAL</span>
+   <span class="mi">6</span> <span class="o">-</span> <span class="n">Pwl12_BR_Fov30</span>
+   <span class="mi">7</span> <span class="o">-</span> <span class="n">Pwl12_OF_Fov121</span>
+   <span class="mi">8</span> <span class="o">-</span> <span class="n">Pwl12_OF_Fov121_ODD</span>
+<span class="o">-&gt;</span> <span class="mi">7</span>
+<span class="o">&lt;&lt;</span> <span class="n">module</span><span class="p">:</span> <span class="mi">7</span> <span class="o">-</span> <span class="n">Pwl12_OF_Fov121</span>
+<span class="o">==</span> <span class="mi">12</span> <span class="mi">7</span><span class="p">:</span> <span class="n">OVX8D_RGGB_Pwl12_OF_Fov121</span>
+ <span class="o">-</span> <span class="n">OVX8D_RGGB</span><span class="p">()</span>
+ <span class="o">+</span> <span class="n">OVX8D_RGGB_Pwl12_OF_Fov121</span><span class="p">()</span>
+<span class="p">[[</span> <span class="n">ovx8d</span> <span class="n">rggb</span> <span class="n">OF</span> <span class="n">pwl</span> <span class="n">raw12</span> <span class="n">Fov121</span> <span class="p">]]</span>
+<span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">utils</span><span class="o">/</span><span class="n">tuning_tool</span><span class="o">/</span><span class="nb">bin</span><span class="o">/</span><span class="n">tuning_bin</span> <span class="o">-</span><span class="n">m</span> <span class="mi">1</span> <span class="o">-</span><span class="n">v</span> <span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">utils</span><span class="o">/</span><span class="n">tuning_tool</span><span class="o">/</span><span class="n">cfg</span><span class="o">//</span><span class="n">j6b</span><span class="o">/</span><span class="n">tuning_ovx8dofFov121_cim_isp_4k</span><span class="o">/</span><span class="n">vpm_config</span><span class="o">.</span><span class="n">json</span> <span class="o">-</span><span class="n">p</span> <span class="mi">0</span> <span class="o">-</span><span class="n">c</span> <span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">utils</span><span class="o">/</span><span class="n">tuning_tool</span><span class="o">/</span><span class="n">cfg</span><span class="o">//</span><span class="n">j6b</span><span class="o">/</span><span class="n">tuning_ovx8dofFov121_cim_isp_4k</span><span class="o">/</span><span class="n">hb_j6dev</span><span class="o">.</span><span class="n">json</span> <span class="o">-</span><span class="n">i</span> <span class="mi">0</span> <span class="o">-</span><span class="n">r</span> <span class="mi">2147483647</span> <span class="o">-</span><span class="n">E</span> <span class="mi">1</span>
+<span class="n">start_hbplayer_thread</span> <span class="n">start</span> <span class="n">success</span><span class="o">.</span> <span class="n">pid</span> <span class="mi">2</span>
+<span class="n">create_socket_listen</span><span class="o">---</span><span class="mi">179</span><span class="p">,</span> <span class="n">listern</span> <span class="mi">4</span><span class="n">d6ee51b00</span>
+<span class="n">create</span> <span class="n">a</span> <span class="n">listener</span><span class="p">,</span> <span class="n">port</span> <span class="ow">is</span> <span class="mi">10086</span>
+<span class="n">create_socket_event</span><span class="o">---</span><span class="mi">204</span><span class="p">,</span> <span class="n">t_base</span> <span class="mf">38e01</span><span class="n">b4690</span> <span class="n">event</span> <span class="n">base</span> <span class="ow">is</span> <span class="mi">4</span><span class="n">d6ee51340</span><span class="p">,</span> <span class="n">listener</span> <span class="mi">4</span><span class="n">d6ee51b00</span>
+<span class="p">[</span><span class="mf">81315.414016</span><span class="p">]</span><span class="n">start_callback_service</span><span class="p">[</span><span class="mi">538</span><span class="p">]</span> <span class="n">hbplayer</span> <span class="n">L</span><span class="p">:</span> <span class="n">start_dump_server_thread</span> <span class="n">start</span> <span class="n">success</span><span class="o">.</span>
+
+<span class="p">[</span><span class="mf">81315.414016</span><span class="p">][</span><span class="n">Tuning</span><span class="p">]:[</span><span class="n">parse_opts</span><span class="p">][</span><span class="mi">1473</span><span class="p">]</span><span class="o">====</span> <span class="n">work_mode</span><span class="p">:</span> <span class="mi">1</span>
+<span class="p">[</span><span class="mf">81315.414016</span><span class="p">][</span><span class="n">Tuning</span><span class="p">]:[</span><span class="n">parse_opts</span><span class="p">][</span><span class="mi">1477</span><span class="p">]</span><span class="o">====</span> <span class="n">vpm_file</span><span class="p">:</span> <span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">utils</span><span class="o">/</span><span class="n">tuning_tool</span><span class="o">/</span><span class="n">cfg</span><span class="o">//</span><span class="n">j6b</span><span class="o">/</span><span class="n">tuning_ovx8dofFov121_cim_isp_4k</span><span class="o">/</span><span class="n">vpm_config</span><span class="o">.</span><span class="n">json</span>
+<span class="p">[</span><span class="mf">81315.414016</span><span class="p">][</span><span class="n">Tuning</span><span class="p">]:[</span><span class="n">parse_opts</span><span class="p">][</span><span class="mi">1537</span><span class="p">]</span><span class="o">====</span> <span class="n">pipe_id</span><span class="p">:</span> <span class="mi">0</span>
+<span class="p">[</span><span class="mf">81315.414016</span><span class="p">][</span><span class="n">Tuning</span><span class="p">]:[</span><span class="n">parse_opts</span><span class="p">][</span><span class="mi">1481</span><span class="p">]</span><span class="o">====</span> <span class="n">vin_file</span><span class="p">:</span> <span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">utils</span><span class="o">/</span><span class="n">tuning_tool</span><span class="o">/</span><span class="n">cfg</span><span class="o">//</span><span class="n">j6b</span><span class="o">/</span><span class="n">tuning_ovx8dofFov121_cim_isp_4k</span><span class="o">/</span><span class="n">hb_j6dev</span><span class="o">.</span><span class="n">json</span>
+<span class="p">[</span><span class="mf">81315.414016</span><span class="p">][</span><span class="n">Tuning</span><span class="p">]:[</span><span class="n">parse_opts</span><span class="p">][</span><span class="mi">1545</span><span class="p">]</span><span class="o">====</span> <span class="n">camera_index</span><span class="p">:</span> <span class="mi">0</span>
+<span class="p">[</span><span class="mf">81315.414016</span><span class="p">][</span><span class="n">Tuning</span><span class="p">]:[</span><span class="n">parse_opts</span><span class="p">][</span><span class="mi">1485</span><span class="p">]</span><span class="o">====</span> <span class="n">run_time</span><span class="p">:</span> <span class="mi">2147483647</span>
+<span class="p">[</span><span class="mf">81315.414016</span><span class="p">][</span><span class="n">Tuning</span><span class="p">]:[</span><span class="n">parse_opts</span><span class="p">][</span><span class="mi">1493</span><span class="p">]</span><span class="o">====</span> <span class="n">en_hbplayer</span><span class="p">:</span> <span class="mi">1</span>
+<span class="p">[</span><span class="mf">81315.651584</span><span class="p">][</span><span class="n">Tuning</span><span class="p">]:[</span><span class="n">isp_sensor_tool</span><span class="p">][</span><span class="mi">1086</span><span class="p">]</span><span class="n">hb_cam_init</span> <span class="n">success</span>
+<span class="p">[</span><span class="mf">81315.659776</span><span class="p">][</span><span class="n">Tuning</span><span class="p">]:[</span><span class="n">isp_scanf_thread</span><span class="p">][</span><span class="mi">322</span><span class="p">]</span><span class="n">press</span> <span class="n">scanf</span> <span class="p">[</span><span class="mi">1</span><span class="o">-</span><span class="mi">5</span><span class="p">]</span> <span class="n">to</span> <span class="n">dump</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>在接入调试完成之后，对于 RAW类型的模组，该步骤是必须的，为ISP tuning提供统一的入口与使得方法。</p>
+</div>
+</section>
+<section id="calib">
+<h2 id="calib"><span class="section-number">1.4.5.4. </span>验证calib库<a class="headerlink" href="#calib" title="Link to this heading">¶</a></h2>
+<p>上述tuning入口的配置中，hb_j6dev.json内port_#下的”<strong>calib_lname</strong>”指定了calib效果库的位置，需要正确配置其路径及名称：</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+     <span class="s2">"port_0"</span><span class="p">:</span> <span class="p">{</span>
+                     <span class="s2">"calib_lname"</span><span class="p">:</span> <span class="s2">"lib_DEMORGGB_pwl12_WS_Fov100.so"</span><span class="p">,</span>
+             <span class="p">},</span>
+             <span class="s2">"..."</span><span class="p">:</span> <span class="s2">"..."</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>在代码仓库，calib库位于: <strong>hbre/camsys/libcam/src/sensor_calibration</strong>。</p>
+<p>实际的so库位于其下的2级目录内: 第一级为sensor类型，第二级为模组适配。</p>
+<p>在tuning适配完成之后，calib需提交到该位置，build系统将自动部署到板内镜像中。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># 为calib库建立子目录：</span>
+
+<span class="n">mkdir</span> <span class="o">-</span><span class="n">p</span> <span class="n">hbre</span><span class="o">/</span><span class="n">camsys</span><span class="o">/</span><span class="n">libcam</span><span class="o">/</span><span class="n">src</span><span class="o">/</span><span class="n">sensor_calibration</span><span class="o">/</span><span class="n">demoSnr</span><span class="o">/</span><span class="n">DEMORGGB_pwl12_WS_Fov100</span>
+
+<span class="c1"># 在其下放置对应的.json与.so文件。</span>
+</pre></div>
+</div>
+<p>上述路径下的so文件将被自动部署于系统内的: <strong>/usr/hobot/lib/sensor/</strong>。</p>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>注：上述calib库的名称仅为示例使用，实际名称以实际定义为准。
+若要禁用效果库，可通过上述配置为 “calib_lname”: “disable” 实现。</p>
+</div>
+</section>
+<section id="isp">
+<h2 id="isp"><span class="section-number">1.4.5.5. </span>isp调试工具<a class="headerlink" href="#isp" title="Link to this heading">¶</a></h2>
+<p>系统提供ISP调试工具，此处仅描述启动方法:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># 进tuning工具目录:</span>
+
+<span class="n">cd</span> <span class="o">/</span><span class="n">app</span><span class="o">/</span><span class="n">utils</span><span class="o">/</span><span class="n">tuning_tool</span><span class="o">/</span><span class="n">control_tool</span>
+
+<span class="c1"># 启动ISP0的tuning工具:</span>
+
+<span class="n">sh</span> <span class="n">server_isp0_8000</span><span class="o">.</span><span class="n">sh</span>
+
+<span class="c1"># 正常有如下: 会自动根据实际IP打印</span>
+
+<span class="n">dwceqos1</span> <span class="n">xx</span><span class="o">.</span><span class="n">xx</span><span class="o">.</span><span class="n">xx</span><span class="o">.</span><span class="n">xx</span>
+
+<span class="n">Control</span> <span class="n">Tool</span> <span class="mf">3.5.7</span> <span class="n">of</span> <span class="mi">2020</span><span class="o">-</span><span class="mi">02</span><span class="o">-</span><span class="mi">12</span> <span class="mi">12</span><span class="p">:</span><span class="mi">08</span><span class="p">:</span><span class="mi">38</span> <span class="o">+</span><span class="mi">0000</span> <span class="p">(</span><span class="n">built</span><span class="p">:</span> <span class="n">Jun</span> <span class="mi">26</span> <span class="mi">2021</span> <span class="mi">19</span><span class="p">:</span><span class="mi">46</span><span class="p">:</span><span class="mi">17</span><span class="p">)</span>
+
+<span class="p">(</span><span class="n">C</span><span class="p">)</span> <span class="n">COPYRIGHT</span> <span class="mi">2020</span> <span class="n">ARM</span> <span class="n">Limited</span> <span class="ow">or</span> <span class="n">its</span> <span class="n">affiliates</span><span class="o">.</span>
+
+<span class="mi">20</span><span class="p">:</span><span class="mi">19</span><span class="p">:</span><span class="mf">10.742</span> <span class="n">INFO</span> <span class="o">&gt;</span> <span class="n">HTTPServer</span><span class="p">:</span> <span class="n">please</span> <span class="nb">open</span> <span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="n">xx</span><span class="o">.</span><span class="n">xx</span><span class="o">.</span><span class="n">xx</span><span class="o">.</span><span class="n">xx</span><span class="p">:</span><span class="mi">8000</span><span class="o">/</span> <span class="ow">in</span> <span class="n">firefox</span> <span class="ow">or</span> <span class="n">chrome</span>
+
+<span class="c1"># 使用提示的网址访问: http://xx.xx.xx.xx:8000/</span>
+</pre></div>
+</div>
+<p>有如下：详细介绍参见 <a class="reference internal" href="../../../pc_tools/tuning_tool/index.html"><span class="doc">摄像头调优工具</span></a>。</p>
+<p><img alt="image33" src="../../../_images/image35.png"/></p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_media_debug_camera_development_sensor_guide_bringup.html" title="1.4.4. 模组点亮"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.4.4. </span>模组点亮 </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_media_debug_camera_development_sensor_guide_support_more.html" title="1.4.6. 更多功能支持"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.4.6. </span>更多功能支持 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

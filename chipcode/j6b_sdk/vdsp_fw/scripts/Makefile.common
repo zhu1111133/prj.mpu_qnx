@@ -1,0 +1,17 @@
+
+ifeq ("$(HR_TARGET_PROJECT)","j6p")
+PLATFORM_TYPE=j6p
+else ifeq ("$(HR_TARGET_PROJECT)","j6b")
+PLATFORM_TYPE=j6b
+else # default is SIGIE
+PLATFORM_TYPE=j6e
+endif
+
+ifeq ("$(HR_TARGET_PROJECT)","j6b")
+VISIONCORE=V130
+else # default is Q8
+VISIONCORE=Q8
+endif
+
+EXTERNAL_PATH=$(TOP_PATH)/external/$(VISIONCORE)
+

@@ -1,0 +1,341 @@
+More Feature Support
+==============================================
+
+PATTERN Support
+---------------------------------
+
+Usually, the test pattern of a sensor needs to be configurable, enabled using a specific bit in the extra_mode.
+
+The implementation mainly involves referring to the sensor manual and configuring the corresponding registers.
+
+Here is an example of the implementation on AR0820 for reference:
+
+|image34|
+
+
+::
+
+   #define TEST_PATTERN BIT(1)
+   
+   uint8_t ar0820_test_pattern[] = {
+   
+       0x05, 0x30, 0x30, 0x70, 0x00, 0x02, // TEST PATTERN
+   
+   };
+   
+   int32_t ar0820_init(sensor_info_t *sensor_info)
+   
+   {
+   
+       // ...
+   
+       // test pattern enable
+   
+       if(sensor_info->extra_mode & TEST_PATTERN) {
+   
+           pdata = ar0820_test_pattern;
+   
+           setting_size = sizeof(ar0820_test_pattern)/sizeof(uint8_t);
+   
+           vin_info("test pattern init!\n");
+   
+           ret = write_register(bus, deserial_addr, poc_addr, serial_addr,
+   
+                                sensor_addr, pdata, setting_size);
+   
+           if (ret < 0)
+   
+               vin_err("write register error\n");
+   
+       }
+   
+       // ...
+   
+   }
+
+
+Multi-Process Support
+---------------------------------------
+
+To support multi-process, it is necessary to ensure that the deserializer configuration is only done once in the sensor library design.
+For the implementation of the std driver library, support is provided by default, so there is no need to develop it yourself. This section is an explanation of the implementation in the non-std driver library for reference.
+
+The above example already has an implementation (both in init and start).
+
+Use hb_vin_mipi_pre_request to determine whether there is permission to configure the deserializer for the first time.
+
+After the configuration is completed, use hb_vin_mipi_pre_result to return the configuration result.
+
+::
+
+   req = hb_vin_mipi_pre_request(sensor_info->entry_num, 0, 0);
+   
+   if (req == 0)
+   {
+   
+       ret = sensor_des_init(sensor_info);
+   
+       hb_vin_mipi_pre_result(sensor_info->entry_num, 0, ret);
+   
+       if (ret < 0) {
+   
+           vin_err("sensor_des_init failed %d\n", ret);
+   
+           return ret;
+   
+       }
+   
+   }
+
+
+..
+
+The main logic here is as follows:
+Configuring the synchronization between DES and MIPI is typically done during the first use. Once configured, the settings can generally remain unchanged for subsequent operations.
+
+The request is used to request the first-time operation of the deserializer. If it returns 0, it means that the operation can be performed (first-time operation), and if it returns <0, there is no need to perform the operation (not the first time).
+
+For successful requests and operations, the result needs to be communicated after the operation is completed to confirm whether the first-time operation is completed.
+
+For requests that are already in progress, other requests will be suspended until the result is returned.
+
+.. note::
+   This approach relies on the pre feature of the MIPI driver to protect the connected deserializer and ensure that it only performs the first-time operation. This avoids duplicate initialization and data stream abnormalities caused by multiple process operations.
+
+
+..
+
+For multi-process and multi-channel scenarios, it is important to ensure that stopping the stream does not interfere with each other. Specifically, in the deserializer part, the stream-off configuration needs to be checked to ensure that it does not affect all channels before it can be used. Otherwise, it is recommended to only stop the stream from the sensor side to avoid data anomalies in other channels.
+
+Synchronization Support
+-----------------------------------------
+
+When the module is brought up, usually it only needs to have data output, and synchronization is not a concern.
+
+However, in application usage and product requirements, there may be a need for synchronization between multiple modules, and corresponding implementation is required.
+
+Refer to :ref:`Exposure Synchronization <exposure_sync>` for details. Based on the synchronization signal, the adaptation should be done from back to front in the following order:
+
+- Configuration of External Sync Sources
+
+External peripherals include GPS, MCU, and other devices. For usage, refer to :doc:`PTP timesync <../../../j6_sysdev/timesync/j6_sysdev_ptp_timesync_qnx_en>`.
+
+J6 LPWM Output Configuration
+````````````````````````````````````````````````````
+
+There are a total of 1 LPWM modules on the J6B, each with up to 4 channels.
+
+Their configuration is done through lpwm under vin_node in vpm_config.json, with the configuration content as follows:
+
+::
+
+    {
+        "lpwm_chn0": {
+            "trigger_source": 2,
+            "trigger_mode": 0,
+            "period": 33333,
+            "offset": 10,
+            "duty_time": 100,
+            "threshold": 0,
+            "adjust_step": 0
+        },
+        "lpwm_chn1": {
+            "trigger_source": 2,
+            "trigger_mode": 0,
+            "period": 33333,
+            "offset": 10,
+            "duty_time": 100,
+            "threshold": 0,
+            "adjust_step": 0
+        },
+        "lpwm_chn2": {
+            "trigger_source": 2,
+            "trigger_mode": 0,
+            "period": 33333,
+            "offset": 10,
+            "duty_time": 100,
+            "threshold": 0,
+            "adjust_step": 0
+        },
+        "lpwm_chn3": {
+            "trigger_source": 2,
+            "trigger_mode": 0,
+            "period": 33333,
+            "offset": 10,
+            "duty_time": 100,
+            "threshold": 0,
+            "adjust_step": 0
+        }
+    }
+
+
+DES GPIO Configuration
+``````````````````````````````````````````````
+
+First, you need to confirm the DES pin connected to the LPWM on J6 (based on the actual hardware connection): MFPx.
+
+The following is an example of LPWM output connection on the J6B Plus Evm+MAX96718, where MFP7 can be used:
+
+To configure MFP7, you can refer to the MAX96718 manual for more details  (0x2C5, 0x2C6, 0x2C7, etc.):
+
+::
+
+   static uint16_t max96718_trigger_setting_mfp7[] = {
+   
+       0x02C6, 0xa7, // pulldown,push-pull,id = 7
+   
+       0x02C7, 0x07, // id = 7
+
+       0x02C5, 0xeb, // 1M,Jitter,output 0,GMSL2 tx
+   
+       0x52C5, 0x21, // linkB,Jitter,GMSL2 tx, disable GMSL2 rx
+   
+       0x52C6, 0x07, // linkB,tx, id = 7
+   
+   };
+
+.. note::
+   The configuration here needs to be adapted according to the actual hardware connection.
+      
+   If there are no specific requirements, you can use only one MFPx (i.e., 1 LPWM output) to synchronize multiple channels on the DES.
+      
+   If you require each channel to use an independent LPWM, you need to configure multiple different MFPx and output signals for each channel.
+
+::
+
+   {
+   	"deserial_0": {
+   		"deserial_name": "max96718",
+   		"deserial_addr": "0x28",
+   		"deserial_gpio": {
+		   	"trig_pin":  [7]
+		}
+   	},
+   	"": ""
+   }
+
+..
+
+Currently, OVX8B/AR0820 uses 96712 and OVX8D/IMX623 uses 96718. You can quickly select the corresponding MFPx using the "trig_pin" field in JSON.
+
+SER GPIO Configuration
+```````````````````````````````````````````````````````
+
+After configuring the DES, the SER side also needs to be configured accordingly.
+
+On the SER side, you need to pay attention to the MFPx connected to the sensor's FSYNC, as mentioned previously in the :ref:`Module Hardware Information <hardware_info>`.
+
+Here is an example of configuring MFP7, which is connected to the sensor's FSYNC, for MAX9295A:
+
+::
+
+   uint32_t max9295_trigger_setting[] = {
+   
+       0x02D3, 0xf4, // 1M,High prio,Jitter,output 1,GMSL2 rx,output en
+   
+       0x02D4, 0x67, // pullup,push-pull,id = 7
+   
+       0x02D5, 0x07, // id = 7
+   
+   };
+
+
+.. note::
+   Here are some points to note:
+   
+   - The registers should be used according to the manual for the actual hardware connection of the MFPx.
+   
+   - The configured ID should be consistent with the DES side, otherwise the transmission may not work correctly.
+
+
+Sensor FSYNC Configuration
+````````````````````````````````````````````````
+
+On the sensor side, it is necessary to configure it in trigger slave mode, where the exposure output is triggered by FSYNC.
+
+If the GPIO for FSYNC is an optional configuration, it also needs to be configured according to the actual hardware of the module.
+
+Here is an example of configuring the AR0820 for shutter sync and the corresponding GPIO for FSYNC:
+
+::
+
+   uint16_t ar0820_trigger_shutter_sync_setting[] = {
+   
+       //0x301A, 0x0058, // RESET_REGISTER_RESET,RESET_REGISTER_STDBY_EOF
+   
+       0x301A, 0x095C, // RESET_REGISTER_GPI_EN, FORCED_PLL_ON, STREAM
+   
+       0x31C6, 0x2000, // MASK_FRAMER_STANDBY
+   
+       0x30B0, 0x8100, // PIXCLK_ON
+   
+       0x30CE, 0x0120, // TRIGGER SHUTTER SYNC MODE
+   
+       0x30CE, 0x0120, // TRIGGER SHUTTER SYNC MODE
+   
+   };
+   
+   uint16_t ar0820_trigger_gpio_setting[][8] = {
+   
+       {
+   
+           0x340A, 0x00EE, // GPIO0_INPUT_ENABLE
+   
+           0x340A, 0x00EE, // GPIO0_INPUT_ENABLE
+   
+           0x340C, 0x0002, // GPIO_ISEL
+   
+           0x340E, 0x2100, // GPIO_OSEL
+   
+       },
+   
+       {
+   
+           0x340A, 0x00DD, // GPIO1_INPUT_ENABLE
+   
+           0x340A, 0x00DD, // GPIO1_INPUT_ENABLE
+   
+           0x340C, 0x0008, // GPIO_ISEL
+   
+           0x340E, 0x2100, // GPIO_OSEL
+   
+       },
+   
+       {
+   
+           0x340A, 0x00BB, // GPIO2_INPUT_ENABLE
+   
+           0x340A, 0x00BB, // GPIO2_INPUT_ENABLE
+   
+           0x340C, 0x0020, // GPIO_ISEL
+   
+           0x340E, 0x2010, // GPIO_OSEL
+   
+       },
+   
+       {
+   
+           0x340A, 0x0077, // GPIO3_INPUT_ENABLE
+   
+           0x340A, 0x0077, // GPIO3_INPUT_ENABLE
+   
+           0x340C, 0x0080, // GPIO_ISEL
+   
+           0x340E, 0x0210, // GPIO_OSEL
+   
+       },
+   
+   };
+
+
+.. note::
+   The above configuration is for reference only. In reality, different sensors may have different modes and configurations for synchronization. Therefore, it is necessary to customize the configuration based on the sensor's manual or obtain configuration support from the supplier.
+
+
+
+.. |image34| image:: media_en/image36.png
+
+.. |image35| image:: media_en/image37.png
+
+.. |image36| image:: media_en/image38.png
+

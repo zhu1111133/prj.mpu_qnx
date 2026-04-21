@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.7. vio full link sample</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="1.8. IPC Sample" href="sample_doc_platform_samples_ipc_sample_en.html" />
+    <link rel="prev" title="1.6. vio scenario sample" href="sample_doc_platform_samples_vio_scenario_sample_qnx_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#sample_doc/platform_samples/sample_doc_platform_samples_vio_full_link_sample_qnx_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 1.7. vio full link sample </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Sample User Guide</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>Platform Sample</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Sample User Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. Platform Sample</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_sample_en.html" class="md-nav__link">1.1. camera sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_diag_sample_en.html" class="md-nav__link">1.2. camera diag sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_camera_partial_good_and_recovery_sample_en.html" class="md-nav__link">1.3. camera partial good and recovery sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_sample_en.html" class="md-nav__link">1.4. gdc sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_gdc_correctness_sample_en.html" class="md-nav__link">1.5. gdc correctness sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vio_scenario_sample_qnx_en.html" class="md-nav__link">1.6. vio scenario sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.7. vio full link sample </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.7. vio full link sample</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-vio-full-link-sample-qnx-en--page-root" class="md-nav__link">1.7. vio full link sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#function-overview" class="md-nav__link">1.7.1. Function Overview</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#software-architecture-description" class="md-nav__link">1.7.1.1. Software Architecture Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#hardware-data-flow-description" class="md-nav__link">1.7.1.2. Hardware Data Flow Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#code-location-and-directory-structure" class="md-nav__link">1.7.1.3. Code Location and Directory Structure</a>
+        </li>
+        <li class="md-nav__item"><a href="#api-process-description" class="md-nav__link">1.7.1.4. API Process Description</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#compilation" class="md-nav__link">1.7.2. Compilation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#compilation-environment" class="md-nav__link">1.7.2.1. Compilation Environment</a>
+        </li>
+        <li class="md-nav__item"><a href="#compilation-instructions" class="md-nav__link">1.7.2.2. Compilation Instructions</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#run" class="md-nav__link">1.7.3. Run</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#supported-platforms" class="md-nav__link">1.7.3.1. Supported Platforms</a>
+        </li>
+        <li class="md-nav__item"><a href="#setting-up-the-hardware-environment" class="md-nav__link">1.7.3.2. Setting Up the Hardware Environment</a>
+        </li>
+        <li class="md-nav__item"><a href="#board-deployment-and-configuration" class="md-nav__link">1.7.3.3. Board Deployment and Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#operation-guide" class="md-nav__link">1.7.3.4. Operation Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#running-method" class="md-nav__link">1.7.3.4.1. Running Method</a>
+        </li>
+        <li class="md-nav__item"><a href="#running-command-line-instructions" class="md-nav__link">1.7.3.4.2. Running Command Line Instructions</a>
+        </li>
+        <li class="md-nav__item"><a href="#explanation-of-the-operation-results" class="md-nav__link">1.7.3.4.3. Explanation of the Operation Results</a>
+        </li>
+        <li class="md-nav__item"><a href="#view-image-result" class="md-nav__link">1.7.3.4.4. View Image Result</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#function-overview" class="md-nav__link">1.7.1. Function Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#compilation" class="md-nav__link">1.7.2. Compilation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#run" class="md-nav__link">1.7.3. Run</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_ipc_sample_en.html" class="md-nav__link">1.8. IPC Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_high_temperature_sample_en.html" class="md-nav__link">1.9. high temperature sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_diagnose_sample_qnx_en.html" class="md-nav__link">1.10. Diagnose Sample (Acore)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_camsys_en.html" class="md-nav__link">1.11. 4V surround view quick launch sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_construction_sample_en.html" class="md-nav__link">1.12. mcu construction sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_provision_sample_en.html" class="md-nav__link">1.13. MCU Provision Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_store_hsmlog_to_flash_en.html" class="md-nav__link">1.14. Store HSM log to flash Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_mcu_crypto_keystore_sample_en.html" class="md-nav__link">1.15. Crypto Keystore Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_display_sample_qnx_en.html" class="md-nav__link">1.16. display sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_pym_sample_en.html" class="md-nav__link">1.17. pym sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_isp_sample_qnx_en.html" class="md-nav__link">1.18. ISP Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_decoder_sample_en.html" class="md-nav__link">1.19. Codec Decoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_codec_encoder_sample_en.html" class="md-nav__link">1.20. Codec Encoder Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_hbmem_sample_qnx_en.html" class="md-nav__link">1.21. Hbmem Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_can_sample_qnx_en.html" class="md-nav__link">1.22. Can Transfer Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_timesync_sample_qnx_en.html" class="md-nav__link">1.23. timesync sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_vdsp_sample_en.html" class="md-nav__link">1.24. VDSP sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_safetylib_sample_qnx_en.html" class="md-nav__link">1.25. MCU SafetyLib sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_chip_log_sample_qnx_en.html" class="md-nav__link">1.26. Chip Log Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_power_control_qnx_en.html" class="md-nav__link">1.27. Power Management Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypto_sample_qnx_en.html" class="md-nav__link">1.28. Crypto Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_cert_sample_qnx_en.html" class="md-nav__link">1.29. Cert Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_secure_storage_sample_qnx_en.html" class="md-nav__link">1.30. Secure Storage Sample</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="sample_doc_platform_samples_crypted_file_sample_qnx_en.html" class="md-nav__link">1.31. Crypted File Sample</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#sample-doc-platform-samples-sample-doc-platform-samples-vio-full-link-sample-qnx-en--page-root" class="md-nav__link">1.7. vio full link sample</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#function-overview" class="md-nav__link">1.7.1. Function Overview</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#software-architecture-description" class="md-nav__link">1.7.1.1. Software Architecture Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#hardware-data-flow-description" class="md-nav__link">1.7.1.2. Hardware Data Flow Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#code-location-and-directory-structure" class="md-nav__link">1.7.1.3. Code Location and Directory Structure</a>
+        </li>
+        <li class="md-nav__item"><a href="#api-process-description" class="md-nav__link">1.7.1.4. API Process Description</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#compilation" class="md-nav__link">1.7.2. Compilation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#compilation-environment" class="md-nav__link">1.7.2.1. Compilation Environment</a>
+        </li>
+        <li class="md-nav__item"><a href="#compilation-instructions" class="md-nav__link">1.7.2.2. Compilation Instructions</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#run" class="md-nav__link">1.7.3. Run</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#supported-platforms" class="md-nav__link">1.7.3.1. Supported Platforms</a>
+        </li>
+        <li class="md-nav__item"><a href="#setting-up-the-hardware-environment" class="md-nav__link">1.7.3.2. Setting Up the Hardware Environment</a>
+        </li>
+        <li class="md-nav__item"><a href="#board-deployment-and-configuration" class="md-nav__link">1.7.3.3. Board Deployment and Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#operation-guide" class="md-nav__link">1.7.3.4. Operation Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#running-method" class="md-nav__link">1.7.3.4.1. Running Method</a>
+        </li>
+        <li class="md-nav__item"><a href="#running-command-line-instructions" class="md-nav__link">1.7.3.4.2. Running Command Line Instructions</a>
+        </li>
+        <li class="md-nav__item"><a href="#explanation-of-the-operation-results" class="md-nav__link">1.7.3.4.3. Explanation of the Operation Results</a>
+        </li>
+        <li class="md-nav__item"><a href="#view-image-result" class="md-nav__link">1.7.3.4.4. View Image Result</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="vio-full-link-sample">
+<h1 id="sample-doc-platform-samples-sample-doc-platform-samples-vio-full-link-sample-qnx-en--page-root"><span class="section-number">1.7. </span>vio full link sample<a class="headerlink" href="#sample-doc-platform-samples-sample-doc-platform-samples-vio-full-link-sample-qnx-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="function-overview">
+<h2 id="function-overview"><span class="section-number">1.7.1. </span>Function Overview<a class="headerlink" href="#function-overview" title="Link to this heading">¶</a></h2>
+<p>This sample provides a full-chain scenario demonstration for 1V, 2V, and 6V, achieving single and multi-channel VIO access, and processing through the ISP, PYM, BPU, and CODEC modules step by step.</p>
+<section id="software-architecture-description">
+<h3 id="software-architecture-description"><span class="section-number">1.7.1.1. </span>Software Architecture Description<a class="headerlink" href="#software-architecture-description" title="Link to this heading">¶</a></h3>
+<p>This sample calls the VIO API to implement the entire data pipeline, enabling single and multiple camera inputs, and is capable of dumping images from each input.
+It calls the BPU API to utilize the BPU module and relies on algorithm APIs in libraries such as <code class="docutils literal notranslate"><span class="pre">libhbucp.so</span></code> to achieve object detection and recognition in video images.
+It calls the MediaCodec API to encode video images through the VPU, saving them as local H265 format videos.</p>
+<p>Software control diagram is as follows:</p>
+<img alt="../../_images/vio_full_link_sample_soft.png" src="../../_images/vio_full_link_sample_soft.png"/>
+</section>
+<section id="hardware-data-flow-description">
+<h3 id="hardware-data-flow-description"><span class="section-number">1.7.1.2. </span>Hardware Data Flow Description<a class="headerlink" href="#hardware-data-flow-description" title="Link to this heading">¶</a></h3>
+<p>The hardware connection relationships are already marked in the diagrams for each scenario.</p>
+<p>1V scenario is as follows:</p>
+<img alt="../../_images/j6b_vio_1V.png" src="../../_images/j6b_vio_1V.png"/>
+<p>2V scenario is as follows:</p>
+<img alt="../../_images/j6b_vio_2V.png" src="../../_images/j6b_vio_2V.png"/>
+<p>6V Scenario is as follows:</p>
+<img alt="../../_images/j6b_vio_6V.png" src="../../_images/j6b_vio_6V.png"/>
+</section>
+<section id="code-location-and-directory-structure">
+<h3 id="code-location-and-directory-structure"><span class="section-number">1.7.1.3. </span>Code Location and Directory Structure<a class="headerlink" href="#code-location-and-directory-structure" title="Link to this heading">¶</a></h3>
+<p>sample code location in the SDK project directory <code class="docutils literal notranslate"><span class="pre">{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample</span></code>.</p>
+<p>The root directory contains <code class="docutils literal notranslate"><span class="pre">Kconfig</span></code> and the external interface’s <code class="docutils literal notranslate"><span class="pre">Makefile</span></code>, where <code class="docutils literal notranslate"><span class="pre">Kconfig</span></code> is used to control whether this sample is included in the overall build;
+The cfg directory in the root directory contains the JSON configuration files used by this sample;
+The lib directory contains the dynamic libraries used by this sample; the res directory contains the HBM model files used by this sample.</p>
+<p><code class="docutils literal notranslate"><span class="pre">vio_full_link_sample.c</span></code> is the file where the main entry point is located;</p>
+<p><code class="docutils literal notranslate"><span class="pre">run_j6b_plus_vio_full_link_sample_1V.sh</span></code> <code class="docutils literal notranslate"><span class="pre">run_j6b_plus_vio_full_link_sample_2V.sh</span></code> <code class="docutils literal notranslate"><span class="pre">run_j6b_plus_vio_full_link_sample_6V.sh</span></code> are the runtime scripts for this sample on the board;
+The include directory within the src directory contains the header files; the utils directory includes some functional code.</p>
+</section>
+<section id="api-process-description">
+<h3 id="api-process-description"><span class="section-number">1.7.1.4. </span>API Process Description<a class="headerlink" href="#api-process-description" title="Link to this heading">¶</a></h3>
+<p>The API flowchart is as follows:</p>
+<img alt="../../_images/api_flow.png" src="../../_images/api_flow.png"/>
+<p>Note that when a PYM frame is sent to the VPU for encoding, its buffer is first placed into the buf_ctl state queue and is released only after the encoding is completed.</p>
+<p>Trunk code:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="n">pthread_t</span><span class="w"> </span><span class="n">thid</span><span class="p">[</span><span class="n">HB_VIO_PIPELINE_MAX</span><span class="p">];</span>
+<span class="w">    </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">pipe_id</span><span class="p">[</span><span class="n">HB_VIO_PIPELINE_MAX</span><span class="p">];</span>
+
+<span class="w">    </span><span class="n">signal</span><span class="p">(</span><span class="n">SIGINT</span><span class="p">,</span><span class="w"> </span><span class="n">get_exit_signal</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// get opts</span>
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">get_opts_for_vio</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">vio_print_err</span><span class="p">(</span><span class="s">"get opts err!</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="cp">#ifdef ENABLE_BPU</span>
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bpu_dnn_init</span><span class="p">(</span><span class="n">g_bpu_hbm</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">vio_print_err</span><span class="p">(</span><span class="s">"bpu_hbm_init</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="cp">#endif</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_vio_init</span><span class="p">(</span><span class="n">g_vpm_config</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">vio_print_err</span><span class="p">(</span><span class="s">"hb_vio_init</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_cam_init</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">g_cam_config</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hb_vio_deinit</span><span class="p">();</span>
+<span class="w">        </span><span class="n">vio_print_err</span><span class="p">(</span><span class="s">"hb_cam_init</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="cp">#ifdef ENABLE_HBPLAYER</span>
+<span class="w">    </span><span class="n">vio_full_link_sample_event</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_tool_start_transfer</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">vio_full_link_sample_event</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">hb_tool_event_setcb</span><span class="p">(</span><span class="n">vio_full_link_sample_event</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">vio_print_err</span><span class="p">(</span><span class="s">"vio_full_link_sample_event is NULL</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="cp">#endif</span>
+
+<span class="w">    </span><span class="n">start_timer</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">HB_VIO_PIPELINE_MAX</span><span class="p">;</span><span class="w"> </span><span class="n">id</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(((</span><span class="n">g_port_mask</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x0001</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">            </span><span class="k">continue</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_vio_start_pipeline</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">hb_cam_deinit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">            </span><span class="n">hb_vio_deinit</span><span class="p">();</span>
+<span class="w">            </span><span class="n">vio_print_err</span><span class="p">(</span><span class="s">"hb_vio_start_pipeline"</span><span class="p">);</span>
+<span class="w">            </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">vio_print_info</span><span class="p">(</span><span class="s">"hb_vio_start_pipeline done"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_cam_start</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">hb_vio_stop_pipeline</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<span class="w">            </span><span class="n">hb_cam_deinit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">            </span><span class="n">hb_vio_deinit</span><span class="p">();</span>
+<span class="w">            </span><span class="n">vio_print_err</span><span class="p">(</span><span class="s">"hb_cam_start"</span><span class="p">);</span>
+<span class="w">            </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="cp">#ifdef ENABLE_MULTI_MEDIA</span>
+<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pthread_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">codec_thid</span><span class="p">[</span><span class="n">id</span><span class="p">],</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">codec_encoding</span><span class="p">,</span>
+<span class="w">                 </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="o">&amp;</span><span class="n">id</span><span class="p">));</span>
+<span class="w">        </span><span class="n">vio_print_dbg</span><span class="p">(</span><span class="s">"pipe(%d)Test encode work thread---running.</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<span class="cp">#endif</span>
+
+<span class="w">        </span><span class="n">pipe_id</span><span class="p">[</span><span class="n">id</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="p">;</span>
+<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pthread_create</span><span class="p">(</span><span class="o">&amp;</span><span class="n">thid</span><span class="p">[</span><span class="n">id</span><span class="p">],</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">vio_worker_thread</span><span class="p">,</span>
+<span class="w">                    </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)(</span><span class="o">&amp;</span><span class="n">pipe_id</span><span class="p">[</span><span class="n">id</span><span class="p">]));</span>
+
+<span class="w">        </span><span class="n">vio_print_dbg</span><span class="p">(</span><span class="s">"pipe(%d)Test vio work thread---running.</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">HB_VIO_PIPELINE_MAX</span><span class="p">;</span><span class="w"> </span><span class="n">id</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(((</span><span class="n">g_port_mask</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x0001</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">            </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">        </span><span class="n">vio_print_dbg</span><span class="p">(</span><span class="s">"pipe(%d)Test vio work thread---try stop.</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">HB_VIO_PIPELINE_MAX</span><span class="p">;</span><span class="w"> </span><span class="n">id</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(((</span><span class="n">g_port_mask</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x0001</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">            </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">        </span><span class="n">pthread_join</span><span class="p">(</span><span class="n">thid</span><span class="p">[</span><span class="n">id</span><span class="p">],</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+<span class="w">        </span><span class="n">vio_print_dbg</span><span class="p">(</span><span class="s">"pipe(%d)Test vio work thread---join done.</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">HB_VIO_PIPELINE_MAX</span><span class="p">;</span><span class="w"> </span><span class="n">id</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(((</span><span class="n">g_port_mask</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x0001</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">            </span><span class="k">continue</span><span class="p">;</span>
+
+<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_cam_stop</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">hb_vio_stop_pipeline</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<span class="w">            </span><span class="n">hb_cam_deinit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">            </span><span class="n">hb_vio_deinit</span><span class="p">();</span>
+<span class="w">            </span><span class="n">vio_print_err</span><span class="p">(</span><span class="s">"hb_cam_stop"</span><span class="p">);</span>
+<span class="w">            </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_vio_stop_pipeline</span><span class="p">(</span><span class="n">id</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">hb_cam_deinit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">            </span><span class="n">hb_vio_deinit</span><span class="p">();</span>
+<span class="w">            </span><span class="n">vio_print_err</span><span class="p">(</span><span class="s">"hb_vio_stop_pipeline"</span><span class="p">);</span>
+<span class="w">            </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="cp">#ifdef ENABLE_MULTI_MEDIA</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">HB_VIO_PIPELINE_MAX</span><span class="p">;</span><span class="w"> </span><span class="n">id</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(((</span><span class="n">g_port_mask</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x0001</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">            </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">        </span><span class="n">pthread_join</span><span class="p">(</span><span class="n">codec_thid</span><span class="p">[</span><span class="n">id</span><span class="p">],</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+<span class="w">        </span><span class="n">vio_print_dbg</span><span class="p">(</span><span class="s">"pipe(%d)Test encode work thread---join done.</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="cp">#endif</span>
+
+<span class="cp">#ifdef ENABLE_BPU</span>
+<span class="w">    </span><span class="n">bpu_dnn_deinit</span><span class="p">();</span>
+<span class="cp">#endif</span>
+
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_cam_deinit</span><span class="p">(</span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">|=</span><span class="w"> </span><span class="n">hb_vio_deinit</span><span class="p">();</span>
+
+<span class="nl">err</span><span class="p">:</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Code for acquiring and processing data:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="nf">vio_worker_func</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">pipe_id</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">loop_count</span><span class="p">)</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="n">pym_buffer_v3_t</span><span class="w"> </span><span class="n">pym_buf</span><span class="p">;</span>
+<span class="w">            </span><span class="n">VIO_DATA_TYPE_E</span><span class="w"> </span><span class="n">pym_data_type</span><span class="p">;</span>
+<span class="w">            </span><span class="n">pym_data_type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HB_VIO_PYM_DATA_V3</span><span class="p">;</span>
+<span class="w">            </span><span class="n">dp_info_t</span><span class="w"> </span><span class="n">dump_info</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+
+<span class="w">            </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_vio_get_data</span><span class="p">(</span><span class="n">pipe_id</span><span class="p">,</span><span class="w"> </span><span class="n">pym_data_type</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">pym_buf</span><span class="p">);</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">vio_print_err</span><span class="p">(</span><span class="s">"Pipe(%u) HB_VIO_PYM_ADV_DATA get failed</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pipe_id</span><span class="p">);</span>
+<span class="w">                    </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">    </span><span class="cp">#ifdef ENABLE_BPU</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(((</span><span class="n">g_bpu_enable_mask</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">pipe_id</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0x0001</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">address_info_t</span><span class="w"> </span><span class="n">img_info_bpu</span><span class="p">;</span>
+<span class="w">                    </span><span class="n">memset</span><span class="p">(</span><span class="o">&amp;</span><span class="n">img_info_bpu</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">address_info_t</span><span class="p">));</span>
+<span class="w">                    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pym_layer_img_info_attach</span><span class="p">(</span><span class="o">&amp;</span><span class="n">pym_buf</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">PYM_LAYER_TYPE</span><span class="p">)</span><span class="n">g_pym_show_layer</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">img_info_bpu</span><span class="p">);</span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="n">vio_print_err</span><span class="p">(</span><span class="s">"pipe(%u)pym frame%d buf%d attch failed.</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pipe_id</span><span class="p">,</span><span class="w"> </span><span class="n">pym_buf</span><span class="p">.</span><span class="n">pym_img_info</span><span class="p">.</span><span class="n">frame_id</span><span class="p">,</span>
+<span class="w">                                      </span><span class="n">pym_buf</span><span class="p">.</span><span class="n">pym_img_info</span><span class="p">.</span><span class="n">buf_index</span><span class="p">);</span>
+<span class="w">                            </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                    </span><span class="n">pthread_mutex_lock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">g_pym_lock</span><span class="p">);</span>
+<span class="w">                    </span><span class="n">bpu_dnn_process</span><span class="p">(</span><span class="n">pipe_id</span><span class="p">,</span><span class="w"> </span><span class="n">img_info_bpu</span><span class="p">.</span><span class="n">addr</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">img_info_bpu</span><span class="p">.</span><span class="n">width</span><span class="p">,</span><span class="w"> </span><span class="n">img_info_bpu</span><span class="p">.</span><span class="n">height</span><span class="p">);</span>
+<span class="w">                    </span><span class="n">pthread_mutex_unlock</span><span class="p">(</span><span class="o">&amp;</span><span class="n">g_pym_lock</span><span class="p">);</span>
+<span class="w">                    </span><span class="c1">//vio_print_info("pipe(%u) bpu process done\n", pipe_id);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">    </span><span class="cp">#endif</span>
+
+<span class="w">    </span><span class="cp">#ifdef ENABLE_HBPLAYER</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_pym_show_layer</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">PYM_DS0_DATA</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">g_pym_show_layer</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">PYM_INVAILD_DATA</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">pym_img_hbplayer_show</span><span class="p">((</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">vio_full_link_sample_event</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">pym_buf</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="n">PYM_LAYER_TYPE</span><span class="p">)</span><span class="n">g_pym_show_layer</span><span class="p">);</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">    </span><span class="cp">#endif</span>
+
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_pym_save</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">loop_count</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="c1">//worker thread dump</span>
+<span class="w">                    </span><span class="n">dump_info</span><span class="p">.</span><span class="n">pipe_id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pipe_id</span><span class="p">;</span>
+<span class="w">                    </span><span class="n">dump_info</span><span class="p">.</span><span class="n">enable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PYM_BUF_DUMP</span><span class="p">;</span>
+<span class="w">                    </span><span class="n">memcpy</span><span class="p">(</span><span class="o">&amp;</span><span class="n">dump_info</span><span class="p">.</span><span class="n">pym_buf</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">pym_buf</span><span class="p">,</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="n">pym_buffer_v3_t</span><span class="p">));</span>
+<span class="w">                    </span><span class="n">dp_worker_data_process</span><span class="p">(</span><span class="o">&amp;</span><span class="n">dump_info</span><span class="p">);</span>
+
+<span class="w">            </span><span class="p">}</span>
+
+<span class="cp">#ifdef ENABLE_MULTI_MEDIA</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_codec_save</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="n">loop_count</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">push_pym_buffer_to_post_for_codec</span><span class="p">(</span><span class="n">pipe_id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">pym_buf</span><span class="p">,</span><span class="w"> </span><span class="n">FALSE</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_codec_save</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">loop_count</span><span class="p">)</span><span class="w">     </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// if last frame, push an empty frame more.</span>
+<span class="w">            </span><span class="n">push_pym_buffer_to_post_for_codec</span><span class="p">(</span><span class="n">pipe_id</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">TRUE</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_vio_free_pymbuf</span><span class="p">(</span><span class="n">pipe_id</span><span class="p">,</span><span class="w"> </span><span class="n">pym_data_type</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">pym_buf</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">vio_print_err</span><span class="p">(</span><span class="s">"pipe(%u)pym frame%d buf%d free failed.</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pipe_id</span><span class="p">,</span><span class="w"> </span><span class="n">pym_buf</span><span class="p">.</span><span class="n">pym_img_info</span><span class="p">.</span><span class="n">frame_id</span><span class="p">,</span>
+<span class="w">                    </span><span class="n">pym_buf</span><span class="p">.</span><span class="n">pym_img_info</span><span class="p">.</span><span class="n">buf_index</span><span class="p">);</span>
+<span class="w">            </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="cp">#else</span>
+<span class="w">    </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_vio_free_pymbuf</span><span class="p">(</span><span class="n">pipe_id</span><span class="p">,</span><span class="w"> </span><span class="n">pym_data_type</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">pym_buf</span><span class="p">);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">vio_print_err</span><span class="p">(</span><span class="s">"pipe(%u)pym frame%d buf%d free failed.</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">pipe_id</span><span class="p">,</span><span class="w"> </span><span class="n">pym_buf</span><span class="p">.</span><span class="n">pym_img_info</span><span class="p">.</span><span class="n">frame_id</span><span class="p">,</span>
+<span class="w">                </span><span class="n">pym_buf</span><span class="p">.</span><span class="n">pym_img_info</span><span class="p">.</span><span class="n">buf_index</span><span class="p">);</span>
+<span class="w">        </span><span class="k">goto</span><span class="w"> </span><span class="n">err</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="cp">#endif</span>
+
+<span class="w">    </span><span class="nl">err</span><span class="p">:</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="compilation">
+<h2 id="compilation"><span class="section-number">1.7.2. </span>Compilation<a class="headerlink" href="#compilation" title="Link to this heading">¶</a></h2>
+<section id="compilation-environment">
+<h3 id="compilation-environment"><span class="section-number">1.7.2.1. </span>Compilation Environment<a class="headerlink" href="#compilation-environment" title="Link to this heading">¶</a></h3>
+<p>The compilation environment for this sample uses the build tools in the SDK. Please refer to: <a class="reference internal" href="../../j6_sysdev/build/j6_sysdev_build_qnx_en.html#build-environment-setup"><span class="std std-ref">Build Environment Setup</span></a>.</p>
+</section>
+<section id="compilation-instructions">
+<h3 id="compilation-instructions"><span class="section-number">1.7.2.2. </span>Compilation Instructions<a class="headerlink" href="#compilation-instructions" title="Link to this heading">¶</a></h3>
+<p>This sample compilation depends on the header files related to the VPS system:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_vin_data_info.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_vpm_data_info.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_vio_interface.h"</span>
+</pre></div>
+</div>
+<p>When using the BPU, you need the header files related to BPU model processing:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"base/algorithm.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"base/perception_common.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"hobot/dnn/hb_dnn.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"hobot/hb_ucp.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"hobot/hb_ucp_sys.h"</span>
+</pre></div>
+</div>
+<p>When using the VPU, you need the header files related to the MM&amp;CODEC system:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_media_codec.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_media_error.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;libavformat/avformat.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;libavutil/timestamp.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"buf_queue.h"</span>
+</pre></div>
+</div>
+<p>When using hbplayer, you need the header files related to hbplayer:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_tool_server.h"</span>
+</pre></div>
+</div>
+<p>Libraries required for compiling sample:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">LIBS</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="o">-</span><span class="n">lvio</span><span class="w"> </span><span class="o">-</span><span class="n">lpthread</span><span class="w"> </span><span class="o">-</span><span class="n">lalog</span><span class="w"> </span><span class="o">-</span><span class="n">lhbmem</span>
+</pre></div>
+</div>
+<p>Enable the libraries required for BPU compilation:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">LIBS</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="o">-</span><span class="n">lbpu</span><span class="w"> </span><span class="o">-</span><span class="n">ldnn</span><span class="w"> </span><span class="o">-</span><span class="n">lopencv_world</span><span class="w"> </span><span class="o">-</span><span class="n">lhlog</span><span class="w"> </span><span class="o">-</span><span class="n">lhbucp</span>
+</pre></div>
+</div>
+<p>Enable the libraries required for MM&amp;Codec compilation:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">LIBS</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="o">-</span><span class="n">lmultimedia</span><span class="w"> </span><span class="o">-</span><span class="n">lavformat</span><span class="w"> </span><span class="o">-</span><span class="n">lavcodec</span><span class="w"> </span><span class="o">-</span><span class="n">lavutil</span><span class="w"> </span><span class="o">-</span><span class="n">lswresample</span>
+</pre></div>
+</div>
+<p>Enable the libraries required for hbplayer compilation:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">LIBS</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="o">-</span><span class="n">lhbplayer</span>
+</pre></div>
+</div>
+<p>Compilation command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Navigate to the SDK directory {sdk_dir} and source the build environment (refer to above).</span>
+<span class="c1"># Compile this sample:</span>
+bdm<span class="w"> </span>libvio-full-link-sample
+<span class="c1"># Output files:</span>
+<span class="o">{</span>sdk_dir<span class="o">}</span>/install/aarch64le/sample/S83_Sample/S83E06_Tros/vio_full_link_sample
+</pre></div>
+</div>
+</section>
+</section>
+<section id="run">
+<h2 id="run"><span class="section-number">1.7.3. </span>Run<a class="headerlink" href="#run" title="Link to this heading">¶</a></h2>
+<section id="supported-platforms">
+<h3 id="supported-platforms"><span class="section-number">1.7.3.1. </span>Supported Platforms<a class="headerlink" href="#supported-platforms" title="Link to this heading">¶</a></h3>
+<p>J6B Plus Evm</p>
+</section>
+<section id="setting-up-the-hardware-environment">
+<h3 id="setting-up-the-hardware-environment"><span class="section-number">1.7.3.2. </span>Setting Up the Hardware Environment<a class="headerlink" href="#setting-up-the-hardware-environment" title="Link to this heading">¶</a></h3>
+<p>Interface connection is as follows:</p>
+<img alt="../../_images/j6b_evm_plus_hardware.png" src="../../_images/j6b_evm_plus_hardware.png"/>
+<p>Module: Lianchuang Module OVX8D, IMX623, LONGHORN-ISX031.</p>
+<p>Specific Model:</p>
+<p>Main front view Lianchuang x8d: LCEW81705A11;</p>
+<p>Rear view Lianchuang imx623: LCE03324A11;</p>
+<p>4 surround view LONGHORN isx031.</p>
+<p>Connection Method:</p>
+<p>The OVX8D FOV120 is connected to the DES1 on the board via the C port of the 4-in-1 cable;</p>
+<p>The IMX623 FOV60 is connected to the DES1 on the board through the D port of the 4-in-1 harness;</p>
+<p>The four ISX031 sensors are connected to the DES2 on the board through ports A, B, C, and D of the 4-in-1 harness.</p>
+</section>
+<section id="board-deployment-and-configuration">
+<h3 id="board-deployment-and-configuration"><span class="section-number">1.7.3.3. </span>Board Deployment and Configuration<a class="headerlink" href="#board-deployment-and-configuration" title="Link to this heading">¶</a></h3>
+<p>After flashing the system software image, the executable file for this sample is located on the board at: <code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/bin/</span></code>;</p>
+<p>Resources needed:</p>
+<ul class="simple">
+<li><p>The configuration files needed are located on the board at: <code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/</span></code>;</p></li>
+<li><p>The required resource files are located on the board at: <code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/res/</span></code>;</p></li>
+<li><p>The required third-party libraries are located on the board at: <code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/lib/</span></code>;</p></li>
+</ul>
+</section>
+<section id="operation-guide">
+<h3 id="operation-guide"><span class="section-number">1.7.3.4. </span>Operation Guide<a class="headerlink" href="#operation-guide" title="Link to this heading">¶</a></h3>
+<section id="running-method">
+<h4 id="running-method"><span class="section-number">1.7.3.4.1. </span>Running Method<a class="headerlink" href="#running-method" title="Link to this heading">¶</a></h4>
+<p>1V test command, you can directly execute the provided sample script:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_1V.sh
+</pre></div>
+</div>
+<p>or use the full command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/lib:<span class="nv">$LD_LIBRARY_PATH</span>
+/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/bin/vio_full_link_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_1V_cpe0_cim0_isp0_pym0_mode1_sample/vpm_config.json<span class="w"> </span><span class="se">\</span>
+-c<span class="w"> </span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_1V_cpe0_cim0_isp0_pym0_mode1_sample/hb_j6dev.json<span class="w"> </span><span class="se">\</span>
+-O<span class="w"> </span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/res/fcos.hbm<span class="w"> </span>-m<span class="w"> </span><span class="m">1</span><span class="w"> </span>-o<span class="w"> </span><span class="m">1</span><span class="w"> </span>-j<span class="w"> </span><span class="m">1</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1000</span><span class="w"> </span>-s<span class="w"> </span><span class="m">10</span><span class="w"> </span>-f<span class="w"> </span><span class="m">100</span><span class="w"> </span>-e<span class="w"> </span><span class="m">0</span>
+</pre></div>
+</div>
+<p>2V test command, you can directly execute the provided sample script:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_2V.sh
+</pre></div>
+</div>
+<p>Or use the full command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/lib:<span class="nv">$LD_LIBRARY_PATH</span>
+/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/bin/vio_full_link_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_2V_cpe0_cim0_isp0_pym0_mode1_sample/vpm_config.json<span class="w"> </span><span class="se">\</span>
+-c<span class="w"> </span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_2V_cpe0_cim0_isp0_pym0_mode1_sample/hb_j6dev.json<span class="w"> </span><span class="se">\</span>
+-O<span class="w"> </span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/res/fcos.hbm<span class="w"> </span>-m<span class="w"> </span><span class="m">3</span><span class="w"> </span>-o<span class="w"> </span><span class="m">3</span><span class="w"> </span>-j<span class="w"> </span><span class="m">3</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1000</span><span class="w"> </span>-s<span class="w"> </span><span class="m">10</span><span class="w"> </span>-f<span class="w"> </span><span class="m">100</span><span class="w"> </span>-e<span class="w"> </span><span class="m">0</span>
+</pre></div>
+</div>
+<p>6V test command, you can directly execute the provided sample script:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_6V.sh
+</pre></div>
+</div>
+<p>or use the full command:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">export</span><span class="w"> </span><span class="nv">LD_LIBRARY_PATH</span><span class="o">=</span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/lib:<span class="nv">$LD_LIBRARY_PATH</span>
+/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/bin/vio_full_link_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_6V_cpex_cim04_pym04_sample/vpm_config.json<span class="w"> </span><span class="se">\</span>
+-c<span class="w"> </span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_6V_cpex_cim04_pym04_sample/hb_j6dev.json<span class="w"> </span><span class="se">\</span>
+-O<span class="w"> </span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/res/fcos.hbm<span class="w"> </span>-m<span class="w"> </span><span class="m">63</span><span class="w"> </span>-o<span class="w"> </span><span class="m">63</span><span class="w"> </span>-j<span class="w"> </span><span class="m">63</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1000</span><span class="w"> </span>-s<span class="w"> </span><span class="m">10</span><span class="w"> </span>-f<span class="w"> </span><span class="m">10</span><span class="w"> </span>-e<span class="w"> </span><span class="m">0</span>
+</pre></div>
+</div>
+</section>
+<section id="running-command-line-instructions">
+<h4 id="running-command-line-instructions"><span class="section-number">1.7.3.4.2. </span>Running Command Line Instructions<a class="headerlink" href="#running-command-line-instructions" title="Link to this heading">¶</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">vio_full_link_sample</span></code>: Application name.</p>
+<p>The following table provides explanations for specific parameters:</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter Name</p></th>
+<th class="head"><p>Usage</p></th>
+<th class="head"><p>Required</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-v</span></code></p></td>
+<td><p>Specify the VIO configuration file</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-c</span></code></p></td>
+<td><p>Specify the camera configuration file</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-O</span></code></p></td>
+<td><p>Specify the hbm model file</p></td>
+<td><p>Required when BPU is enabled</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-m</span></code></p></td>
+<td><p>Pipeline mask, bit0 represents pipeline0, bit1 represents pipeline1, and so on</p></td>
+<td><p>Yes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-o</span></code></p></td>
+<td><p>BPU processing mask, bit0 represents processing pipeline0, bit1 represents processing pipeline1, and so on</p></td>
+<td><p>Required when BPU is enabled</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-j</span></code></p></td>
+<td><p>CODEC processing mask, bit0 represents processing pipeline0, bit1 represents processing pipeline1, and so on</p></td>
+<td><p>Required when codec is enabled</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-l</span></code></p></td>
+<td><p>Number of data frames to loop acquire</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-s</span></code></p></td>
+<td><p>Enable dump, indicating the number of data frames to save to the current running directory</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-f</span></code></p></td>
+<td><p>Number of data frames to be saved with VPU hardware encoding</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-t</span></code></p></td>
+<td><p>Program running time (in milliseconds, not recommended to use with <code class="docutils literal notranslate"><span class="pre">-l</span></code>, use only one)</p></td>
+<td><p>No</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-e</span></code></p></td>
+<td><p>Default is -1 (hbplayer disabled). When codec or BPU is enabled, it specifies the input PYM DS layer and should be set to 0 for the default sample configuration</p></td>
+<td><p>Required when BPU or codec is enabled</p></td>
+</tr>
+</tbody>
+</table>
+<p>For example, the 2V test command above:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/bin/vio_full_link_sample<span class="w"> </span><span class="se">\</span>
+-v<span class="w"> </span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_2V_cpe0_cim0_isp0_pym0_mode1_sample/vpm_config.json<span class="w"> </span><span class="se">\</span>
+-c<span class="w"> </span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_2V_cpe0_cim0_isp0_pym0_mode1_sample/hb_j6dev.json<span class="w"> </span><span class="se">\</span>
+-O<span class="w"> </span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/res/fcos.hbm<span class="w"> </span>-m<span class="w"> </span><span class="m">3</span><span class="w"> </span>-o<span class="w"> </span><span class="m">3</span><span class="w"> </span>-j<span class="w"> </span><span class="m">3</span><span class="w"> </span>-l<span class="w"> </span><span class="m">1000</span><span class="w"> </span>-s<span class="w"> </span><span class="m">10</span><span class="w"> </span>-f<span class="w"> </span><span class="m">100</span><span class="w"> </span>-e<span class="w"> </span><span class="m">0</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">-v</span></code> parameter is <code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_2V_cpe0_cim0_isp0_pym0_mode1_sample/vpm_config.json</span></code>, representing the location of the VIO configuration file. The specific configurations within the json can be referred to in the <a class="reference internal" href="../../j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_vpm_en.html#vps-config-description"><span class="std std-ref">VPM Configuration</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">-c</span></code> parameter is <code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_2V_cpe0_cim0_isp0_pym0_mode1_sample/hb_j6dev.json</span></code>, representing the location of the camera configuration file. The specific configurations within the JSON can be referenced in the J6X <a class="reference internal" href="../../j6_media_debug/camera/j6_media_debug_camera_user_guide_debug_configuration_en.html#vin-config"><span class="std std-ref">Camera Configuration</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">-O</span></code> parameter is <code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/res/fcos.hbm</span></code>, representing the location of the hbm model file.</p>
+<p><code class="docutils literal notranslate"><span class="pre">-m</span></code> parameter is 3, indicating that pipe0 and pipe1 data streams are enabled.</p>
+<p><code class="docutils literal notranslate"><span class="pre">-o</span></code> parameter is 3, indicating that BPU processing will be performed on the data streams of pipe0 and pipe1.</p>
+<p><code class="docutils literal notranslate"><span class="pre">-j</span></code> parameter is 3, indicating that the VPU hardware encoding will be performed on pipe0 and pipe1 data streams.</p>
+<p><code class="docutils literal notranslate"><span class="pre">-l</span></code> parameter is 1000, indicating to fetch 1000 frames of PYM data.</p>
+<p><code class="docutils literal notranslate"><span class="pre">-s</span></code> parameter is 10, indicating to dump the first 10 frames of data.</p>
+<p><code class="docutils literal notranslate"><span class="pre">-f</span></code> parameter is 100, indicating that the first 100 frames of data are encoded, outputting an H265 video.</p>
+<p><code class="docutils literal notranslate"><span class="pre">-e</span></code> parameter is 0, indicating that the PYM DS0 layer is displayed in real-time using the hbplayer tool.</p>
+<p>You can add the <code class="docutils literal notranslate"><span class="pre">-t</span></code> parameter, for example, <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">10000</span></code> indicates that the maximum running time for the program to acquire data is 10000ms.
+When the <code class="docutils literal notranslate"><span class="pre">-t</span></code> parameter and the <code class="docutils literal notranslate"><span class="pre">-l</span></code> parameter are used simultaneously, each thread will exit once either of the conditions is met, i.e., the specified number of data frames have been acquired or the specified running time has been reached. Generally, it is not recommended to use both parameters at the same time.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The BPU requires NV12-format images to have a stride aligned to 32-byte boundaries. Typically, PYM output data used as BPU input must adhere to this 32-byte stride alignment. If the stride is not properly aligned, the BPU processing results will be incorrect.</p>
+</div>
+</section>
+<section id="explanation-of-the-operation-results">
+<h4 id="explanation-of-the-operation-results"><span class="section-number">1.7.3.4.3. </span>Explanation of the Operation Results<a class="headerlink" href="#explanation-of-the-operation-results" title="Link to this heading">¶</a></h4>
+<p>When the sample is running, you can see the frame rate for each IP with the following command:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w">  </span>/sys/class/vps/flow/fps
+</pre></div>
+</div>
+<p>The main execution log of the sample runtime is as follows:</p>
+<ul class="simple">
+<li><p>Successfully loaded hbm model:</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>root@hobot:/ota#<span class="w"> </span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_2V.sh
+<span class="o">[</span>DNN<span class="o">]</span><span class="w"> </span>HBTL_EXT_DNN<span class="w"> </span>log<span class="w"> </span>level:6
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>model<span class="w"> </span>is:<span class="w"> </span>/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/res/fcos.hbm
+<span class="o">[</span>UCP<span class="o">]</span>:<span class="w"> </span>log<span class="w"> </span><span class="nv">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span>
+<span class="o">[</span>UCP<span class="o">]</span>:<span class="w"> </span>UCP<span class="w"> </span><span class="nv">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span>.7.3
+<span class="o">[</span>VP<span class="o">]</span>:<span class="w"> </span>log<span class="w"> </span><span class="nv">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span>
+<span class="o">[</span>DNN<span class="o">]</span>:<span class="w"> </span>log<span class="w"> </span><span class="nv">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span>
+<span class="o">[</span>HPL<span class="o">]</span>:<span class="w"> </span>log<span class="w"> </span><span class="nv">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span>
+<span class="o">[</span>UCPT<span class="o">]</span>:<span class="w"> </span>log<span class="w"> </span><span class="nv">level</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">6</span>
+<span class="o">[</span>BPU<span class="o">][[</span>BPU_MONITOR<span class="o">]][</span>INFO<span class="o">]</span>BPULib<span class="w"> </span>verison<span class="o">(</span><span class="m">2</span>,<span class="w"> </span><span class="m">2</span>,<span class="w"> </span><span class="m">12</span><span class="o">)</span>!
+<span class="o">[</span>DNN<span class="o">]</span>:<span class="w"> </span><span class="m">3</span>.7.3_<span class="o">(</span><span class="m">4</span>.4.0a2dev202307211111+522a2b3.develop<span class="w"> </span>HBRT<span class="o">)</span>
+<span class="o">[</span>INFO<span class="o">]</span><span class="w"> </span>Load<span class="w"> </span>model<span class="w"> </span>succedded!
+start_hbplayer_thread<span class="w"> </span>start<span class="w"> </span>success.<span class="w"> </span>pid<span class="w"> </span><span class="m">19</span>
+create_socket_listen---179,<span class="w"> </span>listern<span class="w"> </span>1432436de0
+create<span class="w"> </span>a<span class="w"> </span>listener,<span class="w"> </span>port<span class="w"> </span>is<span class="w"> </span><span class="m">10086</span>
+create_socket_event---204,<span class="w"> </span>t_base<span class="w"> </span>14323a20f0<span class="w"> </span>event<span class="w"> </span>base<span class="w"> </span>is<span class="w"> </span>14323a29c0,<span class="w"> </span>listener<span class="w"> </span>1432436de0
+<span class="o">[</span><span class="m">105428</span>.148224<span class="o">]</span>start_callback_service<span class="o">[</span><span class="m">538</span><span class="o">]</span><span class="w"> </span>hbplayer<span class="w"> </span>L:<span class="w"> </span>start_dump_server_thread<span class="w"> </span>start<span class="w"> </span>success.
+</pre></div>
+</div>
+<p>The corresponding version numbers inside may change and are for reference only.</p>
+<ul class="simple">
+<li><p>Dump, CODEC encoding:</p></li>
+</ul>
+<img alt="../../_images/j6b_dump_codec.png" src="../../_images/j6b_dump_codec.png"/>
+<ul class="simple">
+<li><p>Normal exit after completion:</p></li>
+</ul>
+<img alt="../../_images/j6b_qnx_2v_pass.png" src="../../_images/j6b_qnx_2v_pass.png"/>
+<p>Check the frame rate at runtime as follows:</p>
+<p>1V scenario is as follows:</p>
+<img alt="../../_images/j6b_qnx_1v_fps.png" src="../../_images/j6b_qnx_1v_fps.png"/>
+<p>2V scenario is as follows:</p>
+<img alt="../../_images/j6b_qnx_2v_fps.png" src="../../_images/j6b_qnx_2v_fps.png"/>
+<p>6V scenario is as follows:</p>
+<img alt="../../_images/j6b_qnx_6v_fps.png" src="../../_images/j6b_qnx_6v_fps.png"/>
+</section>
+<section id="view-image-result">
+<h4 id="view-image-result"><span class="section-number">1.7.3.4.4. </span>View Image Result<a class="headerlink" href="#view-image-result" title="Link to this heading">¶</a></h4>
+<p>This sample supports viewing images through the hbplayer tool. First, set the relevant parameters such as platform and IP address in hbplayer:</p>
+<img alt="../../_images/hbplayer_set.png" src="../../_images/hbplayer_set.png"/>
+<p>After executing the command, click connect in the left sidebar of hbplayer to complete the connection and view the real-time full-link scenario image on the right interface:</p>
+<p>1V scenario is as follows:</p>
+<img alt="../../_images/j6b_hbplayer_show1V.png" src="../../_images/j6b_hbplayer_show1V.png"/>
+<p>2V scenario is as follows:</p>
+<img alt="../../_images/j6b_hbplayer_show2V.png" src="../../_images/j6b_hbplayer_show2V.png"/>
+<p>6V scenario is as follows:</p>
+<img alt="../../_images/j6b_hbplayer_show6V.png" src="../../_images/j6b_hbplayer_show6V.png"/>
+<p>When the conditions specified by the <code class="docutils literal notranslate"><span class="pre">-l</span></code> or <code class="docutils literal notranslate"><span class="pre">-t</span></code> parameters are met, sample will automatically exit. You can also manually end the execution with <code class="docutils literal notranslate"><span class="pre">Ctrl+C</span></code>.</p>
+<p>In the 1V scenario, the dumped YUV images and the H265 videos output by the VPU hardware are saved in the current directory:</p>
+<img alt="../../_images/j6b_qnx_saved_yuv.png" src="../../_images/j6b_qnx_saved_yuv.png"/>
+<p>To view H265 video in a 1V scenario:</p>
+<img alt="../../_images/j6b_qnx_saved_codec.png" src="../../_images/j6b_qnx_saved_codec.png"/>
+</section>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="sample_doc_platform_samples_vio_scenario_sample_qnx_en.html" title="1.6. vio scenario sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.6. </span>vio scenario sample </span>
+              </div>
+            </a>
+          
+          
+            <a href="sample_doc_platform_samples_ipc_sample_en.html" title="1.8. IPC Sample"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.8. </span>IPC Sample </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Mar 24, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

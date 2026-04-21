@@ -1,0 +1,70 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.fonts.fontconfig.17/1.0.0.00011T202512121449L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1237",
+      "digestSHA512": "6cyGo4kZ//yXdlRF63m5XP/Cp5hAjFwXS7yy6vQf0s0R/XHzLYW9h6Rn9cgrifDmJSWu4EP17atl2oyHMiNF7g=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.fonts.fontconfig.17/1.0.0.00011T202512121449L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "238",
+      "digestSHA512": "aiFfkjZI55GVfck7wz6BAqy+Kqftg0b5CATBb8wFeKFO/INgLDfevqzzwEDppSwN/B8i+n1r53j2wqx+qWWJrw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libfontconfig.so.17.sym",
+      "arch": "x86_64",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "1663000",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "WYwuhTb0k+CtwCOsWIxFyawIVO9+Eho98nehqWYmRuXXdkd6tcw3/c0c4kO0SQrgKxjwRi0tjDAjIFUPHcY8tQ==",
+      "buildID": "e83b328301558650ed6251e8593c503f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libfontconfig.so.17",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "1651496",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "/eK046Xv+6fsp7Xli0Cvyik+OZnz6s8q2OJSQ2R0VyBD7Bdw6CMZ0vQkARWoAb8CDjxE3icLr5j8SXDMp0Svdw==",
+      "buildID": "e83b328301558650ed6251e8593c503f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libfontconfig.so.17.sym",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "f.swtype": "N/A",
+      "size": "1770120",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "0KCHFfuJZJmF/9NOZjBtvzPutfzDODqjVurD5sYS2tNgnoeBNoOZghxfqNI2zP/PfygbdV7Z1N5pKP+bZI7C0A==",
+      "buildID": "4cd8225ece09223e7c3c632f3588b3bb",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libfontconfig.so.17",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "1672680",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "p/5Mwx2+WNndqd0UASw3Rq8hoKHtL8+METOWNu3OUJcO+nc1iL5TsiFtnUZcSwJkTG/FAndKxrCO9tcCWnwmVA==",
+      "buildID": "4cd8225ece09223e7c3c632f3588b3bb",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.screen.fonts.fontconfig.17/1.0.0.00011T202512121449L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "320",
+      "digestSHA512": "jKC4HVEYFHct6BugMYVe4X3E2kC5f10u4203sPwd2qFX3ZxLYloslCfFtRJ4OCyMqyXXVBNqweaLo4pIcxam3A=="
+    }
+  ]
+}

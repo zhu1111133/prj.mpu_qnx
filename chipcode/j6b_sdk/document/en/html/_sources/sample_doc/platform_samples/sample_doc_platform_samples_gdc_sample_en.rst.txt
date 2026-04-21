@@ -1,0 +1,496 @@
+gdc sample
+========================================
+
+Overview
+--------------
+This sample uses GDC module to transform the view angle,
+correct the distortion and rotate the image at the specified angle (0, 90, 180, 270).
+
+
+Software Architecture Description
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This sample adopts the feedback method, which involves reading files from the system storage and using them as input images for GDC.
+
+This sample calculates GDC coordinate points to generate a binary file dependent on ``libgdcbin.so``, and uses VIO API to implement the entire data path, completing the GDC processing.
+
+The software control diagram is as follows:
+
+.. image:: media_en/gdc_sample/software_arch.png
+
+
+Code Location and Directory Structure
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The code for this sample is located in the project directory:
+``{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_sample``;
+
+
+The root directory contains ``Kconfig`` and ``Makefile`` for external interfaces.
+``Kconfig`` is used to control whether this sample is included in the overall compilation.
+The cfg directory contains VPM config files used in this sample,
+and the res directory contains resource files such as YUV files, GDC config files, and config.txt.
+``Makefile`` in the src directory is used for compiling the files within that directory.
+
+``gdc_sample.c`` is the file where the main function is located.
+
+API Workflow
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The API workflow diagram is as follows:
+
+.. image:: media_en/gdc_sample/gdc_feedback_flowchart.png
+
+Custom Coordinate Point Generation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When using the custom mode, custom coordinate points need to be provided for GDC. During GDC initialization stage, these points will be read based on the file path filled in the json.
+These custom coordinate points can be generated using OpenCV. The key function is cv::initUndistortRectifyMap. The description of this function can be found on the OpenCV official website or other public websites, which will not be introduced in this article.
+Regarding how to generate custom coordinate points using OpenCV, you can refer to the content related to GDC_OPENCV_GENERATE_CONFIG in :doc:`gdc correctness sample <./sample_doc_platform_samples_gdc_correctness_sample_en>` .
+
+Compilation 
+--------------
+Compilation Environment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+The compilation environment for this sample uses the build tool in the SDK. Please refer to: :ref:`Build Environment Setup <Build Environment Setup>`.
+
+Compilation Instruction
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Compilation of this sample depends on header files related to the VPS system:
+
+.. code:: c
+
+    #include "hb_vin_data_info.h"
+    #include "hb_vpm_data_info.h"
+    #include "hb_vio_interface.h"
+
+The following libraries are required for compilation:
+
+.. code:: c
+
+    LIBS += -lvio -lpthread -lalog -lhbmem -lgdcbin
+
+Compilation Command:
+
+.. code:: bash
+
+    # Navigate to the SDK directory {sdk_dir} and source the build environment (refer to above).
+    # Compile this sample:
+    bdm libvio-gdc-sample
+    # Output files:
+    {sdk_dir}/out/debug-qnx-64/target/deploy/app/sample/S83_Sample/S83E04_Module/gdc_sample
+
+
+Execution
+-----------
+
+Platform Support Explanation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+J6B Evm
+
+Deployment and Configuration on the Board
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+After flashing the system software image, the executable file of this sample is located at:
+``/app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample``;
+
+The required VPM configuration file ``vpm_config.json`` is located at:
+``/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/``, 
+GDC configuration file ``layout.json`` and the input YUV image is located at:
+``/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/``.
+
+Users can also modify the above configuration files after changing the permissions of the
+``/app`` partition to read-write using the command 
+``mount -uw /app/`` .
+
+Operation Guide
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Operation Method
+^^^^^^^^^^^^^^^^^^^^
+This sample demonstrates two transformation modes:
+affine mode (linear transformation) and custom mode (user-customized transformation with a customizable grid for transformation).
+
+For affine mode with a 0-degree rotation, execute the command:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv -p 0 -l 1 -s 1 -d 0
+
+For affine mode with a 0-degree rotation, y_plane pixel format set to 1 (10bit), execute the command:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config_y10bit.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_y10.yuv -p 0 -l 1 -s 1 -d 0
+
+For affine mode with a 0-degree rotation, y_plane pixel format set to 2 (12bit), execute the command:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config_y12bit.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_y12.yuv -p 0 -l 1 -s 1 -d 0
+
+For affine mode with a 90-degree rotation, execute the command:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p_rotate_90/vpm_config.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_90_affine.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv -p 0 -l 1 -s 1 -d 90
+
+For affine mode with a 90-degree rotation, y_plane pixel format set to 1 (10bit), execute the command:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p_rotate_90/vpm_config_y10bit.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_90_affine.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_y10.yuv -p 0 -l 1 -s 1 -d 90
+
+For affine mode with a 90-degree rotation, y_plane pixel format set to 2 (12bit), execute the command:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p_rotate_90/vpm_config_y12bit.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_90_affine.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_y12.yuv -p 0 -l 1 -s 1 -d 90
+
+For affine mode with a 180-degree rotation, execute the command:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_180_affine.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv -p 0 -l 1 -s 1 -d 180
+
+For affine mode with a 180-degree rotation, y_plane pixel format set to 1 (10bit), execute the command:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config_y10bit.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_180_affine.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_y10.yuv -p 0 -l 1 -s 1 -d 180
+
+For affine mode with a 180-degree rotation, y_plane pixel format set to 2 (12bit), execute the command:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config_y12bit.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_180_affine.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_y12.yuv -p 0 -l 1 -s 1 -d 180
+
+For affine mode with a 270-degree rotation, execute the command:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p_rotate_90/vpm_config.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_270_affine.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv -p 0 -l 1 -s 1 -d 270
+
+For affine mode with a 270-degree rotation, y_plane pixel format set to 1 (10bit), execute the command:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p_rotate_90/vpm_config_y10bit.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_270_affine.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_y10.yuv -p 0 -l 1 -s 1 -d 270
+
+For affine mode with a 270-degree rotation, y_plane pixel format set to 2 (12bit), execute the command:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p_rotate_90/vpm_config_y12bit.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_270_affine.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_y12.yuv -p 0 -l 1 -s 1 -d 270
+
+For custom mode corrects the front-view distorted image, execute the command:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_720p/vpm_config_560x258.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_0_layout.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_0.yuv -p 0 -l 1 -s 1
+
+
+For custom mode corrects the right-view distorted image, execute the command:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_720p/vpm_config_272x516.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_2_layout.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_2.yuv -p 0 -l 1 -s 1
+
+
+For custom mode corrects the rear-view distorted image, execute the command:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_720p/vpm_config_560x258.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_1_layout.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_1.yuv -p 0 -l 1 -s 1
+
+
+For custom mode corrects the left-view distorted image, execute the command:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_720p/vpm_config_272x516.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_3_layout.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_3.yuv -p 0 -l 1 -s 1
+
+In particular, for J6B memory out-of-bounds detection, use vpm_config with a buffer smaller than the input/output size in gdc_config, execute the command:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_720p/vpm_config_272x516.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_270_affine.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_3.yuv
+
+
+Parameter Description
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``gdc_sample``: The name of the application.
+
+The following table provides explanations for specific parameters:
+
+================ ================================================================================= ================
+    Parameter                             Description                                                 Mandatory
+================ ================================================================================= ================
+  -v                Specifying the VPM configuration file                                                Yes
+  -g                Specifying the GDC configuration file                                                Yes
+  -p                Specifying the pipeline id                                                           Yes
+  -y                Specifying the input YUV image                                                       Yes
+  -l                Specifying loop numbers of each pipeline                                             No
+  -s                Specifying whether to save the output YUV image file, 0: No, 1: Yes                  No
+  -d                Specifying the degree of rotation                                                    No
+================ ================================================================================= ================
+
+
+For example, for affine mode with a 0-degree rotation,
+execute the following command:
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E04_Module/gdc_sample/bin/gdc_sample \
+    -v /app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config.json \
+    -g /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json \
+    -y /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv -p 0 -l 1 -s 1 -d 0
+
+
+- ``-v`` parameter ``/app/sample/S83_Sample/S83E04_Module/gdc_sample/cfg/ddr_gdc0_1080p/vpm_config.json`` specifies the location of the VPM configuration file. The specific configurations inside the JSON file can be referred to in :ref:`VPM Configuration<vps_config_description>` .
+
+- ``-g`` parameter ``/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json`` specifies the location of the GDC configuration file. The specific configurations inside the JSON file can be referred to in :ref:`Configuration File Description and Effects <config_file_introduct>` .
+
+- ``-p`` parameter set to 0 enables data flow for pipe0.
+
+- ``-y`` parameter ``/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv`` specifies the input YUV image.
+
+- ``-l`` parameter set to 1 specifies that the number of loops to run is 1.
+
+- ``-s`` parameter set to 1 specifies that the output YUV image file should be saved in the current directory.
+
+- ``-d`` parameter set to 0 specifies that the degree of rotation is 0.
+
+Help menu:
+
+.. code:: none
+
+    **********************show help**********************
+    Usage: ./gdc_sample
+    -v --vpm_config_file          vpm.json
+    -g --gdc_config_file          gdc.json
+    -p --cam_default_pipe         configure the default pipeline id
+    -y --input_yuv_img_file       input yuv420sp file
+    -l --loop_count               loop count for every pipe running
+    -s --save_to_yuvfile          0: off, 1: save 1 yuv file
+    -d --degree_config            degree of rotation
+    Example:
+    ./gdc_sample -v vpm.json -g gdc.json -y 1080p.yuv -p 0 -l 10 -s 1 -d 0
+    
+    ********************show help end********************
+
+
+Explanation of the Running Result
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+.. hint::
+    | When the y_plane pixel format is 1 or 2,
+    | sample will dump two images when saving the image. One is the original image,
+    | and the other is converted from the original image. Its y_plane is the normal 8-bit.
+    | This image can be viewed through a regular image browser,
+    | and the effect is roughly the same as that of the same group of samples. It will not be shown below.
+
+In affine mode, the input original image is as follows:
+
+.. image:: media_en/gdc_sample/affine_orin.png
+
+The result of executing affine mode with a 0-degree rotation is as follows:
+
+.. code:: shell
+
+    [INFO] gdc: gdc gen cfg_buf 5d3ff52010, size 7756
+    [INFO] gdc: pipe(0) cfg_buf(5d3ff52010) size(7756)
+    [INFO] gdc: pipe(0)gdc bin update done.File /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_0_affine.json size 7756
+    [DBG] gdc: (read_yuv420_file):file read(/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv), y_size(2073600), uv_size(1036800)
+    [DBG] gdc: filedump(./gdc_out_1920x1080_1.yuv, size(2073600) is successed
+
+The output image is gdc_out_1920x1080_1.yuv:
+
+.. image:: media_en/gdc_sample/affine_0_output.png
+
+
+The result of executing affine mode with a 90-degree rotation is as follows:
+
+.. code:: shell
+
+    [INFO] gdc: gdc gen cfg_buf 442db55010, size 8020
+    [INFO] gdc: pipe(0) cfg_buf(442db55010) size(8020)
+    [INFO] gdc: pipe(0)gdc bin update done.File /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_90_affine.json size 8020
+    [DBG] gdc: (read_yuv420_file):file read(/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv), y_size(2073600), uv_size(1036800)
+    [DBG] gdc: filedump(./gdc_out_1088x1920_1.yuv, size(2088960) is successed
+
+The output image is gdc_out_1088x1920_1.yuv:
+
+.. image:: media_en/gdc_sample/affine_90_output.png
+
+Attention: After rotating a 1920x1080 image with a width of 1080,
+the buffer allocation and settings will align this size to 16, making it 1088.
+Therefore, the green border on the right side of the image is a normal phenomenon.
+
+
+The result of executing affine mode with a 180-degree rotation is as follows:
+
+.. code:: shell
+
+    [INFO] gdc: gdc gen cfg_buf 227a885010, size 7756
+    [INFO] gdc: pipe(0) cfg_buf(227a885010) size(7756)
+    [INFO] gdc: pipe(0)gdc bin update done.File /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_180_affine.json size 7756
+    [DBG] gdc: (read_yuv420_file):file read(/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv), y_size(2073600), uv_size(1036800)
+    [DBG] gdc: filedump(./gdc_out_1920x1080_1.yuv, size(2073600) is successed
+
+The output image is gdc_out_1920x1080_1.yuv:
+
+.. image:: media_en/gdc_sample/affine_180_output.png
+
+
+The result of executing affine mode with a 270-degree rotation is as follows:
+
+.. code:: shell
+
+    [INFO] gdc: gdc gen cfg_buf 1fd5f61010, size 7996
+    [INFO] gdc: pipe(0) cfg_buf(1fd5f61010) size(7996)
+    [INFO] gdc: pipe(0)gdc bin update done.File /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p_270_affine.json size 7996
+    [DBG] gdc: (read_yuv420_file):file read(/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/1080p.yuv), y_size(2073600), uv_size(1036800)
+    [DBG] gdc: filedump(./gdc_out_1088x1920_1.yuv, size(2088960) is successed
+
+The output image is gdc_out_1088x1920_1.yuv:
+
+.. image:: media_en/gdc_sample/affine_270_output.png
+
+
+The result of executing custom mode corrects the front-view distorted image is as follows:
+
+.. code:: shell
+
+    [INFO] gdc: gdc gen cfg_buf 2d800db010, size 6628
+    [INFO] gdc: pipe(0) cfg_buf(2d800db010) size(6628)
+    [INFO] gdc: pipe(0)gdc bin update done.File /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_0_layout.json size 6628
+    [DBG] gdc: (read_yuv420_file):file read(/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_0.yuv), y_size(921600), uv_size(460800)
+    [DBG] gdc: filedump(./gdc_out_560x258_1.yuv, size(144480) is successed
+
+The input image:
+
+.. image:: media_en/gdc_sample/custom_0_orin.png
+
+The output image is gdc_out_560x258_1.yuv:
+
+.. image:: media_en/gdc_sample/custom_0_output.png
+
+
+The result of executing custom mode corrects the right-view distorted image is as follows:
+
+.. code:: shell
+
+    [INFO] gdc: gdc gen cfg_buf 1aeba89010, size 6556
+    [INFO] gdc: pipe(0) cfg_buf(1aeba89010) size(6556)
+    [INFO] gdc: pipe(0)gdc bin update done.File /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_2_layout.json size 6556
+    [DBG] gdc: (read_yuv420_file):file read(/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_2.yuv), y_size(921600), uv_size(460800)
+    [DBG] gdc: filedump(./gdc_out_272x516_1.yuv, size(140352) is successed
+
+The input image:
+
+.. image:: media_en/gdc_sample/custom_90_orin.png
+
+The output image is gdc_out_272x516_1.yuv:
+
+.. image:: media_en/gdc_sample/custom_90_output.png
+
+
+The result of executing custom mode corrects the rear-view distorted image is as follows:
+
+.. code:: shell
+
+    [INFO] gdc: gdc gen cfg_buf 1aeba89010, size 6556
+    [INFO] gdc: pipe(0) cfg_buf(1aeba89010) size(6556)
+    [INFO] gdc: pipe(0)gdc bin update done.File /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_2_layout.json size 6556
+    [DBG] gdc: (read_yuv420_file):file read(/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_2.yuv), y_size(921600), uv_size(460800)
+    [DBG] gdc: filedump(./gdc_out_272x516_1.yuv, size(140352) is successed
+
+The input image:
+
+.. image:: media_en/gdc_sample/custom_180_orin.png
+
+The output image is gdc_out_560x258_1.yuv:
+
+.. image:: media_en/gdc_sample/custom_180_output.png
+
+
+The result of executing custom mode corrects the left-view distorted image is as follows:
+
+.. code:: shell
+
+    [INFO] gdc: gdc gen cfg_buf 2701390010, size 6676
+    [INFO] gdc: pipe(0) cfg_buf(2701390010) size(6676)
+    [INFO] gdc: pipe(0)gdc bin update done.File /app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_3_layout.json size 6676
+    [DBG] gdc: (read_yuv420_file):file read(/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/720p_fisheye_3.yuv), y_size(921600), uv_size(460800)
+    [DBG] gdc: filedump(./gdc_out_272x516_1.yuv, size(140352) is successed
+
+The input image:
+
+.. image:: media_en/gdc_sample/custom_270_orin.png
+
+The output image is gdc_out_272x516_1.yuv:
+
+.. image:: media_en/gdc_sample/custom_270_output.png
+
+J6B memory out-of-bounds detection, execution result:
+
+.. code:: shell
+
+    [ERR] gdc: buffer size is less than gdcbin required size, ibuf size: 1280x720, buf_num: 8; obuf size: 272x516, buf_num: 8; gdcbin ibuf size: 1920x1080, obuf size: 1080x1920.[ERR] gdc: gdc_cfg_bin_gen failed with return value -1, config buffer address 0.
+    [ERR] gdc: gdc_cfg_bin_update err
+    [ERR] gdc: gdc test err!test mode = 0, ret = -1

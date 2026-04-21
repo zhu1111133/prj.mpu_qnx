@@ -1,0 +1,590 @@
+gdc correctness sample
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+功能概述
+--------------
+本文的sample实现GDC模块畸变矫正处理准确性的判断。
+
+sample通过GDC硬件模块输出结果与OpenCV校正结果进行一致性比对，方便用户对齐GDC软件处理结果，用户可自行选择参考集成。
+
+软件架构说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+本文的sample采用回灌流程，即从系统存储中读取文件，作为GDC的输入图像。\
+依赖 ``libgdcbin.so.1`` ``libvio.so.1`` 完成GDC处理。\
+另一方面依赖 ``libopencv_world.so`` 对同样的gdc回灌输入图片进行处理，把这个输出的结果同gdc的输出结果进行对比，确认gdc处理的正确性。
+
+
+软件控制图如下：
+
+.. image:: media/gdc_correctness_sample/software_arch.png
+
+
+代码位置及目录结构
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+本sample的代码位于工程目录：``{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample``；
+
+根目录包含 ``Kconfig`` 和外部接口的 ``build.sh`` ， ``Kconfig`` 用于控制该sample是否加入整体编译；\
+res目录中包含了配置文件和资源文件，如YUV图像、GDC配置文件、GDC坐标点txt文件等；\
+gdc_feedback目录下的 ``CMakeLists.txt`` 用于gdc_feedback目录下的编译，gdc_opencv目录同理。
+本sample涉及两个bin文件，``main_gdc_feedback.c`` 是gdc回灌处理main入口的所在文件，``main_gdc_opencv.cpp`` 是opencv处理main入口的所在文件。
+
+API流程说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+API流程图如下：
+
+	.. image:: media/gdc_correctness_sample/gdc_feedback_flowchart.png
+
+编译
+-----------
+编译环境
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+本sample的编译环境使用SDK中的build工具，请参考： :ref:`Build 环境建立 <Build 环境建立>`。
+
+
+编译说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+本sample编译依赖VPS系统相关的头文件：
+
+.. code:: c
+
+    #include "hb_vin_data_info.h"
+    #include "hb_vpm_data_info.h"
+    #include "hb_vio_interface.h"
+
+
+编译依赖的库有如下：
+
+.. code:: c
+
+    target_link_libraries(${PROJECT_NAME}
+    gdcbin vpf cam hbmem c m cjson dl pthread vio alog hbplayer )
+    target_link_libraries(${PROJECT_NAME} ${OpenCV_LIBS} pthread)
+
+
+编译命令：
+
+.. code:: bash
+
+    # 进入SDK所在目录{sdk_dir}，并source构建环境（参见上）。
+    # 编译本sample:
+    bdm gdc-correctness-sample
+    # 输出文件:
+    {sdk_dir}/out/debug-qnx-64/target/deploy/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample
+
+运行
+-----------
+
+支持平台
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+J6B Evm
+
+板端部署及配置
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+刷写系统软件镜像后，本sample的可执行文件位于板端：
+``/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/``；
+
+需要用到的VPM配置文件 ``vpm_config.json`` 位于板端：
+``/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/res/``，
+GDC配置文件 ``layout.json`` 和参考输入yuv图像位于板端：
+``/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/res/``，
+用户也可以通过 ``mount -uw /app/`` 指令将 ``/app`` 分区权限变更为可读写后进行修改。
+
+运行指南
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+
+前置说明
+"""""""""""""""""
+
+本sample中的测试脚本与下文示例中主要使用的路径环境变量为：
+
+.. code:: bash
+
+	export LD_LIBRARY_PATH=/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/lib/:$LD_LIBRARY_PATH
+	TEST_BIN_DIR=/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample
+	CFG_DIR=${TEST_BIN_DIR}/res/
+
+未运行脚本，直接跑命令的情况下，运行前需要先设置。
+
+gdc_opencv支持三种模式，可以通过-m参数指定，mode 0，mode 1，mode 2。mode 0主要用于生成硬件gdc所需的custom坐标点文件，
+mode 1 通过opencv软件输出结果，实现GDC硬件模块的处理结果正确性判断。
+mode 2与mode 1基本完全一致，在单独使用命令执行时完全兼容，mode 2在mode 1的基础上增加了通过opencv软件实现对图像的放缩功能，以配合GDC硬件模块输出图像分辨率修改时的对比。
+
+运行方法
+"""""""""""""""""
+
+mode 0 GDC_OPENCV_GENERATE_CONFIG
+###################################
+
+情景1：
+
+生成gdc custom坐标点文件及输出opencv remap的图片。
+	
+此情景可以直接使用脚本：
+
+.. code:: bash
+
+	/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/gdc_test_case.sh GDC_OPENCV_GENERATE_CONFIG
+	
+或直接使用完整的测试命令：
+
+.. code:: bash
+
+	${TEST_BIN_DIR}/gdc_opencv -m 0 -l ${CFG_DIR}/calib_near.yml -I 1920x1080 -c ${CFG_DIR}/custom_config_0_0.txt -y ${CFG_DIR}/1920x1080.yuv
+
+.. note::
+
+	由于GDC硬件模块在执行scaleimg和zoom操作时，计算拟合坐标无直接的custom坐标对应，需要进行双线性插值，
+	推荐使用custom模式时，map点尺寸设置为输出宽高加1，因此在本sample中，坐标点文件水平与垂直标定点个数均默认自动设置为width+1和height+1。
+
+
+情景2：
+
+在情景1的基础上，不需要在生成custom坐标点文件的同时对指定图像进行畸变校正，直接去掉情景1中的 -y参数即可。此情景可以通过修改脚本对应命令或直接使用完整的测试命令：
+
+.. code:: bash
+
+	${TEST_BIN_DIR}/gdc_opencv -m 0 -l ${CFG_DIR}/calib_near.yml -I 1920x1080 -c ${CFG_DIR}/custom_config_0_0.txt
+	
+情景3：
+
+在情景1的基础上通过-f 1 -k 60,60，显式配置full tile使能或跳过像素数量。\
+此情景可以通过修改脚本对应命令或直接使用完整的测试命令：
+
+.. code:: bash
+
+	${TEST_BIN_DIR}/gdc_opencv -m 0 -l ${CFG_DIR}/calib_near.yml -I 1920x1080 -f 1 -k 60,60 -c ${CFG_DIR}/custom_config_0_1.txt -y ${CFG_DIR}/1920x1080.yuv
+
+情景4：
+
+在情景1的基础上通过设置-r 500,500,960,540指定crop_roi实现自由切割图像、分成多块图像并分别进行gdc处理。此情景可以通过修改脚本对应命令或直接使用完整的测试命令：
+
+.. code:: bash
+
+	${TEST_BIN_DIR}/gdc_opencv -m 0 -l ${CFG_DIR}/calib_near.yml -I 1920x1080 -r 500,500,960,540 -c ${CFG_DIR}/custom_config_0_1.txt -y ${CFG_DIR}/1920x1080.yuv
+	
+
+mode 1 GDC_FEEDBACK_COMPARE_WITH_OPENCV
+##############################################
+
+通过opencv软件输出结果，实现GDC硬件模块的处理结果正确性判断。 
+
+.. code:: bash
+	
+	/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/gdc_test_case.sh GDC_FEEDBACK_COMPARE_WITH_OPENCV
+
+
+提供的测试脚本中，mode 1执行的命令可拆分成以下两步功能：
+
+STEP1 GDC硬件模块：
+
+.. code:: bash
+
+	-v ${CFG_DIR}/vpm_config.json 指定vpm配置文件；
+	-g ${CFG_DIR}/layout.json 指定gdc配置文件；
+	-y ${CFG_DIR}/1920x1080.yuv 指定gdc输入文件；
+	-I 1920x1080  指定gdc输入图像大小；
+	layout.json中设置了custom map坐标点文件路径，利用此文件将本地yuv原始图像通过GDC硬件模块进行畸变校正；
+	-s 1 选择保存图片到本地，配置为0时关闭保存，配置为非0时保存指定的数量，在本sample中，配置为1保存一张gdc硬件模块输出图像即可，其他数值不支持。
+
+
+.. code:: bash
+	
+	${TEST_BIN_DIR}/gdc_feedback -v ${CFG_DIR}/vpm_config.json -g ${CFG_DIR}/layout.json -y ${CFG_DIR}/1920x1080.yuv -I 1920x1080 -s 1
+
+STEP2 opencv：
+
+.. code:: bash
+
+	-m 1 指定gdc_opencv工作模式为处理结果正确性判断；
+	-c ${CFG_DIR}/custom_config_0_0.txt 指定custom坐标点文件；
+	-y ${CFG_DIR}/1920x1080.yuv 指定gdc输入文件；
+	-I 1920x1080 指定gdc输入图像大小；
+	通过软件方式对本地yuv原始图像进行畸变校正，并计算与GDC硬件模块校正图像的结构相似性（Structural Similarity Index，SSIM）。
+
+
+.. code:: bash
+	
+	${TEST_BIN_DIR}/gdc_opencv -m 1 -c ${CFG_DIR}/custom_config_0_0.txt -y ${CFG_DIR}/1920x1080.yuv -I 1920x1080
+
+
+mode 2 GDC_FEEDBACK_COMPARE_WITH_OPENCV_ADV
+######################################################################
+
+mode 2与mode 1基本完全一致，在单独使用命令执行时完全兼容，mode 2在mode 1的基础上增加了通过opencv软件实现对图像的放缩功能，以配合GDC硬件模块输出图像分辨率修改时的对比。
+
+情景1：
+
+输入图像保持不变，修改layout.json、vpm_config.json中的输出分辨率，例如缩放至960x540，经过GDC硬件模块进行畸变校正，得到尺寸为960x540的图像，\
+本sample中给出了此mode下对应供参考的配置文件，可直接使用：
+
+.. code:: bash
+	
+	${TEST_BIN_DIR}/gdc_feedback -v ${CFG_DIR}/vpm_config_960x540.json -g ${CFG_DIR}/layout_960x540.json -y ${CFG_DIR}/1920x1080.yuv -I 1920x1080 -s 1
+
+情景2：
+
+情景1中的是通过放缩的方式对整张图像的分辨率进行修改，在mode 0 情景4中通过crop_roi，生成对应的custom坐标点文件可以利用GDC硬件模块以及opencv裁切出局部图像，但也需要通过-O 960x540指定输出尺寸，告知opencv需要裁切的尺寸。\
+GDC硬件模块更改对应的layout.json中custom坐标点文件路径后，仍然使用如下指令：
+
+.. code:: bash
+	
+	${TEST_BIN_DIR}/gdc_feedback -v ${CFG_DIR}/vpm_config_960x540.json -g ${CFG_DIR}/layout_960x540_crop.json -y ${CFG_DIR}/1920x1080.yuv -I 1920x1080 -s 1
+
+
+opencv通过-O 960x540指定输出尺寸：	
+
+.. code:: bash
+	
+	${TEST_BIN_DIR}/gdc_opencv -m 2 -c ${CFG_DIR}/custom_config_0_1.txt -y ${CFG_DIR}/1920x1080.yuv -I 1920x1080 -O 960x540
+
+
+运行命令行说明
+"""""""""""""""""
+
+本sample 涉及两个应用程序，gdc_feedback和gdc_opencv，分别介绍：
+
+gdc_feedback
+###################################
+
+``gdc_feedback`` ：应用程序名字。
+
+可通过不带参数直接运行查看具体参数说明（除s和h外，其他都是必要参数）：
+
+.. code:: none
+
+	**************show help of gdc_feedback**************
+	Usage: ./gdc_feedback
+	  -v --vpm_config_file          vpm.json
+	  -g --gdc_config_file          gdc.json
+	  -y --input_yuv_img_file       input yuv420sp file
+	  -I --input_yuv_img_size       yuv img size, eg., 1920x1080
+	  -s --save_to_yuvfile          0: off, 1: save 1 yuv file
+	  -h                            help
+	Example:
+	   ./gdc_feedback -v vpm.json -g gdc.json -y 1080p.yuv -I 1920x1080 -h -s 1
+
+	********************show help end********************
+
+例如上面的mode 1 情景，执行命令：
+
+.. code:: shell
+	
+	${TEST_BIN_DIR}/gdc_feedback -v ${CFG_DIR}/vpm_config.json -g ${CFG_DIR}/layout.json -y ${CFG_DIR}/1920x1080.yuv -I 1920x1080 -s 1
+
+
+- ``-v`` 参数 ``${CFG_DIR}/vpm_config.json`` 代表VPM配置文件所在位置，json里面的具体配置可参考 :ref:`VPM配置文件说明 <vio_scenario_config>` 。
+
+- ``-g`` 参数 ``${CFG_DIR}/layout.json`` 代表GDC的配置文件所在位置，json里面的具体配置可参考 :ref:`GDC配置文件说明 <config_file_introduct>` 。
+
+- ``-y`` 参数 ``${CFG_DIR}/1920x1080.yuv`` 指定输入的YUV图像文件。
+
+- ``-I`` 参数指定图像输入大小。
+
+- ``-s`` 参数为1，代表保存输出YUV图像文件在当前目录下。
+
+
+gdc_opencv
+###################################
+
+``gdc_opencv`` ：应用程序名字。
+
+可通过不带参数直接运行查看具体参数说明（其中，m，I，c为必要参数）：
+
+.. code:: none
+
+	***************show help of gdc_opencv***************
+	Usage: ./gdc_opencv
+	  -m --gdc_opencv_mode        gdc_opencv_mode
+		   0: GDC_OPENCV_GENERATE_CONFIG,            OpenCV use input ymlfile to generate custom GDC mapping config
+		   1: GDC_FEEDBACK_COMPARE_WITH_OPENCV       OpenCV compare output img with GDC
+		   2: GDC_FEEDBACK_COMPARE_WITH_OPENCV_ADV   add support for image downsizing or cropping based on Mode 1
+	  -y --input_yuv_img_file     input yuv420sp file
+	  -I --input_yuv_img_size     input yuv img size, eg., -I 1920x1080
+	  -l --yml_file_path          input camera parameter yaml file, only supported in Mode 0
+	  -c --mapping_config_file    custom GDC mapping config, target output config.txt file for Mode 0, input config.txt file for Mode 1 and 2
+	  -O --output_yuv_img_size    GDC output buf size, mandatory for Mode 2, eg., -O 1920x1080
+	  -r --config_crop_roi        ROI to crop custom GDC mapping config, cv::Rect roi(x, y, w, h), only supported in Mode 0, eg., -r 0,0,960,540
+	  -f --full_tile_calc         1: enable or 2: disable full tile calculation in pixels, only supported in Mode 0, default is 1
+	  -k --pixels_to_skip         specify the number of pixels to skip, only supported in Mode 0, default is 50,50, eg., -k 50,50
+	  -t --ssim_threshold         judgment is inconsistent when ssim is below the threshold, only supported in Mode 1 and 2, default is 0.85
+	Example:
+	   ./gdc_opencv -m 0 -l calib_near.yml -I 1920x1080 -c custom_config_0_0.txt
+	   ./gdc_opencv -m 0 -l calib_near.yml -I 1920x1080 -r 500,500,960,540 -c custom_config_0_1.txt -y 1920x1080.yuv
+	   ./gdc_opencv -m 1 -c custom_config_0_0.txt -y 1920x1080.yuv -I 1920x1080
+	   ./gdc_opencv -m 2 -c custom_config_0_0.txt -y 1920x1080.yuv -I 1920x1080 -O 960x540
+
+	********************show help end********************
+
+例如mode 0 情景4，执行命令：
+
+.. code:: bash
+
+	${TEST_BIN_DIR}/gdc_opencv -m 0 -l ${CFG_DIR}/calib_near.yml -I 1920x1080 -r 500,500,960,540 -c ${CFG_DIR}/custom_config_0_1.txt -y ${CFG_DIR}/1920x1080.yuv
+	
+
+- ``-m`` 参数 ``0`` 代表opencv工作模式为产生gdc custom坐标点文件。
+
+- ``-l`` 参数 ``${CFG_DIR}/calib_near.yml`` 代表输入图像对应的camera参数文件。
+
+- ``-I`` 参数 ``1920x1080`` 指定输入的YUV图像大小。
+
+- ``-r`` 参数 ``500,500,960,540`` 指定图像输入裁剪区域。
+
+- ``-c`` 参数 ``${CFG_DIR}/custom_config_0_1.txt`` 指定gdc custom坐标点文件。
+
+- ``-y`` 参数 ``${CFG_DIR}/1920x1080.yuv`` 指定输入图像位置。
+
+
+运行结果说明
+"""""""""""""""""
+
+gdc和opencv处理结果对比一致性判断说明
+######################################################################
+
+以opencv处理结果图片为标准，通过SSIM计算gdc处理结果图片和opencv处理结果图片两者之间的差异，默认大于等于0.85就是符合预期处理一致，小于0.85就是不符合预期，处理不一致。
+
+如果处理不一致，会出现以下类似打印：
+
+	.. image:: media/gdc_correctness_sample/notyizhi.png
+
+如果处理一致，出现以下类似打印：
+
+	.. image:: media/gdc_correctness_sample/yizhi.png
+
+mode 0 GDC_OPENCV_GENERATE_CONFIG
+###################################
+
+情景1：
+
+此情景可以直接使用脚本：
+
+.. code:: bash
+
+	/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/gdc_test_case.sh GDC_OPENCV_GENERATE_CONFIG
+	
+执行结果图如下：
+	
+	.. image:: media/gdc_correctness_sample/mode0_script.png
+	
+opencv输出的畸变校正图像gdc_opencv.jpg：
+
+	.. image:: media/gdc_correctness_sample/mode0_opencv.png
+
+
+或直接使用完整的测试命令：
+
+.. code:: bash
+
+	${TEST_BIN_DIR}/gdc_opencv -m 0 -l ${CFG_DIR}/calib_near.yml -I 1920x1080 -c ${CFG_DIR}/custom_config_0_0.txt -y ${CFG_DIR}/1920x1080.yuv
+
+执行结果图如下：
+	
+	.. image:: media/gdc_correctness_sample/mode0_cmd.png
+	
+
+情景2：
+
+.. code:: bash
+
+	${TEST_BIN_DIR}/gdc_opencv -m 0 -l ${CFG_DIR}/calib_near.yml -I 1920x1080 -c ${CFG_DIR}/custom_config_0_0.txt
+
+执行结果图如下：
+	
+	.. image:: media/gdc_correctness_sample/mode0_cmd2.png
+	
+情景3：
+
+.. code:: bash
+
+	${TEST_BIN_DIR}/gdc_opencv -m 0 -l ${CFG_DIR}/calib_near.yml -I 1920x1080 -f 1 -k 60,60 -c ${CFG_DIR}/custom_config_0_1.txt -y ${CFG_DIR}/1920x1080.yuv
+
+执行结果图如下：
+	
+	.. image:: media/gdc_correctness_sample/mode0_cmd3.png
+
+情景4：
+
+.. code:: bash
+
+	${TEST_BIN_DIR}/gdc_opencv -m 0 -l ${CFG_DIR}/calib_near.yml -I 1920x1080 -r 500,500,960,540 -c ${CFG_DIR}/custom_config_0_1.txt -y ${CFG_DIR}/1920x1080.yuv
+
+执行结果图如下：
+	
+	.. image:: media/gdc_correctness_sample/mode0_cmd4.png
+
+mode 1 GDC_FEEDBACK_COMPARE_WITH_OPENCV
+##############################################
+
+.. code:: bash
+	
+	/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/gdc_test_case.sh GDC_FEEDBACK_COMPARE_WITH_OPENCV
+
+执行结果图如下：
+	
+	.. image:: media/gdc_correctness_sample/mode1_script_normal.png
+
+提供的测试脚本中，mode 1执行的命令可拆分成以下两步功能：
+
+STEP1 GDC硬件模块：
+
+.. code:: bash
+	
+	${TEST_BIN_DIR}/gdc_feedback -v ${CFG_DIR}/vpm_config.json -g ${CFG_DIR}/layout.json -y ${CFG_DIR}/1920x1080.yuv -I 1920x1080 -s 1
+
+执行结果图如下：
+	
+	.. image:: media/gdc_correctness_sample/mode1_cmd_normal_step1.png
+
+STEP2 opencv：
+
+.. code:: bash
+	
+	${TEST_BIN_DIR}/gdc_opencv -m 1 -c ${CFG_DIR}/custom_config_0_0.txt -y ${CFG_DIR}/1920x1080.yuv -I 1920x1080
+
+执行结果图如下：
+	
+	.. image:: media/gdc_correctness_sample/mode1_cmd_normal_step2.png
+	
+异常场景测试1：
+
+custom中心点坐标因为某些原因被改动或设置错误，如${CFG_DIR}/custom_config_0_0.txt：540.0 960.0 -> 420.0 60.0。
+
+执行结果图如下：
+	
+	.. image:: media/gdc_correctness_sample/mode1_exception1.png
+	
+	
+查看GDC硬件模块输出图像确实出现异常：	
+
+	.. image:: media/gdc_correctness_sample/mode1_exception1_picture.png
+	
+
+异常场景测试2：
+
+${CFG_DIR}/layout.json中的“transformation” “position”设置有误，1920x1080->1280x720：
+
+	.. image:: media/gdc_correctness_sample/mode1_exception2_layout.png
+
+执行结果如下，未出现gdc硬件异常报错，但判断GDC硬件模块输出图像异常，并输出warn提示信息：
+	
+	.. image:: media/gdc_correctness_sample/mode1_exception2.png
+
+查看GDC硬件模块输出图像确实出现异常：	
+
+	.. image:: media/gdc_correctness_sample/mode1_exception2_picture.png
+
+异常场景测试3：
+
+${CFG_DIR}/layout.json中的input分辨率和roi设置有误，1920x1080->1280x720：
+
+	.. image:: media/gdc_correctness_sample/mode1_exception3_layout.png
+
+执行结果如下，未出现gdc硬件异常报错，但判断GDC硬件模块输出图像异常，并输出warn提示信息：
+	
+	.. image:: media/gdc_correctness_sample/mode1_exception3.png
+
+查看GDC硬件模块输出图像确实出现异常：	
+
+	.. image:: media/gdc_correctness_sample/mode1_exception3_picture.png
+
+
+异常场景测试4：
+
+${CFG_DIR}/vpm_config.json中的输入分辨率设置有误，1920x1080->2160x1088：
+
+	.. image:: media/gdc_correctness_sample/mode1_exception4_vpm.png
+
+执行结果如下，未出现gdc硬件异常报错，但判断GDC硬件模块输出图像异常，并输出warn提示信息：
+	
+	.. image:: media/gdc_correctness_sample/mode1_exception4.png
+
+查看GDC硬件模块输出图像确实出现异常：	
+
+	.. image:: media/gdc_correctness_sample/mode1_exception4_picture.png
+
+
+mode 2 GDC_FEEDBACK_COMPARE_WITH_OPENCV_ADV
+######################################################################
+
+
+情景1：
+
+输入图像保持不变，修改layout.json、vpm_config.json中的输出分辨率，例如缩放至960x540，经过GDC硬件模块进行畸变校正，\
+得到尺寸为960x540的图像，本sample中给出了此mode下对应供参考的配置文件，可直接使用：
+
+.. code:: bash
+	
+	${TEST_BIN_DIR}/gdc_feedback -v ${CFG_DIR}/vpm_config_960x540.json -g ${CFG_DIR}/layout_960x540.json -y ${CFG_DIR}/1920x1080.yuv -I 1920x1080 -s 1
+	
+执行结果图如下：
+	
+	.. image:: media/gdc_correctness_sample/mode2_step1_cmd.png
+	
+
+此时gdc_opencv需要通过-O 960x540指定输出尺寸，通过resize自定义将输出图像放缩至对应大小，与gdc硬件模块得到的gdc_out_960x540_0.yuv进行对比。
+
+.. code:: bash
+	
+	${TEST_BIN_DIR}/gdc_opencv -m 2 -c ${CFG_DIR}/custom_config_0_0.txt -y ${CFG_DIR}/1920x1080.yuv -I 1920x1080 -O 960x540
+	
+执行结果图如下：
+	
+	.. image:: media/gdc_correctness_sample/mode2_step2_cmd.png	
+
+
+除了分别直接执行两个命令外，也可直接使用：
+
+.. code:: bash
+	
+	/app/sample/S83_Sample/S83E04_Module/gdc_correctness_judgment_sample/gdc_test_case.sh GDC_FEEDBACK_COMPARE_WITH_OPENCV_ADV
+
+执行结果图如下：
+	
+	.. image:: media/gdc_correctness_sample/mode2_1_script.png
+
+gdc输出的图片：
+
+	.. image:: media/gdc_correctness_sample/mode2_1_gdc.png
+
+opencv输出的图片：
+
+	.. image:: media/gdc_correctness_sample/mode2_1_opencv.png
+	
+情景2：
+
+
+.. code:: bash
+	
+	${TEST_BIN_DIR}/gdc_feedback -v ${CFG_DIR}/vpm_config_960x540.json -g ${CFG_DIR}/layout_960x540_crop.json -y ${CFG_DIR}/1920x1080.yuv -I 1920x1080 -s 1
+
+执行结果图如下：
+	
+	.. image:: media/gdc_correctness_sample/mode2_2_step1_cmd.png
+
+
+opencv通过-O 960x540指定输出尺寸：	
+
+.. code:: bash
+	
+	${TEST_BIN_DIR}/gdc_opencv -m 2 -c ${CFG_DIR}/custom_config_0_1.txt -y ${CFG_DIR}/1920x1080.yuv -I 1920x1080 -O 960x540
+
+执行结果图如下：
+	
+	.. image:: media/gdc_correctness_sample/mode2_2_step2_cmd.png
+
+gdc输出的图片：
+
+	.. image:: media/gdc_correctness_sample/mode2_2_gdc.png
+
+opencv输出的图片：
+
+	.. image:: media/gdc_correctness_sample/mode2_2_opencv.png	
+

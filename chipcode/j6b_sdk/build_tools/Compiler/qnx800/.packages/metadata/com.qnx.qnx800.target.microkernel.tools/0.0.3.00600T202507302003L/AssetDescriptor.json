@@ -1,0 +1,390 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.microkernel.tools/0.0.3.00600T202507302003L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1507",
+      "digestSHA512": "KxeJaq8Fgb2zXeA2lRDK+OG42zleUa9xIubZBdCu1PGoyj54ieRETvvImmP4GYWn+5FoxzyXBikf1AMNIV8PrA=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.microkernel.tools/0.0.3.00600T202507302003L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1829",
+      "digestSHA512": "seQe20NHFVJ+M/cZbR9zusxifgeDJehkEKgteDcGRVU3zkr7MyjdZGA4bCl9R5Hk6pqa015suwnEoa53puUfJw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libelfcore.a",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "225256",
+      "digestSHA512": "cnW6GeSkSlWI0FvePefwFqZcGrvv/fGw1Jw3oebLyS+iSKq6/hTB1lYz9XuI2SF+/VyvhJPHX+0e2uKGpG7v+Q=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libelfcore.a",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "227192",
+      "digestSHA512": "aCz4xqUK3Oa8FgCfxXpZRbGdlqs6WZGnrqTxr4XyAcwaiH5aVmlVHkGD/NVuqxoP/v4uP1rOuXCMiupiXIfayQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libelfcoreS.a",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "225432",
+      "digestSHA512": "7vQlrqf5dSlHVF49dkVyJ85jLxpuJ/bD1sGTDEvNDvrxNt/fJ9vH5VubIP5nbC/NXgibasxSEhD7JPGL3qUPtA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libelfcoreS.a",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "226488",
+      "digestSHA512": "3OM3o7Ty0gw3FrZ54jDUgBtqF/wFbcpjakKHyXdCM3OjPtJxJEua+52HYjEfv7TQOLRAe6FAV35oK6w1QccKkA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libelfcore.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "130632",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "QXTfh2CDOCMJVIEYrB/Cyy1gbX01Ki+2ll1F6QLWa0GBi5HJ6aoeDqISoGtAXnRZI2L5yk3howe5qSXxZF3hYw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libelfcore.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "29720",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "T7qoCVHPuh8eRrdJX/KXLlfiF2EZFByTKBBfSQPeAi/KLYGHUpDioRjzFgj0804jZ3jsQflcueAkJm+fHesR4A==",
+      "buildID": "baae126a596c8e3ec86db48b131a91d3",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libelfcore.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "132216",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "NTdb/jzTwKwogPvDuP6zwqNqQ/UdoxpPXDhWayTO8y6LIW0rkmweGtEZtvY2jp+/uH4EA0a+bBabK2oe0qbt4w=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libelfcore.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "30848",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "CdpwQd2m6PTHbYwTcYqg6HcJPFBtDnxp5LOJIRXskiEKOl9gLhyl/39N0h6d53BZvTXRvm4ed0IgFLO9OKhHKA==",
+      "buildID": "cf7e08d0d4d5a46e103389909738c7dc",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/elfcore.h",
+      "runtime": "false",
+      "size": "2173",
+      "digestSHA512": "FX36ToiZFzUeP2C0ecpwehk/aE6B15SW/XvSydAFxBOUzdgzB4RnZNCK2CpOKFMjw4xfWQyY5WcXO8vb/uBNwg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/dumper.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "249288",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "dC+RpqDlWnk9iCoEkXnsms6N7hZkaiHNXu38MOXFRaxMciF1TxWsAdiYYN2I+9sVXX0BgWZ9NaycDERmjZUHHQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/dumper",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "59856",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "dQLjlhbl5cnBPL+lr1+LY79Xby1GlcXYl5rlr3NvdO4g2ZGVOBHxGBCHp6dsY+mxqX6RP4w6ssr3hPoYC1McVA==",
+      "buildID": "d2737cda3128776a240e5e03d4ed1729",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/dumper.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "253280",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "YfHLI/ZgXXfXfyQA2EFETHqbBs93t8DdM8n6CInEXofg+UYabORgR7c7MVgCDL2Odtv9i2IKiEu5LPJpvykalA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/dumper",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "61480",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "YR+e8OXk4BXZWshv3fStygAf+DDo7CY/FQcXCEvh8RhmZfbUUPhdH8GP+SYEQblvSNMg/sip0YUrKGoe+FJkjg==",
+      "buildID": "223ce8e65dcc55a6a4857017e5996628",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/dcmd_dumper.h",
+      "runtime": "false",
+      "size": "1597",
+      "digestSHA512": "Aj2KazUapwuSmdYEiSRNg10jD/9uX9dPE0Lx8WQEq4vZCLdTZd2CFVLs+1atjpDxTTrpcROm3QgOQ3KJ096g6w=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/tracelogger.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "64608",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "oROFLQjbrKCh1z/fM6fBej9vffBNaz32biJvcncJ95p1KWYRyQoy89l9ovkMuzn7ltssJ1a8neoPuMGoGCVR2Q=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/sbin/tracelogger",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "24752",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "4A7cvNrbh1Ezil3UCr2S10tdtQSH/TMh78sjPstgZl6jz1LaVIk8omWFyTzhieo8VPlmEqOgkyIgpH+ipck4OQ==",
+      "buildID": "c14db408eb7a11954233c25d25f01bcc",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/tracelogger.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "66440",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "QAAug4jJpZRFc9jfrTbbOcZ+hbwgGeSofI807AQ9Lo+FNAqc6q7Han7URV/zoItIWXVpBlXExQ8rJbBSqLnzzQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/sbin/tracelogger",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "25936",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "L2h2XnRyg3Ezo1ufrGYKuv0iGpni+q94INRffWoHyrvV8pm9TwWz557ev47RObkNNLtQOJ+ACeP+YZ7hsiBFUA==",
+      "buildID": "1f5fec35077f4807c1d8969b628affcd",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libtracelog.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "116792",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "rQ4CwkqD99QlcNhbGMHBWK+w8l+2WWMaUBXG+/0SdtuUTVKDjmXqNzz7gLkOQS3ay/JUr38VmicYS0xBitzosA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libtracelog.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "36856",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "7cH7So97iKyXPxTiCn4Uz7vhSNuloSyk30a8oUX4EX5ZJ0KnzudP0A3fFME05F8iQTYbbXDjhR+emRGdzNs4xg==",
+      "buildID": "5a4e693e03ffed1811577f3c960583d3",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libtracelog.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "117384",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "V/joGuZgdwLCF9igcAzJCeCw+J3j12OkxO5uBpMQZndnlbNS3b8Blwdn7bNW8wQtzEzzhQihLj2YDIOj8vjpjg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libtracelog.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "38152",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "00qRDINsWW9cDFnKELJTITU89NfflQ5Bwa2Id502+X80HZdBD1i5YMfTNApzE0lZruuTZWKrzE7zAJ/OnIz9PA==",
+      "buildID": "be9a289d77d520d0207b6f60a68680c9",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/sys/kevfile.h",
+      "runtime": "false",
+      "size": "2611",
+      "digestSHA512": "Ufq8WQiGbdmEBvIyx37//7aIlaOFdH/jCBxKHTOoz+Me/TH+RnLPOQnzOrDu7xog+j5g9a8fEMWcdQJqquXsmQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/sys/tracelog.h",
+      "runtime": "false",
+      "size": "11840",
+      "digestSHA512": "TUFHtjNdCVB3Du8lUQJOjuteWxHm++a4zguDvQrfwzo3ZzEhxvxskp85YS/LhAw4Xcc2o5/KqdLzbY4dVX3jnA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtraceparserS.a",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "222094",
+      "digestSHA512": "Bn8EwL6f0+ENPTmhVi4SRIsLint2hvmQHX6q7O6JB4bG1a8Y9CX5BBU4FW/+iHsWiSviS8bTzRrWtie0Qjg5/Q=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtraceparserS.a",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "203814",
+      "digestSHA512": "bxC2aZZreAp0gCCMLEgLgizNtiUnlf1QkucR5XkZbNUl13fIZ2ZmiXTsk11FopzhU0OdqBJxFNjAY9BO58F92Q=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtraceparser.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "122240",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "YQGnXXnUb17VXw9Jk88DtOTqJirKpMOhYeXD6e+E0ao6XLia3dGumEix18TbGapPP4FjIHDczPlgVXUJGC/FNw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtraceparser.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "34504",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ZDrS65n+/MEK4BS3OjdujyFHU3MEJ06CqzZLKde9mvFpiN5CanIWTBsFjkLt7aLnn7kCR4JBzmwnhwwpQWtzmg==",
+      "buildID": "7e4938e17ac1f473bf207e5afd2d0499",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtraceparser.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "120544",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "1cusHWbbDsKOqwsJURpe1B8d9cZknccbc5mogean3GzHXfBLLj28LOfRgrqYoOWm6mw4OUBy5HFbRh1ZU6hJ0w=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtraceparser.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "35432",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "V4K2yXbZ+edi/arQZoKV8VfBe9sXYwPj6Wgq7C8WiNjMPYqsAsZtnaOD+IPflOgJwbAnAnYgBzYVITG5TLUlIA==",
+      "buildID": "3104ffb1fe5c1e01046e5181ce02e9f8",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtraceparser.a",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "222814",
+      "digestSHA512": "JMwFuZjBuFH2kA8qgD9bcybauRlQo4HSBt9UE7eMEQlYGpo28vawtJ//zEA2drQQN4JT119sZ0ay2Q/17mIUyw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtraceparser.a",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "205558",
+      "digestSHA512": "MbFOVrL1COjU+aqjroHbeBYIrOpbaQmZKbwYvVPiTcRnyYS9qZSYaiAWSq1l6r1uX7JhuDWB/A+9b4T/v5gODA=="
+    },
+    {
+      "name": "target/qnx/usr/include/sys/traceparser.h",
+      "runtime": "false",
+      "size": "6659",
+      "digestSHA512": "JNHt99Y/dC3cf5cVbZfVbboGQJXg/RkmBhaiGUf3hvBPiF8GiXn79vAJeYEz0PKLTGoExYLqQq8Ch/Ny8uklqg=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/traceprinter.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "667040",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Vwnqo/3HtKPPcdilF2YjQSAQE/vD8hzR0MXKtx/gBdgsl+oMHZpgSVKJeGLlMy6MPISCXd9yBfie1QhsVVBVRw=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/bin/traceprinter",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "177640",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "nc66RxBKElps/JLKAoC8jNPoXbB5OjSNQ9GXsgHp+CNAfur1uDQs3+Lxq0RGfOmiKxM4cnPTap7fUy8dCPAuYQ==",
+      "buildID": "08594c275b40d70194287085a6716feb",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/traceprinter.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "701232",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "60xesydlhmWvg7/+8ganMdYZzVdVJ1txEJAg0EMsl82LycIsw5d4KG4AqVNnszFKWclQnHq+vbOo4UCNmRC3wQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/bin/traceprinter",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "187248",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "EHCj02Valjc3xQIk0FDVAXj81OJCn/6Ob86mZJY/KeX9LxvFeyF7grLFEW47/4APVuKAOobVRaY1KzOmdtSbWA==",
+      "buildID": "dd4fea81bce8be7c87c9b72d240f6318",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.microkernel.tools/0.0.3.00600T202507302003L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "3636",
+      "digestSHA512": "SwnoRtq0kQCJrKuweGzNrhugkZDYxRlB1MwwPN2UxUiCy56I4QTSscb45pVnpqP9Fcsc68aUJIWujnke7AJwSQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libelfcore.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "29640",
+      "linkto": "libelfcore.so.1",
+      "digestSHA512": "C0s4a7JNR2aQa3ebjzRa4tHO1jFoYWW7eprbmTU1EHtbzrtz0SxqVF6NOobOH0Va15mh/RDwpDHOr/+hyvUplw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libelfcore.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "30768",
+      "linkto": "libelfcore.so.1",
+      "digestSHA512": "C0s4a7JNR2aQa3ebjzRa4tHO1jFoYWW7eprbmTU1EHtbzrtz0SxqVF6NOobOH0Va15mh/RDwpDHOr/+hyvUplw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libtracelog.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "36776",
+      "linkto": "libtracelog.so.1",
+      "digestSHA512": "wB0p8JtLtcl/a8oX2wzN6BwuxmPE/OWToONjUSE+Qmb3U0XkIlUHh9bnbbxCp5fvpcouHniRsBNHY87IsLeUzA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libtracelog.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "38072",
+      "linkto": "libtracelog.so.1",
+      "digestSHA512": "wB0p8JtLtcl/a8oX2wzN6BwuxmPE/OWToONjUSE+Qmb3U0XkIlUHh9bnbbxCp5fvpcouHniRsBNHY87IsLeUzA=="
+    },
+    {
+      "name": "target/qnx/x86_64/usr/lib/libtraceparser.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "34424",
+      "linkto": "libtraceparser.so.1",
+      "digestSHA512": "xVkbCa3Wm/EuTa7pJzkig8hUdT7JqkzXON8CYDC29E9Llk/xv5xcPzr3M7Z3aPVBu1pSiw8JwHlIWInj+G/Pbg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/usr/lib/libtraceparser.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "35352",
+      "linkto": "libtraceparser.so.1",
+      "digestSHA512": "xVkbCa3Wm/EuTa7pJzkig8hUdT7JqkzXON8CYDC29E9Llk/xv5xcPzr3M7Z3aPVBu1pSiw8JwHlIWInj+G/Pbg=="
+    }
+  ]
+}

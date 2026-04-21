@@ -1,0 +1,53 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.flexera.tools/11.19.4.L202404151022/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "9UnrJ+WzaXPByoKPgxH5Y7g1Mg029gmHIkUxRxKtoCt0sNc4HWDVvtBOKTZ5/+6qlb7EqTy5v++3LAPoxJP+Fw==",
+      "size": "959"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.flexera.tools/11.19.4.L202404151022/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "digestSHA512": "cIbeJgNXHHG/CoIRBYodYK8wwXieUCZagrqtVzGbszsbCAp0U8Kd78mXQpDJ5Vj62nqossuh4kL4IsSjysETBQ==",
+      "size": "165"
+    },
+    {
+      "name": "host/linux/x86_64/usr/bin/lmutil",
+      "runtime": "false",
+      "size": "1506392",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "KvsmdmZxJnRccOEp4Csls4roeW0fc3Ild8nmhvoKp2SfExuq3MYiCo33d9EKLXJ2eP02B/vAJ2wXXgsWSmjRPg==",
+      "arch": "x86_64"
+    },
+    {
+      "name": "host/win64/x86_64/usr/bin/lmutil.exe",
+      "runtime": "false",
+      "size": "1442088",
+      "digestSHA512": "RfIkUr+NGqwLZYzhr6V7AU9MmxSSQRDgPeuCR06Ek002i+GeSBsDfH+KDi4zg1vR3TiFjB9rHqDxqe0FWO5O3A=="
+    },
+    {
+      "name": "host/win64/x86_64/usr/bin/lmtools.exe",
+      "runtime": "false",
+      "size": "1604904",
+      "digestSHA512": "jnhFh02NVlWna/KJA+nvdiOtl2hn5iu2DMVfwjOP8ZjYkB3ouBxMAux19bh4kGh6tZzORn1I3hpeZT78JTe8eQ=="
+    },
+    {
+      "name": "docs/enduser.pdf",
+      "size": "2950639",
+      "digestSHA512": "MQk8uDW8mrcHySh3qczF2lTHJcpoaRfQ7s4FqERLsQICfMi4d7BwEMwlUNPctFYLG9brfv74oohCiRZ94Zjefg=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.flexera.tools/11.19.4.L202404151022/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "373",
+      "digestSHA512": "fPlJ4MeOKJoO5+QT4UhqfWOOltQRD59YNgZ25D7ENKWkaqQWQH6zM4hDOvNYv8H6bkA4m2/RY4jmpuxMwtdEpw=="
+    }
+  ]
+}

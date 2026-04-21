@@ -1,0 +1,5 @@
+#!/bin/bash
+
+rm -rf /var/lib/hb_powman*
+
+exit 0

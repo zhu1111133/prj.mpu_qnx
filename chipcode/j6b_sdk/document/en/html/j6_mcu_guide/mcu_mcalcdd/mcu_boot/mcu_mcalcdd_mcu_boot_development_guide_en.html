@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.24.5. MCU Boot Solution Design</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="3.24.6. API" href="mcu_mcalcdd_mcu_boot_api_guide_en.html" />
+    <link rel="prev" title="3.24.4. MCU Boot Method Description" href="mcu_mcalcdd_mcu_boot_downloadflow_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 3.24.5. MCU Boot Solution Design </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.24. </span>MCU Boot User Manual</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_os_dev_guide/index.html" class="md-nav__link">1. MCU Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_intergration_en.html" class="md-nav__link">2. MCU Functional Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../adc/index.html" class="md-nav__link">3.1. ADC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../can_pro/index.html" class="md-nav__link">3.2. CAN_Pro User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto/index.html" class="md-nav__link">3.3. Crypto User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../dio/index.html" class="md-nav__link">3.4. DIO User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">3.5. ETH User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pwm/index.html" class="md-nav__link">3.6. Pwm User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fls/index.html" class="md-nav__link">3.7. FLS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gpt/index.html" class="md-nav__link">3.8. GPT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../icu/index.html" class="md-nav__link">3.9. Icu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">3.10. Mcu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../port/index.html" class="md-nav__link">3.11. PORT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../spi/index.html" class="md-nav__link">3.12. SPI User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../wdg/index.html" class="md-nav__link">3.13. WDG User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_cpusys/index.html" class="md-nav__link">3.14. CPUSYS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_firewall/index.html" class="md-nav__link">3.16. Firewall User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_uart/index.html" class="md-nav__link">3.19. UART User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_rtc/index.html" class="md-nav__link">3.20. RTC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_i2c/index.html" class="md-nav__link">3.21. I2C User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_crc/index.html" class="md-nav__link">3.22. CRC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eb_installation/index.html" class="md-nav__link">3.23. J6 EB Installation Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3.24. MCU Boot User Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_mcu_boot_guide_en.html" class="md-nav__link">3.24.1. Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_mcu_boot_bootmode_en.html" class="md-nav__link">3.24.2. MCU Boot Mode</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_mcu_boot_buildtools_en.html" class="md-nav__link">3.24.3. SBL Compilation and Packaging Tool</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_mcu_boot_downloadflow_en.html" class="md-nav__link">3.24.4. MCU Boot Method Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.24.5. MCU Boot Solution Design </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.24.5. MCU Boot Solution Design</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-mcu-boot-mcu-mcalcdd-mcu-boot-development-guide-en--page-root" class="md-nav__link">3.24.5. MCU Boot Solution Design</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overall-boot-process" class="md-nav__link">3.24.5.1. Overall Boot Process</a>
+        </li>
+        <li class="md-nav__item"><a href="#using-flash-to-store-board-id" class="md-nav__link">3.24.5.2. Using Flash to Store Board ID</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu-boot-overview" class="md-nav__link">3.24.5.3. MCU Boot Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#module-initialization" class="md-nav__link">3.24.5.4. Module Initialization</a>
+        </li>
+        <li class="md-nav__item"><a href="#obtaining-bootinfo" class="md-nav__link">3.24.5.5. Obtaining BootInfo</a>
+        </li>
+        <li class="md-nav__item"><a href="#pmicgpio-configuration" class="md-nav__link">3.24.5.6. PmicGpio Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#loading-images" class="md-nav__link">3.24.5.7. Loading Images</a>
+        </li>
+        <li class="md-nav__item"><a href="#image-verification-and-execution" class="md-nav__link">3.24.5.8. Image Verification and Execution</a>
+        </li>
+        <li class="md-nav__item"><a href="#key-rotation" class="md-nav__link">3.24.5.9. Key Rotation</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu-boot" class="md-nav__link">3.24.5.10. MCU Boot</a>
+        </li>
+        <li class="md-nav__item"><a href="#main-boot" class="md-nav__link">3.24.5.11. Main Boot</a>
+        </li>
+        <li class="md-nav__item"><a href="#abnormal-reboot-description" class="md-nav__link">3.24.5.12. Abnormal Reboot Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu-boot-recovery-partition-entry-mechanism" class="md-nav__link">3.24.5.13. MCU Boot Recovery Partition Entry Mechanism</a>
+        </li>
+        <li class="md-nav__item"><a href="#bootrom-boot-count-description" class="md-nav__link">3.24.5.14. BootROM boot_count Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#ivf-update-api-usage-instructions" class="md-nav__link">3.24.5.15. IVF Update API Usage Instructions</a>
+        </li>
+        <li class="md-nav__item"><a href="#sbl-board-level-customization-architecture" class="md-nav__link">3.24.5.16. SBL Board-Level Customization Architecture</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#framework-overview" class="md-nav__link">3.24.5.16.1. Framework Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#handler-function-interfaces" class="md-nav__link">3.24.5.16.2. Handler Function Interfaces</a>
+        </li>
+        <li class="md-nav__item"><a href="#how-to-use-this-framework" class="md-nav__link">3.24.5.16.3. How to Use This Framework</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#automatically-disable-the-watchdog-timer-in-time-consuming-ddr-scenarios" class="md-nav__link">3.24.5.17. Automatically disable the watchdog timer in time-consuming DDR scenarios</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_mcu_boot_api_guide_en.html" class="md-nav__link">3.24.6. API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_mcu_boot_recovery_en.html" class="md-nav__link">3.24.7. MCU Boot Recovery Partition Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_mcu_boot_gpio_en.html" class="md-nav__link">3.24.8. MCU Boot GPIO Operation Instructions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_mcu_boot_hscp_en.html" class="md-nav__link">3.24.9. MCU Boot Configuration HSCP Description</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">3.26. OTA User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-mcu-boot-mcu-mcalcdd-mcu-boot-development-guide-en--page-root" class="md-nav__link">3.24.5. MCU Boot Solution Design</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#overall-boot-process" class="md-nav__link">3.24.5.1. Overall Boot Process</a>
+        </li>
+        <li class="md-nav__item"><a href="#using-flash-to-store-board-id" class="md-nav__link">3.24.5.2. Using Flash to Store Board ID</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu-boot-overview" class="md-nav__link">3.24.5.3. MCU Boot Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#module-initialization" class="md-nav__link">3.24.5.4. Module Initialization</a>
+        </li>
+        <li class="md-nav__item"><a href="#obtaining-bootinfo" class="md-nav__link">3.24.5.5. Obtaining BootInfo</a>
+        </li>
+        <li class="md-nav__item"><a href="#pmicgpio-configuration" class="md-nav__link">3.24.5.6. PmicGpio Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#loading-images" class="md-nav__link">3.24.5.7. Loading Images</a>
+        </li>
+        <li class="md-nav__item"><a href="#image-verification-and-execution" class="md-nav__link">3.24.5.8. Image Verification and Execution</a>
+        </li>
+        <li class="md-nav__item"><a href="#key-rotation" class="md-nav__link">3.24.5.9. Key Rotation</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu-boot" class="md-nav__link">3.24.5.10. MCU Boot</a>
+        </li>
+        <li class="md-nav__item"><a href="#main-boot" class="md-nav__link">3.24.5.11. Main Boot</a>
+        </li>
+        <li class="md-nav__item"><a href="#abnormal-reboot-description" class="md-nav__link">3.24.5.12. Abnormal Reboot Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#mcu-boot-recovery-partition-entry-mechanism" class="md-nav__link">3.24.5.13. MCU Boot Recovery Partition Entry Mechanism</a>
+        </li>
+        <li class="md-nav__item"><a href="#bootrom-boot-count-description" class="md-nav__link">3.24.5.14. BootROM boot_count Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#ivf-update-api-usage-instructions" class="md-nav__link">3.24.5.15. IVF Update API Usage Instructions</a>
+        </li>
+        <li class="md-nav__item"><a href="#sbl-board-level-customization-architecture" class="md-nav__link">3.24.5.16. SBL Board-Level Customization Architecture</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#framework-overview" class="md-nav__link">3.24.5.16.1. Framework Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#handler-function-interfaces" class="md-nav__link">3.24.5.16.2. Handler Function Interfaces</a>
+        </li>
+        <li class="md-nav__item"><a href="#how-to-use-this-framework" class="md-nav__link">3.24.5.16.3. How to Use This Framework</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#automatically-disable-the-watchdog-timer-in-time-consuming-ddr-scenarios" class="md-nav__link">3.24.5.17. Automatically disable the watchdog timer in time-consuming DDR scenarios</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="mcu-boot-solution-design">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-mcu-boot-mcu-mcalcdd-mcu-boot-development-guide-en--page-root"><span class="section-number">3.24.5. </span>MCU Boot Solution Design<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-mcu-boot-mcu-mcalcdd-mcu-boot-development-guide-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="overall-boot-process">
+<span id="id1"></span><h2 id="overall-boot-process"><span class="section-number">3.24.5.1. </span>Overall Boot Process<a class="headerlink" href="#overall-boot-process" title="Link to this heading">¶</a></h2>
+<p>For a detailed introduction to the Boot module, refer to <a class="reference internal" href="../../../j6_sysdev/boot/j6_sysdev_boot_bootmode_en.html"><span class="doc">J6X Boot Mode</span></a>.</p>
+<p>The overall Boot process is shown in the figure below:</p>
+<img alt="../../../_images/bootflow_b_en.png" class="align-center" src="../../../_images/bootflow_b_en.png"/>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>BootROM selects the A/B/R Slot using Aon_reg and IVF, and verifies the IVF image data during the MCU phase to determine whether the IVF image data needs to be updated.</p>
+</div>
+</section>
+<section id="using-flash-to-store-board-id">
+<h2 id="using-flash-to-store-board-id"><span class="section-number">3.24.5.2. </span>Using Flash to Store Board ID<a class="headerlink" href="#using-flash-to-store-board-id" title="Link to this heading">¶</a></h2>
+<p>The process to store the Board ID in Flash is shown below:</p>
+<img alt="../../../_images/sbl_flash_boardid_en.png" class="align-center" src="../../../_images/sbl_flash_boardid_en.png"/>
+<p>The exact address of the Board ID in Flash is defined in <a class="reference internal" href="../../../j6_sysdev/build/j6_sysdev_build_qnx_en.html#section-fpt"><span class="std std-ref">Flash Partition Table</span></a>.</p>
+</section>
+<section id="mcu-boot-overview">
+<h2 id="mcu-boot-overview"><span class="section-number">3.24.5.3. </span>MCU Boot Overview<a class="headerlink" href="#mcu-boot-overview" title="Link to this heading">¶</a></h2>
+<p>The MCU Boot process consists of:</p>
+<ol class="arabic simple">
+<li><p>Initialize the required modules.</p></li>
+<li><p>Parse the boot method based on BootInfo.</p></li>
+<li><p>Select the image loading method according to the boot mode.</p></li>
+<li><p>Verify the loaded image and execute it if verification passes, otherwise enter error handling.</p></li>
+</ol>
+</section>
+<section id="module-initialization">
+<h2 id="module-initialization"><span class="section-number">3.24.5.4. </span>Module Initialization<a class="headerlink" href="#module-initialization" title="Link to this heading">¶</a></h2>
+<p>Related modules and initialization functions:</p>
+<ul class="simple">
+<li><p>SysCnt: Initialize system counters.</p></li>
+<li><p>UART: Initialize the UART module.</p></li>
+<li><p>MCUSysClk: MCU peripheral clock configuration.</p></li>
+<li><p>ADC: Obtain Board ID via the ADC interface.</p></li>
+<li><p>PmicGpio: Identify the board type based on the Board ID and configure the relevant PmicGpio.</p></li>
+<li><p>CRC_Hw: Initialize the hardware CRC calculation module.</p></li>
+<li><p>Fls: Initialize the Flash memory controller driver.</p></li>
+<li><p>Gic: Initialize the GIC (only in Secure mode).</p></li>
+<li><p>Ipc_Irq: Register IPC interrupt handlers used in Secure mode (only in Secure mode).</p></li>
+<li><p>Ipc: Initialize the IPC module (only in Secure mode).</p></li>
+<li><p>Crypto: Initialize the hardware encryption module (only in Secure mode).</p></li>
+</ul>
+</section>
+<section id="obtaining-bootinfo">
+<h2 id="obtaining-bootinfo"><span class="section-number">3.24.5.5. </span>Obtaining BootInfo<a class="headerlink" href="#obtaining-bootinfo" title="Link to this heading">¶</a></h2>
+<p>The process to obtain BootInfo in MCU Boot is shown below:</p>
+<img alt="../../../_images/BootInfo_j6b_en.png" class="align-center" src="../../../_images/BootInfo_j6b_en.png"/>
+<p>BootStrap configures boot parameters based on hardware DIP switches.
+The value of AonBootInfo is stored in Aon_reg, and its default state is invalid.</p>
+<p>When BootMode3 is detected, the boot mode is set to Non-Secure.
+When BootMode1 is detected, the boot mode is set to Secure.</p>
+</section>
+<section id="pmicgpio-configuration">
+<h2 id="pmicgpio-configuration"><span class="section-number">3.24.5.6. </span>PmicGpio Configuration<a class="headerlink" href="#pmicgpio-configuration" title="Link to this heading">¶</a></h2>
+<p>In serial download mode, the SPL image must be downloaded to the Main domain, which requires powering up the Main domain in advance by enabling the Main domain PMIC and calling the power-up function.</p>
+</section>
+<section id="loading-images">
+<h2 id="loading-images"><span class="section-number">3.24.5.7. </span>Loading Images<a class="headerlink" href="#loading-images" title="Link to this heading">¶</a></h2>
+<p>BootDownloadSrc comes in two types: Flash and Serial.</p>
+<ul class="simple">
+<li><p>The <cite>BootDownloadSrc</cite> can be Flash or Serial.</p></li>
+<li><p>Serial mode is further divided into UART and CAN based on <cite>BootSrc</cite>.</p></li>
+</ul>
+</section>
+<section id="image-verification-and-execution">
+<h2 id="image-verification-and-execution"><span class="section-number">3.24.5.8. </span>Image Verification and Execution<a class="headerlink" href="#image-verification-and-execution" title="Link to this heading">¶</a></h2>
+<p>In both Non-Secure (Flash) and Secure modes, image verification is required.</p>
+<p>Non-Secure Flash mode requires CRC verification of both the image’s header and code.</p>
+<p>In Secure mode:</p>
+<ul class="simple">
+<li><p>First, the image header is decrypted and verified.</p></li>
+<li><p>After the image header is successfully verified, the same process is performed on the image code: the image code is decrypted and verified.</p></li>
+<li><p>After both the header and code of the image have passed verification, the program jumps to the execution function of the corresponding image.</p></li>
+</ul>
+</section>
+<section id="key-rotation">
+<h2 id="key-rotation"><span class="section-number">3.24.5.9. </span>Key Rotation<a class="headerlink" href="#key-rotation" title="Link to this heading">¶</a></h2>
+<p>Refer to <a class="reference internal" href="../../../j6_security/secure_boot/j6_security_secure_boot_introduction_en.html#introduction-to-sbl-secure-boot"><span class="std std-ref">Introduction to SBL Secure Boot</span></a> for the key rotation process used by SBL.</p>
+</section>
+<section id="mcu-boot">
+<h2 id="mcu-boot"><span class="section-number">3.24.5.10. </span>MCU Boot<a class="headerlink" href="#mcu-boot" title="Link to this heading">¶</a></h2>
+<p>MCU Boot consists of two stages: SBL Boot and MCU Boot.</p>
+<p>In Flash download mode, the SBL stage downloads, verifies, and runs the MCU image. The MCU Boot stage downloads, verifies, and runs the SPL image.</p>
+<p>In Serial download mode, the SBL phase downloads and verifies the SPL and MCU images, and then runs the MCU image. The SPL image does not run immediately after loading; instead, it runs during the MCU Boot phase.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In Secure mode, during Flash boot, the MCU image must ensure that the Crypto functions, the IPC used by the crypto functions, and related interrupts are working correctly. Otherwise, the MCU image will fail the verification process when checking the SPL image.</p>
+</div>
+</section>
+<section id="main-boot">
+<h2 id="main-boot"><span class="section-number">3.24.5.11. </span>Main Boot<a class="headerlink" href="#main-boot" title="Link to this heading">¶</a></h2>
+<p>After completing DDR initialization, the SPL image writes a flag to the AON SRAM. The MCU image has a task that continuously monitors this flag. Once the flag is detected as set, DDR-dependent modules (such as PwrId and SCMI) will then initialize.
+When the SPL image finishes running and Main Boot enters the BL31 stage, it checks whether the <cite>ScmiProcess</cite> in the MCU image is already running and sets a maximum wait time of 10 seconds.
+Once <cite>SCMI</cite> initialization is complete and <cite>ScmiProcess</cite> is running, <cite>BL31</cite> continues execution.</p>
+</section>
+<section id="abnormal-reboot-description">
+<h2 id="abnormal-reboot-description"><span class="section-number">3.24.5.12. </span>Abnormal Reboot Description<a class="headerlink" href="#abnormal-reboot-description" title="Link to this heading">¶</a></h2>
+<p>The reasons for abnormal restarts recorded during the MCU Boot phase are uniformly recorded using <cite>SBL Panic</cite>. The abnormal restart procedure is executed in the event of image download or verification failures during the boot process</p>
+<p>Image Download Failure:
+1. Parsed image address is invalid, e.g., using a 32M flash but the address lies between 32M~64M.
+2. Image length is abnormal and exceeds the flash address range.</p>
+<p>Image Verification Failure:
+1. Image file is damaged.
+2. The SRAM storing the image is faulty, for example, the VDSP SRAM storing the SPL image is defective or not properly initialized, leading to SPL image verification failure.
+3. Key replacement caused image verification failure.
+4. The interrupt used by Crypto was disabled, causing calls to the Crypto interface to return a verification failure.</p>
+</section>
+<section id="mcu-boot-recovery-partition-entry-mechanism">
+<h2 id="mcu-boot-recovery-partition-entry-mechanism"><span class="section-number">3.24.5.13. </span>MCU Boot Recovery Partition Entry Mechanism<a class="headerlink" href="#mcu-boot-recovery-partition-entry-mechanism" title="Link to this heading">¶</a></h2>
+<p id="id2">MCU Boot enters the Recovery partition under the following conditions:</p>
+<ol class="arabic simple">
+<li><p>Parse Aon_reg and IVF data; Current Slot is the Recovery partition.</p></li>
+</ol>
+</section>
+<section id="bootrom-boot-count-description">
+<h2 id="bootrom-boot-count-description"><span class="section-number">3.24.5.14. </span>BootROM boot_count Description<a class="headerlink" href="#bootrom-boot-count-description" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple" id="id3">
+<li><p>The BootROM maintains a variable called curr_slot_try_cnt via Aon_reg, which increments each time the BootROM starts and is cleared to 0 when it enters the kernel;</p></li>
+<li><p>BootROM switches slot partitions based on the value of curr_slot_try_cnt.</p></li>
+</ol>
+</section>
+<section id="ivf-update-api-usage-instructions">
+<h2 id="ivf-update-api-usage-instructions"><span class="section-number">3.24.5.15. </span>IVF Update API Usage Instructions<a class="headerlink" href="#ivf-update-api-usage-instructions" title="Link to this heading">¶</a></h2>
+<p>For more information about the API, please refer to: <a class="reference internal" href="mcu_mcalcdd_mcu_boot_api_guide_en.html#loadimage-updateivf"><span class="std std-ref">LoadImage_UpdateIVF</span></a>。</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This interface will call the underlying Flash read and write interface during execution.
+Before calling this function, ensure that the Flash module is correctly initialized. During execution, avoid concurrent execution with other Flash operations to prevent resource conflicts or data anomalies.</p>
+</div>
+<p>API usage examples:</p>
+<p>To avoid concurrent execution of Flash operations, it is recommended to call this API in the <strong>Core0_OsTask_BswBg_10ms</strong> task.
+For specific usage, please refer to the <cite>Boot_UpdateIVF_Test</cite> function implementation, which is located in the following path: mcu/Service/Cmd_Utility/boot_cmd/src/BootIVF_cmd.c</p>
+</section>
+<section id="sbl-board-level-customization-architecture">
+<h2 id="sbl-board-level-customization-architecture"><span class="section-number">3.24.5.16. </span>SBL Board-Level Customization Architecture<a class="headerlink" href="#sbl-board-level-customization-architecture" title="Link to this heading">¶</a></h2>
+<p id="id4">Due to the need for some I/O functions to be configured within the SBL, as well as other board-level customized functional requirements, a board-level customized framework has been implemented within the SBL to provide customers with customized development capabilities.</p>
+<section id="framework-overview">
+<h3 id="framework-overview"><span class="section-number">3.24.5.16.1. </span>Framework Overview<a class="headerlink" href="#framework-overview" title="Link to this heading">¶</a></h3>
+<p>Board customization structure diagram:</p>
+<img alt="../../../_images/Boot_en.png" class="align-center" src="../../../_images/Boot_en.png"/>
+</section>
+<section id="handler-function-interfaces">
+<h3 id="handler-function-interfaces"><span class="section-number">3.24.5.16.2. </span>Handler Function Interfaces<a class="headerlink" href="#handler-function-interfaces" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Handler_General_Init: Perform the initialization of board-level peripheral functions required by SBL, such as I2C, PORT, etc.</p></li>
+<li><p>Handler_Pmic_Init: If you need to initialize the PMIC, implement this callback function. Note: In a software reset scenario, the PMIC WDG may still be running. If you need to perform watchdog feeding operations later, you do not need to reinitialize the PMIC here.</p></li>
+<li><p>Handler_p_Feed: The specific watchdog feeding logic is implemented in this function.</p></li>
+<li><p>Handler_p_CloseDog: The specific dog-disabling logic is implemented in this function.</p></li>
+<li><p>Handler_p_PmicGpio: Configure the PMIC-related GPIOs in this function.</p></li>
+<li><p>Handler_Pmic_Deinit: Implement the PMIC Deinit logic in this function.</p></li>
+<li><p>Handler_General_Deinit: Perform the Deinit operation on the specialized peripheral functions used by SBL to unregister the corresponding resources and prevent them from affecting the normal operation of the subsequent AUTOSAR software.</p></li>
+</ul>
+</section>
+<section id="how-to-use-this-framework">
+<h3 id="how-to-use-this-framework"><span class="section-number">3.24.5.16.3. </span>How to Use This Framework<a class="headerlink" href="#how-to-use-this-framework" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>This section uses the PORT module as an example to introduce how to use this framework for customized development. Unless otherwise specified, all code paths mentioned below are located in the <cite>BootLoader/BoardId/</cite> directory.</p></li>
+<li><p>First, prepare the configuration file <cite>Port_PBcfg.c</cite>, which can be found in the path <cite>Config/&lt;BoardType&gt;/&lt;Variant&gt;/Port/src</cite>.</p></li>
+<li><p>Modify the <cite>Port_PBcfg.c</cite> file; in the Port_McuPinConfigs section, only place the necessary IO configurations.</p></li>
+<li><p>Define <cite>Board_Customer.c</cite> in the <cite>sys/J6X/src</cite> path, and follow the specific coding of other board-level source files.</p></li>
+<li><p>In the <cite>Board_GetType</cite> function of the <cite>Board_main.c</cite> file, the address of a global variable of type <cite>BoardData_Type</cite> is returned based on the read board ID. Here, we assume the global variable name is <cite>Customer_Data</cite>.</p></li>
+<li><p>Calling Handler_General_Init: This function must be called after SBL reads the Board ID. Example code for calling this function is available in <cite>main.c</cite> within the <cite>SBL</cite> source code directory.</p></li>
+<li><p>After the SBL has finished using these peripherals, it must call <cite>Handler_General_Deinit</cite> to unregister the corresponding peripheral resources. Otherwise, unreleased peripheral resources may affect the normal operation of the subsequent AUTOSAR software.</p></li>
+</ul>
+</section>
+</section>
+<section id="automatically-disable-the-watchdog-timer-in-time-consuming-ddr-scenarios">
+<h2 id="automatically-disable-the-watchdog-timer-in-time-consuming-ddr-scenarios"><span class="section-number">3.24.5.17. </span>Automatically disable the watchdog timer in time-consuming DDR scenarios<a class="headerlink" href="#automatically-disable-the-watchdog-timer-in-time-consuming-ddr-scenarios" title="Link to this heading">¶</a></h2>
+<p>In scenarios where the PMIC watchdog is enabled, the DDR initialization during the SBL (Secondary Bootloader) phase can take a long time in some cases, potentially triggering a PMIC watchdog timeout and leading to an abnormal system restart.</p>
+<p>To prevent the PMIC watchdog from being triggered unintentionally, the <cite>Handler_p_CloseDog</cite> function can be implemented and registered based on the <a class="reference internal" href="#id4"><span class="std std-ref">SBL Board-Level Customization Architecture</span></a>.</p>
+<p>Additionally, when compiling SBL, the compilation macro <cite>SBL_PMIC_WDT_ENABLE</cite> must be defined to enable support for PMIC watchdog operations.</p>
+<p>The DDR driver will <strong>automatically disable the watchdog timer</strong> during the following critical time-consuming phases:
+1. DDR initialization during the normal boot process;
+2. DDR eye diagram testing.</p>
+<p>After initialization is complete and the system enters a stable operating phase, the watchdog timer will be re-enabled by the subsequent software stages.</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="mcu_mcalcdd_mcu_boot_downloadflow_en.html" title="3.24.4. MCU Boot Method Description"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.24.4. </span>MCU Boot Method Description </span>
+              </div>
+            </a>
+          
+          
+            <a href="mcu_mcalcdd_mcu_boot_api_guide_en.html" title="3.24.6. API"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.24.6. </span>API </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Mar 24, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

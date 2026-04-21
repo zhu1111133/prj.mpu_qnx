@@ -1,0 +1,231 @@
+.. _header_vdsp_debug:
+
+Debugging Guide
+=======================================================
+
+
+
+Viewing Logs
+-------------------------------------------------------
+
+The logs of VDSP FW are not output to the serial port by default. Users can configure the startup parameters through the command line to choose whether to output logs to the serial port. Configuration command:
+
+.. code:: shell
+
+   # enabled VDSP fw log to uart
+   echo "uartlog.state=1" > /sys/module/hobot_remoteproc/parameters/bootargs
+   # disabled VDSP fw log to uart
+   echo "uartlog.state=0" > /sys/module/hobot_remoteproc/parameters/bootargs
+
+It should be noted that the VDSP FW shares a serial port with other modules, such as BL31 and OP-TEE.
+If the VDSP FW outputs too many logs, it may block the log output of these modules and cause a watchdog.
+
+If there is no available serial port, users can log in to the board via SSH and the hrut_remoteproc_log service will be started by default in the background:
+
+.. code:: shell
+
+   #hrut_remoteproc_log --help can be used to view the parameter meanings and instructions
+   #Default startup command executed at boot for J6X VDSP0, log path: /log/dsp0/message
+   hrut_remoteproc_log -b /sys/class/remoteproc/remoteproc1/log -f /log/dsp0/message -r 2048 -n 200
+
+VDSP FW logs are written into share memory and stored in the file system by the CPU-side log service process. Therefore, users can view the logs in the following paths, but it should be noted that these logs are not real-time.
+
+.. code:: shell
+
+   #J6X VDSP0 log paths:
+   /log/dsp0/message,
+   /log/dsp0/archive/
+   #message is a temporary file that will be written to the archive/ directory when it is full. When the files in that directory reach a certain quantity, they will be compressed and moved to the tar_log/ directory.
+
+
+Viewing Thread Status
+------------------------------------------------------------
+
+You can view the thread status of the VDSP side in the serial port using the following command. It should be noted that the statistics and output of the following data may affect the performance of VDSP.
+
+Usage: First, enable #define THREAD_STACK_CHECK (1) in the code, and then enable stack tracking before the newly started thread, as shown below:
+
+.. code:: shell
+
+   (void)hb_enable_stack_track(dev_thread_stack, sizeof(dev_thread_stack)/sizeof(dev_thread_stack[0]));
+   #J6X VDSP0:
+   echo on > /sys/devices/virtual/misc/vdsp0/vdsp_ctrl/dspthread
+   echo off > /sys/devices/virtual/misc/vdsp0/vdsp_ctrl/dspthread
+
+
+Viewing coredump
+------------------------------------------------------------
+
+The system software initialization related to coredump mainly consists of two parts: exception registration and watchdog enabling.
+
+.. code:: shell
+
+   hb_wdt_on();
+   hb_enable_coredump();
+
+Currently, XOS can handle the following types of exceptions:
+
+.. code:: shell
+
+	/*  EXCCAUSE register values:  */
+	/*  General Exception causes (Bits 3:0 of EXCCAUSE register)  */
+
+	/* No exception */
+	#define EXCCAUSE_NONE                   UINT32_C(0)
+	/* Instruction usage */
+	#define EXCCAUSE_INSTRUCTION            UINT32_C(1)
+	/* Addressing usage */
+	#define EXCCAUSE_ADDRESS                UINT32_C(2)
+	/* External causes */
+	#define EXCCAUSE_EXTERNAL               UINT32_C(3)
+	/* Debug exception */
+	#define EXCCAUSE_DEBUG                  UINT32_C(4)
+	/* Syscall exception */
+	#define EXCCAUSE_SYSCALL                UINT32_C(5)
+	/* Hardware failure */
+	#define EXCCAUSE_HARDWARE               UINT32_C(6)
+	/* Memory management */
+	#define EXCCAUSE_MEMORY                 UINT32_C(7)
+	/* Coprocessor */
+	#define EXCCAUSE_CP_DISABLED            UINT32_C(8)
+	/*  Reserved 9-15  */
+
+Exception handlers should not be registered on V130(Vision_130) for exception reasons 4 (Debug Exception), 5 (SYSCALL Exception), or 8 (Coprocessor Exception), as these are reserved for system use.
+It should be noted that: 9-15 are reserved types and should also be skipped.
+
+Offline debugging method:
+When VDSP encounters a coredump, Acore will write all possible memory spaces (dram0/dram1/reserved ddr) used by VDSP into the specified file system, with the following path: (The V130 does not have iram, ignore it)
+
+.. code:: shell
+
+   #vdsp0
+   /log/coredump/
+
+
+Create a new restore.script.sh script, and set the paths of the memory dump files according to the actual project's storage path. Copy the obtained CPU registers to the corresponding locations in the script, as shown below:
+
+.. code:: shell
+
+
+
+	python import thread_aware_rtos
+	python thread_aware_rtos.k.rtos_support.dump_analysis_mode = True
+	b main
+	run
+
+	restore vdsp0_ddr_1970-01-07-00-31-06.hex binary 0xB2400000
+	restore vdsp0_dram0_1970-01-07-00-31-06.hex binary 0x23000000
+	restore vdsp0_dram1_1970-01-07-00-31-06.hex binary 0x23080000
+
+	set $ar0 = 0xb2432d4e
+	set $ar1 = 0xb246e9a0
+	set $ar2 = 0x2
+	set $ar3 = 0xb246e840
+	set $ar4 = 0x18
+	set $ar5 = 0xb246e97c
+	set $ar6 = 0xb246e9d0
+	set $ar7 = 0xfffffffe
+	set $ar8 = 0xb2432e32
+	set $ar9 = 0xb246e990
+	set $ar10 = 0x47
+	set $ar11 = 0xb246e840
+	set $ar12 = 0x0
+	set $ar13 = 0xb246e858
+	set $ar14 = 0xb246e820
+	set $ar15 = 0x8
+	set $ar16 = 0xb244eb38
+	set $ar17 = 0xb246e6e0
+	set $ar18 = 0x47
+	set $ar19 = 0xb240cbd0
+	set $ar20 = 0xffffffff
+	set $ar21 = 0x0
+	set $ar22 = 0xb244f84c
+	set $ar23 = 0xff
+	set $ar24 = 0x7244a475
+	set $ar25 = 0xb246e9d0
+	set $ar26 = 0xb246ea00
+	set $ar27 = 0x6d3da
+	set $ar28 = 0x100
+	set $ar29 = 0xb246ea40
+	set $ar30 = 0xb244f84c
+	set $ar31 = 0x10
+	set $ps = 0x60020
+	set $windowstart = 0x45
+	set $windowbase = 0x2
+	set $pc = 0xb2432ae7
+
+	python thread_aware_rtos.k.rtos_support.XOS_initialized = True
+
+Open the xt-gdb command line (either using Xplorer or command line mode).
+If the execution environment lacks dependencies, install the dependencies based on the error message. After the preparation is completed, perform the following operations in order:
+
+.. code:: shell
+
+   xt-gdb vdsp0 (Target executable file)
+   (xt-gdb) >> source restore.script.sh
+   ctrl+c //Cancel execution
+   (xt-gdb) >> stepi
+   (xt-gdb) >> info threads  
+   (xt-gdb) >> bt 
+
+The backtrace debugging information will be displayed as follows:
+
+.. code:: shell
+
+	(xt-gdb) bt
+	#0  _RMCDump () at /vdsp/bsp_project/coredump/RegDump.S:90
+	#1  0xf0050192 in Exc_Dump_Regs () at bsp_project/coredump/Exc_Dump_Regs.c:110
+	#2  0xf00502a8 in default_exchandler (frame=0xf3fddf10) at bsp_project/coredump/coredump.c:125
+	#3  0x0808100f in _GeneralException (cause=..., exccause=...) at ./xos_vectors_xea3_v2.S
+	#4  0xf00504b8 in hb_platform_init () at bsp_project/driver/devcontrol/devcontrol.c:152
+	#5  0xf0030306 in main (argc=1, argv=0xf0073704) at main.c:68
+
+
+Stack Usage Check
+------------------------------------------------------------------------------
+
+For details on stack usage, it is recommended to refer to the Xtensa® XOS Reference Manual Reference Manual: <VDSP Installation Path>/xtensa/XtDevTools/downloads/<version>/docs/xos_rm.pdf.
+
+
+
+MPU Configuration
+-------------------------------------------------------
+
+Currently, the deployed MPU serves two main purposes. First, it is used to restrict the range of addresses accessed by VDSP. If the access exceeds the range allowed by the MPU, a coredump error will occur. Second, it can be used to configure the attributes of address segments. For detailed information, please refer to the Xtensa® System Software Reference Manual: <VDSP Installation Path>/xtensa/XtDevTools/downloads/<version>/docs/xos_rm.pdf.
+
+The VDSP address mapping and MPU protection section are shown in the figure below. Accessing an address range protected by the MPU will trigger a coredump error.
+
+.. image:: ./media_en/image_2.png
+   :align: center 
+   :alt:  
+
+The error log is shown in the figure below. The error address is 0x0, indicating access to a prohibited address.
+
+.. image:: ./media_en/image_3.png
+   :align: center 
+   :alt:  
+
+Currently, the VDSP address attribute configuration mainly consists of three parts:
+
+(1) Attribute configuration for the ION space: XTHAL_MEM_WRITEBACK
+
+(2) Attribute configuration for the two share memory regions: XTHAL_MEM_NON_CACHEABLE
+
+(3) Attribute configuration for all other segments except (1) and (2): XTHAL_MEM_WRITEBACK
+
+
+
+Operator Development
+-------------------------------------------------------
+
+For operator development, please refer to the following link: http://j6.doc.oe.hobot.cc/en/guide/ucp/plugin/dsp_develop/dsp_intro.html
+
+Alternatively, refer to: :doc:`VDSP Sample <../sample_doc/platform_samples/sample_doc_platform_samples_vdsp_sample_en>`
+
+
+Cadence Documentation Path
+-----------------------------------------------------------------------------
+
+After installing Xplorer, you can view the downloaded documentation at the following path: <VDSP Installation Path>/xtensa/XtDevTools/downloads/RI-2023.11/docs.
+
+

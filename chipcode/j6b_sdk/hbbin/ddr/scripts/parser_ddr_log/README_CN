@@ -1,0 +1,93 @@
+
+
+# parser_ddr_log.py
+
+该文件是解析脚本的主文件，用于将"raw bin"、"hex log"、"human read log"格式的日志转化为眼图输出。该工具用法如下所示：
+
+```
+usage: parser_ddr_log.py [-h] [--quickboot [QUICKBOOT]] --type {bin,hex,log} file out_path
+
+positional arguments:
+  file                  which file to parser
+  out_path              where store log out
+
+optional arguments:
+  -h, --help            show this help message and exit
+  --quickboot [QUICKBOOT], -q [QUICKBOOT]
+                        Parser quickboot or not
+  --type {bin,hex,log}, -t {bin,hex,log}
+                        Specifies the type of input file;
+                        bin indicates a bin file;
+                        Hex indicates hexadecimal output of the serial port;
+                        log indicates a human-readable log output file.
+```
+
+- "human read log"：用户可以通过配置DDRP的编译选项`CONFIG_TRAIN_MSG_LOG_LEVEL = 2`，并关闭`CONFIG_QUICKBOOT`，使得DDR驱动在训练时打印可以阅读的训练过程日志到串口上；
+
+  用户可以保存这些日志，通过该工具生成训练眼图。
+
+  示例：`./parser_ddr_log.py ./serial_human_read.log ./out -t log`
+
+  生成文件：在命令指定的`./out`路径下，会产生输出物
+
+  - `out_eye/`：该目录保存所有ddrsys的训练眼图
+    - 如果为dual rank，则会分别输出每个rank的训练眼图
+    - 每个rank包含tx和rx，分别为写方向和读方向
+    - 每个tx和rx包含4个byte
+    - 每个byte包含多个lane
+      - 对于TX，有lane 0 - 9这10根线，分别对应DB0 ~ DB7、DMI、rdqs_t；注意这是从PHY的角度去定义的。
+      - 对于RX，有lane 0 - 8这9根线，分别对应DB0 ~ DB7、DMI，也是从PHY角度去定义的。
+
+- "Hex log": 用户可以在设备启动时在acore串口长按'p'键，进入normal boot，训练的日志会以16进制数据的格式打印在acore 串口上；
+
+  用户可以保存这些串口输出，通过该工具得到可以阅读的训练过程日志，并生成训练眼图。
+
+  示例：`./parser_ddr_log.py ./serial_hex.log ./out -t hex`
+
+  生成文件：在命令指定的`./out`路径下，会产生输出物：
+
+  - `out_eye/`：该目录保存所有ddrsys的训练眼图。
+  - `out_human_read.log`：可以阅读的训练过程日志。
+
+- "raw bin"：用户可以在设备启动时在acore串口长按'P'键，进入normal boot，并保存训练眼图到quickboot分区；
+
+  在linux shell下，可以通过`dd if=/dev/block/platform/by-name/quickboot of=/userdata/eye_out.bin`导出训练眼图。
+
+  用户可以通过该工具将该bin格式的数据转化为可以阅读的训练过程日志，并生成训练眼图。
+
+  示例：`./parser_ddr_raw_log.py ./eye_out.bin ./out -t bin`
+
+  生成文件：在命令指定的`./out`路径下，会产生输出物
+
+  - `out_eye/`：该目录保存所有ddrsys的训练眼图。
+  - `out_human_read.log`：可以阅读的训练过程日志。
+  - out_hex.log：raw bin格式转化生成的hex log格式日志。
+
+# parser_raw_bin
+
+该工具用于将"raw bin"格式转化为"hex log"格式的日志，该工具会被`parser_ddr_log.py`调用。
+
+该工具单独的使用方法为：
+
+```
+./parser_raw_bin ./eye_out.bin > hex_log.log
+```
+
+该工具的源码为同级目录下的`parser_raw_bin.c`文件，Makefile也存放在同级目录下，用户可以自行通过Makefile，生成环境中可以运行的可执行文件。
+
+
+
+# draw_diag_train.py
+
+
+
+该工具用于解析"human readable"的日志，并生成眼图。该工具会被`parser_ddr_log.py`调用。
+
+该工具单独的使用方法为：
+
+```
+./draw_diag_train.py -i human_readable.log -o out
+```
+
+
+

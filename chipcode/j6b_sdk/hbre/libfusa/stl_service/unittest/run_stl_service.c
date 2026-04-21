@@ -1,0 +1,43 @@
+//SPDX-License-Identifier: LicenseRef-HorizonRoboticsProprietary
+/*
+ * Horizon Robotics
+ *
+ *  Copyright (C) 2020 Horizon Robotics Inc.
+ *  All rights reserved.
+ *  Author: zhe01.zhang<zhe01.zhang@horizon.cc>
+ *
+ * SPDX-License-Identifier: LicenseRef-HorizonRobotics-Proprietary
+ */
+#include <stdio.h>
+#include <stdint.h>
+#include <signal.h>
+#include <errno.h>
+#include "stl_service.h"
+
+static void stop_stl_service(int32_t signo)
+{
+    stl_service_deinit();
+}
+
+//coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
+int main(void)
+{
+    int32_t ret;
+
+    ret = stl_service_init();
+    if (0 != ret) {
+        pr_err("stl_service_init error\n");
+        return -1;
+    }
+    ret = stl_service_exec();
+    if (0 != ret) {
+        pr_err("stl_service_exec error\n");
+        return -2;
+    }
+    //coverity[misra_c_2012_rule_22_8_violation:SUPPRESS], ## violation reason SYSSW_V_22.8_01
+    //coverity[misra_c_2012_directive_4_7_violation:SUPPRESS], ## violation reason SYSSW_V_4.7_01
+    signal(SIGINT, stop_stl_service);
+    while (1) {
+        sleep(10);
+    }
+}

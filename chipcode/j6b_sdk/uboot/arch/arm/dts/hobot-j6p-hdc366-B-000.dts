@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Horizon Robotics J6P Virt Platform device tree
+ *
+ * Copyright (C) 2023 Horizon Robotics Co,.Ltd.
+ */
+
+#include "hobot-j6p-soc.dtsi"
+
+/ {
+	model = "Horizon AI Technologies, Inc. HOBOT Saturnv hdc366_B v0.00";
+	compatible = "hobot,j6p-hdc366-B-000";
+};
+
+&hsis0 {
+	hsi-mode = <2>;
+	refclk-mode = <1>;
+};
+
+&eth2 {
+	status = "okay";
+};

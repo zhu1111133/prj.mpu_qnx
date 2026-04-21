@@ -1,0 +1,124 @@
+J6X Acore Board ID Modification and Adaptation
+======================================================
+
+Acore U-Boot Modification Adaptation
+----------------------------------------------
+
+- File path: ``uboot/arch/arm/dts/Makefile``
+
+- Function description: Add a new set of U-Boot DTS files for the board and include the corresponding U-Boot DTB in the build system.
+
+- Add the following explanation: A new set of U-Boot DTS files should be added under the `uboot/arch/arm/dts/` folder, and the corresponding DTB compilation has been included in the Makefile.
+
+  ```
+  dtb-$(CONFIG_HOBOT_J6B) += hobot-j6b-evm.dtb
+      ......
+  ```
+
+
+
+- File path: `uboot/configs/hobot_j6b_defconfig`
+
+- Function description: Add the corresponding U-Boot DTB to the `CONFIG_OF_LIST`.
+
+- Add the following explanation: A new set of U-Boot DTBs has been added to the `CONFIG_OF_LIST` (Note: The current OF list supports a maximum of 10 DTBs, so please reuse existing ones whenever possible. If reuse is not feasible, remove any unused DTBs from the list).
+
+  ```
+  CONFIG_OF_LIST="hobot-j6b-evm"
+  ```
+
+
+
+- File path:  ``uboot/arch/arm/dts/hobot-j6b-boardcfg.dtsi``
+
+- Function description: Add the corresponding boardid and the boot configuration for the main domain.
+
+- Add the following explanation: Add a new set of boardids and boot configurations for the main domain.
+
+For example(the following is for reference only):
+
+  ```
+   / {
+          board_cfg {
+          u-boot,dm-spl;
+          #address-cells = <2>;
+          #size-cells = <2>;
+          j6b_evm_1_0 {
+              u-boot,dm-spl;
+              boardid = <0x0000007>;            /* adc0 adc1 adc2 adc4 adc5 adc6 adc7 */
+              soc_name = "J6B";                 /* soc name: no more than 7 characters */
+              hw_name = "EVM_ONEBOX";           /* hw_name: board hardware name. no more than 15 characters */
+              version = "V1.0";                 /* version: board version. no more than 15 characters */
+              fdt_feat = "hobot-j6b-evm";    /* fdt_feat: the selected U-Boot dtb. no more than 31 characters */
+              pxe_label = "j6b-evm-onebox-kernel";  /* pxe_label: the kernel boot label in extlinux conf. no more than 31 characters */
+              bootsrc = "emmc";             /* bootsrc: support <strappin> <emmc>. no more than 15 characters */
+          };
+  ```
+
+
+
+Acore Build System Modification Adaptation
+------------------------------------------------------------
+
+- File path:  ``device/horizon/j6/extlinux/extlinux.conf``
+
+- Function description: Based on U-Boot, determine the board type using the boardid, select the corresponding label, and obtain the kernel boot-related parameter configurations.
+
+- Add a description: Add a new label corresponding to the boardid and provide the kernel boot-related parameter configurations.
+
+For example(the following is for reference only):
+
+  ```
+  label j6b-evm-onebox-kernel
+          kernel /ifs-hobot-j6b.bin
+          fdt /hobot/hobot-j6b-evm-onebox.dtb
+  ```
+
+
+
+QNX DTS Modification Adaptation
+--------------------------------------------
+
+- File path:  ``hbbin/qnxdts``
+
+- Function description: Based on the boardid to determine the board type and obtain the kernel boot-related parameters, provide the corresponding DTS file with the appropriate name.
+
+- Add a description: Add a new DTS file corresponding to the DTB name in j6b_extqnx, and add the compilation command for the new DTS in the build.sh.
+
+For example(the following is for reference only):
+
+  ```
+  build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-evm-onebox.dts
+  ```
+
+Acore Build System Adds MCU Image
+---------------------------------------------
+
+- File Path: ``hbbin/mcubin/j6b_mcubin.json``
+- Function Description: The Build system packages the corresponding MCU image based on the JSON file.
+- Addition Description: Add the corresponding MCU image.
+
+For example(the following is for reference only):
+
+		[
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_EVM_ONEBOX_V1.0.bin:5656k:J6B_EVM_ONEBOX_V1.0",
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_EVM_ONEBOX_V2.0.bin:5656k:J6B_EVM_ONEBOX_V2.0",
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_EVM_PLUS_V1.0.bin:5656k:J6B_EVM_PLUS_V1.0",
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_EVM_PLUS_V2.0.bin:5656k:J6B_EVM_PLUS_V2.0",
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_LEMON_V1.0.bin:5656k:J6B_LEMON_V1.0"
+    ]
+
+
+- File Path: ``hbbin/mcubin/j6b_mcubin_r.json``
+- Function Description: The Build system packages the corresponding MCU image based on the JSON file to generate the Recovery image.
+- Addition Description: Add the corresponding MCU image.
+
+For example(the following is for reference only):
+
+    [
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_EVM_ONEBOX_V1.0.bin:5656k:J6B_EVM_ONEBOX_V1.0",
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_EVM_ONEBOX_V2.0.bin:5656k:J6B_EVM_ONEBOX_V2.0",
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_EVM_PLUS_V1.0.bin:5656k:J6B_EVM_PLUS_V1.0",
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_EVM_PLUS_V2.0.bin:5656k:J6B_EVM_PLUS_V2.0",
+    	"${TARGET_DEPLOY_DIR}/mcu/J6_MCU_ALL/J6B_MCU_LEMON_V1.0.bin:5656k:J6B_LEMON_V1.0"
+    ]

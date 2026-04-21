@@ -1,0 +1,354 @@
+IPC Sample
+================================================================================
+
+Overview
+------------------------------------------------------------
+
+This IPC Sample implements IPC (inter-process communication) between Acore and MCU, demonstrating the use of multiple IPC instances, channels, and threads.
+
+Software Architecture Description
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+IPC Sample Software Architecture Between Acore and MCU
+
+.. image:: ./media_en/ipc_sample/sampleframeware_qnx.png
+   :align: center
+   :alt: 
+
+In the sample software architecture diagram, Acore uses the libipcfhal interface for data transmission and reception, with the underlying layer based on the IPCF driver. The MCU directly uses the IPCF interface for transmission and reception. Since Acore has multiple IPC interfaces, they are distinguished as IPCFHAL, RPMSG, and IPCF, whereas the MCU has only one IPC interface, so IPCF is uniformly referred to as IPC in the MCU documentation.
+
+Hardware Data Flow Description
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Shared Memory Data Flow and Interrupt Signal Flow in the Sample
+
+.. image:: ./media_en/ipc_sample/sampledataflow.png
+   :align: center
+   :alt: 
+
+In the sample, Acore and MCU exchange data via shared memory and use mailbox interrupts to notify each other.
+
+Code Location and Directory Structure
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Acore-side Sample Code Location and Directory Structure
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Code Path
+
+.. code:: bash
+
+	#Sample source code path
+	test/samples/platform_samples/source/S83_Sample/S83E02_Communication/ipc_sample/
+
+	#Sample output path
+	#Board-side configuration file path
+	/app/sample/S83_Sample/S83E02_Communication/ipc_sample/testsuite/ipcfhal_sample_config.json
+
+	#Board-side executable file path
+	/app/sample/S83_Sample/S83E02_Communication/ipc_sample/bin/libipcf_hal_sample
+
+Directory Structure
+
+.. code:: bash
+
+	#Source directory structure (excluding compilation framework files such as Makefile, Kconfig, etc.)
+	./
+	└── src
+		├── ipcfhal_sample_config.json #Sample configuration file
+		├── libipcfhal_sample.cpp #Sample source code
+
+MCU-side Sample Code Location and Directory Structure
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Code Path
+
+.. code:: bash
+
+	#Sample source code directory
+	mcu/samples/Ipc/Ipc_Sample
+
+
+
+
+Directory Structure
+
+.. code:: bash
+
+	#Source Code Directory Structure
+	.
+	├── Ipc_Sample
+	├── ├── Ipc_Sample_J6X.c #Sample source code file
+	├── └── Ipc_Sample.h #Sample source code header file
+	└── SConscript #Sample compilation file
+
+	#Configuration File Directory Structure
+	.
+	├── inc
+	├── ├── Ipc_Cfg.h #Sample configuration header file
+	├── └── Ipc_PrivateCfg.h #Sample configuration header file
+	├── SConscript #Sample compilation file
+	└── src
+		├── Ipc_Cfg.c #Sample configuration source file
+		└── Ipc_PrivateCfg.c #Sample configuration source file
+
+
+API Flow Description
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+API Sample Operation Flowchart Between Acore and MCU (IRQ Mode)
+
+.. image:: ./media_en/ipc_sample/sampleirqapij6b.png
+   :align: center
+   :alt: 
+
+API Sample Operation Flowchart Between Acore and MCU (POLL Mode)
+
+.. image:: ./media_en/ipc_sample/samplepollapij6b.png
+   :align: center
+   :alt: 
+
+After the Acore Sample completes the initialization of libipcfhal, it creates 4 sending threads and 4 receiving threads. Once the MCU receives the first frame, bidirectional communication with the Acore begins. For the MCU polling mode, the Sample uses instance7channel0 and instance7channel1 for bidirectional communication. For the MCU interrupt mode, instance8channel0 and instance8channel1 are used for bidirectional communication. By default, the Sample sends single packets of 1024 bytes at a 10 ms interval, and the Sample runs for 10 seconds.
+
+Compilation
+------------------------------------------------------------
+
+Compilation Environment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The Acore-side Sample compilation environment uses the build tools provided in the SDK. Please refer to: :ref:`Build Environment Setup <Build Environment Setup>`.
+
+The MCU-side compilation environment uses the greenhills tool.
+
+Compilation Instructions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Acore-side Compilation Commands
+
+.. code:: bash
+
+	#Compilation command. The lunch number can be selected according to the actual scenario
+	make lunch
+	1
+	source envsetup.sh
+	bdm libipcfhal-sample
+
+MCU-side Compilation Commands
+
+.. code:: bash
+
+
+
+	#The Sample's operation depends on the specific OS scheduling. Please adapt the Sample to your OS environment according to your OS deployment before compiling and running.
+	#When integrating the sample cases, place Ipc_SampleTestInit in the initialization section, Ipc_SampleSend in the 10ms task, and Ipc_SamplePoll in the 1ms task.
+	#The current compilation method used by Horizon is:
+	python build_autosar.py product evm onebox j6b
+
+
+
+Running Instructions
+--------------------------------------------------------
+
+Supported Platforms
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+
+J6B Evm
+
+
+Hardware Environment Setup
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+NA
+
+Running Guide
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. code:: bash
+
+	/app/sample/S83_Sample/S83E02_Communication/ipc_sample/bin/libipcf_hal_sample
+
+Running Parameter Description
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+NA
+
+Running Result Description
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Acore serial log during Sample operation
+
+.. code:: bash
+
+	root@hobot:~# /app/sample/S83_Sample/S83E02_Communication/ipc_sample/bin/libipcf_hal_sample
+	[INFO][hb_ipcf_hal.cpp:282] [channel] cpu2mcu_ins7ch0 [ins] 7 [id] 0 init success.
+	[INFO][hb_ipcf_hal.cpp:333] [channel] cpu2mcu_ins7ch0 [ins] 7 [id] 0 config success.
+	[INFO][hb_ipcf_hal.cpp:282] [channel] cpu2mcu_ins7ch1 [ins] 7 [id] 1 init success.
+	[INFO][hb_ipcf_hal.cpp:333] [channel] cpu2mcu_ins7ch1 [ins] 7 [id] 1 config success.
+	[INFO][hb_ipcf_hal.cpp:282] [channel] cpu2mcu_ins8ch0 [ins] 8 [id] 0 init success.
+	[INFO][hb_ipcf_hal.cpp:333] [channel] cpu2mcu_ins8ch0 [ins] 8 [id] 0 config success.
+	[INFO][hb_ipcf_hal.cpp:282] [channel] cpu2mcu_ins8ch1 [ins] 8 [id] 1 init success.
+	[INFO][hb_ipcf_hal.cpp:333] [channel] cpu2mcu_ins8ch1 [ins] 8 [id] 1 config success.
+		Ins[7]Ch[0]     TxCnt[100]TxFailCnt[0]  -------
+		Ins[8]Ch[0]     TxCnt[100]TxFailCnt[0]  -------
+		Ins[7]Ch[1]     TxCnt[100]TxFailCnt[0]  -------
+		Ins[8]Ch[1]     TxCnt[100]TxFailCnt[0]  -------
+		Ins[7]Ch[0]                             ------- RxCnt[100]RxRollCnt[100]
+		Ins[8]Ch[0]                             ------- RxCnt[100]RxRollCnt[100]
+		Ins[7]Ch[1]                             ------- RxCnt[100]RxRollCnt[100]
+		Ins[8]Ch[1]                             ------- RxCnt[100]RxRollCnt[100]
+		Ins[7]Ch[0]     TxCnt[200]TxFailCnt[0]  -------
+		Ins[8]Ch[0]     TxCnt[200]TxFailCnt[0]  -------
+		Ins[8]Ch[1]     TxCnt[200]TxFailCnt[0]  -------
+		Ins[7]Ch[1]     TxCnt[200]TxFailCnt[0]  -------
+		Ins[7]Ch[0]                             ------- RxCnt[200]RxRollCnt[200]
+		Ins[8]Ch[1]                             ------- RxCnt[200]RxRollCnt[200]
+		Ins[8]Ch[0]                             ------- RxCnt[200]RxRollCnt[200]
+		Ins[7]Ch[1]                             ------- RxCnt[200]RxRollCnt[200]
+		Ins[7]Ch[0]     TxCnt[300]TxFailCnt[0]  -------
+		Ins[8]Ch[0]     TxCnt[300]TxFailCnt[0]  -------
+		Ins[8]Ch[1]     TxCnt[300]TxFailCnt[0]  -------
+		Ins[7]Ch[1]     TxCnt[300]TxFailCnt[0]  -------
+		Ins[7]Ch[0]                             ------- RxCnt[300]RxRollCnt[300]
+		Ins[8]Ch[0]                             ------- RxCnt[300]RxRollCnt[300]
+		Ins[7]Ch[1]                             ------- RxCnt[300]RxRollCnt[300]
+		Ins[8]Ch[1]                             ------- RxCnt[300]RxRollCnt[300]
+		Ins[7]Ch[0]     TxCnt[400]TxFailCnt[0]  -------
+		Ins[8]Ch[0]     TxCnt[400]TxFailCnt[0]  -------
+		Ins[8]Ch[1]     TxCnt[400]TxFailCnt[0]  -------
+		Ins[7]Ch[1]     TxCnt[400]TxFailCnt[0]  -------
+		Ins[7]Ch[0]                             ------- RxCnt[400]RxRollCnt[400]
+		Ins[7]Ch[1]                             ------- RxCnt[400]RxRollCnt[400]
+		Ins[8]Ch[0]                             ------- RxCnt[400]RxRollCnt[400]
+		Ins[8]Ch[1]                             ------- RxCnt[400]RxRollCnt[400]
+		Ins[7]Ch[0]     TxCnt[500]TxFailCnt[0]  -------
+		Ins[8]Ch[0]     TxCnt[500]TxFailCnt[0]  -------
+		Ins[8]Ch[1]     TxCnt[500]TxFailCnt[0]  -------
+		Ins[7]Ch[1]     TxCnt[500]TxFailCnt[0]  -------
+		Ins[7]Ch[0]                             ------- RxCnt[500]RxRollCnt[500]
+		Ins[8]Ch[0]                             ------- RxCnt[500]RxRollCnt[500]
+		Ins[8]Ch[1]                             ------- RxCnt[500]RxRollCnt[500]
+		Ins[7]Ch[1]                             ------- RxCnt[500]RxRollCnt[500]
+		Ins[7]Ch[0]     TxCnt[600]TxFailCnt[0]  -------
+		Ins[8]Ch[0]     TxCnt[600]TxFailCnt[0]  -------
+		Ins[8]Ch[1]     TxCnt[600]TxFailCnt[0]  -------
+		Ins[7]Ch[1]     TxCnt[600]TxFailCnt[0]  -------
+		Ins[7]Ch[0]                             ------- RxCnt[600]RxRollCnt[600]
+		Ins[8]Ch[0]                             ------- RxCnt[600]RxRollCnt[600]
+		Ins[7]Ch[1]                             ------- RxCnt[600]RxRollCnt[600]
+		Ins[8]Ch[1]                             ------- RxCnt[600]RxRollCnt[600]
+		Ins[7]Ch[0]     TxCnt[700]TxFailCnt[0]  -------
+		Ins[8]Ch[0]     TxCnt[700]TxFailCnt[0]  -------
+		Ins[8]Ch[1]     TxCnt[700]TxFailCnt[0]  -------
+		Ins[7]Ch[1]     TxCnt[700]TxFailCnt[0]  -------
+		Ins[7]Ch[0]                             ------- RxCnt[700]RxRollCnt[700]
+		Ins[8]Ch[0]                             ------- RxCnt[700]RxRollCnt[700]
+		Ins[7]Ch[1]                             ------- RxCnt[700]RxRollCnt[700]
+		Ins[8]Ch[1]                             ------- RxCnt[700]RxRollCnt[700]
+		Ins[7]Ch[0]     TxCnt[800]TxFailCnt[0]  -------
+		Ins[8]Ch[0]     TxCnt[800]TxFailCnt[0]  -------
+		Ins[8]Ch[1]     TxCnt[800]TxFailCnt[0]  -------
+		Ins[7]Ch[1]     TxCnt[800]TxFailCnt[0]  -------
+		Ins[7]Ch[0]                             ------- RxCnt[800]RxRollCnt[800]
+		Ins[8]Ch[0]                             ------- RxCnt[800]RxRollCnt[800]
+		Ins[7]Ch[1]                             ------- RxCnt[800]RxRollCnt[800]
+		Ins[8]Ch[1]                             ------- RxCnt[800]RxRollCnt[800]
+		Ins[7]Ch[0]     TxCnt[900]TxFailCnt[0]  -------
+		Ins[8]Ch[0]     TxCnt[900]TxFailCnt[0]  -------
+		Ins[8]Ch[1]     TxCnt[900]TxFailCnt[0]  -------
+		Ins[7]Ch[1]     TxCnt[900]TxFailCnt[0]  -------
+		Ins[7]Ch[0]                             ------- RxCnt[900]RxRollCnt[900]
+		Ins[8]Ch[0]                             ------- RxCnt[900]RxRollCnt[900]
+		Ins[7]Ch[1]                             ------- RxCnt[900]RxRollCnt[900]
+		Ins[8]Ch[1]                             ------- RxCnt[900]RxRollCnt[900]
+	[SampleEnd]Ins[7]Ch[0]TxCnt[994]TxFailCnt[0]
+	[SampleEnd]Ins[7]Ch[0]RxCnt[995]RxRollCnt[995]
+	[INFO][hb_ipcf_hal.cpp:549] [channel] cpu2mcu_ins7ch0 [ins] 7 [id] 0 deinit success.
+	[SampleEnd]Ins[7]Ch[1]TxCnt[995]TxFailCnt[0]
+	[SampleEnd]Ins[7]Ch[1]RxCnt[996]RxRollCnt[996]
+	[INFO][hb_ipcf_hal.cpp:549] [channel] cpu2mcu_ins7ch1 [ins] 7 [id] 1 deinit success.
+	[SampleEnd]Ins[8]Ch[0]TxCnt[996]TxFailCnt[0]
+	[SampleEnd]Ins[8]Ch[0]RxCnt[997]RxRollCnt[997]
+	[INFO][hb_ipcf_hal.cpp:549] [channel] cpu2mcu_ins8ch0 [ins] 8 [id] 0 deinit success.
+	[SampleEnd]Ins[8]Ch[1]TxCnt[997]TxFailCnt[0]
+	[SampleEnd]Ins[8]Ch[1]RxCnt[998]RxRollCnt[998]
+	[INFO][hb_ipcf_hal.cpp:549] [channel] cpu2mcu_ins8ch1 [ins] 8 [id] 1 deinit success.
+	[ipc-sample] ipc sample running success
+
+Program Output Description
+
+The output log consists of three parts: channel initialization logs, channel send/receive count logs, and channel deinitialization logs. Among these, the send/receive count logs display the counts of the Acore sending threads and receiving threads. Each time the Sample program runs, the send and receive counts start from 1.
+
+Notes
+~~~~~~~~~~~~~~~~~~~
+
+-  This Sample uses instance7 and instance8 only. Other instances are not supported.
+-  After updating the MCU and Acore images, if the network is functioning properly, you can mount the app partition using the mount command.
+-  If the network is not functioning properly, you can flash the app partition to the board using the released image, then update the MCU Sample image to begin testing.
+-  If the network is not functioning properly, you can use serial port transfer via the sz and rz commands, to replace the executable file or JSON configuration file of Acore's Sample.
+-  If the Acore Sample executable file does not have execution permissions, you can use the chmod command to modify the file permissions.
+-  The JSON configuration file and executable file of the Acore Sample must be placed in the default paths. 
+-  This Sample supports only instance7channel0, instance7channel1, instance8channel0, and instance8channel1 in the configuration files. To add more channels, you must modify the configuration files on both the Acore and MCU sides.
+
+More
+------------------------------
+
+Channel Configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+JSON File Channel Configuration
+
+.. code:: bash
+
+	{
+		"log_level": 0, #Log level, can be omitted
+		"config_num": 4, #Number of configured channels
+		"config_num_max":256, #Maximum number of configurable channels
+		"config_0": { #Channel configuration
+			"name": "cpu2mcu_ins7ch0", #Channel name
+			"instance": 7, #Instance ID
+			"channel": 0, #Channel ID
+			"pkg_size_max": 4096, #Maximum sending packet size in bytes, recommended to be less than or equal to 4096 Bytes
+			"fifo_size": 64000, #FIFO buffer size, based on required buffer count
+			"fifo_type": 0, #FIFO buffer type, only supports 0
+			"ipcf_dev_path":"/dev/ipcdrv", #Character device driver, only supports /dev/ipcdrv
+			"ipcf_dev_name":"ipcdrv" #Character device driver name, only supports ipcdrv
+		},
+		"config_1": {
+			"name": "cpu2mcu_ins7ch1",
+			"instance": 7,
+			"channel": 1,
+			"pkg_size_max": 4096,
+			"fifo_size": 64000,
+			"fifo_type": 0,
+			"ipcf_dev_path":"/dev/ipcdrv",
+			"ipcf_dev_name":"ipcdrv"
+		},
+		"config_2": {
+			"name": "cpu2mcu_ins8ch0",
+			"instance": 8,
+			"channel": 0,
+			"pkg_size_max": 4096,
+			"fifo_size": 64000,
+			"fifo_type": 0,
+			"ipcf_dev_path":"/dev/ipcdrv",
+			"ipcf_dev_name":"ipcdrv"
+		},
+		"config_3": {
+			"name": "cpu2mcu_ins8ch1",
+			"instance": 8,
+			"channel": 1,
+			"pkg_size_max": 4096,
+			"fifo_size": 64000,
+			"fifo_type": 0,
+			"ipcf_dev_path":"/dev/ipcdrv",
+			"ipcf_dev_name":"ipcdrv"
+		}
+	}
+
+
+Adding Channels
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+You can increase the number of channels (config_num) in the JSON file and add the channel information. However, this Sample does not support adding channels. To add channels, you need to modify the configuration files on both the Acore and MCU sides.

@@ -1,0 +1,20 @@
+# SPDX-License-Identifier: GPL-2.0-only
+
+comment "Hobot bootloader_log Drivers"
+
+menu "bootloader_log"
+
+config HB_PKG_BOOTLOADER_LOG
+	depends on HB_COMP_HARDWARE
+	select HB_PKG_LIBOF
+	select HB_PKG_LIBMISCFS
+	bool "Build bootloader_log drivers"
+	default y
+
+config HB_PKG_BOOTLOADER_LOG_PATH
+	depends on HB_PKG_BOOTLOADER_LOG
+	string "Path to bootloader_log source"
+	default "hardware/basesys-qnx/bootloader_log"
+
+
+endmenu

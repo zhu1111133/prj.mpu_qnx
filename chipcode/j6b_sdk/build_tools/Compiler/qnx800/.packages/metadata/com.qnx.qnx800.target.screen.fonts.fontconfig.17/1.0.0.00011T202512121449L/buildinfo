@@ -1,0 +1,7 @@
+JOB_NAME=graphics_fontconfig_be-800
+BUILD_NUMBER=11
+GIT_URL=git@gitlab.rim.net:qnx/products/graphics/fontconfig.git
+GIT_BRANCH=origin/qnx-main
+GIT_COMMIT=4f8d4f0b94f2ce97fc10de3f6cdfeabe9fbd3ecf
+CODE_LOCATION=git@gitlab.rim.net:qnx/products/graphics/fontconfig.git
+CODE_REVISION=4f8d4f0b94f2ce97fc10de3f6cdfeabe9fbd3ecf

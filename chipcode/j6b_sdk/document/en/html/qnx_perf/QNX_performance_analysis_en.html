@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1. QNX Performance Analysis Methods</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../_static/doctools.js?v=888ff710"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../_static/js/custom.js?v=41abb715"></script>
+    <script src="../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="2. QNX and Linux Performance Differences and Optimization Recommendations" href="QNX_performance_vs_linux_en.html" />
+    <link rel="prev" title="J6X QNX Performance Optimization Guide" href="index.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#qnx_perf/QNX_performance_analysis_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 1. QNX Performance Analysis Methods </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link">J6X QNX Performance Optimization Guide</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1. QNX Performance Analysis Methods </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1. QNX Performance Analysis Methods</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#qnx-perf-qnx-performance-analysis-en--page-root" class="md-nav__link">1. QNX Performance Analysis Methods</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#common-commands" class="md-nav__link">1.1. Common Commands</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#top" class="md-nav__link">1.1.1. top</a>
+        </li>
+        <li class="md-nav__item"><a href="#hogs" class="md-nav__link">1.1.2. hogs</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#qnx-trace-capture-method" class="md-nav__link">1.2. QNX Trace Capture Method</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#capturing-trace-with-tracelogger" class="md-nav__link">1.2.1. Capturing Trace with tracelogger</a>
+        </li>
+        <li class="md-nav__item"><a href="#capturing-trace-events-via-trace-api" class="md-nav__link">1.2.2. Capturing Trace Events via Trace API</a>
+        </li>
+        <li class="md-nav__item"><a href="#ide-trace-analysis-method" class="md-nav__link">1.2.3. IDE Trace Analysis Method</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#qnx-profiling-methods" class="md-nav__link">1.3. QNX Profiling Methods</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#offline-profiling" class="md-nav__link">1.3.1. Offline Profiling</a>
+        </li>
+        <li class="md-nav__item"><a href="#online-profiling" class="md-nav__link">1.3.2. Online Profiling</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#cluster-and-core-binding-methods" class="md-nav__link">1.4. Cluster and Core Binding Methods</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#qnx8-cluster-mechanism" class="md-nav__link">1.4.1. QNX8 Cluster Mechanism</a>
+        </li>
+        <li class="md-nav__item"><a href="#in-code-core-binding" class="md-nav__link">1.4.2. In-Code Core Binding</a>
+        </li>
+        <li class="md-nav__item"><a href="#command-line-core-binding" class="md-nav__link">1.4.3. Command-Line Core Binding</a>
+        </li>
+        <li class="md-nav__item"><a href="#viewing-method" class="md-nav__link">1.4.4. Viewing Method</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#other-analysis-methods" class="md-nav__link">1.5. Other Analysis Methods</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ide-system-monitoring" class="md-nav__link">1.5.1. IDE System Monitoring</a>
+        </li>
+        <li class="md-nav__item"><a href="#valgrind" class="md-nav__link">1.5.2. Valgrind</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#common-commands" class="md-nav__link">1.1. Common Commands</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#top" class="md-nav__link">1.1.1. top</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#hogs" class="md-nav__link">1.1.2. hogs</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#qnx-trace-capture-method" class="md-nav__link">1.2. QNX Trace Capture Method</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#capturing-trace-with-tracelogger" class="md-nav__link">1.2.1. Capturing Trace with tracelogger</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#capturing-trace-events-via-trace-api" class="md-nav__link">1.2.2. Capturing Trace Events via Trace API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#ide-trace-analysis-method" class="md-nav__link">1.2.3. IDE Trace Analysis Method</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#qnx-profiling-methods" class="md-nav__link">1.3. QNX Profiling Methods</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#offline-profiling" class="md-nav__link">1.3.1. Offline Profiling</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#online-profiling" class="md-nav__link">1.3.2. Online Profiling</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#cluster-and-core-binding-methods" class="md-nav__link">1.4. Cluster and Core Binding Methods</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#qnx8-cluster-mechanism" class="md-nav__link">1.4.1. QNX8 Cluster Mechanism</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#in-code-core-binding" class="md-nav__link">1.4.2. In-Code Core Binding</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#command-line-core-binding" class="md-nav__link">1.4.3. Command-Line Core Binding</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#viewing-method" class="md-nav__link">1.4.4. Viewing Method</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#other-analysis-methods" class="md-nav__link">1.5. Other Analysis Methods</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#ide-system-monitoring" class="md-nav__link">1.5.1. IDE System Monitoring</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#valgrind" class="md-nav__link">1.5.2. Valgrind</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="QNX_performance_vs_linux_en.html" class="md-nav__link">2. QNX and Linux Performance Differences and Optimization Recommendations</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#qnx-perf-qnx-performance-analysis-en--page-root" class="md-nav__link">1. QNX Performance Analysis Methods</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#common-commands" class="md-nav__link">1.1. Common Commands</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#top" class="md-nav__link">1.1.1. top</a>
+        </li>
+        <li class="md-nav__item"><a href="#hogs" class="md-nav__link">1.1.2. hogs</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#qnx-trace-capture-method" class="md-nav__link">1.2. QNX Trace Capture Method</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#capturing-trace-with-tracelogger" class="md-nav__link">1.2.1. Capturing Trace with tracelogger</a>
+        </li>
+        <li class="md-nav__item"><a href="#capturing-trace-events-via-trace-api" class="md-nav__link">1.2.2. Capturing Trace Events via Trace API</a>
+        </li>
+        <li class="md-nav__item"><a href="#ide-trace-analysis-method" class="md-nav__link">1.2.3. IDE Trace Analysis Method</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#qnx-profiling-methods" class="md-nav__link">1.3. QNX Profiling Methods</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#offline-profiling" class="md-nav__link">1.3.1. Offline Profiling</a>
+        </li>
+        <li class="md-nav__item"><a href="#online-profiling" class="md-nav__link">1.3.2. Online Profiling</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#cluster-and-core-binding-methods" class="md-nav__link">1.4. Cluster and Core Binding Methods</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#qnx8-cluster-mechanism" class="md-nav__link">1.4.1. QNX8 Cluster Mechanism</a>
+        </li>
+        <li class="md-nav__item"><a href="#in-code-core-binding" class="md-nav__link">1.4.2. In-Code Core Binding</a>
+        </li>
+        <li class="md-nav__item"><a href="#command-line-core-binding" class="md-nav__link">1.4.3. Command-Line Core Binding</a>
+        </li>
+        <li class="md-nav__item"><a href="#viewing-method" class="md-nav__link">1.4.4. Viewing Method</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#other-analysis-methods" class="md-nav__link">1.5. Other Analysis Methods</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#ide-system-monitoring" class="md-nav__link">1.5.1. IDE System Monitoring</a>
+        </li>
+        <li class="md-nav__item"><a href="#valgrind" class="md-nav__link">1.5.2. Valgrind</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="qnx-performance-analysis-methods">
+<h1 id="qnx-perf-qnx-performance-analysis-en--page-root"><span class="section-number">1. </span>QNX Performance Analysis Methods<a class="headerlink" href="#qnx-perf-qnx-performance-analysis-en--page-root" title="Link to this heading">¶</a></h1>
+<p>The official QNX documentation provides a comprehensive explanation of performance analysis methods. Please refer to the following two paths for details on various performance analysis techniques.</p>
+<p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/index.html">Home</a> | <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/about.html">QNX
+Momentics IDE User’s
+Guide</a>
+| <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/analyze_sys_behavior.html">Analyzing System
+Behavior</a></p>
+<p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/index.html">Home</a> | <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/about.html">QNX
+Momentics IDE User’s
+Guide</a>
+| <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/analyze_performance.html">Analyzing
+Performance</a></p>
+<p>This document lists some commonly used analysis methods to help software engineers quickly get started.</p>
+<section id="common-commands">
+<h2 id="common-commands"><span class="section-number">1.1. </span>Common Commands<a class="headerlink" href="#common-commands" title="Link to this heading">¶</a></h2>
+<section id="top">
+<h3 id="top"><span class="section-number">1.1.1. </span>top<a class="headerlink" href="#top" title="Link to this heading">¶</a></h3>
+<p>QNX also provides the <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/top.html">top</a> command. Its displayed information differs slightly from that of Linux.</p>
+<p><strong>top Help Information:</strong></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># use top</span>
+top<span class="w"> </span>-<span class="w"> </span>display<span class="w"> </span>system<span class="w"> </span>usage<span class="w"> </span><span class="o">(</span>UNIX<span class="o">)</span>
+top<span class="w"> </span><span class="o">[</span>-bdt<span class="o">]</span><span class="w"> </span><span class="o">[</span>-D<span class="w"> </span>delay<span class="o">]</span><span class="w"> </span><span class="o">[</span>-i<span class="w"> </span>number<span class="o">]</span><span class="w"> </span><span class="o">[</span>-p<span class="w"> </span>priority<span class="o">]</span><span class="w"> </span><span class="o">[</span>-z<span class="w"> </span>num_threads<span class="o">]</span>
+Options:
+<span class="w">    </span>-d<span class="w"> </span>dumb<span class="w"> </span>terminal
+<span class="w">    </span>-b<span class="w"> </span>batch<span class="w"> </span>mode<span class="w"> </span><span class="k">for</span><span class="w"> </span>background<span class="w"> </span>operation
+<span class="w">    </span>-p<span class="w"> </span>&lt;priority&gt;<span class="w"> </span>run<span class="w"> </span>at<span class="w"> </span>priority
+<span class="w">    </span>-i<span class="w"> </span>&lt;number&gt;<span class="w"> </span><span class="c1"># of iterations</span>
+<span class="w">    </span>-z<span class="w"> </span>&lt;num_threads&gt;<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>threads<span class="w"> </span>to<span class="w"> </span>display<span class="w"> </span><span class="o">(</span>between<span class="w"> </span><span class="m">5</span><span class="w"> </span>and<span class="w"> </span><span class="m">100</span><span class="w"> </span>inclusive<span class="o">)</span><span class="w"> </span>-<span class="w"> </span>defaults<span class="w"> </span>to<span class="w"> </span><span class="m">10</span>
+<span class="w">    </span>-D<span class="w"> </span>&lt;delay&gt;<span class="w"> </span>delay<span class="w"> </span><span class="k">in</span><span class="w"> </span>seconds<span class="w"> </span><span class="o">(</span>between<span class="w"> </span><span class="m">1</span><span class="w"> </span>and<span class="w"> </span><span class="m">5000</span><span class="w"> </span>inclusive<span class="o">)</span><span class="w"> </span>-<span class="w"> </span>defaults<span class="w"> </span>to<span class="w"> </span><span class="m">5</span>
+<span class="w">    </span>-t<span class="w"> </span>display<span class="w"> </span>thread<span class="w"> </span>names
+</pre></div>
+</div>
+<p><strong>top Output Information</strong></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/#<span class="w"> </span>top
+Computing<span class="w"> </span>times...
+<span class="m">112</span><span class="w"> </span>processes<span class="p">;</span><span class="w"> </span><span class="m">1676</span><span class="w"> </span>threads<span class="p">;</span>
+CPU<span class="w"> </span>states:<span class="w"> </span><span class="m">51</span>.6%<span class="w"> </span>user,<span class="w"> </span><span class="m">0</span>.9%<span class="w"> </span>kernel
+Memory:<span class="w"> </span>12287M<span class="w"> </span>total,<span class="w"> </span>2562M<span class="w"> </span>avail,<span class="w"> </span>page<span class="w"> </span>size<span class="w"> </span>4K
+
+<span class="w">    </span>PID<span class="w">   </span>TID<span class="w"> </span>PRI<span class="w"> </span>STATE<span class="w">    </span>HH:MM:SS<span class="w">    </span>CPU<span class="w">  </span>COMMAND
+<span class="m">2945117</span><span class="w">   </span><span class="m">153</span><span class="w">  </span><span class="m">10</span><span class="w"> </span>Rply<span class="w">     </span><span class="m">00</span>:09:45<span class="w">   </span><span class="m">1</span>.93%<span class="w"> </span>mainboard2
+<span class="m">2801755</span><span class="w">    </span><span class="m">84</span><span class="w">  </span><span class="m">10</span><span class="w"> </span>CdV<span class="w">      </span><span class="m">00</span>:07:57<span class="w">   </span><span class="m">1</span>.83%<span class="w"> </span>sensor_center
+<span class="m">2945117</span><span class="w">   </span><span class="m">184</span><span class="w">  </span><span class="m">10</span><span class="w"> </span>CdV<span class="w">      </span><span class="m">00</span>:10:21<span class="w">   </span><span class="m">1</span>.76%<span class="w"> </span>mainboard2
+<span class="m">2945117</span><span class="w">   </span><span class="m">185</span><span class="w">  </span><span class="m">10</span><span class="w"> </span>CdV<span class="w">      </span><span class="m">00</span>:06:04<span class="w">   </span><span class="m">1</span>.54%<span class="w"> </span>mainboard2
+<span class="m">2945117</span><span class="w">    </span><span class="m">30</span><span class="w">   </span><span class="m">1</span><span class="w"> </span>Mtx<span class="w">      </span><span class="m">00</span>:04:54<span class="w">   </span><span class="m">1</span>.13%<span class="w"> </span>mainboard2
+<span class="m">299036</span><span class="w">      </span><span class="m">1</span><span class="w">  </span><span class="m">10</span><span class="w"> </span>Rcv<span class="w">      </span><span class="m">00</span>:04:28<span class="w">   </span><span class="m">1</span>.04%<span class="w"> </span>smmuman
+<span class="m">1778432</span><span class="w">     </span><span class="m">1</span><span class="w">  </span><span class="m">10</span><span class="w"> </span>NSlp<span class="w">     </span><span class="m">00</span>:00:00<span class="w">   </span><span class="m">1</span>.00%<span class="w"> </span>slog2info
+<span class="m">2945117</span><span class="w">   </span><span class="m">192</span><span class="w">  </span><span class="m">10</span><span class="w"> </span>Run<span class="w">      </span><span class="m">00</span>:04:34<span class="w">   </span><span class="m">0</span>.99%<span class="w"> </span>mainboard2
+<span class="m">17781456</span><span class="w">    </span><span class="m">1</span><span class="w">  </span><span class="m">10</span><span class="w"> </span>NSlp<span class="w">     </span><span class="m">00</span>:00:00<span class="w">   </span><span class="m">0</span>.81%<span class="w"> </span>slog2info
+<span class="w">  </span><span class="m">4103</span><span class="w">     </span><span class="m">11</span><span class="w">  </span><span class="m">10</span><span class="w"> </span>Rcv<span class="w">      </span><span class="m">00</span>:02:01<span class="w">   </span><span class="m">0</span>.78%<span class="w"> </span>devb-ufs
+
+Idle:<span class="w">      </span>Curr<span class="w">     </span>Min<span class="w">     </span>Max<span class="w">     </span>Avg
+CPU<span class="w">  </span><span class="m">0</span>:<span class="w">     </span><span class="m">19</span>.1%<span class="w">     </span><span class="m">14</span>%<span class="w">     </span><span class="m">19</span>%<span class="w">     </span><span class="m">15</span>%
+CPU<span class="w">  </span><span class="m">1</span>:<span class="w">     </span><span class="m">19</span>.4%<span class="w">     </span><span class="m">12</span>%<span class="w">     </span><span class="m">19</span>%<span class="w">     </span><span class="m">14</span>%
+CPU<span class="w">  </span><span class="m">2</span>:<span class="w">     </span><span class="m">20</span>.2%<span class="w">     </span><span class="m">14</span>%<span class="w">     </span><span class="m">20</span>%<span class="w">     </span><span class="m">16</span>%
+CPU<span class="w">  </span><span class="m">3</span>:<span class="w">     </span><span class="m">28</span>.4%<span class="w">     </span><span class="m">21</span>%<span class="w">     </span><span class="m">28</span>%<span class="w">     </span><span class="m">23</span>%
+CPU<span class="w">  </span><span class="m">4</span>:<span class="w">     </span><span class="m">16</span>.8%<span class="w">     </span><span class="m">12</span>%<span class="w">     </span><span class="m">16</span>%<span class="w">     </span><span class="m">14</span>%
+CPU<span class="w">  </span><span class="m">5</span>:<span class="w">     </span><span class="m">33</span>.2%<span class="w">     </span><span class="m">25</span>%<span class="w">     </span><span class="m">33</span>%<span class="w">     </span><span class="m">28</span>%
+Mem<span class="w"> </span>Avail:<span class="w">          </span>2561M<span class="w">   </span>2562M<span class="w">   </span>2561M
+Processes:<span class="w">           </span><span class="m">112</span><span class="w">     </span><span class="m">112</span><span class="w">     </span><span class="m">112</span>
+Threads:<span class="w">            </span><span class="m">1676</span><span class="w">    </span><span class="m">1678</span><span class="w">    </span><span class="m">1677</span>
+</pre></div>
+</div>
+<p><strong>top Information Description</strong></p>
+<ul class="simple">
+<li><p>The Memory line displays the basic memory information of the system.</p></li>
+<li><p>Program information is shown only by thread, and the CPU utilization is based on the total number of cores.</p></li>
+<li><p>The actual overall system load is calculated by averaging Idle Avg. The CPU Usage observed in the IDE corresponds to this value.</p></li>
+</ul>
+</section>
+<section id="hogs">
+<h3 id="hogs"><span class="section-number">1.1.2. </span>hogs<a class="headerlink" href="#hogs" title="Link to this heading">¶</a></h3>
+<p>In QNX, the <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/h/hogs.html">hogs</a>  is used to check the CPU and memory usage of processes.</p>
+<p><strong>hogs Help Information</strong></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/root#<span class="w"> </span>use<span class="w"> </span>hogs
+hogs<span class="w"> </span><span class="o">[</span>options<span class="o">]</span><span class="w"> </span><span class="o">[</span>pids<span class="w"> </span>...<span class="o">]</span>
+
+Options:
+<span class="w">    </span>-m<span class="w"> </span><span class="o">[</span>e<span class="o">][</span>t<span class="o">][</span>s<span class="o">][</span>p<span class="o">]</span><span class="w"> </span>Include<span class="w"> </span>Elf,<span class="w"> </span>sTack,<span class="w"> </span>Shared,<span class="w"> </span>Private<span class="w"> </span>mappings<span class="w"> </span><span class="k">in</span><span class="w"> </span>memory
+<span class="w">    </span>-p<span class="w"> </span>config<span class="w">     </span>Run<span class="w"> </span>hogs<span class="w"> </span>at<span class="w"> </span>this<span class="w"> </span>priority<span class="w"> </span><span class="o">(</span>default:<span class="w"> </span>same<span class="w"> </span>as<span class="w"> </span>creator<span class="o">)</span>
+<span class="w">    </span>-s<span class="w"> </span>sec<span class="w">        </span>Sleep<span class="w"> </span>this<span class="w"> </span>long<span class="w"> </span>between<span class="w"> </span>updates<span class="w"> </span><span class="o">(</span>default:<span class="w"> </span><span class="m">3</span><span class="o">)</span>.
+<span class="w">    </span>-S<span class="w"> </span><span class="o">[</span>c<span class="p">|</span>m<span class="p">|</span>p<span class="o">]</span><span class="w">    </span>Sort<span class="w"> </span>by<span class="w"> </span>c<span class="w"> </span>-<span class="w"> </span>cpu,<span class="w"> </span>m<span class="w"> </span>-<span class="w"> </span>memory,<span class="w"> </span>p<span class="w"> </span>-<span class="w"> </span>pid<span class="w"> </span><span class="o">(</span>default:<span class="w"> </span>c<span class="o">)</span>
+<span class="w">    </span>-%<span class="w"> </span>num<span class="o">[</span>c<span class="p">|</span>m<span class="o">]</span><span class="w">   </span>Show<span class="w"> </span>processes<span class="w"> </span>which<span class="w"> </span>consume<span class="w"> </span>num<span class="w"> </span>%<span class="w"> </span>cpu<span class="w"> </span>or<span class="w"> </span>memory
+<span class="w">    </span>-i<span class="w"> </span>iter<span class="w">       </span>Limit<span class="w"> </span>output<span class="w"> </span>to<span class="w"> </span>the<span class="w"> </span>specified<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>iterations<span class="w"> </span><span class="o">(</span>default:<span class="w"> </span>no<span class="w"> </span>limit<span class="o">)</span>
+<span class="w">    </span>-l<span class="w"> </span>length<span class="w">     </span>Limit<span class="w"> </span>the<span class="w"> </span>length<span class="w"> </span>of<span class="w"> </span>process<span class="w"> </span>names<span class="w"> </span>to<span class="w"> </span>this<span class="w"> </span>length<span class="w"> </span><span class="o">(</span>default:<span class="w"> </span><span class="m">14</span><span class="o">)</span>
+</pre></div>
+</div>
+<p><strong>hogs Output Information</strong></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>root@hobot:/root#<span class="w"> </span>hogs<span class="w"> </span>-%1c<span class="w"> </span>-l<span class="w"> </span><span class="m">32</span>
+<span class="w">     </span>PID<span class="w">                             </span>NAME<span class="w">  </span>MSEC<span class="w"> </span>PIDS<span class="w">  </span>SYS<span class="w">       </span>MEMORY
+<span class="w">  </span><span class="m">299036</span><span class="w">             </span>/system/sbin/smmuman<span class="w">   </span><span class="m">190</span><span class="w">   </span><span class="m">1</span>%<span class="w">   </span><span class="m">6</span>%<span class="w">   </span>1000k<span class="w">   </span><span class="m">0</span>%
+<span class="w">    </span><span class="m">4101</span><span class="w">                       </span>/sbin/pipe<span class="w">   </span><span class="m">266</span><span class="w">   </span><span class="m">1</span>%<span class="w">   </span><span class="m">8</span>%<span class="w">   </span>3932k<span class="w">   </span><span class="m">0</span>%
+<span class="w">    </span><span class="m">4103</span><span class="w">                   </span>/sbin/devb-ufs<span class="w">   </span><span class="m">298</span><span class="w">   </span><span class="m">1</span>%<span class="w">   </span><span class="m">9</span>%<span class="w">  </span>16056k<span class="w">   </span><span class="m">0</span>%
+<span class="w">  </span><span class="m">376880</span><span class="w">                 </span>/system/sbin/bpu<span class="w">   </span><span class="m">359</span><span class="w">   </span><span class="m">1</span>%<span class="w">  </span><span class="m">11</span>%<span class="w">  </span>10372k<span class="w">   </span><span class="m">0</span>%
+<span class="w">  </span><span class="m">299049</span><span class="w">             </span>/system/sbin/io-sock<span class="w">   </span><span class="m">707</span><span class="w">   </span><span class="m">3</span>%<span class="w">  </span><span class="m">23</span>%<span class="w">  </span>34092k<span class="w">   </span><span class="m">0</span>%
+<span class="m">13938784</span><span class="w">         </span>/app/deps/bin/mainboard2<span class="w">   </span><span class="m">730</span><span class="w">   </span><span class="m">4</span>%<span class="w">  </span><span class="m">24</span>%<span class="w"> </span>310704k<span class="w">   </span><span class="m">2</span>%
+<span class="m">14336099</span><span class="w">         </span>/app/deps/bin/mainboard2<span class="w">   </span><span class="m">769</span><span class="w">   </span><span class="m">4</span>%<span class="w">  </span><span class="m">25</span>%<span class="w"> </span>325720k<span class="w">   </span><span class="m">2</span>%
+<span class="m">14696550</span><span class="w">         </span>/app/deps/bin/mainboard2<span class="w">   </span><span class="m">774</span><span class="w">   </span><span class="m">4</span>%<span class="w">  </span><span class="m">25</span>%<span class="w"> </span>235964k<span class="w">   </span><span class="m">1</span>%
+<span class="m">13459547</span><span class="w">      </span>/app/deps/bin/sensor_center<span class="w">  </span><span class="m">1127</span><span class="w">   </span><span class="m">6</span>%<span class="w">  </span><span class="m">37</span>%<span class="w">  </span>77708k<span class="w">   </span><span class="m">0</span>%
+<span class="w">  </span><span class="m">299037</span><span class="w">          </span>/system/sbin/hb_mem_mgr<span class="w">  </span><span class="m">1458</span><span class="w">   </span><span class="m">8</span>%<span class="w">  </span><span class="m">48</span>%<span class="w">   </span>6480k<span class="w">   </span><span class="m">0</span>%
+<span class="w">       </span><span class="m">1</span><span class="w">                </span>procnto-smp-instr<span class="w">  </span><span class="m">1652</span><span class="w">   </span><span class="m">9</span>%<span class="w">  </span><span class="m">55</span>%<span class="w">     </span>N/A<span class="w">  </span>N/A
+<span class="m">13668445</span><span class="w">         </span>/app/deps/bin/mainboard2<span class="w">  </span><span class="m">3634</span><span class="w">  </span><span class="m">20</span>%<span class="w"> </span><span class="m">121</span>%<span class="w"> </span>728872k<span class="w">   </span><span class="m">5</span>%
+<span class="w">       </span><span class="m">0</span><span class="w">                           </span><span class="o">[</span>idle<span class="o">]</span><span class="w">   </span><span class="m">504</span><span class="w">   </span><span class="m">2</span>%<span class="w">  </span><span class="m">16</span>%<span class="w">      </span>0k<span class="w">   </span><span class="m">0</span>%
+<span class="w">       </span><span class="m">1</span><span class="w">                           </span><span class="o">[</span>idle<span class="o">]</span><span class="w">   </span><span class="m">509</span><span class="w">   </span><span class="m">2</span>%<span class="w">  </span><span class="m">16</span>%<span class="w">      </span>0k<span class="w">   </span><span class="m">0</span>%
+<span class="w">       </span><span class="m">2</span><span class="w">                           </span><span class="o">[</span>idle<span class="o">]</span><span class="w">   </span><span class="m">550</span><span class="w">   </span><span class="m">3</span>%<span class="w">  </span><span class="m">18</span>%<span class="w">      </span>0k<span class="w">   </span><span class="m">0</span>%
+<span class="w">       </span><span class="m">3</span><span class="w">                           </span><span class="o">[</span>idle<span class="o">]</span><span class="w">   </span><span class="m">782</span><span class="w">   </span><span class="m">4</span>%<span class="w">  </span><span class="m">26</span>%<span class="w">      </span>0k<span class="w">   </span><span class="m">0</span>%
+<span class="w">       </span><span class="m">4</span><span class="w">                           </span><span class="o">[</span>idle<span class="o">]</span><span class="w">   </span><span class="m">418</span><span class="w">   </span><span class="m">2</span>%<span class="w">  </span><span class="m">13</span>%<span class="w">      </span>0k<span class="w">   </span><span class="m">0</span>%
+<span class="w">       </span><span class="m">5</span><span class="w">                           </span><span class="o">[</span>idle<span class="o">]</span><span class="w">   </span><span class="m">958</span><span class="w">   </span><span class="m">5</span>%<span class="w">  </span><span class="m">31</span>%<span class="w">      </span>0k<span class="w">   </span><span class="m">0</span>%
+</pre></div>
+</div>
+<p><strong>hogs Information Description</strong></p>
+<ul class="simple">
+<li><p>hogs displays CPU usage by process and does not show internal threads.</p></li>
+<li><p>PIDS represents the ratio of the process’s runtime to the total runtime of all other processes during the measurement interval. This value approximates the percentage of total system load.</p></li>
+<li><p>On multi-core systems, the sum of all processes’ runtime can exceed single-core time. For example, on a 6-core system, the maximum value can reach 600%.</p></li>
+<li><p>SYS represents the proportion of time this process ran during the measurement interval relative to that interval. It corresponds to a single-core (100%) utilization, and to get the usage relative to the entire system, it should be divided by the total number of cores.</p></li>
+<li><p>The percentage shown by hogs is only accurate to the nearest integer.</p></li>
+<li><p>By averaging the SYS column for idle, the total system average load can be calculated.</p></li>
+<li><p>hogs can also display the memory usage of processes, which can be used for memory analysis and optimization.</p></li>
+</ul>
+</section>
+</section>
+<section id="qnx-trace-capture-method">
+<h2 id="qnx-trace-capture-method"><span class="section-number">1.2. </span>QNX Trace Capture Method<a class="headerlink" href="#qnx-trace-capture-method" title="Link to this heading">¶</a></h2>
+<p>The QNX trace system provides a way to monitor system activities. For detailed information, refer to <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/about.html">System Analysis
+Toolkit (SAT) User’s
+Guide</a></p>
+<p>This section only presents commonly used methods for offline trace capture.</p>
+<section id="capturing-trace-with-tracelogger">
+<h3 id="capturing-trace-with-tracelogger"><span class="section-number">1.2.1. </span>Capturing Trace with tracelogger<a class="headerlink" href="#capturing-trace-with-tracelogger" title="Link to this heading">¶</a></h3>
+<p>QNX supports various trace events and also allows users to insert trace logs.Trace can be captured using the <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/tracelogger.html">tracelogger</a> command and trace logs can be printed with the <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/t/traceprinter.html">traceprinter</a> command.</p>
+<p>When capturing logs with tracelogger, filter parameters must be set to control the volume of trace data. Since only trace classes can be filtered, trace logs may still be large when the system is busy.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>-F<span class="w"> </span>num<span class="w"> </span>Filter<span class="w"> </span>the<span class="w"> </span>events<span class="w"> </span>based<span class="w"> </span>on<span class="w"> </span>the<span class="w"> </span>following<span class="w"> </span>possible<span class="w"> </span>num<span class="w"> </span>values:
+<span class="w">    </span><span class="m">0</span><span class="w"> </span>—<span class="w"> </span>Do<span class="w"> </span>not<span class="w"> </span><span class="nb">set</span><span class="w"> </span>any<span class="w"> </span>filtering.
+<span class="w">    </span><span class="m">1</span><span class="w"> </span>—<span class="w"> </span>Disable<span class="w"> </span>Kernel<span class="w"> </span>calls<span class="w"> </span>class.
+<span class="w">    </span><span class="m">2</span><span class="w"> </span>—<span class="w"> </span>Disable<span class="w"> </span>Interrupt<span class="w"> </span>class.
+<span class="w">    </span><span class="m">3</span><span class="w"> </span>—<span class="w"> </span>Disable<span class="w"> </span>Process<span class="w"> </span>class.
+<span class="w">    </span><span class="m">4</span><span class="w"> </span>—<span class="w"> </span>Disable<span class="w"> </span>Thread<span class="w"> </span>class.
+<span class="w">    </span><span class="m">6</span><span class="w"> </span>—<span class="w"> </span>Disable<span class="w"> </span>Communication<span class="w"> </span>class.
+<span class="w">    </span><span class="m">7</span><span class="w"> </span>—<span class="w"> </span>Disable<span class="w"> </span>System<span class="w"> </span>class.
+</pre></div>
+</div>
+<p><strong>Example of Capturing Interrupt Events</strong></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>tracelogger<span class="w"> </span>-f<span class="w"> </span>/dev/shmem/trace.kev<span class="w">  </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-w<span class="w"> </span>-F1<span class="w"> </span>-F3<span class="w"> </span>-F4<span class="w"> </span>-F6<span class="w"> </span>-F5<span class="w"> </span>-F7<span class="w">  </span>-c
+traceprinter<span class="w"> </span>-f<span class="w"> </span>/dev/shmem/trace.kev<span class="w"> </span>-o<span class="w"> </span>/dev/shmem/trace.log
+cat<span class="w"> </span>/dev/shmem/trace.log
+</pre></div>
+</div>
+<p><strong>trace.log</strong></p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>root@hobot:/root#<span class="w"> </span>more<span class="w"> </span>/dev/shmem/trace.log
+<span class="w"> </span>TRACEPRINTER<span class="w"> </span>version<span class="w"> </span><span class="m">1</span>.02
+<span class="w"> </span>TRACEPARSER<span class="w"> </span>LIBRARY<span class="w"> </span>version<span class="w"> </span><span class="m">1</span>.02
+<span class="w"> </span>--<span class="w"> </span>HEADER<span class="w"> </span>FILE<span class="w"> </span>INFORMATION<span class="w"> </span>--
+<span class="w">               </span>TRACE_DATE::<span class="w"> </span>Thu<span class="w"> </span>Jan<span class="w">  </span><span class="m">1</span><span class="w"> </span><span class="m">01</span>:35:43<span class="w"> </span><span class="m">1970</span>
+<span class="w">       </span>TRACE_VER_MAJOR::<span class="w"> </span><span class="m">2</span>
+<span class="w">       </span>TRACE_VER_MINOR::<span class="w"> </span><span class="m">01</span>
+<span class="w">   </span>TRACE_LITTLE_ENDIAN::<span class="w"> </span>TRUE
+<span class="w">        </span>TRACE_ENCODING::<span class="w"> </span><span class="m">16</span><span class="w"> </span>byte<span class="w"> </span>events
+<span class="w">       </span>TRACE_BOOT_DATE::<span class="w"> </span>Thu<span class="w"> </span>Jan<span class="w">  </span><span class="m">1</span><span class="w"> </span><span class="m">00</span>:00:00<span class="w"> </span><span class="m">1970</span>
+<span class="w">  </span>TRACE_CYCLES_PER_SEC::<span class="w"> </span><span class="m">40000000</span>
+<span class="w">         </span>TRACE_CPU_NUM::<span class="w"> </span><span class="m">6</span>
+<span class="w">         </span>TRACE_SYSNAME::<span class="w"> </span>QNX
+<span class="w">        </span>TRACE_NODENAME::<span class="w"> </span>localhost
+<span class="w">     </span>TRACE_SYS_RELEASE::<span class="w"> </span><span class="m">8</span>.0.0
+<span class="w">     </span>TRACE_SYS_VERSION::<span class="w"> </span><span class="m">2025</span>/01/16-18:40:03EST
+<span class="w">         </span>TRACE_MACHINE::<span class="w"> </span>hobotj6x-evm
+<span class="w">     </span>TRACE_SYSPAGE_LEN::<span class="w"> </span><span class="m">6464</span>
+<span class="w">       </span>TRACE_FILE_NAME::<span class="w"> </span>/dev/shmem/trace.kev
+TRACE_TRACELOGGER_ARGS::<span class="w"> </span>tracelogger<span class="w"> </span>-f<span class="w"> </span>/dev/shmem/trace.kev<span class="w"> </span>-s<span class="w"> </span><span class="m">1</span><span class="w"> </span>-w<span class="w"> </span>-F1<span class="w"> </span>-F3<span class="w"> </span>-F4<span class="w"> </span>-F6<span class="w"> </span>-F5<span class="w"> </span>-F7<span class="w"> </span>-c
+<span class="w"> </span>--<span class="w"> </span>KERNEL<span class="w"> </span>EVENTS<span class="w"> </span>--
+<span class="w"> </span>t:0x358883a296<span class="w"> </span>CPU:00<span class="w"> </span>CONTROL<span class="w">         </span>:TIME<span class="w">               </span>msb:0x00000035<span class="w"> </span>lsb<span class="o">(</span>offset<span class="o">)</span>:0x8883a296
+<span class="w"> </span>t:0x358883a296<span class="w"> </span>CPU:00<span class="w"> </span>CONTROL<span class="w">         </span>:BUFFER<span class="w">             </span><span class="nv">sequence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>,<span class="w"> </span><span class="nv">num_events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1008</span>
+
+<span class="w"> </span>t:0x358883a296<span class="w"> </span>CPU:00<span class="w"> </span>INTERRUPT<span class="w">       </span>:INT_DELIVER<span class="w">       </span>intr_id:0xb9<span class="o">(</span><span class="m">185</span><span class="o">)</span>
+<span class="w"> </span>t:0x358883b6ed<span class="w"> </span>CPU:00<span class="w"> </span>INTERRUPT<span class="w">       </span>:INT_DELIVER<span class="w">       </span>intr_id:0xb9<span class="o">(</span><span class="m">185</span><span class="o">)</span>
+<span class="w"> </span>t:0x358883c32a<span class="w"> </span>CPU:00<span class="w"> </span>INTERRUPT<span class="w">       </span>:INT_DELIVER<span class="w">       </span>intr_id:0xb9<span class="o">(</span><span class="m">185</span><span class="o">)</span>
+<span class="w"> </span>t:0x358883cb5b<span class="w"> </span>CPU:00<span class="w"> </span>INTERRUPT<span class="w">       </span>:INT_DELIVER<span class="w">       </span>intr_id:0xb9<span class="o">(</span><span class="m">185</span><span class="o">)</span>
+<span class="w"> </span>t:0x358883dfbc<span class="w"> </span>CPU:00<span class="w"> </span>INTERRUPT<span class="w">       </span>:INT_DELIVER<span class="w">       </span>intr_id:0xb9<span class="o">(</span><span class="m">185</span><span class="o">)</span>
+<span class="w"> </span>t:0x358883ebfb<span class="w"> </span>CPU:00<span class="w"> </span>INTERRUPT<span class="w">       </span>:INT_DELIVER<span class="w">       </span>intr_id:0xb9<span class="o">(</span><span class="m">185</span><span class="o">)</span>
+<span class="w"> </span>t:0x358883f18e<span class="w"> </span>CPU:00<span class="w"> </span>INTERRUPT<span class="w">       </span>:INT_DELIVER<span class="w">       </span>intr_id:0x1b<span class="o">(</span><span class="m">27</span><span class="o">)</span>
+<span class="w"> </span>t:0x358883f1a6<span class="w"> </span>CPU:04<span class="w"> </span>CONTROL<span class="w">         </span>:TIME<span class="w">               </span>msb:0x00000035<span class="w"> </span>lsb<span class="o">(</span>offset<span class="o">)</span>:0x8883f1a6
+<span class="w"> </span>t:0x358883f1a6<span class="w"> </span>CPU:04<span class="w"> </span>CONTROL<span class="w">         </span>:BUFFER<span class="w">             </span><span class="nv">sequence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>,<span class="w"> </span><span class="nv">num_events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">660</span>
+
+<span class="w"> </span>t:0x358883f1a6<span class="w"> </span>CPU:04<span class="w"> </span>INTERRUPT<span class="w">       </span>:INT_DELIVER<span class="w">       </span>intr_id:0x1b<span class="o">(</span><span class="m">27</span><span class="o">)</span>
+<span class="w"> </span>t:0x358883f1ae<span class="w"> </span>CPU:03<span class="w"> </span>CONTROL<span class="w">         </span>:TIME<span class="w">               </span>msb:0x00000035<span class="w"> </span>lsb<span class="o">(</span>offset<span class="o">)</span>:0x8883f1ae
+<span class="w"> </span>t:0x358883f1ae<span class="w"> </span>CPU:03<span class="w"> </span>CONTROL<span class="w">         </span>:BUFFER<span class="w">             </span><span class="nv">sequence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>,<span class="w"> </span><span class="nv">num_events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1011</span>
+
+<span class="w"> </span>t:0x358883f1ae<span class="w"> </span>CPU:03<span class="w"> </span>INTERRUPT<span class="w">       </span>:INT_DELIVER<span class="w">       </span>intr_id:0x1b<span class="o">(</span><span class="m">27</span><span class="o">)</span>
+<span class="w"> </span>t:0x358883f1b1<span class="w"> </span>CPU:02<span class="w"> </span>CONTROL<span class="w">         </span>:TIME<span class="w">               </span>msb:0x00000035<span class="w"> </span>lsb<span class="o">(</span>offset<span class="o">)</span>:0x8883f1b1
+<span class="w"> </span>t:0x358883f1b1<span class="w"> </span>CPU:02<span class="w"> </span>CONTROL<span class="w">         </span>:BUFFER<span class="w">             </span><span class="nv">sequence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>,<span class="w"> </span><span class="nv">num_events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1011</span>
+
+<span class="w"> </span>t:0x358883f1b1<span class="w"> </span>CPU:02<span class="w"> </span>INTERRUPT<span class="w">       </span>:INT_DELIVER<span class="w">       </span>intr_id:0x1b<span class="o">(</span><span class="m">27</span><span class="o">)</span>
+<span class="w"> </span>t:0x358883f1c7<span class="w"> </span>CPU:01<span class="w"> </span>CONTROL<span class="w">         </span>:TIME<span class="w">               </span>msb:0x00000035<span class="w"> </span>lsb<span class="o">(</span>offset<span class="o">)</span>:0x8883f1c7
+<span class="w"> </span>t:0x358883f1c7<span class="w"> </span>CPU:01<span class="w"> </span>CONTROL<span class="w">         </span>:BUFFER<span class="w">             </span><span class="nv">sequence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>,<span class="w"> </span><span class="nv">num_events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1008</span>
+</pre></div>
+</div>
+<p>QNX does not provide a command to directly count interrupt occurrences. You can perform the count by capturing traces.</p>
+<p>When using tracelogger, pay attention to setting the buffer size according to the trace volume, otherwise trace logs may be lost.</p>
+</section>
+<section id="capturing-trace-events-via-trace-api">
+<h3 id="capturing-trace-events-via-trace-api"><span class="section-number">1.2.2. </span>Capturing Trace Events via Trace API<a class="headerlink" href="#capturing-trace-events-via-trace-api" title="Link to this heading">¶</a></h3>
+<p>Besides using the tracelogger tool, you can also capture specific events using the <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/traceevent.html">TraceEvent()</a> API.</p>
+<p>The <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/events_Classes.html">Classes and events</a> approach, embedded directly in code, is more flexible, allowing selection of specific trace events and fine-grained control over trace enabling.</p>
+<p><strong>Reference Program</strong></p>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;unistd.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;process.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sys/trace.h&gt;</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">execute_command</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">command</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">args</span><span class="p">[</span><span class="mi">64</span><span class="p">];</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">arg_count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strtok</span><span class="p">((</span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">command</span><span class="p">,</span><span class="w"> </span><span class="s">" "</span><span class="p">);</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">token</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="nb">NULL</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">arg_count</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">63</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">args</span><span class="p">[</span><span class="n">arg_count</span><span class="o">++</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">token</span><span class="p">;</span>
+<span class="w">        </span><span class="n">token</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">strtok</span><span class="p">(</span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="s">" "</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">args</span><span class="p">[</span><span class="n">arg_count</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+
+<span class="w">    </span><span class="kt">pid_t</span><span class="w"> </span><span class="n">pid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fork</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pid</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">execvp</span><span class="p">(</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">args</span><span class="p">);</span>
+<span class="w">        </span><span class="n">perror</span><span class="p">(</span><span class="s">"execvp"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">exit</span><span class="p">(</span><span class="n">EXIT_FAILURE</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pid</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">status</span><span class="p">;</span>
+<span class="w">        </span><span class="n">waitpid</span><span class="p">(</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">status</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">WIFEXITED</span><span class="p">(</span><span class="n">status</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Command exited with status: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">WEXITSTATUS</span><span class="p">(</span><span class="n">status</span><span class="p">));</span>
+<span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">printf</span><span class="p">(</span><span class="s">"Command failed to execute.</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">perror</span><span class="p">(</span><span class="s">"fork"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">exit</span><span class="p">(</span><span class="n">EXIT_FAILURE</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">argv</span><span class="p">[])</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">opt</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">open_num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">((</span><span class="n">opt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">getopt</span><span class="p">(</span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">,</span><span class="w"> </span><span class="s">"e:n:"</span><span class="p">))</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">opt</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="sc">'e'</span><span class="p">:</span>
+<span class="w">                </span><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">optarg</span><span class="p">;</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">            </span><span class="k">case</span><span class="w"> </span><span class="sc">'n'</span><span class="p">:</span>
+<span class="w">                </span><span class="n">open_num</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">atoi</span><span class="p">(</span><span class="n">optarg</span><span class="p">);</span>
+<span class="w">                </span><span class="k">break</span><span class="p">;</span>
+<span class="w">            </span><span class="k">default</span><span class="o">:</span>
+<span class="w">                </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"Usage: %s -e </span><span class="se">\"</span><span class="s">command</span><span class="se">\"\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<span class="w">                </span><span class="n">exit</span><span class="p">(</span><span class="n">EXIT_FAILURE</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">command</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"Error: -e option is required.</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">        </span><span class="n">fprintf</span><span class="p">(</span><span class="n">stderr</span><span class="p">,</span><span class="w"> </span><span class="s">"Usage: %s -e </span><span class="se">\"</span><span class="s">command</span><span class="se">\"\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="mi">0</span><span class="p">]);</span>
+<span class="w">        </span><span class="n">exit</span><span class="p">(</span><span class="n">EXIT_FAILURE</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">TraceEvent</span><span class="p">(</span><span class="n">_NTO_TRACE_DELALLCLASSES</span><span class="p">);</span>
+<span class="w">    </span><span class="n">TraceEvent</span><span class="p">(</span><span class="n">_NTO_TRACE_CLRCLASSPID</span><span class="p">,</span><span class="w"> </span><span class="n">_NTO_TRACE_SYSTEM</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">TraceEvent</span><span class="p">(</span><span class="n">_NTO_TRACE_ADDEVENT</span><span class="p">,</span><span class="w"> </span><span class="n">_NTO_TRACE_SYSTEM</span><span class="p">,</span><span class="w"> </span><span class="n">_NTO_TRACE_SYS_PATHMGR</span><span class="p">);</span>
+<span class="w">    </span><span class="n">TraceEvent</span><span class="p">(</span><span class="n">_NTO_TRACE_SETALLCLASSESWIDE</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"trace_start</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">TraceEvent</span><span class="p">(</span><span class="n">_NTO_TRACE_START</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">execute_command</span><span class="p">(</span><span class="n">command</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">TraceEvent</span><span class="p">(</span><span class="n">_NTO_TRACE_STOP</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"trace_stop</span><span class="se">\n</span><span class="s">"</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Usage</strong></p>
+<ul class="simple">
+<li><dl class="simple">
+<dt>Compile and run the program, specifying the /backhaul directory on the development board</dt><dd><ul>
+<li><p>ntoaarch64-gcc -o qnx_trace qnx_trace.c</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Start the tracelogger daemon</dt><dd><ul>
+<li><p>tracelogger -d1 -n 1024 &amp;</p></li>
+<li><p>By default, the output file is /dev/shmem/tracebuffer.kev</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Execute the program that calls TraceEvent</dt><dd><ul>
+<li><p>/backhaul/qnx_trace -e “sleep 1”</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Print the trace log</dt><dd><ul>
+<li><p>traceprinter</p></li>
+<li><p>By default, /dev/shmem/tracebuffer.kev will be used</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/root#<span class="w"> </span>tracelogger<span class="w"> </span>-d1<span class="w"> </span>-n<span class="w"> </span><span class="m">1024</span><span class="w"> </span><span class="p">&amp;</span>
+root@hobot:/root#<span class="w"> </span>/backhaul/qnx_trace<span class="w"> </span>-e<span class="w"> </span><span class="s2">"sleep 1"</span>
+trace_start
+Command<span class="w"> </span>exited<span class="w"> </span>with<span class="w"> </span>status:<span class="w"> </span><span class="m">0</span>
+trace_stop
+root@hobot:/root#<span class="w"> </span>traceprinter<span class="w"> </span><span class="p">|</span><span class="w"> </span>more
+TRACEPRINTER<span class="w"> </span>version<span class="w"> </span><span class="m">1</span>.02
+TRACEPARSER<span class="w"> </span>LIBRARY<span class="w"> </span>version<span class="w"> </span><span class="m">1</span>.02
+<span class="w"> </span>--<span class="w"> </span>HEADER<span class="w"> </span>FILE<span class="w"> </span>INFORMATION<span class="w"> </span>--
+<span class="w">            </span>TRACE_DATE::<span class="w"> </span>Thu<span class="w"> </span>Jan<span class="w">  </span><span class="m">1</span><span class="w"> </span><span class="m">02</span>:16:19<span class="w"> </span><span class="m">1970</span>
+<span class="w">       </span>TRACE_VER_MAJOR::<span class="w"> </span><span class="m">2</span>
+<span class="w">       </span>TRACE_VER_MINOR::<span class="w"> </span><span class="m">01</span>
+<span class="w">   </span>TRACE_LITTLE_ENDIAN::<span class="w"> </span>TRUE
+<span class="w">        </span>TRACE_ENCODING::<span class="w"> </span><span class="m">16</span><span class="w"> </span>byte<span class="w"> </span>events
+<span class="w">       </span>TRACE_BOOT_DATE::<span class="w"> </span>Thu<span class="w"> </span>Jan<span class="w">  </span><span class="m">1</span><span class="w"> </span><span class="m">00</span>:00:00<span class="w"> </span><span class="m">1970</span>
+<span class="w">  </span>TRACE_CYCLES_PER_SEC::<span class="w"> </span><span class="m">40000000</span>
+<span class="w">         </span>TRACE_CPU_NUM::<span class="w"> </span><span class="m">6</span>
+<span class="w">         </span>TRACE_SYSNAME::<span class="w"> </span>QNX
+<span class="w">        </span>TRACE_NODENAME::<span class="w"> </span>localhost
+<span class="w">     </span>TRACE_SYS_RELEASE::<span class="w"> </span><span class="m">8</span>.0.0
+<span class="w">     </span>TRACE_SYS_VERSION::<span class="w"> </span><span class="m">2025</span>/01/16-18:40:03EST
+<span class="w">         </span>TRACE_MACHINE::<span class="w"> </span>hobotj6x-evm
+<span class="w">     </span>TRACE_SYSPAGE_LEN::<span class="w"> </span><span class="m">6464</span>
+<span class="w">       </span>TRACE_FILE_NAME::<span class="w"> </span>/dev/shmem/tracebuffer.kev
+TRACE_TRACELOGGER_ARGS::<span class="w"> </span>tracelogger<span class="w"> </span>-d1<span class="w"> </span>-n<span class="w"> </span><span class="m">1024</span>
+<span class="w"> </span>--<span class="w"> </span>KERNEL<span class="w"> </span>EVENTS<span class="w"> </span>--
+t:0x4c6761fc2a<span class="w"> </span>CPU:01<span class="w"> </span>CONTROL<span class="w">         </span>:TIME<span class="w">               </span>msb:0x0000004c<span class="w"> </span>lsb<span class="o">(</span>offset<span class="o">)</span>:0x6761fc2a
+t:0x4c6761fc2a<span class="w"> </span>CPU:01<span class="w"> </span>CONTROL<span class="w">         </span>:BUFFER<span class="w">             </span><span class="nv">sequence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>,<span class="w"> </span><span class="nv">num_events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1008</span>
+
+t:0x4c6761fc2a<span class="w"> </span>CPU:01<span class="w"> </span>SEC<span class="w">             </span>:ABLE<span class="w">               </span>pid:409927794<span class="w"> </span>able:22<span class="w"> </span><span class="o">(</span>FORK<span class="o">)</span><span class="w"> </span>start:0x0000000000000000<span class="w"> </span>end:0x0000000000000000<span class="w"> </span>ALLOW<span class="w"> </span>as<span class="w"> </span>root
+t:0x4c67620acd<span class="w"> </span>CPU:00<span class="w"> </span>CONTROL<span class="w">         </span>:TIME<span class="w">               </span>msb:0x0000004c<span class="w"> </span>lsb<span class="o">(</span>offset<span class="o">)</span>:0x67620acd
+t:0x4c67620acd<span class="w"> </span>CPU:00<span class="w"> </span>CONTROL<span class="w">         </span>:BUFFER<span class="w">             </span><span class="nv">sequence</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span>,<span class="w"> </span><span class="nv">num_events</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1008</span>
+
+t:0x4c67620acd<span class="w"> </span>CPU:00<span class="w"> </span>SEC<span class="w">             </span>:ABLE<span class="w">               </span>pid:409931891<span class="w"> </span>able:21<span class="w"> </span><span class="o">(</span>SPAWN<span class="o">)</span><span class="w"> </span>start:0x0000000000000000<span class="w"> </span>end:0x0000000000000000<span class="w"> </span>ALLOW<span class="w"> </span>as<span class="w"> </span>root
+t:0x4c67620c91<span class="w"> </span>CPU:00<span class="w"> </span>SYSTEM<span class="w">          </span>:PATHMGR_OPEN
+<span class="w">                       </span>pid:409931892
+<span class="w">                       </span>tid:1
+<span class="w">                      </span>path:/proc/boot/sleep
+t:0x4c676211b8<span class="w"> </span>CPU:00<span class="w"> </span>SYSTEM<span class="w">          </span>:PATHMGR_OPEN
+<span class="w">                       </span>pid:409931892
+<span class="w">                       </span>tid:1
+<span class="w">                      </span>path:/bin/sleep
+t:0x4c67621475<span class="w"> </span>CPU:01<span class="w"> </span>SYSTEM<span class="w">          </span>:PATHMGR_OPEN
+<span class="w">                       </span>pid:409931892
+<span class="w">                       </span>tid:1
+<span class="w">                      </span>path:/usr/bin/sleep
+t:0x4c676217d6<span class="w"> </span>CPU:01<span class="w"> </span>SYSTEM<span class="w">          </span>:PATHMGR_OPEN
+<span class="w">                       </span>pid:409931892
+<span class="w">                       </span>tid:1
+<span class="w">                      </span>path:/usr/bin/toybox
+t:0x4c67622530<span class="w"> </span>CPU:00<span class="w"> </span>SYSTEM<span class="w">          </span>:PATHMGR_OPEN
+<span class="w">                       </span>pid:409931892
+<span class="w">                       </span>tid:1
+<span class="w">                      </span>path:/usr/lib/ldqnx-64.so.2
+t:0x4c676226b1<span class="w"> </span>CPU:00<span class="w"> </span>SYSTEM<span class="w">          </span>:PATHMGR_OPEN
+<span class="w">                       </span>pid:409931892
+<span class="w">                       </span>tid:1
+<span class="w">                      </span>path:/usr/lib/../../proc/boot/ldqnx-64.so.2
+</pre></div>
+</div>
+</section>
+<section id="ide-trace-analysis-method">
+<h3 id="ide-trace-analysis-method"><span class="section-number">1.2.3. </span>IDE Trace Analysis Method<a class="headerlink" href="#ide-trace-analysis-method" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>An effective way to analyze system activity is to capture traces using tracelogger and then analyze them in the IDE.</p></li>
+<li><p>Trace capture command:</p></li>
+</ul>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>on<span class="w"> </span>-p<span class="w"> </span><span class="m">200</span><span class="w"> </span>tracelogger<span class="w"> </span>-r<span class="w"> </span>-w<span class="w"> </span>-b<span class="w"> </span><span class="m">2048</span><span class="w"> </span>-k<span class="w"> </span><span class="m">8192</span><span class="w"> </span>-s<span class="w"> </span><span class="m">5</span><span class="w">  </span>-f<span class="w"> </span>/tmp/7v.5s.kev
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Drag the kev file directly into the project directory in the IDE and click on the kev file to open the performance analysis view.</p></li>
+</ul>
+<p><a class="reference internal" href="../_images/trace.1.png"><img alt="image4" src="../_images/trace.1.png" style="width: 5.75in; height: 3.625in;"/></a></p>
+<ul class="simple">
+<li><dl class="simple">
+<dt>For detailed analysis methods, refer to the official documentation:</dt><dd><ul>
+<li><p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.sat/topic/about.html">System Analysis Toolkit (SAT) User’s Guide</a>  Basic Introduction to Trace</p></li>
+<li><p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/sysprofiler_analyzing_kernel.html">Analyzing kernel activity with the System Profiler</a>  Overview of the UI</p></li>
+<li><p><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/sysprofiler_tool.html">System Profiler</a>  Detailed UI guide</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+</section>
+</section>
+<section id="qnx-profiling-methods">
+<h2 id="qnx-profiling-methods"><span class="section-number">1.3. </span>QNX Profiling Methods<a class="headerlink" href="#qnx-profiling-methods" title="Link to this heading">¶</a></h2>
+<p>Profiling is an important technique for software performance analysis. It enables function-level inspection of software code execution paths, helping to identify hotspot functions.</p>
+<p>QNX documentation mentions two profiling approaches:</p>
+<ul class="simple">
+<li><dl class="simple">
+<dt><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/appprofiler_sampling_call_count.html">Sampling execution position and counting function calls</a></dt><dd><ul>
+<li><p>-p compilation option</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/appprofiler_assessing_sysimpact.html">Profiling system activity with function instrumentation enabled</a></dt><dd><ul>
+<li><p>-finstrument-functions compilation option, link with libprofilingS library</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ul>
+<p>On QNX8 AArch64, only the function instrumentation method is supported.</p>
+<p>The Makefile can be modified as follows:</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="w"> </span>---<span class="w"> </span>a/ion/common.mk
+<span class="w"> </span>+++<span class="w"> </span>b/ion/common.mk
+<span class="w"> </span>@@<span class="w"> </span>-30,7<span class="w"> </span>+30,7<span class="w"> </span>@@<span class="w"> </span><span class="nv">CCFLAGS</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="k">$(</span>DEFINES<span class="k">)</span>
+<span class="w"> </span><span class="nv">CCFLAGS</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span>-mno-outline-atomics
+<span class="w"> </span><span class="nv">WARNING_SET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>-Wno-unused-but-set-variable<span class="w"> </span>-Wno-unused-function<span class="w"> </span>-Wno-unused-variable<span class="w"> </span>-Wno-pointer-sign
+<span class="w"> </span><span class="nv">CCFLAGS</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="k">$(</span>WARNING_SET<span class="k">)</span>
+-CCFLAGS<span class="w"> </span>+<span class="o">=</span><span class="w"> </span>-g<span class="w"> </span>-O2
++CCFLAGS<span class="w"> </span>+<span class="o">=</span><span class="w"> </span>-g<span class="w"> </span>-O0<span class="w">  </span>-finstrument-functions
+<span class="w"> </span><span class="nv">CCFLAGS</span><span class="o">+=</span><span class="w"> </span>-DENABLE_OSAL_PR_SLOG2
+<span class="w"> </span><span class="nv">CCFLAGS</span><span class="o">+=</span><span class="w"> </span>-DQH_LOG_USER_CONTEXT_NAME<span class="o">=</span><span class="s2">"\"hb_mem_mgr\""</span>
+
+<span class="w"> </span>@@<span class="w"> </span>-38,7<span class="w"> </span>+38,7<span class="w"> </span>@@<span class="w"> </span>define<span class="w"> </span>PINFO
+<span class="w"> </span>PINFO<span class="w"> </span><span class="nv">DESCRIPTION</span><span class="o">=</span><span class="w"> </span>Hobot<span class="w"> </span>Memory<span class="w"> </span>Manager<span class="w"> </span>Driver.
+<span class="w"> </span>endef
+
+-LIBS<span class="w"> </span>+<span class="o">=</span><span class="w"> </span>cache<span class="w"> </span>of<span class="w"> </span>miscfs<span class="w"> </span>qh<span class="w"> </span>slog2<span class="w"> </span>j6e-mdma
++LIBS<span class="w"> </span>+<span class="o">=</span><span class="w"> </span>cache<span class="w"> </span>of<span class="w"> </span>miscfs<span class="w"> </span>qh<span class="w"> </span>slog2<span class="w"> </span>j6e-mdma<span class="w"> </span>profilingS
+<span class="w"> </span><span class="nv">NAME</span><span class="o">=</span>hb_mem_mgr
+<span class="w"> </span><span class="nv">USEFILE</span><span class="o">=</span><span class="k">$(</span>PROJECT_ROOT<span class="k">)</span>/<span class="k">$(</span>NAME<span class="k">)</span>.use
+<span class="w"> </span><span class="nv">INSTALLDIR</span><span class="o">=</span>sbin
+</pre></div>
+</div>
+<section id="offline-profiling">
+<h3 id="offline-profiling"><span class="section-number">1.3.1. </span>Offline Profiling<a class="headerlink" href="#offline-profiling" title="Link to this heading">¶</a></h3>
+<p>Offline profiling is convenient because profiling data can be saved and later imported into the IDE.</p>
+<p>The QPROF_FILE environment variable needs to be set to specify the path of the ptrace file, which should have a .ptrace extension:</p>
+<p>export QPROF_FILE=/dev/shmem/hb_mem_mgr.ptrace</p>
+<p>After the program runs, a ptrace file will be generated.</p>
+<p>The beginning of the ptrace file records the load addresses of the program’s dependent libraries. When the IDE imports this ptrace file, it uses these load addresses to calculate the actual function addresses and offsets.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>more<span class="w"> </span>hb_mem_mgr.ptrace
+QPT<span class="w"> </span><span class="m">1</span>.3<span class="w"> </span>text
+init<span class="w"> </span>3b9aca00<span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">18446744073</span><span class="w"> </span><span class="m">1996142475</span><span class="w"> </span><span class="m">2533461600</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="m">0</span>
+dump<span class="w"> </span>30b11325b0
+<span class="k">then</span><span class="w"> </span>2c7325d8a0
+loading<span class="w"> </span>hb_mem_mgr<span class="w"> </span>30b110b000<span class="w"> </span><span class="m">209844</span><span class="w"> </span>8e3
+loading<span class="w"> </span>libof.so.1<span class="w"> </span>2c731e9000<span class="w"> </span><span class="m">72220</span><span class="w"> </span>b22
+loading<span class="w"> </span>libmiscfs.so.1<span class="w"> </span>2c731fd000<span class="w"> </span><span class="m">24476</span><span class="w"> </span>d7a
+loading<span class="w"> </span>libqh.so.1<span class="w"> </span>2c73205000<span class="w"> </span><span class="m">71816</span><span class="w"> </span>f55
+loading<span class="w"> </span>libslog2.so.1<span class="w"> </span>2c7321a000<span class="w"> </span><span class="m">16760</span><span class="w"> </span><span class="m">1130</span>
+loading<span class="w"> </span>libj6e-mdma.so.1<span class="w"> </span>2c73221000<span class="w"> </span><span class="m">15736</span><span class="w"> </span>130b
+loading<span class="w"> </span>ldqnx-64.so.2<span class="w"> </span>2c731ad000<span class="w"> </span><span class="m">225944</span><span class="w"> </span>14cd
+loading<span class="w"> </span>libc.so.6<span class="w"> </span>2c73227000<span class="w"> </span><span class="m">683464</span><span class="w"> </span>16f3
+loading<span class="w"> </span>libgcc_s.so.1<span class="w"> </span>2c732da000<span class="w"> </span><span class="m">76932</span><span class="w"> </span><span class="m">1900</span>
+loading<span class="w"> </span>libfusa-driver.so.1<span class="w"> </span>2c732ef000<span class="w"> </span><span class="m">25320</span><span class="w"> </span>1adb
+<span class="nb">exit</span><span class="w"> </span>30b1112080<span class="w"> </span>2c7329e968<span class="w"> </span><span class="m">1</span><span class="w"> </span>28a0<span class="w"> </span><span class="m">0</span>
+enex<span class="w"> </span>30b11122e8<span class="w"> </span>2c7329e968<span class="w"> </span><span class="m">1</span><span class="w"> </span>2d82<span class="w"> </span>+4e2<span class="w"> </span><span class="m">0</span>
+enter<span class="w"> </span>30b11124cc<span class="w"> </span>30b110eea0<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">3791</span><span class="w"> </span><span class="m">0</span>
+enex<span class="w"> </span>30b11123a4<span class="w"> </span>30b11124e8<span class="w"> </span><span class="m">1</span><span class="w"> </span>3a02<span class="w"> </span>+3cf<span class="w"> </span><span class="m">0</span>
+enter<span class="w"> </span>30b1115e1c<span class="w"> </span>30b11124f8<span class="w"> </span><span class="m">1</span><span class="w"> </span>413c<span class="w"> </span><span class="m">0</span>
+enex<span class="w"> </span>30b111266c<span class="w"> </span>30b1115e28<span class="w"> </span><span class="m">1</span><span class="w"> </span>43f8<span class="w"> </span>+3cf<span class="w"> </span><span class="m">0</span>
+enex<span class="w"> </span>30b111266c<span class="w"> </span>30b1115e70<span class="w"> </span><span class="m">1</span><span class="w"> </span>4a51<span class="w"> </span>+3b6<span class="w"> </span><span class="m">0</span>
+enter<span class="w"> </span>30b1114334<span class="w"> </span>30b11160d4<span class="w"> </span><span class="m">1</span><span class="w"> </span>f1e5<span class="w"> </span><span class="m">0</span>
+enter<span class="w"> </span>30b112874c<span class="w"> </span>30b11143b0<span class="w"> </span><span class="m">1</span><span class="w"> </span>f6c7<span class="w"> </span><span class="m">0</span>
+enter<span class="w"> </span>30b1111c30<span class="w"> </span>30b1128770<span class="w"> </span><span class="m">1</span><span class="w"> </span>f9e7<span class="w"> </span><span class="m">0</span>
+enex<span class="w"> </span>30b1111af0<span class="w"> </span>30b1111d54<span class="w"> </span><span class="m">1</span><span class="w"> </span>fde8<span class="w"> </span>+3b6<span class="w"> </span><span class="m">0</span>
+<span class="nb">exit</span><span class="w"> </span>30b1111fd8<span class="w"> </span>30b1128770<span class="w"> </span><span class="m">1</span><span class="w"> </span>35aca<span class="w"> </span><span class="m">0</span>
+enex<span class="w"> </span>30b1118cfc<span class="w"> </span>30b112877c<span class="w"> </span><span class="m">1</span><span class="w"> </span>35fde<span class="w"> </span>+3cf<span class="w"> </span><span class="m">0</span>
+enter<span class="w"> </span>30b1111c30<span class="w"> </span>30b1128a6c<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">77641</span><span class="w"> </span><span class="m">0</span>
+enex<span class="w"> </span>30b1111af0<span class="w"> </span>30b1111d54<span class="w"> </span><span class="m">1</span><span class="w"> </span>77c4f<span class="w"> </span>+401<span class="w"> </span><span class="m">0</span>
+<span class="nb">exit</span><span class="w"> </span>30b1111fd8<span class="w"> </span>30b1128a6c<span class="w"> </span><span class="m">1</span><span class="w"> </span>7c8f8<span class="w"> </span><span class="m">0</span>
+enex<span class="w"> </span>30b1118b60<span class="w"> </span>30b1128a8c<span class="w"> </span><span class="m">1</span><span class="w"> </span>7ccae<span class="w"> </span>+320<span class="w"> </span><span class="m">0</span>
+enex<span class="w"> </span>30b1119480<span class="w"> </span>30b1128a9c<span class="w"> </span><span class="m">1</span><span class="w"> </span>7d2a3<span class="w"> </span>+68b<span class="w"> </span><span class="m">0</span>
+enex<span class="w"> </span>30b11188d8<span class="w"> </span>30b1128aa8<span class="w"> </span><span class="m">1</span><span class="w"> </span>7dc4e<span class="w"> </span>+28a<span class="w"> </span><span class="m">0</span>
+enter<span class="w"> </span>30b1117fd4<span class="w"> </span>30b1128ad4<span class="w"> </span><span class="m">1</span><span class="w"> </span>7e194<span class="w"> </span><span class="m">0</span>
+enex<span class="w"> </span>30b1116368<span class="w"> </span>30b1117ff0<span class="w"> </span><span class="m">1</span><span class="w"> </span>7e518<span class="w"> </span>+2bc<span class="w"> </span><span class="m">0</span>
+<span class="nb">exit</span><span class="w"> </span>30b111800c<span class="w"> </span>30b1128ad4<span class="w"> </span><span class="m">1</span><span class="w"> </span>7ea45<span class="w"> </span><span class="m">0</span>
+</pre></div>
+</div>
+<p>Import ptrace into the IDE</p>
+<p>For detailed instructions, refer to <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/importing_appprofiler_results.html">importing appprofiler results</a></p>
+<p>It is necessary to specify the path to the libraries containing symbol information (unstripped libraries).</p>
+<blockquote>
+<div><p><a class="reference internal" href="../_images/profiling.1.png"><img alt="image0" src="../_images/profiling.1.png" style="width: 5.75in; height: 2.75in;"/></a></p>
+</div></blockquote>
+<p>After importing, you can see the execution time percentage of each function, which allows you to visually identify hotspot functions.</p>
+<blockquote>
+<div><p><a class="reference internal" href="../_images/profiling.2.png"><img alt="image1" src="../_images/profiling.2.png" style="width: 5.75in; height: 2.69792in;"/></a></p>
+</div></blockquote>
+</section>
+<section id="online-profiling">
+<h3 id="online-profiling"><span class="section-number">1.3.2. </span>Online Profiling<a class="headerlink" href="#online-profiling" title="Link to this heading">¶</a></h3>
+<p>Profiling data can also be streamed to the IDE in real time. For detailed instructions, please refer to: <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/appprofiler_measuring_functimes.html">Measuring function
+runtimes</a></p>
+</section>
+</section>
+<section id="cluster-and-core-binding-methods">
+<h2 id="cluster-and-core-binding-methods"><span class="section-number">1.4. </span>Cluster and Core Binding Methods<a class="headerlink" href="#cluster-and-core-binding-methods" title="Link to this heading">¶</a></h2>
+<p>In QNX8, setting CPU binding for processes or threads at runtime using commands like slay is no longer supported.</p>
+<p>Currently, there are two supported methods to bind CPUs:</p>
+<ul class="simple">
+<li><p>Set the runmask via the ThreadCtl API</p></li>
+<li><p>Set the runmask at program startup using the <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/o/on.html">on</a>command</p></li>
+</ul>
+<section id="qnx8-cluster-mechanism">
+<h3 id="qnx8-cluster-mechanism"><span class="section-number">1.4.1. </span>QNX8 Cluster Mechanism<a class="headerlink" href="#qnx8-cluster-mechanism" title="Link to this heading">¶</a></h3>
+<p>In QNX8, the cluster mechanism for setting a runmask is a software grouping of CPUs and does not fully correspond to the hardware clusters of a multi-core processor.</p>
+<p>Refer to the documentation: <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.prog/topic/multicore_processor_affinity.html">Processor affinity, clusters, runmasks, and inherit
+masks</a></p>
+<p>Cluster groups are defined using the <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.utilities/topic/s/startup_options.html">startup -c option</a>.</p>
+<p>Since the runmask can only be selected from predefined groups when being configured, we have defined groups beyond the physical clusters to support more flexible core binding operations. A maximum of 6 groups are supported, with “all CPUs” and “single CPU” being implicit groups that require no definition.</p>
+<p>In this definition, the names clstX are merely identifiers and can be chosen arbitrarily; the actual focus is only on the cpumask values.</p>
+<p>Customer projects can adjust the groups according to their CPU affinity configuration requirements.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="o">[</span>+keeplinked<span class="o">]</span><span class="w"> </span>startup-hobotj6x-evm<span class="w"> </span>-u<span class="w"> </span>arg<span class="w"> </span>-c<span class="w"> </span>clst0:0x0f,clst1:0x30,clst2:0x07,clst3:0x38,clst4:0x3e
+</pre></div>
+</div>
+<p>After the system starts, you can view the clusters using the command pidin syspage=cluster.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/root#<span class="w"> </span>pidin<span class="w"> </span><span class="nv">syspage</span><span class="o">=</span>cluster
+Header<span class="w"> </span><span class="nv">size</span><span class="o">=</span>0x000000f0,<span class="w"> </span>Total<span class="w"> </span><span class="nv">Size</span><span class="o">=</span>0x00001940,<span class="w"> </span><span class="nv">Version</span><span class="o">=</span><span class="m">2</span>.0,<span class="w"> </span><span class="c1">#Cpu=6, Type=4353</span>
+Section:cluster<span class="w"> </span>offset:0x00001250<span class="w"> </span>size:0x00000050<span class="w"> </span>elsize:0x00000010
+<span class="w">   </span><span class="m">1</span><span class="o">)</span><span class="w"> </span>cpumask:000000000000000f<span class="w"> </span>name:21<span class="o">(</span>clst0<span class="o">)</span>
+<span class="w">   </span><span class="m">2</span><span class="o">)</span><span class="w"> </span>cpumask:0000000000000030<span class="w"> </span>name:27<span class="o">(</span>clst1<span class="o">)</span>
+<span class="w">   </span><span class="m">3</span><span class="o">)</span><span class="w"> </span>cpumask:0000000000000007<span class="w"> </span>name:33<span class="o">(</span>clst2<span class="o">)</span>
+<span class="w">   </span><span class="m">4</span><span class="o">)</span><span class="w"> </span>cpumask:0000000000000038<span class="w"> </span>name:39<span class="o">(</span>clst3<span class="o">)</span>
+<span class="w">   </span><span class="m">5</span><span class="o">)</span><span class="w"> </span>cpumask:000000000000003e<span class="w"> </span>name:45<span class="o">(</span>clst4<span class="o">)</span>
+</pre></div>
+</div>
+</section>
+<section id="in-code-core-binding">
+<h3 id="in-code-core-binding"><span class="section-number">1.4.2. </span>In-Code Core Binding<a class="headerlink" href="#in-code-core-binding" title="Link to this heading">¶</a></h3>
+<div class="highlight-c++ notranslate"><div class="highlight"><pre><span></span><span class="kt">uint64_t</span><span class="w"> </span><span class="n">runmask</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">cpu</span><span class="p">;</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ThreadCtl</span><span class="p">(</span><span class="w"> </span><span class="n">_NTO_TCTL_RUNMASK</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="n">runmask</span><span class="w"> </span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">-1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"failed to set runmask 0x%lx for thread %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">runmask</span><span class="p">,</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="p">)</span><span class="n">pthread_self</span><span class="p">());</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="command-line-core-binding">
+<h3 id="command-line-core-binding"><span class="section-number">1.4.3. </span>Command-Line Core Binding<a class="headerlink" href="#command-line-core-binding" title="Link to this heading">¶</a></h3>
+<p>Use the -C or -R parameter of the on command for core binding.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/#<span class="w"> </span>on<span class="w"> </span>-R<span class="w"> </span>0xf<span class="w"> </span>ksh
+root@hobot:/#<span class="w"> </span>on<span class="w"> </span>-R<span class="w"> </span>0x30<span class="w"> </span>ksh
+root@hobot:/#<span class="w"> </span>on<span class="w"> </span>-R<span class="w"> </span>0x7<span class="w"> </span>ksh
+root@hobot:/#<span class="w"> </span>on<span class="w"> </span>-R<span class="w"> </span>0x38<span class="w"> </span>ksh
+root@hobot:/#<span class="w"> </span>on<span class="w"> </span>-R<span class="w"> </span>0x3e<span class="w"> </span>ksh
+root@hobot:/#<span class="w"> </span>on<span class="w"> </span>-C0<span class="w"> </span>ksh
+root@hobot:/#<span class="w"> </span>on<span class="w"> </span>-C1<span class="w"> </span>ksh
+root@hobot:/#<span class="w"> </span>on<span class="w"> </span>-C2<span class="w"> </span>ksh
+root@hobot:/#<span class="w"> </span>on<span class="w"> </span>-C3<span class="w"> </span>ksh
+root@hobot:/#<span class="w"> </span>on<span class="w"> </span>-C4<span class="w"> </span>ksh
+root@hobot:/#<span class="w"> </span>on<span class="w"> </span>-C5<span class="w"> </span>ksh
+root@hobot:/#<span class="w"> </span>on<span class="w"> </span>-C1<span class="w"> </span>-C3<span class="w"> </span>ksh
+</pre></div>
+</div>
+</section>
+<section id="viewing-method">
+<h3 id="viewing-method"><span class="section-number">1.4.4. </span>Viewing Method<a class="headerlink" href="#viewing-method" title="Link to this heading">¶</a></h3>
+<p>Use pidin rmasks to check.</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>root@hobot:/#<span class="w"> </span>pidin<span class="w"> </span>-p<span class="w"> </span>ksh<span class="w"> </span>rmasks
+<span class="w">     </span>pid<span class="w"> </span>tid<span class="w"> </span>name
+<span class="w">    </span><span class="m">8213</span><span class="w">   </span><span class="m">1</span><span class="w"> </span>bin/ksh
+<span class="w">        </span>Runmask<span class="w">     </span>:<span class="w"> </span>0x0000003f
+<span class="w">        </span>Inherit<span class="w"> </span>Mask:<span class="w"> </span>0x0000003f
+<span class="w">   </span><span class="m">32791</span><span class="w">   </span><span class="m">1</span><span class="w"> </span>bin/ksh
+<span class="w">        </span>Runmask<span class="w">     </span>:<span class="w"> </span>0x0000000f
+<span class="w">        </span>Inherit<span class="w"> </span>Mask:<span class="w"> </span>0x0000000f
+<span class="w">   </span><span class="m">45080</span><span class="w">   </span><span class="m">1</span><span class="w"> </span>bin/ksh
+<span class="w">        </span>Runmask<span class="w">     </span>:<span class="w"> </span>0x00000030
+<span class="w">        </span>Inherit<span class="w"> </span>Mask:<span class="w"> </span>0x00000030
+<span class="w">   </span><span class="m">57369</span><span class="w">   </span><span class="m">1</span><span class="w"> </span>bin/ksh
+<span class="w">        </span>Runmask<span class="w">     </span>:<span class="w"> </span>0x00000007
+<span class="w">        </span>Inherit<span class="w"> </span>Mask:<span class="w"> </span>0x00000007
+<span class="w">   </span><span class="m">69658</span><span class="w">   </span><span class="m">1</span><span class="w"> </span>bin/ksh
+<span class="w">   </span>........
+</pre></div>
+</div>
+</section>
+</section>
+<section id="other-analysis-methods">
+<h2 id="other-analysis-methods"><span class="section-number">1.5. </span>Other Analysis Methods<a class="headerlink" href="#other-analysis-methods" title="Link to this heading">¶</a></h2>
+<section id="ide-system-monitoring">
+<h3 id="ide-system-monitoring"><span class="section-number">1.5.1. </span>IDE System Monitoring<a class="headerlink" href="#ide-system-monitoring" title="Link to this heading">¶</a></h3>
+<p>QNX IDE can monitor various system information. You can refer to <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/monitor_perf_process.html">Monitoring performance of
+processes</a></p>
+<p>Start the qconn service on the board with port=8133 and qconn_prio=30</p>
+<p>If the system load is high, a higher priority may need to be set.</p>
+<p>Once a connection is established in the IDE, various system information from the board can be monitored.</p>
+<blockquote>
+<div><p><a class="reference internal" href="../_images/ide.1.png"><img alt="image2" src="../_images/ide.1.png" style="width: 5.75in; height: 3.70833in;"/></a></p>
+<p><a class="reference internal" href="../_images/ide.2.png"><img alt="image3" src="../_images/ide.2.png" style="width: 5.75in; height: 3.625in;"/></a></p>
+</div></blockquote>
+</section>
+<section id="valgrind">
+<h3 id="valgrind"><span class="section-number">1.5.2. </span>Valgrind<a class="headerlink" href="#valgrind" title="Link to this heading">¶</a></h3>
+<p>QNX supports the Valgrind tool for analyzing program memory issues and performance problems. The system already includes the relevant Valgrind libraries and tools. For usage, refer to the documentation: <a class="reference external" href="https://www.qnx.com/developers/docs/8.0/com.qnx.doc.ide.userguide/topic/valgrind_tools.html">valgrind_tools</a></p>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="index.html" title="J6X QNX Performance Optimization Guide"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> J6X QNX Performance Optimization Guide </span>
+              </div>
+            </a>
+          
+          
+            <a href="QNX_performance_vs_linux_en.html" title="2. QNX and Linux Performance Differences and Optimization Recommendations"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">2. </span>QNX and Linux Performance Differences and Optimization Recommendations </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Mar 24, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

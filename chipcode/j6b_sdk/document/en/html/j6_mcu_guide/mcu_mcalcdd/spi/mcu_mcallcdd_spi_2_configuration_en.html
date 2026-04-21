@@ -1,0 +1,2606 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.12.3. Configuration Description</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="3.12.4. API" href="mcu_mcallcdd_spi_3_api_en.html" />
+    <link rel="prev" title="3.12.2. Overview" href="mcu_mcallcdd_spi_1_overview_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_mcalcdd/spi/mcu_mcallcdd_spi_2_configuration_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 3.12.3. Configuration Description </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.12. </span>SPI User Manual</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_os_dev_guide/index.html" class="md-nav__link">1. MCU Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_intergration_en.html" class="md-nav__link">2. MCU Functional Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../adc/index.html" class="md-nav__link">3.1. ADC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../can_pro/index.html" class="md-nav__link">3.2. CAN_Pro User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto/index.html" class="md-nav__link">3.3. Crypto User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../dio/index.html" class="md-nav__link">3.4. DIO User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">3.5. ETH User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pwm/index.html" class="md-nav__link">3.6. Pwm User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fls/index.html" class="md-nav__link">3.7. FLS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gpt/index.html" class="md-nav__link">3.8. GPT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../icu/index.html" class="md-nav__link">3.9. Icu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">3.10. Mcu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../port/index.html" class="md-nav__link">3.11. PORT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3.12. SPI User Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_spi_0_introduction_en.html" class="md-nav__link">3.12.1. Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_spi_1_overview_en.html" class="md-nav__link">3.12.2. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.12.3. Configuration Description </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.12.3. Configuration Description</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-spi-mcu-mcallcdd-spi-2-configuration-en--page-root" class="md-nav__link">3.12.3. Configuration Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configuration-concept" class="md-nav__link">3.12.3.1. Configuration Concept</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configuration-classes" class="md-nav__link">3.12.3.1.1. Configuration Classes</a>
+        </li>
+        <li class="md-nav__item"><a href="#variant" class="md-nav__link">3.12.3.1.2. Variant</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#version-parameters" class="md-nav__link">3.12.3.2. Version Parameters</a>
+        </li>
+        <li class="md-nav__item"><a href="#eb-tresos-configurations" class="md-nav__link">3.12.3.3. EB Tresos Configurations</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#container-spidemeventparameterrefs" class="md-nav__link">3.12.3.3.1. Container: SpiDemEventParameterRefs</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-spi-e-hardware-error" class="md-nav__link">3.12.3.3.1.1. Parameter: SPI_E_HARDWARE_ERROR</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-spigeneral" class="md-nav__link">3.12.3.3.2. Container: SpiGeneral</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-spicancelapi" class="md-nav__link">3.12.3.3.2.1. Parameter: SpiCancelApi</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spichannelbuffersallowed" class="md-nav__link">3.12.3.3.2.2. Parameter: SpiChannelBuffersAllowed</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spideverrordetect" class="md-nav__link">3.12.3.3.2.3. Parameter: SpiDevErrorDetect</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spihwstatusapi" class="md-nav__link">3.12.3.3.2.4. Parameter: SpiHwStatusApi</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spiinterruptibleseqallowed" class="md-nav__link">3.12.3.3.2.5. Parameter: SpiInterruptibleSeqAllowed</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spileveldelivered" class="md-nav__link">3.12.3.3.2.6. Parameter: SpiLevelDelivered</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spimainfunctionperiod" class="md-nav__link">3.12.3.3.2.7. Parameter: SpiMainFunctionPeriod</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spisupportconcurrentsynctransmit" class="md-nav__link">3.12.3.3.2.8. Parameter: SpiSupportConcurrentSyncTransmit</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spiversioninfoapi" class="md-nav__link">3.12.3.3.2.9. Parameter: SpiVersionInfoApi</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spiecucpartitionref" class="md-nav__link">3.12.3.3.2.10. Parameter: SpiEcucPartitionRef</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spikernelecucpartitionref" class="md-nav__link">3.12.3.3.2.11. Parameter: SpiKernelEcucPartitionRef</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-spisequence" class="md-nav__link">3.12.3.3.3. Container: SpiSequence</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-spiinterruptiblesequence" class="md-nav__link">3.12.3.3.3.1. Parameter: SpiInterruptibleSequence</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spiseqendnotification" class="md-nav__link">3.12.3.3.3.2. Parameter: SpiSeqEndNotification</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spisequenceid" class="md-nav__link">3.12.3.3.3.3. Parameter: SpiSequenceId</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spijobassignment" class="md-nav__link">3.12.3.3.3.4. Parameter: SpiJobAssignment</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-spichannel" class="md-nav__link">3.12.3.3.4. Container: SpiChannel</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-spichannelid" class="md-nav__link">3.12.3.3.4.1. Parameter: SpiChannelId</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spichanneltype" class="md-nav__link">3.12.3.3.4.2. Parameter: SpiChannelType</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spidatawidth" class="md-nav__link">3.12.3.3.4.3. Parameter: SpiDataWidth</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spidefaultdata" class="md-nav__link">3.12.3.3.4.4. Parameter: SpiDefaultData</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spiebmaxlength" class="md-nav__link">3.12.3.3.4.5. Parameter: SpiEbMaxLength</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spiibnbuffers" class="md-nav__link">3.12.3.3.4.6. Parameter: SpiIbNBuffers</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spitransferstart" class="md-nav__link">3.12.3.3.4.7. Parameter: SpiTransferStart</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-spichannellist" class="md-nav__link">3.12.3.3.5. Container: SpiChannelList</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-spichannelindex" class="md-nav__link">3.12.3.3.5.1. Parameter: SpiChannelIndex</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spichannelassignment" class="md-nav__link">3.12.3.3.5.2. Parameter: SpiChannelAssignment</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-spijob" class="md-nav__link">3.12.3.3.6. Container: SpiJob</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-spijobendnotification" class="md-nav__link">3.12.3.3.6.1. Parameter: SpiJobEndNotification</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spijobid" class="md-nav__link">3.12.3.3.6.2. Parameter: SpiJobId</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spijobpriority" class="md-nav__link">3.12.3.3.6.3. Parameter: SpiJobPriority</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spideviceassignment" class="md-nav__link">3.12.3.3.6.4. Parameter: SpiDeviceAssignment</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-spiexternaldevice" class="md-nav__link">3.12.3.3.7. Container: SpiExternalDevice</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-spibaudrate" class="md-nav__link">3.12.3.3.7.1. Parameter: SpiBaudrate</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spicsidentifier" class="md-nav__link">3.12.3.3.7.2. Parameter: SpiCsIdentifier</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spicspolarity" class="md-nav__link">3.12.3.3.7.3. Parameter: SpiCsPolarity</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spicsselection" class="md-nav__link">3.12.3.3.7.4. Parameter: SpiCsSelection</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spidatashiftedge" class="md-nav__link">3.12.3.3.7.5. Parameter: SpiDataShiftEdge</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spienablecs" class="md-nav__link">3.12.3.3.7.6. Parameter: SpiEnableCs</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spihwunit" class="md-nav__link">3.12.3.3.7.7. Parameter: SpiHwUnit</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spishiftclockidlelevel" class="md-nav__link">3.12.3.3.7.8. Parameter: SpiShiftClockIdleLevel</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spitimeclk2cs" class="md-nav__link">3.12.3.3.7.9. Parameter: SpiTimeClk2Cs</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spideviceecucpartitionref" class="md-nav__link">3.12.3.3.7.10. Parameter: SpiDeviceEcucPartitionRef</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-spidriver" class="md-nav__link">3.12.3.3.8. Container: SpiDriver</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-spimaxchannel" class="md-nav__link">3.12.3.3.8.1. Parameter: SpiMaxChannel</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spimaxjob" class="md-nav__link">3.12.3.3.8.2. Parameter: SpiMaxJob</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spimaxsequence" class="md-nav__link">3.12.3.3.8.3. Parameter: SpiMaxSequence</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-spipublishedinformation" class="md-nav__link">3.12.3.3.9. Container: SpiPublishedInformation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-spimaxhwunit" class="md-nav__link">3.12.3.3.9.1. Parameter: SpiMaxHwUnit</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_spi_3_api_en.html" class="md-nav__link">3.12.4. API</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcallcdd_spi_4_integration_en.html" class="md-nav__link">3.12.5. Integration Guidance</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../wdg/index.html" class="md-nav__link">3.13. WDG User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_cpusys/index.html" class="md-nav__link">3.14. CPUSYS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_firewall/index.html" class="md-nav__link">3.16. Firewall User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_uart/index.html" class="md-nav__link">3.19. UART User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_rtc/index.html" class="md-nav__link">3.20. RTC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_i2c/index.html" class="md-nav__link">3.21. I2C User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_crc/index.html" class="md-nav__link">3.22. CRC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eb_installation/index.html" class="md-nav__link">3.23. J6 EB Installation Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_boot/index.html" class="md-nav__link">3.24. MCU Boot User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">3.26. OTA User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-spi-mcu-mcallcdd-spi-2-configuration-en--page-root" class="md-nav__link">3.12.3. Configuration Description</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configuration-concept" class="md-nav__link">3.12.3.1. Configuration Concept</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#configuration-classes" class="md-nav__link">3.12.3.1.1. Configuration Classes</a>
+        </li>
+        <li class="md-nav__item"><a href="#variant" class="md-nav__link">3.12.3.1.2. Variant</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#version-parameters" class="md-nav__link">3.12.3.2. Version Parameters</a>
+        </li>
+        <li class="md-nav__item"><a href="#eb-tresos-configurations" class="md-nav__link">3.12.3.3. EB Tresos Configurations</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#container-spidemeventparameterrefs" class="md-nav__link">3.12.3.3.1. Container: SpiDemEventParameterRefs</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-spi-e-hardware-error" class="md-nav__link">3.12.3.3.1.1. Parameter: SPI_E_HARDWARE_ERROR</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-spigeneral" class="md-nav__link">3.12.3.3.2. Container: SpiGeneral</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-spicancelapi" class="md-nav__link">3.12.3.3.2.1. Parameter: SpiCancelApi</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spichannelbuffersallowed" class="md-nav__link">3.12.3.3.2.2. Parameter: SpiChannelBuffersAllowed</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spideverrordetect" class="md-nav__link">3.12.3.3.2.3. Parameter: SpiDevErrorDetect</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spihwstatusapi" class="md-nav__link">3.12.3.3.2.4. Parameter: SpiHwStatusApi</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spiinterruptibleseqallowed" class="md-nav__link">3.12.3.3.2.5. Parameter: SpiInterruptibleSeqAllowed</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spileveldelivered" class="md-nav__link">3.12.3.3.2.6. Parameter: SpiLevelDelivered</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spimainfunctionperiod" class="md-nav__link">3.12.3.3.2.7. Parameter: SpiMainFunctionPeriod</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spisupportconcurrentsynctransmit" class="md-nav__link">3.12.3.3.2.8. Parameter: SpiSupportConcurrentSyncTransmit</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spiversioninfoapi" class="md-nav__link">3.12.3.3.2.9. Parameter: SpiVersionInfoApi</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spiecucpartitionref" class="md-nav__link">3.12.3.3.2.10. Parameter: SpiEcucPartitionRef</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spikernelecucpartitionref" class="md-nav__link">3.12.3.3.2.11. Parameter: SpiKernelEcucPartitionRef</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-spisequence" class="md-nav__link">3.12.3.3.3. Container: SpiSequence</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-spiinterruptiblesequence" class="md-nav__link">3.12.3.3.3.1. Parameter: SpiInterruptibleSequence</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spiseqendnotification" class="md-nav__link">3.12.3.3.3.2. Parameter: SpiSeqEndNotification</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spisequenceid" class="md-nav__link">3.12.3.3.3.3. Parameter: SpiSequenceId</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spijobassignment" class="md-nav__link">3.12.3.3.3.4. Parameter: SpiJobAssignment</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-spichannel" class="md-nav__link">3.12.3.3.4. Container: SpiChannel</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-spichannelid" class="md-nav__link">3.12.3.3.4.1. Parameter: SpiChannelId</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spichanneltype" class="md-nav__link">3.12.3.3.4.2. Parameter: SpiChannelType</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spidatawidth" class="md-nav__link">3.12.3.3.4.3. Parameter: SpiDataWidth</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spidefaultdata" class="md-nav__link">3.12.3.3.4.4. Parameter: SpiDefaultData</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spiebmaxlength" class="md-nav__link">3.12.3.3.4.5. Parameter: SpiEbMaxLength</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spiibnbuffers" class="md-nav__link">3.12.3.3.4.6. Parameter: SpiIbNBuffers</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spitransferstart" class="md-nav__link">3.12.3.3.4.7. Parameter: SpiTransferStart</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-spichannellist" class="md-nav__link">3.12.3.3.5. Container: SpiChannelList</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-spichannelindex" class="md-nav__link">3.12.3.3.5.1. Parameter: SpiChannelIndex</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spichannelassignment" class="md-nav__link">3.12.3.3.5.2. Parameter: SpiChannelAssignment</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-spijob" class="md-nav__link">3.12.3.3.6. Container: SpiJob</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-spijobendnotification" class="md-nav__link">3.12.3.3.6.1. Parameter: SpiJobEndNotification</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spijobid" class="md-nav__link">3.12.3.3.6.2. Parameter: SpiJobId</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spijobpriority" class="md-nav__link">3.12.3.3.6.3. Parameter: SpiJobPriority</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spideviceassignment" class="md-nav__link">3.12.3.3.6.4. Parameter: SpiDeviceAssignment</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-spiexternaldevice" class="md-nav__link">3.12.3.3.7. Container: SpiExternalDevice</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-spibaudrate" class="md-nav__link">3.12.3.3.7.1. Parameter: SpiBaudrate</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spicsidentifier" class="md-nav__link">3.12.3.3.7.2. Parameter: SpiCsIdentifier</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spicspolarity" class="md-nav__link">3.12.3.3.7.3. Parameter: SpiCsPolarity</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spicsselection" class="md-nav__link">3.12.3.3.7.4. Parameter: SpiCsSelection</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spidatashiftedge" class="md-nav__link">3.12.3.3.7.5. Parameter: SpiDataShiftEdge</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spienablecs" class="md-nav__link">3.12.3.3.7.6. Parameter: SpiEnableCs</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spihwunit" class="md-nav__link">3.12.3.3.7.7. Parameter: SpiHwUnit</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spishiftclockidlelevel" class="md-nav__link">3.12.3.3.7.8. Parameter: SpiShiftClockIdleLevel</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spitimeclk2cs" class="md-nav__link">3.12.3.3.7.9. Parameter: SpiTimeClk2Cs</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spideviceecucpartitionref" class="md-nav__link">3.12.3.3.7.10. Parameter: SpiDeviceEcucPartitionRef</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-spidriver" class="md-nav__link">3.12.3.3.8. Container: SpiDriver</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-spimaxchannel" class="md-nav__link">3.12.3.3.8.1. Parameter: SpiMaxChannel</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spimaxjob" class="md-nav__link">3.12.3.3.8.2. Parameter: SpiMaxJob</a>
+        </li>
+        <li class="md-nav__item"><a href="#parameter-spimaxsequence" class="md-nav__link">3.12.3.3.8.3. Parameter: SpiMaxSequence</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#container-spipublishedinformation" class="md-nav__link">3.12.3.3.9. Container: SpiPublishedInformation</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#parameter-spimaxhwunit" class="md-nav__link">3.12.3.3.9.1. Parameter: SpiMaxHwUnit</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="configuration-description">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-spi-mcu-mcallcdd-spi-2-configuration-en--page-root"><span class="section-number">3.12.3. </span>Configuration Description<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-spi-mcu-mcallcdd-spi-2-configuration-en--page-root" title="Link to this heading">¶</a></h1>
+<p>This section describes all configuration parameters related to the SPI module, including the configuration options required by the AUTOSAR SPI module standard document and the J6X chip features.
+Spi_Cfg.h mainly includes macro switches for all functions as well as defined symbolic names.</p>
+<section id="configuration-concept">
+<h2 id="configuration-concept"><span class="section-number">3.12.3.1. </span>Configuration Concept<a class="headerlink" href="#configuration-concept" title="Link to this heading">¶</a></h2>
+<section id="configuration-classes">
+<h3 id="configuration-classes"><span class="section-number">3.12.3.1.1. </span>Configuration Classes<a class="headerlink" href="#configuration-classes" title="Link to this heading">¶</a></h3>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pre-compile time</p></td>
+<td><p>All code and data is decided before the
+compiler runs.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Link time</p></td>
+<td><p>No data is added when compiling a code, the
+data is added from other modules by the linker
+during the linking phase.</p></td>
+</tr>
+<tr class="row-even"><td><p>Post-build time</p></td>
+<td><p>The data used in the code is not added to the
+code after the compilation and linking is
+completed, but the code point to a flash
+address by means of a pointer, and the data is
+usually provide during the manufacture process
+or at a later stage.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="variant">
+<h3 id="variant"><span class="section-number">3.12.3.1.2. </span>Variant<a class="headerlink" href="#variant" title="Link to this heading">¶</a></h3>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>VARIANT-PRE-COMPILE</p></td>
+<td><p>This variant is only allowed to include
+parameters that are configured to be
+pre-compile time.</p></td>
+</tr>
+<tr class="row-odd"><td><p>VARIANT-LINK-TIME</p></td>
+<td><p>This variant is only allowed to include
+parameters that are configured as Pre-compile
+time and Link time.</p></td>
+</tr>
+<tr class="row-even"><td><p>VARIANT-POST-BUILD</p></td>
+<td><p>This variant is only allowed to include
+parameters that are configured as Pre-compile
+time, Link time and Post-build time.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="version-parameters">
+<h2 id="version-parameters"><span class="section-number">3.12.3.2. </span>Version Parameters<a class="headerlink" href="#version-parameters" title="Link to this heading">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>File</p></th>
+<th class="head"><p>Value</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SPI_VENDOR_ID</p></td>
+<td><p>Spi.c</p></td>
+<td><p>196</p></td>
+<td><p>Vendor Id according to AUTOSAR vendor list</p></td>
+</tr>
+<tr class="row-odd"><td><p>SPI_MODULE_ID</p></td>
+<td><p>Spi.c</p></td>
+<td><p>83</p></td>
+<td><p>Module Id according to AUTOSAR module list</p></td>
+</tr>
+<tr class="row-even"><td><p>SPI_AR_RELEASE_MAJOR_VERSION</p></td>
+<td><p>Spi.c</p></td>
+<td><p>4</p></td>
+<td><p>Major version number of AUTOSAR specification</p></td>
+</tr>
+<tr class="row-odd"><td><p>SPI_AR_RELEASE_MINOR_VERSION</p></td>
+<td><p>Spi.c</p></td>
+<td><p>4</p></td>
+<td><p>Minor version number of AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p>SPI_AR_RELEASE_REVISION_VERSION</p></td>
+<td><p>Spi.c</p></td>
+<td><p>0</p></td>
+<td><p>Revision version number of AUTOSAR specification</p></td>
+</tr>
+<tr class="row-odd"><td><p>SPI_SW_MAJOR_VERSION</p></td>
+<td><p>Spi.c</p></td>
+<td><p>1</p></td>
+<td><p>Major version number of this driver</p></td>
+</tr>
+<tr class="row-even"><td><p>SPI_SW_MINOR_VERSION</p></td>
+<td><p>Spi.c</p></td>
+<td><p>0</p></td>
+<td><p>Minor  version number of this driver</p></td>
+</tr>
+<tr class="row-odd"><td><p>SPI_SW_PATCH_VERSION</p></td>
+<td><p>Spi.c</p></td>
+<td><p>0</p></td>
+<td><p>Patch  version number of this driver</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="eb-tresos-configurations">
+<h2 id="eb-tresos-configurations"><span class="section-number">3.12.3.3. </span>EB Tresos Configurations<a class="headerlink" href="#eb-tresos-configurations" title="Link to this heading">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Module Name</strong></p></th>
+<th class="head"><p>Spi</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Module Description</strong></p></td>
+<td><p>Configuration of the Spi
+(Serial Peripheral Interface) module.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Post-Build Variant Support</strong></p></td>
+<td><p>false</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Supported Config Variants</strong></p></td>
+<td><p>VARIANT-LINK-TIME, VARIANT-POST-BUILD,
+VARIANT-PRE-COMPILE</p></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Included Containers</strong></p></th>
+<th class="head" colspan="2"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Container Name</strong></p></td>
+<td><p><strong>Multiplicity</strong></p></td>
+<td><p><strong>Scope / Dependency</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>SpiDemEventParameterRefs</strong></p></td>
+<td><p>0..1</p></td>
+<td><p>Container for the references to DemEventParameter elements which shall be invoked using the API
+Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced
+DemEventParameter’s DemEventId  symbolic value. The standardized errors are provided in this
+container and can be extended by vendor-specific error refer-ences.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>SpiDriver</strong></p></td>
+<td><p>1</p></td>
+<td><p>This container contains the configuration parameters and sub containers of the AUTOSAR Spi module.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>SpiGeneral</strong></p></td>
+<td><p>1</p></td>
+<td><p>General configuration settings for SPI-Handler.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>SpiPublishedInformation</strong></p></td>
+<td><p>1</p></td>
+<td><p>Container holding all SPI specific published information pa-rameters</p></td>
+</tr>
+</tbody>
+</table>
+<section id="container-spidemeventparameterrefs">
+<h3 id="container-spidemeventparameterrefs"><span class="section-number">3.12.3.3.1. </span>Container: SpiDemEventParameterRefs<a class="headerlink" href="#container-spidemeventparameterrefs" title="Link to this heading">¶</a></h3>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Container
+Name</strong></p></th>
+<th class="head"><p>SpiDemEventParameterRefs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Container for the references to DemEventParameter elements which shall be invoked using the API
+Dem_SetEventStatus in case the corresponding error occurs. The EventId is taken from the referenced
+DemEventParame-ter’s DemEventId symbolic value. The standardized errors are provided in this
+container and can be extended by vendor-specific error references.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="parameter-spi-e-hardware-error">
+<h4 id="parameter-spi-e-hardware-error"><span class="section-number">3.12.3.3.1.1. </span>Parameter: SPI_E_HARDWARE_ERROR<a class="headerlink" href="#parameter-spi-e-hardware-error" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SPI_E_HARDWARE_ERROR</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Reference to configured DEM event to report “Hardware failure”. If the reference is not
+configured the error shall not be reported.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0..1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="container-spigeneral">
+<h3 id="container-spigeneral"><span class="section-number">3.12.3.3.2. </span>Container: SpiGeneral<a class="headerlink" href="#container-spigeneral" title="Link to this heading">¶</a></h3>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Container
+Name</strong></p></th>
+<th class="head"><p>SpiGeneral</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>General configuration settings for SPI-Handler</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+</tr>
+</tbody>
+</table>
+<section id="parameter-spicancelapi">
+<h4 id="parameter-spicancelapi"><span class="section-number">3.12.3.3.2.1. </span>Parameter: SpiCancelApi<a class="headerlink" href="#parameter-spicancelapi" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiCancelApi</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Switches the Spi_Cancel function ON or OFF.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>true</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spichannelbuffersallowed">
+<h4 id="parameter-spichannelbuffersallowed"><span class="section-number">3.12.3.3.2.2. </span>Parameter: SpiChannelBuffersAllowed<a class="headerlink" href="#parameter-spichannelbuffersallowed" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiChannelBuffersAllowed</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Selects the SPI Handler/Driver Channel Buffers usage allowed and delivered.</p>
+<p>IB = 0;</p>
+<p>EB = 1;</p>
+<p>IB/EB = 2;</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 2</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spideverrordetect">
+<h4 id="parameter-spideverrordetect"><span class="section-number">3.12.3.3.2.3. </span>Parameter: SpiDevErrorDetect<a class="headerlink" href="#parameter-spideverrordetect" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiDevErrorDetect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Switches the development error detection and notification on or off.</p>
+<p>true: detection and notification is enabled.</p>
+<p>false: detection and notification is disabled.</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>true</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spihwstatusapi">
+<h4 id="parameter-spihwstatusapi"><span class="section-number">3.12.3.3.2.4. </span>Parameter: SpiHwStatusApi<a class="headerlink" href="#parameter-spihwstatusapi" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiHwStatusApi</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Switches the Spi_GetHWUnitStatus function ON or OFF.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>true</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spiinterruptibleseqallowed">
+<h4 id="parameter-spiinterruptibleseqallowed"><span class="section-number">3.12.3.3.2.5. </span>Parameter: SpiInterruptibleSeqAllowed<a class="headerlink" href="#parameter-spiinterruptibleseqallowed" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiInterruptibleSeqAllowed</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Switches the Interruptible Sequences handling functionality ON or OFF.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>false</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>This parameter depends on SPI_LEVEL_DELIVERED value. It is only  used for
+SPI_LEVEL_DELIVERED configured to 1 or 2.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spileveldelivered">
+<h4 id="parameter-spileveldelivered"><span class="section-number">3.12.3.3.2.6. </span>Parameter: SpiLevelDelivered<a class="headerlink" href="#parameter-spileveldelivered" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiLevelDelivered</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Selects the SPI Handler/Driver level of scalable functionality that is available and delivered.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spimainfunctionperiod">
+<h4 id="parameter-spimainfunctionperiod"><span class="section-number">3.12.3.3.2.7. </span>Parameter: SpiMainFunctionPeriod<a class="headerlink" href="#parameter-spimainfunctionperiod" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiMainFunctionPeriod</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This parameter defines the cycle time of the function Spi_MainFunction_Handling in seconds.
+The parameter is not used by the driver it self, but it is used by upper layer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0..1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>0.01</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spisupportconcurrentsynctransmit">
+<h4 id="parameter-spisupportconcurrentsynctransmit"><span class="section-number">3.12.3.3.2.8. </span>Parameter: SpiSupportConcurrentSyncTransmit<a class="headerlink" href="#parameter-spisupportconcurrentsynctransmit" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiSupportConcurrentSyncTransmit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Specifies whether concurrent Spi_SyncTransmit() calls for different se-quences
+shall be configurable.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>false</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spiversioninfoapi">
+<h4 id="parameter-spiversioninfoapi"><span class="section-number">3.12.3.3.2.9. </span>Parameter: SpiVersionInfoApi<a class="headerlink" href="#parameter-spiversioninfoapi" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiVersionInfoApi</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Switches the Spi_GetVersionInfo function ON or OFF.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>true</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spiecucpartitionref">
+<h4 id="parameter-spiecucpartitionref"><span class="section-number">3.12.3.3.2.10. </span>Parameter: SpiEcucPartitionRef<a class="headerlink" href="#parameter-spiecucpartitionref" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiEcucPartitionRef</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Maps the SPI driver to zero or multiple ECUC partitions to make the driver API available in
+the according partition.</p>
+<p><strong>Tags:</strong></p>
+<p>atp.Status=draft</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0..*</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>ECU</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spikernelecucpartitionref">
+<h4 id="parameter-spikernelecucpartitionref"><span class="section-number">3.12.3.3.2.11. </span>Parameter: SpiKernelEcucPartitionRef<a class="headerlink" href="#parameter-spikernelecucpartitionref" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiKernelEcucPartitionRef</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Maps the SPI kernel to zero or one ECUC partitions to assign the driver kernel to a certain core.
+The ECUC partition referenced is a subset of the ECUC partitions where the SPI driver
+is mapped to.</p>
+<p><strong>Tags:</strong></p>
+<p>atp.Status=draft</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0..1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>ECU</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="container-spisequence">
+<h3 id="container-spisequence"><span class="section-number">3.12.3.3.3. </span>Container: SpiSequence<a class="headerlink" href="#container-spisequence" title="Link to this heading">¶</a></h3>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Container
+Name</strong></p></th>
+<th class="head"><p>SpiSequence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>All data needed to configure one SPI-sequence</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="parameter-spiinterruptiblesequence">
+<h4 id="parameter-spiinterruptiblesequence"><span class="section-number">3.12.3.3.3.1. </span>Parameter: SpiInterruptibleSequence<a class="headerlink" href="#parameter-spiinterruptiblesequence" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiInterruptibleSequence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This parameter allows or not this Sequence to be suspended by another one.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>false</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>This SPI_INTERRUPTIBLE_SEQ_ALLOWED parameter as to be  configured as ON.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spiseqendnotification">
+<h4 id="parameter-spiseqendnotification"><span class="section-number">3.12.3.3.3.2. </span>Parameter: SpiSeqEndNotification<a class="headerlink" href="#parameter-spiseqendnotification" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiSeqEndNotification</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This parameter is a reference to a notification function.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0..1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>NULL_PTR</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>This SPI_INTERRUPTIBLE_SEQ_ALLOWED parameter as to be  configured as ON.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spisequenceid">
+<h4 id="parameter-spisequenceid"><span class="section-number">3.12.3.3.3.3. </span>Parameter: SpiSequenceId<a class="headerlink" href="#parameter-spisequenceid" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiSequenceId</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>SPI Sequence ID, used as parameter in SPI API functions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 255</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>ECU</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spijobassignment">
+<h4 id="parameter-spijobassignment"><span class="section-number">3.12.3.3.3.4. </span>Parameter: SpiJobAssignment<a class="headerlink" href="#parameter-spijobassignment" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiJobAssignment</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>A sequence references several jobs, which are executed during a communication sequence.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>1..*</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>ECU</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="container-spichannel">
+<h3 id="container-spichannel"><span class="section-number">3.12.3.3.4. </span>Container: SpiChannel<a class="headerlink" href="#container-spichannel" title="Link to this heading">¶</a></h3>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Container
+Name</strong></p></th>
+<th class="head"><p>SpiChannel</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>All data needed to configure one SPI-channel</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="parameter-spichannelid">
+<h4 id="parameter-spichannelid"><span class="section-number">3.12.3.3.4.1. </span>Parameter: SpiChannelId<a class="headerlink" href="#parameter-spichannelid" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiChannelId</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>SPI Channel ID, used as parameter in SPI API functions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 255</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spichanneltype">
+<h4 id="parameter-spichanneltype"><span class="section-number">3.12.3.3.4.2. </span>Parameter: SpiChannelType<a class="headerlink" href="#parameter-spichanneltype" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiChannelType</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Buffer usage with EB/IB channel.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>EB/IB</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>IB</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spidatawidth">
+<h4 id="parameter-spidatawidth"><span class="section-number">3.12.3.3.4.3. </span>Parameter: SpiDataWidth<a class="headerlink" href="#parameter-spidatawidth" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiDataWidth</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This parameter is the width of a transmitted data unit.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>1 .. 32</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spidefaultdata">
+<h4 id="parameter-spidefaultdata"><span class="section-number">3.12.3.3.4.4. </span>Parameter: SpiDefaultData<a class="headerlink" href="#parameter-spidefaultdata" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiDefaultData</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong>
+<strong>Description</strong></p></td>
+<td><p>The default data to be transmitted when (for internal buffer or external buffer) the pointer
+passed to Spi_WriteIB (for internal buffer) or to Spi_SetupEB (for external buffer) is NULL.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 4294967295</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spiebmaxlength">
+<h4 id="parameter-spiebmaxlength"><span class="section-number">3.12.3.3.4.5. </span>Parameter: SpiEbMaxLength<a class="headerlink" href="#parameter-spiebmaxlength" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiEbMaxLength</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong>
+<strong>Description</strong></p></td>
+<td><p>This parameter contains the maximum size (number of data elements) of data buffers in case
+of EB Channels and only.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 65535</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>The SPI_CHANNEL_TYPE parameter has to be configured as EB for this Channel.</p>
+<p>The SPI_CHANNEL_BUFFERS_ALLOWED parameter has to be configured as 1 or 2.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spiibnbuffers">
+<h4 id="parameter-spiibnbuffers"><span class="section-number">3.12.3.3.4.6. </span>Parameter: SpiIbNBuffers<a class="headerlink" href="#parameter-spiibnbuffers" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiIbNBuffers</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This parameter contains the maximum number of data buffers in case of IB Channels and only.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 65535</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>The SPI_CHANNEL_TYPE parameter has to be configured as IB for this Channel.</p>
+<p>The SPI_CHANNEL_BUFFERS_ALLOWED pa-rameter has to be configured as 0 or 2.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spitransferstart">
+<h4 id="parameter-spitransferstart"><span class="section-number">3.12.3.3.4.7. </span>Parameter: SpiTransferStart<a class="headerlink" href="#parameter-spitransferstart" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiTransferStart</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This parameter defines the first starting bit for transmission.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>LSB/MSB</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>MSB</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="container-spichannellist">
+<h3 id="container-spichannellist"><span class="section-number">3.12.3.3.5. </span>Container: SpiChannelList<a class="headerlink" href="#container-spichannellist" title="Link to this heading">¶</a></h3>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Container
+Name</strong></p></th>
+<th class="head"><p>SpiChannelList</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>References to SPI channels and their order within the Job.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="parameter-spichannelindex">
+<h4 id="parameter-spichannelindex"><span class="section-number">3.12.3.3.5.1. </span>Parameter: SpiChannelIndex<a class="headerlink" href="#parameter-spichannelindex" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiChannelIndex</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This parameter specifies the order of Channels within the Job.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 255</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spichannelassignment">
+<h4 id="parameter-spichannelassignment"><span class="section-number">3.12.3.3.5.2. </span>Parameter: SpiChannelAssignment<a class="headerlink" href="#parameter-spichannelassignment" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiChannelAssignment</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>A job reference to a SPI channel.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="container-spijob">
+<h3 id="container-spijob"><span class="section-number">3.12.3.3.6. </span>Container: SpiJob<a class="headerlink" href="#container-spijob" title="Link to this heading">¶</a></h3>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Container
+Name</strong></p></th>
+<th class="head"><p>SpiJob</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>All data needed to configure one SPI-Job, amongst others the connection between the internal SPI
+unit and the special settings for an external de-vice is done.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="parameter-spijobendnotification">
+<h4 id="parameter-spijobendnotification"><span class="section-number">3.12.3.3.6.1. </span>Parameter: SpiJobEndNotification<a class="headerlink" href="#parameter-spijobendnotification" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiJobEndNotification</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This parameter is a reference to a notification function.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0..1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>NULL_PTR</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spijobid">
+<h4 id="parameter-spijobid"><span class="section-number">3.12.3.3.6.2. </span>Parameter: SpiJobId<a class="headerlink" href="#parameter-spijobid" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiJobId</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>SPI Job ID, used as parameter in SPI API functions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 65535</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spijobpriority">
+<h4 id="parameter-spijobpriority"><span class="section-number">3.12.3.3.6.3. </span>Parameter: SpiJobPriority<a class="headerlink" href="#parameter-spijobpriority" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiJobPriority</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Priority set accordingly to SPI093: 0, lowest, 3, highest priority</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 3</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spideviceassignment">
+<h4 id="parameter-spideviceassignment"><span class="section-number">3.12.3.3.6.4. </span>Parameter: SpiDeviceAssignment<a class="headerlink" href="#parameter-spideviceassignment" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiDeviceAssignment</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Reference to the external device used by this job</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="container-spiexternaldevice">
+<h3 id="container-spiexternaldevice"><span class="section-number">3.12.3.3.7. </span>Container: SpiExternalDevice<a class="headerlink" href="#container-spiexternaldevice" title="Link to this heading">¶</a></h3>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Container
+Name</strong></p></th>
+<th class="head"><p>SpiExternalDevice</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>The communication settings of an external device. Closely linked to Spi-Job.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="parameter-spibaudrate">
+<h4 id="parameter-spibaudrate"><span class="section-number">3.12.3.3.7.1. </span>Parameter: SpiBaudrate<a class="headerlink" href="#parameter-spibaudrate" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiBaudrate</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This parameter is the communication baudrate - This parameter allows using a range of values,
+from the point of view of configuration tools, from Hz up to MHz.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spicsidentifier">
+<h4 id="parameter-spicsidentifier"><span class="section-number">3.12.3.3.7.2. </span>Parameter: SpiCsIdentifier<a class="headerlink" href="#parameter-spicsidentifier" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiCsIdentifier</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This parameter is the symbolic name to identify the Chip Select (CS) allo-cated to this Job.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>PCS0</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spicspolarity">
+<h4 id="parameter-spicspolarity"><span class="section-number">3.12.3.3.7.3. </span>Parameter: SpiCsPolarity<a class="headerlink" href="#parameter-spicspolarity" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiCsPolarity</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This parameter defines the active polarity of Chip Select.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>HIGH/LOW</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>LOW</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spicsselection">
+<h4 id="parameter-spicsselection"><span class="section-number">3.12.3.3.7.4. </span>Parameter: SpiCsSelection<a class="headerlink" href="#parameter-spicsselection" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiCsSelection</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>When the Chip select handling is enabled (see SpiEnableCs), then this parameter specifies
+if the chip select is handled automatically by Peripheral HW engine or via general
+purpose IO by Spi driver.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>CS_VIA_GPIO/CS_VIA_PERIPHERAL_ENGINE/</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>CS_VIA_PERIPHERAL_ENGINE</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>SpiEnableCs</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spidatashiftedge">
+<h4 id="parameter-spidatashiftedge"><span class="section-number">3.12.3.3.7.5. </span>Parameter: SpiDataShiftEdge<a class="headerlink" href="#parameter-spidatashiftedge" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiDataShiftEdge</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This parameter defines the SPI data shift edge.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>LEADING/TRAILING</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>LEADING</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>SpiEnableCs</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spienablecs">
+<h4 id="parameter-spienablecs"><span class="section-number">3.12.3.3.7.6. </span>Parameter: SpiEnableCs<a class="headerlink" href="#parameter-spienablecs" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiEnableCs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This parameter enables or not the Chip Select handling functions. If this parameter is enabled
+then parameter SpiCsSelection further details the type of chip selection.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>false</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spihwunit">
+<h4 id="parameter-spihwunit"><span class="section-number">3.12.3.3.7.7. </span>Parameter: SpiHwUnit<a class="headerlink" href="#parameter-spihwunit" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiHwUnit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This parameter is the symbolic name to identify the HW SPI Hardware microcontroller peripheral
+allocated to this Job.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>CSIB0/CSIB1/CSIB2/CSIB3</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spishiftclockidlelevel">
+<h4 id="parameter-spishiftclockidlelevel"><span class="section-number">3.12.3.3.7.8. </span>Parameter: SpiShiftClockIdleLevel<a class="headerlink" href="#parameter-spishiftclockidlelevel" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiShiftClockIdleLevel</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This parameter defines the SPI shift clock idle level.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>HIGH/LOW/</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>HIGH</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spitimeclk2cs">
+<h4 id="parameter-spitimeclk2cs"><span class="section-number">3.12.3.3.7.9. </span>Parameter: SpiTimeClk2Cs<a class="headerlink" href="#parameter-spitimeclk2cs" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiTimeClk2Cs</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Timing between clock and chip select (in seconds) - This parameter allows to use a range of
+values from 0 up to 0.0001 seconds.The real configuration-value used in software BSW-SPI is
+calculated out of this by the generator-tools</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>[0 .. 1E-4]</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>0.000001</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spideviceecucpartitionref">
+<h4 id="parameter-spideviceecucpartitionref"><span class="section-number">3.12.3.3.7.10. </span>Parameter: SpiDeviceEcucPartitionRef<a class="headerlink" href="#parameter-spideviceecucpartitionref" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiDeviceEcucPartitionRef</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Maps an SPI external device to zero or multiple ECUC partitions to limit the access to this
+external device. The ECUC partitions referenced are a subset of the ECUC partitions where
+the SPI driver is mapped to.</p>
+<p><strong>Tags:</strong></p>
+<p>atp.Status=draft</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0..*</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>–</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>ECU</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="container-spidriver">
+<h3 id="container-spidriver"><span class="section-number">3.12.3.3.8. </span>Container: SpiDriver<a class="headerlink" href="#container-spidriver" title="Link to this heading">¶</a></h3>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Container
+Name</strong></p></th>
+<th class="head"><p>SpiDriver</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This container contains the configuration parameters and sub containers of the AUTOSAR Spi module.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="parameter-spimaxchannel">
+<h4 id="parameter-spimaxchannel"><span class="section-number">3.12.3.3.8.1. </span>Parameter: SpiMaxChannel<a class="headerlink" href="#parameter-spimaxchannel" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiMaxChannel</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>This parameter contains the number of Channels configured. It will be gathered by tools during
+the configuration stage.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 255</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spimaxjob">
+<h4 id="parameter-spimaxjob"><span class="section-number">3.12.3.3.8.2. </span>Parameter: SpiMaxJob<a class="headerlink" href="#parameter-spimaxjob" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiMaxJob</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Total number of Jobs configured.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 65535</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="parameter-spimaxsequence">
+<h4 id="parameter-spimaxsequence"><span class="section-number">3.12.3.3.8.3. </span>Parameter: SpiMaxSequence<a class="headerlink" href="#parameter-spimaxsequence" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiMaxSequence</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Total number of Sequences configured.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 255</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="container-spipublishedinformation">
+<h3 id="container-spipublishedinformation"><span class="section-number">3.12.3.3.9. </span>Container: SpiPublishedInformation<a class="headerlink" href="#container-spipublishedinformation" title="Link to this heading">¶</a></h3>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Container
+Name</strong></p></th>
+<th class="head"><p>SpiPublishedInformation</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Container holding all SPI specific published information parameters.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Configuration
+Parameters</strong></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="parameter-spimaxhwunit">
+<h4 id="parameter-spimaxhwunit"><span class="section-number">3.12.3.3.9.1. </span>Parameter: SpiMaxHwUnit<a class="headerlink" href="#parameter-spimaxhwunit" title="Link to this heading">¶</a></h4>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p><strong>Name</strong></p></th>
+<th class="head"><p>SpiMaxHwUnit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Description</strong></p></td>
+<td><p>Number of different SPI hardware microcontroller peripherals (units/busses) available and
+handled by this SPI Handler/Driver module.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Source</strong></p></td>
+<td><p>AUTOSAR specification</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Range</strong></p></td>
+<td><p>0 .. 18446744073709551615</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Default Value</strong></p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Scope</strong></p></td>
+<td><p>Local</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Dependency</strong></p></td>
+<td><p>None</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="mcu_mcallcdd_spi_1_overview_en.html" title="3.12.2. Overview"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.12.2. </span>Overview </span>
+              </div>
+            </a>
+          
+          
+            <a href="mcu_mcallcdd_spi_3_api_en.html" title="3.12.4. API"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.12.4. </span>API </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Mar 24, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

@@ -1,0 +1,132 @@
+Cert Sample
+==============
+
+功能概述
+~~~~~~~~~
+
+本文的demo sample实现将RSA私钥导入HSM中，并使用此私钥调用HSM进行RSA签名；将证书存储到RPMB中，从RPMB中读取证书并解析，获取到公钥，并使用此公钥进行RSA验签。
+RSA验签可以选择使用OpenSSL软件算法，也可以选择调用HSM。
+
+
+软件架构说明
+-------------
+
+
+软件架构框图如下图所示：
+
+.. image:: ./media/cert_qnx.png
+
+软件流程说明
+-------------
+
+本sample主要流程如下：
+
+-  调用安全存储接口，将私钥导入到HSM中，得到私钥的key ID；
+
+-  调用相关接口，进入到HSM利用私钥key ID完成RSA签名；
+
+-  调用安全存储接口，将证书存储到RPMB中；
+
+-  调用安全存储接口，从RPMB中读取证书，并调用OpenSSL API，验证证书的有效性；
+
+-  从证书中获取公钥，调用OpenSSL API，使用OpenSSL软件算法完成RSA验签；
+
+-  从证书中获取公钥，调用安全存储接口，将公钥导入到HSM中，得到公钥的key ID，进入到HSM利用公钥key ID生成RSA验签；
+
+-  释放资源并退出程序。
+
+
+
+代码位置及目录结构
+-------------------
+
+代码位置如下：
+
+.. code:: shell
+
+	${sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/cert_sample
+
+目录结构如下：
+
+.. code:: shell
+
+	.
+	├── cert
+	│   ├── certificate.pem     #证书文件
+	│   ├── cert_request.csr    #证书请求文件
+	│   └── private_key.pem     #私钥文件
+	├── Kconfig.qnx             #编译框架配置
+	├── Kconfig                 #编译框架配置
+	├── Makefile                #编译框架配置
+	├── Makefile.in             #编译框架配置
+	├── Makefile.lnx            #编译框架配置
+	├── cert_sample.use    	    #编译框架配置
+	├── common.mk               #编译框架配置
+	├── extra.mk                #编译框架配置
+	├── aarch64                 #编译框架配置
+	└── src
+	    ├── cert_sample.h       #公共头文件
+	    ├── main.c              #主函数
+	    ├── Makefile.lnx        #编译框架配置
+	    └── rsa_sign.c          #OpenSSL rsa签名
+
+
+编译
+~~~~~
+
+编译环境
+----------
+
+本sample的编译环境使用SDK中的build工具，请参考： :doc:`Build环境建立 <../../j6_sysdev/build/j6_sysdev_build_qnx>`。
+
+编译命令
+
+.. code:: bash
+
+        # 进入SDK所在目录{sdk_dir}，并source构建环境（参见上）。
+        # 编译本sample:
+        bdm cert_sample
+        # 输出文件:
+        {sdk_dir}/install/aarch64le/sample/S83_Sample/S83E08_Crypto/cert_sample/bin/cert_sample
+
+
+运行
+~~~~~
+
+支持平台
+---------------
+
+J6B Evm
+
+运行指南
+-----------
+
+运行环境搭建
+"""""""""""""""""
+1.确认SOC软件版本，并更新软件版本至当前发版的最新版本；
+
+2.升级SOC的全量包，确保/app分区被升级；
+
+
+执行sample
+"""""""""""""""""
+运行sample:
+
+.. code:: shell
+
+       /app/sample/S83_Sample/S83E08_Crypto/cert_sample/bin/cert_sample
+
+
+执行结果
+"""""""""""""""""
+
+.. code:: shell
+
+	root@hobot:/# /app/sample/S83_Sample/S83E08_Crypto/cert_sample/bin/cert_sample
+	import private key success
+	rsa sign with hsm success
+	store cert into rpmb success
+	rsa verify with openssl soft success
+	import key id 203 success
+	rsa verify with hsm success
+	cert sample test success

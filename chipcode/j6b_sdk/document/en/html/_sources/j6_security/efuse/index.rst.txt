@@ -1,0 +1,9 @@
+.. generated toc file
+
+eFuse
+======
+
+.. toctree::
+   :caption: Contents:
+
+   ./j6_efuse_op_en.rst

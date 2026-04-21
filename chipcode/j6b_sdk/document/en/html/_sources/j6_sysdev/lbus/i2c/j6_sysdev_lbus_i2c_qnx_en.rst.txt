@@ -1,0 +1,305 @@
+I2C User Guide
+=============================================
+
+The J6X chip developed by Horizon Robotics provides a standard I2C bus. The I2C bus controller transfers information between devices connected to the bus via the serial data line (SDA) and serial clock line (SCL). Each device has a unique address (whether it's a microcontroller—MCU, LCD controller, memory, or keyboard interface) and can act as a transmitter or a receiver (depending on the device function).
+
+The I2C controller supports the following features:
+
+- Three speed modes are supported:
+
+   standard mode(0-100Kb/s)
+
+   fast mode(100-400Kb/s)
+
+   fast mode plus(400-1000Kb/s)
+
+- Master mode configurations are supported
+
+- 7-bit addressing mode is supported
+
+**Code Path**
+
+.. code:: text
+
+   hardware/basesys-qnx/i2c/j6/devctl.c  #QNX i2c-master driver interface registration.
+   hardware/basesys-qnx/i2c/j6/options.c #QNX i2c-master driver parameter parsing.
+   hardware/basesys-qnx/i2c/j6/wait.c    #QNX i2c-master interrupt handling.
+   hardware/basesys-qnx/i2c/j6/hobot-j6i2c.c        #I2C initialization and interface definitions.
+   hardware/basesys-qnx/i2c/j6/hobot-j6i2c-common.c #Common I2C interfaces.
+   hardware/basesys-qnx/i2c/j6/hobot-j6i2c-master.c #I2C master control code.
+
+
+**DTS Device Node Configuration**
+
+.. code:: text
+
+   /*hbbin/qnxdts/hobot-j6b-soc.dtsi*/
+      i2c0: i2c0 {
+         status = "okay"; 
+         compatible = "snps,designware-i2c";
+         #address-cells = <1>;
+         #size-cells = <0>;
+         reg = <0x0 0x25001000 0x0 0x1000>;
+         interrupts = <GIC_SPI PERISYS_I2C_INTR_0 PERISYS_I2C_INTR_0_TRIG_TYPE>;
+         clocks = <&scmi_smc_clk CLK_IDX_I2C_CLK>;
+         clock-names = "apb_pclk";
+         clock-frequency = <400000>;
+         pinctrl-names = "default", "gpio";
+         pinctrl-0 = <&peri_i2c0>;
+         pinctrl-1 = <&peri_i2c0_gpio>;
+         scl-gpios = <&peri_gpio0 3 GPIO_ACTIVE_HIGH>;
+         sda-gpios = <&peri_gpio0 4 GPIO_ACTIVE_HIGH>;
+         i2c-gpios = <483 484>;
+         module-id = <ModuleId_I2c0>;
+         //i2c-sda-hold-time-ns = <300>;
+      };
+
+
+I2C Usage
+
+Detailed instructions on using I2C under QNX can be found on the official QNX website. This document primarily lists J6X-specific I2C driver interfaces.
+For I2C usage, refer to the QNX documentation:
+https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.custom_bsp/topic/i2c/i2c_framework_Resmgr.html
+
+Or refer to the library code at:
+Path: hbre/camsys/libcam/src/common/camera_i2c.c.
+
+Driver
+------------------------------------------------
+
+Interface Speed Configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The default I2C speed is 400K, and it supports three speeds: 100k/400k/1M. The speed can be modified by changing the `clock-frequency` attribute of the corresponding I2C node in the DTS. The actual speed selection code in the hobot-j6i2c.c file is as follows:
+
+.. code:: c
+
+   static void hobot_j6i2c_configure_master(hobot_j6i2c_t *dev)
+   {
+      //coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_1
+      dev->functionality = (uint32_t)I2C_FUNC_10BIT_ADDR | (uint32_t)DW_IC_DEFAULT_FUNCTIONALITY; /* PRQA S 4542, 1841 */
+
+      dev->master_cfg = DW_IC_CON_MASTER | DW_IC_CON_SLAVE_DISABLE | DW_IC_CON_RESTART_EN;
+
+      dev->mode = DW_IC_MASTER;
+
+      switch (dev->clk_freq) {
+      case I2C_SPEED_STANDARD_MODE:
+          dev->master_cfg |= DW_IC_CON_SPEED_STD;
+          break;
+      case I2C_SPEED_HIGH_MODE:
+          dev->master_cfg |= DW_IC_CON_SPEED_HIGH;
+          break;
+      default:
+          dev->master_cfg |= DW_IC_CON_SPEED_FAST;
+          break;
+      }
+   }
+
+User
+--------------------------------------------------------
+
+Typically, I2C devices are managed by the i2c-master resource manager program, but all devices on the bus can also be accessed from the user space. For example, the `/dev/i2c0` can be used to access i2c0.
+
+Debug Interface
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+**Register Info Retrieval**
+
+To view I2C register information, take i2c0 as an example:
+
+.. code:: text
+
+  root@hobot:/# cat /sys/kernel/debug/i2c0/registers
+   final len: 437
+   i2c0 registers:
+   =================================
+   CON:            0x00000063
+   SAR:            0x00000055
+   DATA_CMD:       0x0000081e
+   INTR_STAT:      0x00000000
+   INTR_MASK:      0x00000000
+   RX_TL:          0x00000000
+   TX_TL:          0x00000002
+   STATUS:         0x00000006
+   TXFLR:          0x00000000
+   RXFLR:          0x00000000
+   SDA_HOLD:       0x00010001
+   TX_ABRT:        0x00000000
+   EN_STATUS:      0x00000000
+   CLR_RESTA:      0x00000000
+   PARAM:          0x000303ee
+   VERSION:        0x3230322a
+   TYPE:           0x44570140
+   =================================
+
+**reldump_en Interface**
+
+Real-time dump enable interface, can be used with `dmesg` to view real-time I2C transmission data.
+
+.. code:: text
+
+    # enable
+    echo 1 > /sys/kernel/debug/i2c0/reldump_en
+
+    # disable
+    echo 0 > /sys/kernel/debug/i2c0/reldump_en
+
+**fifodump_en Interface**
+
+The `fifodump` enable interface allows dumping of recent I2C read and write data. It is configured independently for each channel and only supports the master 7-bit address mode.
+
+.. code:: text
+
+    # enable
+    echo 1 > /sys/kernel/debug/i2c0/fifodump_en
+
+    # disable
+    echo 0 > /sys/kernel/debug/i2c0/fifodump_en
+
+**fifodump Interface**
+
+It stores I2C data temporarily, which can be printed using `cat` when `fifodump_en` is enabled.
+
+Normal transmission: 
+
+.. code:: text
+
+   root@hobot:~# i2cdump -f -y 0 0x28
+        0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f    0123456789abcdef
+   00: 00 1f 21 00 00 00 00 00 00 00 XX XX XX XX XX XX    .?!.......XXXXXX
+   10: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   20: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   30: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   40: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   50: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   60: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   70: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   80: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   90: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   a0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   b0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   c0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   d0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   e0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+   f0: XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX XX    XXXXXXXXXXXXXXXX
+
+   root@hobot:~# cat /sys/kernel/debug/i2c0/fifodump
+   =b[0]-t[1229.799811]-n[2]-me[0]-ce[1]-ae[0x800008]=
+   m[0]-a[0x28]-f[0x0]:0x84
+   m[1]-a[0x28]-f[0x1]:0x00
+   =b[0]-t[1229.799881]-n[2]-me[0]-ce[1]-ae[0x800008]=
+   m[0]-a[0x28]-f[0x0]:0x85
+   m[1]-a[0x28]-f[0x1]:0x00
+   =b[0]-t[1229.799953]-n[2]-me[0]-ce[1]-ae[0x800008]=
+   m[0]-a[0x28]-f[0x0]:0x86
+   m[1]-a[0x28]-f[0x1]:0x00
+   =b[0]-t[1229.800046]-n[2]-me[0]-ce[1]-ae[0x800008]=
+   m[0]-a[0x28]-f[0x0]:0x87
+   m[1]-a[0x28]-f[0x1]:0x00
+   =b[0]-t[1229.800152]-n[2]-me[0]-ce[1]-ae[0x800008]=
+   m[0]-a[0x28]-f[0x0]:0x88
+   m[1]-a[0x28]-f[0x1]:0x00
+   =b[0]-t[1229.800233]-n[2]-me[0]-ce[1]-ae[0x800008]=
+   m[0]-a[0x28]-f[0x0]:0x89
+   m[1]-a[0x28]-f[0x1]:0x00
+   =b[0]-t[1229.800308]-n[2]-me[0]-ce[1]-ae[0x800008]=
+   m[0]-a[0x28]-f[0x0]:0x8a
+   m[1]-a[0x28]-f[0x1]:0x00
+   =b[0]-t[1229.800384]-n[2]-me[0]-ce[1]-ae[0x800008]=
+   m[0]-a[0x28]-f[0x0]:0x8b
+   m[1]-a[0x28]-f[0x1]:0x00
+
+    b: bus number.
+    t: timestamp.
+    n: msg numbers.
+    m: msg label.
+    a: slave addr.
+    f: flags, 0 is write, 1 is read.
+
+Abnormal transmission: 
+
+.. code:: text
+
+    =b[1]-t[32991.050148]-n[2]-me[0]-ce[1]-ae[0x800001]=
+    m[0]-a[0x10]-f[0x0]:0xfa
+    m[1]-a[0x10]-f[0x1]:0x13
+    =b[1]-t[32991.050257]-n[2]-me[0]-ce[1]-ae[0x800001]=
+    m[0]-a[0x10]-f[0x0]:0xfb
+    m[1]-a[0x10]-f[0x1]:0x13
+
+    me: msg_err. Normal transmission is equal to "0", ddress/length mismatch will equal "-EINVAL".
+    ce: cmd_err. Normal transmission is equal to "0", the error was "DW_IC_ERR_TX_ABRT (0x1u)" transmit termination error.
+    ae: abort_source.
+
+**whitelist Interface**
+
+.. code:: text
+
+   root@hobot:~# echo 01 02 > /sys/kernel/debug/i2c0/whitelist
+   root@hobot:~# cat /sys/kernel/debug/i2c0/whitelist
+   whitelist: 01 02
+
+1. Set the whitelist using the `echo` command, and view it with the `cat` command.  
+2. The whitelist filters addresses for both `reldump` and `fifodump`.  
+3. The default input format is hexadecimal. If invalid data is entered or the address exceeds 128, an error will be reported. Writing 0 will disable the whitelist.
+
+i2c-tools
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The i2c-tools is an open-source toolset that has been cross-compiled and included in the J6X system software SDK. You can use it directly:
+
+-  i2cdetect: Lists I2C buses and all devices on the bus.
+
+-  i2cdump: Displays all register values of an I2C device.
+
+-  i2cget: Reads a specific register value from an I2C device.
+
+-  i2cset: Writes a value to a specific register of an I2C device.
+
+I2C Test
+-------------------------------------------------------
+
+Check i2cdev Node
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Check whether the i2cdev node is created. The devices below are all configured as master devices.
+
+.. code:: text
+
+   root@hobot:/# ls /dev/i2c*
+   /dev/i2c0  /dev/i2c1  /dev/i2c2  /dev/i2c3
+
+Test Procedure
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+| Test command: i2cdetect.
+| Example output: 
+
+.. code:: text
+
+   root@hobot:/# i2cdetect -y -r 0
+      0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+   00: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+   10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+   20: -- -- -- -- -- -- -- -- 28 -- -- -- -- -- -- --
+   30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+   40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+   50: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+   60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+   70: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+| Test command: i2cset.
+| Example output: 
+
+.. code:: text
+
+   root@hobot:~# i2cset -f -y 0 0x28 0x01 0x1e
+
+| Test command: i2cget.
+| Example output: 
+
+.. code:: text
+
+   root@hobot:~# i2cget -f -y 0 0x28 0x01
+   0x1e

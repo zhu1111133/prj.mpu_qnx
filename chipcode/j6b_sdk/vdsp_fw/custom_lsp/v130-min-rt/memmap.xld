@@ -1,0 +1,12 @@
+- {
+    construct: include,
+    filename: xtensa-core/common
+}
+
+- {
+    construct: memory,
+    name: extra_mem,
+    space: physical,
+    startaddr: 0xB2400000,
+    size: 0x1C00000
+}

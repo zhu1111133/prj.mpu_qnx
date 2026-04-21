@@ -1,0 +1,208 @@
+FAQ
+==================
+
+Common Errors
+--------------------------------
+
+[ERROR][sensor][xxx] write poc 0\@0x28: 0x01=0x00 error
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Error reason: I2C cannot access POC.
+
+Troubleshooting: Check the possible reasons for the abnormal specified POC:
+
+-  Make sure the sub-board is plugged into the corresponding RX.
+
+-  The sticker on the corresponding RX sub-board slot has not been removed.
+
+-  Check whether the power indicator on the sub-board is on.
+
+-  Bus_num is incorrectly configured (or an unused port is enabled in the hardware).
+
+-  Command troubleshooting: Use i2cdetect to specify the I2C and see if there is an address of 0x28:
+
+::
+
+   # Such as I2C0:
+   i2cdetect -y -r 0
+
+
+.. _header_c:
+
+[ERROR][sensor][xxx] write serdes 1\@0x40: 0x0000=0x82 error
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Error reason: I2C cannot access the serializer correctly.
+
+Troubleshooting: (The specified Sensor cannot work normally).
+
+-  Check whether the cable of the corresponding Sensor module (0x82-A/0x84-B/0x86-C/0x88-D) is inserted tightly.
+
+-  Check whether the used Sensor module and configuration match (configuration errors may cause a rate mismatch, leading to serial connection errors).
+
+-  Check whether the corresponding Sensor module itself is damaged. You can confirm it by swapping the PORT and seeing if the error address changes.
+
+-  Check whether the Camera 12V power supply on the corresponding slot is normal:
+
+::
+
+   # To power VIN on I2C0 with POC:
+   bus=0; i2cset -y -f $bus 0x28 0x01 0x9f; i2cget -y -f $bus 0x28 0x06 >/dev/null; echo "POC Camera = $((`i2cget -y -f $bus 0x28 0x06` * 70))mV"
+   # The normal value is about 12V, and the output is as follows:
+   POC VIN = 12040mV
+   # You can also get the IOUT# of each channel of POC, on I2C0:
+   bus=0; i2cset -y -f $bus 0x28 0x01 0x1f; for n in $(seq 1 4); do r=$((0x05 + $n)); i2cget -y -f $bus 0x28 $r >/dev/null; echo "POC IOUT$n = $((`i2cget -y -f $bus 0x28 $r` * 3))mA"; done
+   # You can also get the VOUT# of each channel of POC, on I2C0:
+   bus=0; i2cset -y -f $bus 0x28 0x01 0x5f; for n in $(seq 1 4); do r=$((0x05 + $n)); i2cget -y -f $bus 0x28 $r >/dev/null; echo "POC VOUT$n = $((`i2cget -y -f $bus 0x28 $r` * 70))mV"; done
+
+
+..
+
+You can locate the test point using the schematic, and verify it directly with a multimeter.
+
+Is the Sensor not found in i2cdetect?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Error reason: See :ref:`error: write serdes <header_c>`, or is there a rate mismatch?
+
+Troubleshooting: The module uses MAX96717 as the serializer, which is GMSL2 3Gbps. The default sub-board is 6Gbps, so it cannot be seen by default. You need to run the configuration to see it.
+
+-  Alternatively, you can manually configure it with a command before using i2cdetect:
+
+::
+
+   # To configure the Link of 9296(0x48) on I2C0 to 3Gbps:
+   i2ctransfer -y -f 0 w3@0x48 0x00 0x01 0x01
+   # To configure the Link of 96712(0x29) on I2C0 to 3Gbps:
+   i2ctransfer -y -f 0 w3@0x29 0x00 0x13 0x75
+   i2ctransfer -y -f 0 w4@0x29 0x00 0x10 0x11 0x11
+
+
+
+Camera Q&A
+----------------------------------------
+
+Q: Can a camera with built-in ISP and YUV output be directly stitched with GDC?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: Yes, it can be used, and the supported format is usually YUV420SP.
+
+Q: Can PYM get the raw resolution data when RX0 and RX4 YUV are directly connected to PYM?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: It is possible to obtain the YUV original (raw resolution) image through PYM, but the data obtained is YUV420SP, and the maximum size of PYM0 is 5696x5696 and PYM4 is 2592x2592.
+
+Q: What is the maximum data bandwidth that can be processed simultaneously? (How many cameras, how many pixels, and fps)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: The maximum channel capacity supported by the scene is RX0's IPI0(5696x5696)@30fps + RX0's IPI1(2592x2592)@30fps and RX4's IPI0(4096x4096)@30fps + RX0's IPI1~IPI3(2592x2592)@30fps, 6V input for two RXs. The actual frame rate that can be achieved in the project needs to refer to the overall bandwidth pressure of the SOC.
+
+Q: Is HDR used in actual scenes? Because HDR requires several images to be synthesized into one image, will the frame rate be increased to ensure the original 30FPS requirement, or will the frame rate remain the same and only get fewer frames?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: In actual scenes, the HDR mode of the Sensor is generally used, and the HDR mode image has been synthesized internally in the Sensor. It is still the same one-channel data for SOC; the frame rate support is generally based on the Sensor specifications.
+
+Q: If four cameras are configured to be connected, but if one of the cameras fails, can the program adaptively ensure that the remaining three cameras can work normally?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: If it has been initialized and working normally and then a module fails, the other three can continue to operate normally without being affected. However, if initialization is performed in the failed state, initialization will fail (the hardware is in a non-normal state) and cannot be connected and run normally. If the fault startup feature (partial_enable) is enabled in the configuration, the camera will still function normally.
+
+Q: What does CAMERA INIT include? Does it include power control for the camera?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: If CAMERA INIT refers to the initialization of the VIN subsystem in a broad sense, it includes the initialization configuration of devices such as Deserial/MIPI/Sensor; if it specifically refers to the INIT operation of the Sensor, it includes power control for the camera, as well as initialization configuration for SerDes and Sensor.
+
+Q: If the same LUT is used for compression and decompression, is the decompressed data the same as the original data?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: Compression and decompression use two corresponding matching LUTs, which describe the conversion curve of X->Y and Y->X respectively. Therefore, the knee points in these two LUTs are actually corresponding after exchanging X and Y, and essentially describe the same curve in two dimensions.
+
+Q: What debugging methods are available for incorrect Bayer pattern configuration of the Sensor?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: The ISP tuning provides a control-tool that can be used for debugging Bayer pattern configuration.
+
+   Execute on the board: cd /app/utils/tuning_tool/control_tool/; sh server_isp0_8000.sh
+
+   Log in through the browser: http\://<board IP>:8000/
+
+   |image50|
+
+   For more details, refer to the tuning-related documentation.
+
+SerDes Q&A
+-------------------------
+
+Q: Can SerDes detect whether there is data? Can SER detect whether it has obtained data from the Sensor, and can Des detect whether it has obtained data from SER?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: Yes, SerDes generally has corresponding registers to confirm whether data has been received. SER can detect the MIPI output of the Sensor, and Des can detect the transmission status on SER. For MAXIM SerDes, the register bit naming is generally PCLKDET/VID_LOCK/VIDEO_LOCK, such as MAX9295A is 0x102 class, and MAX9296A is 0x108/0x1DC class.
+
+MIPI Q&A
+-----------
+
+Q: Does MIPI RX0 only support CIM0? And does the online mode only support ISP0?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: Yes, it is fixed in hardware design.
+
+Q: How is the MIPI RX data CRC verification error handled and restored? Can the CRC verification function be disabled?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: Currently, there is no special processing for the RX data CRC error, it will only report an error. If the external data status is restored to normal, it should theoretically be restored automatically. The CRC verification function cannot be disabled.
+
+Q: When there is an abnormal interruption in MIPI and CIM, which core is used to handle it? Is there a dedicated core to handle these things, and how was it considered?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: Currently, all processing is done on the Acore, and related error diagnosis involves interaction with a separate Mcore. The design consideration is to combine hardware resources and processing capabilities, and it is not possible to solve all problems by placing them in a single core, which also increases the complexity of software and hardware design.
+
+Q: When there is an error in capturing camera data stream through the MIPI interface, are there any related error codes for the errors?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: MIPI interface error detection includes timing detection and protocol detection. The check of STOP state during initialization and the check of HS state during stream-on are timing checks for MIPI state requirements at different stages, which can be directly feedback in the error code returned by the API call. Protocol detection is the hardware error detection of the MIPI protocol after meeting the timing requirements, and the error is reported in the interrupt. These errors have specific error information, but there are no related error codes as they are not within the API process.
+
+Q: Is there any way to deal with MIPI protocol errors?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   A: MIPI protocol errors will generate interrupts, and the driver will print corresponding error log information (which can be viewed with dmesg), including PHY layer errors (phy/phy_fatal), protocol layer errors (bndry_frm_fatal/pld_crc_fatal/seq_frm_fatal/pkt_fatal, etc.), and application connection layer errors (ipi/ipi2/ipi3/ipi4, etc.). The specific error status registers are included in the printed information, which can be referred to in the chip manual.
+
+   For troubleshooting guidance for errors at different layers, refer to :doc:`Sensor Connection Development <./development/j6_media_debug_camera_development_sensor_guide_introduction_en>`.
+
+Q: Can more directional prompts be added to the error log for the mipi hs reception check in the driver?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: Currently, the prompt for this error in the MIPI driver indicates the hardware status, but there may be multiple reasons for this type of error, and the driver itself cannot directly locate and indicate the cause of the error.
+
+Q: Is J6's IPI a protocol interface similar to CSI-2?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: IPI is not a protocol similar to CSI-2. It is a hardware path for data transmission between the MIPI and CIM modules inside the J6 chip. IPI stands for Image Pixel Interface, and generally, one IPI is used for internal transmission of one channel of Sensor data (corresponding to one VC of MIPI).
+
+CIM Q&A
+-------------------
+
+Q: What are the user scenarios for CIM offline?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: Data from CIM can also be downloaded to DDR for ISP processing to form a data stream processing. At the same time, if it is necessary to obtain Sensor RAW data, it can be obtained in the CIM section.
+
+Q: Is it possible to obtain the RAW data output from CIM while outputting to ISP in the CIM offline mode?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: Yes, it is supported. The CIM offline data can be output to the ISP while also being available for user access.
+
+Q: Can Embdata be supported?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: Embdata's data can be supported for access, but it can only be obtained by downloading from CIM to DDR.
+
+Q: Why does the pack_mode in the CIM configuration cause an error and cannot be connected?
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   A: pack_mode is used to configure whether the data is stored in pack mode, which affects the buffer size applied and configured by CIM. If the configuration is incorrect, it will cause the actual data received and downloaded to DDR to not match the buffer size, resulting in MIPI and CIM errors such as IPI overflow.
+
+
+.. |image48| image:: media_en/image49.jpeg
+
+.. |image49| image:: media_en/image50.png
+
+.. |image50| image:: media_en/image51.png

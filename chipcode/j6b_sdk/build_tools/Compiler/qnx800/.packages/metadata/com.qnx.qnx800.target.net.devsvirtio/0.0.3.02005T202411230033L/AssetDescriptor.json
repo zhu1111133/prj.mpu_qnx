@@ -1,0 +1,142 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.devsvirtio/0.0.3.02005T202411230033L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1399",
+      "digestSHA512": "EO9QeM+LOjt2RC89nsHP+yXw6xjqsDcCWX/3U9Lk5/agvHYpSg/N9he0FuuOvCCB5q9YNaFhaxCa+TNtCorsXw=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.devsvirtio/0.0.3.02005T202411230033L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "650",
+      "digestSHA512": "f63g1eU0Kk0beytIxbYyUCB+OiNZoEfcUVTqfpuJ3D3zovIuqrGTGJzEL3hzfhd/bCf/rdg0syjKIqr+2wz51A=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-vtnet_mmio.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "492616",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "mcEtJ931DAvvTLvN3u7KCXwuZ/+kcz39gSa1/11jvv05iByT1Ad4rFAiTwdjRXKiNdu4x1iNH2m5+mHIIS8TRQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-vtnet_mmio.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "121120",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "CpNcS4flfLuUGrUW/Ra+aD1HFyMMlzHljUxCeA7ImDwS8fYhqaniHlkCSu6RnnfB4apBAZSJwBf0FDLQPavlWg==",
+      "buildID": "cf4b2ee63da5f7bda75f1969a7dd6119",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-vtnet_mmio-diag.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "524664",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ZOPFy7kAST0H6e4e4nzhUGVOqota/v227JFRUN9xtbglYl3wFB+uv8mVbO5fsEPWd9IbodKjZgtKSdeQanCs7Q=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-vtnet_mmio-diag.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "134232",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "2Z8M+mJxdoRJg8svTlzwH4SEeHUztfS72gMMVKRTxnm2ZS0rbHapZ76jmk8fE6TNSFHkt9OxCM1uVw5KbRs6Ag==",
+      "buildID": "4f13916b108d3d13c7cc6df0860f0661",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-vtnet_pci.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "615000",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "w2Jk8n0Rm35srlTjCmI4SbLs4b99NnMKAj6bBbsLmzmTh3W2VZtp4anRGy+D/x6i6MO5sM4xi7W3T3XlzAelHg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-vtnet_pci.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "135896",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "nXswowBC/AunHAPUPUpmQogC/97cUV4P1SA3JW/G/Vvu+y5aUNpH6k/LbRFaQWdNBm1XjPYOnFzWl9xkYWaOsw==",
+      "buildID": "5fc33730ab262d9da3dbb3bfb9694b2f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-vtnet_pci.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "578240",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "85GMwMNX3Ro1rHXe7QMejiIWM55v+E07ca039j/k42iFox8YZ+xXFZaWxgSRfWrhI5/Bg2xa71K1h1YkZBXflA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-vtnet_pci.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "142304",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "+gtR1XlecoNx6IhzHqg8ntgQXQwA04NpqAl9UUSp/dvUgeXQD4/aNUXFCdlYwlXYTjUc4+nKjdlGWuk0lOZeIg==",
+      "buildID": "8e415b3840af3553b6559ff952d8d2c4",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-vtnet_pci-diag.so.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "644432",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "XXxBnXRQtvXE7XHeOitESS8JfskDVlIUTfqBjRy8ORoEcG/qi1ilEw+W61Rertfpaj6mftE5Y9szj9yHy1d9gQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/dll/devs-vtnet_pci-diag.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "149080",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "HmiOsv4kunoJ1m6fWpbcDoIRAUeWSEaC9Z9lmNNLcU/+kEBJeQFldwc8t5DqUQVC5HtgXNchCqV8J+b5ad0Q2g==",
+      "buildID": "7925c95f4b94e994962eec11b37bc81f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-vtnet_pci-diag.so.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "607480",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Jxxrz8T0AGyQUCTN32kG+IMEc+rAdM754zAi3awrbhWMV1r4ozN0YIqqtlTkGotMEYQtIoIHFj3bJ96NUdFfgw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/dll/devs-vtnet_pci-diag.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "151376",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "JDKc7D2h5yM4FuSnaIqjgKGcsFX1P07O161owd2H8Mvoy8ObNbUZ3i83KbW9rVEXjLEB60SLYRhns6mTPN0eOw==",
+      "buildID": "94ad686e30e43a636470598a9f88b161",
+      "hasSymbols": "true"
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.devsvirtio/0.0.3.02005T202411230033L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "4302",
+      "digestSHA512": "38kqJrrmaIHBpXiwSzbozUQIe9467SLp8LHGe3yGySORUvZ/Ld/9YgjMgKmIqZAab3Fr56UCkeQdLjet5tK7JA=="
+    }
+  ]
+}

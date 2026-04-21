@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: GPL-2.0
+#
+# Makefile for Hobot SIGI irq router drivers
+#
+obj-$(CONFIG_HOBOT_IRQ_ROUTER) += hobot-irq-router.o
+irq-router-objs := hobot-irq-router.o
+
+ccflags-y += -D _LINUX_KERNEL_MODE
+
+
+all: FORCE
+	make -C $(OUT_DIR) M=$(PWD) modules
+
+clean: FORCE
+	make -C $(OUT_DIR) M=$(PWD) clean
+
+FORCE:

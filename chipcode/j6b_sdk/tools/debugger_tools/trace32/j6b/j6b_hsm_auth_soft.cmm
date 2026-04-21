@@ -1,0 +1,29 @@
+; Horizon Robotics
+; Copyright (C) 2026 Horizon Robotics Inc.
+; All rights reserved.
+; @file        j6b_hsm_auth_soft.cmm
+; @brief
+; @details
+; @author      Base System
+; @date        2026-1-4
+; @version
+
+RESet
+system.Option EnReset off
+SYStem.CONFIG APBAP1.Base DP:0x5C010000
+SYStem.CONFIG APBAP2.Base DP:0x5C020000
+SYStem.CONFIG APBAP3.Base DP:0x5C030000
+
+SYStem.CONFIG.DAPIRPOST 0
+SYStem.CONFIG.DAPIRPRE  4
+SYStem.CONFIG.DAPDRPRE  1
+SYStem.CONFIG.DAPDRPOST 0
+
+SYStem.Mode Prepare
+
+PER.Set.simple EDBG:0x41000004 %Long 0x50000000
+
+Data.Set APB3:0x20C15060 %Long 12A
+Data.Set APB3:0x20C1506C %Long 0x1
+
+ENDDO

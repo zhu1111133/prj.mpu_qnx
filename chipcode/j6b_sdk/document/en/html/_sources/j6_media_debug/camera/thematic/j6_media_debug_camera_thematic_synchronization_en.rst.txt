@@ -1,0 +1,355 @@
+Camera Topic: Multi-Camera Synchronization 
+==============================================
+
+
+.. _Overview-2:
+
+Overview
+---------------------
+
+In scenarios where multiple cameras are connected and used, to meet algorithm or application requirements, multiple camera synchronization is typically needed, along with synchronization with LiDAR. Synchronization can be achieved through methods such as ETH PPS.
+
+On the J6 platform, the LPWM module is mainly used for camera triggering. It can provide PWM waveforms with delay output capabilities to calibrate sensor exposure synchronization. It also supports multiple external trigger sources, allowing synchronization with MCU or GPS device time.
+
+This document, primarily based on the basic functions of the LPWM module, describes its principles and usage, and provides synchronization solutions for typical scenarios involving multiple cameras and LiDAR, for use as a reference in real projects.
+
+.. note::
+   Based on one hardware connection solution between the camera and LiDAR, this document recommends a reference solution. If using other hardware, refer to the configuration methods in this document to adapt accordingly.
+
+
+Hardware Channel
+-------------------------
+
+LPWM Module
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The J6 platform includes only one LPWM chip, with four LPWM channels. Please configure according to the actual hardware connections used.
+
+The main implementation of the J6 camera synchronization function relies on the LPWM module. It supports various trigger sources on J6 and generates multi-channel configurable PWM signals, which are output to external cameras (possibly forwarded through SerDes), thereby enabling synchronization between the trigger source and the camera, as well as among multiple cameras.
+
+Key considerations when using LPWM:
+
+-  The channel used in the actual hardware connection.
+
+-  LPWM trigger source selection: MCU RTC, PPS0, PPS1, ETH PPS0, ETH PPS1, MCU ETH PPS, etc.
+
+-  Offset configuration based on the synchronization trigger source: Adapted according to frame rate, PPS cycle, phase, etc.
+
+-  LPWM target signal waveform: Period, duty_time, etc.
+
+-  LPWM extended functions: Slow synchronization of threshold and adjust_step configurations.
+
+
+For more on LPWM module functions and usage, refer to :ref:`LPWM Usage <LPWM Usage>`.
+
+
+LPWM Synchronization Source
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+LPWM working principle: LPWM is triggered by a PPS source and acts as a target-side device on the Trigger Bus. Each LPWM device can be independently configured to select a trigger source.
+
+The transmission process of the PPS signal to the camera trigger is shown in the figure below. The PPS trigger connects to the LPWM module, which then triggers the LPWM output. The LPWM output connects to the camera:
+
+|image35|
+
+For more on PPS synchronization sources, refer to :doc:`PPS Descriptions <../../../j6_sysdev/timesync/j6_pps_en>`.
+
+.. note::
+   Notes on using LPWM trigger sources:
+   
+   -  Among the various external trigger sources, only one can be selected per LPWM module.
+
+
+   -  Different channels of the same LPWM module use the same trigger source but can be configured with different offset, period, and duty parameters.
+
+
+Multi-Camera Synchronization Connection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+For the camera connection scenario of a single J6, general connection method is as follows:
+
+|image36|
+
+Where:
+
+-  J6’s trigger source can come from an external GPS device or ETH PPS.
+
+-  MCU and J6 can also be synchronized.
+
+
+-  Different DES devices can connect to different LPWM channels.
+
+-  SerDes can pass LPWM signals to the sensor side through the reverse channel on the Link cable, connecting as FSYNC for synchronization triggering.
+
+
+
+.. _Software Solution-1:
+
+Software Solution
+---------------------------------
+
+LPWM Trigger Source Selection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The LPWM module has multiple trigger sources to choose from. For the above hardware connection, various sources are available. Refer to: :ref:`Recommended LPWM Configuration <Recommended LPWM Configuration>`.
+
+
+In this solution, Acore ETH PPS0 is used as the LPWM trigger source:
+
+-  It uses network synchronization (so does LiDAR), with PHC time as the shared time axis.
+
+-  Acore ETH PPS0/1 has the smallest error and is recommended for priority use.
+
+
+For Acore ETH PPS0 as the synchronization source, in fixed mode, its rising edge has a fixed offset of 537ms from the PPS integer-second. Offset must be calculated and configured as needed. For more details, refer to: :ref:`Acore_ETH_PPS Description <Acore_ETH_PPS Description>`.
+
+
+Camera Synchronization Mode Selection
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Sensor exposure output usually supports Master mode (active exposure output. According to configurations, frames are captured/output as long as the stream is enabled) and Slave mode (waits for trigger to output; only outputs after being triggered). Master mode is used by default during general operation, while Slave mode is used for synchronized output.
+
+The following shows a description of the AR0820 module’s Slave mode:
+
+|image50|
+
+Slave mode has various sync methods, with Shutter Sync being commonly used:  
+In this method, the image is output at a fixed time after the trigger (ensuring FS timestamp alignment). Trigger signals are not missed, even if they arrive during image output.
+
+|image51|
+
+Configurations include:
+
+::
+
+   // Refer to: utility/sensor/inc/ar0820_setting.h
+   uint16_t ar0820_trigger_standard_setting[] = {
+       //0x301A, 0x0058, // RESET_REGISTER_RESET,RESET_REGISTER_STDBY_EOF
+       0x301A, 0x0958, // RESET_REGISTER_GPI_EN, FORCED_PLL_ON
+       0x31C6, 0x2000, // MASK_FRAMER_STANDBY
+       0x30B0, 0x8100, // PIXCLK_ON
+       0x30CE, 0x0000, // TRIGGER STANDARD MODE
+       0x30CE, 0x0000, // TRIGGER STANDARD MODE
+   };
+   uint16_t ar0820_trigger_shutter_sync_setting[] = {
+       //0x301A, 0x0058, // RESET_REGISTER_RESET,RESET_REGISTER_STDBY_EOF
+       0x301A, 0x095C, // RESET_REGISTER_GPI_EN, FORCED_PLL_ON, STREAM
+       0x31C6, 0x2000, // MASK_FRAMER_STANDBY
+       0x30B0, 0x8100, // PIXCLK_ON
+       0x30CE, 0x0120, // TRIGGER SHUTTER SYNC MODE
+       0x30CE, 0x0120, // TRIGGER SHUTTER SYNC MODE
+   };
+   uint16_t ar0820_trigger_gpio_setting[][8] = {
+       {
+           0x340A, 0x00EE, // GPIO0_INPUT_ENABLE
+           0x340A, 0x00EE, // GPIO0_INPUT_ENABLE
+           0x340C, 0x0002, // GPIO_ISEL
+           0x340E, 0x2100, // GPIO_OSEL
+       },
+       {
+           0x340A, 0x00DD, // GPIO1_INPUT_ENABLE
+           0x340A, 0x00DD, // GPIO1_INPUT_ENABLE
+           0x340C, 0x0008, // GPIO_ISEL
+           0x340E, 0x2100, // GPIO_OSEL
+       },
+       {
+           0x340A, 0x00BB, // GPIO2_INPUT_ENABLE
+           0x340A, 0x00BB, // GPIO2_INPUT_ENABLE
+           0x340C, 0x0020, // GPIO_ISEL
+           0x340E, 0x2010, // GPIO_OSEL
+       },
+       {
+           0x340A, 0x0077, // GPIO3_INPUT_ENABLE
+           0x340A, 0x0077, // GPIO3_INPUT_ENABLE
+           0x340C, 0x0080, // GPIO_ISEL
+           0x340E, 0x0210, // GPIO_OSEL
+       },
+   };
+
+
+In actual use, synchronization is enabled via config_index (sensor library must support this feature).
+
+
+.. note::
+   The AR0820 is used here as an example. Other cameras are similar. The main points for camera synchronization include:
+   
+   -  Slave mode: Configure the module’s SYNC mode as required.
+   
+   -  FSYNC selection: Choose a GPIO as FSYNC based on the actual hardware connection.
+
+
+For camera FSYNC signal output, different modules may have different characteristics, for example:
+
+-  FSYNC is only used for aligning exposure output and cannot control frame rate. LPWM period must match the configurations of actual frame rate.
+
+-  In pure slave mode, FSYNC is mandatory — no FSYNC = no image output. In alignment-only mode, FSYNC just aligns timing, but the camera can still output images without it.
+
+-  Be clear on the sync mode used: exposure sync or frame output sync?
+
+   In exposure sync, all cameras begin exposure at the same time, but since exposure durations may differ, the image readout times vary. This can lead to misaligned timestamps.
+
+   In frame output sync, even though exposure may happen earlier, all cameras output (read out) their frames at the same, fixed moment — ensuring consistent timestamps across all images.
+
+   The solution in this document chooses frame synchronization for better timestamp alignment.
+
+-  Different modules may have varying exposure durations, so even after synchronization, the timestamps output may differ.
+
+
+Recommended Solution
+---------------------------------
+
+
+Camera Configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following shows the synchronization configuration for a single AR0820:
+
+::
+
+   {
+		"deserial_0": {
+                "deserial_name": "max96712",
+                "deserial_addr": "0x29",
+                "deserial_gpio": {
+                        "camerr_pin": [4, 6, 8, 10],
+                        "trig_pin": [5]
+                },
+                "poc": {
+                        "poc_addr": "0x28",
+                        "poc_map": "0x3210"
+                }
+        },
+		"port_0": {
+                "sensor_name": "ar0820std",
+                "serial_addr": "0x41",
+                "sensor_addr": "0x11",
+                "eeprom_addr": "0x51",
+                "sensor_mode": 5,
+                "fps": 30,
+                "width": 3840,
+                "height": 2160,
+                "extra_mode": 3,
+                "config_index": 512,
+                "deserial_index": 0,
+                "deserial_port": 0
+        }
+   }
+
+The synchronization is enabled via config_index bit9 (+512).
+
+::
+
+   {
+       "config_0":{
+           "port_0":{
+               "config_index":512,
+           },
+       }
+   }
+
+
+The trig_pin under Deserial refers to the configuration of the MFP index corresponding to the LPWM connection in the hardware. This requires support in the deserial library and should also be configured accordingly in the JSON file.
+
+::
+
+    "deserial_gpio": {
+            "trig_pin": [5]
+    },
+
+-  If one LPWM triggers multiple cameras, only one index is needed, e.g., MFP5: [5].
+
+-  If multiple LPWMs trigger different cameras, multiple index values are required for each link, e.g., MFP5-A, MFP7-B, MFP9-C, MFP14-D: [5,7,9,14].
+
+-  If multiple LPWMs trigger different cameras but share some links, e.g., MFP5-A/B, MFP7-C/D: [5,5,7,7].
+
+
+Trigger Configuration
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+LPWM configuration is done via JSON. A configuration example is as follows. For more, refer to: :ref:`LPWM User Layer JSON Configuration <LPWM_JSON Configuration>`.
+
+.. code-block:: bash
+
+    {
+        "lpwm_chn0": {
+            "trigger_source": 8,
+            "trigger_mode": 1,
+            "period": 33333,
+            "offset": 29671,
+            "duty_time": 100,
+            "threshold": 0,
+            "adjust_step": 0
+        },
+        "lpwm_chn1": {
+            "trigger_source": 8,
+            "trigger_mode": 1,
+            "period": 33333,
+            "offset": 29671,
+            "duty_time": 100,
+            "threshold": 0,
+            "adjust_step": 0
+        },
+        "lpwm_chn2": {
+            "trigger_source": 8,
+            "trigger_mode": 1,
+            "period": 33333,
+            "offset": 29671,
+            "duty_time": 100,
+            "threshold": 0,
+            "adjust_step": 0
+        },
+        "lpwm_chn3": {
+            "trigger_source": 8,
+            "trigger_mode": 1,
+            "period": 33333,
+            "offset": 29671,
+            "duty_time": 100,
+            "threshold": 0,
+            "adjust_step": 0
+        }
+    }
+
+If `trigger_mode` is 1 and `trigger_source` is 8, then ETH PPS0 is used for synchronization. To take effect, the following command must be executed to enable it:
+
+
+Summary
+----------------------------
+
+On J6, multi-camera synchronization is achieved through both LPWM hardware connections and software configurations.
+
+Hardware design must consider different frame rate requirements, camera synchronization demands, and trigger signal source selections.
+
+During module bring-up and configuration, LPWM signals must also be synchronously passed through SerDes. Meanwhile, the sensor should be set to Slave mode, and the appropriate GPIO should be selected as the FSYNC signal to achieve synchronized trigger output.
+
+
+
+.. |image35| image:: media_en/image35.jpeg
+
+
+.. |image36| image:: media_en/image36.jpeg
+
+
+.. |image37| image:: media_en/image37.jpeg
+
+
+.. |image38| image:: media_en/image38.jpeg
+
+
+.. |image39| image:: media_en/image39.jpeg
+
+
+.. |image50| image:: media_en/image50.png
+
+
+.. |image51| image:: media_en/image51.png
+
+
+.. |image52| image:: media_en/image52.jpeg
+
+
+.. |image53| image:: media_en/image53.jpeg
+
+
+.. |image54| image:: media_en/image54.jpeg
+
+

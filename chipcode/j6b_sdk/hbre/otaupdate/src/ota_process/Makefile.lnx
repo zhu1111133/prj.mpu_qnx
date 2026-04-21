@@ -1,0 +1,46 @@
+OUT_DIR = ${MODULE_OUT_DIR}/src/ota_process
+
+.PHONY: build clean install
+
+OBJ = ota_process
+OBJ_OUT = ${OUT_DIR}/${OBJ}
+
+CFLAGS += -DOTA_PROCESS
+LDFLAGS := -L${OUT_DIR}/../ota_apis -L${SRC_PATH}/common -L${SRC_PATH}/src/ota_process ${LDFLAGS}
+INCS := -I${SRC_PATH}/include -I${SRC_PATH}/src/inc ${INCS}
+ifeq ($(OTA_COMPRESS_TYPE),tar)
+	LIBS += -lalog -lhpatchz -lcjson -lz -lboardinfo -lminizip -lzstd
+else
+	LIBS += -lalog -lhpatchz -lcjson -lz -lboardinfo -lminizip
+endif
+CFLAGS += ${CFLAGS_EXEC}
+ifeq ($(KEYMGT_V2), y)
+	CFLAGS += -DKEYMGT_V2
+endif
+
+SRCS	 = $(wildcard *.c)
+OBJS     = $(addprefix ${OUT_DIR}/, $(patsubst %.c, %.o, ${SRCS}))
+SRCS_COMMON = $(wildcard ../common/*.c)
+OBJS_COMMON = $(addprefix ${OUT_DIR}/../common/, $(patsubst %.c, %.o, ${SRCS_COMMON}))
+SRCS_APIS = $(wildcard ../ota_apis/*.c)
+OBJS_APIS = $(addprefix ${OUT_DIR}/../ota_apis/, $(patsubst %.c, %.o, ${SRCS_APIS}))
+
+build: $(OBJ_OUT)
+
+$(OBJ_OUT): $(OBJS) $(OBJS_COMMON) $(OBJS_APIS)
+	$(Q)mkdir -p $(abspath $(dir $@))
+	$(Q) echo ${LDFLAGS}
+	$(Q)echo CC $@
+	$(Q)$(CC) $(CFLAGS) $(INCS) $^ $(LDFLAGS) $(LIBS) -o $@
+
+${OUT_DIR}/%.o: %.c
+	$(Q)mkdir -p $(abspath $(dir $@))
+	$(Q)echo CC $@
+	$(Q)${CC} $(INCS) $(CFLAGS) $(LDFLAGS) -c $< -o $@
+
+install:
+	$(Q)install -d ${DEPLOY_OTAPACK_DIR}/tools/
+	install -m 0755 $(OBJ_OUT) ${DEPLOY_OTAPACK_DIR}/tools/
+
+clean:
+	rm -rf ${OUT_DIR}/*.o $(OBJ_OUT)

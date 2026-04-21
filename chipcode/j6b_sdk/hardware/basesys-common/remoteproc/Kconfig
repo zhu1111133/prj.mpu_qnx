@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Hobot VDSP Acore Drivers
+#
+
+comment "Hobot VDSP Acore Drivers"
+
+config HOBOT_REMOTEPROC
+	tristate "Remoteproc driver on HOBOT SoCs"
+	select RPMSG_VIRTIO
+
+config HOBOT_MCU_REMOTEPROC
+	tristate "mcu Remoteproc on HOBOT SoCs"
+	default n

@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>5.2. U-Boot Development Manual</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="6. OTA" href="../ota/index.html" />
+    <link rel="prev" title="5.1. J6X Boot Mode" href="j6_sysdev_boot_bootmode_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_sysdev/boot/j6_sysdev_boot_ubootdevelop_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 5.2. U-Boot Development Manual </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X System Software Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">5. </span>Boot</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_overview_en.html" class="md-nav__link">1. Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../j6_sysdev_development_environment_en.html" class="md-nav__link">2. Development Environment Preparation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../build/index.html" class="md-nav__link">3. Building and Image Generation</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../download/index.html" class="md-nav__link">4. Flashing Solutions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">5. Boot</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_sysdev_boot_bootmode_en.html" class="md-nav__link">5.1. J6X Boot Mode</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 5.2. U-Boot Development Manual </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">5.2. U-Boot Development Manual</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-boot-j6-sysdev-boot-ubootdevelop-en--page-root" class="md-nav__link">5.2. U-Boot Development Manual</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#j6x-boot-process-overview" class="md-nav__link">5.2.1. J6X Boot Process Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#u-boot-function-overview" class="md-nav__link">5.2.2. U-Boot Function Overview</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#verified-boot" class="md-nav__link">5.2.2.1. Verified Boot</a>
+        </li>
+        <li class="md-nav__item"><a href="#download" class="md-nav__link">5.2.2.2. Download</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#introduction-to-u-boot-development" class="md-nav__link">5.2.3. Introduction To U-Boot Development</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#u-boot-compilation-and-packaging" class="md-nav__link">5.2.3.1. U-Boot Compilation and Packaging</a>
+        </li>
+        <li class="md-nav__item"><a href="#network-debugging" class="md-nav__link">5.2.3.2. Network Debugging</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#phy-configuration" class="md-nav__link">5.2.3.2.1. PHY Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-pin-configuration" class="md-nav__link">5.2.3.2.2. J6X Pin Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#fix-link-configuration" class="md-nav__link">5.2.3.2.3. Fix-link Configuration</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#common-debugging-methods" class="md-nav__link">5.2.4. Common Debugging Methods</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#debug-log" class="md-nav__link">5.2.4.1. Debug Log</a>
+        </li>
+        <li class="md-nav__item"><a href="#common-commands" class="md-nav__link">5.2.4.2. Common Commands</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-boot-process-overview" class="md-nav__link">5.2.1. J6X Boot Process Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#u-boot-function-overview" class="md-nav__link">5.2.2. U-Boot Function Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#introduction-to-u-boot-development" class="md-nav__link">5.2.3. Introduction To U-Boot Development</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#common-debugging-methods" class="md-nav__link">5.2.4. Common Debugging Methods</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">6. OTA</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../soc/index.html" class="md-nav__link">7. SOC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../lbus/index.html" class="md-nav__link">8. Low-speed Bus</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">9. ETH</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../hbmem/index.html" class="md-nav__link">10. HBMEM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ipc/index.html" class="md-nav__link">11. IPC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../timesync/index.html" class="md-nav__link">12. Time Sync Solutions</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../exposure_sync/index.html" class="md-nav__link">13. Exposure Sync</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../bpu/index.html" class="md-nav__link">14. BPU</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../storage/index.html" class="md-nav__link">15. Storage</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">16. Log System Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../initrc/index.html" class="md-nav__link">17. Initrc introduce</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../board_id/index.html" class="md-nav__link">18. Board ID</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power/index.html" class="md-nav__link">19. Power Management</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../recovery_mode/index.html" class="md-nav__link">20. Recovery Function</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../kdump/index.html" class="md-nav__link">21. Kdump introduce</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-sysdev-boot-j6-sysdev-boot-ubootdevelop-en--page-root" class="md-nav__link">5.2. U-Boot Development Manual</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#j6x-boot-process-overview" class="md-nav__link">5.2.1. J6X Boot Process Overview</a>
+        </li>
+        <li class="md-nav__item"><a href="#u-boot-function-overview" class="md-nav__link">5.2.2. U-Boot Function Overview</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#verified-boot" class="md-nav__link">5.2.2.1. Verified Boot</a>
+        </li>
+        <li class="md-nav__item"><a href="#download" class="md-nav__link">5.2.2.2. Download</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#introduction-to-u-boot-development" class="md-nav__link">5.2.3. Introduction To U-Boot Development</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#u-boot-compilation-and-packaging" class="md-nav__link">5.2.3.1. U-Boot Compilation and Packaging</a>
+        </li>
+        <li class="md-nav__item"><a href="#network-debugging" class="md-nav__link">5.2.3.2. Network Debugging</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#phy-configuration" class="md-nav__link">5.2.3.2.1. PHY Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-pin-configuration" class="md-nav__link">5.2.3.2.2. J6X Pin Configuration</a>
+        </li>
+        <li class="md-nav__item"><a href="#fix-link-configuration" class="md-nav__link">5.2.3.2.3. Fix-link Configuration</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#common-debugging-methods" class="md-nav__link">5.2.4. Common Debugging Methods</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#debug-log" class="md-nav__link">5.2.4.1. Debug Log</a>
+        </li>
+        <li class="md-nav__item"><a href="#common-commands" class="md-nav__link">5.2.4.2. Common Commands</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="u-boot-development-manual">
+<h1 id="j6-sysdev-boot-j6-sysdev-boot-ubootdevelop-en--page-root"><span class="section-number">5.2. </span>U-Boot Development Manual<a class="headerlink" href="#j6-sysdev-boot-j6-sysdev-boot-ubootdevelop-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="j6x-boot-process-overview">
+<h2 id="j6x-boot-process-overview"><span class="section-number">5.2.1. </span>J6X Boot Process Overview<a class="headerlink" href="#j6x-boot-process-overview" title="Link to this heading">¶</a></h2>
+<p>The J6X system software boot process consists of the following components, as shown in the figure below:</p>
+<p><img alt="image1" src="../../_images/boot.drawio_qnx.png"/></p>
+</section>
+<section id="u-boot-function-overview">
+<h2 id="u-boot-function-overview"><span class="section-number">5.2.2. </span>U-Boot Function Overview<a class="headerlink" href="#u-boot-function-overview" title="Link to this heading">¶</a></h2>
+<p>In the boot flow diagram, U-Boot provides functions such as fault recovery, software downloading, and kernel loading and verification.</p>
+<section id="verified-boot">
+<h3 id="verified-boot"><span class="section-number">5.2.2.1. </span>Verified Boot<a class="headerlink" href="#verified-boot" title="Link to this heading">¶</a></h3>
+<p>In the J6X BOOT software system, verified boot functionality adopts the mature Android platform AVB2.0 solution. This solution is comprehensive, mature, efficient, supports A/B partitioning, and comes with complete tools for use.</p>
+</section>
+<section id="download">
+<h3 id="download"><span class="section-number">5.2.2.2. </span>Download<a class="headerlink" href="#download" title="Link to this heading">¶</a></h3>
+<p>U-Boot needs to support firmware flashing over Ethernet. The current approach uses the fastboot protocol via Ethernet connection.</p>
+<p><img alt="image2" src="../../_images/fastboot-uboot_j6b_qnx.png"/></p>
+</section>
+</section>
+<section id="introduction-to-u-boot-development">
+<h2 id="introduction-to-u-boot-development"><span class="section-number">5.2.3. </span>Introduction To U-Boot Development<a class="headerlink" href="#introduction-to-u-boot-development" title="Link to this heading">¶</a></h2>
+<section id="u-boot-compilation-and-packaging">
+<h3 id="u-boot-compilation-and-packaging"><span class="section-number">5.2.3.1. </span>U-Boot Compilation and Packaging<a class="headerlink" href="#u-boot-compilation-and-packaging" title="Link to this heading">¶</a></h3>
+<p>For development environment setup, refer to: <a class="reference internal" href="../j6_sysdev_development_environment_en.html"><span class="doc">Development Environment Preparation</span></a>.</p>
+<p>For build environment setup, refer to: <a class="reference internal" href="../build/index.html"><span class="doc">Build and Generate Images</span></a>.</p>
+<p>Refer to the following commands for compilation and packaging:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># Initialize environment variables related to compilation
+user.name@hz-server-1:~/work/J6/soc$ source build_tools/Compiler/qnx800/qnxsdp-env.sh
+user.name@hz-server-1:~/work/J6/soc$ make lunch
+
+# Compile U-Boot
+bdm uboot
+
+# Package full image; after packaging, the image will be generated in $HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages
+cd $HR_TOP_DIR
+bd img disk
+
+# Package U-Boot image; after packaging, the image will be generated in $HR_TOP_DIR/out/debug-qnx-64/target/product/img_packages
+bd img uboot_a
+bd img uboot_b
+</pre></div>
+</div>
+</section>
+<section id="network-debugging">
+<h3 id="network-debugging"><span class="section-number">5.2.3.2. </span>Network Debugging<a class="headerlink" href="#network-debugging" title="Link to this heading">¶</a></h3>
+<p>In the J6X system software, one of the main functions in U-Boot—flashing images—relies on the network. Therefore, network adaptation and debugging are key concerns during U-Boot development.</p>
+<section id="phy-configuration">
+<h4 id="phy-configuration"><span class="section-number">5.2.3.2.1. </span>PHY Configuration<a class="headerlink" href="#phy-configuration" title="Link to this heading">¶</a></h4>
+<p>For PHY-related adaptation, in addition to the PHY chip’s own driver, the main focus should be on the PHY address and pin configuration under the gmac node in the DTS, the following is for reference only:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>eth0:<span class="w"> </span>eth0<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"disabled"</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,j6-gmac"</span><span class="p">;</span>
+<span class="w">    </span>/*MAC,<span class="w"> </span>XPCS,<span class="w"> </span>ETH<span class="w"> </span>PHY,<span class="w"> </span>PCIE<span class="w"> </span>PHY,<span class="w"> </span>hsis<span class="w"> </span>reg*/
+<span class="w">    </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0x0<span class="w"> </span>0x330f0000<span class="w"> </span>0x0<span class="w"> </span>0x10000&gt;,
+<span class="w">        </span>&lt;0x0<span class="w"> </span>0x33200000<span class="w"> </span>0x0<span class="w"> </span>0x80000&gt;<span class="p">;</span>
+<span class="w">    </span>phy-handle<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>phy1&gt;<span class="p">;</span>
+<span class="w">    </span>phy-mode<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sgmii"</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">managed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"in-band-status"</span><span class="p">;</span>
+<span class="w">    </span>pinctrl-names<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"default"</span><span class="p">;</span>
+<span class="w">    </span>pinctrl-0<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="p">&amp;</span>peri_emac&gt;<span class="p">;</span>
+<span class="w">    </span><span class="c1">#address-cells = &lt;1&gt;;</span>
+<span class="w">    </span><span class="c1">#size-cells = &lt;0&gt;;</span>
+<span class="o">}</span><span class="p">;</span>
+
+eth1:<span class="w"> </span>eth1<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"disabled"</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,j6-gmac"</span><span class="p">;</span>
+<span class="w">    </span>/*MAC,<span class="w"> </span>XPCS,<span class="w"> </span>ETH<span class="w"> </span>PHY,<span class="w"> </span>PCIE<span class="w"> </span>PHY,<span class="w"> </span>hsis<span class="w"> </span>reg*/
+<span class="w">    </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0x0<span class="w"> </span>0x33100000<span class="w"> </span>0x0<span class="w"> </span>0x10000&gt;,
+<span class="w">        </span>&lt;0x0<span class="w"> </span>0x33280000<span class="w"> </span>0x0<span class="w"> </span>0x80000&gt;<span class="p">;</span>
+<span class="w">    </span>phy-mode<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sgmii"</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">#address-cells = &lt;1&gt;;</span>
+<span class="w">    </span><span class="c1">#size-cells = &lt;0&gt;;</span>
+<span class="w">    </span>fixed-link<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="nv">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">1000</span>&gt;<span class="p">;</span>
+<span class="w">        </span>full-duplex<span class="p">;</span>
+<span class="w">    </span><span class="o">}</span><span class="p">;</span>
+<span class="o">}</span><span class="p">;</span>
+
+peri_emac:<span class="w"> </span>peri_emac_func<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span>pinmux<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="k">function</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"peri_emac"</span><span class="p">;</span>
+<span class="w">        </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"peri_emac_mdc_hsi0"</span>,<span class="w"> </span><span class="s2">"peri_emac_mdio_hsi0"</span><span class="p">;</span>
+<span class="w">    </span><span class="o">}</span><span class="p">;</span>
+<span class="w">    </span>pinconf<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="nv">groups</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"peri_emac_mdc_hsi0"</span>,<span class="w"> </span><span class="s2">"peri_emac_mdio_hsi0"</span><span class="p">;</span>
+<span class="w">        </span>drive-strength<span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">8</span>&gt;<span class="p">;</span>
+<span class="w">    </span><span class="o">}</span><span class="p">;</span>
+<span class="o">}</span><span class="p">;</span>
+</pre></div>
+</div>
+</section>
+<section id="j6x-pin-configuration">
+<h4 id="j6x-pin-configuration"><span class="section-number">5.2.3.2.2. </span>J6X Pin Configuration<a class="headerlink" href="#j6x-pin-configuration" title="Link to this heading">¶</a></h4>
+<p>During eMMC debugging, it is necessary to verify whether the eMMC supply voltage matches the J6X SDIO interface supply voltage, check if the PAD configuration voltage is properly set, and adjust the driving capability of the corresponding J6X pins if the signal waveform does not meet expectations. This configuration can be done in $HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-pinctrl.dtsi.</p>
+<p><img alt="image5" src="../../_images/pin.jpg"/></p>
+<p>Here, low-power-enable indicates that the pin group is configured for 1.8V, while low-power-disable indicates the pin group is configured for 3.3V. drive-strength sets the driving capability of the pin group to level 8.</p>
+</section>
+<section id="fix-link-configuration">
+<h4 id="fix-link-configuration"><span class="section-number">5.2.3.2.3. </span>Fix-link Configuration<a class="headerlink" href="#fix-link-configuration" title="Link to this heading">¶</a></h4>
+<p>When J6X connects directly to a switch without going through a PHY chip, this is referred to as fix-link mode. Refer to the eth1 node configuration in the device tree $HR_TOP_DIR/uboot/arch/arm/dts/hobot-j6x-soc.dts, the following is for reference only:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>eth1:<span class="w"> </span>eth1<span class="w"> </span><span class="o">{</span>
+<span class="w">    </span><span class="nv">status</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"disabled"</span><span class="p">;</span>
+<span class="w">    </span><span class="nv">compatible</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"hobot,j6-gmac"</span><span class="p">;</span>
+<span class="w">    </span>/*MAC,<span class="w"> </span>XPCS,<span class="w"> </span>ETH<span class="w"> </span>PHY,<span class="w"> </span>PCIE<span class="w"> </span>PHY,<span class="w"> </span>hsis<span class="w"> </span>reg*/
+<span class="w">    </span><span class="nv">reg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;0x0<span class="w"> </span>0x33100000<span class="w"> </span>0x0<span class="w"> </span>0x10000&gt;,
+<span class="w">        </span>&lt;0x0<span class="w"> </span>0x33280000<span class="w"> </span>0x0<span class="w"> </span>0x80000&gt;<span class="p">;</span>
+<span class="w">    </span>phy-mode<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sgmii"</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">#address-cells = &lt;1&gt;;</span>
+<span class="w">    </span><span class="c1">#size-cells = &lt;0&gt;;</span>
+<span class="w">    </span>fixed-link<span class="w"> </span><span class="o">{</span>
+<span class="w">        </span><span class="nv">speed</span><span class="w"> </span><span class="o">=</span><span class="w"> </span>&lt;<span class="m">1000</span>&gt;<span class="p">;</span>
+<span class="w">        </span>full-duplex<span class="p">;</span>
+<span class="w">    </span><span class="o">}</span><span class="p">;</span>
+<span class="o">}</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>Here, speed = &lt;1000&gt; indicates operation in Gigabit mode, and full-duplex indicates full-duplex operation mode.</p>
+</section>
+</section>
+</section>
+<section id="common-debugging-methods">
+<h2 id="common-debugging-methods"><span class="section-number">5.2.4. </span>Common Debugging Methods<a class="headerlink" href="#common-debugging-methods" title="Link to this heading">¶</a></h2>
+<section id="debug-log">
+<h3 id="debug-log"><span class="section-number">5.2.4.1. </span>Debug Log<a class="headerlink" href="#debug-log" title="Link to this heading">¶</a></h3>
+<p>The boot console can be used to output error and trace logs, but by default, macros such as debug() and pr_debug() in U-Boot do not output any content.</p>
+<p>To enable these debug outputs in a specific .c file, you need to define the DEBUG macro and modify the CONFIG_LOGLEVEL macro. Add the following three macro definitions before #include, or modify the Makefile of this .c file, as shown in the figure below:</p>
+<p><img alt="image7" src="../../_images/image82.png"/></p>
+<p><img alt="image8" src="../../_images/image92.png"/></p>
+<p>To enable debug output across all U-Boot source code, first add CONFIG_LOGLEVEL=8 to $HR_TOP_DIR/uboot/configs/*defconfig, then add KBUILD_CFLAGS += -DDEBUG=1 to the top-level Makefile, as shown below:</p>
+<p><img alt="image9" src="../../_images/image102.png"/></p>
+<p><img alt="image10" src="../../_images/image114.png"/></p>
+</section>
+<section id="common-commands">
+<h3 id="common-commands"><span class="section-number">5.2.4.2. </span>Common Commands<a class="headerlink" href="#common-commands" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#Environment variables related</span>
+printenv<span class="w"> </span><span class="c1">#Print current environment variables</span>
+setenv<span class="w"> </span><span class="c1">#Set environment variable</span>
+editenv<span class="w"> </span><span class="c1">#Edit environment variable</span>
+saveenv<span class="w"> </span><span class="c1">#Save environment variable</span>
+<span class="c1">#Network related</span>
+setenv<span class="w"> </span>ipaddr<span class="w"> </span>xx.xx.xx.xx<span class="w"> </span><span class="c1">#Set local IP</span>
+setenv<span class="w"> </span>serverip<span class="w"> </span>xx.xx.xx.xx<span class="w"> </span><span class="c1">#Set server IP</span>
+setenv<span class="w"> </span>ethaddr/eth1addr<span class="w"> </span>x.x.x.x.x.x<span class="w"> </span><span class="c1">#Set MAC address</span>
+setenv<span class="w"> </span>netmask<span class="w"> </span>xx.xx.xx.xx<span class="w"> </span><span class="c1">#Set gateway</span>
+setenv<span class="w"> </span>ethact<span class="w"> </span>gmac1<span class="w"> </span><span class="c1">#Set target network interface</span>
+<span class="c1">#Add parameters to kernel cmdline</span>
+setenv<span class="w"> </span>bootargs<span class="w"> </span><span class="si">${</span><span class="nv">bootargs</span><span class="si">}</span><span class="w"> </span>&lt;items<span class="w"> </span>to<span class="w"> </span>add&gt;
+<span class="c1">#Enable kernel debug output</span>
+setenv<span class="w"> </span>loglevel<span class="w"> </span><span class="m">10</span>
+setenv<span class="w"> </span>console<span class="w"> </span><span class="s2">"ttyS1"</span>
+setenv<span class="w"> </span>console<span class="w"> </span><span class="s2">"uart8250,mmio32,0x43B90000"</span>
+<span class="c1">#Others</span>
+fastboot<span class="w"> </span>udp<span class="w"> </span><span class="c1">#Fastboot flash image over network</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_sysdev_boot_bootmode_en.html" title="5.1. J6X Boot Mode"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">5.1. </span>J6X Boot Mode </span>
+              </div>
+            </a>
+          
+          
+            <a href="../ota/index.html" title="6. OTA"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">6. </span>OTA </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Mar 24, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

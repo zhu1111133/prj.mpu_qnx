@@ -1,0 +1,20 @@
+Overview
+===========
+
+GDC, as a hardware module, can perform perspective transformation, distortion correction, and specified angle (0°,90°,180°,270°) rotation on the input image.
+
+Typical sizes of input images supported by the module are 3840x2160, 2688x1944, 1920x1080, 1280x720, 640x480, and 480x320.
+
+Hardware Specifications:
+
+Maximum Resolution: 3840x2160
+
+Minimum Resolution: 96x96 (odd rows or columns are not supported)
+
+Performance: 3840x2160, 60fps
+
+Operating Mode: ddr-gdc-ddr
+
+Input Format: YUV420 semi-planar
+
+Output Format: YUV420 semi-planar

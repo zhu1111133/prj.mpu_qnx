@@ -1,0 +1,82 @@
+mcu construction sample
+====================================
+
+功能概述
+~~~~~~~~~
+
+本文的sample实现mcu的工程构建。在MCU OS(ETAS RTA-OS、FreeRtos)的基础上，添加\
+所需要的功能，编译为可在J6X MCU平台上可以正常运行的镜像。
+
+除非必要的功能（即不影响Acore正常启动的功能），其余功能都可以自行选择合入编译工程，因此可以根据实际与业务\
+需求添加必要的功能，以此实现MCU工程的定制化，其中镜像中所运行的OS可以根据您的授权以及需求情况，修改编译系\
+统定向到Os/RTA-OS-hobot或者OpenSource/FreeRtos。
+
+代码目录结构
+~~~~~~~~~~~~~~~~~~
+
+.. code-block:: bash
+
+	├── BootLoader
+	│   └── Xmodem
+	├── Build
+	│   ├── Autosar
+	│   └── FreeRtos
+	├── Common
+	│   └── Stubs
+	├── Config
+	│   └── McalCdd
+	├── Library
+	├── McalCdd
+	│   ├── Adc
+	│   ├── BdIso
+	│   ├── ...
+	│   └── Wdg
+	├── OpenSource
+	│   └── FreeRTOS
+	├── Os
+	│   ├── ghs
+	│   │   └── J6B
+	│   │       └── RTA-OS-hobot
+	├── Platform
+	│   ├── Compiler
+	│   ├── Memmap
+	│   └── Schm
+	├── SafetyLib
+	│   ├── Common
+	│   ├── Config
+	│   ├── Entrance
+	│   ├── R52pSbist
+	│   ├── Sip
+	│   ├── StatusMonitor
+	│   ├── StlFramework
+	│   ├── StlLib
+	│   ├── SysInfo
+	│   ├── Upper
+	│   ├── Readme
+	│   └── SConscript
+	├── Service
+	│   ├── Board
+	│   ├── BootManagement
+	│   ├── Camera
+	│   ├── Cmd_Utility
+	│   ├── CrashDebug
+	│   ├── EcuAbs
+	│   ├── HouseKeeping
+	│   ├── Log
+	│   ├── PowerManagement
+	│   ├── PvtMonitor
+	│   ├── Shell
+	│   ├── SystemStageManagement
+	│   ├── TimeSync
+	│   ├── TemCtl
+	│   └── SConscript
+	└── Target
+	    └── Target_J6B
+	        ├── Common
+	        ├── Target-hobot
+	        └── Target-hobot-lite-freertos
+
+编译
+~~~~~
+
+MCU镜像使用scons工具进行编译，如何添加所需的工程目录以及具体编译方法请参考 :ref:`MCU Lite镜像说明 <section-lite-introduction>` 章节。

@@ -1,0 +1,58 @@
+#!/bin/bash
+
+. $TOOL_DIR/functions
+
+function validate()
+{
+	status=0
+	missing=()
+	for f in \
+			bcm2711-rpi-4-b.dtb \
+			brcmfmac43455-sdio.raspberrypi,4-model-b.txt \
+			cyfmac43455-sdio.bin \
+			cyfmac43455-sdio.clm_blob \
+			fixup4.dat \
+			start4.elf; do
+		if ! check_dependency $f; then
+			missing+=($f)
+		fi
+	done
+	if [ "${#missing[@]}" -gt 0 ]; then
+		sep=
+		echo -n "Missing Raspberry Pi firmware files: "
+		for f in ${missing[@]}; do
+			echo -n $sep $f
+			sep=", "
+		done
+		echo
+		echo Perhaps add the directory containing the firmware to the list of directories
+		echo for the --repos option.
+		status=1
+	fi
+	if [ "${OPT_PART_SIZES}" = full ]; then
+		echo "Need to set the partition sizes using --part-sizes=<boot>:<system>[:<data>]"
+		status=1
+	fi
+	exit $status
+}
+
+function configure()
+{
+	# Set up the generation of the wpa_supplicant.conf file based on wifi.*
+	# snippets
+	cat > output/option_files/options.rasppi <<EOF
+EXTRA_FILE_PREFIX=(wifi)
+EOF
+	cat > output/option_files/generate.rasppi <<EOF
+generate_file "${TOOL_DIR}/inputs/wpa_supplicant.conf"
+EOF
+
+	exit 0
+}
+
+case "$1" in
+	validate)
+		validate;;
+	configure)
+		configure;;
+esac

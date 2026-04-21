@@ -1,0 +1,432 @@
+# init.rc
+
+service secpolpush /bin/secpolpush
+    oneshot
+    class early
+
+service slog /bin/slogger2
+    waitfor /dev/shmem/slogger2
+    type slogger2_t
+    class early
+    depend service secpolpush
+
+service pipe /sbin/pipe
+    waitfor /dev/pipe
+    type pipe_t
+    class early
+    depend service slog
+    depend service secpolpush
+
+service boardinfo /sbin/boardinfo
+    waitfor /sys/class/boardinfo
+    type boardinfo_t
+    id 1001 1001
+    class early
+    depend service slog
+    depend service secpolpush
+
+service emmc /sbin/devb-sdmmc-hobotj6x cam cache async=25,maxio=512k:512K sdmmc partitions=on,priority=10 sdio pm=500:10000,addr=0x2500e200,irq=132,emmc,hs=ice_preserve:v4 blk cache=42m,maxio=1024,naming=0#@
+    waitfor /dev/hd7
+    class early
+    depend service slog
+    depend service secpolpush
+    depend service fusa
+    type devb_sdmmc_hobotj6x_t
+
+service ramdisk /sbin/devb-ram ram capacity=1 blk ramdisk=8m,cache=512k,vnode=256
+    waitfor /dev/ram0
+    depend service emmc
+    type ramdisk_t
+    class early
+    depend service slog
+    depend service secpolpush
+
+service mount /etc/init.d/mountall.sh mount
+    waitfor /tmp/initrc.pid
+    depend service emmc
+    depend service ramdisk
+    oneshot
+    class early
+    depend service slog
+    depend service secpolpush
+
+service uart1 /sbin/devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x25005000^2,125
+    waitfor /dev/ser1
+    depend service pinctrl
+    type devc_ser8250_dw_t
+
+
+service mqueue /sbin/mqueue
+    waitfor /dev/mqueue
+    type mqueue_t
+    class early
+    depend service slog
+    depend service secpolpush
+
+service random /usr/sbin/random
+    waitfor /dev/random
+    type random_t
+    class early
+    depend service slog
+    depend service secpolpush
+
+service wdtkick /system/bin/wdtkick -a 0x21090000 -t 5000 -W0x0c:0x76
+    type wdtkick_t
+    id 1001 1001
+
+service regmap /sbin/regmap
+    waitfor /dev/regmap
+    type regmap_t
+    id 1001 1001
+    class early
+    depend service slog
+    depend service secpolpush
+
+service interrupt /system/sbin/interrupt
+    waitfor /dev/irq_router
+    type interrupt_t
+    id 1001 1001
+
+service pinctrl /system/sbin/pinctrl
+    waitfor /dev/pinctrl
+    type pinctrl_t
+    id 1001 1001
+
+service i2c0 /system/sbin/i2c-j6 -I0 --u0 -v5
+    depend service hb_powman
+    depend service pinctrl
+    depend service scmi
+    waitfor /dev/i2c0
+    type i2c_j6_t
+    id 1001 1001
+
+service i2c1 /system/sbin/i2c-j6 -I1 --u1 -v5
+    depend service hb_powman
+    depend service pinctrl
+    depend service scmi
+    waitfor /dev/i2c1
+    type i2c_j6_t
+    id 1001 1001
+
+service i2c3 /system/sbin/i2c-j6 -I3 --u3 -v5
+    depend service hb_powman
+    depend service pinctrl
+    depend service scmi
+    waitfor /dev/i2c3
+    type i2c_j6_t
+    id 1001 1001
+    board EVM_PLUS
+
+service gpio /system/sbin/gpio
+    depend service hb_powman
+    depend service pinctrl
+    depend service scmi
+    waitfor /dev/gpio
+    type gpio_t
+    id 1001 1001
+
+#service spi /system/sbin/spi-dwc-hobotj6x
+#    depend service pinctrl
+#    depend service add_pdma
+#    depend service fusa
+#    waitfor /dev/io-spi
+#    type spi_dwc_hobotj6x_t
+#    id 1001 1001
+
+service fusa /sbin/fusa
+    depend service regmap
+    waitfor /dev/diag_dev
+    type fusa_t
+    class early
+    depend service slog
+    depend service secpolpush
+    depend service hb_powman
+    id 1001 1001
+
+service hobot_litemmu /system/sbin/hobot_litemmu
+    depend service hb_powman
+    type hobot_litemmu_t
+    id 1001 1001
+
+service hb_mem_mgr /system/sbin/hb_mem_mgr
+    waitfor /dev/hbmem
+    type hb_mem_mgr_t
+    id 1001 1001
+
+service mailbox /system/sbin/mailbox
+    depend service fusa
+    depend service hb_powman
+    waitfor /dev/ipcdrv
+    type mailbox_t
+    id 1001 1001
+
+service devc-pty /system/sbin/devc-pty
+    type devc_pty_t
+
+service rtc /system/sbin/rtc
+    type rtc_t
+    id 1001 1001
+
+service pps /system/sbin/pps
+    type pps_t
+    id 1001 1001
+
+service global_time /system/sbin/global_time
+    type global_time_t
+    id 1001 1001
+
+service dumper /usr/sbin/dumper -d /ota/coredump -N 5
+    type dumper_t
+
+service eth /system/sbin/io-sock -m fdt -m phy_fdt -d dwceqos
+    depend service pinctrl
+    depend service gpio
+    waitfor /dev/io-sock/devs-dwceqos.so/dwceqos0
+    type io_sock_t
+
+service eth_ready /sbin/eth_ready
+    oneshot
+    depend service eth
+    type eth_ready_t
+
+
+service bpu  /system/sbin/bpu
+    depend service hb_mem_mgr
+    depend service mailbox
+    depend service fusa
+    depend service hb_powman
+    waitfor /dev/bpu
+    type bpu_t
+    id 1001 1001
+
+service hobot_vspi /system/sbin/hobot_vspi
+    depend service hb_powman
+    waitfor /sys/class/vspiflash/part
+    type hobot_vspi_t
+    id 1001 1001
+
+service byname /etc/init.d/mountall.sh byname
+    depend service hobot_vspi
+    waitfor /tmp/byname_done
+    oneshot
+
+service reset /system/sbin/reset
+    waitfor /dev/hb_reset
+    type reset_t
+    id 1001 1001
+
+service watchdog /system/sbin/watchdog
+    depend service regmap
+    depend service reset
+    waitfor /sys/devices/platform/soc/210C0000.wdt
+    type watchdog_t
+    id 1001 1001
+
+service optee /system/sbin/optee
+    waitfor /dev/teepriv0
+    type optee_t
+    id 1001 1001
+
+service tee_supp_sh /system/sbin/tee-supplicant-qnx.sh
+    depend service optee
+    oneshot
+    type tee_supp_sh_t
+
+service hb_optee_reefs_reinit /system/bin/hobot-optee-reefs-reinit.sh
+    waitfor /userdata/tmp/hobot_optee_reefs_reinit_finished
+    depend service tee_supp_sh
+    oneshot
+    type optee_setup_sh_t
+
+service optee_setup /etc/init.d/optee_setup.sh
+    depend service optee
+    depend service eth
+    depend service tee_supp_sh
+    depend service hb_optee_reefs_reinit
+    oneshot
+    type optee_setup_sh_t
+
+service sversion /system/sbin/sversion
+    waitfor /proc/version_hsm
+    type sversion_t
+    id 1001 1001
+
+service scmi /system/sbin/scmi
+    waitfor /dev/scmi_smc
+    type scmi_t
+    id 1001 1001
+
+service remoteproc /system/sbin/remoteproc
+    waitfor /dev/vdsp0
+    depend service scmi
+    depend service reset
+    depend service hb_mem_mgr
+    depend service interrupt
+    depend service hb_powman
+    depend service mailbox
+    type remoteproc_t
+    id 1001 1001
+
+service remoteproctsync /system/bin/hrut_remoteproc_timesync
+    depend service remoteproc
+    type hrut_remoteproc_timesync_t
+    id 1001 1001
+
+service ptp /system/sbin/ptp
+    depend service eth_ready
+    type ptp_t
+    id 1001 1001
+
+service bl31_log /system/sbin/bl31_log
+    waitfor /proc/bl31_debug
+    type bl31_log_t
+    id 1001 1001
+
+service ddr_version /system/sbin/ddr_version
+    waitfor /proc/ddr_version
+    type ddr_version_t
+    id 1001 1001
+
+service defaultip /system/bin/defaultip.sh
+    depend service eth_ready
+    depend service byname
+    oneshot
+    type defaultip_t
+
+service ddr_monitor /system/sbin/ddr_monitor
+    type ddr_monitor_t
+    id 1001 1001
+
+service add_pdma /system/sbin/resource_seed dma=dwc-pdma,0,13
+    oneshot
+    type resource_seed_t
+    id 1001 1001
+
+service add_mdma /system/sbin/resource_seed dma=dwc-mdma,0,1
+    oneshot
+    type resource_seed_t
+    id 1001 1001
+
+service videosys /system/sbin/videosys -i /userdata/vpu_instance.cfg
+    depend service hb_mem_mgr
+    depend service reset
+    depend service hb_powman
+    type videosys_t
+    id 1001 1001
+
+service camsys /system/sbin/camsys -S /system/lib/libcamsys_stl.so -c /userdata/camsys.cfg
+    depend service hb_mem_mgr
+    depend service reset
+    depend service pinctrl
+    depend service global_time
+    depend service fusa
+    depend service hb_powman
+    depend service ptp
+    waitfor /dev/mipi_phy 4000
+    type camsys_t
+    id 1001 1001
+
+service bootloader_log /system/sbin/bootloader_log
+    waitfor /proc/bootloader_log
+    type bootloader_log_t
+    id 1001 1001
+
+service hobot-log /system/bin/hobot-log
+    depend service bootloader_log
+    waitfor /tmp/hb_log_restart_flag 40000
+    type hobot_log_t
+    class later
+
+service hobot-log-renm /system/usr/bin/python3 /system/bin/hobot-log-rename.py /log -m auto
+    waitfor /tmp/hb_log_rename_restart_flag 10000
+    depend service hobot-log
+    type hobot_log_start_t
+    class later
+
+service hobot-log-qnx /system/bin/hobot-log-start qnx_all
+    depend service hobot-log
+    type hobot_log_start_t
+    class later
+
+service hobot-log-bl31 /system/bin/hobot-log-start bl31
+    depend service hobot-log
+    depend service bl31_log
+    type hobot_log_start_t
+    class later
+
+service hobot-log-dsp0 /system/bin/hobot-log-start dsp0
+    depend service hobot-log
+    depend service remoteproc
+    type hobot_log_start_t
+    class later
+
+service hobot-log-mcu /system/bin/hobot-log-start mcu
+    depend service hobot-log
+    depend service remoteproc
+    type hobot_log_start_t
+    class later
+
+service hobot-log-bpu0 /system/bin/hobot-log-start bpu0
+    depend service hobot-log
+    depend service bpu
+    type hobot_log_start_t
+    class later
+
+service hobot-log-optee /system/bin/hobot-log-start optee
+    depend service hobot-log
+    type hobot_log_start_t
+    class later
+
+service hobot-log-hsm /system/bin/hobot-init-hb_hsm_log_server.sh
+    depend service hobot-log
+    depend service optee
+    depend service tee_supp_sh
+    oneshot
+    type hobot_init_hb_hsm_log_server_sh_t
+    class later
+
+service stl_service /system/sbin/stl_service
+    waitfor /dev/stl_service
+    depend service fusa
+    depend service remoteproc
+    depend service mailbox
+    type stl_service_t
+    id 1001 1001
+
+service fusa_period_sh /system/bin/fusa_period_open.sh
+    depend service stl_service
+    oneshot
+    class later
+    type fusa_period_open_sh_t
+
+service reboot_ipc /usr/sbin/reboot_ipc
+    depend service regmap
+    depend service hb_powman
+    waitfor /sys/kernel/debug/reboot_reason/reboot_reason
+    type reboot_ipc_t
+
+service hb_powman /usr/sbin/hb_powman_server
+    type hb_powman_t
+    class early
+    depend service slog
+    depend service secpolpush
+
+service cpupower /system/sbin/cpupower
+    depend service hb_powman
+    type cpupower_t
+    id 1001 1001
+
+service pwr_mgmt /system/sbin/pwr_mgmt
+    type pwr_mgmt_t
+
+#service hobot_qnx_kdump /system/bin/hobot-qnx-kdump
+#    depend service reboot_ipc
+#    waitfor /tmp/hb_kdumpflag
+#    oneshot
+
+service sbist /system/sbin/hb_a520_sbist
+    type hb_a520_sbist_t
+    id 1001 1001
+
+service safety_check /usr/bin/safety_check.sh
+    type safety_check_t

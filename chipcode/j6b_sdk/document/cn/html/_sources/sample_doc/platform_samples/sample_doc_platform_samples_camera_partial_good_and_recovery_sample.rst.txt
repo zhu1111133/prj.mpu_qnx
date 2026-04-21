@@ -1,0 +1,512 @@
+camera partial good and recovery sample
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+功能概述
+--------
+
+本文的demo sample主要描述J6X camera partial good及自恢复的以下场景：
+
+- partial good场景：J6X支持在部分模组损坏的情况下，冷启动后系统可以正常启动，其他模组可以正常工作。
+- partial good场景下支持模组冷启动：J6X支持在部分模组损坏的情况下，系统可以正常启动，其他模组可以正常工作，同时支持运行期更换损坏模组而不影响到其他模组正常运行。
+- camera自恢复场景：J6X支持针对带SerDes接入场景在运行过程中可能遇到偶尔断开链接的情况，为增强系统健壮性，尽快恢复数据流，增加了camera自恢复功能，实现断链并重新链接后快速恢复的能力。
+
+
+camera带故障启动即partial good场景
+-------------------------------------------
+
+通用配置
+>>>>>>>>>>
+
+软件方案：camera的partial good及自恢复场景都需要在hb_j6dev.json的global配置里面加上下面的字段。
+
+.. code:: text
+
+	{
+		"global": {
+			"partial_enable": 1,
+		},
+	}
+
+对外接口变化说明
+>>>>>>>>>>>>>>>>>>>>
+
+hb_cam_init，增加在部分成功时，返回大于0的good_mask，表示成功pipeline的掩码
+
+- 等于0表示成功。
+- 小于0表示失败。
+- 大于0表示部分成功，并返回cam_goodmask信息，每一个bit位代表对应的port，1表示为初始化成功，0表示为初始化失败。
+
+.. code:: text
+
+	ret = hb_cam_init(0, cam_cfg_file);
+	if (ret < 0) {
+		pr_err("hb_cam_init(%s) error %d\n", cam_cfg_file, ret);
+		(void)hb_vio_deinit();
+		return ret;
+	} else if (ret > 0) {
+		pr_info("hb_cam_init(%s) good 0x%x\n", cam_cfg_file, ret);
+		cam_goodmask = ret;
+	}
+
+运行指南
+>>>>>>>>>
+
+4V测试命令：4V_4xISX031_RX4_RECOV
+
+注：以port D存在故障为例。
+
+.. code:: text
+
+	# 在非case所在目录下执行，如 /userdata：
+	/app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus 4V_4xISX031_RX4_RECOV tb25
+	# 或直接命令行:
+	/app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -c /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/hb_j6dev.json -v /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/vpm_config.json -r 10 -t b25
+
+运行结果说明
+>>>>>>>>>>>>
+
+从下面日志看出来，mask 0x3c表示配置了4路，其中good 0x1c表示的port A B C是正常的，而port D存在故障。
+
+.. code:: text
+
+	[camera_sample]:cam_cfg_file = /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/hb_j6dev.json
+	[camera_sample]:vio_cfg_file = /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/vpm_config.json
+	[camera_sample]:vflow_type = 0x2000000
+	[camera_sample]:run_time = 10
+	[camera_sample]:camera_sample start
+	[camera_sample]:hb_vio_init(/app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/vpm_config.json) ...
+	[camera_sample]:hb_cam_init(0, /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/hb_j6dev.json) ...
+	[camera_sample]:hb_cam_init(/app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/hb_j6dev.json) good 0x1c
+	[camera_sample]:  auto get 4 pipe mask 0x3c good 0x1c
+	[camera_sample]:hb_vio_start_pipeline(2) ...
+	[camera_sample]:hb_vio_start_pipeline(3) ...
+	[camera_sample]:hb_vio_start_pipeline(4) ...
+	[camera_sample]:thread cam2:CIM_YUV work
+	[camera_sample]:thread cam3:CIM_YUV work
+	[camera_sample]:thread cam4:CIM_YUV work
+	[camera_sample]:1 vflow_mask = 0x3c...cam_goodmask = 0x1c, cam_resetmask = 0,reset_mask = 0
+	[camera_sample]:thread cam5:CIM_YUV work
+	[camera_sample]:camera flow5:o25-CIM_YUV not good: break
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 28: fps 28.00
+	[camera_sample]:camera flow2:t25-CIM_YUV frame 35: fps 35.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 32: fps 32.00
+	...
+
+
+
+camera带故障启动，运行期间替换故障模组进行自恢复
+-----------------------------------------------------
+
+此场景的恢复主要依赖应用通过调用对应的接口来实现的。
+
+通用配置
+>>>>>>>>>>
+
+.. code:: text
+
+	{
+		"global": {
+			"partial_enable": 1,
+		},
+	}
+
+对外接口变化说明
+>>>>>>>>>>>>>>>>>>>>
+
+软件上需要根据初始化的返回值cam_goodmask，新增reset线程和getdata线程。
+
+.. code:: text
+
+	static int32_t camera_reset_init(void)
+	{
+		int32_t ret = 0;
+		int32_t reset_mask = 0;
+
+		if (cam_resetmask == 0)
+			return 0;
+
+		if (cam_goodmask < 0)
+			return 0;
+
+		reset_mask = vflow_mask & (~cam_goodmask) & cam_resetmask;
+		if (reset_mask == 0)
+			return 0;
+		pr_info("vflow_mask = %#x...cam_goodmask = %#x, cam_resetmask = %#x,reset_mask = %d\n",
+		vflow_mask, cam_goodmask, cam_resetmask, reset_mask);
+
+		camrst_work.reset_mask = reset_mask;
+		camrst_work.reset_done = 0;
+		ret = pthread_create(&camrst_work.reset_thid, NULL,
+		camera_reset_thread, &camrst_work);
+		if (ret < 0) {
+			return ret;
+		}
+		camrst_work.th_create = 1;
+		return ret;
+	}
+
+下面启动reset线程，建议时间不要太短太频繁，示例代码以1s一次。
+
+.. code:: text
+
+	static void *camera_reset_thread(void *arg)
+	{
+		int32_t ret, reset_do, cnt = 0;
+		uint32_t i;
+		struct timeval last;
+		camrst_work_t *rst = (camrst_work_t *)arg;
+		char tname[32];
+
+		snprintf(tname, sizeof(tname), "camrst:0x%x", rst->reset_mask);
+		#if defined __linux__
+		prctl(PR_SET_NAME, tname);
+		#else
+		pthread_setname_np(0, tname);
+		#endif
+		pr_info("thread %s work\n", tname);
+		gettimeofday(&last, NULL);
+		reset_do = (rst->reset_mask & ~(rst->reset_done));
+		pr_info("thread %s work, reset_do = %#x, cam_reset_max = %d\n", tname, reset_do, cam_reset_max);
+		while (check_end() && (rst->th_create <= 1) && (reset_do != 0) && ((cam_reset_max < 0) || (cnt < cam_reset_max))) {
+			for (i = 0; i < HB_CAM_PIPELINE_MAX; i++) {
+				if ((reset_do & 0x1) != 0) {
+					/* do reset */
+					pr_info("hb_cam_reset(%d) %d ...\n", i, cnt);
+					ret = hb_cam_reset(i);
+					if (ret < 0) {
+							pr_info("hb_cam_reset(%d) %d ret %d\n", i, cnt, ret);
+					} else {
+							pr_info("hb_vio_start_pipeline(%d) ...\n", i);
+							ret = hb_vio_start_pipeline(i);
+							if (ret < 0)
+									pr_info("hb_vio_start_pipeline(%d) ret %d\n", i, ret);
+					}
+					if (ret == 0) {
+							pr_info("hb_cam_reset(%d) %d to good\n", i, cnt);
+							rst->reset_done |= (0x1 << i);
+							cam_goodmask |= (0x1 << i);
+					}
+				}
+				reset_do >>= 1;
+				if (reset_do == 0)
+				break;
+			}
+			reset_do = (rst->reset_mask & ~(rst->reset_done));
+			if (reset_do != 0)
+			usleep(cam_reset_time * 1000 * 1000);
+			cnt++;
+		}
+
+		rst->th_create = 0;
+		pr_info("thread %s %d done 0x%x exit\n", tname, cnt, rst->reset_done);
+
+		return NULL;
+	}
+
+
+同时需要在getdata的线程中新增对应的获取data的逻辑。
+
+.. code:: text
+
+	if (!vflow_pipe_isvalid(vfw->flow_id)) {
+		if (good == 1) {
+			pr_info("camera flow%d:o%d-%s not good: break\n",
+			vfw->flow_id, vfw->flow_type, vio_types[vfw->flow_type]);
+			good = 0;
+		}
+		usleep(50 * 1000);
+		continue;
+	}
+	if (good == 0) {
+		pr_info("camera flow%d:o%d-%s as good: continue\n",
+		vfw->flow_id, vfw->flow_type, vio_types[vfw->flow_type]);
+		good = 1;
+	}
+	ret = vflow_frame_do(vfw);
+
+运行指南
+>>>>>>>>>
+
+4V测试命令：4V_4xISX031_RX4_RECOV
+
+新增参数：e#cam reset enable mask ,#reset_time,#reset_max。
+
+参数说明：e4代表的port A 对应pipeline，按bit位代表A B C D四个port，使用上需要将对应的16进制数转成10进制，reset_time、reset_max默认可不配置。
+
+
+.. code:: text
+
+	# 在非case所在目录下执行，如 /userdata：
+	/app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus 4V_4xISX031_RX4_RECOV r100 e4 tb25
+	# 或直接命令行:
+	/app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -c /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/hb_j6dev.json -v /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/vpm_config.json -r 100 -e 4 -t b25
+
+运行结果说明
+>>>>>>>>>>>>
+
+从下面日志看出来，mask 0x3c表示配置了4路，其中good 0x38表示的port B C D是正常的，而port A有存在故障，并且尝试自恢复。
+
+.. code:: text
+
+	[camera_sample]:cam_cfg_file = /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/hb_j6dev.json
+	[camera_sample]:vio_cfg_file = /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/vpm_config.json
+	[camera_sample]:vflow_type = 0x2000000
+	[camera_sample]:cam_reset = 0x4 (1/-1)
+	[camera_sample]:run_time = 100
+	[camera_sample]:camera_sample start
+	[camera_sample]:hb_vio_init(/app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/vpm_config.json) ...
+	[camera_sample]:hb_cam_init(0, /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/hb_j6dev.json) ...
+	[camera_sample]:hb_cam_init(/app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/hb_j6dev.json) good 0x38
+	[camera_sample]:  auto get 4 pipe mask 0x3c good 0x38
+	[camera_sample]:hb_vio_start_pipeline(3) ...
+	[camera_sample]:hb_vio_start_pipeline(4) ...
+	[camera_sample]:hb_vio_start_pipeline(5) ...
+	[camera_sample]:thread cam2:CIM_YUV work
+	[camera_sample]:camera flow2:o25-CIM_YUV not good: break
+	[camera_sample]:thread cam3:CIM_YUV work
+	[camera_sample]:thread cam4:CIM_YUV work
+	[camera_sample]:1 vflow_mask = 0x3c...cam_goodmask = 0x38, cam_resetmask = 0x4,reset_mask = 0
+	[camera_sample]:thread cam5:CIM_YUV work
+	[camera_sample]:vflow_mask = 0x3c...cam_goodmask = 0x38, cam_resetmask = 0x4,reset_mask = 4
+	[camera_sample]:thread camrst:0x4 work
+	[camera_sample]:thread camrst:0x4 work, reset_do = 0x4, cam_reset_max = -1
+	[camera_sample]:hb_cam_reset(2) 0 ...
+	[camera_sample]:hb_cam_reset(2) 0 ret -3607
+	[camera_sample]:camera flow5:t25-CIM_YUV frame 28: fps 28.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 35: fps 35.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 32: fps 32.00
+	[camera_sample]:hb_cam_reset(2) 1 ...
+
+接入模组后，进入上述代码逻辑进行reset，start后数据流恢复。
+
+.. code:: text
+
+	[camera_sample]:camera flow5:t25-CIM_YUV frame 58: fps 30.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 65: fps 30.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 62: fps 30.00
+	[camera_sample]:hb_cam_reset(2) 1 ret -3607
+	[camera_sample]:camera flow5:t25-CIM_YUV frame 88: fps 30.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 95: fps 30.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 92: fps 30.00
+	[camera_sample]:hb_cam_reset(2) 2 ...
+	[camera_sample]:camera flow5:t25-CIM_YUV frame 118: fps 30.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 125: fps 30.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 122: fps 30.00
+	[camera_sample]:hb_vio_start_pipeline(2) ...
+	[camera_sample]:hb_cam_reset(2) 2 to good
+	[camera_sample]:thread camrst:0x4 3 done 0x4 exit
+	[camera_sample]:camera flow2:o25-CIM_YUV as good: continue
+	[camera_sample]:camera flow2:t25-CIM_YUV frame 1: fps 1.00
+	[camera_sample]:camera flow5:t25-CIM_YUV frame 147: fps 29.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 155: fps 30.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 152: fps 30.00
+	[camera_sample]:camera flow2:t25-CIM_YUV frame 31: fps 30.00
+	[camera_sample]:camera flow5:t25-CIM_YUV frame 177: fps 30.00
+
+
+camera正常启动，运行期间遇到链路连接中断后的自恢复
+---------------------------------------------------
+
+此场景为自恢复功能，配置了对应的recov字段后，camera库通过recov线程进行自恢复，主要针对带有SerDes的使用场景，为满足本功能实现，此处有硬件连接要求：
+
+- DES与J6之间要有LOCK pin连接，可监测LINK状态变化。
+- 默认使用可中断的GPIO，若扩展IO则需轮询GPIO状态实现监测。
+- DES与J6之间有I2C连接，能通过寄存器识别具体哪个LINK的状态发生变化。
+- 此为强需求，若无法I2C访问，则无法诊断状态，不能实现监测与自恢复功能。
+
+通用配置
+>>>>>>>>>>
+
+软件方案：camera的自恢复场景都需要在hb_j6dev.json的global配置里面加上下面的字段。
+
+.. code:: text
+
+	{
+		"global": {
+			"recov_enable": 1,
+			"recov_timeout": -1, //恢复有效超时时间:0-默认配置(3000ms),-1表示无超时时间,n-单位ms;
+			"recov_retry": -1,   //恢复最大尝试次数:0-默认配置(3次),-1表示无次数限制,n-次数;
+			"disable_link_timeout": 600000
+		},
+	}
+
+功能接口变化说明
+>>>>>>>>>>>>>>>>>>>>
+
+.. code:: text
+
+	// hb_cam_init()调用，初始化recov模块。
+	int32_t cam_recov_init(void);
+	// hb_cam_deinit()调用，退出recov功能并销毁模块。
+	int32_t cam_recov_deinit(void);
+	// hb_cam_start()调用，使能对应port的恢复机制。
+	int32_t cam_recov_enable(int32_t port);
+	// hb_cam_stop()调用，退出对应port的恢复机制。
+	int32_t cam_recov_disable(int32_t port);
+	// hb_cam_get_status()调用，获取link状态/恢复状态。
+	int32_t cam_recov_status(int32_t port, uint32_t *link_status, uint32_t *recoving);
+	// diag reporter调用，通知link状态变化。
+	void cam_recov_link_notify(uint32_t port_mask, int32_t link_status);
+
+
+运行指南
+>>>>>>>>>
+
+4V测试命令：4V_4xISX031_RX4_RECOV
+
+
+.. code:: text
+
+	# 在非case所在目录下执行，如 /userdata：
+	/app/sample/S83_Sample/S83E04_Module/camera_sample/scripts/camera_sample.sh evm_plus 4V_4xISX031_RX4_RECOV r100 tb25
+	# 或直接命令行:
+	/app/sample/S83_Sample/S83E04_Module/camera_sample/bin/camera_sample -c /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/hb_j6dev.json -v /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/vpm_config.json -r 100 -t b25
+
+运行结果说明
+>>>>>>>>>>>>
+
+.. code:: text
+
+	[camera_sample]:cam_cfg_file = /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/hb_j6dev.json
+	[camera_sample]:vio_cfg_file = /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/vpm_config.json
+	[camera_sample]:vflow_type = 0x2000000
+	[camera_sample]:run_time = 100
+	[camera_sample]:camera_sample start
+	[camera_sample]:hb_vio_init(/app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/vpm_config.json) ...
+	[camera_sample]:hb_cam_init(0, /app/sample/S83_Sample/S83E04_Module/camera_sample/cfg/case_evm_plus/4V_4xISX031_RX4_RECOV/hb_j6dev.json) ...
+	[camera_sample]:  auto get 4 pipe mask 0x3c good 0xffffffff
+	[camera_sample]:hb_vio_start_pipeline(2) ...
+	[camera_sample]:hb_vio_start_pipeline(3) ...
+	[camera_sample]:hb_vio_start_pipeline(4) ...
+	[camera_sample]:hb_vio_start_pipeline(5) ...
+	[camera_sample]:thread cam2:CIM_YUV work
+	[camera_sample]:thread cam3:CIM_YUV work
+	[camera_sample]:thread cam4:CIM_YUV work
+	[camera_sample]:1 vflow_mask = 0x3c...cam_goodmask = 0xffffffff, cam_resetmask = 0,reset_mask = 0
+	[camera_sample]:thread cam5:CIM_YUV work
+	[camera_sample]:camera flow5:t25-CIM_YUV frame 28: fps 28.00
+	[camera_sample]:camera flow2:t25-CIM_YUV frame 35: fps 35.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 35: fps 35.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 32: fps 32.00
+
+测试方法
+>>>>>>>>>>>>
+
+上述sample运行起来后，可手动拔插sensor，或者通过POC操作电源将sensor断电再恢复上电，来模拟链路中断与恢复的操作。
+测试预期为：最后能自动恢复，重新取图成功。
+
+.. code:: text
+
+	bus=1;
+	echo 'poc down'; i2cset -y -f $bus 0x28 0x01 0x17; sleep 5; echo 'poc up'; i2cset -y -f $bus 0x28 0x01 0x1f;
+
+此处运行结果是以拔插port A进行示例的，上述的poc操作会对所有sensor上电下电，如果需要对某一个上下电，则需要修改对应的value值。
+
+.. code:: text
+
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 365: fps 30.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 362: fps 30.00
+	[camera_sample]:camera flow5:t25-CIM_YUV frame 388: fps 30.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 395: fps 30.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 392: fps 30.00
+	[camera_sample]:camera flow5:t25-CIM_YUV frame 418: fps 30.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 425: fps 30.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 422: fps 30.00
+	[camera_sample]:hb_cam_get_data(2, 25:CIM_YUV) error -3526
+	[camera_sample]:camera flow5:t25-CIM_YUV frame 448: fps 30.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 455: fps 30.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 452: fps 30.00
+	[camera_sample]:camera flow5:t25-CIM_YUV frame 478: fps 30.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 485: fps 30.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 482: fps 30.00
+	[camera_sample]:camera flow2:t25-CIM_YUV frame 311: fps 6.00
+	[camera_sample]:camera flow5:t25-CIM_YUV frame 508: fps 30.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 515: fps 30.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 512: fps 30.00
+	[camera_sample]:camera flow2:t25-CIM_YUV frame 341: fps 30.00
+	[camera_sample]:camera flow5:t25-CIM_YUV frame 538: fps 30.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 545: fps 30.00
+
+不修改通用配置
+>>>>>>>>>>>>>>>>
+
+自恢复场景如果不想改hb_j6dev.json的global配置，则需要应用层做对应的reset策略。
+
+参考实现
+>>>>>>>>>>>>>>>>
+
+可在获取frame失败的情况，对camera进行reset，但是获取frame失败有很多场景，此处仅支持因为camera断链导致的失败。
+
+.. code:: text
+
+	/* get */
+	ret = vflow_img_get(vfw, &img);
+	if (ret < 0) {
+			vfw->frame_err++;
+			camera_reset_do(vfw->flow_id);
+			return ret;
+	}
+
+
+.. code:: text
+
+	static void camera_reset_do(int32_t flow_id)
+	{
+		int32_t ret;
+		camera_staus_t status = { 0 };
+
+		if ((cam_resetmask & (0x1 << flow_id)) == 0)
+				return;
+
+		ret = hb_cam_get_status(flow_id, &status);
+		if (ret == 0) {
+				pr_info("camera flow%d status: %s %s %s %s%s %s\n",
+						flow_id, (status.inited) ? "inited" : "deinit",
+						(status.started) ? "started" : "stoped",
+						(status.diag_enable) ? "diag" : "no diag",
+						(status.recov_enable) ? "recov" : "no recov",
+						(status.recov_enable) ? ((status.link_status) ? " link up" : " link down") : "",
+						(status.recov_enable && status.recoving) ? "recoving wait" : "reset");
+				if (status.recov_enable && status.recoving)
+						return;
+				/* do reset */
+				pr_info("hbn_camera_reset(%d) ...\n", flow_id);
+				ret = hb_cam_reset(flow_id);
+				if (ret < 0) {
+						pr_info("hbn_camera_reset(%d) ret %d\n", flow_id, ret);
+				}
+		}
+	}
+
+
+运行结果说明
+>>>>>>>>>>>>
+
+.. code:: text
+
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 782: fps 30.00
+	[camera_sample]:hb_cam_get_data(5, 25:CIM_YUV) error -3526
+	[camera_sample]:camera flow2:t25-CIM_YUV frame 815: fps 30.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 815: fps 30.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 812: fps 30.00
+	[camera_sample]:camera flow2:t25-CIM_YUV frame 845: fps 30.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 845: fps 30.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 842: fps 30.00
+	[camera_sample]:camera flow2:t25-CIM_YUV frame 875: fps 30.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 875: fps 30.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 872: fps 30.00
+	[camera_sample]:camera flow2:t25-CIM_YUV frame 905: fps 30.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 905: fps 30.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 902: fps 30.00
+	[camera_sample]:hb_cam_get_data(5, 25:CIM_YUV) error -3526
+	[camera_sample]:camera flow2:t25-CIM_YUV frame 935: fps 30.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 935: fps 30.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 932: fps 30.00
+	[camera_sample]:camera flow2:t25-CIM_YUV frame 965: fps 30.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 965: fps 30.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 962: fps 30.00
+	[camera_sample]:camera flow5:t25-CIM_YUV frame 329: fps 1.00
+	[camera_sample]:camera flow2:t25-CIM_YUV frame 995: fps 30.00
+	[camera_sample]:camera flow3:t25-CIM_YUV frame 995: fps 30.00
+	[camera_sample]:camera flow4:t25-CIM_YUV frame 992: fps 30.00
+	[camera_sample]:camera flow5:t25-CIM_YUV frame 359: fps 30.00

@@ -1,0 +1,16 @@
+{
+	"uboot_common": {
+		"components":["${TARGET_DEPLOY_DIR}/uboot/u-boot.img.bin:4m"],
+		"pre_cmd": [
+			"mk_hb_img.py ${TARGET_DEPLOY_DIR}/uboot/u-boot.bin ${TARGET_DEPLOY_DIR}/uboot/u-boot.img.bin  ${PART_COMMON_HEADER_PRIV_KEY} 0xAB200000 1 ${PART_COMMON_HEADER_PUB_KEY} 0 0 3 BL33"
+		],
+		"fs_type": null,
+		"medium": "emmc",
+		"load_addr": "0xAB200000",
+		"ota_is_update": true,
+		"ota_update_mode": "image",
+		"part_type": "AB",
+		"magic": "BL33",
+		"size": "8m"
+	}
+}

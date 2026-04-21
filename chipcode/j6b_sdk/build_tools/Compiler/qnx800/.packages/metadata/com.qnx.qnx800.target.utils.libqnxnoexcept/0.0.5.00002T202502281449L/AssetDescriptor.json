@@ -1,0 +1,120 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.utils.libqnxnoexcept/0.0.5.00002T202502281449L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1223",
+      "digestSHA512": "TCQDQNZnGfWX8punLbCl0Te6gya/qgNnSjMO2auhpwSRsAkTLkivcsUnW4qjKH+4KdNH1R/gH+WGdXGPOzssiA=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.utils.libqnxnoexcept/0.0.5.00002T202502281449L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "469",
+      "digestSHA512": "WymwQKpfIsYGrbtywj1W6SxE/ZJqu13oot+3g79NRsG7nQAMJhmQD21jxzISnff8j9Kt3qZ8xyHAWt2sTgfTTg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libqnxnoexcept.so.1.sym",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/lib/",
+      "size": "19232",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "6EQhbhfCZCWvBm1X2Luv8BzdGscm0g+qFyiRs1ZJu34Tp5nm2TC/U0rwoFF7u9EggE+5HumoB6i/0i9yUoipYA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libqnxnoexcept.so.1",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/lib/",
+      "runtime": "true",
+      "size": "7352",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "fSeA8BnUDS79J58U8mLzOwUsqPoaZn3+jNdqUbPnSEFYvucu5ai4S0czN7bM2HC1gk73vjl713IyKe68dH+Abg==",
+      "buildID": "4bd2c90afd8513cfdd231017ed30bd5c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libqnxnoexcept.so.1.sym",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/lib/",
+      "size": "19400",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "ZFI3lWMLJSTGENfS91aMQqCQEKygCur8OBRK+sOEtvvr2AkW8DFoaN5ycuKpeF3m+jzZbK3XULQiRkUdYVciHw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libqnxnoexcept.so.1",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/lib/",
+      "runtime": "true",
+      "size": "8176",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "flBEfISCEWFUveXSLSW+8MwlG1ccIRp3U5YOOTGUiDRtR3fkckW+ZmOO6fVOGisQxy2GqQmBvRLN6CTX/WA/rQ==",
+      "buildID": "25f7d8c2fe4be4e529b5add65c19239f",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libqnxnoexceptS.a",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/lib/",
+      "runtime": "false",
+      "size": "16154",
+      "digestSHA512": "Bc9YFX7tEs8Jj4NgjYeV3AwRPeKNX+bndzmLGMZeL284lPp2Mj1rgvwiX3yvuCd9ppbkIKzsftMkiyEza4a5Ew=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libqnxnoexcept.a",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/lib/",
+      "runtime": "false",
+      "size": "16082",
+      "digestSHA512": "c/yQ2fwRr11R0BxoPpzEOuisKJRq0N7+SCje43+MARH5dvag+9GROBRjsKdRKfzGAzunpYfJSXeLTmelAEViDw=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libqnxnoexceptS.a",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/lib/",
+      "runtime": "false",
+      "size": "16554",
+      "digestSHA512": "9A6BhkFwlVtWZq6f0wANGp2BFBl4oxV/I5/iQVv2n23WhD1QOuPpvgCh0CiwzkiIVaiJ9GKnz6zkiWAu+mgmig=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libqnxnoexcept.a",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/lib/",
+      "runtime": "false",
+      "size": "16474",
+      "digestSHA512": "zqTUZ1o74vmcKun8JuCIE09z9vNbw3rmSpsZaOkSRjsY4/fjNqEiv1+R5Lr4eyDD/e8chFBS9Q4adPNIPZnYBg=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.utils.libqnxnoexcept/0.0.5.00002T202502281449L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "180",
+      "digestSHA512": "2iCTMfIp3OpAY/cpfNmXiStQRc8Am3FuRLZ4avIQW6OirsJVnWrCuHA0qoWgH8xTfuxEt9awuw6wBOV4nzpMEg=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libqnxnoexcept.so",
+      "arch": "x86_64",
+      "originalHostPath": "target/qnx/x86_64/lib/",
+      "runtime": "true",
+      "size": "7272",
+      "linkto": "libqnxnoexcept.so.1",
+      "digestSHA512": "EwmTcAlHSlhAiEqzaQk5yna/VHc1edJ6hm/qFgOeJPLmIWo+bt1Zg/LP0tlWTYEtj9wgqTNjO3LV8phDKmTVLg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libqnxnoexcept.so",
+      "arch": "aarch64le",
+      "originalHostPath": "target/qnx/aarch64le/lib/",
+      "runtime": "true",
+      "size": "8096",
+      "linkto": "libqnxnoexcept.so.1",
+      "digestSHA512": "EwmTcAlHSlhAiEqzaQk5yna/VHc1edJ6hm/qFgOeJPLmIWo+bt1Zg/LP0tlWTYEtj9wgqTNjO3LV8phDKmTVLg=="
+    }
+  ]
+}

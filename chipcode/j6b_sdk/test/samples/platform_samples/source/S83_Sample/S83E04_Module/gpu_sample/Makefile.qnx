@@ -1,0 +1,7 @@
+.PHONY: all src install clean
+
+all src install:
+	./qnx/build.sh all
+
+clean:
+	./qnx/build.sh clean

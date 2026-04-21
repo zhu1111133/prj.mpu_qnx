@@ -1,0 +1,20 @@
+include Makefile.in
+$(shell mkdir -p ${MODULE_OUT_DIR})
+
+.PHONY: all build install deb clean
+
+all: build install deb
+
+build:
+	$(Q)cmake -B${MODULE_OUT_DIR}/build -S src \
+		-DCMAKE_INSTALL_PREFIX=${MODULE_OUT_DIR}/out
+	$(Q)cmake --build ${MODULE_OUT_DIR}/build
+
+clean:
+	$(Q)rm -rf ${MODULE_OUT_DIR}/build
+	$(Q)rm -rf ${MODULE_OUT_DIR}/out
+	rm -f ${PRODUCT_DEB_DIR}/**/*libhbpowerctl*.deb
+	rm -f ${PRODUCT_DEB_DIR}/**/*libhbpowerctl*.tar.xz
+
+install: build
+	$(Q)make -C ${MODULE_OUT_DIR}/build install

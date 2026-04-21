@@ -1,0 +1,111 @@
+集成指导
+=====================================================================
+
+配置
+---------------------------------------------------------------------
+
+General
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+通过勾选PvtDevErrorDetect，决定是否开启runtime错误探测
+
+.. image:: media/image3.png
+    :align: center
+
+TsMapConfig
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+需要通过每行的Enable选项控制每一路的sensor是否参与监控，来集成所有温度传感器。
+
+温度阈值可以根据场景需求进行手动配置上下限。
+
+.. image:: media/image4.png
+    :align: center
+
+VmMapConfig
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+需要通过每行的Enable选项控制每一路的sensor是否参与监控，来集成所有电压传感器。
+
+因芯片运行的稳定性和功能安全需要，各路监控节点的电压基准值和阈值已固化，不可手动配置。
+
+.. image:: media/image5.png
+    :align: center
+
+
+初始化
+---------------------------------------------------------------------
+
+
+MCU域的PVT资源初始化在Pvt_Init中实现，NOC域的资源初始化在Power模块注册的回调函数中实现：
+
+* Pvt_ReportPowerOnEventCallback()在“上电完成”之后执行
+
+* Pvt_ReportPowerOffEventCallback()在“下电开始”之前执行
+
+.. image:: media/J6B_PVT.png
+    :align: center
+
+
+
+硬件监控方案
+---------------------------------------------------------------------
+* 地平线默认的温度硬件alarm将会触发FCHM中断上报错误并整机重启
+
+
+* 地平线默认的电压硬件alarm只会触发FCHM中断上报Safety错误，用户可在对应提供的 `CustomHandle` 内做处理方案
+
+* 温度硬件alarm阈值可在EB工具中配置，电压硬件alarm阈值和基准值地平线默认不可配置
+
+
+.. _示例：软件监控方案:
+
+软件监控方案
+---------------------------------------------------------------------
+* 温度软件alarm阈值可在EB工具中配置，电压软件alarm阈值和基准值地平线默认不可配置
+
+通过调用 `mcu/Service/PvtMonitor/src/PvtM.c` 文件中的 `Task_SoftAlarm()` 函数，可以通过软件监控解决方案实现温度监控和保护功能
+
+.. attention::
+
+	过温时，地平线软件监控方案仅作打印示警，不进行额外处理。
+
+	用户如果需要防止温度持续升高触发硬件alarm，可自行在上层软件中进行降压降频或者关闭冗余应用等处理。
+
+
+软件监控会通过mcu/Service/PvtMonitor/src/PvtM.c里面的Task_SoftAlarm()对温度进行监控和保护：
+
+.. code:: c
+
+	void Os_Entry_Core0_Task_50ms(void)
+	{
+	#if (SOC_ENABLE_SAFETYLIB == STD_ON)
+		if(BOOTSUC == BootStage)
+		{
+			Task_SoftAlarm();
+		}
+	#endif
+	}
+
+.. attention::
+
+	地平线最新PVT子系统功能要求Task_SoftAlarm()软件监控必须集成到系统。
+
+	另外，MCU开启SafetyLib时，硬件监控方案本身也会通过 `CustomHandle` 实现过温保护。软硬结合实现双保险。
+
+
+另外，用户如果需要在别的地方额外获取温度以作他用，可以参考该sample轮询温度sensor，同时也添加了过温保护。
+
+详见 :doc:`PVT高温Sample <../../../sample_doc/platform_samples/sample_doc_platform_samples_high_temperature_sample>`
+
+
+软件监控的系统集成说明
+---------------------------------------------------------------------
+
+* 地平线默认的周期调度PVT软件监控功能，实现在mcu/Service/PvtMonitor/src/PvtM.c里面的Task_SoftAlarm()。
+
+* Task_SoftAlarm()必须集成到系统（除了实现软件alarm监控sensor的数据，还需要Task_SoftAlarm()将数据更新到缓存数组）。
+
+* Task_SoftAlarm()调用PVT接口会直接访问MCU域和Main域的sensor寄存器。
+
+* 用户如果需要额外获取sensor数据，可以调用Pvt_ReadSensor()接口来获取缓存数组里的最新值。
+
+
+

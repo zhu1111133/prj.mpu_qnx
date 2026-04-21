@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>1.7. J6X FuSa Error Integration Strategy</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="1.8. J6X SoC Internal and External Monitoring Mechanisms" href="j6_safty_stl_monitor_en.html" />
+    <link rel="prev" title="1.6. J6X MCU Domain STL Function and Integration" href="j6_safty_mcu_stl_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_safety/stl/j6_safty_stl_handler_strategy_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 1.7. J6X FuSa Error Integration Strategy </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Function Safety User Guide Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">1. </span>STL</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">1. STL</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_stl_purpose_en.html" class="md-nav__link">1.1. Document Purpose and Scope</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_stl_overview_en.html" class="md-nav__link">1.2. J6X STL Overview</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_stl_architecture_en.html" class="md-nav__link">1.3. J6X FuSa Software Architecture</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_stl_bootcheck_en.html" class="md-nav__link">1.4. J6X BOOT Self-Test</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_main_stl_en.html" class="md-nav__link">1.5. J6X Main Domain STL Function and Integration</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_mcu_stl_en.html" class="md-nav__link">1.6. J6X MCU Domain STL Function and Integration</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 1.7. J6X FuSa Error Integration Strategy </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">1.7. J6X FuSa Error Integration Strategy</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-safety-stl-j6-safty-stl-handler-strategy-en--page-root" class="md-nav__link">1.7. J6X FuSa Error Integration Strategy</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#j6x-mapping-module-id-platform-based-solution" class="md-nav__link">1.7.1. J6X Mapping Module ID Platform-Based Solution</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-error-level-definition" class="md-nav__link">1.7.2. J6X Error Level Definition</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-error-handling-recommendations" class="md-nav__link">1.7.3. J6X Error Handling Recommendations</a>
+        </li>
+        <li class="md-nav__item"><a href="#block-and-module-id-mapping-table" class="md-nav__link">1.7.4. Block and Module ID Mapping Table</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-mapping-module-id-callback-example" class="md-nav__link">1.7.5. J6X Mapping Module ID Callback Example</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-passthrough-diagnostic-message-callback-example" class="md-nav__link">1.7.6. J6X Passthrough Diagnostic Message Callback Example</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-mapping-module-id-platform-based-solution" class="md-nav__link">1.7.1. J6X Mapping Module ID Platform-Based Solution</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-error-level-definition" class="md-nav__link">1.7.2. J6X Error Level Definition</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-error-handling-recommendations" class="md-nav__link">1.7.3. J6X Error Handling Recommendations</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#block-and-module-id-mapping-table" class="md-nav__link">1.7.4. Block and Module ID Mapping Table</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-mapping-module-id-callback-example" class="md-nav__link">1.7.5. J6X Mapping Module ID Callback Example</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-passthrough-diagnostic-message-callback-example" class="md-nav__link">1.7.6. J6X Passthrough Diagnostic Message Callback Example</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_safty_stl_monitor_en.html" class="md-nav__link">1.8. J6X SoC Internal and External Monitoring Mechanisms</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-safety-stl-j6-safty-stl-handler-strategy-en--page-root" class="md-nav__link">1.7. J6X FuSa Error Integration Strategy</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#j6x-mapping-module-id-platform-based-solution" class="md-nav__link">1.7.1. J6X Mapping Module ID Platform-Based Solution</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-error-level-definition" class="md-nav__link">1.7.2. J6X Error Level Definition</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-error-handling-recommendations" class="md-nav__link">1.7.3. J6X Error Handling Recommendations</a>
+        </li>
+        <li class="md-nav__item"><a href="#block-and-module-id-mapping-table" class="md-nav__link">1.7.4. Block and Module ID Mapping Table</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-mapping-module-id-callback-example" class="md-nav__link">1.7.5. J6X Mapping Module ID Callback Example</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-passthrough-diagnostic-message-callback-example" class="md-nav__link">1.7.6. J6X Passthrough Diagnostic Message Callback Example</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="j6x-fusa-error-integration-strategy">
+<h1 id="j6-safety-stl-j6-safty-stl-handler-strategy-en--page-root"><span class="section-number">1.7. </span>J6X FuSa Error Integration Strategy<a class="headerlink" href="#j6-safety-stl-j6-safty-stl-handler-strategy-en--page-root" title="Link to this heading">¶</a></h1>
+<section id="j6x-mapping-module-id-platform-based-solution">
+<h2 id="j6x-mapping-module-id-platform-based-solution"><span class="section-number">1.7.1. </span>J6X Mapping Module ID Platform-Based Solution<a class="headerlink" href="#j6x-mapping-module-id-platform-based-solution" title="Link to this heading">¶</a></h2>
+<p>Horizon provides a platform-based external diagnostic interaction solution to enable flexible handling by users.</p>
+<p>In this solution, all diagnostic messages from the J6X SoC are reported to the MCU. The MCU safety driver converts these diagnostic messages into Mapping Module IDs and provides callback functions at the Mapping Module ID level. Users can implement their own fault handling within the callback function (such as logging, upgrading, or restarting the SoC).</p>
+</section>
+<section id="j6x-error-level-definition">
+<h2 id="j6x-error-level-definition"><span class="section-number">1.7.2. </span>J6X Error Level Definition<a class="headerlink" href="#j6x-error-level-definition" title="Link to this heading">¶</a></h2>
+<p>All chip errors are currently classified into two levels:</p>
+<p>NCF (Non-Critical Fault): Safety-related errors that require handling or recovery when they occur. If not handled or recovered in time, an NCF fault may escalate into a CF fault. For faults directly related to violations of safety goals, FTTI (Fault Tolerant Time Interval) should be considered, that is, the time from fault occurrence to fault recovery must meet the FTTI requirement. The fault escalation strategy, FTTI, and fault-handling strategy should all be defined and designed by the user according to the actual application scenario.</p>
+<p>CF (Critical Fault): Fatal and irrecoverable safety-related errors.</p>
+</section>
+<section id="j6x-error-handling-recommendations">
+<h2 id="j6x-error-handling-recommendations"><span class="section-number">1.7.3. </span>J6X Error Handling Recommendations<a class="headerlink" href="#j6x-error-handling-recommendations" title="Link to this heading">¶</a></h2>
+<p>For error handling recommendations, refer to the next section: Block and Module ID Mapping Table</p>
+</section>
+<section id="block-and-module-id-mapping-table">
+<h2 id="block-and-module-id-mapping-table"><span class="section-number">1.7.4. </span>Block and Module ID Mapping Table<a class="headerlink" href="#block-and-module-id-mapping-table" title="Link to this heading">¶</a></h2>
+<p>The table provides the methods for user fault injection, which users can follow for standard delivery.
+<strong>Note: During customer mass production, fault injection command lines must be disabled to prevent accidental activation of fault injection while the vehicle is in operation.</strong></p>
+<p><a class="reference download internal" download="" href="../../_downloads/665f1bd05d3ade9bf92d9b595aecbcb0/Moduleid_Mapping_list_j6b.pdf"><code class="xref download docutils literal notranslate"><span class="pre">Moduleid_Mapping_list</span> <span class="pre">document---Click</span> <span class="pre">to</span> <span class="pre">download</span></code></a></p>
+</section>
+<section id="j6x-mapping-module-id-callback-example">
+<h2 id="j6x-mapping-module-id-callback-example"><span class="section-number">1.7.5. </span>J6X Mapping Module ID Callback Example<a class="headerlink" href="#j6x-mapping-module-id-callback-example" title="Link to this heading">¶</a></h2>
+<p>Each Mapping Module ID has a corresponding callback function. The callbacks are generally classified into two types based on handling requirements: CF and NCF. It is recommended to perform an SoC reset for CF and logging for NCF.</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>The callback functions shown here are for illustration only. The actual content of the functions provided to the customer may vary. Please refer to the actual implementation, as this section will not be updated.</p>
+</div>
+<p>ModuleMain_MappedMipiRx0CfCustomHandle Example:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">static</span><span class="w"> </span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">ModuleMain_MappedMipiRx0CfCustomHandle</span><span class="p">(</span><span class="n">uint16</span><span class="w"> </span><span class="n">MappedModuleId</span><span class="p">,</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">MappedEventId</span><span class="p">,</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">EventState</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">Payload</span><span class="p">,</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">PayLoadLen</span><span class="p">)</span>
+<span class="linenos"> 2</span><span class="p">{</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">Payload</span><span class="p">;</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">PayLoadLen</span><span class="p">;</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="w">    </span><span class="cm">/*Please define or call your customized processing function here*/</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="cm">/*Please define or call the reset preprocessing function and then call reset function*/</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="w">    </span><span class="cm">/*Safety_TriggerSocLongReset();*/</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="w">    </span><span class="n">Safety_PutMappedInfoIntoFifo</span><span class="p">(</span><span class="n">MappedModuleId</span><span class="p">,</span><span class="w"> </span><span class="n">MappedEventId</span><span class="p">,</span><span class="w"> </span><span class="n">EventState</span><span class="p">);</span><span class="w">  </span><span class="cm">/*log output*/</span>
+<span class="linenos">13</span>
+<span class="linenos">14</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">Std_ReturnType</span><span class="p">)</span><span class="n">E_OK</span><span class="p">;</span>
+<span class="linenos">15</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>ModuleMain_MappedMipiRx0NcfCustomHandle Example:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">static</span><span class="w"> </span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">ModuleMain_MappedMipiRx0NcfCustomHandle</span><span class="p">(</span><span class="n">uint16</span><span class="w"> </span><span class="n">MappedModuleId</span><span class="p">,</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">MappedEventId</span><span class="p">,</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">EventState</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">Payload</span><span class="p">,</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">PayLoadLen</span><span class="p">)</span>
+<span class="linenos"> 2</span><span class="p">{</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">Payload</span><span class="p">;</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">PayLoadLen</span><span class="p">;</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="w">    </span><span class="cm">/*Please define or call your customized processing function here*/</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="n">Safety_PutMappedInfoIntoFifo</span><span class="p">(</span><span class="n">MappedModuleId</span><span class="p">,</span><span class="w"> </span><span class="n">MappedEventId</span><span class="p">,</span><span class="w"> </span><span class="n">EventState</span><span class="p">);</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">Std_ReturnType</span><span class="p">)</span><span class="n">E_OK</span><span class="p">;</span>
+<span class="linenos">11</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>ModuleMain_MappedMaskfaultNcfCustomHandle Example:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">static</span><span class="w"> </span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">ModuleMain_MappedMaskfaultNcfCustomHandle</span><span class="p">(</span><span class="n">uint16</span><span class="w"> </span><span class="n">MappedModuleId</span><span class="p">,</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">MappedEventId</span><span class="p">,</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">EventState</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">Payload</span><span class="p">,</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">PayLoadLen</span><span class="p">)</span>
+<span class="linenos"> 2</span><span class="p">{</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">Payload</span><span class="p">;</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">PayLoadLen</span><span class="p">;</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="w">    </span><span class="cm">/*Please define or call your customized processing function here*/</span>
+<span class="linenos"> 7</span><span class="w">    </span><span class="cm">/*Information about Maskfault can be obtained from the payload */</span>
+<span class="linenos"> 8</span>
+<span class="linenos"> 9</span><span class="w">    </span><span class="n">Safety_PutMappedInfoIntoFifo</span><span class="p">(</span><span class="n">MappedModuleId</span><span class="p">,</span><span class="w"> </span><span class="n">MappedEventId</span><span class="p">,</span><span class="w"> </span><span class="n">EventState</span><span class="p">);</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">Std_ReturnType</span><span class="p">)</span><span class="n">E_OK</span><span class="p">;</span>
+<span class="linenos">12</span><span class="p">}</span>
+</pre></div>
+</div>
+<p>The payload information of the ModuleMain_MappedMaskfaultNcfCustomHandle function carries the MappedModuleId and MappedEventId. The description of the payload information is as follows:</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>payload(Len=16)</p></th>
+<th class="head"><p>Parameter Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>byte0-byte1</p></td>
+<td><p>FchmId</p></td>
+</tr>
+<tr class="row-odd"><td><p>byte2-byte3</p></td>
+<td><p>ErrCode</p></td>
+</tr>
+<tr class="row-even"><td><p>byte4-byte5</p></td>
+<td><p>MappedModuleId</p></td>
+</tr>
+<tr class="row-odd"><td><p>byte6-byte7</p></td>
+<td><p>MappedEventId</p></td>
+</tr>
+<tr class="row-even"><td><p>byte8-byte15</p></td>
+<td><p>NA</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="j6x-passthrough-diagnostic-message-callback-example">
+<h2 id="j6x-passthrough-diagnostic-message-callback-example"><span class="section-number">1.7.6. </span>J6X Passthrough Diagnostic Message Callback Example<a class="headerlink" href="#j6x-passthrough-diagnostic-message-callback-example" title="Link to this heading">¶</a></h2>
+<p>The Acore user application can report diagnostic events using the diagnostic interface provided by Acore. Similarly, the MCU application can report diagnostic events using the interface provided by SafetyLib. However, the ModuleId of reported diagnostic events must be within the range 0x0FFF - 0xFFFF; otherwise, an exception will be returned.
+All reported diagnostic messages are mapped to the ModuleMain_MappedCustomerNcfCustomHandle function, where users can implement diagnostic message handling as needed. The diagnostic message provides up to 16 bytes of payload for user use, as shown in the following function:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">static</span><span class="w"> </span><span class="n">Std_ReturnType</span><span class="w"> </span><span class="nf">ModuleMain_MappedCustomerNcfCustomHandle</span><span class="p">(</span><span class="n">uint16</span><span class="w"> </span><span class="n">MappedModuleId</span><span class="p">,</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">MappedEventId</span><span class="p">,</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">EventState</span><span class="p">,</span><span class="w"> </span><span class="n">uint8</span><span class="w"> </span><span class="o">*</span><span class="n">Payload</span><span class="p">,</span><span class="w"> </span><span class="n">uint16</span><span class="w"> </span><span class="n">PayLoadLen</span><span class="p">)</span>
+<span class="linenos"> 2</span><span class="p">{</span>
+<span class="linenos"> 3</span><span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">Payload</span><span class="p">;</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">PayLoadLen</span><span class="p">;</span>
+<span class="linenos"> 5</span>
+<span class="linenos"> 6</span><span class="w">    </span><span class="cm">/*Please define or call your customized processing function here*/</span>
+<span class="linenos"> 7</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="cm">/*Example of processing function*/</span>
+<span class="linenos"> 9</span><span class="w">    </span><span class="k">switch</span><span class="w"> </span><span class="p">(</span><span class="n">MappedModuleId</span><span class="p">)</span><span class="o">:</span>
+<span class="linenos">10</span><span class="w">    </span><span class="p">{</span>
+<span class="linenos">11</span><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">ModuleId_XXX</span><span class="p">:</span><span class="w">  </span><span class="cm">/*User-defined ModuleId: ModuleId_XXX*/</span>
+<span class="linenos">12</span><span class="w">            </span><span class="n">handle_for_moduleid_xxx</span><span class="p">();</span><span class="w">  </span><span class="cm">/*User-defined processing function of ModuleId_XXX*/</span>
+<span class="linenos">13</span><span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="linenos">14</span><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">ModuleId_YYY</span><span class="p">:</span><span class="w">  </span><span class="cm">/*User-defined ModuleId: ModuleId_YYY*/</span>
+<span class="linenos">15</span><span class="w">            </span><span class="n">handle_for_moduleid_yyy</span><span class="p">();</span><span class="w">  </span><span class="cm">/*User-defined processing function of ModuleId_YYY*/</span>
+<span class="linenos">16</span><span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="linenos">17</span><span class="w">        </span><span class="k">case</span><span class="w"> </span><span class="no">ModuleId_ZZZ</span><span class="p">:</span><span class="w">  </span><span class="cm">/*User-defined ModuleId: ModuleId_YYY*/</span>
+<span class="linenos">18</span><span class="w">            </span><span class="n">handle_for_moduleid_zzz</span><span class="p">();</span><span class="w">  </span><span class="cm">/*User-defined processing function of ModuleId_ZZZ*/</span>
+<span class="linenos">19</span><span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="linenos">20</span><span class="w">        </span><span class="k">default</span><span class="w"> </span><span class="o">:</span>
+<span class="linenos">21</span><span class="w">            </span><span class="cm">/*fail log*/</span>
+<span class="linenos">22</span><span class="w">            </span><span class="k">break</span><span class="p">;</span>
+<span class="linenos">23</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos">24</span>
+<span class="linenos">25</span><span class="w">    </span><span class="n">Safety_PutMappedInfoIntoFifo</span><span class="p">(</span><span class="n">MappedModuleId</span><span class="p">,</span><span class="w"> </span><span class="n">MappedEventId</span><span class="p">,</span><span class="w"> </span><span class="n">EventState</span><span class="p">);</span>
+<span class="linenos">26</span>
+<span class="linenos">27</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">Std_ReturnType</span><span class="p">)</span><span class="n">E_OK</span><span class="p">;</span>
+<span class="linenos">28</span><span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_safty_mcu_stl_en.html" title="1.6. J6X MCU Domain STL Function and Integration"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.6. </span>J6X MCU Domain STL Function and Integration </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_safty_stl_monitor_en.html" title="1.8. J6X SoC Internal and External Monitoring Mechanisms"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">1.8. </span>J6X SoC Internal and External Monitoring Mechanisms </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Mar 24, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

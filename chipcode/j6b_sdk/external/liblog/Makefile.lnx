@@ -1,0 +1,100 @@
+include Makefile.in
+CXXLDFLAGS := ${LDFLAGS}
+ifneq (${ROOTFS_LIBCPP_MAKEFILE_PATH},)
+include ${ROOTFS_LIBCPP_MAKEFILE_PATH}/Makefile.libcpp
+endif
+$(shell mkdir -p ${MODULE_OUT_DIR})
+
+ALOG_VERSION_MAJOR := 1
+ALOG_VERSION_MINOR := 2
+ALOG_VERSION_PATCH := 2
+
+SONAME=libalog.so.$(ALOG_VERSION_MAJOR).$(ALOG_VERSION_MINOR).$(ALOG_VERSION_PATCH)
+SOVERSION=libalog.so.$(ALOG_VERSION_MAJOR)
+LIBNAME=libalog.so
+LIB_OBJECT = ${MODULE_OUT_DIR}/$(SONAME)
+LIB_OBJECT_STC = ${MODULE_OUT_DIR}/libalog.a
+
+LDFLAGS := ${LDFLAGS}
+INCS := -Iinclude/ $(INCS)
+LIBS +=
+
+SRCS = $(wildcard *.c )
+OBJS = $(addprefix ${MODULE_OUT_DIR}/, $(patsubst %.c, %.o, ${SRCS}))
+
+SHELL_SRCS = $(wildcard dyndbg_shell.cpp)
+SHELL_OBJS = $(addprefix ${MODULE_OUT_DIR}/, $(patsubst %.cpp, %.o, ${SHELL_SRCS}))
+SHELL_OBJECT = ${MODULE_OUT_DIR}/dyndbg_shell
+
+CFLAGS += ${CFLAGS_EXEC}
+CXXFLAGS += ${CFLAGS_EXEC}
+
+.PHONY: all clean install deb logcat
+all: logcat $(LIB_OBJECT) $(LIB_OBJECT_STC) $(SHELL_OBJECT) install deb
+
+${MODULE_OUT_DIR}/%.o: %.c
+	@echo CC $@
+	$(Q)$(CC) $(CFLAGS) $(INCS) -o $@ -fPIC -c $<
+
+$(LIB_OBJECT): $(OBJS)
+	@echo CC $@
+	$(Q)$(CC) $(CFLAGS) $(CFLAGS_DYNAMIC) $(INCS) $^ $(LDFLAGS) $(LIBS) -Wl,-soname,$(SOVERSION) -o $@
+
+$(LIB_OBJECT_STC): $(OBJS)
+	@echo AR $@
+	$(Q)$(AR) $(CFLAGS_STATIC) $@ $(OBJS)
+
+$(SHELL_OBJS): $(SHELL_SRCS)
+	@echo CXX $@
+	$(Q)$(CXX) $(CXXFLAGS) $(INCS) -c $^ -o $@
+
+$(SHELL_OBJECT): $(SHELL_OBJS)
+	@echo CXX $@
+	$(Q)$(CXX) -o $@ $(CXXFLAGS) $(INCS) $^ $(CXXLDFLAGS)
+
+logcat:
+	make all -C logcat
+
+install: logcat $(LIB_OBJECT) $(LIB_OBJECT_STC) $(SHELL_OBJECT)
+ifeq ($(HB_PKG_LIBLOG_RUNTIME_DEB), y)
+	$(Q)install -d ${MODULE_RUNTIME_DIR}/usr/hobot/bin/
+	install $(SHELL_OBJECT) ${MODULE_RUNTIME_DIR}/usr/hobot/bin/
+	$(Q)install -d ${MODULE_RUNTIME_DIR}/usr/hobot/lib/
+	install $(LIB_OBJECT) -m 644 ${MODULE_RUNTIME_DIR}/usr/hobot/lib/
+	ln -srf ${MODULE_RUNTIME_DIR}/usr/hobot/lib/$(SONAME) ${MODULE_RUNTIME_DIR}/usr/hobot/lib/$(SOVERSION)
+endif
+
+ifeq ($(HB_PKG_LIBLOG_DEV_DEB), y)
+	$(Q)install -d ${MODULE_DEV_DIR}/usr/hobot/lib/
+	install $(LIB_OBJECT) -m 644 ${MODULE_DEV_DIR}/usr/hobot/lib/
+	ln -srf ${MODULE_DEV_DIR}/usr/hobot/lib/$(SONAME) ${MODULE_DEV_DIR}/usr/hobot/lib/$(SOVERSION)
+	ln -srf ${MODULE_DEV_DIR}/usr/hobot/lib/$(SONAME) ${MODULE_DEV_DIR}/usr/hobot/lib/$(LIBNAME)
+
+	install $(LIB_OBJECT_STC) -m 644 ${MODULE_DEV_DIR}/usr/hobot/lib/
+
+	$(Q)install -d ${MODULE_DEV_DIR}/usr/hobot/include/android/
+	install ${SRC_PATH}/include/logging.h ${MODULE_DEV_DIR}/usr/hobot/include/
+	install ${SRC_PATH}/include/log.h ${MODULE_DEV_DIR}/usr/hobot/include/
+	install ${SRC_PATH}/include/ratelimit.h ${MODULE_DEV_DIR}/usr/hobot/include/
+	install ${SRC_PATH}/include/uio.h ${MODULE_DEV_DIR}/usr/hobot/include/
+	install ${SRC_PATH}/include/logd.h ${MODULE_DEV_DIR}/usr/hobot/include/
+	install ${SRC_PATH}/include/android/log.h ${MODULE_DEV_DIR}/usr/hobot/include/android/
+endif
+
+	@if [ -n "${OUTPUT_HBROOTFS_DIR}" ]; then \
+		mkdir -p ${OUTPUT_HBROOTFS_DIR}/usr/lib/; \
+		mkdir -p ${OUTPUT_HBROOTFS_DIR}/include/android/; \
+		ln -srf $(LIB_OBJECT) ${OUTPUT_HBROOTFS_DIR}/usr/lib/$(LIBNAME); \
+		ln -srf ${SRC_PATH}/include/logging.h ${OUTPUT_HBROOTFS_DIR}/include/logging.h; \
+		ln -srf ${SRC_PATH}/include/log.h ${OUTPUT_HBROOTFS_DIR}/include/log.h; \
+		ln -srf ${SRC_PATH}/include/ratelimit.h ${OUTPUT_HBROOTFS_DIR}/include/ratelimit.h; \
+		ln -srf ${SRC_PATH}/include/uio.h ${OUTPUT_HBROOTFS_DIR}/include/uio.h; \
+		ln -srf ${SRC_PATH}/include/logd.h ${OUTPUT_HBROOTFS_DIR}/include/logd.h; \
+		ln -srf ${SRC_PATH}/include/android/log.h ${OUTPUT_HBROOTFS_DIR}/include/android/log.h; \
+	fi
+
+clean:
+	$(Q)make clean -C logcat
+	rm -rf ${MODULE_OUT_DIR}/*
+	rm -f ${PRODUCT_DEB_DIR}/*/${MODULE_NAME}*.deb
+	rm -f ${PRODUCT_DEB_DIR}/*/${MODULE_NAME}*.tar.xz

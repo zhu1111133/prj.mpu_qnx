@@ -1,0 +1,13 @@
+MCU MCAL CAN Verification
+==============================
+
+
+- Users configure the board-level PHY chip according to the circuit board design to ensure that the PHY operates correctly.
+
+- Configure the CAN driver using the EB tool.
+
+- Connect the CAN cable from the board-level PHY to the host computer (such as TSMaster or CANoe), and configure the host computer accordingly.
+
+- Use the AUTOSAR standard CAN API interface for data transmission and reception, and verify normal communication with the host computer software.
+
+For detailed instructions on using the CAN driver, please refer to the following :doc:`CAN_Pro User Manual <../../j6_mcu_guide/mcu_mcalcdd/can_pro/index>`

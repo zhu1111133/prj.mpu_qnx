@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-2.0
+obj-$(CONFIG_HOBOT_IOMMU) += hobot-iommu.o
+
+ccflags-y += -I${srctree}/drivers/iommu/
+ccflags-y += -I${srctree}/../hobot-drivers/syscon/
+ccflags-y += -I$(srctree)/../hobot-drivers/osal/linux/inc/
+
+hobot-iommu-objs := hobot_iommu.o hobot_iovmm.o hobot_ion_iommu.o
+
+obj-$(CONFIG_IOMMU_DMA) += dma-iommu.o
+
+#obj-$(CONFIG_HOBOT_IOMMU_STL) += hobot-iommu-stl.o
+obj-y += hobot-iommu-stl.o
+
+hobot-iommu-stl-objs := hobot_iommu_stl.o
+
+all: FORCE
+	make -C ${OUTPUT_BUILD_DIR}/kernel M=$(PWD) modules
+
+clean:
+	make -C ${OUTPUT_BUILD_DIR}/kernel M=$(PWD) clean
+
+FORCE:

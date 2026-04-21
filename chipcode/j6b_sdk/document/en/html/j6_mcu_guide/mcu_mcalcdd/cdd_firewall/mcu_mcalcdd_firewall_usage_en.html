@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>3.16.4. Integration Guide</title>
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="3.17. PVT User Manual" href="../cdd_pvt/index.html" />
+    <link rel="prev" title="3.16.3. Application Programming Interface (API)" href="mcu_mcalcdd_firewall_api_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_mcu_guide/mcu_mcalcdd/cdd_firewall/mcu_mcalcdd_firewall_usage_en" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 3.16.4. Integration Guide </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">J6X MCU Guide</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link"><span class="section-number">3. </span>J6X MCU MCAL/CDD/SERVICE Development Manual</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">3.16. </span>Firewall User Manual</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../index.html" class="md-nav__link">J6X MCU Guide</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_os_dev_guide/index.html" class="md-nav__link">1. MCU Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_intergration_en.html" class="md-nav__link">2. MCU Functional Integration Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">3. J6X MCU MCAL/CDD/SERVICE Development Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../adc/index.html" class="md-nav__link">3.1. ADC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../can_pro/index.html" class="md-nav__link">3.2. CAN_Pro User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../crypto/index.html" class="md-nav__link">3.3. Crypto User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../dio/index.html" class="md-nav__link">3.4. DIO User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eth/index.html" class="md-nav__link">3.5. ETH User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pwm/index.html" class="md-nav__link">3.6. Pwm User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../fls/index.html" class="md-nav__link">3.7. FLS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gpt/index.html" class="md-nav__link">3.8. GPT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../icu/index.html" class="md-nav__link">3.9. Icu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu/index.html" class="md-nav__link">3.10. Mcu User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../port/index.html" class="md-nav__link">3.11. PORT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../spi/index.html" class="md-nav__link">3.12. SPI User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../wdg/index.html" class="md-nav__link">3.13. WDG User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_cpusys/index.html" class="md-nav__link">3.14. CPUSYS User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../resource_ecuc/index.html" class="md-nav__link">3.15. Resource/EcuC/Os User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">3.16. Firewall User Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_firewall_introduction_en.html" class="md-nav__link">3.16.1. Introduction</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_firewall_instance_en.html" class="md-nav__link">3.16.2. Firewall Instance Description</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="mcu_mcalcdd_firewall_api_en.html" class="md-nav__link">3.16.3. Application Programming Interface (API)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 3.16.4. Integration Guide </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">3.16.4. Integration Guide</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-cdd-firewall-mcu-mcalcdd-firewall-usage-en--page-root" class="md-nav__link">3.16.4. Integration Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hardware-behavior" class="md-nav__link">3.16.4.1. Hardware Behavior</a>
+        </li>
+        <li class="md-nav__item"><a href="#software-behavior" class="md-nav__link">3.16.4.2. Software Behavior</a>
+        </li>
+        <li class="md-nav__item"><a href="#api-description" class="md-nav__link">3.16.4.3. API Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#common-issues" class="md-nav__link">3.16.4.4. Common Issues</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_pvt/index.html" class="md-nav__link">3.17. PVT User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_ipc/index.html" class="md-nav__link">3.18. Ipc User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_uart/index.html" class="md-nav__link">3.19. UART User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_rtc/index.html" class="md-nav__link">3.20. RTC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_i2c/index.html" class="md-nav__link">3.21. I2C User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cdd_crc/index.html" class="md-nav__link">3.22. CRC User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../eb_installation/index.html" class="md-nav__link">3.23. J6 EB Installation Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../mcu_boot/index.html" class="md-nav__link">3.24. MCU Boot User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../power_management/index.html" class="md-nav__link">3.25. Power Management User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../ota/index.html" class="md-nav__link">3.26. OTA User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../log/index.html" class="md-nav__link">3.27. MCU Log User Manual</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../mcu_sample/index.html" class="md-nav__link">4. J6X MCU sample</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../api/index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-mcu-guide-mcu-mcalcdd-cdd-firewall-mcu-mcalcdd-firewall-usage-en--page-root" class="md-nav__link">3.16.4. Integration Guide</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hardware-behavior" class="md-nav__link">3.16.4.1. Hardware Behavior</a>
+        </li>
+        <li class="md-nav__item"><a href="#software-behavior" class="md-nav__link">3.16.4.2. Software Behavior</a>
+        </li>
+        <li class="md-nav__item"><a href="#api-description" class="md-nav__link">3.16.4.3. API Description</a>
+        </li>
+        <li class="md-nav__item"><a href="#common-issues" class="md-nav__link">3.16.4.4. Common Issues</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="integration-guide">
+<h1 id="j6-mcu-guide-mcu-mcalcdd-cdd-firewall-mcu-mcalcdd-firewall-usage-en--page-root"><span class="section-number">3.16.4. </span>Integration Guide<a class="headerlink" href="#j6-mcu-guide-mcu-mcalcdd-cdd-firewall-mcu-mcalcdd-firewall-usage-en--page-root" title="Link to this heading">¶</a></h1>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The Firewall module does not provide a configuration interface in the EB tool.</p>
+</div>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>Firewall does not support configuration changes during system runtime, as it may lead to exceptions. The standard practice is to configure it early in the boot process and keep it unchanged during system operation.</p>
+</div>
+<section id="hardware-behavior">
+<h2 id="hardware-behavior"><span class="section-number">3.16.4.1. </span>Hardware Behavior<a class="headerlink" href="#hardware-behavior" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>After MCU power-on, all regions in each Firewall default to allowing secure master read/write access; non-secure masters have no access.</p></li>
+<li><p>By default, all Firewall masters on the MCU side are remapped to ID31. To control the access permissions of a specific master individually, it must first be remapped to a new and unique Remap_ID.</p></li>
+<li><p>During Acore’s boot process, it operates as a secure master in BL31/U-Boot, and becomes a non-secure master after entering the kernel.</p></li>
+<li><p>Firewall region start and end addresses must be aligned to 4KB and whole length must be multiples of 4KB. The protected range is [start, end + 4KB). Here, start and end are values read from the region registers.</p></li>
+<li><p>A master accessing an address may pass through multiple Firewalls. If any of them fails the permission check for that master, access is denied.</p></li>
+<li><p>If a master is a secure master, only its read-write permissions are checked. If it’s a non-secure master, both its own read-write permissions and the non-secure access permissions of the corresponding region must be verified.</p></li>
+<li><p>If two regions overlap in configuration, the overlapping address space is subject to the stricter of the two permission sets. For example, read-write vs. read-only results in read-only.</p></li>
+<li><p>A region’s registers in a Firewall can be locked individually, and the region’s registers are immutable unless reset. Or the entire Firewall’s registers set can be locked, this lock can be unlocked via API.</p></li>
+</ol>
+<p>In practice, an access that fails permission checks is called a violation.
+When a firewall which protects memory detects a violation, it triggers a FUSA interrupt without raising an exception.
+When a firewall which protects registers detects a violation, it triggers a FUSA interrupt and raises an exception.</p>
+</section>
+<section id="software-behavior">
+<h2 id="software-behavior"><span class="section-number">3.16.4.2. </span>Software Behavior<a class="headerlink" href="#software-behavior" title="Link to this heading">¶</a></h2>
+<p>In Horizon’s software, Firewall is configured before the OS boots, with the following access rules:</p>
+<ol class="arabic simple">
+<li><p>For address storing MCU code/data: Acore can not write.</p></li>
+<li><p>For shared space between MCU and Acore: Acore can read and write.</p></li>
+<li><p>MCU registers space: Acore cannot access them after entering the kernel.</p></li>
+<li><p>MCU master has read and write access to all MCU space.</p></li>
+</ol>
+<p>For detailed information, refer to <a class="reference internal" href="../../mcu_os_dev_guide/j6_sysdev_mcu_en.html#mcu-image-layout"><span class="std std-ref">MCU Image Layout</span></a></p>
+</section>
+<section id="api-description">
+<h2 id="api-description"><span class="section-number">3.16.4.3. </span>API Description<a class="headerlink" href="#api-description" title="Link to this heading">¶</a></h2>
+<p>A Firewall configuration includes individual region configurations and shared register settings of that Firewall.</p>
+<p>For Firewalls: Configuring start and end addresses of each region, and the read/write permissions for both secure and non-secure masters are generally required.</p>
+<div class="admonition attention">
+<p class="admonition-title">Attention</p>
+<p>Addresses like SRAM_START_ADDR come from the linker script. If the start address already meets the alignment requirement, no adjustment is needed.</p>
+</div>
+<p>Typical configuration process:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Firewall_RegionIndex</span><span class="w"> </span><span class="n">index</span><span class="p">;</span>
+<span class="n">Firewall_RegionNonSecureAccessAttr</span><span class="w"> </span><span class="n">attr</span><span class="p">;</span>
+
+<span class="n">Firewall_Init</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">);</span>
+
+<span class="c1">// Remap the master to another Remap_ID to allow individual access control. This remap takes effect for the entire firewall.</span>
+<span class="n">Firewall_RemapMasterId</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE0</span><span class="p">,</span><span class="w"> </span><span class="n">REMAP_ID0</span><span class="p">);</span>
+<span class="n">Firewall_RemapMasterId</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE1</span><span class="p">,</span><span class="w"> </span><span class="n">REMAP_ID1</span><span class="p">);</span>
+<span class="n">Firewall_RemapMasterId</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE2</span><span class="p">,</span><span class="w"> </span><span class="n">REMAP_ID2</span><span class="p">);</span>
+<span class="n">Firewall_RemapMasterId</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE3</span><span class="p">,</span><span class="w"> </span><span class="n">REMAP_ID3</span><span class="p">);</span>
+
+<span class="c1">// Configure these masters to have read-only access (no write access) to the address space protected by REGION0.</span>
+<span class="n">Firewall_SetRegionMasterAccess</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE0</span><span class="p">,</span><span class="w"> </span><span class="n">MASTER_WR_DISABLE</span><span class="o">|</span><span class="n">MASTER_RD_ENABLE</span><span class="p">);</span>
+<span class="n">Firewall_SetRegionMasterAccess</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE1</span><span class="p">,</span><span class="w"> </span><span class="n">MASTER_WR_DISABLE</span><span class="o">|</span><span class="n">MASTER_RD_ENABLE</span><span class="p">);</span>
+<span class="n">Firewall_SetRegionMasterAccess</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE2</span><span class="p">,</span><span class="w"> </span><span class="n">MASTER_WR_DISABLE</span><span class="o">|</span><span class="n">MASTER_RD_ENABLE</span><span class="p">);</span>
+<span class="n">Firewall_SetRegionMasterAccess</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE3</span><span class="p">,</span><span class="w"> </span><span class="n">MASTER_WR_DISABLE</span><span class="o">|</span><span class="n">MASTER_RD_ENABLE</span><span class="p">);</span>
+
+<span class="c1">// Set the start and end address range protected by REGION0. Since MCU_APB0_AXI1_FW is an AXI Firewall, address range configuration is required.</span>
+<span class="n">Firewall_RegionAddress</span><span class="w"> </span><span class="n">addr</span><span class="p">;</span>
+<span class="n">addr</span><span class="p">.</span><span class="n">Address_High</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0</span><span class="p">;</span>
+
+<span class="c1">// Note: The region start address must be 4KB boundary</span>
+<span class="n">addr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">uint32</span><span class="p">)</span><span class="n">SRAM_START_ADDR</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4096</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
+<span class="n">Firewall_SetRegionStartAddr</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">addr</span><span class="p">);</span>
+
+<span class="c1">// Note: The len between region start and end must be a multiple of 4KB</span>
+<span class="n">addr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">uint32</span><span class="p">)</span><span class="n">NON_SECURE_START_ADDR</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4096</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
+<span class="n">Firewall_SetRegionEndAddr</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">addr</span><span class="p">);</span>
+
+<span class="c1">// For non-secure masters, configure their access to be read-only (write access disabled).</span>
+<span class="n">attr</span><span class="p">.</span><span class="n">NonSecure_AccessAttr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NONSECURE_RD_ENABLE</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">NONSECURE_WR_DISABLE</span><span class="p">;</span>
+<span class="n">Firewall_SetRegionNonSecureAccess</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">attr</span><span class="p">);</span>
+
+<span class="c1">// If necessary, call the API to lock the firewall instance or specific region:</span>
+<span class="c1">// Firewall_LockInstance(MCU_APB0_AXI1_FW);</span>
+<span class="c1">// Firewall_LockRegion(MCU_APB0_AXI1_FW, REGION0);</span>
+</pre></div>
+</div>
+<p>A region configuration can also be completed with a single function call:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">Firewall_RegionIndex</span><span class="w"> </span><span class="n">index</span><span class="p">;</span>
+<span class="n">Firewall_RegionNonSecureAccessAttr</span><span class="w"> </span><span class="n">attr</span><span class="p">;</span>
+
+<span class="n">Firewall_Init</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">);</span>
+
+<span class="c1">// Remap the master to another Remap_ID to allow individual access control. This remap takes effect for the entire firewall.</span>
+<span class="n">Firewall_RemapMasterId</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE0</span><span class="p">,</span><span class="w"> </span><span class="n">REMAP_ID0</span><span class="p">);</span>
+<span class="n">Firewall_RemapMasterId</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE1</span><span class="p">,</span><span class="w"> </span><span class="n">REMAP_ID1</span><span class="p">);</span>
+<span class="n">Firewall_RemapMasterId</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE2</span><span class="p">,</span><span class="w"> </span><span class="n">REMAP_ID2</span><span class="p">);</span>
+<span class="n">Firewall_RemapMasterId</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">CPUSYS_DSU0_CORE3</span><span class="p">,</span><span class="w"> </span><span class="n">REMAP_ID3</span><span class="p">);</span>
+
+<span class="n">Firewall_RegionInfo</span><span class="w"> </span><span class="n">setting</span><span class="p">;</span>
+<span class="c1">// Set read permissions for each master: bit0 corresponds to the master remapped to ID0, and bit1 to ID1.</span>
+<span class="c1">// A value of 0 means read permission is granted, 1 means denied.</span>
+<span class="n">setting</span><span class="p">.</span><span class="n">ReadAttr</span><span class="p">.</span><span class="n">ID_Attr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x00000000</span><span class="p">;</span>
+<span class="c1">// Set write permissions for each master in the same way:</span>
+<span class="c1">// bit0 for ID0, bit1 for ID1. 0 = write allowed, 1 = write denied.</span>
+<span class="n">setting</span><span class="p">.</span><span class="n">WriteAttr</span><span class="p">.</span><span class="n">ID_Attr</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0000000F</span><span class="p">;</span>
+
+<span class="n">setting</span><span class="p">.</span><span class="n">RegionStartAddr</span><span class="p">.</span><span class="n">Address_High</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0</span><span class="p">;</span>
+<span class="c1">// Note: The region start address must be 4KB boundary</span>
+<span class="n">setting</span><span class="p">.</span><span class="n">RegionStartAddr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">uint32</span><span class="p">)</span><span class="n">SRAM_START_ADDR</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4096</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
+
+<span class="n">setting</span><span class="p">.</span><span class="n">RegionEndAddr</span><span class="p">.</span><span class="n">Address_High</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x0</span><span class="p">;</span>
+<span class="c1">// Note: The len between region start and end must be a multiple of 4KB</span>
+<span class="n">setting</span><span class="p">.</span><span class="n">RegionEndAddr</span><span class="p">.</span><span class="n">Address_Low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">((</span><span class="n">uint32</span><span class="p">)</span><span class="n">NON_SECURE_START_ADDR</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4096</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">4096</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">4096</span><span class="p">;</span>
+
+<span class="c1">// bit0 configures non-secure master’s read access; bit1 configures write access.</span>
+<span class="c1">// bit0 = 0 means read is allowed; bit1 = 1 means write is denied.</span>
+<span class="n">setting</span><span class="p">.</span><span class="n">NoneSecureAccessAttr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mh">0x02</span><span class="p">;</span>
+
+<span class="c1">// The function automatically locks the region after configuration.</span>
+<span class="n">Firewall_ConfigureRegion</span><span class="p">(</span><span class="n">MCU_APB0_AXI1_FW</span><span class="p">,</span><span class="w"> </span><span class="n">REGION0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">setting</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>Comparison between the two approaches:</p>
+<ol class="arabic simple">
+<li><p>The Firewall_ConfigureRegion interface sets up an entire region at once, but the read/write and non-secure permissions are raw bit fields, which require understanding of each bit’s meaning.</p></li>
+<li><p>Using individual APIs allows fine-grained control of each setting (start/end address, master’s read/write access), but requires more function calls.</p></li>
+</ol>
+<p>Both methods achieve the same result. Use based on familiarity. The first method is recommended, as bit-level mistakes are easy to make with the second. The second is useful when multiple regions share the same settings.</p>
+</section>
+<section id="common-issues">
+<h2 id="common-issues"><span class="section-number">3.16.4.4. </span>Common Issues<a class="headerlink" href="#common-issues" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><dl class="simple">
+<dt>A master’s read/write permission doesn’t seem to take effect:</dt><dd><ul class="simple">
+<li><p>Check if the region is already locked.</p></li>
+<li><p>Verify whether the Firewall function returned an error.</p></li>
+<li><p>Check whether the address space is protected by multiple firewalls, and whether all of them have been properly configured.</p></li>
+<li><p>If restricting a specific master, confirm it’s correctly remapped to a unique ID.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>MCU encounters exceptions accessing Main domain address space due to Firewall:</dt><dd><ul class="simple">
+<li><p>Confirm whether the firewall on the corresponding address space in the Main domain is blocking MCU access.</p></li>
+<li><p>Check whether the access location overlaps with other firewall configurations, which could lead to stricter permissions.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Manually verify Firewall configuration:</dt><dd><ul class="simple">
+<li><p>Use Horizon’s chip documentation to compare register values directly.</p></li>
+<li><p>Use Firewall_DumpRegister API to dump register values.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt>Modify Firewall register configuration at runtime:</dt><dd><ul class="simple">
+<li><p>will cause unexpected system errors.</p></li>
+</ul>
+</dd>
+</dl>
+</li>
+</ol>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="mcu_mcalcdd_firewall_api_en.html" title="3.16.3. Application Programming Interface (API)"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">3.16.3. </span>Application Programming Interface (API) </span>
+              </div>
+            </a>
+          
+          
+            <a href="../cdd_pvt/index.html" title="3.17. PVT User Manual"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">3.17. </span>PVT User Manual </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Mar 24, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

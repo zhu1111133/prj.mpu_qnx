@@ -1,0 +1,8 @@
+Hobot Memory Manager Sample.
+
+Syntax
+%C  &
+
+Examples:
+
+    hb_mem_mgr &

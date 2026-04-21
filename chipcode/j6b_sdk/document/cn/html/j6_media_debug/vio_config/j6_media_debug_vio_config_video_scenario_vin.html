@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>8.2. VIN配置</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=7d86a446"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../_static/translations.js?v=beaddf03"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="8.3. VPM配置" href="j6_media_debug_vio_config_video_scenario_vpm.html" />
+    <link rel="prev" title="8.1. 视频通路概述" href="j6_media_debug_vio_config_video_scenario_overview.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_vin" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">地平线征程6系统软件</span>
+          <span class="md-header-nav__topic"> 8.2. VIN配置 </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">地平线征程6系统软件</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X图像媒体模块调试手册</a></li>
+          <li class="md-tabs__item"><a href="index.html" class="md-tabs__link"><span class="section-number">8. </span>视频通路配置指南</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">地平线征程6系统软件</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">目录结构</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">J6X开发板用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X系统软件开发手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X图像媒体模块调试手册</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../camera/index.html" class="md-nav__link">1. Camera</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../cim/index.html" class="md-nav__link">2. CIM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../isp/index.html" class="md-nav__link">3. ISP</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../display/index.html" class="md-nav__link">4. IDE</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../pym/index.html" class="md-nav__link">5. PYM</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../gdc/index.html" class="md-nav__link">6. GDC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../video/index.html" class="md-nav__link">7. CODEC</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="index.html" class="md-nav__link">8. 视频通路配置指南</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_vio_config_video_scenario_overview.html" class="md-nav__link">8.1. 视频通路概述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 8.2. VIN配置 </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">8.2. VIN配置</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-vin--page-root" class="md-nav__link">8.2. VIN配置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">8.2.1. 简述</a>
+        </li>
+        <li class="md-nav__item"><a href="#j5-vin" class="md-nav__link">8.2.2. 原J5 VIN配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-vin" class="md-nav__link">8.2.3. J6X VIN配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#j5-vs-j6x" class="md-nav__link">8.2.4. J5 vs J6X主体对比</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">8.2.5. 配置说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#camera" class="md-nav__link">8.2.5.1. Camera配置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">8.2.5.1.1. 通用配置优化</a>
+        </li>
+        <li class="md-nav__item"><a href="#config-index" class="md-nav__link">8.2.5.1.2. config_index配置优化</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#mipi" class="md-nav__link">8.2.5.2. MIPI配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#sensor" class="md-nav__link">8.2.5.3. Sensor配置</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">8.2.6. 配置示例</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#v-ovx8d" class="md-nav__link">8.2.6.1. 1V ovx8d</a>
+        </li>
+        <li class="md-nav__item"><a href="#v-isx031" class="md-nav__link">8.2.6.2. 4V isx031</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">8.2.7. Camera支持列表</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">8.2.8. 附录</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="#id1" class="md-nav__link">8.2.1. 简述</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j5-vin" class="md-nav__link">8.2.2. 原J5 VIN配置</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j6x-vin" class="md-nav__link">8.2.3. J6X VIN配置</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#j5-vs-j6x" class="md-nav__link">8.2.4. J5 vs J6X主体对比</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id2" class="md-nav__link">8.2.5. 配置说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id4" class="md-nav__link">8.2.6. 配置示例</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id5" class="md-nav__link">8.2.7. Camera支持列表</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id6" class="md-nav__link">8.2.8. 附录</a>
+      
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_vio_config_video_scenario_vpm.html" class="md-nav__link">8.3. VPM配置</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="j6_media_debug_vio_config_video_scenario_idu.html" class="md-nav__link">8.4. IDU配置</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../api/index.html" class="md-nav__link">J6X平台底层软件接口手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X功能安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X信息安全指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP数字信号处理器</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X平台PC工具使用手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample用户手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX性能优化指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X平台基础调试指导手册</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+    <label class="md-nav__title" for="__toc">"Contents"</label>
+  <ul class="md-nav__list" data-md-scrollfix="">
+        <li class="md-nav__item"><a href="#j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-vin--page-root" class="md-nav__link">8.2. VIN配置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id1" class="md-nav__link">8.2.1. 简述</a>
+        </li>
+        <li class="md-nav__item"><a href="#j5-vin" class="md-nav__link">8.2.2. 原J5 VIN配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#j6x-vin" class="md-nav__link">8.2.3. J6X VIN配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#j5-vs-j6x" class="md-nav__link">8.2.4. J5 vs J6X主体对比</a>
+        </li>
+        <li class="md-nav__item"><a href="#id2" class="md-nav__link">8.2.5. 配置说明</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#camera" class="md-nav__link">8.2.5.1. Camera配置</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#id3" class="md-nav__link">8.2.5.1.1. 通用配置优化</a>
+        </li>
+        <li class="md-nav__item"><a href="#config-index" class="md-nav__link">8.2.5.1.2. config_index配置优化</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#mipi" class="md-nav__link">8.2.5.2. MIPI配置</a>
+        </li>
+        <li class="md-nav__item"><a href="#sensor" class="md-nav__link">8.2.5.3. Sensor配置</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id4" class="md-nav__link">8.2.6. 配置示例</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#v-ovx8d" class="md-nav__link">8.2.6.1. 1V ovx8d</a>
+        </li>
+        <li class="md-nav__item"><a href="#v-isx031" class="md-nav__link">8.2.6.2. 4V isx031</a>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id5" class="md-nav__link">8.2.7. Camera支持列表</a>
+        </li>
+        <li class="md-nav__item"><a href="#id6" class="md-nav__link">8.2.8. 附录</a>
+        </li></ul>
+            </nav>
+        </li>
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="vin">
+<h1 id="j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-vin--page-root"><span class="section-number">8.2. </span>VIN配置<a class="headerlink" href="#j6-media-debug-vio-config-j6-media-debug-vio-config-video-scenario-vin--page-root" title="Link to this heading">¶</a></h1>
+<p>VIN负责Camera接入部分功能，其中包括Sensor/Serdes、MIPI、CIM及同步的LPWM等，对用户提供统一的API，各Camera的差异性则通过JSON方式配置，用以适配各类接入场景。</p>
+<p>本章节详细介绍VIN涉及的JSON配置，包括框架内各模块的通用配置及各Sensor库内实现的定制配置，便于用户配置使用（配置默认都显式配置）。</p>
+<section id="id1">
+<h2 id="id1"><span class="section-number">8.2.1. </span>简述<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>J6X对Camera库进行了一定程度的重构，并对原VAPI的json方式支持做了封装，仍有 <a class="reference internal" href="../../api/media_api/api_media_video.html#id4"><span class="std std-ref">hb_cam_init</span></a> ：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">int32_t</span><span class="w"> </span><span class="nf">hb_cam_init</span><span class="p">(</span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">cfg_index</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">cfg_file</span><span class="p">);</span>
+</pre></div>
+</div>
+<p>基于此前J5上应用的使用情况（cfg_index一般只用到0），此处在J6X上Camera封装时，不再支持cfg_index可选，使用时仍只传0，json内也相应进行简化（默认不再支持多config_#）。</p>
+<dl class="simple" id="vio-camera-start-stop">
+<dt>对于Camera的使用上也有所差异，简述如下：</dt><dd><ul class="simple">
+<li><p>hb_cam_start/hb_cam_stop 在J6X上仅用于对sensor的开关流操作，且不再是流程必须的API；</p></li>
+<li><p>仍支持原流程的调用，但本质上会由hb_vio_start内完成开流动作，之后的hb_cam_start无实际操作；</p></li>
+<li><p>正常流程中可不调用 hb_cam_start/hb_cam_stop，系统也能正常工作。</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+<section id="j5-vin">
+<h2 id="j5-vin"><span class="section-number">8.2.2. </span>原J5 VIN配置<a class="headerlink" href="#j5-vin" title="Link to this heading">¶</a></h2>
+<p>J5 VIN内的配置共有3个JSON文件，配置结构如下：</p>
+<blockquote>
+<div><p><img alt="image3" src="../../_images/image42.png"/></p>
+</div></blockquote>
+<ul class="simple">
+<li><p>camera主配置，如: hb_j5dev.json</p>
+<ul>
+<li><p>hb_cam_init(cfg_index, cfg_file) 接口使用:
+cfg_file指定该json文件，cfg_index指定所用config_#；</p></li>
+<li><p>camera配置主入口，模块内各配置都基于此完成；</p></li>
+</ul>
+</li>
+<li><p>cim配置，由”data_path”指定，如: cim_config.json</p>
+<ul>
+<li><p>用于配置指定port的cim；</p></li>
+</ul>
+</li>
+<li><p>mipi配置，由”config_path”指定，如: hb_mipi_xxx.json</p>
+<ul>
+<li><p>用于配置指定port的mipi。</p></li>
+</ul>
+</li>
+</ul>
+<p>具体配置文件参数说明请参考J5系统软件用户手册相关章节，在此不赘述。</p>
+</section>
+<section id="j6x-vin">
+<h2 id="j6x-vin"><span class="section-number">8.2.3. </span>J6X VIN配置<a class="headerlink" href="#j6x-vin" title="Link to this heading">¶</a></h2>
+<p>基本结构: 主体基本继承J5的设计，但有一定修改：</p>
+<blockquote>
+<div><p><img alt="image4" src="../../_images/image53.png"/></p>
+</div></blockquote>
+<p>配置文件主体结构: 此处的主体配置全部支持直接文本内 {} 配置或通过指定 <code class="docutils literal notranslate"><span class="pre">.json</span></code> 路径方式。</p>
+<div class="highlight-JSON notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// "config_0" : {   // 可选，使用兼容</span>
+<span class="w">        </span><span class="nt">"global"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s2">"global.json"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="nt">"..."</span>
+<span class="w">            </span><span class="nt">"env"</span><span class="p">:</span><span class="w"> </span><span class="s2">"env.json"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"deserial_0"</span><span class="p">:</span><span class="w"> </span><span class="s2">"$/deserial.json"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="nt">"..."</span>
+<span class="w">            </span><span class="nt">"poc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"poc.json"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"mipi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mipi.json"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"deserial_param"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deserial_param.json"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"deserial_..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="w"> </span><span class="p">{</span><span class="s2">"..."</span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"port_0"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor.json"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="nt">"..."</span>
+<span class="w">            </span><span class="nt">"mipi"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mipi.json"</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"sensor_param"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sensor_param.json"</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"port_..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="w"> </span><span class="p">{</span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// }</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>此处若使用指定json的方式，支持绝对路径，相对路径及环境变量配置路径：</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/</span></code> 开头的路径，将作为绝对路径直接使用；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">./</span></code> 开头的路径，将作为相对（camera json）路径，自动拼接后使用；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$/</span></code> 开头的路径，将自动使用环境变量CAM_CONFIG_PATH的路径替代$后使用；</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">$XXX/</span></code> 开头的路径，将使用环境变量XXX的值拼接后使用。</p></li>
+</ul>
+</div></blockquote>
+</div>
+</section>
+<section id="j5-vs-j6x">
+<span id="j5-j6-cam-json-diff"></span><h2 id="j5-vs-j6x"><span class="section-number">8.2.4. </span>J5 vs J6X主体对比<a class="headerlink" href="#j5-vs-j6x" title="Link to this heading">¶</a></h2>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>字段</p></th>
+<th class="head"><p>子字段</p></th>
+<th class="head"><p>J5 Camera JSON</p></th>
+<th class="head"><p>J6X Camera  JSON</p></th>
+<th class="head"><p>备注</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>config_number</p>
+<p>config_x</p>
+</td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>支持多config_x配置</p>
+<p>通过hb_cam_init(cfg_index,cfg_file)中的cfg_index选择</p>
+</td>
+<td><p>默认不再支持config_x配置，简化结构</p>
+<p>API继承，cfg_index默认只传0</p>
+</td>
+<td><p>对于测试，仍保留config_x的支持，可通过环境变量 CAM_CONFIG_SELECT指定：</p>
+<p>export CAM_CONFIG_SELECT=config_X</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>deserial_num</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>需指定总共deserial_x的数量</p></td>
+<td><p>无该配置，不需指定，存在即可用</p></td>
+<td><p>J6X上若想禁用某个deserial_x配置，直接删除或重命名即可</p></td>
+</tr>
+<tr class="row-even"><td rowspan="10"><p>deserial_x</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>多个deserial的配置</p></td>
+<td><p>多个deserial的配置</p></td>
+<td><p>相同</p></td>
+</tr>
+<tr class="row-odd"><td><p>deserial_name</p>
+<p>deserial_addr</p>
+<p>gpio_mfp</p>
+<p>bus_timeout</p>
+<p>lane_mode</p>
+<p>lane_speed</p>
+<p>link_desp</p>
+<p>reset_delay</p>
+</td>
+<td><p>有</p></td>
+<td><p>有</p></td>
+<td><p>相同，基本继承使用 </p>
+<p>bus_timeout配置按deserial硬件要求需配置为130ms及以上，避免配置太小导致总线挂死问题。 </p>
+<p>多进程多路使用时需配置link_desp。 </p>
+<p>该字段用于描述多路的连接关系，为字符串数组，如: </p>
+<p>本进程中接了LinkA/B（此处可为空，自动获取），其他进程中接了LinkC/D这2路ovx3c，extra_mode为0，</p>
+<p>则配: [“”,””,”ovx3cstd:0@1”,”ovx3cstd:0@1”]  </p>
+<p>同时也可支持多进程将所有link合配齐:      </p>
+<p>[“ovx3cstd:0@1”,”ovx3cstd:0@1”,”ovx3cstd:0@1”,”ovx3cstd:0@1”] </p>
+<p>J6X新增:      </p>
+<p>lane_mode: 适用96712/96724   </p>
+<p>bit4 - CPHY MODE使能    </p>
+<p>bit3-0 - LANE数       </p>
+<p>如: DPHY 4lane: 4   </p>
+<p>CPHY 3trio: 19</p>
+</td>
+</tr>
+<tr class="row-even"><td><p>bus_type</p>
+<p>bus_num</p>
+</td>
+<td><p>有</p></td>
+<td><p>无</p></td>
+<td><p>J6X上在Camera配置中无需配置bus_num，通过attach时从vcon动态获取</p></td>
+</tr>
+<tr class="row-odd"><td><p>bus_select</p></td>
+<td><p>无</p></td>
+<td><p>有</p></td>
+<td><p>J6X支持bus 2选1，默认可不配（0-主bus）</p></td>
+</tr>
+<tr class="row-even"><td><p>link_map</p></td>
+<td><p>无</p></td>
+<td><p>有</p></td>
+<td><p>J6X可配置link与vc的绑定关系，不配置用默认</p></td>
+</tr>
+<tr class="row-odd"><td><p>gpio_pin</p></td>
+<td><p>有</p></td>
+<td><p>无</p></td>
+<td><p>J6X上不再单独配置合适的GPIO号，而从vcon获取</p></td>
+</tr>
+<tr class="row-even"><td><p>gpio_enable</p></td>
+<td><p>无</p></td>
+<td><p>有</p></td>
+<td><p>J6X上对GPIO的使用配置，只配置使能bit</p></td>
+</tr>
+<tr class="row-odd"><td><p>gpio_level</p></td>
+<td><p>有（数组）</p></td>
+<td><p>有（bit mask）</p></td>
+<td><p>对GPIO操作电平的描述</p></td>
+</tr>
+<tr class="row-even"><td><p>mipi</p></td>
+<td><p>无</p></td>
+<td><p>有（可选）</p></td>
+<td><p>J6X增加MIPI配置，不配置则用默认</p></td>
+</tr>
+<tr class="row-odd"><td><p>poc</p></td>
+<td><p>无</p></td>
+<td><p>有</p></td>
+<td><p>J6X增加POC字段，用于配置POC属性</p></td>
+</tr>
+<tr class="row-even"><td><p>port_num
+port_mask</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>需指定总共port_x的数量及有效的mask</p></td>
+<td><p>无该配置，不需指定，存在即可用</p></td>
+<td><p>J6X上若想禁用某个port_x配置，直接删除或重命名即可</p></td>
+</tr>
+<tr class="row-odd"><td rowspan="13"><p>port_x</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>多个sensor的配置</p></td>
+<td><p>多个sensor的配置</p></td>
+<td><p>相同: port_x与pipelinex对应绑定</p></td>
+</tr>
+<tr class="row-even"><td><p>sensor_name</p>
+<p>sensor_addr</p>
+<p>isp_addr</p>
+<p>eeprom_addr</p>
+<p>serial_addr</p>
+<p>sensor_mode</p>
+<p>sensor_clk</p>
+<p>bus_timeout</p>
+<p>fps</p>
+<p>width</p>
+<p>height</p>
+<p>format</p>
+<p>extra_mode</p>
+<p>config_index</p>
+<p>iparam_mode</p>
+<p>ts_compensate</p>
+</td>
+<td><p>有</p></td>
+<td><p>有</p></td>
+<td><p>相同，基本继承使用            </p>
+<p>std驱动库对于config_index与extra_mode进行统一规划</p>
+</td>
+</tr>
+<tr class="row-odd"><td><p>deserial_index</p>
+<p>deserial_port</p>
+</td>
+<td><p>有</p></td>
+<td><p>有</p></td>
+<td><p>相同，用于指定所用的deserial</p></td>
+</tr>
+<tr class="row-even"><td><p>serial_addr1</p></td>
+<td><p>有</p></td>
+<td><p>无</p></td>
+<td><p>J6X上暂删去该字段，原用于配置POC地址，由上述deserial下POC内的poc_addr替代</p></td>
+</tr>
+<tr class="row-odd"><td><p>bus_type</p>
+<p>bus_num</p>
+<p>entry_num</p>
+</td>
+<td><p>有</p></td>
+<td><p>无</p></td>
+<td><p>J6X上不再需要配置bus_num与entry_num，通过port_x与pipelinex绑定attach动态获取</p></td>
+</tr>
+<tr class="row-even"><td><p>bus_select</p></td>
+<td><p>无</p></td>
+<td><p>有</p></td>
+<td><p>J6X支持bus 2选1，默认可不配（0-主bus）</p></td>
+</tr>
+<tr class="row-odd"><td><p>gpio_pin</p></td>
+<td><p>有</p></td>
+<td><p>无</p></td>
+<td><p>J6X上不再单独配置合适的GPIO号，而从vcon获取</p></td>
+</tr>
+<tr class="row-even"><td><p>gpio_enable</p></td>
+<td><p>无</p></td>
+<td><p>有</p></td>
+<td><p>J6X上对GPIO的使用配置，只配置使能bit</p></td>
+</tr>
+<tr class="row-odd"><td><p>gpio_level</p></td>
+<td><p>有（数组）</p></td>
+<td><p>有（bit mask）</p></td>
+<td><p>对GPIO操作电平的描述</p></td>
+</tr>
+<tr class="row-even"><td><p>calib_lname</p></td>
+<td><p>无</p></td>
+<td><p>有（可选）</p></td>
+<td><p>J6X将Sensor效果库的配置移到了Camera库内，此处可指定要使用的效果库，若不配则使用sensor(std)库默认</p></td>
+</tr>
+<tr class="row-odd"><td><p>config_path</p></td>
+<td><p>有</p></td>
+<td><p>无（改名为mipi）</p></td>
+<td><p>原MIPI配置文件指定，J6改名为mipi，见下</p></td>
+</tr>
+<tr class="row-even"><td><p>data_path</p></td>
+<td><p>有</p></td>
+<td><p>无</p></td>
+<td><p>原CIM配置文件指定，J6将CIM移到vps的vin_node下</p></td>
+</tr>
+<tr class="row-odd"><td><p>mipi</p></td>
+<td><p>无</p></td>
+<td><p>有（可选）</p></td>
+<td><p>J6X增加MIPI配置，不配置则用默认；若接deserial，则在deserial内配置即可</p></td>
+</tr>
+<tr class="row-even"><td><p>lpwm_num
+lpwm_x</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>多个lpwm的配置</p></td>
+<td><p>无该配置，移除</p></td>
+<td><p>J6X上lpwm移到vps内的vin_node下</p></td>
+</tr>
+<tr class="row-odd"><td><p>global</p></td>
+<td><ul class="simple">
+<li></li>
+</ul>
+</td>
+<td><p>无该独立配置段，但有相关配置直接放在config_x下</p></td>
+<td><p>全局功能及属性配置，并增加env进行环境变量的配置</p></td>
+<td><p>部分配置与功能定义相同，只是J6X单独放置</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id2">
+<h2 id="id2"><span class="section-number">8.2.5. </span>配置说明<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="camera">
+<h3 id="camera"><span class="section-number">8.2.5.1. </span>Camera配置<a class="headerlink" href="#camera" title="Link to this heading">¶</a></h3>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"global"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"init_in_seq"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// 按顺序初始化：0-默认并行初始化，1-按顺序初始化，2-deserial并行，同deserial内Sensor串行</span>
+<span class="w">        </span><span class="nt">"diag_disable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                  </span><span class="c1">// 诊断关闭：0-默认打开，1-关闭</span>
+<span class="w">        </span><span class="nt">"partial_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                </span><span class="c1">// 部分正常使能：0-默认禁止（只要有失败就返回失败），1-使能（只要有成功则返回mask）</span>
+<span class="w">        </span><span class="nt">"recov_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                  </span><span class="c1">// 恢复功能使能：0-默认禁止（不触发自动恢复），1-使能</span>
+<span class="w">        </span><span class="nt">"recov_timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                 </span><span class="c1">// 恢复有效超时时间：0-默认配置（3000ms），n-单位ms</span>
+<span class="w">        </span><span class="nt">"recov_retry"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// 恢复最大尝试次数：0-默认配置（3次），n-次数</span>
+<span class="w">        </span><span class="nt">"env"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                            </span><span class="c1">// 环境变量配置：可通过json配置可用的环境变量</span>
+<span class="w">            </span><span class="nt">"LOGLEVEL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4"</span><span class="p">,</span><span class="w">                </span><span class="c1">// log打印等级：数字</span>
+<span class="w">            </span><span class="nt">"CAM_LOGLEVEL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4"</span><span class="p">,</span><span class="w">            </span><span class="c1">// log打印等级（libcam内）：数字</span>
+<span class="w">            </span><span class="nt">"CAM_I2C_OP_DUMP"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">         </span><span class="c1">// I2C操作dump打印：布尔</span>
+<span class="w">            </span><span class="nt">"CAM_I2C_DUMMY"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">           </span><span class="c1">// I2C虚操作配置：数字，bit0-虚设备，bit1-虚锁</span>
+<span class="w">            </span><span class="nt">"CAM_I2C_TIMEOUT"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">         </span><span class="c1">// I2C操作timeout配置: 数字，单位ms，默认130</span>
+<span class="w">            </span><span class="nt">"CAM_CONFIG_PATH"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/system/etc/cam"</span><span class="p">,</span><span class="w"> </span><span class="c1">// 默认配置路径，$替代；</span>
+<span class="w">            </span><span class="nt">"CAM_CTRL_DISABLE"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">        </span><span class="c1">// 用户层2A控制关闭：按bit对应相应的port</span>
+<span class="w">            </span><span class="nt">"CAM_POWER_AUTO"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">          </span><span class="c1">// 自动使能电源相关gpio配置（若默认gpio_enable为0时）</span>
+<span class="w">            </span><span class="nt">"CAM_POWER_CTRLF"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">         </span><span class="c1">// gpio控制电源操作，强制操作(默认0:已在开状态则不操作)</span>
+<span class="w">            </span><span class="nt">"CAM_IPARAM_MODE"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">         </span><span class="c1">// 内参操作模式全局配置，功能同 iprarm_mode，影响所有port</span>
+<span class="w">            </span><span class="nt">"CAM_DEBUG_LEVEL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">         </span><span class="c1">// DEBUG功能配置：数字，按bit开关使用（0-禁止，1-使能），默认值1</span>
+<span class="w">            </span><span class="nt">"CAM_DIAG_DISABLE"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">        </span><span class="c1">// 诊断禁止开关：数字，功能类同上述diag_disable配置</span>
+<span class="w">            </span><span class="nt">"CAM_DIAG_DEBUG"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">          </span><span class="c1">// 诊断打印等级（diag内）：数字，可开关诊断的打印</span>
+<span class="w">            </span><span class="nt">"CAM_DIAG_REPORT"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">         </span><span class="c1">// 选择诊断报告模式: 数字，默认0-不发送可回调，1-发送可回调，2-不发送不可回调，3-发送不可回调</span>
+<span class="w">            </span><span class="nt">"CAM_CONFIG_NOCHECK"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">      </span><span class="c1">// 不检查配置内容：布尔</span>
+<span class="w">            </span><span class="nt">"CAM_MODULE_NOCHECK"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">      </span><span class="c1">// 不检查so库匹配：布尔</span>
+<span class="w">            </span><span class="nt">"CAM_CALVER_NOCHECK"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">      </span><span class="c1">// 不检查效果库版本匹配：布尔</span>
+<span class="w">            </span><span class="nt">"CAM_DRIVER_NODESERIAL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">   </span><span class="c1">// 无deserial驱动设备运行：布尔</span>
+<span class="w">            </span><span class="nt">"CAM_DRIVER_NOSENSOR"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">     </span><span class="c1">// 无sensor驱动设备运行：布尔</span>
+<span class="w">            </span><span class="nt">"CAM_DRIVER_NOVERSION"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">    </span><span class="c1">// 不检查ko版本匹配：布尔</span>
+<span class="w">            </span><span class="nt">"CAM_MIPI_TX_WITH_RX"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0"</span><span class="p">,</span><span class="w">     </span><span class="c1">// TX与RX同时使用（不与txser联用）：布尔</span>
+<span class="w">            </span><span class="nt">"CAMENV_VPF_MIPI_VRATIO"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.5"</span><span class="w"> </span><span class="c1">// mipi配置linelenth默认计算参数：小数</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"deserial_0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                         </span><span class="c1">// 第1个deserial配置，对应deserial_index=0</span>
+<span class="w">        </span><span class="nt">"deserial_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"max96712"</span><span class="p">,</span><span class="w">        </span><span class="c1">// deserial库名，对应libmax96712.so</span>
+<span class="w">        </span><span class="nt">"deserial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x29"</span><span class="p">,</span><span class="w">            </span><span class="c1">// deserial地址</span>
+<span class="w">        </span><span class="nt">"gpio_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// 所用gpio使能mask，0不使用</span>
+<span class="w">        </span><span class="nt">"gpio_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// 所用gpio电平mask，每个bit对应上述enable内一个gpio状态</span>
+<span class="w">        </span><span class="nt">"gpio_mfp"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w">                 </span><span class="c1">// MFP使用索引配置，支持其内trig_pin/camerrr_pin/errb_pin/lock_pin再配置</span>
+<span class="w">        </span><span class="nt">"bus_select"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// i2c选择配置：0-默认主i2c，1-使用第二路i2c</span>
+<span class="w">        </span><span class="nt">"bus_timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w">                 </span><span class="c1">// i2c的timeout配置：单位ms</span>
+<span class="w">        </span><span class="nt">"lane_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                     </span><span class="c1">// lane模式配置，deserial内功能定义</span>
+<span class="w">        </span><span class="nt">"lane_speed"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// lane速率配置，单位Mbps</span>
+<span class="w">        </span><span class="nt">"link_map"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                      </span><span class="c1">// link的CSI/VC的map配置，默认0x3210</span>
+<span class="w">        </span><span class="nt">"link_desp"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"&lt;sensor_name&gt;:&lt;extra_mode&gt;@config_index"</span><span class="p">,</span><span class="w"> </span><span class="s2">".."</span><span class="p">,</span><span class="w"> </span><span class="s2">".."</span><span class="p">,</span><span class="w"> </span><span class="s2">".."</span><span class="p">],</span><span class="w"> </span><span class="c1">// link所接sensor的emode_name描述，多进程使用</span>
+<span class="w">        </span><span class="nt">"reset_delay"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// reset的delay时间配置，单位ms</span>
+<span class="w">        </span><span class="nt">"flags"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                         </span><span class="c1">// 自定义flag配置</span>
+<span class="w">        </span><span class="nt">"poc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                            </span><span class="c1">// deserial相绑定的poc配置</span>
+<span class="w">            </span><span class="nt">"poc_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"max20087"</span><span class="p">,</span><span class="w">         </span><span class="c1">// poc库名，对应libmax20087.so，若无POC库则不配置</span>
+<span class="w">            </span><span class="nt">"poc_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x28"</span><span class="p">,</span><span class="w">             </span><span class="c1">// poc设备地址</span>
+<span class="w">            </span><span class="nt">"gpio_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">               </span><span class="c1">// poc所用gpio使能mask</span>
+<span class="w">            </span><span class="nt">"gpio_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                </span><span class="c1">// poc所用gpio电平mask</span>
+<span class="w">            </span><span class="nt">"poc_map"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// poc与deserial的link对应关系，默认0x3210</span>
+<span class="w">            </span><span class="nt">"power_delay"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w">                </span><span class="c1">// poc操作delay时间，单位ms</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"mipi"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                           </span><span class="c1">// deserial的mipi配置，不配置则用默认获取参数，"disable"可不用mipi</span>
+<span class="w">            </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"deserial_..."</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                       </span><span class="c1">// 第x个deserial配置，同上</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"port_0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                             </span><span class="c1">// 第1路sensor的配置，对应vps中的pipeline0</span>
+<span class="w">        </span><span class="nt">"sensor_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ar0820std"</span><span class="p">,</span><span class="w">         </span><span class="c1">// sensor库名，对应libar0820std.so</span>
+<span class="w">        </span><span class="nt">"sensor_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x10"</span><span class="p">,</span><span class="w">              </span><span class="c1">// sensor地址</span>
+<span class="w">        </span><span class="nt">"isp_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x00"</span><span class="p">,</span><span class="w">                 </span><span class="c1">// sensor内isp地址，若无可不配</span>
+<span class="w">        </span><span class="nt">"eeprom_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x50"</span><span class="p">,</span><span class="w">              </span><span class="c1">// sensor内eeprom(目标)地址，若无可不配</span>
+<span class="w">        </span><span class="nt">"serial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x40"</span><span class="p">,</span><span class="w">              </span><span class="c1">// sensor内serial(目标)地址，若无可不配</span>
+<span class="w">        </span><span class="nt">"sensor_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span><span class="w">                   </span><span class="c1">// sensor的模式：1-linear，5-pwl</span>
+<span class="w">        </span><span class="nt">"gpio_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// 所用gpio使能mask，0不使用</span>
+<span class="w">        </span><span class="nt">"gpio_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// 所用gpio电平mask，每个bit对应上述enable内一个gpio状态</span>
+<span class="w">        </span><span class="nt">"bus_select"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// i2c选择配置：0-默认主i2c，1-使用第二路i2c</span>
+<span class="w">        </span><span class="nt">"bus_timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w">                 </span><span class="c1">// i2c的timeout配置：单位ms</span>
+<span class="w">        </span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w">                          </span><span class="c1">// sensor帧率配置：fps</span>
+<span class="w">        </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">3840</span><span class="p">,</span><span class="w">                      </span><span class="c1">// sensor分辨率配置：宽pixel</span>
+<span class="w">        </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">2160</span><span class="p">,</span><span class="w">                     </span><span class="c1">// sensor分辨率配置：高line</span>
+<span class="w">        </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                        </span><span class="c1">// sensor格式配置，若无特殊需求可不配</span>
+<span class="w">        </span><span class="nt">"flags"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                         </span><span class="c1">// 自定义flag配置</span>
+<span class="w">        </span><span class="nt">"extra_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// sensor自定义配置：模组指定</span>
+<span class="w">        </span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                  </span><span class="c1">// sensor自定义配置：功能索引</span>
+<span class="w">        </span><span class="nt">"deserial_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                </span><span class="c1">// 可选：指定使用的deserial，无deserial可不配</span>
+<span class="w">        </span><span class="nt">"deserial_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                 </span><span class="c1">// 可选：指定使用的deserial所在link，无deserial可不配</span>
+<span class="w">        </span><span class="nt">"calib_lname"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">                  </span><span class="c1">// 效果库文件指定，不配置/空-使用默认，disable-关闭</span>
+<span class="w">        </span><span class="nt">"mipi"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                           </span><span class="c1">// deserial的mipi配置，不配置则用默认获取参数，"disable"可不用mipi</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"port_1"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                             </span><span class="c1">// 第2路sensor配置，同上</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"port_..."</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"txser_0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                            </span><span class="c1">// 第1路txser配置，只用于tx与ser联合使用场景</span>
+<span class="w">        </span><span class="nt">"deserial_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"max9295E"</span><span class="p">,</span><span class="w">        </span><span class="c1">// txser库名：对应libmax9295E.so</span>
+<span class="w">        </span><span class="nt">"deserial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x40"</span><span class="p">,</span><span class="w">            </span><span class="c1">// txser地址：加串设备地址</span>
+<span class="w">        </span><span class="nt">"gpio_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// 所用gpio使能mask，0不使用</span>
+<span class="w">        </span><span class="nt">"gpio_level"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// 所用gpio电平mask，每个bit对应上述enable内一个gpio状态</span>
+<span class="w">        </span><span class="nt">"gpio_mfp"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">],</span><span class="w">                 </span><span class="c1">// MFP使用索引配置</span>
+<span class="w">        </span><span class="nt">"bus_select"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// i2c选择配置：0-默认主i2c，1-使用第二路i2c</span>
+<span class="w">        </span><span class="nt">"bus_timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="p">,</span><span class="w">                 </span><span class="c1">// i2c的timeout配置：单位ms</span>
+<span class="w">        </span><span class="nt">"lane_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                     </span><span class="c1">// lane模式配置</span>
+<span class="w">        </span><span class="nt">"link_map"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                      </span><span class="c1">// link的VC的map配置，默认0x3210</span>
+<span class="w">        </span><span class="nt">"reset_delay"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                   </span><span class="c1">// 复位操作delay时间，单位ms</span>
+<span class="w">        </span><span class="nt">"flags"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                         </span><span class="c1">// 自定义flag配置</span>
+<span class="w">        </span><span class="nt">"csi0_from"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                     </span><span class="c1">// bypass的csi0绑定，对应port_x</span>
+<span class="w">        </span><span class="nt">"csi1_from"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                     </span><span class="c1">// bypass的csi1绑定，对应port_x</span>
+<span class="w">        </span><span class="nt">"mipi"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                           </span><span class="c1">// txser的mipi配置，不配置则用默认获取参数，"disable"可不用mipi</span>
+<span class="w">            </span><span class="nt">"..."</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"txser_..."</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                          </span><span class="c1">// 第n路txser配置，同上</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<section id="id3">
+<h4 id="id3"><span class="section-number">8.2.5.1.1. </span>通用配置优化<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h4>
+<p>上述配置字段中的值，除上述直接写的十进制外，也支持十六进制的字符串形式配置，如：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"gpio_enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>也可配置为：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"gpio_enable"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0xF"</span><span class="p">,</span>
+</pre></div>
+</div>
+<p>请根据需要自行选择使用。</p>
+</section>
+<section id="config-index">
+<h4 id="config-index"><span class="section-number">8.2.5.1.2. </span>config_index配置优化<a class="headerlink" href="#config-index" title="Link to this heading">¶</a></h4>
+<p>上述为通用camera配置描述，其中对于Sensor差异化的部分，也进行了统一规划。其中，将 <cite>config_index</cite> 按bit进行功能定义，可单独开关使用，但对配置使用时需要进行bit换算可能带来不便，故对其配置方式进行优化，提供更多的配置方式选择：</p>
+<ul class="simple">
+<li><p>直接数值配置: 十进制（原默认方式）</p></li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">16896</span><span class="p">,</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>直接数值配置: 十六进制</p></li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x4200"</span><span class="p">,</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>分字段配置: 独立开关</p></li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"trig_shutter_sync"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"pwl_24bit"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>分字段选择: 按名选用 <strong>（简单明了，建议使用）</strong></p></li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"trig_shutter_sync"</span><span class="p">,</span><span class="s2">"pwl_24bit"</span><span class="p">],</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>分字段选择: 按bit选用</p></li>
+</ul>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">9</span><span class="p">,</span><span class="mi">14</span><span class="p">],</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="mipi">
+<h3 id="mipi"><span class="section-number">8.2.5.2. </span>MIPI配置<a class="headerlink" href="#mipi" title="Link to this heading">¶</a></h3>
+<p>如上，MIPI配置部分，可直接在上述camera配置文件中 {} 进行配置，也可通过 <code class="docutils literal notranslate"><span class="pre">mipi.json</span></code> 文件方式指定，J6X可完全兼容原J5的MIPI配置文件，直接使用。</p>
+<p>同时，为通用场景考虑，也增加支持了新的配置风格：</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"host"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">                 </span><span class="c1">// 1-使能，0-不使能（操作时忽略，为0时下述配置都忽略）</span>
+<span class="w">        </span><span class="nt">"phy"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// phy为DPHY模式：0-DPHY，1-CPHY</span>
+<span class="w">        </span><span class="nt">"lane"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">                   </span><span class="c1">// dphy为4lane模式</span>
+<span class="w">        </span><span class="nt">"datatype"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x2c"</span><span class="p">,</span><span class="w">          </span><span class="c1">// mipi数据类型：0x2C-RAW12</span>
+<span class="w">        </span><span class="nt">"mclk"</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span><span class="w">                  </span><span class="c1">// SENSOR_MCLK输出：24-忽略（J6X上无用，可不配）</span>
+<span class="w">        </span><span class="nt">"mipiclk"</span><span class="p">:</span><span class="w"> </span><span class="mi">4800</span><span class="p">,</span><span class="w">             </span><span class="c1">// MIPI总传输率（所有LANE）：4800Mbps -&gt; 每lane速率为mipiclk/lane</span>
+<span class="w">        </span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w">                   </span><span class="c1">// 帧率（供ipi配置用）</span>
+<span class="w">        </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">3840</span><span class="p">,</span><span class="w">               </span><span class="c1">// 图宽pixel（HOST无对应寄存器）</span>
+<span class="w">        </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">2160</span><span class="p">,</span><span class="w">              </span><span class="c1">// 图高lines（HOST无对应寄存器）</span>
+<span class="w">        </span><span class="nt">"linelenth"</span><span class="p">:</span><span class="w"> </span><span class="mi">4440</span><span class="p">,</span><span class="w">           </span><span class="c1">// 总行长pixel（包括hblank，供计算ipi配置用）</span>
+<span class="w">        </span><span class="nt">"framelenth"</span><span class="p">:</span><span class="w"> </span><span class="mi">3003</span><span class="p">,</span><span class="w">          </span><span class="c1">// 总高lines（包括vblank，供计算ipi配置用）</span>
+<span class="w">        </span><span class="nt">"settle"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                 </span><span class="c1">// dphy的settle时间配置，报phy错时可调整，J6支持0配置使用默认</span>
+<span class="w">        </span><span class="nt">"hsa"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// IPI的HSA配置，0-使用驱动默认值（4）</span>
+<span class="w">        </span><span class="nt">"hbp"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// IPI的HBP配置，0-使用驱动计算值</span>
+<span class="w">        </span><span class="nt">"hsd"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// IPI的HSD配置，0-使用驱动计算值</span>
+<span class="w">        </span><span class="nt">"vc_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">                 </span><span class="c1">// 接入VC（使用IPI）的数量（最多支持4路VC）</span>
+<span class="w">        </span><span class="nt">"vc0_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">              </span><span class="c1">// VC0绑定到IPI1</span>
+<span class="w">        </span><span class="nt">"vc1_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">              </span><span class="c1">// VC1绑定到IPI2</span>
+<span class="w">        </span><span class="nt">"vc2_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w">              </span><span class="c1">// VC2绑定到IPI3</span>
+<span class="w">        </span><span class="nt">"vc3_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">              </span><span class="c1">// VC3绑定到IPI4</span>
+<span class="w">        </span><span class="nt">"ppi_pg"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                 </span><span class="c1">// J6X新增加功能，ppi_pg产生pattern数据，需clock接入支持，1-使能</span>
+<span class="w">        </span><span class="nt">"param"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                   </span><span class="c1">// 调试用参数配置，一般不用配置</span>
+<span class="w">            </span><span class="nt">"stop_check_instart"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="c1">// param/stop_check_instart = 1</span>
+<span class="w">            </span><span class="nt">"dbg_value"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">          </span><span class="c1">// param/dbg_value = 0</span>
+<span class="w">            </span><span class="s2">"..."</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"dev"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"enable"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">                 </span><span class="c1">// 0-不使能，1-使能TX0，2-使能TX1</span>
+<span class="w">        </span><span class="nt">"lane"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span><span class="w">                   </span><span class="c1">// dphy为4lane模式</span>
+<span class="w">        </span><span class="nt">"datatype"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x2c"</span><span class="p">,</span><span class="w">          </span><span class="c1">// mipi数据类型：0x2C-RAW12</span>
+<span class="w">        </span><span class="nt">"mclk"</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="p">,</span><span class="w">                  </span><span class="c1">// SENSOR_MCLK输出：24-忽略（J6X上无用，可不配）</span>
+<span class="w">        </span><span class="nt">"mipiclk"</span><span class="p">:</span><span class="w"> </span><span class="mi">4800</span><span class="p">,</span><span class="w">             </span><span class="c1">// MIPI总传输率（所有LANE）：4800Mbps -&gt; 每lane速率为mipiclk/lane</span>
+<span class="w">        </span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span><span class="w">                   </span><span class="c1">// 帧率（供ipi配置用）</span>
+<span class="w">        </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">3840</span><span class="p">,</span><span class="w">               </span><span class="c1">// 图宽pixel（DEV有对应寄存器）</span>
+<span class="w">        </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">2160</span><span class="p">,</span><span class="w">              </span><span class="c1">// 图高lines（DEV有对应寄存器）</span>
+<span class="w">        </span><span class="nt">"linelenth"</span><span class="p">:</span><span class="w"> </span><span class="mi">4440</span><span class="p">,</span><span class="w">           </span><span class="c1">// 总行长pixel（包括hblank，供计算ipi配置用）</span>
+<span class="w">        </span><span class="nt">"framelenth"</span><span class="p">:</span><span class="w"> </span><span class="mi">3003</span><span class="p">,</span><span class="w">          </span><span class="c1">// 总高lines（包括vblank，供计算ipi配置用）</span>
+<span class="w">        </span><span class="nt">"settle"</span><span class="p">:</span><span class="w"> </span><span class="mi">40</span><span class="p">,</span><span class="w">                </span><span class="c1">// dphy的settle时间配置，报phy错时可调整</span>
+<span class="w">        </span><span class="nt">"vpg"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">                    </span><span class="c1">// VPG模式：b0=0-禁止/1-使能，b1=0-竖条纹/1-横条纹</span>
+<span class="w">        </span><span class="nt">"ipi_lines"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">              </span><span class="c1">// IPI的总行数，0-使用驱动默认（为vtotal），!0-按配置</span>
+<span class="w">        </span><span class="nt">"vc_num"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w">                 </span><span class="c1">// 接入VC（使用IPI）的数量（最多支持4路VC），bypass一般不用配置</span>
+<span class="w">        </span><span class="nt">"vc0_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w">              </span><span class="c1">// VC0绑定到IPI1</span>
+<span class="w">        </span><span class="nt">"param"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">                   </span><span class="c1">// 调试用参数配置，一般不用配置</span>
+<span class="w">            </span><span class="s2">"..."</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>在J6X Camera库中，支持不配置MIPI属性，由系统自动获取方式，目前规则为：</p>
+<ul>
+<li><p>对于带deserial的配置：</p>
+<blockquote>
+<div><ul>
+<li><p>默认host enable，并使用4lane dphy， <code class="docutils literal notranslate"><span class="pre">"settle"</span></code> 默认配置为0；</p></li>
+<li><p>默认单路为1.2Gbps，多路为2Gbps配置；</p></li>
+<li><p>自动从其内sensor配置中获取datatype/fps/width/height等配置填充；</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>对于接入不同格式sensor的场景，自动使用param/ipi#_dt参数进行配置；</p></li>
+<li><p>自动通过link_map属性进行 <code class="docutils literal notranslate"><span class="pre">vc</span></code> 与 <code class="docutils literal notranslate"><span class="pre">ipi</span></code> 的对应，一般为VC0-IPI1，VC1-IPI2，…；</p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>对于不带deserial的配置：</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>需sensor库主动实现 <code class="docutils literal notranslate"><span class="pre">get_csi_attr</span></code> 函数，方可自动适配；</p></li>
+<li><p>否则，需要进行mipi配置；</p></li>
+</ul>
+</div></blockquote>
+</li>
+<li><p>对于回灌场景，支持直接配置 <code class="docutils literal notranslate"><span class="pre">"disable"</span></code> 不使用mipi：</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>“mipi”: “disable”</p></li>
+<li><p>配置的简化支持： <code class="docutils literal notranslate"><span class="pre">"mipi"</span> <span class="pre">:</span> <span class="pre">{</span> <span class="pre">"host":</span> <span class="pre">{</span> <span class="pre">"enable":</span> <span class="pre">0</span> <span class="pre">}</span> <span class="pre">}</span></code></p></li>
+</ul>
+</div></blockquote>
+</li>
+</ul>
+</div>
+</section>
+<section id="sensor">
+<h3 id="sensor"><span class="section-number">8.2.5.3. </span>Sensor配置<a class="headerlink" href="#sensor" title="Link to this heading">¶</a></h3>
+<p>J6X Camera对Deserial/Sensor库的支持与J5相比基本为源码继承，对deserial/port内的具体配置都可直接使用，具体差异见 <a class="reference internal" href="#j5-j6-cam-json-diff"><span class="std std-ref">J5 vs J6X主体对比</span></a>。</p>
+</section>
+</section>
+<section id="id4">
+<h2 id="id4"><span class="section-number">8.2.6. </span>配置示例<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>在工程目录： <code class="docutils literal notranslate"><span class="pre">{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E04_Module/camera_sample/cfg/</span></code> 中提供了多种接入配置case供参考。</p>
+<section id="v-ovx8d">
+<h3 id="v-ovx8d"><span class="section-number">8.2.6.1. </span>1V ovx8d<a class="headerlink" href="#v-ovx8d" title="Link to this heading">¶</a></h3>
+<p>单路4K ovx8d场景有如下配置：<code class="docutils literal notranslate"><span class="pre">case_evm_plus/1V_OVX8D_RX0/hb_j6dev.json</span></code></p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">         </span><span class="nt">"comment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1v raw12 3840x2160: ovx8d(lce fov120)"</span><span class="p">,</span>
+<span class="w">         </span><span class="nt">"deserial_0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                 </span><span class="nt">"deserial_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"max96718"</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"deserial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x28"</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"deserial_gpio"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                         </span><span class="nt">"camerr_pin"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">],</span>
+<span class="w">                         </span><span class="nt">"trig_pin"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">7</span><span class="p">]</span>
+<span class="w">                 </span><span class="p">},</span>
+<span class="w">                 </span><span class="nt">"poc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                         </span><span class="nt">"poc_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x29"</span><span class="p">,</span>
+<span class="w">                         </span><span class="nt">"poc_map"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x10"</span>
+<span class="w">                 </span><span class="p">}</span>
+<span class="w">         </span><span class="p">},</span>
+<span class="w">         </span><span class="nt">"port_0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                 </span><span class="nt">"sensor_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ovx8dstd"</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"serial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x40"</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"sensor_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x10"</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"eeprom_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x50"</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"sensor_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">3840</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">2160</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"extra_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">16384</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"deserial_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                 </span><span class="nt">"deserial_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">                 </span><span class="p">}</span>
+<span class="w">         </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="v-isx031">
+<h3 id="v-isx031"><span class="section-number">8.2.6.2. </span>4V isx031<a class="headerlink" href="#v-isx031" title="Link to this heading">¶</a></h3>
+<p>4路1080p isx031有如下配置： <code class="docutils literal notranslate"><span class="pre">case_evm_plus/4V_4xISX031_RX4/hb_j6dev.json</span></code></p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"comment"</span><span class="p">:</span><span class="w"> </span><span class="s2">"4v yuv422 1920x1536: 4xisx031(longhorn fov200) -&gt; max96724 sub-board"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"deserial_0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"deserial_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"max96724"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x27"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_gpio"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"camerr_pin"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">],</span>
+<span class="w">                        </span><span class="nt">"trig_pin"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="w">                </span><span class="p">},</span>
+<span class="w">                </span><span class="nt">"poc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"poc_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x28"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"poc_map"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x2013"</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"port_0"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"sensor_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"isx031std"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"serial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x41"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"sensor_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x11"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"sensor_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1536</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"extra_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"port_1"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"sensor_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"isx031std"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"serial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x42"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"sensor_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x12"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"sensor_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1536</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"extra_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"port_2"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"sensor_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"isx031std"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"serial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x43"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"sensor_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x13"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"sensor_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1536</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"extra_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"port_3"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"sensor_name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"isx031std"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"serial_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x44"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"sensor_addr"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0x14"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"sensor_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"fps"</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"width"</span><span class="p">:</span><span class="w"> </span><span class="mi">1920</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"height"</span><span class="p">:</span><span class="w"> </span><span class="mi">1536</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"extra_mode"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"config_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_index"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"deserial_port"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="id5">
+<h2 id="id5"><span class="section-number">8.2.7. </span>Camera支持列表<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>详见 <a class="reference internal" href="../camera/j6_media_debug_camera_user_guide_sensor_support_list.html#hb-cam-list"><span class="std std-ref">支持模组列表</span></a>。</p>
+</section>
+<section id="id6">
+<h2 id="id6"><span class="section-number">8.2.8. </span>附录<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<p>J6X VPS相关配置文件参数参考： <a class="reference internal" href="j6_media_debug_vio_config_video_scenario_vpm.html"><span class="doc">VPM配置</span></a> 。</p>
+</section>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="j6_media_debug_vio_config_video_scenario_overview.html" title="8.1. 视频通路概述"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">8.1. </span>视频通路概述 </span>
+              </div>
+            </a>
+          
+          
+            <a href="j6_media_debug_vio_config_video_scenario_vpm.html" title="8.3. VPM配置"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">8.3. </span>VPM配置 </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

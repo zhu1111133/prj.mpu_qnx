@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+
+<html lang="en" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  <meta name="lang:clipboard.copy" content="Copy to clipboard">
+  <meta name="lang:clipboard.copied" content="Copied to clipboard">
+  <meta name="lang:search.language" content="en">
+  <meta name="lang:search.pipeline.stopwords" content="True">
+  <meta name="lang:search.pipeline.trimmer" content="True">
+  <meta name="lang:search.result.none" content="No matching documents">
+  <meta name="lang:search.result.one" content="1 matching document">
+  <meta name="lang:search.result.other" content="# matching documents">
+  <meta name="lang:search.tokenizer" content="[\s\-]+">
+
+  
+    <link href="https://fonts.gstatic.com/" rel="preconnect" crossorigin>
+    <link href="https://fonts.googleapis.com/css?family=Roboto+Mono:400,500,700|Roboto:300,400,400i,700&display=fallback" rel="stylesheet">
+
+    <style>
+      body,
+      input {
+        font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif
+      }
+
+      code,
+      kbd,
+      pre {
+        font-family: "Roboto Mono", "Courier New", Courier, monospace
+      }
+    </style>
+  
+
+  <link rel="stylesheet" href="../../_static/stylesheets/application.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-palette.css"/>
+  <link rel="stylesheet" href="../../_static/stylesheets/application-fixes.css"/>
+  
+  <link rel="stylesheet" href="../../_static/fonts/material-icons.css"/>
+  
+  <meta name="theme-color" content="#3f51b5">
+  <script src="../../_static/javascripts/modernizr.js"></script>
+  
+  
+  
+    <title>2. Media Interface</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
+    <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
+    <link rel="stylesheet" type="text/css" href="../../_static/css/zoomable.css?v=d2de73f8" />
+    <script src="../../_static/jquery.js?v=5d32c60e"></script>
+    <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+    <script src="../../_static/documentation_options.js?v=5929fcd5"></script>
+    <script src="../../_static/doctools.js?v=888ff710"></script>
+    <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
+    <script src="../../_static/js/segmentit.js?v=2e97961d"></script>
+    <script src="../../_static/js/custom.js?v=41abb715"></script>
+    <script src="../../_static/js/zoomable.js?v=f4e5a049"></script>
+    <script src="../../_static/js/fix-scroll.js?v=9b9d1516"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2.1. Video Processing System" href="api_media_video_en.html" />
+    <link rel="prev" title="1.11. Diagnostic API" href="../basic_api/api_basic_diagnosis_en.html" />
+  
+   
+
+  </head>
+  <body dir=ltr
+        data-md-color-primary=blue data-md-color-accent=light-blue>
+  
+  <svg class="md-svg">
+    <defs data-children-count="0">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" width="416" height="448" viewBox="0 0 416 448" id="__github"><path fill="currentColor" d="M160 304q0 10-3.125 20.5t-10.75 19T128 352t-18.125-8.5-10.75-19T96 304t3.125-20.5 10.75-19T128 256t18.125 8.5 10.75 19T160 304zm160 0q0 10-3.125 20.5t-10.75 19T288 352t-18.125-8.5-10.75-19T256 304t3.125-20.5 10.75-19T288 256t18.125 8.5 10.75 19T320 304zm40 0q0-30-17.25-51T296 232q-10.25 0-48.75 5.25Q229.5 240 208 240t-39.25-2.75Q130.75 232 120 232q-29.5 0-46.75 21T56 304q0 22 8 38.375t20.25 25.75 30.5 15 35 7.375 37.25 1.75h42q20.5 0 37.25-1.75t35-7.375 30.5-15 20.25-25.75T360 304zm56-44q0 51.75-15.25 82.75-9.5 19.25-26.375 33.25t-35.25 21.5-42.5 11.875-42.875 5.5T212 416q-19.5 0-35.5-.75t-36.875-3.125-38.125-7.5-34.25-12.875T37 371.5t-21.5-28.75Q0 312 0 260q0-59.25 34-99-6.75-20.5-6.75-42.5 0-29 12.75-54.5 27 0 47.5 9.875t47.25 30.875Q171.5 96 212 96q37 0 70 8 26.25-20.5 46.75-30.25T376 64q12.75 25.5 12.75 54.5 0 21.75-6.75 42 34 40 34 99.5z"/></svg>
+      
+    </defs>
+  </svg>
+  
+  <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer">
+  <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search">
+  <label class="md-overlay" data-md-component="overlay" for="__drawer"></label>
+  <a href="#api/media_api/index" tabindex="1" class="md-skip"> Skip to content </a>
+  <header class="md-header" data-md-component="header">
+  <nav class="md-header-nav md-grid">
+    <div class="md-flex navheader">
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <a href="../../index.html" title=""
+           class="md-header-nav__button md-logo">
+          
+            &nbsp;
+          
+        </a>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--menu md-header-nav__button" for="__drawer"></label>
+      </div>
+      <div class="md-flex__cell md-flex__cell--stretch">
+        <div class="md-flex__ellipsis md-header-nav__title" data-md-component="title">
+          <span class="md-header-nav__topic">Horizon Journey 6 System Software</span>
+          <span class="md-header-nav__topic"> 2. Media Interface </span>
+        </div>
+      </div>
+      <div class="md-flex__cell md-flex__cell--shrink">
+        <label class="md-icon md-icon--search md-header-nav__button" for="__search"></label>
+        
+<div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" action="../../search.html" method="get" name="search">
+      <input type="text" class="md-search__input" name="q" placeholder=""Search""
+             autocapitalize="off" autocomplete="off" spellcheck="false"
+             data-md-component="query" data-md-state="active">
+      <label class="md-icon md-search__icon" for="__search"></label>
+      <button type="reset" class="md-icon md-search__icon" data-md-component="reset" tabindex="-1">
+        &#xE5CD;
+      </button>
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="result">
+          <div class="md-search-result__meta">
+            Type to start searching
+          </div>
+          <ol class="md-search-result__list"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+      </div>
+      
+      
+  
+  <div class="md-flex__cell md-flex__cell--shrink dropdown">
+    <button class="dropdownbutton">Versions</button>
+    <div class="dropdown-content md-hero">
+          <a title="v2.0.0" href="">v2.0.0</a>
+      
+    </div>
+  </div>
+  
+
+    </div>
+  </nav>
+</header>
+
+  
+  <div class="md-container">
+    
+    
+    
+  <nav class="md-tabs" data-md-component="tabs">
+    <div class="md-tabs__inner md-grid">
+      <ul class="md-tabs__list">
+            
+            <li class="md-tabs__item"><a href="../../index.html" class="md-tabs__link">Horizon Journey 6 System Software</a></li>
+          <li class="md-tabs__item"><a href="../index.html" class="md-tabs__link">J6X Platform Underlying Software Interface Manual</a></li>
+      </ul>
+    </div>
+  </nav>
+    <main class="md-main">
+      <div class="md-main__inner md-grid" data-md-component="container">
+        
+          <div class="md-sidebar md-sidebar--primary" data-md-component="navigation">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                <nav class="md-nav md-nav--primary" data-md-level="0">
+  <label class="md-nav__title md-nav__title--site" for="__drawer">
+    <a href="../../index.html" title="" class="md-nav__button md-logo">
+      
+        <img src="../../_static/" alt=" logo" width="48" height="48">
+      
+    </a>
+    <a href="../../index.html"
+       title="">Horizon Journey 6 System Software</a>
+  </label>
+  
+
+  
+  <ul class="md-nav__list">
+    <li class="md-nav__item">
+    
+      <span class="md-nav__link caption"><span class="caption-text">Contents</span></span>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_dvb_user/index.html" class="md-nav__link">﻿J6X Development Board User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_sysdev/index.html" class="md-nav__link">J6X System Software Development Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_bringup/index.html" class="md-nav__link">J6X Bringup Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_media_debug/index.html" class="md-nav__link">J6X Media Module Debugging Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_mcu_guide/index.html" class="md-nav__link">J6X MCU Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../index.html" class="md-nav__link">J6X Platform Underlying Software Interface Manual</a>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="../basic_api/index.html" class="md-nav__link">1. Basic Interface</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+    <input class="md-toggle md-nav__toggle" data-md-toggle="toc" type="checkbox" id="__toc">
+    <label class="md-nav__link md-nav__link--active" for="__toc"> 2. Media Interface </label>
+    
+      <a href="#" class="md-nav__link md-nav__link--active">2. Media Interface</a>
+      
+        
+<nav class="md-nav md-nav--secondary">
+  <ul class="md-nav__list" data-md-scrollfix="">
+  </ul>
+</nav>
+      <ul class="md-nav__list"> 
+    <li class="md-nav__item">
+    
+    
+      <a href="api_media_video_en.html" class="md-nav__link">2.1. Video Processing System</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_media_codec_en.html" class="md-nav__link">2.2. Encoding and Decoding</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="api_media_display_en.html" class="md-nav__link">2.3. Display Output System</a>
+      
+    
+    </li></ul>
+    
+    </li></ul>
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_safety/index.html" class="md-nav__link">J6X Function Safety User Guide Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../j6_security/index.html" class="md-nav__link">J6X Information Security Guidance Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../vdsp/index.html" class="md-nav__link">J6X VDSP (Vector Digital Signal Processor)</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../pc_tools/index.html" class="md-nav__link">J6X Platform PC Tools User Manual</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../sample_doc/index.html" class="md-nav__link">J6X Sample User Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_perf/index.html" class="md-nav__link">J6X QNX Performance Optimization Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../qnx_debug/index.html" class="md-nav__link">J6X Platform Basic Debugging Guide</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="../../faq/index.html" class="md-nav__link">FAQ</a>
+      
+    
+    </li>
+  </ul>
+  
+
+</nav>
+              </div>
+            </div>
+          </div>
+          <div class="md-sidebar md-sidebar--secondary" data-md-component="toc">
+            <div class="md-sidebar__scrollwrap">
+              <div class="md-sidebar__inner">
+                
+<nav class="md-nav md-nav--secondary">
+  <ul class="md-nav__list" data-md-scrollfix="">
+  </ul>
+</nav>
+              </div>
+            </div>
+          </div>
+        
+        <div class="md-content">
+          <article class="md-content__inner md-typeset" role="main">
+            
+  <section id="media-interface">
+<h1 id="api-media-api-index--page-root"><span class="section-number">2. </span>Media Interface<a class="headerlink" href="#api-media-api-index--page-root" title="Link to this heading">¶</a></h1>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="api_media_video_en.html">2.1. Video Processing System</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api_media_video_en.html#video-processing-system-api">2.1.1. Video Processing System API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_media_video_en.html#vio-application-processing-interfaces">2.1.1.1. VIO Application Processing Interfaces</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-init">2.1.1.1.1. hb_vio_init</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-deinit">2.1.1.1.2. hb_vio_deinit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-start-pipeline">2.1.1.1.3. hb_vio_start_pipeline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-stop-pipeline">2.1.1.1.4. hb_vio_stop_pipeline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-set-param">2.1.1.1.5. hb_vio_set_param</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-get-param">2.1.1.1.6. hb_vio_get_param</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-get-data">2.1.1.1.7. hb_vio_get_data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-get-data-conditional">2.1.1.1.8. hb_vio_get_data_conditional</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-run-pym">2.1.1.1.9. hb_vio_run_pym</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-free-ipubuf">2.1.1.1.10. hb_vio_free_ipubuf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-free-ispbuf">2.1.1.1.11. hb_vio_free_ispbuf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-free-pymbuf">2.1.1.1.12. hb_vio_free_pymbuf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-gen-gdc-cfg">2.1.1.1.13. hb_vio_gen_gdc_cfg</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-set-gdc-cfg">2.1.1.1.14. hb_vio_set_gdc_cfg</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-set-gdc-cfg-opt">2.1.1.1.15. hb_vio_set_gdc_cfg_opt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-free-gdc-cfg">2.1.1.1.16. hb_vio_free_gdc_cfg</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-run-gdc">2.1.1.1.17. hb_vio_run_gdc</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-run-gdc-opt">2.1.1.1.18. hb_vio_run_gdc_opt</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-run-gdc-adv">2.1.1.1.19. hb_vio_run_gdc_adv</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-free-gdcbuf">2.1.1.1.20. hb_vio_free_gdcbuf</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-run-raw">2.1.1.1.21. hb_vio_run_raw</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-pause-pipeline">2.1.1.1.22. hb_vio_pause_pipeline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-resume-pipeline">2.1.1.1.23. hb_vio_resume_pipeline</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-run-gdc-adv-user">2.1.1.1.24. hb_vio_run_gdc_adv_user</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-raw-dump">2.1.1.1.25. hb_vio_raw_dump</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-vio-raw-feedback">2.1.1.1.26. hb_vio_raw_feedback</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_video_en.html#cam-application-processing-interfaces">2.1.1.2. Cam Application Processing Interfaces</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-init">2.1.1.2.1. hb_cam_init</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-deinit">2.1.1.2.2. hb_cam_deinit</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-start">2.1.1.2.3. hb_cam_start</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-stop">2.1.1.2.4. hb_cam_stop</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-start-all">2.1.1.2.5. hb_cam_start_all</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-stop-all">2.1.1.2.6. hb_cam_stop_all</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-reset">2.1.1.2.7. hb_cam_reset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-power-on">2.1.1.2.8. hb_cam_power_on</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-power-off">2.1.1.2.9. hb_cam_power_off</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-get-fps">2.1.1.2.10. hb_cam_get_fps</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-get-data">2.1.1.2.11. hb_cam_get_data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-free-data">2.1.1.2.12. hb_cam_free_data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-dynamic-switch">2.1.1.2.13. hb_cam_dynamic_switch</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-dynamic-switch-fps">2.1.1.2.14. hb_cam_dynamic_switch_fps</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-dynamic-switch-mode">2.1.1.2.15. hb_cam_dynamic_switch_mode</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-set-mclk">2.1.1.2.16. hb_cam_set_mclk</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-enable-mclk">2.1.1.2.17. hb_cam_enable_mclk</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-disable-mclk">2.1.1.2.18. hb_cam_disable_mclk</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-i2c-read">2.1.1.2.19. hb_cam_i2c_read</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-i2c-read-byte">2.1.1.2.20. hb_cam_i2c_read_byte</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-i2c-write">2.1.1.2.21. hb_cam_i2c_write</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-i2c-write-byte">2.1.1.2.22. hb_cam_i2c_write_byte</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-i2c-block-write">2.1.1.2.23. hb_cam_i2c_block_write</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-i2c-block-read">2.1.1.2.24. hb_cam_i2c_block_read</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-ipi-reset">2.1.1.2.25. hb_cam_ipi_reset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-get-stat-info">2.1.1.2.26. hb_cam_get_stat_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-set-fps-ctrl">2.1.1.2.27. hb_cam_set_fps_ctrl</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-parse-embed-data">2.1.1.2.28. hb_cam_parse_embed_data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-set-event-callback">2.1.1.2.29. hb_cam_set_event_callback</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-get-sns-info">2.1.1.2.30. hb_cam_get_sns_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-cam-get-status">2.1.1.2.31. hb_cam_get_status</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_video_en.html#isp-application-processing-interfaces">2.1.1.3. ISP Application Processing Interfaces</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-set-module-control">2.1.1.3.1. hb_isp_set_module_control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-get-module-control">2.1.1.3.2. hb_isp_get_module_control</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-get-ae-statistics">2.1.1.3.3. hb_isp_get_ae_statistics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-release-ae-statistics">2.1.1.3.4. hb_isp_release_ae_statistics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-get-awb-statistics">2.1.1.3.5. hb_isp_get_awb_statistics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-release-awb-statistics">2.1.1.3.6. hb_isp_release_awb_statistics</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-command">2.1.1.3.7. hb_isp_command</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-set-context">2.1.1.3.8. hb_isp_set_context</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-get-context">2.1.1.3.9. hb_isp_get_context</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-set-ae-info">2.1.1.3.10. hb_isp_set_ae_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-get-ae-info">2.1.1.3.11. hb_isp_get_ae_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-run-algo">2.1.1.3.12. hb_isp_run_algo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-pause-algo">2.1.1.3.13. hb_isp_pause_algo</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-set-awb-info">2.1.1.3.14. hb_isp_set_awb_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-get-awb-info">2.1.1.3.15. hb_isp_get_awb_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-get-2a-info">2.1.1.3.16. hb_isp_get_2a_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-set-calibration-param">2.1.1.3.17. hb_isp_set_calibration_param</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-get-calibration-param">2.1.1.3.18. hb_isp_get_calibration_param</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-get-command-range">2.1.1.3.19. hb_isp_get_command_range</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-set-command-param">2.1.1.3.20. hb_isp_set_command_param</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-get-command-param">2.1.1.3.21. hb_isp_get_command_param</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-get-hardware-range">2.1.1.3.22. hb_isp_get_hardware_range</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-set-hardware-param">2.1.1.3.23. hb_isp_set_hardware_param</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-get-hardware-param">2.1.1.3.24. hb_isp_get_hardware_param</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-get-version">2.1.1.3.25. hb_isp_get_version</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-get-zone-info">2.1.1.3.26. hb_isp_get_zone_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-set-hist-thresh-info">2.1.1.3.27. hb_isp_set_hist_thresh_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-get-hist-thresh-info">2.1.1.3.28. hb_isp_get_hist_thresh_info</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api_media_video_en.html#hb-isp-get-ae5bin-statistics">2.1.1.3.29. hb_isp_get_ae5bin_statistics</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_media_video_en.html#data-structure-definitions-and-descriptions">2.1.2. Data Structure Definitions and Descriptions</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_media_video_en.html#vio-data-structures-and-descriptions">2.1.2.1. VIO Data Structures and Descriptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_video_en.html#isp-data-structure-definitions-and-descriptions">2.1.2.2. ISP Data Structure Definitions and Descriptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_video_en.html#cam-data-structure-definitions-and-descriptions">2.1.2.3. Cam Data Structure Definitions and Descriptions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_media_video_en.html#return-values">2.1.3. Return Values</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_media_video_en.html#vio-return-value-descriptions">2.1.3.1. VIO Return Value Descriptions</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_video_en.html#camera-return-value-descriptions">2.1.3.2. Camera Return Value Descriptions</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_media_video_en.html#sample-code">2.1.4. Sample Code</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_media_video_en.html#vio-api-process">2.1.5. VIO API Process</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_media_video_en.html#single-channel-offline-mode-for-pym-or-gdc">2.1.5.1. Single-Channel Offline Mode for PYM or GDC</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_video_en.html#single-channel-video-stream-mode">2.1.5.2. Single-Channel Video Stream Mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_video_en.html#multi-channel-video-stream-mode">2.1.5.3. Multi-Channel Video Stream Mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_video_en.html#single-channel-video-stream-mode-single-channel-filled-back">2.1.5.4. Single-Channel Video Stream Mode + Single Channel Filled-back</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api_media_codec_en.html">2.2. Encoding and Decoding</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api_media_codec_en.html#mediacodec-interface-description">2.2.1. MediaCodec Interface Description</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#gop">2.2.1.1. GOP</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="api_media_codec_en.html#preset-gop-structures">2.2.1.1.1. Preset GOP Structures</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#long-term-reference-frames">2.2.1.2. Long-Term Reference Frames</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#intra-refresh">2.2.1.3. Intra Refresh</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#bitrate-control">2.2.1.4. Bitrate Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#roi">2.2.1.5. ROI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#input-and-output-buffer-management">2.2.1.6. Input and Output Buffer Management</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#frame-rate-control">2.2.1.7. Frame Rate Control</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#frame-skip-setting">2.2.1.8. Frame Skip Setting</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_media_codec_en.html#mediacodec-api">2.2.2. MediaCodec API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-descriptor">2.2.2.1. hb_mm_mc_get_descriptor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-default-context">2.2.2.2. hb_mm_mc_get_default_context</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-initialize">2.2.2.3. hb_mm_mc_initialize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-callback">2.2.2.4. hb_mm_mc_set_callback</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-vlc-buffer-listener">2.2.2.5. hb_mm_mc_set_vlc_buffer_listener</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-configure">2.2.2.6. hb_mm_mc_configure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-start">2.2.2.7. hb_mm_mc_start</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-stop">2.2.2.8. hb_mm_mc_stop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-pause">2.2.2.9. hb_mm_mc_pause</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-flush">2.2.2.10. hb_mm_mc_flush</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-release">2.2.2.11. hb_mm_mc_release</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-strerror">2.2.2.12. hb_mm_strerror</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-state">2.2.2.13. hb_mm_mc_get_state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-status">2.2.2.14. hb_mm_mc_get_status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-queue-input-buffer">2.2.2.15. hb_mm_mc_queue_input_buffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-dequeue-input-buffer">2.2.2.16. hb_mm_mc_dequeue_input_buffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-queue-output-buffer">2.2.2.17. hb_mm_mc_queue_output_buffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-dequeue-output-buffer">2.2.2.18. hb_mm_mc_dequeue_output_buffer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-longterm-ref-mode">2.2.2.19. hb_mm_mc_get_longterm_ref_mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-longterm-ref-mode">2.2.2.20. hb_mm_mc_set_longterm_ref_mode</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-intra-refresh-config">2.2.2.21. hb_mm_mc_get_intra_refresh_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-intra-refresh-config">2.2.2.22. hb_mm_mc_set_intra_refresh_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-rate-control-config">2.2.2.23. hb_mm_mc_get_rate_control_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-rate-control-config">2.2.2.24. hb_mm_mc_set_rate_control_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-deblk-filter-config">2.2.2.25. hb_mm_mc_get_deblk_filter_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-deblk-filter-config">2.2.2.26. hb_mm_mc_set_deblk_filter_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-sao-config">2.2.2.27. hb_mm_mc_get_sao_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-sao-config">2.2.2.28. hb_mm_mc_set_sao_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-entropy-config">2.2.2.29. hb_mm_mc_get_entropy_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-entropy-config">2.2.2.30. hb_mm_mc_set_entropy_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-vui-timing-config">2.2.2.31. hb_mm_mc_get_vui_timing_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-vui-timing-config">2.2.2.32. hb_mm_mc_set_vui_timing_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-slice-config">2.2.2.33. hb_mm_mc_get_slice_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-slice-config">2.2.2.34. hb_mm_mc_set_slice_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-insert-user-data">2.2.2.35. hb_mm_mc_insert_user_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-request-idr-frame">2.2.2.36. hb_mm_mc_request_idr_frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-skip-pic">2.2.2.37. hb_mm_mc_skip_pic</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-smart-bg-enc-config">2.2.2.38. hb_mm_mc_get_smart_bg_enc_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-smart-bg-enc-config">2.2.2.39. hb_mm_mc_set_smart_bg_enc_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-pred-unit-config">2.2.2.40. hb_mm_mc_get_pred_unit_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-pred-unit-config">2.2.2.41. hb_mm_mc_set_pred_unit_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-transform-config">2.2.2.42. hb_mm_mc_get_transform_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-transform-config">2.2.2.43. hb_mm_mc_set_transform_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-roi-config">2.2.2.44. hb_mm_mc_get_roi_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-roi-config">2.2.2.45. hb_mm_mc_set_roi_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-mode-decision-config">2.2.2.46. hb_mm_mc_get_mode_decision_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-mode-decision-config">2.2.2.47. hb_mm_mc_set_mode_decision_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-user-data">2.2.2.48. hb_mm_mc_get_user_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-release-user-data">2.2.2.49. hb_mm_mc_release_user_data</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-fd">2.2.2.50. hb_mm_mc_get_fd</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-close-fd">2.2.2.51. hb_mm_mc_close_fd</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-camera">2.2.2.52. hb_mm_mc_set_camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-vui-config">2.2.2.53. hb_mm_mc_get_vui_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-vui-config">2.2.2.54. hb_mm_mc_set_vui_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-3dnr-enc-config">2.2.2.55. hb_mm_mc_get_3dnr_enc_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-3dnr-enc-config">2.2.2.56. hb_mm_mc_set_3dnr_enc_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-request-idr-header">2.2.2.57. hb_mm_mc_request_idr_header</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-enable-idr-frame">2.2.2.58. hb_mm_mc_enable_idr_frame</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-register-audio-encoder">2.2.2.59. hb_mm_mc_register_audio_encoder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-unregister-audio-encoder">2.2.2.60. hb_mm_mc_unregister_audio_encoder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-register-audio-decoder">2.2.2.61. hb_mm_mc_register_audio_decoder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-unregister-audio-decoder">2.2.2.62. hb_mm_mc_unregister_audio_decoder</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-explicit-header-config">2.2.2.63. hb_mm_mc_get_explicit_header_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-explicit-header-config">2.2.2.64. hb_mm_mc_set_explicit_header_config</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-get-roi-avg-qp">2.2.2.65. hb_mm_mc_get_roi_avg_qp</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mc-set-roi-avg-qp">2.2.2.66. hb_mm_mc_set_roi_avg_qp</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_media_codec_en.html#description-of-main-parameters-in-mediacodec">2.2.3. Description of Main Parameters in MediaCodec</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#media-codec-state-t">2.2.3.1. media_codec_state_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#media-codec-id-t">2.2.3.2. media_codec_id_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mc-video-rate-control-mode-t">2.2.3.3. mc_video_rate_control_mode_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mc-h264-cbr-params-t">2.2.3.4. mc_h264_cbr_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mc-h264-vbr-params-t">2.2.3.5. mc_h264_vbr_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mc-h264-avbr-params-t">2.2.3.6. mc_h264_avbr_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mc-h264-fix-qp-params-t">2.2.3.7. mc_h264_fix_qp_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mc-h264-qp-map-params-t">2.2.3.8. mc_h264_qp_map_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mc-h265-cbr-params-t">2.2.3.9. mc_h265_cbr_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mc-h265-vbr-params-t">2.2.3.10. mc_h265_vbr_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mc-h265-avbr-params-t">2.2.3.11. mc_h265_avbr_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mc-h265-fix-qp-params-t">2.2.3.12. mc_h265_fix_qp_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mc-h265-qp-map-params-t">2.2.3.13. mc_h265_qp_map_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mc-video-custom-gop-pic-params-t">2.2.3.14. mc_video_custom_gop_pic_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mc-inter-status-t">2.2.3.15. mc_inter_status_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#media-codec-context-t">2.2.3.16. media_codec_context_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mc-video-codec-enc-params-t">2.2.3.17. mc_video_codec_enc_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mc-video-codec-dec-params-t">2.2.3.18. mc_video_codec_dec_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mc-audio-codec-enc-params-t">2.2.3.19. mc_audio_codec_enc_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mc-audio-codec-dec-params-t">2.2.3.20. mc_audio_codec_dec_params_t</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_media_codec_en.html#mediamuxer-interface-description">2.2.4. MediaMuxer Interface Description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_media_codec_en.html#mediamuxer-api">2.2.5. MediaMuxer API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mx-get-default-context">2.2.5.1. hb_mm_mx_get_default_context</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mx-initialize">2.2.5.2. hb_mm_mx_initialize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mx-add-stream">2.2.5.3. hb_mm_mx_add_stream</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mx-start">2.2.5.4. hb_mm_mx_start</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mx-stop">2.2.5.5. hb_mm_mx_stop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mx-write-stream">2.2.5.6. hb_mm_mx_write_stream</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mx-get-state">2.2.5.7. hb_mm_mx_get_state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mx-probe-stream">2.2.5.8. hb_mm_mx_probe_stream</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mx-repair-stream">2.2.5.9. hb_mm_mx_repair_stream</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_media_codec_en.html#description-of-main-parameters-in-mediamuxer">2.2.6. Description of Main Parameters in MediaMuxer</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#media-muxer-state-t">2.2.6.1. media_muxer_state_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mx-audio-stream-input-params-t">2.2.6.2. mx_audio_stream_input_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mx-video-stream-input-params-t">2.2.6.3. mx_video_stream_input_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mx-stream-params-t">2.2.6.4. mx_stream_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mx-stream-t">2.2.6.5. mx_stream_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#media-muxer-context-t">2.2.6.6. media_muxer_context_t</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_media_codec_en.html#mediarecorder-interface-description">2.2.7. MediaRecorder Interface Description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_media_codec_en.html#mediarecorder-api">2.2.8. MediaRecorder API</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mr-get-default-context">2.2.8.1. hb_mm_mr_get_default_context</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mr-initialize">2.2.8.2. hb_mm_mr_initialize</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mr-set-listener">2.2.8.3. hb_mm_mr_set_listener</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mr-get-mr-video-source">2.2.8.4. hb_mm_mr_get_mr_video_source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mr-set-mr-video-source">2.2.8.5. hb_mm_mr_set_mr_video_source</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mr-set-camera">2.2.8.6. hb_mm_mr_set_camera</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mr-set-camera-pym">2.2.8.7. hb_mm_mr_set_camera_pym</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mr-configure">2.2.8.8. hb_mm_mr_configure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mr-prepare">2.2.8.9. hb_mm_mr_prepare</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mr-start">2.2.8.10. hb_mm_mr_start</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mr-stop">2.2.8.11. hb_mm_mr_stop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mr-release">2.2.8.12. hb_mm_mr_release</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mr-get-state">2.2.8.13. hb_mm_mr_get_state</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mr-get-mr-video-source-ex">2.2.8.14. hb_mm_mr_get_mr_video_source_ex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#hb-mm-mr-set-mr-video-source-ex">2.2.8.15. hb_mm_mr_set_mr_video_source_ex</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_media_codec_en.html#description-of-main-parameters-in-mediarecorder">2.2.9. Description of Main Parameters in MediaRecorder</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#media-recorder-state-t">2.2.9.1. media_recorder_state_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#media-recorder-listener">2.2.9.2. media_recorder_listener</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mr-video-encoder-params-t">2.2.9.3. mr_video_encoder_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#mr-audio-encoder-params-t">2.2.9.4. mr_audio_encoder_params_t</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_codec_en.html#media-recorder-context-t">2.2.9.5. media_recorder_context_t</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_media_codec_en.html#media-return-values">2.2.10. Media Return Values</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="api_media_display_en.html">2.3. Display Output System</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="api_media_display_en.html#display-subsystem-description">2.3.1. Display Subsystem Description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_media_display_en.html#display-subsystem-apis">2.3.2. Display Subsystem APIs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-init-dev-cfg">2.3.2.1. hb_disp_init_dev_cfg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-init-cfg">2.3.2.2. hb_disp_init_cfg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-start">2.3.2.3. hb_disp_start</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-start-id">2.3.2.4. hb_disp_start_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-stop">2.3.2.5. hb_disp_stop</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-stop-id">2.3.2.6. hb_disp_stop_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-close">2.3.2.7. hb_disp_close</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-close-id">2.3.2.8. hb_disp_close_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-layer-on">2.3.2.9. hb_disp_layer_on</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-layer-on-id">2.3.2.10. hb_disp_layer_on_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-layer-off">2.3.2.11. hb_disp_layer_off</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-layer-off-id">2.3.2.12. hb_disp_layer_off_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-get-output-cfg">2.3.2.13. hb_disp_get_output_cfg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-get-output-cfg-id">2.3.2.14. hb_disp_get_output_cfg_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-set-output-cfg">2.3.2.15. hb_disp_set_output_cfg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-set-output-cfg-id">2.3.2.16. hb_disp_set_output_cfg_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-get-channel-cfg">2.3.2.17. hb_disp_get_channel_cfg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-get-channel-cfg-id">2.3.2.18. hb_disp_get_channel_cfg_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-set-channel-cfg">2.3.2.19. hb_disp_set_channel_cfg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-set-channel-cfg-id">2.3.2.20. hb_disp_set_channel_cfg_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-set-layer-cfg">2.3.2.21. hb_disp_set_layer_cfg</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-set-layer-cfg-id">2.3.2.22. hb_disp_set_layer_cfg_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-set-video-bufaddr">2.3.2.23. hb_disp_set_video_bufaddr</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-set-video-bufaddr-id">2.3.2.24. hb_disp_set_video_bufaddr_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-check-video-bufaddr-valid">2.3.2.25. hb_disp_check_video_bufaddr_valid</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-check-video-bufaddr-valid-id">2.3.2.26. hb_disp_check_video_bufaddr_valid_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-set-timing">2.3.2.27. hb_disp_set_timing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-set-timing-id">2.3.2.28. hb_disp_set_timing_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-get-display-done">2.3.2.29. hb_disp_get_display_done</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-get-display-done-id">2.3.2.30. hb_disp_get_display_done_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-get-disp-done-sync-id">2.3.2.31. hb_disp_get_disp_done_sync_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-get-video-display-done">2.3.2.32. hb_disp_get_video_display_done</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-get-video-display-done-id">2.3.2.33. hb_disp_get_video_display_done_id</a></li>
+<li class="toctree-l3"><a class="reference internal" href="api_media_display_en.html#hb-disp-set-disp-oneshot-trigger-id">2.3.2.34. hb_disp_set_disp_oneshot_trigger_id</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="api_media_display_en.html#display-subsystem-return-value-description">2.3.3. Display Subsystem Return Value Description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_media_display_en.html#display-subsystem-parameter-description">2.3.4. Display Subsystem Parameter Description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api_media_display_en.html#display-subsystem-configuration-file-description">2.3.5. Display Subsystem Configuration File Description</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+
+
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+  <footer class="md-footer">
+    <div class="md-footer-nav">
+      <nav class="md-footer-nav__inner md-grid">
+          
+            <a href="../basic_api/api_basic_diagnosis_en.html" title="1.11. Diagnostic API"
+               class="md-flex md-footer-nav__link md-footer-nav__link--prev"
+               rel="prev">
+              <div class="md-flex__cell md-flex__cell--shrink">
+                <i class="md-icon md-icon--arrow-back md-footer-nav__button"></i>
+              </div>
+              <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title">
+                <span class="md-flex__ellipsis">
+                  <span
+                      class="md-footer-nav__direction"> "Previous" </span> <span class="section-number">1.11. </span>Diagnostic API </span>
+              </div>
+            </a>
+          
+          
+            <a href="api_media_video_en.html" title="2.1. Video Processing System"
+               class="md-flex md-footer-nav__link md-footer-nav__link--next"
+               rel="next">
+            <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
+                class="md-flex__ellipsis"> <span
+                class="md-footer-nav__direction"> "Next" </span> <span class="section-number">2.1. </span>Video Processing System </span>
+            </div>
+            <div class="md-flex__cell md-flex__cell--shrink"><i
+                class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>
+            </div>
+          
+        </a>
+        
+      </nav>
+    </div>
+    <div class="md-footer-meta md-typeset">
+      <div class="md-footer-meta__inner md-grid">
+        <div class="md-footer-copyright">
+          <div class="md-footer-copyright__highlight">
+              &#169; Copyright 2024, Horizon Robotics.
+              
+          </div>
+            Last updated on
+              Mar 24, 2026.
+            <br/>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../_static/javascripts/application.js"></script>
+  <script>app.initialize({version: "1.0.4", url: {base: ".."}})</script>
+  </body>
+</html>

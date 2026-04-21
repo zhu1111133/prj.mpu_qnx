@@ -1,0 +1,46 @@
+Overview
+========
+
+Implement the transfer of OP-TEE log to the log partition for easy viewing and analysis.
+
+After the OS starts, the OP-TEE log service will be started. The OP-TEE log service will poll the OP-TEE interface to obtain the log. The OP-TEE will return the log, and the OP-TEE log service will store the log in the ``/log`` partition.
+
+Instructions
+==============
+
+The OP-TEE log is stored in the ``/log/optee/`` directory, where ``/log/optee/message`` is the current log and the ``/log/optee/archive/`` directory stores the previous OP-TEE log of the board.
+
+To view the current OP-TEE log, you can use the following command:
+
+.. code:: console
+
+    root@hobot:~# cat /log/optee/message
+    I/TC: Primary CPU switching to normal world boot
+    I/TC: Secondary CPU 1 initializing
+    I/TC: Secondary CPU 1 switching to normal world boot
+    I/TC: Secondary CPU 2 initializing
+    I/TC: Secondary CPU 2 switching to normal world boot
+    I/TC: Secondary CPU 3 initializing
+    I/TC: Secondary CPU 3 switching to normal world boot
+    I/TC: Secondary CPU 4 initializing
+    I/TC: Secondary CPU 4 switching to normal world boot
+    I/TC: Secondary CPU 5 initializing
+    I/TC: Secondary CPU 5 switching to normal world boot
+    I/TC: RPMB: Using generated key
+    I/TC: hsm_km_get_unique_key:success to handle in hsm
+    E/TC:? 0 tee_rpmb_verify_key_sync_counter:1014 Verify key returning 0xffff0008
+    I/TC: hsm_km_get_unique_key:success to handle in hsm
+    I/TC: hsm_km_key_id_get:success to handle in hsm
+    I/TC: hsm_km_key_id_get:success to handle in hsm
+    I/TC: hobot_km_search_key:key_ctxes not in entry
+    I/TA: hobot_km_search_key 167:HB_KM_PTA_CMD_SEARCH_KEY. ret 0xffff0008
+    I/TA: Not open persistent object, res=0xffff0008
+    I/TA: Not open persistent object, res=0xffff0008
+    I/TC: hobot_km_search_key:key_ctxes not in entry
+    I/TA: hobot_km_search_key 167:HB_KM_PTA_CMD_SEARCH_KEY. ret 0xffff0008
+    I/TA: Not open persistent object, res=0xffff0008
+    I/TA: Not open persistent object, res=0xffff0008
+    I/TC: hobot_km_search_key:key_ctxes not in entry
+    I/TA: hobot_km_search_key 167:HB_KM_PTA_CMD_SEARCH_KEY. ret 0xffff0008
+    I/TA: Not open persistent object, res=0xffff0008
+    I/TA: Not open persistent object, res=0xffff0008

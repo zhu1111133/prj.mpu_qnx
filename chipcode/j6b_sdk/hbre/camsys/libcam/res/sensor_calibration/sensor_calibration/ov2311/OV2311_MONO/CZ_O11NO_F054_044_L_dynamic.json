@@ -1,0 +1,922 @@
+{
+  "luts": [
+  {
+    "name": "CALIBRATION_VERSION_INFO",
+    "width": 1,
+    "value": [0, 24, 6, 22],
+    "rows": 1,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_GAMMA_THRESHOLD",
+    "width": 4,
+    "value": [996475, 1782857, 0],
+    "rows": 1,
+    "cols": 3
+  },
+  {
+    "name": "CALIBRATION_GAMMA_EV1",
+    "width": 4,
+    "value": [0, 6239, 10815, 14783, 18271, 21439, 24415, 27231, 29951, 32575, 35199, 37663, 40063, 42431, 44639, 46847, 48991, 51103, 53183, 55263, 57343, 59391, 61439, 63423, 65343, 67135, 68799, 70431, 71999, 73503, 74975, 76415, 77759, 79071, 80351, 81567, 82783, 83935, 85087, 86207, 87295, 88351, 89407, 90399, 91423, 92351, 93279, 94175, 95071, 95935, 96735, 97535, 98303, 99071, 99807, 100543, 101183, 101855, 102527, 103167, 103775, 104351, 104927, 105471, 105983, 106495, 106975, 107455, 107871, 108319, 108767, 109183, 109599, 110015, 110431, 110879, 111295, 111711, 112191, 112575, 113023, 113471, 113887, 114303, 114751, 115199, 115615, 115999, 116415, 116831, 117247, 117663, 118047, 118431, 118815, 119199, 119519, 119871, 120223, 120575, 120895, 121215, 121535, 121855, 122143, 122463, 122815, 123199, 123519, 123871, 124223, 124575, 124959, 125343, 125663, 126047, 126431, 126815, 127167, 127551, 127935, 128287, 128703, 129087, 129471, 129887, 130271, 130655, 131071],
+    "rows": 1,
+    "cols": 129
+  },
+  {
+    "name": "CALIBRATION_GAMMA_EV2",
+    "width": 4,
+    "value": [0, 8319, 14111, 18911, 23039, 26655, 29983, 33055, 35967, 38687, 41311, 43775, 46111, 48383, 50495, 52543, 54559, 56511, 58431, 60319, 62207, 64063, 65951, 67743, 69471, 71103, 72607, 74079, 75487, 76863, 78175, 79487, 80735, 81919, 83103, 84191, 85311, 86335, 87359, 88351, 89311, 90239, 91167, 92031, 92927, 93759, 94559, 95359, 96127, 96895, 97599, 98303, 98975, 99679, 100319, 100991, 101567, 102175, 102783, 103359, 103903, 104447, 104959, 105471, 105951, 106431, 106879, 107327, 107743, 108159, 108575, 108991, 109375, 109791, 110175, 110623, 111007, 111423, 111871, 112255, 112703, 113119, 113535, 113951, 114367, 114815, 115231, 115615, 116031, 116447, 116863, 117247, 117631, 118015, 118399, 118783, 119135, 119487, 119839, 120191, 120511, 120831, 121151, 121471, 121791, 122111, 122463, 122847, 123167, 123551, 123903, 124287, 124671, 125055, 125407, 125791, 126207, 126591, 126975, 127359, 127775, 128159, 128575, 128991, 129407, 129823, 130239, 130655, 131071],
+    "rows": 1,
+    "cols": 129
+  },
+  {
+    "name": "CALIBRATION_STITCHING_LM_MED_NOISE_INTENSITY",
+    "width": 2,
+    "value": [0, 32, 1536, 32, 2048, 4095],
+    "rows": 3,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_SINTER_STRENGTH_MC_CONTRAST",
+    "width": 2,
+    "value": [0, 0],
+    "rows": 1,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_SINTER_PARAMS",
+    "width": 2,
+    "value": [1],
+    "rows": 1,
+    "cols": 1
+  },
+  {
+    "name": "CALIBRATION_SINTER_RADIAL_LUT",
+    "width": 1,
+    "value": [0, 0, 0, 0, 0, 0, 1, 3, 4, 6, 7, 9, 10, 12, 13, 15, 16, 18, 19, 21, 22, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24, 24],
+    "rows": 1,
+    "cols": 33
+  },
+  {
+    "name": "CALIBRATION_SINTER_RADIAL_PARAMS",
+    "width": 2,
+    "value": [0, 800, 650, 2021],
+    "rows": 1,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_STITCHING_LM_MOV_MULT",
+    "width": 2,
+    "value": [0, 128, 384, 20, 1280, 8],
+    "rows": 3,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_STITCHING_LM_NP",
+    "width": 2,
+    "value": [0, 540, 768, 1458, 1024, 1458, 1280, 3000],
+    "rows": 4,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_STITCHING_MS_MOV_MULT",
+    "width": 2,
+    "value": [0, 128, 256, 128, 512, 100],
+    "rows": 3,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_STITCHING_MS_NP",
+    "width": 2,
+    "value": [0, 3680, 256, 3680, 512, 2680],
+    "rows": 3,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_SINTER_STRENGTH",
+    "width": 2,
+    "value": [0, 108, 256, 108, 512, 112, 768, 112, 1024, 116, 1280, 116, 1536, 128, 2048, 140],
+    "rows": 8,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_SINTER_STRENGTH1",
+    "width": 2,
+    "value": [0, 130, 256, 130, 512, 135, 768, 140, 1024, 160, 1280, 160, 1536, 160, 1792, 160, 2048, 160],
+    "rows": 9,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_SINTER_STRENGTH4",
+    "width": 2,
+    "value": [0, 120, 256, 120, 512, 125, 768, 130, 1024, 130, 1280, 130, 1536, 130, 2048, 130],
+    "rows": 8,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_SINTER_THRESH1",
+    "width": 2,
+    "value": [0, 120, 256, 120, 512, 130, 768, 120, 1024, 140, 1280, 150, 1536, 160, 1792, 160, 2048, 160],
+    "rows": 9,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_SINTER_THRESH4",
+    "width": 2,
+    "value": [0, 70, 256, 70, 512, 70, 768, 75, 1024, 80, 1280, 90, 1536, 90, 2048, 90],
+    "rows": 8,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_SINTER_INTCONFIG",
+    "width": 2,
+    "value": [0, 12, 256, 11, 512, 9, 768, 7, 1024, 7, 1280, 7, 1536, 7, 2048, 7],
+    "rows": 8,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_EVTOLUX_PROBABILITY_ENABLE",
+    "width": 1,
+    "value": [0],
+    "rows": 1,
+    "cols": 1
+  },
+  {
+    "name": "CALIBRATION_AWB_AVG_COEF",
+    "width": 1,
+    "value": [15, 3],
+    "rows": 1,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_AWB_BG_MAX_GAIN",
+    "width": 2,
+    "value": [1792, 600],
+    "rows": 1,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_AWB_ZONE_WGHT_HOR",
+    "width": 2,
+    "value": [16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16],
+    "rows": 1,
+    "cols": 17
+  },
+  {
+    "name": "CALIBRATION_AWB_ZONE_WGHT_VER",
+    "width": 2,
+    "value": [16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16],
+    "rows": 1,
+    "cols": 17
+  },
+  {
+    "name": "CALIBRATION_DP_SLOPE",
+    "width": 2,
+    "value": [0, 512, 256, 768, 512, 1280, 768, 1560, 1024, 1792, 1280, 1792, 1536, 2048, 1692, 2048],
+    "rows": 8,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_DP_THRESHOLD",
+    "width": 2,
+    "value": [0, 130, 256, 110, 256, 90, 512, 90, 768, 80, 1024, 80, 1280, 80, 1536, 80, 1692, 80],
+    "rows": 9,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_EXPOSURE_RATIO_ADJUSTMENT",
+    "width": 2,
+    "value": [256, 256, 4096, 256, 8192, 256, 16384, 256],
+    "rows": 4,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_CMOS_CONTROL",
+    "width": 4,
+    "value": [0, 50, 0, 0, 0, 0, 1, 0, 2000, 64, 0, 0, 255, 0, 0, 0, 0, 0, 0, 0, 2, 1],
+    "rows": 1,
+    "cols": 22
+  },
+  {
+    "name": "CALIBRATION_AE_CORRECTION",
+    "width": 1,
+    "value": [128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128, 128],
+    "rows": 1,
+    "cols": 12
+  },
+  {
+    "name": "CALIBRATION_AE_EXPOSURE_CORRECTION",
+    "width": 4,
+    "value": [88320, 176640, 353280, 499613, 706560, 999226, 2413120, 2998453, 3826240, 4002588, 4402588, 4482588],
+    "rows": 1,
+    "cols": 12
+  },
+  {
+    "name": "CALIBRATION_AE_ZONE_WGHT_HOR",
+    "width": 2,
+    "value": [0, 0, 4, 8, 16, 16, 16, 16, 16, 16, 16, 16, 16, 8, 4, 0, 0],
+    "rows": 1,
+    "cols": 17
+  },
+  {
+    "name": "CALIBRATION_AE_ZONE_WGHT_VER",
+    "width": 2,
+    "value": [0, 0, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 16, 8, 8, 0, 0],
+    "rows": 1,
+    "cols": 17
+  },
+  {
+    "name": "CALIBRATION_CMOS_EXP_PARTITION",
+    "width": 4,
+    "value": [0, 1, 1, 1, 0, 2, 1, 1, 0, 2, 1, 2, 0, 2, 1, 4, 0, 2, 1, 4],
+    "rows": 10,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_AE_CONTROL_HDR_TARGET",
+    "width": 2,
+    "value": [0, 195, 256, 195, 512,195, 768, 195, 1024, 195, 1280, 195, 1536, 195, 1792, 195],
+    "rows": 8,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_AE_CONTROL",
+    "width": 4,
+    "value": [6, 195, 5, 0, 0, 90, 10, 0, 5, 257],
+    "rows": 1,
+    "cols": 10
+  },
+  {
+    "name": "CALIBRATION_SHARP_ALT_D",
+    "width": 2,
+    "value": [0, 75, 256, 70, 512, 65, 768, 60, 1024, 60, 1280, 60, 1536, 60, 2048, 60],
+    "rows": 8,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_SHARP_ALT_UD",
+    "width": 2,
+    "value": [0, 12, 256, 12, 512, 10, 768, 10, 1024, 8, 1280, 8, 1536, 8, 2048, 8],
+    "rows": 8,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_SHARP_ALT_DU",
+    "width": 2,
+    "value": [0, 44, 256, 40, 512, 36, 768, 32, 1024, 32, 1280, 32, 1536, 32, 2048, 32],
+    "rows": 8,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_DEMOSAIC_UU_SLOPE",
+    "width": 2,
+    "value": [0, 200, 256, 180, 512, 160, 768, 140, 1024, 130, 1280, 120, 1536, 120],
+    "rows": 7,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_SHADING_TEMPER_THRESHOLD",
+    "width": 4,
+    "value": [3000, 3900, 4100, 4900],
+    "rows": 1,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_MESH_SHADING_STRENGTH",
+    "width": 2,
+    "value": [0, 2048, 256, 1560, 512, 1024, 768, 1024, 1024, 0, 1280, 0, 1536, 0, 1792, 0],
+    "rows": 8,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_SATURATION_STRENGTH",
+    "width": 2,
+    "value": [0, 128, 256, 128, 512, 128, 768, 128, 1024, 128, 1280, 128, 1408, 128, 1536, 128, 1652, 128],
+    "rows": 9,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_CCM_TEMPER_THRESHOLD",
+    "width": 4,
+    "value": [3300, 4500],
+    "rows": 1,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_CCM_ONE_GAIN_THRESHOLD",
+    "width": 2,
+    "value": [10000],
+    "rows": 1,
+    "cols": 1
+  },
+  {
+    "name": "CALIBRATION_FS_MC_OFF",
+    "width": 2,
+    "value": [2048],
+    "rows": 1,
+    "cols": 1
+  },
+  {
+    "name": "CALIBRATION_DEFECT_PIXEL",
+    "width": 4,
+    "value": [5, 5, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "rows": 1,
+    "cols": 1024
+  },
+  {
+    "name": "CALIBRATION_GAMMA_BE0",
+    "width": 4,
+    "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "rows": 1,
+    "cols": 33
+  },
+  {
+    "name": "CALIBRATION_GAMMA_BE1",
+    "width": 4,
+    "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "rows": 1,
+    "cols": 257
+  },
+  {
+    "name": "CALIBRATION_DECOMPANDER_CONTROL",
+    "width": 1,
+    "value": [0, 0, 1, 0, 0, 0, 0, 0],
+    "rows": 1,
+    "cols": 8
+  },
+  {
+    "name": "CALIBRATION_INPUT_FORMATTER",
+    "width": 2,
+    "value": [3, 2, 0, 0, 0, 1, 0, 0, 0, 0, 32768, 48640, 48640, 4, 10, 14, 14],
+    "rows": 1,
+    "cols": 17
+  },
+  {
+    "name": "CALIBRATION_NEQ_LUT",
+    "width": 4,
+    "value": [0, 0, 131072, 370728, 262144, 524288, 393216, 642119, 524288, 741455, 655359, 828971, 786431, 908093, 917503, 980852, 1048575, 1048575],
+    "rows": 9,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_RGB2RGB_HS_CONVERSION",
+    "width": 2,
+    "value": [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    "rows": 1,
+    "cols": 9
+  },
+  {
+    "name": "CALIBRATION_RGB2RGB_HS_CONVERSION_B",
+    "width": 2,
+    "value": [8192, 0, 8192],
+    "rows": 1,
+    "cols": 3
+  },
+  {
+    "name": "CALIBRATION_RGB2RGB_S2_CONVERSION",
+    "width": 2,
+    "value": [1, 1, 1, 1, 1, 1, 1, 1, 1],
+    "rows": 1,
+    "cols": 9
+  },
+  {
+    "name": "CALIBRATION_RGB2RGB_S2_CONVERSION_B",
+    "width": 2,
+    "value": [8192, 0, 8192],
+    "rows": 1,
+    "cols": 3
+  },
+  {
+    "name": "CALIBRATION_COLOR_MATRIX_YUV_PRESETS",
+    "width": 2,
+    "value": [76, 150, 29, 0, 0, 0, 0, 0, 0],
+    "rows": 1,
+    "cols": 9
+  },
+  {
+    "name": "CALIBRATION_COLOR_MATRIX_B_YUV_PRESETS",
+    "width": 2,
+    "value": [0, 8192, 8192],
+    "rows": 1,
+    "cols": 3
+  },
+  {
+    "name": "CALIBRATION_COLOR_MATRIX_LUV_PRESETS",
+    "width": 2,
+    "value": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "rows": 1,
+    "cols": 9
+  },
+  {
+    "name": "CALIBRATION_COLOR_MATRIX_B_LUV_PRESETS",
+    "width": 2,
+    "value": [0, 0, 0],
+    "rows": 1,
+    "cols": 3
+  },
+  {
+    "name": "CALIBRATION_IRIDIX_BRIGHT_PR",
+    "width": 2,
+    "value": [0, 160, 256, 165, 512, 170, 768, 180, 1024, 180, 1280, 180, 1536, 180, 2048, 180],
+    "rows": 2,
+    "cols": 8
+  },
+  {
+    "name": "CALIBRATION_IRIDIX_SVARIANCE",
+    "width": 2,
+    "value": [0, 2, 256, 2, 512, 1, 768, 1, 1024, 0, 1280, 0, 1536, 0, 1792, 0],
+    "rows": 2,
+    "cols": 8
+  },
+  {
+    "name": "CALIBRATION_IRIDIX8_STRENGTH_DK_ENH_CONTROL",
+    "width": 4,
+    "value": [10, 90, 400, 600, 10, 30, 256, 512, 30, 50, 30, 256, 1024, 0, 0],
+    "rows": 1,
+    "cols": 15
+  },
+  {
+    "name": "CALIBRATION_IRIDIX8_EXTENDED_CONTROL",
+    "width": 4,
+    "value": [1, 2, 160, 210, 256, 512, 15, 15, 2, 2, 64, 128],
+    "rows": 1,
+    "cols": 12
+  },
+  {
+    "name": "CALIBRATION_IRIDIX_AVG_COEF",
+    "width": 1,
+    "value": [6],
+    "rows": 1,
+    "cols": 1
+  },
+  {
+    "name": "CALIBRATION_IRIDIX_STRENGTH_MAXIMUM",
+    "width": 1,
+    "value": [255],
+    "rows": 1,
+    "cols": 1
+  },
+  {
+    "name": "CALIBRATION_IRIDIX_MIN_MAX_STR",
+    "width": 2,
+    "value": [20],
+    "rows": 1,
+    "cols": 1
+  },
+  {
+    "name": "CALIBRATION_IRIDIX_EV_LIM_FULL_STR",
+    "width": 4,
+    "value": [1557570],
+    "rows": 1,
+    "cols": 1
+  },
+  {
+    "name": "CALIBRATION_IRIDIX_EV_LIM_NO_STR",
+    "width": 4,
+    "value": [3739265, 2579265],
+    "rows": 1,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_IRIDIX_GTM_LUT_X",
+    "width": 4,
+    "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "rows": 1,
+    "cols": 33
+  },
+  {
+    "name": "CALIBRATION_IRIDIX_GTM_LUT_Y",
+    "width": 4,
+    "value": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "rows": 1,
+    "cols": 33
+  },
+  {
+    "name": "CALIBRATION_DEMOSAIC_CONFIG",
+    "width": 2,
+    "value": [8192, 192, 110, 0, 0, 0, 0, 0, 0, 96, 32767, 32767, 0, 0, 0, 16, 0, 0, 369, 8192, 369, 8192, 170, 112, 8192, 192, 118, 1],
+    "rows": 1,
+    "cols": 28
+  },
+  {
+    "name": "CALIBRATION_GAMMA_BLACK_LEVELS",
+    "width": 4,
+    "value": [1000, 1000, 0],
+    "rows": 1,
+    "cols": 3
+  },
+  {
+    "name": "CALIBRATION_RAW_FRONTEND_CONFIG",
+    "width": 2,
+    "value": [9824, 336, 0, 170, 128, 64, 0, 48],
+    "rows": 1,
+    "cols": 8
+  },
+  {
+    "name": "CALIBRATION_NOISE_PROFILE_CONFIG",
+    "width": 2,
+    "value": [0, 2856, 15880, 1, 64, 64, 64, 164],
+    "rows": 1,
+    "cols": 8
+  },
+  {
+    "name": "CALIBRATION_WDR_STITCH_CONFIG",
+    "width": 4,
+    "value": [0, 0, 3840, 3072, 3840, 3072, 8388608, 256, 3500, 3500, 3500, 3500],
+    "rows": 1,
+    "cols": 12
+  },
+  {
+    "name": "CALIBRATION_STATISTICS_CONFIG",
+    "width": 4,
+    "value": [400, 15600],
+    "rows": 1,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_CUSTOM_SETTINGS",
+    "width": 4,
+    "value": [57368, 3, 4294967295, 4, 57408, 3110154172, 4294967295, 4, 0, 0, 0, 0],
+    "rows": 3,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_GRASS_REMOVE_PARAM",
+    "width": 4,
+    "value": [900, 0, 1, 3, 3, 0, 1, 204, 168, 0, 800, 20000, 0, 700, 20000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 246, 178, 0, 800, 20000, 0, 700, 20000, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 1, 192, 243, 0, 150, 400, 0, 100, 500, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "rows": 1,
+    "cols": 65
+  },
+  {
+    "name": "CALIBRATION_REMOVE_POINTS_RG",
+    "width": 4,
+    "value": [204, 246, 192],
+    "rows": 1,
+    "cols": 3
+  },
+  {
+    "name": "CALIBRATION_REMOVE_POINTS_BG",
+    "width": 4,
+    "value": [168, 178, 243],
+    "rows": 1,
+    "cols": 3
+  },
+  {
+    "name": "CALIBRATION_IRIDIX_IVARIANCE",
+    "width": 4,
+    "value": [0, 0, 256, 0, 512, 0, 768, 0, 1024, 0, 1280, 0, 1536, 0, 1792, 0],
+    "rows": 2,
+    "cols": 8
+  },
+  {
+    "name": "CALIBRATION_IRIDIX_LUMA_SLOPE",
+    "width": 4,
+    "value": [0, 256, 256, 512, 512, 1024, 768, 2048, 1024, 4096, 1280, 6144, 1536, 9600, 1792, 9600],
+    "rows": 2,
+    "cols": 8
+  },
+  {
+    "name": "CALIBRATION_IRIDIX_LUMA_TH",
+    "width": 4,
+    "value": [0, 4096, 256, 6144, 512, 8192, 768, 10240, 1024, 12288, 1280, 16384, 1536, 20480, 1792, 20480],
+    "rows": 2,
+    "cols": 8
+  },
+  {
+    "name": "CALIBRATION_PF_RADIAL_PARAMS",
+    "width": 2,
+    "value": [0, 768, 512, 1024, 768, 112, 1613, 960, 640, 512, 0, 6800, 400, 0, 1800, 1422, 0, 2750, 200, 0, 1560, 0, 4095, 0, 110, 0, 256, 454, 0, 512, 400, 0, 1280, 1500, 0, 15600, 36, 0, 0],
+    "rows": 1,
+    "cols": 39
+  },
+  {
+    "name": "CALIBRATION_PF_RADIAL_LUT",
+    "width": 1,
+    "value": [255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255],
+    "rows": 1,
+    "cols": 33
+  },
+  {
+    "name": "CALIBRATION_COMBINE_CTRL",
+    "width": 4,
+    "value": [0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "rows": 1,
+    "cols": 9
+  },
+  {
+    "name": "CALIBRATION_CNR_CONFIG",
+    "width": 4,
+    "value": [1, 631, 819, 152, 64424, 81, 57000, 4095, 65280, 176, 1536, 1, 1],
+    "rows": 1,
+    "cols": 13
+  },
+  {
+    "name": "CALIBRATION_TUNING_CHANGE_PARAM",
+    "width": 4,
+    "value": [100000, 100, 200, 4],
+    "rows": 1,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_MODULE_BYPASS_PARAM",
+    "width": 4,
+    "value": [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0],
+    "rows": 1,
+    "cols": 19
+  },
+  {
+    "name": "CALIBRATION_AUTO_LEVEL_CONTROL",
+    "width": 4,
+    "value": [1, 99, 0, 100, 90, 15, 0],
+    "rows": 1,
+    "cols": 7
+  },
+  {
+    "name": "CALIBRATION_AE_ALGO_SKIP_PARAM",
+    "width": 4,
+    "value": [0, 100000, 1],
+    "rows": 1,
+    "cols": 3
+  },
+  {
+    "name": "CALIBRATION_AWB_ALGO_SKIP_PARAM",
+    "width": 4,
+    "value": [0, 12, 1],
+    "rows": 1,
+    "cols": 3
+  },
+  {
+    "name": "CALIBRATION_CIM_DEC_CONFIG",
+    "width": 4,
+    "value": [0, 4, 0, 65536],
+    "rows": 1,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_CIM_DEC_LUT_IN",
+    "width": 4,
+    "value": [0, 512, 768, 2560, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "rows": 1,
+    "cols": 34
+  },
+  {
+    "name": "CALIBRATION_CIM_DEC_LUT_OUT",
+    "width": 4,
+    "value": [0, 0, 1024, 2048, 16384, 65536, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "rows": 1,
+    "cols": 34
+  },
+  {
+    "name": "CALIBRATION_CIM_DEC_SLOPE",
+    "width": 4,
+    "value": [0, 738201600, 671092736, 805339136, 805437440, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "rows": 1,
+    "cols": 33
+  },
+  {
+    "name": "CALIBRATION_CIM_CPD_CONFIG",
+    "width": 4,
+    "value": [0, 4, 0, 4096],
+    "rows": 1,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_CIM_CPD_LUT_IN",
+    "width": 4,
+    "value": [0, 0, 1024, 2048, 16384, 65536, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "rows": 1,
+    "cols": 34
+  },
+  {
+    "name": "CALIBRATION_CIM_CPD_LUT_OUT",
+    "width": 4,
+    "value": [0, 0, 512, 768, 2560, 4096, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "rows": 1,
+    "cols": 34
+  },
+  {
+    "name": "CALIBRATION_CIM_CPD_SLOPE",
+    "width": 4,
+    "value": [0, 8388608, 4194304, 2097152, 524288, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    "rows": 1,
+    "cols": 33
+  },
+  {
+    "name": "CALIBRATION_CIM_RGBIR_CONFIG_LUT",
+    "width": 4,
+    "value": [0, 0, 1, 8192],
+    "rows": 1,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_CIM_RGBIR_IRREMOVE_LUT",
+    "width": 4,
+    "value": [256, 200, 256, 256, 235, 235, 250, 250, 1031936, 1031936, 1031936, 256, 0],
+    "rows": 1,
+    "cols": 13
+  },
+  {
+    "name": "CALIBRATION_CIM_RGBIR_BLENDING_LUT",
+    "width": 4,
+    "value": [786176, 921600, 256, 256],
+    "rows": 1,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_CIM_BLC_CONFIG_LUT",
+    "width": 4,
+    "value": [0, 0],
+    "rows": 1,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_CIM_BLC_R_LUT",
+    "width": 4,
+    "value": [0, 168, 32, 168, 64, 168, 96, 168],
+    "rows": 2,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_CIM_BLC_GR_LUT",
+    "width": 4,
+    "value": [0, 168, 32, 168, 64, 168, 96, 168],
+    "rows": 2,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_CIM_BLC_GB_LUT",
+    "width": 4,
+    "value": [0, 168, 32, 168, 64, 168, 96, 168],
+    "rows": 2,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_CIM_BLC_B_LUT",
+    "width": 4,
+    "value": [0, 168, 32, 168, 64, 168, 96, 168],
+    "rows": 2,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_CIM_BLC_IR_LUT",
+    "width": 4,
+    "value": [0, 168, 32, 168, 64, 168, 96, 168],
+    "rows": 2,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_CIM_DPC_CONFIG_LUT",
+    "width": 4,
+    "value": [0, 0, 330, 400, 2, 1048575, 12799, 12799, 10000, 25600, 204800, 65536],
+    "rows": 1,
+    "cols": 12
+  },
+  {
+    "name": "CALIBRATION_CIM_DPC_RANGE_THRESHOLD_LUT",
+    "width": 4,
+    "value": [23500, 94000, 20000, 50000, 15000, 258080],
+    "rows": 1,
+    "cols": 6
+  },
+  {
+    "name": "CALIBRATION_CIM_DPC_DIFF_THRESHOLD_LUT",
+    "width": 4,
+    "value": [21000, 2200, 18000, 2100, 2600, 700],
+    "rows": 1,
+    "cols": 6
+  },
+  {
+    "name": "CALIBRATION_YNR_CONFIG",
+    "width": 4,
+    "value": [1, 1],
+    "rows": 1,
+    "cols": 2
+  },
+  {
+    "name": "CALIBRATION_YNR_2DNR_Y_MATCH_DISTANCE_THRESHOLD",
+    "width": 4,
+    "value": [0, 15, 32, 15, 64, 15, 96, 15],
+    "rows": 2,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_YNR_2DNR_UV_MATCH_DISTANCE_THRESHOLD",
+    "width": 4,
+    "value": [0, 15, 32, 15, 64, 15, 96, 15],
+    "rows": 2,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_YNR_2DNR_Y_SIGMA_GAIN",
+    "width": 4,
+    "value": [0, 32, 64, 96],
+    "rows": 1,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_YNR_2DNR_Y_SIGMA_LUT",
+    "width": 4,
+    "value": [64, 64, 64, 64, 64, 64, 64, 64, 56, 40, 24, 16, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 64, 64, 64, 64, 64, 64, 64, 64, 56, 40, 24, 16, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 64, 64, 64, 64, 64, 64, 64, 64, 56, 40, 24, 16, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 64, 64, 64, 64, 64, 64, 64, 64, 56, 40, 24, 16, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8],
+    "rows": 4,
+    "cols": 32
+  },
+  {
+    "name": "CALIBRATION_YNR_2DNR_UV_SIGMA_GAIN",
+    "width": 4,
+    "value": [0, 32, 64, 96],
+    "rows": 1,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_YNR_2DNR_UV_SIGMA_LUT",
+    "width": 4,
+    "value": [255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255, 255],
+    "rows": 4,
+    "cols": 16
+  },
+  {
+    "name": "CALIBRATION_YNR_3DNR_PIX_BLK_CTRL",
+    "width": 4,
+    "value": [0, 0, 1, 10, 64, 10],
+    "rows": 1,
+    "cols": 6
+  },
+  {
+    "name": "CALIBRATION_YNR_3DNR_BLK_UV_CTRL",
+    "width": 4,
+    "value": [0, 0, 1, 10, 64, 10],
+    "rows": 1,
+    "cols": 6
+  },
+  {
+    "name": "CALIBRATION_YNR_3DNR_MD_MODE_CTRL",
+    "width": 4,
+    "value": [0, 0, 32, 1, 64, 2, 96, 3],
+    "rows": 2,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_YNR_3DNR_MD_PIX_STRENGTH_CTRL",
+    "width": 4,
+    "value": [0, 0, 32,0, 64, 0, 96, 0],
+    "rows": 2,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_YNR_3DNR_MD_BLK_STRENGTH_CTRL",
+    "width": 4,
+    "value": [0, 96, 32, 96, 64, 96, 96, 96],
+    "rows": 2,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_YNR_3DNR_BLK_BLEND_WT_CTRL",
+    "width": 4,
+    "value": [0, 128, 32, 128, 64, 128, 96, 128],
+    "rows": 2,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_YNR_3DNR_TNR_MR_THRD_L_CTRL",
+    "width": 4,
+    "value": [0, 16, 32, 16, 64, 16, 96, 16],
+    "rows": 2,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_YNR_3DNR_TNR_MR_THRD_H_CTRL",
+    "width": 4,
+    "value": [0, 255, 32, 255, 64, 255, 96, 255],
+    "rows": 2,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_YNR_3DNR_MOTION_MAP_GAIN",
+    "width": 4,
+    "value": [0, 32, 64, 96],
+    "rows": 1,
+    "cols": 4
+  },
+  {
+    "name": "CALIBRATION_YNR_3DNR_MOTION_MAP_IN_LUT",
+    "width": 4,
+    "value": [0, 2, 4, 6, 8, 0, 2, 4, 6, 8, 0, 2, 4, 6, 8, 0, 2, 4, 6, 8],
+    "rows": 4,
+    "cols": 5
+  },
+  {
+    "name": "CALIBRATION_YNR_3DNR_MOTION_MAP_OUT_LUT",
+    "width": 4,
+    "value": [0, 100, 160, 224, 255, 0, 100, 160, 224, 255, 0, 100, 160, 224, 255, 0, 100, 160, 224, 255],
+    "rows": 4,
+    "cols": 5
+  },
+  {
+    "name": "CALIBRATION_YNR_3DNR_FRAME_DEVIATION_LUT",
+    "width": 4,
+    "value": [3],
+    "rows": 1,
+    "cols": 1
+   }
+  ],
+  "target": "dynamic_calibrations"
+}

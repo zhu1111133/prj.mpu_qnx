@@ -1,0 +1,76 @@
+Build System Adds A Board Support
+***************************************
+
+J6X build system use ``make lunch`` and ``source envsetup.sh`` to initialize the compilation environment. If a new board needs to add its separate compilation config, you can refer to the existing config and then modify some of the points for adaptation.
+
+The following devices are currently available, with a common profile under ``common`` and a characteristic profile for that hardware type under ``j6``:
+
+.. code:: bash
+
+    .
+    └── device
+        ├── common
+        └── horizon
+            └── j6
+                ├── defconfig
+                ├── extqnx
+                ├── kconfigs
+                └── partition_config_files
+
+As an example, matrix is as follows:
+
+1. Add ``device/horizon/j6/defconfig/j6b_debug_defconfig``, it contains the definitions of many compilation macros, some of which are listed below:
+
+.. code:: bash
+
+	#
+	# project information configuration
+	#
+	export HORIZON=y
+	export J6B=y
+	export HR_TARGET_VENDOR="horizon"
+	export HR_TARGET_PROJECT="j6b"
+	export HR_CHIP_DIR="j6"
+	export HR_BASE_BOARD_TYPE="matrix"
+
+
+2. Modify ``device/horizon/j6/extqnx/extqnx.conf``, The file header and the added image loading options are listed below:
+
+.. code:: bash
+
+	## /boot/extqnx/extqnx.conf
+	##
+
+	default CHIP-BASE-kernel   #extqnx header file
+	menu title U-Boot menu
+	prompt 0
+	timeout 50
+	label j6b-evm-onebox-kernel
+	    kernel /ifs-hobot-j6b.bin
+	    fdt /hobot/hobot-j6b-evm-onebox.dtb
+
+where CHIP and BASE in the header of the extqnx file are determined by HR_TARGET_PROJECT and HR_BASE_BOARD_TYPE in the ``defconfig`` configuration file in the ``device/horizon/j6/defconfig/`` directory, respectively, or you can add HR_SUB_BOARD_TYPE to modify the BASE
+
+
+3. The ``device/horizon/j6/kconfigs/`` directory contains Kconfig information, which is read when ``making menuconfig``, similar to the kernel's kconfig, for dynamic configuration, and the corresponding ``device/horizon/j6/defconfig/`` directory contains the static default configuration. The corresponding ``device/horizon/j6/defconfig/`` is the static default configuration:
+
+.. code:: bash
+
+	kconfigs/
+        ├── board_Kconfig
+        ├── hardware_Kconfig
+        ├── out_dir_Kconfig
+        ├── package_Kconfig
+        ├── package_Kconfig.qnx
+        ├── partition_Kconfig
+        ├── project_Kconfig
+        ├── sample_Kconfig
+        ├── sample_Kconfig.qnx
+        ├── src_dir_Kconfig
+        └── toolchain_Kconfig
+
+
+
+4. Modify the device's corresponding ``gpt.json``, located in the ``$TOPDIR/device/horizon/j6/partition_config_files/`` directory, and go through the key within the json to find the specific configurations under the sub_config that determines the partition table assignments, refer to the :ref:`modification partition tables`.
+
+5. Modify ``hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh`` to add or remove partitions that need to be changed.

@@ -1,0 +1,213 @@
+Camera Topic: Startup with Faults
+==================================================================
+
+Overview
+--------------
+
+J6 supports scenarios where, if some modules are damaged, the system can still boot normally after a cold start, allowing other modules to function correctly. This includes enabling degraded driver-assistance functions, ensuring that the vehicle's domain controller remains operational even if some modules fail. This feature is particularly important for commercial and logistics vehicles, where a minor camera fault during a trip should not completely disable the driver-assistance features, allowing for repairs to be delayed until after the logistics task is completed.
+
+
+Software Solution
+----------------------
+
+Keep the existing call logic and make slight modifications to the internal error handling:
+
+- The `init` is still only called once, configuring all channels, but with an added `partial_enable` mode and configurations.
+
+- Perform appropriate error handling within the sensor library:
+
+	- When configuring SerDes within the sensor library, if a failure occurs on one channel, the system should not exit but skip the failed SerDes and continue with other configurations.
+
+	- If sensor (and the corresponding SerDes) configuration fails, it should return a failure.
+
+- The camera library handles sensor `init` processing by marking failures as "bad" but continues executing and returns a summary at the end:
+
+	- If all channels fail, it returns a failure.
+
+	- If some channels succeed, it returns a partial success (i.e., partial failure) along with `good_mask` information, which is a customized error return value.
+
+- The application must handle the return value of `hb_cam_init()`:
+
+	- If successful, it runs as usual.
+
+	- If it fails, it must check if it is a partial success.
+
+	- In the case of partial success, it records this, starts and uses only the channels marked by `good_mask` and continues running.
+
+User's Guide
+----------------------
+
+Configurations and Descriptions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+A new `partial_enable` setting has been added to control the camera's faulty startup feature:
+::
+
+	{
+		"global":{
+			...
+			"partial_enable":1,
+			...
+		}
+	}
+
+Changes to External Interfaces
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The `hb_cam_init` has been updated to return a `good_mask` value of >0 when partially successful, indicating the mask of successful pipelines:
+
+- A value of 0 indicates success.
+
+- A value less than 0 indicates failure.
+
+- **A value greater than 0 indicates partial success, provided the `partial_enable` configuration is set to 1 and the faulty startup feature is enabled.**
+
+Sample Code Snippet
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1. Recognize the port of the camera with initialization failure.
+::
+
+	...
+        ret = hb_cam_init(cam_index, cam_cfg_file);
+        if (ret == 0) {
+                good_mask = pipe_mask;
+        } else if (ret < 0) {
+                good_mask = 0;
+        } else {
+                good_mask = ret;
+        }
+        printf("good_mask %x\n", good_mask);
+        ASSERT_EQ(hb_vio_init(vio_cfg_file), 0);
+
+        for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+                printf("hb_cam_start p %d, BIT(id) %x good_mask %x\n", id, BIT(id), good_mask);
+                if (((pipe_mask >> id) & 0x0001) == 0 || !(BIT(id) & good_mask))
+                        continue;
+                printf("pipe_mask 0x%x, id %d\n", pipe_mask, id);
+                ASSERT_EQ(hb_vio_start_pipeline(id), 0);
+                if (BIT(id) & good_mask) {
+                        ASSERT_EQ(hb_cam_start(id), 0);
+                }
+        }
+        cam_reset_retry(good_mask ^ pipe_mask);
+        ...
+        bad_mask = cam_stop_retry(bad_mask);
+        good_mask = pipe_mask ^ bad_mask;
+        printf("updated loop %d good_mask 0x%x\n", loop, good_mask);
+        ...
+
+2.(Optional) Reset the faulty camera using hb_cam_reset(port) function.
+::
+
+	...
+	void *cam_reset_thread(void *arg)
+	{
+		int32_t ret = -1, i, ms, status = 0;
+		uint32_t port = (int32_t)arg;
+
+		ms = 5000;
+		while(g_cam_reset_run && (status == 0)) {
+			vio_gtest_info("thread id %lu port %d sleep %dms ...\n", pthread_self(), port, ms);
+			usleep(ms*1000);
+			ret = hb_cam_reset(port);
+			if (ret == 0) {
+				ret = hb_cam_start(port);
+				if (ret == 0) {
+					status = (1U << port);
+				}
+			}
+		}
+		pthread_exit((void *)status);
+	}
+
+	int cam_reset_retry(uint32_t bad_mask)
+	{
+		int32_t ret, i;
+
+		vio_gtest_info("%s bad_mask %x \n", __FUNCTION__, bad_mask);
+		g_cam_reset_run = 1;
+		for (i = 0; i < HB_VIO_PIPELINE_MAX; i++) {
+			if (bad_mask & (1u << i)) {
+				vio_gtest_info("i %d bad_mask %x \n", i, bad_mask);
+				ret = pthread_create(&g_cam_retry_tid[i], NULL, cam_reset_thread, (void *)i); /*PRQA S ALL*/
+				if (ret != 0) {
+					printf("pthread_create failed ret %d\n", ret);
+					exit(1);
+				}
+			}
+		}
+		vio_gtest_info("%s %d\n", __FUNCTION__, __LINE__);
+		return ret;
+	}
+
+	int cam_stop_retry(uint32_t bad_mask)
+	{
+		int32_t ret, umask = 0, i;
+		void *good_mask = NULL;
+
+		g_cam_reset_run = 0;
+		for (i = 0; i < HB_VIO_PIPELINE_MAX; i++) {
+			if (g_cam_retry_tid[i]) {
+				pthread_join(g_cam_retry_tid[i], &good_mask);
+				umask |= (uint32_t)good_mask;
+				vio_gtest_info("%s %d bad_mask 0x%x\n", __FUNCTION__, __LINE__, (uint32_t)good_mask);
+			}
+		}
+		bad_mask &= (~umask);
+		vio_gtest_info("%s %d umask 0x%x\n", __FUNCTION__, __LINE__, bad_mask);
+		return bad_mask;
+	}
+	...
+
+Supported Combinations
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Old Version (using sensor configurations without `std` suffix, only for reference, not recommended)
+
+The following lists the combinations of deserializers and sensor modules, marked as Y for supported and N for unsupported:
+
+
+=============== ============ ============ ============
+Sensor Module   Deserializer
+\           	MAX96712     MAX96724     MAX9296
+AR0820      	Y            Y            Y
+AR0233      	Y            Y            Y
+OVX3C       	Y            Y            Y
+OVX8B       	Y            Y            Y
+ISX031      	Y            Y            N
+=============== ============ ============ ============
+
+- New Version (using sensor configurations with `std` suffix)
+
+Support, RAW modules AR0820/AR0233/OVX3C/OVX8B and YUV modules ISX031/DMS:OV2311, connecting to MAX96712/MAX96724/MAX9296.
+
+Changes to New Module Supports
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Old Version (using sensor configurations without `std` suffix, only for reference, not recommended)
+
+  |image1|
+
+  When initializing deserializers in the sensor library, skip the IIC devices that fail during IIC writing and record the corresponding deserializer link, ultimately disabling that link.
+
+- New Version (modifications in the deserializer driver with sensor configurations using `std` suffix):
+  |image2|
+
+  For example, in the deserializer MAX96712, the `max96712_link_enable` is added. If the link lock check fails, restore the operation that the link enabled register to its previous value.
+
+Test Methods
+----------------------
+1. Recognize the port of the camera with initialization failure.
+
+  Assume a 4-channel OVX3C configuration JSON with `partial_enable` enabled, but only the first 3 channels are connected. The expected result is that the 3 channels of X3C operate normally, with `good_mask` showing 0x7, indicating that `hb_cam_init` successfully initialized these 3 channels.
+
+2. Perform an hb_cam_reset(port) recovery on the faulty camera.
+
+  Add a reset (recovery) mechanism to the above faulty startup case, then connect the 1 channel of X3C after the system starts running to see if it can resume streaming.
+
+
+.. |image0| image:: media_en/image110.png
+
+.. |image1| image:: media_en/image111.png
+
+.. |image2| image:: media_en/image112.png

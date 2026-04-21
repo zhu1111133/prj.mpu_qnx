@@ -1,0 +1,15 @@
+# HOBOT ispj6 configuration
+
+config HOBOT_ISP_J6
+       tristate "HOBOT ISP J5 driver support"
+       help
+         If you have an isp j5 devices
+         say Y or M here, otherwise say N.
+
+config HOBOT_ISP_STL_J6
+        tristate "Horizon J5 ISP STL support"
+        depends on HOBOT_J5_STL
+        default n
+        help
+         If you say yes here, you get support for the J5 SoC
+         isp(include isp hw0/1) selftest.

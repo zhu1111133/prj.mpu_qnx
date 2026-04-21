@@ -1,0 +1,13 @@
+.. generated toc file
+
+Icu User Manual
+================
+
+.. toctree::
+   :caption: Contents:
+
+   ./mcu_mcallcdd_icu_0_introduction_en.rst
+   ./mcu_mcallcdd_icu_1_overview_en.rst
+   ./mcu_mcallcdd_icu_2_configuration_en.rst
+   ./mcu_mcallcdd_icu_3_api_en.rst
+   ./mcu_mcallcdd_icu_4_integration_en.rst

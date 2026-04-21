@@ -1,0 +1,724 @@
+Can Transfer Sample
+=========================================================================================================
+
+Overview
+--------------------------------------------------
+
+Software Architecture Description
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+- The CAN controller located in the MCU domain of the J6X chip is responsible for the transmission and reception of CAN data related to radar, chassis, and vehicle body. Since perception and other applications are located in the Acore, some CAN data needs to be forwarded to the Acore via the IPC (inter-processor communication) mechanism.
+
+- To ensure reliable transmission, the forwarding mechanism must implement data correctness verification, packet loss detection, and transmission timeout detection. In addition, it is necessary to avoid performance issues such as high CPU usage on the MCU caused by frequent forwarding of small data blocks, which can degrade the MCU's real-time performance.
+
+
+Core Process of the J6X CAN Forwarding Solution:
+
+- First, the CAN2IPC module on the MCU side maps CAN channels to corresponding IPC channels. Then, on the Acore side, the CANHAL module remaps the IPC channels to virtual CAN device channels. Finally, users can obtain data from the virtual CAN devices via the APIs provided by CANHAL. The CAN2IPC module serves the MCU side, while the CANHAL module is a dynamic library provided on the Acore side for application use.
+
+- The CAN2IPC module periodically collects CAN data on the MCU side, packages it according to a specified transmission protocol, and forwards it to Acore through IPC.
+
+- The CANHAL module receives IPC data from the MCU side, parses it according to the specified transmission protocol, and allows application software to access the original CAN frames via APIs.
+
+CAN Data Passthrough Architecture Between Acore and MCU
+
+.. image:: ./media_en/can_sample/framework.jpg
+   :align: center
+   :alt: 
+
+The data flow is shown in the diagram above:
+
+- Peripheral data from radar, chassis, and other devices is received by the MCU domain CAN driver via the CAN PHY and controller. The CAN driver reports the data and caches it in the hobot CANIF module.
+- The CAN2IPC Service periodically retrieves CAN frames from the CANIF module, packages them according to the reliable transmission protocol, and forwards them to Acore via the IPC mechanism.
+- The CANHAL module receives IPC data from the MCU side, parses it according to the specified transmission protocol, and the Acore application retrieves the CAN frames via the APIs provided by the CANHAL library.
+
+Solution Feature Description:
+
+- Supports data passthrough correctness verification.
+- Supports data passthrough packet loss detection.
+- Supports transmission timeout detection. When forwarding data via CAN2IPC on the MCU side, the data packet is stamped with the MCU-side timestamp. Upon receiving the data, Acore CANHAL reads the Acore timestamp, and a timeout alarm is triggered if the transmission exceeds the allowed duration. Note that time synchronization must be completed in advance between the MCU RTC and Acore network card phc0.
+- Supports parallel transmission of multiple CAN channels. Data from multiple CAN controllers on the MCU side can be forwarded to Acore simultaneously, and the Acore application can read CAN data from different channel numbers via CANHAL.
+- Since the CANHAL underlying layer transmits data through IPC, and IPC currently does not support multiple processes or threads reading from or writing to the same channel, this feature is not supported by CANHAL.
+
+
+The passthrough protocol is shown below:
+
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|    Filed     |  Len(Byte) |                                           Introduction                                                    | 
++==============+============+===========================================================================================================+
+|  startFlag0  |     1      | 0xa5                                                                                                      |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|  startFlag1  |     1      | 0x3c                                                                                                      |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|  startFlag2  |     1      | 0x96                                                                                                      |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|  startFlag3  |     1      | 0x5a                                                                                                      |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|  startFlag4  |     1      | 0xa5                                                                                                      |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|  frameType   |     1      | can=0, canfd=1, can/canfd=3                                                                               |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|   reserved   |     1      | Reserved                                                                                                  |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|   reserved   |     1      | Reserved                                                                                                  |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|              |            | Msg data length in byte. Use Big Endian                                                                   |
+|    length    |     2      |                                                                                                           |
+|              |            | Eg: length = 0x1234, byte[0]=0x12,byte[1]=0x34                                                            |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|     data     |     N      | can/canfd data.                                                                                           |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|              |            | range: from startFlag0 to data filed. Use Big Endian                                                      |
+|      crc     |     2      |                                                                                                           |
+|              |            | Eg: crc= 0x1234, byte[0]=0x12,byte[1]=0x34                                                                |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|   endFlag0   |     1      | '\\n'                                                                                                     |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|   endFlag1   |     1      | '\\n'                                                                                                     |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|   endFlag2   |     1      | '\\n'                                                                                                     |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|   endFlag3   |     1      | '\\n'                                                                                                     |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+
+
+Each passthrough operation is based on packets, with each packet containing multiple CAN frames. To ensure reliable transmission, the packet transmission protocol is shown in the table above.
+
+- The startFlag0 to startFlag4 serve as fixed packet header delimiters, while the endFlag0 to endFlag4 fields are fixed packet tail delimiters.
+
+- The frameType field represents the type of CAN frame transmitted from the MCU side. It can be CAN, CANFD, or a hybrid of both. The specific type is determined by the CAN2IPC on the MCU side.
+
+- The count field is a rolling counter that increments by 1 for each transmitted packet. Upon reaching the maximum value of 255, it resets to 0 and continues counting.
+
+- The length field indicates the length of the CAN data, and the crc field is used for data correctness verification of all preceding fields. The data area contains multiple CAN frames, with the CAN frame format as shown below.
+
+
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|     Filed    |  Len(Byte) |                                          Introduction                                                     | 
++==============+============+===========================================================================================================+
+|              |            | unit: ms                                                                                                  |
+|  time_stamp  |     8      |                                                                                                           |
+|              |            | use Big Endian                                                                                            |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|              |            | frame ID                                                                                                  |
+|      id      |     4      |                                                                                                           |
+|              |            | Use Big Endian                                                                                            |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|    count     |     1      | count from 0-255                                                                                          |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|              |            | CanIdFormat type:                                                                                         |
+|              |            |                                                                                                           |
+|              |            | CAN_STANDARD=0                                                                                            |
+|              |            |                                                                                                           |
+|              |     1      | CAN_FD_STANDARD=1                                                                                         |
+|  frameType   |            |                                                                                                           |
+|              |            | CAN_EXTENDED=2                                                                                            |
+|              |            |                                                                                                           |
+|              |            | CAN_FD_EXTENDED=3                                                                                         |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|    channel   |     1      | can controller channel                                                                                    |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|    length    |     1      | can frame length                                                                                          |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+|     data     |     N      | can data. No more than 64 byte.                                                                           |
++--------------+------------+-----------------------------------------------------------------------------------------------------------+
+
+- In the table above, the time_stamp field represents the timestamp tagged to the CAN frame on the MCU side, and the id field represents the CAN frame ID.
+
+- The count field is the rolling counter for all CAN frames in the packet, used for frame loss detection. The frameType indicates the type of CAN frame. The channel field indicates which CAN controller the CAN frame comes from.
+
+- The length field represents the data length of the CAN frame, and the data area contains the CAN frame data.
+
+Since the core modules for CAN forwarding are the CANHAL module on the Acore side and the CAN2IPC module on the MCU side, the following sections will provide a detailed description of these two modules.
+
+
+Code Location and Directory Structure
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+CAN2IPC Source Code Location on MCU Side: mcu/Service/HouseKeeping/can_ipc/src/hb_CAN2IPC.c
+
+- In the source code, the hb_CAN2IPC_MainFunction function is called periodically by the OS. It internally calls the hb_CAN2IPC_Proc function to forward data from the specified CAN controller to Acore via IPC.
+
+- The three input parameters in the hb_CAN2IPC_Proc function are: the CAN controller, the IPC instance, and the virtual channel under the IPC-specified instance.
+
+The following sample code forwards CAN4 and CAN5 to Acore through channel 4 of IPC intance0 and channel 6 of intance0, respectively.
+
+.. code:: shell
+
+        void hb_CAN2IPC_MainFunction(void) {
+                hb_CAN2IPC_Proc(CanController_4, IpcConf_IpcInstance_IpcInstance_0, IpcConf_IpcInstance_0_IpcChannel_4);
+                hb_CAN2IPC_Proc(CanController_6, IpcConf_IpcInstance_IpcInstance_0, IpcConf_IpcInstance_0_IpcChannel_6);
+        }
+
+For Acore canhal usage, refer to the sample source code directory: test/samples/platform_samples/source/S83_Sample/S83E02_Communication/canhal_sample
+
+The directory structure of the sample is as follows:
+
+.. code:: shell
+
+        .
+        ├── aarch64
+        │   ├── le
+        │   │   └── Makefile
+        │   └── Makefile
+        ├── canhal_get.use
+        ├── common.mk
+        ├── extra.mk
+        ├── Kconfig
+        ├── Makefile
+        ├── Makefile.in
+        ├── Makefile.lnx
+        ├── Makefile.qnx
+        └── src
+            ├── canhal_get.c
+            ├── etc
+            │   ├── chassis_test
+            │   │   └── config
+            │   │       ├── channels.json
+            │   │       ├── ipcf_channel.json
+            │   │       └── nodes.json
+            │   └── radar_test
+            │       └── config
+            │           ├── channels.json
+            │           ├── ipcf_channel.json
+            │           └── nodes.json
+            └── Makefile
+
+Note that the etc directory contains JSON configuration files, and by default, there are JSON configuration files for chassis and radar CAN access. The JSON configuration mainly includes three files: node.json, ipcf_channel.json, and channels.json. Currently, to support multiple processes, each process will look for these three configuration files in the config directory under the current path.
+
+node.json is responsible for creating virtual CAN device nodes for CANHAL API access. Key configuration options include:
+
+- The channel_id specifies which node in the ipcf configuration file ipcf_channel.json the virtual CAN device retrieves data from.
+
+- The target field indicates the name of the virtual CAN device node, which CANHAL API uses to access the specified node.
+
+- The enable field indicates whether this node is enabled.
+
+.. code:: shell
+
+        {
+          "nodes" : [
+            {
+              "id" : 0,
+              "enable" : true,
+              "mode_comment" : "value_table: R, W, RW",
+              "mode" : "R",
+              "target" : "chassis",
+              "io_channel" : {
+              "device_type_comment" : "value_table: can, eth, ipcf, spi",
+              "device_type" : "ipcf",
+              "channel_id" : 0
+              },
+              "raw_protocol" : "built_1.0"
+           },
+           {
+              "id" : 1,
+              "enable" : false,
+              "mode_comment" : "value_table: R, W, RW",
+              "mode" : "R",
+              "target" : "radar",
+              "io_channel" : {
+              "device_type_comment" : "value_table: can, eth, ipcf, spi",
+              "device_type" : "ipcf",
+              "channel_id" : 1
+              },
+              "raw_protocol" : "built_1.0"
+           }
+         ]
+        }
+
+The ipcf_channel.json maps the IPC nodes used in node.json to specific instances and channels.
+
+.. code:: shell
+
+        {
+          "enable" : true,
+           "libipcf_path" : "/usr/hobot/lib/libhbipcfhal.so.1",
+          "channels" : [
+            {
+              "id" : 0,
+              "channel" : {
+              "name" : "chassis",
+              "instance": 0,
+              "channel": 4,
+              "fifo_size": 64000,
+              "fifo_type": 0,
+              "pkg_size_max": 4096,
+              "dev_path":"/dev/ipcdrv",
+              "dev_name":"ipcdrv",
+              "recv_timeout" : 4000
+              }
+            },
+            {
+              "id" : 1,
+              "channel" : {
+              "name" : "radar",
+              "instance": 0,
+              "channel": 6,
+              "fifo_size": 64000,
+              "fifo_type": 0,
+              "pkg_size_max": 4096,
+              "dev_path":"/dev/ipcdrv",
+              "dev_name":"ipcdrv",
+              "recv_timeout" : 4000
+              }
+            }
+          ]
+        }
+
+The channels.json specifies the ipcf configuration file, and users generally do not need to modify it.
+
+.. code:: shell
+
+        {
+          "io_channels" : {
+          "ipcf" : "./config/ipcf_channel.json"
+          }
+        }
+
+API description
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+Basic features of the CanHal API:
+
+- Supports multi-channel parallel transmission. CanHal determines from which CAN channel to get data via the target parameter.
+
+- Supports multiple processes. Each process can read CAN data from different channels. However, multiple processes or threads reading data from the same CAN channel are not supported.
+
+- Supports obtaining CAN frame data by passing in the target parameter (core function).
+
+- Supports obtaining raw data by passing in the target parameter (debugging function, currently not enabled).
+
+- Supports sending raw data by passing in the target parameter (debugging function, currently not enabled).
+
+- Supports sending CAN frame data by passing in the target parameter (debugging function, currently not enabled).
+
+- Supports CAN/CANFD type data.
+
+- Since the forwarded data comes from the MCU side, the Acore CanHal must work together with the MCU-side firmware. The MCU firmware configures which CAN channels to forward and the forwarding period, and so on.
+
+The pseudocode for Acore applications to obtain MCU-side CAN frames through CanHal is as follows:
+
+.. code:: shell
+
+        int main(int argc, char *argv[])
+        {
+            canInit();
+            while(Is_running)
+            {
+                struct canframe *frame = malloc(MAX_RX_BUF_SIZE);
+                canRecvMsgFrame(target, frame, &pack);
+                printf("*********************************************\n");
+                printf("[%s] [pack]length: %d soc_ts: %ld mcu_ts: %ld\n", target, pack.data_num, pack.soc_ts, pack.mcu_ts);
+                struct canframe *frame_1 = frame;
+                for (int frame = 0; frame < pack.data_num; frame++)
+                {
+                    /*Echo received data info*/
+                    printf("[canhal_get] [%s] [canframe] canid is 0x%08x timestamp is 0x%lx data is:\n",\
+                            target, frame_1->canid,frame_1->time_stamp);
+                    for(int byte = 0; byte < frame_1->len; byte++){
+                        printf(" 0x%x ",frame_1->data[byte]);
+                    }
+                    printf("\n");
+                    frame_1++;
+                }
+                free(frame);
+            }
+            canDeInit();
+            return 0;
+        }
+
+- First, call canInit() to complete initialization. Then call canRecvMsgFrame() to obtain a packet of CAN data from the specified channel. The target parameter is the channel name configured in the JSON file.
+
+- Among them, the pack information contains the information of this packet of data, including the number of CAN frames, the MCU-side timestamp, and the Acore-side monotonic timestamp.
+
+- CanHal parses CAN frames from this packet of IPC data, and users read all CAN frames through the frame pointer.
+
+- Finally, call canDeInit() to release resources.
+
+The specific descriptions of each CanHal API are as follows:
+
+canInit
+"""""""""""""""""
+
+[Function declaration]
+
+int canInit();
+
+[Parameter description]
+
+- N/A
+
+[Return value]
+
+- 0: Success
+
+- Non-zero: Failure, returns error code
+
+..
+
+[Function description]
+
+Initialization of the task, allocation of related resources
+
+[Sample code]
+
+.. code:: c
+
+   ret = canInit();
+   if (ret < 0)
+   {
+      printf("INIT ERROR!\n");
+      return ret;
+   }
+
+canDeInit
+"""""""""""""""""
+
+[Function declaration]
+
+void canDeInit();
+
+[Parameter description]
+
+- [IN] N/A
+
+..
+
+[Return value]
+
+- N/A
+
+..
+
+[Function description]
+
+Function de-initialization, releasing related resources
+
+[Sample code]
+
+.. code:: c
+      
+   ret = canInit();
+   if (ret < 0)
+   {
+      printf("INIT ERROR!\n");
+      return ret;
+   }
+   canDeInit();
+
+canRecvMsgRaw
+"""""""""""""""""
+
+[Function declaration]
+
+int canRecvMsgRaw(const char \*target, uint8_t \*rx_buf, struct pack_info \*pack);
+
+[Parameter description]
+
+- [IN] target: Target node
+
+- [OUT] rx_buf: Pointer to receive data
+
+- [OUT] pack: Pointer to packet information
+
+..
+
+[Return value]
+
+- 0: Success
+
+- Non-zero: Failure, returns error code
+
+[Function description]
+
+Receive raw data (debugging function, currently not enabled)
+
+[Sample code]
+
+.. code:: c
+      
+   strcpy(target, argv[1]);
+   canRecvMsgRaw(target, rx_buf, &pack);
+
+canSendMsgRaw
+"""""""""""""""""
+
+[Function declaration]
+
+int canSendMsgRaw(const char \*target, uint8_t \*tx_buf, struct pack_info \*pack);
+
+[Parameter description]
+
+- [IN] target: Target node
+
+- [IN] tx_buf: Pointer to data to send
+
+- [IN] pack: Pointer to packet information
+
+..
+
+[Return value]
+
+- 0 or positive number: Amount of data sent successfully
+
+- Negative number: Failure
+
+..
+
+[Function description]
+
+Send raw data (debugging function, currently not enabled)
+
+[Sample code]
+
+.. code:: c
+      
+   strcpy(target, argv[1]);
+   canSendMsgRaw(target, rx_buf, &pack);
+
+canRecvMsgFrame
+"""""""""""""""""
+
+[Function declaration]
+
+int canRecvMsgFrame(const char \*target, struct canframe \*frame, struct pack_info \*pack);
+
+[Parameter description]
+
+- [IN] target: Target node
+
+- [OUT] frame: CAN frame address
+
+- [OUT] pack: Pointer to packet information
+
+..
+
+[Return value]
+
+- 0: Success
+
+- Non-zero: Failure, returns error code
+
+[Function description]
+
+Receive CAN frame data
+
+[Sample code]
+
+.. code:: c
+      
+   strcpy(target, argv[1]);
+   canRecvMsgFrame(target, frame, &pack);
+
+canSendMsgFrame
+"""""""""""""""""
+
+[Function declaration]
+
+int canSendMsgFrame(const char \*target, struct canframe \*frame, struct pack_info \*pack);
+
+[Parameter description]
+
+- [IN] target: Target node
+
+- [IN] tx_buf: Pointer to data to send
+
+- [IN] pack: Pointer to packet information
+
+..
+
+[Return value]
+
+- 0 or positive number: Amount of data sent successfully
+
+- Negative number: Failure
+
+..
+
+[Function description]
+
+Send CAN frame data (debugging function, currently not enabled)
+
+[Sample code]
+
+.. code:: c
+      
+   strcpy(target, argv[1]);
+   canSendMsgFrame(target, tx_buf, &pack);
+
+.. _CanHal_Error_code:
+
+CanHal API Error code
+"""""""""""""""""""""""""
+
+.. code:: c
+
+         ERROR_CODE_UNKNOWN = -1,                     /* unknow error                */
+         ERROR_CODE_SUCCESS = 0,                      /* no error                    */
+         ERROR_CODE_CONFIG_FILE_INVALID = -100,       /* config file invalid         */
+         ERROR_CODE_CONFIG_FILE_NOT_EXIST = -101,     /* config file not exist       */
+         ERROR_CODE_TARGET_NOT_EXIST = -200,          /* target name not exist       */
+         ERROR_CODE_IO_CHANNEL_INVALID_ID = -201,     /* io channel invalid          */
+         ERROR_CODE_IO_CHANNEL_NOT_EXIST = -202,      /* io channel not exist        */
+         ERROR_CODE_IO_CHANNEL_CONFIG_INVALID = -203, /* io channel config invalid   */
+         ERROR_CODE_IO_CHANNEL_NOT_INITED = -204,     /* io channel not inited       */
+         ERROR_CODE_IO_CHANNEL_INITED_ALREDY = -205,  /* io channel inited already   */
+         ERROR_CODE_IO_CHANNEL_INIT_FAILED = -206,    /* io channel init failed      */
+         ERROR_CODE_INIT_HAL_GROUP_FAILED = -301,     /* init hal group failed       */
+         ERROR_CODE_CONFIG_HAL_GROUP_FAILED = -302,   /* config hal group failed     */
+         ERROR_CODE_DEV_BSP_API_FAILED = -303,        /* dev bsp api failed          */
+         ERROR_CODE_DEV_NO_CHANNEL_CONFIG = -304,     /* no dev channel config       */
+         ERROR_CODE_DEV_CONFIG_NO_GROUP = -305,       /* dev config need group       */
+         ERROR_CODE_DEV_CONFIG_NO_MSGS = -306,        /* dev config need msgs        */
+         ERROR_CODE_DEV_CONFIG_NO_FILTERS = -307,     /* dev config need filters     */
+         ERROR_CODE_DEV_INITED_ALREADY = -308,        /* dev inited already          */
+         ERROR_CODE_DEV_NOT_INITED = -309,            /* dev not inited              */
+         ERROR_CODE_DEV_RECONNECT = -310,             /* dev reconnected             */
+         ERROR_CODE_BASIC_COM_LOAD_DEV_FAILED = -311, /* basic com load dev failed   */
+         ERROR_CODE_SEND_INVALID_PTR = -400,          /* send invalid pointer        */
+         ERROR_CODE_SEND_BUFFER_OVERFLOW = -401,      /* send buffer overflow        */
+         ERROR_CODE_PROTO_INVALID = -402,             /* proto invalid               */
+         ERROR_CODE_PROTO_NOT_SUPPORT = -403,         /* proto not support           */
+         ERROR_CODE_CACHE_INVALID = -404,             /* cache invalid               */
+         ERROR_CODE_CHECKSUM_ABNORMAL = -405,         /* checksum abnormal           */
+         ERROR_CODE_SEQUENCE_ABNORMAL = -406,         /* sequence abnormal           */
+         ERROR_CODE_CACHE_TOO_SMALL = -407            /* cache too small             */
+         ERROR_CODE_LATENCY_TOO_LARGE = -408,         /* transfer latency too large  */
+         ERROR_CODE_CRC_ERROR = -409                  /* checksum error*/
+
+
+API Flow Description
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+The pseudocode for the process of Acore application retrieving CAN frames from the MCU side via CANHAL is as follows:
+
+.. code:: shell
+
+        int main(int argc, char *argv[])
+        {
+            canInit();
+            while(Is_running)
+            {
+                struct canframe *frame = malloc(MAX_RX_BUF_SIZE);
+                canRecvMsgFrame(target, frame, &pack);
+                printf("*********************************************\n");
+                printf("[%s] [pack]length: %d soc_ts: %ld mcu_ts: %ld\n", target, pack.data_num, pack.soc_ts, pack.mcu_ts);
+                struct canframe *frame_1 = frame;
+                for (int frame = 0; frame < pack.data_num; frame++)
+                {
+                    /*Echo received data info*/
+                    printf("[canhal_get] [%s] [canframe] canid is 0x%08x timestamp is 0x%lx data is:\n",\
+                            target, frame_1->canid,frame_1->time_stamp);
+                    for(int byte = 0; byte < frame_1->len; byte++){
+                        printf(" 0x%x ",frame_1->data[byte]);
+                    }
+                    printf("\n");
+                    frame_1++;
+                }
+                free(frame);
+            }
+            canDeInit();
+            return 0;
+        }
+
+- First, execute canInit() to complete the initialization, and then call canRecvMsgFrame() to retrieve the current packet of CAN data transmitted from the specified channel, where the target parameter corresponds to the channel configured in the JSON file.
+
+- The pack information contains the data about the packet, including the number of CAN frames, the timestamp on the MCU side, and the Monotonic timestamp on the Acore side.
+
+- CANHAL parses the CAN frames from the IPC data packet, and the user can read all the CAN frames through the frame pointer.
+
+- Finally, execute canDeInit() to release the resources.
+
+
+Compilation
+----------------------------------------------------
+
+Compilation Environment
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+The compilation environment for this sample uses the build tools from the SDK. Please refer to: :doc:`Build Environment Setup <../../j6_sysdev/build/j6_sysdev_build_qnx_en>`.
+
+Compilation Instructions
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+To compile the Acore CANHAL sample program separately, execute the following command:
+
+.. code:: shell
+
+        make lunch
+        source envsetup.sh
+        bdm canhal_sample
+
+
+Running Instructions
+-------------------------------------------------------
+
+Supported Platforms
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+J6B Evm
+
+Board-side Deployment and Configuration
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+The following preparations are required:
+
+- Ensure that the MCU firmware includes the CAN2IPC service, and that the Autosar MCAL CAN driver EB configuration and deployment are completed.
+
+- Connect the MCU's CAN4 and CAN5 to the chassis and radar, respectively (Alternatively, you can use tools like tsmaster or canoe to provide fillback data).
+
+Running Guide
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+Running Method
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+Enter the console on Acore and perform the following operations.
+
+Obtain chassis data:
+
+.. code:: shell
+
+        cd /app/sample/S83_Sample/S83E02_Communication/canhal_sample/chassis_test
+        /app/sample/S83_Sample/S83E02_Communication/canhal_sample/chassis_test/canhal_get chassis
+
+Obtain radar data:
+
+.. code:: shell
+
+        cd /app/sample/S83_Sample/S83E02_Communication/canhal_sample/radar_test
+        /app/sample/S83_Sample/S83E02_Communication/canhal_sample/radar_test/canhal_get radar
+
+Running Result Description
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+.. code:: shell
+
+   *********************************************
+   [chassis] [pack]length: 5 soc_ts: 3191901 mcu_ts: 3210587
+   [canhal_get] [chassis] [canframe] canid is 0x00000123 timestamp is 0x30fd5b data is:
+   0x1  0x2  0x3  0x4  0x5  0x6  0x7  0x8
+   [canhal_get] [chassis] [canframe] canid is 0x00000123 timestamp is 0x30fd5b data is:
+   0x1  0x2  0x3  0x4  0x5  0x6  0x7  0x8
+   [canhal_get] [chassis] [canframe] canid is 0x00000123 timestamp is 0x30fd5b data is:
+   0x1  0x2  0x3  0x4  0x5  0x6  0x7  0x8
+   [canhal_get] [chassis] [canframe] canid is 0x00000123 timestamp is 0x30fd5b data is:
+   0x1  0x2  0x3  0x4  0x5  0x6  0x7  0x8
+   [canhal_get] [chassis] [canframe] canid is 0x00000123 timestamp is 0x30fd5b data is:
+   0x1  0x2  0x3  0x4  0x5  0x6  0x7  0x8
+
+The above printout shows multiple CAN frames obtained from a single IPC transmission packet. In the pack, the length field indicates the number of CAN frames, the soc_ts field is the Monotonic time, and the mcu_ts is the timestamp stamped on the MCU side for the CAN frame.
+
+
+Notes
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+
+- How to configure the forwarding cycle? A forwarding cycle that is too short will result in excessive MCU CPU overhead, while a cycle that is too long will reduce real-time performance. Users need to decide the forwarding cycle based on business needs. The period of the OS-scheduled hb_CAN2IPC_MainFunction API in the CAN2IPC module corresponds to the forwarding cycle.
+
+- How does the transmission timeout detection mechanism work? After time synchronization is completed, CAN frames on the MCU side are stamped with the MCU-domain timestamp ts1. When the message is forwarded to Acore, CANHAL obtains the network card phc0 timestamp ts2. If the difference between ts1 and ts2 exceeds the threshold (default is 28 ms), an "Exceed max delay!" alarm is triggered.
+
+- Does it support multiple processes? It supports multiple processes or threads to read data from different channels, but it does not support multiple processes or threads reading data from the same channel.
+
+- Where should the Acore JSON configuration files be placed? Currently, processes that integrate the CANHAL dynamic library will look for three configuration files: channels.json, ipcf_channel.json, and nodes.json in the Config directory under the current directory. Therefore, users need to create the Config directory in the process's current directory and place the three configuration files there. For user convenience, the configuration files of each process will be placed in a specific configuration directory in subsequent updates.

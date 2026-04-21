@@ -1,0 +1,38 @@
+.. _header_vdsp_sim:
+
+Simulation Environment and Hardware Performance
+=================================================================================================
+
+.. _header_vdsp_sim_analysis:
+
+Simulation Analysis
+-------------------------------------------------------
+
+Users can directly perform hardware-independent software simulation in Xplorer. The main difference from running on actual hardware lies in the need to select a different LSP(Linker Support Packages). For details, please refer to the Xtensa® Instruction Set Simulator (ISS) User's Guide: <VDSP Installation Path>/xtensa/XtDevTools/downloads/<version>/docs/inst_set_sim_ug.pdf.
+
+.. _header_vdsp_lsp_select:
+
+LSP Selection
+--------------------------------------------------------
+
+In the software simulation environment, you need to select the LSP file shown in the figure below.
+
+.. image:: ./media_en/image_1.png
+   :align: center 
+   :alt: 
+
+.. _header_vdsp_software_sim:
+
+Performance Analysis in Software Simulation
+----------------------------------------------------------------------------------------------------------
+
+For performance analysis in the software simulation environment, please refer to the GNU Profiler User's Guide: <VDSP Installation Path>/xtensa/XtDevTools/downloads/<version>/docs/gnu_profiler_ug.pdf.
+
+.. _header_vdsp_hardware_sim:
+
+VDSP Hardware Performance Analysis
+-----------------------------------------------------------------------------------
+
+For VDSP hardware performance analysis, please refer to the Xtensa® Software Development Toolkit User's Guide: <VDSP Installation Path>/xtensa/XtDevTools/downloads/<version>/docs/sw_dev_toolkit_ug.pdf.
+
+.. _header_vdsp_sim_bottom:

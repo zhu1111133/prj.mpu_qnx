@@ -1,0 +1,146 @@
+{
+    "lpwm_chn0": {
+        "trigger_source": 2,
+        "trigger_mode": 0,
+        "period": 33333,
+        "offset": 10,
+        "duty_time": 100,
+        "threshold": 0,
+        "adjust_step": 0
+    },
+    "lpwm_chn1": {
+        "trigger_source": 2,
+        "trigger_mode": 0,
+        "period": 33333,
+        "offset": 10,
+        "duty_time": 100,
+        "threshold": 0,
+        "adjust_step": 0
+    },
+    "lpwm_chn2": {
+        "trigger_source": 2,
+        "trigger_mode": 0,
+        "period": 33333,
+        "offset": 12,
+        "duty_time": 100,
+        "threshold": 0,
+        "adjust_step": 0
+    },
+    "lpwm_chn3": {
+        "trigger_source": 2,
+        "trigger_mode": 0,
+        "period": 33333,
+        "offset": 13,
+        "duty_time": 100,
+        "threshold": 0,
+        "adjust_step": 0
+    },
+    "lpwm_chn4": {
+        "trigger_source": 2,
+        "trigger_mode": 0,
+        "period": 33333,
+        "offset": 14,
+        "duty_time": 100,
+        "threshold": 0,
+        "adjust_step": 0
+    },
+    "lpwm_chn5": {
+        "trigger_source": 2,
+        "trigger_mode": 0,
+        "period": 33333,
+        "offset": 5,
+        "duty_time": 100,
+        "threshold": 0,
+        "adjust_step": 0
+    },
+    "lpwm_chn6": {
+        "trigger_source": 2,
+        "trigger_mode": 0,
+        "period": 33333,
+        "offset": 6,
+        "duty_time": 100,
+        "threshold": 0,
+        "adjust_step": 0
+    },
+    "lpwm_chn7": {
+        "trigger_source": 2,
+        "trigger_mode": 0,
+        "period": 33333,
+        "offset": 7,
+        "duty_time": 100,
+        "threshold": 0,
+        "adjust_step": 0
+    },
+    "lpwm_chn8": {
+        "trigger_source": 2,
+        "trigger_mode": 0,
+        "period": 33333,
+        "offset": 10,
+        "duty_time": 100,
+        "threshold": 0,
+        "adjust_step": 0
+    },
+    "lpwm_chn9": {
+        "trigger_source": 2,
+        "trigger_mode": 0,
+        "period": 33333,
+        "offset": 10,
+        "duty_time": 100,
+        "threshold": 0,
+        "adjust_step": 0
+    },
+    "lpwm_chn10": {
+        "trigger_source": 2,
+        "trigger_mode": 0,
+        "period": 33333,
+        "offset": 10,
+        "duty_time": 100,
+        "threshold": 0,
+        "adjust_step": 0
+    },
+    "lpwm_chn11": {
+        "trigger_source": 2,
+        "trigger_mode": 0,
+        "period": 33333,
+        "offset": 10,
+        "duty_time": 100,
+        "threshold": 0,
+        "adjust_step": 0
+    },
+    "lpwm_chn12": {
+        "trigger_source": 2,
+        "trigger_mode": 0,
+        "period": 33333,
+        "offset": 12,
+        "duty_time": 100,
+        "threshold": 0,
+        "adjust_step": 0
+    },
+    "lpwm_chn13": {
+        "trigger_source": 2,
+        "trigger_mode": 0,
+        "period": 33333,
+        "offset": 13,
+        "duty_time": 100,
+        "threshold": 0,
+        "adjust_step": 0
+    },
+    "lpwm_chn14": {
+        "trigger_source": 2,
+        "trigger_mode": 0,
+        "period": 33333,
+        "offset": 14,
+        "duty_time": 100,
+        "threshold": 0,
+        "adjust_step": 0
+    },
+    "lpwm_chn15": {
+        "trigger_source": 2,
+        "trigger_mode": 0,
+        "period": 33333,
+        "offset": 15,
+        "duty_time": 100,
+        "threshold": 0,
+        "adjust_step": 0
+    }
+}

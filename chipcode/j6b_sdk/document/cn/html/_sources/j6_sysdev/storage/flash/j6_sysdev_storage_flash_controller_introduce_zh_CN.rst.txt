@@ -1,0 +1,15 @@
+J6X虚拟xSPI NOR Flash流程框图介绍
+=========================================
+
+xSPI控制器在MCU域，xSPI NOR Flash的驱动也在MCU域实现，Acore想访问NOR Flash介质需要通过核间通信的方式间接访问。
+
+.. image:: ./media/image001_zh_CN.png
+   :align: center
+   :alt: 
+
+如图所示，用户通过mtd层发起读写请求，mtd层会调用virt-xSPI层驱动接口，virt-xSPI会将mtd层的读写请求通过IPC发送到MCU侧。
+然后MCU侧service接收到请求后，发起读或者写flash的操作，flash数据通过共享内存的方式传递。
+如果是在内核下，MCU侧会对写动作进行验签，防止Acore随意的写入，导致MCU域flash里数据被破坏。
+
+-  注1：当前版本未打开写入验签功能，Acore可以直接读写NOR Flash的部分区域（NVM区域除外）。
+-  注2：Acore不支持对MCU侧xSPI控制器和flash进行配置。

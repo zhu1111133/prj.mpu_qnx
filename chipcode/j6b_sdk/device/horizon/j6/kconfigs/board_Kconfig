@@ -1,0 +1,39 @@
+menu "board configuration"
+
+choice
+    prompt "HR_BASE_BOARD_TYPE"
+    help
+      select the type of base board.
+    config QEMU
+        bool "QEMU"
+    config FPGA
+        bool "FPGA"
+    config MATRIX
+        bool "MATRIX"
+    config EVM
+        bool "EVM"
+endchoice
+
+config HR_BASE_BOARD_TYPE
+    string
+    default "qemu" if QEMU
+    default "fpga" if FPGA
+    default "matrix" if MATRIX
+    default "evm" if EVM
+
+config HR_SUB_BOARD_TYPE
+    string "HR_SUB_BOARD_TYPE"
+
+config HR_SECURE_CHIP
+    bool "HR_SECURE_CHIP"
+    default y
+
+config HR_TARGET_BIT
+    string "HR_TARGET_BIT"
+    default "64"
+
+config HR_TARGET_MODE
+    string "HR_TARGET_MODE"
+    default "debug"
+
+endmenu

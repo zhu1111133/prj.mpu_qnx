@@ -1,0 +1,619 @@
+vio full link sample
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+功能概述
+----------------
+本sample提供全链路场景1V，2V，6V使用演示，实现单路及多路VIO接入，逐级经过ISP、PYM、BPU、CODEC模块处理。
+
+
+软件架构说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+本sample调用VIO API来实现整个数据通路，实现单路、多路camera接入，并能够dump每一路数据的图像。\
+调用BPU API使用BPU模块，并依赖 ``libhbucp.so`` 等库中的算法API实现对视频图像的目标检测与识别。\
+调用MediaCodec API，经过VPU实现对视频图像的编码，保存为本地的H265格式视频。
+
+软件控制图如下：
+
+.. image:: media/vio_full_link_sample/vio_full_link_sample_soft.png
+
+
+硬件数据流说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+每个场景的图中已经标明硬件连接关系。
+
+1V 场景如下：
+
+.. image:: media/vio_full_link_sample/j6b_vio_1V.png
+
+2V 场景如下：
+
+.. image:: media/vio_full_link_sample/j6b_vio_2V.png
+
+6V 场景如下：
+
+.. image:: media/vio_full_link_sample/j6b_vio_6V.png
+
+代码位置及目录结构
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+sample代码位置在SDK工程目录 ``{sdk_dir}/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample``。
+
+
+根目录包含 ``Kconfig`` 和外部接口的 ``Makefile``， ``Kconfig`` 用于控制本sample是否加入整体编译；
+根目录中的cfg目录包含本sample用到的JSON配置文件；
+lib目录包含本sample用到的动态库；res目录包含本sample用到的hbm模型文件。
+
+``vio_full_link_sample.c`` 是main入口的所在文件；
+``run_j6b_plus_vio_full_link_sample_1V.sh`` ``run_j6b_plus_vio_full_link_sample_2V.sh`` ``run_j6b_plus_vio_full_link_sample_6V.sh`` 是本sample在板端的运行脚本；
+src目录中的include目录为头文件所在目录；utils目录包含一些功能性代码。
+
+API流程说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+API流程图如下：
+
+.. image:: media/vio_full_link_sample/api_flow.png
+
+需要注意的是，当将pym数据帧送入VPU编码时，对应buffer会先放入buf_ctl的状态队列中，当该帧编码完成后才会释放。
+
+主干代码：
+
+.. code:: c
+
+    int main(int argc, char *argv[])
+    {
+        int ret = 0;
+        pthread_t thid[HB_VIO_PIPELINE_MAX];
+        uint32_t pipe_id[HB_VIO_PIPELINE_MAX];
+
+        signal(SIGINT, get_exit_signal);
+
+        // get opts
+        ret = get_opts_for_vio(argc, argv);
+        if (ret < 0) {
+            vio_print_err("get opts err!\n");
+            return -1;
+        }
+
+    #ifdef ENABLE_BPU
+        ret = bpu_dnn_init(g_bpu_hbm);
+        if (ret < 0) {
+            vio_print_err("bpu_hbm_init\n");
+            goto err;
+        }
+    #endif
+
+        ret = hb_vio_init(g_vpm_config);
+        if (ret < 0) {
+            vio_print_err("hb_vio_init\n");
+            goto err;
+        }
+
+        ret = hb_cam_init(0, g_cam_config);
+        if (ret < 0) {
+            hb_vio_deinit();
+            vio_print_err("hb_cam_init\n");
+            goto err;
+        }
+
+    #ifdef ENABLE_HBPLAYER
+        vio_full_link_sample_event = hb_tool_start_transfer(0);
+        if (vio_full_link_sample_event != NULL) {
+            hb_tool_event_setcb(vio_full_link_sample_event, NULL, NULL, NULL, NULL, NULL);
+        } else {
+            vio_print_err("vio_full_link_sample_event is NULL\n");
+            ret = -1;
+            goto err;
+        }
+    #endif
+
+        start_timer();
+        for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+            if (((g_port_mask >> id) & 0x0001) == 0)
+                continue;
+
+            ret = hb_vio_start_pipeline(id);
+            if (ret < 0) {
+                hb_cam_deinit(0);
+                hb_vio_deinit();
+                vio_print_err("hb_vio_start_pipeline");
+                goto err;
+            }
+            else {
+                vio_print_info("hb_vio_start_pipeline done");
+            }
+            ret = hb_cam_start(id);
+            if (ret < 0) {
+                hb_vio_stop_pipeline(id);
+                hb_cam_deinit(0);
+                hb_vio_deinit();
+                vio_print_err("hb_cam_start");
+                goto err;
+            }
+
+    #ifdef ENABLE_MULTI_MEDIA
+            ret = pthread_create(&codec_thid[id], NULL, codec_encoding,
+                     (void *)(&id));
+            vio_print_dbg("pipe(%d)Test encode work thread---running.\n", id);
+    #endif
+
+            pipe_id[id] = id;
+            ret = pthread_create(&thid[id], NULL, vio_worker_thread,
+                        (void *)(&pipe_id[id]));
+
+            vio_print_dbg("pipe(%d)Test vio work thread---running.\n", id);
+        }
+
+        sleep(1);
+
+        for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+            if (((g_port_mask >> id) & 0x0001) == 0)
+                continue;
+            vio_print_dbg("pipe(%d)Test vio work thread---try stop.\n", id);
+        }
+
+        for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+            if (((g_port_mask >> id) & 0x0001) == 0)
+                continue;
+            pthread_join(thid[id], NULL);
+            vio_print_dbg("pipe(%d)Test vio work thread---join done.\n", id);
+        }
+
+        for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+            if (((g_port_mask >> id) & 0x0001) == 0)
+                continue;
+
+            ret = hb_cam_stop(id);
+            if (ret < 0) {
+                hb_vio_stop_pipeline(id);
+                hb_cam_deinit(0);
+                hb_vio_deinit();
+                vio_print_err("hb_cam_stop");
+                goto err;
+            }
+            ret = hb_vio_stop_pipeline(id);
+            if (ret < 0) {
+                hb_cam_deinit(0);
+                hb_vio_deinit();
+                vio_print_err("hb_vio_stop_pipeline");
+                goto err;
+            }
+	    }
+
+    #ifdef ENABLE_MULTI_MEDIA
+        for (uint32_t id = 0; id < HB_VIO_PIPELINE_MAX; id++) {
+            if (((g_port_mask >> id) & 0x0001) == 0)
+                continue;
+            pthread_join(codec_thid[id], NULL);
+            vio_print_dbg("pipe(%d)Test encode work thread---join done.\n", id);
+        }
+    #endif
+
+    #ifdef ENABLE_BPU
+        bpu_dnn_deinit();
+    #endif
+
+        ret = hb_cam_deinit(0);
+        ret |= hb_vio_deinit();
+
+    err:
+        return ret;
+    }
+
+获取及处理数据的代码：
+
+.. code:: c
+
+	int vio_worker_func(uint32_t pipe_id, int loop_count)
+	{
+		int ret = 0;
+		pym_buffer_v3_t pym_buf;
+		VIO_DATA_TYPE_E pym_data_type;
+		pym_data_type = HB_VIO_PYM_DATA_V3;
+		dp_info_t dump_info = {0};
+
+		ret = hb_vio_get_data(pipe_id, pym_data_type, &pym_buf);
+		if (ret < 0) {
+			vio_print_err("Pipe(%u) HB_VIO_PYM_ADV_DATA get failed\n", pipe_id);
+			goto err;
+		}
+
+	#ifdef ENABLE_BPU
+		if (((g_bpu_enable_mask >> pipe_id) & 0x0001) != 0) {
+			address_info_t img_info_bpu;
+			memset(&img_info_bpu, 0, sizeof(address_info_t));
+			ret = pym_layer_img_info_attach(&pym_buf, (PYM_LAYER_TYPE)g_pym_show_layer, &img_info_bpu);
+			if (ret < 0) {
+				vio_print_err("pipe(%u)pym frame%d buf%d attch failed.\n", pipe_id, pym_buf.pym_img_info.frame_id,
+					  pym_buf.pym_img_info.buf_index);
+				goto err;
+			}
+			pthread_mutex_lock(&g_pym_lock);
+			bpu_dnn_process(pipe_id, img_info_bpu.addr[0], img_info_bpu.width, img_info_bpu.height);
+			pthread_mutex_unlock(&g_pym_lock);
+			//vio_print_info("pipe(%u) bpu process done\n", pipe_id);
+		}
+	#endif
+
+	#ifdef ENABLE_HBPLAYER
+		if (g_pym_show_layer >= PYM_DS0_DATA && g_pym_show_layer < PYM_INVAILD_DATA) {
+			pym_img_hbplayer_show((void *)vio_full_link_sample_event, &pym_buf, (PYM_LAYER_TYPE)g_pym_show_layer);
+		}
+	#endif
+
+		if (g_pym_save >= loop_count) {
+			//worker thread dump
+			dump_info.pipe_id = pipe_id;
+			dump_info.enable = PYM_BUF_DUMP;
+			memcpy(&dump_info.pym_buf, &pym_buf, sizeof(pym_buffer_v3_t));
+			dp_worker_data_process(&dump_info);
+
+		}
+
+    #ifdef ENABLE_MULTI_MEDIA
+        if (g_codec_save >= loop_count) {
+            push_pym_buffer_to_post_for_codec(pipe_id, &pym_buf, FALSE);
+            if (g_codec_save == loop_count)	{
+                // if last frame, push an empty frame more.
+                push_pym_buffer_to_post_for_codec(pipe_id, NULL, TRUE);
+            }
+        } else {
+            ret = hb_vio_free_pymbuf(pipe_id, pym_data_type, &pym_buf);
+            if (ret < 0) {
+                vio_print_err("pipe(%u)pym frame%d buf%d free failed.\n", pipe_id, pym_buf.pym_img_info.frame_id,
+                        pym_buf.pym_img_info.buf_index);
+                goto err;
+            }
+        }
+    #else
+        ret = hb_vio_free_pymbuf(pipe_id, pym_data_type, &pym_buf);
+        if (ret < 0) {
+            vio_print_err("pipe(%u)pym frame%d buf%d free failed.\n", pipe_id, pym_buf.pym_img_info.frame_id,
+                    pym_buf.pym_img_info.buf_index);
+            goto err;
+        }
+    #endif
+
+	err:
+		return ret;
+	}
+
+
+编译
+-----------
+编译环境
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+本sample的编译环境使用SDK中的build工具，请参考： :ref:`Build 环境建立 <Build 环境建立>`。
+
+编译说明
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+本sample编译依赖VPS系统相关的头文件：
+
+.. code:: c
+
+	#include "hb_vin_data_info.h"
+	#include "hb_vpm_data_info.h"
+	#include "hb_vio_interface.h"
+
+使用BPU时，需要BPU模型处理相关的头文件：
+
+.. code:: c
+
+	#include "base/algorithm.h"
+	#include "base/perception_common.h"
+	#include "hobot/dnn/hb_dnn.h"
+	#include "hobot/hb_ucp.h"
+	#include "hobot/hb_ucp_sys.h"
+
+使用VPU时，需要MM&CODEC系统相关的头文件：
+
+.. code:: c
+
+    #include "hb_media_codec.h"
+    #include "hb_media_error.h"
+    #include <libavformat/avformat.h>
+    #include <libavutil/timestamp.h>
+    #include "buf_queue.h"
+
+使用hbplayer时，需要hbplayer相关的头文件：
+
+.. code:: c
+
+    #include "hb_tool_server.h"
+
+sample编译依赖的库：
+
+.. code:: c
+
+	LIBS += -lvio -lpthread -lalog -lhbmem
+
+使能BPU编译依赖的库：
+
+.. code:: c
+
+	LIBS += -lbpu -ldnn -lopencv_world -lhlog -lhbucp
+
+
+使能MM&Codec编译依赖的库：
+
+.. code:: c
+
+    LIBS += -lmultimedia -lavformat -lavcodec -lavutil -lswresample
+
+使能hbplayer编译依赖的库：
+
+.. code:: c
+
+    LIBS += -lhbplayer
+
+编译命令：
+
+.. code:: bash
+
+    # 进入SDK所在目录{sdk_dir}，并source构建环境（参见上）。
+    # 编译本sample:
+    bdm libvio-full-link-sample
+    # 输出文件:
+    {sdk_dir}/install/aarch64le/sample/S83_Sample/S83E06_Tros/vio_full_link_sample
+
+
+运行
+-----------
+
+支持平台
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+J6B Plus Evm
+
+硬件环境搭建
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+接口连接如下：
+
+.. image:: media/vio_full_link_sample/j6b_evm_plus_hardware.png
+
+
+模组：联创模组OVX8D、IMX623，LONGHORN-ISX031。
+
+具体型号：
+
+主前视联创x8d：LCEW81705A11；
+
+后视联创imx623：LCE03324A11；
+
+4个环视LONGHORN isx031。
+
+连接方式：
+
+一路OVX8D FOV120通过4合1线束的C口连接到板子的DES1；
+
+一路IMX623 FOV60通过4合1线束的D口连接到板子的DES1；
+
+四路ISX031通过4合1线束的ABCD口连接到板子的DES2。
+
+
+板端部署及配置
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+刷写系统软件镜像后，本sample的可执行文件位于板端： ``/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/bin/``；
+
+需要用到的资源：
+
+- 需要用到的配置文件位于板端： ``/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/``；
+
+- 需要用到的资源文件位于板端： ``/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/res/``；
+
+- 需要用到的第三方库位于板端： ``/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/lib/``；
+
+运行指南
+>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>
+
+运行方法
+"""""""""""""""""
+
+1V测试命令，可直接执行提供的sample运行脚本：
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_1V.sh
+
+或使用完整指令：
+
+.. code:: shell
+
+    export LD_LIBRARY_PATH=/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/lib:$LD_LIBRARY_PATH
+    /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/bin/vio_full_link_sample \
+    -v /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_1V_cpe0_cim0_isp0_pym0_mode1_sample/vpm_config.json \
+    -c /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_1V_cpe0_cim0_isp0_pym0_mode1_sample/hb_j6dev.json \
+    -O /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/res/fcos.hbm -m 1 -o 1 -j 1 -l 1000 -s 10 -f 100 -e 0
+
+
+2V测试命令，可直接执行提供的sample运行脚本：
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_2V.sh
+
+或使用完整指令：
+
+.. code:: shell
+
+    export LD_LIBRARY_PATH=/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/lib:$LD_LIBRARY_PATH
+    /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/bin/vio_full_link_sample \
+    -v /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_2V_cpe0_cim0_isp0_pym0_mode1_sample/vpm_config.json \
+    -c /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_2V_cpe0_cim0_isp0_pym0_mode1_sample/hb_j6dev.json \
+    -O /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/res/fcos.hbm -m 3 -o 3 -j 3 -l 1000 -s 10 -f 100 -e 0
+
+6V测试命令，可直接执行提供的sample运行脚本：
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_6V.sh
+
+或使用完整指令：
+
+.. code:: shell
+
+    export LD_LIBRARY_PATH=/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/lib:$LD_LIBRARY_PATH
+    /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/bin/vio_full_link_sample \
+    -v /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_6V_cpex_cim04_pym04_sample/vpm_config.json \
+    -c /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_6V_cpex_cim04_pym04_sample/hb_j6dev.json \
+    -O /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/res/fcos.hbm -m 63 -o 63 -j 63 -l 1000 -s 10 -f 10 -e 0
+
+运行命令行说明
+"""""""""""""""""
+
+``vio_full_link_sample`` ：应用程序名字。
+
+下面的表格是具体参数的说明：
+
+================ =================================================================================================================== ==========================
+	参数名                                           用法                                		 	 										是否必需
+================ =================================================================================================================== ==========================
+  -v                指定VIO的配置文件                                                                                                     是
+  -c                指定camera的配置文件                                                                                                  是
+  -O                指定hbm模型文件                                                                                                       使能BPU时必需
+  -m                pipeline的掩码，bit0代表pipeline0，bit1代表pipeline1，以此类推                                                  	  是
+  -o                进行BPU处理的掩码，bit0代表处理pipeline0，bit1代表处理pipeline1，以此类推                                             使能BPU时必需
+  -j                进行CODEC处理的掩码，bit0代表处理pipeline0，bit1代表处理pipeline1，以此类推                                           使能codec时必需
+  -l                循环获取数据帧数                                                                                                      否
+  -s                开启dump，代表需要保存到当前运行目录下的数据帧数                                                                      否
+  -f                指定需要进行VPU硬件编码保存的数据帧数                                                                                 否
+  -t                程序运行时间（单位毫秒，不建议与-l参数同时使用，使用其中一个即可）                                                    否
+  -e                默认为-1，代表不使用hbplayer；当使能codec或bpu时，代表指定某个PYM DS层作为输入，根据sample默认配置需设置为0           使能BPU或codec时必需
+================ =================================================================================================================== ==========================
+
+例如上面的2V测试命令：
+
+
+
+.. code:: shell
+
+    /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/bin/vio_full_link_sample \
+    -v /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_2V_cpe0_cim0_isp0_pym0_mode1_sample/vpm_config.json \
+    -c /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_2V_cpe0_cim0_isp0_pym0_mode1_sample/hb_j6dev.json \
+    -O /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/res/fcos.hbm -m 3 -o 3 -j 3 -l 1000 -s 10 -f 100 -e 0
+
+``-v`` 参数是 ``/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_2V_cpe0_cim0_isp0_pym0_mode1_sample/vpm_config.json``，代表VIO配置文件的所在位置，json里面的具体配置可参考 :ref:`VPM配置 <vio_scenario_config>`。
+
+``-c`` 参数是 ``/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/cfg/Scenario_j6b_plus_2V_cpe0_cim0_isp0_pym0_mode1_sample/hb_j6dev.json``，代表camera的配置文件的所在位置，json里面的具体配置可参考J6X :ref:`Camera配置说明 <vin_config>`。
+
+``-O`` 参数是 ``/app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/res/fcos.hbm``，代表hbm模型文件的所在位置。
+
+``-m`` 参数是3，表示使能pipe0, pipe1数据流。
+
+``-o`` 参数是3，表示对pipe0, pipe1数据流进行BPU处理。
+
+``-j`` 参数是3，表示对pipe0, pipe1数据流进行VPU硬件编码。
+
+
+``-l`` 参数是1000，表示获取PYM数据1000帧。
+
+``-s`` 参数是10，表示dump前面10帧的数据。
+
+``-f`` 参数是100，表示编码前面100帧的数据，输出H265视频。
+
+``-e`` 参数是0，表示通过hbplayer工具实时显示PYM DS0层。
+
+可增加 ``-t`` 参数，例如 ``-t 10000`` 表示程序获取数据的最长运行时间为10000ms。
+当 ``-t`` 参数与 ``-l`` 参数同时使用时，各线程在满足其中任意一个条件，即已获取指定的数据帧数或者已达到指定的运行时间后就会退出，一般情况下不建议同时使用这两个参数。
+
+
+.. note::
+
+	BPU对于NV12格式图像处理要求Stride 32字节对齐，通常Pym输出数据作为BPU输入就需要Stride 32字节对齐，如果不对齐，BPU处理结果会不正确。
+
+运行结果说明
+"""""""""""""""""
+
+sample运行时，通过下面的命令可以看到每个IP的帧率：
+
+.. code:: bash
+
+    cat  /sys/class/vps/flow/fps
+
+sample运行时的主要执行日志如下：
+
+- 成功加载hbm模型：
+
+
+.. code:: bash
+
+	root@hobot:/ota# /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/run_j6b_plus_vio_full_link_sample_2V.sh
+	[DNN] HBTL_EXT_DNN log level:6
+	[INFO] model is: /app/sample/S83_Sample/S83E06_Tros/vio_full_link_sample/res/fcos.hbm
+	[UCP]: log level = 3
+	[UCP]: UCP version = 3.7.3
+	[VP]: log level = 3
+	[DNN]: log level = 3
+	[HPL]: log level = 3
+	[UCPT]: log level = 6
+	[BPU][[BPU_MONITOR]][INFO]BPULib verison(2, 2, 12)!
+	[DNN]: 3.7.3_(4.4.0a2dev202307211111+522a2b3.develop HBRT)
+	[INFO] Load model succedded!
+	start_hbplayer_thread start success. pid 19
+	create_socket_listen---179, listern 1432436de0
+	create a listener, port is 10086
+	create_socket_event---204, t_base 14323a20f0 event base is 14323a29c0, listener 1432436de0
+	[105428.148224]start_callback_service[538] hbplayer L: start_dump_server_thread start success. 
+
+里面的相应的版本号会变动，仅供参考。
+
+- Dump、CODEC编码：
+
+.. image:: media/vio_full_link_sample/j6b_dump_codec.png
+
+- 运行结束正常退出：
+
+.. image:: media/vio_full_link_sample/j6b_qnx_2v_pass.png
+
+
+查看运行时的帧率如下:
+
+1V场景如下：
+
+.. image:: media/vio_full_link_sample/j6b_qnx_1v_fps.png
+
+2V场景如下：
+
+.. image:: media/vio_full_link_sample/j6b_qnx_2v_fps.png
+
+6V场景如下：
+
+.. image:: media/vio_full_link_sample/j6b_qnx_6v_fps.png
+
+
+看图结果
+"""""""""""""""""
+
+本sample支持通过hbplayer工具进行看图。首先在hbplayer中设置平台、IP地址等相关参数：
+
+.. image:: media/vio_full_link_sample/hbplayer_set.png
+
+执行命令后，点击hbplayer左侧栏中的connect即可完成连接并在右侧界面看到实时全链路场景图像：
+
+1V场景如下：
+
+.. image:: media/vio_full_link_sample/j6b_hbplayer_show1V.png
+
+2V场景如下：
+
+.. image:: media/vio_full_link_sample/j6b_hbplayer_show2V.png
+
+6V场景如下：
+
+.. image:: media/vio_full_link_sample/j6b_hbplayer_show6V.png
+
+当满足 ``-l`` 或 ``-t`` 参数指定的条件后，sample将自动退出运行，也可通过 ``Ctrl+C`` 手动结束运行。
+
+以1V场景为例，Dump的YUV图像以及VPU硬件编码输出的H265视频保存在当前目录下：
+
+.. image:: media/vio_full_link_sample/j6b_qnx_saved_yuv.png
+
+以1V场景为例，查看H265视频：
+
+.. image:: media/vio_full_link_sample/j6b_qnx_saved_codec.png
+

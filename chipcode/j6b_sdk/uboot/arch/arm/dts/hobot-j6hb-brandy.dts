@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: GPL-2.0+
+/*
+ * Horizon Robotics J6HB Brandy device tree
+ *
+ * Copyright (C) 2025 Horizon Robotics Co,.Ltd.
+ */
+
+#include "hobot-j6p-soc.dtsi"
+
+/ {
+	model = "Horizon Robotics J6HB Brandy Board";
+	compatible = "hobot,j6hb-brandy";
+};
+
+&mmc0 {
+	status = "okay";
+};
+
+&eth3 {
+	status = "okay";
+};
+

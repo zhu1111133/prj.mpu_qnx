@@ -1,0 +1,42 @@
+{
+    "pipeline0": {
+        "gdc_node0": {
+            "buf_num": 1,
+            "fb_buf_num": 1,
+            "input_height": 1376,
+            "input_width": 1920,
+            "output_height": 298,
+            "output_width": 896
+        }
+    },
+    "pipeline1": {
+        "gdc_node0": {
+            "buf_num": 1,
+            "fb_buf_num": 1,
+            "input_height": 1376,
+            "input_width": 1920,
+            "output_height": 298,
+            "output_width": 896
+        }
+    },
+    "pipeline2": {
+        "gdc_node0": {
+            "buf_num": 1,
+            "fb_buf_num": 1,
+            "input_height": 1376,
+            "input_width": 1920,
+            "output_height": 778,
+            "output_width": 400
+        }
+    },
+    "pipeline3": {
+        "gdc_node0": {
+            "buf_num": 1,
+            "fb_buf_num": 1,
+            "input_height": 1376,
+            "input_width": 1920,
+            "output_height": 780,
+            "output_width": 400
+        }
+    }
+}

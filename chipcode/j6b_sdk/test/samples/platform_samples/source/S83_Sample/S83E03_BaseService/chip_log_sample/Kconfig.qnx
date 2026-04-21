@@ -1,0 +1,15 @@
+menu "chip_log_sample"
+
+config HB_PKG_CHIP_LOG_SAMPLE
+    depends on HB_COMP_SAMPLE
+    select HB_PKG_UTILITY
+    select HB_PKG_BOARDINFO
+    bool "Build chip log sample"
+    default y
+
+config HB_PKG_CHIP_LOG_SAMPLE_PATH
+    depends on HB_PKG_CHIP_LOG_SAMPLE
+    string "Path to chip log sample"
+    default "test/samples/platform_samples/source/S83_Sample/S83E03_BaseService/chip_log_sample/"
+
+endmenu

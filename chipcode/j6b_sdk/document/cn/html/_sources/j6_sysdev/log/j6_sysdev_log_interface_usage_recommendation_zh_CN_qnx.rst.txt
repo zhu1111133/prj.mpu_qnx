@@ -1,0 +1,65 @@
+Log接口使用推荐
+==================
+
+Kernel
+---------
+
+1. 在驱动中推荐使用如下接口dev_err、dev_warn、dev_info、dev_dbg。
+
+2. 没有设备结构的场合使用如下接口osal_pr_error、osal_pr_warn、osal_pr_info、osal_pr_debug。
+
+应用程序
+-----------
+
+1. 推荐使用pr的接口，对应的打印级别有pr_verbose、pr_debug、pr_info、pr_warn、pr_err、pr_fatal、pr_verbose_with_tag、pr_debug_with_tag、pr_info_with_tag、pr_warn_with_tag、pr_err_with_tag、pr_fatal_with_tag。
+
+2. 使用pr\*
+   接口时，各个模块在输出Log时，可以通过定义LOG_TAG宏来打印自身模块名。其可通过Makefile传入，如：-DLOG_TAG=camera；或者在代码开头声明。
+
+3. 使用pr\*
+   _tag接口时，各个模块在输出Log时，可以通过第一个参数来打印自身模块名。
+
+5. 代码示例和测试结果如下：
+
+   .. code:: c
+
+      //aarch64-unknown-nto-qnx8.0.0-gcc logtest.c -o logtest -L . -lalog -I include/
+      #define LOG_TAG "alog_test"
+      #include <stdio.h>
+      #include <logging.h>
+
+      int main(int argc, char **argv)
+      {
+         pr_verbose("*ALOG test start*\n");
+         pr_debug("********1********\n");
+         pr_info("********2********\n");
+         pr_warn("********3********\n");
+         pr_err("********4********\n");
+         pr_verbose("*ALOG test end***\n");
+         return 0;
+      }
+
+   .. code:: bash
+
+      # 测试结果：
+      root@hobot:/# ./logtest
+
+      # 不设置过滤：
+      root@hobot:/# slog2info
+      Jan 01 03:21:56.602               logtest.26992717                  low      0  ALOG: [V] alog_test*ALOG test start*
+      Jan 01 03:21:56.602               logtest.26992717                  low      0  qh: slog2 config: 'high:min_sev=warning;flags:discard_newline' (env var)
+      Jan 01 03:21:56.602               logtest.26992717                  low      0  ALOG: [D] alog_test********1********
+      Jan 01 03:21:56.602               logtest.26992717                  low      0  ALOG: [I] alog_test********2********
+      Jan 01 03:21:56.602               logtest.26992717                 high*     0  ALOG: [W] alog_test********3********
+      Jan 01 03:21:56.602               logtest.26992717                 high      0  ALOG: [E] alog_test********4********
+      Jan 01 03:21:56.602               logtest.26992717                  low      0  ALOG: [V] alog_test*ALOG test end***
+
+MCU
+-----------
+
+1. 推荐直接使用LogSync接口。
+
+DSP
+-----------
+
+1. 推荐使用DSP_ERR、DSP_WARN、DSP_INFO、DSP_DBG接口。

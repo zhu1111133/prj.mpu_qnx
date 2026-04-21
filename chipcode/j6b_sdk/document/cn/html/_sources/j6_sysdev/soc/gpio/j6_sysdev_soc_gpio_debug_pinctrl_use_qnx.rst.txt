@@ -1,0 +1,840 @@
+.. _header_pinctrl_use:
+
+pinctrl使用
+==============
+
+J6B芯片中有2个sys包含可软件控制的pin脚，根据用户的需要，可以对pin脚进行功能复用，属性设置和电压域设置。
+
+**pinmux功能**
+
+soc中的pin脚可以被设置为不同的功能，通过pinmux设置可以根据用户需要配置为相应的功能， 每个引脚有四种复用功能可选。
+
+**pinconf功能**
+
+soc中的pin脚可以被设置为不同的状态，共包含以下几种属性：
+
++--------------+
+| 支持属性     |
++==============+
+| 上下拉设置   |
++--------------+
+| 驱动强度设置 |
++--------------+
+| 电压模式设置 |
++--------------+
+| 输入使能设置 |
++--------------+
+| 施密特设置   |
++--------------+
+| 压摆率选择   |
++--------------+
+
+**io-domain功能**
+
+J6X Acore 中共存在两种电压域，分别为1.8v和3.3v，不同的pin脚需要工作在合适的电压域中。手册中将pin脚划分入power
+group中，在手册中可以看到每个power
+group控制着一组pin脚。
+
+
+源码说明
+-------------
+
+pinctrl-hobot.c文件中包含了所有J6X系列pinctrl的主逻辑代码，向pinctrl注册J6X的pinctrl设备，并向下提供J6X pinctrl设备的注册。
+
+.. code:: text
+
+    /* 路径 */
+    hardware/basesys-qnx/pinctrl/resmgr/src/pinctrl-hobot.c     #pinctrl 驱动代码源文件
+    hardware/basesys-qnx/pinctrl/resmgr/include/pinctrl-hobot.h     #pinctrl 驱动代码头文件
+
+
+pinctrl-hobot-j6b.c文件中包含了所有J6B的pin，pin group，pin function信息。
+
+.. code:: text
+
+    /* 路径 */
+    hardware/basesys-qnx/pinctrl/resmgr/src/pinctrl-hobot-j6b.c     # J6B 驱动数据代码
+
+
+pinctrl 驱动使用说明
+--------------------------------
+
+pinmux和pinconf的设置
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+pinmux和pinconf一般是在设备dts里配置，如下图：
+
+.. code:: c
+
+    &pinctrl_peri {
+        pinctrl_test_default: pinctrl_test_default {
+            /* pinmux 的设置， 将peri_i2c0_scl和peri_i2c0_sda两个引脚复用为peri_i2c0的功能*/
+            pinmux {
+                function = "peri_i2c0";
+                pins = "peri_i2c0_scl", "peri_i2c0_sda";
+            };
+            /* pinconf 的设置， 为peri_i2c0_scl和peri_i2c0_sda两个引脚配置驱动电流，上下拉，输入使能，电压模式，压摆率，输入施密特等电气属性配置*/
+            pinconf {
+                /* 两个引脚 */
+                pins = "peri_i2c0_scl", "peri_i2c0_sda";
+                /* 驱动电流配置 */
+                drive-strength = <7>;
+                /* 配置为下拉 */
+                bias-pull-down;
+                /* 禁用输入 */
+                input-disable;
+                /* 禁用低电压模式 */
+                low-power-disable;
+                /* 压摆率设置为1 */
+                slew-rate = <1>;
+                /* 禁用输入施密特 */
+                input-schmitt-disable;
+            };
+        };
+
+        pinctrl_test_sleep: pinctrl_test_sleep {
+            pinmux {
+                function = "peri_i2c0";
+                pins = "peri_i2c0_scl", "peri_i2c0_sda";
+            };
+            pinconf {
+                pins = "peri_i2c0_scl", "peri_i2c0_sda";
+                drive-strength = <1>;
+                bias-pull-up;
+                input-enable;
+                low-power-enable;
+                slew-rate = <0>;
+                input-schmitt-enable;
+            };
+        };
+    };
+
+**pinconf支持设置的属性与设备树中对应关键字**
+
+===================== ==================
+关键字                属性
+===================== ==================
+bias-pull-up          上拉设置
+bias-pull-down        下拉设置
+bias-disable          悬空设置
+drive-strength        驱动强度
+low-power-disable     高电压模式（3.3v）
+low-power-enable      低电压模式（1.8v）
+input-disable         输入不使能
+input-enable          输入使能
+input-schmitt-enable  施密特触发使能
+input-schmitt-disable 施密特触发不使能
+===================== ==================
+
+电压域设置
+~~~~~~~~~~~~~~~~
+
+
+pin脚io-domain的设置，会直接影响到模块功能的正常运行，甚至电压域的设置错误，会导致元器件损坏，使电路板无法工作。
+
+因此结合之前bringup支持经验，给出如下硬件电压值和软件io-domain设置一致性确认的实践经验：
+
+1. 首先各个模块的软硬件负责人进行拉通，确认模块中相关pin脚适用的io-domain范围，保证需求一致性，并且输出《pin脚io-domain设置手册》中的参考值部分；（文档名仅供参考）
+
+2. 然后根据第一步中确认的信息，在设备树中进行相应的io-domain设置；
+
+3. 在完成第二步操作后，在样板上抓取所有pin脚的io-domain值，并且将获得的值填入《pin脚io-domain设置手册》中的实际值部分，识别存在的gap；
+
+4. 由于J6X中一个group
+   power控制一组pin脚，一个pin脚的设置可能会影响同组中其它的pin。因此拉通对齐会议，根据第三步中识别出来的gap信息，进行讨论和修复，直到gap消除。
+
+
+pinctrl节点参考设置
+~~~~~~~~~~~~~~~~~~~~~~
+J6B acore中pinctrl设备树文件路径为 hbbin/qnxdts/hobot-pinctrl-j6b.dtsi。
+pinctrl节点中将一组pin组合到一起，每个节点的配置包含多个子节点，第一个子节点"pinmux"中包括引脚复用的信息，其中"function"表示设备复用引脚的功能，"pins"表示该复用功能下所需要的引脚。第二个子节点"pinconf"包括了引脚的配置信息（使用默认值的情况下可以不加pinconf节点），"pins"表示需要进行配置的引脚，"pinconf\_\*"即为配置的内容，主要包括了驱动强度，上下拉，电压模式等。
+
+.. code:: c
+
+   &pinctrl_peri {
+        pinctrl_test_default: pinctrl_test_default {
+            pinmux {
+                function = "peri_i2c0";
+                pins = "peri_i2c0_scl", "peri_i2c0_sda";
+            };
+            pinconf {
+                pins = "peri_i2c0_scl", "peri_i2c0_sda";
+                drive-strength = <7>;
+                bias-pull-down;
+                input-disable;
+                low-power-disable;
+                slew-rate = <1>;
+                input-schmitt-disable;
+            };
+        };
+
+        pinctrl_test_sleep: pinctrl_test_sleep {
+            pinmux {
+                function = "peri_i2c0";
+                pins = "peri_i2c0_scl", "peri_i2c0_sda";
+            };
+            pinconf {
+                pins = "peri_i2c0_scl", "peri_i2c0_sda";
+                drive-strength = <1>;
+                bias-pull-up;
+                input-enable;
+                low-power-enable;
+                slew-rate = <0>;
+                input-schmitt-enable;
+            };
+        };
+    };
+
+**节点引用**
+
+驱动在使用pinctrl的接口前，需要在DTS里配置相应的pinctrl节点，当驱动调用probe函数的时候，会将"default"对应的这组pinctrl配置到寄存器里面，而其它组的配置需要在代码里面显示调用，进行切换使用。
+
+.. code:: c
+
+   pinctrl_test: pinctrl_test {
+           compatible = "horizon,j6-pinctrl-test";
+           pinctrl-names = "default", "sleep";
+           pinctrl-0 = <&pinctrl_test_default>;
+           pinctrl-1 = <&pinctrl_test_sleep>;
+           #address-cells = <1>;
+           #size-cells = <0>;
+   };
+
+显示切换pinctrl state需要调用devm_pinctrl_set接口。
+
+.. code:: c
+
+   /**
+    * devm_pinctrl_set() - select/activate/program a pinctrl state to HW
+    * @index: the dev ofnode index to find dev device tree
+    * @state: the state name is pinctrl-names (such as "default")
+    */
+   int32_t devm_pinctrl_set(int32_t index, const char *state)
+
+
+
+pinctrl debugfs使用说明
+-------------------------
+
+**pin信息查询**
+
+**/sys/kernel/debug/pinctrl-devices**
+查看系统中都有哪些pinctrl设备，是否使用pinmux和pinconf模块。
+
+.. code:: text
+
+    root@hobot:~# cat /sys/kernel/debug/pinctrl/pinctrl-devices
+    name [pinmux] [pinconf]
+    peri yes yes
+    cam yes yes
+
+**/sys/kernel/debug/pinctrl/pinctrl-handles**
+
+查看已经被申请过的引脚配置映射。
+
+.. code:: text
+
+    root@hobot:~# cat /sys/kernel/debug/pinctrl/pinctrl-handles
+    Requested pin control handlers their pinmux maps:
+    device: i2c0 current state: default
+      state: default
+        type: MUX_GROUP controller peri group: peri_i2c0_scl (3) function: peri_i2c0 (6)
+        type: MUX_GROUP controller peri group: peri_i2c0_sda (4) function: peri_i2c0 (6)
+        type: CONFIGS_GROUP controller peri group peri_i2c0_scl (3)config 00000109
+        type: CONFIGS_GROUP controller peri group peri_i2c0_sda (4)config 00000109
+      state: gpio
+        type: MUX_GROUP controller peri group: peri_i2c0_scl (3) function: peri_gpio (1)
+        type: MUX_GROUP controller peri group: peri_i2c0_sda (4) function: peri_gpio (1)
+        type: CONFIGS_GROUP controller peri group peri_i2c0_scl (3)config 00000109
+        type: CONFIGS_GROUP controller peri group peri_i2c0_sda (4)config 00000109
+
+    ...
+
+**/sys/kernel/debug/pinctrl/pinctrl-maps**
+
+查看被使用的引脚maps，包含每个被使用的引脚所在的控制器，哪些设备在使用，处于哪个pinctrl状态下，处于哪一组引脚，被复用为什么功能。
+
+.. code:: text
+
+
+    root@hobot:~# cat /sys/kernel/debug/pinctrl/pinctrl-maps
+    Pinctrl maps:
+    device i2c0
+    state default
+    type MUX_GROUP (2)
+    controlling device pinctrl@25009000
+    group peri_i2c0_scl
+    function peri_i2c0
+
+    device i2c0
+    state default
+    type MUX_GROUP (2)
+    controlling device pinctrl@25009000
+    group peri_i2c0_sda
+    function peri_i2c0
+
+    device i2c0
+    state default
+    type CONFIGS_GROUP (4)
+    controlling device pinctrl@25009000
+    group peri_i2c0_scl
+    config 00000109
+
+    device i2c0
+    state default
+    type CONFIGS_GROUP (4)
+    controlling device pinctrl@25009000
+    group peri_i2c0_sda
+    config 00000109
+
+    ...
+
+**/sys/kernel/debug/<pinctrl_dev>/pinconf-pins**
+
+查看每个引脚的信息，包含pinmux对应的寄存器地址和值和pinconf对应的寄存器地址和值，是否支持电压转换以及电压值。
+
+.. code:: text
+
+    root@hobot:/# cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins
+    Pin config settings per pin
+    Format: pin (name): configs
+    pin 0 (CAM_PINT): type 2, pwr 0, funs:(0,53,53,1,), mux(25009060: 3), cfg(25008010: 32), pwr(25009040: 0)
+    pin 1 (SENSOR4_ERR): type 3, pwr 0, funs:(2,8,53,1,), mux(25009064: 3), cfg(25008014: 32), pwr(25009040: 0)
+    pin 2 (SENSOR5_ERR): type 3, pwr 0, funs:(4,8,53,1,), mux(25009068: 3), cfg(25008018: 32), pwr(25009040: 0)
+    pin 3 (I2C0_SCL): type 3, pwr 0, funs:(6,53,53,1,), mux(2500906c: 0), cfg(2500801c: 32), pwr(25009040: 0)
+    pin 4 (I2C0_SDA): type 3, pwr 0, funs:(6,53,53,1,), mux(25009070: 0), cfg(25008020: 32), pwr(25009040: 0)
+    pin 5 (I2C1_SCL): type 3, pwr 0, funs:(7,53,53,1,), mux(25009074: 3), cfg(25008024: 32), pwr(25009040: 0)
+    pin 6 (I2C1_SDA): type 3, pwr 0, funs:(7,53,53,1,), mux(25009078: 3), cfg(25008028: 32), pwr(25009040: 0)
+    pin 7 (SPI0_CSN0): type 2, pwr 0, funs:(9,53,53,1,), mux(2500907c: 3), cfg(2500802c: 32), pwr(25009040: 0)
+    pin 8 (SPI0_CSN1): type 3, pwr 0, funs:(10,11,53,1,), mux(25009080: 3), cfg(25008030: 32), pwr(25009040: 0)
+    pin 9 (SPI0_SCLK): type 2, pwr 0, funs:(12,53,53,1,), mux(25009084: 3), cfg(25008034: 32), pwr(25009040: 0)
+    pin 10 (SPI0_MOSI): type 3, pwr 0, funs:(13,53,53,1,), mux(25009088: 3), cfg(25008038: 32), pwr(25009040: 0)
+    pin 11 (SPI0_MISO): type 3, pwr 0, funs:(14,53,53,1,), mux(2500908c: 3), cfg(2500803c: 32), pwr(25009040: 0)
+    pin 12 (I2C3_SCL): type 2, pwr 0, funs:(15,16,17,1,), mux(25009090: 3), cfg(25008040: 32), pwr(25009040: 0)
+    pin 13 (I2C3_SDA): type 3, pwr 0, funs:(15,18,19,1,), mux(25009094: 3), cfg(25008044: 32), pwr(25009040: 0)
+    pin 14 (SPI1_CSN0): type 3, pwr 0, funs:(20,53,21,1,), mux(25009098: 3), cfg(25008048: 32), pwr(25009040: 0)
+    pin 15 (SPI1_CSN1): type 3, pwr 0, funs:(22,23,24,1,), mux(2500909c: 3), cfg(2500804c: 32), pwr(25009040: 0)
+    pin 16 (SPI1_SCLK): type 3, pwr 0, funs:(25,53,26,1,), mux(250090a0: 3), cfg(25008050: 32), pwr(25009040: 0)
+    pin 17 (SPI1_MOSI): type 3, pwr 0, funs:(27,53,28,1,), mux(250090a4: 3), cfg(25008054: 32), pwr(25009040: 0)
+    pin 18 (SPI1_MISO): type 3, pwr 0, funs:(29,53,30,1,), mux(250090a8: 3), cfg(25008058: 32), pwr(25009040: 0)
+    pin 19 (QSPI_HOLD_IO3): type 1, pwr 1, funs:(31,53,32,1,), mux(250090ac: 3), cfg(2500805c: 38), pwr(25009040: 0)
+    pin 20 (QSPI_SCK): type 1, pwr 1, funs:(31,53,21,1,), mux(250090b0: 3), cfg(25008060: 38), pwr(25009040: 0)
+    pin 21 (QSPI_SO_IO1): type 4, pwr 1, funs:(31,53,28,1,), mux(250090b4: 3), cfg(25008064: 38), pwr(25009040: 0)
+    pin 22 (QSPI_SI_IO0): type 1, pwr 1, funs:(31,53,32,1,), mux(250090b8: 3), cfg(25008068: 38), pwr(25009040: 0)
+    pin 23 (QSPI_CSN): type 4, pwr 1, funs:(31,53,24,1,), mux(250090bc: 3), cfg(2500806c: 38), pwr(25009040: 0)
+    pin 24 (QSPI_WP_IO2): type 4, pwr 1, funs:(31,53,30,1,), mux(250090c0: 3), cfg(25008070: 38), pwr(25009040: 0)
+    pin 25 (XTALO1_25M): type 1, pwr 0, funs:(33,53,34,1,), mux(250090c4: 3), cfg(25008074: 31), pwr(25009040: 0)
+    pin 26 (EMMC_DATA4): type 1, pwr 0, funs:(35,36,53,1,), mux(250090c8: 3), cfg(25008078: 31), pwr(25009040: 0)
+    pin 27 (EMMC_DATA5): type 4, pwr 0, funs:(35,37,53,1,), mux(250090cc: 3), cfg(2500807c: 31), pwr(25009040: 0)
+    pin 28 (EMMC_DATA6): type 4, pwr 0, funs:(35,38,53,1,), mux(250090d0: 3), cfg(25008080: 31), pwr(25009040: 0)
+    pin 29 (EMMC_DATA7): type 4, pwr 0, funs:(35,39,53,1,), mux(250090d4: 3), cfg(25008084: 31), pwr(25009040: 0)
+    pin 30 (EMMC_STRB): type 1, pwr 0, funs:(35,53,53,1,), mux(250090d8: 3), cfg(25008088: 31), pwr(25009040: 0)
+    pin 31 (EMMC_CLK): type 4, pwr 1, funs:(35,53,53,1,), mux(250090dc: 3), cfg(2500808c: 31), pwr(25009040: 0)
+    pin 32 (EMMC_CMD): type 1, pwr 1, funs:(35,53,53,1,), mux(250090e0: 3), cfg(25008090: 31), pwr(25009040: 0)
+    pin 33 (EMMC_DATA0): type 4, pwr 1, funs:(35,53,53,1,), mux(250090e4: 3), cfg(25008094: 31), pwr(25009040: 0)
+    pin 34 (EMMC_DATA1): type 4, pwr 1, funs:(35,53,53,1,), mux(250090e8: 3), cfg(25008098: 31), pwr(25009040: 0)
+    pin 35 (EMMC_DATA2): type 4, pwr 1, funs:(35,53,53,1,), mux(250090ec: 3), cfg(2500809c: 31), pwr(25009040: 0)
+    pin 36 (EMMC_DATA3): type 4, pwr 1, funs:(35,53,53,1,), mux(250090f0: 3), cfg(250080a0: 31), pwr(25009040: 0)
+    pin 37 (EMAC0_TX_EN): type 1, pwr 0, funs:(40,34,53,1,), mux(250090f4: 0), cfg(250080a4: 31), pwr(25009040: 0)
+    pin 38 (EMAC0_TX_D3): type 4, pwr 0, funs:(41,21,53,1,), mux(250090f8: 0), cfg(250080a8: 31), pwr(25009040: 0)
+    pin 39 (EMAC0_TX_D2): type 4, pwr 0, funs:(42,24,53,1,), mux(250090fc: 0), cfg(250080ac: 31), pwr(25009040: 0)
+    pin 40 (EMAC0_TX_CLK): type 1, pwr 0, funs:(43,32,53,1,), mux(25009100: 0), cfg(250080b0: 31), pwr(25009040: 0)
+    pin 41 (EMAC0_TX_D1): type 4, pwr 0, funs:(44,28,53,1,), mux(25009104: 0), cfg(250080b4: 31), pwr(25009040: 0)
+    pin 42 (EMAC0_TX_D0): type 4, pwr 0, funs:(45,30,53,1,), mux(25009108: 0), cfg(250080b8: 31), pwr(25009040: 0)
+    pin 43 (EMAC0_RX_CLK): type 4, pwr 0, funs:(43,32,53,1,), mux(2500910c: 0), cfg(250080bc: 31), pwr(25009040: 0)
+    pin 44 (EMAC0_RX_DV): type 2, pwr 0, funs:(46,26,53,1,), mux(25009110: 0), cfg(250080c0: 32), pwr(25009040: 0)
+    pin 45 (EMAC0_RX_D3): type 3, pwr 0, funs:(41,21,53,1,), mux(25009114: 0), cfg(250080c4: 32), pwr(25009040: 0)
+    pin 46 (EMAC0_RX_D2): type 3, pwr 0, funs:(42,24,53,1,), mux(25009118: 0), cfg(250080c8: 32), pwr(25009040: 0)
+    pin 47 (EMAC0_RX_D1): type 3, pwr 0, funs:(44,28,53,1,), mux(2500911c: 0), cfg(250080cc: 32), pwr(25009040: 0)
+    pin 48 (EMAC0_RX_D0): type 3, pwr 0, funs:(45,30,53,1,), mux(25009120: 0), cfg(250080d0: 32), pwr(25009040: 0)
+    pin 49 (EMAC0_MDC): type 2, pwr 0, funs:(47,19,53,1,), mux(25009124: 0), cfg(250080d4: 32), pwr(25009040: 0)
+    pin 50 (EMAC0_MDIO): type 3, pwr 0, funs:(48,17,53,1,), mux(25009128: 0), cfg(250080d8: 32), pwr(25009040: 0)
+    pin 51 (UART0_TXD): type 2, pwr 0, funs:(49,53,53,1,), mux(2500912c: 0), cfg(250080dc: 51), pwr(25009040: 0)
+    pin 52 (UART0_RXD): type 3, pwr 0, funs:(50,53,53,1,), mux(25009130: 0), cfg(250080e0: 51), pwr(25009040: 0)
+    pin 53 (PERI_RSTO): type 3, pwr 0, funs:(51,53,53,1,), mux(25009134: 3), cfg(250080e4: 52), pwr(25009040: 0)
+    pin 54 (GNSS_INT): type 3, pwr 0, funs:(52,53,53,1,), mux(25009138: 3), cfg(250080e8: 32), pwr(25009040: 0)
+
+**/sys/kernel/debug/<pinctrl_dev>/pinconf-groups**
+
+查看每个引脚的电气属性配置，上下拉，输入使能，施密特，压摆率等等。
+
+例如：
+
+.. code:: text
+
+    cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-groups
+    Pin config settings per pin group
+    Format: group (name): configs
+    0 (peri_cam_pint): input bias disabled, output drive strength (2 mA)
+    ...
+
+**/sys/kernel/debug/<pinctrl_dev>/pingroups**
+
+查看每个引脚组内引脚的配置，J6X是每个引脚是一个group。
+
+.. code:: text
+
+    root@hobot:/# cat /sys/kernel/debug/pinctrl@25009000-peri/pingroups
+    registered pin groups:
+    group: peri_cam_pint
+    pin 0 (CAM_PINT)
+
+    group: peri_sensor4_err
+    pin 1 (SENSOR4_ERR)
+
+    group: peri_sensor5_err
+    pin 2 (SENSOR5_ERR)
+
+    group: peri_i2c0_scl
+    pin 3 (I2C0_SCL)
+
+    group: peri_i2c0_sda
+    pin 4 (I2C0_SDA)
+
+    group: peri_i2c1_scl
+    pin 5 (I2C1_SCL)
+
+    group: peri_i2c1_sda
+    pin 6 (I2C1_SDA)
+
+    group: peri_spi0_csn0
+    pin 7 (SPI0_CSN0)
+
+    group: peri_spi0_csn1
+    pin 8 (SPI0_CSN1)
+
+    group: peri_spi0_sclk
+    pin 9 (SPI0_SCLK)
+
+    group: peri_spi0_mosi
+    pin 10 (SPI0_MOSI)
+
+    group: peri_spi0_miso
+    pin 11 (SPI0_MISO)
+
+    group: peri_i2c3_scl
+    pin 12 (I2C3_SCL)
+
+    group: peri_i2c3_sda
+    pin 13 (I2C3_SDA)
+
+    group: peri_spi1_csn0
+    pin 14 (SPI1_CSN0)
+
+    group: peri_spi1_csn1
+    pin 15 (SPI1_CSN1)
+
+    group: peri_spi1_sclk
+    pin 16 (SPI1_SCLK)
+
+    group: peri_spi1_mosi
+    pin 17 (SPI1_MOSI)
+
+    group: peri_spi1_miso
+    pin 18 (SPI1_MISO)
+
+    group: peri_qspi_hold_io3
+    pin 19 (QSPI_HOLD_IO3)
+
+    group: peri_qspi_sck
+    pin 20 (QSPI_SCK)
+
+    group: peri_qspi_so_io1
+    pin 21 (QSPI_SO_IO1)
+
+    group: peri_qspi_si_io0
+    pin 22 (QSPI_SI_IO0)
+
+    group: peri_qspi_csn
+    pin 23 (QSPI_CSN)
+
+    group: peri_qspi_wp_io2
+    pin 24 (QSPI_WP_IO2)
+
+    group: peri_xtalo1_25m
+    pin 25 (XTALO1_25M)
+
+    group: peri_emmc_data4
+    pin 26 (EMMC_DATA4)
+
+    group: peri_emmc_data5
+    pin 27 (EMMC_DATA5)
+
+    group: peri_emmc_data6
+    pin 28 (EMMC_DATA6)
+
+    group: peri_emmc_data7
+    pin 29 (EMMC_DATA7)
+
+    group: peri_emmc_strb
+    pin 30 (EMMC_STRB)
+
+    group: peri_emmc_clk
+    pin 31 (EMMC_CLK)
+
+    group: peri_emmc_cmd
+    pin 32 (EMMC_CMD)
+
+    group: peri_emmc_data0
+    pin 33 (EMMC_DATA0)
+
+    group: peri_emmc_data1
+    pin 34 (EMMC_DATA1)
+
+    group: peri_emmc_data2
+    pin 35 (EMMC_DATA2)
+
+    group: peri_emmc_data3
+    pin 36 (EMMC_DATA3)
+
+    group: peri_emac0_tx_en
+    pin 37 (EMAC0_TX_EN)
+
+    group: peri_emac0_tx_d3
+    pin 38 (EMAC0_TX_D3)
+
+    group: peri_emac0_tx_d2
+    pin 39 (EMAC0_TX_D2)
+
+    group: peri_emac0_tx_clk
+    pin 40 (EMAC0_TX_CLK)
+
+    group: peri_emac0_tx_d1
+    pin 41 (EMAC0_TX_D1)
+
+    group: peri_emac0_tx_d0
+    pin 42 (EMAC0_TX_D0)
+
+    group: peri_emac0_rx_clk
+    pin 43 (EMAC0_RX_CLK)
+
+    group: peri_emac0_rx_dv
+    pin 44 (EMAC0_RX_DV)
+
+    group: peri_emac0_rx_d3
+    pin 45 (EMAC0_RX_D3)
+
+    group: peri_emac0_rx_d2
+    pin 46 (EMAC0_RX_D2)
+
+    group: peri_emac0_rx_d1
+    pin 47 (EMAC0_RX_D1)
+
+    group: peri_emac0_rx_d0
+    pin 48 (EMAC0_RX_D0)
+
+    group: peri_emac0_mdc
+    pin 49 (EMAC0_MDC)
+
+    group: peri_emac0_mdio
+    pin 50 (EMAC0_MDIO)
+
+    group: peri_uart0_txd
+    pin 51 (UART0_TXD)
+
+    group: peri_uart0_rxd
+    pin 52 (UART0_RXD)
+
+    group: peri_peri_rsto
+    pin 53 (PERI_RSTO)
+
+    group: peri_gnss_int
+    pin 54 (GNSS_INT)
+
+
+**/sys/kernel/debug/<pinctrl_dev>/pinmux-functions**
+
+引脚按照function进行分组。示例：
+
+.. code:: text
+
+    cat /sys/kernel/debug/pinctrl@25009000-peri/pinmux-functions
+    function 0: peri_cam_pint, groups = [ peri_cam_pint ]
+    ...
+
+
+**/sys/kernel/debug/<pinctrl_dev>/pinmux-pins**
+
+查看哪些引脚被占用了，是MUX占用还是GPIO占用。示例：
+
+.. code:: text
+
+    cat /sys/kernel/debug/pinctrl@25009000-peri/pinmux-pins
+    Pinmux settings per pin
+    Format: pin (name): mux_owner gpio_owner hog?
+    pin 0 (CAM_PINT): (MUX UNCLAIMED) (GPIO UNCLAIMED)
+    ...
+
+**/sys/kernel/debug/<pinctrl_dev>/pinmux-select**
+
+可以通过节点pinmux-functions来查询每个pin的group和function，
+通过pinmux-select节点设置pinmux， 参数group name和func name。示例：
+
+.. code:: text
+
+    echo  "peri_spi0_csn0  peri_gpio"  > pinmux-select
+    echo  "peri_i2c0_scl peri_i2c0"  > pinmux-select
+    echo  "peri_i2c0_sda peri_i2c0"  > pinmux-select
+
+**/sys/kernel/debug/<pinctrl_dev>/pins**
+
+查看每个引脚的信息，包含引脚名称和对应的gpio管脚。
+
+.. code:: text
+
+    root@hobot:/# cat /sys/kernel/debug/pinctrl@25009000-peri/pins
+    registered pins: 55
+    pin 0 (CAM_PINT)
+    pin 1 (SENSOR4_ERR)
+    pin 2 (SENSOR5_ERR)
+    pin 3 (I2C0_SCL)
+    pin 4 (I2C0_SDA)
+    pin 5 (I2C1_SCL)
+    pin 6 (I2C1_SDA)
+    pin 7 (SPI0_CSN0)
+    pin 8 (SPI0_CSN1)
+    pin 9 (SPI0_SCLK)
+    pin 10 (SPI0_MOSI)
+    pin 11 (SPI0_MISO)
+    pin 12 (I2C3_SCL)
+    pin 13 (I2C3_SDA)
+    pin 14 (SPI1_CSN0)
+    pin 15 (SPI1_CSN1)
+    pin 16 (SPI1_SCLK)
+    pin 17 (SPI1_MOSI)
+    pin 18 (SPI1_MISO)
+    pin 19 (QSPI_HOLD_IO3)
+    pin 20 (QSPI_SCK)
+    pin 21 (QSPI_SO_IO1)
+    pin 22 (QSPI_SI_IO0)
+    pin 23 (QSPI_CSN)
+    pin 24 (QSPI_WP_IO2)
+    pin 25 (XTALO1_25M)
+    pin 26 (EMMC_DATA4)
+    pin 27 (EMMC_DATA5)
+    pin 28 (EMMC_DATA6)
+    pin 29 (EMMC_DATA7)
+    pin 30 (EMMC_STRB)
+    pin 31 (EMMC_CLK)
+    pin 32 (EMMC_CMD)
+    pin 33 (EMMC_DATA0)
+    pin 34 (EMMC_DATA1)
+    pin 35 (EMMC_DATA2)
+    pin 36 (EMMC_DATA3)
+    pin 37 (EMAC0_TX_EN)
+    pin 38 (EMAC0_TX_D3)
+    pin 39 (EMAC0_TX_D2)
+    pin 40 (EMAC0_TX_CLK)
+    pin 41 (EMAC0_TX_D1)
+    pin 42 (EMAC0_TX_D0)
+    pin 43 (EMAC0_RX_CLK)
+    pin 44 (EMAC0_RX_DV)
+    pin 45 (EMAC0_RX_D3)
+    pin 46 (EMAC0_RX_D2)
+    pin 47 (EMAC0_RX_D1)
+    pin 48 (EMAC0_RX_D0)
+    pin 49 (EMAC0_MDC)
+    pin 50 (EMAC0_MDIO)
+    pin 51 (UART0_TXD)
+    pin 52 (UART0_RXD)
+    pin 53 (PERI_RSTO)
+    pin 54 (GNSS_INT)
+
+
+.. list-table:: GPIO Pads Information
+   :widths: 20 20 20
+   :header-rows: 1
+
+   * - Pad Name
+     - Kernel gpio index
+     - Kernel gpio desc
+   * - CAM_PINT
+     - 480
+     - peri_port0_0
+   * - SENSOR4_ERR
+     - 481
+     - peri_port0_1
+   * - SENSOR5_ERR
+     - 482
+     - peri_port0_2
+   * - I2C0_SCL
+     - 483
+     - peri_port0_3
+   * - I2C0_SDA
+     - 484
+     - peri_port0_4
+   * - I2C1_SCL
+     - 485
+     - peri_port0_5
+   * - I2C1_SDA
+     - 486
+     - peri_port0_6
+   * - SPI0_CSN0
+     - 487
+     - peri_port0_7
+   * - SPI0_CSN1
+     - 488
+     - peri_port0_8
+   * - SPI0_SCLK
+     - 489
+     - peri_port0_9
+   * - SPI0_MOSI
+     - 490
+     - peri_port0_10
+   * - SPI0_MISO
+     - 491
+     - peri_port0_11
+   * - I2C3_SCL
+     - 492
+     - peri_port0_12
+   * - I2C3_SDA
+     - 493
+     - peri_port0_13
+   * - SPI1_CSN0
+     - 494
+     - peri_port0_14
+   * - SPI1_CSN1
+     - 495
+     - peri_port0_15
+   * - SPI1_SCLK
+     - 496
+     - peri_port0_16
+   * - SPI1_MOSI
+     - 497
+     - peri_port0_17
+   * - SPI1_MISO
+     - 498
+     - peri_port0_18
+   * - QSPI_HOLD_IO3
+     - 499
+     - peri_port0_19
+   * - QSPI_SCK
+     - 500
+     - peri_port0_20
+   * - QSPI_SO_IO1
+     - 501
+     - peri_port0_21
+   * - QSPI_SI_IO0
+     - 502
+     - peri_port0_22
+   * - QSPI_CSN
+     - 503
+     - peri_port0_23
+   * - QSPI_WP_IO2
+     - 504
+     - peri_port0_24
+   * - XTALO1_25M
+     - 505
+     - peri_port0_25
+   * - EMMC_DATA4
+     - 506
+     - peri_port0_26
+   * - EMMC_DATA5
+     - 507
+     - peri_port0_27
+   * - EMMC_DATA6
+     - 508
+     - peri_port0_28
+   * - EMMC_DATA7
+     - 509
+     - peri_port0_29
+   * - EMMC_STRB
+     - 510
+     - peri_port0_30
+   * - EMMC_CLK
+     - 511
+     - peri_port0_31
+   * - EMMC_CMD
+     - 457
+     - peri_port1_0
+   * - EMMC_DATA0
+     - 458
+     - peri_port1_1
+   * - EMMC_DATA1
+     - 459
+     - peri_port1_2
+   * - EMMC_DATA2
+     - 460
+     - peri_port1_3
+   * - EMMC_DATA3
+     - 461
+     - peri_port1_4
+   * - EMAC0_TX_EN
+     - 462
+     - peri_port1_5
+   * - EMAC0_TX_D3
+     - 463
+     - peri_port1_6
+   * - EMAC0_TX_D2
+     - 464
+     - peri_port1_7
+   * - EMAC0_TX_CLK
+     - 465
+     - peri_port1_8
+   * - EMAC0_TX_D1
+     - 466
+     - peri_port1_9
+   * - EMAC0_TX_D0
+     - 467
+     - peri_port1_10
+   * - EMAC0_RX_CLK
+     - 468
+     - peri_port1_11
+   * - EMAC0_RX_DV
+     - 469
+     - peri_port1_12
+   * - EMAC0_RX_D3
+     - 470
+     - peri_port1_13
+   * - EMAC0_RX_D2
+     - 471
+     - peri_port1_14
+   * - EMAC0_RX_D1
+     - 472
+     - peri_port1_15
+   * - EMAC0_RX_D0
+     - 473
+     - peri_port1_16
+   * - EMAC0_MDC
+     - 474
+     - peri_port1_17
+   * - EMAC0_MDIO
+     - 475
+     - peri_port1_18
+   * - UART0_TXD
+     - 476
+     - peri_port1_19
+   * - UART0_RXD
+     - 477
+     - peri_port1_20
+   * - PERI_RSTO
+     - 478
+     - peri_port1_21
+   * - GNSS_INT
+     - 479
+     - peri_port1_22
+   * - LPWM0_DOUT0
+     - 449
+     - cam_port0_0
+   * - LPWM0_DOUT1
+     - 450
+     - cam_port0_1
+   * - LPWM0_DOUT2
+     - 451
+     - cam_port0_2
+   * - LPWM0_DOUT3
+     - 452
+     - cam_port0_3
+   * - SENSOR0_ERR
+     - 453
+     - cam_port0_4
+   * - SENSOR1_ERR
+     - 454
+     - cam_port0_5
+   * - SENSOR2_ERR
+     - 455
+     - cam_port0_6
+   * - SENSOR3_ERR
+     - 456
+     - cam_port0_7
+

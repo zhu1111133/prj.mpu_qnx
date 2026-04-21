@@ -1,0 +1,374 @@
+Camera Topic: Self-Recovery Function User Manual
+==================================================================
+
+.. _Overview-5:
+
+Overview
+--------------
+
+Due to the specific characteristics of hardware setups involving SerDes connections, occasional link disconnections may occur during operation. To enhance system robustness and quickly restore the data stream, a self-recovery function has been added to the camera module. This function enables rapid recovery after a link disconnection and reconnection.
+
+The self-recovery function is optional and is disabled by default. It can be enabled through configuration.
+
+There are some limitations and dependencies when using this function, requiring support from diagnosis and the sensor library:
+
+-  Diagnosis must be capable of correctly identifying link disconnections and recoveries, and trigger the appropriate recovery mechanisms.
+
+-  The sensor library must separate the configurations of serializer and deserializer, ensuring that recovery of one channel does not affect the normal operation of other channels and that public deserializer components are minimally manipulated during recovery.
+
+Given these limitations and requirements, the self-recovery function is currently supported by default in the new standard sensor library (lib<sensor>std.so) but not in the original sensor library (lib<sensor>.so). Please take note of this when using the function.
+
+.. tip::
+
+	While the self-recovery function discussed in this document can cover some scenarios involving hot-plug recovery, it is important to note that hot-plugging is inherently unsafe. Considering hardware reliability, it is \ **strongly advised not to perform hot-plugging while the system is powered** \ to avoid hardware damage.
+
+
+Hardware Requirements
+---------------------------------
+
+The camera self-recovery function mainly targets usage scenarios involving SerDes. The typical hardware connection is as follows:
+
+|image84|
+
+For the link lock function of Maxim's DES, the description is as follows:
+
+-  Link lock indicates that all channels of cable have been plugged in and are functioning normally after power-up.
+
+-  There is an open-drain lock pin and a register status indicating this state.
+
+-  For 96712: The status is indicated only when all link states are locked, and each link has an independent status register.
+
+-  For 9296: There is a link lock status indicator, but by default, it does not distinguish between different links.
+
+To implement this function, the following hardware connections are required:
+
+-  There must be a lock pin connection between the DES and the J6 to monitor link state changes.
+
+-  The default is to use an interruptible GPIO. If extended IO is used, GPIO polling must be used to monitor the state.
+
+-  There must be an I2C connection between the DES and the J6 to identify which specific link state has changed.
+
+-  This is a strong requirement. If I2C access is not possible, state diagnosis cannot be performed, and the monitoring and self-recovery functions cannot be implemented.
+
+
+.. tip::
+
+	If there is no lock pin connection between the DES and the J6, lock status monitoring can also be implemented by polling the status register via I2C, but the DES diagnosises need to be configured accordingly to achieve this.
+
+
+.. _Software Solution-2:
+
+Software Solution
+---------------------------------
+
+Software Architecture
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The self-recovery function is implemented based on the diagnosis function, and its software architecture is as follows:
+
+|image85|
+
+It mainly consists of the following parts:
+
+-  Lock status monitoring:
+
+	-  This part primarily relies on the camera diagnosis mechanism, which must monitor the link lock status of each channel and report when there is a status change.
+
+	-  Upon receiving a diagnosis report, if it is identified as a link type diagnosis, the self-recovery module is notified of the link status change.
+
+-  Self-recovery implementation:
+
+	-  It includes a configurable switch: It is off by default and the mechanism does not work. It needs to be explicitly enabled when in use.
+
+	-  The self-recovery mechanism is initialized only after all channels are initialized normally and starts functioning after the start-up is complete.
+
+	-  Each channel operates its own self-recovery thread according to the I2C bus, handling link changes and the self-recovery function.
+
+	-  There is an optional timeout mechanism: For cases where the link does not come back up (LINKUP) within the timeout period after a link down, recovery will not be attempted.
+
+	-  There is a configurable retry mechanism: For recoverable channels, if recovery fails on the first attempt, retries are made, with the number of retries being configurable.
+
+	-  The hardware operation core of the self-recovery is the `hb_cam_reset()` interface, which performs hardware reinitialization related to the sensor.
+
+-  State maintenance and External interface:
+
+	-  It maintains flags indicating whether each channel is currently in the recovery state:
+
+		-  After a link goes down, it enters recovery mode, and the flag is set.
+
+		-  The actual self-recovery operation takes place after the link goes up, and the flag is reset upon recovery completion.
+
+	-  It provides external interfaces for state retrieval and single-channel reset.
+
+Main Implementation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The self-recovery mechanism is implemented in the `libcam.so` library, with the source code located at: `hbre/camsys/libcam/src/recov/cam_recov.c`.
+
+::
+
+	// Called by hb_cam_init(), initializes the recov module.
+	int32_t cam_recov_init(void);
+	// Called by hb_cam_deinit(), exits the recov function and destroys the module.
+	int32_t cam_recov_deinit(void);
+	// Called by hb_cam_start(), enables the recovery mechanism for the corresponding port.
+	int32_t cam_recov_enable(int32_t port);
+	// Called by hb_cam_stop(), disables the recovery mechanism for the corresponding port.
+	int32_t cam_recov_disable(int32_t port);
+	// Called by hb_cam_get_status(), retrieves the link status/recovery status.
+	int32_t cam_recov_status(int32_t port, uint32_t *link_status, uint32_t *recoving);
+	// Called by diag reporter, notifies of link status changes.
+	void cam_recov_link_notify(uint32_t port_mask, int32_t link_status);
+
+For details on the internal use of these functions, see :ref:`Call Process <call_h>`.
+
+.. _lib_intf:
+
+Library Interface
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The `libcam.so` library does not provide a direct external interface. It offers interfaces to be used by the `libvio` for encapsulation:
+
+::
+
+	struct cam_statinfo {
+		uint32_t inited;
+		uint32_t started;
+		uint32_t diag_enable;
+		uint32_t recov_enable;
+		uint32_t link_status;
+		uint32_t recoving;
+	};
+
+
+.. _User Manual-1:
+
+User Manual
+---------------------------------
+
+External Interface
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+This function provides API interfaces through `libvio` to assist in completing the corresponding application functions: `hb_vio_interface.h`.
+
+::
+
+	/**
+	* hb_cam_get_status: get camera runtime status.
+	* param[in] port: cam port: which cam port you want to choose;
+	* param[out] statinfo: struct to store camera runtime status.
+	*/
+	int32_t hb_cam_get_status(uint32_t port, struct cam_statinfo *statinfo);
+	/**
+	* hb_cam_reset : reset cam, include sensor, serdes.
+	* param[in] port: camera port, which cam you want to choose;
+	*/
+	int32_t hb_cam_reset(uint32_t port);
+
+
+The struct cam_statinfo structure definition is provided above under the :ref:`Library Interface <lib_intf>`.
+
+There are two main interfaces provided here:
+
+-  hb_cam_get_status
+
+	-  It obtains the current operating status of the specified channel, with the main status related to the self-recovery function being `recoving`.
+
+	-  This interface should be called after an application fails to capture an image to determine if self-recovery is in progress.
+
+	-  The `link_status` member in `cam_statinfo` becomes valid only when both `recov_enable` and `diag_enable` are set to 1.
+
+-  hb_cam_reset
+
+	-  This interface serves as an extended function, supporting independent recovery operations for specified channels (single-channel recovery can be attempted in case of a fault, though it is generally not used).
+
+.. _call_h:
+
+Call Process
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The following shows the general process for calling VIO-related interfaces, including where the self-recovery function fits in:
+
+|image86|
+
+To enable the self-recovery function, the application must add some handling mechanisms to the original VIO process:
+
+After a stream capture fails: The application needs to call `hb_cam_get_status()` to retrieve the current status and handle it accordingly:
+
+- If recovery is in progress (recoving != 0), reattempt to capture the stream (or sleep before retrieving the status again).
+
+	- This operation prevents the application from reinitializing during the recovery process, which would waste recovery time.
+
+	- Internally, recovery begins as soon as a Link Down is detected and continues until the Link is Up and recovery is complete, or the operation times out (3 seconds by default).
+
+- If recovery is not in progress, the application should handle the stream interruption error:
+
+	- (Optional) For single-channel recovery support, the application can attempt recovery by calling `hb_cam_reset()`. If recovery fails, proceed as follows.
+
+	- (Original recovery process) Reinitialize the entire VIO/camera system to perform recovery.
+
+
+Configuration Descriptions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The self-recovery function is disabled by default, meaning that no recovery will occur after a link disconnection.
+
+**To use the self-recovery function, it must be explicitly enabled in the camera configuration**. The following describes related configurations:
+
+::
+
+	{
+		"global":{
+			"recov_enable":1,     // Enable the self-recovery function: Recovery threads are created during initialization.
+			"recov_timeout":3000, // Timeout for device disconnection/reconnection recovery in ms. If not recovered within this time, recovery is not attempted. Default is 3000 ms if not configured.
+			"recov_retry":3,      // Number of retry attempts for recovery. If recovery fails, retries are attempted. Default is 3 retries if not configured.
+			...
+		}
+	}
+
+
+Example of Use
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Refer to the test case for an example:
+
+::
+
+	void *pym_data_recov_worker_thread(void *arg)
+	{
+	        int32_t ret;
+	        struct cam_statinfo s = {0};
+	        vpm_test_context *context = (vpm_test_context *) arg;
+	        work_info_t *info = &context->work_info;
+	        vio_gtest_dbg("pipe(%u)Test(%s)pym_data_recov_worker_thread Ready !\n",
+	                        info->pipe_id, buf_name[info->data_type]);
+	        if (measure_fps_start[info->pipe_id] == 0) {
+	                vpm_test_calculate_fps(1, 0, info->pipe_id);/*PRQA S 1035,1036*/
+	                measure_fps_start[info->pipe_id] = 1;
+	        }
+	        while (info->running) {
+	                ret = pym_data_worker_func(context);
+	                if (ret < 0) {
+	                        ret = hb_cam_get_status(info->pipe_id, &s);
+	                        if (ret == 0) {
+	                                vio_gtest_dbg("hb_cam_get_status(%d, &s) done:\n");
+	                                vio_gtest_dbg(" s.inited = %u\n", s.inited);
+	                                vio_gtest_dbg(" s.started = %u\n", s.started);
+	                                vio_gtest_dbg(" s.diag_enable = %u\n", s.diag_enable);
+	                                vio_gtest_dbg(" s.recov_enable = %u\n", s.recov_enable);
+	                                vio_gtest_dbg(" s.link_status = %u\n", s.link_status);
+	                                vio_gtest_dbg(" s.recoving = %u\n", s.recoving);
+	                                if (s.recoving != 0U) {
+	                                        vio_gtest_warn("pipe(%u)Test(%s)pym_data_worker failed, recovering...\n",
+	                                                        info->pipe_id, buf_name[info->data_type]);
+	                                        usleep(TEST_SLEEP_TIME);
+	                                        continue;
+	                                }
+	                        }
+	                        context->error[info->data_type]++;
+	                        vio_gtest_err("pipe(%u)Test(%s)pym_data_worker failed, total %u \\n",
+	                                        info->pipe_id, buf_name[info->data_type], context->error[info->data_type]);
+	                } else if (s.recoving != 0U) {
+	                        vio_gtest_info("pipe(%u)Test(%s)pym_data_worker recov done\n",
+	                                        info->pipe_id, buf_name[info->data_type]);
+	                        s.recoving = 0U;
+	                }
+	                usleep(TEST_SLEEP_TIME);
+	        }
+	        if (measure_fps_start[info->pipe_id] == 1) {
+	                vpm_test_calculate_fps(0, 1, info->pipe_id);/*PRQA S 1035,1036*/
+	                measure_fps_start[info->pipe_id] = 0;
+	        }
+	        vio_gtest_dbg("pipe(%u)Test(%s)pym_data_recov_worker_thread quit !\n",
+	                        info->pipe_id, buf_name[info->data_type]);
+	        return NULL;
+	}
+	TEST_F(VpmScenarioTest, vpm_scenario_pym_data_recov)
+	{
+	        // ...
+	        ret = pthread_create(&TestContext.work_info.thid,
+	                        NULL,
+	                        pym_data_recov_worker_thread,
+	                        (void *)(&TestContext));
+	        // ...
+	}
+
+Key points for use:
+
+-  Add a call to `hb_cam_get_status()` after a failed image capture.
+
+-  Check the status, where a non-zero `s.recoving` indicates that recovery is in progress. In the example above, this is not considered an error, and the application should reattempt to capture the image.
+
+-  In actual applications, refer to the above logic: Do not reinitialize or exit during recovery. Instead, reattempt to capture the image.
+
+Test Method
+---------------------------------
+
+Enable the self-recovery function according to the configuration instructions provided above. During operation, simulate a link disconnection and recovery by using POC to power off the sensor and then restore power. The test goal is for the system to automatically recover and successfully capture the image again.
+
+The POC operation can be referred to as follows:
+
+::
+
+	bus=0;
+	echo 'poc down'; i2cset -y -f $bus 0x28 0x01 0x00; sleep 1; echo 'poc up'; i2cset -y -f $bus 0x28 0x01 0x1f;
+
+
+.. tip::
+
+	The self-recovery function is disabled by default. To test and use this function, you need to explicitly enable it.
+
+	The relevant parameters configured in this test case are as follows:
+
+	-  "recov_enable": 1,
+
+	-  "recov_timeout": 3000,
+
+	-  "recov_retry": 3,
+
+	You can check the status and operation of this function through slog2info:
+
+	slog2info \|grep recov
+
+.. _Notes-1:
+
+Notes
+----------------------
+
+-  The self-recovery function is controlled during compilation by CAM_RECOV: see `hbre/camsys/libcam/src/Makefile`.
+
+-  This function relies on the camera diagnosis function, so you need to configure and enable CAM_DIAG during compilation.
+
+-  The recovery implementation of this function depends on the separation of SerDes configurations in the specific sensor library, currently supported by the `lib<sensor>std.so` class.
+
+-  During runtime, the "recov_enable" field in the configuration file controls the enablement, with the default being disabled.
+
+-  The recovery has a timeout control by default, governed by the "recov_timeout" field. If no timeout restriction is needed, it can be configured as -1.
+
+-  This function only operates after initialization and successful stream start. It is not suitable for scenarios where initialization fails.
+
+-  MAX9296A chip characteristics:
+
+	-  The link lock of MAX9296A cannot distinguish between specific links, and it currently does not support independent self-recovery when two channels are connected simultaneously.
+
+	-  When two channels are connected via MAX9296A, if one channel of link is unplugged and disconnected, the other channel is also affected and will be disconnected simultaneously.
+
+-  MAX96712 chip characteristics:
+
+	-  In multi-channel scenarios, if all predetermined channels of link are disconnected, all channels must be recovered before stream output and recovery can occur.
+
+	-  If 4 channels of link are connected and at least one channel remains online, other channels that are disconnected can automatically resume output upon recovery.
+
+	-  However, if all 4 channels of link are disconnected, recovery of a single-channel link alone will not restore the stream output. All 4 channels of link need to be reconnected to fully recover.
+
+	-  For such special scenarios (all channels of link disconnected, but not all recovered), self-recovery is currently unsupported, and application-level reinitialization is required.
+
+	-  If 4 channels of link are connected and at least one channel remains online, when other channels of link are disconnected, and the number of restored channels is less than the number of disconnected channels upon recovery, the deserializer may not output a stream.
+
+
+.. |image84| image:: media_en/image84.jpeg
+
+.. |image85| image:: media_en/image85.jpeg
+
+.. |image86| image:: media_en/image86.jpeg
+

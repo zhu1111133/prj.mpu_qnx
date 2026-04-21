@@ -1,0 +1,144 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.netmap/0.3.0.00600T202507302003L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1297",
+      "digestSHA512": "zlooHi585sc9+pNJx4zN7vy5Q17a0tNc7TP1CErAOzZVvIiMYgfr+HulqcypPYUbGwSQC7+Glx634/1P/48GAw=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.netmap/0.3.0.00600T202507302003L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "568",
+      "digestSHA512": "qr2g16iyoNcxo2FW9FkZZ50RsmX41AxKg6xlxCLDY/FZ8V3t8NYfzyEexxcNHenLHhde/bvNuSzmd8Cf5BGP5w=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libnetmap.so.1.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "111928",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "vrE1kg1DYhj1jPSXMHQ/toVXgFPrmpLmgpM21yFYKhspBaz+l1n0HW/xb+SRX7Q2lIIC0izMKAI4RKI11zMrUA=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libnetmap.so.1",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "39264",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "p+A4OgeKbsNlIfB2onvt7gLUQxAtspK6ik+/Mix5/XaS8lbYLCy22Ht1ts8HERbKQZvTwMvzYND09wekM8Dw5A==",
+      "buildID": "5b1b1be62829cab39fb1baa10c8e5aec",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libnetmap.so.1.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "111536",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "7tv66iKPBGMGKGh9WQm8WU6GUTsRPRsLIbNzjut+YgebHLca/7HhcN3XnU+CfMHpZDmb4fUT3VxbEU8x094Dbg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libnetmap.so.1",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "40296",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "guX0fnrsHvlMafBxRlhUD4d09PM8iBTXKIdrAcLrNiieduIzXW9SGTIe9g21ozGi8E3SOrpr21sWr7pp+dnQkg==",
+      "buildID": "379ddc4699826634fbe474368edcc40c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/x86_64/bin/vale-ctl.sym",
+      "arch": "x86_64",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "53888",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "C2BhAkTotxcxjZ370GO7afa7AcY1e0ksHIG1Xz65LQ4YasqPAf0R3KIH3y5GBtPk2CiFQUK8AyPA1zctVTXEcA=="
+    },
+    {
+      "name": "target/qnx/x86_64/bin/vale-ctl",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "21560",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "C4Xt9Ag2sInmZtTfn13KNS+gfyZnHGTO4qOIhCUW6AAuEJxkQ/lBFhkd/eITKrpCJF2k/07Dz3HhESVGSw8edg==",
+      "buildID": "28d3d1d944e0da3d9407353d71451962",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/vale-ctl.sym",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "f.swtype": "N/A",
+      "size": "54120",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "HlvsvJ0tqVUNMtor+7CS4c/lQLfEE/AKpn0yNdLwZGWxxvcnIyml4cqypryi4p0lHOtmmfXXJi6wtRxqrm4+LA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/bin/vale-ctl",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "22616",
+      "mimeType": "Qnx/Elf",
+      "digestSHA512": "Ev1NzgFn1hh6GdnAQGZOSaJjxmRUGQkX3vaAbNadVwf4oKQOw9Vwqf/UDg1mIb+fhS/cNw6msHOXSduELlCwfQ==",
+      "buildID": "971f7007aa06a3d702c146bdb654c14c",
+      "hasSymbols": "true"
+    },
+    {
+      "name": "target/qnx/usr/include/libnetmap.h",
+      "runtime": "false",
+      "size": "25395",
+      "digestSHA512": "evIVELkfTspoK77fP3xRKV8d35U5MtwQs9K1y6NnQ4FDMFUz4gnpjRH91cBuxFlR/estyh3CBtbl2zrbfPPLgA=="
+    },
+    {
+      "name": "target/qnx/usr/include/net/netmap.h",
+      "runtime": "false",
+      "size": "34291",
+      "digestSHA512": "4E1bUt+LgrbRZaXamqW1QLDM0qmrn0afV9Myw6VjZfD4xKavH53ERR/whb+LieIYdXNF5rmXomb2ZAZh5quPPQ=="
+    },
+    {
+      "name": "target/qnx/usr/include/net/netmap_legacy.h",
+      "runtime": "false",
+      "size": "9906",
+      "digestSHA512": "8ijQNtMh8T90ds16bhdAwdQxjSlC/Uoty4V9vuvo3SR6uergzzq42+4yKOTwGSOVdzC0cH6O1nLKs6tamcHn5A=="
+    },
+    {
+      "name": "target/qnx/usr/include/net/netmap_user.h",
+      "runtime": "false",
+      "size": "32582",
+      "digestSHA512": "5a7WXLSCzg6e2MfQSFQRMbqGmDnQTCokW1v860Q9qAre6Paqrwk9Suo40Mx8btzq5JJZNINc306RSnpnvapjwQ=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.net.netmap/0.3.0.00600T202507302003L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "3636",
+      "digestSHA512": "SwnoRtq0kQCJrKuweGzNrhugkZDYxRlB1MwwPN2UxUiCy56I4QTSscb45pVnpqP9Fcsc68aUJIWujnke7AJwSQ=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libnetmap.so",
+      "arch": "x86_64",
+      "runtime": "true",
+      "size": "39192",
+      "linkto": "libnetmap.so.1",
+      "digestSHA512": "EarVXl5YBtuuMcs9bMMfcaVG0Fhzl4uZLRsJTV46scV0KHkFwGKsf9fxC6CRkzMacicwvOP6dWm6Lfc1bJG6zQ=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libnetmap.so",
+      "arch": "aarch64le",
+      "runtime": "true",
+      "size": "40224",
+      "linkto": "libnetmap.so.1",
+      "digestSHA512": "EarVXl5YBtuuMcs9bMMfcaVG0Fhzl4uZLRsJTV46scV0KHkFwGKsf9fxC6CRkzMacicwvOP6dWm6Lfc1bJG6zQ=="
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+Recovery Boot Introduction
+==================================
+
+Recovery Mode Functionality
+--------------------------------------------
+
+
+In the J6X recovery mode, after repeated boot failures (eight times), the system will load a backup system that is stored in specific locations on the flash memory or block device on the next boot attempt, and this backup system allows the system to boot into a simplified recovery environment, which consists of two main parts: recovery boot and recovery system.
+
+Methods for Entering Recovery Mode:
+
+-   Active entry into recovery mode using the ``reboot recovery`` command in the Acore console (passes specific boot parameters on AON SRAM to enter recovery mode on the next reboot).
+
+-   Passive entry into recovery mode after eight consecutive boot failures (on the ninth attempt).
+
+For details on specific modes and slot switching, refer to the MCU Boot Design document :ref:`MCU Boot Solution Design`.
+
+Boot Process
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. _Boot Process:
+
+In J6X, the recovery boot flow includes both MCU and Main domains:
+
+- MCU domain: Loads the recovery boot image from a designated flash area (set to write-protected at product release).
+- Main domain: Loads the recovery boot image from the primary boot partition on eMMC (also write-protectable).
+
+.. figure:: ./media_en/recovery_boot_en.png
+   :alt:
+
+.. code:: text
+
+   s1: The BootROM loads and starts the HSM recovery.
+   s2: The HSM checks the boot mode; if it is recovery mode, it decrypts and verifies the SBL from the recovery partition and starts it.
+   s3: The SBL loads the MCU domain image from the recovery partition into a designated location in SRAM.
+   s4: The SBL verifies the digital signature of the image loaded into SRAM and starts the MCU and other associated images.
+   s5: The MCU loads the SPL image from the recovery partition into a designated location in SRAM.
+   s6: The MCU verifies the digital signature of the image loaded into SRAM, starts the SPL and the Acore processor.
+   s7: The SPL reads the BL31, OPTEE, and U-Boot images from the primary boot partition on eMMC.
+   s8: The SPL verifies the digital signature of BL31, OPTEE, and U-Boot images loaded into DDR memory and starts BL31, which in turn initializes OPTEE and U-Boot.
+   s9: U-Boot switches the working partition of eMMC to the primary boot partition, performs AVB validation and boots the kernel image from the boot partition.
+   s10: In the recovery rootfs, system restoration can be performed.
+
+
+Recovery System Default Functionalities
+----------------------------------------------------
+
+MCU Recovery System Functionality
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The J6X default MCU image from the main partition is used as the recovery MCU image, so MCU recovery functionality is identical to the main partition’s MCU.
+
+Acore Recovery System Functionality
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The default Acore recovery provided by Horizon uses the same images as the main partition, except for the root filesystem (rootfs). The rootfs is a simplified QNX root filesystem that offers the following basic functionalities:
+
+-  Standard boot functionality
+
+-  Basic console functions
+
+
+
+Creating a Recovery Image
+------------------------------------------------
+
+.. _Creating a Recovery Image:
+
+Creating the MCU Recovery Image
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+MCU: Based on the sub-partition definitions in the recovery partition, the flash recovery images are populated with the following respective images:
+
++------------+--------------+------+---------------------------------+---------------------------------------------------------------------------------+
+| Partition  | Flash Offset | Size |      Partition Description      |                                Image Description                                |
++============+==============+======+=================================+=================================================================================+
+| keyimage_r | 0x01000000   | 32K  | Stores the user keys            | Same functionality as the regular image, uses 0 for encryption.                 |
+|            |              |      | in recovery mode.               | During HSM boot, the keys are imported into the HSM.                            |
++------------+--------------+------+---------------------------------+---------------------------------------------------------------------------------+
+| SBL_r      | 0x01008000   | 768K | Stores the boot                 | Same functionality as the regular image, uses 0 for encryption. After being     |
+|            |              |      | images running on the MCU.      | loaded by HSM, it runs and is responsible for loading AUTOSAR and Acore images. |
++------------+--------------+------+---------------------------------+---------------------------------------------------------------------------------+
+| HSM_FW_r   | 0x010C8000   | 384K | Stores the SCP power management | Same functionality as the regular image.                                        |
+|            |              |      | firmware running on the MCU.    | The encryption must match that of the keyimage image.                           |
++------------+--------------+------+---------------------------------+---------------------------------------------------------------------------------+
+| spl_r      | 0x01128000   | 384K | Stores the Acore boot images.   | Same functionality as the regular image.                                        |
+|            |              |      |                                 | The encryption must match that of the keyimage image.                           |
++------------+--------------+------+---------------------------------+---------------------------------------------------------------------------------+
+| MCU_r      | 0x01188000   | 5.5M | Stores the MCU recovery images. | The recovery MCU has a reserved size of 5.5M.                                   |
++------------+--------------+------+---------------------------------+---------------------------------------------------------------------------------+
+
+
+**Recovery Partition Configuration**\ : Recovery partition configuration files at ~/j6-repo/device/horizon/j6/partition_config_files/sub_config/.
+Partitions with the suffix "_r" are designated as recovery partitions. For detailed configuration information, please refer to the image partition configuration document: :ref:`Image partition configuration`.
+
+**Recovery Image Replacement**\ : The binary image files in the recovery partition can be different from those in the main partition, e.g., MCU_r. For specific details, refer to the recovery partition configuration document: :ref:`recovery partition configuration`.
+
+
+Creating the Acore Recovery Image
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Acore: Based on the recovery partition definition within the Acore system, the following images are used to populate the respective recovery partitions:
+
++-----+------------+-------------------+--------------------+------+
+| No. | Partition  |    Description    |   Partition Size   | Type |
++=====+============+===================+====================+======+
+| 1   | GPT Header | General partition | 17K(eMMC)          | RAW  |
+|     |            | table header      |                    |      |
+|     |            | gpt_main.img      |                    |      |
++-----+------------+-------------------+--------------------+------+
+| 2   | acore_cfg  | acore_cfg_r.img   | 1M                 | RAW  |
++-----+------------+-------------------+--------------------+------+
+| 3   | bl31       | bl31_r.img        | 1M                 | RAW  |
++-----+------------+-------------------+--------------------+------+
+| 4   | optee      | optee_r.img       | 1M                 | RAW  |
++-----+------------+-------------------+--------------------+------+
+| 5   | uboot      | uboot_r.img       | 2M                 | RAW  |
++-----+------------+-------------------+--------------------+------+
+| 6   | vbmeta     | vbmeta_r.img      | 1M                 | RAW  |
++-----+------------+-------------------+--------------------+------+
+| 7   | boot       | boot_r.img        | 25M                | EXT4 |
++-----+------------+-------------------+--------------------+------+
+
+
+The differences between these partition images and normal main partitions are as follows:
+
+
++----------------------------+---------------------------------------------------------------------------------------------------------------+
+|         Partition          |                                               Image Description                                               |
++============================+===============================================================================================================+
+| gpt table header           | Separate recovery GPT partition table image.                                                                  |
++----------------------------+---------------------------------------------------------------------------------------------------------------+
+| acore_cfg/bl31/optee/uboot | Same as the regular image.                                                                                    |
++----------------------------+---------------------------------------------------------------------------------------------------------------+
+| vbmeta/boot                | The kernel image is the same as the regular one. The rootfs is a streamlined version due to size limitations. |
++----------------------------+---------------------------------------------------------------------------------------------------------------+
+| rootfs                     | Horizon provides a QNX streamlined rootfs for recovery.                                                       |
+|                            | Users can add desired files to the rootfs.                                                                    |
++----------------------------+---------------------------------------------------------------------------------------------------------------+
+
+
+Generating the Recovery Image
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The J6X SDK does not include a recovery image by default. Compile and generate it as follows:
+
+.. code:: bash
+
+   make lunch ##Select appropriate lunch option
+   make menuconfig   ## enable PART_RECOVERY_ENABLE
+   source envsetup.sh
+   ./build.sh all ## Compile entire system
+   ./build.sh img recovery ##Generate recovery image
+
+The generated image can be found at:
+
+.. code:: bash
+
+   $PRODUCT_IMAGE_DIR/recovery_img  ##The generated recovery image is in this directory
+
+Flashing the Recovery Image
+----------------------------------------
+
+.. _Flashing the Recovery Image:
+
+- Note: The recovery image needs to be burned before the lifecycle is less than 4 (OHP). After OHP, the system will re-encrypt the original recovery image, at this time, the recovery image cannot be updated through conventional fastboot and dd methods, and it cannot be started after burning it. (Because there is no re-encryption)
+-  Method 1: Use fastboot flash_all after generating the recovery image.
+
+.. code:: bash
+
+   cd $PRODUCT_IMAGE_DIR  ## Navigate to img_package directory
+   ./flash_all.sh    ##This will flash the recovery image if the recovery image is generated
+
+
+Verifying the Recovery Image Flashing
+------------------------------------------------
+
+.. _Verifying the Recovery Image Flashing:
+
+-  In secure boot mode, corrupt both slots A's and B's boot images (e.g., vbmeta) and reboot to enter the recovery mode (after six consecutive boot failures):
+
+.. code::
+
+   dd if=/dev/zero of=/userdata/block/platform/by-name/uboot_a bs=1M
+   dd if=/dev/zero of=/userdata/block/platform/by-name/uboot_b bs=1M
+
+-  Or, use the Acore console ``reboot recovery`` command to directly reboot into the recovery mode.
+
+Exiting Recovery Mode
+------------------------------------------
+
+-  Active entry into recovery mode using the reboot recovery command: Power off and restart to restore to normal mode.
+
+-  Passive entry into recovery mode due to AB partition failure: In the case of partition failure, the AB system will no longer be able to boot. In this scenario, you can use Fastboot within the U-Boot environment in recovery mode to flash a complete image, then power off and restart to restore the system.
+
+.. code:: bash
+
+   cd $PRODUCT_IMAGE_DIR  ## Go to img_package directory
+   ./flash_all.sh    ##Flash complete image to restore the system
+
+
+Precautions
+---------------------
+
+In the QNX system, to streamline the recovery system, we by default only enable the most basic functions such as UART and eMMC.
+Therefore, during the boot/reboot phase, some error messages may appear, for example, UART depends on FUSA, but FUSA is not integrated in recovery mode.
+As a result, UART startup may print an error message: "uart diag_fusa_func_register fail, ret=-1", this can be ignored or adapted by the customer based on their specific requirements.
+

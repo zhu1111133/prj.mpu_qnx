@@ -1,0 +1,370 @@
+Integration Guide
+=====================================================================
+
+Configurations
+---------------------------------------------------------------------
+
+**Overview**
+
+
+EB can configure up to 2 independent PWM channels, with each channel supporting configuration of period, duty cycle, polarity, waveform alignment, interrupt edge, interrupt notification, DMA output, DMA completion interrupt notification.
+
+
+**Container**
+
+There are mainly the following large containers
+
+   CommonPublishedInformation
+
+   PwmGeneral
+
+   PwmConfigurationOfOptApiServices
+
+   PwmChannelConfigSet
+
+|image1|
+
+**Container CommonPublishedInformation**
+
+Mainly display some common information of PWM modules
+
+- ArReleaseMajorVersion
+- ArReleaseMinorVersion
+- ArReleaseRevisionVersion
+- ModuleId
+- SwMajorVersion
+- SwMinorVersion
+- SwPatchVersion
+- VendorId
+
+|image2|
+
+|image3|
+
+**Container PwmGeneral**
+
+Support for some features of PWM
+
+|image4|
+
+|image5|
+
+**Container PwmConfigurationOfOptApiServices**
+
+Some switches of the PWM module API
+
+   PwmSetDutyCycle
+
+   PwmGetOutputState
+
+   PwmGetChannelStateApi
+
+   PwmSetOutputToIdle
+
+   PwmSetPeriodAndDuty
+
+   PwmVersionInfoApi
+
+   PwmDeInitApi
+
+|image6|
+
+|image7|
+
+**Container PwmChannelConfigSet**
+
+Includes all PWM driver channel configurations
+
+Contains 2 sub containers
+
+PwmChannel
+
+   Configuration of the PWM logical channel.
+
+PwmModule
+
+   Configuration related to the PWM hardware layer.
+
+|image8|
+
+**Container PwmChannel**
+
+Independently configure a list of each PWM channel
+
+Contains multiple parameters:
+
+
+Channel ID (0 -> 1)
+
+   The logical channel of PWM(0 -> 1)
+
+
+PwmHwChannels
+
+   The underlying hardware channel configuration corresponding to the PWM logic channel, which is a reference node
+
+|image9|
+
+**Container PwmModule**
+
+List of configuring PWM hardware IP
+
+Pwm Module Id
+
+   The ID of the PWM hardware IP
+
+Pwm Hardware instance init mode
+
+   PWM hardware IP modes:
+
+      Normal mode: PWM_LLD_MODE_NORMAL
+
+PwmHwChannels
+
+   Hardware PWM channel list
+
+|image10|
+
+**Container PwmHwChannels**
+
+Mainly includes the following parameter configurations
+
+Pwm Hardware Channel Id
+
+   Hardware PWM channel index
+
+Channel Clock Div Ratio (0 -> 255)
+
+   Channel clock division coefficient
+
+Channel Polarity
+
+   PWM polarity
+
+Channel Period
+
+   PWM Period
+
+
+   The value of this configuration parameter is equal to the channel clock frequency divided by the desired PWM frequency. On the J6X platform, the channel default clock frequency is calculated as 200 MHz (PWM IP clock) divided by (Channel Clock Div Ratio + 1). For example, if the desired PWM frequency is 500 Hz and the Channel Clock Div Ratio for this channel is configured as 1,  the value of this configuration parameter would be 200,000,000 / (1 + 1) / 500 = 200,000(PWM clock frequency settings are documented in the :ref:`3.10.5.1.Configurations <Clock Config>` section.).
+
+
+Channel Edge Mode
+
+   Interrupt or DMA triggered edge type
+
+Channel Duty Cycle
+
+   PWM duty cycle
+
+   The value of this configuration parameter is equal to the Channel Period value multiplied by the desired duty cycle. For example, if a 50% PWM duty cycle is desired, the value of this configuration parameter should be the Channel Period value multiplied by 50%
+
+   Assuming a PWM frequency of 500 Hz and a duty cycle of 50% is desired, and a Channel Clock Div Ratio of 1 for this channel,  the value of this configuration parameter would be 200000000 / ( 1 + 1 ) / 500 * 50% = 100000
+
+
+Channel Align Mode
+
+   The alignment of waveforms, including edge alignment and center alignment
+
+Clear Mode
+
+   Clear Mode
+
+Channel Triger Width (0 -> 15)
+
+   The width of the ADC trigger pulse
+
+Channel Interrupt Notification Enable
+
+   Interrupt notification function enable
+
+.. attention::
+
+   There are two types of PWM interrupt handler functions: Pwm_PwmxIsr and Pwm_PwmxChIsr, where x represents the PWM IP number. Pwm_PwmxIsr handles interrupts for all channels of the IP, while Pwm_PwmxChIsr handles interrupts for a specific channel. 
+
+   If all PWM channels on the same IP address have no input and are only used for output, then Pwm_PwmxIsr is applicable.
+
+   If some PWM channels on the same IP are used for PWM output and others for ICU input, then Pwm_PwmxChIsr is applicable to avoid conflicts with the ICU channels.  It's important to note that the Pwm_PwmxChIsr parameter refers to the hardware channel number.
+
+Interrupt Notification Callback function
+
+   The name of the interrupt notification function
+
+Channel DMA complete Notification Enable
+
+   DMA transmission completion notification enable
+
+DMA Cmplt Callback function
+
+   DMA transmission completion notification function name
+
+|image13|
+
+|image14|
+
+
+Initialization and Scheduling
+---------------------------------------------------------------------
+The initialization of general I/O pins is outside the scope of the PWM driver. The port driver should first complete the IO initialization and then use the PWM driver. The PWM driver initialization function is Pwm_Init(…).
+When the initialization is completed, call Pwm_SetDutyCycle and other interfaces to modify the period or duty cycle,and enable PWM pulse output.
+
+.. note::
+
+   It's best to run Pwm_Init before Safety_FchmRelatedInit because Safety_FchmRelatedInit enables PWM-related clock monitoring. Pwm_Init triggers a software reset of the PWM IP, resetting the clk_gating register to 0.
+   If the clock is being monitored at this time, the clock monitoring CMM module may generate a false CF Fusa error.
+
+Sequence
+---------------------------------------------------------------------
+
+**Initialization**
+
+|image17|
+
+**De-initialization**
+
+|image18|
+
+**Setting the duty cycle**
+
+|image19|
+
+**Setting the period and the duty**
+
+|image20|
+
+**Setting the PWM output to idle**
+
+|image21|
+
+**Getting the PWM Output state**
+
+|image22|
+
+**Using the PWM notifications**
+
+|image23|
+
+
+Memmap
+---------------------------------------------------------------------
++---------------------------------------+---------------+-------------------------+
+| **Section name**                      | **Type of     | **Description**         |
+|                                       | section**     |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       |               | Start of Memory Section |
+| Pwm_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration | for Config Data.        |
+|                                       | Data          |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       |               | End of Memory Section   |
+| Pwm_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data.        |
+|                                       | Data          |                         |
++---------------------------------------+---------------+-------------------------+
+| Pwm_START_SEC_CODE                    | Code          | Start of memory Section |
+|                                       |               | for Code.               |
++---------------------------------------+---------------+-------------------------+
+| Pwm_STOP_SEC_CODE                     | Code          | End of memory Section   |
+|                                       |               | for Code.               |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | Used for variables,     |
+| Pwm_START_SEC_VAR_CLEARED_UNSPECIFIED |               | structures, arrays.     |
+|                                       |               | These variables are     |
+|                                       |               | initialized with zero   |
+|                                       |               | after every reset.      |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | End of above section.   |
+| Pwm_STOP_SEC_VAR_CLEARED_UNSPECIFIED  |               |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       | Constant      | Start of Memory Section |
+| Pwm_START_SEC_VAR_CONST_UNSPECIFIED   |               | for Constant Data.      |
++---------------------------------------+---------------+-------------------------+
+|                                       | Constant      | End of Memory Section   |
+| Pwm_STOP_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data.      |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | Used for variables,     |
+| Pwm_START_SEC_VAR_INIT_UNSPECIFIED    |               | structures, arrays.     |
+|                                       |               | These variables are     |
+|                                       |               | initialized with        |
+|                                       |               | certain values after    |
+|                                       |               | every reset.            |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | End of above section.   |
+| Pwm_STOP_SEC_VAR_INIT_UNSPECIFIED     |               |                         |
++---------------------------------------+---------------+-------------------------+
+
+Multicore
+---------------------------------------------------------------------
+
+PWM has only one IP, thus concurrent multi-core usage is not supported. However, single-core operation with core migration is possible. In the EB configuration, after selecting the desired operating core via the "Pwm Core Operating Id" parameter, initialization and other driver interfaces must be called on the specified core. Calling these driver interfaces from any non-designated core will have no effect.
+
+
+
+.. |image1| image:: media_en/image1.png
+   
+   
+.. |image2| image:: media_en/image2.png
+   
+   
+.. |image3| image:: media_en/image3.png
+   
+   
+.. |image4| image:: media_en/image4.png
+   
+   
+.. |image5| image:: media_en/image5.png
+   
+   
+.. |image6| image:: media_en/image6.png
+   
+   
+.. |image7| image:: media_en/image7.png
+   
+   
+.. |image8| image:: media_en/image8.png
+   
+   
+.. |image9| image:: media_en/image9.png
+   
+   
+.. |image10| image:: media_en/image10.png
+   
+   
+.. |image11| image:: media_en/image11.png
+   
+   
+.. |image12| image:: media_en/image12.png
+   
+   
+.. |image13| image:: media_en/image13.png
+   
+   
+.. |image14| image:: media_en/image14.png
+   
+   
+.. |image15| image:: media_en/image15.png
+   
+   
+.. |image16| image:: media_en/image16.png
+   
+   
+.. |image17| image:: media_en/image17.png
+   
+   
+.. |image18| image:: media_en/image18.png
+   
+   
+.. |image19| image:: media_en/image19.png
+   
+   
+.. |image20| image:: media_en/image20.png
+   
+   
+.. |image21| image:: media_en/image21.png
+   
+   
+.. |image22| image:: media_en/image22.png
+   
+   
+.. |image23| image:: media_en/image23.png
+   
+   
+

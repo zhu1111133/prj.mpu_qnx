@@ -1,0 +1,56 @@
+{
+  "assetDescriptorVersion": "1.1",
+  "createdBy": "Qnx SW packager 1.9",
+  "packageType": "component",
+  "assets": [
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.microkernel.libslog2.static/0.2.2.00600T202507302003L/ResourceDescriptor.afd",
+      "meta": "true",
+      "runtime": "false",
+      "size": "1099",
+      "digestSHA512": "QVFVbJ4BAVENRQV1YL/rk7au4c6Rjg2OOb7SBe9VR8KoiHskcJD9+ZoY70kpfOLS7IBIH/IeLaYvok4EoMJFSg=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.microkernel.libslog2.static/0.2.2.00600T202507302003L/assets.list",
+      "meta": "true",
+      "runtime": "false",
+      "size": "190",
+      "digestSHA512": "TB5ULwSUpwYYh0h5cXByNgdDfPPOD3Q6Ii1O1tWTYMy3tpnyeV6fkjEfHp8y5fJSZXnkjX71kgUaOYMSq4AIxw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libslog2.a",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "144428",
+      "digestSHA512": "hBH7YCQd1whEgU5jUEbufDtVhzNkYodI15vlV7YRFJ4O62JzD4J/+z6PnIUFahSiWwLSX+0FN0qsKDXIKfuUBg=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libslog2.a",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "149692",
+      "digestSHA512": "nkVUxPH8V2WCB53AJPFwqpk/tt1rk9MBp7E+hHmatpsDo0sIRsQ3+2ygehXckSTp2nVpncnCAeU25O0ifD0drw=="
+    },
+    {
+      "name": "target/qnx/x86_64/lib/libslog2-extra.a",
+      "arch": "x86_64",
+      "runtime": "false",
+      "size": "120848",
+      "digestSHA512": "eh7KSH6Y87r9UJH/yQl/X/H2PxpHspxmmT14KylgfDwYvwTYkSGknPZyEiNQGp1udlUWMcVK6H4V8h+ZyeIogA=="
+    },
+    {
+      "name": "target/qnx/aarch64le/lib/libslog2-extra.a",
+      "arch": "aarch64le",
+      "runtime": "false",
+      "size": "125420",
+      "digestSHA512": "PxOT8Wnm7Rji0fwVJHhQ9g3//RJPrTk1lbOjfu2B6WwlSKukMfX6hV6p3on/RibWY5qIPAZxdVqUPtpmX1ZGbA=="
+    },
+    {
+      "name": ".packages/metadata/com.qnx.qnx800.target.microkernel.libslog2.static/0.2.2.00600T202507302003L/buildinfo",
+      "meta": "true",
+      "runtime": "false",
+      "size": "3636",
+      "digestSHA512": "SwnoRtq0kQCJrKuweGzNrhugkZDYxRlB1MwwPN2UxUiCy56I4QTSscb45pVnpqP9Fcsc68aUJIWujnke7AJwSQ=="
+    }
+  ]
+}

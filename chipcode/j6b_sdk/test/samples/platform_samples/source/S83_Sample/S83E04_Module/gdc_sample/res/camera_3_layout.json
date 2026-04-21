@@ -1,0 +1,44 @@
+{
+    "inputRes": [
+        1280,
+        720
+    ],
+    "param": {
+        "fov": 192,
+        "diameter": 720,
+        "offsetX": 0,
+        "offsetY": 0
+    },
+    "outputRes": [
+        258,
+        516
+    ],
+    "transformations": [
+        {
+            "transformation": "Custom",
+            "position": [
+                0,
+                0,
+                258,
+                516
+            ],
+            "ptz": [
+                0,
+                0,
+                1
+            ],
+            "roi": {
+                "x": 0,
+                "y": 0,
+                "w": 258,
+                "h": 516
+            },
+            "param": {
+                "customTransformation": "/app/sample/S83_Sample/S83E04_Module/gdc_sample/res/camera_3_gdc_config_-1.6.txt"
+            }
+        }
+    ],
+    "mode": "semiplanar420",
+    "eccMode": "eccDisabled",
+    "colourspace": "yuv"
+}

@@ -1,0 +1,29 @@
+
+调试方法
+===============
+
+仿真器
+-----------
+可用仿真器在电脑端模拟GDC硬件在各种配置下的输出，
+相关操作请参考 :doc:`GDC GUI TOOL <../../pc_tools/gdc_gui_tool/j6_media_debug_gdc_GDC_GUI_TOOL_debug>`。
+
+精度对比
+-----------
+由于硬件特性，传入GDC的remap表是经过了线性拟合的压缩数据，在畸变矫正精度上与采用非压缩的remap表存在细微差异，关于GDC精度可参考 :doc:`gdc correctness sample <../../sample_doc/platform_samples/sample_doc_platform_samples_gdc_correctness_sample>`
+
+
+查看帧率
+-----------
+
+.. code:: bash
+
+    cat /sys/class/vps/flow/fps
+
+错误log
+-----------
+1. 在用户态可以设置log等级，通过logcat获取更多log信息。需要注意的是，该命令需要在当前执行用例的窗口执行：
+
+.. code:: bash
+
+    export LOGLEVEL=4
+

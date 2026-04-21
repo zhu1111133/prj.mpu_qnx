@@ -1,0 +1,9 @@
+MCU工作状态检查
+--------------------
+
+.. _检查MCU firmware的版本:
+
+检查MCU firmware的版本:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+在mcu shell中执行命令mcu_version_show，即可查看MCU固件的版本号信息。

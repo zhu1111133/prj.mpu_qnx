@@ -1,0 +1,10 @@
+#!/bin/ksh
+
+if [ ! -d /log/timestamp ]; then
+  mkdir -p /log/timestamp
+fi
+
+if [ -f /log/timestamp/"$1".log ]; then
+	rm /log/timestamp/"$1".log
+fi
+timestamp -f /log/timestamp/"$1".log

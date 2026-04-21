@@ -1,0 +1,14 @@
+menu "ddr_monitor"
+
+config HB_PKG_DDR_MONITOR
+	select HB_PKG_LIBOF
+	select HB_PKG_LIBINTERRUPT
+	bool "Hobot ddr_monitor"
+	default y
+
+config HB_PKG_DDR_MONITOR_PATH
+	string "Path to ddr_monitor driver"
+	default "hardware/basesys-qnx/ddr_monitor"
+
+endmenu
+

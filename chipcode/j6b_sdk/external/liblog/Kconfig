@@ -1,0 +1,38 @@
+menu "liblog"
+
+config HB_PKG_LIBLOG
+    depends on HB_COMP_HBRE
+    bool "Build package liblog"
+    default y
+
+config HB_PKG_LIBLOG_USE_REMOTE
+    depends on HB_PKG_LIBLOG
+    bool "Using remote packages"
+    default n
+
+config HB_PKG_LIBLOG_VERSION
+    depends on HB_PKG_LIBLOG
+    string "deb version"
+    default "1.2.2"
+
+config HB_PKG_LIBLOG_DEV_DEB
+    depends on HB_PKG_LIBLOG && !HB_PKG_LIBLOG_USE_REMOTE
+    bool "dev-deb"
+    default y
+
+config HB_PKG_LIBLOG_RUNTIME_DEB
+    depends on HB_PKG_LIBLOG && !HB_PKG_LIBLOG_USE_REMOTE
+    bool "runtime-deb"
+    default y
+
+config HB_PKG_LIBLOG_SRC_TAR
+    depends on HB_PKG_LIBLOG && !HB_PKG_LIBLOG_USE_REMOTE
+    bool "src-tar"
+    default y
+
+config HB_PKG_LIBLOG_PATH
+    depends on HB_PKG_LIBLOG && !HB_PKG_LIBLOG_USE_REMOTE
+    string "Path to package liblog"
+    default "external/liblog"
+
+endmenu

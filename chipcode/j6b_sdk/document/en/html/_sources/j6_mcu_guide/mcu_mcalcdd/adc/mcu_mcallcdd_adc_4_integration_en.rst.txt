@@ -1,0 +1,421 @@
+Integration Guide
+=====================================================================
+
+EB Configuration
+---------------------------------------------------------------------
+The J6X ADC has one ADC hardware unit, which includes 9 channels (0-8).
+
+ADC Page
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Config Variant
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. image:: media_en/EB_01.png
+    :align: center
+
+* Config Variant: Indicates when the configuration file is generated; configuration is not supported.
+
+AdcGeneral
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. image:: media_en/EB_02.png
+    :align: center
+
+* Adc_StartStopGroup API: Enables or disables the ADC Start and Stop group functionality.
+* Adc_ReadGroup API: Enables or disables the ADC Read Group functionality.
+* Adc Hw Trigger API: Enables or disables the ADC hardware trigger functionality.
+* Adc Development Error Detection: Enables or disables ADC error detection.
+* Adc_VersionInfo API: Enables or disables ADC version information retrieval.
+* Adc Enable Limit Check: Enables or disables upper limit comparison for ADC sampling results.
+* Adc_DeInit API: Enables or disables the ADC reinitialization functionality.
+* Adc Low Power States Support: Enables or disables ADC low power mode (currently not supported).
+* Adc Result Alignment: Aligns ADC sampling results.
+* Adc Priority Mechanism: Sets ADC priority; currently supports only inject preempting Normal (ADC_PRIORITY_NONE).
+* Adc Max Queue Depth: Defines ADC queue depth (currently not supported, default value used).
+* Adc Notification Capability: Enables or disables ADC notifications.
+* AdcKernelEcucPartitionRef: Related to ADC ECUC Partition (not currently considered).
+
+AUTOSARExt
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* Use default configuration as shown in the example figure below:
+
+.. image:: media_en/EB_03.png
+    :align: center
+
+* Adc Voltage Reference: ADC reference voltage setting.
+* Adc Use Software Injected Groups: Enables or disables software-triggered injected sampling.
+* Adc Enable DMA support: Enables or disables ADC DMA functionality (not supported).
+* Adc Use Hardware Normal Groups: Enables or disables hardware-triggered normal sampling (currently not supported).
+* Adc Enable/Disable Channels API: Enables or disables ADC channel enable/disable functionality.
+* Adc Enable Watchdog Api: Enables or disables ADC watchdog functionality.
+* Adc Enable Raw Data Read Api: Enables or disables ADC raw data reading functionality.
+* Adc Get Injected Conversions Status API: Enables or disables retrieval of injected conversion status.
+* Adc Timeout Method*: Specifies the ADC Timeout timing method.
+* Adc Timeout Value (0 -> 4294967295): Defines the ADC Timeout duration.
+* Adc Set HW Unit Power Mode API: Enables or disables ADC power mode configuration (not supported).
+* Adc Enable Configure Threshold API: Enables or disables ADC watchdog threshold configuration.
+* Adc Enable Calibration API: Enables or disables ADC calibration functionality.
+* Adc Enable Self Test API: Enables or disables ADC self-test functionality.
+* Adc Channel Indexes Symbolic Names: Allows independent naming of ADC groups (not supported).
+* Adc Multicore Support: The J6X ADC module has only one IP and does not support simultaneous ADC operation on multiple cores.
+* Adc Set Channel API: Sets ADC channel API (not currently used).
+* Adc Sar Dev Error Detect: Not in use.
+
+AdcPublishedInformation
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* Use default configuration as shown in the example figure below:
+
+.. image:: media_en/EB_04.png
+    :align: center
+
+* Adc Channel Value Signed: Not in use.
+* Adc Group First Channel Fixed: Not in use.
+* Adc Max Channel Resolution: Fixed at 12-bit resolution; not configurable.
+
+AdcHwUnit Page
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/EB_05.png
+    :align: center
+
+* Double-click the corresponding index row to enter the following configuration page, which primarily describes ADC hardware settings.
+
+General
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. image:: media_en/EB_06.png
+    :align: center
+
+* Adc Hardware Unit: Defines the ADC hardware unit.
+* Adc Logical Unit ID: Specifies the ADC logical ID.
+* Adc Core operating ID: MCU Core ID where the ADC is running.
+* Adc Transfer Type: Defines ADC transfer type (Interrupt or DMA; currently only Interrupt is supported).
+* Adc Source Clock: Specifies the ADC clock source.
+* Adc Result Overwrite Enable: Enables or disables ADC result overwriting.
+
+AdcGroup
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. image:: media_en/EB_07.png
+    :align: center
+
+* Double-click the corresponding index row to enter the following configuration page, which primarily describes ADC group settings.
+
+General
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+.. image:: media_en/EB_08.png
+    :align: center
+
+* Adc Group ID: Defines the ADC group ID.
+* Adc Group Conversion Type: Specifies the ADC group conversion type (Normal or Injected).
+* Adc Group Trigger Source: Defines the ADC group trigger source (Software or Hardware).
+* Adc Group Hardware Trigger Source: Specifies the hardware trigger source for hardware-triggered ADC (PWM0-11, Timer0-Timer5).
+* Adc Group Access Mode: Defines the storage mode of ADC sampling result (Single or Streaming; currently only Single is supported).
+* Adc Group Streaming Buffer Mode: Specifies the buffer type for streaming mode (Linear or Circular).
+* Adc Group Without Interrupts: Defines whether ADC operates without interrupts.
+* Adc Group Without DMA: Defines whether ADC operates without DMA (currently, DMA is not supported).
+* Adc Group Streaming Number Samples: Defines the number of samples in ADC streaming mode.
+* Adc Group Streaming Results Reorder: Records ADC streaming results.
+* Adc Group Notification: Defines the ADC group sampling completion notification callback function.
+* Adc Group Conversion Mode: Specifies ADC group conversion mode (Only Oneshot, currently continuous is not supported).
+* Adc Group Enable/Disable channels: Enables or disables ADC group channels.
+* Adc Group Priority: Defines ADC group priority (not supported).
+* Adc Group Hardware Trigger Signal: Configures ADC hardware trigger edge settings (not configurable).
+
+AdcGroupDefinition
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+.. image:: media_en/EB_09.png
+    :align: center
+
+* AdcGroupDefinition: Defines which channels belong to the specified ADC group.
+
+AdcGroupEcucPartitionRef
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+.. image:: media_en/EB_10.png
+    :align: center
+
+* AdcGroupEcucPartitionRef: Related to ADC Group Partition.
+
+AdcChannel
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. image:: media_en/EB_11.png
+    :align: center
+
+* Double-click the corresponding index row to enter the following configuration page, which primarily describes ADC channel settings.
+
+.. image:: media_en/EB_12.png
+    :align: center
+
+* Adc Physical Channel Name: Defines the physical ADC channel name (e.g., ADC_CH_00_ChanNum0).
+* Adc Logical Channel ID: Specifies the ADC logical channel ID.
+* Adc Physical Channel ID: Defines the ADC physical channel ID (corresponds to the Physical Channel Name).
+* Adc Enable Threshold: Enables or disables ADC channel threshold configuration.
+* Adc Channel Watchdog Notification: Defines ADC channel watchdog callback function.
+* Adc Threshold Control Register: Specifies ADC threshold configuration parameters.
+* Adc Channel Low Limit: Defines the lower limit for ADC limit checking.
+* Adc Channel High Limit: Defines the upper limit for ADC limit checking.
+* Adc Channel Range Select: Specifies the range for ADC group channel checking.
+* Adc Channel Resolution: Defines ADC channel resolution (not configurable).
+* Adc Channel Limit Check: Enables or disables ADC channel limit checking.
+
+AdcThresholdControl
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. image:: media_en/EB_13.png
+    :align: center
+
+* Double-click the corresponding index row to enter the following configuration page, which primarily describes ADC threshold control settings.
+
+.. image:: media_en/EB_14.png
+    :align: center
+
+* Adc Low Threshold value: Defines ADC watchdog lower threshold value.
+* Adc High Threshold value: Defines ADC watchdog upper threshold value.
+* Adc Threshold Config: Configures ADC threshold range (below low threshold, above high threshold, between thresholds, or outside thresholds).
+* Adc Channel Threshold Config: Specifies specific channels for ADC threshold settings.
+
+AdcHwUnitEcucPartitionRef
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. image:: media_en/EB_15.png
+    :align: center
+
+* AdcHwUnitEcucPartitionRef: Related to Hardware Unit Partition (not currently considered).
+
+AdcHwTrigger
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/EB_16.png
+    :align: center
+
+* Double-click the corresponding index row to enter the following configuration page, which primarily describes the configuration information of each hardware trigger source of ADC.
+
+.. image:: media_en/EB_17.png
+    :align: center
+
+* Adc Group Hardware Trigger Source: Selects hardware trigger source (PWM1-2, Timer0-Timer3) for hardware trigger.
+
+Some Timer hardware resources are occupied by system modules, see :ref:`Description <Description>`.
+
+AdcEcucPartitionRef
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/EB_18.png
+    :align: center
+
+* AdcEcucPartitionRef: Related to Partition (not currently considered).
+
+PublishedInformation Page
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/EB_19.png
+    :align: center
+
+* Description of ADC version information.
+
+Initialization and Scheduling
+---------------------------------------------------------------------
+* General I/O pin initialization is outside the scope of the ADC driver. The PORT driver should complete I/O initialization before using the ADC driver.
+* Due to IP restrictions, the ADC initialization process resets the registers. If the STL self-test is not yet complete when this reset occurs, it will lead to a self-test failure. Therefore, for users who have integrated SafetyLib, it is recommended to perform ADC initialization only after the STL self-test is complete.
+
+Timing Diagram
+---------------------------------------------------------------------
+The following figure illustrates the ADC timing, extracted from *AUTOSAR_SWS_ADCHandlerDriver.pdf*.
+
+Software-triggered One-shot Conversion without Notification
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/EB_20.png
+    :align: center
+
+Hardware-triggered One-shot Conversion without Notification
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/EB_21.png
+    :align: center
+
+No priority, No Queue
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/EB_22.png
+    :align: center
+
+Software-triggered Continuous Conversion without Notification
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+.. image:: media_en/EB_23.png
+    :align: center
+
+Memmap
+---------------------------------------------------------------------
+
++---------------------------------------+---------------+-------------------------+
+| **Section name**                      | **Type of     | **Description**         |
+|                                       | section**     |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       |               | Start of Memory Section |
+| ADC_START_SEC_CONFIG_DATA_UNSPECIFIED | Configuration | for Config Data.        |
+|                                       | Data          |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       |               | End of Memory Section   |
+| ADC_STOP_SEC_CONFIG_DATA_UNSPECIFIED  | Configuration | for Config Data.        |
+|                                       | Data          |                         |
++---------------------------------------+---------------+-------------------------+
+| ADC_START_SEC_CODE                    | Code          | Start of memory Section |
+|                                       |               | for Code.               |
++---------------------------------------+---------------+-------------------------+
+| ADC_STOP_SEC_CODE                     | Code          | End of memory Section   |
+|                                       |               | for Code.               |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | Used for variables,     |
+| ADC_START_SEC_VAR_CLEARED_UNSPECIFIED |               | structures, arrays.     |
+|                                       |               | These variables are     |
+|                                       |               | initialized with zero   |
+|                                       |               | after every reset.      |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | End of above section.   |
+| ADC_STOP_SEC_VAR_CLEARED_UNSPECIFIED  |               |                         |
++---------------------------------------+---------------+-------------------------+
+|                                       | Constant      | Start of Memory Section |
+| ADC_START_SEC_VAR_CONST_UNSPECIFIED   |               | for Constant Data.      |
++---------------------------------------+---------------+-------------------------+
+|                                       | Constant      | End of Memory Section   |
+| ADC_STOP_SEC_VAR_CONST_UNSPECIFIED    |               | for Constant Data.      |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | Used for variables,     |
+| ADC_START_SEC_VAR_INIT_UNSPECIFIED    |               | structures, arrays.     |
+|                                       |               | These variables are     |
+|                                       |               | initialized with        |
+|                                       |               | certain values after    |
+|                                       |               | every reset.            |
++---------------------------------------+---------------+-------------------------+
+|                                       | Variable      | End of above section.   |
+| ADC_STOP_SEC_VAR_INIT_UNSPECIFIED     |               |                         |
++---------------------------------------+---------------+-------------------------+
+
+Multi-core Support
+---------------------------------------------------------------------
+The ADC module currently does not support multi-core configuration.
+
+ADC Polling Mode Integration Guide Based on One-shot Acquisition
+---------------------------------------------------------------------
+
+ADC supports a polling data acquisition mode based on the one-shot acquisition function, which can be enabled through EB configuration.
+
+Restrictions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* Due to ADC controller limitations, only one of polling mode and interrupt mode can be selected.
+
+* Polling mode has slight interface differences from interrupt mode; these should be noted.
+
+EB Configuration Descriptions
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+To enable ADC polling mode, set **Adc Group Without Interrupts** to enabled and configure **Adc Group Notification** as NULL_PTR.
+
+.. image:: media_en/Adc_polling1.png
+    :align: center
+
+A reference configuration is shown in the figure above.
+
+Interface Call Flow Description
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+When the ADC is running in polling mode, a sample interface call flow is shown in the diagram below. If the user enables "Adc Development Error Detection", note that the Adc_SetupResultBuffer interface should be called after the Adc_Init interface.
+
+.. image:: media_en/Adc_polling2.png
+    :align: center
+
+
+ADC Custom Channel Configuration Guide
+---------------------------------------------------------------------
+
+Channel allocation
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. image:: media_en/EB_Channel_Assign.png
+    :align: center
+
+* Channels 13 ~ 27: These are internal channels within the MCU used for voltage monitoring. These 15 channels must strictly adhere to their default configuration; they must not be deleted, nor may their thresholds or monitoring modes be altered. Any modifications may result in unexpected issues—such as ADC self-test failures or boot anomalies.
+* Channels 0 ~ 8: Customer-defined channels, configured according to the customer's actual usage scenario.
+
+Main configuration process for custom channels
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Channel add
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+* In the AdcChannel configuration interface, add a new channel and configure the physical channel name, logical ID, whether threshold monitoring is required, and watchdog callback.
+* The physical channel name and logical ID can retain their default values ​​and must not be duplicated.
+* If threshold monitoring is enabled, you need to add the threshold register configuration in AdcThresholdControl:
+
+.. image:: media_en/EB_Threshold_Configure.png
+    :align: center
+
+* Associate the threshold register with the corresponding channel:
+
+.. image:: media_en/EB_Threshold_Associate.png
+    :align: center
+
+Associate the channel with the group
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+* Add a new group in AdcGroup:
+
+.. image:: media_en/EB_Add_Group.png
+    :align: center
+
+* associate the newly added Channel with this Group in AdcGroupDefinition:
+
+.. image:: media_en/EB_Associate_Channel.png
+    :align: center
+
+The above example uses the default Group configuration for demonstration purposes.  Customers can configure other settings according to the MCU instruction manual and their specific needs.
+
+Notes
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+* ADC does not support multi-core deployment; the internal voltage monitoring channel is already deployed on core 0 and does not support customer-defined channels being deployed separately on core 1.
+* The relevant call entry for the internal voltage monitoring channel is in the Task_SoftAlarm() function within the Core0_OsTask_BSW_20ms task.
+* It is recommended that customers add new channels to a separate Group to isolate them from the internal voltage monitoring channel. This prevents interference caused by different triggering methods, conversion methods, etc., in the custom channels.
+* If both groups are software-triggered, it's necessary to ensure controllable triggering timing to prevent one group from being continuously preempted. A linear implementation can be considered as a reference:
+
+.. code-block:: c
+
+    static void TwoSoftTriggerGroupTest(void)
+    {
+        static Adc_ValueGroupType Data0[15] = {0};
+        static Adc_ValueGroupType Data1[6] = {0};
+        uint32 index = 0;
+        Std_ReturnType ReturnValue = E_NOT_OK;
+        uint32 timeoutCnt = 0U; 
+        Adc_StartGroupConversion(AdcGroup_0);
+        while (timeoutCnt < 1000U)
+        {
+            ReturnValue = Adc_ReadGroup(AdcGroup_0, Data0);
+            if (ReturnValue == E_OK)
+            {
+                break;
+            }
+            OsHal_Udelay(1);
+            timeoutCnt++;
+        }
+        Adc_StartGroupConversion(AdcGroup_1);
+        timeoutCnt = 0u;
+        while (timeoutCnt < 1000U)
+        {
+            ReturnValue = Adc_ReadGroup(AdcGroup_1, Data1);
+            if (ReturnValue == E_OK)
+            {
+                break;
+            }
+            OsHal_Udelay(1);
+            timeoutCnt++;
+        }
+    }
+
+* If the newly added group is hardware-triggered, and since the current ADC does not support priority and queue mechanisms, the software group will be continuously preempted, preventing conversion and causing the MCU's internal voltage monitoring to fail. The MCU has been specifically adapted to support one hardware group and one software group, but more complex scenarios cannot be guaranteed.
+* Hardware trigger configuration instructions:
+
+  * The ADC interrupt needs to be configured in the OS.
+  * A hardware trigger source, such as PWM, needs to be configured, and the PWM module needs to be initialized.
+  * The Result Buffer needs to be set before enabling the hardware trigger source.  See the following implementation example:
+
+.. code-block:: c
+
+    Adc_ValueGroupType ResultBufferGroup1[6] = {0};
+    Adc_SetupResultBuffer(AdcGroup_1, ResultBufferGroup1);
+    Adc_EnableHardwareTrigger(AdcGroup_1);
+
+* If it is indeed necessary to associate them with the same Group, please note the following:
+
+  * Ensure that the trigger mode and conversion mode of the newly added Channel are consistent with the internal channels (currently, this version uses software triggering + polling conversion).
+  * The channel numbers must be strictly incremental (i.e., place the custom channels before the internal channels and manually adjust the logical indices to be in ascending order), otherwise the mapping from physical ID to logical ID will be incorrect.
+
