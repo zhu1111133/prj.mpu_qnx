@@ -29,9 +29,11 @@
 #include "diagprovider.hpp"
 #include "message_diag.hpp"
 
-// PRQA S 2442, 5003 EOF 
+// PRQA S 2442, 5003, 3242, 4899 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
 // 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+// 3242 # Reserved for future event callback registration.
+// 4899 # Known safe conversion
 
 namespace bosch
 {

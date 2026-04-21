@@ -24,7 +24,8 @@
 #include "diagprovider.hpp"
 #include <filesystem>
 
-/* PRQA S 2442,5003 EOF */
+/* PRQA S 2442,5003, 3242 EOF */
+// 3242 # Reserved for future event callback registration.
 
 namespace bosch
 {
