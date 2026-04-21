@@ -1,5 +1,0 @@
-#
-# Makefile for the Hobot Rtc device drivers.
-#
-
-obj-$(CONFIG_RTC_HOBOT) += rtc-j6.o

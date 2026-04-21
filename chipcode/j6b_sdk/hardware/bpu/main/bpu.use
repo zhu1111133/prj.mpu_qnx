@@ -1,8 +1,0 @@
-HOBOT BPU Manager
-
-%C [options]
-
-e.g. devc-bpu -b 0
-
-options:
--b index			BPU Core index(Value: 0, 1, ...)

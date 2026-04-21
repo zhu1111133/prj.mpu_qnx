@@ -1,7 +1,0 @@
-J6 camsys driver
-Options:
-    -S      enable stl and load stl lib
-
-Examples:
-    # Start camsys driver
-    camsys -S /system/lib/libcamsys_stl.so

@@ -1,3 +1,0 @@
-CompileFlags:
-  Add: --target=arm-none-eabi,-Wno-unknown-warning-option
-  Remove: [-m*, -f*, -mabi=lp32]

@@ -1,9 +1,0 @@
-{
-    "blacklist": [
-        "${HR_TOP_DIR}/out",
-        ".config",
-        ".config.old",
-        ".repo/",
-        "*/.git"
-    ]
-}

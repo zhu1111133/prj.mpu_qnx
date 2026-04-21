@@ -1,9 +1,0 @@
-.. generated toc file
-
-Building and Image Generation
-==============================
-
-.. toctree::
-   :caption: Contents:
-
-   ./j6_sysdev_build_qnx_en.rst

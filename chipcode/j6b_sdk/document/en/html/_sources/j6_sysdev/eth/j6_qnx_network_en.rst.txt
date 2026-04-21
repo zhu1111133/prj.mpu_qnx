@@ -1,6 +1,0 @@
-ETH Reference Documentation
-------------------------------------------------------------------------
-
-The QNX ETH driver is developed and provided by BlackBerry. For details, please refer to:
-
-`QNX Networking Stack <https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.io_sock/topic/about.html>`_.

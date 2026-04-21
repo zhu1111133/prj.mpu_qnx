@@ -1,5 +1,0 @@
-Notes
-============
-
-1. The restart method due to watchdog timeout is determined by the FCHM configuration. Currently, the restart is handled by the MCU driver software upon FCHM interrupt reporting.
-

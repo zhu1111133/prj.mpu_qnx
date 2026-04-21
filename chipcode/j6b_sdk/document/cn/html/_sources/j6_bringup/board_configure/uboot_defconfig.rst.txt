@@ -1,7 +1,0 @@
-U-Boot Config定义
-*********************
-
-U-Boot 编译时使用的 defconfig 由 ``hobot_${HR_TARGET_PROJECT}_defconfig`` 决定。
-
-.. note::
-	这里的 ``HR_TARGET_PROJECT`` 变量用于选择 U-Boot 的 defconfig。

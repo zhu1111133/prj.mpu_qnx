@@ -1,7 +1,0 @@
-U-Boot Config Definition
-***************************
-
-The defconfig used during U-Boot compilation is determined by ``hobot_${HR_TARGET_PROJECT}_defconfig``.
-
-.. note::
-	The ``HR_TARGET_PROJECT`` variable is used to select the U-Boot defconfig.

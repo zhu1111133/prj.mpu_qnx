@@ -1,9 +1,0 @@
-.. generated toc file
-
-Flash
-======
-
-.. toctree::
-   :caption: Contents:
-
-   ./j6_norflash_introduce_en.rst

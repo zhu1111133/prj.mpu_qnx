@@ -1,4 +1,0 @@
-menu "Interface"
-source "drivers/interface/serial/Kconfig"
-source "drivers/interface/timer/Kconfig"
-endmenu

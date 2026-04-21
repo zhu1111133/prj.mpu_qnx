@@ -1,7 +1,0 @@
-comment "Hobot Mailbox Drivers"
-
-config HB_IPC_HAL
-	tristate "IPCFHAL for horizon"
-	select HB_IPC_SHM
-	help
-	  The ipcfhal driver realized by horizon

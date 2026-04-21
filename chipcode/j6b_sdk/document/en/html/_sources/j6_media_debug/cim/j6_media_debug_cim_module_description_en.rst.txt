@@ -1,6 +1,0 @@
-CIM Module Overview
-======================
-CIM (Camera Interface Manager) is a hardware specifically used to receive MIPI-RX IPI image data.\
-CIM is used to handle multiple channels of image data simultaneously and adjust the timing of the MIPI IPI interface to match the input timing requirements of the downstream hardware or DDR. It provides the images to ISP and PYM either through direct hardware connection or in DDR format.
-
-.. image:: media_en/J6B_CIM_module.jpg

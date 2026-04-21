@@ -1,3 +1,0 @@
-LIST=hardware
-EARLY_DIRS=basesys-qnx
-include recurse.mk

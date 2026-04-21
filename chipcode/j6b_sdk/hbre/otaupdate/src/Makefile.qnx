@@ -1,3 +1,0 @@
-LATE_DIRS=ota_tool
-EARLY_DIRS=flash_cmd common ota_apis
-include recurse.mk

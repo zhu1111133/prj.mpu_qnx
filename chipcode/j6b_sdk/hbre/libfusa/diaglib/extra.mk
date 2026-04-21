@@ -1,4 +1,0 @@
-EXTRA_SRCVPATH += $(PROJECT_ROOT)/src
-EXTRA_INCVPATH += $(PROJECT_ROOT)/include
-EXTRA_INCVPATH += $(PROJECT_ROOT)/../../../external/liblog/include/
-PUBLIC_INCVPATH += $(PROJECT_ROOT)/include

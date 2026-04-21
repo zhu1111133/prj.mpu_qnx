@@ -1,6 +1,0 @@
-Package: PKG_NAME
-Version: PKG_VERSION
-Depends: PKG_DEPEND
-Architecture: PKG_ARCH
-Maintainer: haisheng.jia haisheng.jia@horizon.cc
-Description: Contains librpmsg user space api

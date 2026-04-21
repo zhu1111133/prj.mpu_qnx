@@ -1,9 +1,0 @@
-LIST=cpu hrut_ddr_misc hrut_ddr_ssmod
-ifndef QRECURSE
-QRECURSE=recurse.mk
-ifdef QCONFIG
-QRDIR=$(dir $(QCONFIG))
-endif
-endif
-$(info $(QCONFIG))
-include $(QRDIR)$(QRECURSE)

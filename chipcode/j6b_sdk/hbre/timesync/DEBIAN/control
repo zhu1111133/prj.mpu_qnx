@@ -1,6 +1,0 @@
-Package: PKG_NAME
-Version: PKG_VERSION
-Depends: PKG_DEPEND
-Architecture: PKG_ARCH
-Maintainer: jiahua01.zhu jiahua01.zhu@horizon.cc
-Description: Contains libtimesynchal user space api

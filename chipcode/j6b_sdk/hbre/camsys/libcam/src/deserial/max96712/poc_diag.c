@@ -1,1 +1,0 @@
-../_common/poc_diag.c

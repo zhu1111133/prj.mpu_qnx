@@ -1,5 +1,0 @@
-# make nose fpt.bin
-# python3 gen_fpt.py -f fpt_nose.json
-
-# make secure fpt.bin
-# python3 gen_fpt.py -f fpt.json

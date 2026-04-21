@@ -1,9 +1,0 @@
-.. generated toc file
-
-J6X MCU sample
-===============
-
-.. toctree::
-   :caption: Contents:
-
-   ./mcu_sample_guide_en.rst

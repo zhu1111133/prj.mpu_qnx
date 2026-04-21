@@ -1,9 +1,0 @@
-MCU Working Status Check
---------------------------
-
-.. _Check the MCU firmware version:
-
-Check MCU Firmware Version:
-~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-Execute the command `mcu_version_show` in the MCU shell to view the MCU firmware version information.
