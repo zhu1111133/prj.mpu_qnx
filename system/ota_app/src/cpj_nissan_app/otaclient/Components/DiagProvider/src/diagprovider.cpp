@@ -1179,23 +1179,8 @@ Future<RID_C000_StartAck> DiagProvider::diag_RID_C000_Start(const Vector<UInt8>&
 void DiagProvider::diag_RID_C000_Res(const Message& msg)
 {
     STUB;
-    // initialize status and progress of installing
-    m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
-    m_installProgress = 0;
-    const RID_C000_StartAck m_RID_C000_StartAck{RID_C000_StartAck::IndicatesType::Successful};
-    auto pr = safeMapAt(msg.getSeqId());
-    auto* p = &ara::core::get<ara::core::Promise<RID_C000_StartAck, ara::core::ErrorCode>>(pr);  
 
-    if (nullptr != p) {
-        p->set_value(m_RID_C000_StartAck);
-        safeMapErase(msg.getSeqId());
-        //in the res handling function trigger the ECU enter update mode
-        m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
-        Log_Info(m_paraRef.log) << "$C000 send StmEnterUpdateModeReq to FM";
-    }
-    else {
-        Log_Error(m_paraRef.log) << "This error will block the Response";
-    }
+    // all done in diag_RID_C000_Start
 }
 
 Future<RID_C001_StartAck> DiagProvider::diag_RID_C001_Start(const Vector<UInt8>& payload)
@@ -1281,23 +1266,8 @@ Future<RID_C002_StartAck> DiagProvider::diag_RID_C002_Start(const Vector<UInt8>&
 void DiagProvider::diag_RID_C002_Res(const Message& msg)
 {
     STUB;
-    // initialize status and progress of installing
-    m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
-    m_installProgress = 0;
-    const RID_C001_StartAck m_RID_C001_StartAck{RID_C001_StartAck::IndicatesType::Successful};
-    auto pr = safeMapAt(msg.getSeqId());
-    auto* p = &ara::core::get<ara::core::Promise<RID_C001_StartAck, ara::core::ErrorCode>>(pr);  
 
-    if (nullptr != p) {
-        p->set_value(m_RID_C001_StartAck);
-        safeMapErase(msg.getSeqId());
-        //in the res handling function trigger the ECU enter update mode
-        m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
-        Log_Info(m_paraRef.log) << "$C001 send StmEnterUpdateModeReq to FM";
-    }
-    else {
-        Log_Error(m_paraRef.log) << "This error will block the Response";
-    }
+    // all done in diag_RID_C002_Start
 }
 
 Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(const Vector<UInt8>& payload)
@@ -1846,6 +1816,7 @@ Bool DiagProvider::safeMapMove(SeqId fromSeqId, SeqId toSeqId)
 
 UInt8 DiagProvider::getInstallProgress() const
 {
+    Log_Debug(m_paraRef.log) << "getInstallProgress() | m_installProgress=" << static_cast<UInt32>(m_installProgress);
     auto currentStatus = m_DiagProviderFOTAStatus;
     if (currentStatus != DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress)
     {
