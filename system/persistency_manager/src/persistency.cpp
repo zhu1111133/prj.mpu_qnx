@@ -33,11 +33,11 @@
 // PRQA S 1060 ++ # The header files included in this file are necessary for the implementation of the persistency manager application.
 // PRQA S 1014 ++ # <signal.h>/<unistd.h> included for signal handling and process control; required for graceful shutdown without affecting functional behavior.
 // Placeholder file for ara::per bring-up; please refer to the note above.
+#include <csignal>
 #include <cstdlib>
 #include <iostream>
 #include <stdlib.h>
 #include <unistd.h>
-#include <signal.h>
 // PRQA S 1060, 1014 --
 
 // PRQA S 2519 ++ # Placeholder file for ara::per bring-up; using namespace directive simplifies access to ara::per types (OpenKeyValueStorage, OpenFileStorage, OpenMode, FileStorage, SharedHandle). Justified during bring-up phase of this demonstration application; production code should use explicit using declarations.
@@ -61,12 +61,12 @@ const ara::core::String shortNameDB2("DB2_R_PORT");
 //   * \return Application exit status
 //   */
 
-// PRQA S 2000, 2427, 2642 ++ # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
+// PRQA S 2000, 2427 ++ # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
 // Placeholder file for ara::per bring-up; please refer to the note above.
-int WriteToDatabase(const ara::core::String &database,
+static int WriteToDatabase(const ara::core::String &database,
 					const ara::core::String &key,
 					const ara::core::String &value)
-// PRQA S 2000, 2427, 2642 --
+// PRQA S 2000, 2427 --
 {
 	// (1) Create an instance of the ara::core::InstanceSpecifier class
 	//     by passing to the constructor the database shortName.
@@ -128,10 +128,10 @@ int WriteToDatabase(const ara::core::String &database,
 
 	return EXIT_SUCCESS;
 }
-// PRQA S 2000, 2427, 2642 ++ # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
+// PRQA S 2000, 2427 ++ # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
 // Placeholder file for ara::per bring-up; please refer to the note above.
-int UpdateSparePartNumber(const ara::core::String &database, const ara::core::String &sparePartNumber)
-// PRQA S 2000, 2427, 2642 --
+static int UpdateSparePartNumber(const ara::core::String &database, const ara::core::String &sparePartNumber)
+// PRQA S 2000, 2427 --
 {
 	ara::core::InstanceSpecifier instSpec(database);
 	auto kvsh = ara::per::OpenKeyValueStorage(instSpec);
@@ -164,7 +164,7 @@ int UpdateSparePartNumber(const ara::core::String &database, const ara::core::St
 	return EXIT_SUCCESS;
 }
 
-void WriteToFile(const ara::core::StringView shortName, const ara::core::StringView filename, const ara::core::StringView message, const ara::per::OpenMode mode) // PRQA S 2000, 2642 # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
+static void WriteToFile(const ara::core::StringView shortName, const ara::core::StringView filename, const ara::core::StringView message, const ara::per::OpenMode mode) // PRQA S 2000 # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
 // Placeholder file for ara::per bring-up; please refer to the note above.
 {
 
@@ -217,7 +217,7 @@ void WriteToFile(const ara::core::StringView shortName, const ara::core::StringV
 }
 
 // PRQA S 4117 ++
-bool ReadFromDatabase(const ara::core::StringView database, ara::core::StringView key)// PRQA S 2000, 2642 # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
+static bool ReadFromDatabase(const ara::core::StringView database, ara::core::StringView key)// PRQA S 2000 # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
 // Placeholder file for ara::per bring-up; please refer to the note above.
 {
 	bool successful(true);
@@ -253,10 +253,11 @@ bool ReadFromDatabase(const ara::core::StringView database, ara::core::StringVie
 namespace Executable
 {
 	// PRQA S 2313 ++ # Static linkage is intentional to keep this namespace object file-local for C to C++ interfacing; no functional or safety impact on the SW.
+	// PRQA S 1723 ++ # COMPONENT_CONTEXT is an immutable translation-unit constant used to construct PersistencyApp once in main; this single shared constant avoids duplicated string literals and has no side effects.
 	// Placeholder file for ara::per bring-up; please refer to the note above.
 	static const ara::core::StringView COMPONENT_CONTEXT(ara::core::StringView("persistency_manager/app"));
 	static volatile std::atomic<bool> stopMain{false}; // PRQA S 5219 # volatile is intentionally combined with std::atomic to ensure visibility of the flag across signal handler and main thread contexts; required for correct signal-handling behavior in this bring-up application.
-	// PRQA S 2313 --
+	// PRQA S 2313, 1723 --
 
 	class PersistencyApp
 	{
@@ -320,7 +321,7 @@ namespace Executable
 	static void signalHandler(std::int32_t signal) noexcept // PRQA S 2314 # Required internal linkage; handler is used only in this translation unit.
 	// Placeholder file for ara::per bring-up; please refer to the note above.
 	{
-		static_cast<void>(signal); // PRQA S 3242 # Suppress unused parameter warning; signal parameter is required by the signal handler signature but not used in the function body.
+		static_cast<void>(signal); // PRQA S 3242 # Suppress unused parameter warning; signal parameter is required by the signal handler signature.
 		// PRQA S 3854 ++ # Signal handler accesses shared objects (std::cout and volatile std::atomic stopMain). Justified: stopMain is std::atomic which provides atomic access suitable for signal handlers; std::cout access is acceptable in this placeholder bring-up application for informational shutdown logging.
 		// Placeholder file for ara::per bring-up; please refer to the note above.
 		std::cout << "[INFO] Received signal, shutting down..." << std::endl; // PRQA S 4632 # Called from noexcept signal handler for best-effort shutdown logging in placeholder bring-up flow; any exception is non-recoverable and handled by process termination policy.
