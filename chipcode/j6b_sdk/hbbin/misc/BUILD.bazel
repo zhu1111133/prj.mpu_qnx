@@ -1,0 +1,15 @@
+"""
+hbbin/misc — Miscellaneous binary staging (Step 11).
+
+Step 11 (migration): Misc binary staging
+  Pre-built recovery and misc image files.
+  Source: hbbin/misc/
+  Output: deploy/misc/
+"""
+
+# Step 11: Misc binaries
+filegroup(
+    name = "misc_bins",
+    srcs = glob(["**"]),
+    visibility = ["//chipcode/j6b_sdk/hbbin:__pkg__"],
+)

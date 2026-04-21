@@ -1,0 +1,15 @@
+"""
+hbbin/r52stl — R52 Self-Test Library binary staging (Step 14).
+
+Step 14 (migration): R52 STL binary staging
+  Pre-built R52 STL firmware binary.
+  Source: hbbin/r52stl/r52stl.bin
+  Output: deploy/
+"""
+
+# Step 14: R52 STL binary
+filegroup(
+    name = "r52stl_bin",
+    srcs = ["r52stl.bin"],
+    visibility = ["//chipcode/j6b_sdk/hbbin:__pkg__"],
+)

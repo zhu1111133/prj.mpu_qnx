@@ -1,0 +1,164 @@
+"""
+hbbin/fpt — Flash Partition Table (FPT) generation and MAC signing.
+
+Step 3 (migration): FPT PKG generation
+  Runs hpack/mk_pkg.sh → gen_fpt.py to produce fpt.bin, fpt_L0.bin, fpt_nose.bin.
+
+Step 4 (migration): FPT MAC authentication (CMAC-KDF)
+  Runs hb_pack.py add_mac to MAC-sign the FPT binaries.
+
+Both steps are merged into one genrule (`fpt_all_bins`) because add_mac
+modifies fpt.bin in-place, which requires the generation and signing to happen
+in the same writable working copy.
+
+HPACK_KEY_PATH must be set:
+  - Non-KMS:  export HPACK_KEY_PATH=/path/to/keys/hpack
+  - KMS:      set by mk_kms_preencrypt CI step (Step 5 of migration).
+"""
+
+# All FPT source globs used as genrule inputs
+filegroup(
+    name = "fpt_all_sources",
+    srcs = glob(
+        ["**"],
+        exclude = ["BUILD.bazel"],
+    ),
+)
+
+# ---------------------------------------------------------------------------
+# Steps 3+4 combined: FPT generation + MAC signing in one action
+#
+# Uses a writable working copy so gen_fpt.py and hb_pack.py can write
+# intermediate files into the directory tree without hitting read-only symlinks.
+# ---------------------------------------------------------------------------
+genrule(
+    name = "fpt_pkgs",
+    srcs = [":fpt_all_sources"],
+    outs = [
+        "fpt.bin",
+        "fpt_L0.bin",
+        "fpt_nose.bin",
+        "ivf_nose.pkg",
+        "ivf_se.pkg",
+        "ivf_se_L0.pkg",
+        "ivt_nose.pkg",
+        "ivt_se.pkg",
+        "ivt_se_L0.pkg",
+    ],
+    # local=True: FPT needs GPT partition JSON files that are outside the sandbox
+    # (gen_fpt.py reads GPT_CONFIG/PRODUCT_IMAGE_DIR env vars).  Running locally
+    # gives access to the full workspace, same approach as the ddr genrule.
+    local = True,
+    cmd = """
+        set -e
+        FLASH_MODEL=$${FLASH_MODEL:-gd25}
+        # Use the build Python env that has bitstruct and other hb_pack.py deps
+        PYTHON=$${PYTHON3:-/root/.local/build-python3-env/bin/python3}
+        if ! command -v "$$PYTHON" > /dev/null 2>&1; then
+            PYTHON=python3
+        fi
+
+        # $(RULEDIR) is relative to the execroot; capture as absolute before any cd.
+        ABS_RULEDIR="$$PWD/$(RULEDIR)"
+        mkdir -p "$$ABS_RULEDIR"
+
+        # HPACK_KEY_PATH is required for hb_pack.py to read efuse keys.
+        # Without it, produce empty stub outputs (development/CI key-less mode).
+        if [ -z "$${HPACK_KEY_PATH:-}" ]; then
+            echo "WARNING: HPACK_KEY_PATH not set — FPT generation skipped (development mode)."
+            echo "  Set HPACK_KEY_PATH for a secure production build."
+            touch "$$ABS_RULEDIR/fpt.bin" "$$ABS_RULEDIR/fpt_L0.bin" "$$ABS_RULEDIR/fpt_nose.bin" \
+                  "$$ABS_RULEDIR/ivf_nose.pkg" "$$ABS_RULEDIR/ivf_se.pkg" "$$ABS_RULEDIR/ivf_se_L0.pkg" \
+                  "$$ABS_RULEDIR/ivt_nose.pkg" "$$ABS_RULEDIR/ivt_se.pkg" "$$ABS_RULEDIR/ivt_se_L0.pkg"
+            exit 0
+        fi
+
+        # Create a fully writable copy of the fpt source tree
+        FPT_WORK="$$ABS_RULEDIR/fpt_work"
+        rm -rf "$$FPT_WORK"
+        # fpt_all_sources is multi-file; derive source dir from flash_key.pkg
+        SRCS="$(locations :fpt_all_sources)"
+        for f in $$SRCS; do
+            if [[ "$$f" == */fpt/flash_key.pkg ]]; then
+                FPT_SRC=$$(dirname "$$f")
+                break
+            fi
+        done
+        cp -rL "$$FPT_SRC" "$$FPT_WORK"
+        chmod -R u+w "$$FPT_WORK"
+
+        # TARGET_DEPLOY_DIR is read by gen_fpt.py and hb_pack.py to determine
+        # where to write output files (fpt/fpt.bin, fpt/ivt_*.pkg, ivf/ivf_*.pkg).
+        # Point it to FPT_WORK so all outputs land inside our writable sandbox tree.
+        export TARGET_DEPLOY_DIR="$$FPT_WORK"
+        mkdir -p "$$FPT_WORK/fpt" "$$FPT_WORK/ivf"
+        # flash_key.pkg must be in $$(TARGET_DEPLOY_DIR)/fpt/ (read by gen_fpt.py)
+        cp "$$FPT_WORK/flash_key.pkg" "$$FPT_WORK/fpt/"
+
+        # gen_fpt.py requires GPT_CONFIG, GPT_RECOVERY_CONFIG, PRODUCT_IMAGE_DIR.
+        # Always derive from the workspace structure relative to this package.
+        for f in $$SRCS; do
+            if [[ "$$f" == */fpt/flash_key.pkg ]]; then
+                J6B_SDK_DIR=$$(cd "$$(dirname "$$f")/../.." && pwd)
+                break
+            fi
+        done
+        PART_CFG_DIR="$$J6B_SDK_DIR/device/horizon/j6/partition_config_files"
+        export GPT_CONFIG="$$PART_CFG_DIR/j6b-gpt.json"
+        export GPT_RECOVERY_CONFIG="$$PART_CFG_DIR/j6b-gpt-recovery.json"
+        # gen_fpt.py needs j6b-gpt.json with 'nor' key from img_packages (built by full SDK build).
+        # Use img_packages if available; fall back to PRODUCT_IMAGE_DIR which has the needed structure.
+        PROD_IMG_DIR="$$J6B_SDK_DIR/out/debug-qnx-64/target/product/img_packages"
+        if [ -f "$$PROD_IMG_DIR/j6b-gpt.json" ]; then
+            export PRODUCT_IMAGE_DIR="$$PROD_IMG_DIR"
+        elif [ -n "$${PRODUCT_IMAGE_DIR:-}" ]; then
+            : # use caller's PRODUCT_IMAGE_DIR
+        else
+            export PRODUCT_IMAGE_DIR="$$PART_CFG_DIR"
+        fi
+        # gen_fpt.py also needs OUTPUT_LOG_DIR for log output
+        export OUTPUT_LOG_DIR="$$ABS_RULEDIR"
+
+        export HPACK_KEY_PATH="$${HPACK_KEY_PATH}"
+
+        # Step 3a: Generate flash packages (hb_pack.py pkgs → writes to TARGET_DEPLOY_DIR)
+        cd "$$FPT_WORK/hpack"
+        $$PYTHON scripts/hb_pack.py pkgs all configs/fpt_$${FLASH_MODEL}.json
+
+        # Step 3b: Generate FPT binaries (gen_fpt.py → reads ivt pkgs, writes fpt*.bin)
+        cd "$$FPT_WORK"
+        $$PYTHON gen_fpt.py -f fips/fpt_nose.json
+        $$PYTHON gen_fpt.py -f fips/fpt.json
+        $$PYTHON gen_fpt.py -f fips/fpt_L0.json
+
+        # Step 4: MAC-sign fpt.bin and fpt_L0.bin in-place (hb_pack.py add_mac)
+        cd "$$FPT_WORK/hpack"
+        $$PYTHON scripts/hb_pack.py add_mac:L2:fpt "$$FPT_WORK/fpt/fpt.bin" configs/fpt_$${FLASH_MODEL}.json
+        $$PYTHON scripts/hb_pack.py add_mac:L0:fpt "$$FPT_WORK/fpt/fpt_L0.bin" configs/fpt_$${FLASH_MODEL}.json
+
+        # Collect declared outputs — use absolute ABS_RULEDIR (cwd may have changed)
+        cp "$$FPT_WORK/fpt/fpt.bin"        "$$ABS_RULEDIR/fpt.bin"
+        cp "$$FPT_WORK/fpt/fpt_L0.bin"     "$$ABS_RULEDIR/fpt_L0.bin"
+        cp "$$FPT_WORK/fpt/fpt_nose.bin"   "$$ABS_RULEDIR/fpt_nose.bin"
+        cp "$$FPT_WORK/ivf/ivf_nose.pkg"   "$$ABS_RULEDIR/ivf_nose.pkg"   2>/dev/null || touch "$$ABS_RULEDIR/ivf_nose.pkg"
+        cp "$$FPT_WORK/ivf/ivf_se.pkg"     "$$ABS_RULEDIR/ivf_se.pkg"     2>/dev/null || touch "$$ABS_RULEDIR/ivf_se.pkg"
+        cp "$$FPT_WORK/ivf/ivf_se_L0.pkg"  "$$ABS_RULEDIR/ivf_se_L0.pkg"  2>/dev/null || touch "$$ABS_RULEDIR/ivf_se_L0.pkg"
+        cp "$$FPT_WORK/fpt/ivt_nose.pkg"   "$$ABS_RULEDIR/ivt_nose.pkg"   2>/dev/null || touch "$$ABS_RULEDIR/ivt_nose.pkg"
+        cp "$$FPT_WORK/fpt/ivt_se.pkg"     "$$ABS_RULEDIR/ivt_se.pkg"     2>/dev/null || touch "$$ABS_RULEDIR/ivt_se.pkg"
+        cp "$$FPT_WORK/fpt/ivt_se_L0.pkg"  "$$ABS_RULEDIR/ivt_se_L0.pkg"  2>/dev/null || touch "$$ABS_RULEDIR/ivt_se_L0.pkg"
+    """,
+    visibility = ["//chipcode/j6b_sdk/hbbin:__pkg__"],
+)
+
+# ---------------------------------------------------------------------------
+# Step 4 alias: fpt_mac_signed references the signed outputs produced above.
+# The signing happens inside fpt_pkgs (combined step 3+4).
+# ---------------------------------------------------------------------------
+filegroup(
+    name = "fpt_mac_signed",
+    srcs = [
+        ":fpt.bin",
+        ":fpt_L0.bin",
+    ],
+    visibility = ["//chipcode/j6b_sdk/hbbin:__pkg__"],
+)

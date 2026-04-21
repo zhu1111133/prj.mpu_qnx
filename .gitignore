@@ -22,3 +22,4 @@ tools/docs/build/
 CMakeUserPresets.json
 local.keytab
 .idea/
+/build_bazel/

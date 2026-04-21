@@ -1,0 +1,6 @@
+"""
+hbbin/boot — Intermediate package boundary.
+
+No build targets are defined here directly.
+Sub-packages: //chipcode/j6b_sdk/hbbin/boot/j6b
+"""

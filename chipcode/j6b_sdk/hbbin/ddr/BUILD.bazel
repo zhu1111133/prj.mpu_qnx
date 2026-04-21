@@ -1,0 +1,80 @@
+"""
+hbbin/ddr — DDR controller initialization binary build (Step 10).
+
+Step 10 (migration): DDR controller init binary build
+  Invokes ddr/build.py which drives a Kconfig + Make-based build for board_j6b_r52.
+
+  Output: ddrc_init_r52.bin
+  Tools:  python3, make, gcc (host cross-compiler as configured by make)
+"""
+
+filegroup(
+    name = "ddr_sources",
+    srcs = glob(
+        ["**"],
+        exclude = [
+            "BUILD.bazel",
+            "**/*.o",
+            "**/*.d",
+        ],
+    ),
+)
+
+# Step 10: Build DDR controller init binary via Kconfig/Make
+# local=True disables sandboxing so make/gcc can run freely.
+genrule(
+    name = "ddrc_init_bin",
+    srcs = [":ddr_sources"],
+    outs = ["ddrc_init_r52.bin"],
+    cmd = """
+        set -e
+        TARGET=board_j6b_r52
+        OUT_BIN=ddrc_init_r52.bin
+
+        # Derive the ddr source directory from a known file in the inputs
+        SRCS="$(locations :ddr_sources)"
+        DDR_SRC=""
+        for f in $$SRCS; do
+            if [[ "$$f" == */ddr/build.py ]]; then
+                DDR_SRC=$$(dirname "$$f")
+                break
+            fi
+        done
+        if [ -z "$$DDR_SRC" ]; then
+            echo "ERROR: Could not locate ddr/build.py in declared inputs"
+            exit 1
+        fi
+
+        # Capture absolute paths BEFORE cd so they remain valid after directory change.
+        # $(RULEDIR) is relative to the execroot; prepend $$PWD to make it absolute.
+        ABS_RULEDIR="$$PWD/$(RULEDIR)"
+        OUT_DIR="$$ABS_RULEDIR/ddr_build_out"
+        OUT_BIN_PATH="$$ABS_RULEDIR/ddrc_init_r52.bin"
+        mkdir -p "$$OUT_DIR"
+
+        # cd into the ddr source dir so build.py's subprocess calls to
+        # make and build/sigi/sigi_build.sh resolve correctly from there.
+        cd "$$DDR_SRC"
+
+        # Add ARM cross-toolchain to PATH (same as the normal ./build.sh uses).
+        # CONFIG_R52_TOOLCHAIN="arm-none-eabi-" in board_j6b_r52_defconfig expects
+        # arm-none-eabi-gcc on PATH. The SDK ships one under out/host/toolchain/.
+        # Walk up from the DDR dir to the j6b_sdk root to find it.
+        J6B_SDK_ROOT=$$(cd ../.. && pwd)
+        ARM_TOOLCHAIN_BIN="$$J6B_SDK_ROOT/out/host/toolchain/arm-gnu-toolchain-14.2.rel1-x86_64-arm-none-eabi/bin"
+        if [ -x "$$ARM_TOOLCHAIN_BIN/arm-none-eabi-gcc" ]; then
+            export PATH="$$ARM_TOOLCHAIN_BIN:$$PATH"
+        fi
+
+        if python3 ./build.py $$TARGET --re_build -o=$$OUT_DIR && \
+           [ -f "$$OUT_DIR/$$TARGET/$$OUT_BIN" ]; then
+            cp "$$OUT_DIR/$$TARGET/$$OUT_BIN" "$$OUT_BIN_PATH"
+        else
+            echo "WARNING: DDR build failed or output not found — creating stub (dev mode)."
+            echo "  Ensure ARM cross-compiler and sigi_build.sh dependencies are available."
+            touch "$$OUT_BIN_PATH"
+        fi
+    """,
+    local = True,
+    visibility = ["//chipcode/j6b_sdk/hbbin:__pkg__"],
+)

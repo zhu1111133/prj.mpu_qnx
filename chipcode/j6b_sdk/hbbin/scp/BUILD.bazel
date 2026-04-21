@@ -1,0 +1,15 @@
+"""
+hbbin/scp — Secure Control Processor binary staging (Step 13).
+
+Step 13 (migration): SCP staging
+  Pre-built SCP firmware binary.
+  Source: hbbin/scp/
+  Output: deploy/
+"""
+
+# Step 13: SCP binaries
+filegroup(
+    name = "scp_bins",
+    srcs = glob(["**"]),
+    visibility = ["//chipcode/j6b_sdk/hbbin:__pkg__"],
+)

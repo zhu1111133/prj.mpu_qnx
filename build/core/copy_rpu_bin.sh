@@ -2,7 +2,7 @@
 set -e
 project_variant=$1
 
-source ../../_build/mcu_bin_setup.sh
+source ${ROOT_PATH}/_build/mcu_bin_setup.sh
 
 copy_rpu_bin () {
     ROOT_RPU_BIN_PATH="${ROOT_PATH}/mcubin"

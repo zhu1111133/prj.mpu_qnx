@@ -9,4 +9,4 @@ bazel_dep(name = "platforms", version = "1.0.0")
 bazel_dep(name = "rules_shell", version = "0.6.1")
 
 # Include segmented the module for the chipcode/j6b_sdk, which may contain additional dependencies and build rules.
-include("//chipcode/j6b_sdk:MODULE.bazel")
+include("//chipcode/j6b_sdk:j6b_sdk.MODULE.bazel")

@@ -1,0 +1,56 @@
+"""chipcode/j6b_sdk — J6B SDK package boundary."""
+"""
+chipcode/j6b_sdk — top-level Bazel package.
+
+Defines build-mode flags and config_settings consumed by all
+hbbin sub-packages.  Import with:
+
+    //chipcode/j6b_sdk:is_debug
+    //chipcode/j6b_sdk:is_release
+
+Usage:
+    bazel build --define BUILD_MODE=debug  //chipcode/j6b_sdk/hbbin:all
+    bazel build --define BUILD_MODE=release //chipcode/j6b_sdk/hbbin:all
+"""
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Build-mode: debug (default) | release
+# ──────────────────────────────────────────────────────────────────────────────
+config_setting(
+    name = "is_debug",
+    values = {"define": "BUILD_MODE=debug"},
+    visibility = ["//visibility:public"],
+)
+
+config_setting(
+    name = "is_release",
+    values = {"define": "BUILD_MODE=release"},
+    visibility = ["//visibility:public"],
+)
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Key-encryption mode:  fips (default) | oscca
+# Controls which keyimage variant is selected.
+# Set via:  --define HBBIN_ENC_MODE=fips
+# ──────────────────────────────────────────────────────────────────────────────
+config_setting(
+    name = "enc_mode_fips",
+    values = {"define": "HBBIN_ENC_MODE=fips"},
+    visibility = ["//visibility:public"],
+)
+
+config_setting(
+    name = "enc_mode_oscca",
+    values = {"define": "HBBIN_ENC_MODE=oscca"},
+    visibility = ["//visibility:public"],
+)
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Signing gate: set --define HBBIN_SIGN=true to enable FPT/HSM MAC signing.
+# Defaults to false so that CI builds without a smartcard still succeed.
+# ──────────────────────────────────────────────────────────────────────────────
+config_setting(
+    name = "signing_enabled",
+    values = {"define": "HBBIN_SIGN=true"},
+    visibility = ["//visibility:public"],
+)

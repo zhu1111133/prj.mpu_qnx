@@ -1,0 +1,78 @@
+"""
+hbbin/qnxdts — QNX Device Tree Blob compilation (Step 16).
+
+Step 16 (migration): QNX DTB compilation
+  Compiles all MPC4 variant DTS files (clang/cpp preprocessor + dtc).
+
+  Debug DTBs:   hobot-j6b-mpc4-{1b-b0, 1b-b2, 2b-b0, 2b-b1, 2b-b2}
+  Release DTBs: hobot-j6b-mpc4-{1b-b0, 1b-b2, 2b-b0, 2b-b1, 2b-b2}-release
+  Always built: hobot-j6b-mpc4-{1b-ion-ext, 2bb-svc, 2bb-b2-svc}
+
+  Tools: clang OR cpp (C preprocessor), dtc (device-tree-compiler)
+"""
+
+load(":dtb_rules.bzl", "dtb")
+
+# ---------------------------------------------------------------------------
+# Header and DTSI sources tracked as Bazel inputs
+# ---------------------------------------------------------------------------
+filegroup(
+    name = "qnxdts_includes",
+    srcs = glob(["include/**"]),
+    visibility = ["//visibility:private"],
+)
+
+filegroup(
+    name = "qnxdts_dtsi",
+    srcs = glob(["*.dtsi"]),
+    visibility = ["//visibility:private"],
+)
+
+# ---------------------------------------------------------------------------
+# Per-DTS compilation targets — debug variants
+# ---------------------------------------------------------------------------
+dtb("hobot-j6b-mpc4-1b-b0",     "hobot-j6b-mpc4-1b-b0.dts")
+dtb("hobot-j6b-mpc4-1b-b2",     "hobot-j6b-mpc4-1b-b2.dts")
+dtb("hobot-j6b-mpc4-2b-b0",     "hobot-j6b-mpc4-2b-b0.dts")
+dtb("hobot-j6b-mpc4-2b-b1",     "hobot-j6b-mpc4-2b-b1.dts")
+dtb("hobot-j6b-mpc4-2b-b2",     "hobot-j6b-mpc4-2b-b2.dts")
+
+# Per-DTS compilation targets — release variants
+dtb("hobot-j6b-mpc4-1b-b0-release", "hobot-j6b-mpc4-1b-b0-release.dts")
+dtb("hobot-j6b-mpc4-1b-b2-release", "hobot-j6b-mpc4-1b-b2-release.dts")
+dtb("hobot-j6b-mpc4-2b-b0-release", "hobot-j6b-mpc4-2b-b0-release.dts")
+dtb("hobot-j6b-mpc4-2b-b1-release", "hobot-j6b-mpc4-2b-b1-release.dts")
+dtb("hobot-j6b-mpc4-2b-b2-release", "hobot-j6b-mpc4-2b-b2-release.dts")
+
+# Per-DTS compilation targets — variant-independent (both modes)
+dtb("hobot-j6b-mpc4-1b-ion-ext", "hobot-j6b-mpc4-1b-ion-ext.dts")
+dtb("hobot-j6b-mpc4-2bb-svc",    "hobot-j6b-mpc4-2bb-svc.dts")
+dtb("hobot-j6b-mpc4-2bb-b2-svc", "hobot-j6b-mpc4-2bb-b2-svc.dts")
+
+# ---------------------------------------------------------------------------
+# Step 16: Aggregated QNX DTBs — mode-selected + always-built
+# ---------------------------------------------------------------------------
+filegroup(
+    name = "qnx_dtbs",
+    srcs = select({
+        "//chipcode/j6b_sdk/hbbin:debug_mode": [
+            ":hobot-j6b-mpc4-1b-b0",
+            ":hobot-j6b-mpc4-1b-b2",
+            ":hobot-j6b-mpc4-2b-b0",
+            ":hobot-j6b-mpc4-2b-b1",
+            ":hobot-j6b-mpc4-2b-b2",
+        ],
+        "//chipcode/j6b_sdk/hbbin:release_mode": [
+            ":hobot-j6b-mpc4-1b-b0-release",
+            ":hobot-j6b-mpc4-1b-b2-release",
+            ":hobot-j6b-mpc4-2b-b0-release",
+            ":hobot-j6b-mpc4-2b-b1-release",
+            ":hobot-j6b-mpc4-2b-b2-release",
+        ],
+    }) + [
+        ":hobot-j6b-mpc4-1b-ion-ext",
+        ":hobot-j6b-mpc4-2bb-svc",
+        ":hobot-j6b-mpc4-2bb-b2-svc",
+    ],
+    visibility = ["//chipcode/j6b_sdk/hbbin:__pkg__"],
+)

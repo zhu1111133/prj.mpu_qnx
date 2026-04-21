@@ -1,3 +1,6 @@
+# Redirect all Bazel convenience symlinks into build_bazel folder
+common --symlink_prefix=build_bazel/
+
 # Debug configuration when invoking bazel build with --config=debug
 common:debug --output_filter=ALL
 common:debug --subcommands=pretty_print
