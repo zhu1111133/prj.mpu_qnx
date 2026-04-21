@@ -1816,15 +1816,18 @@ Bool DiagProvider::safeMapMove(SeqId fromSeqId, SeqId toSeqId)
 
 UInt8 DiagProvider::getInstallProgress() const
 {
-    Log_Debug(m_paraRef.log) << "getInstallProgress() | m_installProgress=" << static_cast<UInt32>(m_installProgress);
+    // Workaround solution for installProgress // MPCFDFN-2295
+    // Log_Debug(m_paraRef.log) << "getInstallProgress() | m_installProgress=" << static_cast<UInt32>(m_installProgress) << " | m_DiagProviderFOTAStatus=" << static_cast<UInt32>(m_DiagProviderFOTAStatus);
     auto currentStatus = m_DiagProviderFOTAStatus;
-    if (currentStatus != DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress)
+    if (currentStatus == DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress || 
+        currentStatus == DiagFOTAStatus::DiagFOTAStatusDef::kVehicleConditionCheckInProgress ||
+        currentStatus == DiagFOTAStatus::DiagFOTAStatusDef::kReadyForActivation)
     {
-        return 0;
+        return m_installProgress;
     }
     else
     {
-        return m_installProgress;
+        return 0;
     }
 }
 
