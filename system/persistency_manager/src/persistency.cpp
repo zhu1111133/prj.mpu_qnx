@@ -351,6 +351,9 @@ int main(int argc, char *argv[])
 	// Register signal handlers
 	// PRQA S 3080 ++ # Signal handlers are necessary for graceful shutdown of the application; they are registered at the start of main and do not pose a safety risk as they only set an atomic flag.
 	// PRQA S 4697 ++ # signalHandler is declared noexcept, satisfying the non-throwing requirement for a function passed as an extern "C" callback to signal().
+	// PRQA S 3855 ++ # signalHandler is intentionally registered for process termination signals in this placeholder bring-up application. The handler performs only bounded shutdown notification and sets a shared stop flag so the application can terminate in a controlled manner.
+	// PRQA S 5226 ++ # Deviation accepted for controlled process-shutdown handling in this bring-up application. signal() is called only during startup, only for SIGINT and SIGTERM, and the return value is checked against SIG_ERR. The registered handler has internal linkage and noexcept, and is used only to request graceful termination (set stop flag) so middleware can deinitialize cleanly instead of abrupt process exit.
+	// PRQA S 3048 ++ # The implicit pointer-to-function cast is inherent to the POSIX signal() API signature void(*)(int). No explicit cast is performed in user code; the conversion is a well-defined language-linkage adaptation required to register the signal handler. The handler address is taken directly without reinterpret_cast and the function signatures are compatible.
 	// Placeholder file for ara::per bring-up; please refer to the note above.
 	auto signal_ret = signal(SIGINT, &Executable::signalHandler);
 	if (signal_ret == SIG_ERR)
@@ -364,7 +367,7 @@ int main(int argc, char *argv[])
 		std::cerr << "[ERROR] Failed to register SIGINT Two handler" << std::endl;
 		return EXIT_FAILURE;
 	}
-	// PRQA S 3080, 4697 --
+	// PRQA S 3080, 4697, 3855, 5226, 3048 --
 
 	Executable::PersistencyApp persistencyApp(Executable::COMPONENT_CONTEXT);
 	persistencyApp.Init();
