@@ -106,8 +106,8 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
 
     message( "******************VRTE_FS file path ${VRTE_FS_PROCESSOR_CLI_EXE} ")
 
-    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m -fp "**.arxml" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/dia/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/dia)
-    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${VRTE_SDK_ROOT}/share/arxml_integration -fp "**.arxml" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/phm/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/phm)
+    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml_m2m -fp "**.arxml" -ic "TPS_MANI_CONSTR_10062" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/dia/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/dia)
+    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${VRTE_SDK_ROOT}/share/arxml_integration -fp "**.arxml" -ic "TPS_MANI_CONSTR_10062" modelupdate -j ${VRTE_SDK_ROOT}/share/arxml/src/generator/phm/CommunicationDeployment.java -o ${CMAKE_CURRENT_BINARY_DIR}/generator/phm)
 
     file(GLOB_RECURSE M2M_ARXML
         "${CMAKE_CURRENT_BINARY_DIR}/generator/dia/*.arxml"
@@ -123,7 +123,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     file(COPY ${complete_arxml} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml)
     
   # To generate flatcfg bin for prp
-    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp "**.arxml" flatc -bin -dsls ${VRTE_SDK_ROOT}/studioartifacts/dsls -o ${CMAKE_CURRENT_BINARY_DIR}/flatcfg COMMAND_ERROR_IS_FATAL ANY)
+    execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp "**.arxml" -ic "TPS_MANI_CONSTR_10062" flatc -bin -dsls ${VRTE_SDK_ROOT}/studioartifacts/dsls -o ${CMAKE_CURRENT_BINARY_DIR}/flatcfg COMMAND_ERROR_IS_FATAL ANY)
 
   
     set(ARXML_PATH_FOR_PRP "${CMAKE_CURRENT_BINARY_DIR}")

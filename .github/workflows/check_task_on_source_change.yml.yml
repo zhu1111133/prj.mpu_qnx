@@ -48,7 +48,7 @@ jobs:
           # Define the three tasks to check
           TASK1="Unit Test Specification Change Checklist"
           TASK2="Implemented unit test are reviewed"
-          TASK3="Unit test written for the implemented source code."
+          TASK3="Unit test written for the implemented source code\."
 
           # Fetch PR body directly from API to avoid escaping issues
           PR_BODY=$(curl -s -H "Authorization: token $GH_TOKEN" \
@@ -61,8 +61,13 @@ jobs:
           if [ "$ANY_C_CPP_CHANGED" == "true" ]; then
             echo "C/C++ files were detected in this Pull Request."
 
-            # Normalize whitespace
-            NORMALIZED_BODY=$(echo "$PR_BODY" | tr -d '\r' | sed 's/[[:space:]]*$//')
+            # Normalize whitespace (use printf to avoid echo misinterpreting special content)
+            NORMALIZED_BODY=$(printf '%s' "$PR_BODY" | tr -d '\r' | sed 's/[[:space:]]*$//')
+
+            # Debug: show checkbox lines detected in PR body
+            echo "=== Debug: Checkbox lines found in PR body ==="
+            printf '%s\n' "$NORMALIZED_BODY" | grep -E '^[[:space:]]*[-*][[:space:]]*\[[ xX]\]' || echo "(no checkbox lines found)"
+            echo "=== End debug ==="
 
             # Check each task
             TASK1_CHECKED=false
@@ -72,29 +77,27 @@ jobs:
             TASK3_CHECKED=false
             TASK3_FOUND=false
 
-            # Check Task 1
-            # Checked: - [x] [Unit Test Specification Change Checklist](...)
-            # Unchecked: - [ ] [Unit Test Specification Change Checklist](...)
-            if echo "$NORMALIZED_BODY" | grep -E "^[[:space:]]*-[[:space:]]*\[[xX]\][[:space:]]*\[${TASK1}\]\([^)]*\)" > /dev/null; then
+            # Check Task 1 (supports both markdown link and plain text format)
+            if printf '%s\n' "$NORMALIZED_BODY" | grep -E "^[[:space:]]*[-*][[:space:]]*\[[xX]\][[:space:]]*(\[${TASK1}\]\([^)]*\)|${TASK1})" > /dev/null; then
               TASK1_CHECKED=true
               TASK1_FOUND=true
-            elif echo "$NORMALIZED_BODY" | grep -E "^[[:space:]]*-[[:space:]]*\[[[:space:]]\][[:space:]]*\[${TASK1}\]\([^)]*\)" > /dev/null; then
+            elif printf '%s\n' "$NORMALIZED_BODY" | grep -E "^[[:space:]]*[-*][[:space:]]*\[[[:space:]]\][[:space:]]*(\[${TASK1}\]\([^)]*\)|${TASK1})" > /dev/null; then
               TASK1_FOUND=true
             fi
 
             # Check Task 2
-            if echo "$NORMALIZED_BODY" | grep -E "^[[:space:]]*-[[:space:]]*\[[xX]\][[:space:]]*${TASK2}[[:space:]]*$" > /dev/null; then
+            if printf '%s\n' "$NORMALIZED_BODY" | grep -E "^[[:space:]]*[-*][[:space:]]*\[[xX]\][[:space:]]*${TASK2}" > /dev/null; then
               TASK2_CHECKED=true
               TASK2_FOUND=true
-            elif echo "$NORMALIZED_BODY" | grep -E "^[[:space:]]*-[[:space:]]*\[[[:space:]]\][[:space:]]*${TASK2}[[:space:]]*$" > /dev/null; then
+            elif printf '%s\n' "$NORMALIZED_BODY" | grep -E "^[[:space:]]*[-*][[:space:]]*\[[[:space:]]\][[:space:]]*${TASK2}" > /dev/null; then
               TASK2_FOUND=true
             fi
 
-            # Check Task 3
-            if echo "$NORMALIZED_BODY" | grep -E "^[[:space:]]*-[[:space:]]*\[[xX]\][[:space:]]*${TASK3}[[:space:]]*$" > /dev/null; then
+            # Check Task 3 (period is escaped in TASK3 for regex safety)
+            if printf '%s\n' "$NORMALIZED_BODY" | grep -E "^[[:space:]]*[-*][[:space:]]*\[[xX]\][[:space:]]*${TASK3}" > /dev/null; then
               TASK3_CHECKED=true
               TASK3_FOUND=true
-            elif echo "$NORMALIZED_BODY" | grep -E "^[[:space:]]*-[[:space:]]*\[[[:space:]]\][[:space:]]*${TASK3}[[:space:]]*$" > /dev/null; then
+            elif printf '%s\n' "$NORMALIZED_BODY" | grep -E "^[[:space:]]*[-*][[:space:]]*\[[[:space:]]\][[:space:]]*${TASK3}" > /dev/null; then
               TASK3_FOUND=true
             fi
 
@@ -197,10 +200,7 @@ jobs:
 
           MARKER="<!-- UNIT_TEST_CHECK_COMMENT -->"
           HEADER="### C/C++ Unit Test Status Update"
-          COMMENT_WITH_HEADER="${MARKER}
-          ${HEADER}
-
-          ${COMMENT_BODY}"
+          COMMENT_WITH_HEADER=$(printf '%s\n%s\n\n%s' "$MARKER" "$HEADER" "$COMMENT_BODY")
 
           ESCAPED_COMMENT=$(jq -Rs . <<< "$COMMENT_WITH_HEADER")
 
