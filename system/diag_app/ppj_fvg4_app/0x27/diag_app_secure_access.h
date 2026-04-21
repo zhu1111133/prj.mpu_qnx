@@ -14,7 +14,7 @@ class SecurityAccessAppl
    : public ara::diag::SecurityAccess
 {
 public:
-   SecurityAccessAppl( ara::core::String context );
+   explicit SecurityAccessAppl( ara::core::String context );
 
    ~SecurityAccessAppl() override;
 

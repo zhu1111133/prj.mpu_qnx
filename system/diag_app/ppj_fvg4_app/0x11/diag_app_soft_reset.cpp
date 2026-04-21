@@ -1,6 +1,5 @@
 #include "diag_app_soft_reset.h" 
 #include "diag_app_ipc.h"
-//PRQA S 1060 EOF
 #include "ara/diag/diag_error_domain.h"
 #include "ara/diag/diag_uds_nrc_error_domain.h"
 
@@ -23,22 +22,21 @@ namespace diagapp {
 
 EcuResetSoftResetHandler::EcuResetSoftResetHandler( const ara::core::StringView& root_ctx )
   
-   : ara::diag::EcuResetRequest(
+   : ara::diag::EcuResetRequest{
         ara::core::InstanceSpecifier(
             ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_EcuSoftReset")
-     )
+     }
 {
     
     std::cout << "[INFO] EcuResetSoftResetHandler constructor called" << std::endl;
 }
 
-EcuResetSoftResetHandler::~EcuResetSoftResetHandler()
+EcuResetSoftResetHandler::~EcuResetSoftResetHandler() noexcept
 {
     std::cout << "[INFO] EcuResetSoftResetHandler destructor called" << std::endl;
  
 }
 
-//PRQA S 2008 EOF
 ara::core::Future<void> EcuResetSoftResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
     std::ignore = enable;
@@ -102,7 +100,7 @@ void EcuResetSoftResetHandler::ExecuteReset(const ara::diag::MetaInfo& metaInfo)
     ack_msg.push_back(SID_ACK);
     ack_msg.push_back(this->tx_id_from_response);
     // Send the ACK over IPC to trigger the actual soft-reset on the MCU
-    ipc_send_msg(ack_msg);
+    std::ignore = ipc_send_msg(ack_msg);
 
     std::cout << "[INFO] Soft reset trigger on MCU via IPC." << std::endl;
     

@@ -18,16 +18,16 @@ namespace diagapp {
 
 EcuResetHardResetHandler::EcuResetHardResetHandler( const ara::core::StringView& root_ctx )
   
-   : ara::diag::EcuResetRequest(
+   : ara::diag::EcuResetRequest{
         ara::core::InstanceSpecifier(
             ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_EcuHardReset")
-     )
+     }
 {
     std::cout << "[INFO] EcuResetHardResetHandler constructor called" << std::endl;
     //
 }
 
-EcuResetHardResetHandler::~EcuResetHardResetHandler()
+EcuResetHardResetHandler::~EcuResetHardResetHandler() noexcept
 {
     std::cout << "[INFO] EcuResetHardResetHandler destructor called" << std::endl;
  
@@ -49,6 +49,7 @@ ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::Reset
 {
     std::ignore = resetType;
     std::ignore = id;
+    std::ignore = metaInfo;
     std::ignore = cancellationHandler;
     std::cout << "[INFO] EcuResetHardResetHandler::RequestReset called, resetType: "
               << static_cast<uint32_t>(resetType) << ", id: ";

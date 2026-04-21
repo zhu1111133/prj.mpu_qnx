@@ -50,7 +50,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> Read_OTA_Mode::Read(
     std::ignore = meta_info;
     std::ignore = cancellation_handler;
 
-    DataIdentifier_MyPort::Output output;
+    DataIdentifier_MyPort::Output output{};
   
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
 

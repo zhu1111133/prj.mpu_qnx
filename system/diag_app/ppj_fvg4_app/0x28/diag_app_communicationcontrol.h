@@ -14,7 +14,7 @@ class GenericCommunicationControlUdsServiceAppl
 {
 public:
    // PRQA S 2203,2136,1041 EOF
-   GenericCommunicationControlUdsServiceAppl( const ara::core::StringView& context );
+   explicit GenericCommunicationControlUdsServiceAppl( const ara::core::StringView& context );
 
    ~GenericCommunicationControlUdsServiceAppl() override;
 

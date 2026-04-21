@@ -14,7 +14,7 @@ class GenericControlDtcSettingUdsServiceAppl
 {
 public:
    // PRQA S 2203,2136,1041 EOF
-   GenericControlDtcSettingUdsServiceAppl( const ara::core::StringView& context );
+   explicit GenericControlDtcSettingUdsServiceAppl( const ara::core::StringView& context );
 
    ~GenericControlDtcSettingUdsServiceAppl() override;
 

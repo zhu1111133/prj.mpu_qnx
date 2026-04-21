@@ -14,7 +14,7 @@ class GenericReadDtcUdsServiceAppl
 {
 public:
    // PRQA S 2203,2136,1041 EOF
-   GenericReadDtcUdsServiceAppl( const ara::core::StringView& context );
+   explicit GenericReadDtcUdsServiceAppl( const ara::core::StringView& context );
 
    ~GenericReadDtcUdsServiceAppl() override;
 

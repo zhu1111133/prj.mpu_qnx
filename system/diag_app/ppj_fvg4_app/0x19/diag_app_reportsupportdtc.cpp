@@ -16,8 +16,8 @@
 namespace diagapp 
 { 
 //PRQA S 2017,2323,4632,4331,2008,1800,4117,4102 EOF
-GenericReadDtcUdsServiceAppl::GenericReadDtcUdsServiceAppl(const ara::core::StringView& root_ctx)
-   : ara::diag::GenericUDSService{ara::core::InstanceSpecifier(ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_CustomService_0x19")}
+GenericReadDtcUdsServiceAppl::GenericReadDtcUdsServiceAppl(const ara::core::StringView& context)
+   : ara::diag::GenericUDSService{ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_CustomService_0x19")}
 {
     std::cout << "[INFO] DTC constructor called" << std::endl;
 }
@@ -29,7 +29,7 @@ GenericReadDtcUdsServiceAppl::~GenericReadDtcUdsServiceAppl() noexcept
 
 ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcUdsServiceAppl::HandleMessage(
     std::uint8_t sid,
-    const ara::core::Span<const std::uint8_t>& request_data,
+    ara::core::Span<const std::uint8_t> request_data,
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)
 {
@@ -44,7 +44,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
     request_msg.push_back(sid);
     request_msg.push_back(request_data[0]);
 
-    std::int32_t result = ipc_request_response(request_msg, response_msg);
+    const std::int32_t result = ipc_request_response(request_msg, response_msg);
 
     if(result > 0 && response_msg[0] == NRC_78)
     {
@@ -55,7 +55,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
 
             poll_msg[0] = SID_READ_DTC;
             poll_msg[1] = REPORTSUPPORTEDDTC;
-            std::int32_t poll_result = ipc_request_response(poll_msg, poll_response);
+            const std::int32_t poll_result = ipc_request_response(poll_msg, poll_response);
             if(poll_result > 0)
             {
                 poll_response.resize(static_cast<std::size_t>(poll_result));

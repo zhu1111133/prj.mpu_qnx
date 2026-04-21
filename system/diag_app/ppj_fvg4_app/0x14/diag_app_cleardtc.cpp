@@ -24,12 +24,12 @@ using diagapp::NRC_78;
 namespace diagapp { 
 //PRQA S 4632,4331,2008,1800,2427,4117,3803,4208,4070,4102,2017,2323 EOF
 GenericClearDtcUdsServiceAppl::GenericClearDtcUdsServiceAppl(const ara::core::StringView& context)
-   : ara::diag::GenericUDSService(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_CustomService_0x14"))
+   : ara::diag::GenericUDSService{ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_CustomService_0x14")}
 {
     std::cout << "[INFO] clear dtc constructor called" << std::endl;
 }
 
-GenericClearDtcUdsServiceAppl::~GenericClearDtcUdsServiceAppl()
+GenericClearDtcUdsServiceAppl::~GenericClearDtcUdsServiceAppl() noexcept
 {
     std::cout << "[INFO] clear dtc destructor called" << std::endl;
 }
@@ -114,8 +114,8 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtc
                 break;
             }
         }
-        ara::diag::GenericUDSService::OperationOutput output;
-        std::vector<uint8_t> response = {};
+        ara::diag::GenericUDSService::OperationOutput output{};
+        const std::vector<uint8_t> response = {};
         output.responseData = response;
         promise.set_value(output);
         return promise.get_future();
@@ -126,6 +126,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericClearDtc
         return promise.get_future();
     }
 }
+
 
 /*void GenericUdsServiceAppl::setCancellationHandlerTest( CancellationHandlerTest* cancellation_handler_test )
 {
