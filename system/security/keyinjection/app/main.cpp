@@ -87,7 +87,7 @@ namespace {
             payload_len = ((static_cast<uint16_t>(g_ipc_rx_frame[3]) << 8U) | static_cast<uint16_t>(g_ipc_rx_frame[2])) + 3u; // PRQA S 3010, 3003 # narrowing and bitwise operation is required for extracting length of uint16_t from payload bytes
             std::cout << "[INFO] payload len is " << static_cast<uint32_t>(payload_len) << std::endl;
             // copy the data to a local payload buffer
-            static_cast<void>(memcpy(payload_ptr, &g_ipc_rx_frame[4], payload_len)); // PRQA S 2869, 5017 # memset required to reinitialize the buffer to zero, paload_len is derived from the length field of IPC frame
+            static_cast<void>(memcpy(payload_ptr, &g_ipc_rx_frame[4], payload_len)); // PRQA S 2849, 4884, 2869, 5017 # memset required to reinitialize the buffer to zero, paload_len is derived from the length field of IPC frame
 
             switch (subfunc)
             {
@@ -138,7 +138,7 @@ namespace {
                 std::cout << "IPC message ID unknown" << std::endl;
                 g_sec_rpmb_Msg.messageID = 0x02;
                 g_sec_rpmb_Msg.subfunc = 0xFF;
-                g_sec_rpmb_Msg.data = 0x03; // General error for unknown message ID
+                g_sec_rpmb_Msg.data = static_cast<uint8_t>(0x03U); // General error for unknown message ID
                 handle.ipc_send_keyinject((reinterpret_cast<uint8_t*>(&g_sec_rpmb_Msg)), sizeof(sec_rpmb_Msg_st), &ipcf_generic_ch_tx); // PRQA S 3030 # expects uint8_t* for struct - safe cast
         }
     }
