@@ -5,9 +5,11 @@ set -e
 INPUT_IMG_PATH=""
 BASE_ET_TMP_PATH="ET_GEN_TMP/"
 BASE_STIL_TMP_PATH="STIL_GEN_TMP/"
+BASE_CSW_TMP_PATH="CSW_GEN_TMP/"
 TMP_CONTAINER_TEST="Container_test_folder/"
 TMP_ET_PATH="ET_GEN_TMP/img_packages"
 TMP_STIL_PATH="STIL_GEN_TMP/img_packages"
+TMP_CSW_PATH="CSW_GEN_TMP/img_packages"
 FLASHED_OUT_IMG_PATH="flashed_output"
 CONFIG_PATH=""
 SHOW_HELP=false
@@ -23,6 +25,10 @@ while [[ $# -gt 0 ]]; do
             ;;
         -s|--input_STIL)
             INPUT_STIL_IMG_PATH="$2"
+            shift 2
+            ;;
+        -e|--input_CSW)
+            INPUT_CSW_IMG_PATH="$2"
             shift 2
             ;;
         -o|--output)
@@ -110,50 +116,54 @@ if [ ! -f "$INPUT_STIL_IMG_PATH" ]; then
     exit 1
 fi
 
+# Extract image packages from a .tar.gz or .zip archive into base_tmp_path.
+# If the archive contains a nested img_packages.tar.gz, that is extracted too.
+# Usage: extract_img_packages <input_file> <base_tmp_path> <tmp_path>
+extract_img_packages() {
+    local input_file="$1"
+    local base_tmp_path="$2"
+    local tmp_path="$3"
+
+    if [ -z "$tmp_path" ] || [ "$tmp_path" = "/" ]; then
+        echo "Error: Invalid tmp_path: $tmp_path"
+        exit 1
+    fi
+
+    mkdir -p "$tmp_path/"
+    if [ $CLEAN ] ; then rm -rf "$tmp_path" ; fi
+
+    if [ -f "$input_file" ]; then
+        if [[ "$input_file" == *.tar.gz ]] || [[ "$input_file" == *.tgz ]]; then
+            echo "Extracting tar.gz: $input_file"
+            tar -xzf "$input_file" -C "$base_tmp_path/"
+        elif [[ "$input_file" == *.zip ]]; then
+            echo "Extracting zip: $input_file"
+            unzip "$input_file" -d "$base_tmp_path/"
+        else
+            echo "Error: Unsupported file type for: $input_file (expected .tar.gz or .zip)"
+            exit 1
+        fi
+
+        # If extraction produced a nested img_packages.tar.gz instead of the folder, extract it too
+        local img_packages_dir
+        img_packages_dir="$(find "$base_tmp_path/" -name img_packages.tar.gz)"
+        if [ -f "$img_packages_dir" ] && [ ! -d "$tmp_path" ]; then
+            echo "Found img_packages.tar.gz in $input_file, extracting..."
+            tar -xzf "${img_packages_dir}" -C "$base_tmp_path/"
+            echo "Extracted to: $base_tmp_path/"
+        fi
+    fi
+}
+
 #extract ET image packages
-mkdir -p $TMP_ET_PATH/
-if [ -z "$TMP_ET_PATH" ] || [ "$TMP_ET_PATH" = "/" ]; then
-    echo "Error: Invalid TMP_ET_PATH: $TMP_ET_PATH"
-    exit 1
-fi
-if [ $CLEAN ] ; then rm -rf "$TMP_ET_PATH" ; fi
-# tar -xzf $INPUT_ET_IMG_PATH -C $BASE_ET_TMP_PATH/
-if [ -f "$INPUT_ET_IMG_PATH" ] ; then
-    # Input is a tar.gz file, extract it
-    echo "Extracting tar.gz: $INPUT_ET_IMG_PATH"
-    tar -xzf "$INPUT_ET_IMG_PATH" -C $BASE_ET_TMP_PATH/
-    IMG_ET_PACKAGES_DIR="$(find $BASE_ET_TMP_PATH/ -name img_packages.tar.gz)"
-    # extract the first time if instead  of folder img_packages we have the img_packages.tar.gz
-    # extract again 
-    if [ -f "$IMG_ET_PACKAGES_DIR" ] && [ ! -d "$TMP_ET_PATH" ]; then
-        # img_packages.tar.gz exists in the directory, extract it
-        echo "Found img_packages.tar.gz in $INPUT_ET_IMG_PATH, extracting..."
-        tar -xzf "${IMG_ET_PACKAGES_DIR}" -C "$BASE_ET_TMP_PATH/"
-        echo "Extracted to: $BASE_ET_TMP_PATH/"
-    fi 
-fi
+extract_img_packages "$INPUT_ET_IMG_PATH" "$BASE_ET_TMP_PATH" "$TMP_ET_PATH"
 
 #extract STIL image packages
-mkdir -p $TMP_STIL_PATH/
-if [ -z "$TMP_STIL_PATH" ] || [ "$TMP_STIL_PATH" = "/" ]; then
-    echo "Error: Invalid TMP_STIL_PATH: $TMP_STIL_PATH"
-    exit 1
-fi
-if [ $CLEAN ] ; then rm -rf "$TMP_STIL_PATH" ; fi
-# tar -xzf $INPUT_STIL_IMG_PATH -C $BASE_STIL_TMP_PATH/
-if [ -f "$INPUT_STIL_IMG_PATH" ] ; then
-    # Input is a tar.gz file, extract it
-    echo "Extracting tar.gz: $INPUT_STIL_IMG_PATH"
-    unzip "$INPUT_STIL_IMG_PATH" -d $BASE_STIL_TMP_PATH/
-    IMG_STIL_PACKAGES_DIR="$(find $BASE_STIL_TMP_PATH/ -name img_packages.tar.gz)"
-    # extract the first time if instead  of folder img_packages we have the img_packages.tar.gz
-    # extract again 
-    if [ -f "$IMG_STIL_PACKAGES_DIR" ] && [ ! -d "$TMP_STIL_PATH" ]; then
-        # img_packages.tar.gz exists in the directory, extract it
-        echo "Found img_packages.tar.gz in $INPUT_STIL_IMG_PATH, extracting..."
-        tar -xzf "${IMG_STIL_PACKAGES_DIR}" -C "$BASE_STIL_TMP_PATH/"
-        echo "Extracted to: $BASE_STIL_TMP_PATH/"
-    fi 
+extract_img_packages "$INPUT_STIL_IMG_PATH" "$BASE_STIL_TMP_PATH" "$TMP_STIL_PATH"
+
+#extract CSW image packages
+if [ -n "$INPUT_CSW_IMG_PATH" ]; then
+    extract_img_packages "$INPUT_CSW_IMG_PATH" "$BASE_CSW_TMP_PATH" "$TMP_CSW_PATH"
 fi
 
 
@@ -265,7 +275,9 @@ echo "STIL image files renamed successfully"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 echo "Copying plant_mode_entry.img and asw.img from ${SCRIPT_DIR} to ${TMP_ET_PATH}..."
 cp "${SCRIPT_DIR}/plant_mode_entry.img" "${TMP_ET_PATH}/"
-cp "${SCRIPT_DIR}/asw.img"              "${TMP_ET_PATH}/"
+if [ -f "${TMP_CSW_PATH}/asw.img" ]; then
+    cp "${TMP_CSW_PATH}/asw.img"              "${TMP_ET_PATH}/"
+fi
 echo "Static image files copied successfully"
 
 # Initialize NOR flash image (32MB)
@@ -739,6 +751,11 @@ if [ -n "$CONFIG_PATH" ]; then
     echo "Applying configuration from: $CONFIG_PATH"
     if [ -f "${CONFIG_PATH}/Customer.xml" ]; then
         cp $CONFIG_PATH/Customer.xml ${FLASHED_OUT_IMG_PATH}/Customer.xml
+    fi
+else
+    echo "copy default Customer.xml to output folder"
+    if [ -f "${SCRIPT_DIR}/configs/Customer.xml" ]; then
+        cp "${SCRIPT_DIR}/configs/Customer.xml" "${FLASHED_OUT_IMG_PATH}/Customer.xml"
     fi
 fi
 
