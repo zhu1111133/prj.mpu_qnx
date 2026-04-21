@@ -194,6 +194,7 @@ service global_time /system/sbin/global_time
     id 1001 1001
 
 service dumper /usr/sbin/dumper -d /log/coredump -N 5
+    id 107 107
     type dumper_t
 
 service eth /system/sbin/io-sock -m fdt -m phy_fdt -d dwceqos
