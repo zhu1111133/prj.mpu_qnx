@@ -564,7 +564,7 @@ void SecRequester::SecureVerification([[maybe_unused]]const Message& msg) // PRQ
 
 void SecRequester::ComputeFileMd5Handler(const Message& msg)
 {
-    const auto* req = dynamic_cast<const DiagMd5Req*>(&msg);
+    const auto* const req = dynamic_cast<const DiagMd5Req*>(&msg);
     if (req == nullptr) {
         Log_Error(m_paraRef.log) << "ComputeFileMd5Handler: invalid msg";
         return;

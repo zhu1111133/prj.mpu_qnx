@@ -35,7 +35,7 @@ public:
 };
 
 //ETH Device Master/Slave status read
-bool Read_ETH_Device_Status();
+// bool Read_ETH_Device_Status();
 
 } // namespace diagapp
 
