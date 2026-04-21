@@ -84,8 +84,14 @@ add_custom_target(generate_sources ALL
 message("${Green}-- STM IPC Proxy Generation -- ")
 
 set(STM_ARXML_LIST
+    # Executable/process/component definitions needed for IPC instance resolution
+    ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/Components/Exe_Diag_App_ExecutionManifest.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/Components/DiagApp_SwComponentTypes_CompositionSwComponentType.arxml
+    
     ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/STM/stm-aap-state-manager-required-port-sms-prj.arxml
     ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/STM/stm-aap-state-manager-provided-port-triggerout_statemachine-prj.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/STM/explicit_ipc/Controller_Proxy_IPC_Instance.arxml
+    ${RB_CFG_PATH}/j6b_single_machine/executable/diag_app/STM/explicit_ipc/TriggerOutController_Proxy_IPC_Instance.arxml
 
     ${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-required-port-sms.arxml
     ${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-provided-port-triggerout_statemachine.arxml

@@ -70,6 +70,25 @@ namespace diagapp {
 
 } // namespace diagapp
 
+// ---------------------------------------------------------------------------
+// STM IPC shared state enum: MPU <-> MCU exchange protocol (STM IPC ch6/ch7).
+// Mirrors the MCU-side stm_apuSoc0States_ten typedef enum exactly so that
+// both sides use the same byte values over the IPC channels.
+// ---------------------------------------------------------------------------
+enum class stm_apuSoc0States_ten : std::uint8_t
+{
+  stm_apuSoc0NoStm_e            = 0U, // No STM active
+  stm_apuSoc0Init_e             = 1U, // MCU STM in Init phase
+  stm_apuSoc0OnRunning_e        = 2U, // MPU -> MCU: system reached running state
+  stm_apuSoc0OnSafeState_e      = 3U, // Safe-state active
+  stm_apuSoc0OnLowPowerMode_e   = 4U, // Reserved for future use (not active in current protocol)
+  stm_apuSoc0OnProgramming_e    = 5U, // Programming (OTA) mode
+  stm_apuSoc0OnRbEol_e          = 6U, // RB EOL mode
+  stm_apuSoc0ShutdownOngoing_e  = 7U, // Active sleep/shutdown value in current protocol
+  stm_apuSoc0NumOfStates_e      = 8U, // Sentinel -- not a real state
+  stm_apuSoc0InvalidState_e     = 9U, // Invalid / negative response
+};
+
 // Initialize IPC channel
 bool initialize_ipc();
 
