@@ -1178,6 +1178,18 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
+    // Add for STM state request
+    SMManager::Instance().Initialize(); // PRQA S 4038
+
+    if (!SMManager::Instance().IsReady()) {
+       // (void)std::fprintf(
+           // stderr,
+           // "[MAIN] WARNING: State Machine Manager failed to connect! "
+          //  "Diag will log errors.\n");
+    } else {
+       // printf("[MAIN] State Machine Manager is READY.\n");
+    }
+
     Executable::App app(Executable::COMPONENT_CONTEXT);
     app.Init();
 
@@ -1188,6 +1200,14 @@ int main(int argc, char **argv)
         fprintf(stderr, "[ERROR] Failed to report running state\n");
         ara::core::Deinitialize();
         return EXIT_FAILURE;
+    }
+
+    RegisterSessionChangeNotifiers();
+    const bool otaUpdateRequested = IsOtaUpdateRequested();
+    if(otaUpdateRequested == true)
+    {
+        EnableOTA();
+        RewriteOtaFile();
     }
 
     while (Executable::stopMain == false)
