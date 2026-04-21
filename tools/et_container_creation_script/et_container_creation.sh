@@ -238,8 +238,7 @@ if [ -n "$CONFIG_PATH" ]; then
     NOR_32MB_SPL_NODE_IMAGE_A_HASH=$(md5sum "${TMP_PATH}/spl_nose.img" | awk '{print $1}')
     NOR_32MB_SPL_NODE_IMAGE_B_HASH=$(md5sum "${TMP_PATH}/spl_nose.img" | awk '{print $1}')
 
-    NOR_32MB_MCU_IMAGE_A_HASH=$(md5sum "${TMP_PATH}/${BANK_A_MCU_Fls
-    LASH_TYPE}" | awk '{print $1}')
+    NOR_32MB_MCU_IMAGE_A_HASH=$(md5sum "${TMP_PATH}/${BANK_A_MCU_FlASH_TYPE}" | awk '{print $1}')
     NOR_32MB_MCU_IMAGE_B_HASH=$(md5sum "${TMP_PATH}/${BANK_B_MCU_FLASH_TYPE}" | awk '{print $1}')
 
     # Update XML configuration with MD5 checksums
