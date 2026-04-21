@@ -185,6 +185,21 @@ set_conan_profile() {
         "cpj_isuzu")
             CONAN_PROFILE="cpj_isuzu_neutrino_armv8_qcc122_debug"
             ;;
+        "cpj_msil")
+            CONAN_PROFILE="cpj_msil_neutrino_armv8_qcc122_debug"
+            ;;
+        "cpj_chery")
+            CONAN_PROFILE="cpj_chery_neutrino_armv8_qcc122_debug"
+            ;;
+        "cpj_jetour")
+            CONAN_PROFILE="cpj_jetour_neutrino_armv8_qcc122_debug"
+            ;;
+        "cpj_gwm")
+            CONAN_PROFILE="cpj_gwm_neutrino_armv8_qcc122_debug"
+            ;;
+        "cpj_byd")
+            CONAN_PROFILE="cpj_byd_neutrino_armv8_qcc122_debug"
+            ;;
         *)
             CONAN_PROFILE="neutrino_armv8_qcc122_debug"  # default profile
             echo "Warning: Using default conan profile for customer: $CUSTOMER"
