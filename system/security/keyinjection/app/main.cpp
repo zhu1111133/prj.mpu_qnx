@@ -75,7 +75,7 @@ namespace {
         uint8_t* const payload_ptr = payload_buf;
         const uint8_t messageID = g_ipc_rx_frame[0];
         uint8_t result = 0;
-        uint8_t payload_len = 0;
+        uint16_t payload_len = 0;
         std::cout << "[INFO] message ID is " << static_cast<uint32_t>(messageID) << std::endl;
         // message ID == 1 indicates the message is sent from MCU to request a key injection operation
         if (1u==messageID)
