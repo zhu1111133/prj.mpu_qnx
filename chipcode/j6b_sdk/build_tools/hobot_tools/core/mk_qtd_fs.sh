@@ -42,11 +42,11 @@ patch_num_sectors() {
 # Helper: apply QTD signing to an existing tmp image, producing the final image
 run_mkqfs_qtd() {
 	if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
-		"${MKQFS}" qtd -s -vv -B 16384 -H sha256 -S ecdsa-sha256 \
+		sudo -E "${MKQFS}" qtd -s -vv -B 16384 -H sha256 -S ecdsa-sha256 \
 			-Z "${SCRIPT_PATH} --in <hashfile> --out <sigfile>" \
 			-P "${SIZE_MB}M" -o "${OUT_IMG}" "${TMP_IMG}"
 	else
-		"${MKQFS}" qtd -s -vv -B 16384 -H sha256 -S ecdsa-sha256 \
+		sudo -E "${MKQFS}" qtd -s -vv -B 16384 -H sha256 -S ecdsa-sha256 \
 			-K "${PRIKEY_QTD}" \
 			-P "${SIZE_MB}M" -o "${OUT_IMG}" "${TMP_IMG}"
 	fi
@@ -58,15 +58,15 @@ if [ "${QTD_ENABLE}" == "yes" ]; then
 	case "${PARTITION}" in
 		system)
 			patch_num_sectors 10
-			"${MKXFS}" -t qnx6fsimg "${BUILD_FILE}" "${TMP_IMG}"
+			sudo -E  "${MKXFS}" -t qnx6fsimg "${BUILD_FILE}" "${TMP_IMG}"
 			;;
 		basesystem)
 			patch_num_sectors 2
-			"${MKQNX6FSIMG}" "${BUILD_FILE}" "${DEVICE}" "${TMP_IMG}"
+			sudo -E  "${MKQNX6FSIMG}" "${BUILD_FILE}" "${DEVICE}" "${TMP_IMG}"
 			;;
 		*)
 			patch_num_sectors 10
-			"${MKQNX6FSIMG}" "${BUILD_FILE}" "${DEVICE}" "${TMP_IMG}"
+			sudo -E  "${MKQNX6FSIMG}" "${BUILD_FILE}" "${DEVICE}" "${TMP_IMG}"
 			;;
 	esac
 
