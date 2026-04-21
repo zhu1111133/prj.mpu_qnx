@@ -296,18 +296,18 @@ Function Description:
     and generate corresponding OTA secure containers.
 
 Basic grammar:
-    python mk_bosch_secure_ota_container.py -d <base directory path> -w <kms wrapper absolute path> -p <project/OEM>
+    python mk_bosch_secure_ota_container.py -D <base directory path> -W <kms wrapper absolute path> -P <project/OEM>
     Note: <base directory path> must include the plaintext OTA package name with update.zip file, for example: /home/user/ota_pack_out/signed
 
 Mandatory parameters:
-    -d, --directory
-    -w, --wrapper_dir
-    -p, --project
+    -D, --directory
+    -W, --wrapper_dir
+    -P, --project
 
 =========================== Usage Example ================================
 Usage Example:
     1. Use absolute or relative paths:
-    python mk_bosch_secure_ota_container.py -d /home/user/ota_pack_out/signed -w /home/user/ws/system/security/kms/script -p ppj_fvg4
+    python mk_bosch_secure_ota_container.py -D /home/user/ota_pack_out/signed -W /home/user/ws/system/security/kms/script -P ppj_fvg4
     python mk_bosch_secure_ota_container.py --directory ./ota_pack_out/signed --wrapper_dir /home/user/ws/system/security/kms/script --project cpj_byd
 
     2. Get Help:
@@ -333,21 +333,21 @@ Exit code:
         )
         
         parser.add_argument(
-            '-d', '--directory',
+            '-D', '--directory',
             type=str,
             required=True,
             help='Basic directory path for OTA secure container generation (required)'
         )
 
         parser.add_argument(
-            '-w', '--wrapper_dir',
+            '-W', '--wrapper_dir',
             type=str,
             required=True,
             help='KMS wrapper directory path, e.g. /home/user/ws/system/security/kms/script (required)'
         )
 
         parser.add_argument(
-            '-p', '--project',
+            '-P', '--project',
             type=str,
             required=True,
             help='project/ OEM name used to select the KMS key config, e.g. ppj_fvg4 or cpj_byd (required)'

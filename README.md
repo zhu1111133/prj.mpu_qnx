@@ -80,6 +80,7 @@ No further changes in hbbin/mcubin/sbl/debug/J6_BootLoader_DEBUG.bin and hbbin/m
 ```sh
 git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/enable_bosch_adapter.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/provide_cpj_nissan.patch --whitespace=nowarn
+git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/add_calibration_lib_build.patch --whitespace=nowarn
 
 ```
 ## Arch patches
@@ -134,6 +135,7 @@ https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/991
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1077
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1105
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1158
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1178
 
 ```sh
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/01_patch_ota_version_check_disable.patch
@@ -141,6 +143,7 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/02_patch_ota_pkg_
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/03_patch_ota_script_fix_unsigned_sec.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/04_patch_ota_script_add_kms_config.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/05_patch_ota_adjust_parse_version.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/06_patch_ota_script_grant_access.patch
 ```
 
 ## BSP V3 patches

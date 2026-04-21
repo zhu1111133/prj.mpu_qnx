@@ -12,29 +12,25 @@ import AUTOSAR.StdTypes.uint32_t
 import AUTOSAR.StdTypes.uint64_t
 
 package RB.VRTE.MPC {
-	struct iSAMapInformation{
-		m_MemTimeStamp of Strt_TimeStamp
-		m_MemMapStatus of Strt_MapStatus
-		m_MemPosition of Position_arr_DataType
-		m_MemSegment of Segment_arr_DataType
-		m_MemStub of Stub_arr_DataType
-		m_MemProfileShort of ProfileShort_arr_DataType
-		m_MemProfileLong of ProfileLong_arr_DataType
-		m_MemMetaData of Strt_MetaData
-		m_MemIsaReserved1 of IsaReserved1_arr_DataType
-		m_MemIsaReserved2 of IsaReserved2_arr_DataType
-		m_MemIsaReserved3 of IsaReserved3_arr_DataType
-		m_MemIsaReserved4 of IsaReserved4_arr_DataType
-		m_MemIsaReserved5 of IsaReserved5_arr_DataType
-		m_MemIsaReserved6 of IsaReserved6_arr_DataType
-		m_MemIsaReserved7 of IsaReserved7_arr_DataType
-		m_MemIsaReserved8 of IsaReserved8_strt_DataType
-		m_MemIsaReserved9 of IsaReserved9_strt_DataType
-		m_MemIsaReserved10 of IsaReserved10_strt_DataType
-		m_MemIsaReserved11 of IsaReserved11_strt_DataType
-		m_MemIsaReserved12 of IsaReserved12_strt_DataType
-		m_MemIsaReserved13 of IsaReserved13_strt_DataType
-		m_MemIsaReserved14 of IsaReserved14_strt_DataType
+	struct iSAMapPosition{
+		m_timestamp of Strt_TimeStamp
+		m_mapStatus of Strt_MapStatus
+		m_position of Position_arr_DataType
+		m_metaData of Strt_MetaData
+		m_isaReserved1 of IsaReserved1_arr_DataType
+		m_isaReserved2 of IsaReserved2_arr_DataType
+		m_isaReserved3 of IsaReserved3_arr_DataType
+		m_isaReserved4 of IsaReserved4_arr_DataType
+		m_isaReserved5 of IsaReserved5_arr_DataType
+		m_isaReserved6 of IsaReserved6_arr_DataType
+		m_isaReserved7 of IsaReserved7_arr_DataType
+		m_isaReserved8 of IsaReserved8_strt_DataType
+		m_isaReserved9 of IsaReserved9_strt_DataType
+		m_isaReserved10 of IsaReserved10_strt_DataType
+		m_isaReserved11 of IsaReserved11_strt_DataType
+		m_isaReserved12 of IsaReserved12_strt_DataType
+		m_isaReserved13 of IsaReserved13_strt_DataType
+		m_isaReserved14 of IsaReserved14_strt_DataType
 	}
 	struct Strt_TimeStamp{
 		m_timestamp of DataUint64
@@ -45,22 +41,6 @@ package RB.VRTE.MPC {
 	typedef Position_arr_DataType of vector<Strt_Position>
 	struct Strt_Position{
 		m_position of DataUint64
-	}
-	typedef Segment_arr_DataType of vector<Strt_Segment>
-	struct Strt_Segment{
-		m_segment of DataUint64
-	}
-	typedef Stub_arr_DataType of vector<Strt_Stub>
-	struct Strt_Stub{
-		m_stub of DataUint64
-	}
-	typedef ProfileShort_arr_DataType of vector<Strt_ProfileShort>
-	struct Strt_ProfileShort{
-		m_profileShort of DataUint64
-	}
-	typedef ProfileLong_arr_DataType of vector<Strt_ProfileLong>
-	struct Strt_ProfileLong{
-		m_profileLong of DataUint64
 	}
 	struct Strt_MetaData{
 		m_metaData of DataUint64
@@ -89,7 +69,10 @@ package RB.VRTE.MPC {
 	struct Strt_IsaReserved6{
 		m_isaReserved6 of DataFloat32
 	}
-	typedef IsaReserved7_arr_DataType of vector<Strt_IsaReserved6>
+	typedef IsaReserved7_arr_DataType of vector<Strt_IsaReserved7>
+	struct Strt_IsaReserved7{
+		m_isaReserved7 of Str_Reserved
+	}
 	struct IsaReserved8_strt_DataType{
 		m_isaReserved8 of DataUint8
 	}
@@ -125,10 +108,65 @@ package RB.VRTE.MPC {
 		MapDataMissing = 3
 		VehicleOffRoad = 4
 		OtherFault = 5
+		Reserved = 6
+		Reserved_2 = 7
+	}
+	struct iSAMapHorizonData{
+		m_timestamp of Strt_TimeStamp
+		m_updateMethod of Enum_UpdateMethod
+		m_segment of Segment_arr_DataType
+		m_stub of Stub_arr_DataType
+		m_profileShort of ProfileShort_arr_DataType
+		m_profileLong of ProfileLong_arr_DataType
+		m_isaMapReserved1 of IsaReserved1_arr_DataType
+		m_isaMapReserved2 of IsaReserved2_arr_DataType
+		m_isaMapReserved3 of IsaReserved3_arr_DataType
+		m_isaMapReserved4 of IsaReserved4_arr_DataType
+		m_isaMapReserved5 of IsaReserved5_arr_DataType
+		m_isaMapReserved6 of IsaReserved6_arr_DataType
+		m_isaMapReserved7 of IsaReserved7_arr_DataType
+		m_isaMapReserved8 of IsaReserved8_strt_DataType
+		m_isaMapReserved9 of IsaReserved9_strt_DataType
+		m_isaMapReserved10 of IsaReserved10_strt_DataType
+		m_isaMapReserved11 of IsaReserved11_strt_DataType
+		m_isaMapReserved12 of IsaReserved12_strt_DataType
+		m_isaMapReserved13 of IsaReserved13_strt_DataType
+		m_isaMapReserved14 of IsaReserved14_strt_DataType
+	}
+	enum Enum_UpdateMethod of uint8_t {
+		Invalid = 0
+		Full = 1
+		Increment = 2
+	}
+	typedef Segment_arr_DataType of vector<Strt_Segment>
+	struct Strt_Segment{
+		m_segment of DataUint64
+	}
+	typedef Stub_arr_DataType of vector<Strt_Stub>
+	struct Strt_Stub{
+		m_stub of DataUint64
+	}
+	typedef ProfileShort_arr_DataType of vector<Strt_ProfileShort>
+	struct Strt_ProfileShort{
+		m_profileShort of DataUint64
+	}
+	typedef ProfileLong_arr_DataType of vector<Strt_ProfileLong>
+	struct Strt_ProfileLong{
+		m_profileLong of DataUint64
+	}
+	enum iSAMapFullDataReq of uint8_t {
+		invalid = 0
+		req = 1
+	}
+	enum iSAMapFullDataResp of uint8_t {
+		invalid = 0
+		received = 1
 	}
 
 	interface NaviPathUserSelectStsService namespace rb.camera.service {
-		event EventiSAMapNotify of iSAMapInformation
+		method iSAMapFullDataRR(in param of iSAMapFullDataReq, out ret of iSAMapFullDataResp)
+		event EventiSAMapPositionNotify of iSAMapPosition
+		event EventiSAMapHorizonDataNotify of iSAMapHorizonData
 	}
 
 }

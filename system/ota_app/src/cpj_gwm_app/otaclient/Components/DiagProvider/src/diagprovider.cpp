@@ -434,13 +434,18 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingData(const Vecto
     return uDS_36_TransmittingDataAck;
 }
 
+void DiagProvider::set_expectedUploadCounter(UInt8 counter) 
+{
+    m_expectedUploadCounter = counter;
+}
+
 bool DiagProvider::judgecounter(UInt8 counter) {
     if (counter == m_expectedUploadCounter) {
         m_expectedUploadCounter++;
         return true;
     }
-    else if (counter == 1) {
-        m_expectedUploadCounter = 2;
+    else if (counter == 0) {
+        m_expectedUploadCounter = 1;
         return true;
     }
     else {
@@ -448,10 +453,17 @@ bool DiagProvider::judgecounter(UInt8 counter) {
     }
 }
 
+UInt8  DiagProvider::getCRCdContext() {
+    return m_crc_file_kd;
+}
 
+void  DiagProvider::setCRCdContext(UInt8 crc_file_kd) {
+        m_crc_file_kd = crc_file_kd;
+        Log_Info(m_paraRef.log) << "[DiagProvider] set m_crc_file_kd " << (int)m_crc_file_kd;
+}
 
 void  DiagProvider::resetFileReadContext(UInt8 up_file_kd) {
-    if (up_file_kd >= 0 && up_file_kd <= 2) {
+    if (up_file_kd >= 0 && up_file_kd <= 3) {
         m_fileCtxs[up_file_kd].readOffset = 0;
         m_fileCtxs[up_file_kd].totalReadSize = 0;
     }
@@ -516,7 +528,7 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingUploadData(const
         if (judgecounter(udsTransmittingdata.blockSequenceCounter))
         {
             
-            const UInt64 READ_LEN = 2046; // 2KB-2
+            const UInt64 READ_LEN = 0x5000; // 20KB
             std::string filePath;
             FileReadContext* ctx = nullptr;
             switch (up_file_kd) {
@@ -535,6 +547,11 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingUploadData(const
                     ctx = &m_fileCtxs[2];
                     break;
                 }
+                case 3: {
+                    filePath = "/ota/bsw/log/rb_dm.log1";
+                    ctx = &m_fileCtxs[3];
+                    break;
+                }
                 default: {
                     Log_Error(m_paraRef.log) << "Invalid up_file_kd: " << (int)up_file_kd << std::endl;
                     uDS_36_TransmittingDataAck.setError(UDSMessage::UDSErrorDef::UDSNG);
@@ -551,11 +568,11 @@ UDS_36_TransmittingDataAck DiagProvider::handlerDiagTransmittingUploadData(const
             }
             uDS_36_TransmittingDataAck.transferResponseParameterRecord = std::move(readData);
             uDS_36_TransmittingDataAck.blockSequenceCounter = udsTransmittingdata.blockSequenceCounter;
-            Log_Info(m_paraRef.log) << "Handler 0x36 request success: blockCounter=" << (int)udsTransmittingdata.blockSequenceCounter
-                        << ", file=" << filePath << ", dataLen=" << uDS_36_TransmittingDataAck.transferResponseParameterRecord.size() << std::endl;
+            // Log_Info(m_paraRef.log) << "Handler 0x36 request success: blockCounter=" << (int)udsTransmittingdata.blockSequenceCounter
+                        // << ", file=" << filePath << ", dataLen=" << uDS_36_TransmittingDataAck.transferResponseParameterRecord.size() << std::endl;
         }
         else {
-            Log_Error(m_paraRef.log) << "handlerDiagTransmittingData: data sequence is not correct or reset counter overflow!";
+            Log_Error(m_paraRef.log) << "handlerDiagTransmittingData: upload data sequence is not correct or reset counter overflow!"<<(int)udsTransmittingdata.blockSequenceCounter;
             uDS_36_TransmittingDataAck.setError(UDSMessage::UDSErrorDef::UDSNG);
             uDS_36_TransmittingDataAck.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kWrongBlockSequenceCounter);
         }
@@ -878,7 +895,7 @@ void DiagProvider::diagFileMd5ValidationRes(Message& msg)
             if (md5Result.empty()) {
                 fileMD5ValidationAck.m_indicates = RID_0211_CRCCheckAck::IndicatesType::Failure;
             } else {
-                Vector<UInt8> m_md5Value = Vector<UInt8>(md5Result.begin(), md5Result.end());
+                const Vector<UInt8> m_md5Value(md5Result.begin(), md5Result.end());
 
                 String sendMd5Data = bytesToHex(m_md5Value);
                 Log_Info(m_paraRef.log) << "[Diagprovider] diagFileMd5ValidationRes md5 is: " << sendMd5Data;
@@ -891,7 +908,7 @@ void DiagProvider::diagFileMd5ValidationRes(Message& msg)
             }
 
             auto pr = safeMapAt(msg.getSeqId());
-            auto* p = &ara::core::get<ara::core::Promise<RID_0211_CRCCheckAck, ara::core::ErrorCode>>(pr);
+            ara::core::Promise<RID_0211_CRCCheckAck, ara::core::ErrorCode>* const p = &ara::core::get<ara::core::Promise<RID_0211_CRCCheckAck, ara::core::ErrorCode>>(pr);
             if (nullptr != p) {
                 p->set_value(fileMD5ValidationAck);
                 safeMapErase(msg.getSeqId());
