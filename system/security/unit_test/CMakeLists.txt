@@ -10,7 +10,7 @@ cmake_minimum_required(VERSION 3.21)
 #                           add_gtest_rabbit()
 # -----------------------------------------------------------------------
 
-set(KEYINJECT_ROOT  ${CMAKE_CURRENT_SOURCE_DIR}/..)
+set(KEYINJECT_ROOT  ${CMAKE_CURRENT_SOURCE_DIR}/../keyinject_app)
 set(KEYINJECT_TEST_ROOT ${CMAKE_CURRENT_SOURCE_DIR})
 set(KEYINJECT_STUB_ROOT ${KEYINJECT_TEST_ROOT}/stub)
 
