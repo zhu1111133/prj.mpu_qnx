@@ -62,7 +62,7 @@ parameters:
       enabled: true
       download:
         # server: "https://artifactory-02.boschdevcloud.com"
-        img_path: "rbadas-shared-generic-dev-local/core/ET_2602.3.1/2026-01-22-21232879612/ET_etna_2/ET_etna_2-armv8-qnx8-opt/ET_etna_2_armv8_qnx_qcc12_opt_etna_config_260120_114111_afed81de27-fs_Full.tar.gz"
+        img_path: "rbadas-cn-shared-generic-temp-local/cn-core/Chery_MPC4_BL02V9_DV/2026-04-15-24459898804/chery/chery-armv8-qnx8-opt/Chery_armv8_qnx_qcc12_opt_stanley_config_chery_config_260415_161844_e5be105c5057_Full.tar.gz"
       OneBox_generation: true
       TwoBox_generation: true
       
