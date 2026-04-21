@@ -356,14 +356,14 @@ service hobot-log /system/bin/hobot-log
     depend service bootloader_log
     waitfor /userdata/tmp/hb_log_restart_flag 40000
     type hobot_log_t
-    id 107 107
+    id 109 109
     class later
 
 service hobot-log-renm /system/usr/bin/python3 /system/bin/hobot-log-rename.py /log -m auto
     waitfor /tmp/hb_log_rename_restart_flag 10000
     depend service hobot-log
     type hobot_log_start_t
-    id 108 108  
+    id 109 109  
     class later
 
 service hobot-log-qnx /system/bin/hobot-log-start qnx_all
