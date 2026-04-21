@@ -1815,7 +1815,6 @@ allow hobot_litemmu_t {
 
 allow aos_esme_default_t self:ability {
     nonroot
-    noinherit
     mem_lock
     mem_phys
     pgrp
