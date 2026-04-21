@@ -12,6 +12,7 @@ extern bool g_reset_flag;
 namespace diagapp {
 
 constexpr std::uint16_t RID_0203 = 0x0203;
+constexpr std::uint16_t RID_FF14 = 0xFF14;
 
 class DiagCustomerRid : public ara::diag::GenericRoutine
 {

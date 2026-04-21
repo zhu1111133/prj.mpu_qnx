@@ -177,11 +177,6 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
             MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
-        strategy.subFunctionRules[0xFF14u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
-        };
-
         strategy.subFunctionRules[0xFF11u] = {
             MakeSessionCheck({PROGRAMMING_SESSION}),
             MakeSecurityCheck(SECURITY_LEVEL2)

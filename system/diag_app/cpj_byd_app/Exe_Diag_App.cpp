@@ -854,6 +854,9 @@ namespace Executable
             auto CheckProgrammingPreconditionsPtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PPortPrototype_Routine0203"));
             m_diagCustomerRidVector.push_back(std::move(CheckProgrammingPreconditionsPtr));
 
+            auto softwareInstallStatusCheckPtr = std::make_unique<diagapp::DiagCustomerRid>(ara::core::InstanceSpecifier("Exe_Diag_App/Exe_Diag_App_RootSwComponent/diag_app_ApplicationComponent/PP_SW_Install_Status_Check"));
+            m_diagCustomerRidVector.push_back(std::move(softwareInstallStatusCheckPtr));
+
             for (auto& diagCustomerRid : m_diagCustomerRidVector)
             {
                 std::ignore = diagCustomerRid->Offer();
