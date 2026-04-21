@@ -662,3 +662,19 @@ The following chapter describes all requirements for `ethernet driver`.
    :da_req_category: REQ
    
    SMI interface is configured to access the PHY registers when dwceqos initializes
+
+.. req-sw:: Ethernet Driver 45
+   :id: REQ_SW_QNXBSP_ETHERNET_45
+   :da_safety_integrity: QM    
+   :derives: CB_276828, CB_276832
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins" and "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
+   :da_cfr_index: Low
+   :da_test_platform: Review
+   :da_req_category: REQ
+   
+   The RGMII TX pins driver strength shall be set to value 4: XTALO1_25M, QSPI_SCK, QSPI_CSN, QSPI_SI_IO0, QSPI_SO_IO1, QSPI_WP_IO2, QSPI_HOLD_IO3
