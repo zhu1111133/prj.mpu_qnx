@@ -50,9 +50,12 @@ endif()
 #set(CMAKE_INSTALL_PREFIX "${RB_INSTALL_PATH}")
 
 if("$ENV{RB_BUILD_TYPE}" STREQUAL "debug")
-  message(STATUS "Deploy VRTE target files from $ENV{VRTE_TARGET_ROOT}/opt/vrte")
-  install(DIRECTORY $ENV{VRTE_TARGET_ROOT}/opt/vrte DESTINATION opt USE_SOURCE_PERMISSIONS)
-  include(${RB_CFG_PATH}/j6b_single.cmake)
+  # message(STATUS "Deploy VRTE target files from $ENV{VRTE_TARGET_ROOT}/opt/vrte")
+  # As per discussion with security team, we have to rollout security DAC feature for debug build type. 
+  # So,below lines are commented out 
+  # install(DIRECTORY $ENV{VRTE_TARGET_ROOT}/opt/vrte DESTINATION opt USE_SOURCE_PERMISSIONS)
+  # include(${RB_CFG_PATH}/j6b_single.cmake)
+  include(${RB_CFG_PATH}/j6b_single_sec.cmake)
 elseif("$ENV{RB_BUILD_TYPE}" STREQUAL "release")
   include(${RB_CFG_PATH}/j6b_single_sec.cmake)
 endif()

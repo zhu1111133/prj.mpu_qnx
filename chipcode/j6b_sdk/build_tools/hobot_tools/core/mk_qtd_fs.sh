@@ -78,10 +78,10 @@ else
 	case "${PARTITION}" in
 		system)
 			patch_num_sectors 0
-			"${MKXFS}" -t qnx6fsimg "${BUILD_FILE}" "${OUT_IMG}"
+			sudo -E "${MKXFS}" -t qnx6fsimg "${BUILD_FILE}" "${OUT_IMG}"
 			;;
 		*)
-			"${MKQNX6FSIMG}" "${BUILD_FILE}" "${DEVICE}" "${OUT_IMG}"
+			sudo -E "${MKQNX6FSIMG}" "${BUILD_FILE}" "${DEVICE}" "${OUT_IMG}"
 			;;
 	esac
 fi

@@ -104,7 +104,7 @@ if [ -f /opt/vrte/etc/startup_test.sh ]; then
 	/opt/vrte/etc/startup_test.sh
 else
     echo "VRTE: starting execution manager"
-	on -T rb_exmd_t -u 2006:2006,500,4001,2002 /opt/vrte/exm-aap-execution-manager/bin/rb-exmd -t 60000 2> /tmp/exm-err.log > /tmp/exm.log &
+	on -T rb_exmd_t -u 2006:2006,500,4000,2002 /opt/vrte/exm-aap-execution-manager/bin/rb-exmd -t 60000 2> /tmp/exm-err.log > /tmp/exm.log &
     # /opt/vrte/exm-aap-execution-manager/bin/rb-exmd -t 60000 > /dev/slog2/stdout 2> /dev/slog2/stderr
     # /opt/vrte/exm-aap-execution-manager/bin/rb-exmd -t 60000 > /dev/null 2> /dev/null
 fi

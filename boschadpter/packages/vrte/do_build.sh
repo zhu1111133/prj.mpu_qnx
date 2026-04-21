@@ -19,7 +19,7 @@ fi
 set -e -o pipefail
 vrteb.sh install -o $OUT_DIR  -s $(pwd) $BUILD_OPTIONS -a $VRTEB_ARCH --cb
 
-if [ "$RB_BUILD_TYPE" == "release" ]; then
+if [[ "$RB_BUILD_TYPE" == "release" || "$RB_BUILD_TYPE" == "debug" ]]; then
     BIN_DIR="$OUT_DIR/_bin_$VRTEB_ARCH"
     FLATCFG_BACKUP="$OUT_DIR/_flatcfg_cmake_backup"
 
