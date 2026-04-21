@@ -50,7 +50,8 @@ The following chapter describes all requirements for `ethernet driver`.
 
 .. req-sw:: Ethernet Driver 04
    :id: REQ_SW_QNXBSP_ETHERNET_04
-   :da_safety_integrity: QM    
+   :da_safety_integrity: QM
+   :derives: CB_276824, CB_276830, CB_276838    
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -66,6 +67,7 @@ The following chapter describes all requirements for `ethernet driver`.
 .. req-sw:: Ethernet Driver 05
    :id: REQ_SW_QNXBSP_ETHERNET_05
    :da_safety_integrity: QM    
+   :derives: CB_276837
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -86,7 +88,8 @@ The following chapter describes all requirements for `ethernet driver`.
 
 .. req-sw:: Ethernet Driver 06
    :id: REQ_SW_QNXBSP_ETHERNET_06
-   :da_safety_integrity: QM    
+   :da_safety_integrity: QM
+   :derives: CB_276822    
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -157,7 +160,8 @@ The following chapter describes all requirements for `ethernet driver`.
 
 .. req-sw:: Ethernet Driver 09
    :id: REQ_SW_QNXBSP_ETHERNET_09
-   :da_safety_integrity: QM    
+   :da_safety_integrity: QM  
+   :derives: CB_276822
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -197,6 +201,7 @@ The following chapter describes all requirements for `ethernet driver`.
 .. req-sw:: Ethernet Driver 12
    :id: REQ_SW_QNXBSP_ETHERNET_12
    :da_safety_integrity: QM    
+   :derives: CB_276822
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -209,7 +214,8 @@ The following chapter describes all requirements for `ethernet driver`.
 
 .. req-sw:: Ethernet Driver 13
    :id: REQ_SW_QNXBSP_ETHERNET_13
-   :da_safety_integrity: QM    
+   :da_safety_integrity: QM   
+   :derives: CB_276822 
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -222,7 +228,8 @@ The following chapter describes all requirements for `ethernet driver`.
 
 .. req-sw:: Ethernet Driver 14
    :id: REQ_SW_QNXBSP_ETHERNET_14
-   :da_safety_integrity: QM    
+   :da_safety_integrity: QM  
+   :derives: CB_276822  
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -554,7 +561,8 @@ The following chapter describes all requirements for `ethernet driver`.
 
 .. req-sw:: Ethernet Driver 38
    :id: REQ_SW_QNXBSP_ETHERNET_38
-   :da_safety_integrity: QM    
+   :da_safety_integrity: QM
+   :derives: CB_276822
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -599,7 +607,8 @@ The following chapter describes all requirements for `ethernet driver`.
 
 .. req-sw:: Ethernet Driver 41
    :id: REQ_SW_QNXBSP_ETHERNET_41
-   :da_safety_integrity: QM    
+   :da_safety_integrity: QM  
+   :derives: CB_276830, CB_276838, CB_276843, CB_737640, CB_748736, CB_507509
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
@@ -612,3 +621,44 @@ The following chapter describes all requirements for `ethernet driver`.
 
    If there is any error, sw will write 0x1 with 32bits to address 0x41B00000, and then reset the phy with reset pin, otherwise sw will write 0x0 with 32bits to address 0x41B00000.
 
+.. req-sw:: Ethernet Driver 42
+   :id: REQ_SW_QNXBSP_ETHERNET_42
+   :da_safety_integrity: QM    
+   :derives: CB_276827
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
+   :da_cfr_index: Low
+   :da_test_platform: Review
+   :da_req_category: REQ
+
+   MDC clock signal frequency is configured between 1-25MHz through DTS
+
+.. req-sw:: Ethernet Driver 43
+   :id: REQ_SW_QNXBSP_ETHERNET_43
+   :da_safety_integrity: QM    
+   :derives: CB_276834
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
+   :da_cfr_index: Low
+   :da_test_platform: Review
+   :da_req_category: REQ
+
+   RGMII mode is configured through DTS to send and receive data over the PHY
+
+.. req-sw:: Ethernet Driver 44
+   :id: REQ_SW_QNXBSP_ETHERNET_44
+   :da_safety_integrity: QM    
+   :derives: CB_276835
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: Unit testing of the component shall be set up for testing the requirement.
+   :da_cfr_index: Low
+   :da_test_platform: Review
+   :da_req_category: REQ
+   
+   SMI interface is configured to access the PHY registers when dwceqos initializes
