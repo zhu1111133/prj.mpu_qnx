@@ -171,7 +171,17 @@ public:
         const std::lock_guard<std::mutex> lock(m_mutex);
         if (m_proxy)
         {
-            m_proxy->SetStateChangeCallback(std::move(callback));
+            m_proxy->SetStateChangeCallback(callback);
+
+            // The first TriggerOut notification may be emitted before callback
+            // registration during startup. Replay one current-state snapshot so
+            // startup-only transitions (kUnknown -> kStartup) are not missed.
+            std::string state_snapshot{};
+            bool in_transition_snapshot{false};
+            if (m_proxy->getState(state_snapshot, in_transition_snapshot))
+            {
+                callback(state_snapshot, in_transition_snapshot);
+            }
         }
     }
 
