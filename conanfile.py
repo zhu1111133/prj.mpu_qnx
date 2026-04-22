@@ -148,15 +148,19 @@ class Mpc4MpuConanfile(ConanFile):
             OPTIONAL_MCU_PKGS = {
                 "app_1b":         "APP_1B_MCU_BIN_PATH",
                 "app_2b":         "APP_2B_MCU_BIN_PATH",
-                "sbl":            "SBL_MCU_BIN_PATH",
+                "sbl":            "SBL_MCU_BIN_PATH",   # will be treated as common below
                 "app_1bb_b2":     "APP_1BB_B2_MCU_BIN_PATH",
                 "app_2bb_b2":     "APP_2BB_B2_MCU_BIN_PATH",
                 "app_2bb_b1_svc": "APP_2BB_B1_SVC_MCU_BIN_PATH",
                 "app_2bb_b2_svc": "APP_2BB_B2_SVC_MCU_BIN_PATH",
             }
 
+            # Conan 2: build dict name -> dep (use host deps)
+            deps_host = {dep.ref.name: dep for dep in self.dependencies.host.values()}
+
+            # ✅ customer bins are customer-prefixed, SBL is common (key "sbl")
             has_mcu_conan_pkgs = any(
-                f"{customer}_{suffix}" in self.dependencies
+                (("sbl" in deps_host) if suffix == "sbl" else (customer and f"{customer}_{suffix}" in deps_host))
                 for suffix in OPTIONAL_MCU_PKGS
             )
 
@@ -168,11 +172,14 @@ class Mpc4MpuConanfile(ConanFile):
                     f.write('export CONSUME_MCU_BINS_FROM_CONAN="True"\n')
 
                     for suffix, env_name in OPTIONAL_MCU_PKGS.items():
-                        dep_key = f"{customer}_{suffix}"
+                        # ✅ SBL is common, everything else is customer-specific
+                        dep_key = "ppj_fvg4_sbl" if suffix == "sbl" else f"{customer}_{suffix}"
+                        
 
-                        if dep_key in self.dependencies:
-                            dep = self.dependencies[dep_key]
+                        if dep_key in deps_host:
+                            dep = deps_host[dep_key]
                             f.write(f'export {env_name}="{dep.package_folder}"\n')
+                            print("dep_key is", dep_key)
                         else:
                             f.write(f"# {dep_key} not present -> {env_name} not set\n")
                 else:
