@@ -88,13 +88,11 @@ else
 			add_arp_entry "192.168.12.1" "AA:BB:CC:DD:00:01" "vlan120"
 			add_arp_entry "192.168.18.1" "AA:BB:CC:DD:00:01" "vlan180"
 			add_arp_entry "172.31.11.4"  "AA:BB:CC:DD:00:04" "vlan110"
-			add_arp_entry "172.31.11.10" "AA:BB:CC:DD:00:10" "vlan110"
 			add_arp_entry "172.31.14.4"  "AA:BB:CC:DD:00:04" "vlan140"
 			;;
 		l42p)
 			echo "Setting up ARP entries"
 			add_arp_entry "172.31.18.4"  "AA:BB:CC:DD:00:04" "vlan180"
-			add_arp_entry "172.31.11.10" "AA:BB:CC:DD:00:10" "vlan110"
 			add_arp_entry "172.31.14.4"  "AA:BB:CC:DD:00:04" "vlan140"
 			;;
 		*)
