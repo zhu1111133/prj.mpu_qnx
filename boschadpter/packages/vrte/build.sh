@@ -117,9 +117,9 @@ function install_package()
     #DV_ test variant overrides the init.sh
     if [ "$DV_TEST" = "y" ]; then
         if [ "$RB_CUSTOMER_NAME" = "cpj_chery" ]; then
-            copy_any -f arch/$TARGET_ARCHITECTURE/init_dv.sh ${RB_INSTALL_PATH}/opt/init.sh
-            ensure_dir -p ${RB_INSTALL_PATH}/opt/camera_dv_test/
-            copy_any -rfP "${ROOT_PROJECT_PATH}/test/camera_dv_test_cpj_chery_e0va/." "${RB_INSTALL_PATH}/opt/camera_dv_test/"
+            cp -f arch/$TARGET_ARCHITECTURE/init_dv_cpj_chery.sh ${RB_INSTALL_PATH}/opt/init.sh
+            mkdir -p ${RB_INSTALL_PATH}/opt/camera_dv_test/
+            cp -rfP "${ROOT_PROJECT_PATH}/test/camera_dv_test_cpj_chery_e0va/." "${RB_INSTALL_PATH}/opt/camera_dv_test/"
         else
             copy_any -f arch/$TARGET_ARCHITECTURE/init_dv.sh ${RB_INSTALL_PATH}/opt/init.sh
             ensure_dir -p ${RB_INSTALL_PATH}/opt/camera_dv_test/
