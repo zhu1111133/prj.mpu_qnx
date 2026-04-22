@@ -1,6 +1,9 @@
-05. Pinctrl
+.. _05_Pinctrl:
 
-The following chapter describes all requirements for Pinctrl.
+05. Pinctrl
+=========================
+
+The following chapter describes all requirements for `Pinctrl`.
 
 .. req-sw:: Pinctrl overview
    :id: REQ_SW_QNXBSP_PINCTRL_01
