@@ -50,3 +50,23 @@ add_gtest_rabbit(
 )
 
 add_dependencies(mpc4_mcu_app_all_unit_tests Security_KeyInjection_RPMB_Tests)
+
+# -----------------------------------------------------------------------
+# GTest target: application logic in main.cpp (anonymous-namespace functions
+# and KeyInjectionApp class).  main.cpp is included directly into the test
+# TU so its anonymous-namespace symbols are accessible; real main() is
+# guarded out with SECURITY_APP_UNIT_TEST.
+# -----------------------------------------------------------------------
+add_gtest_rabbit(
+    NAME "Security_KeyInjection_Main_Tests"
+    TEST_SOURCES
+        ${KEYINJECT_TEST_ROOT}/main_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${KEYINJECT_ROOT}/app/main.cpp
+    LIBRARIES
+        keyinjection_ut
+        int::unittest_settings
+    GMOCK
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests Security_KeyInjection_Main_Tests)
