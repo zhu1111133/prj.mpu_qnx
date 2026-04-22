@@ -46,6 +46,8 @@ Software Test Case Documentation
    :caption: Software Test Case Documentation
 
    doc_symlink/tools/taco_mpu/docs/index.rst
+   ota/doc/test_cases/index
+   doc_symlink/system/ota_app/doc/test_cases/index
 
 
 System
