@@ -83,10 +83,10 @@ function install_package()
     
     echo "End of Installing VRTE application target files to ${RB_INSTALL_PATH}/opt/vrte/"
 
-    if [ "$RB_BUILD_TYPE" == "release" ]; then
+    if [ [ "$RB_BUILD_TYPE" == "release" || "$RB_BUILD_TYPE" == "debug" ] ]; then
         copy_any "arch/$TARGET_ARCHITECTURE/release/startup.sh" "${RB_INSTALL_PATH}/opt/vrte/etc/startup.sh"
-    else
-        copy_any "arch/$TARGET_ARCHITECTURE/startup.sh" "${RB_INSTALL_PATH}/opt/vrte/etc/startup.sh"
+    # else
+    #     copy_any "arch/$TARGET_ARCHITECTURE/startup.sh" "${RB_INSTALL_PATH}/opt/vrte/etc/startup.sh"
     fi
     
     if [ -f "arch/$TARGET_ARCHITECTURE/init_$RB_CUSTOMER_NAME.sh" ]; then
