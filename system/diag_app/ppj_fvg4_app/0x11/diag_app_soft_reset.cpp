@@ -1,6 +1,8 @@
 #include "diag_app_soft_reset.h" 
 #include "diag_app_ipc.h"
 #include "ara/diag/diag_error_domain.h"
+// PRQA S 1060 EOF
+// 1060 # Required include for error code enums used in this file; false positive, removal breaks build.
 #include "ara/diag/diag_uds_nrc_error_domain.h"
 
 // Basic C++ includes
@@ -33,10 +35,10 @@ EcuResetSoftResetHandler::EcuResetSoftResetHandler( const ara::core::StringView&
 
 EcuResetSoftResetHandler::~EcuResetSoftResetHandler() noexcept
 {
-    std::cout << "[INFO] EcuResetSoftResetHandler destructor called" << std::endl;
- 
+    // Destructor must not throw; avoid std::cout or any throwing code
 }
 
+// PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<void> EcuResetSoftResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
     std::ignore = enable;
@@ -69,7 +71,7 @@ ara::core::Future<void> EcuResetSoftResetHandler::RequestReset( ara::diag::Reset
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
     // Send request over IPC and wait for the response buffer to be filled
-    const int result = ipc_request_response(request_msg, response_msg);
+    const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
       
     // On POSITIVE RESPONSE for ECU Reset, store
     // the transaction id (tx_id) that will be acknowledged later in ExecuteReset.

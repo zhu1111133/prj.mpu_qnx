@@ -43,6 +43,7 @@ Read_OTA_Mode::Read_OTA_Mode(const ara::core::StringView& root_ctx) :
 }
 // PRQA S 2323 --
 
+// PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<DataIdentifier_MyPort::Output> Read_OTA_Mode::Read(
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)
@@ -92,7 +93,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
 
     
 
-    if (g_ipc_ready == false) {
+    if (!ipc_impl::g_ipc_ready) {
        
         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         return promise.get_future();
@@ -106,7 +107,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     request_msg.push_back(static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)); 
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-    const int result = ipc_request_response(request_msg, response_msg);
+    const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
     
     if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
         

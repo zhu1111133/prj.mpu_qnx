@@ -49,7 +49,7 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
    request_msg.push_back(static_cast<uint8_t>(subfunc_to_request));
 
    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-   const int result = ipc_request_response(request_msg, response_msg);
+   const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
 
    m_OEMSeed = {response_msg[2], response_msg[3]}; 
 
@@ -67,6 +67,7 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
    return promise.get_future();
 }
 
+// PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::core::Span<const std::uint8_t> key,
                                                                         const ara::diag::MetaInfo&          meta_info,
                                                                         ara::diag::CancellationHandler      cancellation_handler )
@@ -93,7 +94,7 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
       request_msg.push_back(key[0]);
       request_msg.push_back(key[1]);
 
-      const int result = ipc_request_response(request_msg, response_msg);
+      const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
 
       if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS && response_msg[ARRAY_INDEX_1] == subfunc_to_request)
       {

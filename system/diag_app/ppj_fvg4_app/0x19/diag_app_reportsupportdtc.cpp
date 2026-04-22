@@ -24,7 +24,7 @@ GenericReadDtcUdsServiceAppl::GenericReadDtcUdsServiceAppl(const ara::core::Stri
 
 GenericReadDtcUdsServiceAppl::~GenericReadDtcUdsServiceAppl() noexcept
 {
-    std::cout << "[INFO] dtc destructor called" << std::endl;
+    // Destructor must not throw; avoid std::cout or any throwing code
 }
 
 ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcUdsServiceAppl::HandleMessage(
@@ -44,7 +44,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
     request_msg.push_back(sid);
     request_msg.push_back(request_data[0]);
 
-    const std::int32_t result = ipc_request_response(request_msg, response_msg);
+    const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
 
     if(result > 0 && response_msg[0] == NRC_78)
     {
@@ -55,7 +55,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
 
             poll_msg[0] = SID_READ_DTC;
             poll_msg[1] = REPORTSUPPORTEDDTC;
-            const std::int32_t poll_result = ipc_request_response(poll_msg, poll_response);
+            const diagapp::IpcResult poll_result = ipc_request_response(poll_msg, poll_response);
             if(poll_result > 0)
             {
                 poll_response.resize(static_cast<std::size_t>(poll_result));

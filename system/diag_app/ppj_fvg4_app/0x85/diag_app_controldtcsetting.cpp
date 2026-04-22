@@ -23,9 +23,10 @@ GenericControlDtcSettingUdsServiceAppl::GenericControlDtcSettingUdsServiceAppl(c
 
 GenericControlDtcSettingUdsServiceAppl::~GenericControlDtcSettingUdsServiceAppl() noexcept
 {
-    std::cout << "[INFO] Control DTC setting destructor called" << std::endl;
+    // Destructor must not throw; avoid std::cout or any throwing code
 }
 
+// PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlDtcSettingUdsServiceAppl::HandleMessage(
     std::uint8_t sid,
     ara::core::Span<const std::uint8_t> request_data,
@@ -57,7 +58,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
            request_msg.push_back(SID_CONTROL_DTC); //SID for control DTC setting
            request_msg.push_back(subFunction);
 
-           const std::int32_t result = ipc_request_response(request_msg, response_msg);
+           const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
            if (result > 0 && response_msg[0] == POS_RESP_CONTROL_DTC)
            {
                 ara::diag::GenericUDSService::OperationOutput output{};

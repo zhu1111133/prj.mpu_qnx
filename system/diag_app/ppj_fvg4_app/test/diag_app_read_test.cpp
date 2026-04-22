@@ -72,7 +72,7 @@ class DiagAppReadTest : public ::testing::Test
 protected:
     void SetUp() override
     {
-        g_ipc_ready = true;
+        ipc_impl::g_ipc_ready = true;
         g_reset_flag = false;
 
         g_test_ipc_mode = 0;
@@ -110,7 +110,7 @@ TEST_F(DiagAppReadTest, Read_WhenIpcNotReady_ReturnsErrorPath)
     ara::diag::MetaInfo metaInfo;
     ara::diag::CancellationHandler cancellationHandler;
 
-    g_ipc_ready = false; // triggers early error return 
+    ipc_impl::g_ipc_ready = false; // triggers early error return 
     auto future = readWrite.Read(metaInfo, cancellationHandler);
 
     // We don't call future.get() to avoid API coupling; branch coverage is achieved.
@@ -125,7 +125,7 @@ TEST_F(DiagAppReadTest, Read_WhenIpcFails_ResultNonPositive_GoesToErrorPath)
     ara::diag::MetaInfo metaInfo;
     ara::diag::CancellationHandler cancellationHandler;
 
-    g_ipc_ready = true;
+    ipc_impl::g_ipc_ready = true;
     g_test_ipc_mode = 0; // ipc_request_response returns 0 -> error path 
     auto future = readWrite.Read(metaInfo, cancellationHandler);
 
@@ -140,7 +140,7 @@ TEST_F(DiagAppReadTest, Read_IpcPositiveButWrongResponseSid_GoesToErrorPath)
     ara::diag::MetaInfo metaInfo;
     ara::diag::CancellationHandler cancellationHandler;
 
-    g_ipc_ready = true;
+    ipc_impl::g_ipc_ready = true;
     g_test_ipc_mode = 1; // result > 0 but resp[0] != POS_RESP_READ_DID 
     auto future = readWrite.Read(metaInfo, cancellationHandler);
 
@@ -155,7 +155,7 @@ TEST_F(DiagAppReadTest, Read_IpcPositiveAndCorrectSid_GoesToSuccessPath_AndBuild
     ara::diag::MetaInfo metaInfo;
     ara::diag::CancellationHandler cancellationHandler;
 
-    g_ipc_ready = true;
+    ipc_impl::g_ipc_ready = true;
     g_test_ipc_mode = 2; // success branch: result > 0 and resp[0] == POS_RESP_READ_DID 
     auto future = readWrite.Read(metaInfo, cancellationHandler);
 

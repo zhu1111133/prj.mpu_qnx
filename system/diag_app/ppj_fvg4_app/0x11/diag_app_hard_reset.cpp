@@ -1,6 +1,8 @@
 #include "diag_app_hard_reset.h" 
 
 #include "ara/diag/diag_error_domain.h"
+// PRQA S 1060 EOF
+// 1060 # Required include for error code enums used in this file; false positive, removal breaks build.
 #include "ara/diag/diag_uds_nrc_error_domain.h"
 
 // Basic C++ includes
@@ -29,8 +31,7 @@ EcuResetHardResetHandler::EcuResetHardResetHandler( const ara::core::StringView&
 
 EcuResetHardResetHandler::~EcuResetHardResetHandler() noexcept
 {
-    std::cout << "[INFO] EcuResetHardResetHandler destructor called" << std::endl;
- 
+    // Destructor must not throw; avoid std::cout or any throwing code
 }
 
 ara::core::Future<void> EcuResetHardResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
@@ -44,6 +45,7 @@ ara::core::Future<void> EcuResetHardResetHandler::EnableRapidShutdown( bool enab
     return promise.get_future();
 }
 
+// PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<void> EcuResetHardResetHandler::RequestReset( ara::diag::ResetRequestType resetType, ara::core::Optional<uint8_t> id,
                                                            const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {

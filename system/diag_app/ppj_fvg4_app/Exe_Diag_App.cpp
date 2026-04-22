@@ -227,9 +227,10 @@ void InitServiceContext()
 
 #define MODULE_NAME         "Exe_Diag_App"
 
-// definition for the global IPC status flag.
-// It is declared with 'extern' in diag_app_ipc.h to be made visible to other source files.
-std::atomic<bool> g_ipc_ready{false};
+namespace ipc_impl {
+    // Definition of IPC status flag (declared extern in diag_app_ipc.h)
+    std::atomic<bool> g_ipc_ready{false};
+}
 
 // De-initializes the global IPC channels(Rx and Tx) before the application exits.
 static void cleanup_ipc(); //PRQA S 2000
@@ -523,7 +524,7 @@ int main(int argc, char **argv)
      if (initialize_ipc())
     {
         // Set the global flag to true only on complete success.
-        g_ipc_ready = true;
+        ipc_impl::g_ipc_ready = true;
         std::cout << " IPC channels initialized successfully at startup." << std::endl;
     }
     else

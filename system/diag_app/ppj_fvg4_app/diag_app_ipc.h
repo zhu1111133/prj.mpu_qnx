@@ -5,9 +5,11 @@
 #include <atomic>
 #include <cstddef>
 
- // Global flag to indicate the status of the IPC initialization. Set to true on success.
- // Other modules should check this before attempting IPC calls.
- extern std::atomic<bool> g_ipc_ready;
+namespace ipc_impl {
+    // IPC status flag - Global but organized within namespace
+    // PRQA S 3218 # Required for IPC state sharing; global scope justified.
+    extern std::atomic<bool> g_ipc_ready;
+}
 
 namespace diagapp {
 
@@ -67,6 +69,9 @@ namespace diagapp {
  constexpr uint8_t ARRAY_INDEX_1 = 0x01U;
  constexpr uint8_t ARRAY_INDEX_2 = 0x02U;
  constexpr uint8_t ARRAY_INDEX_3 = 0x03U;
+
+ // Type alias for IPC request-response result
+ using IpcResult = int;
 
 } // namespace diagapp
 

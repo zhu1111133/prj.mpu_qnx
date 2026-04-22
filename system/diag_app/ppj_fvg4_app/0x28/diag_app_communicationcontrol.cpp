@@ -23,7 +23,7 @@ GenericCommunicationControlUdsServiceAppl::GenericCommunicationControlUdsService
 
 GenericCommunicationControlUdsServiceAppl::~GenericCommunicationControlUdsServiceAppl() noexcept
 {
-    std::cout << "[INFO] Communication Control destructor called" << std::endl;
+    // Destructor must not throw; avoid std::cout or any throwing code
 }
 
 ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunicationControlUdsServiceAppl::HandleMessage(
@@ -45,7 +45,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
    
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
-    const int result = ipc_request_response(request_msg, response_msg);
+    const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
       
     if (result > 0)
     {
