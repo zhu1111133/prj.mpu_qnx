@@ -40,37 +40,25 @@ protected:
 
 // ── isInWhilteList (actual class method via #define private public) ──
 
-TEST_F(DiagDeleteHandlerTest, IsInWhiteList_SlavePathMatch) {
-    EXPECT_TRUE(m_handler->isInWhilteList(m_handler->m_pathSlaveWhileList, "/tmp/slave_file.bin"));
-}
-
-TEST_F(DiagDeleteHandlerTest, IsInWhiteList_SlavePathNoMatch) {
-    EXPECT_FALSE(m_handler->isInWhilteList(m_handler->m_pathSlaveWhileList, "/home/user/file.txt"));
-}
-
 TEST_F(DiagDeleteHandlerTest, IsInWhiteList_MasterPathMatch) {
-    EXPECT_TRUE(m_handler->isInWhilteList(m_handler->m_pathMasterWhileList, "/tmp/cam_image.raw"));
+    EXPECT_TRUE(m_handler->isInWhilteList(m_handler->m_pathMasterWhileList, "/ota/bsw/update.zip"));
 }
 
 TEST_F(DiagDeleteHandlerTest, IsInWhiteList_MasterPathNoMatch) {
     EXPECT_FALSE(m_handler->isInWhilteList(m_handler->m_pathMasterWhileList, "/var/data/output.dat"));
 }
 
-TEST_F(DiagDeleteHandlerTest, IsInWhiteList_ExactPrefixRejected) {
-    EXPECT_FALSE(m_handler->isInWhilteList(m_handler->m_pathSlaveWhileList, "/tmp/slave_"));
-}
-
-TEST_F(DiagDeleteHandlerTest, IsInWhiteList_ShorterThanPrefixRejected) {
-    EXPECT_FALSE(m_handler->isInWhilteList(m_handler->m_pathSlaveWhileList, "/tmp/slav"));
+TEST_F(DiagDeleteHandlerTest, IsInWhiteList_ExactPathMatch) {
+    EXPECT_TRUE(m_handler->isInWhilteList(m_handler->m_pathMasterWhileList, "/ota/bsw/update_enc_signed.zip"));
 }
 
 TEST_F(DiagDeleteHandlerTest, IsInWhiteList_EmptyPath) {
-    EXPECT_FALSE(m_handler->isInWhilteList(m_handler->m_pathSlaveWhileList, ""));
+    EXPECT_FALSE(m_handler->isInWhilteList(m_handler->m_pathMasterWhileList, ""));
 }
 
 TEST_F(DiagDeleteHandlerTest, IsInWhiteList_EmptyList) {
     Vector<String> empty{};
-    EXPECT_FALSE(m_handler->isInWhilteList(empty, "/tmp/slave_file.bin"));
+    EXPECT_FALSE(m_handler->isInWhilteList(empty, "/ota/bsw/update.zip"));
 }
 
 // ── transferReq / transferData / transferExit (stub returns) ──
@@ -94,18 +82,9 @@ TEST_F(DiagDeleteHandlerTest, TransferExit_ReturnsValidFuture) {
 
 // ── transferFile ──
 
-TEST_F(DiagDeleteHandlerTest, TransferFile_SlaveWhitelistPath) {
-    UDS_38_RequestingtoTransferFile req;
-    const std::string path = "/tmp/slave_test.bin";
-    req.filePath.assign(path.begin(), path.end());
-    req.workmode = static_cast<UInt16>(WorkMode::DeleteFile);
-    auto f = m_handler->transferFile(req);
-    EXPECT_NO_THROW(f.get());
-}
-
 TEST_F(DiagDeleteHandlerTest, TransferFile_MasterWhitelistPath_FileNotExist) {
     UDS_38_RequestingtoTransferFile req;
-    const std::string path = "/tmp/master_nonexistent.bin";
+    const std::string path = "/ota/bsw/update.zip";
     req.filePath.assign(path.begin(), path.end());
     req.workmode = static_cast<UInt16>(WorkMode::DeleteFile);
     auto f = m_handler->transferFile(req);
@@ -115,6 +94,8 @@ TEST_F(DiagDeleteHandlerTest, TransferFile_MasterWhitelistPath_FileNotExist) {
 
 TEST_F(DiagDeleteHandlerTest, TransferFile_MasterWhitelistPath_FileExists) {
     const std::string path = "/tmp/master_test_delete.tmp";
+    m_handler->m_pathMasterWhileList.push_back(path);
+
     std::ofstream ofs(path);
     ofs << "test";
     ofs.close();
@@ -138,37 +119,4 @@ TEST_F(DiagDeleteHandlerTest, TransferFile_NotInWhitelist_SetsError) {
     EXPECT_TRUE(ack.hasError());
 }
 
-// ── slaveFileTransferDeleteRes ──
-
-TEST_F(DiagDeleteHandlerTest, SlaveFileTransferDeleteRes_SuccessfulDelete) {
-    Promise<UDS_38_RequestingtoTransferFileAck> p;
-    auto f = p.get_future();
-    m_handler->safeMapEmplace(42, std::move(p));
-
-    DiagFileTransferDeleteRes res;
-    res.seqId_ = 42;
-    res.error_ = false;
-    m_handler->slaveFileTransferDeleteRes(res);
-}
-
-TEST_F(DiagDeleteHandlerTest, SlaveFileTransferDeleteRes_ErrorMessage) {
-    Promise<UDS_38_RequestingtoTransferFileAck> p;
-    auto f = p.get_future();
-    m_handler->safeMapEmplace(43, std::move(p));
-
-    DiagFileTransferDeleteRes res;
-    res.seqId_ = 43;
-    res.error_ = true;
-    m_handler->slaveFileTransferDeleteRes(res);
-}
-
-TEST_F(DiagDeleteHandlerTest, SlaveFileTransferDeleteRes_DynamicCastFail) {
-    Promise<UDS_38_RequestingtoTransferFileAck> p;
-    auto f = p.get_future();
-    m_handler->safeMapEmplace(44, std::move(p));
-
-    swupdate::com::Message baseMsg;
-    baseMsg.seqId_ = 44;
-    baseMsg.error_ = false;
-    m_handler->slaveFileTransferDeleteRes(baseMsg);
-}
+// slave-related tests removed: delete handler is master-only now.
