@@ -176,7 +176,7 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
         return static_cast<uint8_t>(retVal);
     }
     //Import the external plaintext key directly into TEE.
-    // coco begin validated: malloc failure cannot be reliably triggered in UT
+    // coco begin validated: malloc failure cannot be reliably triggered in UT.
     hb_key_meta_data* const key_meta_data = reinterpret_cast<hb_key_meta_data*>(malloc(sizeof(hb_key_meta_data) + static_cast<std::size_t>(f_key_size))); // PRQA S 3120, 5225, 5259 # reinterpret_cast required for void* from malloc; dynamic memory allocation accepted in QNX
     if (!key_meta_data) {
         return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RPMB_ERR_MALLOC);
@@ -221,7 +221,7 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
         static_cast<void>(hb_st_key_deinit());
         return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RPMB_ERR_MALLOC);
     }
-    //coco end
+    // coco end
     static_cast<void>(memset(enc_meta_data, 0, sizeof(hb_key_meta_data) + static_cast<std::size_t>(enc_len))); //PRQA S 5017 # memset required to reinitialize the buffer to zero
     enc_meta_data->version     = 0xbadbeef;
     enc_meta_data->key_src     = 0;
