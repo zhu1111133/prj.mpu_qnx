@@ -260,7 +260,7 @@ metamodel_extra_ontology.serialize(destination=elefanto_schema_path)
 elefanto_allow_violations = False
 elefanto_allow_warnings = False
 
-elefanto_shapes_blacklist = [DAS["BoschRequirement-satisfiesRequirement"], DAS["SoftwareRequirementL5-satisfiesRequirement"], DAS["Requirement-isVerfiedByTestCase"]]
+elefanto_shapes_blacklist = [DAS["BoschRequirement-satisfiesRequirement"], DAS["SoftwareRequirementL5-satisfiesRequirement"], DAS["Requirement-isVerfiedByTestCase"], DAS["AgreedRequirement-isDerivedFrom"], DAS["AgreedRequirement-isVerifiedBy"]]
 
 # This error message is used for all detected errors of the same kind
 error_msg = 'The sphinx-needs {0} is defined by the platform and is not intended to be overwritten.'
