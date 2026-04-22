@@ -22,50 +22,48 @@ else
 	echo "VRTE: startup not found"
 fi
 
-wait_for_if_up() {
-    local iface="$1"
-    local timeout=100
-    local count=0
-    while ! ifconfig "$iface" | grep -q "status: active"; do
-        count=$((count + 1))
-        if [ "$count" -ge "$timeout" ]; then
-            echo "ERROR: $iface not up after $timeout seconds" >&2
-            return 1
-        fi
-    done
-    return 0
+wait_for_if_ready() {
+	local iface="$1"
+	local timeout=100
+	local count=0
+
+	while ! ifconfig "$iface" | grep -q "status: active"; do
+		count=$((count + 1))
+		if [ "$count" -ge "$timeout" ]; then
+			echo "ERROR: $iface is not ready after $timeout wait times" >&2
+			return 1
+		fi
+	done
+	return 0
 }
 
-# Enable ARP on a specific VLAN interface if present
-enable_vlan_arp() {
-    local vlan_id="$1"
-    local vlan_if="vlan${vlan_id}"
+# Enable ARP on a specific interface if present
+enable_if_arp() {
+	local iface="$1"
 
-    if ifconfig "$vlan_if" > /dev/null 2>&1; then
-        # Ensure interface is up before enabling ARP
-        if wait_for_if_up "$vlan_if"; then
-          if ! ifconfig "$vlan_if" arp; then
-            echo "WARN: failed to enable ARP on $vlan_if" >&2
-          fi
-        else
-          echo "WARN: VLAN interface $vlan_if not ready" >&2
-        fi
-    else
-        echo "WARN: VLAN interface $vlan_if not found" >&2
-    fi
+	if ifconfig "$iface" > /dev/null 2>&1; then
+		# Ensure interface is up before enabling ARP
+		if wait_for_if_ready "$iface"; then
+			if ! ifconfig "$iface" arp; then
+				echo "WARN: Failed to enable ARP on $iface" >&2
+			fi
+		else
+			echo "WARN: Interface $iface not ready" >&2
+		fi
+	else
+		echo "WARN: Interface $iface not found" >&2
+	fi
 }
 
 # Helper function to add static ARP entry
 add_arp_entry() {
 	local ip="$1"
 	local mac="$2"
-	local vlan_id="$3"
+	local iface="$3"
 
-	enable_vlan_arp "$vlan_id"
-  
-	if arp -s "$ip" "$mac"; then
-		echo "ARP entry added: $ip -> $mac"
-	else
+	enable_if_arp "$iface"
+
+	if ! arp -s "$ip" "$mac" > /dev/null 2>&1; then
 		echo "ERROR: failed to add ARP entry for $ip -> $mac" >&2
 	fi
 }
@@ -78,18 +76,18 @@ else
 	customer=$(grep '^CUSTOMER=' "$buildinfo_file" | cut -d= -f2)
 	case "$customer" in
 		pk2c)
-			echo "Setting up ARP entries for variant $customer"
-			add_arp_entry "192.168.12.1"  "AA:BB:CC:DD:00:01" "120"
-			add_arp_entry "192.168.18.1" "AA:BB:CC:DD:00:01" "180"
-			add_arp_entry "172.31.11.4"  "AA:BB:CC:DD:00:04" "110"
-			add_arp_entry "172.31.11.10" "AA:BB:CC:DD:00:10" "110"
-			add_arp_entry "172.31.14.4"  "AA:BB:CC:DD:00:04" "140"
+			echo "Setting up ARP entries"
+			add_arp_entry "192.168.12.1" "AA:BB:CC:DD:00:01" "vlan120"
+			add_arp_entry "192.168.18.1" "AA:BB:CC:DD:00:01" "vlan180"
+			add_arp_entry "172.31.11.4"  "AA:BB:CC:DD:00:04" "vlan110"
+			add_arp_entry "172.31.11.10" "AA:BB:CC:DD:00:10" "vlan110"
+			add_arp_entry "172.31.14.4"  "AA:BB:CC:DD:00:04" "vlan140"
 			;;
 		l42p)
-			echo "Setting up ARP entries for variant $customer"
-			add_arp_entry "172.31.18.4"  "AA:BB:CC:DD:00:04" "180"
-			add_arp_entry "172.31.11.10" "AA:BB:CC:DD:00:10" "110"
-			add_arp_entry "172.31.14.4"  "AA:BB:CC:DD:00:04" "140"
+			echo "Setting up ARP entries"
+			add_arp_entry "172.31.18.4"  "AA:BB:CC:DD:00:04" "vlan180"
+			add_arp_entry "172.31.11.10" "AA:BB:CC:DD:00:10" "vlan110"
+			add_arp_entry "172.31.14.4"  "AA:BB:CC:DD:00:04" "vlan140"
 			;;
 		*)
 			echo "ERROR: unsupported customer variant: $customer" >&2
