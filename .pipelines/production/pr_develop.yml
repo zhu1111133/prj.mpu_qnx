@@ -27,6 +27,7 @@ pr:
     include:
     - develop
     - release/*
+    - feature/*
   drafts: true
   paths:
     exclude:
