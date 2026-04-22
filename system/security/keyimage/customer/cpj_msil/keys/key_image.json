@@ -8,7 +8,7 @@
     },
     "key_image_header": {
         "Magic": "0x51525354",
-        "KeyCount": "0xd",
+        "KeyCount": "0xe",
         "KeyMaterialHeaderOffset": "0xE0",
         "KeyMaterialHeaderLen": "0x20",
         "Reserve": "0x0"
@@ -248,7 +248,7 @@
     "KeyFlags": "0x8",
     "KeyOwner": "0x2",
     "Reserve": "0x0",
-    "KeyFileName": "ecc/6502244_RBA2FVG4_1_COMMON1_CN_PUB.pem",
+    "KeyFileName": "ecc/6583292_RBA2FVG4_1_MSIL1_CN_PUB.pem",
     "KeyTypeName": "ECDSA_PUB"
     }
 }
