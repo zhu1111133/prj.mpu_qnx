@@ -1,0 +1,1604 @@
+
+chipcode/j6b_sdk/hardware/camsys/common.mk
+==========================================camsys==========================================
+Flag lines:
+CCFLAGS += -g  $(WARNING_SET) CCFLAGS = -g -DISP_J6 -DCONFIG_HOBOT_CHIP_J6X -DCONFIG_HOBOT_IDE_WRAPPER -DCONFIG_HOBOT_DISPLAY_WRITEBACK -DCAMSYS_STL    # from common.mk
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"camsys\""    # from common.mk
+LDFLAGS += -N64K    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-but-set-variable -Wno-unused-function -Wno-unused-variable -Wno-pointer-sign    # from common.mk
+
+chipcode/j6b_sdk/hardware/camsys/common_so.mk
+==========================================camsys==========================================
+Flag lines:
+CCFLAGS += -g  $(WARNING_SET) CCFLAGS = -g -DISP_J6 -DCONFIG_HOBOT_CHIP_J6X -DCONFIG_HOBOT_IDE_WRAPPER -DCONFIG_HOBOT_DISPLAY_WRITEBACK -DCIM_TIME_SYNC    # from common_so.mk
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"camsys\"" -Wno-format    # from common_so.mk
+CCFLAGS += -DENABLE_QNX_SMMU    # from common_so.mk
+CCFLAGS += -DCONFIG_HOBOT_DRM_MIPI_DSI    # from common_so.mk
+CCFLAGS += -DISP_STL    # from common_so.mk
+CCFLAGS += -DISP_STL    # from common_so.mk
+LDFLAGS += -N64K    # from common_so.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-but-set-variable -Wno-unused-function -Wno-unused-variable -Wno-pointer-sign    # from common_so.mk
+
+chipcode/j6b_sdk/hardware/camsys/stl/common.mk
+===========================================stl============================================
+Flag lines:
+CCFLAGS += -g  -DCONFIG_HOBOT_CHIP_J6X -Wno-format    # from common.mk
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"camsys_stl\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/global_time/common.mk
+=======================================global_time========================================
+Flag lines:
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"global_time\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/interrupt/common.mk
+========================================interrupt=========================================
+Flag lines:
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"interrupt\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/ion_client/common.mk
+========================================ion_client========================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+CCFLAGS += -mno-outline-atomics    # from common.mk
+CCFLAGS += -g -O2    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -D__LITTLE_ENDIAN    # from common.mk
+---- commented-out definitions ----
+#DEFINES += -DLOG_LEVEL_ALL    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/libptpclock/common.mk
+=======================================libptpclock========================================
+Flag lines:
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"libptpclock\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/i2c/j6/common.mk
+============================================j6============================================
+Flag lines:
+CCFLAGS += -g -DCONFIG_I2C_DEBUG -DCONFIG_I2C_STL -DCONFIG_I2C_BUSLOCK    # from common.mk
+LDFLAGS += -N32K    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/bl31_log/common.mk
+=========================================bl31_log=========================================
+Flag lines:
+CCFLAGS += -g -DRPROC_QNX    # from common.mk
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"$(NAME)\""    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[NAME]
+NAME = bl31_log    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/hbinitrc/common.mk
+=========================================hbinitrc=========================================
+Flag lines:
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"initrc\""    # from common.mk
+CCFLAGS += -DRECORD_BOOTTIME    # from common.mk
+LDFLAGS += -N64K    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/rtc/common.mk
+===========================================rtc============================================
+Flag lines:
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"rtc\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/libpwm/common.mk
+==========================================libpwm==========================================
+Flag lines:
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"libpwm\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/ddr_version/common.mk
+=======================================ddr_version========================================
+Flag lines:
+CCFLAGS += -g -DRPROC_QNX    # from common.mk
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"$(NAME)\""    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[NAME]
+NAME = ddr_version    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/tee/security/common.mk
+=========================================security=========================================
+Flag lines:
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"security\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/tee/optee_service/common.mk
+======================================optee_service=======================================
+Flag lines:
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"optee_service\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/ptp/common.mk
+===========================================ptp============================================
+Flag lines:
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"ptp\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/ddr_monitor/common.mk
+=======================================ddr_monitor========================================
+Flag lines:
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"ddr_monitor\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/smmu/common.mk
+===========================================smmu===========================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+CCFLAGS += -mno-outline-atomics    # from common.mk
+CCFLAGS += -g -O2    # from common.mk
+CCFLAGS += $(WARNING_SET)    # from common.mk
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2    # from common.mk
+CCFLAGS += -DQH_LOG_USER_CONTEXT_NAME="\"hobot_smmu\""    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -D__LITTLE_ENDIAN    # from common.mk
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-but-set-variable -Wno-unused-function -Wno-unused-variable -Wno-pointer-sign    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/reset/common.mk
+==========================================reset===========================================
+Flag lines:
+CCFLAGS += -g    # from common.mk
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"reset\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/smmu_pmcg/common.mk
+========================================smmu_pmcg=========================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+CCFLAGS += -mno-outline-atomics    # from common.mk
+CCFLAGS += -g -O2    # from common.mk
+CCFLAGS += $(WARNING_SET)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -D__LITTLE_ENDIAN    # from common.mk
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-but-set-variable -Wno-unused-function -Wno-unused-variable -Wno-pointer-sign    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/scmi/common.mk
+===========================================scmi===========================================
+Flag lines:
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -Wno-stringop-truncation    # from common.mk
+LDFLAGS += -g    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/boardinfo/common.mk
+========================================boardinfo=========================================
+Flag lines:
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"boardinfo\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/pwr_mgmt/common.mk
+=========================================pwr_mgmt=========================================
+Flag lines:
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"pwr_mgmt\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/gpio/test/common.mk
+===========================================test===========================================
+Flag lines:
+CCFLAGS += -g -O2 -Werror    # from common.mk
+LDFLAGS += -N32K    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/gpio/gpio_client/common.mk
+=======================================gpio_client========================================
+Flag lines:
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2    # from common.mk
+CCFLAGS += -DQH_LOG_USER_CONTEXT_NAME="\"GPIO_CLIENT\""    # from common.mk
+LDFLAGS += -N32K    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/gpio/debug/common.mk
+==========================================debug===========================================
+Flag lines:
+CCFLAGS += -g -O2 -Werror    # from common.mk
+LDFLAGS += -N32K    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/gpio/resmgr/common.mk
+==========================================resmgr==========================================
+Flag lines:
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2    # from common.mk
+CCFLAGS += -DQH_LOG_USER_CONTEXT_NAME="\"GPIO\""    # from common.mk
+LDFLAGS += -N32K    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/librtcclock/common.mk
+=======================================librtcclock========================================
+Flag lines:
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"librtcclock\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/cpu/stl/stl/common.mk
+===========================================stl============================================
+Flag lines:
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"a78_stl\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/cpu/stl/sbist/common.mk
+==========================================sbist===========================================
+Flag lines:
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"a520_sbist\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/cpu/power/common.mk
+==========================================power===========================================
+Flag lines:
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"cpupower\""    # from common.mk
+LDFLAGS += -N64K    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/hb_reboot/libhb_shutdown/common.mk
+======================================libhb_shutdown======================================
+Flag lines:
+CCFLAGS += -g    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/hb_reboot/reboot_ipc/common.mk
+========================================reboot_ipc========================================
+Flag lines:
+CCFLAGS += -g -DIPC_QNX    # from common.mk
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"reboot_ipc\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/litemmu/common.mk
+=========================================litemmu==========================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+CCFLAGS += -mno-outline-atomics    # from common.mk
+CCFLAGS += -g -O2    # from common.mk
+CCFLAGS += $(WARNING_SET)    # from common.mk
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2    # from common.mk
+CCFLAGS += -DQH_LOG_USER_CONTEXT_NAME="\"hobot_litemmu\""    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -D__LITTLE_ENDIAN    # from common.mk
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-but-set-variable -Wno-unused-function -Wno-unused-variable -Wno-pointer-sign    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/watchdog/common.mk
+=========================================watchdog=========================================
+Flag lines:
+CCFLAGS += -g -DCONFIG_HOBOT_FCHM_FUSA -DCONFIG_HOBOT_STL_WATCHDOG    # from common.mk
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"watchdog\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/vspiflash/common.mk
+========================================vspiflash=========================================
+Flag lines:
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"hobot_vspi\""    # from common.mk
+LDFLAGS += -N32K    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/dynamic_debug/mk/dynamic_debug.mk
+============================================mk============================================
+Flag lines:
+CCFLAGS += -DCONFIG_HB_DYNAMIC_DEBUG    # from dynamic_debug.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/ion/common.mk
+===========================================ion============================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+CCFLAGS += -mno-outline-atomics    # from common.mk
+CCFLAGS += $(WARNING_SET)    # from common.mk
+CCFLAGS += -g -O2    # from common.mk
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2    # from common.mk
+CCFLAGS += -DQH_LOG_USER_CONTEXT_NAME="\"hb_mem_mgr\""    # from common.mk
+LDFLAGS += -N32K    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+DEFINES += -D__LITTLE_ENDIAN    # from common.mk
+DEFINES += -DENABLE_QNX_SMMU    # from common.mk
+DEFINES += -DGEN_ALLOCTOR    # from common.mk
+DEFINES += -DQNX_SMMU_OPT    # from common.mk
+---- commented-out definitions ----
+#DEFINES += -DUSE_above4G    # from common.mk
+#DEFINES += -DCONFIG_HOBOT_IOMMU    # from common.mk
+#DEFINES += -DQNX_MMAP_ALLOCTOR    # from common.mk
+#DEFINES += -DCMA_ALLOCTOR    # from common.mk
+#DEFINES += -DRESERVE_DEFINE_BUT_NOT_USED    # from common.mk
+#DEFINES += -DLOG_LEVEL_ALL    # from common.mk
+#DEFINES += -DUSE_BUFFER_ID    # from common.mk
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-but-set-variable -Wno-unused-function -Wno-unused-variable -Wno-pointer-sign    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/pinctrl/pinctrl_client/common.mk
+======================================pinctrl_client======================================
+Flag lines:
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2    # from common.mk
+CCFLAGS += -DQH_LOG_USER_CONTEXT_NAME="\"PINCTRL_CLIENT\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/pinctrl/resmgr/common.mk
+==========================================resmgr==========================================
+Flag lines:
+CCFLAGS += -g -O2 -DCONFIG_PINCTRL -DCONFIG_OF -DCONFIG_GENERIC_PINCONF -DCONFIG_PINMUX -DCONFIG_GENERIC_PINMUX_FUNCTIONS -DCONFIG_GENERIC_PINCTRL_GROUPS -DCONFIG_GENERIC_PINMUX_FUNCTIONS    # from common.mk
+CCFLAGS += -DCONFIG_DEBUG_FS -DDEV_DEBUG    # from common.mk
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2    # from common.mk
+CCFLAGS += -DQH_LOG_USER_CONTEXT_NAME="\"PINCTRL\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/libfusa-driver/common.mk
+======================================libfusa-driver======================================
+Flag lines:
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2    # from common.mk
+CCFLAGS += -DQH_LOG_USER_CONTEXT_NAME="\"libfusa-driver\""    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-qnx/sysfs/common.mk
+==========================================sysfs===========================================
+Flag lines:
+CCFLAGS += -g    # from common.mk
+
+chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/startup/boards/common.mk
+==========================================boards==========================================
+Flag lines:
+CCFLAGS += $(CCFLAGS_$(COMPILER_TYPE)_$(COMPILER_DRIVER)) $(CCFLAG_$(PADDR_SIZE)) $(CCFLAGS_$(BUILDENV))    # from common.mk
+CCFLAGS += $(DEFINES)    # from common.mk
+CCFLAGS += $(CCFLAGS_$(CPU))    # from common.mk
+CCFLAGS_aarch64 += -mgeneral-regs-only -mstrict-align -fno-store-merging -fno-gcse  -fno-inline-small-functions    # from common.mk
+CCFLAGS_arm += -marm -D_PADDR_BITS=64    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[BUILDENV]
+NOT FOUND (in this file or resolvable literal includes)
+
+[COMPILER_DRIVER]
+NOT FOUND (in this file or resolvable literal includes)
+
+[COMPILER_TYPE]
+NOT FOUND (in this file or resolvable literal includes)
+
+[CPU]
+NOT FOUND (in this file or resolvable literal includes)
+
+[DEFINES]
+#DEFINES += -DUSE_above4G    # from common.mk
+#DEFINES += -DENABLE_QNX_SMMU    # from common.mk
+
+[PADDR_SIZE]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/startup/lib/common.mk
+===========================================lib============================================
+Flag lines:
+CCFLAGS += -Wno-error=missing-prototypes    # from common.mk
+CCFLAGS += $(CCFLAGS_$(COMPILER_TYPE)_$(COMPILER_DRIVER)) $(CCFLAGS_$(BUILDENV))    # from common.mk
+CCFLAGS += $(CCFLAGS_$(CPU))    # from common.mk
+CCFLAGS_aarch64 += -mgeneral-regs-only -mstrict-align -fno-store-merging    # from common.mk
+CCFLAGS_arm += -marm -D_PADDR_BITS=64    # from common.mk
+CCFLAGS_x86_64 += -mgeneral-regs-only    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[BUILDENV]
+NOT FOUND (in this file or resolvable literal includes)
+
+[COMPILER_DRIVER]
+NOT FOUND (in this file or resolvable literal includes)
+
+[COMPILER_TYPE]
+NOT FOUND (in this file or resolvable literal includes)
+
+[CPU]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devc/common.mk
+===========================================devc===========================================
+Flag lines:
+CCFLAGS += $(CCFLAGS_$(SECTION)_$(CPU))    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[CPU]
+NOT FOUND (in this file or resolvable literal includes)
+
+[SECTION]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/lib/dma/j6e-pdma/common.mk
+=========================================j6e-pdma=========================================
+Flag lines:
+CCFLAGS += -g    # from common.mk
+
+chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/lib/dma/j6e-mdma/common.mk
+=========================================j6e-mdma=========================================
+Flag lines:
+CCFLAGS += -g    # from common.mk
+
+chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devb/common.mk
+===========================================devb===========================================
+Flag lines:
+CCFLAGS += -D__DEVB_NAME__=$(BUILDNAME)    # from common.mk
+CCFLAGS += -DCAM_PTHREAD_SETNAME -D_CPT_H_INCLUDED    # from common.mk
+CCFLAGS += -Ddlopen=bound_dlopen -Ddlsym=bound_dlsym -Ddlclose=bound_dlclose -Ddlerror=bound_dlerror    # from common.mk
+CCFLAGS += $(foreach var,$(FBIND), -DDLL_$(subst -,_,$(notdir $(var)))) $(foreach var,$(CBIND), -DDLL_cam_$(notdir $(var))) -DDLL_cam    # from common.mk
+LDFLAGS += -N64K    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[BUILDNAME]
+NOT FOUND (in this file or resolvable literal includes)
+
+[CBIND]
+NOT FOUND (in this file or resolvable literal includes)
+
+[FBIND]
+NOT FOUND (in this file or resolvable literal includes)
+
+[var]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/devs/dwceqos/common.mk
+=========================================dwceqos==========================================
+Flag lines:
+CCFLAGS += -DDWCEQOS_PTP_SUPPORT -g -O2    # from common.mk
+
+chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/spi/common.mk
+===========================================spi============================================
+Flag lines:
+CCFLAGS += $(CCFLAGS_$(SECTION)_$(CPU))    # from common.mk
+CCFLAGS += -fstack-protector-strong -fPIC -D_FORTIFY_SOURCE=2 -Wtrampolines -Wall -Werror=format-extra-args    # from common.mk
+LDFLAGS += -Wl,-z,relro -Wl,-z,now    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[CPU]
+NOT FOUND (in this file or resolvable literal includes)
+
+[SECTION]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/hardware/bsp-qnx/src/hardware/spi/stl/common.mk
+===========================================stl============================================
+Flag lines:
+CCFLAGS += -g    # from common.mk
+
+chipcode/j6b_sdk/hardware/minsys-qnx/startup/boards/common.mk
+==========================================boards==========================================
+Flag lines:
+CCFLAGS += $(CCFLAGS_$(COMPILER_TYPE)_$(COMPILER_DRIVER)) $(CCFLAG_$(PADDR_SIZE)) $(CCFLAGS_$(BUILDENV))    # from common.mk
+CCFLAGS += $(DEFINES)    # from common.mk
+CCFLAGS += $(CCFLAGS_$(CPU))    # from common.mk
+CCFLAGS_aarch64 += -mgeneral-regs-only -mstrict-align -fno-store-merging -fno-gcse  -fno-inline-small-functions    # from common.mk
+CCFLAGS_arm += -marm -D_PADDR_BITS=64    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[BUILDENV]
+NOT FOUND (in this file or resolvable literal includes)
+
+[COMPILER_DRIVER]
+NOT FOUND (in this file or resolvable literal includes)
+
+[COMPILER_TYPE]
+NOT FOUND (in this file or resolvable literal includes)
+
+[CPU]
+NOT FOUND (in this file or resolvable literal includes)
+
+[DEFINES]
+#DEFINES += -DUSE_above4G    # from common.mk
+#DEFINES += -DENABLE_QNX_SMMU    # from common.mk
+
+[PADDR_SIZE]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/hardware/minsys-qnx/startup/lib/common.mk
+===========================================lib============================================
+Flag lines:
+CCFLAGS += -Wno-error=missing-prototypes    # from common.mk
+CCFLAGS += $(CCFLAGS_$(COMPILER_TYPE)_$(COMPILER_DRIVER)) $(CCFLAGS_$(BUILDENV))    # from common.mk
+CCFLAGS += $(CCFLAGS_$(CPU))    # from common.mk
+CCFLAGS_aarch64 += -mgeneral-regs-only -mstrict-align -fno-store-merging    # from common.mk
+CCFLAGS_arm += -marm -D_PADDR_BITS=64    # from common.mk
+CCFLAGS_x86_64 += -mgeneral-regs-only    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[BUILDENV]
+NOT FOUND (in this file or resolvable literal includes)
+
+[COMPILER_DRIVER]
+NOT FOUND (in this file or resolvable literal includes)
+
+[COMPILER_TYPE]
+NOT FOUND (in this file or resolvable literal includes)
+
+[CPU]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/hardware/videosys/common.mk
+=========================================videosys=========================================
+Flag lines:
+CCFLAGS += -g  $(WARNING_SET)    # from common.mk
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"videosys\""    # from common.mk
+CCFLAGS += -DCONFIG_PREEMPT_RT -DPRIORITY    # from common.mk
+CCFLAGS += -DENABLE_QNX_SMMU  -DCONFIG_PM_SLEEP    # from common.mk
+LDFLAGS += -N32K    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-but-set-variable -Wno-unused-function -Wno-unused-variable -Wno-pointer-sign -Wno-format    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-common/regmap/common.mk
+==========================================regmap==========================================
+Flag lines:
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"regmap\""    # from common.mk
+LDFLAGS += -N32K    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-common/fusa/common.mk
+===========================================fusa===========================================
+Flag lines:
+CCFLAGS += -g -DIPC_QNX $(WARNING_SET)    # from common.mk
+CCFLAGS += -DCONFIG_PREEMPT_RT    # from common.mk
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2    # from common.mk
+CCFLAGS += -DQH_LOG_USER_CONTEXT_NAME="\"fusa\""    # from common.mk
+CCFLAGS += -DCONFIG_PM_SLEEP    # from common.mk
+LDFLAGS += -N64K    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-but-set-variable -Wno-unusedd-function -Wno-unused-variable -Wno-pointer-sign -Wno-format    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-common/mailbox/common.mk
+=========================================mailbox==========================================
+Flag lines:
+CCFLAGS += -g -O2 -DIPC_QNX $(WARNING_SET) $(DEBUG_SET) $(IPC_FLAGS) -Wno-format $(LOG_FLAGS)    # from common.mk
+LDFLAGS += -N32K    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEBUG_SET]
+#DEBUG_SET = -DIPC_DEBUG -DDEV_DEBUG    # from common.mk
+
+[IPC_FLAGS]
+IPC_FLAGS = -DIPC_QNX -DMBOX_TOOL    # from common.mk
+
+[LOG_FLAGS]
+LOG_FLAGS = -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"mbox\""    # from common.mk
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-but-set-variable -Wno-unused-function -Wno-unused-variable -Wno-pointer-sign -Wno-incompatible-pointer-types    # from common.mk
+
+chipcode/j6b_sdk/hardware/basesys-common/remoteproc/qnx/common.mk
+===========================================qnx============================================
+Flag lines:
+CCFLAGS += -g -DRPROC_QNX -DCONFIG_HOBOT_REMOTEPROC -DCONFIG_HOBOT_MCU_REMOTEPROC -DCONFIG_RPMSG -DIPC_QNX $(WARNING_SET) $(DEBUG_SET)    # from common.mk
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"rproc\""    # from common.mk
+CCFLAGS += -DCONFIG_HOBOT_VDSP_STL    # from common.mk
+CCFLAGS += -DENABLE_QNX_SMMU    # from common.mk
+LDFLAGS += -N32K    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEBUG_SET]
+#DEBUG_SET = -DRPROC_DEBUG -DDEV_DEBUG    # from common.mk
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-but-set-variable -Wno-unused-function -Wno-unused-variable -Wno-pointer-sign -Wno-format    # from common.mk
+
+chipcode/j6b_sdk/hardware/bpu/common.mk
+===========================================bpu============================================
+Flag lines:
+CCFLAGS += -g -O2 -DIPC_QNX    # from common.mk
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2    # from common.mk
+CCFLAGS += -Wno-format    # from common.mk
+CCFLAGS += -DQH_LOG_USER_CONTEXT_NAME="\"bpu\""    # from common.mk
+CCFLAGS += -DENABLE_QNX_SMMU    # from common.mk
+
+chipcode/j6b_sdk/hardware/bpu/stl/common.mk
+===========================================stl============================================
+Flag lines:
+CCFLAGS += -g -O2 -Wno-format    # from common.mk
+
+chipcode/j6b_sdk/hardware/bpu/main/common.mk
+===========================================main===========================================
+Flag lines:
+CCFLAGS += -g -DIPC_QNX    # from common.mk
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2    # from common.mk
+CCFLAGS += -DQH_LOG_USER_CONTEXT_NAME="\"bpu\""    # from common.mk
+LDFLAGS += -N32K    # from common.mk
+
+chipcode/j6b_sdk/test/samples/platform_samples/source/S83_Sample/S83E08_Crypto/libhb_crypto_sample/common.mk
+===================================libhb_crypto_sample====================================
+Flag lines:
+CCFLAGS += -DCONFIG_HB_SM9_NOT_SUPPORT    # from common.mk
+
+chipcode/j6b_sdk/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_typical_sample/common.mk
+====================================vio_typical_sample====================================
+Flag lines:
+CCFLAGS += -DENABLE_BPU    # from common.mk
+CCFLAGS += -DENABLE_HBPLAYER    # from common.mk
+CCFLAGS += -DENABLE_MULTI_MEDIA    # from common.mk
+
+chipcode/j6b_sdk/test/samples/platform_samples/source/S83_Sample/S83E06_Tros/vio_full_link_sample/common.mk
+===================================vio_full_link_sample===================================
+Flag lines:
+CCFLAGS += -g -DIPC_QNX $(DEFINES)    # from common.mk
+CCFLAGS += -DENABLE_HBPLAYER    # from common.mk
+CCFLAGS += -DENABLE_BPU    # from common.mk
+CCFLAGS += -DENABLE_MULTI_MEDIA    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+DEFINES += -DENABLE_HBPLAYER    # from common.mk
+
+chipcode/j6b_sdk/test/samples/platform_samples/source/S83_Sample/S83E10_Timesync/timesync_sample/common.mk
+=====================================timesync_sample======================================
+Flag lines:
+CCFLAGS += -g -x c++    # from common.mk
+
+chipcode/j6b_sdk/test/samples/platform_samples/source/S83_Sample/S83E04_Module/display_sample/common.mk
+======================================display_sample======================================
+Flag lines:
+CCFLAGS += -DCONFIG_ARCH_HOBOT_SOC_SIGIE    # from common.mk
+CCFLAGS += -DCONFIG_ARCH_HOBOT_SOC_SIGIP    # from common.mk
+CCFLAGS += -DCONFIG_ARCH_HOBOT_SOC_SIGIB    # from common.mk
+
+chipcode/j6b_sdk/test/samples/platform_samples/source/S83_Sample/S83E04_Module/secure_storage_sample/secure_storage_api_sample/common.mk
+================================secure_storage_api_sample=================================
+Flag lines:
+CCFLAGS += -DCONFIG_HB_SM9_NOT_SUPPORT    # from common.mk
+CCFLAGS += -DCONFIG_OPENSSL_VERSION_1    # from common.mk
+CCFLAGS += -DCONFIG_OPENSSL_VERSION_3    # from common.mk
+
+chipcode/j6b_sdk/test/samples/platform_samples/source/S83_Sample/S83E04_Module/codec_sample/common.mk
+=======================================codec_sample=======================================
+Flag lines:
+CCFLAGS += -g -DIPC_QNX $(DEFINES) -Wno-deprecated-declarations    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/test/samples/platform_samples/ion_hbmem_test/gtest/common.mk
+==========================================gtest===========================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -D__QNX__    # from common.mk
+
+chipcode/j6b_sdk/tools/misc_tools/provision_tool/provision_tool/common.mk
+======================================provision_tool======================================
+Flag lines:
+LDFLAGS += -N2048K    # from common.mk
+
+chipcode/j6b_sdk/tools/viotool/libhbplayer/common.mk
+=======================================libhbplayer========================================
+Flag lines:
+CCFLAGS += -Wall -fPIC -Wno-array-parameter -Wno-pragmas -fPIC -shared    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/common.mk
+==========================================libcam==========================================
+Flag lines:
+CCFLAGS += -g -Wno-format -DCAM_RECOV -DCAM_DIAG    # from common.mk
+CCFLAGS += -DRLC_SERDES_SUPPORT    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/txser/tmax9295e/common.mk
+========================================tmax9295e=========================================
+Flag lines:
+CCFLAGS += -Werror-implicit-function-declaration -DCAM_DIAG    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/txser/tmax96717/common.mk
+========================================tmax96717=========================================
+Flag lines:
+CCFLAGS += -Werror-implicit-function-declaration -DCAM_DIAG    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/txser/tmax96793/common.mk
+========================================tmax96793=========================================
+Flag lines:
+CCFLAGS += -Werror-implicit-function-declaration -DCAM_DIAG    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/sc361atstd/common.mk
+========================================sc361atstd========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG -DRLC_SERDES_SUPPORT    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/dummystd/common.mk
+=========================================dummystd=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+CCFLAGS += -DCAM_DIAG -DRLC_SERDES_SUPPORT    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/imx728std/common.mk
+========================================imx728std=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/imx623std/common.mk
+========================================imx623std=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ar0820std/common.mk
+========================================ar0820std=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8b/common.mk
+==========================================ovx8b===========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx3cstd/common.mk
+=========================================ovx3cstd=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8dstd/common.mk
+=========================================ovx8dstd=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+CCFLAGS += -DCAM_DIAG -DRLC_SERDES_SUPPORT    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ar0233std/common.mk
+========================================ar0233std=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx5bstd/common.mk
+=========================================ovx5bstd=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx3c/common.mk
+==========================================ovx3c===========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/dummy/common.mk
+==========================================dummy===========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/radarstd/common.mk
+=========================================radarstd=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ar0233/common.mk
+==========================================ar0233==========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/imx390cstd/common.mk
+========================================imx390cstd========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ar0820/common.mk
+==========================================ar0820==========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/isx031std/common.mk
+========================================isx031std=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ovx8bstd/common.mk
+=========================================ovx8bstd=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/sensor/ov2311std/common.mk
+========================================ov2311std=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -fno-strict-aliasing -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/max96716/common.mk
+=========================================max96716=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG -DRLC_SERDES_SUPPORT    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/rlc91210/common.mk
+=========================================rlc91210=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG -DRLC_SERDES_SUPPORT    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/max96718/common.mk
+=========================================max96718=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/max96714/common.mk
+=========================================max96714=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/max96712/common.mk
+=========================================max96712=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/max96722/common.mk
+=========================================max96722=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/max9296/common.mk
+=========================================max9296==========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/max96792/common.mk
+=========================================max96792=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/max96724/common.mk
+=========================================max96724=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libcam/src/deserial/rlc91206/common.mk
+=========================================rlc91206=========================================
+Flag lines:
+CCFLAGS += $(WARNING_SET) -DCAM_DIAG -DRLC_SERDES_SUPPORT    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-variable -Wno-pointer-sign -Wno-unused-function -Wno-unused-but-set-variable -Wno-sizeof-pointer-memaccess -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libvio/common.mk
+==========================================libvio==========================================
+Flag lines:
+CCFLAGS += -O2 -g -DJ6E_PROJECT -DCONFIG_HOBOT_CHIP_J6X -DJ6_CAMSYS    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libvpf/common.mk
+==========================================libvpf==========================================
+Flag lines:
+CCFLAGS += '-DOTA_LIB_VERSION="$(VPF_LIB_VERSION_MAJOR).$(VPF_LIB_VERSION_MINOR).$(VPF_LIB_VERSION_PATCH)"'    # from common.mk
+CCFLAGS += -DJ6_CAMSYS -DCONFIG_HOBOT_CHIP_J6X -DJ6_CHIP    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[VPF_LIB_VERSION_MAJOR]
+VPF_LIB_VERSION_MAJOR := 1    # from common.mk
+
+[VPF_LIB_VERSION_MINOR]
+VPF_LIB_VERSION_MINOR := 0    # from common.mk
+
+[VPF_LIB_VERSION_PATCH]
+VPF_LIB_VERSION_PATCH := 0    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/idu/adapter/dsi2hdmi/lt9611/common.mk
+==========================================lt9611==========================================
+Flag lines:
+CCFLAGS += -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/idu/adapter/serdes/max9295/common.mk
+=========================================max9295==========================================
+Flag lines:
+CCFLAGS += -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/camsys/libvpf/src/vpf/idu/adapter/serdes/max96717/common.mk
+=========================================max96717=========================================
+Flag lines:
+CCFLAGS += -Werror-implicit-function-declaration    # from common.mk
+
+chipcode/j6b_sdk/hbre/openssl-engine/hsm_crypto/common.mk
+========================================hsm_crypto========================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+
+chipcode/j6b_sdk/hbre/openssl-engine/hsm_engine/common.mk
+========================================hsm_engine========================================
+Flag lines:
+CCFLAGS += $(DEFINES) -Wno-deprecated-declarations -Wno-discarded-qualifiers    # from common.mk
+LDFLAGS += -L$(QNX_TARGET)/aarch64le/lib/dll    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+
+[QNX_TARGET]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/hbre/openssl-engine/hsm_provider/common.mk
+=======================================hsm_provider=======================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+
+chipcode/j6b_sdk/hbre/openssl-engine/hsm_provider/hsm_private/common.mk
+=======================================hsm_private========================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+
+chipcode/j6b_sdk/hbre/liblifecycle/common.mk
+=======================================liblifecycle=======================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+
+chipcode/j6b_sdk/hbre/otaupdate/src/ota_tool/common.mk
+=========================================ota_tool=========================================
+Flag lines:
+CCFLAGS += -DSIGN_PUBKEY_FILE="\"/usr/hobot/share/ota/public_key.pem\""    # from common.mk
+
+chipcode/j6b_sdk/hbre/otaupdate/src/ota_process/common.mk
+=======================================ota_process========================================
+Flag lines:
+CCFLAGS += -D_LARGEFILE64_SOURCE -DSIGN_PUBKEY_FILE="/usr/hobot/share/ota/public_key.pem"    # from common.mk
+
+chipcode/j6b_sdk/hbre/otaupdate/src/ota_apis/common.mk
+=========================================ota_apis=========================================
+Flag lines:
+CCFLAGS += -fPIC '-DOTA_LIB_VERSION="$(OTA_COMMON_VERSION_MAJOR).$(OTA_COMMON_VERSION_MINOR).$(OTA_COMMON_VERSION_PATCH)"'    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[OTA_COMMON_VERSION_MAJOR]
+OTA_COMMON_VERSION_MAJOR := 1    # from common.mk
+
+[OTA_COMMON_VERSION_MINOR]
+OTA_COMMON_VERSION_MINOR := 0    # from common.mk
+
+[OTA_COMMON_VERSION_PATCH]
+OTA_COMMON_VERSION_PATCH := 1    # from common.mk
+
+chipcode/j6b_sdk/hbre/libotfcrc/common.mk
+========================================libotfcrc=========================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+
+chipcode/j6b_sdk/hbre/libipc/librpmsg/common.mk
+=========================================librpmsg=========================================
+Flag lines:
+CCFLAGS += -g -DRPMSG_QNX $(DEFINEVER)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINEVER]
+DEFINEVER += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINEVER += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINEVER += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+
+chipcode/j6b_sdk/hbre/libipc/libipcfhal/common.mk
+========================================libipcfhal========================================
+Flag lines:
+CCFLAGS += -g -DIPC_QNX $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+
+chipcode/j6b_sdk/hbre/libmm/src/common.mk
+===========================================src============================================
+Flag lines:
+CCFLAGS += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+CCFLAGS += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+CCFLAGS += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+CCFLAGS += -DENABLE_JPEG -DENABLE_AUDIO -DENABLE_MUXER -DENABLE_RECODER    # from common.mk
+CCFLAGS += -DJ6 -DCONFIG_PREEMPT_RT -DENABLE_SYSTEM_LOG -g    # from common.mk
+CCFLAGS += -Wno-format -Wno-deprecated-declarations    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[USER_API_VERSION_MAJOR]
+USER_API_VERSION_MAJOR := 1    # from common.mk
+
+[USER_API_VERSION_MINOR]
+USER_API_VERSION_MINOR := 2    # from common.mk
+
+[USER_API_VERSION_PATCH]
+USER_API_VERSION_PATCH := 3    # from common.mk
+
+chipcode/j6b_sdk/hbre/libmm/lib/common.mk
+===========================================lib============================================
+Flag lines:
+CCFLAGS += -DENABLE_AUDIO -DENABLE_MUXER -DENABLE_RECODER    # from common.mk
+CCFLAGS += -DJ6 -DCONFIG_PREEMPT_RT -DENABLE_SYSTEM_LOG -g    # from common.mk
+CCFLAGS += -Wno-format -Wno-deprecated-declarations    # from common.mk
+
+chipcode/j6b_sdk/hbre/stl/gpio_stl/common.mk
+=========================================gpio_stl=========================================
+Flag lines:
+CCFLAGS += -g -O2 -Werror    # from common.mk
+
+chipcode/j6b_sdk/hbre/stl/xpcs_stl/common.mk
+=========================================xpcs_stl=========================================
+Flag lines:
+CCFLAGS += -g -DIPC_QNX $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/hbre/stl/mdma_stl/common.mk
+=========================================mdma_stl=========================================
+Flag lines:
+CCFLAGS += -g -DIPC_QNX $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/hbre/stl/eth_stl/common.mk
+=========================================eth_stl==========================================
+Flag lines:
+CCFLAGS += -g -DIPC_QNX $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/hbre/stl/hwspinlock_stl/common.mk
+======================================hwspinlock_stl======================================
+Flag lines:
+CCFLAGS += -g $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/hbre/stl/mmc_stl/common.mk
+=========================================mmc_stl==========================================
+Flag lines:
+CCFLAGS += -g -DIPC_QNX $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/hbre/stl/mailbox_stl/common.mk
+=======================================mailbox_stl========================================
+Flag lines:
+CCFLAGS += -g -DIPC_QNX $(DEFINES) -Wno-unused-function    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/hbre/stl/vdsp_stl/qnx/common.mk
+===========================================qnx============================================
+Flag lines:
+CCFLAGS += -g $(DEFINES)    # from common.mk
+CCFLAGS += -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"vdsp_stl\""    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/hbre/timesync/common.mk
+=========================================timesync=========================================
+Flag lines:
+CCFLAGS += -g -DTIMESYNC_QNX $(DEFINEVER)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINEVER]
+DEFINEVER += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINEVER += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINEVER += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+
+chipcode/j6b_sdk/hbre/libautosense/common.mk
+=======================================libautosense=======================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+
+chipcode/j6b_sdk/hbre/libdisp/common.mk
+=========================================libdisp==========================================
+Flag lines:
+CCFLAGS += -g -O2 -DCONFIG_HOBOT_CHIP_J6X -Wno-format    # from common.mk
+
+chipcode/j6b_sdk/hbre/libvdsp/qnx/common.mk
+===========================================qnx============================================
+Flag lines:
+CCFLAGS += -DVDSP_API_VERSION_MAJOR=${VDSP_API_VERSION_MAJOR}    # from common.mk
+CCFLAGS += -DVDSP_API_VERSION_MINOR=${VDSP_API_VERSION_MINOR}    # from common.mk
+CCFLAGS += -DVDSP_API_VERSION_PATCH=${VDSP_API_VERSION_PATCH}    # from common.mk
+CCFLAGS += -DQH_LOG_USER_CONTEXT_NAME="\"libvdsp\""    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[VDSP_API_VERSION_MAJOR]
+VDSP_API_VERSION_MAJOR := 1    # from common.mk
+
+[VDSP_API_VERSION_MINOR]
+VDSP_API_VERSION_MINOR := 0    # from common.mk
+
+[VDSP_API_VERSION_PATCH]
+VDSP_API_VERSION_PATCH := 0    # from common.mk
+
+chipcode/j6b_sdk/hbre/hbutils/hrut_remoteproc_timesync/qnx/common.mk
+===========================================qnx============================================
+Flag lines:
+LDFLAGS += -N32K    # from common.mk
+
+chipcode/j6b_sdk/hbre/hbutils/log/hsm_log/common.mk
+=========================================hsm_log==========================================
+Flag lines:
+LDFLAGS += -N32K    # from common.mk
+
+chipcode/j6b_sdk/hbre/hbutils/log/optee_log/common.mk
+========================================optee_log=========================================
+Flag lines:
+LDFLAGS += -N32K    # from common.mk
+
+chipcode/j6b_sdk/hbre/hbutils/boardinfo/common.mk
+========================================boardinfo=========================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+
+chipcode/j6b_sdk/hbre/hbutils/hrut_ddr_ecc/common.mk
+=======================================hrut_ddr_ecc=======================================
+Flag lines:
+CCFLAGS += -march=armv8-a+crc    # from common.mk
+
+chipcode/j6b_sdk/hbre/hbutils/hrut_ddr_ecc/hrut_ddr_misc/common.mk
+======================================hrut_ddr_misc=======================================
+Flag lines:
+CCFLAGS += -march=armv8-a+crc    # from common.mk
+
+chipcode/j6b_sdk/hbre/hbutils/hrut_ddr_ecc/hrut_ddr_ssmod/common.mk
+======================================hrut_ddr_ssmod======================================
+Flag lines:
+CCFLAGS += -march=armv8-a+crc    # from common.mk
+
+chipcode/j6b_sdk/hbre/libhb_crypto/common.mk
+=======================================libhb_crypto=======================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+CCFLAGS += -DCONFIG_HB_SM9_NOT_SUPPORT    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+
+chipcode/j6b_sdk/hbre/libhbmem/common.mk
+=========================================libhbmem=========================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+CCFLAGS += -g -O2    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+DEFINES += -DQNX710    # from common.mk
+DEFINES += -DENABLE_QNX_SMMU    # from common.mk
+---- commented-out definitions ----
+#DEFINES += -DLOG_LEVEL_ALL    # from common.mk
+
+chipcode/j6b_sdk/hbre/libhsm-prov/common.mk
+=======================================libhsm-prov========================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+
+chipcode/j6b_sdk/hbre/power-ctl/src/lib/common.mk
+===========================================lib============================================
+Flag lines:
+CCFLAGS += -g -O2    # from common.mk
+
+chipcode/j6b_sdk/hbre/libarmce/common.mk
+=========================================libarmce=========================================
+Flag lines:
+CCFLAGS += $(DEFINES) -Wno-address    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+
+chipcode/j6b_sdk/hbre/libefuse/common.mk
+=========================================libefuse=========================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+
+chipcode/j6b_sdk/hbre/libfusa/stl_service/common.mk
+=======================================stl_service========================================
+Flag lines:
+CCFLAGS += -g -DIPC_QNX $(WARNING_SET)    # from common.mk
+LDFLAGS += -N32K    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-but-set-variable -Wno-unusedd-function -Wno-unused-variable -Wno-pointer-sign    # from common.mk
+
+chipcode/j6b_sdk/hbre/libfusa/stl_service/test_tool/common.mk
+========================================test_tool=========================================
+Flag lines:
+CCFLAGS += -g -DIPC_QNX $(WARNING_SET)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+WARNING_SET = -Wno-unused-but-set-variable -Wno-unusedd-function -Wno-unused-variable -Wno-pointer-sign    # from common.mk
+
+chipcode/j6b_sdk/hbre/libfusa/diaglib/common.mk
+=========================================diaglib==========================================
+Flag lines:
+CCFLAGS += -g -DIPC_QNX $(WARNING_SET)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[WARNING_SET]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/hbre/libhost-prov/common.mk
+=======================================libhost-prov=======================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+
+chipcode/j6b_sdk/hbre/secure_storage/src/service/common.mk
+=========================================service==========================================
+Flag lines:
+LDFLAGS += -L$(QNX_TARGET)/aarch64le/lib/dll    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[QNX_TARGET]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/hbre/secure_storage/src/libsecure_storage/common.mk
+====================================libsecure_storage=====================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+
+chipcode/j6b_sdk/hbre/secure_storage/src/libpersistency/common.mk
+======================================libpersistency======================================
+Flag lines:
+CCFLAGS += $(DEFINES)    # from common.mk
+
+Resolved variable definitions (active + commented):
+
+[DEFINES]
+DEFINES += -DUSER_API_VERSION_MAJOR=${USER_API_VERSION_MAJOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_MINOR=${USER_API_VERSION_MINOR}    # from common.mk
+DEFINES += -DUSER_API_VERSION_PATCH=${USER_API_VERSION_PATCH}    # from common.mk
+
+chipcode/j6b_sdk/uboot/config.mk
+==========================================uboot===========================================
+Flag lines:
+LDFLAGS_FINAL += -Bstatic    # from config.mk
+
+chipcode/j6b_sdk/uboot/arch/powerpc/config.mk
+=========================================powerpc==========================================
+Flag lines:
+LDFLAGS_FINAL += --gc-sections    # from config.mk
+LDFLAGS_FINAL += --bss-plt    # from config.mk
+
+chipcode/j6b_sdk/uboot/arch/mips/config.mk
+===========================================mips===========================================
+Flag lines:
+LDFLAGS_FINAL += --emit-relocs    # from config.mk
+LDFLAGS_FINAL += --gc-sections    # from config.mk
+LDFLAGS_STANDALONE += --gc-sections    # from config.mk
+
+chipcode/j6b_sdk/uboot/arch/sh/config.mk
+============================================sh============================================
+Flag lines:
+LDFLAGS_STANDALONE += -EB    # from config.mk
+
+chipcode/j6b_sdk/uboot/arch/nios2/config.mk
+==========================================nios2===========================================
+Flag lines:
+LDFLAGS_FINAL += --gc-sections    # from config.mk
+
+chipcode/j6b_sdk/uboot/arch/x86/config.mk
+===========================================x86============================================
+Flag lines:
+LDFLAGS_FINAL += -znocombreloc -shared    # from config.mk
+LDFLAGS_FINAL += --gc-sections $(if $(CONFIG_SPL_BUILD),,-pie)    # from config.mk
+
+Resolved variable definitions (active + commented):
+
+[CONFIG_SPL_BUILD]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/uboot/arch/nds32/config.mk
+==========================================nds32===========================================
+Flag lines:
+LDFLAGS_STANDALONE += -T $(srctree)/examples/standalone/nds32.lds    # from config.mk
+
+Resolved variable definitions (active + commented):
+
+[srctree]
+NOT FOUND (in this file or resolvable literal includes)
+
+chipcode/j6b_sdk/uboot/arch/arc/config.mk
+===========================================arc============================================
+Flag lines:
+LDFLAGS_FINAL += -pie --gc-sections    # from config.mk
+
+chipcode/j6b_sdk/uboot/arch/xtensa/config.mk
+==========================================xtensa==========================================
+Flag lines:
+LDFLAGS_FINAL += --gc-sections    # from config.mk
+
+chipcode/j6b_sdk/uboot/arch/m68k/config.mk
+===========================================m68k===========================================
+Flag lines:
+LDFLAGS_FINAL += --gc-sections    # from config.mk
+
+chipcode/j6b_sdk/uboot/arch/arm/config.mk
+===========================================arm============================================
+Flag lines:
+LDFLAGS_FINAL += --gc-sections    # from config.mk
+
+chipcode/j6b_sdk/uboot/arch/microblaze/config.mk
+========================================microblaze========================================
+Flag lines:
+LDFLAGS_FINAL += --gc-sections    # from config.mk
+
+chipcode/j6b_sdk/external/minizip/common.mk
+=========================================minizip==========================================
+Flag lines:
+CCFLAGS += -DMINIZIP_FOPEN_NO_64    # from common.mk
+
+chipcode/j6b_sdk/external/qnx_tools/mem-dumper/common.mk
+========================================mem-dumper========================================
+Flag lines:
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"mem-dumper\""    # from common.mk
+
+chipcode/j6b_sdk/external/qnx_tools/devmem/common.mk
+==========================================devmem==========================================
+Flag lines:
+CCFLAGS += -g -DENABLE_OSAL_PR_SLOG2 -DQH_LOG_USER_CONTEXT_NAME="\"devmem\""    # from common.mk
+
+chipcode/j6b_sdk/external/optee_client/tee-supplicant/common.mk
+======================================tee-supplicant======================================
+Flag lines:
+CCFLAGS += -DTEEC_LOAD_PATH="\"/system/lib\"" -DTEE_FS_PARENT_PATH="\"/userdata/data/tee\"" -DBINARY_PREFIX="\"TEEC\"" -DCFG_GP_SOCKETS=1 -DDEBUGLEVEL_1    # from common.mk
+LDFLAGS += -N32K    # from common.mk
+
+chipcode/j6b_sdk/external/optee_client/tee-supplicant/common-emu-rpmb.mk
+======================================tee-supplicant======================================
+Flag lines:
+CCFLAGS += -DTEEC_LOAD_PATH="\"/system/lib\"" -DTEE_FS_PARENT_PATH="\"/userdata/data/tee\"" -DBINARY_PREFIX="\"TEEC\"" -DCFG_GP_SOCKETS=1 -DDEBUGLEVEL_1 -DRPMB_EMU=1    # from common-emu-rpmb.mk
+LDFLAGS += -N32K    # from common-emu-rpmb.mk
