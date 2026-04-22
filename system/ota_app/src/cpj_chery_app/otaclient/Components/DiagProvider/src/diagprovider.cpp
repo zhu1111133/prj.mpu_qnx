@@ -563,7 +563,7 @@ Future<RID_DD0F_PreventPartitionSwitchStartAck> DiagProvider::diagPreventPartiti
         Log_Info(m_paraRef.log) << "Block partition switch flag set to true";
     }
 
-    RID_DD0F_PreventPartitionSwitchStartAck ack{indicates};
+    const RID_DD0F_PreventPartitionSwitchStartAck ack{indicates};
     p.set_value(ack);
     return f;
 }
@@ -621,6 +621,7 @@ void DiagProvider::diagChangeBootChainRes(Message& msg)
     RID_DD04_VersionSwitchoverStartAck::IndicatesType indicates{RID_DD04_VersionSwitchoverStartAck::IndicatesType::Failure};
 
     if (!msg.isError()) {
+        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
         const DiagChangeBootChainRes* const diagChangeBootChainRes = dynamic_cast<DiagChangeBootChainRes*>(&msg);
         if (diagChangeBootChainRes != nullptr) {
             const bool switchResult = diagChangeBootChainRes->getSwitchResult();
