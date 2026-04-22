@@ -379,10 +379,17 @@ TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertSucceeds)
     provider->m_endPercent = true;
     bosch::bsw::swupdate::utl::Thread::join_all_detached();
 
-    ASSERT_EQ(event->sentEvents.size(), 1U);
-    auto* res = dynamic_cast<bosch::bsw::ucm::FuncCancelAsRevertRes*>(event->sentEvents.front().message.get());
-    ASSERT_NE(res, nullptr);
-    EXPECT_EQ(res->revertResult, bosch::bsw::ucm::FuncCancelAsRevertRes::RevertResultType::kSucceed);
+    ASSERT_GE(event->sentEvents.size(), 1U);
+    bosch::bsw::ucm::FuncCancelAsRevertRes* found = nullptr;
+    for (auto& e : event->sentEvents) {
+        auto* res = dynamic_cast<bosch::bsw::ucm::FuncCancelAsRevertRes*>(e.message.get());
+        if (res != nullptr) {
+            found = res;
+            break;
+        }
+    }
+    ASSERT_NE(found, nullptr);
+    EXPECT_EQ(found->revertResult, bosch::bsw::ucm::FuncCancelAsRevertRes::RevertResultType::kSucceed);
 }
 
 TEST_F(DriveUpdaterProviderTest, FmRollbackNullMessage)

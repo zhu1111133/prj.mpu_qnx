@@ -55,6 +55,10 @@ private:
     uint16_t m_getSeedCalled_Lev3;
 };
 
+std::int32_t SendSecurityAccessRequestWithPolling(const uint8_t subfunc_to_request,
+                                                  const std::vector<uint8_t>& request_data,
+                                                  std::vector<uint8_t>& response_msg);
+
 } // namespace swc1
 
 } // namespace diag

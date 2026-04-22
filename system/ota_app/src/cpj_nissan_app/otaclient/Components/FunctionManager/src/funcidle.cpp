@@ -408,11 +408,11 @@ FuncId FuncIdle::diagVehicleStatusCheck(Message& msg) const
 
     if (!m_paraRef.dataMgr->checkVehicleConditions()) {
         Log_Info(m_paraRef.log) << "Vehicle Condition Check Failed for OTA";
-        m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagGetVehicleStatusRes>(false));
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagGetVehicleStatusRes>(false));
     }
     else {
         Log_Info(m_paraRef.log) << "Vehicle Condition Check Passed for OTA";
-        m_event.sendEvent(msg.getSeqId(), EventId::EventDiagProvider, std::make_unique<DiagGetVehicleStatusRes>(true));
+        m_event.sendEvent(msg.getSeqId(), msg.getSrcId(), std::make_unique<DiagGetVehicleStatusRes>(true));
     }
     Log_Info(m_paraRef.log) << "conditionCheck done, stop Query thread";
     m_event.sendEvent(msg.getSeqId(), EventId::EventVehicleDataRequester, std::make_unique<FuncStopQueryVehicleStatusReq>());
