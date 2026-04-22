@@ -1,5 +1,7 @@
 OUT_DIR = $(OUTPUT_BUILD_DIR)/hbre/security_policies
 
+SEC_POLICY_FILE = ${HR_TOP_DIR}/../../system/security/security_policies/policy
+
 .PHONY: build install clean
 
 build:
@@ -7,6 +9,8 @@ build:
 all:
 install:
 	$(Q)mkdir -p ${OUT_DIR}
+	# @test -f ${SEC_POLICY_FILE} && echo "Found policy file: ${SEC_POLICY_FILE}" || (echo "ERROR: Policy file not found: ${SEC_POLICY_FILE}" && exit 1)
+	# secpolcompile -o ${OUT_DIR}/secpol.bin ${SEC_POLICY_FILE} default
 	secpolcompile -o ${OUT_DIR}/secpol.bin policy default
 	$(Q)mkdir -p ${SRC_INSTALL_DIR}/proc/boot/
 

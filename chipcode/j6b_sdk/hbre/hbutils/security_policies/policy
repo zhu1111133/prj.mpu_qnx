@@ -52,7 +52,7 @@ type devc_pty_t;
 type devb_sdmmc_hobotj6x_t;
 type defaultip_sh_t;
 type wdtkick_t;
-type testinitrc_t;
+type initrc_t;
 type pinctrl_t;
 type gpio_t;
 type screen_t;
@@ -67,12 +67,14 @@ type hb_powman_t;
 type ddr_monitor_t;
 type hobot_litemmu_t;
 type cpupower_t;
+type aos_esme_default_t;
+type aos_amp_default_t;
 type pwr_mgmt_t;
 type safety_check_t;
 
 ability iofunc/dup allow { root };
-ability smmu/attach allow { root };
-ability smmu/target allow { root };
+ability smmu/attach allow { root nonroot };
+ability smmu/target allow { root nonroot};
 ability network/privport allow { root };
 ability network/rawsocket allow { root };
 ability network/reuseport allow { root };
@@ -81,7 +83,7 @@ ability network/admin allow { root };
 ability network/jailroot allow { root nonroot };
 ability vfs/mount-blk allow { root };
 ability iofunc/read allow { root };
-ability iofunc/exec allow { };
+ability iofunc/exec allow { nonroot };
 ability vfs/pregrow allow { root };
 ability vfs/relearn allow { root };
 ability vfs/stats-clear allow { root };
@@ -98,6 +100,7 @@ allow boardinfo_t self:ability {
     prot_exec
     io:0
     map_fixed
+    priority:252 #N
     public_channel
     channel_connect:slogger2_t
     priority:0-255
@@ -154,13 +157,14 @@ allow_attach pipe_t {
     /dev/pipe
 };
 allow pipe_t self:ability {
+    nonroot
     pathspace
     prot_exec
     map_fixed
     public_channel
     priority:0-255
     channel_connect:devb_ufs_t
-    channel_connect:ramdisk_t,testinitrc_t,devb_sdmmc_hobotj6x_t
+    channel_connect:ramdisk_t,initrc_t,devb_sdmmc_hobotj6x_t
     settypeid:pipe_t
     signal:13
 };
@@ -185,7 +189,7 @@ allow bl31_log_t self:ability {
 };
 
 allow bl31_log_t {
-    testinitrc_t
+    initrc_t
 	devb_sdmmc_hobotj6x_t
 }:channel connect;
 
@@ -202,10 +206,11 @@ allow bootloader_log_t self:ability {
     io:0
     map_fixed
     public_channel
-    channel_connect:devb_ufs_t,testinitrc_t,devb_sdmmc_hobotj6x_t
+    channel_connect:devb_ufs_t,devb_sdmmc_hobotj6x_t,initrc_t
 };
 
 # === Rules for type bpu_t ============
+
 allow_attach bpu_t {
     /sys/kernel/debug/smmu-0x28108000
     /dev/bpu
@@ -221,11 +226,13 @@ allow_attach bpu_t {
     /sys/kernel/debug/dynamic_debug/bpu_*
 };
 allow bpu_t self:ability {
+    nonroot
     pathspace
     # WARNING: Process bpu mapped sysram addresses 0x0-0xffffffffffff using MAP_PHYS making it hard to secure
     mem_phys:0-281474976710655
+    mem_phys:2879389696-2880008191
     prot_exec
-    interrupt:50,55
+    interrupt:35,38,50,55
     io:0-1
     priority:0-253
     map_fixed
@@ -235,21 +242,15 @@ allow bpu_t self:ability {
     sigev_thread
     smmu/attach
     smmu/target
-};
-allow bpu_t self:ability {
-    nonroot
-    mem_phys:0-281474976710655
-    interrupt:35,38
-    io:0-1
-    priority:0-253
-    high_resolution_timer
     network/jailroot
+    iofunc/exec
 };
+
 allow bpu_t {
     ramdisk_t
     fusa_t
     hb_mem_mgr_t
-    testinitrc_t
+    initrc_t
     slogger2_t
 	devb_sdmmc_hobotj6x_t
     hb_powman_t
@@ -257,6 +258,7 @@ allow bpu_t {
 }:channel connect;
 
 # === Rules for type camsys_t ============
+
 allow_attach camsys_t {
     /sys/kernel/debug/dynamic_debug/camsys*
     /dev/name/local/camsys
@@ -358,31 +360,27 @@ allow_attach camsys_t {
 
 };
 allow camsys_t self:ability {
+    nonroot
     pathspace
     rlimit:5,14
     mem_phys:0-281474976710655
+    mem_phys:2879389696-2880008191
     prot_exec
+    interrupt:104-105,108-110,112,114-115,117-119,121-122
     interrupt:145-146,149-151,153-155,158-161,163-167,169-170,175-179
     io:0,1
     priority:0-253
     map_fixed
     public_channel
-    channel_connect:scmi_t,global_time_t,hb_mem_mgr_t,reset_t,regmap_t,fusa_t,smmuman_t,testinitrc_t,i2c_j6_t,pinctrl_t,devb_ufs_t,slogger2_t,hobot_smmu_t,io_sock_t
-    network/jailroot
+    channel_connect:scmi_t,global_time_t,hb_mem_mgr_t,reset_t,regmap_t,fusa_t,smmuman_t,initrc_t,i2c_j6_t,pinctrl_t,devb_ufs_t,slogger2_t,hobot_smmu_t,io_sock_t
     sigev_thread
     smmu/attach
     smmu/target
-};
-allow camsys_t self:ability {
-    nonroot
-    rlimit:5,14
-    mem_phys:0-281474976710655
-    interrupt:104-105,108-110,112,114-115,117-119,121-122
-    io:0,1
-    priority:0-253
     high_resolution_timer
     network/jailroot
+    iofunc/exec
 };
+
 allow camsys_t {
     ramdisk_t
     regmap_t
@@ -391,7 +389,7 @@ allow camsys_t {
     global_time_t
     hb_mem_mgr_t
     reset_t
-    testinitrc_t
+    initrc_t
     pinctrl_t
     slogger2_t
     i2c_j6_t
@@ -411,16 +409,14 @@ allow dumper_t self:ability {
     pathspace
     mem_lock
     prot_exec
-    priority:0-253
+    priority:0-100
+    priority:101-253
     map_fixed
     public_channel
-    channel_connect:slogger2_t,devb_ufs_t,devb_sdmmc_hobotj6x_t
+    channel_connect:slogger2_t,devb_ufs_t,initrc_t,devb_sdmmc_hobotj6x_t
     settypeid:dumper_t
-    xprocess_mem_read:0,1001
-};
-allow dumper_t self:ability {
-    channel_connect:testinitrc_t,slogger2_t
-    settypeid:dumper_t
+    xprocess_mem_read:0
+    xprocess_mem_read:1001
 };
 derive_type dumper_t run dumper_t;
 
@@ -431,11 +427,11 @@ allow fusa_period_open_sh_t self:ability {
     fork
     prot_exec
     map_fixed
-    channel_connect:fusa_t,devb_ufs_t,slogger2_t,devb_sdmmc_hobotj6x_t
+    channel_connect:fusa_t,devb_ufs_t,slogger2_t,initrc_t,ramdisk_t,pipe_t,boardinfo_t,devb_sdmmc_hobotj6x_t
     iofunc/exec
 };
 allow fusa_period_open_sh_t self:ability {
-    channel_connect:ramdisk_t,fusa_t,testinitrc_t,slogger2_t
+    channel_connect:ramdisk_t,fusa_t,initrc_t,slogger2_t
 };
 
 # === Rules for type global_time_t ============
@@ -452,10 +448,10 @@ allow global_time_t self:ability {
     map_fixed
     public_channel
     priority:0-253
-    channel_connect:devb_ufs_t,slogger2_t
+    channel_connect:devb_ufs_t,slogger2_t,initrc_t
 };
 allow global_time_t {
-    testinitrc_t
+    initrc_t
 	devb_sdmmc_hobotj6x_t
 }:channel connect;
 
@@ -497,10 +493,11 @@ allow safety_check_t self:ability {
     nonroot
     pathspace
     prot_exec
+    priority:252
     io:0-1
     map_fixed
     public_channel
-    channel_connect:devb_ufs_t,slogger2_t,devb_sdmmc_hobotj6x_t,ramdisk_t,pipe_t
+    channel_connect:devb_ufs_t,slogger2_t,devb_sdmmc_hobotj6x_t,ramdisk_t,pipe_t,boardinfo_t
 };
 
 # === Rules for type hb_a78_stl_t ============
@@ -532,12 +529,12 @@ allow hb_mem_mgr_t self:ability {
     rsrcdbmgr
     interrupt:362,48
     priority:0-253
-    channel_connect:devb_ufs_t,boardinfo_t,pipe_t,slogger2_t,ramdisk_t
+    channel_connect:devb_ufs_t,boardinfo_t,pipe_t,slogger2_t,initrc_t,ramdisk_t
     rlimit:5
     xprocess_query
 };
 allow hb_mem_mgr_t {
-    testinitrc_t
+    initrc_t
     fusa_t
 	devb_sdmmc_hobotj6x_t
 }:channel connect;
@@ -547,8 +544,9 @@ allow_attach hb_powman_t {
     /dev/name/local/pm_server
 };
 allow hb_powman_t self:ability {
+    nonroot
     priority:0-252
-    channel_connect:ramdisk_t,testinitrc_t,devb_sdmmc_hobotj6x_t,reboot_ipc_t,camsys_t,hobot_litemmu_t,gpio_t,bpu_t,fusa_t,cpupower_t,videosys_t,remoteproc_t,slogger2_t,devc_ser8250_dw_t,i2c_j6_t,mailbox_t,hobot_vspi_t,io_sock_t
+    channel_connect:ramdisk_t,initrc_t,devb_sdmmc_hobotj6x_t,reboot_ipc_t,camsys_t,hobot_litemmu_t,gpio_t,bpu_t,fusa_t,cpupower_t,videosys_t,remoteproc_t,slogger2_t,devc_ser8250_dw_t,i2c_j6_t,mailbox_t,hobot_vspi_t,io_sock_t
     network/jailroot
 };
 
@@ -558,7 +556,7 @@ allow_attach cpupower_t {
 };
 allow cpupower_t self:ability {
     priority:0-252
-    channel_connect:ramdisk_t,testinitrc_t,hb_powman_t,devb_sdmmc_hobotj6x_t,slogger2_t
+    channel_connect:ramdisk_t,initrc_t,hb_powman_t,devb_sdmmc_hobotj6x_t,slogger2_t
     nonroot
     io:1
     network/jailroot
@@ -569,37 +567,53 @@ allow cpupower_t {
 
 # === Rules for type hobot_init_hb_hsm_log_server_sh_t ============
 allow hobot_init_hb_hsm_log_server_sh_t self:ability {
+    nonroot
     spawn
     fork
     prot_exec
     map_fixed
     priority:0-253
-    channel_connect:optee_t,devb_ufs_t,boardinfo_t,pipe_t,ramdisk_t,testinitrc_t,devb_sdmmc_hobotj6x_t
+    channel_connect:optee_t,devb_ufs_t,boardinfo_t,pipe_t,ramdisk_t,devb_sdmmc_hobotj6x_t,initrc_t,ramdisk_t
 };
 
 # === Rules for type hobot_log_start_t ============
 allow hobot_log_start_t self:ability {
+    nonroot
     spawn
     fork
     prot_exec
     map_fixed
-    channel_connect:bl31_log_t,remoteproc_t,bpu_t,devb_ufs_t,pipe_t,slogger2_t,optee_t,random_t,ramdisk_t,testinitrc_t,devb_sdmmc_hobotj6x_t
+    channel_connect:bl31_log_t,remoteproc_t,bpu_t,devb_ufs_t,pipe_t,slogger2_t,optee_t,random_t,ramdisk_t,devb_sdmmc_hobotj6x_t,ramdisk_t,boardinfo_t,initrc_t
     priority:0-253
+};
+
+
+allow_attach hobot_log_t {
+    /log
+    /log/**
 };
 
 # === Rules for type hobot_log_t ============
 allow hobot_log_t self:ability {
+    nonroot
     mem_phys:0-281474976710655
     spawn
     fork
     prot_exec
     map_fixed
-    channel_connect:i2c_j6_t,spi_dwc_hobotj6x_t,hb_a78_sbist_t,hb_a520_sbist_t,scmi_t,mailbox_t,interrupt_t,rtc_t,pps_t,global_time_t,hb_mem_mgr_t,reset_t,watchdog_t,optee_t,optee_setup_sh_t,ptp_t,bl31_log_t,videosys_t,remoteproc_t,stl_service_t,bootloader_log_t,bpu_t,random_t,mqueue_t,devc_ser8250_dw_t,regmap_t,fusa_t,smmuman_t,reboot_ipc_t,testinitrc_t,io_sock_t,pinctrl_t,gpio_t,devb_ufs_t,boardinfo_t,pipe_t,slogger2_t,sversion_t,camsys_t,hobot_vspi_t,devc_pty_t,screen_t,hobot_smmu_t,ramdisk_t,devb_sdmmc_hobotj6x_t
+    channel_connect:i2c_j6_t,spi_dwc_hobotj6x_t,hb_a78_sbist_t,hb_a520_sbist_t,scmi_t,mailbox_t,interrupt_t,rtc_t,pps_t,global_time_t,hb_mem_mgr_t,reset_t,watchdog_t,optee_t,optee_setup_sh_t,ptp_t,bl31_log_t,videosys_t,remoteproc_t,stl_service_t,bootloader_log_t,bpu_t,random_t,mqueue_t,devc_ser8250_dw_t,regmap_t,fusa_t,smmuman_t,reboot_ipc_t,initrc_t,io_sock_t,pinctrl_t,gpio_t,devb_ufs_t,boardinfo_t,pipe_t,slogger2_t,sversion_t,camsys_t,hobot_vspi_t,devc_pty_t,screen_t,hobot_smmu_t,ramdisk_t,devb_sdmmc_hobotj6x_t,ramdisk_t
+    high_resolution_timer
     smmu/attach
     smmu/target
     network/jailroot
     priority:0-253
+    iofunc/read
+    able_create
+    #iofunc/write
+    #file/read
+    #file/write
 };
+
 
 # === Rules for type hobot_vspi_t ============
 allow_attach hobot_vspi_t {
@@ -618,27 +632,29 @@ allow hobot_vspi_t self:ability {
     priority:0-253
     map_fixed
     public_channel
-    channel_connect:fusa_t,devb_ufs_t,slogger2_t,hb_powman_t
+    channel_connect:fusa_t,devb_ufs_t,slogger2_t,hb_powman_t,initrc_t
     network/jailroot
 };
 allow hobot_vspi_t {
-    testinitrc_t
+    initrc_t
 	devb_sdmmc_hobotj6x_t
     hb_powman_t
     io_sock_t
 }:channel connect;
 
 # === Rules for type hrut_remoteproc_timesync_t ============
+
 allow hrut_remoteproc_timesync_t self:ability {
     nonroot
     prot_exec
     map_fixed
     priority:0-253
-    channel_connect:remoteproc_t,devb_ufs_t,slogger2_t
+    channel_connect:remoteproc_t,devb_ufs_t,slogger2_t,initrc_t,ramdisk_t
+    iofunc/exec
 };
 allow hrut_remoteproc_timesync_t {
     ramdisk_t
-    testinitrc_t
+    initrc_t
 	devb_sdmmc_hobotj6x_t
 }:channel connect;
 
@@ -653,12 +669,12 @@ allow i2c_j6_t self:ability {
     pathspace
     mem_phys:0-281474976710655
     prot_exec
-    interrupt:189-194,126-127,129
+    interrupt:189-194,126-128,129
     io:1
     map_fixed
     public_channel
     priority:0-253
-    channel_connect:scmi_t,fusa_t,testinitrc_t,pinctrl_t,devb_ufs_t,slogger2_t,gpio_t
+    channel_connect:scmi_t,fusa_t,initrc_t,pinctrl_t,devb_ufs_t,slogger2_t,gpio_t
     settypeid:i2c_j6_t
     network/jailroot
 };
@@ -672,19 +688,25 @@ allow i2c_j6_t {
 derive_type i2c_j6_t run i2c_j6_t;
 
 # === Rules for type interrupt_t ============
-allow_attach interrupt_t {
-    /dev/irq_router
-};
 allow interrupt_t self:ability {
     nonroot
     pathspace
+    mem_phys:2879389696-2880008191
     mem_phys:0-281474976710655
     prot_exec
-    io:0
+    io:0-1
+    priority:0-253
     map_fixed
     public_channel
-    priority:0-253
-    channel_connect:devb_ufs_t,slogger2_t
+    channel_connect:slogger2_t,scmi_t,regmap_t,fusa_t,devb_ufs_t
+    interrupt:0-1023
+};
+
+allow_attach interrupt_t {
+    /dev/irq_router
+    /sys/kernel/debug/irq_router
+    mount:/
+    /system/sbin/interrupt
 };
 
 # === Rules for type io_sock_t ============
@@ -696,12 +718,14 @@ allow_attach io_sock_t {
     /dev/vmnet*
     mount:/
     /dev/io-sock
+    /dev/io-sock/**
     /dev/bpf
     /dev/netmap
     /dev/pfil
     /dev/pf
 };
 allow io_sock_t self:ability {
+    nonroot
     getid
     pathspace
     rlimit:14
@@ -713,12 +737,13 @@ allow io_sock_t self:ability {
     map_fixed
     public_channel
     able_create
-    channel_connect:random_t,slogger2_t,devb_ufs_t,fusa_t,devc_pty_t,ramdisk_t,testinitrc_t,pinctrl_t,devb_sdmmc_hobotj6x_t,scmi_t,gpio_t
+    channel_connect:random_t,slogger2_t,devb_ufs_t,fusa_t,devc_pty_t,ramdisk_t,pinctrl_t,devb_sdmmc_hobotj6x_t,scmi_t,initrc_t,scmi_t,gpio_t
     signal:13
 };
 
 # === Rules for type defaultip_t ============
 allow defaultip_t self:ability {
+    nonroot
     spawn
     fork
     prot_exec
@@ -734,7 +759,7 @@ allow eth_ready_t self:ability {
     fork
     prot_exec
     map_fixed
-    channel_connect:io_sock_t,devb_sdmmc_hobotj6x_t,boardinfo_t,pipe_t
+    channel_connect:io_sock_t,devb_sdmmc_hobotj6x_t,boardinfo_t,pipe_t,ramdisk_t
 };
 
 # === Rules for type mailbox_t ============
@@ -760,14 +785,15 @@ allow mailbox_t self:ability {
     priority:0-253
     map_fixed
     public_channel
-    channel_connect:fusa_t,slogger2_t,devb_ufs_t,hb_powman_t
     network/jailroot
+    channel_connect:fusa_t,slogger2_t,devb_ufs_t,initrc_t,hb_powman_t
 };
 allow mailbox_t {
-    testinitrc_t
+    initrc_t
 	devb_sdmmc_hobotj6x_t
     hb_powman_t
     io_sock_t
+    ramdisk_t
 }:channel connect;
 
 # === Rules for type tee_supp_sh_t ============
@@ -776,7 +802,7 @@ allow tee_supp_sh_t self:ability {
     fork
     prot_exec
     map_fixed
-    channel_connect:optee_t,devb_ufs_t,boardinfo_t,pipe_t,ramdisk_t,testinitrc_t,devb_sdmmc_hobotj6x_t
+    channel_connect:optee_t,devb_ufs_t,boardinfo_t,pipe_t,ramdisk_t,devb_sdmmc_hobotj6x_t,initrc_t,ramdisk_t
     io:0
 };
 
@@ -794,7 +820,7 @@ allow optee_setup_sh_t self:ability {
     priority:0-253
     map_fixed
     public_channel
-    channel_connect:dumper_t,optee_t,optee_setup_sh_t,devb_ufs_t,boardinfo_t,pipe_t,random_t,io_sock_t,slogger2_t,ramdisk_t,testinitrc_t,devb_sdmmc_hobotj6x_t
+    channel_connect:dumper_t,optee_t,optee_setup_sh_t,devb_ufs_t,boardinfo_t,pipe_t,random_t,io_sock_t,slogger2_t,ramdisk_t,devb_sdmmc_hobotj6x_t,ramdisk_t,initrc_t
     network/jailroot
 };
 
@@ -802,21 +828,29 @@ allow optee_setup_sh_t self:ability {
 allow_attach optee_t {
     /dev/tee0
     /dev/teepriv0
+    /dev/tee-supplicant        # Add TEE supplicant device
+    /dev/optee-rpmb           # Add RPMB device if available
+    /proc/device-tree/firmware/optee  # Add device tree access
+    /userdata/optee           # Add persistent storage access
+    /userdata/optee/storage_socket
 };
 allow optee_t self:ability {
     nonroot
     pathspace
     rlimit:5
     mem_phys:0-281474976710655
+    mem_phys:2879389696-2880004095    # Add TEE memory range
     prot_exec
-    io:1
+    io:0,1
     map_fixed
     public_channel
     priority:0-253
-    channel_connect:devb_ufs_t,slogger2_t
+    mem_special                       # Add special memory access
+    mem_lock                          # Add memory locking
+    channel_connect:devb_ufs_t,slogger2_t,scmi_t,fusa_t,regmap_t,initrc_t
 };
 allow optee_t {
-    testinitrc_t
+    initrc_t
 	devb_sdmmc_hobotj6x_t
 }:channel connect;
 
@@ -835,10 +869,10 @@ allow pps_t self:ability {
     priority:0-253
     map_fixed
     public_channel
-    channel_connect:slogger2_t,devb_ufs_t
+    channel_connect:slogger2_t,devb_ufs_t,initrc_t
 };
 allow pps_t {
-    testinitrc_t
+    initrc_t
 	devb_sdmmc_hobotj6x_t
 }:channel connect;
 
@@ -861,7 +895,7 @@ allow ptp_t self:ability {
     channel_connect:scmi_t,devb_ufs_t,slogger2_t
 };
 allow ptp_t {
-    testinitrc_t
+    initrc_t
 	devb_sdmmc_hobotj6x_t
 }:channel connect;
 
@@ -884,6 +918,7 @@ allow_attach remoteproc_t {
     /sys/module/hobot_remoteproc/parameters
     /sys/class/remoteproc/remoteproc0
     /sys/kernel/debug/smmu-0x35010000
+    /sys/kernel/debug/smmu-0x22230000
     /sys/class/misc/vdsp0/vdsp_ctrl
     /sys/devices/virtual/misc/vdsp0/vdsp_ctrl
     /dev/name/local/vdsp0
@@ -896,29 +931,26 @@ allow_attach remoteproc_t {
     /sys/kernel/debug/dynamic_debug/remoteproc_*
 };
 allow remoteproc_t self:ability {
+    nonroot
+    sigev_thread
     pathspace
     # WARNING: Process remoteproc mapped sysram addresses 0x0-0xffffffffffff using MAP_PHYS making it hard to secure
     mem_phys:0-281474976710655
+    mem_phys:2879389696-2880008191
     prot_exec
     interrupt:140,290-292,315
+    interrupt:34,76-78,84
     io:0
     priority:0-253
     map_fixed
     public_channel
-    channel_connect:scmi_t,hb_mem_mgr_t,regmap_t,fusa_t,smmuman_t,interrupt_t,devb_ufs_t,slogger2_t,hobot_smmu_t,hb_powman_t,mailbox_t
+    channel_connect:scmi_t,hb_mem_mgr_t,regmap_t,fusa_t,smmuman_t,interrupt_t,devb_ufs_t,slogger2_t,hobot_smmu_t,hb_powman_t,ramdisk_t,reset_t,mailbox_t
     smmu/attach
     smmu/target
     mem_special
     high_resolution_timer
-};
-allow remoteproc_t self:ability {
-    nonroot
-    mem_phys:0-281474976710655
-    interrupt:34,76-78,84
-    io:0
-    priority:0-253
-    high_resolution_timer
     network/jailroot
+    iofunc/exec
 };
 allow remoteproc_t {
     ramdisk_t
@@ -928,7 +960,7 @@ allow remoteproc_t {
     mailbox_t
     hb_mem_mgr_t
     reset_t
-    testinitrc_t
+    initrc_t
     slogger2_t
 	devb_sdmmc_hobotj6x_t
     hb_powman_t
@@ -952,11 +984,12 @@ allow reset_t self:ability {
 };
 allow reset_t {
 	ramdisk_t
-    testinitrc_t
+    initrc_t
 	devb_sdmmc_hobotj6x_t
 }:channel connect;
 
 # === Rules for type resource_seed_t ============
+
 allow resource_seed_t self:ability {
     nonroot
     rsrcdbmgr
@@ -965,7 +998,7 @@ allow resource_seed_t self:ability {
     channel_connect:slogger2_t,devb_ufs_t
 };
 allow resource_seed_t {
-    testinitrc_t
+    initrc_t
 	devb_sdmmc_hobotj6x_t
 }:channel connect;
 
@@ -987,7 +1020,7 @@ allow rtc_t self:ability {
     channel_connect:regmap_t,interrupt_t,fusa_t,devb_ufs_t,slogger2_t,devb_sdmmc_hobotj6x_t
 };
 allow rtc_t {
-    testinitrc_t
+    initrc_t
 }:channel connect;
 
 # === Rules for type scmi_t ============
@@ -996,6 +1029,7 @@ allow_attach scmi_t {
     /dev/scmi_mb
     /sys/kernel/debug/scmi
     /dev/j6x_scmi_test
+    /sys/devices/platform/soc/*scmi*    # Add this for device tree access
 };
 allow scmi_t self:ability {
     nonroot
@@ -1009,7 +1043,7 @@ allow scmi_t self:ability {
     channel_connect:slogger2_t,devb_ufs_t
 };
 allow scmi_t {
-    testinitrc_t
+    initrc_t
 	devb_sdmmc_hobotj6x_t
 }:channel connect;
 
@@ -1050,11 +1084,12 @@ allow stl_service_t self:ability {
     map_fixed
     public_channel
     priority:0-253
-    channel_connect:remoteproc_t,fusa_t,devb_ufs_t,slogger2_t
+    channel_connect:remoteproc_t,fusa_t,devb_ufs_t,slogger2_t,ramdisk_t  # Add ramdisk_t
+    iofunc/exec
 };
 allow stl_service_t {
     ramdisk_t
-    testinitrc_t
+    initrc_t
 	devb_sdmmc_hobotj6x_t
 }:channel connect;
 
@@ -1103,7 +1138,7 @@ allow videosys_t {
     ramdisk_t
     hb_mem_mgr_t
     reset_t
-    testinitrc_t
+    initrc_t
     slogger2_t
 	devb_sdmmc_hobotj6x_t
     hb_powman_t
@@ -1128,7 +1163,7 @@ allow watchdog_t self:ability {
     channel_connect:reset_t,regmap_t,fusa_t,slogger2_t,devb_ufs_t
 };
 allow watchdog_t {
-    testinitrc_t
+    initrc_t
 	devb_sdmmc_hobotj6x_t
 }:channel connect;
 
@@ -1152,19 +1187,20 @@ allow_attach devc_ser8250_dw_t {
 	/dev/name/local/uart_dma1
 	/dev/name/local/uart
 };
+# === Rules for type devc_ser8250_dw_t ============
 allow devc_ser8250_dw_t self:ability {
+    nonroot
     pathspace
     rsrcdbmgr
     session
     mem_phys:0-281474976710655
     prot_exec
-    interrupt:185-188,125
+    interrupt:185-188,125,209
     priority:0-253
     map_fixed
     public_channel
-    channel_connect:fusa_t,slogger2_t,devb_ufs_t,pinctrl_t,ramdisk_t,testinitrc_t,devb_sdmmc_hobotj6x_t,hb_powman_t
+    channel_connect:fusa_t,slogger2_t,devb_ufs_t,pinctrl_t,ramdisk_t,initrc_t,devb_sdmmc_hobotj6x_t,hb_powman_t
     settypeid:devc_ser8250_dw_t
-	interrupt:209
 };
 derive_type devc_ser8250_dw_t run devc_ser8250_dw_t;
 
@@ -1180,6 +1216,7 @@ allow_attach fusa_t {
     /dev/name/local/mbox*
     /dev/name/local/ipc*
 };
+# === Rules for type fusa_t ============
 allow fusa_t self:ability {
     nonroot
     pathspace
@@ -1190,7 +1227,7 @@ allow fusa_t self:ability {
     priority:0-253
     map_fixed
     public_channel
-    channel_connect:regmap_t,stl_service_t,slogger2_t,devb_ufs_t,testinitrc_t,hb_powman_t
+    channel_connect:regmap_t,stl_service_t,slogger2_t,devb_ufs_t,initrc_t,hb_powman_t
     network/jailroot
 };
 allow fusa_t {
@@ -1203,6 +1240,7 @@ allow_attach mqueue_t {
     /dev/mqueue
 };
 allow mqueue_t self:ability {
+    nonroot
     pathspace
     confset:19-20,32
     prot_exec
@@ -1213,14 +1251,26 @@ allow mqueue_t self:ability {
     settypeid:mqueue_t
 };
 derive_type mqueue_t run mqueue_t;
-
 # === Rules for type pfctl_t ============
+allow_attach pfctl_t {
+    /dev/pf
+    /etc/pf.conf
+    /etc/pf_bosch.conf
+    /etc/**
+    /var/run/pf.pid
+};
 allow pfctl_t self:ability {
+    pathspace
     prot_exec
     map_fixed
-    channel_connect:random_t,io_sock_t
+    public_channel
+    priority:0-253
+    channel_connect:random_t,io_sock_t,slogger2_t,devb_ufs_t
     network/jailroot
+    network/admin
+    settypeid:pfctl_t
 };
+
 
 # === Rules for type random_t ============
 allow_attach random_t {
@@ -1228,6 +1278,7 @@ allow_attach random_t {
     /dev/urandom
 };
 allow random_t self:ability {
+    nonroot
     pathspace
     mem_lock
     prot_exec
@@ -1237,6 +1288,7 @@ allow random_t self:ability {
     channel_connect:slogger2_t,devb_ufs_t
     priority
     settypeid:random_t
+    channel_connect:slogger2_t
 };
 derive_type random_t run random_t;
 
@@ -1251,21 +1303,24 @@ allow_attach ramdisk_t {
     /dev/hd3
     /dev/hd4
     /dev/hd5
+    /dev/hd6
+    /dev/hd7
     /dev/hd8
     /userdata/tmp
 };
 allow ramdisk_t self:ability {
+    nonroot
     pathspace
     rsrcdbmgr
     mem_lock
     prot_exec
     map_fixed
     public_channel
-    channel_connect:slogger2_t
+    channel_connect:slogger2_t,initrc_t
     priority
     settypeid:ramdisk_t
     io:1
-    channel_connect:devb_ufs_t,testinitrc_t,devb_sdmmc_hobotj6x_t
+    channel_connect:devb_ufs_t,initrc_t,devb_sdmmc_hobotj6x_t
 };
 derive_type ramdisk_t run ramdisk_t;
 
@@ -1280,14 +1335,17 @@ allow reboot_ipc_t self:ability {
     mem_lock
     vfs/mount-blk
     pathspace
+    mem_phys:629604352-629608447,1080561664-1080569855,1097859072-1098907647,2879389696-2880004095
     mem_phys:0-281474976710655
     prot_exec
+    interrupt:67
     interrupt:305
     io:0-1
-    priority:0-255
+    priority:0-200
+    priority:201-253
     map_fixed
     public_channel
-    channel_connect:fusa_t,devb_ufs_t,pipe_t,testinitrc_t,slogger2_t,remoteproc_t,devb_sdmmc_hobotj6x_t,hb_powman_t,boardinfo_t
+    channel_connect:ramdisk_t,fusa_t,slogger2_t,devb_ufs_t,pipe_t,initrc_t,remoteproc_t,devb_sdmmc_hobotj6x_t,hb_powman_t,boardinfo_t
     network/jailroot
     network/admin
     xprocess_query:1001
@@ -1297,7 +1355,7 @@ allow reboot_ipc_t self:ability {
     interrupt:67
     io:0-1
     priority:0-200
-    channel_connect:ramdisk_t,fusa_t,testinitrc_t,slogger2_t,hb_powman_t
+    channel_connect:ramdisk_t,fusa_t,initrc_t,slogger2_t,hb_powman_t
 };
 
 allow reboot_ipc_t {
@@ -1339,8 +1397,9 @@ allow smmuman_t self:ability {
 };
 derive_type smmuman_t run smmuman_t;
 
-# === Rules for type testinitrc_t ============
-allow_attach testinitrc_t {
+# === Rules for type initrc_t ============
+allow_attach initrc_t {
+    mount:/
     /sys/kernel/debug/pinctrl
     /sys/kernel/debug/pinctrl@39ff5000-peri
     /dev/pinctrl
@@ -1356,33 +1415,83 @@ allow_attach testinitrc_t {
     /dev/ddrmonitor3
     /dev/ddrmonitor4
     /dev/ddrmonitor5
-    mount:/
-    /dev/hd*
+    /dev/irq_router
+    /dev/initrc
+    /dev/pf
+    /dev/io-sock
+    /dev/io-sock/**
+    /dev/io-sock/devs-dwceqos.so/dwceqos0
+    /dev/ram0
+    /dev/hd0
+    /dev/hd0.*
+    /dev/hd1
+    /dev/hd2
+    /dev/hd3
+    /dev/hd4
+    /dev/hd5
+    /dev/hd6
+    /dev/hd7
+    /asw
+    /opt
+    /userdata
+    /calib
+    /dev/hd8
+    /dev/qtd-system
     /system
     /log
     /app
+    /middleware
+    /usr/hobot
+    /app_param
+    /map
+    /ota
+    /userdata/**
+    /backhaul
+    /userdata/vrte_dlt
+    mount:/
+    /dev/hd*
     /usr/hobot
     /ota
     /userdata
-    /dev/irq_router
     /proc/ddr_version
     /sys/kernel/debug/iommu
 };
-allow testinitrc_t self:ability {
+allow initrc_t self:ability {
+    nonroot
+    priority:253
+    mem_phys:2879389696-2880012287
+    mem_phys:539623424-539664383,599793664-599834623,629342208-629383167
+    io:0
+};
+allow initrc_t self:ability {
     pathspace
     mem_phys:0-281474976710655
+    able_create
+    able_priv
     spawn
+    setuid
+    setgid
+    child_newapp
+    rsrcdbmgr
     fork
     prot_exec
-    interrupt:144,180,200-201,211-212,215-216,219-220,44-45,132
+    interrupt:144,180,200-201,211-212,215-216,219-220,32,132,44-45
     io:0-1
     priority:0-255
     map_fixed
+    mem_lock
     public_channel
     channel_connect
     settypeid
     smmu/attach
     smmu/target
+    iofunc/exec
+    network/privport
+    network/rawsocket
+    network/reuseport
+    network/ipsec
+    network/admin
+    network/jailroot
     vfs/mount-blk
     spawn_setuid
     spawn_setgid
@@ -1392,18 +1501,24 @@ allow testinitrc_t self:ability {
     mem_lock
     network/admin
     network/jailroot
+    channel_connect:remoteproc_t,bpu_t,i2c_j6_t,stl_service_t,gpio_t,scmi_t,mailbox_t,io_sock_t,hb_mem_mgr_t,reset_t,watchdog_t,optee_t,reboot_ipc_t,bootloader_log_t,sversion_t,slogger2_t,devb_ufs_t,random_t,regmap_t,mqueue_t,pipe_t,boardinfo_t,devc_ser8250_dw_t,fusa_t,ramdisk_t,pinctrl_t,interrupt_t,initrc_t,hobot_vspi_t,devb_sdmmc_hobotj6x_t,bl31_log_t,ddr_version_t
 };
+allow initrc_t {
+    initrc_t
+    slogger2_t
+    devb_sdmmc_hobotj6x_t
+}:channel connect;
 
-allow testinitrc_t self:ability {
-    nonroot
-    mem_phys:0-281474976710655
-    interrupt:211-212,215-216,219-220
-    io:0,1
-    priority:0-253
-    iofunc/exec
-    vfs/mount-blk
-    channel_connect
-};
+#allow initrc_t self:ability {
+#    mem_phys:0-281474976710655
+#    mem_lock
+#    interrupt:211-212,215-216,219-220
+#    io:0
+#    priority:0-253
+#    iofunc/exec
+#    vfs/mount-blk
+#    channel_connect:slogger2_t,devb_ufs_t,random_t,regmap_t,mqueue_t,pipe_t,boardinfo_t,devc_ser8250_dw_t,fusa_t,ramdisk_t
+#};
 
 # === Rules for type wdtkick_t ============
 allow wdtkick_t self:ability {
@@ -1416,7 +1531,7 @@ allow wdtkick_t self:ability {
     channel_connect:slogger2_t,devb_ufs_t
 };
 allow wdtkick_t {
-    testinitrc_t
+    initrc_t
 	devb_sdmmc_hobotj6x_t
 }:channel connect;
 
@@ -1437,12 +1552,12 @@ allow gpio_t self:ability {
     priority:0-200
     map_fixed
     public_channel
-    channel_connect:i2c_j6_t,devb_ufs_t,slogger2_t,pinctrl_t
+    channel_connect:i2c_j6_t,devb_ufs_t,slogger2_t,pinctrl_t,ramdisk_t
     network/jailroot
 };
 allow gpio_t {
     ramdisk_t
-    testinitrc_t
+    initrc_t
 	devb_sdmmc_hobotj6x_t
     hb_powman_t
     slogger2_t
@@ -1453,11 +1568,25 @@ allow gpio_t {
 allow_attach pinctrl_t {
     /sys/kernel/debug/pinctrl
     /sys/kernel/debug/pinctrl@39ff5000-peri
-    /dev/pinctrl
     /sys/kernel/debug/pinctrl@370f3000-cam
-    /sys/kernel/debug/pinctrl@36090000-video
     /sys/kernel/debug/pinctrl@25009000-peri
+    /dev/pinctrl
     /sys/kernel/debug/pinctrl@24060000-cam
+    /sys/kernel/debug/pinctrl@36090000-video
+    # Add the ACTUAL libraries pinctrl needs:
+    /system/lib/libalog.so.1
+    /lib/libof.so.1
+    /lib/libmiscfs.so.1
+    /lib/libslog2.so.1
+    /lib/libqh.so.1
+    /lib/libc.so.6
+    /lib/libgcc_s.so.1
+    /usr/lib/libepoll.so.1
+    /lib/libregex.so.1
+    /lib/libsocket.so.4
+    /usr/lib/libeventfd.so.1
+    /usr/lib/libc++.so.2
+    /lib/libm.so.3
 };
 allow pinctrl_t self:ability {
     nonroot
@@ -1468,11 +1597,15 @@ allow pinctrl_t self:ability {
     map_fixed
     public_channel
     priority:0-253
-    channel_connect:devb_ufs_t,slogger2_t
+    channel_connect:devb_ufs_t,slogger2_t,initrc_t,ramdisk_t
+    # Add these abilities:
+    iofunc/read      # Read library files
+    mem_lock         # Lock library pages in memory
+    able_create      # Create abilities for dynamic loading
 };
 allow pinctrl_t {
     ramdisk_t
-    testinitrc_t
+    initrc_t
 	devb_sdmmc_hobotj6x_t
 }:channel connect;
 
@@ -1482,13 +1615,14 @@ allow_attach devc_pty_t {
     /dev/ptyp*
 };
 allow devc_pty_t self:ability {
+    nonroot
     pathspace
     rsrcdbmgr
     prot_exec
     map_fixed
     public_channel
     session
-    channel_connect:devb_ufs_t,testinitrc_t,devb_sdmmc_hobotj6x_t
+    channel_connect:devb_ufs_t,devb_sdmmc_hobotj6x_t,devc_pty_t,initrc_t
     priority
     settypeid:devc_pty_t
 };
@@ -1531,6 +1665,7 @@ allow_attach slogger2_t {
     /dev/console
 };
 allow slogger2_t self:ability {
+    nonroot
     pathspace
     prot_exec
     map_fixed
@@ -1538,7 +1673,7 @@ allow slogger2_t self:ability {
     channel_connect:random_t
     priority
     settypeid:slogger2_t
-    xprocess_query:0
+    xprocess_query:0,1001,325,6140,6020,6080,6090,326,109
 };
 derive_type slogger2_t run slogger2_t;
 
@@ -1558,7 +1693,7 @@ allow sversion_t self:ability {
     channel_connect:devb_ufs_t,slogger2_t
 };
 allow sversion_t {
-    testinitrc_t
+    initrc_t
 	devb_sdmmc_hobotj6x_t
 }:channel connect;
 
@@ -1611,7 +1746,7 @@ allow ddr_monitor_t self:ability {
 };
 
 allow ddr_monitor_t {
-    testinitrc_t
+    initrc_t
     slogger2_t
 	devb_sdmmc_hobotj6x_t
 }:channel connect;
@@ -1633,10 +1768,16 @@ allow_attach devb_sdmmc_hobotj6x_t {
     /app
     /usr/hobot
     /ota
+    /asw
+    /opt
+    /calib
+    /reserved
     /userdata
 	/dev/qtd-system
+    /dataset
 };
 allow devb_sdmmc_hobotj6x_t self:ability {
+    nonroot
     pathspace
     rsrcdbmgr
     mem_phys:0-281474976710655
@@ -1662,7 +1803,7 @@ allow ddr_version_t self:ability {
     public_channel
 };
 allow ddr_version_t {
-    testinitrc_t
+    initrc_t
     devb_sdmmc_hobotj6x_t
 }:channel connect;
 
@@ -1689,6 +1830,57 @@ allow hobot_litemmu_t {
     devb_sdmmc_hobotj6x_t
     slogger2_t
     hb_powman_t
+    io_sock_t
+}:channel connect;
+
+allow aos_esme_default_t self:ability {
+    nonroot
+    noinherit
+    mem_lock
+    mem_phys
+    pgrp
+    priority
+    prot_exec
+    iofunc/exec
+    network/jailroot
+    spawn
+    settypeid:aos_esme_default_t
+    signal
+    spawn_setgid
+    spawn_setuid
+    spawn_setgid
+    wait
+};
+
+allow aos_amp_default_t self:ability {
+    nonroot
+    noinherit
+    mem_lock
+    mem_phys
+    pgrp
+    priority
+    prot_exec
+    map_fixed
+    signal:41-46
+    iofunc/exec
+    network/jailroot
+    xprocess_query:0
+};
+
+allow aos_amp_default_t {
+    ramdisk_t
+    mailbox_t
+    rtc_t
+    devb_sdmmc_hobotj6x_t
+    boardinfo_t
+    hb_mem_mgr_t
+    remoteproc_t
+    bpu_t
+    camsys_t
+    slogger2_t
+    random_t
+    i2c_j6_t
+    gpio_t
     io_sock_t
 }:channel connect;
 
