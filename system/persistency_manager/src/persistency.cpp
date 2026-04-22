@@ -44,6 +44,9 @@
 using namespace ara::per;
 // PRQA S 2519 --
 
+namespace
+{
+
 // database and file access short names
 // PRQA S 2300 ++ # Intended to use as global variables for simplicity, as they are used across multiple functions in this file.
 // Placeholder file for ara::per bring-up; please refer to the note above.
@@ -63,7 +66,7 @@ const ara::core::String shortNameDB2("DB2_R_PORT");
 
 // PRQA S 2000, 2427 ++ # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
 // Placeholder file for ara::per bring-up; please refer to the note above.
-static int WriteToDatabase(const ara::core::String &database,
+int WriteToDatabase(const ara::core::String &database,
 					const ara::core::String &key,
 					const ara::core::String &value)
 // PRQA S 2000, 2427 --
@@ -130,7 +133,7 @@ static int WriteToDatabase(const ara::core::String &database,
 }
 // PRQA S 2000, 2427 ++ # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
 // Placeholder file for ara::per bring-up; please refer to the note above.
-static int UpdateSparePartNumber(const ara::core::String &database, const ara::core::String &sparePartNumber)
+int UpdateSparePartNumber(const ara::core::String &database, const ara::core::String &sparePartNumber)
 // PRQA S 2000, 2427 --
 {
 	ara::core::InstanceSpecifier instSpec(database);
@@ -164,7 +167,7 @@ static int UpdateSparePartNumber(const ara::core::String &database, const ara::c
 	return EXIT_SUCCESS;
 }
 
-static void WriteToFile(const ara::core::StringView shortName, const ara::core::StringView filename, const ara::core::StringView message, const ara::per::OpenMode mode) // PRQA S 2000 # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
+void WriteToFile(const ara::core::StringView shortName, const ara::core::StringView filename, const ara::core::StringView message, const ara::per::OpenMode mode) // PRQA S 2000 # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
 // Placeholder file for ara::per bring-up; please refer to the note above.
 {
 
@@ -217,7 +220,7 @@ static void WriteToFile(const ara::core::StringView shortName, const ara::core::
 }
 
 // PRQA S 4117 ++
-static bool ReadFromDatabase(const ara::core::StringView database, ara::core::StringView key)// PRQA S 2000 # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
+bool ReadFromDatabase(const ara::core::StringView database, ara::core::StringView key)// PRQA S 2000 # This function is remained in global scope for simplicity, as it is called from the Run() method of the PersistencyApp class.
 // Placeholder file for ara::per bring-up; please refer to the note above.
 {
 	bool successful(true);
@@ -249,6 +252,8 @@ static bool ReadFromDatabase(const ara::core::StringView database, ara::core::St
 	std::cout << " READ FROM DB ENDS" << std::endl;
 	return successful;
 }
+
+} // namespace
 
 namespace Executable
 {
