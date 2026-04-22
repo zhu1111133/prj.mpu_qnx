@@ -20,7 +20,8 @@ namespace {
 const std::map<uint8_t, std::tuple<uint32_t, uint16_t, uint16_t>> KeyList = {
     {0x01, std::make_tuple(TEE_TYPE_AES, 32, 256)}, // OTA Encryption key
     {0x02, std::make_tuple(TEE_TYPE_ECDSA_PUBLIC_KEY, 182, 256)}, // OTA signature verification key
-    {0x03, std::make_tuple(TEE_TYPE_RSA_PUBLIC_KEY, 460, 2048)}
+    {0x03, std::make_tuple(TEE_TYPE_RSA_PUBLIC_KEY, 460, 2048)},
+    {0x04, std::make_tuple(TEE_TYPE_STDATA, 2020, 2048)} // root cert
 };
 } // namespace
 
@@ -162,6 +163,138 @@ uint8_t KeyInjectHandle::InitKeyInjection(uint8_t* f_key_payload) {
     return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RESP_OK);
 }
 
+/**
+ * @brief Store root certificate and its encryption key into RPMB.
+ *
+ * @param f_key_payload  Pointer to the certificate data buffer.
+ * @param f_key_size     Size of the certificate data in bytes.
+ * @param key_file_name  Target RPMB path for the certificate file.
+ *
+ * @return uint8_t  E_rpmb_keyinject_ret_value encoded as uint8_t.
+ */
+uint8_t KeyInjectHandle::InjectRootCertIntoRPMB(
+    uint8_t*           f_key_payload,
+    uint16_t           f_key_size,
+    const std::string& key_file_name)
+{
+    std::cout << "Starting Inject root certificate" << std::endl;
+    if (!f_key_payload || f_key_size == 0) {
+        std::cout << "Invalid arguments" << std::endl;
+        return static_cast<uint8_t>(
+            E_rpmb_keyinject_ret_value::E_RESP_GENERAL_ERROR);
+    }
+    int64_t ret = HBST_STORE_ERR_GENERIC;
+    int64_t key_ser = -1;
+
+    key_ser = hb_st_key_add("secure-key", "encryptKeyForCert", "new 128 keytype=0xA0000010", strlen("new 128 keytype=0xA0000010"), -4);
+    if (key_ser < 0) {
+        std::cout << "hb_st_key_add failed: " << key_ser << std::endl;
+        return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RESP_AES_ENCRYPT_ERR);
+    }
+    
+    hb_key_meta_data* cert_meta = static_cast<hb_key_meta_data*>(malloc(sizeof(hb_key_meta_data) + f_key_size));
+    if (!cert_meta) {
+        std::cout << "malloc failed (cert_meta)" << std::endl;
+        hb_st_key_invalidate(key_ser);
+        hb_st_key_deinit();
+        return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RPMB_ERR_MALLOC);
+    }
+    memset(cert_meta, 0, sizeof(hb_key_meta_data) + f_key_size);
+
+    cert_meta->keydata_len = f_key_size;
+    cert_meta->keyid       = key_ser;
+    cert_meta->digest_len  = 32;
+    cert_meta->hash        = 1;
+    cert_meta->cipher      = 1;
+    cert_meta->store_mode  = SECURE_STORAGE_PRIVATE_RPMB;
+    memcpy(cert_meta->payload, f_key_payload, f_key_size);
+
+    ret = hb_st_file_store(key_file_name.c_str(), cert_meta, NULL);
+    free(cert_meta);
+    cert_meta = nullptr;
+
+    if (ret < 0) {
+        std::cout << "hb_st_file_store failed!" << std::endl;
+        hb_st_key_invalidate(key_ser);
+        hb_st_key_deinit();
+        return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RESP_GENERAL_ERROR);
+    }
+
+    //store key
+    char *payload_buf = static_cast<char*>(malloc(1024));
+	if (payload_buf == NULL) {
+		std::cout << "malloc fail (payload_buf)" << std::endl;
+		std::cout << "WARN: cert blob is in RPMB but encrypt key NOT stored, "
+		          << "must re-run InjectRootCertIntoRPMB before reboot, "
+		          << "otherwise next boot cert_verify will fail to decrypt"
+		          << std::endl;
+        hb_st_key_invalidate(key_ser);
+        hb_st_key_deinit();
+		return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RPMB_ERR_MALLOC);
+	}
+	int64_t payload_len = hb_st_skey_read(key_ser, payload_buf, 1024);
+    if (payload_len <= 0) {
+        std::cout << "hb_st_skey_read failed: " << payload_len << std::endl;
+        std::cout << "WARN: cert blob is in RPMB but encrypt key NOT stored, "
+                  << "must re-run InjectRootCertIntoRPMB before reboot, "
+                  << "otherwise next boot cert_verify will fail to decrypt"
+                  << std::endl;
+        free(payload_buf);
+        hb_st_key_invalidate(key_ser);
+        hb_st_key_deinit();
+        return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RESP_GENERAL_ERROR);
+    }
+
+	hb_key_meta_data* key_meta = (hb_key_meta_data*)malloc(sizeof(hb_key_meta_data) + payload_len);
+	if (!key_meta) {
+        std::cout << "malloc space failed (key_meta)" << std::endl;
+        std::cout << "WARN: cert blob is in RPMB but encrypt key NOT stored, "
+                  << "must re-run InjectRootCertIntoRPMB before reboot, "
+                  << "otherwise next boot cert_verify will fail to decrypt"
+                  << std::endl;
+		free(payload_buf);
+        hb_st_key_invalidate(key_ser);
+        hb_st_key_deinit();
+		return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RPMB_ERR_MALLOC);
+	}
+	memset(key_meta, 0, sizeof(hb_key_meta_data) + payload_len);
+
+	key_meta->version     = 0xbadbeef;
+	key_meta->key_src     = 0;
+	key_meta->export_type = 0;
+	key_meta->key_st_type = 0b00001;
+	key_meta->key_type    = TEE_TYPE_AES;
+	key_meta->keysize     = 128;
+	key_meta->keydata_len = (uint32_t)payload_len;
+	key_meta->digest_len  = 0;
+	key_meta->store_mode  = SECURE_STORAGE_PRIVATE_RPMB;
+	memcpy(key_meta->payload, (unsigned char *)payload_buf, payload_len);
+    
+    free(payload_buf);  
+    payload_buf = nullptr;
+	
+    ret = hb_st_key_store("/storage/secure/encryptKeyForCert", key_meta);
+	free(key_meta);
+    key_meta = nullptr;
+
+    // clean up
+    hb_st_key_invalidate(key_ser);
+    hb_st_key_deinit();
+    
+    if (ret != HBST_OK) {
+        std::cout << "hb_st_key_store failed: " << ret << std::endl;
+        std::cout << "WARN: cert blob is in RPMB but encrypt key NOT stored, "
+                  << "must re-run InjectRootCertIntoRPMB before reboot, "
+                  << "otherwise next boot cert_verify will fail to decrypt"
+                  << std::endl;
+        return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RESP_GENERAL_ERROR);
+    }
+
+    E_rpmb_keyinject_ret_value  retVal = InjectKeyResult(ret);
+    std::cout << " InjectRootCertIntoRPMB  retVal is " << static_cast<int>(retVal) << std::endl;
+    return static_cast<uint8_t>(retVal);
+}
+
 // Inject key into RPMB secure storage
 uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_size) {
     std::cout << "keypayload length is " << key_len << std::endl;
@@ -181,15 +314,20 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
         return static_cast<uint8_t>(E_rpmb_keyinject_ret_value::E_RPMB_ERR_MALLOC);
     }
     static_cast<void>(memset(key_meta_data, 0, sizeof(hb_key_meta_data) + static_cast<std::size_t>(f_key_size))); //PRQA S 5017 # memset required to reinitialize the buffer to zero
-    key_meta_data->version     = 0xbadbeef;
-    key_meta_data->key_src     = 0;
-    key_meta_data->export_type = 0;
-    key_meta_data->key_st_type = 0; // plaintext key
-    key_meta_data->key_type    = std::get<0>(KeyList.at(keyid));
-    key_meta_data->keysize     = std::get<2>(KeyList.at(keyid));
-    key_meta_data->keydata_len = f_key_size;
-    key_meta_data->digest_len  = 0;
-    static_cast<void>(memcpy(&(key_meta_data->payload[E_CONST_VALUE_ZERO]), f_key_payload, static_cast<std::size_t>(f_key_size))); // PRQA S 2849, 5017, 2869, 4884 # pointer is validated non-null above; memcpy required for raw memory copy. Payload size is dynamically assigned
+    if ( keyid == 0x04 ){
+        return InjectRootCertIntoRPMB(f_key_payload, f_key_size, key_file_name);
+    }
+    
+    else {
+        key_meta_data->version     = 0xbadbeef;
+        key_meta_data->key_src     = 0;
+        key_meta_data->export_type = 0;
+        key_meta_data->key_st_type = 0; // plaintext key
+        key_meta_data->key_type    = std::get<0>(KeyList.at(keyid));
+        key_meta_data->keysize     = std::get<2>(KeyList.at(keyid));
+        key_meta_data->keydata_len = f_key_size;
+        key_meta_data->digest_len  = 0;
+        static_cast<void>(memcpy(&(key_meta_data->payload[E_CONST_VALUE_ZERO]), f_key_payload, static_cast<std::size_t>(f_key_size))); // PRQA S 2849, 5017, 2869, 4884 # pointer is validated non-null above; memcpy required for raw memory copy. Payload size is dynamically assigned
 
     const int64_t key_ser = hb_st_key_import(nullptr, key_meta_data);
     free(key_meta_data); // PRQA S 5259, 5225 # dynamic memory allocation allowed in QNX. Freeing allocated memory
@@ -235,6 +373,7 @@ uint8_t KeyInjectHandle::InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_ke
     retVal = InjectKeyResult(hb_res);
     std::cout << " InjectKeyIntoRPMB retVal is " << static_cast<uint8_t>(retVal) << std::endl;
     return static_cast<uint8_t>(retVal);
+    }
 }
 
 // Main entry for key injection subfunction 01

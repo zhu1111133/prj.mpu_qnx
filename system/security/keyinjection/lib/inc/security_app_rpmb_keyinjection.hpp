@@ -2,6 +2,7 @@
 #define SECURITY_APP_RPMB_KEYINJECTION_HPP_
 
 #include <cstdint>
+#include <string>
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -61,6 +62,9 @@ class KeyInjectHandle {
 
     // Inject the key into RPMB with the given payload and size
     uint8_t InjectKeyIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_size);
+
+    // Inject the cert into RPMB with the given payload and size
+    uint8_t InjectRootCertIntoRPMB(uint8_t* f_key_payload, uint16_t f_key_size, const std::string& key_file_name);
 
     // Subfunction 01 for key injection 
     uint8_t security_app_subfunc01(uint8_t* f_key_payload);
