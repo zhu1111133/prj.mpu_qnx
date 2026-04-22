@@ -1,7 +1,0 @@
-JOB_NAME=graphics_freetype_be-800
-BUILD_NUMBER=17
-GIT_URL=git@gitlab.rim.net:qnx/products/graphics/freetype.git
-GIT_BRANCH=origin/qnx-master
-GIT_COMMIT=97ad9f834868b35d57d29fcdf3c05bf53042836c
-CODE_LOCATION=git@gitlab.rim.net:qnx/products/graphics/freetype.git
-CODE_REVISION=97ad9f834868b35d57d29fcdf3c05bf53042836c

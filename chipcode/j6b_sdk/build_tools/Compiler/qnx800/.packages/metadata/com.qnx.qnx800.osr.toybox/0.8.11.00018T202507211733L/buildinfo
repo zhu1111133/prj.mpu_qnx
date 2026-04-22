@@ -1,6 +1,0 @@
-JOB_NAME=OSR-toybox-git_br-qnx-sdp8-master_be-800
-BUILD_NUMBER=18
-CODE LOCATION=git@gitlab.rim.net:qnx/osr/toybox.git
-
-CODE REVISION=077c919efe85fde27391c365edc7f1fb50932ea9
-

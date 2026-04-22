@@ -1,6 +1,0 @@
-AssetDescriptor.json
-target/qnx/x86_64/lib/libslog2.a
-target/qnx/aarch64le/lib/libslog2.a
-target/qnx/x86_64/lib/libslog2-extra.a
-target/qnx/aarch64le/lib/libslog2-extra.a
-META-INF/buildinfo

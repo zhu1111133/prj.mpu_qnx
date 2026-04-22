@@ -1,7 +1,0 @@
-JOB_NAME=tools_llvm-libcxx_be-800
-BUILD_NUMBER=1305
-GIT_URL=git@gitlab.rim.net:qnx/products/tools/llvm.git
-GIT_BRANCH=origin/qnx/800/libcxx
-GIT_COMMIT=6c86611f2ade4e2db2e9c5b59c0c45bdac4c723a
-CODE_LOCATION=git@gitlab.rim.net:qnx/products/tools/llvm.git
-CODE_REVISION=6c86611f2ade4e2db2e9c5b59c0c45bdac4c723a
