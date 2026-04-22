@@ -28,6 +28,7 @@
 #include <ostream>
 #include "serviceconditiontypes.hpp"
 #include <algorithm> // for find_if
+#include "otaclient_cmdline.hpp"
 
 // PRQA S 2442, 5003, 4117, 2427, 4018 EOF 
 // 2442 # Lambda return type deduction enables efficient logging chaining
@@ -194,11 +195,13 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
 
-        // coco begin validated: stub getSecureBootMode returns 0; non-zero secure boot path unreachable in UT.
-        const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
-        if(SecureBootMode == 0U)
-        {
-            Log_Warn(m_paraRef.log) << "Device is in non-secure boot mode, skip signature verify and return success.";
+        auto secureboot_result = ota_is_secureboot();
+        if (secureboot_result.is_secureboot == false) {
+            if (secureboot_result.error != CmdlineParseError::Success) {
+                Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", skip signature verify and return success";
+            } else {
+                Log_Warn(m_paraRef.log) << "Secure boot disabled, skip signature verify and return success";
+            }
             RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
             Vector<UInt8> data{riddd02SigVerify.getPayload()};
             operationOutput.responseData.assign(data.begin(), data.end());
@@ -207,7 +210,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             Log_Trace(m_paraRef.log) << toString(data);
             break;
         } else {
-            Log_Info(m_paraRef.log) << "Device is in secure boot mode, start signature verify.";
+            Log_Info(m_paraRef.log) << "Secure boot enabled, start signature verify";
             // Temporary solution, since we don't have verify function ready, we will return success, and will update later once we have the function ready.
             RID_DD02_SecuritySignatureVerifyStartAck riddd02SigVerify{RID_DD02_SecuritySignatureVerifyStartAck::IndicatesType::Successful};
             Vector<UInt8> data{riddd02SigVerify.getPayload()};
@@ -217,12 +220,12 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             Log_Trace(m_paraRef.log) << toString(data);
             break;
         }
-        // coco end
     }
     case RID_VERSION_INSTALLATION: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
         Log_Info(m_paraRef.log) << "Start() Install";
+
         const swupdate::com::UpgradeResultType currentUpgradeResult = m_paraRef.dataMgr->getUpgradeResult();
         const Bool awaitingNotify = OtaPersistence::getNeedNotifyResultFlag(m_paraRef.persistence, false);
         // coco begin validated: Suppressing coverage for blockPartitionSwitch branch. This path depends on the persistent storage state (OtaPersistence), which is difficult to mock in the current unit test environment. It is a configuration-dependent feature.
@@ -238,16 +241,19 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         }
         
         // coco begin validated: stub getSecureBootMode returns 0; secure boot install path and nested security-verify failure branch unreachable in UT.
-        const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
-        if(SecureBootMode == 0U)
-        {
-            Log_Warn(m_paraRef.log) << "Device is in non-secure boot mode, skip signature verify.";
+        auto secureboot_result = ota_is_secureboot();
+        if (secureboot_result.is_secureboot == false) {
+            if (secureboot_result.error != CmdlineParseError::Success) {
+                Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", skip signature verify.";
+            } else {
+                Log_Warn(m_paraRef.log) << "Secure boot disabled, skip signature verify.";
+            }
             auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
             Vector<UInt8> data{diagVersionInstallationAck.getPayload()};
             operationOutput.responseData.assign(data.begin(), data.end());
             Log_Trace(m_paraRef.log) << toString(data);
         } else {
-            Log_Warn(m_paraRef.log) << "Device is in secure boot mode, start security verify.";
+            Log_Warn(m_paraRef.log) << "Secure boot enabled, start security verify.";
             auto diagSecurityVerifyAck = m_providerPtr->diagSecurityVerify().get(); /*PRQA S 0469 ++ */
             if (diagSecurityVerifyAck.getIndicates() == static_cast<UInt8>(SecurityVerifyStartAck::IndicatesType::Successful)) {
     
@@ -265,9 +271,6 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
                 Log_Trace(m_paraRef.log) << toString(data);
             }
         }
-
-        // coco end
-
         promise.set_value(operationOutput);
         Log_Warn(m_paraRef.log) << "Start() Software Install end";
         break;
@@ -298,7 +301,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     default: {
         // should not reach here, but give print and NRC
         Log_Error(m_paraRef.log) << "Unhandled RID 0x" << std::hex << routineId;
-        promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kServiceNotSupported));
+        promise.SetError(MakeNrcError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
         break;
     }
     // coco end
@@ -308,6 +311,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 }
 
 ara::core::Future<ara::diag::GenericRoutine::OperationOutput>
+// coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release.
 DiagDownloadRid::RequestResults(std::uint16_t routineId, ara::core::Span<const std::uint8_t> requestData, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler)
 {
     Log_Debug(m_paraRef.log) << "RequestResults() rid is " << routineId;

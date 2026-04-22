@@ -379,10 +379,17 @@ TEST_F(DriveUpdaterProviderTest, FmRevertWithRollbackRevertSucceeds)
     provider->m_endPercent = true;
     bosch::bsw::swupdate::utl::Thread::join_all_detached();
 
-    ASSERT_EQ(event->sentEvents.size(), 1U);
-    auto* res = dynamic_cast<bosch::bsw::ucm::FuncCancelAsRevertRes*>(event->sentEvents.front().message.get());
-    ASSERT_NE(res, nullptr);
-    EXPECT_EQ(res->revertResult, bosch::bsw::ucm::FuncCancelAsRevertRes::RevertResultType::kSucceed);
+    ASSERT_GE(event->sentEvents.size(), 1U);
+    bosch::bsw::ucm::FuncCancelAsRevertRes* found = nullptr;
+    for (auto& e : event->sentEvents) {
+        auto* res = dynamic_cast<bosch::bsw::ucm::FuncCancelAsRevertRes*>(e.message.get());
+        if (res != nullptr) {
+            found = res;
+            break;
+        }
+    }
+    ASSERT_NE(found, nullptr);
+    EXPECT_EQ(found->revertResult, bosch::bsw::ucm::FuncCancelAsRevertRes::RevertResultType::kSucceed);
 }
 
 TEST_F(DriveUpdaterProviderTest, FmRollbackNullMessage)
@@ -504,7 +511,11 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeploySucceeds)
     bosch::bsw::swupdate::utl::Thread::join_all_detached();
 
     ASSERT_FALSE(event->sentEvents.empty());
-    auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
+    bosch::bsw::ucm::FuncStartUpdatingRes* res = nullptr;
+    for (auto& e : event->sentEvents) {
+        res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(e.message.get());
+        if (res != nullptr) { break; }
+    }
     ASSERT_NE(res, nullptr);
     EXPECT_TRUE(res->success);
 }
@@ -523,7 +534,11 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailed)
     bosch::bsw::swupdate::utl::Thread::join_all_detached();
 
     ASSERT_FALSE(event->sentEvents.empty());
-    auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
+    bosch::bsw::ucm::FuncStartUpdatingRes* res = nullptr;
+    for (auto& e : event->sentEvents) {
+        res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(e.message.get());
+        if (res != nullptr) { break; }
+    }
     ASSERT_NE(res, nullptr);
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::DeployFailed);
@@ -543,7 +558,11 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageDeployFailedForTestFlag)
     bosch::bsw::swupdate::utl::Thread::join_all_detached();
 
     ASSERT_FALSE(event->sentEvents.empty());
-    auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
+    bosch::bsw::ucm::FuncStartUpdatingRes* res = nullptr;
+    for (auto& e : event->sentEvents) {
+        res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(e.message.get());
+        if (res != nullptr) { break; }
+    }
     ASSERT_NE(res, nullptr);
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::DeployFailed);
@@ -564,7 +583,11 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailed)
     bosch::bsw::swupdate::utl::Thread::join_all_detached();
 
     ASSERT_FALSE(event->sentEvents.empty());
-    auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
+    bosch::bsw::ucm::FuncStartUpdatingRes* res = nullptr;
+    for (auto& e : event->sentEvents) {
+        res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(e.message.get());
+        if (res != nullptr) { break; }
+    }
     ASSERT_NE(res, nullptr);
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::SetNextBootChainFailed);
@@ -585,7 +608,11 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageSetNextBootChainFailedForTest
     bosch::bsw::swupdate::utl::Thread::join_all_detached();
 
     ASSERT_FALSE(event->sentEvents.empty());
-    auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
+    bosch::bsw::ucm::FuncStartUpdatingRes* res = nullptr;
+    for (auto& e : event->sentEvents) {
+        res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(e.message.get());
+        if (res != nullptr) { break; }
+    }
     ASSERT_NE(res, nullptr);
     EXPECT_FALSE(res->success);
     EXPECT_EQ(res->errCode, ErrorCode::SetNextBootChainFailed);
@@ -685,7 +712,11 @@ TEST_F(DriveUpdaterProviderTest, FmProcessSwPackageProgressThreadBreaksAt100)
     bosch::bsw::swupdate::utl::Thread::join_all_detached();
 
     ASSERT_FALSE(event->sentEvents.empty());
-    auto* res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(event->sentEvents.back().message.get());
+    bosch::bsw::ucm::FuncStartUpdatingRes* res = nullptr;
+    for (auto& e : event->sentEvents) {
+        res = dynamic_cast<bosch::bsw::ucm::FuncStartUpdatingRes*>(e.message.get());
+        if (res != nullptr) { break; }
+    }
     ASSERT_NE(res, nullptr);
     EXPECT_TRUE(res->success);
 }

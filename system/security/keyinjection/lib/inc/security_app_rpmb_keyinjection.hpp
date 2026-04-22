@@ -1,5 +1,5 @@
-#ifndef __SECURITY_APP_RPMB_KEYINJECTION_HPP__
-#define __SECURITY_APP_RPMB_KEYINJECTION_HPP__
+#ifndef SECURITY_APP_RPMB_KEYINJECTION_HPP_
+#define SECURITY_APP_RPMB_KEYINJECTION_HPP_
 
 #include <cstdint>
 #ifdef __cplusplus
@@ -48,6 +48,7 @@ class KeyInjectHandle {
         E_RESP_AES_ENCRYPT_ERR = 0x17   // AES key encryption with KEK error
     };
 
+    const uint8_t E_CONST_VALUE_ZERO {0x00}; // Constant for zero value
     uint8_t g_respRPMB; // Last response code
     uint16_t key_len;                      // Length of the key
     uint8_t keyid;                         // Key identifier
@@ -68,10 +69,10 @@ class KeyInjectHandle {
     void security_app_injection(uint8_t* f_key_payload);
 
     // Subfunction 03 for key injection 
-    uint8_t security_app_subfunc03();
+    uint8_t security_app_subfunc03() const;
 
-    void ipc_send_keyinject(const uint8_t* data, int len, ipcfhal_chan_t* channel);
+    void ipc_send_keyinject(const uint8_t* data, uint32_t len, ipcfhal_chan_t* channel);
 };
 
 } // namespace security_app
-#endif // __SECURITY_APP_RPMB_KEYINJECTION_HPP__
+#endif // SECURITY_APP_RPMB_KEYINJECTION_HPP_

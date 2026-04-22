@@ -1,0 +1,362 @@
+diff --git a/chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts/hobot-j6x-firewall-config.dtsi b/chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts/hobot-j6x-firewall-config.dtsi
+index 57285f15c3..a57af72a93 100644
+--- a/chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts/hobot-j6x-firewall-config.dtsi
++++ b/chipcode/j6b_sdk/hbbin/boot/j6b/bl31-dts/hobot-j6x-firewall-config.dtsi
+@@ -93,7 +93,7 @@
+ 			/* J6B MPC4_1BB_B2 */
+ 			/* 0xAEA0_0000 ~ 0xC000_0000 */
+ 			bpu_1BB_B2_disable_region1@AEA00017 {
+-					reg = <0x0 0xAEA00000 0x0 0x21E00000>;
++					reg = <0x0 0xAEA00000 0x0 0x1FE00000>;
+ 					security_cfg = <0x0>;
+ 					/* disable bpu masters */
+ 					read-disable-ids = <0x0 0x1>;
+@@ -121,7 +121,7 @@
+ 			/* J6B MPC4_2B_B1 */
+ 			/* 0xAEA0_0000 ~ 0x2_8000_0000 */
+ 			bpu_2B_B1_disable_region1@AEA00004 {
+-					reg = <0x0 0xAEA00000 0x1 0xF1E00000>;
++					reg = <0x0 0xAEA00000 0x1 0xEFE00000>;
+ 					security_cfg = <0x0>;
+ 					/* disable bpu masters */
+ 					read-disable-ids = <0x0 0x1>;
+@@ -149,7 +149,7 @@
+ 			/* J6B MPC4_2BB_B2 */
+ 			/* 0xAEA0_0000 ~ 0x2_8000_0000 */
+ 			bpu_2BB_B2_disable_region1@AEA00014 {
+-					reg = <0x0 0xAEA00000 0x1 0xF1E00000>;
++					reg = <0x0 0xAEA00000 0x1 0xEFE00000>;
+ 					security_cfg = <0x0>;
+ 					/* disable bpu masters */
+ 					read-disable-ids = <0x0 0x1>;
+diff --git a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-1b-b0-release.dts b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-1b-b0-release.dts
+index 0c7ed55b13..edefe5bcb3 100644
+--- a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-1b-b0-release.dts
++++ b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-1b-b0-release.dts
+@@ -26,13 +26,13 @@
+ 
+ 		ion_carveout: ion_carveout@800000000 {
+ 			compatible = "ion-carveout";
+-			reg = <0x0 0xD2000000 0x0 0x0E000000>;
++			reg = <0x0 0xD4800000 0x0 0x0B800000>;
+ 			status = "okay";
+ 		};
+ 
+ 		ion_cma: ion_cma@C80000000 {
+ 			compatible = "ion-cma";
+-			reg = <0x0 0xD0800000 0x0 0x01800000>;
++			reg = <0x0 0xCE800000 0x0 0x06000000>;
+ 			status = "okay";
+ 		};
+ 	};
+diff --git a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-1b-b0.dts b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-1b-b0.dts
+index 20a82c433f..dd37f68240 100644
+--- a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-1b-b0.dts
++++ b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-1b-b0.dts
+@@ -26,13 +26,13 @@
+ 
+ 		ion_carveout: ion_carveout@800000000 {
+ 			compatible = "ion-carveout";
+-			reg = <0x0 0xD2000000 0x0 0x0E000000>;
++			reg = <0x0 0xD4800000 0x0 0x0B800000>;
+ 			status = "okay";
+ 		};
+ 
+ 		ion_cma: ion_cma@C80000000 {
+ 			compatible = "ion-cma";
+-			reg = <0x0 0xD0800000 0x0 0x01800000>;
++			reg = <0x0 0xCE800000 0x0 0x06000000>;
+ 			status = "okay";
+ 		};
+ 	};
+diff --git a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-1b-b2-release.dts b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-1b-b2-release.dts
+index fabed5f175..ffc26d84b0 100644
+--- a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-1b-b2-release.dts
++++ b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-1b-b2-release.dts
+@@ -26,13 +26,13 @@
+ 
+ 		ion_carveout: ion_carveout@800000000 {
+ 			compatible = "ion-carveout";
+-			reg = <0x0 0xD2000000 0x0 0x0E000000>;
++			reg = <0x0 0xD4800000 0x0 0x0B800000>;
+ 			status = "okay";
+ 		};
+ 
+ 		ion_cma: ion_cma@C80000000 {
+ 			compatible = "ion-cma";
+-			reg = <0x0 0xD0800000 0x0 0x01800000>;
++			reg = <0x0 0xCE800000 0x0 0x06000000>;
+ 			status = "okay";
+ 		};
+ 	};
+diff --git a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-1b-b2.dts b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-1b-b2.dts
+index 2926126651..b01b818747 100644
+--- a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-1b-b2.dts
++++ b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-1b-b2.dts
+@@ -26,13 +26,13 @@
+ 
+ 		ion_carveout: ion_carveout@800000000 {
+ 			compatible = "ion-carveout";
+-			reg = <0x0 0xD2000000 0x0 0x0E000000>;
++			reg = <0x0 0xD4800000 0x0 0x0B800000>;
+ 			status = "okay";
+ 		};
+ 
+ 		ion_cma: ion_cma@C80000000 {
+ 			compatible = "ion-cma";
+-			reg = <0x0 0xD0800000 0x0 0x01800000>;
++			reg = <0x0 0xCE800000 0x0 0x06000000>;
+ 			status = "okay";
+ 		};
+ 	};
+diff --git a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b0-release.dts b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b0-release.dts
+index d340ba37fc..92e5fd5ddc 100644
+--- a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b0-release.dts
++++ b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b0-release.dts
+@@ -27,13 +27,13 @@
+ 
+ 		ion_carveout: ion_carveout@800000000 {
+ 			compatible = "ion-carveout";
+-			reg = <0x0 0xD2000000 0x0 0x0E000000>;
++			reg = <0x0 0xD4800000 0x0 0x0B800000>;
+ 			status = "okay";
+ 		};
+ 
+ 		ion_cma: ion_cma@C80000000 {
+ 			compatible = "ion-cma";
+-			reg = <0x0 0xD0800000 0x0 0x01800000>;
++			reg = <0x0 0xCE800000 0x0 0x06000000>;
+ 			status = "okay";
+ 		};
+ 	};
+diff --git a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b0.dts b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b0.dts
+index b01c24c2b0..79732a52db 100644
+--- a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b0.dts
++++ b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b0.dts
+@@ -27,13 +27,13 @@
+ 
+ 		ion_carveout: ion_carveout@800000000 {
+ 			compatible = "ion-carveout";
+-			reg = <0x0 0xD2000000 0x0 0x0E000000>;
++			reg = <0x0 0xD4800000 0x0 0x0B800000>;
+ 			status = "okay";
+ 		};
+ 
+ 		ion_cma: ion_cma@C80000000 {
+ 			compatible = "ion-cma";
+-			reg = <0x0 0xD0800000 0x0 0x01800000>;
++			reg = <0x0 0xCE800000 0x0 0x06000000>;
+ 			status = "okay";
+ 		};
+ 	};
+diff --git a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b1-release.dts b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b1-release.dts
+index 8245fafb9e..963b8def94 100644
+--- a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b1-release.dts
++++ b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b1-release.dts
+@@ -27,13 +27,13 @@
+ 
+ 		ion_carveout: ion_carveout@800000000 {
+ 			compatible = "ion-carveout";
+-			reg = <0x2 0xA2000000 0x0 0x0E000000>;
++			reg = <0x2 0xA4800000 0x0 0x0B800000>;
+ 			status = "okay";
+ 		};
+ 
+ 		ion_cma: ion_cma@C80000000 {
+ 			compatible = "ion-cma";
+-			reg = <0x2 0xA0800000 0x0 0x01800000>;
++			reg = <0x2 0x9E800000 0x0 0x06000000>;
+ 			status = "okay";
+ 		};
+ 	};
+@@ -46,21 +46,21 @@
+ &litemmu_cpe0 {
+ 	reg_cfg = <0x10>, <0x11>, <0x12>, <0x13>,    //cfg0-3
+ 				<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+-				<0x18>, <0x19>, <0x2A>, <0x1B>,    //cfg8-11
++				<0x18>, <0x29>, <0x2A>, <0x1B>,    //cfg8-11
+ 				<0x2C>, <0x1D>, <0x1E>, <0x1F>;    //cfg12-15
+ };
+ 
+ &litemmu_vdsp_idma {
+ 	reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
+ 				<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+-				<0x18>, <0x19>, <0x2A>, <0xB>,    //cfg8-11
++				<0x18>, <0x29>, <0x2A>, <0xB>,    //cfg8-11
+ 				<0x2C>, <0x1D>, <0x1E>, <0xF>;    //cfg12-15
+ };
+ 
+ &litemmu_vdsp_core {
+ 	reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
+ 				<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+-				<0x18>, <0x19>, <0x2A>, <0xB>,    //cfg8-11
++				<0x18>, <0x29>, <0x2A>, <0xB>,    //cfg8-11
+ 				<0x2C>, <0x1D>, <0x1E>, <0xF>;    //cfg12-15
+ };
+ 
+diff --git a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b1.dts b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b1.dts
+index 390743ef84..ca2abd63e7 100644
+--- a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b1.dts
++++ b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b1.dts
+@@ -27,13 +27,13 @@
+ 
+ 		ion_carveout: ion_carveout@800000000 {
+ 			compatible = "ion-carveout";
+-			reg = <0x2 0xA2000000 0x0 0x0E000000>;
++			reg = <0x2 0xA4800000 0x0 0x0B800000>;
+ 			status = "okay";
+ 		};
+ 
+ 		ion_cma: ion_cma@C80000000 {
+ 			compatible = "ion-cma";
+-			reg = <0x2 0xA0800000 0x0 0x01800000>;
++			reg = <0x2 0x9E800000 0x0 0x06000000>;
+ 			status = "okay";
+ 		};
+ 	};
+@@ -46,21 +46,21 @@
+ &litemmu_cpe0 {
+ 	reg_cfg = <0x10>, <0x11>, <0x12>, <0x13>,    //cfg0-3
+ 				<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+-				<0x18>, <0x19>, <0x2A>, <0x1B>,    //cfg8-11
++				<0x18>, <0x29>, <0x2A>, <0x1B>,    //cfg8-11
+ 				<0x2C>, <0x1D>, <0x1E>, <0x1F>;    //cfg12-15
+ };
+ 
+ &litemmu_vdsp_idma {
+ 	reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
+ 				<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+-				<0x18>, <0x19>, <0x2A>, <0xB>,    //cfg8-11
++				<0x18>, <0x29>, <0x2A>, <0xB>,    //cfg8-11
+ 				<0x2C>, <0x1D>, <0x1E>, <0xF>;    //cfg12-15
+ };
+ 
+ &litemmu_vdsp_core {
+ 	reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
+ 				<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+-				<0x18>, <0x19>, <0x2A>, <0xB>,    //cfg8-11
++				<0x18>, <0x29>, <0x2A>, <0xB>,    //cfg8-11
+ 				<0x2C>, <0x1D>, <0x1E>, <0xF>;    //cfg12-15
+ };
+ 
+diff --git a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b2-release.dts b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b2-release.dts
+index c8ee29729c..7cc63ccc61 100644
+--- a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b2-release.dts
++++ b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b2-release.dts
+@@ -27,13 +27,13 @@
+ 
+ 		ion_carveout: ion_carveout@800000000 {
+ 			compatible = "ion-carveout";
+-			reg = <0x2 0xA2000000 0x0 0x0E000000>;
++			reg = <0x2 0xA4800000 0x0 0x0B800000>;
+ 			status = "okay";
+ 		};
+ 
+ 		ion_cma: ion_cma@C80000000 {
+ 			compatible = "ion-cma";
+-			reg = <0x2 0xA0800000 0x0 0x01800000>;
++			reg = <0x2 0x9E800000 0x0 0x06000000>;
+ 			status = "okay";
+ 		};
+ 	};
+@@ -46,21 +46,21 @@
+ &litemmu_cpe0 {
+ 	reg_cfg = <0x10>, <0x11>, <0x12>, <0x13>,    //cfg0-3
+ 				<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+-				<0x18>, <0x19>, <0x2A>, <0x1B>,    //cfg8-11
++				<0x18>, <0x29>, <0x2A>, <0x1B>,    //cfg8-11
+ 				<0x2C>, <0x1D>, <0x1E>, <0x1F>;    //cfg12-15
+ };
+ 
+ &litemmu_vdsp_idma {
+ 	reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
+ 				<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+-				<0x18>, <0x19>, <0x2A>, <0xB>,    //cfg8-11
++				<0x18>, <0x29>, <0x2A>, <0xB>,    //cfg8-11
+ 				<0x2C>, <0x1D>, <0x1E>, <0xF>;    //cfg12-15
+ };
+ 
+ &litemmu_vdsp_core {
+ 	reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
+ 				<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+-				<0x18>, <0x19>, <0x2A>, <0xB>,    //cfg8-11
++				<0x18>, <0x29>, <0x2A>, <0xB>,    //cfg8-11
+ 				<0x2C>, <0x1D>, <0x1E>, <0xF>;    //cfg12-15
+ };
+ 
+diff --git a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b2.dts b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b2.dts
+index 182c89668c..ace7c37c00 100644
+--- a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b2.dts
++++ b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-mpc4-2b-b2.dts
+@@ -27,13 +27,13 @@
+ 
+ 		ion_carveout: ion_carveout@800000000 {
+ 			compatible = "ion-carveout";
+-			reg = <0x2 0xA2000000 0x0 0x0E000000>;
++			reg = <0x2 0xA4800000 0x0 0x0B800000>;
+ 			status = "okay";
+ 		};
+ 
+ 		ion_cma: ion_cma@C80000000 {
+ 			compatible = "ion-cma";
+-			reg = <0x2 0xA0800000 0x0 0x01800000>;
++			reg = <0x2 0x9E800000 0x0 0x06000000>;
+ 			status = "okay";
+ 		};
+ 	};
+@@ -46,21 +46,21 @@
+ &litemmu_cpe0 {
+ 	reg_cfg = <0x10>, <0x11>, <0x12>, <0x13>,    //cfg0-3
+ 				<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+-				<0x18>, <0x19>, <0x2A>, <0x1B>,    //cfg8-11
++				<0x18>, <0x29>, <0x2A>, <0x1B>,    //cfg8-11
+ 				<0x2C>, <0x1D>, <0x1E>, <0x1F>;    //cfg12-15
+ };
+ 
+ &litemmu_vdsp_idma {
+ 	reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
+ 				<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+-				<0x18>, <0x19>, <0x2A>, <0xB>,    //cfg8-11
++				<0x18>, <0x29>, <0x2A>, <0xB>,    //cfg8-11
+ 				<0x2C>, <0x1D>, <0x1E>, <0xF>;    //cfg12-15
+ };
+ 
+ &litemmu_vdsp_core {
+ 	reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
+ 				<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+-				<0x18>, <0x19>, <0x2A>, <0xB>,    //cfg8-11
++				<0x18>, <0x29>, <0x2A>, <0xB>,    //cfg8-11
+ 				<0x2C>, <0x1D>, <0x1E>, <0xF>;    //cfg12-15
+ };
+ 
+diff --git a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-soc.dtsi b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-soc.dtsi
+index c9e14182c8..4002910876 100755
+--- a/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-soc.dtsi
++++ b/chipcode/j6b_sdk/hbbin/qnxdts/hobot-j6b-soc.dtsi
+@@ -561,7 +561,7 @@
+ 			reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
+ 					<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+ 					<0x18>, <0x19>, <0x1A>, <0xB>,    //cfg8-11
+-					<0x1C>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
++					<0xC>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
+ 			module-id = <337>;
+ 			hw-id = <0>;
+ 			//stl-name="litemmu-vdsp-core";
+@@ -577,7 +577,7 @@
+ 			reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
+ 					<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+ 					<0x18>, <0x19>, <0x1A>, <0xB>,    //cfg8-11
+-					<0x1C>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
++					<0xC>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
+ 			module-id = <917>;
+ 			hw-id = <1>;
+ 			//stl-name="litemmu-vdsp-idma";
+@@ -593,7 +593,7 @@
+ 			reg_cfg = <0x10>, <0x11>, <0x12>, <0x13>,    //cfg0-3
+ 					<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
+ 					<0x18>, <0x19>, <0x1A>, <0x1B>,    //cfg8-11
+-					<0x1C>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
++					<0xC>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
+ 			module-id = <918>;
+ 			hw-id = <2>;
+ 			//stl-name="litemmu-cpe0";

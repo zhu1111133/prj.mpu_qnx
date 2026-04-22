@@ -25,6 +25,7 @@
 #include "message_diag.hpp"
 #include "typeconvert.hpp"
 #include "otaclientpath.hpp"
+#include "otaclient_cmdline.hpp"
 
 /* PRQA S 2442,5003 EOF */
 
@@ -33,10 +34,11 @@ namespace
 inline std::string toString(const bosch::bsw::otaclient::UDS_38_RequestingtoTransferFile& requestingtoTransferFile)
 {
     std::ostringstream out;
+    const std::string safeFilePath(requestingtoTransferFile.filePath.begin(), requestingtoTransferFile.filePath.end());
     out << "requestingtoTransferFile= ";
     //std::ios::fmtflags ostFlag(out.flags());
     out << "workmode: " << std::hex << static_cast<bosch::bsw::UInt32>(requestingtoTransferFile.workmode) << " ";
-    out << "filePath: " << requestingtoTransferFile.filePath.data() << " ";
+    out << "filePath: " << safeFilePath << " ";
     out << "dataForamt: " << std::hex << static_cast<bosch::bsw::UInt32>(requestingtoTransferFile.dataForamt) << " ";
     out << "fileSizeParameterLen: " << std::hex << static_cast<bosch::bsw::UInt32>(requestingtoTransferFile.fileSizeParameterLen) << " ";
     out << "fileSize: " << std::hex << requestingtoTransferFile.fileSize << " ";
@@ -622,12 +624,18 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
     Future<RID_DD03_VersionInstallationStartAck> f = p.get_future();
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
-
-    // coco begin validated: stub getSecureBootMode returns 0; secure decrypt container path unreachable in UT.
-    const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
-    auto msgPtr = (SecureBootMode == 0U) ? std::make_unique<DiagUpgradeStartReq>(true, true, true, false, true, ota_paths::SW_PACKAGE_PATH):
-                                           std::make_unique<DiagUpgradeStartReq>(true, true, true, false, true, ota_paths::SECURE_DECRYPT_CONTAINER_PATH);
-    // coco end
+    auto secureboot_result = ota_is_secureboot();
+    if (secureboot_result.is_secureboot == false) {
+        if (secureboot_result.error != CmdlineParseError::Success) {
+            Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", install with non-sec container path:" << ota_paths::SW_PACKAGE_PATH;
+        } else {
+            Log_Debug(m_paraRef.log) << "Secureboot disabled, install with non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
+        }
+    } else {
+        Log_Debug(m_paraRef.log) << "Secureboot enabled, install with decrypted container path:" << ota_paths::SECURE_DECRYPT_CONTAINER_PATH;
+    }
+    auto msgPtr = (secureboot_result.is_secureboot) ? std::make_unique<DiagUpgradeStartReq>(true, true, true, false, true, ota_paths::SECURE_DECRYPT_CONTAINER_PATH):
+                                           std::make_unique<DiagUpgradeStartReq>(true, true, true, false, true, ota_paths::SW_PACKAGE_PATH);
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
@@ -813,6 +821,7 @@ Future<RID_DD04_PartitionSwitchStartAck> DiagProvider::diagPartitionSwitch(const
     std::ignore = payload;
     Log_Debug(m_paraRef.log) << "diagPartitionSwitch";
 
+    // coverity[unused_value] Defensive initialization; value is overwritten in all subsequent branches.
     RID_DD04_PartitionSwitchStartAck::IndicatesType indicates{RID_DD04_PartitionSwitchStartAck::IndicatesType::Failure};
     bool alreadyInProgress{false};
     {

@@ -11,6 +11,7 @@
 #undef protected
 #undef private
 
+#include "otaclient_cmdline.hpp"
 #include "gtest/gtest.h"
 
 using namespace bosch::bsw;
@@ -19,6 +20,7 @@ using namespace bosch::bsw::otaclient;
 class DiagDownloadHandlerTest : public ::testing::Test {
 protected:
     void SetUp() override {
+        stubResetSecurebootResult();
         m_log = std::make_shared<swupdate::log::Logger>();
         m_per = std::make_shared<swupdate::per::Persistence>();
         m_per2 = std::make_shared<swupdate::per::Persistence>();
@@ -63,6 +65,39 @@ TEST_F(DiagDownloadHandlerTest, TransferReq_DefaultSecureBootMode_NonSecurePath)
     UDS_34_RequestingtoDownload req;
     req.fileSize = 2048;
     auto f = m_handler->transferReq(req);
+    EXPECT_NO_THROW(f.get());
+    EXPECT_EQ(m_handler->m_diagRequestSeq, DiagHanderRequestSequence::kStateReqTrasferFile);
+}
+
+TEST_F(DiagDownloadHandlerTest, TransferReq_WhenSecurebootDisabledParseSuccess_ReturnsValidFuture) {
+    stubSetSecurebootResult(false, CmdlineParseError::Success);
+
+    UDS_34_RequestingtoDownload req;
+    req.fileSize = 2048;
+    auto f = m_handler->transferReq(req);
+
+    EXPECT_NO_THROW(f.get());
+    EXPECT_EQ(m_handler->m_diagRequestSeq, DiagHanderRequestSequence::kStateReqTrasferFile);
+}
+
+TEST_F(DiagDownloadHandlerTest, TransferReq_WhenSecurebootDisabled_ReturnsValidFuture) {
+    stubSetSecurebootResult(false, CmdlineParseError::OpenFailed);
+
+    UDS_34_RequestingtoDownload req;
+    req.fileSize = 2048;
+    auto f = m_handler->transferReq(req);
+
+    EXPECT_NO_THROW(f.get());
+    EXPECT_EQ(m_handler->m_diagRequestSeq, DiagHanderRequestSequence::kStateReqTrasferFile);
+}
+
+TEST_F(DiagDownloadHandlerTest, TransferReq_WhenSecurebootEnabled_ReturnsValidFuture) {
+    stubSetSecurebootResult(true, CmdlineParseError::Success);
+
+    UDS_34_RequestingtoDownload req;
+    req.fileSize = 2048;
+    auto f = m_handler->transferReq(req);
+
     EXPECT_NO_THROW(f.get());
     EXPECT_EQ(m_handler->m_diagRequestSeq, DiagHanderRequestSequence::kStateReqTrasferFile);
 }

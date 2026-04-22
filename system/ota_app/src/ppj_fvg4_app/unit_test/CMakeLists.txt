@@ -22,6 +22,7 @@ target_include_directories(ppj_fvg4_app_diagprovider_ut_test
     PUBLIC
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/stub
         ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/inc
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Common
 )
 
 add_gtest_rabbit(
@@ -230,6 +231,7 @@ add_library(ppj_fvg4_app_mcucanflash_ut_test STATIC
 target_include_directories(ppj_fvg4_app_mcucanflash_ut_test
     PUBLIC
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/McuCanFlash/src/stub
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Common
 )
 
 add_gtest_rabbit(

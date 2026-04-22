@@ -37,7 +37,7 @@
 #include "componentParameterRef.hpp"
 //#include "securityrequester.hpp"
 #include "bootchainprovider.hpp"
-
+#include "SecRequester.hpp"
 #include "nissanstatemanager.hpp"
 
 
@@ -81,7 +81,8 @@ public:
         VsmRequester::Ptr vsmRequester,
         //DiagRequester::Ptr diagRequester,
         //SecurityRequester::Ptr securityRequester,
-        BootChainProvider::Ptr bootChainProvider
+        BootChainProvider::Ptr bootChainProvider,
+        SecRequester::Ptr SecRequester
         );
     void startNissan(NissanStateMachine::Ptr nissanStateManager);
 
@@ -106,6 +107,7 @@ private:
     //DiagRequester::Ptr m_diagRequester{nullptr};
     //SecurityRequester::Ptr m_securityRequester{nullptr};
     BootChainProvider::Ptr m_bootChainProvider{nullptr};
+    SecRequester::Ptr m_SecRequester{nullptr};
     NissanStateMachine::Ptr m_nissanStateMechine{nullptr};
 };
 
