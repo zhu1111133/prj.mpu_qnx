@@ -27,8 +27,8 @@ namespace diagapp {
 
 class MyReadWrite : public DataIdentifier_MyPort {
 public:
-     MyReadWrite(const ara::core::StringView& root_ctx);
-    
+    MyReadWrite(const ara::core::StringView& root_ctx);
+
     ara::core::Future<DataIdentifier_MyPort::Output> Read(
         const ara::diag::MetaInfo& meta_info,
         ara::diag::CancellationHandler cancellation_handler) override;
@@ -36,8 +36,8 @@ public:
 
 class GwmReadWrite : public ara::diag::GenericDataIdentifier {
 public:
-     GwmReadWrite(const ara::core::StringView& root_ctx);
-    
+    GwmReadWrite(const ara::core::StringView& root_ctx);
+
     ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> Read(
         std::uint16_t data_identifier,
         const ara::diag::MetaInfo& meta_info,

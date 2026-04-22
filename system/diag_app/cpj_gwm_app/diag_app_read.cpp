@@ -39,7 +39,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
   
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
 
-    if (!g_ipc_is_ready) {
+    if (g_ipc_is_ready.load() == false) {
        
          promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         return promise.get_future();
@@ -53,7 +53,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     request_msg.push_back(static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)); 
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-    int result = ipc_request_response(request_msg, response_msg);
+    const int result = ipc_request_response(request_msg, response_msg);
 
 
    
@@ -93,7 +93,7 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> GwmReadWrit
     ara::diag::GenericDataIdentifier::OperationOutput output;
     ara::core::Promise<ara::diag::GenericDataIdentifier::OperationOutput> promise;
 
-    if (!g_ipc_is_ready) {
+    if (g_ipc_is_ready.load() == false) {
         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         return promise.get_future();
     }
@@ -104,7 +104,7 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> GwmReadWrit
     request_msg.push_back(static_cast<uint8_t>(data_identifier & G_CONST_MASK_VALUE));
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
-    int result = ipc_request_response(request_msg, response_msg);
+    const int result = ipc_request_response(request_msg, response_msg);
 
     if (result > 0
         && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID

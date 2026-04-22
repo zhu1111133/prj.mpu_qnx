@@ -43,8 +43,6 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
    bool    subfunctionAvailable { false };
    uint8_t subFunction { 0U };
    uint8_t suppressPosRspMsgIndicationBit { 0U };
-   std::int32_t result{0};
-
    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
 
    if( !request_data.empty() )
