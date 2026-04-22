@@ -803,10 +803,6 @@ int main(int argc, char **argv)
     SMManager::ControllerInstance().SetStateChangeCallback(
         [](const std::string& state, bool in_transition)
         {
-            printf("[STM-IPC] Controller callback: state='%s', in_transition=%s\n",
-                   state.c_str(),
-                   in_transition ? "true" : "false");
-
             // Track previous stable state across calls using a thread-safe atomic.
             // s_prev is only updated once a transition is complete (in_transition==false)
             // to avoid the two-call pattern (in_transition=true then false) consuming
