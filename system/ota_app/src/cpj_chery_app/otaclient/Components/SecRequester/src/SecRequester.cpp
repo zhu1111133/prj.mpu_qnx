@@ -25,7 +25,7 @@
 #include "message_da.hpp"
 #include "message_diag.hpp"
 
-#define PACKAGE_FILE_PATH "/ota/update.zip"
+#define PACKAGE_FILE_PATH "/ota/bsw/update.zip"
 #define RSA_PUBKEY_FILE_PATH "/opt/app/ota_app/ota_client/bin/rsa_pubkey.pem"
 #define USE_DIAG_SIGNATURE true
 

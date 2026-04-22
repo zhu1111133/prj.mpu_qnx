@@ -69,14 +69,6 @@
                           <VALUE>/opt/vrte/dia-diagnostic-manager/etc/ecu-cfg</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>                        
                       </ENVIRONMENT-VARIABLES>
-                      <PROCESS-ARGUMENTS>
-                        <PROCESS-ARGUMENT>
-                          <ARGUMENT>-logmode</ARGUMENT>
-                        </PROCESS-ARGUMENT>
-                        <PROCESS-ARGUMENT>
-                          <ARGUMENT>off</ARGUMENT>
-                        </PROCESS-ARGUMENT>                        
-                      </PROCESS-ARGUMENTS>
                       <SCHEDULING-POLICY>SCHED_FIFO</SCHEDULING-POLICY>
                       <SCHEDULING-PRIORITY>1</SCHEDULING-PRIORITY>
                       <TIMEOUT>

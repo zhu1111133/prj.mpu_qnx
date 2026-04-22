@@ -88,6 +88,48 @@ protected:
 
 //////////////////////////////////////////////////////////////////////////////////////////////////
 
+class SecurityVerifyStartAck : public RID_MessageBaseStartAck
+{
+public:
+    enum class IndicatesType : UInt8
+    {
+        Successful = 0,
+        ProcessSecureContainerHeader_FAIL = 0x01,
+        VerifySecureHeaderCrc_FAIL = 0x02,
+        ExtractSecureHeaderEcdsa_FAIL = 0x03,
+        ExtractIvFromSecureHeader_FAIL = 0x04,
+        ExtractContainerHashFromSecureHeader_FAIL = 0x05,
+        SignatureVerifyResult_FAIL = 0x06,
+        AesDecryptResult_FAIL
+    };
+
+    explicit SecurityVerifyStartAck(IndicatesType indicates)
+        : RID_MessageBaseStartAck{RID_VERSION_INSTALLATION}
+        , m_indicates{indicates}
+    {
+    }
+
+    Vector<UInt8> serialzeMsg() override
+    {
+        std::ignore = setValue(m_indicates);
+        return Serialzers::serialzeMsg();
+    }
+
+    Vector<UInt8> getPayload() override
+    {
+        std::ignore = setValue(m_indicates);
+        return UDSMessage::getPayload();
+    }
+
+    uint8_t getIndicates() const
+    {
+        return static_cast<uint8_t>(m_indicates);
+    }
+
+private:
+    IndicatesType m_indicates{IndicatesType::Successful};
+};
+
 class RID_DD03_VersionInstallationStart : public RID_MessageBaseStart
 {
 public:
@@ -111,6 +153,7 @@ public:
     {
         Successful = 0x00,
         Failure = 0x01,
+        SignatureVerifyResult_FAIL = 0x02
     };
     explicit RID_DD03_VersionInstallationStartAck(IndicatesType indicates)
         : RID_MessageBaseStartAck{RID_VERSION_INSTALLATION}
