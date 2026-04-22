@@ -20,14 +20,6 @@
 #include "hb_st_key_manager_stub.h"
 #include "hb_ipcf_hal_stub.h"
 
-/* Expose the SUT-internal namespace-level globals so tests can seed or
- * inspect them directly without routing through function calls.          */
-namespace security_app {
-    extern uint8_t  keyid;
-    extern uint16_t key_len;
-    extern uint8_t  g_respRPMB;
-}
-
 using namespace security_app;
 using RetVal = KeyInjectHandle::E_rpmb_keyinject_ret_value;
 
@@ -68,11 +60,10 @@ protected:
         g_hb_ipcfhal_send_fail_count = 0;
         g_hb_ipcfhal_send_call_count = 0;
 
-        /* SUT namespace-level globals */
-        security_app::keyid      = 0;
-        security_app::key_len    = 0;
-        security_app::g_respRPMB =
-            static_cast<uint8_t>(RetVal::E_RESP_PENDING);
+        /* Reset SUT object member state */
+        handle.keyid      = 0;
+        handle.key_len    = 0;
+        handle.g_respRPMB = 0;
     }
 };
 
@@ -127,19 +118,16 @@ TEST_F(KeyInjectHandleTest, InjectKeyResult_ErrFileWr_Returns_E_RPMB_ERR_FILEWR)
               RetVal::E_RPMB_ERR_FILEWR);
 }
 
-TEST_F(KeyInjectHandleTest, InjectKeyResult_ErrFileRd_Returns_E_RPMB_KEYPATH_ERROR)
+TEST_F(KeyInjectHandleTest, InjectKeyResult_ErrFileRd_Returns_E_RPMB_ERR_FILERD)
 {
-    /* Note: the SUT maps HBST_STORE_ERR_FILERD to E_RPMB_KEYPATH_ERROR
-     * (copy-paste artefact in the switch). Test the actual mapping.     */
     EXPECT_EQ(handle.InjectKeyResult(HBST_STORE_ERR_FILERD),
-              RetVal::E_RPMB_KEYPATH_ERROR);
+              RetVal::E_RPMB_ERR_FILERD);
 }
 
-TEST_F(KeyInjectHandleTest, InjectKeyResult_ErrFileNull_Returns_E_RPMB_ERR_FILERD)
+TEST_F(KeyInjectHandleTest, InjectKeyResult_ErrFileNull_Returns_E_RPMB_ERR_FILENULL)
 {
-    /* Similarly HBST_STORE_ERR_FILENULL maps to E_RPMB_ERR_FILERD. */
     EXPECT_EQ(handle.InjectKeyResult(HBST_STORE_ERR_FILENULL),
-              RetVal::E_RPMB_ERR_FILERD);
+              RetVal::E_RPMB_ERR_FILENULL);
 }
 
 TEST_F(KeyInjectHandleTest, InjectKeyResult_ErrOldFile_Returns_E_RPMB_ERR_OLDFILE)
@@ -233,32 +221,32 @@ TEST_F(KeyInjectHandleTest, InitKeyInjection_KeyInitFails_ReturnsGeneralError)
     EXPECT_EQ(g_hb_st_key_init_call_count, 1);
 }
 
-// TEST_F(KeyInjectHandleTest, InitKeyInjection_ValidKeyId1_ReturnsOK_AndSetsGlobals)
-// {
-//     auto p = MakePayload(0x01, 32);
-//     EXPECT_EQ(handle.InitKeyInjection(p.data()),
-//               static_cast<uint8_t>(RetVal::E_RESP_OK));
-//     EXPECT_EQ(security_app::keyid,   0x01u);
-//     EXPECT_EQ(security_app::key_len, 32u);
-// }
+TEST_F(KeyInjectHandleTest, InitKeyInjection_ValidKeyId1_ReturnsOK_AndSetsMembers)
+{
+    auto p = MakePayload(0x01, 32);
+    EXPECT_EQ(handle.InitKeyInjection(p.data()),
+              static_cast<uint8_t>(RetVal::E_RESP_OK));
+    EXPECT_EQ(handle.keyid,   static_cast<uint8_t>(0x01u));
+    EXPECT_EQ(handle.key_len, static_cast<uint16_t>(32u));
+}
 
-// TEST_F(KeyInjectHandleTest, InitKeyInjection_ValidKeyId2_ReturnsOK)
-// {
-//     auto p = MakePayload(0x02, 178);
-//     EXPECT_EQ(handle.InitKeyInjection(p.data()),
-//               static_cast<uint8_t>(RetVal::E_RESP_OK));
-//     EXPECT_EQ(security_app::keyid,   0x02u);
-//     EXPECT_EQ(security_app::key_len, 178u);
-// }
+TEST_F(KeyInjectHandleTest, InitKeyInjection_ValidKeyId2_ReturnsOK)
+{
+    auto p = MakePayload(0x02, 182);
+    EXPECT_EQ(handle.InitKeyInjection(p.data()),
+              static_cast<uint8_t>(RetVal::E_RESP_OK));
+    EXPECT_EQ(handle.keyid,   static_cast<uint8_t>(0x02u));
+    EXPECT_EQ(handle.key_len, static_cast<uint16_t>(182u));
+}
 
-// TEST_F(KeyInjectHandleTest, InitKeyInjection_ValidKeyId3_ReturnsOK)
-// {
-//     auto p = MakePayload(0x03, 460);
-//     EXPECT_EQ(handle.InitKeyInjection(p.data()),
-//               static_cast<uint8_t>(RetVal::E_RESP_OK));
-//     EXPECT_EQ(security_app::keyid,   0x03u);
-//     EXPECT_EQ(security_app::key_len, 460u);
-// }
+TEST_F(KeyInjectHandleTest, InitKeyInjection_ValidKeyId3_ReturnsOK)
+{
+    auto p = MakePayload(0x03, 460);
+    EXPECT_EQ(handle.InitKeyInjection(p.data()),
+              static_cast<uint8_t>(RetVal::E_RESP_OK));
+    EXPECT_EQ(handle.keyid,   static_cast<uint8_t>(0x03u));
+    EXPECT_EQ(handle.key_len, static_cast<uint16_t>(460u));
+}
 
 TEST_F(KeyInjectHandleTest, InitKeyInjection_CallsHbStKeyInit_ExactlyOnce)
 {
@@ -273,87 +261,96 @@ TEST_F(KeyInjectHandleTest, InitKeyInjection_CallsHbStKeyInit_ExactlyOnce)
 
 TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_NullPayload_ReturnsGeneralError)
 {
-    security_app::keyid   = 0x01;
-    security_app::key_len = 32;
+    handle.keyid   = 0x01;
+    handle.key_len = 32;
     EXPECT_EQ(handle.InjectKeyIntoRPMB(nullptr, 32),
               static_cast<uint8_t>(RetVal::E_RESP_GENERAL_ERROR));
 }
 
-// TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_KeyImportFails_ReturnsAesEncryptErr)
-// {
-//     security_app::keyid   = 0x01;
-//     security_app::key_len = 32;
-//     g_hb_st_key_import_ret = HBST_STORE_ERR_GENERIC; /* negative = failure */
+TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_ZeroSize_ReturnsGeneralError)
+{
+    handle.keyid   = 0x01;
+    handle.key_len = 32;
+    std::vector<uint8_t> key(32, 0xBEu);
+    EXPECT_EQ(handle.InjectKeyIntoRPMB(key.data(), 0),
+              static_cast<uint8_t>(RetVal::E_RESP_GENERAL_ERROR));
+}
 
-//     std::vector<uint8_t> key(32, 0xBEu);
-//     EXPECT_EQ(handle.InjectKeyIntoRPMB(key.data(), 32),
-//               static_cast<uint8_t>(RetVal::E_RESP_AES_ENCRYPT_ERR));
-// }
+TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_KeyImportFails_ReturnsAesEncryptErr)
+{
+    handle.keyid   = 0x01;
+    handle.key_len = 32;
+    g_hb_st_key_import_ret = HBST_STORE_ERR_GENERIC; /* negative = failure */
 
-// TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_SKeyReadFails_ReturnsAesEncryptErr)
-// {
-//     security_app::keyid   = 0x01;
-//     security_app::key_len = 32;
-//     g_hb_st_key_import_ret = 1;               /* import succeeds  */
-//     g_hb_st_skey_read_ret  = -1;              /* read fails       */
+    std::vector<uint8_t> key(32, 0xBEu);
+    EXPECT_EQ(handle.InjectKeyIntoRPMB(key.data(), 32),
+              static_cast<uint8_t>(RetVal::E_RESP_AES_ENCRYPT_ERR));
+}
 
-//     std::vector<uint8_t> key(32, 0xBEu);
-//     EXPECT_EQ(handle.InjectKeyIntoRPMB(key.data(), 32),
-//               static_cast<uint8_t>(RetVal::E_RESP_AES_ENCRYPT_ERR));
-// }
+TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_SKeyReadFails_ReturnsAesEncryptErr)
+{
+    handle.keyid   = 0x01;
+    handle.key_len = 32;
+    g_hb_st_key_import_ret = 1;    /* import succeeds  */
+    g_hb_st_skey_read_ret  = -1;   /* read fails       */
 
-// TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_KeyStoreFails_ReturnsGenericError)
-// {
-//     security_app::keyid   = 0x01;
-//     security_app::key_len = 32;
-//     g_hb_st_key_store_ret = HBST_STORE_ERR_GENERIC;
+    std::vector<uint8_t> key(32, 0xBEu);
+    EXPECT_EQ(handle.InjectKeyIntoRPMB(key.data(), 32),
+              static_cast<uint8_t>(RetVal::E_RESP_AES_ENCRYPT_ERR));
+}
 
-//     std::vector<uint8_t> key(32, 0xBEu);
-//     EXPECT_EQ(handle.InjectKeyIntoRPMB(key.data(), 32),
-//               static_cast<uint8_t>(RetVal::E_RPMB_ERR_GENERIC));
-// }
+TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_KeyStoreFails_ReturnsGenericError)
+{
+    handle.keyid   = 0x01;
+    handle.key_len = 32;
+    g_hb_st_key_store_ret = HBST_STORE_ERR_GENERIC;
 
-// TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_KeyStoreParamErr_ReturnsParamError)
-// {
-//     security_app::keyid   = 0x01;
-//     security_app::key_len = 32;
-//     g_hb_st_key_store_ret = HBST_STORE_ERR_PARAM;
+    std::vector<uint8_t> key(32, 0xBEu);
+    EXPECT_EQ(handle.InjectKeyIntoRPMB(key.data(), 32),
+              static_cast<uint8_t>(RetVal::E_RPMB_ERR_GENERIC));
+}
 
-//     std::vector<uint8_t> key(32, 0xBEu);
-//     EXPECT_EQ(handle.InjectKeyIntoRPMB(key.data(), 32),
-//               static_cast<uint8_t>(RetVal::E_RPMB_PARAM_ERROR));
-// }
+TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_KeyStoreParamErr_ReturnsParamError)
+{
+    handle.keyid   = 0x01;
+    handle.key_len = 32;
+    g_hb_st_key_store_ret = HBST_STORE_ERR_PARAM;
 
-// TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_AllStubsSucceed_ReturnsOK)
-// {
-//     security_app::keyid   = 0x01;
-//     security_app::key_len = 32;
+    std::vector<uint8_t> key(32, 0xBEu);
+    EXPECT_EQ(handle.InjectKeyIntoRPMB(key.data(), 32),
+              static_cast<uint8_t>(RetVal::E_RPMB_PARAM_ERROR));
+}
 
-//     std::vector<uint8_t> key(32, 0xBEu);
-//     EXPECT_EQ(handle.InjectKeyIntoRPMB(key.data(), 32),
-//               static_cast<uint8_t>(RetVal::E_RESP_OK));
-//     EXPECT_EQ(g_hb_st_key_store_call_count, 1);
-// }
+TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_AllStubsSucceed_ReturnsOK)
+{
+    handle.keyid   = 0x01;
+    handle.key_len = 32;
 
-// TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_KeyId2_AllStubsSucceed_ReturnsOK)
-// {
-//     security_app::keyid   = 0x02;
-//     security_app::key_len = 178;
+    std::vector<uint8_t> key(32, 0xBEu);
+    EXPECT_EQ(handle.InjectKeyIntoRPMB(key.data(), 32),
+              static_cast<uint8_t>(RetVal::E_RESP_OK));
+    EXPECT_EQ(g_hb_st_key_store_call_count, 1);
+}
 
-//     std::vector<uint8_t> key(178, 0xCDu);
-//     EXPECT_EQ(handle.InjectKeyIntoRPMB(key.data(), 178),
-//               static_cast<uint8_t>(RetVal::E_RESP_OK));
-// }
+TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_KeyId2_AllStubsSucceed_ReturnsOK)
+{
+    handle.keyid   = 0x02;
+    handle.key_len = 182;
 
-// TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_KeyId3_AllStubsSucceed_ReturnsOK)
-// {
-//     security_app::keyid   = 0x03;
-//     security_app::key_len = 460;
+    std::vector<uint8_t> key(182, 0xCDu);
+    EXPECT_EQ(handle.InjectKeyIntoRPMB(key.data(), 182),
+              static_cast<uint8_t>(RetVal::E_RESP_OK));
+}
 
-//     std::vector<uint8_t> key(460, 0xEFu);
-//     EXPECT_EQ(handle.InjectKeyIntoRPMB(key.data(), 460),
-//               static_cast<uint8_t>(RetVal::E_RESP_OK));
-// }
+TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_KeyId3_AllStubsSucceed_ReturnsOK)
+{
+    handle.keyid   = 0x03;
+    handle.key_len = 460;
+
+    std::vector<uint8_t> key(460, 0xEFu);
+    EXPECT_EQ(handle.InjectKeyIntoRPMB(key.data(), 460),
+              static_cast<uint8_t>(RetVal::E_RESP_OK));
+}
 
 /* =====================================================================
  * security_app_subfunc01 (thin wrapper around InitKeyInjection)
@@ -379,10 +376,24 @@ TEST_F(KeyInjectHandleTest, Subfunc01_ValidKeyId1_ReturnsOK)
               static_cast<uint8_t>(RetVal::E_RESP_OK));
 }
 
+TEST_F(KeyInjectHandleTest, Subfunc01_ValidKeyId2_ReturnsOK)
+{
+    auto p = MakePayload(0x02, 182);
+    EXPECT_EQ(handle.security_app_subfunc01(p.data()),
+              static_cast<uint8_t>(RetVal::E_RESP_OK));
+}
+
+TEST_F(KeyInjectHandleTest, Subfunc01_ValidKeyId3_ReturnsOK)
+{
+    auto p = MakePayload(0x03, 460);
+    EXPECT_EQ(handle.security_app_subfunc01(p.data()),
+              static_cast<uint8_t>(RetVal::E_RESP_OK));
+}
+
 TEST_F(KeyInjectHandleTest, Subfunc01_KeyInitFails_ReturnsGeneralError)
 {
     g_hb_st_key_init_ret = HBST_STORE_ERR_BADFILE;
-    auto p = MakePayload(0x02, 178);
+    auto p = MakePayload(0x02, 182); /* use correct length so key_init is actually reached */
     EXPECT_EQ(handle.security_app_subfunc01(p.data()),
               static_cast<uint8_t>(RetVal::E_RESP_GENERAL_ERROR));
 }
@@ -391,25 +402,24 @@ TEST_F(KeyInjectHandleTest, Subfunc01_KeyInitFails_ReturnsGeneralError)
  * security_app_injection + security_app_subfunc03
  * =================================================================== */
 
-// TEST_F(KeyInjectHandleTest, Subfunc03_InitialState_ReturnsPending)
-// {
-//     /* g_respRPMB is initialised to E_RESP_PENDING before any injection. */
-//     EXPECT_EQ(handle.security_app_subfunc03(),
-//               static_cast<uint8_t>(RetVal::E_RESP_PENDING));
-// }
+TEST_F(KeyInjectHandleTest, Subfunc03_InitialState_ReturnsOK)
+{
+    /* handle.g_respRPMB is value-initialised to 0 (E_RESP_OK). */
+    EXPECT_EQ(handle.security_app_subfunc03(),
+              static_cast<uint8_t>(RetVal::E_RESP_OK));
+}
 
-// TEST_F(KeyInjectHandleTest, Injection_Success_UpdatesGRespRPMB_ToOK)
-// {
-//     /* Prime keyid / key_len by running subfunc01. */
-//     auto p = MakePayload(0x01, 32);
-//     ASSERT_EQ(handle.security_app_subfunc01(p.data()),
-//               static_cast<uint8_t>(RetVal::E_RESP_OK));
+TEST_F(KeyInjectHandleTest, Injection_Success_SetsGRespRPMB_ToOK)
+{
+    auto p = MakePayload(0x01, 32);
+    ASSERT_EQ(handle.security_app_subfunc01(p.data()),
+              static_cast<uint8_t>(RetVal::E_RESP_OK));
 
-//     handle.security_app_injection(p.data());
+    handle.security_app_injection(p.data());
 
-//     EXPECT_EQ(security_app::g_respRPMB,
-//               static_cast<uint8_t>(RetVal::E_RESP_OK));
-// }
+    EXPECT_EQ(handle.g_respRPMB,
+              static_cast<uint8_t>(RetVal::E_RESP_OK));
+}
 
 TEST_F(KeyInjectHandleTest, Subfunc03_AfterSuccessfulInjection_ReturnsOK)
 {
@@ -422,18 +432,18 @@ TEST_F(KeyInjectHandleTest, Subfunc03_AfterSuccessfulInjection_ReturnsOK)
               static_cast<uint8_t>(RetVal::E_RESP_OK));
 }
 
-// TEST_F(KeyInjectHandleTest, Injection_KeyStoreFails_UpdatesGRespRPMB_ToError)
-// {
-//     auto p = MakePayload(0x01, 32);
-//     ASSERT_EQ(handle.security_app_subfunc01(p.data()),
-//               static_cast<uint8_t>(RetVal::E_RESP_OK));
+TEST_F(KeyInjectHandleTest, Injection_KeyStoreFails_SetsGRespRPMB_ToError)
+{
+    auto p = MakePayload(0x01, 32);
+    ASSERT_EQ(handle.security_app_subfunc01(p.data()),
+              static_cast<uint8_t>(RetVal::E_RESP_OK));
 
-//     g_hb_st_key_store_ret = HBST_STORE_ERR_FILEOPEN;
-//     handle.security_app_injection(p.data());
+    g_hb_st_key_store_ret = HBST_STORE_ERR_FILEOPEN;
+    handle.security_app_injection(p.data());
 
-//     EXPECT_EQ(security_app::g_respRPMB,
-//               static_cast<uint8_t>(RetVal::E_RPMB_ERR_FILEOPEN));
-// }
+    EXPECT_EQ(handle.g_respRPMB,
+              static_cast<uint8_t>(RetVal::E_RPMB_ERR_FILEOPEN));
+}
 
 TEST_F(KeyInjectHandleTest, Subfunc03_AfterFailedInjection_ReturnsErrorCode)
 {
@@ -448,18 +458,18 @@ TEST_F(KeyInjectHandleTest, Subfunc03_AfterFailedInjection_ReturnsErrorCode)
               static_cast<uint8_t>(RetVal::E_RPMB_ERR_VERIFY));
 }
 
-// TEST_F(KeyInjectHandleTest, Injection_KeyImportFails_UpdatesGRespRPMB_ToAesErr)
-// {
-//     auto p = MakePayload(0x02, 178);
-//     ASSERT_EQ(handle.security_app_subfunc01(p.data()),
-//               static_cast<uint8_t>(RetVal::E_RESP_OK));
+TEST_F(KeyInjectHandleTest, Injection_KeyImportFails_SetsGRespRPMB_ToAesErr)
+{
+    auto p = MakePayload(0x02, 182);
+    ASSERT_EQ(handle.security_app_subfunc01(p.data()),
+              static_cast<uint8_t>(RetVal::E_RESP_OK));
 
-//     g_hb_st_key_import_ret = HBST_STORE_ERR_GENERIC;
-//     handle.security_app_injection(p.data());
+    g_hb_st_key_import_ret = HBST_STORE_ERR_GENERIC;
+    handle.security_app_injection(p.data());
 
-//     EXPECT_EQ(security_app::g_respRPMB,
-//               static_cast<uint8_t>(RetVal::E_RESP_AES_ENCRYPT_ERR));
-// }
+    EXPECT_EQ(handle.g_respRPMB,
+              static_cast<uint8_t>(RetVal::E_RESP_AES_ENCRYPT_ERR));
+}
 
 /* =====================================================================
  * ipc_send_keyinject

@@ -23,7 +23,7 @@ add_library(keyinjection_ut STATIC
     ${KEYINJECT_STUB_ROOT}/stubs.cpp
 )
 
-target_compile_definitions(keyinjection_ut PUBLIC LINUX_X86_64)
+target_compile_definitions(keyinjection_ut PRIVATE SIOCGDRVSPEC=0x89F0)
 
 # Stub headers MUST come before any real SDK paths so the preprocessor
 # picks up our lightweight replacements.
@@ -40,6 +40,9 @@ add_gtest_rabbit(
     NAME "Security_KeyInjection_RPMB_Tests"
     TEST_SOURCES
         ${KEYINJECT_TEST_ROOT}/security_app_rpmb_keyinjection_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${KEYINJECT_ROOT}/lib/inc/security_app_rpmb_keyinjection.hpp
+        ${KEYINJECT_ROOT}/lib/src/security_app_rpmb_keyinjection.cpp
     LIBRARIES
         keyinjection_ut
         int::unittest_settings
