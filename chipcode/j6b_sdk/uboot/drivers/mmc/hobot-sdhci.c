@@ -18,6 +18,7 @@
 #include <mmc.h>
 #include <sdhci.h>
 #include <reset.h>
+#include <mach/hb_regmap.h>
 #include "hobot_mmc_pinmux.h"
 #ifdef CONFIG_MMC_SDHCI_HOBOT_PHY_SUPPORTS
 #include "hobot-sdhci-phy.h"
@@ -562,7 +563,24 @@ static int sdhci_hobot_probe(struct udevice *dev)
 		return ret;
 #endif
 
-    sdhci_hobot_pinmux_init(dev, sdemmc_pins, ARRAY_SIZE(sdemmc_pins), true, true);
+	struct sci_boot_flags *boot_flags_p = (struct sci_boot_flags *)SCI_BOOT_FLAGS_BASE;
+	if ((boot_flags_p->boardid_adc_ch0 == 0x07)          // for 1B-B0 [B1]
+	   || (boot_flags_p->boardid_adc_ch0 == 0x05))       // for 2B-B  [B0]
+	{
+		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_4, ARRAY_SIZE(sdemmc_pins_DS_4), true, true);
+	}
+	else if ((boot_flags_p->boardid_adc_ch0 == 0x17)     // for 1B-B  [B2]
+			|| (boot_flags_p->boardid_adc_ch0 == 0x04)   // for 2B-B  [B1]
+			|| (boot_flags_p->boardid_adc_ch0 == 0x14)   // for 2B-B  [B2]
+			|| (boot_flags_p->boardid_adc_ch0 == 0xCC1)  // for 2B-B  [B2] Chery
+			|| (boot_flags_p->boardid_adc_ch0 == 0xCC2)) // for 2B-B  [B2] Chery
+	{
+		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_5, ARRAY_SIZE(sdemmc_pins_DS_5), true, true);
+	}	
+	else // for others
+	{
+		sdhci_hobot_pinmux_init(dev, sdemmc_pins_DS_5, ARRAY_SIZE(sdemmc_pins_DS_5), true, true);
+	}
 
 #if defined(CONFIG_SPL_BUILD) && defined(CONFIG_HOBOT_J6B)
 	sdhci_hobot_device_reset();

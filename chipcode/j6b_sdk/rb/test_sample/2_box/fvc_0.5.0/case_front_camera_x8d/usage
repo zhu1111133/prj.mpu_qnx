@@ -1,0 +1,1 @@
+./camera_sample -c hb_j6dev.json -v vpm_config.json -r 10000 -t b22 -s 1

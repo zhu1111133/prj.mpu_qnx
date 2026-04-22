@@ -45,4 +45,8 @@ config HR_CHIP_DIR
     default "j6" if J6E
     default "j6" if J6B
 
+config TAG_NAME
+    string "TAG_NAME"
+    default ""
+
 endmenu

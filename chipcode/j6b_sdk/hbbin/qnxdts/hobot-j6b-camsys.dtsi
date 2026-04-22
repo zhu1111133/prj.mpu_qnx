@@ -149,8 +149,8 @@
 		lpwm0: lpwm0@24062000 {
 			compatible = "hobot,hobot-lpwm";
 			reg = <0 0x24062000 0 0x1000>;
-			pinctrl-names = "default";
-			pinctrl-0 = <&cam_lpwm0>;
+			// pinctrl-names = "default";
+			// pinctrl-0 = <&cam_lpwm0>;
 			clocks = <&scmi_smc_clk CLK_IDX_ISP_D2_CLK>;
 			clock-names = "lpwm_clk";
 			clock-frequency = <400000000>;

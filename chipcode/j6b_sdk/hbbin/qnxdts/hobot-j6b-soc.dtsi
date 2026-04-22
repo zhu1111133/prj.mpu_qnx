@@ -170,7 +170,7 @@
 		globaltime: globaltime {
 			compatible = "hobot,globaltime";
 			globaltime = <1>;   /* 0-systime, 1-phc, 2-rtc */
-			phc-index = <1>;
+			phc-index = <0>;
 			reg = <0x00000000 0x25A00030 0x00000000 0x00000004
 			       0x00000000 0x25007048 0x00000000 0x00000004>;
 			status = "okay";
@@ -237,9 +237,9 @@
 			clocks = <&scmi_smc_clk CLK_IDX_I2C_CLK>;
 			clock-names = "apb_pclk";
 			clock-frequency = <400000>;
-			pinctrl-names = "default", "gpio";
-			pinctrl-0 = <&peri_i2c0>;
-			pinctrl-1 = <&peri_i2c0_gpio>;
+			// pinctrl-names = "default", "gpio";
+			// pinctrl-0 = <&peri_i2c0>;
+			// pinctrl-1 = <&peri_i2c0_gpio>;
 			scl-gpios = <&peri_gpio0 3 GPIO_ACTIVE_HIGH>;
 			sda-gpios = <&peri_gpio0 4 GPIO_ACTIVE_HIGH>;
 			i2c-gpios = <483 484>;
@@ -258,9 +258,9 @@
 			clock-names = "apb_pclk";
 			clock-frequency = <400000>;
 			//i2c-sda-hold-time-ns = <300>;
-			pinctrl-names = "default", "gpio";
-			pinctrl-0 = <&peri_i2c1>;
-			pinctrl-1 = <&peri_i2c1_gpio>;
+			// pinctrl-names = "default", "gpio";
+			// pinctrl-0 = <&peri_i2c1>;
+			// pinctrl-1 = <&peri_i2c1_gpio>;
 			scl-gpios = <&peri_gpio0 5 GPIO_ACTIVE_HIGH>;
 			sda-gpios = <&peri_gpio0 6 GPIO_ACTIVE_HIGH>;
 			i2c-gpios = <485 486>;
@@ -278,9 +278,9 @@
 			clock-names = "apb_pclk";
 			clock-frequency = <400000>;
 			//i2c-sda-hold-time-ns = <300>;
-			pinctrl-names = "default", "gpio";
-			pinctrl-0 = <&peri_i2c2>;
-			pinctrl-1 = <&peri_i2c2_gpio>;
+			// pinctrl-names = "default", "gpio";
+			// pinctrl-0 = <&peri_i2c2>;
+			// pinctrl-1 = <&peri_i2c2_gpio>;
 			scl-gpios = <&peri_gpio0 1 GPIO_ACTIVE_HIGH>;
 			sda-gpios = <&peri_gpio0 2 GPIO_ACTIVE_HIGH>;
 			i2c-gpios = <481 482>;
@@ -456,7 +456,55 @@
 				regmap-reg = <&cpu_cluster_sys_reg>;
 		};
 
-		ethernet0: ethernet@0x25012000 {
+		ethernet0: ethernet@0x25014000 {
+			status = "okay";
+			compatible = "hobot,hobot_gmac";
+			reg = <0 0x25014000 0 0x2000>;
+			interrupts = <GIC_SPI PERISYS_ETH1_SBD_INTR PERISYS_ETH1_SBD_INTR_TRIG_TYPE>;
+			clocks = <&clk_6m>, <&scmi_smc_clk CLK_IDX_ETH1_MAC_TX_CLK>, <&clk_250m>, <&clk_25m>;
+			clock-names = "eth_bus_clk", "eth_tx_clk", "eth_ptp_clk", "eth_mac_clk";
+			phy-mode = "rgmii";
+			phy-handle = <&phy1>;
+			phy-reset = <479>;
+			phy-reset-delay = <0>;
+			index = <0>;
+			// pinctrl-names = "default";
+			// pinctrl-0 = <&peri_emac1>;
+			//local-mac-address = [ 00 11 22 33 44 00 ];
+			hobot,write-requests = <8>;
+			hobot,read-requests = <8>;
+			hobot,txpbl = <4>;
+			hobot,rxpbl = <4>;
+			hobot,clk_csr = <2>;
+			hobot,pps = <1>;
+			hobot,tso = <1>;
+			hobot,vlan_ins = <1>;
+			//resets = <&rst_safty 0x0 2>;
+			hobot,force_sf_dma_mode = <1>;
+			hobot,mtl-rx-config {
+					hobot,rx-queues-to-use = <1>;
+					hobot,rx-sched-sp;
+					queue0 {
+							hobot,dcb-algorithm;
+					};
+			};
+			hobot,mtl-tx-config {
+					hobot,tx-queues-to-use = <1>;
+					queue0 {
+							hobot,dcb-algorithm;
+					};
+			};
+			mdio {
+				compatible = "snps,dwmac-mdio";
+				#address-cells = <1>;
+				#size-cells = <0>;
+				phy1: ethernet-phy@1 {
+					reg = <0x1>; //phy num
+				};
+			};
+		};
+		
+		ethernet1: ethernet@0x25012000 {
 			status = "okay";
 			compatible = "hobot,hobot_gmac";
 			reg = <0 0x25012000 0 0x2000>;
@@ -467,9 +515,9 @@
 			phy-handle = <&phy0>;
 			phy-reset = <488>;
 			phy-reset-delay = <15>;
-			index = <0>;
-			pinctrl-names = "default";
-			pinctrl-0 = <&peri_emac0>;
+			index = <1>;
+			// pinctrl-names = "default";
+			// pinctrl-0 = <&peri_emac0>;
 			//local-mac-address = [ 00 11 22 33 44 00 ];
 			hobot,write-requests = <8>;
 			hobot,read-requests = <8>;
@@ -504,54 +552,6 @@
 			};
 		};
 
-		ethernet1: ethernet@0x25014000 {
-			status = "okay";
-			compatible = "hobot,hobot_gmac";
-			reg = <0 0x25014000 0 0x2000>;
-			interrupts = <GIC_SPI PERISYS_ETH1_SBD_INTR PERISYS_ETH1_SBD_INTR_TRIG_TYPE>;
-			clocks = <&clk_6m>, <&scmi_smc_clk CLK_IDX_ETH1_MAC_TX_CLK>, <&clk_250m>, <&clk_25m>;
-			clock-names = "eth_bus_clk", "eth_tx_clk", "eth_ptp_clk", "eth_mac_clk";
-			phy-mode = "rgmii";
-			phy-handle = <&phy1>;
-			phy-reset = <479>;
-			phy-reset-delay = <15>;
-			index = <1>;
-			pinctrl-names = "default";
-			pinctrl-0 = <&peri_emac1>;
-			//local-mac-address = [ 00 11 22 33 44 00 ];
-			hobot,write-requests = <8>;
-			hobot,read-requests = <8>;
-			hobot,txpbl = <4>;
-			hobot,rxpbl = <4>;
-			hobot,clk_csr = <2>;
-			hobot,pps = <1>;
-			hobot,tso = <1>;
-			hobot,vlan_ins = <1>;
-			//resets = <&rst_safty 0x0 2>;
-			hobot,force_sf_dma_mode = <1>;
-			hobot,mtl-rx-config {
-					hobot,rx-queues-to-use = <1>;
-					hobot,rx-sched-sp;
-					queue0 {
-							hobot,dcb-algorithm;
-					};
-			};
-			hobot,mtl-tx-config {
-					hobot,tx-queues-to-use = <1>;
-					queue0 {
-							hobot,dcb-algorithm;
-					};
-			};
-			mdio {
-				compatible = "snps,dwmac-mdio";
-				#address-cells = <1>;
-				#size-cells = <0>;
-				phy1: ethernet-phy@1 {
-					reg = <0x1>; //phy num
-				};
-			};
-		};
-
 		litemmu_vdsp_core: iommu@0x22260000{
 			status = "okay";
 			compatible = "hobot,hobot-iommu";
@@ -561,7 +561,7 @@
 			reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
 					<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
 					<0x18>, <0x19>, <0x1A>, <0xB>,    //cfg8-11
-					<0xC>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
+					<0x1C>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
 			module-id = <337>;
 			hw-id = <0>;
 			//stl-name="litemmu-vdsp-core";
@@ -577,7 +577,7 @@
 			reg_cfg = <0x10>, <0x11>, <0x2>, <0x13>,    //cfg0-3
 					<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
 					<0x18>, <0x19>, <0x1A>, <0xB>,    //cfg8-11
-					<0xC>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
+					<0x1C>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
 			module-id = <917>;
 			hw-id = <1>;
 			//stl-name="litemmu-vdsp-idma";
@@ -593,7 +593,7 @@
 			reg_cfg = <0x10>, <0x11>, <0x12>, <0x13>,    //cfg0-3
 					<0x14>, <0x15>, <0x16>, <0x17>,    //cfg4-7
 					<0x18>, <0x19>, <0x1A>, <0x1B>,    //cfg8-11
-					<0xC>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
+					<0x1C>, <0xD>, <0xE>, <0x1F>;    //cfg12-15
 			module-id = <918>;
 			hw-id = <2>;
 			//stl-name="litemmu-cpe0";

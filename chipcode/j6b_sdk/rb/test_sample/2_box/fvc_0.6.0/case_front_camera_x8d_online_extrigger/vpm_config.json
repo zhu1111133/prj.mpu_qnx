@@ -1,0 +1,211 @@
+{
+	"pipeline0": {
+		"bind": [
+            {
+                "source": "vin_node0",
+                "src_out_channel": 1,
+                "destination": "isp_node0",
+                "dst_input_channel": 0
+            },
+            {
+                "source": "isp_node0",
+                "src_out_channel": 1,
+                "destination": "pym_node0",
+                "dst_input_channel": 0
+            }
+        ],
+		"vin_node0": {
+			"cim": {
+				"input": {
+					"mipi": {
+						"enable": 1,
+						"width": 3840,
+						"height": 2160,
+						"format": 44,
+						"vc_index": 0,
+						"rx_index": 0,
+						"channels": 1,
+						"function": {
+							"enable_frame_id": 1,
+							"set_init_frame_id": 1,
+							"enable_pattern": 0,
+              "lpwm_trig_sel": 0
+						}
+					},
+					"ddr_in":{
+						"rdma_en": 0,
+						"wstride": 0,
+						"buf_num": 6
+					}
+				},
+				"output": {
+					"cim_isp": {
+						"cim_isp_flyby": 1,
+						"ddr_enable": 0,
+						"buf_num": 6,
+						"format": 44,
+						"pack_mode": 1,
+						"wstride": 0,
+						"roi": {
+							"roi_en":0,
+							"roi_x": 0,
+							"roi_y": 0,
+							"roi_width": 1920,
+							"roi_height": 2160
+						},
+						"rawds": {
+							"rawds_en": 0,
+							"weight_g0": 4921,
+                            "weight_g1": 12691,
+                            "weight_g2": 14611,
+                            "weight_g3": 37681
+						}
+					},
+					"cim_pym": {
+						"cim_pym_flyby": 0
+					},
+					"roi": {
+						"roi_en":0,
+						"roi_x": 0,
+						"roi_y": 0,
+						"roi_width": 3840,
+						"roi_height": 2160,
+						"format": 44,
+						"wstride": 0
+					},
+					"emb": {
+						"roi": {
+							"roi_en":0,
+							"roi_x": 0,
+							"roi_y": 0,
+							"roi_width": 3840,
+							"roi_height": 2160
+						},
+						"emb_en": 0,
+						"embeded_dependence": 1,
+						"embeded_width": 3840,
+						"embeded_height": 2,
+						"format": 44,
+						"wstride": 0
+					}
+				}
+			}
+		},
+        "isp_node0": {
+            "hw_id": 0,
+            "slot_id": 0,
+            "sched_mode": 2,
+            "hdr_mode": 1,
+            "width": 3840,
+            "height": 2160,
+            "frame_rate": 30,
+            "input_crop_enable": 0,
+            "input_crop_x": 0,
+            "input_crop_y": 0,
+            "input_crop_width": 0,
+            "input_crop_height": 0,
+            "output_crop_enable": 0,
+            "output_crop_x": 0,
+            "output_crop_y": 0,
+            "output_crop_width": 0,
+            "output_crop_height": 0,
+            "isp_stream_output": 1,
+            "isp_dma_output_format": 0,
+            "isp_algo_state": 1,
+            "buf_num": 0
+        },
+        "pym_node0": {
+            "common": {
+                "hw_id": 0,
+                "pym_mode": 2,
+                "slot_id": 0,
+                "output_buf_num": 6,
+                "time_out": 1000,
+                "layer_num_trans_next": 0
+            },
+            "chn": {
+                "src_in_width": 3840,
+                "src_in_height": 2160,
+                "src_in_stride_y": 3840,
+                "src_in_stride_uv": 3840,
+                "ds_roi_en": 1,
+                "ds_roi_uv_bypass": 0,
+                "ds_roi": [
+                    {
+                        "ds_roi_layer": 0,
+                        "ds_roi_sel": 0,
+                        "ds_roi_start_top": 0,
+                        "ds_roi_start_left": 0,
+                        "ds_roi_region_width": 3840,
+                        "ds_roi_region_height": 2160,
+                        "ds_roi_wstride_y": 3840,
+                        "ds_roi_wstride_uv": 3840,
+                        "ds_roi_out_width": 3840,
+                        "ds_roi_out_height": 2160
+                    },
+                    {
+                        "ds_roi_layer": 0,
+                        "ds_roi_sel": 0,
+                        "ds_roi_start_top": 20,
+                        "ds_roi_start_left": 16,
+                        "ds_roi_region_width": 900,
+                        "ds_roi_region_height": 600,
+                        "ds_roi_wstride_y": 700,
+                        "ds_roi_wstride_uv": 700,
+                        "ds_roi_out_width": 700,
+                        "ds_roi_out_height": 500
+                    },
+                    {
+                        "ds_roi_layer": 0,
+                        "ds_roi_sel": 0,
+                        "ds_roi_start_top": 8,
+                        "ds_roi_start_left": 48,
+                        "ds_roi_region_width": 720,
+                        "ds_roi_region_height": 2160,
+                        "ds_roi_wstride_y": 3840,
+                        "ds_roi_wstride_uv": 3840,
+                        "ds_roi_out_width": 3840,
+                        "ds_roi_out_height": 320
+                    },
+                    {
+                        "ds_roi_layer": 0,
+                        "ds_roi_sel": 0,
+                        "ds_roi_start_top": 18,
+                        "ds_roi_start_left": 24,
+                        "ds_roi_region_width": 520,
+                        "ds_roi_region_height": 450,
+                        "ds_roi_wstride_y": 320,
+                        "ds_roi_wstride_uv": 320,
+                        "ds_roi_out_width": 320,
+                        "ds_roi_out_height": 160
+                    },
+                    {
+                        "ds_roi_layer": 0,
+                        "ds_roi_sel": 0,
+                        "ds_roi_start_top": 0,
+                        "ds_roi_start_left": 0,
+                        "ds_roi_region_width": 520,
+                        "ds_roi_region_height": 450,
+                        "ds_roi_wstride_y": 512,
+                        "ds_roi_wstride_uv": 512,
+                        "ds_roi_out_width": 512,
+                        "ds_roi_out_height": 240
+                    },
+                    {
+                        "ds_roi_layer": 0,
+                        "ds_roi_sel": 0,
+                        "ds_roi_start_top": 0,
+                        "ds_roi_start_left": 10,
+                        "ds_roi_region_width": 520,
+                        "ds_roi_region_height": 450,
+                        "ds_roi_wstride_y": 122,
+                        "ds_roi_wstride_uv": 122,
+                        "ds_roi_out_width": 122,
+                        "ds_roi_out_height": 32
+                    }
+                ]
+            },
+            "lpwm": "./lpwm.json"
+        }
+	}
+}

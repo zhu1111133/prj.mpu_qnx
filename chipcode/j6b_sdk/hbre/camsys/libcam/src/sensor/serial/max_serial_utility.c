@@ -76,6 +76,38 @@ uint32_t max9295_pipeline_raw12_setting[] = {
 	0x0057u, 0x00u,
 };
 
+uint32_t max96717_swap_data_lane_a[] = {
+	0x14ce, 0x19,
+	0x1417, 0x00,
+	0x1432, 0x7f,
+};
+
+uint32_t max96717_swap_data_lane_b[] = {
+	0x0040, 0x06,
+	0x0041, 0x76,
+	0x0332, 0x60,
+	0x0333, 0x03,
+	0x0334, 0x30,
+	0x0335, 0x01,
+	0x0002, 0x43,
+};
+
+uint32_t max96717_swap_data_lane_c[] = {
+	0x0570, 0x10,
+	0x0383, 0x84,
+	0x0004, 0x1a,
+	0x0006, 0xb0,
+	0x03f0, 0x51,
+	0x02d7, 0x20,
+	0x02d6, 0x00,
+	0x02be, 0x01,
+	0x02bf, 0x20,
+};
+
+uint32_t max96717_swap_data_lane_d[] = {
+	0x02be, 0x10,
+};
+
 uint32_t max96717_bpp12dbl_setting[] = {
 	0x0313u, 0x40u,
 	0x031Eu, 0x38u,
@@ -1077,7 +1109,8 @@ static int32_t i2c_addr_map(sensor_info_t *sensor_info)
 	if (!strcmp(deserial_if->deserial_name, "max9296") ||
 	    !strcmp(deserial_if->deserial_name, "max96718") ||
 	    !strcmp(deserial_if->deserial_name, "max96714") ||
-	    !strcmp(deserial_if->deserial_name, "max96792")) {
+	    !strcmp(deserial_if->deserial_name, "max96792") ||
+		!strcmp(deserial_if->deserial_name, "max96716")) {
 		ret = dual_serial_i2c_addr_map(sensor_info, maxops);
 	} else if (!strcmp(deserial_if->deserial_name, "max96712") ||
 		   !strcmp(deserial_if->deserial_name, "max96722") ||
@@ -1237,6 +1270,46 @@ int32_t max_serial_init(sensor_info_t *sensor_info)
 		return ret;
 	}
 
+	if (!strcmp(sensor_info->sensor_name, "ovx8dstd") ) 
+	{
+		// max96717 config
+		vin_info("ovx8dstd swap data lane!!!\n");
+		setting_size = sizeof(max96717_swap_data_lane_a) / sizeof(uint32_t) / 2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->serial_addr,
+					REG16_VAL8, setting_size, max96717_swap_data_lane_a);
+		if(ret < 0){
+			vin_err("max96717 swap data lane fail!!!\n");
+			return ret;
+		}
+		usleep(1000);
+
+		setting_size = sizeof(max96717_swap_data_lane_b) / sizeof(uint32_t) / 2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->serial_addr,
+					REG16_VAL8, setting_size, max96717_swap_data_lane_b);
+		if(ret < 0){
+			vin_err("max96717 swap data lane fail!!!\n");
+			return ret;
+		}
+		usleep(1000);
+
+		setting_size = sizeof(max96717_swap_data_lane_c) / sizeof(uint32_t) / 2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->serial_addr,
+					REG16_VAL8, setting_size, max96717_swap_data_lane_c);
+		if(ret < 0){
+			vin_err("max96717 swap data lane fail!!!\n");
+			return ret;
+		}
+		usleep(1000);
+
+		setting_size = sizeof(max96717_swap_data_lane_d) / sizeof(uint32_t) / 2;
+		ret = vin_write_array(sensor_info->bus_num, sensor_info->serial_addr,
+					REG16_VAL8, setting_size, max96717_swap_data_lane_d);
+		if(ret < 0){
+			vin_err("max96717 swap data lane fail!!!\n");
+		}
+		usleep(1000);
+	}
+
 	/* Serial pipeline config */
 	ret = serial_pipeline_init(sensor_info);
 	if (ret < 0) {
@@ -1264,7 +1337,8 @@ int32_t max_serial_init(sensor_info_t *sensor_info)
 	if (!strcmp(deserial_if->deserial_name, "max9296") ||
 		!strcmp(deserial_if->deserial_name, "max96718") ||
 		!strcmp(deserial_if->deserial_name, "max96714") ||
-		!strcmp(deserial_if->deserial_name, "max96792")) {
+		!strcmp(deserial_if->deserial_name, "max96792") ||
+		!strcmp(deserial_if->deserial_name, "max96716")) {
 		ret = serial_pipe_stream_id_config(bus, serial_addr, (uint8_t)(sensor_info->deserial_port + 1));
 		if (ret < 0) {
 			vin_err("sensor%d %s serial_pipe_stream_id_config fail\n",

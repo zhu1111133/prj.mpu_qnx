@@ -64,7 +64,7 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 	},
 	[LCE_M24F121D12_S1R0T8E6] = {
 		.serial_addr = 0x40,		// serial i2c addr
-		.sensor_addr = 0x36,		// sensor i2c addr
+		.sensor_addr = 0x10,		// sensor i2c addr
 		.eeprom_addr = 0x50,		// eeprom i2c addr
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp
@@ -85,7 +85,7 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 	},
 	[OFILM_M24F120D12] = {
 		.serial_addr = 0,			// no serial i2c addr
-		.sensor_addr = 0x36,		// sensor i2c addr
+		.sensor_addr = 0x10,		// sensor i2c addr
 		.eeprom_addr = 0x50,		// eeprom i2c addr
 		.serial_rclk_out = 0,		// 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 4,                // if serial_rclk_out = 1, the rclk output on rclk_mfp

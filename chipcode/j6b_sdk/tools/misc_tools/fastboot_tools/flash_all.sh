@@ -282,21 +282,50 @@ fastboot_flash_app() {
 	if [ x"${mode_app}" == x"false" ];then
 		return
 	fi
-	echo "this will flash all img to app"
+	echo "this will flash images to asw, bsw, dataset"
 	fastboot oem interface:blk
 
 	if [ x"${slot_a}" == x"true" ];then
-		fastboot flash -S 32M app_a "${img_dir}/app.img"
+		fastboot flash -S 32M asw_a "${img_dir}/asw.img"
 	fi
 	if [ x"${slot_b}" == x"true" ];then
-		fastboot flash -S 32M app_b "${img_dir}/app.img"
+		fastboot flash -S 32M asw_b "${img_dir}/asw.img"
 	fi
+
+	if [ x"${slot_a}" == x"true" ];then
+		fastboot flash -S 32M bsw_a "${img_dir}/bsw.img"
+	fi
+	if [ x"${slot_b}" == x"true" ];then
+		fastboot flash -S 32M bsw_b "${img_dir}/bsw.img"
+	fi
+
+	if [ x"${slot_a}" == x"true" ];then
+		fastboot flash -S 32M dataset_a "${img_dir}/dataset.img"
+	fi
+	if [ x"${slot_b}" == x"true" ];then
+		fastboot flash -S 32M dataset_b "${img_dir}/dataset.img"
+	fi		
+}
+
+fastboot_flash_calib() {
+	if [ x"${mode_calib}" == x"false" ];then
+		return
+	fi
+	echo "this will flash calibration and static configuration image"
+	fastboot oem interface:blk
+
+	if [ "$board_type" = "MPC4_1B" ]; then
+		fastboot flash -S 32M calib "${img_dir}/calib_static.img"
+	else
+		fastboot flash -S 32M calib "${img_dir}/calib.img"
+	fi	
 }
 
 mode_disk=" "
 mode_mtd=" "
 mode_blk=" "
 mode_app=" "
+mode_calib=" "
 slot_a=" "
 slot_b=" "
 
@@ -308,6 +337,7 @@ bootintf=""
 secflag=""
 soc_name=""
 hw_name=""
+board_type=""
 version=""
 
 security_mode_force=""
@@ -344,6 +374,7 @@ case $flash_mode in
 		mode_mtd="true"
 		mode_blk="true"
 		mode_app="true"
+		mode_calib="false"
 		mode_recovery="true"
 		;;
 	"mtd")
@@ -352,6 +383,7 @@ case $flash_mode in
 		mode_mtd="true"
 		mode_blk="false"
 		mode_app="false"
+		mode_calib="false"
 		mode_recovery="false"
 		;;
 	"blk")
@@ -360,6 +392,7 @@ case $flash_mode in
 		mode_mtd="false"
 		mode_blk="blk"
 		mode_app="false"
+		mode_calib="false"
 		mode_recovery="false"
 		;;
 	"app")
@@ -368,6 +401,7 @@ case $flash_mode in
 		mode_mtd="false"
 		mode_blk="false"
 		mode_app="true"
+		mode_calib="false"
 		mode_recovery="false"
         ;;
 	"disk")
@@ -376,6 +410,16 @@ case $flash_mode in
 		mode_mtd="false"
 		mode_blk="true"
 		mode_app="false"
+		mode_calib="true"
+		mode_recovery="true"
+        ;;
+	"nball")
+		echo "fastboot flash mode [$flash_mode]"
+		mode_disk="true"
+		mode_mtd="false"
+		mode_blk="true"
+		mode_app="true"
+		mode_calib="true"
 		mode_recovery="true"
         ;;
 	*)
@@ -384,6 +428,7 @@ case $flash_mode in
 		mode_mtd="true"
 		mode_blk="true"
 		mode_app="false"
+		mode_calib="false"
 		mode_recovery="true"
         ;;
 esac
@@ -411,10 +456,11 @@ fastboot_get_board_env() {
 	secflag=$(fastboot getvar secflag 2>&1 | grep secflag | cut -d' ' -f2)
 	soc_name=$(fastboot getvar soc_name 2>&1 | grep soc_name | cut -d' ' -f2)
 	hw_name=$(fastboot getvar hw_name 2>&1 | grep hw_name | cut -d' ' -f2)
+	board_type=${hw_name:0:7}
 	version=$(fastboot getvar version 2>&1 | grep version | cut -d' ' -f2)
 	lifecycle=$(fastboot getvar lifecycle 2>&1 | grep lifecycle | cut -d' ' -f2)
 	echo "fastboot get board env..."
-	echo "bootintf=[$bootintf], secflag=[$secflag], soc_name=[$soc_name], hw_name=[$hw_name], version=[$version], lifecycle=[$lifecycle]"
+	echo "bootintf=[$bootintf], secflag=[$secflag], soc_name=[$soc_name], hw_name=[$hw_name], board_type=[$board_type] version=[$version], lifecycle=[$lifecycle]"
 }
 
 fastboot_set_mode() {
@@ -488,6 +534,7 @@ fastboot_flash_disk
 fastboot_flash_mtd
 fastboot_flash_blk
 fastboot_flash_app
+fastboot_flash_calib
 fastboot_flash_recovery
 
 

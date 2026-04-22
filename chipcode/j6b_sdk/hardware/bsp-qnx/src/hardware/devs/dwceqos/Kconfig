@@ -13,4 +13,10 @@ config HB_PKG_DWCEQOS_PATH
     string "Path to dwceqos driver"
     default "hardware/bsp-qnx/src/hardware/devs/dwceqos"
 
+config DV_TEST
+    bool "Enable DV_TEST Feature"
+    default n
+    help
+      Enable support for DV_TEST in dwceqos driver.
+      
 endmenu

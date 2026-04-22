@@ -20,7 +20,7 @@ if [ "$current_board" = "J6B_LEMON_V1.0" ]; then
     exit 0
 fi
 
-DEVICE_NODE="/dev/io-sock/devs-dwceqos.so/dwceqos1"
+DEVICE_NODE="/dev/io-sock/devs-dwceqos.so/dwceqos0"
 TIMEOUT=30000
 INTERVAL=200
 elapsed=0

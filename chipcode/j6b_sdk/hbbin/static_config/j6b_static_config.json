@@ -1,0 +1,10 @@
+[
+	"${TARGET_DEPLOY_DIR}/static_config/static_config_1b.bin:32k:J6B_MPC4_1B_B0_V1.0",
+	"${TARGET_DEPLOY_DIR}/static_config/static_config_1bb_b2.bin:32k:J6B_MPC4_1BB_B2_V1.0",
+	"${TARGET_DEPLOY_DIR}/static_config/static_config_1b_ion_ext.bin:32k:J6B_MPC4_1B_ION_EXT_V1.0",
+	"${TARGET_DEPLOY_DIR}/static_config/static_config_2b.bin:32k:J6B_MPC4_2B_B0_V1.0",
+	"${TARGET_DEPLOY_DIR}/static_config/static_config_2b_b1.bin:32k:J6B_MPC4_2B_B1_V1.0",
+	"${TARGET_DEPLOY_DIR}/static_config/static_config_2bb_b2.bin:32k:J6B_MPC4_2BB_B2_V1.0",
+	"${TARGET_DEPLOY_DIR}/static_config/static_config_2bb_b1_svc.bin:32k:J6B_MPC4_2B_B1_SVC_V1.0",
+	"${TARGET_DEPLOY_DIR}/static_config/static_config_2bb_b2_svc.bin:32k:J6B_MPC4_2BB_B2_SVC_V1.0"	
+]

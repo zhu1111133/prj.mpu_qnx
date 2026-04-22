@@ -46,6 +46,10 @@ function mount_part
 		mount_part_name="/usr/hobot"
 	fi
 
+	if [ "$mount_part_name" == "bsw" ]; then
+		mount_part_name="/opt"
+	fi
+
 	# local is_mount=$(mount | grep /$mount_part_name)
 	# if [ -n "$is_mount" ]; then
 	# 	return 0
@@ -53,7 +57,11 @@ function mount_part
 
 	if [ -e /dev/$dev_name ]; then
 		if [ "$2" != "qtd" ]; then
-			mount -t qnx6 -o noatime /dev/$dev_name /$mount_part_name
+        if [ "$mount_part_name" == "calib" ]; then
+            mount -t qnx6 -o ro,noatime /dev/$dev_name /$mount_part_name
+        else
+            mount -t qnx6 -o noatime /dev/$dev_name /$mount_part_name
+        fi
 			if [ $? -ne 0 ]; then
 				chkqnx6fs -wpf /dev/$dev_name > /dev/null 2>&1
 				echo "chkqnx6fs /dev/$dev_name $?"
@@ -144,12 +152,17 @@ function mount_all
 	fi
 	mount_part log
 	record_timestamp mount
-	mount_part app"$slot_suffix"
+	mount_part asw"$slot_suffix"
+	mount_part bsw"$slot_suffix"
 	mount_part basesystem"$slot_suffix"
 	mount_part ota
 	mount_part userdata
-	mount -ur /app
+	mount_part calib
+	mount_part dataset"$slot_suffix"
+	mount_part reserved
+	#mount -ur /app
 	mkdir -p /userdata/tmp
+	mkdir -p /userdata/vrte_dlt
 	mkqnx6fs -q /dev/ram0
 	mount -t qnx6 /dev/ram0 /userdata/tmp
 	mkdir -p /log/coredump/
