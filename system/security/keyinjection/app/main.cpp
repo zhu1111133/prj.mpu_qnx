@@ -319,6 +319,7 @@ namespace Executable
         std::atomic<bool> KeyInjectionApp::stopMain{false};
 } // namespace Executable
 
+// coco begin validated: main() is excluded from unit testing; it is the application entry point and all its constituent sub-functions are covered by dedicated tests
 int main(int argc, char *argv[]) //PRQA S 1509 # Independent executable entry point by architecture design
 {
     // Suppress unused parameter warnings
@@ -357,3 +358,4 @@ int main(int argc, char *argv[]) //PRQA S 1509 # Independent executable entry po
 
     return EXIT_SUCCESS;
 }
+// coco end

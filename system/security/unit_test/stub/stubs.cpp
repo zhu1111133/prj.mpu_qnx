@@ -71,4 +71,36 @@ int hb_ipcfhal_send(const uint8_t* /*data*/, int len, ipcfhal_chan_t* /*channel*
     return len;     /* success */
 }
 
+int32_t g_hb_ipcfhal_recv_ret          = -110; /* default: -IPCF_HAL_E_TIMEOUT */
+int     g_hb_ipcfhal_getchan_ret       = 0;
+int     g_hb_ipcfhal_init_ret          = 0;
+int     g_hb_ipcfhal_config_ret        = 0;
+int     g_hb_ipcfhal_deinit_call_count = 0;
+
+int32_t hb_ipcfhal_recv(uint8_t* /*frame*/, uint32_t /*len*/, uint32_t /*timeout_ms*/, ipcfhal_chan_t* /*channel*/)
+{
+    return g_hb_ipcfhal_recv_ret;
+}
+
+int hb_ipcfhal_getchan_byjson(const char* /*name*/, ipcfhal_chan_t* /*chan*/, const char* /*json_path*/)
+{
+    return g_hb_ipcfhal_getchan_ret;
+}
+
+int hb_ipcfhal_init(ipcfhal_chan_t* /*chan*/)
+{
+    return g_hb_ipcfhal_init_ret;
+}
+
+int hb_ipcfhal_config(ipcfhal_chan_t* /*chan*/)
+{
+    return g_hb_ipcfhal_config_ret;
+}
+
+int hb_ipcfhal_deinit(ipcfhal_chan_t* /*chan*/)
+{
+    ++g_hb_ipcfhal_deinit_call_count;
+    return 0;
+}
+
 } /* extern "C" */
