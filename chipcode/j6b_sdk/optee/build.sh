@@ -16,7 +16,7 @@ export CUR_DEVKIT_DIR=$PWD/external/hobot_tee_devkit
 export DEPLOY_OPTEE_DIR=${TARGET_DEPLOY_DIR}/optee/${HR_TARGET_MODE}
 
 if [ x"${USE_MINI_HSM}" != "xtrue" ]; then
-	all_ta=("aead" "akcipher" "hb_secure_save" "hb_secure_storage" "kpp" "md" "skcipher" "pkcs11")
+	all_ta=("aead" "akcipher" "hb_secure_save" "hb_secure_storage" "kpp" "md" "skcipher" "pkcs11" "sec_service")
 else
 	all_ta=("hb_secure_storage")
 fi
