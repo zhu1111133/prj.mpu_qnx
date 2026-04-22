@@ -167,11 +167,6 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
             functionalCheck // Use variable instead of inline lambda
         };
 
-        strategy.subFunctionRules[0x0203u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION, EXTENDED_SESSION}),
-            MakeSecurityCheck(NO_SECURITY_LEVEL)
-        };
-
         strategy.subFunctionRules[0xFF12u] = {
             MakeSessionCheck({PROGRAMMING_SESSION}),
             MakeSecurityCheck(SECURITY_LEVEL2)

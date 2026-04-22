@@ -472,7 +472,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     case DID_DIGEST_FD01: {
         String digestHexText = OtaPersistence::getDidFd01Digest(m_paraRef.persistence, "");
         if (digestHexText.empty()) {
-            digestHexText.assign(kDidFd01HexTextSize, '0');
+            std::ignore = digestHexText.assign(kDidFd01HexTextSize, '0');
             Log_Warn(m_paraRef.log) << "[DiagDownloadDid] DID_FD01 empty in persistence, fallback to 64-char zero digest";
         }
 

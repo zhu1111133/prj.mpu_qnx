@@ -91,10 +91,13 @@ parameters:
         splunk_oem: "Platform"
         artifactory_upload: false
       doxygen:
-        enabled: false
-        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_doxygen.yml
+        enabled: true
+        setup_env: /.pipelines/lib/custom/jobs/doxygen/setup_env_doxygen.yml
         docker_image: default_image
         pool: default_pool
+        doxygen_variants: ["doxygen_ppj_fvg4"]
+        splunk_upload: false
+        artifactory_upload: true
       coverage:
         enabled: false
         setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
@@ -162,7 +165,7 @@ stages:
         VARIANT: ${{ variant }}
         SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
 
-    - ${{ if eq(variant.taco.enabled, 'true') }}:
+    - ${{ if eq(variant.taco.enabled, true) }}:
       - template: /.pipelines/lib/custom/stages/taco/taco.yml
         parameters:
           VARIANT: ${{ variant }}

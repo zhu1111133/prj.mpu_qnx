@@ -23,6 +23,7 @@
 /* PRQA S 1060 ++ */
 #include "commonconst.hpp"
 #include "typesdefine.hpp"
+#include "otaclient_cmdline.hpp"
 
 /******************************************************************************/
 /*----------------------------------Includes----------------------------------*/
@@ -130,8 +131,8 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
 
 }
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 // coco begin validated: start() launches IPC polling thread with hardware dependencies -- cannot be tested in UT
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void McuCanFlash::start()
 /* PRQA S 4066 ++ */
 {
@@ -144,8 +145,8 @@ void McuCanFlash::start()
 // coco end
 
 
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 // coco begin validated: blocking IPC polling loop with 10s initial sleep and 100ms interval -- requires real MCU IPC channel
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void McuCanFlash::ReadIPCdataPerEachcycle(void){
 /* PRQA S 4066 ++ */
     std::this_thread::sleep_for(std::chrono::milliseconds(10000));
@@ -165,8 +166,8 @@ void McuCanFlash::ReadIPCdataPerEachcycle(void){
     /* PRQA S 4050 ++ */ // QAC suppression: see line 62 (multiple occurrences)
 }
 // coco end
-/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 // coco begin validated: stop() calls EventService::stop and joins IPC polling thread -- requires active hardware session
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 void McuCanFlash::stop()
 {
 
@@ -274,19 +275,20 @@ void McuCanFlash::processService34(void){
     static_cast<void>(memcpy(&Service34_req_data, &McuUDSpayload[0],IPCRecivedDataLength)); /* PRQA S 5017 # memcpy required for IPC data unpacking */
     Log_Debug(m_paraRef.log) << "Service 34 file size"<<Service34_req_data.FileSize;
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
-    const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
-    // coco begin validated: SecureBootMode decision depends on OtaPersistence configuration -- both paths tested via stub
-    if(SecureBootMode == 0U)
-    {
+
+    auto secureboot_result = ota_is_secureboot();
+    if (secureboot_result.is_secureboot == false) {
+        if (secureboot_result.error != CmdlineParseError::Success) {
+            Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", use non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
+        } else {
+            Log_Info(m_paraRef.log) << "Secure boot disabled, use non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
+        }
         msgPtr->setFilepath(ota_paths::SW_PACKAGE_PATH);
-        Log_Debug(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SW_PACKAGE_PATH;
-
     } else {
+        Log_Info(m_paraRef.log) << "Secure boot enabled, use secure container path:" << ota_paths::SECURE_CONTAINER_PATH;
         msgPtr->setFilepath(ota_paths::SECURE_CONTAINER_PATH);
-        Log_Debug(m_paraRef.log) << "Download req by 34, use the default path:" << ota_paths::SECURE_CONTAINER_PATH;
-
     }
-    // coco end
+
     Ser34_request_size = Service34_req_data.FileSize;
     /* PRQA S 4117 ++ */ // QAC suppression: see line 77, 174, 254, 375, 381, 487
     Total_Size_recived =0;
@@ -442,9 +444,8 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
         case RID_DD03: {           // Lambda to set results, send response, and reset installation status
             reset();
             sendAndReset();            
-            const UInt8 SecureBootMode = OtaPersistence::getSecureBootMode(m_paraRef.persistence, 0U);
-            // coco begin validated: SecureBootMode == 1U path uses condition_variable.wait requiring SecRequester event dispatch -- cannot test in UT
-            if (SecureBootMode == 1U) {
+            auto secureboot_result = ota_is_secureboot();
+            if (secureboot_result.is_secureboot == true) {
                 // Send event to SecRequester
                 auto msgPtr = std::make_unique<DiagSecurityVerifyReq>();
                 m_event.sendEvent(EventId::EventSecRequester, std::move(msgPtr));
@@ -459,9 +460,10 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
 
                     Log_Warn(m_paraRef.log) << "Security verification failed, cannot start upgrade.";
                 }
-            }
-            // coco end
-            else {
+            } else {
+                if (secureboot_result.error != CmdlineParseError::Success) {
+                    Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error);
+                }
                 secureContainerLambda(ota_paths::SW_PACKAGE_PATH);
                 m_errorIntsallation = ErrorCode::Ok;
             }

@@ -136,12 +136,15 @@ jobs:
           esac
           echo "HOSTING_URL=$HOSTING_URL" >> $GITHUB_ENV
           if [ "$VARIANT_NAME" = "platform" ]; then
+            RELATIVE_BUILD_DIR=".build/html"
             UNIQUE_BUILD_DIR="$REPO_ROOT/.build/html"
           else
+            RELATIVE_BUILD_DIR="customers/$VARIANT_FOLDER/.build"
             UNIQUE_BUILD_DIR="$REPO_ROOT/customers/$VARIANT_FOLDER/.build"
           fi
 
           echo "BUILD_FLAG=$BUILD_FLAG" >> $GITHUB_ENV
+          echo "RELATIVE_BUILD_DIR=$RELATIVE_BUILD_DIR" >> $GITHUB_ENV
           echo "UNIQUE_BUILD_DIR=$UNIQUE_BUILD_DIR" >> $GITHUB_ENV
           # For artifact upload, the needs.json path must be updated to the unique directory
           echo "NEEDS_JSON_PATH=$UNIQUE_BUILD_DIR/needs.json" >> $GITHUB_ENV
@@ -210,7 +213,7 @@ jobs:
           -e ELEFANTO_IS_GH_CI="true" \
           ${{ inputs.docker_image }} /bin/bash -c "\
           cd /workspaces &&\
-          elefanto-sn-connector --debug --topic service.elefanto.prod-write-triples --needs_path ${{ inputs.docs_build_dir }}/needs.json --schema_path ./tools/docs/build/rdf/schema.ttl mpc4-mpu-qnx"
+          elefanto-sn-connector --debug --topic service.elefanto.prod-write-triples --needs_path ${RELATIVE_BUILD_DIR}/needs.json --schema_path ./tools/docs/build/rdf/schema.ttl mpc4-mpu-qnx-${{ matrix.variant_name }}"
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -313,7 +316,7 @@ jobs:
           else
             # Determine Artifactory path
             BRANCH_NAME="${GITHUB_REF#refs/heads/}"
-            REPO_NAME="${GITHUB_REPOSITORY##*/}"
+            REPO_NAME="prj.mpc4_qnx"
             echo "🌱 Current branch name - $BRANCH_NAME"
             if [[ "$BRANCH_NAME" == "develop" || "$GITHUB_EVENT_NAME" == "schedule" ]]; then
               ARTIFACT_PATH="mpc4-generic-develop-local/$REPO_NAME/docs-as-code/$VARIANT_NAME/develop/"

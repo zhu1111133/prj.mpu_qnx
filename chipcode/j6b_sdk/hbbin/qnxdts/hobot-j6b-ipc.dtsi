@@ -371,7 +371,7 @@
 			status = "okay";
 			compatible = "hobot,hobot-ipcfhal";
 			/****************instance--num_chans--num_bufs--buf_size****************/
-			ipc-ins = <&ipc_instance0	8	8	0x2000>,
+			ipc-ins = <&ipc_instance0	8	4	0x4000>,
 				  <&ipc_instance1	8	8	0x1000>,
 				  <&ipc_instance2	8	8	0x1000>,
 				  <&ipc_instance3	8	8	0x1000>,

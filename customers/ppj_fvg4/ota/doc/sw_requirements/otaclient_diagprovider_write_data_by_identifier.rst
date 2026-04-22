@@ -10,12 +10,23 @@ transmit a positive response containing the associated dataRecord parameter(s).
 
 The following chapter describes all requirements for `OTA dia write data by identifier`.
 
+    .. table:: OTA writable DIDs
+
+      +------------+----------------------------------------------+--------+-------------------------------------------------+
+      | DIDs       | Requirement ID                               | Length | Description                                     |
+      +============+==============================================+========+=================================================+
+      | F184       | REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_WDBI_01    | 10     | Write Fingerprint data                          |
+      +------------+----------------------------------------------+--------+-------------------------------------------------+
+
+    .. note::
+       This is only the table of writable DIDs during FOTA, not the full list of requirements in this document.
+
 .. req-sw:: write data by identifier service of Fingerprint DID F184
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_WDBI_01
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -23,7 +34,7 @@ The following chapter describes all requirements for `OTA dia write data by iden
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a) ECU power up and establish DoIP connection
-                              b) Enter into Programming session(10 02) / Extended session(10 03)
+                              b) Request system to enter OTA mode
                               c) Send 2E F1 84 <10 byte fingerprint data>
                               d) Expected response is 6E F1 84
 
@@ -36,12 +47,12 @@ The following chapter describes all requirements for `OTA dia write data by iden
          01    - Response SID (6Eh)
          02,03 - DID 2 byte (F1 84)
 
-.. req-sw:: write data by identifier service of Fingerprint DID - invalid length
+.. req-sw:: write data by identifier service - invalid length
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_WDBI_02
    :da_safety_integrity: QM
-   :derives:
+   :derives: CB_276524
    :da_general_comment:
-   :da_feature_name:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
@@ -49,7 +60,7 @@ The following chapter describes all requirements for `OTA dia write data by iden
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
    :da_verification_criteria: a) ECU power up and establish DoIP connection
-                              b) Enter into Programming session(10 02) / Extended session(10 03)
+                              b) Request system to enter OTA mode
                               c) Send invalid length for fingerprint DID
                               d) NRC 13 (Response code: 7F 2E 13) is expected
 
@@ -58,5 +69,30 @@ The following chapter describes all requirements for `OTA dia write data by iden
    .. code-block:: text
 
       Example:
-      Send: 2E F1 84 <invalid length data>
+      Send: 2E F1 84 + <invalid length data>
       Recv: 7F 2E 13
+
+.. req-sw:: write data by identifier service - Request out of range
+   :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_WDBI_03
+   :da_safety_integrity: QM
+   :derives: CB_276524
+   :da_general_comment:
+   :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_cfr_index: Low
+   :da_test_platform: BSW_HoL
+   :da_req_category: REQ
+   :da_verification_criteria: a) ECU power up and establish DoIP connection
+                              b) Request system to enter OTA mode
+                              c) Send 2E with unknown DID
+                              d) NRC 31 (Response code: 7F 2E 31) is expected
+
+   The SW shall send NRC 31 for unknown DID with write data by identifier service.
+
+   .. code-block:: text
+
+      Example: 
+      Send: 2E F1 94
+      Recv: 7F 2E 31

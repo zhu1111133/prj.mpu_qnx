@@ -47,7 +47,12 @@ if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
     # Resolve KMS_KEY_CFG_PATH via env_bootstrap.py
     # ---------------------------------------------------------------------------
     if [ -z "${KMS_KEY_CFG_PATH}" ]; then
-        OEM_NAME="${OEM:-${P:-ppj_fvg4}}"
+        # Priority: OEM (explicit override) > RB_CUSTOMER_NAME (set by platform_build.sh
+        # from the -P <customer> flag) > P (legacy) > ppj_fvg4 (default).
+        # RB_CUSTOMER_NAME is exported as e.g. "cpj_byd" by platform_build.sh and
+        # written to out/tmp_environment_variables.sh so it is available here.
+        OEM_NAME="${OEM:-${RB_CUSTOMER_NAME:-${P:-ppj_fvg4}}}"
+
         _kms_bootstrap="${KMS_SCRIPT_DIR}/env_bootstrap.py"
         if [ ! -f "${_kms_bootstrap}" ]; then
             echo "[ERROR] pack_avb_img_kms.sh: env_bootstrap.py not found at ${_kms_bootstrap}"
