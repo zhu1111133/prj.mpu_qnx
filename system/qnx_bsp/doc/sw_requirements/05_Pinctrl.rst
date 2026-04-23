@@ -967,3 +967,19 @@ The following chapter describes all requirements for `Pinctrl`.
 
    SENSOR3_ERR          MUX_Reg_Addr:0x2406007c  Cfg_Reg_Addr:0x2406102c  1B_B0[B1] MUX:3 Cfg:0x32  1B_B0[B2] MUX:3 Cfg:0x32  2B_B[B0] MUX:3 Cfg:0x12  2B_B[B1] MUX:3 Cfg:0x12  2B_B[B2] MUX:3 Cfg:0x12
 
+.. req-sw:: MPU Pinmux Implementation
+   :id: REQ_SW_QNXBSP_PINCTRL_65
+   :da_safety_integrity: QM
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start.
+                              2)Connect QNX console by UART serial port or ethernet SSH port.
+                              3)Using command "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
+                              4)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_cfr_index: Low
+   :da_test_platform: Review
+   :da_req_category: REQ
+
+   The software shall initialize all port pins to a defined value during the power up of SoC, as described in the Pin Multiplex document. 
+   Note: Follow the document for more details https://sites.inside-share5.bosch.com/sites/187820/_layouts/15/WopiFrame.aspx?sourcedoc=%7B8A10E98D-4F70-4067-859F-42202C24118F%7D&file=FVG4_HR_J6B_PinMultiplexing_1.24.xlsx&action=default&CT=1776923871197&OR=DocLibClassicUI
