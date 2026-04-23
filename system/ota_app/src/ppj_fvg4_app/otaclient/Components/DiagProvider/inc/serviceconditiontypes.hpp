@@ -47,6 +47,12 @@ namespace checker {
 using UdsNrc = ara::diag::DiagUdsNrcErrc;
 constexpr UdsNrc kNoError = static_cast<UdsNrc>(0x00);
 
+enum class TransferDirection : uint8_t {
+    None = 0u,
+    Download,
+    Upload
+};
+
 struct CheckContext {
     uint8_t currentSession{0};
     uint8_t currentSecLevel{0};
@@ -57,6 +63,7 @@ struct CheckContext {
     bool isFunctionalRequest{false};
     bool isSuppressPosRespMsgBitSet{false};
     void* platformSpecificData{nullptr};
+    TransferDirection transferDirection{TransferDirection::None};
     // Add for sub-service check
     uint16_t identifiedSubId{0}; 
 };

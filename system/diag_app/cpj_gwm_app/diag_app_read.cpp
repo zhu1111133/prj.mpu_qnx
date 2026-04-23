@@ -39,7 +39,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
   
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
 
-    if (!g_ipc_is_ready) {
+    if (g_ipc_is_ready.load() == false) {
        
          promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         return promise.get_future();
@@ -53,7 +53,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     request_msg.push_back(static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)); 
 
     std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-    int result = ipc_request_response(request_msg, response_msg);
+    const int result = ipc_request_response(request_msg, response_msg);
 
 
    
@@ -69,6 +69,71 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
     }
     
     
+    return promise.get_future();
+}
+
+GwmReadWrite::GwmReadWrite(const ara::core::StringView& root_ctx) :
+    ara::diag::GenericDataIdentifier(
+        ara::core::InstanceSpecifier(
+            ara::core::String(root_ctx) + "/diag_app_ApplicationComponent/PPortPrototype_DID_ReadWrite_Generic"))
+{
+    std::cout << "[INFO] GwmReadWrite constructor called" << std::endl;
+}
+
+ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> GwmReadWrite::Read(
+    std::uint16_t data_identifier,
+    const ara::diag::MetaInfo& meta_info,
+    ara::diag::CancellationHandler cancellation_handler)
+{
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
+
+
+
+    ara::diag::GenericDataIdentifier::OperationOutput output;
+    ara::core::Promise<ara::diag::GenericDataIdentifier::OperationOutput> promise;
+
+    if (g_ipc_is_ready.load() == false) {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        return promise.get_future();
+    }
+
+    std::vector<uint8_t> request_msg;
+    request_msg.push_back(SID_READ_DID); // SID
+    request_msg.push_back(static_cast<uint8_t>(data_identifier >> BITS_PER_BYTE));
+    request_msg.push_back(static_cast<uint8_t>(data_identifier & G_CONST_MASK_VALUE));
+
+    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
+    const int result = ipc_request_response(request_msg, response_msg);
+
+    if (result > 0
+        && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID
+        && response_msg[ARRAY_INDEX_1] == static_cast<uint8_t>(data_identifier >> BITS_PER_BYTE)
+        && response_msg[ARRAY_INDEX_2] == static_cast<uint8_t>(data_identifier & G_CONST_MASK_VALUE)) {
+        // Variable-length DID payload: 0x62 + DID_H + DID_L + data...
+        output.responseData.assign(response_msg.begin() + ARRAY_INDEX_3, response_msg.begin() + result);
+        promise.set_value(output);
+    } else {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+    }
+
+    return promise.get_future();
+}
+
+ara::core::Future<void> GwmReadWrite::Write(
+    std::uint16_t data_identifier,
+    ara::core::Span<const std::uint8_t> request_data,
+    const ara::diag::MetaInfo& meta_info,
+    ara::diag::CancellationHandler cancellation_handler)
+{
+    std::ignore = data_identifier;
+    std::ignore = request_data;
+    std::ignore = meta_info;
+    std::ignore = cancellation_handler;
+
+    ara::core::Promise<void> promise;
+    // Current generic port is read-only.
+    promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange));
     return promise.get_future();
 }
 
