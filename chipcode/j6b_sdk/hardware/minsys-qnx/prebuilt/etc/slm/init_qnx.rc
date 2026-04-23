@@ -59,7 +59,6 @@ service uart1 /sbin/devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x25005000^2,1
     waitfor /dev/ser1
     depend service pinctrl
     depend service slog
-    id 326 326
     type devc_ser8250_dw_t
     class early
 
