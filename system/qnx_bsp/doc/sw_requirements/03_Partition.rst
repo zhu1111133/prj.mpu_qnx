@@ -11,6 +11,7 @@ The following chapter describes all requirements for `partition`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_838344
    :da_verification_criteria: Unit,Software and Integration testing and of the component shall be set up for testing the requirement.
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -49,6 +50,7 @@ The following chapter describes all requirements for `partition`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_838344   
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -74,11 +76,12 @@ The following chapter describes all requirements for `partition`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
    :da_test_platform: Review
    :da_req_category: REQ
-
+   :derives: CB_838344
    ubootenv partition:
    
    U-Boot environment variable configuration partition.
@@ -99,6 +102,7 @@ The following chapter describes all requirements for `partition`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_838344   
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -124,6 +128,7 @@ The following chapter describes all requirements for `partition`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_838344   
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -149,6 +154,7 @@ The following chapter describes all requirements for `partition`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_838344   
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -174,6 +180,7 @@ The following chapter describes all requirements for `partition`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_838344   
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -199,6 +206,7 @@ The following chapter describes all requirements for `partition`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_838344   
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -224,6 +232,7 @@ The following chapter describes all requirements for `partition`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_838344   
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
    :da_test_platform: Review
@@ -249,6 +258,7 @@ The following chapter describes all requirements for `partition`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_838344   
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "df -h" and "mount"
@@ -276,6 +286,7 @@ The following chapter describes all requirements for `partition`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_838344   
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "df -h" and "mount"
@@ -357,6 +368,7 @@ The following chapter describes all requirements for `partition`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_838344   
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "df -h" and "mount"
@@ -384,6 +396,7 @@ The following chapter describes all requirements for `partition`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: Submitted
+   :derives: CB_838344   
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "df -h" and "mount"
