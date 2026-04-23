@@ -18,13 +18,15 @@ And response is send back to mpu and then to doip tester.
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: a)Flash memory has to be erased or flash all image(MCU and MPU)
+   :da_verification_criteria: a)SW is flashed and running
                               b)Enter 10 03 or 10 01 0r 10 02
                               c)Send 11 03 (softReset)
                               d)positive response is expected and the application restarts(MCU and MPU)
    :da_cfr_index: Low
-
-    The SW shall send a positive response and restart the application program for the subfunction 03 (softReset). The SSM API used shall be ssm::itf_functions::rba_socResetItf().
+    
+    VRTE shall forward the EcuReset request with subfunction 03 (softReset) to Diag_App.Diag_App shall forward the EcuRequest with subfunction 03 (softReset) to Ov_Dia(MCU) via ipc.
+    Ov_Dia shall forward the reset request to SSM and then SSM shall perform the reset operation.
+    The SSM API used shall be ssm::itf_functions::rba_socResetItf().
     Request code : 11 03
     Response code : 51 03
 
@@ -39,13 +41,13 @@ And response is send back to mpu and then to doip tester.
    :da_safety_relevance: NO
    :da_security_relevance: No
    :da_status: Submitted
-   :da_verification_criteria: a)Flash memory has to be erased or flash all image((MCU and MPU))
+   :da_verification_criteria: a)SW is flashed and running
                               b)Enter 10 03 or 10 01 0r 10 02
                               c)Send 11 03 01
                               d)NRC 13 (Response code : 7F 11 13) is expected
    :da_cfr_index: Low
 
-    The SW shall send NRC 13 if the request message length is not valid for the given subfunction.
+    VRTE shall send NRC 13 if the request message length is not valid for the given subfunction.
 
 .. req-sw:: Ecu Reset service for diagnostics-Invalid subfunction
    :id: REQ_SW_DIAG_ECURESET_03
@@ -59,13 +61,13 @@ And response is send back to mpu and then to doip tester.
    :da_security_relevance: No
    :da_status: Submitted
    :da_verification_criteria:
-                             a)Flash memory has to be erased or flash all image((MCU and MPU))
+                              a)SW is flashed and running
                               b)Enter 10 03 or 10 01 or 10 02
                               c)Send invalid subfunction
                               d)NRC 12 (Response code : 7F 31 12) is expected
    :da_cfr_index: Low
 
-   The SW shall send NRC 12 for any subfunction other than 01 (hardReset) or 03 (softReset).
+   VRTE shall send NRC 12 for any subfunction other than 01 (hardReset) or 03 (softReset) as configured in VRTE.
 
    .. note::
        HardReset APIs are currently not supported , therefore, only SoftReset is implemented.
