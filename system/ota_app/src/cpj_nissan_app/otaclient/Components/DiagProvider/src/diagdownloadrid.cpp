@@ -250,7 +250,7 @@ DiagDownloadRid::RequestResults(std::uint16_t routineId, ara::core::Span<const s
         // Dummy response: Successful = 0x20
         operationOutput.responseData.push_back(0x20);
         promise.set_value(operationOutput);
-        Log_Info(m_paraRef.log) << "RequestResults() for RID_C001 Done";
+        Log_Info(m_paraRef.log) << "RequestResults() for RID_C000 Done";
         break;
     }
     case RID_C001: {
