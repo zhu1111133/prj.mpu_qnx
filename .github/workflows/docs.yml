@@ -181,8 +181,6 @@ jobs:
           cd /workspaces && ./tools/docs/generate_sphinx_doc.sh ${BUILD_FLAG} &&\
           rm -rf generated &&\
           rm ~/.netrc"
-        # env:
-        #   BUILD_FLAG: ${{ env.BUILD_FLAG }}
 
       - name: Setup Kafka Environment
         if: inputs.publish_to_kafka == true
@@ -216,7 +214,7 @@ jobs:
           -e ELEFANTO_IS_GH_CI="true" \
           ${{ inputs.docker_image }} /bin/bash -c "\
           cd /workspaces &&\
-          elefanto-sn-connector --debug --topic service.elefanto.prod-write-triples --needs_path ${RELATIVE_BUILD_DIR}/needs.json --schema_path ./tools/docs/build/rdf/schema.ttl mpc4-mpu-qnx"
+          elefanto-sn-connector --debug --topic service.elefanto.prod-write-triples --needs_path ${RELATIVE_BUILD_DIR}/needs.json --schema_path ./tools/docs/build/rdf/schema.ttl ${PROJECT_NAME}"
 
       # ── JustDocs v2 Publishing ────────────────────────────────────────────────
       - name: Compress Documentation (${{ matrix.variant_name }})
@@ -344,25 +342,21 @@ jobs:
         shell: bash
         continue-on-error: true
         run: |
-          # Set the input path and Artifactory details
           NEEDS_JSON_PATH="${{ env.NEEDS_JSON_PATH }}"
           ARTIFACTORY02_SERVER_URL="https://artifactory-02.boschdevcloud.com/artifactory/"
           ARTIFACTORY02_USER="${{ secrets.ARTIFACTORY_USER }}"
           ARTIFACTORY02_TOKEN="${{ secrets.ARTIFACTORY_TOKEN }}"
           VARIANT_NAME="${{ matrix.variant_name }}"
 
-          # Validate that the file exists
           if [[ ! -f "$NEEDS_JSON_PATH" ]]; then
             echo "❌ File not found: $NEEDS_JSON_PATH. Skipping Artifactory upload for this variant."
             exit 1
           fi
 
-          # Check event type
           if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
             echo "🧪 PR detected — uploading to GitHub Actions artifact store"
             echo "needs_json_path=$NEEDS_JSON_PATH" >> $GITHUB_ENV
           else
-            # Determine Artifactory path
             BRANCH_NAME="${GITHUB_REF#refs/heads/}"
             REPO_NAME="prj.mpc4_qnx"
             echo "🌱 Current branch name - $BRANCH_NAME"
