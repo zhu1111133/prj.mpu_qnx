@@ -69,7 +69,6 @@ if [ -x /opt/app/secmanager/bin/keyinject_app ]; then
     chmod -R 550 /opt/app/secmanager/etc
     chown -R 6001:6001 /opt/app/secmanager/bin
     chown -R 6001:6001 /opt/app/secmanager/etc
-    echo "KEYINJECT_APP: Set ownership to 6001:6001 for /opt/app/secmanager/bin and /opt/app/secmanager/etc"
     echo "KEYINJECT_APP: Found and executable, starting..."
     on -T keyinject_app_t -u 6001:6001 nohup /opt/app/secmanager/bin/keyinject_app > /dev/slog2/stdout 2>&1 &
     sleep 1 && pidin users | grep keyinject_app | while read pid uid gid name; do
