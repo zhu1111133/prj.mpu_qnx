@@ -99,7 +99,7 @@ void RegisterSessionChangeNotifiers()
 using Proxy  = ara::diag::internal::proxy::SessionControlProxy;
 using Handle = ara::diag::internal::proxy::SessionControlProxy::HandleType;
 std::unique_ptr<ara::diag::internal::proxy::SessionControlProxy> m_sessionControlProxy;
-uint16_t                m_clientAddress { 0x0400 };
+uint16_t                m_clientAddress { 0x0E80 };
  
 void serviceAvailabilityCallback(
     ara::com::ServiceHandleContainer<Handle> const& handles,
