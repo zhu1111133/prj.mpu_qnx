@@ -75,7 +75,7 @@
                         </TAG-WITH-OPTIONAL-VALUE>
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>LD_LIBRARY_PATH</KEY>
-                          <VALUE>/opt/vrte/lib:/opt/vrte/dia-diagnostic-manager/lib:/lib</VALUE>
+                          <VALUE>/opt/vrte/dia-diagnostic-manager/lib:/opt/vrte/usr/lib:/opt/vrte/lib:/usr/lib:/lib:/proc/boot</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
                         <TAG-WITH-OPTIONAL-VALUE>
                           <KEY>ECUCFG_ENV_VAR_ROOTFOLDER</KEY>
@@ -86,6 +86,32 @@
                           <VALUE>/data/vrte_dlt</VALUE>
                         </TAG-WITH-OPTIONAL-VALUE>
                       </ENVIRONMENT-VARIABLES>
+                      <PROCESS-ARGUMENTS>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>-logmode</ARGUMENT>
+                        </PROCESS-ARGUMENT>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>on</ARGUMENT>
+                        </PROCESS-ARGUMENT>                             
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>-loglevel</ARGUMENT>
+                        </PROCESS-ARGUMENT>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>error</ARGUMENT>  
+                        </PROCESS-ARGUMENT>                        
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>-logcontext</ARGUMENT>
+                        </PROCESS-ARGUMENT>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>udsservices:minimal;doip:minimal</ARGUMENT>
+                        </PROCESS-ARGUMENT>                           
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>-log2file</ARGUMENT>
+                        </PROCESS-ARGUMENT>
+                        <PROCESS-ARGUMENT>
+                          <ARGUMENT>/ota/bsw/log/rb_dm.log</ARGUMENT>
+                        </PROCESS-ARGUMENT>                 
+                      </PROCESS-ARGUMENTS>
                       <SCHEDULING-POLICY>SCHED_FIFO</SCHEDULING-POLICY>
                       <SCHEDULING-PRIORITY>1</SCHEDULING-PRIORITY>
                       <TIMEOUT>

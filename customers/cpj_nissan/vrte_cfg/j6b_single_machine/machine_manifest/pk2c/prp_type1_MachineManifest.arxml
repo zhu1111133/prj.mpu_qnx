@@ -1492,24 +1492,9 @@
                       </NETWORK-INTERFACES>
                       <REQUEST-CONFIGURATIONS>
                         <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>57344</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>57344</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
                           <END-ADDRESS>128</END-ADDRESS>
                           <REQUEST-TYPE>PHYSICAL</REQUEST-TYPE>
                           <START-ADDRESS>128</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>58368</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>58368</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>61197</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>61197</START-ADDRESS>
                         </DO-IP-REQUEST-CONFIGURATION>
                       </REQUEST-CONFIGURATIONS>
                     </DO-IP-INSTANTIATION>
@@ -1582,24 +1567,9 @@
                       </NETWORK-INTERFACES>
                       <REQUEST-CONFIGURATIONS>
                         <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>57344</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>57344</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
                           <END-ADDRESS>128</END-ADDRESS>
                           <REQUEST-TYPE>PHYSICAL</REQUEST-TYPE>
                           <START-ADDRESS>128</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>58368</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>58368</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>61197</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>61197</START-ADDRESS>
                         </DO-IP-REQUEST-CONFIGURATION>
                       </REQUEST-CONFIGURATIONS>
                     </DO-IP-INSTANTIATION>
@@ -1672,24 +1642,9 @@
                       </NETWORK-INTERFACES>
                       <REQUEST-CONFIGURATIONS>
                         <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>57344</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>57344</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
                           <END-ADDRESS>128</END-ADDRESS>
                           <REQUEST-TYPE>PHYSICAL</REQUEST-TYPE>
                           <START-ADDRESS>128</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>58368</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>58368</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>61197</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>61197</START-ADDRESS>
                         </DO-IP-REQUEST-CONFIGURATION>
                       </REQUEST-CONFIGURATIONS>
                     </DO-IP-INSTANTIATION>

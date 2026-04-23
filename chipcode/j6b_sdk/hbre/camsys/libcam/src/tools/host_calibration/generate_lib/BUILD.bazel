@@ -1,0 +1,9 @@
+# DO NOT REMOVE THIS FILE!
+filegroup(
+    name = "all",
+    srcs = glob(["**"]),
+    data = [],
+    output_group = "",
+    tags = [""],
+    visibility = ["//visibility:public"],
+)

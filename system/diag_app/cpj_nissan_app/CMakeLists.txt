@@ -57,9 +57,9 @@ file(COPY ${ARXML_FILES} DESTINATION ${CMAKE_CURRENT_BINARY_DIR}/arxml)
 
 ### generate C++ src files from ARXML files
 message("${Green}-- pMyPort ReadDataByIdentifier  Generation -- ")
-message("Command: ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml diagen  -o ${CMAKE_BINARY_DIR}/gen ${ColourReset}")
+message("Command: ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml -ic "TPS_MANI_CONSTR_10062" diagen  -o ${CMAKE_BINARY_DIR}/gen ${ColourReset}")
 
-execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen)
+execute_process(COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml -ic "TPS_MANI_CONSTR_10062" diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen)
 
 add_custom_target(generate_sources ALL
 	COMMAND ${VRTE_FS_PROCESSOR_CLI_EXE} -v -b ${CMAKE_CURRENT_BINARY_DIR}/arxml -fp **.arxml diagen -ftl ${VRTE_SDK_ROOT}/studioartifacts/ftls -o ${CMAKE_BINARY_DIR}/gen
@@ -81,6 +81,10 @@ add_executable(${PROJECT_NAME}
     # Local implementations for EcuReset handlers (located in 0x11)
     ${CMAKE_CURRENT_SOURCE_DIR}/0x11/diag_app_hard_reset.cpp
     ${CMAKE_CURRENT_SOURCE_DIR}/0x11/diag_app_keyoffon_reset.cpp
+    # Local implementations for ReportDTC handlers (located in 0x19)
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x19/diag_app_readdtc.cpp
+    # Local implementations for ClearDTC handlers (located in 0x14)
+    ${CMAKE_CURRENT_SOURCE_DIR}/0x14/diag_app_cleardtc.cpp
     # Local implementations for SecurityAccess handlers (located in 0x27)
     ${CMAKE_CURRENT_SOURCE_DIR}/0x27/diag_app_secure_access.cpp
 )
@@ -99,7 +103,9 @@ target_include_directories(${PROJECT_NAME}
    
     PRIVATE
         ${CMAKE_CURRENT_SOURCE_DIR}
-	${CMAKE_CURRENT_SOURCE_DIR}/0x11
+        ${CMAKE_CURRENT_SOURCE_DIR}/0x11
+        ${CMAKE_CURRENT_SOURCE_DIR}/0x14
+        ${CMAKE_CURRENT_SOURCE_DIR}/0x19
         ${CMAKE_CURRENT_SOURCE_DIR}/0x27
         ${CMAKE_BINARY_DIR}/gen
         ${dia_diagnostic_manager_INCLUDE_DIRS}
