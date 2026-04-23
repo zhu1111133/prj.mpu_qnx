@@ -215,6 +215,9 @@ jobs:
           ${{ inputs.docker_image }} /bin/bash -c "\
           cd /workspaces &&\
           elefanto-sn-connector --debug --topic service.elefanto.prod-write-triples --needs_path ${RELATIVE_BUILD_DIR}/needs.json --schema_path ./tools/docs/build/rdf/schema.ttl ${PROJECT_NAME}"
+        env:
+          PROJECT_NAME: ${{ env.PROJECT_NAME }}
+          RELATIVE_BUILD_DIR: ${{ env.RELATIVE_BUILD_DIR }}
 
       # ── JustDocs v2 Publishing ────────────────────────────────────────────────
       - name: Compress Documentation (${{ matrix.variant_name }})
@@ -385,4 +388,3 @@ jobs:
         with:
           name: needs-json-${{ matrix.variant_name }}
           path: ${{ env.NEEDS_JSON_PATH }}
-          
