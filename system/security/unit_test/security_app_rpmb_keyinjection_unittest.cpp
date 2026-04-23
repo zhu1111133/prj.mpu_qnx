@@ -179,7 +179,8 @@ TEST_F(KeyInjectHandleTest, InjectKeyResult_UnknownCode_Returns_E_RESP_NOT_OK)
 // =====================================================================
 // InitKeyInjection
 // =====================================================================
-// Verifies that InitKeyInjection returns E_RESP_GENERAL_ERROR when passed a null payload pointer.TEST_F(KeyInjectHandleTest, InitKeyInjection_NullPayload_ReturnsGeneralError)
+// Verifies that InitKeyInjection returns E_RESP_GENERAL_ERROR when passed a null payload pointer.
+TEST_F(KeyInjectHandleTest, InitKeyInjection_NullPayload_ReturnsGeneralError)
 {
     EXPECT_EQ(handle.InitKeyInjection(nullptr),
               static_cast<uint8_t>(RetVal::E_RESP_GENERAL_ERROR));
@@ -201,21 +202,24 @@ TEST_F(KeyInjectHandleTest, InitKeyInjection_WrongKeyLen_ForKeyId1_ReturnsKeyTyp
     EXPECT_EQ(handle.InitKeyInjection(payload),
               static_cast<uint8_t>(RetVal::E_KEY_TYPE_INVALID));
 }
-// Verifies that InitKeyInjection returns E_KEY_TYPE_INVALID when the key length does not match key ID 0x02.TEST_F(KeyInjectHandleTest, InitKeyInjection_WrongKeyLen_ForKeyId2_ReturnsKeyTypeInvalid)
+// Verifies that InitKeyInjection returns E_KEY_TYPE_INVALID when the key length does not match key ID 0x02.
+TEST_F(KeyInjectHandleTest, InitKeyInjection_WrongKeyLen_ForKeyId2_ReturnsKeyTypeInvalid)
 {
     // keyid=0x02 expects 178 bytes; provide 32
     uint8_t payload[3] = {0x02, 0x00, 0x20};
     EXPECT_EQ(handle.InitKeyInjection(payload),
               static_cast<uint8_t>(RetVal::E_KEY_TYPE_INVALID));
 }
-// Verifies that InitKeyInjection returns E_KEY_TYPE_INVALID when the key length does not match key ID 0x03.TEST_F(KeyInjectHandleTest, InitKeyInjection_WrongKeyLen_ForKeyId3_ReturnsKeyTypeInvalid)
+// Verifies that InitKeyInjection returns E_KEY_TYPE_INVALID when the key length does not match key ID 0x03.
+TEST_F(KeyInjectHandleTest, InitKeyInjection_WrongKeyLen_ForKeyId3_ReturnsKeyTypeInvalid)
 {
     // keyid=0x03 expects 460 bytes; provide 32
     uint8_t payload[3] = {0x03, 0x00, 0x20};
     EXPECT_EQ(handle.InitKeyInjection(payload),
               static_cast<uint8_t>(RetVal::E_KEY_TYPE_INVALID));
 }
-// Verifies that InitKeyInjection returns E_RESP_GENERAL_ERROR when hb_st_key_init fails.TEST_F(KeyInjectHandleTest, InitKeyInjection_KeyInitFails_ReturnsGeneralError)
+// Verifies that InitKeyInjection returns E_RESP_GENERAL_ERROR when hb_st_key_init fails.
+TEST_F(KeyInjectHandleTest, InitKeyInjection_KeyInitFails_ReturnsGeneralError)
 {
     g_hb_st_key_init_ret = HBST_STORE_ERR_GENERIC;
     auto p = MakePayload(0x01, 32);
@@ -265,7 +269,8 @@ TEST_F(KeyInjectHandleTest, InitKeyInjection_CallsHbStKeyInit_ExactlyOnce)
 // =====================================================================
 // InjectKeyIntoRPMB
 // =====================================================================
-// Verifies that InjectKeyIntoRPMB returns E_RESP_GENERAL_ERROR when the key data pointer is null.TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_NullPayload_ReturnsGeneralError)
+// Verifies that InjectKeyIntoRPMB returns E_RESP_GENERAL_ERROR when the key data pointer is null.
+TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_NullPayload_ReturnsGeneralError)
 {
     handle.keyid   = 0x01;
     handle.key_len = 32;
@@ -294,7 +299,8 @@ TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_KeyImportFails_ReturnsAesEncryptEr
     EXPECT_EQ(handle.InjectKeyIntoRPMB(key.data(), 32),
               static_cast<uint8_t>(RetVal::E_RESP_AES_ENCRYPT_ERR));
 }
-// Verifies that InjectKeyIntoRPMB returns E_RESP_AES_ENCRYPT_ERR when hb_st_skey_read fails.TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_SKeyReadFails_ReturnsAesEncryptErr)
+// Verifies that InjectKeyIntoRPMB returns E_RESP_AES_ENCRYPT_ERR when hb_st_skey_read fails.
+TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_SKeyReadFails_ReturnsAesEncryptErr)
 {
     handle.keyid   = 0x01;
     handle.key_len = 32;
@@ -305,7 +311,8 @@ TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_KeyImportFails_ReturnsAesEncryptEr
     EXPECT_EQ(handle.InjectKeyIntoRPMB(key.data(), 32),
               static_cast<uint8_t>(RetVal::E_RESP_AES_ENCRYPT_ERR));
 }
-// Verifies that InjectKeyIntoRPMB maps a generic key-store failure to E_RPMB_ERR_GENERIC.TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_KeyStoreFails_ReturnsGenericError)
+// Verifies that InjectKeyIntoRPMB maps a generic key-store failure to E_RPMB_ERR_GENERIC.
+TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_KeyStoreFails_ReturnsGenericError)
 {
     handle.keyid   = 0x01;
     handle.key_len = 32;
@@ -365,7 +372,8 @@ TEST_F(KeyInjectHandleTest, InjectKeyIntoRPMB_KeyId3_AllStubsSucceed_ReturnsOK)
 // =====================================================================
 // security_app_subfunc01 (thin wrapper around InitKeyInjection)
 // =====================================================================
-// Verifies that security_app_subfunc01 returns E_RESP_GENERAL_ERROR when passed a null pointer.TEST_F(KeyInjectHandleTest, Subfunc01_NullPayload_ReturnsGeneralError)
+// Verifies that security_app_subfunc01 returns E_RESP_GENERAL_ERROR when passed a null pointer.
+TEST_F(KeyInjectHandleTest, Subfunc01_NullPayload_ReturnsGeneralError)
 {
     EXPECT_EQ(handle.security_app_subfunc01(nullptr),
               static_cast<uint8_t>(RetVal::E_RESP_GENERAL_ERROR));
@@ -415,13 +423,15 @@ TEST_F(KeyInjectHandleTest, Subfunc01_KeyInitFails_ReturnsGeneralError)
 // =====================================================================
 // security_app_injection + security_app_subfunc03
 // =====================================================================
-// Verifies that security_app_subfunc03 returns E_RESP_OK in the initial state (g_respRPMB == 0).TEST_F(KeyInjectHandleTest, Subfunc03_InitialState_ReturnsOK)
+// Verifies that security_app_subfunc03 returns E_RESP_OK in the initial state (g_respRPMB == 0).
+TEST_F(KeyInjectHandleTest, Subfunc03_InitialState_ReturnsOK)
 {
     // handle.g_respRPMB is value-initialised to 0 (E_RESP_OK).
     EXPECT_EQ(handle.security_app_subfunc03(),
               static_cast<uint8_t>(RetVal::E_RESP_OK));
 }
-// Verifies that security_app_injection sets g_respRPMB to E_RESP_OK after a successful injection.TEST_F(KeyInjectHandleTest, Injection_Success_SetsGRespRPMB_ToOK)
+// Verifies that security_app_injection sets g_respRPMB to E_RESP_OK after a successful injection.
+TEST_F(KeyInjectHandleTest, Injection_Success_SetsGRespRPMB_ToOK)
 {
     auto p = MakePayload(0x01, 32);
     ASSERT_EQ(handle.security_app_subfunc01(p.data()),
@@ -490,7 +500,8 @@ TEST_F(KeyInjectHandleTest, Injection_KeyImportFails_SetsGRespRPMB_ToAesErr)
 // =====================================================================
 // ipc_send_keyinject
 // =====================================================================
-// Verifies that ipc_send_keyinject makes exactly one HAL send call when the first attempt succeeds.TEST_F(KeyInjectHandleTest, IpcSendKeyInject_SuccessOnFirstTry_SendsOnce)
+// Verifies that ipc_send_keyinject makes exactly one HAL send call when the first attempt succeeds.
+TEST_F(KeyInjectHandleTest, IpcSendKeyInject_SuccessOnFirstTry_SendsOnce)
 {
     ipcfhal_chan_t ch{0};
     uint8_t data[4] = {0x01, 0x02, 0x03, 0x04};
@@ -512,7 +523,8 @@ TEST_F(KeyInjectHandleTest, IpcSendKeyInject_SuccessAfterOneFailure_SendsTwice)
 
     EXPECT_EQ(g_hb_ipcfhal_send_call_count, 2);
 }
-// Verifies that ipc_send_keyinject exhausts all retries (6 total calls) when every send attempt fails.TEST_F(KeyInjectHandleTest, IpcSendKeyInject_AllRetriesExhausted_MaxCallsMade)
+// Verifies that ipc_send_keyinject exhausts all retries (6 total calls) when every send attempt fails.
+TEST_F(KeyInjectHandleTest, IpcSendKeyInject_AllRetriesExhausted_MaxCallsMade)
 {
     // All 6 send attempts fail (1 initial + 5 retries).
     // Note: retry counter reaches -1, so the error branch (retry == 0)
