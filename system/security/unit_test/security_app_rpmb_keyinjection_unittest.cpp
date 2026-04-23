@@ -1,15 +1,3 @@
-/**
- * Unit tests for security_app::KeyInjectHandle
- *
- * Covered functions:
- *   InjectKeyResult        – error-code mapping
- *   InitKeyInjection       – validation + hb_st_key_init wrapping
- *   InjectKeyIntoRPMB      – full import / encrypt / store flow
- *   security_app_subfunc01 – thin wrapper for InitKeyInjection
- *   security_app_injection – thin wrapper for InjectKeyIntoRPMB
- *   security_app_subfunc03 – returns last g_respRPMB
- *   ipc_send_keyinject     – IPC send with retry logic
- */
 
 #include <gtest/gtest.h>
 #include <cstring>
