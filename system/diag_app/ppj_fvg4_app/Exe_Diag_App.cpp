@@ -35,6 +35,7 @@ namespace
 constexpr std::uint8_t kProgrammingSession{0x02U};
 std::atomic_bool g_enteredProgrammingSession{false};
 std::atomic_uint8_t g_lastSession{0U};
+std::atomic<bool> checkEnabled{false};
 } // anonymous namespace
 // PRQA S 2000, 2642, 2012 ++
 
@@ -101,42 +102,41 @@ using Handle = ara::diag::internal::proxy::SessionControlProxy::HandleType;
 std::unique_ptr<ara::diag::internal::proxy::SessionControlProxy> m_sessionControlProxy;
 uint16_t                m_clientAddress { 0x0E80 };
  
-void serviceAvailabilityCallback(
-    ara::com::ServiceHandleContainer<Handle> const& handles,
-    ara::com::FindServiceHandle findServiceHandle)
+void waitUntilHandleAvailable(std::atomic<bool>& enableCheck)
 {
-    if (handles.empty())
+    using Proxy  = ara::diag::internal::proxy::SessionControlProxy;
+    using Handle = Proxy::HandleType;
+
+    const ara::com::InstanceIdentifier instance("1");
+
+    while (enableCheck.load())
     {
-        return;
-    }
- 
-    auto handle = handles.begin();
-    auto iid    = (*handle).GetInstanceId().ToString();
-    auto id     = ara::core::String(iid.data(), iid.size());
- 
-    std::cout
-        << "Service instance found via StartFindService callback:: id is "
-        << id << std::endl;
- 
-    m_sessionControlProxy =
-        std::make_unique<ara::diag::internal::proxy::SessionControlProxy>(*handle);
- 
-    // HADL method → C++ proxy call
-    m_sessionControlProxy->SetProgrammingSession(m_clientAddress);
-}
- 
- 
-void startSessionControlDiscovery()
-{
+        const ara::core::Result<
+            ara::com::ServiceHandleContainer<Handle>> result =
+            Proxy::FindService(instance);
 
-(void)Proxy::StartFindService(
-        [](ara::com::ServiceHandleContainer<Handle> handles,
-           ara::com::FindServiceHandle findServiceHandle)
+        if (result.HasValue())
         {
-            serviceAvailabilityCallback(handles, findServiceHandle);
-        },
-        ara::com::InstanceIdentifier("1"));
+            const auto& handleList = result.Value();
 
+            if (handleList.size() == 1U)
+            {
+                Handle handle = handleList[0];
+
+                Proxy proxy(handle);
+                proxy.SetProgrammingSession(0x0E80);
+                checkEnabled.store(false);
+
+                std::cout << "Service handle found, proceeding..." << std::endl;
+                return;   
+            }
+        }
+
+        // Service not ready yet → wait and retry
+        std::this_thread::sleep_for(std::chrono::seconds(1));
+    }
+
+    std::cout << "Check disabled before service became available" << std::endl;
 }
 
 namespace
@@ -340,13 +340,15 @@ namespace Executable
             if (g_reset_flag != 0)
             {
                 g_reset_flag = 0;
-                startSessionControlDiscovery();
+                //startSessionControlDiscovery();
+                std::atomic<bool> checkEnabled{true};
                 //const int ret = system("reboot");
                // if (ret != 0)
                 {
                     /* Handle error */
                 }
             }
+            waitUntilHandleAvailable(checkEnabled);
             // Execute cyclic monitoring logic for session change and update internal flags
             CyclicCheckAndSetFlag();
         }
