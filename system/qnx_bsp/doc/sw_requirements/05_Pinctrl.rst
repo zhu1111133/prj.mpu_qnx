@@ -982,4 +982,5 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_req_category: REQ
 
    The software shall initialize all port pins to a defined value during the power up of SoC, as described in the Pin Multiplex document. 
-   Note: Follow the document for more details https://sites.inside-share5.bosch.com/sites/187820/_layouts/15/WopiFrame.aspx?sourcedoc=%7B8A10E98D-4F70-4067-859F-42202C24118F%7D&file=FVG4_HR_J6B_PinMultiplexing_1.24.xlsx&action=default&CT=1776923871197&OR=DocLibClassicUI
+   Note: Currently followed V1.24 pinmux document which is compatible with series release.
+   Link: https://sites.inside-share5.bosch.com/sites/187820/_layouts/15/WopiFrame.aspx?sourcedoc=%7B8A10E98D-4F70-4067-859F-42202C24118F%7D&file=FVG4_HR_J6B_PinMultiplexing_1.24.xlsx&action=default&CT=1776923871197&OR=DocLibClassicUI
