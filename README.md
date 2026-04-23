@@ -255,13 +255,23 @@ Compile in devcontainer and build SW from root
 ```bash
 ./build/core/copy_rpu_bin_to_sdk.sh
 cd chipcode/j6b_sdk
-source build_tools/Compiler/qnx800/qnxsdp-env.sh
+source ../../_build/qnx800/qnxsdp_.sh
 echo "3" | make lunch (choose options j6b_mpc4_debug_defconfig)
 source envsetup.sh full
 export JLEVEL=15
 ./build.sh all
 ```
+# Building with Bear
 
+```bash
+./build/core/copy_rpu_bin_to_sdk.sh
+cd chipcode/j6b_sdk
+source ../../_build/qnxsdp_setup.sh
+echo "3" | make lunch (choose options j6b_mpc4_debug_defconfig)
+source envsetup.sh full
+export JLEVEL=15
+bear --use-cc qcc --use-c++ q++ --use-cc aarch64-none-linux-gnu-gcc --use-c++ aarch64-none-linux-gnu-g++ ./build.sh all
+```
 # How to get started writing requirements in RST
 1. Add new rst and write requirements in it
 2. Include rst file into index.rst -> toctree
