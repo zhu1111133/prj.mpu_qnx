@@ -252,17 +252,31 @@ steps:
     rm -rf "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup"
   displayName: Remove temporary startup folder
 
-- task: CopyFiles@2
-  displayName: Copy build artifacts
-  inputs:
-    SourceFolder: $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64
-    Contents: |
-      log/**/*
-      build/boschadpter/packages/**/*.json
-      build/boschadpter/packages/**/*.log
-      target/deploy/opt/version
-    TargetFolder: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
-    preserveTimestamp: true
+- bash: |
+    set -exo pipefail
+
+    SOURCE_ROOT="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64"
+    TARGET_ROOT="$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}"
+    AGENT_UID="$(id -u)"
+    AGENT_GID="$(id -g)"
+
+    mkdir -p "$TARGET_ROOT"
+
+    sudo -n rsync -a "$SOURCE_ROOT/log/" "$TARGET_ROOT/log/"
+    sudo -n rsync -a \
+      --prune-empty-dirs \
+      --include='*/' \
+      --include='*.json' \
+      --include='*.log' \
+      --exclude='*' \
+      "$SOURCE_ROOT/build/boschadpter/packages/" \
+      "$TARGET_ROOT/build/boschadpter/packages/"
+    sudo -n install -D -m 0644 \
+      "$SOURCE_ROOT/target/deploy/opt/version" \
+      "$TARGET_ROOT/target/deploy/opt/version"
+
+    sudo -n chown -R "$AGENT_UID:$AGENT_GID" "$TARGET_ROOT"
+  displayName: Copy build artifacts with root access
   condition: eq(variables.BUILD_LOG_EXISTS, 'true')
 
 - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml
