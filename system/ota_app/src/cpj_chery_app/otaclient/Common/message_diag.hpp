@@ -792,6 +792,33 @@ private:
     Vector<UInt8> m_data{};
 };
 
+class DiagChangeBootChainReq : public MessageDiag
+{
+public:
+    explicit DiagChangeBootChainReq()
+        : MessageDiag{MessageInfo(MsgType::kPrcReq, MsgId::kDiagChangeBootChain)}
+    {
+    }
+};
+
+class DiagChangeBootChainRes : public MessageDiag
+{
+public:
+    explicit DiagChangeBootChainRes(Bool switchResult)
+        : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagChangeBootChain)}
+        , m_switchResult{switchResult}
+    {
+    }
+
+    Bool getSwitchResult() const
+    {
+        return m_switchResult;
+    }
+
+private:
+    Bool m_switchResult{false};
+};
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch

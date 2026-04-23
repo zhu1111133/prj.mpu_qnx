@@ -109,6 +109,7 @@ enum class MsgId : UInt16
     kStmParamCheckFinish = 0x0054,
 
     kDiagReadDidByMcu = 0x0055,
+    kDiagChangeBootChain = 0x0056,
 
     // DiagProvider message id
     kDiagGetResultInd = 0x0060,
@@ -448,6 +449,7 @@ inline std::ostringstream& operator<<(std::ostringstream& out, const MsgId& msgI
             {MsgId::kParameterFuncRollback, "kParameterFuncRollback"},
             {MsgId::kParameterFuncFinish, "kParameterFuncFinish"},
             {MsgId::kDiagReadDidByMcu, "kDiagReadDidByMcu"},
+            {MsgId::kDiagChangeBootChain, "kDiagChangeBootChain"},
         };
 
     {
