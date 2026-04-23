@@ -31,6 +31,7 @@ EcuResetHardResetHandler::EcuResetHardResetHandler( const ara::core::StringView&
 
 EcuResetHardResetHandler::~EcuResetHardResetHandler() noexcept = default;
 
+// PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<void> EcuResetHardResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {
     std::ignore = enable;

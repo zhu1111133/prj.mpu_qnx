@@ -13,7 +13,18 @@ using namespace testing;
 // Globals referenced by production code (make sure they exist)
 // ------------------------------------------------------------
 bool g_reset_flag = false;                 // used by Read_OTA_Mode::Read() 
-std::atomic<bool> g_ipc_ready{true};    // used by MyReadWrite::Read()
+
+namespace ipc_impl {
+    std::atomic<bool> g_ipc_ready{true};
+}
+
+// Provide a test double for diagapp::ipc_request_response if needed
+namespace diagapp {
+IpcResult ipc_request_response(const std::vector<std::uint8_t>&, std::vector<std::uint8_t>&) {
+    // Return a default value or mock as needed for your tests
+    return IpcResult::Ok;
+}
+}
 
 // If your existing test infra already defines this, remove one definition.
 int g_test_ipc_mode = 0;

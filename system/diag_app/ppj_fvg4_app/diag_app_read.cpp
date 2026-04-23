@@ -93,7 +93,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
 
     
 
-    if (!ipc_impl::g_ipc_ready) {
+    if (ipc_impl::g_ipc_ready == false) {
        
         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         return promise.get_future();
