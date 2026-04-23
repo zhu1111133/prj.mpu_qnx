@@ -24,6 +24,7 @@
 #include <memalign.h>
 #include <linux/list.h>
 #include <div64.h>
+#include <mach/hb_regmap.h>
 #include "mmc_private.h"
 
 #define DEFAULT_CMD6_TIMEOUT_MS  500
@@ -2263,16 +2264,19 @@ static int mmc_startup_v4(struct mmc *mmc)
 		return -ENOMEM;
 	memcpy(mmc->ext_csd, ext_csd, MMC_MAX_BLOCK_LEN);
 #endif
+	struct sci_boot_flags *boot_flags_p = (struct sci_boot_flags *)SCI_BOOT_FLAGS_BASE;
+	if (boot_flags_p->boardid_adc_ch0 == 0x48890AA8)
+	{
+		pr_debug("Force MMC version = %d\n", mmc_versions[MMC_VERSION_5_1]);
+		mmc->version = MMC_VERSION_5_1;
+	}
+	else
+	{
+		if (ext_csd[EXT_CSD_REV] >= ARRAY_SIZE(mmc_versions))
+			return -EINVAL;
 
-#if UBOOT_UN_COMPATIBLE_EMMC_V5_1
-	if (ext_csd[EXT_CSD_REV] >= ARRAY_SIZE(mmc_versions))
-		return -EINVAL;
-
-	mmc->version = mmc_versions[ext_csd[EXT_CSD_REV]];
-#else
-	pr_debug("Force MMC version = %d\n", mmc_versions[MMC_VERSION_5_1]);
-	mmc->version = MMC_VERSION_5_1;
-#endif
+		mmc->version = mmc_versions[ext_csd[EXT_CSD_REV]];
+	}
 
 	if (mmc->version >= MMC_VERSION_4_2) {
 		/*

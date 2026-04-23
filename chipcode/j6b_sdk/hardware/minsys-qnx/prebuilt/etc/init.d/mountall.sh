@@ -220,6 +220,6 @@ elif [ "$1" == "byname" ]; then
 	get_info
 	make_byname_links
 	cp -f /etc/version /userdata/version
-	secure_board_modify_vspi &
+	secure_board_modify_vspi
 	touch /tmp/byname_done
 fi
