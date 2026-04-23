@@ -73,6 +73,15 @@ jobs:
               DELETE_PATH="${PROJECT}/pr-${PR_NUMBER}"
             fi
 
+            # For ppj_fvg4, the PR path may be set as the redirect-from-root path.
+            # Pass redirect_from_root_path=ppj_fvg4/latest so the redirect is updated
+            # to /latest rather than left broken after deletion.
+            if [[ "$PROJECT" == "ppj_fvg4" ]]; then
+              EXTRA_PARAMS="redirect_from_root_path=ppj_fvg4/latest&force_delete=false"
+            else
+              EXTRA_PARAMS="redirect_from_root_path=&force_delete=false"
+            fi
+
             echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
             echo "🗑️  Deleting: ${JUSTDOCS_DEPLOYMENT}/${DELETE_PATH}"
 
@@ -82,7 +91,7 @@ jobs:
               -H 'accept: application/json' \
               -H "Authorization: Bearer ${TOKEN}" \
               -H 'Content-Type: application/x-www-form-urlencoded' \
-              -d "delete_path=${DELETE_PATH}&redirect_from_root_path=&force_delete=false")
+              -d "delete_path=${DELETE_PATH}&${EXTRA_PARAMS}")
 
             echo "HTTP Status: ${HTTP_CODE} | Response: $(cat /tmp/delete_response.txt)"
 
@@ -130,6 +139,15 @@ jobs:
               DELETE_PATH="${PROJECT}/${BRANCH_NAME}"
             fi
 
+            # For ppj_fvg4, the branch path may be set as the redirect-from-root path.
+            # Pass redirect_from_root_path=ppj_fvg4/latest so the redirect is updated
+            # to /latest rather than left broken after deletion.
+            if [[ "$PROJECT" == "ppj_fvg4" ]]; then
+              EXTRA_PARAMS="redirect_from_root_path=ppj_fvg4/latest&force_delete=false"
+            else
+              EXTRA_PARAMS="redirect_from_root_path=&force_delete=false"
+            fi
+
             echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
             echo "🗑️  Deleting: ${JUSTDOCS_DEPLOYMENT}/${DELETE_PATH}"
 
@@ -139,7 +157,7 @@ jobs:
               -H 'accept: application/json' \
               -H "Authorization: Bearer ${TOKEN}" \
               -H 'Content-Type: application/x-www-form-urlencoded' \
-              -d "delete_path=${DELETE_PATH}&redirect_from_root_path=&force_delete=false")
+              -d "delete_path=${DELETE_PATH}&${EXTRA_PARAMS}")
 
             echo "HTTP Status: ${HTTP_CODE} | Response: $(cat /tmp/delete_response.txt)"
 
@@ -156,3 +174,4 @@ jobs:
           echo "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
           [[ "${FAILED}" -gt 0 ]] && echo "ERROR: ${FAILED} deletion(s) failed" && exit 1
           echo "✓ All branch doc paths cleaned up"
+          
