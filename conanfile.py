@@ -94,10 +94,26 @@ class Mpc4MpuConanfile(ConanFile):
                 with open(mcu_bin_versions_path, "r") as json_file:
                     version_data = json.load(json_file)
                     #if customer == "ppj_fvg4":
-                    for bin_name in list(version_data['versions'].keys()):
-                        mcu_bin_package_name = f"{bin_name}/{version_data['versions'][bin_name]}@{version_data['conan_user']}/{version_data['conan_channel']}"
+                    dv_variant = os.environ.get("DV_VARIANT", "false").strip().lower() == "true"
+                    series = os.environ.get("SERIES", "false").strip().lower() == "true"
+
+                    for bin_name in list(version_data["versions"].keys()):
+                        # Skip DV packages unless DV_VARIANT=true
+                        if "_dv_" in bin_name and not dv_variant:
+                            print(f"Skipping DV package (DV_VARIANT=false): {bin_name}")
+                            continue
+
+                        # Skip Series packages unless SERIES=true
+                        if "_series_" in bin_name and not series:
+                            print(f"Skipping SERIES package (SERIES=false): {bin_name}")
+                            continue
+
+                        mcu_bin_package_name = (
+                            f"{bin_name}/{version_data['versions'][bin_name]}"
+                            f"@{version_data['conan_user']}/{version_data['conan_channel']}"
+                        )
                         print(f"Adding {mcu_bin_package_name} as Conan dependency")
-                        self.requires(f"{mcu_bin_package_name}")
+                        self.requires(mcu_bin_package_name)
 
     def build_requirements(self):
         if self.conf.get("user.mpc4_mpu:unit_test_enabled", False):
@@ -153,6 +169,10 @@ class Mpc4MpuConanfile(ConanFile):
                 "app_2bb_b2":     "APP_2BB_B2_MCU_BIN_PATH",
                 "app_2bb_b1_svc": "APP_2BB_B1_SVC_MCU_BIN_PATH",
                 "app_2bb_b2_svc": "APP_2BB_B2_SVC_MCU_BIN_PATH",
+                "dv_app_2bb_b2":  "DV_APP_2BB_B2_MCU_BIN_PATH",
+                "dv_app_1bb_b2":  "DV_APP_1BB_B2_MCU_BIN_PATH",
+                "series_2bb_b2":  "SERIES_2BB_B2_MCU_BIN_PATH",
+                "series_1bb_b2":  "SERIES_1BB_B2_MCU_BIN_PATH",
             }
 
             # Conan 2: build dict name -> dep (use host deps)

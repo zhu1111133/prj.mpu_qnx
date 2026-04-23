@@ -2,6 +2,10 @@
 set -e
 project_variant=$1
 
+dbg() {
+    echo "[DEBUG][copy_rpu_bins] $*"
+}
+
 source ../../_build/mcu_bin_setup.sh
 
 copy_rpu_bin () {
@@ -14,13 +18,13 @@ copy_rpu_bin () {
     echo "Series option is: $Series"
     
     #choose the customer bin folder
-    if [ "$DV_VARIANT" = "true" ]; then
-        VEHICLE_RPU_BIN_PATH=$(echo "${CUSTOMER}_dv" | tr '[:upper:]' '[:lower:]')
-    elif [ "$Series" = "true" ]; then
-        VEHICLE_RPU_BIN_PATH=$(echo "${CUSTOMER}_series" | tr '[:upper:]' '[:lower:]')
-    else
+    # if [ "$DV_VARIANT" = "true" ]; then
+    #     VEHICLE_RPU_BIN_PATH=$(echo "${CUSTOMER}_dv" | tr '[:upper:]' '[:lower:]')
+    # elif [ "$Series" = "true" ]; then
+    #     VEHICLE_RPU_BIN_PATH=$(echo "${CUSTOMER}_series" | tr '[:upper:]' '[:lower:]')
+    # else
         VEHICLE_RPU_BIN_PATH=$(echo "${CUSTOMER}" | tr '[:upper:]' '[:lower:]')
-    fi
+    #fi
     
     # Select project variant if customer has more than 1 variant: like cpj_nissan has three variants(l21c, pk2c, l42p)
     local prj_variant=${project_variant%%_*}
@@ -51,36 +55,98 @@ copy_rpu_bin () {
 
         # List of Conan MCU bin files (input)
 
-        if [[ -n "$APP_1B_MCU_BIN_PATH:-" ]]; then
-            SOURCE_RPU_APP_BIN_1B="${APP_1B_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+    dbg "Resolving default MCU app binaries (normal mode)"
+
+    if [[ -n "$APP_1B_MCU_BIN_PATH:-" ]]; then
+        SOURCE_RPU_APP_BIN_1B="${APP_1B_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+        dbg "APP_1B_MCU_BIN_PATH set → SOURCE_RPU_APP_BIN_1B=$SOURCE_RPU_APP_BIN_1B"
+    else
+        dbg "APP_1B_MCU_BIN_PATH not set"
+    fi
+
+    if [[ -n "$APP_2B_MCU_BIN_PATH:-" ]]; then
+        SOURCE_RPU_APP_BIN_2B="${APP_2B_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+        dbg "APP_2B_MCU_BIN_PATH set → SOURCE_RPU_APP_BIN_2B=$SOURCE_RPU_APP_BIN_2B"
+    else
+        dbg "APP_2B_MCU_BIN_PATH not set"
+    fi
+
+    if [[ -n "$APP_1BB_B2_MCU_BIN_PATH:-" ]]; then
+        SOURCE_RPU_APP_BIN_1BB2="${APP_1BB_B2_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+        dbg "APP_1BB_B2_MCU_BIN_PATH set → SOURCE_RPU_APP_BIN_1BB2=$SOURCE_RPU_APP_BIN_1BB2"
+    fi
+
+    if [[ -n "$APP_2BB_B2_MCU_BIN_PATH:-" ]]; then
+        SOURCE_RPU_APP_BIN_2BB2="${APP_2BB_B2_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+        dbg "APP_2BB_B2_MCU_BIN_PATH set → SOURCE_RPU_APP_BIN_2BB2=$SOURCE_RPU_APP_BIN_2BB2"
+    fi
+
+    if [[ -n "$APP_2BB_B1_SVC_MCU_BIN_PATH:-" ]]; then
+        SOURCE_RPU_APP_BIN_2B_B_B1_SVC="${APP_2BB_B1_SVC_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+        dbg "APP_2BB_B1_SVC_MCU_BIN_PATH set → SOURCE_RPU_APP_BIN_2B_B_B1_SVC=$SOURCE_RPU_APP_BIN_2B_B_B1_SVC"
+    fi
+
+    if [[ -n "$APP_2BB_B2_SVC_MCU_BIN_PATH:-" ]]; then
+        SOURCE_RPU_APP_BIN_2B_B_B2_SVC="${APP_2BB_B2_SVC_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+        dbg "APP_2BB_B2_SVC_MCU_BIN_PATH set → SOURCE_RPU_APP_BIN_2B_B_B2_SVC=$SOURCE_RPU_APP_BIN_2B_B_B2_SVC"
+    fi
+
+    # ✅ SBL
+    if [[ -n "$SBL_MCU_BIN_PATH:-" ]]; then
+        SOURCE_RPU_SBL_BIN="${SBL_MCU_BIN_PATH}/rpu_mpc4_ghsarm_sbl.bin"
+        SOURCE_RPU_SBL_PKG="${SBL_MCU_BIN_PATH}/sbl.pkg"
+        dbg "SBL_MCU_BIN_PATH set →"
+        dbg "  SOURCE_RPU_SBL_BIN=$SOURCE_RPU_SBL_BIN"
+        dbg "  SOURCE_RPU_SBL_PKG=$SOURCE_RPU_SBL_PKG"
+    else
+        dbg "SBL_MCU_BIN_PATH not set"
+    fi
+
+    dbg "Checking DV / Series override conditions"
+    dbg "CUSTOMER=$CUSTOMER DV_VARIANT=${DV_VARIANT:-} Series=${SERIES:-}"
+
+    # ---------------- DV override ----------------
+    if [[ "$CUSTOMER" == "ppj_fvg4" && "$DV_VARIANT:-" == "true" ]]; then
+        dbg "DV_VARIANT=true → overriding 1B/2B source with DV 1BB/2BB"
+
+        if [[ -n "$DV_APP_1BB_B2_MCU_BIN_PATH:-" ]]; then
+            SOURCE_RPU_APP_BIN_1B="${DV_APP_1BB_B2_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+            SOURCE_RPU_APP_BIN_1BB2="$SOURCE_RPU_APP_BIN_1B"
+            dbg "DV 1BB_B2 overrides → SOURCE_RPU_APP_BIN_1B=$SOURCE_RPU_APP_BIN_1B"
+        else
+            dbg "DV_APP_1BB_B2_MCU_BIN_PATH not set"
         fi
 
-        if [[ -n "$APP_2B_MCU_BIN_PATH:-" ]]; then
-            SOURCE_RPU_APP_BIN_2B="${APP_2B_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+        if [[ -n "$DV_APP_2BB_B2_MCU_BIN_PATH:-" ]]; then
+            SOURCE_RPU_APP_BIN_2B="${DV_APP_2BB_B2_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+            SOURCE_RPU_APP_BIN_2BB2="$SOURCE_RPU_APP_BIN_2B"
+            dbg "DV 2BB_B2 overrides → SOURCE_RPU_APP_BIN_2B=$SOURCE_RPU_APP_BIN_2B"
+        else
+            dbg "DV_APP_2BB_B2_MCU_BIN_PATH not set"
         fi
 
-        if [[ -n "$APP_1BB_B2_MCU_BIN_PATH:-" ]]; then
-            SOURCE_RPU_APP_BIN_1BB2="${APP_1BB_B2_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+    # ---------------- Series override ----------------
+    elif [[ "$CUSTOMER" == "ppj_fvg4" && "$SERIES:-" == "true" ]]; then
+        dbg "Series=true → overriding 1B/2B source with Series 1BB/2BB"
+
+        if [[ -n "$SERIES_1BB_B2_MCU_BIN_PATH:-" ]]; then
+            SOURCE_RPU_APP_BIN_1B="${SERIES_1BB_B2_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+            SOURCE_RPU_APP_BIN_1BB2="$SOURCE_RPU_APP_BIN_1B"
+            dbg "Series 1BB_B2 overrides → SOURCE_RPU_APP_BIN_1B=$SOURCE_RPU_APP_BIN_1B"
+        else
+            dbg "SERIES_1BB_B2_MCU_BIN_PATH not set"
         fi
 
-        if [[ -n "$APP_2BB_B2_MCU_BIN_PATH:-" ]]; then
-            SOURCE_RPU_APP_BIN_2BB2="${APP_2BB_B2_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+        if [[ -n "$SERIES_2BB_B2_MCU_BIN_PATH:-" ]]; then
+            SOURCE_RPU_APP_BIN_2B="${SERIES_2BB_B2_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+            SOURCE_RPU_APP_BIN_2BB2="$SOURCE_RPU_APP_BIN_2B"
+            dbg "Series 2BB_B2 overrides → SOURCE_RPU_APP_BIN_2B=$SOURCE_RPU_APP_BIN_2B"
+        else
+            dbg "SERIES_2BB_B2_MCU_BIN_PATH not set"
         fi
-
-        if [[ -n "$APP_2BB_B1_SVC_MCU_BIN_PATH:-" ]]; then
-            SOURCE_RPU_APP_BIN_2B_B_B1_SVC="${APP_2BB_B1_SVC_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
-        fi
-
-        if [[ -n "$APP_2BB_B2_SVC_MCU_BIN_PATH:-" ]]; then
-            SOURCE_RPU_APP_BIN_2B_B_B2_SVC="${APP_2BB_B2_SVC_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
-        fi
-
-        # ✅ SBL (important)
-        if [[ -n "$SBL_MCU_BIN_PATH:-" ]]; then
-            SOURCE_RPU_SBL_BIN="${SBL_MCU_BIN_PATH}/rpu_mpc4_ghsarm_sbl.bin"
-            SOURCE_RPU_SBL_PKG="${SBL_MCU_BIN_PATH}/sbl.pkg"
-        fi
-    #fi
+    else
+        dbg "No DV/Series overrides applied"
+    fi
 
     SOURCE_RPU_APP_RECOVERY_BIN="${ROOT_RPU_BIN_PATH}/${VEHICLE_RPU_BIN_PATH}/${RPU_BIN_IMAGE_NAME}_app_recovery.bin"
 
