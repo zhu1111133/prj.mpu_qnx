@@ -89,11 +89,7 @@ jobs:
           REPO_ROOT="${{ github.workspace }}"
           VARIANT_NAME="${{ matrix.variant_name }}"
 
-          if [ "$VARIANT_NAME" = "platform" ]; then
-            BUILD_FLAG=""
-          else
-            BUILD_FLAG="--${VARIANT_NAME}"
-          fi
+          BUILD_FLAG="--${VARIANT_NAME}"
 
           case "$VARIANT_NAME" in
             nissan|msil|isuzu|byd|gwm|chery|jetour)
@@ -102,18 +98,10 @@ jobs:
             ppj_fvg4)
               VARIANT_FOLDER="ppj_fvg4"
               ;;
-            platform|*)
-              VARIANT_FOLDER=""
-              ;;
           esac
 
-          if [ "$VARIANT_NAME" = "platform" ]; then
-            RELATIVE_BUILD_DIR=".build/html"
-            UNIQUE_BUILD_DIR="$REPO_ROOT/.build/html"
-          else
-            RELATIVE_BUILD_DIR="customers/$VARIANT_FOLDER/.build"
-            UNIQUE_BUILD_DIR="$REPO_ROOT/customers/$VARIANT_FOLDER/.build"
-          fi
+          RELATIVE_BUILD_DIR="customers/$VARIANT_FOLDER/.build"
+          UNIQUE_BUILD_DIR="$REPO_ROOT/customers/$VARIANT_FOLDER/.build"
 
           # ── Determine PROJECT_NAME for PR comments ────────────────────
           case "$VARIANT_NAME" in
@@ -125,7 +113,6 @@ jobs:
             chery)    PROJECT_NAME="mpc4-mpu-qnx-chery" ;;
             jetour)   PROJECT_NAME="mpc4-mpu-qnx-jetour" ;;
             ppj_fvg4) PROJECT_NAME="mpc4-mpu-qnx-ppj-fvg4" ;;
-            *)        PROJECT_NAME="mpc4-mpu-qnx" ;;
           esac
 
           # ── JustDocs v2 constants ─────────────────────────────────────
@@ -138,9 +125,6 @@ jobs:
               ;;
             ppj_fvg4)
               JUSTDOCS_BASE_PATH="ppj_fvg4"
-              ;;
-            *)
-              JUSTDOCS_BASE_PATH=""
               ;;
           esac
 
