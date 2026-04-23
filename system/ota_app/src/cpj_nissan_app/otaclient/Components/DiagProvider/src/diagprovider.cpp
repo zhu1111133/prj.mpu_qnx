@@ -1816,19 +1816,7 @@ Bool DiagProvider::safeMapMove(SeqId fromSeqId, SeqId toSeqId)
 
 UInt8 DiagProvider::getInstallProgress() const
 {
-    // Workaround solution for installProgress // MPCFDFN-2295
-    // Log_Debug(m_paraRef.log) << "getInstallProgress() | m_installProgress=" << static_cast<UInt32>(m_installProgress) << " | m_DiagProviderFOTAStatus=" << static_cast<UInt32>(m_DiagProviderFOTAStatus);
-    auto currentStatus = m_DiagProviderFOTAStatus;
-    if (currentStatus == DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress || 
-        currentStatus == DiagFOTAStatus::DiagFOTAStatusDef::kVehicleConditionCheckInProgress ||
-        currentStatus == DiagFOTAStatus::DiagFOTAStatusDef::kReadyForActivation)
-    {
-        return m_installProgress;
-    }
-    else
-    {
-        return 0;
-    }
+    return m_installProgress;
 }
 
 void DiagProvider::kDiagUpgradeStartCallback(const Message& msg)
