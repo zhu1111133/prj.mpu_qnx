@@ -9,6 +9,13 @@
 using namespace diagapp;
 using namespace testing;
 
+namespace {
+
+int g_test_ipc_mode = 0;
+std::vector<uint8_t> g_last_request;
+
+} // namespace
+
 // ------------------------------------------------------------
 // Globals referenced by production code (make sure they exist)
 // ------------------------------------------------------------
@@ -18,33 +25,9 @@ namespace ipc_impl {
     std::atomic<bool> g_ipc_ready{true};
 }
 
-// Provide a test double for diagapp::ipc_request_response if needed
 namespace diagapp {
-IpcResult ipc_request_response(const std::vector<std::uint8_t>&, std::vector<std::uint8_t>&) {
-    // Return a default value or mock as needed for your tests
-    return IpcResult::Ok;
-}
-}
-
-// If your existing test infra already defines this, remove one definition.
-int g_test_ipc_mode = 0;
-
-// ------------------------------------------------------------
-// Test seams / stubs
-// ------------------------------------------------------------
-
-// 1) Override system() so OTA tests can force ret == 0 / ret != 0 branches.
-static int g_fake_system_ret = 0;
-
-extern "C" int system(const char* /*cmd*/)
-{
-    return g_fake_system_ret;
-}
-
-static std::vector<uint8_t> g_last_request;
-
-int ipc_request_response(const std::vector<uint8_t>& request_msg,
-                         std::vector<uint8_t>& response_msg)
+IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg,
+                               std::vector<std::uint8_t>& response_msg)
 {
     g_last_request = request_msg;
 
@@ -56,23 +39,33 @@ int ipc_request_response(const std::vector<uint8_t>& request_msg,
     switch (g_test_ipc_mode)
     {
         case 0:
-            // IPC failure (result <= 0) -> should go to NRC error branch
-            return 0;
+            return IpcResult::NotOk;
 
         case 1:
-            // IPC ok but wrong response SID -> NRC error branch 
             response_msg[ARRAY_INDEX_0] = 0x00U; // not POS_RESP_READ_DID
-            return 1;
+            return IpcResult::Ok;
 
         case 2:
-            // IPC ok + correct positive response -> success branch 
             response_msg[ARRAY_INDEX_0] = POS_RESP_READ_DID;
             response_msg[ARRAY_INDEX_3] = 0x5AU; // payload byte read by production code
-            return 1;
+            return IpcResult::Ok;
 
         default:
-            return 0;
+            return IpcResult::NotOk;
     }
+}
+} // namespace diagapp
+
+// ------------------------------------------------------------
+// Test seams / stubs
+// ------------------------------------------------------------
+
+// 1) Override system() so OTA tests can force ret == 0 / ret != 0 branches.
+static int g_fake_system_ret = 0;
+
+extern "C" int system(const char* /*cmd*/)
+{
+    return g_fake_system_ret;
 }
 
 // ------------------------------------------------------------
