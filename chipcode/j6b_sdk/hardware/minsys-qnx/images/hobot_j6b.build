@@ -58,13 +58,22 @@
 	QH_LOG_CONFIG_SLOG2__camsys="high:pages=8,min_sev=warning;low:pages=128;flags:discard_newline"
 	LIBC_STRINGS=aarch64_neon
 
-    secpolgenerate -u -t 50
+    # Push the security policy
+    secpolpush
 
 	[pri=10r] hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
 
-	reopen /dev/ser1
+	on -T initrc_t hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
+
+	#reopen /dev/ser1
 
 	waitfor /dev/service_ctl 10
+
+    # Wait for serial device to be created by uart1 service
+    waitfor /dev/ser1 10
+
+    # Now reopen the serial console
+    reopen /dev/ser1
 
 	waitfor /dev/pf
 	pfctl -f /etc/pf.conf
@@ -601,6 +610,32 @@ libbz2.so.1
 [type=link] /lib/libhost-prov.so=libhost-prov.so.1
 [uid=0 gid=0 perms=0744] /usr/bin/openssl=openssl
 [uid=0 gid=0 perms=0744] /etc/init.d/openssl.cnf = ../../../install/etc/init.d/openssl.cnf
+[uid=0 gid=0 perms=755] /sbin/optee=../../../install/aarch64le/sbin/optee
+[uid=0 gid=0 perms=755] /sbin/tee-supplicant=../../../install/aarch64le/sbin/tee-supplicant
+[uid=0 gid=0 perms=755] /sbin/tee-supplicant-qnx.sh=../../../install/aarch64le/sbin/tee-supplicant-qnx.sh
+[uid=0 gid=0 perms=755] /sbin/tee-supplicant-emu-rpmb=../../../install/aarch64le/sbin/tee-supplicant-emu-rpmb
+[uid=0 gid=0 perms=755] /bin/optee_log=../../../install/aarch64le/bin/optee_log
+
+# OPTEE Libraries
+[uid=0 gid=0 perms=644] /lib/libteec.so=../../../install/aarch64le/lib/libteec.so
+[uid=0 gid=0 perms=644] /lib/libteec.so.1=../../../install/aarch64le/lib/libteec.so.1
+[uid=0 gid=0 perms=644] /lib/libckteec.so=../../../install/aarch64le/lib/libckteec.so
+[uid=0 gid=0 perms=644] /lib/libckteec.so.1=../../../install/aarch64le/lib/libckteec.so.1
+
+# OPTEE Trusted Applications Directory
+[uid=0 gid=0 type=dir dperms=0755] /lib/optee_armtz
+
+# OPTEE Trusted Applications
+[uid=0 gid=0 perms=755] /lib/optee_armtz/023f8f1a-292a-432b-8fc4-de8471358067.ta=../../../install/aarch64le/lib/optee_armtz/023f8f1a-292a-432b-8fc4-de8471358067.ta     #avb
+[uid=0 gid=0 perms=644] /lib/optee_armtz/7949bc6d-5955-4316-bfe3-739f69c04b0f.ta=../../../install/aarch64le/lib/optee_armtz/7949bc6d-5955-4316-bfe3-739f69c04b0f.ta     #aead
+[uid=0 gid=0 perms=644] /lib/optee_armtz/7e53c7a0-d449-423e-8dce-7cb794236ddd.ta=../../../install/aarch64le/lib/optee_armtz/7e53c7a0-d449-423e-8dce-7cb794236ddd.ta     #hb_secure_storage
+[uid=0 gid=0 perms=644] /lib/optee_armtz/dcc75b9c-4af2-4067-ad6f-b6577be824ae.ta=../../../install/aarch64le/lib/optee_armtz/dcc75b9c-4af2-4067-ad6f-b6577be824ae.ta     #hb_secure_save
+[uid=0 gid=0 perms=644] /lib/optee_armtz/dd9f392e-b49d-450e-bffa-1791764777a5.ta=../../../install/aarch64le/lib/optee_armtz/dd9f392e-b49d-450e-bffa-1791764777a5.ta     #kpp
+[uid=0 gid=0 perms=644] /lib/optee_armtz/e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304.ta=../../../install/aarch64le/lib/optee_armtz/e5cbaf39-f1a3-4761-ac0f-02a3f1cd3304.ta     #skcipher
+[uid=0 gid=0 perms=755] /lib/optee_armtz/f04a0fe7-1f5d-4b9b-abf7-619b85b4ce8c.ta=../../../install/aarch64le/lib/optee_armtz/f04a0fe7-1f5d-4b9b-abf7-619b85b4ce8c.ta     #trusted_keys
+[uid=0 gid=0 perms=644] /lib/optee_armtz/f1ea903b-847e-4a10-9eb5-ec87a4cf5280.ta=../../../install/aarch64le/lib/optee_armtz/f1ea903b-847e-4a10-9eb5-ec87a4cf5280.ta     #md
+[uid=0 gid=0 perms=644] /lib/optee_armtz/fd02c9da-306c-48c7-a49c-bbd827ae86ee.ta=../../../install/aarch64le/lib/optee_armtz/fd02c9da-306c-48c7-a49c-bbd827ae86ee.ta     #pkcs11
+[uid=0 gid=0 perms=644] /lib/optee_armtz/ff96edcf-bf0b-4422-90bd-a7221864fcc2.ta=../../../install/aarch64le/lib/optee_armtz/ff96edcf-bf0b-4422-90bd-a7221864fcc2.ta     #akciper
 
 
 ###########################################################################
@@ -643,7 +678,7 @@ libbz2.so.1
 /bin/hostname=hostname
 /bin/ksh=ksh
 /bin/mount=mount
-/bin/on=on
+#/bin/on=on
 /bin/pidin=pidin
 /bin/slay=slay
 /bin/slog2info=slog2info
@@ -654,12 +689,13 @@ libbz2.so.1
 /bin/sync=sync
 /bin/umount=umount
 /bin/waitfor=waitfor
-/bin/secpol=secpol
-/bin/secpolgenerate=secpolgenerate
+#/bin/secpol=secpol
+#/bin/secpolgenerate=secpolgenerate
 /bin/secpollaunch=secpollaunch
-/bin/secpolmonitor=secpolmonitor
-/bin/secpolpush=secpolpush
-/proc/boot/secpol.bin=../../../install/aarch64le/proc/boot/secpol.bin
+#/bin/secpolmonitor=secpolmonitor
+#/bin/secpolpush=secpolpush
+# Add this to your hobot_j6b.build if missing:
+[uid=0 gid=0 perms=644] /proc/boot/secpol.bin=../../../install/aarch64le/proc/boot/secpol.bin
 
 /sbin/mqueue=mqueue
 /sbin/pipe=pipe
@@ -688,6 +724,13 @@ libbz2.so.1
 [uid=0 gid=0 perms=755] /bin/devmem=../../../install/aarch64le/bin/devmem
 /bin/uptime=uptime
 
+#  Security policy
+# ------------------------------------------------------------------------------
+[uid=0 gid=0 perms=0555] /bin/secpolpush=secpolpush
+[uid=0 gid=0 perms=0555] /bin/on=on
+[uid=0 gid=0 perms=0555] /bin/secpolgenerate=secpolgenerate
+[uid=0 gid=0 perms=0555] /bin/secpol=secpol                 # only for debug
+[uid=0 gid=0 perms=0555] /bin/secpolmonitor=secpolmonitor   # only for debug
 
 ################################################################################################
 ### Toybox commands
