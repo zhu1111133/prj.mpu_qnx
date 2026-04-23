@@ -217,12 +217,18 @@ DiagDownloadRid::RequestResults(std::uint16_t routineId, ara::core::Span<const s
 
     switch (routineId) {
     case RID_VERSION_SWITCHOVER: {
-        Log_Info(m_paraRef.log) << "RequestResults() Version switchover end";
+        Log_Info(m_paraRef.log) << "RequestResults() Partition switch status";
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        // Dummy response: Successful = 0x00
-        operationOutput.responseData.push_back(0x00);
-        promise.set_value(operationOutput);
-        Log_Info(m_paraRef.log) << "RequestResults() Version switchover end";
+        if (m_providerPtr != nullptr) {
+            auto ack = m_providerPtr->getPartitionSwitchResultAck();
+            Vector<UInt8> data{ack.getPayload()};
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+        }
+        else {
+            Log_Error(m_paraRef.log) << "RequestResults() provider null";
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kGeneralReject);
+        }
         break;
     }
     default: {
