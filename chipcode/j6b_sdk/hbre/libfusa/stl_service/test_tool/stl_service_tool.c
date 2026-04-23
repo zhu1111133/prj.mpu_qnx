@@ -748,7 +748,7 @@ int main(int argc, char **argv)
 
     switch (func_arg) {
     // [INJECT HW]
-    case 1:
+    case 1: {
         int8_t get_inject_flag;
         if (module_id == 0 || module_id >= ModuleId_Max) {
             pr_err("[INJECT HW]Please input correct moduleid!\n");
@@ -794,8 +794,8 @@ int main(int argc, char **argv)
             usleep(period_time);
         }
         break;
-
-    case 2:
+    }
+    case 2: {
         if (module_id == 0 || module_id >= ModuleId_Max) {
             pr_err("[SELFCHECK RESULT]Please input correct moduleid, moduleid:%d!\n", module_id);
             break;
@@ -807,8 +807,8 @@ int main(int argc, char **argv)
             pr_info("[SELFCHECK RESULT]module_id:%d selfcheck failed!\n", module_id);
         }
         break;
-
-    case 3:
+    }
+    case 3: {
         if (fchm_id == 0 || fchm_id >= FchmId_Mcu) {
             pr_err("[COUNT]Please input correct fchm_id!\n");
             break;
@@ -824,8 +824,8 @@ int main(int argc, char **argv)
         }
         pr_info("[COUNT]magic1_id:%d, magic2_id:%d, ncf_count:%d !\n", fchm_id, fchm_err_code, cnt);
         break;
-
-    case 4:
+    }
+    case 4: {
         if (module_id == 0 || module_id >= ModuleId_Max) {
             pr_err("[Register]Please input correct moduleid!\n");
             break;
@@ -837,8 +837,8 @@ int main(int argc, char **argv)
         }
         pr_info("[Register]The stl of module_id(%d) has been registered!\n", module_id);
         break;
-
-    case 5:
+    }
+    case 5: {
         fchm_inf.fchm_id = fchm_id;
         fchm_inf.fchm_err_code = fchm_err_code;
         fchm_inf.fchm_fault_sequence = 0xffff;
@@ -852,8 +852,8 @@ int main(int argc, char **argv)
         }
         pr_info("[Send HW] module_id %d, source_Id:%d, magic1_id %d, magic2_id %d send successfully\n", module_id, source_id, fchm_id, fchm_err_code);
         break;
-
-    case 6:
+    }
+    case 6: {
         for (i = 0; i <= num; i++) {
             ret = hb_send_software_event_payload(module_id, event_id, event_level, event_status, payload);
             if (ret < 0) {
@@ -865,8 +865,8 @@ int main(int argc, char **argv)
         pr_info("[Send SW]module_id %d, event_id:%d, magic1_id %d, magic2_id %d send successfully!\n", module_id,
             event_id, fchm_id, fchm_err_code);
         break;
-
-    case 7:
+    }
+    case 7: {
         if (fchm_id == 0 || fchm_id >= FchmId_Mcu) {
             pr_err("[SWITCH_HW]Please input correct fchm_id!\n");
             break;
@@ -886,8 +886,8 @@ int main(int argc, char **argv)
         }
         pr_info("[SWITCH_HW] magic1_id(%d) magic2_id(%d) is %s!\n", fchm_id, fchm_err_code, ((switch_flag == TURN_ON_DETECTION) ? "open" : "close"));
         break;
-
-    case 8:
+    }
+    case 8: {
         if (fchm_id == 0 || fchm_id >= FchmId_Mcu) {
             pr_err("[OPEN_FCHM]Please input correct fchm_id!\n");
             break;
@@ -899,8 +899,8 @@ int main(int argc, char **argv)
         }
         pr_info("[OPEN_FCHM] fchm_id(%d) dynamics config successfully!\n", fchm_id);
         break;
-
-    case 9:
+    }
+    case 9: {
         if (module_id == 0 || module_id >= ModuleId_Max) {
             pr_err("[FUSA INFO]Please input correct moduleid!\n");
             break;
@@ -912,8 +912,8 @@ int main(int argc, char **argv)
         }
         pr_info("[FUSA INFO] module_id(%d) get fusa info successfully!\n", module_id);
         break;
-
-    case 10:
+    }
+    case 10: {
 #ifdef __QNX__
         if (all_period_permit == 0 || all_period_permit > 3) 
 #else
@@ -932,8 +932,9 @@ int main(int argc, char **argv)
         }
         pr_info("[PERIOD CHECK] %s period check func!\n", ((all_period_permit == 1)? "Open":"Close"));
         break;
+    }
 
-    case 11:
+    case 11: {
         if (period_time < 50) {
             pr_err("[SET PERIOD TIME]Please input correct period_time:%d!\n", period_time);
             break;
@@ -947,8 +948,8 @@ int main(int argc, char **argv)
         }
         pr_info("[SET PERIOD TIME] set stl period check time success!\n");
         break;
-
-    case 12:
+    }
+    case 12: {
         if (fchm_id == 0 || fchm_id >= FchmId_Mcu) {
             pr_err("[ANS_CORE]Please input correct fchm_id!\n");
             break;
@@ -968,8 +969,8 @@ int main(int argc, char **argv)
         }
         pr_info("[ANS_CORE] magic1_id(%d) magic2_id(%d) is %s!\n", fchm_id, fchm_err_code, ((ans_core == ACORE_ANS) ? "Acore" : "Rcore"));
         break;
-
-    case 13:
+    }
+    case 13: {
         if (print_switch != 1 && print_switch != 2) {
             pr_err("[PRINT_SWITCH] print switch failed! log_switch:%d\n", print_switch);
             break;
@@ -981,8 +982,8 @@ int main(int argc, char **argv)
         }
         pr_info("[PRINT_SWITCH] magic1_id(%d) magic2_id(%d) is %s!\n", fchm_id, fchm_err_code, ((ans_core == ACORE_ANS) ? "Acore" : "Rcore"));
         break;
-
-    case 14:
+    }
+    case 14: {
         if (log_switch != 1 && log_switch != 2) {
             pr_err("[LOG_SWITCH]log_switch failed! log_switch:%d\n", log_switch);
             break;
@@ -994,8 +995,8 @@ int main(int argc, char **argv)
         }
         pr_info("[LOG_SWITCH] magic1_id(%d) magic2_id(%d) is %s!\n", fchm_id, fchm_err_code, ((ans_core == ACORE_ANS) ? "Acore" : "Rcore"));
         break;
-
-    case 15:
+    }
+    case 15: {
         if (debug_switch != 1 && debug_switch != 2) {
             pr_err("[DEBUG_SWITCH] print switch failed! debug_switch:%d\n", debug_switch);
             break;
@@ -1006,9 +1007,9 @@ int main(int argc, char **argv)
             break;
         }
         break;
-
+    }
     // regmap cpu mp4 inject
-    case 100:
+    case 100: {
         ret = hb_regmap_write(1, 0xA000, 2515718915);
         if (ret) {
             pr_info("100fusa func failed ret:%d!\n", ret);
@@ -1026,9 +1027,9 @@ int main(int argc, char **argv)
             break;
         }
         break;
-
+    }
     // regmap cpu mp4 clear
-    case 101:
+    case 101: {
         ret = hb_regmap_write(1, 0xA000, 2515718915);
         if (ret) {
             pr_info("101fusa func failed ret:%d!\n", ret);
@@ -1046,9 +1047,9 @@ int main(int argc, char **argv)
             break;
         }
         break;
-
+    }
     // Report event test (External user)
-    case 102:
+    case 102: {
         for (i = 0; i <= num; i++) {
             ret = hb_diag_send_event(module_id, event_id, event_status);
             if (ret < 0) {
@@ -1059,9 +1060,9 @@ int main(int argc, char **argv)
         pr_info("[Send SW]module_id %d, event_id:%d, event_status %d send successfully!\n", module_id,
             event_id, event_status);
         break;
-
+    }
     // Report event with payload test (External user)
-    case 103:
+    case 103: {
         for (i = 0; i <= num; i++) {
             ret = hb_diag_send_event_payload(module_id, event_id, event_status, payload);
             if (ret < 0) {
@@ -1072,9 +1073,9 @@ int main(int argc, char **argv)
         pr_info("[Send Event EX]module_id %d, event_id:%d, event_status %d send successfully!\n", module_id,
             event_id, event_status);
         break;
-
+    }
     // Send driver event test
-    case 104:
+    case 104: {
         ret = diag_transfer_diag_driver_msg(module_id, event_id, event_level, event_status, fchm_id, fchm_err_code,
             0xffff, type, num);
         if (ret) {
@@ -1084,9 +1085,9 @@ int main(int argc, char **argv)
         pr_info("[Send Kernel EVENT]module_id %d, event_id:%d, event_status %d send successfully!\n", module_id,
             event_id, event_status);
         break;
-
+    }
     // regmap cpu mp2 inject
-    case 105:
+    case 105: {
         ret = hb_regmap_write(2, 0xA000, 2515718915);
         if (ret) {
             pr_info("(mp2 inject)fusa func failed ret:%d!\n", ret);
@@ -1104,9 +1105,9 @@ int main(int argc, char **argv)
             break;
         }
         break;
-
+    }
     // regmap cpu mp2 clear
-    case 106:
+    case 106: {
         ret = hb_regmap_write(2, 0xA000, 2515718915);
         if (ret) {
             pr_info("(mp2 clear)fusa func failed ret:%d!\n", ret);
@@ -1124,6 +1125,7 @@ int main(int argc, char **argv)
             break;
         }
         break;
+    }
 #ifdef __linux__
     // resume stl
     case 200:

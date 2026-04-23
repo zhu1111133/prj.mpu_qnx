@@ -710,7 +710,7 @@ static void handle_client_msg(int32_t client_fd)
 			}
 			break;
 
-		case POWMAN_MSG_NOTIFY:
+		case POWMAN_MSG_NOTIFY: {
 			PowmanEventType event = msg.data.event;
 
 			ret = handle_bridge_event(event);
@@ -734,7 +734,7 @@ static void handle_client_msg(int32_t client_fd)
 
 			close(client_fd);
 			break;
-
+		}
 		default:
 			//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 			//coverity[misra_c_2012_rule_22_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
