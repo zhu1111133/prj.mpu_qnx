@@ -219,7 +219,7 @@ bool flag_initialized{false};
 ipcfhal_chan_t ipcf_generic_ch_tx{};     
 bool flag_initialized_tx{false}; 
 
-struct service_context_t g_ctx {0}; 
+struct service_context_t g_ctx{}; 
 
 void InitServiceContext()
     {
