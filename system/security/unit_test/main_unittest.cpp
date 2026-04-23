@@ -1,51 +1,33 @@
-/**
- * Unit tests for the application logic in main.cpp
- *
- * Covered functions / classes:
- *   ipc_recv_keyinject      – thin wrapper around hb_ipcfhal_recv
- *   KeyinjectIPCCmd         – IPC frame dispatch: subfunc 0x01, 0x03, unknown
- *   initialize_ipc_sec      – RX + TX channel init with error paths
- *   cleanup_ipc             – conditional deinit of channels
- *   KeyInjectionApp::Init   – trivial initialisation
- *   KeyInjectionApp::Run    – empty main-loop body
- *   KeyInjectionApp::StartIPCPollThread / StopIPCPollThread
- *
- * Strategy:
- *   main.cpp is #include-d directly so that anonymous-namespace symbols are
- *   accessible within the same translation unit.  SECURITY_APP_UNIT_TEST is
- *   defined to exclude the real main() via its #ifndef guard.  All external
- *   dependencies are resolved via the stubs compiled into keyinjection_ut.
- */
 
-/* Exclude the real main() entry point from this translation unit. */
+// Exclude the real main() entry point from this translation unit. 
 #define SECURITY_APP_UNIT_TEST
 
 #include <gtest/gtest.h>
 #include <cstring>
 #include <vector>
 
-/* Stub headers – included before main.cpp so their include guards fire first */
+// Stub headers – included before main.cpp so their include guards fire first 
 #include "hb_st_key_manager.h"
 #include "hb_st_key_manager_stub.h"
 #include "hb_ipcf_hal_stub.h"
 #include "ipcf_hal_errno.h"
 
-/* Pull in the SUT.  All anonymous-namespace symbols become visible here. */
+// Pull in the SUT.  All anonymous-namespace symbols become visible here. 
 #include "../keyinjection/app/main.cpp"
 
 using namespace security_app;
 using RetVal = KeyInjectHandle::E_rpmb_keyinject_ret_value;
 
-/* -----------------------------------------------------------------------
- * Helper: build an IPC frame for a key-injection request.
- *   frame[0]   = 0x01 (messageID from MCU)
- *   frame[1]   = subfunc
- *   frame[2-3] = raw key_len little-endian (NOT including the 3 metadata bytes)
- *   frame[4]   = keyid
- *   frame[5]   = key_len MSB  (echoed inside payload)
- *   frame[6]   = key_len LSB
- *   frame[7..] = key data (filled with 0xA5)
- * --------------------------------------------------------------------- */
+// -----------------------------------------------------------------------
+ // Helper: build an IPC frame for a key-injection request.
+ //   frame[0]   = 0x01 (messageID from MCU)
+ //  frame[1]   = subfunc
+ //  frame[2-3] = raw key_len little-endian (NOT including the 3 metadata bytes)
+ //    frame[4]   = keyid
+ //   frame[5]   = key_len MSB  (echoed inside payload)
+ //    frame[6]   = key_len LSB
+ //    frame[7..] = key data (filled with 0xA5)
+ //  --------------------------------------------------------------------- 
 static void BuildKeyFrame(uint8_t subfunc, uint8_t keyid, uint16_t key_len)
 {
     memset(g_ipc_rx_frame, 0, sizeof(g_ipc_rx_frame));
@@ -61,15 +43,15 @@ static void BuildKeyFrame(uint8_t subfunc, uint8_t keyid, uint16_t key_len)
     }
 }
 
-/* -----------------------------------------------------------------------
- * Test fixture – resets all stubs and anonymous-namespace globals.
- * --------------------------------------------------------------------- */
+// -----------------------------------------------------------------------
+// Test fixture – resets all stubs and anonymous-namespace globals.
+// --------------------------------------------------------------------- 
 class MainAppTest : public ::testing::Test
 {
 protected:
     void SetUp() override
     {
-        /* Key-manager stub controls */
+        // Key-manager stub controls 
         g_hb_st_key_init_ret    = HBST_OK;
         g_hb_st_key_import_ret  = 1;    /* positive = valid key_ser   */
         g_hb_st_skey_read_ret   = 64;   /* positive = encrypted len   */
@@ -77,7 +59,7 @@ protected:
         g_hb_st_key_init_call_count  = 0;
         g_hb_st_key_store_call_count = 0;
 
-        /* IPC-HAL stub controls */
+        // IPC-HAL stub controls 
         g_hb_ipcfhal_send_fail_count = 0;
         g_hb_ipcfhal_send_call_count = 0;
         g_hb_ipcfhal_recv_ret        = -static_cast<int32_t>(IPCF_HAL_E_TIMEOUT);
@@ -86,7 +68,7 @@ protected:
         g_hb_ipcfhal_config_ret      = 0;
         g_hb_ipcfhal_deinit_call_count = 0;
 
-        /* Anonymous-namespace globals in main.cpp */
+        // Anonymous-namespace globals in main.cpp 
         flag_initialized    = false;
         flag_initialized_tx = false;
         g_ipc_is_ready_sec  = false;
@@ -358,4 +340,87 @@ TEST_F(MainAppTest, KeyInjectionApp_StartStopIPCPollThread_JoinsCleanly)
 
     /* If we reach here the thread started and joined without deadlock. */
     SUCCEED();
+}
+
+TEST_F(MainAppTest, StopIPCPollThread_ThreadNotStarted_SkipsJoinWithoutCrash)
+{
+    /* g_ipcPollThread is default-constructed (not joinable) because
+     * StartIPCPollThread() was never called.  StopIPCPollThread() must
+     * silently skip the join body when joinable() returns false. */
+    Executable::KeyInjectionApp app;
+
+    /* Must not crash, throw, or block. */
+    EXPECT_NO_THROW(app.StopIPCPollThread());
+
+    /* g_endflag should still be set to true by StopIPCPollThread(). */
+    EXPECT_TRUE(g_endflag.load());
+}
+
+/* =====================================================================
+ * ReadIPCdataPerEachcycle_sec – while-loop coverage
+ *
+ * All three tests wait 1500 ms (> IPC_STARTUP_DELAY_MS = 1000 ms) so
+ * that g_endflag is still false when the thread first evaluates the
+ * while condition, guaranteeing the loop body is reached.
+ * =================================================================== */
+
+TEST_F(MainAppTest, ReadIPCPoll_EntersWhileLoop_WhenEndflagFalse)
+{
+    /* Stub returns timeout immediately so the thread never blocks.
+     * g_endflag is false at start, so the thread enters the while loop.
+     * We wait past the 1-second startup delay, then stop. */
+    g_hb_ipcfhal_recv_ret = -static_cast<int32_t>(IPCF_HAL_E_TIMEOUT);
+
+    Executable::KeyInjectionApp app;
+    app.StartIPCPollThread();
+
+    /* Wait past IPC_STARTUP_DELAY_MS so the thread enters the loop */
+    std::this_thread::sleep_for(std::chrono::milliseconds(1500));
+
+    app.StopIPCPollThread();
+
+    /* Clean join confirms while-condition was evaluated and loop exited. */
+    SUCCEED();
+}
+
+TEST_F(MainAppTest, ReadIPCPoll_RecvRetPositive_ProcessesFrameAndClearsBuffer)
+{
+    /* Stub returns a positive byte count -> recv_ret > 0 branch is taken.
+     * The frame is all zeros (messageID=0) so the "unknown message ID"
+     * path fires and issues exactly one IPC send per iteration.
+     * After processing, the SUT resets g_ipc_recv_len to 0. */
+    g_hb_ipcfhal_recv_ret = 8; /* positive -> inner if taken */
+
+    Executable::KeyInjectionApp app;
+    app.StartIPCPollThread();
+
+    /* Wait past startup delay + at least one full recv + process cycle */
+    std::this_thread::sleep_for(std::chrono::milliseconds(1500));
+
+    app.StopIPCPollThread();
+
+    /* At least one frame was dispatched to KeyinjectIPCCmd */
+    EXPECT_GE(g_hb_ipcfhal_send_call_count, 1);
+
+    /* recv_len is reset to 0U after each successful processing */
+    EXPECT_EQ(g_ipc_recv_len, 0U);
+}
+
+TEST_F(MainAppTest, ReadIPCPoll_RecvRetTimeout_SkipsProcessingNoSendCalled)
+{
+    /* Stub returns timeout -> recv_ret > 0 is false -> inner if skipped,
+     * no KeyinjectIPCCmd call, no IPC send, recv_len stays 0. */
+    g_hb_ipcfhal_recv_ret = -static_cast<int32_t>(IPCF_HAL_E_TIMEOUT);
+
+    Executable::KeyInjectionApp app;
+    app.StartIPCPollThread();
+
+    /* Wait past startup delay to ensure at least one recv cycle runs */
+    std::this_thread::sleep_for(std::chrono::milliseconds(1500));
+
+    app.StopIPCPollThread();
+
+    /* Inner if was never taken: no IPC send and recv_len still zero */
+    EXPECT_EQ(g_hb_ipcfhal_send_call_count, 0);
+    EXPECT_EQ(g_ipc_recv_len, 0U);
 }
