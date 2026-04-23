@@ -49,13 +49,15 @@ static void qh_log_signal_handler(int signo, siginfo_t *info, void *other)
 	}
 
 	switch (info->si_code) {
-	case SIG_LOGLV_SET:
+	case SIG_LOGLV_SET: {
 		slog2_set_verbosity(buf, (uint8_t)info->si_value.sival_int);
 		break;
-	case SIG_LOGLV_GET:
+	}
+	case SIG_LOGLV_GET: {
 		int8_t ret = (int8_t)slog2_get_verbosity(buf);
 		printf("process %s log level: %d\n", __progname, ret);
 		break;
+	}
 	default:
 		//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
 		break;

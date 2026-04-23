@@ -69,13 +69,15 @@ static void qh_log_signal_handler(int signo, siginfo_t *info, void *other)
 	}
 
 	switch (info->si_code) {
-	case SIG_LOGLV_SET:
+	case SIG_LOGLV_SET: {
 		slog2_set_verbosity(buf, (uint8_t)info->si_value.sival_int);
 		break;
-	case SIG_LOGLV_GET:
+	}
+	case SIG_LOGLV_GET: {
 		int8_t ret = slog2_get_verbosity(buf);
 		printf("process %s log level: %d\n", __progname, ret);
 		break;
+	}
 	default:
 		break;
 	}
@@ -233,24 +235,30 @@ int __android_log_write(int prio, const char *tag, const char *msg)
 
 	switch (prio) {
 	case ANDROID_LOG_DEFAULT:
-	case ANDROID_LOG_VERBOSE:
+	case ANDROID_LOG_VERBOSE: {
 		qh_log_noloc_debug2("[V] %s%s", tag, msg);
 		break;
-	case ANDROID_LOG_DEBUG:
+	}
+	case ANDROID_LOG_DEBUG: {
 		qh_log_noloc_debug1("[D] %s%s", tag, msg);
 		break;
-	case ANDROID_LOG_INFO:
+	}
+	case ANDROID_LOG_INFO: {
 		qh_log_noloc_info("[I] %s%s", tag, msg);
 		break;
-	case ANDROID_LOG_WARN:
+	}
+	case ANDROID_LOG_WARN: {
 		qh_log_noloc_warning("[W] %s%s", tag, msg);
 		break;
-	case ANDROID_LOG_ERROR:
+	}
+	case ANDROID_LOG_ERROR: {
 		qh_log_noloc_error("[E] %s%s", tag, msg);
 		break;
-	case ANDROID_LOG_FATAL:
+	}
+	case ANDROID_LOG_FATAL: {
 		qh_log_noloc_critical("[F] %s%s", tag, msg);
 		break;
+	}
 	default:
 		break;
 	}

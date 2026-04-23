@@ -167,7 +167,7 @@ static inline int i2c_transfer(struct i2c_adapter *adap, struct i2c_msg *msgs, i
 	int ret = 0;
 	iov_t   siov[2];
 	switch (num) {
-	case 1:
+	case 1: {
 		i2c_send_t  hdr_s;
 		hdr_s.slave.addr	= msgs[0].addr;
 		hdr_s.slave.fmt		= (unsigned int)I2C_ADDRFMT_7BIT;
@@ -179,7 +179,8 @@ static inline int i2c_transfer(struct i2c_adapter *adap, struct i2c_msg *msgs, i
 		//ret = devctlv(adap->fd, DCMD_I2C_SEND, 2, 0, siov, NULL, NULL);
 		ret = i2c_devctlv(adap->fd, DCMD_I2C_SEND, 2, 0, siov, NULL);
 		break;
-	case 2:
+	}
+	case 2: {
 		if((msgs[1].flags & (uint16_t)I2C_M_RD) == (uint16_t)0) {
 			osal_pr_err("i2c_transfer use error, must read message from slave\n");
 			return -1;
@@ -201,6 +202,7 @@ static inline int i2c_transfer(struct i2c_adapter *adap, struct i2c_msg *msgs, i
 		//ret = devctlv(adap->fd, DCMD_I2C_SENDRECV, 2, 2, siov, riov, NULL);
 		ret = i2c_devctlv(adap->fd, DCMD_I2C_SENDRECV, 2, 2, siov, riov);
 		break;
+	}
 	default:
 		return -1;
 	}
