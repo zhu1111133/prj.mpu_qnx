@@ -53,6 +53,11 @@ constexpr uint8_t SECURITY_LEVEL2 = 0x02;
 constexpr uint16_t REQ_DATA_36_MIN = 0x2; // exclude SID 36, index + MIN 1
 constexpr uint32_t REQ_DATA_36_MAX = 4194305u; // exclude SID 36, index + MAX 4M
 
+enum class TransferDirection : uint8_t {
+    None = 0u,
+    Download,
+    Upload
+};
 
 struct CheckContext {
     uint8_t currentSession{0};
@@ -64,6 +69,7 @@ struct CheckContext {
     bool isFunctionalRequest{false};
     bool isSuppressPosRespMsgBitSet{false};
     void* platformSpecificData{nullptr};
+    TransferDirection transferDirection{TransferDirection::None};
     // Add for sub-service check
     uint16_t identifiedSubId{0}; 
 };
