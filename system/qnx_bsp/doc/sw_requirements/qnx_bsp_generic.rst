@@ -1,6 +1,6 @@
 .. _qnx_bsp_generic:
 
-QNX BSP Software Requirements
+QNX BSP generic requirement
 ===============================
 
 The following chapter describes all requirements for `QNX BSP`.
@@ -11,9 +11,11 @@ The following chapter describes all requirements for `QNX BSP`.
    :da_safety_relevance: No
    :da_security_relevance: No
    :da_status: draft
-   :da_verification_criteria: start the system and wait 30 seconds; check using "cat /etc/version" and "cat /sys/class/boardinfo/adc_boardid"
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
+                              2)Connect QNX console by UART serial port or ethernet SSH port. 
+                              3)Using command "cat /etc/version" and "cat /sys/class/boardinfo/adc_boardid"
    :da_cfr_index: Low
-   :da_test_platform: BSW_HoL
+   :da_test_platform: Review
    :da_req_category: REQ
 
    All QNX BSPs use the same basic directory structure, with variations to accommodate the needs of the different supported board architectures and variations, and the components needed for particular implementations.

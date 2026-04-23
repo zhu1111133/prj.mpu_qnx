@@ -127,6 +127,7 @@ enum class DiagUdsNrcErrc : std::uint8_t {
     kRequestSequenceError = 0x24,
     kRequestOutOfRange = 0x31,
     kSecurityAccessDenied = 0x33,
+    kGeneralProgrammingFailure = 0x72,
     kWrongBlockSequenceCounter = 0x73,
     kServiceNotSupportedInActiveSession = 0x7F,
 };
@@ -798,11 +799,25 @@ private:
 };
 struct SecurityVerifyStartAck {
     enum class IndicatesType : UInt8 { Successful = 0, ProcessSecureContainerHeader_FAIL = 0x01 };
+    static inline UInt8 stubIndicates = static_cast<UInt8>(IndicatesType::Successful);
     SecurityVerifyStartAck() = default;
-    explicit SecurityVerifyStartAck(IndicatesType) {}
+    explicit SecurityVerifyStartAck(IndicatesType indicates)
+    {
+        stubIndicates = static_cast<UInt8>(indicates);
+    }
     Vector<UInt8> getPayload() const { return {}; }
-    uint8_t getIndicates() const { return 0; }
+    uint8_t getIndicates() const { return stubIndicates; }
 };
+
+inline void stubSetSecurityVerifyIndicates(SecurityVerifyStartAck::IndicatesType indicates)
+{
+    SecurityVerifyStartAck::stubIndicates = static_cast<UInt8>(indicates);
+}
+
+inline void stubResetSecurityVerifyIndicates()
+{
+    stubSetSecurityVerifyIndicates(SecurityVerifyStartAck::IndicatesType::Successful);
+}
 
 }  // namespace otaclient
 }  // namespace bsw

@@ -53,7 +53,7 @@
 #include "vdarequester.hpp"
 #include "vsmrequester.hpp"
 #include "diagprovider.hpp"
-
+#include "SecRequester.hpp"
 
 namespace Executable
 {
@@ -83,6 +83,7 @@ using bosch::bsw::otaclient::UCMMRequester;
 //using bosch::bsw::otaclient::VariantRequester;
 using bosch::bsw::otaclient::VdaRequester;
 using bosch::bsw::otaclient::VehicleDataRequester;
+using bosch::bsw::otaclient::SecRequester;
 using bosch::bsw::otaclient::VsmRequester;
 using bosch::bsw::otaclient::NissanStateMachine;
 using bosch::bsw::swupdate::com::Event;
@@ -187,7 +188,8 @@ int main(int argc, char* argv[])
                 std::make_unique<VsmRequester>(parameterRef, std::make_unique<Event>(EventId::EventVsmRequester)),
                 //std::make_unique<DiagRequester>(parameterRef, std::make_unique<Event>(EventId::EventDiagRequester)),
                 //std::make_unique<SecurityRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecurityRequester)),
-                std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider))
+                std::make_unique<BootChainProvider>(parameterRef, std::make_unique<Event>(EventId::EventBootChainProvider)),
+                std::make_unique<SecRequester>(parameterRef, std::make_unique<Event>(EventId::EventSecRequester))
                 );
 
             componentsManager->startNissan(std::make_unique<NissanStateMachine>(parameterRef, std::make_unique<Event>(EventId::EventNissanStateManager)));

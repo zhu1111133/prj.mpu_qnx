@@ -20,6 +20,7 @@
 #include "stub/ipcf_hal_errno.h"
 #undef private
 
+#include "otaclient_cmdline.hpp"
 #include "gtest/gtest.h"
 
 extern int32_t g_ipcf_stub_getchan_ret;
@@ -37,6 +38,7 @@ class McuCanFlashTest : public ::testing::Test {
 protected:
     void SetUp() override
     {
+        stubResetSecurebootResult();
         g_ipcf_stub_getchan_ret = 0;
         g_ipcf_stub_init_ret = 0;
         g_ipcf_stub_config_ret = 0;
@@ -114,6 +116,38 @@ TEST_F(McuCanFlashTest, ProcessService34_SetsStateToReqTransferFile)
     EXPECT_EQ(flash->m_diagRequestSeq, McuDiagHanderRequestSequence::kStateReqTrasferFile);
     EXPECT_EQ(flash->Ser34_request_size, 1024u);
     EXPECT_EQ(flash->Total_Size_recived, 0u);
+}
+
+TEST_F(McuCanFlashTest, ProcessService34_SecurebootEnabled_SetsStateToReqTransferFile)
+{
+    stubSetSecurebootResult(true, CmdlineParseError::Success);
+
+    Service34_req req{};
+    req.sid = 0x34;
+    req.FileSize = 2048;
+    std::memcpy(flash->McuUDSpayload, &req, sizeof(req));
+    flash->IPCRecivedDataLength = sizeof(req);
+
+    flash->processService34();
+
+    EXPECT_EQ(flash->m_diagRequestSeq, McuDiagHanderRequestSequence::kStateReqTrasferFile);
+    EXPECT_EQ(flash->Ser34_request_size, 2048u);
+}
+
+TEST_F(McuCanFlashTest, ProcessService34_SecurebootParseFail_SetsStateToReqTransferFile)
+{
+    stubSetSecurebootResult(false, CmdlineParseError::OpenFailed);
+
+    Service34_req req{};
+    req.sid = 0x34;
+    req.FileSize = 4096;
+    std::memcpy(flash->McuUDSpayload, &req, sizeof(req));
+    flash->IPCRecivedDataLength = sizeof(req);
+
+    flash->processService34();
+
+    EXPECT_EQ(flash->m_diagRequestSeq, McuDiagHanderRequestSequence::kStateReqTrasferFile);
+    EXPECT_EQ(flash->Ser34_request_size, 4096u);
 }
 
 // ---------------------------------------------------------------------------
@@ -290,6 +324,79 @@ TEST_F(McuCanFlashTest, McuProcessRID_Dd03SendsUpgradeStart)
     flash->McuProcessRID();
 
     EXPECT_EQ(flash->m_errorIntsallation, ErrorCode::Ok);
+}
+
+TEST_F(McuCanFlashTest, McuProcessRID_Dd03SecurebootDisabledParseFailed)
+{
+    stubSetSecurebootResult(false, CmdlineParseError::OpenFailed);
+
+    Service31_req req{};
+    req.sid = 0x31;
+    req.SubID = 0x01;
+    req.RID = 0xdd03;
+    std::memcpy(flash->McuUDSpayload, &req, sizeof(req));
+    flash->IPCRecivedDataLength = sizeof(req);
+
+    flash->McuProcessRID();
+
+    EXPECT_EQ(flash->m_errorIntsallation, ErrorCode::Ok);
+}
+
+TEST_F(McuCanFlashTest, McuProcessRID_Dd03SecurebootEnabledVerifySuccess)
+{
+    stubSetSecurebootResult(true, CmdlineParseError::Success);
+
+    Service31_req req{};
+    req.sid = 0x31;
+    req.SubID = 0x01;
+    req.RID = 0xdd03;
+    std::memcpy(flash->McuUDSpayload, &req, sizeof(req));
+    flash->IPCRecivedDataLength = sizeof(req);
+
+    std::thread ridThread([this] {
+        flash->McuProcessRID();
+    });
+
+    std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    {
+        std::lock_guard<std::mutex> lock(flash->secRequesterMutex);
+        flash->secResult = 0;
+        flash->secRequesterResponseReceived = true;
+    }
+    flash->secRequesterConditionVariable.notify_all();
+
+    ridThread.join();
+
+    EXPECT_EQ(flash->m_errorIntsallation, ErrorCode::Ok);
+}
+
+TEST_F(McuCanFlashTest, McuProcessRID_Dd03SecurebootEnabledVerifyFailed)
+{
+    stubSetSecurebootResult(true, CmdlineParseError::Success);
+
+    Service31_req req{};
+    req.sid = 0x31;
+    req.SubID = 0x01;
+    req.RID = 0xdd03;
+    std::memcpy(flash->McuUDSpayload, &req, sizeof(req));
+    flash->IPCRecivedDataLength = sizeof(req);
+
+    std::thread ridThread([this] {
+        flash->McuProcessRID();
+    });
+
+    std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    {
+        std::lock_guard<std::mutex> lock(flash->secRequesterMutex);
+        flash->secResult = 1;
+        flash->secRequesterResponseReceived = true;
+    }
+    flash->secRequesterConditionVariable.notify_all();
+
+    ridThread.join();
+
+    EXPECT_EQ(flash->m_errorIntsallation, ErrorCode::SecuritySignatureValueError);
+    EXPECT_EQ(flash->m_installStatus, McuDiagGetResultDef::SignatureFail);
 }
 
 TEST_F(McuCanFlashTest, McuProcessRID_OtherRidSendsDefaultResponse)
