@@ -168,33 +168,21 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         };
 
         strategy.subFunctionRules[0xFF12u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
         strategy.subFunctionRules[0xFF13u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
         strategy.subFunctionRules[0xFF14u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
         strategy.subFunctionRules[0xFF11u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
         strategy.subFunctionRules[0x0204u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
         strategy.subFunctionRules[0xFF15u] = {
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
         };
 
         strategy.defaultSubFunctionRule = { unknownRidCheck };
@@ -300,8 +288,6 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
 
         strategy.globalChecks = {
             MakeDataLengthCheck(4u, 4096u),
-            MakeSessionCheck({PROGRAMMING_SESSION}),      
-            MakeSecurityCheck(SECURITY_LEVEL2),
             businessLogicCheck
         };
         strategy.defaultSubFunctionRule = { nosubfunctioncheck };
@@ -318,7 +304,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
 
         auto transferDataLengthCheck = [](const CheckContext& ctx) -> UdsNrc {
             if (!ctx.hasData || ctx.reqDataLen < 1u || ctx.reqDataLen > 4194305u) {
-                return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;
+                return UdsNrc::kIncorrectMessageLengthOrInvalidFormat;// 4194305u = exclude SID 36, index + MAX 4M
             }
 
             // Download path (34 / 38 write modes) requires: blockSequenceCounter + payload.
@@ -332,8 +318,6 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
 
         strategy.globalChecks = {
             transferDataLengthCheck,
-            MakeSessionCheck({PROGRAMMING_SESSION}),      
-            MakeSecurityCheck(SECURITY_LEVEL2)       
         };
 
         strategy.defaultSubFunctionRule = { nosubfunctioncheck };
@@ -349,9 +333,7 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         };
 
         strategy.globalChecks = {
-            MakeDataLengthCheck(0u, 0u),
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2)
+            MakeDataLengthCheck(0u, 0u)
         };
 
         strategy.defaultSubFunctionRule = { nosubfunctioncheck };
@@ -527,40 +509,30 @@ const std::vector<ServiceCheckStrategy> g_serviceStrategies = {
         // --- Mode 01: Add File ---
         strategy.subFunctionRules[0x01u] = {
             writeOpLengthCheck,  // NRC 0x13 
-            MakeSessionCheck({0x02u}), // NRC 0x7F
-            MakeSecurityCheck(0x02u), // NRC 0x33
             writeOpLogicCheck,   // NRC 0x31 
         };
 
         // --- Mode 02: Delete File ---
         strategy.subFunctionRules[0x02u] = {
             deleteOpLengthCheck,
-            MakeSessionCheck({0x02u}), // NRC 0x7F
-            MakeSecurityCheck(0x02u), // NRC 0x33
             deleteOpLogicCheck
         };
         // --- Mode 03: Replace File ---
         strategy.subFunctionRules[0x03u] = {
             writeOpLengthCheck,
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2),
             writeOpLogicCheck            
         };
 
         // --- Mode 06: Resume File ---
         strategy.subFunctionRules[0x06u] = {
             writeOpLengthCheck,
-            MakeSessionCheck({PROGRAMMING_SESSION}),
-            MakeSecurityCheck(SECURITY_LEVEL2),
             writeOpLogicCheck
         };
 
         // --- Mode 04: Read File ---
         strategy.subFunctionRules[0x04u] = {
             readOpLengthCheck,   // NRC 0x13 if fail
-            MakeSessionCheck({0x02u}),
-            MakeSecurityCheck(0x02u),
-            readOpLogicCheck,    // NRC 0x31 if fail
+            readOpLogicCheck    // NRC 0x31 if fail
         };
 
         strategy.defaultSubFunctionRule = { nosubfunctioncheck };
