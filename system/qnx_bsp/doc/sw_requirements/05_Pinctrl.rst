@@ -972,6 +972,7 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_security_relevance: No
+   :derives: CB_276633
    :da_status: Submitted
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start.
                               2)Connect QNX console by UART serial port or ethernet SSH port.
@@ -982,5 +983,5 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_req_category: REQ
 
    The software shall initialize all port pins to a defined value during the power up of SoC, as described in the Pin Multiplex document. 
-   Note: Currently followed V1.24 pinmux document which is compatible with series release.
-   Link: https://sites.inside-share5.bosch.com/sites/187820/_layouts/15/WopiFrame.aspx?sourcedoc=%7B8A10E98D-4F70-4067-859F-42202C24118F%7D&file=FVG4_HR_J6B_PinMultiplexing_1.24.xlsx&action=default&CT=1776923871197&OR=DocLibClassicUI
+   Note: The latest pinmux document from the folder below is used for implementation
+   Link: https://sites.inside-share5.bosch.com/sites/187820/Documents/Forms/Revision%20Set/docsethomepage.aspx?ID=4667&FolderCTID=0x0120D52000910A0D1DAA2C7E41AFCA7DD00CBB50F90033310E7D1B62D840931B11D0FA78527D&List=7e1cc777-f424-46a8-b7de-3d921af68f2e&RootFolder=%2Fsites%2F187820%2FDocuments%2F04%5FHW%2FC03a%5FIMP%5FElectronics%2F01%5FModules%2FSOC%5FJ6B%2F01%2Edesign%2FPinMultiplexing%2FFVG4%5F1Box%5FHR%5FJ6B%5FBase%5FPinMultiplexing%5FAll%5FVariants%5FActual%2Exlsx%281%29&RecSrc=%2Fsites%2F187820%2FDocuments%2F04%5FHW%2FC03a%5FIMP%5FElectronics%2F01%5FModules%2FSOC%5FJ6B%2F01%2Edesign%2FPinMultiplexing%2FFVG4%5F1Box%5FHR%5FJ6B%5FBase%5FPinMultiplexing%5FAll%5FVariants%5FActual%2Exlsx%281%29&SortField=Created&SortDir=Desc
