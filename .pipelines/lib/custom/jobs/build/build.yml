@@ -160,14 +160,13 @@ steps:
     fi
   displayName: Check if build log file exists
 
-- task: ArchiveFiles@2
+- bash: |
+    set -exo pipefail
+    IMG_SRC="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/$(OUT_DIR_SUFFIX)/target/product/img_packages"
+    IMG_DEST="$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/img_packages.tar.gz"
+    sudo -n tar --warning=no-file-changed -czf "$IMG_DEST" -C "$(dirname "$IMG_SRC")" "$(basename "$IMG_SRC")"
+    sudo -n chown "$(id -u):$(id -g)" "$IMG_DEST"
   displayName: Archive img_packages
-  inputs:
-    rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/$(OUT_DIR_SUFFIX)/target/product/img_packages'
-    archiveType: 'tar'
-    tarCompression: 'gz'
-    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/img_packages.tar.gz'
-    replaceExistingArchive: true
 
 - task: ArchiveFiles@2
   displayName: Archive xmodem_tools
@@ -271,7 +270,9 @@ steps:
 
     mkdir -p "$TARGET_ROOT"
 
+    sudo -n mkdir -p "$TARGET_ROOT/log"
     sudo -n rsync -a "$SOURCE_ROOT/log/" "$TARGET_ROOT/log/"
+    sudo -n mkdir -p "$TARGET_ROOT/build/boschadpter/packages"
     sudo -n rsync -a \
       --prune-empty-dirs \
       --include='*/' \
