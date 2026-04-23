@@ -293,6 +293,39 @@ public:
     }
 };
 
+class NissanCopyCompleteReq : public MessageNissan
+{
+public:
+    explicit NissanCopyCompleteReq()
+        : MessageNissan{MessageInfo(MsgType::kPrcReq, MsgId::kNissanCopyComplete)}
+    {
+    }
+};
+
+class NissanDetectFailedReq : public MessageNissan
+{
+public:
+    explicit NissanDetectFailedReq()
+        : MessageNissan{MessageInfo(MsgType::kPrcReq, MsgId::kNissanDetectFailed)}
+    {
+    }
+};
+
+class NissanDetectFailedRes : public MessageNissan
+{
+public:
+    explicit NissanDetectFailedRes(Bool result)
+        : MessageNissan{MessageInfo(MsgType::kPrcRes, MsgId::kNissanDetectFailed)}
+        , m_result{result}
+    {
+    }
+    Bool getDetectFailedResult() const{
+        return m_result;
+    }
+private:
+    Bool m_result{true};
+};
+
 class GetNissanStateRes : public MessageNissan
 {
 public:

@@ -58,52 +58,32 @@ protected:
 // ── isInWhilteList ──
 
 TEST_F(DiagUploadHandlerTest, IsInWhiteList_MasterMatch) {
-    EXPECT_TRUE(m_handler->isInWhilteList(m_handler->m_pathMasterWhileList, "/tmp/cam_image.raw"));
+    EXPECT_TRUE(m_handler->isInWhilteList(m_handler->m_pathMasterWhileList, "/ota/bsw/log/error.log"));
 }
 
 TEST_F(DiagUploadHandlerTest, IsInWhiteList_MasterMatchTmpMaster) {
-    EXPECT_TRUE(m_handler->isInWhilteList(m_handler->m_pathMasterWhileList, "/tmp/master_file.bin"));
+    EXPECT_TRUE(m_handler->isInWhilteList(m_handler->m_pathMasterWhileList, "/ota/bsw/log/otaclient.log"));
 }
 
 TEST_F(DiagUploadHandlerTest, IsInWhiteList_MasterMatchOtaLog) {
-    EXPECT_TRUE(m_handler->isInWhilteList(m_handler->m_pathMasterWhileList, "/ota/bsw/log/ota_debug.log"));
+    EXPECT_TRUE(m_handler->isInWhilteList(m_handler->m_pathMasterWhileList, "/ota/bsw/log/pkg_manager.log"));
 }
 
 TEST_F(DiagUploadHandlerTest, IsInWhiteList_MasterMatchLogPrefix) {
-    EXPECT_TRUE(m_handler->isInWhilteList(m_handler->m_pathMasterWhileList, "/log/MASTER_trace.log"));
+    EXPECT_TRUE(m_handler->isInWhilteList(m_handler->m_pathMasterWhileList, "/ota/bsw/log/vpkg_manager.log"));
 }
 
 TEST_F(DiagUploadHandlerTest, IsInWhiteList_MasterNoMatch) {
     EXPECT_FALSE(m_handler->isInWhilteList(m_handler->m_pathMasterWhileList, "/var/data/output.dat"));
 }
 
-TEST_F(DiagUploadHandlerTest, IsInWhiteList_SlaveMatch) {
-    EXPECT_TRUE(m_handler->isInWhilteList(m_handler->m_pathSlaveWhileList, "/tmp/slave_file.bin"));
-}
-
-TEST_F(DiagUploadHandlerTest, IsInWhiteList_SlaveMatchLogPrefix) {
-    EXPECT_TRUE(m_handler->isInWhilteList(m_handler->m_pathSlaveWhileList, "/log/SLAVE_trace.log"));
-}
-
-TEST_F(DiagUploadHandlerTest, IsInWhiteList_SlaveNoMatch) {
-    EXPECT_FALSE(m_handler->isInWhilteList(m_handler->m_pathSlaveWhileList, "/home/user/file.txt"));
-}
-
-TEST_F(DiagUploadHandlerTest, IsInWhiteList_ExactPrefixRejected) {
-    EXPECT_FALSE(m_handler->isInWhilteList(m_handler->m_pathSlaveWhileList, "/tmp/slave_"));
-}
-
-TEST_F(DiagUploadHandlerTest, IsInWhiteList_ShorterThanPrefix) {
-    EXPECT_FALSE(m_handler->isInWhilteList(m_handler->m_pathSlaveWhileList, "/tmp/slav"));
-}
-
 TEST_F(DiagUploadHandlerTest, IsInWhiteList_EmptyPath) {
-    EXPECT_FALSE(m_handler->isInWhilteList(m_handler->m_pathSlaveWhileList, ""));
+    EXPECT_FALSE(m_handler->isInWhilteList(m_handler->m_pathMasterWhileList, ""));
 }
 
 TEST_F(DiagUploadHandlerTest, IsInWhiteList_EmptyList) {
     Vector<String> empty{};
-    EXPECT_FALSE(m_handler->isInWhilteList(empty, "/tmp/slave_file.bin"));
+    EXPECT_FALSE(m_handler->isInWhilteList(empty, "/ota/bsw/log/error.log"));
 }
 
 // ── setBlockCounter ──
@@ -200,7 +180,7 @@ TEST_F(DiagUploadHandlerTest, TransferFile_NotInWhitelist_SetsError) {
 
 TEST_F(DiagUploadHandlerTest, TransferFile_MasterWhitelist_FileNotExist) {
     UDS_38_RequestingtoTransferFile req;
-    const std::string path = "/tmp/master_nonexistent_upload.bin";
+    const std::string path = "/ota/bsw/log/error.log";
     req.filePath.assign(path.begin(), path.end());
     req.workmode = static_cast<UInt16>(WorkMode::ReadFile);
     auto f = m_handler->transferFile(req);
@@ -211,30 +191,11 @@ TEST_F(DiagUploadHandlerTest, TransferFile_MasterWhitelist_FileNotExist) {
 TEST_F(DiagUploadHandlerTest, TransferFile_MasterWhitelist_ResetsBlockCounter) {
     m_handler->m_blockCounter = 42;
     UDS_38_RequestingtoTransferFile req;
-    const std::string path = "/tmp/master_reset_ctr.bin";
+    const std::string path = "/ota/bsw/log/otaclient.log";
     req.filePath.assign(path.begin(), path.end());
     req.workmode = static_cast<UInt16>(WorkMode::ReadFile);
     m_handler->transferFile(req);
     EXPECT_EQ(m_handler->m_blockCounter, 0u);
-}
-
-TEST_F(DiagUploadHandlerTest, TransferFile_MasterWhitelist_SetsDiagSlaveRequesterFalse) {
-    m_handler->m_diagSlaveRequester = true;
-    UDS_38_RequestingtoTransferFile req;
-    const std::string path = "/tmp/master_flag_check.bin";
-    req.filePath.assign(path.begin(), path.end());
-    req.workmode = static_cast<UInt16>(WorkMode::ReadFile);
-    m_handler->transferFile(req);
-    EXPECT_FALSE(m_handler->m_diagSlaveRequester);
-}
-
-TEST_F(DiagUploadHandlerTest, TransferFile_SlaveWhitelist_SetsDiagSlaveRequesterTrue) {
-    UDS_38_RequestingtoTransferFile req;
-    const std::string path = "/tmp/slave_upload_test.bin";
-    req.filePath.assign(path.begin(), path.end());
-    req.workmode = static_cast<UInt16>(WorkMode::ReadFile);
-    m_handler->transferFile(req);
-    EXPECT_TRUE(m_handler->m_diagSlaveRequester);
 }
 
 // ── transferData ──
@@ -250,7 +211,6 @@ TEST_F(DiagUploadHandlerTest, TransferData_WrongBlockCounter_SetsError) {
 
 TEST_F(DiagUploadHandlerTest, TransferData_MasterPath_DiagTransferDataFails) {
     m_handler->m_blockCounter = 0;
-    m_handler->m_diagSlaveRequester = false;
 
     UDS_36_TransmittingData data;
     data.blockSequenceCounter = 1;
@@ -266,7 +226,6 @@ TEST_F(DiagUploadHandlerTest, TransferData_MasterPath_DiagTransferDataSucceeds) 
     ASSERT_TRUE(m_handler->m_fs.is_open());
 
     m_handler->m_blockCounter = 0;
-    m_handler->m_diagSlaveRequester = false;
 
     UDS_36_TransmittingData data;
     data.blockSequenceCounter = 1;
@@ -275,20 +234,9 @@ TEST_F(DiagUploadHandlerTest, TransferData_MasterPath_DiagTransferDataSucceeds) 
     m_handler->m_fs.close();
 }
 
-TEST_F(DiagUploadHandlerTest, TransferData_SlavePath_SendsEvent) {
-    m_handler->m_blockCounter = 0;
-    m_handler->m_diagSlaveRequester = true;
-
-    UDS_36_TransmittingData data;
-    data.blockSequenceCounter = 1;
-    auto f = m_handler->transferData(data);
-    EXPECT_NO_THROW(f.get());
-}
-
 // ── transferExit ──
 
 TEST_F(DiagUploadHandlerTest, TransferExit_MasterPath_FstreamNotOpen) {
-    m_handler->m_diagSlaveRequester = false;
     auto f = m_handler->transferExit(0);
     EXPECT_NO_THROW(f.get());
 }
@@ -298,122 +246,11 @@ TEST_F(DiagUploadHandlerTest, TransferExit_MasterPath_ClosesFstream) {
     m_handler->m_fs.open(path.c_str(), std::fstream::in | std::fstream::binary);
     ASSERT_TRUE(m_handler->m_fs.is_open());
 
-    m_handler->m_diagSlaveRequester = false;
     auto f = m_handler->transferExit(0);
     EXPECT_NO_THROW(f.get());
     EXPECT_FALSE(m_handler->m_fs.is_open());
 }
-
-TEST_F(DiagUploadHandlerTest, TransferExit_SlavePath_SendsEvent) {
-    m_handler->m_diagSlaveRequester = true;
-    auto f = m_handler->transferExit(0);
-    EXPECT_NO_THROW(f.get());
-}
-
-// ── slaveFileTransferUploadRes ──
-
-TEST_F(DiagUploadHandlerTest, SlaveUploadRes_ErrorMessage) {
-    Promise<UDS_38_RequestingtoTransferFileAck> p;
-    auto f = p.get_future();
-    m_handler->safeMapEmplace(42, std::move(p));
-
-    DiagFileTransferUploadRes res;
-    res.seqId_ = 42;
-    res.error_ = true;
-    m_handler->slaveFileTransferUploadRes(res);
-}
-
-TEST_F(DiagUploadHandlerTest, SlaveUploadRes_SuccessFileSizeZero) {
-    Promise<UDS_38_RequestingtoTransferFileAck> p;
-    auto f = p.get_future();
-    m_handler->safeMapEmplace(50, std::move(p));
-
-    DiagFileTransferUploadRes res;
-    res.seqId_ = 50;
-    res.error_ = false;
-    m_handler->slaveFileTransferUploadRes(res);
-}
-
-TEST_F(DiagUploadHandlerTest, SlaveUploadRes_DynamicCastFail) {
-    Promise<UDS_38_RequestingtoTransferFileAck> p;
-    auto f = p.get_future();
-    m_handler->safeMapEmplace(51, std::move(p));
-
-    swupdate::com::Message baseMsg;
-    baseMsg.seqId_ = 51;
-    baseMsg.error_ = false;
-    m_handler->slaveFileTransferUploadRes(baseMsg);
-}
-
-// ── slaveFileTransferDataRes ──
-
-TEST_F(DiagUploadHandlerTest, SlaveDataRes_ErrorMessage) {
-    Promise<UDS_36_TransmittingDataAck> p;
-    auto f = p.get_future();
-    m_handler->safeMapEmplace(60, std::move(p));
-
-    DiagFileTransferDataRes res;
-    res.seqId_ = 60;
-    res.error_ = true;
-    m_handler->slaveFileTransferDataRes(res);
-}
-
-TEST_F(DiagUploadHandlerTest, SlaveDataRes_SuccessEmptyData) {
-    Promise<UDS_36_TransmittingDataAck> p;
-    auto f = p.get_future();
-    m_handler->safeMapEmplace(61, std::move(p));
-
-    DiagFileTransferDataRes res;
-    res.seqId_ = 61;
-    res.error_ = false;
-    m_handler->slaveFileTransferDataRes(res);
-}
-
-TEST_F(DiagUploadHandlerTest, SlaveDataRes_DynamicCastFail) {
-    Promise<UDS_36_TransmittingDataAck> p;
-    auto f = p.get_future();
-    m_handler->safeMapEmplace(62, std::move(p));
-
-    swupdate::com::Message baseMsg;
-    baseMsg.seqId_ = 62;
-    baseMsg.error_ = false;
-    m_handler->slaveFileTransferDataRes(baseMsg);
-}
-
-// ── slaveFileTransferExitRes ──
-
-TEST_F(DiagUploadHandlerTest, SlaveExitRes_ErrorMessage) {
-    Promise<UDS_37_RequestingtoExitDownloadingModeAck> p;
-    auto f = p.get_future();
-    m_handler->safeMapEmplace(70, std::move(p));
-
-    DiagFileTransferExitRes res;
-    res.seqId_ = 70;
-    res.error_ = true;
-    m_handler->slaveFileTransferExitRes(res);
-}
-
-TEST_F(DiagUploadHandlerTest, SlaveExitRes_SuccessExitResultTrue) {
-    Promise<UDS_37_RequestingtoExitDownloadingModeAck> p;
-    auto f = p.get_future();
-    m_handler->safeMapEmplace(71, std::move(p));
-
-    DiagFileTransferExitRes res;
-    res.seqId_ = 71;
-    res.error_ = false;
-    m_handler->slaveFileTransferExitRes(res);
-}
-
-TEST_F(DiagUploadHandlerTest, SlaveExitRes_DynamicCastFail) {
-    Promise<UDS_37_RequestingtoExitDownloadingModeAck> p;
-    auto f = p.get_future();
-    m_handler->safeMapEmplace(72, std::move(p));
-
-    swupdate::com::Message baseMsg;
-    baseMsg.seqId_ = 72;
-    baseMsg.error_ = false;
-    m_handler->slaveFileTransferExitRes(baseMsg);
-}
+// slave-related tests removed: upload handler is master-only now.
 
 // ── Constructor with nullptr ──
 
