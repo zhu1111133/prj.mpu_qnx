@@ -27,6 +27,8 @@
 
 bool g_reset_flag = false;
 #include <ara/diag/conversation.h>  
+#include <ara/diag/internal/sessioncontrol_proxy.h>
+#include <ara/exec/execution_client.h>
 //PRQA S 3160,3160,5228,2701,3840,2427,2314,5024,3080,4117,3718,5031,5368,4038,4126,2839,5223,5017,5029 EOF
 namespace
 {
@@ -93,6 +95,49 @@ void RegisterSessionChangeNotifiers()
     }
 }
 } // anonymous namespace
+
+using Proxy  = ara::diag::internal::proxy::SessionControlProxy;
+using Handle = ara::diag::internal::proxy::SessionControlProxy::HandleType;
+std::unique_ptr<ara::diag::internal::proxy::SessionControlProxy> m_sessionControlProxy;
+uint16_t                m_clientAddress { 0x0400 };
+ 
+void serviceAvailabilityCallback(
+    ara::com::ServiceHandleContainer<Handle> const& handles,
+    ara::com::FindServiceHandle findServiceHandle)
+{
+    if (handles.empty())
+    {
+        return;
+    }
+ 
+    auto handle = handles.begin();
+    auto iid    = (*handle).GetInstanceId().ToString();
+    auto id     = ara::core::String(iid.data(), iid.size());
+ 
+    std::cout
+        << "Service instance found via StartFindService callback:: id is "
+        << id << std::endl;
+ 
+    m_sessionControlProxy =
+        std::make_unique<ara::diag::internal::proxy::SessionControlProxy>(*handle);
+ 
+    // HADL method → C++ proxy call
+    m_sessionControlProxy->SetProgrammingSession(m_clientAddress);
+}
+ 
+ 
+void startSessionControlDiscovery()
+{
+
+(void)Proxy::StartFindService(
+        [](ara::com::ServiceHandleContainer<Handle> handles,
+           ara::com::FindServiceHandle findServiceHandle)
+        {
+            serviceAvailabilityCallback(handles, findServiceHandle);
+        },
+        ara::com::InstanceIdentifier("1"));
+
+}
 
 namespace
 {
@@ -295,8 +340,9 @@ namespace Executable
             if (g_reset_flag != 0)
             {
                 g_reset_flag = 0;
-                const int ret = system("reboot");
-                if (ret != 0)
+                startSessionControlDiscovery();
+                //const int ret = system("reboot");
+               // if (ret != 0)
                 {
                     /* Handle error */
                 }
