@@ -1,0 +1,8 @@
+{
+    "RCF_FILE": "tools-bosch-proprietary/sca_tools/qac/qac_config/config/rcf/CExt_project.rcf",
+    "ACF_FILE": "tools-bosch-proprietary/sca_tools/qac/qac_config/config/acf/CExt_project.acf",
+    "USER_MESSAGES": "tools-bosch-proprietary/sca_tools/qac/qac_config/user_library/user_messages/CExt_messages.xml",
+    "QAC_MODULES": "qac-12.1.0",
+    "SYNC_TYPE_JSON_PATH_PATTERN_WHITELIST": "\\.c$",
+    "C_FILES_ANALYZED_AS_C": "true"
+}
