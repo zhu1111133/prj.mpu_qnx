@@ -21,10 +21,7 @@ GenericControlDtcSettingUdsServiceAppl::GenericControlDtcSettingUdsServiceAppl(c
     std::cout << "[INFO] Control DTC setting constructor called" << std::endl;
 }
 
-GenericControlDtcSettingUdsServiceAppl::~GenericControlDtcSettingUdsServiceAppl() noexcept
-{
-    // Destructor must not throw; avoid std::cout or any throwing code
-}
+GenericControlDtcSettingUdsServiceAppl::~GenericControlDtcSettingUdsServiceAppl() noexcept = default;
 
 // PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlDtcSettingUdsServiceAppl::HandleMessage(
@@ -39,12 +36,12 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
 
    ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
 
-   std::vector<uint8_t> request_msg;
+    std::vector<std::uint8_t> request_msg;
 
    bool    subfunctionAvailable { false };
    uint8_t subFunction { 0U };
 
-   std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+    std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
 
    if( !request_data.empty() )
    {
@@ -59,7 +56,7 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericControlD
            request_msg.push_back(subFunction);
 
            const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
-           if (result > 0 && response_msg[0] == POS_RESP_CONTROL_DTC)
+           if (result == diagapp::IpcResult::Ok && response_msg[0] == POS_RESP_CONTROL_DTC)
            {
                 ara::diag::GenericUDSService::OperationOutput output{};
                 output.responseData = { subFunction };

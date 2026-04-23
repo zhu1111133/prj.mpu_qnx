@@ -21,11 +21,9 @@ GenericCommunicationControlUdsServiceAppl::GenericCommunicationControlUdsService
     std::cout << "[INFO] Communication Control constructor called" << std::endl;
 }
 
-GenericCommunicationControlUdsServiceAppl::~GenericCommunicationControlUdsServiceAppl() noexcept
-{
-    // Destructor must not throw; avoid std::cout or any throwing code
-}
+GenericCommunicationControlUdsServiceAppl::~GenericCommunicationControlUdsServiceAppl() noexcept = default;
 
+// PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunicationControlUdsServiceAppl::HandleMessage(
     std::uint8_t sid,
     ara::core::Span<const std::uint8_t> request_data,
@@ -37,17 +35,17 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
     std::ignore = cancellation_handler;
 
     ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
-    std::vector<uint8_t> request_msg;
+    std::vector<std::uint8_t> request_msg;
     request_msg.push_back(sid);
     for (const auto& byte : request_data) {
         request_msg.push_back(byte);
     }
    
 
-    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
+    std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
     const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
       
-    if (result > 0)
+    if (result == diagapp::IpcResult::Ok)
     {
         if(response_msg[ARRAY_INDEX_0] == NRC_CONDITIONS_NOT_CORRECT) 
         {

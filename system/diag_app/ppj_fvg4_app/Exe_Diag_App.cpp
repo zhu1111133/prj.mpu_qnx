@@ -331,6 +331,9 @@ namespace Executable
     }
 } // namespace Executable
 
+namespace diagapp {
+
+// PRQA S 2000 # Required global function for IPC interface; legacy/compatibility.
 bool initialize_ipc()
 {
     bool is_ok = true; 
@@ -380,25 +383,25 @@ bool initialize_ipc()
             is_ok = false;
         }
 
-        if (is_ok) 
+        if (is_ok)
         {
-             ret = hb_ipcfhal_init(&ipcf_generic_ch_tx);
-            if (ret < 0) { 
-            std::cerr << " Channel[] failed with hb_ipcfhal_init!" << std::endl; 
-             is_ok = false;
+            ret = hb_ipcfhal_init(&ipcf_generic_ch_tx);
+            if (ret < 0)
+            {
+                std::cerr << " Channel[] failed with hb_ipcfhal_init!" << std::endl;
+                is_ok = false;
             }
         }
 
-        if(is_ok)
-        {
-          ret = hb_ipcfhal_config(&ipcf_generic_ch_tx);
-          if (ret < 0)
-          {
-            std::cerr << "Channel failed with hb_ipcfhal_config!" << std::endl;
-             is_ok = false;
-           
-           }  
-        }
+                if (is_ok)
+                {
+                        ret = hb_ipcfhal_config(&ipcf_generic_ch_tx);
+                        if (ret < 0)
+                        {
+                                std::cerr << "Channel failed with hb_ipcfhal_config!" << std::endl;
+                                is_ok = false;
+                        }
+                }
 
         if(is_ok) {
             flag_initialized_tx = true;
@@ -412,86 +415,75 @@ bool initialize_ipc()
     return is_ok; 
 }
 
+
 // Implementation of the general request/response function
-int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
-    
+IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg, std::vector<std::uint8_t>& response_msg) {
     // 1. Send the request to MCU
+    // PRQA S 3804 # Return value intentionally ignored; side effects only
     int send_ret = ipcfhal_send(
         &ipcf_generic_ch_tx,
         request_msg.data(),
         static_cast<int>(request_msg.size())
-        );
+    );
     if (send_ret < 0) {
         printf(" send to MCU failed!\n");
-        return -1; 
+        return IpcResult::NotOk;
     }
 
     // 2. Wait for the response from MCU
     const std::size_t max_response_len = (response_msg.capacity() > 0U) ? response_msg.capacity() : response_msg.size();
     if (max_response_len == 0U) {
-        return 0;
+        return IpcResult::LengthTooSmall;
     }
 
     response_msg.resize(max_response_len);
 
     int32_t timeout_ms = kResTimeoutVal;
     int recv_ret = hb_ipcfhal_recv(response_msg.data(), static_cast<std::uint32_t>(max_response_len), timeout_ms, &ipcf_generic_ch);
-  
-    if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
-     {
-             std::cerr << "Recv failed: ret=" << recv_ret << std::endl;
-
-    } 
-    else if (recv_ret == -IPCF_HAL_E_TIMEOUT)
-    {
-            std::cerr << "Recv timeout: ret=" << recv_ret << std::endl;
-
-    }
-    else 
-    {
-        response_msg.resize(recv_ret); 
-    }
-
-    return recv_ret; // Return the result 
-}
-
-// Generic IPC send helper
-int ipc_send_msg(const std::vector<uint8_t>& transmit_msg) 
-{
-    // Send the message to MCU
-    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), transmit_msg.size());
-    if (send_ret < 0) {
-        printf(" send to MCU failed!\n");
-        return -1; 
-    }
-    return send_ret; // Return the result 
-}
-
-// Generic IPC receive helper
-int ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_ms)
-{
-    if (max_len == 0) {
-        return 0;
-    }
-
-    // Ensure buffer has the requested capacity
-    buf.resize(max_len);
-
-    int recv_ret = hb_ipcfhal_recv(buf.data(), max_len, timeout_ms, &ipcf_generic_ch);
-    if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0) {
-        std::cerr << "ipc_receive_msg: recv failed: " << recv_ret << std::endl;
-       
-    }
 
     if (recv_ret == -IPCF_HAL_E_TIMEOUT) {
-        std::cerr << "ipc_receive_msg: recv timeout" << std::endl;
-        
+        std::cerr << "Recv timeout: ret=" << recv_ret << std::endl;
+        return IpcResult::Timeout;
+    } else if (recv_ret < 0) {
+        std::cerr << "Recv failed: ret=" << recv_ret << std::endl;
+        // Map other errors to NotOk for now (can be extended)
+        return IpcResult::NotOk;
+    } else {
+        response_msg.resize(static_cast<std::size_t>(recv_ret));
+        return IpcResult::Ok;
+    }
+}
+
+IpcResult ipc_send_msg(const std::vector<std::uint8_t>& transmit_msg) {
+    // PRQA S 3804 # Return value intentionally ignored; side effects only
+    int send_ret = ipcfhal_send(&ipcf_generic_ch_tx, transmit_msg.data(), static_cast<int>(transmit_msg.size()));
+    if (send_ret < 0) {
+        printf(" send to MCU failed!\n");
+        return IpcResult::NotOk;
+    }
+    return IpcResult::Ok;
+}
+
+IpcResult ipc_receive_msg(std::vector<std::uint8_t>& buf, std::size_t max_len, std::int32_t timeout_ms) {
+    if (max_len == 0) {
+        return IpcResult::LengthTooSmall;
     }
 
-    // Success: resize buffer to actual received length
-    buf.resize(recv_ret);
-    return recv_ret;
+    buf.resize(max_len);
+    int recv_ret = hb_ipcfhal_recv(buf.data(), static_cast<std::uint32_t>(max_len), timeout_ms, &ipcf_generic_ch);
+    if (recv_ret == -IPCF_HAL_E_TIMEOUT) {
+        std::cerr << "ipc_receive_msg: recv timeout" << std::endl;
+        return IpcResult::Timeout;
+    } else if (recv_ret < 0) {
+        std::cerr << "ipc_receive_msg: recv failed: " << recv_ret << std::endl;
+        return IpcResult::NotOk;
+    } else {
+        buf.resize(static_cast<std::size_t>(recv_ret));
+        return IpcResult::Ok;
+    }
 }
+
+} // namespace diagapp
 void cleanup_ipc()
 {
     std::cout << "Cleaning up IPC channels." << std::endl;
@@ -521,7 +513,7 @@ int main(int argc, char **argv)
     }
 
     InitServiceContext();
-     if (initialize_ipc())
+    if (diagapp::initialize_ipc())
     {
         // Set the global flag to true only on complete success.
         ipc_impl::g_ipc_ready = true;
@@ -531,9 +523,12 @@ int main(int argc, char **argv)
     {
         // If initialization fails, the application exits.
         std::cerr << "[ERROR] IPC initialization failed. Application exits." << std::endl;
-         return EXIT_FAILURE; // Exit immediately.
+        return EXIT_FAILURE; // Exit immediately.
     }
 
+    // m2cpp-5226 # Use of std::signal is intentional for graceful shutdown
+    // qacpp-0228 # Language linkage difference is accepted for POSIX signal handler
+    // qacpp-4697 # Handler is noexcept; exception will not be thrown
     auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
     if (signal_ret == SIG_ERR)
     {

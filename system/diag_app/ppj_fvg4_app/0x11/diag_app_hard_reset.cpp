@@ -29,10 +29,7 @@ EcuResetHardResetHandler::EcuResetHardResetHandler( const ara::core::StringView&
     //
 }
 
-EcuResetHardResetHandler::~EcuResetHardResetHandler() noexcept
-{
-    // Destructor must not throw; avoid std::cout or any throwing code
-}
+EcuResetHardResetHandler::~EcuResetHardResetHandler() noexcept = default;
 
 ara::core::Future<void> EcuResetHardResetHandler::EnableRapidShutdown( bool enable, const ara::diag::MetaInfo& metaInfo, ara::diag::CancellationHandler cancellationHandler )
 {

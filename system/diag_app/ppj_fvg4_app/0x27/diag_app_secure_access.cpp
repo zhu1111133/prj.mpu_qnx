@@ -43,19 +43,18 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
    m_getSeedCalled = 1U;
 
    const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_01;
-   std::vector<uint8_t> request_msg;
+   std::vector<std::uint8_t> request_msg;
    
    request_msg.push_back(SID_SECURITY_ACCESS);
    request_msg.push_back(static_cast<uint8_t>(subfunc_to_request));
 
-   std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-   const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
-
+   std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+   const diagapp::IpcResult result = diagapp::ipc_request_response(request_msg, response_msg);
    m_OEMSeed = {response_msg[2], response_msg[3]}; 
 
    const ara::core::Span<std::uint8_t> getSeed_output( m_OEMSeed.data(), m_OEMSeed.size() );
-   
-   if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS)
+
+   if (result == diagapp::IpcResult::Ok && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS)
    {
       promise.set_value(getSeed_output);
    } 
@@ -86,17 +85,17 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
    {
       // Unlocking the server
       const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_02;
-      std::vector<uint8_t> request_msg;
-      std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
+      std::vector<std::uint8_t> request_msg;
+      std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
 
       request_msg.push_back(SID_SECURITY_ACCESS);
       request_msg.push_back(subfunc_to_request);
       request_msg.push_back(key[0]);
       request_msg.push_back(key[1]);
 
-      const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
+      const diagapp::IpcResult result = diagapp::ipc_request_response(request_msg, response_msg);
 
-      if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS && response_msg[ARRAY_INDEX_1] == subfunc_to_request)
+      if (result == diagapp::IpcResult::Ok && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS && response_msg[ARRAY_INDEX_1] == subfunc_to_request)
       {
          promise.set_value( KeyCompareResultType::kKeyValid );
       } 

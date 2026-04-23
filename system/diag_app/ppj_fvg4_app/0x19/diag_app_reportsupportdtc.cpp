@@ -22,11 +22,9 @@ GenericReadDtcUdsServiceAppl::GenericReadDtcUdsServiceAppl(const ara::core::Stri
     std::cout << "[INFO] DTC constructor called" << std::endl;
 }
 
-GenericReadDtcUdsServiceAppl::~GenericReadDtcUdsServiceAppl() noexcept
-{
-    // Destructor must not throw; avoid std::cout or any throwing code
-}
+GenericReadDtcUdsServiceAppl::~GenericReadDtcUdsServiceAppl() noexcept = default;
 
+// PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcUdsServiceAppl::HandleMessage(
     std::uint8_t sid,
     ara::core::Span<const std::uint8_t> request_data,
@@ -36,8 +34,8 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
     std::ignore = meta_info;
     std::ignore = cancellation_handler;
 
-    std::vector<uint8_t> request_msg;
-    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+    std::vector<std::uint8_t> request_msg;
+    std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
 
     ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
 
@@ -45,32 +43,31 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericReadDtcU
     request_msg.push_back(request_data[0]);
 
     const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
-
-    if(result > 0 && response_msg[0] == NRC_78)
+    if(result == diagapp::IpcResult::Ok && response_msg[0] == NRC_78)
     {
-        std::vector<uint8_t> poll_response(MAX_RESP_BUFFER_SIZE, 0U);
+        std::vector<std::uint8_t> poll_response(MAX_RESP_BUFFER_SIZE, 0U);
         while(true)
         {
-            std::vector<uint8_t> poll_msg(2U, 0U);
+            std::vector<std::uint8_t> poll_msg(2U, 0U);
 
             poll_msg[0] = SID_READ_DTC;
             poll_msg[1] = REPORTSUPPORTEDDTC;
             const diagapp::IpcResult poll_result = ipc_request_response(poll_msg, poll_response);
-            if(poll_result > 0)
+            if(poll_result == diagapp::IpcResult::Ok)
             {
-                poll_response.resize(static_cast<std::size_t>(poll_result));
+                poll_response.resize(static_cast<std::size_t>(poll_response.size()));
             }
-  
-            if((poll_result > 0) && (poll_response[0] == NRC_78))
+
+            if((poll_result == diagapp::IpcResult::Ok) && (poll_response[0] == NRC_78))
             {
                 std::this_thread::sleep_for(std::chrono::milliseconds(10));
             }
-            else if((poll_result > 0) && (poll_response[0] == NRC_CONDITIONS_NOT_CORRECT))
+            else if((poll_result == diagapp::IpcResult::Ok) && (poll_response[0] == NRC_CONDITIONS_NOT_CORRECT))
             {
                 promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
                 break;
             }
-            else if(poll_result > 0)
+            else if(poll_result == diagapp::IpcResult::Ok)
             {
                 ara::diag::GenericUDSService::OperationOutput output{};
 
