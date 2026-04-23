@@ -26,7 +26,7 @@ on:
       docker_image:
         type: string
         required: false
-        default: "artifactory-02.boschdevcloud.com/mpc4-docker-release-local/mpu:2026-04-22.200403-base"
+        default: "artifactory-02.boschdevcloud.com/mpc4-docker-release-local/mpu:2026-03-06.070707-base"
       ref:
         type: string
         required: false
@@ -80,7 +80,6 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Uses the output from the detection job to define the matrix
         variant_name: ${{ fromJson(needs.detect_builds.outputs.required_variants) }}
 
     steps:
@@ -169,7 +168,6 @@ jobs:
       - name: Build Documentation (${{ matrix.variant_name }})
         shell: bash
         run: |
-          # Pass the script flag from the environment variable (set in step 1)
           docker run --pull=always --rm \
           -v ${{ github.workspace }}:/workspaces \
           -e ARTIFACTORY_USER=${{ secrets.ARTIFACTORY_USER }} \
@@ -218,18 +216,17 @@ jobs:
           -e ELEFANTO_IS_GH_CI="true" \
           ${{ inputs.docker_image }} /bin/bash -c "\
           cd /workspaces &&\
-          elefanto-sn-connector --debug --topic service.elefanto.prod-write-triples --needs_path ${RELATIVE_BUILD_DIR}/needs.json --schema_path ./tools/docs/build/rdf/schema.ttl mpc4-mpu-qnx-${{ matrix.variant_name }}"
+          elefanto-sn-connector --debug --topic service.elefanto.prod-write-triples --needs_path ${RELATIVE_BUILD_DIR}/needs.json --schema_path ./tools/docs/build/rdf/schema.ttl mpc4-mpu-qnx"
 
       # ── JustDocs v2 Publishing ────────────────────────────────────────────────
-      - name: Zip Documentation (${{ matrix.variant_name }})
+      - name: Compress Documentation (${{ matrix.variant_name }})
         shell: bash
         run: |
           set -euo pipefail
-          sudo apt-get update && sudo apt-get install -y zip
-          (cd ${{ env.UNIQUE_BUILD_DIR }} && zip -r docs.zip .)
-          echo "Verifying zip file integrity and permissions:"
-          ls -lh ${{ env.UNIQUE_BUILD_DIR }}/docs.zip
-          unzip -tq ${{ env.UNIQUE_BUILD_DIR }}/docs.zip
+          tar -czf "/tmp/docs.tar.gz" -C "${{ env.UNIQUE_BUILD_DIR }}" .
+          mv /tmp/docs.tar.gz "${{ env.UNIQUE_BUILD_DIR }}/docs.tar.gz"
+          ls -lh "${{ env.UNIQUE_BUILD_DIR }}/docs.tar.gz"
+          tar -tzf "${{ env.UNIQUE_BUILD_DIR }}/docs.tar.gz" | head -20 || true
 
       - name: Get JustDocs Authentication Token (${{ matrix.variant_name }})
         id: get_justdocs_token
@@ -255,11 +252,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ZIP_FILE_PATH="${{ env.UNIQUE_BUILD_DIR }}/docs.zip"
+          COMPRESSED_FILE_PATH="${{ env.UNIQUE_BUILD_DIR }}/docs.tar.gz"
           JD_BASE="${{ env.JUSTDOCS_BASE_PATH }}"
 
-          if [ ! -f "${ZIP_FILE_PATH}" ]; then
-            echo "Error: Zip file not found at ${ZIP_FILE_PATH}"
+          if [ ! -f "${COMPRESSED_FILE_PATH}" ]; then
+            echo "Error: Compressed file not found at ${COMPRESSED_FILE_PATH}"
             exit 1
           fi
 
@@ -293,7 +290,7 @@ jobs:
             -H 'Content-Type: multipart/form-data' \
             -F "upload_path=${UPLOAD_PATH}" \
             -F 'redirect_from_root=false' \
-            -F "zip_file=@${ZIP_FILE_PATH};type=application/x-zip-compressed" \
+            -F "compressed_file=@${COMPRESSED_FILE_PATH};type=application/gzip" \
             -F 'expected_md5=' \
             -F 'retention_time=')
 
@@ -394,4 +391,4 @@ jobs:
         with:
           name: needs-json-${{ matrix.variant_name }}
           path: ${{ env.NEEDS_JSON_PATH }}
-
+          
