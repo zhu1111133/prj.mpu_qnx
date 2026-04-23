@@ -11869,6 +11869,13 @@
                     </VARIABLE-DATA-PROTOTYPE>
                     <VARIABLE-DATA-PROTOTYPE>
                       <SHORT-NAME>EventNtfRoadSurfaceMes</SHORT-NAME>
+                      <ADMIN-DATA>
+                        <SDGS>
+                          <SDG GID="VRTE">
+                            <SD GID="size">40000</SD>
+                          </SDG>
+                        </SDGS>
+                      </ADMIN-DATA>
                       <TYPE-TREF DEST="STD-CPP-IMPLEMENTATION-DATA-TYPE">/RB/VRTE/ADCC/ADAS_strt_RoadSurfaceMesh</TYPE-TREF>
                     </VARIABLE-DATA-PROTOTYPE>
                   </EVENTS>
