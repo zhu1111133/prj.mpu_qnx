@@ -547,91 +547,98 @@ void cleanup_ipc()
     }
 }
 
+namespace dia {
 
-#ifndef DV_TEST
-int main(int argc, char **argv)
+ExternalSessionTriggerApp::ExternalSessionTriggerApp()
 {
-    std::ignore = argc;
-    std::ignore = argv;
-
-    ara::core::Result<void> rt{ara::core::Initialize()};
-    if (rt.HasValue() == false)
-    {
-        fprintf(stderr, "[ERROR] Failed to initialize AUTOSAR middleware\n");
-        ara::core::ErrorCode ec{rt.Error()}; //PRQA S 4038,3803,4117  # Behavior is intended and safe 
-        return EXIT_FAILURE;
-    }
-
-    InitServiceContext();
-     if (initialize_ipc())
-    {
-        // Set the global flag to true only on complete success.
-        g_ipc_is_ready = true;
-        printf(" IPC channels initialized successfully at startup.\n");
-    }
-    else
-    {
-        // If initialization fails, the application exits.
-        fprintf(stderr, "[ERROR] IPC initialization failed. Application exits.\n");
-         return EXIT_FAILURE; // Exit immediately.
-    }
-
-    auto signal_ret = std::signal(SIGINT, &Executable::signalHandler);
-    if (signal_ret == SIG_ERR)
-    {
-        fprintf(stderr, "[ERROR] Failed to register SIGINT handler\n");
-        return EXIT_FAILURE;
-    }
-    signal_ret = std::signal(SIGTERM, &Executable::signalHandler);
-    if (signal_ret == SIG_ERR)
-    {
-        fprintf(stderr, "[ERROR] Failed to register SIGTERM handler\n");
-        return EXIT_FAILURE;
-    }
-
-    // Add for STM state request
-    SMManager::Instance().Initialize(); // PRQA S 4038
-    
-    if (!SMManager::Instance().IsReady()) {
-    } else {
-    }
-
-    Executable::App app(Executable::COMPONENT_CONTEXT);
-    app.Init();
-
-    ara::exec::ExecutionClient exec_client;
-    auto ret = exec_client.ReportExecutionState(ara::exec::ExecutionState::kRunning);
-    if (!ret)
-    {
-        fprintf(stderr, "[ERROR] Failed to report running state\n");
-        ara::core::Deinitialize();
-        return EXIT_FAILURE;
-    }
-
-    RegisterSessionChangeNotifiers();
-    const bool otaUpdateRequested = IsOtaUpdateRequested();
-    if(otaUpdateRequested == true)
-    {
-        EnableOTA();
-        RewriteOtaFile();
-    }
-    while (Executable::stopMain == false)
-    {
-        app.Run();
-        std::this_thread::sleep_for(std::chrono::seconds(5));
-    }
-
-    printf("[INFO] Application shutting down\n");
-
-    // Call cleanup function 
-    cleanup_ipc();
-    auto deinit_ret = ara::core::Deinitialize();
-    if (deinit_ret.HasValue() == false)
-    {
-        fprintf(stderr, "[ERROR] Failed to Deinitialize\n");
-        return EXIT_FAILURE;
-    }
-
-    return EXIT_SUCCESS;
+   std::cout << "reported kRunning" << std::endl;
+   ara::exec::ExecutionClient exe_client;
+   auto                       exec_status = exe_client.ReportExecutionState( ara::exec::ExecutionState::kRunning );
 }
-#endif
+
+ExternalSessionTriggerApp::~ExternalSessionTriggerApp()
+{
+}
+
+void ExternalSessionTriggerApp::onServiceAvailable(
+   ara::com::ServiceHandleContainer<ara::diag::internal::proxy::SessionControlProxy::HandleType> handles,
+   ara::com::FindServiceHandle findHandle )
+{
+   if( handles.empty() )
+   {
+      std::cout << "SessionControl service not yet available" << std::endl;
+      return;
+   }
+
+   std::lock_guard<std::mutex> lock( m_mutex );
+   if( m_triggered )
+   {
+      return;  // Already triggered, ignore subsequent notifications
+   }
+
+   auto handle = handles.begin();
+   auto iid    = ( *handle ).GetInstanceId().ToString();
+   auto id     = ara::core::String( iid.data(), iid.size() );
+
+   std::cout << "Service instance found via StartFindService callback:: id is " << id << std::endl;
+   m_sessionControlProxy = std::make_unique<ara::diag::internal::proxy::SessionControlProxy>( *handle );
+   m_sessionControlProxy->SetProgrammingSession( m_clientAddress );
+   m_triggered = true;
+   m_cv.notify_one();
+}
+
+void ExternalSessionTriggerApp::waitForServiceAndTrigger( uint16_t clientAddress )
+{
+   m_clientAddress = clientAddress;
+   std::cout << "Registering for SessionControl service availability with clientAddress=0x"
+             << std::hex << clientAddress << std::dec << std::endl;
+
+   auto startResult = ara::diag::internal::proxy::SessionControlProxy::StartFindService(
+      [this]( ara::com::ServiceHandleContainer<ara::diag::internal::proxy::SessionControlProxy::HandleType> handles,
+              ara::com::FindServiceHandle findHandle )
+      {
+         onServiceAvailable( std::move( handles ), findHandle );
+      },
+      ara::com::InstanceIdentifier( "1" ) );
+
+   if( !startResult )
+   {
+      std::cout << "StartFindService failed" << std::endl;
+      return;
+   }
+
+   // Wait until the callback fires and triggers the session change.
+   {
+      std::unique_lock<std::mutex> lock( m_mutex );
+      m_cv.wait( lock, [this]{ return m_triggered; } );
+   }
+
+   ara::diag::internal::proxy::SessionControlProxy::StopFindService( startResult.Value() );
+   std::cout << "Programming session triggered successfully" << std::endl;
+}
+
+} // namespace dia
+
+int main()
+{
+   (void) ara::Runtime::GetInstance( "/externalTriggerApp" );
+   dia::ExternalSessionTriggerApp obj;
+
+   std::this_thread::sleep_for( std::chrono::seconds( 1 ) );
+
+   obj.waitForServiceAndTrigger( 0x0E80 );
+   std::cout << "Hello world" << std::endl;
+
+//    for(int i = 0; i < 10; i++   )
+//    {
+//    obj.triggerSessionChange();
+//    std::this_thread::sleep_for( std::chrono::seconds( 2 ) );
+//    }
+
+   while( true )
+   {
+      std::this_thread::sleep_for( std::chrono::seconds( 1 ) );
+   }
+
+   return 0;
+}

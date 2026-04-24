@@ -80,7 +80,7 @@
                           <ARGUMENT>-loglevel</ARGUMENT>
                         </PROCESS-ARGUMENT>
                         <PROCESS-ARGUMENT>
-                          <ARGUMENT>debug</ARGUMENT>
+                          <ARGUMENT>verbose</ARGUMENT>
                         </PROCESS-ARGUMENT>
                         <PROCESS-ARGUMENT>
                           <ARGUMENT>-logcontext</ARGUMENT>

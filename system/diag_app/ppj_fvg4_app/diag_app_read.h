@@ -4,6 +4,7 @@
 extern bool g_reset_flag;
 
 #include <diagapp/dataidentifier_myport.h>
+#include <ara/diag/internal/sessioncontrol_proxy.h>
 
 namespace diagapp {
 
@@ -26,5 +27,30 @@ public:
 };
 
 } // namespace diagapp
+
+namespace dia {
+
+class ExternalSessionTriggerApp
+{
+public:
+   ExternalSessionTriggerApp();
+
+   ~ExternalSessionTriggerApp();
+
+   void waitForServiceAndTrigger( uint16_t clientAddress );
+
+private:
+   void onServiceAvailable(
+      ara::com::ServiceHandleContainer<ara::diag::internal::proxy::SessionControlProxy::HandleType> handles,
+      ara::com::FindServiceHandle findHandle ); 
+
+   std::unique_ptr<ara::diag::internal::proxy::SessionControlProxy> m_sessionControlProxy;
+   std::mutex              m_mutex;
+   std::condition_variable m_cv;
+   bool                    m_triggered { false };
+   uint16_t                m_clientAddress { 0x0767 };
+};
+
+} // namespace dia
 
 #endif
