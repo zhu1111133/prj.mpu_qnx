@@ -73,7 +73,7 @@ fi
 
 # Start VRTE
 case "$board_id" in
-    0x02288028|0x02290028)
+    0x2288028|0x2290028)
 		echo "1-Box configuration, Enable vRTE"
 		if [ -x "$vrte_start_script" ]; then
 			echo "VRTE startup found, executing..."
