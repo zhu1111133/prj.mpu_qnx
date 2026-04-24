@@ -71,6 +71,7 @@ type aos_esme_default_t;
 type aos_amp_default_t;
 type pwr_mgmt_t;
 type safety_check_t;
+type keyinject_app_t;
 
 ability iofunc/dup allow { root };
 ability smmu/attach allow { root };
@@ -1883,3 +1884,22 @@ allow pwr_mgmt_t self:ability {
     public_channel
     channel_connect:devb_sdmmc_hobotj6x_t
 };
+
+allow keyinject_app_t self:ability {
+    nonroot
+    priority:0-253
+    spawn
+};
+
+allow keyinject_app_t {
+    ramdisk_t
+    devb_sdmmc_hobotj6x_t
+    mailbox_t
+    slogger2_t
+    random_t
+    optee_t
+    optee_setup_sh_t
+    tee_supp_sh_t
+    devb_ufs_t
+    initrc_t
+}:channel connect;

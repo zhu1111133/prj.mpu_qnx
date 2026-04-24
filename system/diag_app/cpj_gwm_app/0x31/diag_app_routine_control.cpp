@@ -7,11 +7,45 @@
 #include <cstdint>
 #include <chrono>
 #include <thread>
+#include <iomanip>
+#include <sstream>
+#include <string>
 
 namespace diagapp {
 
 constexpr auto kPollTimeout = std::chrono::milliseconds(25000);
 constexpr auto kPollInterval = std::chrono::milliseconds(10);
+
+constexpr std::size_t kMd5CheckReqMinLen = 21U;
+constexpr std::size_t kMd5FileTypeIndex = 2U;
+constexpr std::size_t kMd5StartIndex = 5U;
+constexpr std::size_t kMd5EndIndex = 21U;
+
+constexpr std::uint8_t kMd5FileTypeInvalidPackage = 0x00U;
+constexpr std::uint8_t kMd5FileTypeSignaturePackage = 0x01U;
+constexpr std::uint8_t kMd5FileTypeDeltaOrFullPackage = 0x02U;
+constexpr std::uint8_t kMd5FileTypeConfigurationPackage = 0x03U;
+constexpr std::uint8_t kMd5FileTypeRemoteDeltaOrFullPackage = 0x04U;
+constexpr std::uint8_t kMd5FileTypeRemoteRollbackFullPackage = 0x05U;
+constexpr std::uint8_t kMd5FileTypeMax = kMd5FileTypeRemoteRollbackFullPackage;
+
+constexpr std::uint8_t kMd5CheckSuccess = 0x00U;
+constexpr std::uint8_t kMd5CheckFailure = 0x01U;
+
+namespace {
+
+std::string BytesToHex(const std::vector<std::uint8_t>& data)
+{
+    std::ostringstream out{};
+    out << std::hex << std::setfill('0');
+    for (const auto byte : data)
+    {
+        out << std::setw(2) << static_cast<unsigned int>(byte);
+    }
+    return out.str();
+}
+
+} // anonymous namespace
 
 bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_msg,
                                    std::vector<uint8_t>& response_msg,
@@ -117,14 +151,13 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 
     std::ignore = metaInfo;
     std::ignore = cancellationHandler;
-    std::ignore = requestData;
 
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode> promise;
 
     switch (routineId) /* PRQA S 4018 # Intentional RID dispatch table style. Current release supports only RID 0x0203; default branch enforces UDS NRC 0x31 for unsupported RIDs. switch is kept for maintainability and straightforward extension when additional RID handlers are added.  */
     {
-        case RID_0203:
+        case RID_PROGRAM_DEPENDENCY_CHECK_gwm_0x0202:
         {
             if (g_ipc_is_ready.load() == false)
             {
@@ -153,7 +186,67 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             {
                 promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
             }
+            break;
+        }
+        case RID_MD5_CKECK_0x0210 :
+        {
+            std::string g_md5Cache{}; // PRQA S 4117 # Variable assigned below; local cache reset per call by design
+            const std::vector<std::uint8_t> reqData{requestData.begin(), requestData.end()};
+            if (reqData.size() < kMd5CheckReqMinLen)
+            {
+                std::cout << "[ERROR] 0x0210 invalid request length: " << reqData.size() << std::endl;
+                promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+                break;
+            }
 
+            const std::uint8_t fileType = reqData[kMd5FileTypeIndex];
+            if (fileType == kMd5FileTypeInvalidPackage || fileType > kMd5FileTypeMax)
+            {
+                std::cout << "[ERROR] 0x0210 invalid file type: " << static_cast<unsigned int>(fileType) << std::endl;
+                promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+                break;
+            }
+
+            const bool isLocalPackageType = (fileType == kMd5FileTypeSignaturePackage)
+                || (fileType == kMd5FileTypeDeltaOrFullPackage)
+                || (fileType == kMd5FileTypeConfigurationPackage);
+            const bool isRemoteBypassType = (fileType == kMd5FileTypeRemoteDeltaOrFullPackage)
+                || (fileType == kMd5FileTypeRemoteRollbackFullPackage);
+
+            std::uint8_t md5CheckResult = kMd5CheckFailure;
+            if (isRemoteBypassType)
+            {
+                md5CheckResult = kMd5CheckSuccess;
+                std::cout << "[INFO] 0x0210 remote package type, skip MD5 compare" << std::endl;
+            }
+            else if (isLocalPackageType)
+            {
+                const std::vector<std::uint8_t> incomingMd5(reqData.begin() + kMd5StartIndex,
+                                                             reqData.begin() + kMd5EndIndex);
+                const std::string incomingMd5Hex = BytesToHex(incomingMd5);
+
+                if (!g_md5Cache.empty() && g_md5Cache == incomingMd5Hex)
+                {
+                    md5CheckResult = kMd5CheckSuccess;
+                    std::cout << "[INFO] 0x0210 md5 unchanged, return success" << std::endl;
+                }
+                else
+                {
+                    g_md5Cache = incomingMd5Hex;
+                    std::cout << "[INFO] 0x0210 md5 updated, return failure" << std::endl;
+                }
+            }
+            else
+            {
+                std::cout << "[ERROR] 0x0210 unsupported file type: " << static_cast<unsigned int>(fileType) << std::endl;
+                promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+                break;
+            }
+
+            ara::diag::GenericRoutine::OperationOutput operationOutput{};
+            operationOutput.responseData.push_back(md5CheckResult);
+            promise.set_value(operationOutput);
+            std::cout << "[INFO] 0x0210 result: " << static_cast<unsigned int>(md5CheckResult) << std::endl;
             break;
         }
         default:
