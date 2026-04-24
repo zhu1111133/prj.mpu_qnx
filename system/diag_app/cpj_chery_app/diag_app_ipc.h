@@ -43,6 +43,8 @@ namespace diagapp {
     constexpr uint8_t SID_SECURITY_ACCESS = 0x27;
     constexpr uint8_t SEC_LEVEL1_SUBFUN_01 = 0x01;
     constexpr uint8_t SEC_LEVEL1_SUBFUN_02 = 0x02;
+    constexpr uint8_t SEC_LEVEL9_SUBFUN_11 = 0x11;
+    constexpr uint8_t SEC_LEVEL9_SUBFUN_12 = 0x12;
     //POSITIVE RESPONSE for SECURITY ACCESS
     constexpr uint8_t POS_RESP_SECURITY_ACCESS = 0x67;
 

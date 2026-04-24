@@ -129,6 +129,7 @@ private:
 
     /* guard handler */
     bool checkVehicleCondition();
+    bool checkVehicleConditionCached();
     bool checkCancelCounter();
 
     /* External Event */
@@ -144,6 +145,8 @@ private:
     void RollbackRequest(Message& msg);
 
     void GetNissanState(Message& msg);
+    void DetectFailedRequest(Message& msg);
+    void CopyCompleteRequest(Message& msg);
     void GetVehicleStatusRes(Message& msg);
     bool UpgradeStart();
     void UpgradeStartRes(Message& msg);
@@ -152,6 +155,9 @@ private:
     void installationMonitorThread();
     void notifyStatusChange(DiagGetResultInd::DiagGetResultDef status, int progress);
     void setInstallStatusCallback(StatusCallback callback);
+
+    void startVehicleConditionMonitor();
+    void vehicleConditionMonitorThread();
 
     /* state handler */
     void idleHandler();
@@ -199,6 +205,11 @@ private:
     // Thread control
     std::thread m_installMonitorThread;
     std::atomic<bool> m_monitorRunning{false};
+
+    std::thread m_vehicleMonitorThread;
+    std::atomic<bool> m_vehicleMonitorRunning{false};
+    std::atomic<int> m_monitorGeneration{0};
+    std::atomic<bool> m_vehicleConditionMet{false};
     std::mutex m_statusMutex;
     std::condition_variable m_statusCV;
     

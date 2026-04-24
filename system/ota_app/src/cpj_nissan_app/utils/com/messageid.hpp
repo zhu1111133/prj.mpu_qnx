@@ -152,6 +152,8 @@ enum class MsgId : UInt16
     kNissanDiagReprogrammingRequest = 0x0098,
     kNissanRollbackRequest = 0x0099,
     kNissanGetState = 0x009a,
+    kNissanDetectFailed = 0x009c,
+    kNissanCopyComplete = 0x009d,
 
     // Nissan other message id
     kGetFOTAStatus = 0x009b,

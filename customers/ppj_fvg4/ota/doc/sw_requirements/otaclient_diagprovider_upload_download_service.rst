@@ -9,11 +9,11 @@ The following chapter describes all requirements for `OTA dia upload download se
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_01
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276528
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -22,9 +22,8 @@ The following chapter describes all requirements for `OTA dia upload download se
                               c)Send 34 00 44 + 4 bytes start address + 4 bytes Length
                               d)Positive response is expected
    
-
-   The software shall support the $34 service to handle the request download service.
-   The response message format is as below:
+   The Exe_OTAClient process shall use DiagProvider to handle the request download service.
+   DiagProvider shall notify FunctionManager to prepare for the download.
    
    .. code-block:: text
    
@@ -38,11 +37,11 @@ The following chapter describes all requirements for `OTA dia upload download se
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_02
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276528
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -52,8 +51,8 @@ The following chapter describes all requirements for `OTA dia upload download se
                               d)Send 36 + block index + data(update.zip data stream, length less than 4MB)
                               e)Positive response is expected
 
-   The software shall support the $36 service to handle the data transfer service.
-   The response message format is as below:
+   The Exe_OTAClient process shall use DiagProvider to handle the data transfer service.
+   DiagProvider shall notify FunctionManager to store the received data in to the EMMC file system.
    
    .. code-block:: text
    
@@ -66,11 +65,11 @@ The following chapter describes all requirements for `OTA dia upload download se
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_03
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276528
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -82,8 +81,8 @@ The following chapter describes all requirements for `OTA dia upload download se
                               f)Positive response is expected
 
    
-   The software shall support the $37 service to handle the transfer exit service.
-   The response message format is as below:
+   The Exe_OTAClient process shall use DiagProvider to support the $37 service to handle the transfer exit service.
+   DiagProvider shall notify FunctionManager to stop the ota container storage.
    
    .. code-block:: text
    
@@ -95,11 +94,11 @@ The following chapter describes all requirements for `OTA dia upload download se
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_03_1
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276544
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -109,9 +108,8 @@ The following chapter describes all requirements for `OTA dia upload download se
                               d)Send 37 without sending 36 or sending 36 with incorrect size of data
                               e)Negative response is expected
 
-   
-   The software shall support the $37 service to handle the transfer exit service.
-   The response message format is as below:
+   The Exe_OTAClient process shall use DiagProvider to support the $37 service to handle the transfer exit service.
+   DiagProvider shall give negative response when the transfer exit service is requested without a preceding data transfer or with incorrect data size.
    
    .. code-block:: text
    
@@ -125,11 +123,11 @@ The following chapter describes all requirements for `OTA dia upload download se
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_04
    :da_safety_integrity: QM
    :derives: CB_276524
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -138,7 +136,7 @@ The following chapter describes all requirements for `OTA dia upload download se
                               c)Send a valid 38 request (e.g. 38 01 / 38 03 / 38 04 / 38 06) with correct parameters
                               d)Verify that $38 service is accepted and a positive response (78 xx ...) or applicable NRC is returned
 
-   The software shall support the $38 service to handle the file transfer.
+   The Exe_OTAClient process shall use DiagProvider to support the $38 service to handle the file transfer service.
 
    The requestFileTransfer service is used by the client to initiate a file data transfer from either the client to the server or from the server to the client (download or upload). Additionally, this service has capabilities to retrieve information about the file system.
    This service is intended as an alternative solution to the RequestDownload and RequestUpload service supporting data upload and download functionality if a server implements a file system for data storage. When configuring a download or upload process to or from a file system, the RequestFileTransfer service shall be used replacing the RequestDownload or RequestUpload. The actual data transfer and termination of the data transfer are implemented by using the TransferData and RequestTransferExit as used with the RequestDownload or RequestUpload service. This service also includes functionality for deleting files or directories on the server's file system. For this use case the TransferData and RequestTransferExit service are not applicable.
@@ -149,11 +147,11 @@ The following chapter describes all requirements for `OTA dia upload download se
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_05
    :da_safety_integrity: QM
    :derives: CB_276524
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -162,7 +160,8 @@ The following chapter describes all requirements for `OTA dia upload download se
                               c)Send 38 01 with below fixed format (details in below)
                               d)Positive response is expected
 
-   The software shall support the $38 service 01 mode to handle the Add file request.
+   The Exe_OTAClient process shall use DiagProvider to support the Service 01 mode of $38 service which is used to handle the Add file request.
+   DiagProvider shall notify FunctionManager to prepare for the Add file.
 
    The request and response message format is as below:
    
@@ -199,16 +198,15 @@ The following chapter describes all requirements for `OTA dia upload download se
             MNROB - maxNumberOfBlockLength
             DFI   - dataFormatIdentifier
 
-            
 .. req-sw:: Functionality of diagprovider - diagnostic service - Request file transfer mode replace file
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_06
    :da_safety_integrity: QM
    :derives: CB_276524
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -217,7 +215,8 @@ The following chapter describes all requirements for `OTA dia upload download se
                               c)Send 38 03 with fixed format (details in below)
                               d)Positive response is expected
 
-   The software shall support the $38 service 03 mode to handle the Replace file request.
+   The Exe_OTAClient process shall use DiagProvider to support the Service 03 mode of $38 service which is used to handle the Replace file request.
+   DiagProvider shall notify FunctionManager to prepare for the Replace file.
 
    The request and response message format is as below:
    
@@ -259,11 +258,11 @@ The following chapter describes all requirements for `OTA dia upload download se
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_07
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276529
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -272,7 +271,8 @@ The following chapter describes all requirements for `OTA dia upload download se
                               c)Send 38 06 with fixed format (details in below)
                               d)Positive response is expected
 
-   The software shall support the $38 service 06 mode to handle the Resume file request.
+   The Exe_OTAClient process shall use DiagProvider to support the Service 06 mode of $38 service which is used to handle the Resume file request.
+   DiagProvider shall notify FunctionManager to prepare for the Resume file.
 
    The request and response message format is as below:
    
@@ -315,11 +315,11 @@ The following chapter describes all requirements for `OTA dia upload download se
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_08
    :da_safety_integrity: QM
    :derives: CB_276524
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -328,7 +328,8 @@ The following chapter describes all requirements for `OTA dia upload download se
                               c)Send 38 04 with fixed format (details in below)
                               d)Positive response is expected
 
-   The software shall support the $38 service 06 mode to handle the Resume file request.
+   The Exe_OTAClient process shall use DiagProvider to support the Service 04 mode of $38 service which is used to handle the read file request.
+   DiagProvider shall notify FunctionManager to prepare for the read file.
 
    The request and response message format is as below:
    
@@ -367,11 +368,11 @@ The following chapter describes all requirements for `OTA dia upload download se
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_09
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276544
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -380,7 +381,8 @@ The following chapter describes all requirements for `OTA dia upload download se
                               c)Send RequestFileTransfer with truncated payload (e.g. omit the file path bytes)
                               d)NRC 13(Response code : 7F 38 13) is expected.
 
-   The SW shall send NRC 13 when the RequestFileTransfer message does not contain all mandatory parameters or the payload length field is inconsistent with the actual payload.
+   The Exe_OTAClient process shall use DiagProvider to support the $38 service to handle the file transfer service.
+   DiagProvider shall give a NRC 13 for the 'Invalid message length', when the RequestFileTransfer message does not contain all mandatory parameters or the payload length field is inconsistent with the actual payload.
 
    .. code-block:: text
 
@@ -392,11 +394,11 @@ The following chapter describes all requirements for `OTA dia upload download se
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_10
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276544
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -406,7 +408,8 @@ The following chapter describes all requirements for `OTA dia upload download se
                               d)Send 38 01 request
                               e)NRC 22(Response code : 7F 38 22) is expected.
 
-   The SW shall send NRC 22 when RequestFileTransfer preconditions are not satisfied (for example insufficient free space).
+   The Exe_OTAClient process shall use DiagProvider to support the $38 service to handle the file transfer service.
+   DiagProvider shall give a NRC 22 for the 'Conditions not correct', when RequestFileTransfer preconditions are not satisfied (for example insufficient free space).
 
    .. code-block:: text
 
@@ -418,11 +421,11 @@ The following chapter describes all requirements for `OTA dia upload download se
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_11
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276544
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -431,7 +434,7 @@ The following chapter describes all requirements for `OTA dia upload download se
                               c)Send 38 with unsupported modeOfOperation or an invalid combination of parameters
                               d)NRC 31(Response code : 7F 38 31) is expected.
 
-   The SW shall send NRC 31 when the RequestFileTransfer contains an invalid mode value or when the requested file path violates configuration limits.
+   VRTE shall give a NRC 31 for the 'Request out of range', when received any unsupported modeOfOperation or an invalid combination of parameters in Upload/Download request.
 
    .. code-block:: text
 
@@ -443,11 +446,11 @@ The following chapter describes all requirements for `OTA dia upload download se
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_12
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276544
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -456,7 +459,7 @@ The following chapter describes all requirements for `OTA dia upload download se
                               c)Send 36 request without payload data
                               d)NRC 13(Response code : 7F 36 13) is expected.
 
-   The SW shall send NRC 13 for TransferData requests with an invalid length or missing block data.
+   VRTE shall give a NRC 13 for the 'Invalid message length or format', when received any unsupported message length or format in Upload/Download request.
 
    .. code-block:: text
 
@@ -468,11 +471,11 @@ The following chapter describes all requirements for `OTA dia upload download se
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_13
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276544
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -481,7 +484,7 @@ The following chapter describes all requirements for `OTA dia upload download se
                               c)Send 36 before a successful RequestDownload/RequestFileTransfer handshake
                               d)NRC 24(Response code : 7F 36 24) is expected.
 
-   The SW shall send NRC 24 when TransferData is requested outside of an active transfer sequence.
+   VRTE shall give a NRC 24 for the 'Request sequence error', when received a 36 request before a successful RequestDownload/RequestFileTransfer handshake.
 
    .. code-block:: text
 
@@ -493,11 +496,11 @@ The following chapter describes all requirements for `OTA dia upload download se
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_14
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276544
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -506,7 +509,8 @@ The following chapter describes all requirements for `OTA dia upload download se
                               c)Send TransferData with an unexpected block sequence counter
                               d)NRC 73(Response code : 7F 36 73) is expected.
 
-   The SW shall send NRC 73 when the TransferData block sequence counter does not match the expected value.
+   The Exe_OTAClient process shall use DiagProvider to support the $36 service to handle the data transfer service.
+   DiagProvider shall give a NRC 73 for the 'Wrong block sequence counter', when the TransferData block sequence counter does not match the expected value.
 
    .. code-block:: text
 
@@ -518,11 +522,11 @@ The following chapter describes all requirements for `OTA dia upload download se
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_15
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276544
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -531,7 +535,7 @@ The following chapter describes all requirements for `OTA dia upload download se
                               c)Send RequestTransferExit with unexpected additional payload
                               d)NRC 13(Response code : 7F 37 13) is expected.
 
-   The SW shall send NRC 13 when the RequestTransferExit message length does not match the service specification.
+   VRTE shall give a NRC 13 for the 'Invalid message length or format', when received RequestTransferExit with unexpected additional payload in Upload/Download request.
 
    .. code-block:: text
 
@@ -543,11 +547,11 @@ The following chapter describes all requirements for `OTA dia upload download se
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_16
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276544
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
@@ -556,7 +560,7 @@ The following chapter describes all requirements for `OTA dia upload download se
                               c)Send 37 without completing a preceding TransferData sequence
                               d)NRC 24(Response code : 7F 37 24) is expected.
 
-   The SW shall send NRC 24 when RequestTransferExit is not aligned with the current transfer state.
+   VRTE shall give a NRC 24 for the 'Request sequence error', when received a 37 request without completing a preceding TransferData sequence.
 
    .. code-block:: text
 
