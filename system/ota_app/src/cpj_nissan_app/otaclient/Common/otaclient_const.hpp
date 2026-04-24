@@ -67,6 +67,8 @@ static constexpr UInt16 DID_FD01_SIZE = 32;
 // Value tables
 constexpr UInt8 DID_F0A2_BANK_A = 0x01;
 constexpr UInt8 DID_F0A2_BANK_B = 0x02;
+constexpr UInt64 F0A1_TECU_BIN_VAL = 0x544543552E62696EULL; // ASCII "TECU.bin" as big-endian UInt64
+
 
 }  // namespace otaclient
 
