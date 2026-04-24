@@ -8,7 +8,8 @@
 
 namespace diagapp {
 
-constexpr std::uint16_t RID_0203 = 0x0203;
+constexpr std::uint16_t RID_PROGRAM_DEPENDENCY_CHECK_gwm_0x0202 = 0x0202;
+constexpr std::uint16_t RID_MD5_CKECK_0x0210 = 0x0210;
 
 class DiagCustomerRid : public ara::diag::GenericRoutine
 {

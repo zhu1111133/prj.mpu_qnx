@@ -27,6 +27,8 @@
 #include "otaclientpath.hpp"
 
 #include <cstdlib>
+#include <fstream>
+#include <chrono>
 
 // PRQA S 5003, 2442 EOF
 // PRQA S 2442, 5003 EOF
@@ -796,6 +798,42 @@ void DiagProvider::diagInstallationProgressandResultObtainingInd(Message& msg)
             m_installStatus = diagGetResultInd->installStatus();
             Log_Trace(m_paraRef.log) << "Progress:" << std::hex << static_cast<UInt32>(m_installProgress);
             Log_Trace(m_paraRef.log) << "Status:" << DiagGetResultInd::str(m_installStatus);
+
+            // Write mapped progress to shared file for diag_app to read (tmpfs, <0.1ms)
+            UInt8 mappedSts = 0x03;
+            switch (m_installStatus) {
+                case DiagGetResultInd::DiagGetResultDef::kInstallSucceed:
+                case DiagGetResultInd::DiagGetResultDef::kUpdateSucceed:
+                case DiagGetResultInd::DiagGetResultDef::kPartitionSyncSucceed:
+                case DiagGetResultInd::DiagGetResultDef::kRevertSucceed:
+                    mappedSts = 0x00;
+                    break;
+                case DiagGetResultInd::DiagGetResultDef::kInstallFailed:
+                case DiagGetResultInd::DiagGetResultDef::kVerifyFailed:
+                case DiagGetResultInd::DiagGetResultDef::kPartitionSyncFailed:
+                case DiagGetResultInd::DiagGetResultDef::kRevertFailed:
+                case DiagGetResultInd::DiagGetResultDef::kOtherFailures:
+                    mappedSts = 0x01;
+                    break;
+                case DiagGetResultInd::DiagGetResultDef::kInstalling:
+                case DiagGetResultInd::DiagGetResultDef::kVerifying:
+                case DiagGetResultInd::DiagGetResultDef::kPartitionSyncing:
+                case DiagGetResultInd::DiagGetResultDef::kReverting:
+                    mappedSts = 0x02;
+                    break;
+                default:
+                    mappedSts = 0x03;
+                    break;
+            }
+            std::ofstream pf("/tmp/ota_bsw_install_progress", std::ios::trunc);
+            if (pf.is_open()) {
+                const auto now = std::chrono::system_clock::now();
+                const auto epoch = std::chrono::duration_cast<std::chrono::seconds>(
+                    now.time_since_epoch()).count();
+                pf << static_cast<int>(mappedSts) << "\n"
+                   << static_cast<int>(m_installProgress) << "\n"
+                   << epoch << "\n";
+            }
         }
         else {
             Log_Warn(m_paraRef.log) << "not DiagGetResultInd msg";
