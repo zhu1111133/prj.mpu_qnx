@@ -47,7 +47,7 @@
   
   
     <title>3.4.5. 集成指导</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -642,10 +642,10 @@
 <section id="dio-port-channel-and-channel-group">
 <h3 id="dio-port-channel-and-channel-group"><span class="section-number">3.4.5.1.1. </span>示例：配置一个DIO port，channel and channel group的步骤<a class="headerlink" href="#dio-port-channel-and-channel-group" title="Link to this heading">¶</a></h3>
 <p>点击下图右上角“+”按钮，添加一个DioPort子项。可以在下图页面或者子项页面中编辑DioPort的符号名和Id。</p>
-<img alt="../../../_images/image92.png" class="align-center" src="../../../_images/image92.png"/>
+<img alt="../../../_images/image914.png" class="align-center" src="../../../_images/image914.png"/>
 <p>双击DioPort对应的Index，进入该DioPort子页面。</p>
 <p>点击DioChannel选项卡。点击下图右上角“+”按钮，添加一个DioChannel子项。可以在下图页面或者子项页面中编辑DioChannel的符号名和Id。</p>
-<img alt="../../../_images/image101.png" class="align-center" src="../../../_images/image101.png"/>
+<img alt="../../../_images/image106.png" class="align-center" src="../../../_images/image106.png"/>
 <p>点击DioChannelGroup选项卡。点击下图右上角“+”按钮，添加一个DioChannelGroup子项。可以在下图页面或者子项页面中编辑DioChannelGroup的符号名和Id、Offset、Bit
 Number、Mask。</p>
 <p>channel group仅需配置Offset和Bit Number即可。Mask可通过点击配置项右侧“笔”状图标，使其变成“计算器”状图标，再点击该图标自动生成。</p>
@@ -653,8 +653,8 @@ Number、Mask。</p>
 <p class="admonition-title">注意</p>
 <p>根据Autosar官方文档要求和说明，DIO channel group仅支持对同一port中相邻channel进行配置。</p>
 </div>
-<img alt="../../../_images/image111.png" class="align-center" src="../../../_images/image111.png"/>
-<img alt="../../../_images/image122.png" class="align-center" src="../../../_images/image122.png"/>
+<img alt="../../../_images/image1112.png" class="align-center" src="../../../_images/image1112.png"/>
+<img alt="../../../_images/image129.png" class="align-center" src="../../../_images/image129.png"/>
 </section>
 </section>
 <section id="id3">
@@ -669,19 +669,19 @@ DIO 模块没有需要调度的函数。</p>
 <p>如下序列图来自 AUTOSAR_SWS_DIODriver.pdf。</p>
 <section id="i-o-1">
 <h3 id="i-o-1"><span class="section-number">3.4.5.3.1. </span>读I/O通道-1<a class="headerlink" href="#i-o-1" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image33.png" class="align-center" src="../../../_images/image33.png"/>
+<img alt="../../../_images/image318.png" class="align-center" src="../../../_images/image318.png"/>
 </section>
 <section id="i-o-2">
 <h3 id="i-o-2"><span class="section-number">3.4.5.3.2. </span>读I/O通道-2<a class="headerlink" href="#i-o-2" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image41.png" class="align-center" src="../../../_images/image41.png"/>
+<img alt="../../../_images/image412.png" class="align-center" src="../../../_images/image412.png"/>
 </section>
 <section id="id5">
 <h3 id="id5"><span class="section-number">3.4.5.3.3. </span>写I/O通道-1<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image51.png" class="align-center" src="../../../_images/image51.png"/>
+<img alt="../../../_images/image512.png" class="align-center" src="../../../_images/image512.png"/>
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.4.5.3.4. </span>写I/O通道-2<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image61.png" class="align-center" src="../../../_images/image61.png"/>
+<img alt="../../../_images/image66.png" class="align-center" src="../../../_images/image66.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -768,9 +768,9 @@ Os模块下的OsApplication中添加OsApplication，如下图</p>
 <p>在Application中配置EcucPartition 和 EcucCore的映射关系，如下图</p>
 <img alt="../../../_images/os31.png" class="align-center" src="../../../_images/os31.png"/>
 <p>如要配置Ecuc Partition，首先需要在Ecuc模块如下位置添加Partition。</p>
-<img alt="../../../_images/image20.png" class="align-center" src="../../../_images/image20.png"/>
+<img alt="../../../_images/image203.png" class="align-center" src="../../../_images/image203.png"/>
 <p>然后在DIO模块里的DioEcucPartitionRef添加对应Partition，下图示例添加了Partition 0和Partition 2。</p>
-<img alt="../../../_images/image212.png" class="align-center" src="../../../_images/image212.png"/>
+<img alt="../../../_images/image219.png" class="align-center" src="../../../_images/image219.png"/>
 </section>
 <section id="dio">
 <span id="id8"></span><h2 id="dio"><span class="section-number">3.4.5.6. </span>其它<a class="headerlink" href="#dio" title="Link to this heading">¶</a></h2>

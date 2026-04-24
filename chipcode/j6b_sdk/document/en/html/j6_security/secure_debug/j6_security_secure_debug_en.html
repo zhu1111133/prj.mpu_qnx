@@ -47,7 +47,7 @@
   
   
     <title>16.1. Introduction</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -858,51 +858,51 @@ The detailed flow is already encapsulated in the Secure Debug scripts; the follo
 <section id="operation-steps">
 <h4 id="operation-steps"><span class="section-number">16.2.4.1.1. </span>Operation Steps<a class="headerlink" href="#operation-steps" title="Link to this heading">¶</a></h4>
 <p>Take Lauterbach as an example.</p>
-<p>Required tools are in {sdk_dir}/tools/debugger_tools/trace32/j6b.</p>
+<p>Required tools are in <code class="docutils literal notranslate"><span class="pre">{sdk_dir}/tools/debugger_tools/trace32/j6b</span></code>.</p>
 <p>For the case where 0x20240084 has NOT been written with 0x40:</p>
-<p>First run j6b_hsm_auth.cmm to open Host debug permission control.</p>
-<p>To debug the MCU Domain, run j6b_attach_mcu.cmm to connect to the Host MCU core.</p>
+<p>First run <code class="docutils literal notranslate"><span class="pre">j6b_hsm_auth.cmm</span></code> to open Host debug permission control.</p>
+<p>To debug the MCU Domain, run <code class="docutils literal notranslate"><span class="pre">j6b_attach_mcu.cmm</span></code> to connect to the Host MCU core.</p>
 <p>To debug the Main Domain, set the software connection to system.down and execute in the MCU shell:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x20240084<span class="w"> </span>0x40
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x20240084 0x40</span>
 </pre></div>
 </div>
-<p>Then run j6b_a520_4core_attach.cmm to connect to the Host Main core.</p>
+<p>Then run <code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code> to connect to the Host Main core.</p>
 <p>Note: When halting the Main Domain CPU, disable the watchdog first to avoid reset:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
-regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x21030004 0xf</span>
+<span class="go">regwrite 0x21030004 0x0</span>
 </pre></div>
 </div>
 <p>For the case where 0x20240084 has already been written with 0x40:</p>
-<p>First run j6b_hsm_auth_3dap.cmm to open Host debug permission control.</p>
-<p>To debug the MCU Domain, run j6b_mcu_attach_3dap.cmm to connect to the Host MCU core.</p>
-<p>To debug the Main Domain, run j6b_a520_4core_attach.cmm to connect to the Host Main core.</p>
+<p>First run <code class="docutils literal notranslate"><span class="pre">j6b_hsm_auth_3dap.cmm</span></code> to open Host debug permission control.</p>
+<p>To debug the MCU Domain, run <code class="docutils literal notranslate"><span class="pre">j6b_mcu_attach_3dap.cmm</span></code> to connect to the Host MCU core.</p>
+<p>To debug the Main Domain, run <code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code> to connect to the Host Main core.</p>
 <p>Note: When halting the Main Domain CPU, disable the watchdog first to avoid reset:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
-regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x21030004 0xf</span>
+<span class="go">regwrite 0x21030004 0x0</span>
 </pre></div>
 </div>
 </section>
 <section id="debug-content-changes">
 <h4 id="debug-content-changes"><span class="section-number">16.2.4.1.2. </span>Debug Content Changes<a class="headerlink" href="#debug-content-changes" title="Link to this heading">¶</a></h4>
-<p>When LC enters IFD and RMA, key authentication is required to open the debug path. The j6b_hsm_auth.cmm script needs to be updated to write the pre-burned Debug Authentication Key from eFuse into the Password register before triggering hardware authentication. The format of the added key-related section after modification is as follows.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Data.Set<span class="w"> </span>APB3:0x20C15040<span class="w"> </span>%Long<span class="w"> </span>0x00000000
-Data.Set<span class="w"> </span>APB3:0x20C15044<span class="w"> </span>%Long<span class="w"> </span>0x00000000
-Data.Set<span class="w"> </span>APB3:0x20C15048<span class="w"> </span>%Long<span class="w"> </span>0x00000000
-Data.Set<span class="w"> </span>APB3:0x20C1504c<span class="w"> </span>%Long<span class="w"> </span>0x00000000
+<p>When LC enters IFD and RMA, key authentication is required to open the debug path. The <code class="docutils literal notranslate"><span class="pre">j6b_hsm_auth.cmm</span></code> script needs to be updated to write the pre-burned Debug Authentication Key from eFuse into the Password register before triggering hardware authentication. The format of the added key-related section after modification is as follows.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Data.Set APB3:0x20C15040 %Long 0x00000000
+Data.Set APB3:0x20C15044 %Long 0x00000000
+Data.Set APB3:0x20C15048 %Long 0x00000000
+Data.Set APB3:0x20C1504c %Long 0x00000000
 
-Data.Set<span class="w"> </span>APB3:0x20C15060<span class="w"> </span>%Long<span class="w"> </span>0x00000022
-Data.Set<span class="w"> </span>APB3:0x20C1506c<span class="w"> </span>%Long<span class="w"> </span>0x1
+Data.Set APB3:0x20C15060 %Long 0x00000022
+Data.Set APB3:0x20C1506c %Long 0x1
 
-Data.Set<span class="w"> </span>APB3:0x20C15060<span class="w"> </span>%Long<span class="w"> </span>0x00000042
-Data.Set<span class="w"> </span>APB3:0x20C1506c<span class="w"> </span>%Long<span class="w"> </span>0x1
+Data.Set APB3:0x20C15060 %Long 0x00000042
+Data.Set APB3:0x20C1506c %Long 0x1
 </pre></div>
 </div>
 </section>
 <section id="content-summary">
 <h4 id="content-summary"><span class="section-number">16.2.4.1.3. </span>Content Summary<a class="headerlink" href="#content-summary" title="Link to this heading">¶</a></h4>
-<p>j6b_hsm_auth.cmm and j6b_hsm_auth_3dap.cmm are used to perform authentication by accessing auth_reg. When LC is at or before OHP, it writes the corresponding authentication command into the register, configures the command as Host passwd authentication, and then triggers hardware authentication.</p>
-<p>j6b_attach_mcu.cmm and j6b_mcu_attach_3dap.cmm are used to connect to the MCU Domain.</p>
-<p>j6b_a520_4core_attach.cmm is used to connect to the Main Domain.</p>
+<p><code class="docutils literal notranslate"><span class="pre">j6b_hsm_auth.cmm</span></code> and <code class="docutils literal notranslate"><span class="pre">j6b_hsm_auth_3dap.cmm</span></code> are used to perform authentication by accessing auth_reg. When LC is at or before OHP, it writes the corresponding authentication command into the register, configures the command as Host passwd authentication, and then triggers hardware authentication.</p>
+<p><code class="docutils literal notranslate"><span class="pre">j6b_attach_mcu.cmm</span></code> and <code class="docutils literal notranslate"><span class="pre">j6b_mcu_attach_3dap.cmm</span></code> are used to connect to the MCU Domain.</p>
+<p><code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code> is used to connect to the Main Domain.</p>
 </section>
 </section>
 <section id="authentication-using-non-certified-software">
@@ -911,35 +911,35 @@ Data.Set<span class="w"> </span>APB3:0x20C1506c<span class="w"> </span>%Long<spa
 <section id="operation-method">
 <h4 id="operation-method"><span class="section-number">16.2.4.2.1. </span>Operation Method<a class="headerlink" href="#operation-method" title="Link to this heading">¶</a></h4>
 <p>Take Lauterbach as an example.</p>
-<p>The required tools are located in {sdk_dir}/tools/debugger_tools/trace32/j6b.</p>
+<p>The required tools are located in <code class="docutils literal notranslate"><span class="pre">{sdk_dir}/tools/debugger_tools/trace32/j6b</span></code>.</p>
 <p>For cases where 0x40 has not been written to 0x20240084.</p>
-<p>First execute j6b_hsm_auth_soft.cmm to open debug permission control for the Host.</p>
-<p>Then, if debugging the MCU Domain, execute j6b_attach_mcu.cmm to connect to the Host MCU core.</p>
+<p>First execute <code class="docutils literal notranslate"><span class="pre">j6b_hsm_auth_soft.cmm</span></code> to open debug permission control for the Host.</p>
+<p>Then, if debugging the MCU Domain, execute <code class="docutils literal notranslate"><span class="pre">j6b_attach_mcu.cmm</span></code> to connect to the Host MCU core.</p>
 <p>If debugging the Main Domain, set the software connection status to system.down and execute in the MCU shell.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x20240084<span class="w"> </span>0x40
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x20240084 0x40</span>
 </pre></div>
 </div>
-<p>Execute j6b_a520_4core_attach.cmm to connect to the Host Main core.</p>
+<p>Execute <code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code> to connect to the Host Main core.</p>
 <p>Note: When debugging the Main Domain and pausing the CPU, first execute the following commands to disable the watchdog to avoid triggering a restart.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
-regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x21030004 0xf</span>
+<span class="go">regwrite 0x21030004 0x0</span>
 </pre></div>
 </div>
 <p>For cases where 0x40 has been written to 0x20240084 in advance.</p>
-<p>First execute j6b_hsm_auth_soft_3dap.cmm to open debug permission control for the Host.</p>
-<p>Then, if debugging the MCU Domain, execute j6b_mcu_attach_3dap.cmm to connect to the Host MCU core.</p>
-<p>If debugging the Main Domain, execute j6b_a520_4core_attach.cmm to connect to the Host Main core.</p>
+<p>First execute <code class="docutils literal notranslate"><span class="pre">j6b_hsm_auth_soft_3dap.cmm</span></code> to open debug permission control for the Host.</p>
+<p>Then, if debugging the MCU Domain, execute <code class="docutils literal notranslate"><span class="pre">j6b_mcu_attach_3dap.cmm</span></code> to connect to the Host MCU core.</p>
+<p>If debugging the Main Domain, execute <code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code> to connect to the Host Main core.</p>
 <p>Note: When debugging the Main Domain and pausing the CPU, first execute the following commands to disable the watchdog to avoid triggering a restart.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
-regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x21030004 0xf</span>
+<span class="go">regwrite 0x21030004 0x0</span>
 </pre></div>
 </div>
 </section>
 <section id="id1">
 <h4 id="id1"><span class="section-number">16.2.4.2.2. </span>Content Summary<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h4>
-<p>j6b_hsm_auth_soft.cmm and j6b_hsm_auth_soft_3dap.cmm are used to perform authentication by accessing auth_reg. When LC is at or before OHP, it writes the corresponding authentication command into the register, writes the corresponding authentication command into the register, configures the command as Host software authentication, and then triggers software authentication.</p>
-<p>j6b_attach_mcu.cmm and j6b_mcu_attach_3dap.cmm are used to connect to the MCU Domain.</p>
-<p>j6b_a520_4core_attach.cmm is used to connect to the Main Domain.</p>
+<p><code class="docutils literal notranslate"><span class="pre">j6b_hsm_auth_soft.cmm</span></code> and <code class="docutils literal notranslate"><span class="pre">j6b_hsm_auth_soft_3dap.cmm</span></code> are used to perform authentication by accessing auth_reg. When LC is at or before OHP, it writes the corresponding authentication command into the register, writes the corresponding authentication command into the register, configures the command as Host software authentication, and then triggers software authentication.</p>
+<p><code class="docutils literal notranslate"><span class="pre">j6b_attach_mcu.cmm</span></code> and <code class="docutils literal notranslate"><span class="pre">j6b_mcu_attach_3dap.cmm</span></code> are used to connect to the MCU Domain.</p>
+<p><code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code> is used to connect to the Main Domain.</p>
 </section>
 </section>
 <section id="symmetric-authentication">
@@ -947,41 +947,41 @@ regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
 <section id="id2">
 <h4 id="id2"><span class="section-number">16.2.4.3.1. </span>Operation Method<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h4>
 <p>Take the Windows TRACE32 debugger as an example.</p>
-<p>The required tools are located in {sdk_dir}/tools/debugger_tools/trace32/j6b.</p>
-<p>Replace the DLL path in ctypes.cdll.LoadLibrary(‘xxx/t32api64.dll’) inside sysdebug.py with your own path, usually under the TRACE32 installation.</p>
+<p>The required tools are located in <code class="docutils literal notranslate"><span class="pre">{sdk_dir}/tools/debugger_tools/trace32/j6b</span></code>.</p>
+<p>Replace the DLL path in ctypes.cdll.LoadLibrary(‘xxx/t32api64.dll’) inside <code class="docutils literal notranslate"><span class="pre">sysdebug.py</span></code> with your own path, usually under the TRACE32 installation.</p>
 <p>For the case where 0x40 has not been written to 0x20240084.</p>
-<p>First run sysdebug.py to enable Debug permission control for the Host.</p>
-<p>If debugging the MCU Domain, execute j6b_attach_mcu.cmm to connect to the Host MCU core.</p>
+<p>First run <code class="docutils literal notranslate"><span class="pre">sysdebug.py</span></code> to enable Debug permission control for the Host.</p>
+<p>If debugging the MCU Domain, execute <code class="docutils literal notranslate"><span class="pre">j6b_attach_mcu.cmm</span></code> to connect to the Host MCU core.</p>
 <p>If debugging the Main Domain, set the software connection state to system.down and execute in the MCU shell:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x20240084<span class="w"> </span>0x40
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x20240084 0x40</span>
 </pre></div>
 </div>
-<p>Then execute j6b_a520_4core_attach.cmm to connect to the Host Main core.</p>
+<p>Then execute <code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code> to connect to the Host Main core.</p>
 <p>Note: When pausing the CPU while debugging the Main Domain, first run the following commands to disable the watchdog to prevent a reboot.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
-regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x21030004 0xf</span>
+<span class="go">regwrite 0x21030004 0x0</span>
 </pre></div>
 </div>
 <p>For the case where 0x40 has already been written to 0x20240084 in advance.</p>
-<p>Modify the script executed in sysdebug.py from sysdebug_part1.cmm to sysdebug_part1_3dap.cmm.</p>
-<p>Run sysdebug.py to enable Debug permission control for the Host.</p>
-<p>If debugging the MCU Domain, execute j6b_mcu_attach_3dap.cmm to connect to the Host MCU core.</p>
-<p>If debugging the Main Domain, execute j6b_a520_4core_attach.cmm to connect to the Host Main core.</p>
+<p>Modify the script executed in <code class="docutils literal notranslate"><span class="pre">sysdebug.py</span></code> from <code class="docutils literal notranslate"><span class="pre">sysdebug_part1.cmm</span></code> to <code class="docutils literal notranslate"><span class="pre">sysdebug_part1_3dap.cmm</span></code>.</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">sysdebug.py</span></code> to enable Debug permission control for the Host.</p>
+<p>If debugging the MCU Domain, execute <code class="docutils literal notranslate"><span class="pre">j6b_mcu_attach_3dap.cmm</span></code> to connect to the Host MCU core.</p>
+<p>If debugging the Main Domain, execute <code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code> to connect to the Host Main core.</p>
 <p>Note: When pausing the CPU while debugging the Main Domain, first run the following commands to disable the watchdog to prevent a reboot.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
-regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x21030004 0xf</span>
+<span class="go">regwrite 0x21030004 0x0</span>
 </pre></div>
 </div>
 </section>
 <section id="changes-to-debug-content">
 <h4 id="changes-to-debug-content"><span class="section-number">16.2.4.3.2. </span>Changes to Debug Content<a class="headerlink" href="#changes-to-debug-content" title="Link to this heading">¶</a></h4>
-<p>To ensure the correctness of the encryption result, the variable key in sysdebug.py must match the Debug Authentication Key stored on the board.</p>
-<p>To guarantee the security of the Debug Authentication Key, the encrypt function in sysdebug.py should be replaced by a program executed on a server isolated from the operator; the script should only exchange random numbers and ciphertext.</p>
+<p>To ensure the correctness of the encryption result, the variable key in <code class="docutils literal notranslate"><span class="pre">sysdebug.py</span></code> must match the Debug Authentication Key stored on the board.</p>
+<p>To guarantee the security of the Debug Authentication Key, the encrypt function in <code class="docutils literal notranslate"><span class="pre">sysdebug.py</span></code> should be replaced by a program executed on a server isolated from the operator; the script should only exchange random numbers and ciphertext.</p>
 </section>
 <section id="workflow-diagram">
 <h4 id="workflow-diagram"><span class="section-number">16.2.4.3.3. </span>Workflow Diagram<a class="headerlink" href="#workflow-diagram" title="Link to this heading">¶</a></h4>
 <p>The symmetric authentication challenge-response flow is shown below.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image410.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image44.png"/>
 </section>
 </section>
 <section id="asymmetric-authentication">
@@ -989,41 +989,41 @@ regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
 <section id="operating-procedure">
 <h4 id="operating-procedure"><span class="section-number">16.2.4.4.1. </span>Operating Procedure<a class="headerlink" href="#operating-procedure" title="Link to this heading">¶</a></h4>
 <p>Take the Windows TRACE32 debugger as an example.</p>
-<p>The required tools are located in {sdk_dir}/tools/debugger_tools/trace32/j6b.</p>
-<p>Replace the DLL path in ctypes.cdll.LoadLibrary(‘xxx/t32api64.dll’) inside asydebug.py with your own path, usually under the TRACE32 installation.</p>
+<p>The required tools are located in <code class="docutils literal notranslate"><span class="pre">{sdk_dir}/tools/debugger_tools/trace32/j6b</span></code>.</p>
+<p>Replace the DLL path in ctypes.cdll.LoadLibrary(‘xxx/t32api64.dll’) inside <code class="docutils literal notranslate"><span class="pre">asydebug.py</span></code> with your own path, usually under the TRACE32 installation.</p>
 <p>For the case where 0x40 has not been written to 0x20240084.</p>
-<p>First run asydebug.py to enable Debug permission control for the Host.</p>
-<p>If debugging the MCU Domain, execute j6b_attach_mcu.cmm to connect to the Host MCU core.</p>
+<p>First run <code class="docutils literal notranslate"><span class="pre">asydebug.py</span></code> to enable Debug permission control for the Host.</p>
+<p>If debugging the MCU Domain, execute <code class="docutils literal notranslate"><span class="pre">j6b_attach_mcu.cmm</span></code> to connect to the Host MCU core.</p>
 <p>If debugging the Main Domain, set the software connection state to system.down and execute in the MCU shell:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x20240084<span class="w"> </span>0x40
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x20240084 0x40</span>
 </pre></div>
 </div>
-<p>Then execute j6b_a520_4core_attach.cmm to connect to the Host Main core.</p>
+<p>Then execute <code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code> to connect to the Host Main core.</p>
 <p>Note: When pausing the CPU while debugging the Main Domain, first run the following commands to disable the watchdog to prevent a reboot.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
-regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x21030004 0xf</span>
+<span class="go">regwrite 0x21030004 0x0</span>
 </pre></div>
 </div>
 <p>For the case where 0x40 has already been written to 0x20240084 in advance.</p>
-<p>Modify the script executed in asydebug.py from asydebug_part1.cmm to asydebug_part1_3dap.cmm.</p>
-<p>Run asydebug.py to enable Debug permission control for the Host.</p>
-<p>If debugging the MCU Domain, execute j6b_mcu_attach_3dap.cmm to connect to the Host MCU core.</p>
-<p>If debugging the Main Domain, execute j6b_a520_4core_attach.cmm to connect to the Host Main core.</p>
+<p>Modify the script executed in <code class="docutils literal notranslate"><span class="pre">asydebug.py</span></code> from asydebug_part1.cmm to asydebug_part1_3dap.cmm.</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">asydebug.py</span></code> to enable Debug permission control for the Host.</p>
+<p>If debugging the MCU Domain, execute <code class="docutils literal notranslate"><span class="pre">j6b_mcu_attach_3dap.cmm</span></code> to connect to the Host MCU core.</p>
+<p>If debugging the Main Domain, execute <code class="docutils literal notranslate"><span class="pre">j6b_a520_4core_attach.cmm</span></code> to connect to the Host Main core.</p>
 <p>Note: When pausing the CPU while debugging the Main Domain, first run the following commands to disable the watchdog to prevent a reboot.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0xf
-regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">regwrite 0x21030004 0xf</span>
+<span class="go">regwrite 0x21030004 0x0</span>
 </pre></div>
 </div>
 </section>
 <section id="id3">
 <h4 id="id3"><span class="section-number">16.2.4.4.2. </span>Changes to Debug Content<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h4>
-<p>At <cite>asydebug/ec_usercertificate.der</cite> in <cite>asydebug_part1.cmm</cite>, a DER-format certificate is required. This certificate is signed by the ecdsa-p256 certificate in keyimage. The private key used in the <cite>asydebug.py</cite> script is the one paired with this certificate.</p>
-<p>To keep the private key secure, the <cite>secure_debug_sign</cite> function in <cite>asydebug.py</cite> should be replaced by a program that runs on a server isolated from the operator; the script should exchange only the random number and the signature.</p>
+<p>At <code class="docutils literal notranslate"><span class="pre">asydebug/ec_usercertificate.der</span></code> in <code class="docutils literal notranslate"><span class="pre">asydebug_part1.cmm</span></code>, a DER-format certificate is required. This certificate is signed by the ecdsa-p256 certificate in keyimage. The private key used in the <code class="docutils literal notranslate"><span class="pre">asydebug.py</span></code> script is the one paired with this certificate.</p>
+<p>To keep the private key secure, the <code class="docutils literal notranslate"><span class="pre">secure_debug_sign</span></code> function in <code class="docutils literal notranslate"><span class="pre">asydebug.py</span></code> should be replaced by a program that runs on a server isolated from the operator; the script should exchange only the random number and the signature.</p>
 </section>
 <section id="id4">
 <h4 id="id4"><span class="section-number">16.2.4.4.3. </span>Workflow Diagram<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h4>
 <p>The flow of the asymmetric authentication challenge-response is shown below.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image59.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image55.png"/>
 </section>
 </section>
 </section>
@@ -1036,14 +1036,14 @@ regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
 </section>
 <section id="generating-hb-apdp">
 <span id="hb-apdp"></span><h2 id="generating-hb-apdp"><span class="section-number">16.3.2. </span>Generating HB_APDP<a class="headerlink" href="#generating-hb-apdp" title="Link to this heading">¶</a></h2>
-<img alt="" class="img-zoomable align-center" src="../../_images/image66.png"/>
-<p><cite>uidlist.txt</cite> lists every UID that the generated HB_APDP partition image supports for this run. <cite>perm</cite> stores permission information. Run the <cite>make_hb_apdp.sh</cite> script to produce the corresponding HB_APDP partition image. In addition, the private key paired with the ecdsa-p256 certificate in keyimage is required to sign the image for verification.</p>
+<img alt="" class="img-zoomable align-center" src="../../_images/image61.png"/>
+<p><code class="docutils literal notranslate"><span class="pre">uidlist.txt</span></code> lists every UID that the generated HB_APDP partition image supports for this run. <code class="docutils literal notranslate"><span class="pre">perm</span></code> stores permission information. Run the <code class="docutils literal notranslate"><span class="pre">make_hb_apdp.sh</span></code> script to produce the corresponding HB_APDP partition image. In addition, the private key paired with the ecdsa-p256 certificate in keyimage is required to sign the image for verification.</p>
 <p>Where:</p>
-<p><cite>perm</cite> is a 32-bit binary file; each bit represents the permission for a configurable feature. See <a class="reference internal" href="#support-apdp-perm"><span class="std std-ref">Supported Permission Controls</span></a> for details.</p>
-<p><cite>uidlist.txt</cite> is a list of UIDs to be supported; every UID is 16 bytes long. It can be obtained from <cite>/sys/class/boardinfo/soc_uid</cite> and converted to the format required by the packaging script as follows.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cat<span class="w"> </span>/sys/class/boardinfo/soc_uid
-//<span class="w"> </span>obtain<span class="w"> </span>uid<span class="w"> </span>xxxxxxx
-<span class="nb">echo</span><span class="w"> </span>xxxxxxx<span class="w"> </span>&gt;&gt;<span class="w"> </span>uidlist.txt
+<p><code class="docutils literal notranslate"><span class="pre">perm</span></code> is a 32-bit binary file; each bit represents the permission for a configurable feature. See <a class="reference internal" href="#support-apdp-perm"><span class="std std-ref">Supported Permission Controls</span></a> for details.</p>
+<p><code class="docutils literal notranslate"><span class="pre">uidlist.txt</span></code> is a list of UIDs to be supported; every UID is 16 bytes long. It can be obtained from <code class="docutils literal notranslate"><span class="pre">/sys/class/boardinfo/soc_uid</span></code> and converted to the format required by the packaging script as follows.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">cat /sys/class/boardinfo/soc_uid</span>
+<span class="go">// obtain uid xxxxxxx</span>
+<span class="go">echo xxxxxxx &gt;&gt; uidlist.txt</span>
 </pre></div>
 </div>
 </section>
@@ -1156,7 +1156,7 @@ regwrite<span class="w"> </span>0x21030004<span class="w"> </span>0x0
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

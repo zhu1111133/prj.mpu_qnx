@@ -1507,7 +1507,7 @@ Crypto_GetKeyIdInImage
 |                       | Please note the keyid is determined by KeyFlags and    |
 |                       | KeyUsage.  After this API, users can directly use the  |
 |                       | first input parameter of this function to access the   |
-|                       | key stored in hsm sram.                                |
+|                       | key stored in HSM sram.                                |
 +-----------------------+--------------------------+-----------------------------+
 | **Available via**     | Crypto.h                 |                             |
 +-----------------------+--------------------------+-----------------------------+
@@ -1535,9 +1535,9 @@ Crypto_GetHsmVersion
 | **Parameters(out)**   | None                     |                             |
 +-----------------------+--------------------------+-----------------------------+
 | **Return value**      | const char *             | the memory which contains   |
-|                       |                          | hsm version                 |
+|                       |                          | HSM version                 |
 +-----------------------+--------------------------+-----------------------------+
-| **Description**       | Get hsm version                                        |
+| **Description**       | Get HSM version                                        |
 +-----------------------+--------------------------+-----------------------------+
 | **Available via**     | Crypto.h                 |                             |
 +-----------------------+--------------------------+-----------------------------+

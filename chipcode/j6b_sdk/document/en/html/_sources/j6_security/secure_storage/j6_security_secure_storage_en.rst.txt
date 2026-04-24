@@ -48,7 +48,7 @@ On the Acore side, secure storage is provided to external users via a library in
 
 On the Acore side, a Trusted Application (TA) for secure storage is provided in SEL0. Customers do not need secondary development. However, customers may also customize their own TA to achieve specific functionalities.
 
-On the MCU side, AutoSar standard interfaces are supported.
+On the MCU side, AUTOSAR standard interfaces are supported.
 
 On the MCU side, secure storage is implemented via keyimage. Currently, keyimage can only be updated via OTA and does not support dynamic storage or key updates during MCU runtime.
 
@@ -128,7 +128,7 @@ Detailed explanation:
 ===================== ================ ====================================================================================== ====================
  Key                     Key Type                                     Key Function                                                   Source
 ===================== ================ ====================================================================================== ====================
- Kek                     AES              Encrypts keys exported internally by OP-TEE                                            Derived from HSM
+ KEK                     AES              Encrypts keys exported internally by OP-TEE                                            Derived from HSM
 ===================== ================ ====================================================================================== ====================
 
 OP-TEE Secure Storage Solution
@@ -228,9 +228,9 @@ Software Package Introduction
 keyimage.bin.header
 ++++++++++++++++++++++++++++++++++
 
-Header information of keyimage.bin, which can be configured via the JSON file in build_tools. In general, customers can directly use the default configuration.
+Header information of ``keyimage.bin``, which can be configured via the JSON file in build_tools. In general, customers can directly use the default configuration.
 
-The keyimage.bin header information is automatically generated during the keyimage_tool compilation process.
+The ``keyimage.bin`` header information is automatically generated during the keyimage_tool compilation process.
 
 ============== ================== ========================= ==========
 Address offset Size(bytes)        Name                      value
@@ -247,7 +247,7 @@ E0h            KeyMaterial Header
 keymaterial.header
 +++++++++++++++++++++++++++++++++
 
-Header information of keyimage.bin, which can be configured via the JSON file in build_tools. In general, customers can directly use the default configuration.
+Header information of ``keyimage.bin``, which can be configured via the JSON file in build_tools. In general, customers can directly use the default configuration.
 
 Automatically generated during the keyimage_tool compilation process.
 
@@ -342,17 +342,17 @@ Packaging Commands
 
 After completing the key replacement, follow the steps below in the  ``build_tools/hobot_tools/keyimage_tools`` directory to repack:
 
-Compile keyimage.bin.
-Two JSON configurations are provided by default: key_image_j6pb.json.
+Compile ``keyimage.bin``.
+Two JSON configurations are provided by default: ``key_image_j6pb.json``.
 
-Build Command: ./key_image.sh debug key_image_j6pb.json
+Build Command: ``./key_image.sh debug key_image_j6pb.json``
 
-Generated Image: keyimage.bin
+Generated Image: ``keyimage.bin``
 
-Replace the keyimage.bin file in hbbin/keyimage with the newly generated keyimage.bin.
-Replace hbbin/keyimage/fips/keyimage.bin.
+Replace the ``keyimage.bin`` file in ``hbbin/keyimage`` with the newly generated ``keyimage.bin``.
+Replace ``hbbin/keyimage/fips/keyimage.bin``.
 
-Repackage the J6X image to generate keyimage.img.
+Repackage the J6X image to generate ``keyimage.bin``.
 
 Upgrade
 ~~~~~~~~~~~~~

@@ -38,7 +38,7 @@ struct thread_cxt_s {
 	int32_t (*th_func)(void *arg, int32_t data);
 	int8_t prio;
 	uint8_t stack_track;
-	uint8_t stack[HB_THREAD_STACK_SIZE_1];
+	uint8_t stack[HB_THREAD_STACK_SIZE_1] __attribute__((aligned(8)));
 };
 
 /**

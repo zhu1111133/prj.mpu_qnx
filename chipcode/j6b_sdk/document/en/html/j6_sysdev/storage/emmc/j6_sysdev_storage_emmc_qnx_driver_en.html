@@ -47,7 +47,7 @@
   
   
     <title>15.2.3. How to use eMMC in QNX</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -546,17 +546,8 @@
             
   <section id="how-to-use-emmc-in-qnx">
 <h1 id="j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-qnx-driver-en--page-root"><span class="section-number">15.2.3. </span>How to use eMMC in QNX<a class="headerlink" href="#j6-sysdev-storage-emmc-j6-sysdev-storage-emmc-qnx-driver-en--page-root" title="Link to this heading">¶</a></h1>
-<p>The J6X QNX system natively supports eMMC drivers. We can initialize eMMC and load the eMMC partitions using the following command.</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">devb</span><span class="o">-</span><span class="n">sdmmc</span><span class="o">-</span><span class="n">hobotj6x</span> <span class="n">sdio</span> <span class="n">addr</span><span class="o">=</span><span class="mh">0x2500e200</span><span class="p">,</span><span class="n">irq</span><span class="o">=</span><span class="mi">132</span><span class="p">,</span><span class="n">emmc</span> <span class="n">blk</span> <span class="n">naming</span><span class="o">=</span><span class="mi">0</span><span class="c1">#@ &amp;</span>
-
-<span class="c1">##sdio configuration</span>
-<span class="n">addr</span><span class="o">=</span><span class="n">addr</span>         <span class="n">The</span> <span class="n">address</span> <span class="n">of</span> <span class="n">the</span> <span class="n">interface</span>
-<span class="n">irq</span><span class="o">=</span><span class="n">req</span>           <span class="n">The</span> <span class="n">interrupt</span> <span class="n">used</span> <span class="n">by</span> <span class="n">the</span> <span class="n">controller</span>
-<span class="n">emmc</span>              <span class="n">eMMC</span> <span class="n">device</span> <span class="ow">is</span> <span class="n">connected</span> <span class="n">to</span> <span class="n">the</span> <span class="n">interface</span>
-<span class="c1">##blk configuration</span>
-<span class="n">blk</span>               <span class="n">Open</span> <span class="n">the</span> <span class="n">blk</span> <span class="n">dev</span> <span class="n">support</span>
-<span class="c1">##naming</span>
-<span class="n">naming</span><span class="o">=</span><span class="mi">0</span><span class="c1">#@        Set the partition name with GPT part name</span>
+<p>The J6X QNX system natively supports eMMC drivers, and only supports operating in HS400es mode. We can initialize eMMC and load the eMMC partitions using the following command.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">devb</span><span class="o">-</span><span class="n">sdmmc</span><span class="o">-</span><span class="n">hobotj6x</span> <span class="n">cam</span> <span class="n">cache</span> <span class="k">async</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span><span class="n">maxio</span><span class="o">=</span><span class="mi">512</span><span class="n">k</span><span class="p">:</span><span class="mi">512</span><span class="n">K</span> <span class="n">sdmmc</span> <span class="n">partitions</span><span class="o">=</span><span class="n">on</span><span class="p">,</span><span class="n">priority</span><span class="o">=</span><span class="mi">10</span> <span class="n">sdio</span> <span class="n">pm</span><span class="o">=</span><span class="mi">500</span><span class="p">:</span><span class="mi">10000</span><span class="p">,</span><span class="n">addr</span><span class="o">=</span><span class="mh">0x2500e200</span><span class="p">,</span><span class="n">irq</span><span class="o">=</span><span class="mi">132</span><span class="p">,</span><span class="n">emmc</span><span class="p">,</span><span class="n">hs</span><span class="o">=</span><span class="n">ice_preserve</span><span class="p">:</span><span class="n">v4</span> <span class="n">blk</span> <span class="n">cache</span><span class="o">=</span><span class="mi">42</span><span class="n">m</span><span class="p">,</span><span class="n">maxio</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span><span class="n">naming</span><span class="o">=</span><span class="mi">0</span><span class="c1">#@</span>
 
 </pre></div>
 </div>
@@ -652,7 +643,7 @@
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>
