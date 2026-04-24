@@ -1,0 +1,9 @@
+{
+  "conan_user": "mpc4_mcu",
+  "conan_channel": "test",
+  "versions": {
+    "cpj_nissan_app_2b": "20260424+76069+933991f6",
+    "cpj_nissan_app_2bb_b2_svc": "20260424+76069+933991f6",
+    "ppj_fvg4_sbl": "20260424+76069+933991f6"
+  }
+}
