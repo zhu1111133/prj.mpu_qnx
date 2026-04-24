@@ -36,7 +36,7 @@ steps:
       # are left dormant and will expire on Azure's schedule.
       key: 'conan2_dl_v2 | "$(Agent.OS)" | $(CACHE_VERSION)'
       restoreKeys: |
-        conan2_dl_v2 | "$(Agent.OS)"
+        conan2_dl_v3 | "$(Agent.OS)"
       path: $(CONAN_DOWNLOAD_CACHE_DIR)
     condition: eq(variables.USE_CACHE, 'true')
     continueOnError: true
