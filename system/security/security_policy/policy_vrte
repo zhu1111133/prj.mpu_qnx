@@ -361,6 +361,7 @@ allow sshd_t self:ability {
     xprocess_query
     chroot
     settypeid
+    iofunc/exec
 
     network/privport
     network/jailroot
@@ -371,10 +372,6 @@ allow sshd_t self:ability {
     rlimit
     sigev_thread
     signal
-    # extra abilities (xprocess_query,fork,reboot) to launch exmd_t
-    gain_priv:pathspace,io,reboot
-    # Extra abilities (clockset,interrupt,io) to launch exmd_t
-    gain_priv:clockset,interrupt
     # Extra abilities to support launch of other processes using on command from ssh terminal
     channel_connect:loopback_dev_t,arapipcd_t,rb_watchdog_t,crypto_t
     rsrcdbmgr
