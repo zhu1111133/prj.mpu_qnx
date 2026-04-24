@@ -64,6 +64,7 @@ steps:
       mkdir -p ${CONAN_HOME}
       mkdir -p $(CCACHE_DIR)
       mkdir -p $(CONAN_DOWNLOAD_CACHE_DIR)
+      mkdir -p $(CONAN_STORAGE_PATH)
       export CCACHE_BASEDIR="$(Build.SourcesDirectory)"
       # file_stat_matches supersedes include_file_{mtime,ctime} so we drop the redundant entries.
       export CCACHE_SLOPPINESS="time_macros,file_stat_matches,file_stat_matches_ctime,pch_defines"
@@ -89,14 +90,20 @@ steps:
       echo "[INFO] CCACHE_NOHASHDIR: ${CCACHE_NOHASHDIR}"
       echo "[INFO] CCACHE_MAXSIZE: ${CCACHE_MAXSIZE}"
       echo "[INFO] CCACHE_COMPRESS: ${CCACHE_COMPRESS} (level ${CCACHE_COMPRESSLEVEL})"
+      echo "[INFO] CONAN_STORAGE_PATH: $(CONAN_STORAGE_PATH)"
       echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
       GLOBAL_CONF="${CONAN_HOME}/global.conf"
       touch "${GLOBAL_CONF}"
-      # Recover from malformed entries where download_cache was appended to default_build_profile.
+      # Recover from a legacy malformed entry where download_cache was appended
+      # to default_build_profile: "...jinjacore.download:download_cache=..." -> "...jinja".
       sed -i 's#\.jinjacore\.download:download_cache=[^[:space:]]*#.jinja#g' "${GLOBAL_CONF}"
-      # Keep only one managed download cache line.
-      sed -i '/^core.download:download_cache=/d' "${GLOBAL_CONF}"
-      printf '\ncore.download:download_cache=%s\n' "$(CONAN_DOWNLOAD_CACHE_DIR)" >> "${GLOBAL_CONF}"
+      # Keep only one managed line for each Conan cache key (idempotent re-run).
+      sed -i '/^core\.download:download_cache=/d' "${GLOBAL_CONF}"
+      sed -i '/^core\.cache:storage_path=/d'      "${GLOBAL_CONF}"
+      {
+        printf '\ncore.cache:storage_path=%s\n'    "$(CONAN_STORAGE_PATH)"
+        printf 'core.download:download_cache=%s\n' "$(CONAN_DOWNLOAD_CACHE_DIR)"
+      } >> "${GLOBAL_CONF}"
       .devcontainer/setup_conan.sh
       # Ensure ${CONAN_HOME}/profiles/default always exists (required by build.sh's
       # `conan install`). --force keeps it idempotent: re-detects on a fresh cache,

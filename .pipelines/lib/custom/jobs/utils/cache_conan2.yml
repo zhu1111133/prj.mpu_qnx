@@ -7,47 +7,30 @@
 steps:
   - bash: |
       set -eo pipefail
-      CONAN2_CACHE_DIR="$(Pipeline.Workspace)/.conan2"
-      mkdir -p "${CONAN2_CACHE_DIR}"
-      # Create the download cache dir up-front so the Cache@2 Post-job save
-      # step can always tar it, even if the build fails before
+      CONAN2_HOME_DIR="$(Pipeline.Workspace)/.conan2"
+      mkdir -p "${CONAN2_HOME_DIR}"
+      # Create the download + storage dirs up-front so the Cache@2 Post-job
+      # save step can always tar the download cache, and so later steps can
+      # rely on the storage path existing, even if the build fails before
       # setup_env_build.yml runs.
       mkdir -p "$(CONAN_DOWNLOAD_CACHE_DIR)"
-      BRANCH_KEY="$(source_branch)"
-      BRANCH_KEY="${BRANCH_KEY//\//_}"
-      echo "##vso[task.setvariable variable=CONAN_HOME]${CONAN2_CACHE_DIR}"
-      echo "##vso[task.setvariable variable=CONAN_CACHE_BRANCH_KEY]${BRANCH_KEY}"
-      echo "[INFO] CONAN_HOME: ${CONAN2_CACHE_DIR}"
+      mkdir -p "$(CONAN_STORAGE_PATH)"
+      echo "##vso[task.setvariable variable=CONAN_HOME]${CONAN2_HOME_DIR}"
+      echo "[INFO] CONAN_HOME             : ${CONAN2_HOME_DIR}"
+      echo "[INFO] CONAN_STORAGE_PATH     : $(CONAN_STORAGE_PATH)"
       echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
-      echo "[INFO] Cache branch key: ${BRANCH_KEY}"
     displayName: Prepare Conan2 cache variables
 
   - task: Cache@2
-    displayName: Cache - Conan2
-    inputs:
-      # BuildId in the primary key is the save-always pattern so that
-      # every successful run persists newly installed packages.
-      # Profile glob hashes included fragments (inc/vrte, inc/ra6_btc, ...).
-      # mcubin/**/mcu_bin_versions.json is read by conanfile.py and changes
-      # the effective requirements, so it must invalidate the cache.
-      # CONAN_DOWNLOAD_CACHE_DIR for the first `conan2_dl` save. Once the
-      # download cache is primed, this namespace is kept as the new baseline.
-      key: 'conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(Build.BuildId) | conanfile.py | tools/conan/profiles/** | mcubin/ppj_fvg4/mcu_bin_versions.json | $(CACHE_VERSION)'
-      restoreKeys: |
-        conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)"
-        conan2 | "$(Agent.OS)" | "develop"
-        conan2 | "$(Agent.OS)"
-      path: $(Pipeline.Workspace)/.conan2
-      cacheHitVar: CONAN_CACHE_RESTORED
-    condition: eq(variables.USE_CACHE, 'true')
-    continueOnError: true
-
-  - task: Cache@2
-    displayName: Cache - Conan2 download cache
+    displayName: Cache - Conan2 tgz
     inputs:
       # Tarballs downloaded by conan are content-addressed and immutable.
-      # A coarse OS-scoped key is safe and drastically reduces artifactory
-      # traffic when CONAN_HOME is busted (e.g. profile change).
+      # A coarse OS-scoped key is safe and drastically reduces Artifactory
+      # traffic. The extracted storage path and CONAN_HOME are intentionally
+      # NOT cached: the bench in tools/conan/bench_cache.sh showed that the
+      # 8.8 GiB full-storage blob's tar save+restore overhead on Azure wipes
+      # out the `conan install` time savings it buys. The 2.9 GiB tgz cache
+      # retains all the Artifactory-egress savings at ~1/3 the transfer cost.
       key: 'conan2_dl | "$(Agent.OS)" | $(CACHE_VERSION)'
       restoreKeys: |
         conan2_dl | "$(Agent.OS)"

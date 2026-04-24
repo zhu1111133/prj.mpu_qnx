@@ -129,17 +129,15 @@ steps:
       conan cache clean "*" --source --build --download --temp || true
     fi
 
-    CONAN_HOME_DIR="${CONAN_HOME:-$(Pipeline.Workspace)/.conan2}"
-    if [ -d "${CONAN_HOME_DIR}" ]; then
-      CONAN_HOME_SIZE_GB=$(du -sBG "${CONAN_HOME_DIR}" 2>/dev/null | awk '{sub("G","",$1); print $1+0}')
-      echo "[INFO] CONAN_HOME size after clean: ${CONAN_HOME_SIZE_GB}G (cap 15G)"
-      if [ "${CONAN_HOME_SIZE_GB:-0}" -gt 15 ] && command -v conan &> /dev/null; then
-        echo "[INFO] CONAN_HOME over 15G, LRU-pruning packages older than 7d"
-        conan remove "*" --lru=7d --confirm || true
-        echo "[INFO] CONAN_HOME size after prune: $(du -sh ${CONAN_HOME_DIR} 2>/dev/null | cut -f1)"
-      fi
+    # CONAN_HOME / storage_path are job-local (NOT cached by Azure any more;
+    # see tools/conan/bench_cache.sh). Size is logged for ops visibility only.
+    STORAGE_DIR="$(CONAN_STORAGE_PATH)"
+    if [ -d "${STORAGE_DIR}" ]; then
+      echo "[INFO] CONAN_STORAGE_PATH size: $(du -sh ${STORAGE_DIR} 2>/dev/null | cut -f1) (job-local, not cached)"
     fi
 
+    # Only the download cache is persisted across jobs; its size is the one
+    # that drives Cache@2 upload/restore cost.
     DL_DIR="$(CONAN_DOWNLOAD_CACHE_DIR)"
     if [ -d "${DL_DIR}" ]; then
       DL_SIZE_GB=$(du -sBG "${DL_DIR}" 2>/dev/null | awk '{sub("G","",$1); print $1+0}')
