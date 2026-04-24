@@ -48,6 +48,15 @@ steps:
 
 
 - bash: |
+    SERIES=$(echo "${{ coalesce(parameters.VARIANT.build.series, 'false') }}" | tr '[:upper:]' '[:lower:]')
+    if [ "$SERIES" = "true" ]; then
+      echo "##vso[task.setvariable variable=OUT_DIR_SUFFIX]release-qnx-64"
+    else
+      echo "##vso[task.setvariable variable=OUT_DIR_SUFFIX]debug-qnx-64"
+    fi
+  displayName: Set output directory suffix based on series flag
+
+- bash: |
     set -exo pipefail
     echo "QNX_SHARED_LICENSE_FILE: $QNX_SHARED_LICENSE_FILE"
     echo "Contents of QNX_SHARED_LICENSE_FILE:"
@@ -80,7 +89,7 @@ steps:
       echo "Removal complete."
 
     elif [ "$SERIES" = "true" ]; then
-      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -b true -s $SW_RELEASE_VERSION
+      $(Build.Repository.LocalPath)/build.sh -P ppj_fvg4 -b true -s $SW_RELEASE_VERSION -t release
 
     else
       VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
@@ -100,7 +109,7 @@ steps:
     set -exo pipefail
     # Search and replace in all compile_commands.json files in the chipcode directory
     container_user=$(whoami)
-    find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
+    find $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/$(OUT_DIR_SUFFIX)/build/boschadpter/packages -name "compile_commands.json" -type f | while read -r file; do
       echo "Processing: $file"
       sed -i "s|.dir/*$(Build.Repository.LocalPath)|###TEMP###|g; s|$(Build.Repository.LocalPath)|AGENT_LOCALPATH|g; s|###TEMP###|.dir$(Build.Repository.LocalPath)|g" "$file"
       sed -i "s|/home/${container_user}|AGENT_CONTAINER_HOME|g" "$file"
@@ -111,7 +120,7 @@ steps:
 - bash: |
     set -exo pipefail
     # Combine all compile_commands.json files into one using the script
-    $(COMPILE_COMMANDS_COMBINE_SCRIPT) '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/build/boschadpter/packages' '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json'
+    $(COMPILE_COMMANDS_COMBINE_SCRIPT) '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/$(OUT_DIR_SUFFIX)/build/boschadpter/packages' '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/compile_commands_combined.json'
   displayName: Combine all compile_commands.json files inside boschadpter into one for archiving
   continueOnError: true
 
@@ -121,7 +130,7 @@ steps:
 
     # Find the oldest datetime folder in log directory, in a build it usually have 2 logs folder, the build log and packing image log.
     # The build log has older timestamp than the packing image log folder, that why we find the oldest one.
-    LOG_BASE_DIR="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/log"
+    LOG_BASE_DIR="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/$(OUT_DIR_SUFFIX)/log"
     BUILD_LOG_DIR=$(find "$LOG_BASE_DIR" -maxdepth 1 -type d -name "[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]" | sort | head -1)
 
     if [ -n "$BUILD_LOG_DIR" ]; then
@@ -151,19 +160,18 @@ steps:
     fi
   displayName: Check if build log file exists
 
-- task: ArchiveFiles@2
+- bash: |
+    set -exo pipefail
+    IMG_SRC="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/$(OUT_DIR_SUFFIX)/target/product/img_packages"
+    IMG_DEST="$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/img_packages.tar.gz"
+    sudo -n tar --warning=no-file-changed -czf "$IMG_DEST" -C "$(dirname "$IMG_SRC")" "$(basename "$IMG_SRC")"
+    sudo -n chown "$(id -u):$(id -g)" "$IMG_DEST"
   displayName: Archive img_packages
-  inputs:
-    rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/img_packages'
-    archiveType: 'tar'
-    tarCompression: 'gz'
-    archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/img_packages.tar.gz'
-    replaceExistingArchive: true
 
 - task: ArchiveFiles@2
   displayName: Archive xmodem_tools
   inputs:
-    rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64/target/product/xmodem_tools'
+    rootFolderOrFile: '$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/$(OUT_DIR_SUFFIX)/target/product/xmodem_tools'
     archiveType: 'tar'
     tarCompression: 'gz'
     archiveFile: '$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/xmodem_tools.tar.gz'
@@ -252,17 +260,33 @@ steps:
     rm -rf "$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}/startup"
   displayName: Remove temporary startup folder
 
-- task: CopyFiles@2
-  displayName: Copy build artifacts
-  inputs:
-    SourceFolder: $(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/debug-qnx-64
-    Contents: |
-      log/**/*
-      build/boschadpter/packages/**/*.json
-      build/boschadpter/packages/**/*.log
-      target/deploy/opt/version
-    TargetFolder: $(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}
-    preserveTimestamp: true
+- bash: |
+    set -exo pipefail
+
+    SOURCE_ROOT="$(Build.Repository.LocalPath)/chipcode/j6b_sdk/out/$(OUT_DIR_SUFFIX)"
+    TARGET_ROOT="$(Build.ArtifactStagingDirectory)/${{ parameters.VARIANT.name }}"
+    AGENT_UID="$(id -u)"
+    AGENT_GID="$(id -g)"
+
+    mkdir -p "$TARGET_ROOT"
+
+    sudo -n mkdir -p "$TARGET_ROOT/log"
+    sudo -n rsync -a "$SOURCE_ROOT/log/" "$TARGET_ROOT/log/"
+    sudo -n mkdir -p "$TARGET_ROOT/build/boschadpter/packages"
+    sudo -n rsync -a \
+      --prune-empty-dirs \
+      --include='*/' \
+      --include='*.json' \
+      --include='*.log' \
+      --exclude='*' \
+      "$SOURCE_ROOT/build/boschadpter/packages/" \
+      "$TARGET_ROOT/build/boschadpter/packages/"
+    sudo -n install -D -m 0644 \
+      "$SOURCE_ROOT/target/deploy/opt/version" \
+      "$TARGET_ROOT/target/deploy/opt/version"
+
+    sudo -n chown -R "$AGENT_UID:$AGENT_GID" "$TARGET_ROOT"
+  displayName: Copy build artifacts with root access
   condition: eq(variables.BUILD_LOG_EXISTS, 'true')
 
 - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts.yml

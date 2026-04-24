@@ -176,10 +176,18 @@ fi
 set_conan_profile() {
     case "$CUSTOMER" in
         "ppj_fvg4")
-            CONAN_PROFILE="ppj_fvg4_neutrino_armv8_qcc122_debug"
+            if [ "$BUILD_TYPE" == "debug" ]; then
+                CONAN_PROFILE="ppj_fvg4_neutrino_armv8_qcc122_debug"
+            else
+                CONAN_PROFILE="ppj_fvg4_neutrino_armv8_qcc122_release"
+            fi
             ;;
         *)
-            CONAN_PROFILE="neutrino_armv8_qcc122_debug"  # default profile
+            if [ "$BUILD_TYPE" == "debug" ]; then
+                CONAN_PROFILE="neutrino_armv8_qcc122_debug"
+            else
+                CONAN_PROFILE="neutrino_armv8_qcc122_release"
+            fi
             echo "Warning: Using default conan profile for customer: $CUSTOMER"
             ;;
     esac

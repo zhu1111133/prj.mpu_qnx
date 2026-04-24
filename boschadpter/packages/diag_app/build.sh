@@ -6,6 +6,34 @@ echo "Build diag_app package..."
 
 TARGET_COMP_DIR="../../system/diag_app/${CUSTOMER_VARIANT}_app/"
 
+diag_run_or_sudo()
+{
+    if "$@"; then
+        return 0
+    fi
+
+    if [ "$(id -u)" -ne 0 ]; then
+        sudo "$@"
+        return $?
+    fi
+
+    return 1
+}
+
+diag_ensure_dir()
+{
+    diag_run_or_sudo mkdir -p "$1"
+}
+
+diag_copy_any()
+{
+    local src="$1"
+    local dst="$2"
+    echo "Copying $src to $dst"
+    # -a preserves mode, ownership, timestamps, links, and directories recursively.
+    diag_run_or_sudo cp -a "$src" "$dst"
+}
+
 
 function setup_env() {
     echo "$HR_TOP_DIR/out/tmp_environment_variables.sh"
@@ -32,8 +60,9 @@ function clean() {
 
 function install_package()
 {
-   mkdir -p ${TARGET_DEPLOY_DIR}/opt/app/diag_app
-   cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/* ${RB_INSTALL_PATH}/opt/
+   diag_ensure_dir "${TARGET_DEPLOY_DIR}/opt/app/diag_app"
+   diag_copy_any "$OUT_DIR/_bin_$VRTEB_ARCH/opt/." "${RB_INSTALL_PATH}/opt/"
+#    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/* ${RB_INSTALL_PATH}/opt/
 }
 
 function build_all() {
