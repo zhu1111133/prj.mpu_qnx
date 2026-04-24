@@ -43,4 +43,3 @@ Diagnostic clear dtc - Customer EOL cleardtc (0x14) Service This service request
 
     The SW shall send NRC 78 (requestCorrectlyReceived-ResponsePending) when the clearing operation is still in progress.
     Limitation : docan request cannot be send parallelly with this clear dtc request.
-    This nrc can be tested in RBS environment only and other nrcs will be added after RBS is available.
