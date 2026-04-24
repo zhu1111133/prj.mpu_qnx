@@ -805,25 +805,29 @@ void DiagProvider::diagInstallationProgressandResultObtainingInd(Message& msg)
                 case DiagGetResultInd::DiagGetResultDef::kInstallSucceed:
                 case DiagGetResultInd::DiagGetResultDef::kUpdateSucceed:
                 case DiagGetResultInd::DiagGetResultDef::kPartitionSyncSucceed:
-                case DiagGetResultInd::DiagGetResultDef::kRevertSucceed:
+                case DiagGetResultInd::DiagGetResultDef::kRevertSucceed: {
                     mappedSts = 0x00;
                     break;
+                }
                 case DiagGetResultInd::DiagGetResultDef::kInstallFailed:
                 case DiagGetResultInd::DiagGetResultDef::kVerifyFailed:
                 case DiagGetResultInd::DiagGetResultDef::kPartitionSyncFailed:
                 case DiagGetResultInd::DiagGetResultDef::kRevertFailed:
-                case DiagGetResultInd::DiagGetResultDef::kOtherFailures:
+                case DiagGetResultInd::DiagGetResultDef::kOtherFailures: {
                     mappedSts = 0x01;
                     break;
+                }
                 case DiagGetResultInd::DiagGetResultDef::kInstalling:
                 case DiagGetResultInd::DiagGetResultDef::kVerifying:
                 case DiagGetResultInd::DiagGetResultDef::kPartitionSyncing:
-                case DiagGetResultInd::DiagGetResultDef::kReverting:
+                case DiagGetResultInd::DiagGetResultDef::kReverting: {
                     mappedSts = 0x02;
                     break;
-                default:
+                }
+                default: {
                     mappedSts = 0x03;
                     break;
+                }
             }
             std::ofstream pf("/tmp/ota_bsw_install_progress", std::ios::trunc);
             if (pf.is_open()) {

@@ -32,6 +32,7 @@ constexpr std::uint8_t kMd5FileTypeMax = kMd5FileTypeRemoteRollbackFullPackage;
 constexpr std::uint8_t kMd5CheckSuccess = 0x00U;
 constexpr std::uint8_t kMd5CheckFailure = 0x01U;
 
+namespace {
 
 std::string BytesToHex(const std::vector<std::uint8_t>& data)
 {
@@ -43,6 +44,8 @@ std::string BytesToHex(const std::vector<std::uint8_t>& data)
     }
     return out.str();
 }
+
+} // anonymous namespace
 
 bool SendRoutineRequestWithPolling(const std::vector<uint8_t>& request_msg,
                                    std::vector<uint8_t>& response_msg,
@@ -187,7 +190,7 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         }
         case RID_MD5_CKECK_0x0210 :
         {
-            std::string g_md5Cache{}; // default empty
+            std::string g_md5Cache{}; // PRQA S 4117 # Variable assigned below; local cache reset per call by design
             const std::vector<std::uint8_t> reqData{requestData.begin(), requestData.end()};
             if (reqData.size() < kMd5CheckReqMinLen)
             {

@@ -2,8 +2,6 @@
 #include "diag_app_ipc.h"
 #include <ara/core/error_code.h>
 #include "ara/diag/diag_uds_nrc_error_domain.h"
-
-#include <ara/diag/diag_uds_nrc_error_domain.h> /*PRQA S 1012 ++*/
 #include <ara/diag/generic_data_identifier.h>   /*PRQA S 1012 ++*/
 #include <iostream>
 #include <cstdint>
@@ -55,6 +53,8 @@ int readJsonIntFlag(const char* filePath, const std::string& key, int defaultVal
                 valStr += c;
             } else if (!valStr.empty()) {
                 break;
+            } else {
+                // No action needed for non-digit when valStr is still empty
             }
         }
         if (!valStr.empty()) {
@@ -95,11 +95,11 @@ void writeJsonIntFlag(const char* filePath, const std::string& key, int value)
         // Key does not exist yet (e.g. RID 0x0208 not called yet). Insert it before the last '}'.
         const auto closeBrace = content.rfind('}');
         if (closeBrace != std::string::npos) {
-            std::string entry = ",\n    \"" + key + "\": " + std::to_string(value);
+            const std::string entry = ",\n    \"" + key + "\": " + std::to_string(value);
             content.insert(closeBrace, entry);
             std::cout << "[INFO] writeJsonIntFlag: key \"" << key << "\" created in " << filePath << std::endl;
         } else {
-            // File is empty or not valid JSON – create minimal JSON
+            // File is empty or not valid JSON -- create minimal JSON
             content = "{\n    \"" + key + "\": " + std::to_string(value) + "\n}\n";
             std::cout << "[INFO] writeJsonIntFlag: created new JSON with key \"" << key << "\" in " << filePath << std::endl;
         }
@@ -366,7 +366,7 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> GwmReadWrit
                 std::thread([](){
                     std::this_thread::sleep_for(std::chrono::seconds(3));
                     std::cout << "[INFO] F1BA: Executing system reboot now" << std::endl;
-                    static_cast<void>(std::system("reboot"));
+                    static_cast<void>(std::system("reboot")); // PRQA S 5031, 5368 # Intentional system reboot after OTA install
                 }).detach();
             }
             break;
