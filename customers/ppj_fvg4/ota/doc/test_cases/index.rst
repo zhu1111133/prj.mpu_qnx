@@ -10,3 +10,12 @@ Complete ppj_fvg4 test cases documentation of the OTA component.
     :caption: Content
 
     ota_ppj_fvg4_review_testcase.rst
+
+2. Software Features
+   
+.. toctree::
+   :hidden:
+   :maxdepth: 2
+   :caption: Software Features
+
+   features_ota.rst
