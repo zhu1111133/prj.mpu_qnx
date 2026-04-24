@@ -1757,6 +1757,10 @@ allow_attach devb_sdmmc_hobotj6x_t {
     /userdata
 	/dev/qtd-system
     /dataset
+    /dev/qtd-/opt
+    /dev/qtd-/usr/hobot
+    /dev/qtd-asw
+    /dev/qtd-dataset
 };
 allow devb_sdmmc_hobotj6x_t self:ability {
     pathspace
