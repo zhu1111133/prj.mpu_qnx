@@ -29,7 +29,7 @@
 #define SMP_USLEEP_10MS		(10000u)/**< sample sleep 10ms*/
 #define SMP_USLEEP_100MS	(100000u)/**< sample sleep 10ms*/
 #define SMP_SLEEP_1S		(1u)/**< sample sleep 1s*/
-#define SMP_CFG_FILE		"ipcfhal_config.json"
+#define SMP_CFG_FILE		"dep/ipcfhal_config.json"
 
 #define pr_raw(fmt, ...)	fprintf(stdout, fmt, ##__VA_ARGS__)
 #define pr_info(fmt, ...)	fprintf(stdout, pr_fmt(fmt), ##__VA_ARGS__)
@@ -757,73 +757,124 @@ void signal_handler(int signum) {
     keep_running = false;
 }
 
+
+std::string readFileIntoString(const std::string& filepath) {
+    std::ifstream fileStream(filepath);
+
+    if (!fileStream.is_open()) {
+        std::cerr << "Hiba: Nem sikerült megnyitni a fájlt: " << filepath << std::endl;
+        return "";
+    }
+    std::stringstream buffer;
+    buffer << fileStream.rdbuf();
+    fileStream.close();
+    return buffer.str();
+}
+
+bool writeStringToFile(const std::string& filepath, const std::string& content, bool append = false) {
+    
+    std::ofstream outputFile;
+
+    if (append) {
+        outputFile.open(filepath, std::ios::out | std::ios::app);
+    } else {
+        outputFile.open(filepath, std::ios::out | std::ios::trunc); // std::ios::trunc a felülíráshoz
+    }
+
+    if (!outputFile.is_open()) {
+        std::cerr << "Hiba: Nem sikerült megnyitni a fájlt írásra: " << filepath << std::endl;
+        return false;
+    }
+
+    outputFile << content;
+
+    if (outputFile.fail()) {
+        std::cerr << "Hiba: Hiba történt a fájlba írás során: " << filepath << std::endl;
+        outputFile.close(); 
+        return false;
+    }
+
+    outputFile.close(); 
+    return true;
+}
+
 // =============================================================================
 // Main function
 int main(int argc, char *argv[])
 {
     char hexStr[2048] = {0};
-
     // Signal handlers registration
     signal(SIGINT, signal_handler);
     signal(SIGTERM, signal_handler);
 
     pr_info("stil_main_service started.\n");
 
-    request = requestBuf + 4; // reserve first 4 bytes for length
-    parse_opts(argc, argv);
+    std::string req = readFileIntoString("/asw/stil_req");
+    std::string res;
+    if(req == "dzsa")
+        res = "fassza\n";
+    else
+        res = "nem fassza\n";
 
-    //set request length in the first 4 bytes of requestBuf
-    memcpy(requestBuf, &requestLen, sizeof(requestLen));
+    writeStringToFile("/asw/stil_res",res);   
 
-    const char* req_buff = DEFAULT_SHM_REQ_BUFFER_NAME;
-    const char* res_buff = DEFAULT_SHM_RES_BUFFER_NAME;
 
-    SharedMemory shm_req(req_buff, DEFAULT_SHM_BUFFER_SIZE);
-    SharedMemory shm_res(res_buff, DEFAULT_SHM_BUFFER_SIZE);
-
-    // open shared memory
-    if (!shm_req.open()) {
-        pr_info("unable to open shm_req!\n");
-        return -1;
-    }
-
-    // write to shared memory
-    if (!shm_req.write(requestBuf, requestLen+4)) {
-        pr_info("unable to write shm_req!\n");
-        shm_req.close();
-        return -1;
-    }
     
-    pr_info("data written to shm_req: %s (%d bytes)\n", binaryToHex(requestBuf, requestLen + 4, hexStr, sizeof(hexStr)), (int)requestLen + 4);
-    pr_info("request: %s (%d)\n", binaryToHex(request, requestLen, hexStr, sizeof(hexStr)), (int)requestLen);
-    // wait for stil_routine to process the request
-    pr_info("waiting for stil_routine to process the request...(press ctrl+c to continue)\n");
-    while (keep_running) 
-    {   
-        sleep(1); // Small delay to prevent busy looping 
-    }
+    // request = requestBuf + 4; // reserve first 4 bytes for length
+    // parse_opts(argc, argv);
 
-    // open shared memory
-    if (!shm_res.open()) {
-        pr_info("unable to open shm_res!\n"); 
-    }
-    else{  
-        // Read data from shared memory 
-        if (shm_res.read(responseBuf, responseLen)) {
-            // get actual response length from the first 4 bytes of responseBuf
-            responseLen = *(uint32_t*)responseBuf;
-            response = responseBuf + 4;
-            pr_info("read data from shm_res successfully: %s (%d bytes))\n", binaryToHex(responseBuf, responseLen + 4, hexStr, sizeof(hexStr)), (int)responseLen + 4);
-            pr_info("response: %s (%d)\n", binaryToHex(response, responseLen, hexStr, sizeof(hexStr)), (int)responseLen);
+    // //set request length in the first 4 bytes of requestBuf
+    // memcpy(requestBuf, &requestLen, sizeof(requestLen));
+
+    // const char* req_buff = DEFAULT_SHM_REQ_BUFFER_NAME;
+    // const char* res_buff = DEFAULT_SHM_RES_BUFFER_NAME;
+
+    // SharedMemory shm_req(req_buff, DEFAULT_SHM_BUFFER_SIZE);
+    // SharedMemory shm_res(res_buff, DEFAULT_SHM_BUFFER_SIZE);
+
+    // // open shared memory
+    // if (!shm_req.open()) {
+    //     pr_info("unable to open shm_req!\n");
+    //     return -1;
+    // }
+
+    // // write to shared memory
+    // if (!shm_req.write(requestBuf, requestLen+4)) {
+    //     pr_info("unable to write shm_req!\n");
+    //     shm_req.close();
+    //     return -1;
+    // }
+    
+    // pr_info("data written to shm_req: %s (%d bytes)\n", binaryToHex(requestBuf, requestLen + 4, hexStr, sizeof(hexStr)), (int)requestLen + 4);
+    // pr_info("request: %s (%d)\n", binaryToHex(request, requestLen, hexStr, sizeof(hexStr)), (int)requestLen);
+    // // wait for stil_routine to process the request
+    // pr_info("waiting for stil_routine to process the request...(press ctrl+c to continue)\n");
+    // while (keep_running) 
+    // {   
+    //     sleep(1); // Small delay to prevent busy looping 
+    // }
+
+    // // open shared memory
+    // if (!shm_res.open()) {
+    //     pr_info("unable to open shm_res!\n"); 
+    // }
+    // else{  
+    //     // Read data from shared memory 
+    //     if (shm_res.read(responseBuf, responseLen)) {
+    //         // get actual response length from the first 4 bytes of responseBuf
+    //         responseLen = *(uint32_t*)responseBuf;
+    //         response = responseBuf + 4;
+    //         pr_info("read data from shm_res successfully: %s (%d bytes))\n", binaryToHex(responseBuf, responseLen + 4, hexStr, sizeof(hexStr)), (int)responseLen + 4);
+    //         pr_info("response: %s (%d)\n", binaryToHex(response, responseLen, hexStr, sizeof(hexStr)), (int)responseLen);
             
-        } else {
-            pr_info("failed to read date from shm_res!\n"); 
-        }
-    }
+    //     } else {
+    //         pr_info("failed to read date from shm_res!\n"); 
+    //     }
+    // }
     
-    // Close and unlink shared memorys
-    shm_req.close();
-    shm_res.close();
+    // // Close and unlink shared memorys
+    // shm_req.close();
+    // shm_res.close();
     
     return 0;
 }

@@ -1,0 +1,49 @@
+/// ==============================================================================
+/// C O P Y R I G H T
+/// ------------------------------------------------------------------------------
+/// Copyright (c) 2026 by Robert Bosch GmbH. All rights reserved.
+///
+/// The reproduction, distribution and utilization of this file as
+/// well as the communication of its contents to others without express
+/// authorization is prohibited. Offenders will be held liable for the
+/// payment of damages. All rights reserved in the event of the grant
+/// of a patent, utility model or design.
+/// ==============================================================================
+
+/// @file		stil_rid02.hpp
+/// @copyright  Robert Bosch GmbH 2026
+/// @author     meg8bp
+/// @version	1.0
+/// @remarks
+
+#include "stil_routine.hpp"
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+#include <unistd.h>
+#include <getopt.h>
+#include <time.h>
+#include <signal.h>
+#include <string.h>
+#include <pthread.h>
+#include "hb_vin_data_info.h"
+#include "hb_vpm_data_info.h"
+#include "hb_vpm_common.h"
+#include "hb_vio_interface.h"
+#include "hb_tool_server.h"
+
+// Services
+class sid02 : public StilService{
+    
+#pragma pack(push, 1)
+    struct sid02_req_t{
+    };
+    struct sid02_res_t{
+        uint32_t cam_good_mask;
+    };
+#pragma pack(pop)
+
+void processing(const StilRequest* req, StilResponse* res) override;
+
+};

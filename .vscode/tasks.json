@@ -8,6 +8,7 @@
             "args": [
                 "chipcode/j6b_sdk/rb/stil/ipcfhal_sample/src/stil_ipcfhal_sample_config.json",
                 "root@10.43.0.28:/tmp/"
+                //"root@10.44.0.28:/tmp/"
             ],
             "presentation": {
                 "reveal": "silent",
@@ -40,8 +41,8 @@
                 "-R",
                 "chipcode/j6b_sdk/rb/stil/routine/src/stil_vpm_config.json",
                 "chipcode/j6b_sdk/rb/stil/routine/src/stil_hb_j6dev_1box_0x8d.json",
-                //"root@10.43.0.28:/tmp/"
-                "root@10.44.0.28:/tmp/"
+                "root@10.43.0.28:/tmp/"
+                //"root@10.44.0.28:/tmp/"
             ],
             "presentation": {
                 "reveal": "silent",
@@ -57,8 +58,8 @@
             "args": [
                 "-r",
                 "chipcode/j6b_sdk/rb/stil/rid02/dep",
-                //"root@10.43.0.28:/tmp/"
-                "root@10.44.0.28:/tmp/"
+                "root@10.43.0.28:/tmp/"
+                //"root@10.44.0.28:/tmp/"
             ],
             "presentation": {
                 "reveal": "silent",

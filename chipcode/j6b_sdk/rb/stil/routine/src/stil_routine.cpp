@@ -128,11 +128,12 @@ void StilRoutine::signalHandler(int signum) {
 
 // Helper functions implementation
 void StilRoutine::printUsage() {
-    pr_info("usage: %s [-R/-r/-L/-l/-v/-h]\n", name.c_str());
+    pr_info("usage: %s [-R/-r/-L/-l/-s/-v/-h]\n", name.c_str());
     pr_info("\t-R\trequest buffer name (default: %s)\n", req_buff_name);
     pr_info("\t-r\tresponse buffer name (default: %s)\n, ", res_buff_name);
     pr_info("\t-L\trequest length\n");
     pr_info("\t-l\tresponse max length\n");
+    pr_info("\t-s\trun service directly with parameters\n");
     pr_info("\t-v\tversion info\n");
     pr_info("\t-h\tthis help\n");
 }
@@ -153,6 +154,7 @@ bool StilRoutine::parseOptions(int32_t argc, char *argv[]) {
         "r:"    // response buffer name
         "L:"    // request length
 		"l:"    // response buffer length
+        "s:"    // run service
         "v"     // version info
 		"h";    // help
     
@@ -192,6 +194,15 @@ bool StilRoutine::parseOptions(int32_t argc, char *argv[]) {
                     pr_info("invalid response buffer length! (%s)\n", optarg);
                     return false;
                 }
+                break;
+
+            case 's':
+                if (sizeof(optarg) < 2 || optarg[0] == '#') {
+                    pr_info("missing or invalid direct service request! (%s)\n", optarg);	
+                    return false;
+                }
+                dir_service_id = std::stoul(&optarg[8]);
+                dir_service_req_pars = (uint8_t*)&optarg[10];
                 break;
 
             case 'v':
@@ -251,12 +262,16 @@ int StilRoutine::run(int argc, char *argv[]) {
     // Parse arguments 
     parseOptions(argc, argv);
 
-    // Init request from shared memory
-    request.init(getShmBuff(req_buff_name, req_buff_size));
-
-    // Init response from shared memory
-    response.init(getShmBuff(res_buff_name, res_buff_size));
-
+    if(dir_service_id == 0x00){
+        // Init request from shared memory
+        request.init(getShmBuff(req_buff_name, req_buff_size));
+        // Init response from shared memory
+        response.init(getShmBuff(res_buff_name, res_buff_size));
+    }
+    else{
+        // ToDo
+    }
+        
     // Init service thread
     pthread_t service_thread;
     struct thread_args args;

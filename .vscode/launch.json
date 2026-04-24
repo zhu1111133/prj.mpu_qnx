@@ -53,6 +53,19 @@
       "stopAtEntry": true,
       "preLaunchTask": "stil_rid02_task",
       "args": ["-l", "128"], // Example argument to pass to the program
+    },
+    {
+      "type": "qnx-gdb",
+      "request": "launch",
+      "name": "camera_sample",
+      "gdb": "gdb",
+      "program": "chipcode/j6b_sdk/test/samples/platform_samples/source/S83_Sample/S83E04_Module/camera_sample/aarch64/le/camera_sample",
+      "remotePath": "camera_sample",
+      "qnxtarget": "default",
+      "upload": true,
+      "stopAtEntry": true,
+      //"preLaunchTask": "stil_rid02_task",
+      "args": ["-v", "/userdata/loop_test/1V_YUV_IDU1080P_TRLOOP_3G_RX4_tunnel/vpm_config.json", "-c", "/userdata/loop_test/1V_YUV_IDU1080P_TRLOOP_3G_RX4_tunnel/hb_j6dev.json", "-t", "b25", "-r", "0"], // Example argument to pass to the program
     }
   ]
 }

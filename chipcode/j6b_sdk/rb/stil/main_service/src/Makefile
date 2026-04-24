@@ -6,7 +6,7 @@ BIN_NAME = stil_main_service
 SRCS = $(wildcard ./*.cpp)
 OBJS = $(addprefix ${OUT_DIR}/, $(patsubst %.cpp, %.o, ${SRCS}))
 OBJECT := ${MODULE_OUT_DIR}/$(BIN_NAME)
-JSON_FILE += ipcfhal_config.json
+JSON_FILE += dep/ipcfhal_config.json
 
 USER_API_VERSION_MAJOR := 1
 USER_API_VERSION_MINOR := 0

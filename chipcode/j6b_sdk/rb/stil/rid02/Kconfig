@@ -1,0 +1,16 @@
+menu "stil-rid02"
+
+config HB_PKG_STIL_RID02
+    depends on HB_COMP_SAMPLE
+#   select HB_PKG_LIBVIO
+#   select HB_PKG_LIBCAM
+#   select HB_PKG_LIBHBPLAYER
+    bool "Build stil rid02"
+    default y
+
+config HB_PKG_STIL_RID02_PATH
+    depends on HB_PKG_STIL_RID02
+    string "Path to stil rid02"
+    default "rb/stil/rid02/"
+
+endmenu
