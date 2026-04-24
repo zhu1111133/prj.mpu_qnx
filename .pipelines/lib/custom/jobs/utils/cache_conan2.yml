@@ -30,15 +30,13 @@ steps:
       # Profile glob hashes included fragments (inc/vrte, inc/ra6_btc, ...).
       # mcubin/**/mcu_bin_versions.json is read by conanfile.py and changes
       # the effective requirements, so it must invalidate the cache.
-      # Namespace bumped to conan2_v2 on purpose to force a cold restore so
-      # that `conan install` actually re-downloads tarballs and populates
       # CONAN_DOWNLOAD_CACHE_DIR for the first `conan2_dl` save. Once the
       # download cache is primed, this namespace is kept as the new baseline.
-      key: 'conan2_v2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(Build.BuildId) | conanfile.py | tools/conan/profiles/** | mcubin/ppj_fvg4/mcu_bin_versions.json | $(CACHE_VERSION)'
+      key: 'conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(Build.BuildId) | conanfile.py | tools/conan/profiles/** | mcubin/ppj_fvg4/mcu_bin_versions.json | $(CACHE_VERSION)'
       restoreKeys: |
-        conan2_v2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)"
-        conan2_v2 | "$(Agent.OS)" | "develop"
-        conan2_v2 | "$(Agent.OS)"
+        conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)"
+        conan2 | "$(Agent.OS)" | "develop"
+        conan2 | "$(Agent.OS)"
       path: $(Pipeline.Workspace)/.conan2
       cacheHitVar: CONAN_CACHE_RESTORED
     condition: eq(variables.USE_CACHE, 'true')
