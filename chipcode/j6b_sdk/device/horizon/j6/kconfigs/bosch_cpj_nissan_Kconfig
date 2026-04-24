@@ -16,6 +16,8 @@ source "../../boschadpter/packages/diag_app/Kconfig"
 
 source "../../boschadpter/packages/ota/Kconfig"
 
+source "../../boschadpter/packages/eth/Kconfig"
+
 endmenu
 
 # Place Non-VRTE based app below
