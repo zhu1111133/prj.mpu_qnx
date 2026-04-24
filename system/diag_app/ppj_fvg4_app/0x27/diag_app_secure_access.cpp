@@ -21,14 +21,14 @@ namespace diag {
 namespace swc1 {
 
 SecurityAccessAppl::SecurityAccessAppl( ara::core::String context )
-   : SecurityAccess(ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl1"))
+   : SecurityAccess{ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_SecaLvl1")},
+     m_OEMSeed{},
+     m_OEMKey{},
+     m_getSeedCalled{0U}
 {
-   m_getSeedCalled = 0U;
 }
 
-SecurityAccessAppl::~SecurityAccessAppl()
-{
-}
+SecurityAccessAppl::~SecurityAccessAppl() = default;
 
 ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ara::core::Span<const std::uint8_t> security_access_data_record,
                                                                               const ara::diag::MetaInfo&          meta_info,
@@ -43,19 +43,18 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
    m_getSeedCalled = 1U;
 
    const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_01;
-   std::vector<uint8_t> request_msg;
+   std::vector<std::uint8_t> request_msg;
    
    request_msg.push_back(SID_SECURITY_ACCESS);
    request_msg.push_back(static_cast<uint8_t>(subfunc_to_request));
 
-   std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-   int result = ipc_request_response(request_msg, response_msg);
-
+   std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+   const diagapp::IpcResult result = diagapp::ipc_request_response(request_msg, response_msg);
    m_OEMSeed = {response_msg[2], response_msg[3]}; 
 
-   ara::core::Span<std::uint8_t> getSeed_output( m_OEMSeed.data(), m_OEMSeed.size() );
-   
-   if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS)
+   const ara::core::Span<std::uint8_t> getSeed_output( m_OEMSeed.data(), m_OEMSeed.size() );
+
+   if (result == diagapp::IpcResult::Ok && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS)
    {
       promise.set_value(getSeed_output);
    } 
@@ -67,6 +66,7 @@ ara::core::Future<ara::core::Span<std::uint8_t>> SecurityAccessAppl::GetSeed( ar
    return promise.get_future();
 }
 
+// PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::core::Span<const std::uint8_t> key,
                                                                         const ara::diag::MetaInfo&          meta_info,
                                                                         ara::diag::CancellationHandler      cancellation_handler )
@@ -85,17 +85,17 @@ ara::core::Future<KeyCompareResultType> SecurityAccessAppl::CompareKey( ara::cor
    {
       // Unlocking the server
       const uint8_t subfunc_to_request = SEC_LEVEL1_SUBFUN_02;
-      std::vector<uint8_t> request_msg;
-      std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
+      std::vector<std::uint8_t> request_msg;
+      std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
 
       request_msg.push_back(SID_SECURITY_ACCESS);
       request_msg.push_back(subfunc_to_request);
       request_msg.push_back(key[0]);
       request_msg.push_back(key[1]);
 
-      int result = ipc_request_response(request_msg, response_msg);
+      const diagapp::IpcResult result = diagapp::ipc_request_response(request_msg, response_msg);
 
-      if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS && response_msg[ARRAY_INDEX_1] == subfunc_to_request)
+      if (result == diagapp::IpcResult::Ok && response_msg[ARRAY_INDEX_0] == POS_RESP_SECURITY_ACCESS && response_msg[ARRAY_INDEX_1] == subfunc_to_request)
       {
          promise.set_value( KeyCompareResultType::kKeyValid );
       } 
