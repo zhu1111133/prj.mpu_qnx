@@ -30,7 +30,6 @@
 # 2) if it is the first time running it may ask you for the password several times
 # 3) one connected you can use "File: Open Folder" to navigate to the desired folder
 
-version: "3.7"  # optional since v1.27.0
 services:
     build-env:
         build:
@@ -97,6 +96,9 @@ services:
             - /run/pcscd/pcscd.comm:/run/pcscd/pcscd.comm
             # mount volumes under /mnt this clarify that the files don't exist in the container
             - .:${HOME}/mnt/ws
+            - /mnt/wslg/.X11-unix:/tmp/.X11-unix/
+            - /mnt/wslg:/mnt/wslg
+            
         working_dir: ${HOME}/mnt/ws
         environment:
             - ARTIFACTORY_TOKEN=${ARTIFACTORY_TOKEN:-}
@@ -107,4 +109,9 @@ services:
             - PASSWORD=${PASSWORD:-}
             - TERM=xterm-256color
             - QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm.de.bosch.com
+            - DISPLAY=${DISPLAY:-:0}
+            - WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-wayland-0}
+            - XDG_RUNTIME_DIR=/mnt/wslg/runtime-dir
+            - PULSE_SERVER=unix:/mnt/wslg/PulseServer
+            - LD_LIBRARY_PATH=/usr/lib/wsl/lib
 
