@@ -98,6 +98,10 @@ jobs:
             ppj_fvg4)
               VARIANT_FOLDER="ppj_fvg4"
               ;;
+            *)
+              echo "❌ Error: Unknown or missing variant name: '${VARIANT_NAME}'. Valid variants are: nissan, msil, isuzu, byd, gwm, chery, jetour, ppj_fvg4"
+              exit 1
+              ;;
           esac
 
           RELATIVE_BUILD_DIR="customers/$VARIANT_FOLDER/.build"
