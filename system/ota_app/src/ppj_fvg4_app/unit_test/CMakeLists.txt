@@ -22,10 +22,11 @@ target_include_directories(ppj_fvg4_app_diagprovider_ut_test
     PUBLIC
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/stub
         ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/DiagProvider/inc
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Common
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_PpjFvg4_OtaClient_Components_DiagProvider_Tests"
+    NAME "ota_app_PpjFvg4_OtaClient_Components_DiagProvider_unittest"
     TEST_SOURCES
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/serviceconditioncheck_unittest.cpp
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/DiagProvider/src/diaghandlerbase_unittest.cpp
@@ -53,7 +54,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_DiagProvider_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_DiagProvider_unittest)
 
 add_library(ppj_fvg4_app_bootchainprovider_ut_test STATIC
     ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Components/BootChainProvider/src/bootchainprovider.cpp
@@ -64,7 +65,7 @@ target_include_directories(ppj_fvg4_app_bootchainprovider_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_PpjFvg4_OtaClient_Components_BootChainProvider_Tests"
+    NAME "ota_app_PpjFvg4_OtaClient_Components_BootChainProvider_unittest"
     TEST_SOURCES
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/BootChainProvider/src/bootchainprovider_unittest.cpp
     SOURCES_UNDER_TEST
@@ -74,7 +75,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_BootChainProvider_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_BootChainProvider_unittest)
 
 # --- FunctionManager (all files now in SOURCES_UNDER_TEST with COCO annotations for dead code) ---
 
@@ -108,7 +109,7 @@ target_include_directories(ppj_fvg4_app_functionmanager_ut_test
 target_compile_definitions(ppj_fvg4_app_functionmanager_ut_test PUBLIC UNIT_TEST)
 
 add_gtest_rabbit(
-    NAME "ota_app_PpjFvg4_OtaClient_Components_FunctionManager_Tests"
+    NAME "ota_app_PpjFvg4_OtaClient_Components_FunctionManager_unittest"
     TEST_SOURCES
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/FunctionManager/src/statemachine_unittest.cpp
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/FunctionManager/src/functionbase_unittest.cpp
@@ -147,7 +148,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_FunctionManager_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_FunctionManager_unittest)
 
 # --- StmRequester ---
 
@@ -160,7 +161,7 @@ target_include_directories(ppj_fvg4_app_stmrequester_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_PpjFvg4_OtaClient_Components_StmRequester_Tests"
+    NAME "ota_app_PpjFvg4_OtaClient_Components_StmRequester_unittest"
     TEST_SOURCES
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/StmRequester/src/stmrequester_unittest.cpp
     SOURCES_UNDER_TEST
@@ -170,7 +171,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_StmRequester_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_StmRequester_unittest)
 
 # --- SecRequester ---
 
@@ -183,7 +184,7 @@ target_include_directories(ppj_fvg4_app_secrequester_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_PpjFvg4_OtaClient_Components_SecRequester_Tests"
+    NAME "ota_app_PpjFvg4_OtaClient_Components_SecRequester_unittest"
     TEST_SOURCES
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/SecRequester/src/SecRequester_unittest.cpp
     SOURCES_UNDER_TEST
@@ -194,7 +195,7 @@ add_gtest_rabbit(
         z
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_SecRequester_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_SecRequester_unittest)
 
 # --- SecRequester Security (decrypt + signatureverify) ---
 
@@ -208,7 +209,7 @@ target_include_directories(ppj_fvg4_app_security_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_PpjFvg4_OtaClient_Components_SecRequester_Security_Tests"
+    NAME "ota_app_PpjFvg4_OtaClient_Components_SecRequester_Security_unittest"
     TEST_SOURCES
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/SecRequester/src/security_decrypt_unittest.cpp
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/SecRequester/src/security_verify_unittest.cpp
@@ -221,7 +222,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_SecRequester_Security_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_SecRequester_Security_unittest)
 
 # --- McuCanFlash ---
 add_library(ppj_fvg4_app_mcucanflash_ut_test STATIC
@@ -230,10 +231,11 @@ add_library(ppj_fvg4_app_mcucanflash_ut_test STATIC
 target_include_directories(ppj_fvg4_app_mcucanflash_ut_test
     PUBLIC
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/McuCanFlash/src/stub
+        ${PPJ_FVG4_APP_SRC_ROOT}/otaclient/Common
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_PpjFvg4_OtaClient_Components_McuCanFlash_Tests"
+    NAME "ota_app_PpjFvg4_OtaClient_Components_McuCanFlash_unittest"
     TEST_SOURCES
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/McuCanFlash/src/McuCanFlash_unittest.cpp
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/McuCanFlash/src/ipc_stubs.cpp
@@ -244,7 +246,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_McuCanFlash_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_McuCanFlash_unittest)
 
 # --- UcmmRequester ---
 
@@ -257,7 +259,7 @@ target_include_directories(ppj_fvg4_app_ucmmrequester_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_PpjFvg4_OtaClient_Components_UcmmRequester_Tests"
+    NAME "ota_app_PpjFvg4_OtaClient_Components_UcmmRequester_unittest"
     TEST_SOURCES
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/UcmmRequester/src/ucmmrequester_unittest.cpp
     SOURCES_UNDER_TEST
@@ -267,7 +269,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_UcmmRequester_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_UcmmRequester_unittest)
 
 # --- VdaRequester ---
 
@@ -280,7 +282,7 @@ target_include_directories(ppj_fvg4_app_vdarequester_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_PpjFvg4_OtaClient_Components_VdaRequester_Tests"
+    NAME "ota_app_PpjFvg4_OtaClient_Components_VdaRequester_unittest"
     TEST_SOURCES
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/VdaRequester/src/vdarequester_unittest.cpp
     SOURCES_UNDER_TEST
@@ -290,7 +292,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_VdaRequester_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_VdaRequester_unittest)
 
 # --- VehicleDataRequester ---
 
@@ -303,7 +305,7 @@ target_include_directories(ppj_fvg4_app_vehicledatarequester_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_PpjFvg4_OtaClient_Components_VehicleDataRequester_Tests"
+    NAME "ota_app_PpjFvg4_OtaClient_Components_VehicleDataRequester_unittest"
     TEST_SOURCES
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/VehicleDataRequester/src/vehicledatarequester_unittest.cpp
     SOURCES_UNDER_TEST
@@ -313,7 +315,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_VehicleDataRequester_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_VehicleDataRequester_unittest)
 
 # --- VsmRequester ---
 
@@ -326,7 +328,7 @@ target_include_directories(ppj_fvg4_app_vsmrequester_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_PpjFvg4_OtaClient_Components_VsmRequester_Tests"
+    NAME "ota_app_PpjFvg4_OtaClient_Components_VsmRequester_unittest"
     TEST_SOURCES
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Components/VsmRequester/src/vsmrequester_unittest.cpp
     SOURCES_UNDER_TEST
@@ -336,7 +338,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_VsmRequester_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Components_VsmRequester_unittest)
 
 # --- Executable / ComponentsManager ---
 
@@ -350,7 +352,7 @@ target_include_directories(ppj_fvg4_app_componentsmanager_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_PpjFvg4_OtaClient_Executable_ComponentsManager_Tests"
+    NAME "ota_app_PpjFvg4_OtaClient_Executable_ComponentsManager_unittest"
     TEST_SOURCES
         ${PPJ_FVG4_APP_UT_ROOT}/otaclient/Executable/src/componentsmanager_unittest.cpp
     SOURCES_UNDER_TEST
@@ -360,4 +362,4 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Executable_ComponentsManager_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_PpjFvg4_OtaClient_Executable_ComponentsManager_unittest)

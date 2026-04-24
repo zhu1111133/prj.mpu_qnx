@@ -52,8 +52,6 @@ public:
     /// Virtual destructor
     ~DiagDeleteHandler() override = default;
 
-    void slaveFileTransferDeleteRes(Message& msg);
-
     Future<bosch::bsw::otaclient::UDS_38_RequestingtoTransferFileAck> transferFile(UDS_38_RequestingtoTransferFile& transferFile) override;
     Future<bosch::bsw::otaclient::UDS_34_RequestingtoDownloadAck> transferReq(UDS_34_RequestingtoDownload& transferReq) override;
     Future<bosch::bsw::otaclient::UDS_36_TransmittingDataAck> transferData(UDS_36_TransmittingData& transmittingData) override;
@@ -61,13 +59,9 @@ public:
 
 private:
     Bool isInWhilteList(const Vector<String>& whiltelist, const String& filePath);
-    Vector<String> m_pathSlaveWhileList{
-        "/tmp/slave_",
-        "/log/SLAVE_"};
     Vector<String> m_pathMasterWhileList{
-        "/tmp/cam_",
-        "/tmp/master_",
-        "/log/MASTER_"};
+        "/ota/bsw/update.zip",
+        "/ota/bsw/update_enc_signed.zip"};
 
 private:
     std::shared_ptr<DiagProvider> m_providerPtr;

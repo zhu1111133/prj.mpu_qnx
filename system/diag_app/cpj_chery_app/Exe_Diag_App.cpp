@@ -964,7 +964,7 @@ void diagapp::HandleIPCRequestPerEachcycle(void)
     }
 }
 
-#ifndef DV_TEST
+
 // PRQA S 4038 ++
 int main(int argc, char **argv)
 {
@@ -1057,4 +1057,3 @@ int main(int argc, char **argv)
     return EXIT_SUCCESS;
 }
 // PRQA S 4038 --
-#endif

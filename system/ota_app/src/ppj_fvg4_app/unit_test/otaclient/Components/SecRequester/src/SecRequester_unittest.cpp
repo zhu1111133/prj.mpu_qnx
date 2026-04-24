@@ -42,6 +42,8 @@ protected:
         event = std::make_shared<Event>();
         requester = std::make_unique<SecRequester>(*paraRef, event);
         g_stub_dummy_security_container = false;
+        StubResetSignatureVerifyCalled();
+        StubResetDecryptCalled();
     }
 
     void TearDown() override
@@ -70,6 +72,28 @@ protected:
         for (std::size_t i = 0; i < kHashSize; ++i) {
             header[kHashOffset + i] = static_cast<uint8_t>(0x20 + i);
         }
+        uLong crc = crc32(0L, Z_NULL, 0);
+        crc = crc32(crc, header.data(), static_cast<uInt>(kHeaderSize - kCrcSize));
+        header[kHeaderSize - 4] = static_cast<uint8_t>((crc >> 24) & 0xFF);
+        header[kHeaderSize - 3] = static_cast<uint8_t>((crc >> 16) & 0xFF);
+        header[kHeaderSize - 2] = static_cast<uint8_t>((crc >> 8) & 0xFF);
+        header[kHeaderSize - 1] = static_cast<uint8_t>(crc & 0xFF);
+        return header;
+    }
+
+    std::vector<uint8_t> createDummyHeader()
+    {
+        auto header = createValidHeader();
+        const std::array<uint8_t, kIvSize> dummyIv{
+            0x11, 0x22, 0x33, 0x44,
+            0x55, 0x66, 0x77, 0x88,
+            0x99, 0xAA, 0xBB, 0xCC,
+            0xDD, 0xEE, 0xFF, 0x11};
+
+        for (std::size_t index = 0; index < dummyIv.size(); ++index) {
+            header[kIvOffset + index] = dummyIv[index];
+        }
+
         uLong crc = crc32(0L, Z_NULL, 0);
         crc = crc32(crc, header.data(), static_cast<uInt>(kHeaderSize - kCrcSize));
         header[kHeaderSize - 4] = static_cast<uint8_t>((crc >> 24) & 0xFF);
@@ -443,7 +467,7 @@ TEST_F(SecRequesterTest, SecureVerification_DummyPath_Success)
 {
     g_stub_dummy_security_container = true;
 
-    writeFile(ota_paths::SECURE_CONTAINER_PATH, makeContainer(createValidHeader(), 500));
+    writeFile(ota_paths::SECURE_CONTAINER_PATH, makeContainer(createDummyHeader(), 500));
     tmpFiles_.push_back(ota_paths::SECURE_CONTAINER_PATH);
     tmpFiles_.push_back(ota_paths::SECURE_HEADER_PATH);
     tmpFiles_.push_back(ota_paths::SECURE_ENCRYPT_CONTAINER_PATH);
@@ -461,7 +485,7 @@ TEST_F(SecRequesterTest, SecureVerification_DummyPath_DummyProcessingFails)
 {
     g_stub_dummy_security_container = true;
 
-    auto hdr = createValidHeader();
+    auto hdr = createDummyHeader();
     writeFile(ota_paths::SECURE_CONTAINER_PATH, makeContainer(hdr, 500));
     tmpFiles_.push_back(ota_paths::SECURE_CONTAINER_PATH);
     tmpFiles_.push_back(ota_paths::SECURE_HEADER_PATH);
@@ -475,6 +499,24 @@ TEST_F(SecRequesterTest, SecureVerification_DummyPath_DummyProcessingFails)
 
     Message msg;
     requester->SecureVerification(msg);
+}
+
+TEST_F(SecRequesterTest, SecureVerification_NonDummyPath_Success)
+{
+    g_stub_dummy_security_container = false;
+
+    writeFile(ota_paths::SECURE_CONTAINER_PATH, makeContainer(createValidHeader(), 500));
+    tmpFiles_.push_back(ota_paths::SECURE_CONTAINER_PATH);
+    tmpFiles_.push_back(ota_paths::SECURE_HEADER_PATH);
+    tmpFiles_.push_back(ota_paths::SECURE_ENCRYPT_CONTAINER_PATH);
+    tmpFiles_.push_back(ota_paths::SECURE_DECRYPT_CONTAINER_PATH);
+    tmpFiles_.push_back(ota_paths::SECURE_ECDSA_PATH);
+
+    Message msg;
+    requester->SecureVerification(msg);
+
+    EXPECT_TRUE(StubWasSignatureVerifyCalled());
+    EXPECT_TRUE(StubWasDecryptCalled());
 }
 
 }  // namespace

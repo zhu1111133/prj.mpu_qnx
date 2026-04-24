@@ -530,12 +530,12 @@ if [[ "$SEC_TYPE" == "true" ]]; then
     
     if [[ "$OTAPKG_TYPE" == "full_signed" ]] || [[ "$OTAPKG_TYPE" == "sys_signed" ]]; then
         echo "create Bosch Secure OTA Inc Container based on signed plaintext package, since the OTAPKG_TYPE is $OTAPKG_TYPE"
-        echo "Step 16: Run command: python3 mk_bosch_secure_ota_container.py -d [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc] -w [$WRAPPER_DIR_ABSOLUTE_PATH] -p [$PROJECT]"
+        echo "Step 16: Run command: python3 mk_bosch_secure_ota_container.py -D [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc] -W [$WRAPPER_DIR_ABSOLUTE_PATH] -P [$PROJECT]"
         if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py" ]; then
             echo "Error: mk_bosch_secure_ota_container.py not found!"
             exit 1
         fi
-        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py -d $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc -w $WRAPPER_DIR_ABSOLUTE_PATH -p $PROJECT
+        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py -D $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc -W $WRAPPER_DIR_ABSOLUTE_PATH -P $PROJECT
         if [ $? -ne 0 ]; then
             echo "Error: mk_bosch_secure_ota_container.py run failed!"
             exit 1
@@ -545,12 +545,12 @@ if [[ "$SEC_TYPE" == "true" ]]; then
         echo "Secure container file copied from $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/signed_inc to $WORK_OTA_BOSCH_CONTAINER_DIR/sec"
     else
         echo "create Bosch Secure OTA Inc Container based on unsigned plaintext package, since the OTAPKG_TYPE is $OTAPKG_TYPE"
-        echo "Step 16: Run command: python3 mk_bosch_secure_ota_container.py -d [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc] -w [$WRAPPER_DIR_ABSOLUTE_PATH] -p [$PROJECT]"
+        echo "Step 16: Run command: python3 mk_bosch_secure_ota_container.py -D [$WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc] -W [$WRAPPER_DIR_ABSOLUTE_PATH] -P [$PROJECT]"
         if [ ! -f "$WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py" ]; then
             echo "Error: mk_bosch_secure_ota_container.py not found!"
             exit 1
         fi
-        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py -d $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc -w $WRAPPER_DIR_ABSOLUTE_PATH -p $PROJECT
+        python3 $WORK_OTA_BOSCH_PACK_TOOL_DIR/mk_bosch_secure_ota_container.py -D $WORK_OTA_BOSCH_PLAINTEXT_PKG_DIR/unsigned_inc -W $WRAPPER_DIR_ABSOLUTE_PATH -P $PROJECT
         if [ $? -ne 0 ]; then
             echo "Error: mk_bosch_secure_ota_container.py run failed!"
             exit 1
