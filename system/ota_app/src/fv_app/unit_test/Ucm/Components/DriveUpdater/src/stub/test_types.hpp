@@ -8,6 +8,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <mutex>
 #include <sstream>
 #include <string>
 #include <sys/stat.h>
@@ -96,6 +97,7 @@ public:
 
     void sendEvent(SeqId seqId, EventId eventId, std::unique_ptr<Message> message)
     {
+        std::lock_guard<std::mutex> lock(m_mutex);
         sentEvents.push_back(SentEvent{seqId, eventId, std::move(message)});
     }
 
@@ -105,6 +107,7 @@ public:
     }
 
     std::vector<SentEvent> sentEvents;
+    std::mutex m_mutex;
 };
 
 }  // namespace com

@@ -1,0 +1,157 @@
+name: PR Unit Test Check
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  check-unit-tests:
+    runs-on: cx-mpc4
+
+    env:
+      API_URL: https://github.boschdevcloud.com/api/v3
+
+    steps:
+
+      # 🔹 Step 1: Fetch PR files
+      - name: Fetch PR changed files
+        id: fetch_files
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+
+          RESPONSE=$(curl -s -w "\nHTTP_STATUS:%{http_code}" \
+            -H "Authorization: token $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$API_URL/repos/$REPO/pulls/$PR_NUMBER/files?per_page=100")
+
+          BODY=$(echo "$RESPONSE" | sed '$d')
+          STATUS=$(echo "$RESPONSE" | tail -n1 | cut -d: -f2)
+
+          echo "HTTP Status: $STATUS"
+
+          if [ "$STATUS" != "200" ]; then
+            echo "$BODY"
+            exit 1
+          fi
+
+          echo "$BODY" > files.json
+
+      # 🔹 Step 2: Extract C/C++ files
+      - name: Extract C/C++ files
+        id: filter_files
+        run: |
+          set -euo pipefail
+
+          C_FILES=$(jq -r '.[] | select(.filename | test("\\.(c|cpp)$")) | .filename' files.json)
+
+          echo "files<<EOF" >> $GITHUB_OUTPUT
+          echo "$C_FILES" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+      # 🔹 Step 3: Evaluate test coverage
+      - name: Evaluate unit test coverage
+        id: evaluate
+        run: |
+          set -euo pipefail
+
+          FILES="${{ steps.filter_files.outputs.files }}"
+
+          if [ -z "$FILES" ]; then
+            echo "comment_body=No C/C++ files changed." >> $GITHUB_OUTPUT
+            exit 0
+          fi
+
+          STATUS_MSG=""
+
+          while IFS= read -r file; do
+            test_file="${file%.*}_test.cpp"
+
+            if jq -e --arg tf "$test_file" '.[] | select(.filename == $tf)' files.json > /dev/null; then
+              STATUS_MSG="${STATUS_MSG}✅ Test exists for: $file\n"
+            else
+              STATUS_MSG="${STATUS_MSG}❌ Missing test for: $file\n"
+            fi
+          done <<< "$FILES"
+
+          echo "comment_body<<EOF" >> $GITHUB_OUTPUT
+          echo -e "$STATUS_MSG" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+      # 🔹 Step 4: Fetch existing comment
+      - name: Fetch existing PR comment
+        id: fetch_comment
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+
+          COMMENTS=$(curl -s \
+            -H "Authorization: token $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            "$API_URL/repos/$REPO/issues/$PR_NUMBER/comments?per_page=100")
+
+          echo "$COMMENTS" > comments.json
+
+          COMMENT_ID=$(jq -r \
+            '.[] | select(.body | startswith("<!-- UNIT_TEST_CHECK_COMMENT -->")) | .id' \
+            comments.json | head -n 1)
+
+          echo "comment_id=$COMMENT_ID" >> $GITHUB_OUTPUT
+
+      # 🔹 Step 5: Build comment (NO checkbox)
+      - name: Build comment
+        id: build_comment
+        run: |
+          set -euo pipefail
+
+          MARKER="<!-- UNIT_TEST_CHECK_COMMENT -->"
+
+          FINAL=$(printf "%s\n### C/C++ Unit Test Status\n\n%s" \
+            "$MARKER" \
+            "${{ steps.evaluate.outputs.comment_body }}")
+
+          echo "final<<EOF" >> $GITHUB_OUTPUT
+          echo "$FINAL" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+
+      # 🔹 Step 6: Upsert comment
+      - name: Upsert PR comment
+        if: steps.evaluate.outputs.comment_body != ''
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set -euo pipefail
+
+          COMMENT_ID="${{ steps.fetch_comment.outputs.comment_id }}"
+          BODY="${{ steps.build_comment.outputs.final }}"
+
+          if [ -n "$COMMENT_ID" ] && [ "$COMMENT_ID" != "null" ]; then
+            echo "Updating comment..."
+
+            curl -s -X PATCH \
+              -H "Authorization: token $TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "$API_URL/repos/$REPO/issues/comments/$COMMENT_ID" \
+              -d "$(jq -nc --arg body "$BODY" '{body: $body}')"
+          else
+            echo "Creating comment..."
+
+            curl -s -X POST \
+              -H "Authorization: token $TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              "$API_URL/repos/$REPO/issues/$PR_NUMBER/comments" \
+              -d "$(jq -nc --arg body "$BODY" '{body: $body}')"
+          fi

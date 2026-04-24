@@ -292,6 +292,7 @@ UDS_34_RequestingtoDownloadAck DiagProvider::handlerDiagRequestingtoDownload(con
 
     if (udsdownloadreq.deserialzeMsg(payload)) {
         Log_Debug(m_paraRef.log) << toString(udsdownloadreq);
+        m_TransferRequest = TransferRequest::kService34;
         m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
         if (m_diagHandler) {
             uDS_34_RequestingtoTransferFileAck = m_diagHandler->transferReq(udsdownloadreq).get(); /*PRQA S 0469 ++*/
@@ -321,7 +322,8 @@ UDS_38_RequestingtoTransferFileAck DiagProvider::handlerDiagRequestingtoTransfer
 
     if (udstransfile.deserialzeMsg(payload)) {
         Log_Debug(m_paraRef.log) << toString(udstransfile);
-        
+        m_TransferRequest = TransferRequest::kService38;
+
         switch (static_cast<WorkMode>(udstransfile.workmode)) {
         case WorkMode::AddFile: {
             m_diagHandler = std::make_shared<DiagDownloadHandler>(m_paraRef, this->shared_from_this());
@@ -774,10 +776,20 @@ Future<DID_F0A1_ResumeFlagAndAddressReadAck> DiagProvider::diagF0A1Read()
         // Get total compressed file size from persistence (set by service 38 at download start)
         const UInt64 compressedFileSize = OtaPersistence::getFileDownloadedSize(m_paraRef.persistence, static_cast<UInt64>(0));
 
-        ack.memoryAddressOrFileInfo = filePosition;
+        // infoField depends on which download service was last used:
+        // - service 38: fixed ASCII "TECU.bin" (8 bytes, byte0='T')
+        // - service 34: memoryAddress from the $34 request
+        if (m_TransferRequest == TransferRequest::kService38) {
+            ack.memoryAddressOrFileInfo = F0A1_TECU_BIN_VAL;
+        }
+        else {
+            ack.memoryAddressOrFileInfo = filePosition;
+        }
         ack.remainedSize = (compressedFileSize > filePosition) ? (compressedFileSize - filePosition) : 0;
 
-        Log_Info(m_paraRef.log) << "F0A1: resumeFlag=1, filePosition=" << filePosition
+        Log_Info(m_paraRef.log) << "F0A1: resumeFlag=1, source=" << static_cast<UInt32>(m_TransferRequest)
+                                << ", memoryAddressOrFileInfo=0x" << std::hex << ack.memoryAddressOrFileInfo << std::dec
+                                << ", filePosition=" << filePosition
                                 << ", compressedFileSize=" << compressedFileSize
                                 << ", remainedSize=" << ack.remainedSize;
     }
@@ -1167,23 +1179,8 @@ Future<RID_C000_StartAck> DiagProvider::diag_RID_C000_Start(const Vector<UInt8>&
 void DiagProvider::diag_RID_C000_Res(const Message& msg)
 {
     STUB;
-    // initialize status and progress of installing
-    m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
-    m_installProgress = 0;
-    const RID_C000_StartAck m_RID_C000_StartAck{RID_C000_StartAck::IndicatesType::Successful};
-    auto pr = safeMapAt(msg.getSeqId());
-    auto* p = &ara::core::get<ara::core::Promise<RID_C000_StartAck, ara::core::ErrorCode>>(pr);  
 
-    if (nullptr != p) {
-        p->set_value(m_RID_C000_StartAck);
-        safeMapErase(msg.getSeqId());
-        //in the res handling function trigger the ECU enter update mode
-        m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
-        Log_Info(m_paraRef.log) << "$C000 send StmEnterUpdateModeReq to FM";
-    }
-    else {
-        Log_Error(m_paraRef.log) << "This error will block the Response";
-    }
+    // all done in diag_RID_C000_Start
 }
 
 Future<RID_C001_StartAck> DiagProvider::diag_RID_C001_Start(const Vector<UInt8>& payload)
@@ -1269,23 +1266,8 @@ Future<RID_C002_StartAck> DiagProvider::diag_RID_C002_Start(const Vector<UInt8>&
 void DiagProvider::diag_RID_C002_Res(const Message& msg)
 {
     STUB;
-    // initialize status and progress of installing
-    m_installStatus = DiagGetResultInd::DiagGetResultDef::kInstalling;
-    m_installProgress = 0;
-    const RID_C001_StartAck m_RID_C001_StartAck{RID_C001_StartAck::IndicatesType::Successful};
-    auto pr = safeMapAt(msg.getSeqId());
-    auto* p = &ara::core::get<ara::core::Promise<RID_C001_StartAck, ara::core::ErrorCode>>(pr);  
 
-    if (nullptr != p) {
-        p->set_value(m_RID_C001_StartAck);
-        safeMapErase(msg.getSeqId());
-        //in the res handling function trigger the ECU enter update mode
-        m_event.sendEvent(EventId::EventFunctionManager, std::make_unique<StmEnterUpdateModeReq>());
-        Log_Info(m_paraRef.log) << "$C001 send StmEnterUpdateModeReq to FM";
-    }
-    else {
-        Log_Error(m_paraRef.log) << "This error will block the Response";
-    }
+    // all done in diag_RID_C002_Start
 }
 
 Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(const Vector<UInt8>& payload)
@@ -1834,15 +1816,7 @@ Bool DiagProvider::safeMapMove(SeqId fromSeqId, SeqId toSeqId)
 
 UInt8 DiagProvider::getInstallProgress() const
 {
-    auto currentStatus = m_DiagProviderFOTAStatus;
-    if (currentStatus != DiagFOTAStatus::DiagFOTAStatusDef::kCopyingInProgress)
-    {
-        return 0;
-    }
-    else
-    {
-        return m_installProgress;
-    }
+    return m_installProgress;
 }
 
 void DiagProvider::kDiagUpgradeStartCallback(const Message& msg)
