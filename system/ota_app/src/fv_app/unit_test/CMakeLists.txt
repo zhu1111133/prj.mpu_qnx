@@ -22,7 +22,7 @@ target_include_directories(fv_app_driveupdater_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_FvApp_Ucm_Components_DriveUpdater_Tests"
+    NAME "ota_app_FvApp_Ucm_Components_DriveUpdater_unittest"
     TEST_SOURCES
         ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/api_drive_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/DriveUpdater/src/driveupdate_test_stubs.cpp
@@ -39,7 +39,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_DriveUpdater_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_DriveUpdater_unittest)
 
 add_library(fv_app_pkgfunctionmanager_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/functionbase.cpp
@@ -64,7 +64,7 @@ target_include_directories(fv_app_pkgfunctionmanager_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_FvApp_Ucm_Components_PkgFunctionManager_Tests"
+    NAME "ota_app_FvApp_Ucm_Components_PkgFunctionManager_unittest"
     TEST_SOURCES
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/pkgfunctionmanager_test_pkgmgr_stub.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/functionbase_unittest.cpp
@@ -100,7 +100,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_PkgFunctionManager_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_PkgFunctionManager_unittest)
 
 add_library(fv_app_pkgmgr_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucm/Components/PkgFunctionManager/src/pkgmgr.cpp
@@ -113,7 +113,7 @@ target_include_directories(fv_app_pkgmgr_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_FvApp_Ucm_Components_PkgMgr_Tests"
+    NAME "ota_app_FvApp_Ucm_Components_PkgMgr_unittest"
     TEST_SOURCES
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/pkgmgr_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/datamgr_unittest.cpp
@@ -125,7 +125,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_PkgMgr_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_PkgMgr_unittest)
 
 add_library(fv_app_executable_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucm/Executable/src/componentsmanager.cpp
@@ -137,7 +137,7 @@ target_include_directories(fv_app_executable_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_FvApp_Ucm_Executable_Tests"
+    NAME "ota_app_FvApp_Ucm_Executable_unittest"
     TEST_SOURCES
         ${FV_APP_TEST_ROOT}/Ucm/Executable/src/componentsmanager_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucm/Executable/src/Exe_PkgManager_unittest.cpp
@@ -150,7 +150,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Executable_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Executable_unittest)
 
 add_library(fv_app_ucmprovider_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucm/Components/UcmProvider/src/ucmprovider.cpp
@@ -164,7 +164,7 @@ target_include_directories(fv_app_ucmprovider_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_FvApp_Ucm_Components_UcmProvider_Tests"
+    NAME "ota_app_FvApp_Ucm_Components_UcmProvider_unittest"
     TEST_SOURCES
         ${FV_APP_TEST_ROOT}/Ucm/Components/UcmProvider/src/ucmprovider_unittest.cpp
     SOURCES_UNDER_TEST
@@ -174,7 +174,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_UcmProvider_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucm_Components_UcmProvider_unittest)
 
 add_library(fv_app_ucmmprovider_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmmProvider/src/ucmmprovider.cpp
@@ -187,7 +187,7 @@ target_include_directories(fv_app_ucmmprovider_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_FvApp_Ucmm_Components_UcmmProvider_Tests"
+    NAME "ota_app_FvApp_Ucmm_Components_UcmmProvider_unittest"
     TEST_SOURCES
         ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmmProvider/src/ucmmprovider_unittest.cpp
     SOURCES_UNDER_TEST
@@ -197,7 +197,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_UcmmProvider_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_UcmmProvider_unittest)
 
 add_library(fv_app_ucmRequester_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/UcmRequester/src/proxymanager.cpp
@@ -212,7 +212,7 @@ target_include_directories(fv_app_ucmRequester_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_FvApp_Ucmm_Components_UcmRequester_Tests"
+    NAME "ota_app_FvApp_Ucmm_Components_UcmRequester_unittest"
     TEST_SOURCES
         ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmRequester/src/proxymanager_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/UcmRequester/src/ucmrequester_unittest.cpp
@@ -227,7 +227,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_UcmRequester_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_UcmRequester_unittest)
 
 add_library(fv_app_vdaprovider_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VdaProvider/src/vdaprovider.cpp
@@ -240,7 +240,7 @@ target_include_directories(fv_app_vdaprovider_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_FvApp_Ucmm_Components_VdaProvider_Tests"
+    NAME "ota_app_FvApp_Ucmm_Components_VdaProvider_unittest"
     TEST_SOURCES
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VdaProvider/src/vdaprovider_unittest.cpp
     SOURCES_UNDER_TEST
@@ -250,7 +250,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VdaProvider_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VdaProvider_unittest)
 
 add_library(fv_app_vsmprovider_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VsmProvider/src/vsmprovider.cpp
@@ -263,7 +263,7 @@ target_include_directories(fv_app_vsmprovider_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_FvApp_Ucmm_Components_VsmProvider_Tests"
+    NAME "ota_app_FvApp_Ucmm_Components_VsmProvider_unittest"
     TEST_SOURCES
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VsmProvider/src/vsmprovider_unittest.cpp
     SOURCES_UNDER_TEST
@@ -273,7 +273,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VsmProvider_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VsmProvider_unittest)
 
 
 add_library(fv_app_vpkgfunctionmanager_ut_test STATIC
@@ -303,7 +303,7 @@ target_include_directories(fv_app_vpkgfunctionmanager_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Tests"
+    NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_unittest"
     TEST_SOURCES
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager_stubs.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionbase_unittest.cpp
@@ -348,7 +348,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_unittest)
 
 add_library(fv_app_vpkgfunctionmanager_mgr_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/pkgmgr.cpp
@@ -363,7 +363,7 @@ target_include_directories(fv_app_vpkgfunctionmanager_mgr_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Manager_Tests"
+    NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Manager_unittest"
     TEST_SOURCES
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/pkgmgr_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/stepmgr_unittest.cpp
@@ -377,7 +377,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Manager_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Manager_unittest)
 
 add_library(fv_app_vpkgfunctionmanager_fm_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager.cpp
@@ -389,7 +389,7 @@ target_include_directories(fv_app_vpkgfunctionmanager_fm_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_FuncMgr_Tests"
+    NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_FuncMgr_unittest"
     TEST_SOURCES
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager_unittest.cpp
     SOURCES_UNDER_TEST
@@ -400,7 +400,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_FuncMgr_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_FuncMgr_unittest)
 
 add_library(fv_app_ucmm_executable_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucmm/Executable/src/componentsmanager.cpp
@@ -413,7 +413,7 @@ target_include_directories(fv_app_ucmm_executable_ut_test
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_FvApp_Ucmm_Executable_Tests"
+    NAME "ota_app_FvApp_Ucmm_Executable_unittest"
     TEST_SOURCES
         ${FV_APP_TEST_ROOT}/Ucmm/Executable/src/componentsmanager_unittest.cpp
     SOURCES_UNDER_TEST
@@ -423,22 +423,22 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Executable_Tests)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Executable_unittest)
 
 if(TARGET test)
     add_dependencies(test
-        ota_app_FvApp_Ucm_Components_DriveUpdater_Tests
-        ota_app_FvApp_Ucm_Components_PkgFunctionManager_Tests
-        ota_app_FvApp_Ucm_Components_PkgMgr_Tests
-        ota_app_FvApp_Ucm_Components_UcmProvider_Tests
-        ota_app_FvApp_Ucmm_Components_UcmmProvider_Tests
-        ota_app_FvApp_Ucmm_Components_UcmRequester_Tests
-        ota_app_FvApp_Ucmm_Components_VdaProvider_Tests
-        ota_app_FvApp_Ucmm_Components_VsmProvider_Tests
-        ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Tests
-        ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Manager_Tests
-        ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_FuncMgr_Tests
-        ota_app_FvApp_Ucm_Executable_Tests
-        ota_app_FvApp_Ucmm_Executable_Tests
+        ota_app_FvApp_Ucm_Components_DriveUpdater_unittest
+        ota_app_FvApp_Ucm_Components_PkgFunctionManager_unittest
+        ota_app_FvApp_Ucm_Components_PkgMgr_unittest
+        ota_app_FvApp_Ucm_Components_UcmProvider_unittest
+        ota_app_FvApp_Ucmm_Components_UcmmProvider_unittest
+        ota_app_FvApp_Ucmm_Components_UcmRequester_unittest
+        ota_app_FvApp_Ucmm_Components_VdaProvider_unittest
+        ota_app_FvApp_Ucmm_Components_VsmProvider_unittest
+        ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_unittest
+        ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Manager_unittest
+        ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_FuncMgr_unittest
+        ota_app_FvApp_Ucm_Executable_unittest
+        ota_app_FvApp_Ucmm_Executable_unittest
     )
 endif()
