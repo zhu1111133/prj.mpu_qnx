@@ -6459,7 +6459,7 @@ uint32_t ovx8d_hdr_4exp_30fps_init_setting_r1d[] = {
 	0x354c, 0x00,
 	0x35c8, 0x01,
 	0x35c9, 0x60,
-
+	
 	// FSIN
 	// uncomment to recevie FSIN signal. FV-rising-edge is much closer to FSIN-rising-edge
 	/*0x3015, 0x0a,
@@ -6536,7 +6536,6 @@ uint32_t ovx8d_hdr_4exp_30fps_init_setting_r1d[] = {
 	// Enable watchdog state machines (set after all ASIL related settings have been configured)
 	0x4f05, 0xf8,
 	// 0x0100, 0x01, // sensor stream on
-    0x4311, 0x16,	//disable rowid/colid output
 };
 
 uint32_t ovx8d_hdr_4exp_30fps_init_setting_r1b_bs_25m[] = {
@@ -8199,7 +8198,6 @@ uint32_t ovx8d_hdr_4exp_30fps_init_setting_r1b_bs_25m[] = {
     //  HTS2
     0x388c, 0x04,  //0x5a8
     0x388d, 0xeb,
-    0x4311, 0x16,	//disable rowid/colid output
 
     // 0x0100,0x01,
 };

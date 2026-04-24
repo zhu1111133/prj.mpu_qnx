@@ -9,7 +9,6 @@
 
 #include "hb_cam_utility.h"
 
-#define GMSL_MODE1    1
 #define GMSL_MODE3    3
 #define GMSL_MODE6    6
 #define GMSL_MODE12   12
