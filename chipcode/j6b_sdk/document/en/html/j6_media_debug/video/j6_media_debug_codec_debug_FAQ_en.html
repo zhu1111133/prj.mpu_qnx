@@ -47,7 +47,7 @@
   
   
     <title>7.5. Frequently Asked Questions</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -638,7 +638,7 @@ Testing Method: Using a 265 stream encoded by J6 and playing it directly with ff
 <section id="when-encoding-scenes-involving-large-areas-of-blue-sky-some-abnormal-stripes-appear">
 <h3 id="when-encoding-scenes-involving-large-areas-of-blue-sky-some-abnormal-stripes-appear"><span class="section-number">7.5.2.8. </span>When Encoding Scenes Involving Large Areas of Blue Sky, Some Abnormal Stripes Appear<a class="headerlink" href="#when-encoding-scenes-involving-large-areas-of-blue-sky-some-abnormal-stripes-appear" title="Link to this heading">¶</a></h3>
 <p>Issue Background: When encoding scenes with large areas of blue sky, some abnormal stripes appear. What is the cause of this?</p>
-<img alt="" class="align-center" src="../../_images/image142.png"/>
+<img alt="" class="align-center" src="../../_images/image14.png"/>
 <p>Issue Solution: The original image contains a lot of noise, and after compression, the distribution of noise becomes irregular, creating the appearance of stripes. This phenomenon is caused by the compression of noise and is a hardware characteristic of the codec that cannot be eliminated.</p>
 </section>
 <section id="cbr-or-avbr-mode-encoding-output-bitstream-does-not-meet-expectations">
@@ -673,7 +673,7 @@ Testing Method: Using a 265 stream encoded by J6 and playing it directly with ff
 <section id="the-packaged-mp4-file-duration-is-longer-than-expected">
 <h3 id="the-packaged-mp4-file-duration-is-longer-than-expected"><span class="section-number">7.5.3.1. </span>The Packaged MP4 File Duration is Longer Than Expected<a class="headerlink" href="#the-packaged-mp4-file-duration-is-longer-than-expected" title="Link to this heading">¶</a></h3>
 <p>Issue Background: After muxer packaging, the expected duration of the generated MP4 file is 30 seconds, but when playing the MP4 file, it shows a duration of 1 hour.</p>
-<img alt="" class="align-center" src="../../_images/image102.png"/>
+<img alt="" class="align-center" src="../../_images/image101.png"/>
 <p>Issue Solution: The main reason is inaccurate setting of the video’s time base.</p>
 <p>When audio and video are packaged together as MP4, the numerator and denominator of the video’s time base should be set to fixed values.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nv">numerator</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">;</span>
@@ -684,7 +684,7 @@ Testing Method: Using a 265 stream encoded by J6 and playing it directly with ff
 <section id="compression-ratio-exceeds-requirements-during-flac-encoding">
 <h3 id="compression-ratio-exceeds-requirements-during-flac-encoding"><span class="section-number">7.5.3.2. </span>Compression Ratio Exceeds Requirements During FLAC Encoding<a class="headerlink" href="#compression-ratio-exceeds-requirements-during-flac-encoding" title="Link to this heading">¶</a></h3>
 <p>Issue Background: The compression ratio exceeds the specified range during FLAC encoding.</p>
-<img alt="" class="align-center" src="../../_images/image132.png"/>
+<img alt="" class="align-center" src="../../_images/image13.png"/>
 <p>Issue Solution: When encoding FLAC, the compression level needs to be set by the user. If the mc_flac_enc_config_t is not initialized, random values will be generated.</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// Example</span>
 <span class="n">mc_flac_enc_config_t</span><span class="w"> </span><span class="n">config</span><span class="p">;</span>
@@ -743,7 +743,7 @@ Testing Method: Using a 265 stream encoded by J6 and playing it directly with ff
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

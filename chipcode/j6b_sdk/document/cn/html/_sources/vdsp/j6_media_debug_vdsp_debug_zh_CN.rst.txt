@@ -17,7 +17,7 @@ VDSP FW的日志默认不输出到串口中，用户可以通过命令行配置�
    # disabled VDSP fw log to uart
    echo "uartlog.state=0" > /sys/module/hobot_remoteproc/parameters/bootargs
 
-需要注意的是VDSP FW与其他模块共用一个串口，如BL31、optee，若VDSP FW输出日志太多，可能会阻塞这些模块的日志输出，引起watchdog。
+需要注意的是VDSP FW与其他模块共用一个串口，如BL31、OP-TEE，若VDSP FW输出日志太多，可能会阻塞这些模块的日志输出，引起watchdog。
 
 当没有串口可用的情况下，用户可通过ssh登录板子，后台默认会启动hrut_remoteproc_log服务：
 

@@ -9,7 +9,7 @@ J6X recovery模式指在系统连续启动失败多次后（8次），在下次�
 
 约定进入recovery的几种方法：
 
--   Acore控制台输入\ ``reboot recovery``\ 主动进入（会在AON SRAM上面传递特定启动参数，并让下次重启进入recovery模式）
+-   Acore控制台输入 ``reboot recovery`` 主动进入（会在AON SRAM上面传递特定启动参数，并让下次重启进入recovery模式）
 
 -   系统启动多次失败之后被动进入recovery（单次上电连续启动失败8次后，则会在第9次启动时进入recovery）
 
@@ -48,7 +48,7 @@ recovery系统默认支持的功能
 MCU recovery 系统功能
 ~~~~~~~~~~~~~~~~~~~~~
 
-地平线默认使用主分区的MCU镜像当作recovery的MCU镜像来用，故MCU recovery系统与主分区的MCU系统功能一致。
+地平线默认使用主分区的MCU镜像作为recovery的MCU镜像，故MCU recovery系统与主分区的MCU系统功能一致。
 
 Acore recovery 系统功能
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -148,7 +148,7 @@ j6x sdk默认不提供recovery镜像，拿到SDK后需要手动编译生成。�
 
 .. code:: bash
 
-   $PRODUCT_IMAGE_DIR/recovery_img$  ##生成的recovery镜像在此目录下
+   $PRODUCT_IMAGE_DIR/recovery_img  ##生成的recovery镜像在此目录下
 
 如何烧写
 --------
@@ -160,7 +160,7 @@ j6x sdk默认不提供recovery镜像，拿到SDK后需要手动编译生成。�
 
 .. code:: bash
 
-   cd $PRODUCT_IMAGE_DIR/  ## 进入到img_package目录
+   cd $PRODUCT_IMAGE_DIR  ## 进入到img_package目录
    ./flash_all.sh    ##如果生成了recovery镜像，则默认会烧写recovery
 
 

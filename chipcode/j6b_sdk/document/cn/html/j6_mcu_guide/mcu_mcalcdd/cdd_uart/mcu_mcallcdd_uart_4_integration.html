@@ -47,7 +47,7 @@
   
   
     <title>3.19.5. 集成指导</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -455,7 +455,7 @@
         </li>
         <li class="md-nav__item"><a href="#id8" class="md-nav__link">3.19.5.5.2. UART相关中断绑核说明</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id9" class="md-nav__link">3.19.5.5.2.1. UART异步中断模式绑核说明</a>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">3.19.5.5.2.1. UART异步中断模式绑核说明</a>
         </li>
         <li class="md-nav__item"><a href="#uartdma" class="md-nav__link">3.19.5.5.2.2. UART异步DMA模式绑核说明</a>
         </li></ul>
@@ -463,9 +463,9 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id10" class="md-nav__link">3.19.5.6. 异步接收注意事项</a>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">3.19.5.6. 异步接收注意事项</a>
         </li>
-        <li class="md-nav__item"><a href="#id11" class="md-nav__link">3.19.5.7. 异步发送注意事项</a>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.19.5.7. 异步发送注意事项</a>
         </li></ul>
             </nav>
         </li>
@@ -660,7 +660,7 @@
         </li>
         <li class="md-nav__item"><a href="#id8" class="md-nav__link">3.19.5.5.2. UART相关中断绑核说明</a><nav class="md-nav">
               <ul class="md-nav__list">
-        <li class="md-nav__item"><a href="#id9" class="md-nav__link">3.19.5.5.2.1. UART异步中断模式绑核说明</a>
+        <li class="md-nav__item"><a href="#id10" class="md-nav__link">3.19.5.5.2.1. UART异步中断模式绑核说明</a>
         </li>
         <li class="md-nav__item"><a href="#uartdma" class="md-nav__link">3.19.5.5.2.2. UART异步DMA模式绑核说明</a>
         </li></ul>
@@ -668,9 +668,9 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id10" class="md-nav__link">3.19.5.6. 异步接收注意事项</a>
+        <li class="md-nav__item"><a href="#id11" class="md-nav__link">3.19.5.6. 异步接收注意事项</a>
         </li>
-        <li class="md-nav__item"><a href="#id11" class="md-nav__link">3.19.5.7. 异步发送注意事项</a>
+        <li class="md-nav__item"><a href="#id12" class="md-nav__link">3.19.5.7. 异步发送注意事项</a>
         </li></ul>
             </nav>
         </li>
@@ -701,15 +701,15 @@
 <ul class="simple">
 <li><p>如下图示例:</p></li>
 </ul>
-<img alt="../../../_images/EB_012.png" class="align-center" src="../../../_images/EB_012.png"/>
+<img alt="../../../_images/EB_01.png" class="align-center" src="../../../_images/EB_01.png"/>
 </section>
 <section id="generalconfiguration">
 <h4 id="generalconfiguration"><span class="section-number">3.19.5.1.1.2. </span>GeneralConfiguration<a class="headerlink" href="#generalconfiguration" title="Link to this heading">¶</a></h4>
-<img alt="../../../_images/EB_022.png" class="align-center" src="../../../_images/EB_022.png"/>
+<img alt="../../../_images/EB_02.png" class="align-center" src="../../../_images/EB_02.png"/>
 <ul class="simple">
-<li><p>Uart Timeout Duration (0 -&gt; 4294967295)：代表UartTimeout的范围</p></li>
-<li><p>Uart System Clk (0 -&gt; 4294967295)：代表传给UART的时钟（参考：<a class="reference internal" href="../mcu/mcu_mcallcdd_mcu_4_integration.html#clock-config"><span class="std std-ref">参考时钟频率</span></a>），用于计算波特率</p></li>
-<li><p>Uart DMA Enable：是否使能DMA计算，关系到DMA的函数是否编译</p></li>
+<li><p>Uart Timeout Duration （0 -&gt; 4294967295）：代表UartTimeout的范围</p></li>
+<li><p>Uart System Clk （0 -&gt; 4294967295）：代表传给UART的时钟（参考：<a class="reference internal" href="../mcu/mcu_mcallcdd_mcu_4_integration.html#clock-config"><span class="std std-ref">参考时钟频率</span></a>），用于计算波特率</p></li>
+<li><p>Uart DMA Enable：是否使能DMA传输，关系到DMA的函数是否编译</p></li>
 <li><p>Uart Enable User Mode Support：使能用户模式（预留宏）</p></li>
 <li><p>Uart Multicore Support：多核支持</p></li>
 <li><p>Uart Development Error Detection：错误检测支持</p></li>
@@ -726,19 +726,19 @@
 <ul class="simple">
 <li><p>使用默认配置即可。如下图示例:</p></li>
 </ul>
-<img alt="../../../_images/EB_032.png" class="align-center" src="../../../_images/EB_032.png"/>
+<img alt="../../../_images/EB_03.png" class="align-center" src="../../../_images/EB_03.png"/>
 </section>
 </section>
 <section id="uartecucpartitionref">
 <h3 id="uartecucpartitionref"><span class="section-number">3.19.5.1.2. </span>UartEcucPartitionRef 页面<a class="headerlink" href="#uartecucpartitionref" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_042.png" class="align-center" src="../../../_images/EB_042.png"/>
+<img alt="../../../_images/EB_04.png" class="align-center" src="../../../_images/EB_04.png"/>
 <ul class="simple">
 <li><p>UartEcucPartitionRef：Partition相关，多核配置需要，具体操作参照： <a class="reference internal" href="../resource_ecuc/mcu_mcallcdd_resource_ecuc_4_integration.html"><span class="doc">Resource/EcuC/Os用户手册</span></a></p></li>
 </ul>
 </section>
 <section id="uartchannel">
 <h3 id="uartchannel"><span class="section-number">3.19.5.1.3. </span>UartChannel 页面<a class="headerlink" href="#uartchannel" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_052.png" class="align-center" src="../../../_images/EB_052.png"/>
+<img alt="../../../_images/EB_05.png" class="align-center" src="../../../_images/EB_05.png"/>
 <ul class="simple">
 <li><p>Name : 名称</p></li>
 <li><p>Uart Channel ID：标识ID</p></li>
@@ -752,7 +752,7 @@
 </section>
 <section id="publishedinformation">
 <h3 id="publishedinformation"><span class="section-number">3.19.5.1.4. </span>PublishedInformation 页面<a class="headerlink" href="#publishedinformation" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_062.png" class="align-center" src="../../../_images/EB_062.png"/>
+<img alt="../../../_images/EB_06.png" class="align-center" src="../../../_images/EB_06.png"/>
 <ul class="simple">
 <li><p>UART版本信息相关描述</p></li>
 </ul>
@@ -760,19 +760,19 @@
 </section>
 <section id="id2">
 <h2 id="id2"><span class="section-number">3.19.5.2. </span>初始化和调度<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
-<p>使用UART硬件功能依赖PORT模块的初始化 <cite>Port_Init()</cite> ，来完成UART引脚的相关配置。</p>
-<p>UART模块自己的初始化函数为 <cite>Uart_Init()</cite>。</p>
+<p>使用UART硬件功能依赖PORT模块的初始化 Port_Init() ，来完成UART引脚的相关配置。</p>
+<p>UART模块自己的初始化函数为 Uart_Init()。</p>
 </section>
 <section id="id3">
 <h2 id="id3"><span class="section-number">3.19.5.3. </span>时序图<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <p>下图显示了UART任务传输时序。</p>
 <section id="uart">
 <h3 id="uart"><span class="section-number">3.19.5.3.1. </span>UART任务序列<a class="headerlink" href="#uart" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_072.png" class="align-center" src="../../../_images/EB_072.png"/>
+<img alt="../../../_images/EB_07.png" class="align-center" src="../../../_images/EB_07.png"/>
 </section>
 <section id="id4">
 <h3 id="id4"><span class="section-number">3.19.5.3.2. </span>传输任务时序<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/EB_081.png" class="align-center" src="../../../_images/EB_081.png"/>
+<img alt="../../../_images/EB_08.png" class="align-center" src="../../../_images/EB_08.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -853,15 +853,15 @@ every reset.</p></td>
 <li><p>初始化函数只能调用一次，初始化UART所有通道。</p></li>
 <li><p>UART模块同一个Channel只能在一个核上使用，不能在跨核使用。</p></li>
 <li><p>UART模块不同的Channel可以在不同的核上单独使用。</p></li>
-<li><p>使用UART异步接口，需要将对应通道的UART中断或DMA中断绑核，详细说明参考“UART相关中断绑核说明”。</p></li>
+<li><p>使用UART异步接口，需要将对应通道的UART中断或DMA中断绑核，详细说明参考：<a class="reference internal" href="#id8"><span class="std std-ref">UART相关中断绑核说明</span></a>。</p></li>
 <li><p>UART支持通过EB工具的EcuC和Os模块实现AUTOSAR规范下的多核配置。</p></li>
 </ul>
 </section>
 <section id="id8">
-<h3 id="id8"><span class="section-number">3.19.5.5.2. </span>UART相关中断绑核说明<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
-<p>UART异步模式分为中断模式和DMA模式两种模式。中断模式的绑核方法参考“UART异步中断模式绑核说明”章节，DMA模式的绑核方法参考“UART异步DMA模式绑核说明”。</p>
-<section id="id9">
-<h4 id="id9"><span class="section-number">3.19.5.5.2.1. </span>UART异步中断模式绑核说明<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h4>
+<span id="id9"></span><h3 id="id8"><span class="section-number">3.19.5.5.2. </span>UART相关中断绑核说明<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<p>UART异步模式分为中断模式和DMA模式两种模式，说明如下：</p>
+<section id="id10">
+<h4 id="id10"><span class="section-number">3.19.5.5.2.1. </span>UART异步中断模式绑核说明<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h4>
 <p>中断模式下，需要在OS配置中将对应UART通道的中断绑核，如：</p>
 <ul class="simple">
 <li><p>Core0使用UART0，需要在OS配置中将Uart0_Isr绑定至Core0</p></li>
@@ -881,13 +881,13 @@ every reset.</p></td>
 </div>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
-<p>UART0在地平线参考工程中默认被Service的Shell和Log功能使用，已添加绑核。</p>
+<p>UART0在参考工程中默认被Service的Shell和Log功能使用，已添加绑核。</p>
 </div>
 </section>
 <section id="uartdma">
 <h4 id="uartdma"><span class="section-number">3.19.5.5.2.2. </span>UART异步DMA模式绑核说明<a class="headerlink" href="#uartdma" title="Link to this heading">¶</a></h4>
-<p>DMA模式下，UART模块的所有通道都固定使用pdmach0，因此只需要将pdmach0_isr绑定至任意Core即可。</p>
-<p>此外还需要将在pdmach0的中断处理函数中集成DMA的中断处理函数：</p>
+<p>DMA模式下，UART模块的所有通道都固定使用pdmach0，因此只需要将PDMA0_Ch0Isr绑定至任意Core即可。</p>
+<p>此外还需要将在PDMA0_Ch0Isr的中断处理函数中集成DMA的中断处理函数：</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">PDMA0_Ch0Isr</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">Dma_IrqHandler</span><span class="p">(</span><span class="n">MCU_PDMA_UARTx</span><span class="p">);</span><span class="w"> </span><span class="c1">// Replace 'x' with the actual UART interface number being used</span>
@@ -897,28 +897,28 @@ every reset.</p></td>
 </section>
 </section>
 </section>
-<section id="id10">
-<h2 id="id10"><span class="section-number">3.19.5.6. </span>异步接收注意事项<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
+<section id="id11">
+<h2 id="id11"><span class="section-number">3.19.5.6. </span>异步接收注意事项<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
 <img alt="../../../_images/Uart_AsyncDataReceive.png" class="align-center" src="../../../_images/Uart_AsyncDataReceive.png"/>
-<p>地平线sample代码参考 <cite>mcu/samples/Uart_Async_Receive</cite> 。</p>
+<p>sample代码参考 <code class="docutils literal notranslate"><span class="pre">mcu/samples/Uart_Async_Receive</span></code> 。</p>
 <ol class="arabic simple">
-<li><p><cite>Uart_AsyncDataReceive()</cite> 会开启UART的接收中断，Rx端等待数据。</p></li>
+<li><p>Uart_AsyncDataReceive() 会开启UART的接收中断，Rx端等待数据。</p></li>
 <li><p>Rx端在连续收到一段数据后，若4个bit通信时长没有新数据的话，将触发Timeout中断、执行callback。</p></li>
-<li><p>为了连续完整地获取数据，用户需要在前一轮数据接收结束后、后一轮数据导入前，再度调用 <cite>Uart_AsyncDataReceive()</cite> 。</p></li>
-<li><p>建议直接在callback函数内调用 <cite>Uart_AsyncDataReceive()</cite> ，用户只需注意：从UART中断触发到callback执行结束的时间，要比数据帧间隔时间小。</p></li>
+<li><p>为了连续完整地获取数据，用户需要在前一轮数据接收结束后、后一轮数据导入前，再度调用 Uart_AsyncDataReceive() 。</p></li>
+<li><p>建议直接在callback函数内调用 Uart_AsyncDataReceive() ，用户只需注意：从UART中断触发到callback执行结束的时间，要比数据帧间隔时间小。</p></li>
 </ol>
 <div class="admonition attention">
 <p class="admonition-title">注意</p>
 <p>由于处在中断上下文中，系统本身也希望callback函数的执行时间尽可能小。</p>
 </div>
 <ol class="arabic simple" start="5">
-<li><p><cite>Uart_AsyncDataReceive</cite> 的入参 <cite>BufferSize</cite> ，需要大于数据帧长度，即 <cite>BufferSize &gt; max(n, m)</cite> ，否则会导致数据截断。</p></li>
+<li><p>Uart_AsyncDataReceive 的入参 BufferSize ，需要大于数据帧长度，否则会导致数据截断。</p></li>
 </ol>
 </section>
-<section id="id11">
-<h2 id="id11"><span class="section-number">3.19.5.7. </span>异步发送注意事项<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h2>
+<section id="id12">
+<h2 id="id12"><span class="section-number">3.19.5.7. </span>异步发送注意事项<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
-<li><p><cite>Uart_AsyncDataTrans()</cite> 会开启UART的空闲中断，Tx端等待数据。</p></li>
+<li><p>Uart_AsyncDataTrans() 会开启UART的空闲中断，Tx端等待数据。</p></li>
 <li><p>Tx端在没有数据写入时，触发空闲中断、在中断处理函数中依次写入待发送的数据。</p></li>
 </ol>
 <div class="admonition attention">

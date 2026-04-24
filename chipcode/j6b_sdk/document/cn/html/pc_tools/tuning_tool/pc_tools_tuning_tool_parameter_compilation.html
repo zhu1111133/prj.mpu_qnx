@@ -47,7 +47,7 @@
   
   
     <title>1.3. tuning参数编译</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -420,7 +420,7 @@
 <h2 id="id1"><span class="section-number">1.3.1. </span>参数保存<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <p>打开control-tool工具，点击save static/dynamic
 calibration参数，保存json文件。保存示意如图所示。</p>
-<p><img alt="image9" src="../../_images/image914.png"/></p>
+<p><img alt="image9" src="../../_images/image94.png"/></p>
 <p>保存的json参数默认命名为static-calibrations.json和dynamic-calibrations.json。由于默认名称不易识别，建议按照模组名称+pattern个数+出图模式+模组厂家+dynamic/static.json的格式重命名。
 客户也可以根据自己喜好命名，需要以_dynamic.json或_static.json结尾。</p>
 </section>
@@ -431,13 +431,13 @@ calibration参数，保存json文件。保存示意如图所示。</p>
 配置好环境变量后执行编译命令即可生成动态链接库*.so，中间过程文件*.c及备份文件*.tar.gz。编译命令为:
 bd sys “cd hbre/camsys/libcam/src/tools/host_calibration/generate_lib; make all”。
 编译后文件内容示意如图所示。</p>
-<p><img alt="image10" src="../../_images/image109.png"/></p>
+<p><img alt="image10" src="../../_images/image103.png"/></p>
 <p>编译后文件示意图</p>
 </section>
 <section id="id3">
 <h2 id="id3"><span class="section-number">1.3.3. </span>参数部署<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <p>编译后将动态链接库*.so放入开发板中。当calib_lname不设置或者设置空，系统默认索引tuning参数库。若用户需要使用自定义tuning参数库，可以修改hb_j6dev.json中的calib_lname字段，修改示意如图所示。</p>
-<p><img alt="image11" src="../../_images/image1114.png"/></p>
+<p><img alt="image11" src="../../_images/image118.png"/></p>
 <p>参数部署修改示意图</p>
 </section>
 </section>

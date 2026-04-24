@@ -47,7 +47,7 @@
   
   
     <title>5.2. U-Boot开发手册</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -715,11 +715,11 @@ peri_emac:<span class="w"> </span>peri_emac_func<span class="w"> </span><span cl
 <h3 id="debug-log"><span class="section-number">5.2.4.1. </span>debug log<a class="headerlink" href="#debug-log" title="Link to this heading">¶</a></h3>
 <p>boot console可用于输出error和trace log，但默认情况下U-Boot使用的debug()、pr_debug()等宏都不会输出任何内容。</p>
 <p>如果希望只在某个.c文件中开启这些debug输出，需要定义DEBUG宏并且改变CONFIG_LOGLEVEL宏。在#include之前添加下面三条宏定义，或者修改这个.c文件的Makefile，如下图所示：</p>
-<p><img alt="image7" src="../../_images/image88.png"/></p>
-<p><img alt="image8" src="../../_images/image910.png"/></p>
+<p><img alt="image7" src="../../_images/image81.png"/></p>
+<p><img alt="image8" src="../../_images/image91.png"/></p>
 <p>如果希望将U-Boot的所有源代码都开启debug输出，那么首先要往$HR_TOP_DIR/uboot/configs/*defconfig添加一个CONFIG_LOGLEVEL=8选项，然后在top Makefile中添加KBUILD_CFLAGS += -DDEBUG=1 选项，如下图所示：</p>
-<p><img alt="image9" src="../../_images/image107.png"/></p>
-<p><img alt="image10" src="../../_images/image1112.png"/></p>
+<p><img alt="image9" src="../../_images/image10.png"/></p>
+<p><img alt="image10" src="../../_images/image113.png"/></p>
 </section>
 <section id="id7">
 <h3 id="id7"><span class="section-number">5.2.4.2. </span>常用命令<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>

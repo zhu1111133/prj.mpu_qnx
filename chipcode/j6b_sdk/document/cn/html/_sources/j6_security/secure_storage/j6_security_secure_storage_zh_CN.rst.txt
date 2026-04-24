@@ -48,7 +48,7 @@ Acore在REE中提供安全存储的对外库，客户可以直接使用安全存
 
 Acore在SEL0提供安全存储的TA，客户不需要二次开发；客户也可以定制自己的TA，完成自身定制化功能。
 
-MCU侧支持AutoSar标准接口。
+MCU侧支持AUTOSAR标准接口。
 
 MCU侧通过keyimage进行安全存储，keyimage暂时只能通过OTA升级，不支持MCU运行过程中动态存储、更新密钥。
 
@@ -133,7 +133,7 @@ HSM密钥导出后导入
 ===================== ================ ====================================================================================== ====================
  密钥                     密钥类型                                     密钥作用                                                     来源
 ===================== ================ ====================================================================================== ====================
- Kek                       AES              为OP-TEE内部导出的密钥进行加密                                                          HSM派生
+ KEK                       AES              为OP-TEE内部导出的密钥进行加密                                                          HSM派生
 ===================== ================ ====================================================================================== ====================
 
 OP-TEE安全存储方案
@@ -204,7 +204,7 @@ J6X flash分区中，专门划分出keyimage分区，用于保存用户密钥，
  NO.   所属          KeyType         KeySize(bit)    业务范围           功能描述
 ===== =========== ================ =============== ================= ============================================================
  1     keyimage    ecdsa-p256证书   ecdsa-p256      Secure debug       Secure debug使用，若无需求，可以忽略。
- 2     keyimage    ecdsa-p256公钥   ecdsa-p256      Secure boot        Secure boot过程sbl使用该密钥对下一级镜像进行验签。
+ 2     keyimage    ecdsa-p256公钥   ecdsa-p256      Secure boot        Secure boot过程SBL使用该密钥对下一级镜像进行验签。
  3     keyimage    ecdsa-p256公钥   256             NA                 NA，暂未使用。
  4     keyimage    RSA公钥          2048            加载OP-TEE TA       签名验签TA的密钥。
  5     keyimage    AES256           256             加载OP-TEE TA       加解密TA的密钥。
@@ -234,9 +234,9 @@ J6X flash分区中，专门划分出keyimage分区，用于保存用户密钥，
 keyimage.bin.header
 ++++++++++++++++++++++++++++++++++
 
-keyimage.bin头部信息，可以通过build_tools中json文件进行配置，一般情况，客户直接使用默认配置即可。
+\ ``keyimage.bin``\ 头部信息，可以通过build_tools中json文件进行配置，一般情况，客户直接使用默认配置即可。
 
-keyimage_tool编译过程自动生成keyimage.bin头部信息。
+keyimage_tool编译过程自动生成\ ``keyimage.bin``\ 头部信息。
 
 ============== ================== ========================= ==========
 Address offset Size(bytes)        Name                      value
@@ -253,7 +253,7 @@ E0h            KeyMaterial Header
 keymaterial.header
 +++++++++++++++++++++++++++++++++
 
-keyimage.bin头部信息，可以通过build_tools中json文件进行配置，一般情况，客户直接使用默认配置即可。
+\ ``keyimage.bin``\ 头部信息，可以通过build_tools中json文件进行配置，一般情况，客户直接使用默认配置即可。
 
 keyimage_tool编译过程自动生成。
 
@@ -348,17 +348,17 @@ J6X keyimage方案使用ktk对软件包中的keyimage.img 进行机密性保护�
 
 密钥替换完成后，可以在 ``build_tools/hobot_tools/keyimage_tools`` 目录中使用如下步骤重新打包：
 
-编译keyimage.bin。
-默认提供了json配置：key_image_j6pb.json。
+编译\ ``keyimage.bin``\ 
+默认提供了json配置：\ ``key_image_j6pb.json``\ 。
 
-编译命令：./key_image.sh debug key_image_j6pb.json
+编译命令：\ ``./key_image.sh debug key_image_j6pb.json``
 
-生成镜像：keyimage.bin
+生成镜像：\ ``keyimage.bin``\ 
 
-用新生成的keyimage.bin替换hbbin/keyimage当中的keyimage.bin文件。
-替换hbbin/keyimage/fips/keyimage.bin。
+用新生成的\ ``keyimage.bin``\ 替换\ ``hbbin/keyimage``\ 当中的\ ``keyimage.bin``\ 文件。
+替换\ ``hbbin/keyimage/fips/keyimage.bin``\ 。
 
-重新打包J6X镜像，即可生成keyimage.img。
+重新打包J6X镜像，即可生成\ ``keyimage.bin``\ 。
 
 升级
 ~~~~~~~~~~~~~

@@ -30,7 +30,14 @@
 #define TIME_FACTOR			(1000)/**< time factor, ms to s*/
 
 /*softirq thread*/
+/**
+ * The J6B fusa version of libxos.a will increase the usage of thread stacks.
+*/
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define MBOX_SOFTIRQ_STACK_SIZE		(XOS_STACK_MIN_SIZE + 1024 * 20)/**< softirq thread stack size*/
+#else
 #define MBOX_SOFTIRQ_STACK_SIZE		(XOS_STACK_MIN_SIZE + 1024 * 10)/**< softirq thread stack size*/
+#endif
 #define MBOX_SOFTIRQ_PRIORITY		(10)/**< softirq thread priority*/
 #define MBOX_SEM_MAX			(1)/**< maximum count of semaphore*/
 
@@ -71,7 +78,7 @@ struct mbox_os_chan {
 	XosSem tx_sem;/**< tx sem*/
 	XosSem softirq_sem;/**< softirq sem*/
 	XosThread softirq_thread;/**< softirq thread*/
-	uint8_t softirq_stack[MBOX_SOFTIRQ_STACK_SIZE];/**< softirq thread stack*/
+	uint8_t softirq_stack[MBOX_SOFTIRQ_STACK_SIZE] __attribute__((aligned(8)));/**< softirq thread stack*/
 	XosMutex tx_lock;/**< tx lock*/
 };
 

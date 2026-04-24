@@ -35,7 +35,7 @@ else
 fi
 
 if [ -f /opt/vlan0 ];then
-    while IFS=',' read -r IP VLANID PCP MASK || [ -n "$IP" ]
+    while IFS=',' read -r IP VLANID PCP MASK MAC || [ -n "$IP" ]
 	do
     #ignore # line
     case "$IP" in ""|\#*) continue ;; esac
@@ -45,11 +45,13 @@ if [ -f /opt/vlan0 ];then
     VLANID=$(echo "$VLANID" | tr -d '\r')
     PCP=$(echo "$PCP" | tr -d '\r')
     MASK=$(echo "$MASK" | tr -d '\r')
+	MAC=$(echo "$MAC" | tr -d '\r')
 
-    echo "IP=$IP VLANID=$VLANID PCP=$PCP MASK=$MASK"
+    echo "IP=$IP VLANID=$VLANID PCP=$PCP MASK=$MASK MAC=$MAC"
 
 	ifconfig vlan$VLANID create
 	ifconfig vlan$VLANID vlan $VLANID vlandev dwceqos0
+	ifconfig vlan$VLANID ether $MAC
 	ifconfig vlan$VLANID $IP netmask $MASK up
 	ifconfig vlan$VLANID vlanpcp $PCP
 	done < /opt/vlan0
@@ -85,7 +87,7 @@ if [ -e "$DEBUG_ETH_NODE" ]; then
 	fi
 
 	if [ -f /opt/vlan1 ];then
-		while IFS=',' read -r IP VLANID PCP MASK || [ -n "$IP" ]
+		while IFS=',' read -r IP VLANID PCP MASK MAC || [ -n "$IP" ]
 		do
 			#ignore # line
 			case "$IP" in ""|\#*) continue ;; esac
@@ -95,11 +97,13 @@ if [ -e "$DEBUG_ETH_NODE" ]; then
 			VLANID=$(echo "$VLANID" | tr -d '\r')
 			PCP=$(echo "$PCP" | tr -d '\r')
 			MASK=$(echo "$MASK" | tr -d '\r')
+			MAC=$(echo "$MAC" | tr -d '\r')
 
-			echo "IP=$IP VLANID=$VLANID PCP=$PCP MASK=$MASK"
+    		echo "IP=$IP VLANID=$VLANID PCP=$PCP MASK=$MASK MAC=$MAC"
 
 			ifconfig vlan$VLANID create
 			ifconfig vlan$VLANID vlan $VLANID vlandev dwceqos1
+			ifconfig vlan$VLANID ether $MAC
 			ifconfig vlan$VLANID $IP netmask $MASK up
 			ifconfig vlan$VLANID vlanpcp $PCP
 		done < /opt/vlan1

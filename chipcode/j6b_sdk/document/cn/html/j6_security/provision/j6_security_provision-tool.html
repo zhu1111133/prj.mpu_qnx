@@ -47,7 +47,7 @@
   
   
     <title>10.1. provision_tool功能简介</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -666,7 +666,7 @@
 </tr>
 <tr>
 <td style="text-align: left;">HSM_FW</td>
-<td style="text-align: left;">hsm固件，地平线资产，加密闭源</td>
+<td style="text-align: left;">HSM固件，地平线资产，加密闭源</td>
 </tr>
 <tr>
 <td style="text-align: left;">autosense</td>
@@ -771,9 +771,9 @@
 <ol class="arabic simple">
 <li><p>执行重加密指令，对hsmfw、keyimage进行解密之后换成另外一把密钥重新加密，并且写到flash中。</p></li>
 <li><p>上一步重加密结束之后执行结束指令，lifecycle会升级到OHP。</p></li>
-<li><p>断电重启。</p></li>
 </ol>
 </li>
+<li><p>断电重启。</p></li>
 </ol>
 </section>
 <section id="id10">
@@ -919,7 +919,7 @@
 <h4 id="efuse"><span class="section-number">10.1.2.1.3. </span>eFuse烧写<a class="headerlink" href="#efuse" title="Link to this heading">¶</a></h4>
 <p><img alt="img" src="../../_images/2_j6b.png"/></p>
 <ul class="simple">
-<li><p>这一步的目的是烧写客户区域的eFuse，起初lifecyle的状态是ATE。</p></li>
+<li><p>这一步的目的是烧写客户区域的eFuse，起初lifecycle的状态是ATE。</p></li>
 <li><p>这一步结束，并且重启之后lifecycle会变为RKG，包括KTK、HUK、HRK在内的客户区域eFuse都完成烧写，且HUK和HRK的派生key都已经生成。</p></li>
 </ul>
 <section id="id11">
@@ -990,6 +990,11 @@
 <td style="text-align: left;">bank60</td>
 <td style="text-align: left;">bit0-bit31：bank33-bank59 lock控制<br/>0代表不lock，1代表lock；bit0对应bank33，bit1对应bank34依次类推</td>
 <td style="text-align: left;">这两个bank在efuse_keyregion.json<br/>文件中没有体现出来，<br/>解析工具会根据json文件中各个lock的配置状态自动解析生成这两个bank的值。</td>
+</tr>
+<tr>
+<td style="text-align: left;">HCK</td>
+<td style="text-align: left;">4个bank，共计128 bits；HSM_FW在lifecycle小于OHP或者serial启动时重加密会用到HCK派生HCK6；在IVT和HSCP重加密的时候会用到HCK派生HCK4</td>
+<td style="text-align: left;">HCKRegion</td>
 </tr>
 <tr>
 <td style="text-align: left;">HUK</td>
@@ -1148,7 +1153,7 @@
 <p>{config_Dir}/secure_keys_files/keyimage/sym/AES_256_for_efusemap_in_keyimage.txt</p>
 </li>
 </ol>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">efusemap_path</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span> <span class="nf">main</span><span class="p">(</span><span class="n">efusemap_path</span><span class="p">):</span>
     <span class="n">file_hash</span> <span class="o">=</span> <span class="n">calculate_sha256</span><span class="p">(</span><span class="n">efusemap_path</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SHA-256 Hash: </span><span class="si">{</span><span class="n">file_hash</span><span class="o">.</span><span class="n">hex</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="n">append_hash_to_file</span><span class="p">(</span><span class="n">efusemap_path</span><span class="p">,</span> <span class="n">file_hash</span><span class="p">)</span>
@@ -1190,8 +1195,9 @@
 <li><p><strong>虽然有补救办法，但是依旧要求客户保证操作的正确性，保证eFuse供电稳定，不要出现断电断网等情况，以免发生意想不到的情况。</strong></p></li>
 </ul>
 <ol class="arabic simple">
-<li><p>查看Acore的log，若lifecycle没有升级到OHP，那么就用<code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">xmodem_sbl_boot.py</span> <span class="pre">-mp</span> <span class="pre">&lt;mcu</span> <span class="pre">uart</span> <span class="pre">port&gt;</span> <span class="pre">-ap</span> <span class="pre">&lt;acore</span> <span class="pre">uart</span> <span class="pre">port&gt;</span> <span class="pre">-dm</span> <span class="pre">uboot</span> <span class="pre">-m</span> <span class="pre">MCU_J6B_EVM_ONEBOX_V1.0.img</span> <span class="pre">-c</span> <span class="pre">j6b_secure_xmodem_config.json</span> <span class="pre">-se</span></code>进入fastboot，然后进行烧写，（需要根据板子类型选择正确的mcu镜像文件）。</p></li>
-<li><p>若发现lifecycle已经升级到OHP，那么就用脚本<code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">xmodem_sbl_boot.py</span> <span class="pre">-mp</span> <span class="pre">&lt;mcu</span> <span class="pre">uart</span> <span class="pre">port&gt;</span> <span class="pre">-ap</span> <span class="pre">&lt;acore</span> <span class="pre">uart</span> <span class="pre">port&gt;</span> <span class="pre">-dm</span> <span class="pre">uboot</span> <span class="pre">-m</span> <span class="pre">MCU_J6B_EVM_ONEBOX_V1.0_ohp.img</span> <span class="pre">-c</span> <span class="pre">j6b_secure_ohp_xmodem_config.json</span> <span class="pre">-se</span></code>进入到fastboot进行烧写，此时keyimage要选用keyimage_ohp.img。</p></li>
+<li><p>查看Acore的log，若lifecycle为ATE，那么就用<code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">xmodem_sbl_boot.py</span> <span class="pre">-mp</span> <span class="pre">&lt;mcu</span> <span class="pre">uart</span> <span class="pre">port&gt;</span> <span class="pre">-ap</span> <span class="pre">&lt;acore</span> <span class="pre">uart</span> <span class="pre">port&gt;</span> <span class="pre">-dm</span> <span class="pre">uboot</span> <span class="pre">-m</span> <span class="pre">MCU_J6B_EVM_ONEBOX_V1.0.img</span> <span class="pre">-c</span> <span class="pre">j6b_secure_xmodem_config.json</span> <span class="pre">-se</span></code>进入fastboot，然后进行烧写，（需要根据板子类型选择正确的mcu镜像文件）。</p></li>
+<li><p>查看Acore的log，若lifecycle为RKG或者HIP，那么就用<code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">xmodem_sbl_boot.py</span> <span class="pre">-mp</span> <span class="pre">&lt;mcu</span> <span class="pre">uart</span> <span class="pre">port&gt;</span> <span class="pre">-ap</span> <span class="pre">&lt;acore</span> <span class="pre">uart</span> <span class="pre">port&gt;</span> <span class="pre">-dm</span> <span class="pre">uboot</span> <span class="pre">-m</span> <span class="pre">MCU_J6B_EVM_ONEBOX_V1.0.img</span> <span class="pre">-c</span> <span class="pre">j6b_secure_xmodem_config.json</span> <span class="pre">-se</span></code>(<code class="docutils literal notranslate"><span class="pre">j6b_secure_xmodem_config.json</span></code>中<code class="docutils literal notranslate"><span class="pre">_L0</span></code>全部去掉)进入U-Boot，执行boot进入OS，执行<code class="docutils literal notranslate"><span class="pre">provision_tool</span> <span class="pre">--prov-finish;provision_tool</span> <span class="pre">--get-lifecycle</span></code>（执行后若lifecycle为HIP，就再执行一次）升级lifecycle到OHP，再用下面一条补救方法。（需要根据板子类型选择正确的mcu镜像文件）。</p></li>
+<li><p>若发现lifecycle已经升级到OHP，那么就用脚本<code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">xmodem_sbl_boot.py</span> <span class="pre">-mp</span> <span class="pre">&lt;mcu</span> <span class="pre">uart</span> <span class="pre">port&gt;</span> <span class="pre">-ap</span> <span class="pre">&lt;acore</span> <span class="pre">uart</span> <span class="pre">port&gt;</span> <span class="pre">-dm</span> <span class="pre">uboot</span> <span class="pre">-m</span> <span class="pre">MCU_J6B_EVM_ONEBOX_V1.0_ohp.img</span> <span class="pre">-c</span> <span class="pre">j6b_secure_ohp_xmodem_config.json</span> <span class="pre">-se</span></code>进入到fastboot进行烧写，此时keyimage要选用<code class="docutils literal notranslate"><span class="pre">keyimage_ohp.img</span></code>。</p></li>
 <li><p>烧写完镜像启动之后使用provision_tool指令查看lifecycle的状态</p>
 <ol class="arabic simple">
 <li><p>如果是ATE，从头开始再做一次整个流程。</p></li>
@@ -1210,12 +1216,13 @@
 </div>
 <section id="autosense">
 <h3 id="autosense"><span class="section-number">10.1.3.1. </span>autosense测试<a class="headerlink" href="#autosense" title="Link to this heading">¶</a></h3>
-<ul>
+<ul class="simple">
 <li><p>这种方式用于开发阶段，按照如下操作，数据不会真的被写到eFuse中，而是被写到autosense里面。断电重启后autosense中的数据会消失。</p></li>
 <li><p>如下步骤做完之后，断电重启会启动失败，因为hsmfw，keyimage已经被重新加密。使用1.s uart download 方式使用<code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">xmodem_sbl_boot.py</span> <span class="pre">-mp</span> <span class="pre">&lt;mcu</span> <span class="pre">uart</span> <span class="pre">port&gt;</span> <span class="pre">-ap</span> <span class="pre">&lt;acore</span> <span class="pre">uart</span> <span class="pre">port&gt;</span> <span class="pre">-dm</span> <span class="pre">uboot</span> <span class="pre">-m</span> <span class="pre">MCU_J6B_EVM_ONEBOX_V1.0.img</span> <span class="pre">-c</span> <span class="pre">j6b_secure_xmodem_config.json</span> <span class="pre">-se</span></code>重新烧写就好，（需要根据板子类型选择正确的mcu镜像文件）。</p></li>
 <li><p>REEFS生成检查依赖于安全存储服务，如果客户不启动安全存储服务，需要修改检查机制。</p></li>
-<li><p>做eFuse烧写会做重加密，需要将recovery镜像也烧录上</p></li>
-<li><p>即使provision前是B分区启动，provision结束后也将从A分区启动。</p>
+<li><p>即使provision前是B分区启动，provision结束后也将从A分区启动。</p></li>
+</ul>
+<p><strong>注意</strong>：做provision时，如果存在recovery分区，那么会对该分区重加密，如果此时没有烧写recovery镜像，会导致recovery重加密失败，打印异常log。</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#eFuse烧写</span>
 provision_tool<span class="w"> </span>--prov-set-mode<span class="w"> </span>debug<span class="w"> </span><span class="c1">#设置debug模式</span>
 provision_tool<span class="w"> </span>--get-lifecycle<span class="w"> </span><span class="c1">#lifecycle应该是0</span>
@@ -1224,15 +1231,14 @@ provision_tool<span class="w"> </span>--keep-autosense-reset<span class="w"> </s
 reboot
 </pre></div>
 </div>
-</li>
-</ul>
 </section>
 <section id="id18">
 <h3 id="id18"><span class="section-number">10.1.3.2. </span>eFuse正式烧写<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h3>
-<ul>
+<ul class="simple">
 <li><p>按照这种方式eFuse的值会真正烧写，且lifecycle也会真正升级到OHP，断电后依旧不会恢复。</p></li>
 <li><p>REEFS生成检查依赖于安全存储服务，如果客户不启动安全存储服务，需要修改检查机制。</p></li>
-<li><p>做eFuse烧写会做重加密，需要将recovery镜像也烧录上</p>
+</ul>
+<p><strong>注意</strong>：做provision时，如果存在recovery分区，那么会对该分区重加密，如果此时没有烧写recovery镜像，会导致recovery重加密失败，打印异常log。</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1">#eFuse烧写</span>
 provision_tool<span class="w"> </span>--prov-set-mode<span class="w"> </span>release<span class="w"> </span><span class="c1">#设置release模式</span>
 <span class="nb">echo</span><span class="w"> </span><span class="m">1</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/kernel/debug/pd_notify/gpio_notify
@@ -1242,8 +1248,6 @@ provision_tool<span class="w"> </span>--prov-efusemap<span class="w"> </span>./e
 reboot
 </pre></div>
 </div>
-</li>
-</ul>
 </section>
 <section id="ifd">
 <h3 id="ifd"><span class="section-number">10.1.3.3. </span>升级到IFD生命周期<a class="headerlink" href="#ifd" title="Link to this heading">¶</a></h3>

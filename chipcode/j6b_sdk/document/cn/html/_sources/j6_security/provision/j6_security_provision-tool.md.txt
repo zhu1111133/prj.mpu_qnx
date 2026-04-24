@@ -29,7 +29,7 @@
 | RKG                        | lifecycle的RKG阶段：客户eFuse烧写完毕之后处于此阶段                                              |
 | OHP                        | lifecycle的OHP阶段：重加密完毕之后处于此阶段                                                     |
 | keyimage                   | 存储客户一系列key的image，客户资产，由客户加密                                                   |
-| HSM_FW                     | hsm固件，地平线资产，加密闭源                                                                    |
+| HSM_FW                     | HSM固件，地平线资产，加密闭源                                                                    |
 | autosense                  | 可以简单的理解为eFuse的缓存，每次启动时候eFuse的值会被加载到autosense中                          |
 
 ### 硬件形态
@@ -78,7 +78,7 @@
 2. 重加密
    1. 执行重加密指令，对hsmfw、keyimage进行解密之后换成另外一把密钥重新加密，并且写到flash中。
    2. 上一步重加密结束之后执行结束指令，lifecycle会升级到OHP。
-   3. 断电重启。
+3. 断电重启。
 
 #### 密钥变化表
 
@@ -98,7 +98,7 @@
 
 ![img](media/2_j6b.png)
 
-- 这一步的目的是烧写客户区域的eFuse，起初lifecyle的状态是ATE。
+- 这一步的目的是烧写客户区域的eFuse，起初lifecycle的状态是ATE。
 - 这一步结束，并且重启之后lifecycle会变为RKG，包括KTK、HUK、HRK在内的客户区域eFuse都完成烧写，且HUK和HRK的派生key都已经生成。
 
 ##### 方案说明
@@ -124,6 +124,7 @@
 | bank58         | Reserved for customer                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | CustomerCrcFillStatus                                                                                                                   |
 | bank59         | 保持默认的disable和false                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         | CustomerCrcFillStatus                                                                                                                   |
 | bank60         | bit0-bit31：bank33-bank59 lock控制<br />0代表不lock，1代表lock；bit0对应bank33，bit1对应bank34依次类推                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           | 这两个bank在efuse\_keyregion.json<br />文件中没有体现出来，<br />解析工具会根据json文件中各个lock的配置状态自动解析生成这两个bank的值。 |
+| HCK             | 4个bank，共计128 bits；HSM\_FW在lifecycle小于OHP或者serial启动时重加密会用到HCK派生HCK6；在IVT和HSCP重加密的时候会用到HCK派生HCK4                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            | HCKRegion                                                                                                                               |
 | HUK             | 4个bank，共计128 bits；在keyimage重加密的时候会用到HUK派生HUK2<br />HUK可以是自定义的一个密钥，也可以通过打开下面HUK\_unique\_flag调用trng来生成。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | HUKRegion                                                                                                                               |
 | HRK             | 8个bank，共计256 bits；lifecycle 升级到OHP后，要用HRK的派生key解密hsmfw<br />HRK自定义的密钥。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               | HRKRegion                                                                                                                               |
 | FLAGS           | 这不是要往eFuse中烧写的值，所以没有对应的eFuse bank。<br />这是软件标记符。具体定义如下，<br />HUK\_unique\_flag：0x0代表HUK非一机一密，其它代表一机一密                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | FLAGRegion                                                                                                                              |
@@ -302,9 +303,10 @@ def main(efusemap_path):
 - 在整个provision过程中出现断电或者误操作等导致系统无法启动，此时只能通过fastboot重新烧写。
 - **虽然有补救办法，但是依旧要求客户保证操作的正确性，保证eFuse供电稳定，不要出现断电断网等情况，以免发生意想不到的情况。**
 
-1. 查看Acore的log，若lifecycle没有升级到OHP，那么就用`python3 xmodem_sbl_boot.py -mp <mcu uart port> -ap <acore uart port> -dm uboot -m MCU_J6B_EVM_ONEBOX_V1.0.img -c j6b_secure_xmodem_config.json -se`进入fastboot，然后进行烧写，（需要根据板子类型选择正确的mcu镜像文件）。
-2. 若发现lifecycle已经升级到OHP，那么就用脚本`python3 xmodem_sbl_boot.py -mp <mcu uart port> -ap <acore uart port> -dm uboot -m MCU_J6B_EVM_ONEBOX_V1.0_ohp.img -c j6b_secure_ohp_xmodem_config.json -se`进入到fastboot进行烧写，此时keyimage要选用keyimage\_ohp.img。
-3. 烧写完镜像启动之后使用provision\_tool指令查看lifecycle的状态
+1. 查看Acore的log，若lifecycle为ATE，那么就用`python3 xmodem_sbl_boot.py -mp <mcu uart port> -ap <acore uart port> -dm uboot -m MCU_J6B_EVM_ONEBOX_V1.0.img -c j6b_secure_xmodem_config.json -se`进入fastboot，然后进行烧写，（需要根据板子类型选择正确的mcu镜像文件）。
+2. 查看Acore的log，若lifecycle为RKG或者HIP，那么就用`python3 xmodem_sbl_boot.py -mp <mcu uart port> -ap <acore uart port> -dm uboot -m MCU_J6B_EVM_ONEBOX_V1.0.img -c j6b_secure_xmodem_config.json -se`(`j6b_secure_xmodem_config.json`中`_L0`全部去掉)进入U-Boot，执行boot进入OS，执行`provision_tool --prov-finish;provision_tool --get-lifecycle`（执行后若lifecycle为HIP，就再执行一次）升级lifecycle到OHP，再用下面一条补救方法。（需要根据板子类型选择正确的mcu镜像文件）。
+3. 若发现lifecycle已经升级到OHP，那么就用脚本`python3 xmodem_sbl_boot.py -mp <mcu uart port> -ap <acore uart port> -dm uboot -m MCU_J6B_EVM_ONEBOX_V1.0_ohp.img -c j6b_secure_ohp_xmodem_config.json -se`进入到fastboot进行烧写，此时keyimage要选用`keyimage_ohp.img`。
+4. 烧写完镜像启动之后使用provision\_tool指令查看lifecycle的状态
    1. 如果是ATE，从头开始再做一次整个流程。
 
 ## provision\_tool指令说明
@@ -320,8 +322,9 @@ def main(efusemap_path):
 - 这种方式用于开发阶段，按照如下操作，数据不会真的被写到eFuse中，而是被写到autosense里面。断电重启后autosense中的数据会消失。
 - 如下步骤做完之后，断电重启会启动失败，因为hsmfw，keyimage已经被重新加密。使用1.s uart download 方式使用`python3 xmodem_sbl_boot.py -mp <mcu uart port> -ap <acore uart port> -dm uboot -m MCU_J6B_EVM_ONEBOX_V1.0.img -c j6b_secure_xmodem_config.json -se`重新烧写就好，（需要根据板子类型选择正确的mcu镜像文件）。
 - REEFS生成检查依赖于安全存储服务，如果客户不启动安全存储服务，需要修改检查机制。
-- 做eFuse烧写会做重加密，需要将recovery镜像也烧录上
 - 即使provision前是B分区启动，provision结束后也将从A分区启动。
+
+**注意**：做provision时，如果存在recovery分区，那么会对该分区重加密，如果此时没有烧写recovery镜像，会导致recovery重加密失败，打印异常log。
 
   ```bash
   #eFuse烧写
@@ -337,7 +340,7 @@ def main(efusemap_path):
 - 按照这种方式eFuse的值会真正烧写，且lifecycle也会真正升级到OHP，断电后依旧不会恢复。
 - REEFS生成检查依赖于安全存储服务，如果客户不启动安全存储服务，需要修改检查机制。
 
-- 做eFuse烧写会做重加密，需要将recovery镜像也烧录上
+**注意**：做provision时，如果存在recovery分区，那么会对该分区重加密，如果此时没有烧写recovery镜像，会导致recovery重加密失败，打印异常log。
 
   ```bash
   #eFuse烧写

@@ -47,7 +47,7 @@
   
   
     <title>12.1. 整体介绍</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -764,21 +764,21 @@
 <tr class="row-even"><td><p>eFuse</p></td>
 <td><p>eFuse</p></td>
 <td><p>eFuse</p></td>
-<td><p>密钥保存路径为：eFuseFile</p></td>
+<td><p>密钥保存路径为：{eFuseFile}</p></td>
 <td><p>替换efuse_keyregion.json指定的密钥内容</p></td>
 <td><p>provision_tool升级，只能升级一次</p></td>
 </tr>
-<tr class="row-odd"><td><p>keyimage</p></td>
+<tr class="row-odd"><td><p>KeyImage</p></td>
 <td><p>flash</p></td>
-<td><p>keyimage分区</p></td>
-<td><p>KimgDir/key_image.json</p></td>
+<td><p>KeyImage分区</p></td>
+<td><p>{KimgDir}/key_image.json</p></td>
 <td><p>替换key_image.json中指定的密钥文件</p></td>
 <td><p>OTA升级，次数无限制</p></td>
 </tr>
 <tr class="row-even"><td><p>flash_key</p></td>
 <td><p>flash</p></td>
 <td><p>fpt分区</p></td>
-<td><p>BdDir/ota/ota_p256_public.pem</p></td>
+<td><p>{BdDir}/ota/ota_p256_public.pem</p></td>
 <td><p>替换ota_p256_public.pem</p></td>
 <td><p>fastboot升级，次数无限制</p></td>
 </tr>
@@ -792,7 +792,7 @@
 <tr class="row-even"><td><p>build系统</p></td>
 <td><p>NA</p></td>
 <td><p>NA</p></td>
-<td><p>BdDir/</p></td>
+<td><p>{BdDir}/</p></td>
 <td><p>替换keys/目录下的密钥文件</p></td>
 <td><p>NA</p></td>
 </tr>
@@ -807,9 +807,9 @@
 </table>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># eFuse 密钥保存路径为：eFuseFile</span>
 <span class="nv">eFuseFile</span><span class="o">={</span>sdk_dir<span class="o">}</span>/device/horizon/j6/secure_keys_files/efuse/efuse_keyregion.json
-<span class="c1"># keyimage代码保存路径：KimgDir</span>
+<span class="c1"># KeyImage代码保存路径：KimgDir</span>
 <span class="nv">KimgDir</span><span class="o">={</span>sdk_dir<span class="o">}</span>/build_tools/hobot_tools/keyimage_tools/
-<span class="c1"># keyimage密钥保存路径：KmDir</span>
+<span class="c1"># KeyImage密钥保存路径：KmDir</span>
 <span class="nv">KmDir</span><span class="o">={</span>sdk_dir<span class="o">}</span>/device/horizon/j6/secure_keys_files/keyimage/
 <span class="c1"># build系统中密钥保存路径：BdDir</span>
 <span class="nv">BdDir</span><span class="o">={</span>sdk_dir<span class="o">}</span>/device/horizon/j6/secure_keys_files/
@@ -824,13 +824,13 @@
 <h1 id="id3"><span class="section-number">12.2. </span>所有密钥列表<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h1>
 <section id="id4">
 <h2 id="id4"><span class="section-number">12.2.1. </span>通用密钥列表<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
-<p>相同的对称密钥可能对应不同的使用场景，因此归属不同的密钥类别，比如有的密钥既属于build系统密钥，用于镜像加密，又属于keyimage密钥，用于secureboot时解密镜像。非对称密钥的公、私钥对也可能对应不同的使用场景，因此公、私钥归属不同的密钥类别，比如私钥属于build系统密钥，用于镜像签名，而公钥属于keyimage密钥，用于secureboot时验签镜像。</p>
+<p>相同的对称密钥可能对应不同的使用场景，因此归属不同的密钥类别，比如有的密钥既属于build系统密钥，用于镜像加密，又属于KeyImage密钥，用于secureboot时解密镜像。非对称密钥的公、私钥对也可能对应不同的使用场景，因此公、私钥归属不同的密钥类别，比如私钥属于build系统密钥，用于镜像签名，而公钥属于KeyImage密钥，用于secureboot时验签镜像。</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>同一把（或同一对）密钥归属不同密钥类别的情况如下：
-<span class="m">2</span>.aes128.repeat:既属于eFuse类密钥，用于OTA时解密keyimage，又属于build系统密钥，用于加密keyimage。
-<span class="m">1</span>.eccp256:既属于keyimage密钥，用于secureboot时验签autosar/SPL镜像，又属于build系统密钥，用于签名autosar/SPL。
-<span class="m">1</span>.rsa2048:既属于keyimage密钥，用于加载TA时验签TA文件，又属于code<span class="w"> </span>key，用于签名TA。
-<span class="m">2</span>.aes256.repeat:既属于keyimage密钥，用于加载TA时解密TA文件，又属于code<span class="w"> </span>key，用于加密TA。
-<span class="m">3</span>.aes256.repeat:既属于keyimage密钥，用于provision时解密efuse_map.bin，又属于code<span class="w"> </span>key，用于加密efuse_map.bin。
+<span class="m">2</span>.aes128.repeat:既属于eFuse类密钥，用于OTA时解密KeyImage，又属于build系统密钥，用于加密KeyImage。
+<span class="m">1</span>.eccp256:既属于KeyImage密钥，用于secureboot时验签autosar/SPL镜像，又属于build系统密钥，用于签名autosar/SPL。
+<span class="m">1</span>.rsa2048:既属于KeyImage密钥，用于加载TA时验签TA文件，又属于code<span class="w"> </span>key，用于签名TA。
+<span class="m">2</span>.aes256.repeat:既属于KeyImage密钥，用于加载TA时解密TA文件，又属于code<span class="w"> </span>key，用于加密TA。
+<span class="m">3</span>.aes256.repeat:既属于KeyImage密钥，用于provision时解密efuse_map.bin，又属于code<span class="w"> </span>key，用于加密efuse_map.bin。
 <span class="m">1</span>.rsa4096:既属于code<span class="w"> </span>key，用于SPL验签下一级镜像，又属于build系统密钥，用于签名U-Boot、OP-TEE等。
 <span class="m">2</span>.eccp256:既属于flash<span class="w"> </span>key，用于OTA时对软件包验签，又属于build系统密钥，用于OTA软件包签名。
 </pre></div>
@@ -859,7 +859,7 @@
 <tr class="row-even"><td><p>1</p></td>
 <td><p>1.aes128：表示第1把aes128类型的密钥，HUK部分密钥（128bit），存放于build系统中唯一位置</p></td>
 <td><p>eFuse</p></td>
-<td><p>eFuseFile</p></td>
+<td><p>{eFuseFile}</p></td>
 <td><p>HSM启动：基于HUK密钥派生huk2/huk3</p></td>
 <td><p>使用provision灌装工具替换</p></td>
 <td><p>NA</p></td>
@@ -867,74 +867,74 @@
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>2.aes128.repeat：表示第2把aes128类型的密钥，KTK部分密钥（128bit），重复存放于build系统中不同位置</p></td>
 <td><p>eFuse</p></td>
-<td><p>eFuseFile</p></td>
-<td><p>OTA：解密Keyimage</p></td>
+<td><p>{eFuseFile}</p></td>
+<td><p>OTA：解密KeyImage</p></td>
 <td><p>使用provision灌装工具替换</p></td>
-<td><p>BdDir/keyimage/header_keyimage_aes128_ohp.key</p></td>
+<td><p>{BdDir}/keyimage/header_keyimage_aes128_ohp.key</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>3.aes128：表示第3把aes128类型的密钥，secure_csight_auth_passwd(128bit)，且存放于build系统中唯一位置</p></td>
 <td><p>eFuse</p></td>
-<td><p>eFuseFile</p></td>
+<td><p>{eFuseFile}</p></td>
 <td><p>Secure debug：debug权限鉴权</p></td>
 <td><p>使用provision灌装工具替换</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-odd"><td><p>4</p></td>
 <td><p>1.ecc.x509 ：表示第1把ECC类型的X509证书</p></td>
-<td><p>keyimage</p></td>
-<td><p>KmDir/ca/CERT_EC_P256_ROOT_for_host.der</p></td>
+<td><p>KeyImage</p></td>
+<td><p>{KmDir}/ca/CERT_EC_P256_ROOT_for_host.der</p></td>
 <td><p>Secure debug：debug权限鉴权</p></td>
 <td><p>替换目标密钥文件</p></td>
 <td><p>客户服务器</p></td>
 </tr>
 <tr class="row-even"><td><p>5</p></td>
 <td><p>1.eccp256.pub：表示第1把eccp256类型公钥</p></td>
-<td><p>keyimage</p></td>
-<td><p>KmDir/ecc/EC_P256_for_host_secureboot_verity_pub.pem</p></td>
-<td><p>Secure boot：sbl使用该公钥对下一级镜像进行验签</p></td>
+<td><p>KeyImage</p></td>
+<td><p>{KmDir}/ecc/EC_P256_for_host_secureboot_verity_pub.pem</p></td>
+<td><p>Secure boot：SBL使用该公钥对下一级镜像进行验签</p></td>
 <td><p>替换目标私钥文件</p></td>
-<td><p>BdDir/ia_p256_private.pem</p></td>
+<td><p>{BdDir}/ia_p256_private.pem</p></td>
 </tr>
 <tr class="row-odd"><td><p>6</p></td>
 <td><p>2.eccp256.na：表示第3把eccp256类型密钥</p></td>
-<td><p>keyimage</p></td>
-<td><p>KmDir/ecc/EC_P256_for_hsm_keyimage_verity_pub.pem</p></td>
+<td><p>KeyImage</p></td>
+<td><p>{KmDir}/ecc/EC_P256_for_hsm_keyimage_verity_pub.pem</p></td>
 <td><p>NA：暂未使用，可以删除</p></td>
 <td><p>NA</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-even"><td><p>7</p></td>
 <td><p>1.rsa2048.pub：表示第1把rsa2048类型公钥，且私钥还存放于OP-TEE code中</p></td>
-<td><p>keyimage</p></td>
-<td><p>KmDir/rsa/RSA_2048_pub_for_ta_verify.pem</p></td>
+<td><p>KeyImage</p></td>
+<td><p>{KmDir}/rsa/RSA_2048_pub_for_ta_verify.pem</p></td>
 <td><p>Load TA：验签TA</p></td>
 <td><p>替换目标私钥文件</p></td>
 <td><p>optee/keys/default_ta.pem</p></td>
 </tr>
 <tr class="row-odd"><td><p>8</p></td>
 <td><p>2.aes256.repeat：表示第2把aes256类型的密钥，且重复存放于build系统中不同位置</p></td>
-<td><p>keyimage</p></td>
-<td><p>KmDir/sym/AES_256_for_loadta_in_keyimage.txt</p></td>
+<td><p>KeyImage</p></td>
+<td><p>{KmDir}/sym/AES_256_for_loadta_in_keyimage.txt</p></td>
 <td><p>Load  TA：解密TA</p></td>
 <td><p>替换目标密钥文件</p></td>
 <td><p>optee/ta/arch/arm/link.mk</p></td>
 </tr>
 <tr class="row-even"><td><p>9</p></td>
 <td><p>3.aes256.repeat：表示第3把aes256类型的密钥，且重复存放于build系统中不同位置</p></td>
-<td><p>keyimage</p></td>
-<td><p>KmDir/sym/AES_256_for_efusemap_in_keyimage.txt</p></td>
+<td><p>KeyImage</p></td>
+<td><p>{KmDir}/sym/AES_256_for_efusemap_in_keyimage.txt</p></td>
 <td><p>Provision：解密efuse_map.bin</p></td>
 <td><p>替换目标密钥文件</p></td>
-<td><p>eFuseMapDir/efusemap_pack.py</p></td>
+<td><p>{eFuseMapDir}/efusemap_pack.py</p></td>
 </tr>
 <tr class="row-odd"><td><p>10</p></td>
 <td><p>3.aes256.repeat：表示第3把aes256类型的密钥，且重复存放于build系统中不同位置</p></td>
 <td><p>code key</p></td>
-<td><p>eFuseMapDir/efusemap_pack.py</p></td>
+<td><p>{eFuseMapDir}/efusemap_pack.py</p></td>
 <td><p>build：加密efuse_map.bin</p></td>
 <td><p>替换目标密钥</p></td>
-<td><p>KmDir/sym/AES_256_for_efusemap_in_keyimage.txt</p></td>
+<td><p>{KmDir}/sym/AES_256_for_efusemap_in_keyimage.txt</p></td>
 </tr>
 <tr class="row-even"><td><p>11</p></td>
 <td><p>2.aes256.repeat：表示第2把aes256类型的密钥，且重复存放于build系统中不同位置</p></td>
@@ -942,15 +942,15 @@
 <td><p>optee/ta/arch/arm/link.mk</p></td>
 <td><p>Load TA：TA加密</p></td>
 <td><p>替换目标密钥</p></td>
-<td><p>KmDir/sym/AES_256_for_loadta_in_keyimage.txt</p></td>
+<td><p>{KmDir}/sym/AES_256_for_loadta_in_keyimage.txt</p></td>
 </tr>
 <tr class="row-odd"><td><p>12</p></td>
 <td><p>1.rsa2048.priv：表示第1把rsa2048类型私钥，且私钥还存放于build系统中</p></td>
 <td><p>code key</p></td>
-<td><p>BdDir/optee/default_ta.pem</p></td>
+<td><p>{BdDir}/optee/default_ta.pem</p></td>
 <td><p>Load TA：TA签名</p></td>
 <td><p>替换目标密钥</p></td>
-<td><p>KmDir/rsa/RSA_2048_pub_for_ta_verify.pem</p></td>
+<td><p>{KmDir}/rsa/RSA_2048_pub_for_ta_verify.pem</p></td>
 </tr>
 <tr class="row-even"><td><p>13</p></td>
 <td><p>1.rsa4096.pub：表示第1把rsa4096类型的公钥，且私钥存放于build系统中不同位置</p></td>
@@ -958,44 +958,44 @@
 <td><p>uboot/common/spl/hb_sec_boot.c</p></td>
 <td><p>Secure boot:SPL验签下一级镜像签名</p></td>
 <td><p>替换目标密钥</p></td>
-<td><p>BdDir/spl_rsa_common_img_priv.pem</p></td>
+<td><p>{BdDir}/spl_rsa_common_img_priv.pem</p></td>
 </tr>
 <tr class="row-odd"><td><p>14</p></td>
 <td><p>2.aes128.repeat：表示第2把aes128类型的密钥，且重复存放于build系统中不同位置</p></td>
 <td><p>build系统</p></td>
-<td><p>BdDir/keyimage/header_keyimage_aes128_ohp.key</p></td>
-<td><p>加密OTA软件包中的keyimage(lc&gt;=ohp)</p></td>
+<td><p>{BdDir}/keyimage/header_keyimage_aes128_ohp.key</p></td>
+<td><p>加密OTA软件包中的KeyImage(lc&gt;=ohp)</p></td>
 <td><p>NA(不能替换)</p></td>
-<td><p>eFuseFile</p></td>
+<td><p>{eFuseFile}</p></td>
 </tr>
 <tr class="row-even"><td><p>15</p></td>
 <td><p>4.aes128.0：表示第4把aes128类型的全0密钥</p></td>
 <td><p>build系统</p></td>
-<td><p>BdDir/keyimage/header_keyimage_aes128.key</p></td>
-<td><p>build：加密 OTA软件包中keyimage (lc&lt;ohp)（全0）</p></td>
+<td><p>{BdDir}/keyimage/header_keyimage_aes128.key</p></td>
+<td><p>build：加密 OTA软件包中KeyImage (lc&lt;ohp)（全0）</p></td>
 <td><p>NA(不能替换)</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-odd"><td><p>16</p></td>
 <td><p>5.aes128.0：表示第5把aes128类型的全0密钥</p></td>
 <td><p>build系统</p></td>
-<td><p>BdDir/keyimage/header_keyimage_r_aes128.key</p></td>
-<td><p>build：加密recovery软件里的keyimage（全0）</p></td>
-<td><p>替换目标密钥文件</p></td>
-<td><p>recovery中的keyimage里包含的密钥一定是要和主备分区中的key做区分，否则会有密钥泄露的风险</p></td>
+<td><p>{BdDir}/keyimage/header_keyimage_r_aes128.key</p></td>
+<td><p>build：加密recovery软件里的KeyImage（全0）</p></td>
+<td><p>NA(不能替换)</p></td>
+<td><p>NA</p></td>
 </tr>
 <tr class="row-even"><td><p>17</p></td>
 <td><p>1.eccp256.priv：表示第1把eccp256类型私钥</p></td>
 <td><p>build系统</p></td>
-<td><p>BdDir/ia_p256_private.pem</p></td>
+<td><p>{BdDir}/ia_p256_private.pem</p></td>
 <td><p>build：签名autosar/SPL</p></td>
 <td><p>替换目标密钥文件</p></td>
-<td><p>KmDir/ecc/EC_P256_for_host_secureboot_verity.pem</p></td>
+<td><p>{KmDir}/ecc/EC_P256_for_host_secureboot_verity.pem</p></td>
 </tr>
 <tr class="row-odd"><td><p>18</p></td>
 <td><p>1.rsa4096.priv：表示第1把rsa4096类型的私钥，且公钥存放于build系统中不同位置</p></td>
 <td><p>build系统</p></td>
-<td><p>BdDir/spl_rsa_common_img_priv.pem</p></td>
+<td><p>{BdDir}/spl_rsa_common_img_priv.pem</p></td>
 <td><p>build：签名U-Boot/OP-TEE等</p></td>
 <td><p>替换目标密钥文件</p></td>
 <td><p>uboot/common/spl/hb_sec_boot.c</p></td>
@@ -1003,15 +1003,15 @@
 <tr class="row-even"><td><p>19</p></td>
 <td><p>2.eccp256.priv：表示第2把eccp256类型私钥</p></td>
 <td><p>build系统</p></td>
-<td><p>BdDir/ota/ota_p256_private.pem</p></td>
+<td><p>{BdDir}/ota/ota_p256_private.pem</p></td>
 <td><p>build：签名OTA软件包</p></td>
 <td><p>替换目标密钥文件</p></td>
-<td><p>BdDir/ota/ota_p256_public.pem</p></td>
+<td><p>{BdDir}/ota/ota_p256_public.pem</p></td>
 </tr>
 <tr class="row-odd"><td><p>20</p></td>
 <td><p>2.x509.cert：表示第2把x509类型证书</p></td>
 <td><p>build系统</p></td>
-<td><p>BdDir/module_signature.x509</p></td>
+<td><p>{BdDir}/module_signature.x509</p></td>
 <td><p>Linux ko模块验签</p></td>
 <td><p>替换目标密钥文件</p></td>
 <td><p>NA</p></td>
@@ -1019,7 +1019,7 @@
 <tr class="row-even"><td><p>21</p></td>
 <td><p>2.x509.priv：表示第2把x509类型证书私钥</p></td>
 <td><p>build系统</p></td>
-<td><p>BdDir/module_signature.pem</p></td>
+<td><p>{BdDir}/module_signature.pem</p></td>
 <td><p>Linux ko模块签名</p></td>
 <td><p>替换目标密钥文件</p></td>
 <td><p>NA</p></td>
@@ -1027,21 +1027,21 @@
 <tr class="row-odd"><td><p>22</p></td>
 <td><p>2.eccp256.pub：表示第2把eccp256类型公钥</p></td>
 <td><p>flash key</p></td>
-<td><p>BdDir/ota/ota_p256_public.pem</p></td>
+<td><p>{BdDir}/ota/ota_p256_public.pem</p></td>
 <td><p>OTA：验签OTA软件包</p></td>
 <td><p>替换目标密钥文件</p></td>
-<td><p>BdDir/ota/ota_p256_private.pem</p></td>
+<td><p>{BdDir}/ota/ota_p256_private.pem</p></td>
 </tr>
 </tbody>
 </table>
 <p>综上，考虑到不需要替换的密钥以及同一把（或同一对）密钥存放于两个位置的情况，客户实际需要替换的密钥为15把，其中3个Aes128、4个Aes256、2对ecc-p256、1对rsa4096、1对rsa2048、2个x509证书。</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>值得注意的是:
 <span class="m">1</span>.客户可以根据自身需求调整密钥个数。
-<span class="m">2</span>.recovery中的keyimage里包含的密钥一定是要和主备分区中的key做区分，否则会有密钥泄露的风险。
+<span class="m">2</span>.recovery中的KeyImage里包含的密钥一定是要和主备分区中的key做区分，否则会有密钥泄露的风险。
 </pre></div>
 </div>
 <p>eFuse密钥替换、灌装可以参考 <a class="reference internal" href="../provision/j6_security_provision-tool.html"><span class="doc">provision_tool功能简介</span></a> 。</p>
-<p>keyimage密钥替换可以参考 <a class="reference internal" href="../secure_storage/j6_security_secure_storage_zh_CN.html"><span class="doc">安全存储</span></a> 。</p>
+<p>KeyImage密钥替换可以参考 <a class="reference internal" href="../secure_storage/j6_security_secure_storage_zh_CN.html"><span class="doc">安全存储</span></a> 。</p>
 </section>
 <section id="id5">
 <h2 id="id5"><span class="section-number">12.2.2. </span>派生密钥列表<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
@@ -1075,7 +1075,7 @@
 <tr class="row-odd"><td><p>huk2</p></td>
 <td><p>128</p></td>
 <td><p>bootrom中派生，HSM之外不可见，不落盘</p></td>
-<td><p>OTA过程用huk2重加密keyimage</p></td>
+<td><p>OTA过程用huk2重加密KeyImage</p></td>
 <td><p>root-huk</p></td>
 <td><p>NA</p></td>
 </tr>
@@ -1189,7 +1189,7 @@
 </tr>
 </tbody>
 </table>
-<p>注意：当前版本的keyimage中仅支持：AES、SM4、ECDSA-P256、ECDSA私钥、RSA私钥、ECDSA公钥和RSA公钥类型，客户如果需要添加其他类型，地平线会提供支持。</p>
+<p>注意：当前版本的KeyImage中仅支持：AES、SM4、ECDSA-P256、ECDSA私钥、RSA私钥、ECDSA公钥和RSA公钥类型，客户如果需要添加其他类型，地平线会提供支持。</p>
 </section>
 <section id="id8">
 <h2 id="id8"><span class="section-number">12.3.2. </span>密钥权限管理<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
@@ -1218,7 +1218,7 @@ sbl_key密钥权限标志位（KeyFlags<span class="o">=</span>0xca）：加密<
 </div>
 <section id="keyusage">
 <span id="id9"></span><h3 id="keyusage"><span class="section-number">12.3.2.1. </span>使用场景<a class="headerlink" href="#keyusage" title="Link to this heading">¶</a></h3>
-<p>单个密钥对应的使用场景KeyUsage是唯一的，建议客户新添加到keyimage的密钥，KeyUsage字段的取值从0x20开始。</p>
+<p>单个密钥对应的使用场景KeyUsage是唯一的，建议客户新添加到KeyImage的密钥，KeyUsage字段的取值从0x20开始。</p>
 <table>
 <colgroup>
 <col style="width: 25.0%"/>
@@ -1236,7 +1236,7 @@ sbl_key密钥权限标志位（KeyFlags<span class="o">=</span>0xca）：加密<
 <td><p>0</p></td>
 <td><p>默认用途：未特别指定即为默认值。</p></td>
 </tr>
-<tr class="row-odd"><td><p>升级keyimage</p></td>
+<tr class="row-odd"><td><p>升级KeyImage</p></td>
 <td><p>1</p></td>
 <td><p>NA。</p></td>
 </tr>
@@ -1401,7 +1401,7 @@ sbl_key密钥权限标志位（KeyFlags<span class="o">=</span>0xca）：加密<
 <th class="head"><p>总数</p></th>
 <th class="head"><p>空闲</p></th>
 <th class="head"><p>固定占用数</p></th>
-<th class="head"><p>keyimage占用</p></th>
+<th class="head"><p>KeyImage占用</p></th>
 <th class="head"><p>其他占用</p></th>
 </tr>
 </thead>
@@ -1523,7 +1523,7 @@ openssl<span class="w"> </span>pkey<span class="w"> </span>-in<span class="w"> <
 </section>
 <section id="keyimage">
 <span id="keyimage-key-config"></span><h2 id="keyimage"><span class="section-number">12.6.5. </span>KeyImage<a class="headerlink" href="#keyimage" title="Link to this heading">¶</a></h2>
-<p>keyimage在lifecycle小于OHP时镜像加载和打包都使用0key；在OHP阶段时，镜像加载用HUK2，镜像打包使用KTK，对应的key文件是 <code class="docutils literal notranslate"><span class="pre">{BdDir}/keyimage/header_keyimage_aes128_ohp.key</span></code>, 修改时相应eFuse中的KTK也要替换，具体细节参考 <a class="reference internal" href="../provision/j6_security_provision-tool.html"><span class="doc">provision_tool功能简介</span></a> 。</p>
+<p>KeyImage在lifecycle小于OHP时镜像加载和打包都使用0key；在OHP阶段时，镜像加载用HUK2，镜像打包使用KTK，对应的key文件是 <code class="docutils literal notranslate"><span class="pre">{BdDir}/keyimage/header_keyimage_aes128_ohp.key</span></code>, 修改时相应eFuse中的KTK也要替换，具体细节参考 <a class="reference internal" href="../provision/j6_security_provision-tool.html"><span class="doc">provision_tool功能简介</span></a> 。</p>
 <p><code class="docutils literal notranslate"><span class="pre">{BdDir}keyimage/header_keyimage_aes128_ohp.key</span></code> 替换方法如下：</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="o">{</span>BdDir<span class="o">}</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"de846547430d3946ef6b336a7265acce"</span><span class="w"> </span>&gt;<span class="w">  </span>keyimage/header_keyimage_aes128_ohp.key
@@ -1544,7 +1544,7 @@ openssl<span class="w"> </span>pkey<span class="w"> </span>-in<span class="w"> <
 </section>
 <section id="sbl">
 <h2 id="sbl"><span class="section-number">12.6.6. </span>SBL<a class="headerlink" href="#sbl" title="Link to this heading">¶</a></h2>
-<p>加载SBL使用的key与加载keyimage时使用的key一致，参考 <a class="reference internal" href="#keyimage-key-config"><span class="std std-ref">keyimage</span></a> 。</p>
+<p>加载SBL使用的key与加载KeyImage时使用的key一致，参考 <a class="reference internal" href="#keyimage-key-config"><span class="std std-ref">KeyImage</span></a> 。</p>
 </section>
 <section id="noria">
 <h2 id="noria"><span class="section-number">12.6.7. </span>nor镜像IA签名<a class="headerlink" href="#noria" title="Link to this heading">¶</a></h2>

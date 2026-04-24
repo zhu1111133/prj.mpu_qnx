@@ -47,7 +47,7 @@
   
   
     <title>3.1.5. Integration Guide</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -1089,8 +1089,8 @@ every reset.</p></td>
 <h3 id="channel-allocation"><span class="section-number">3.1.5.7.1. </span>Channel allocation<a class="headerlink" href="#channel-allocation" title="Link to this heading">¶</a></h3>
 <img alt="../../../_images/EB_Channel_Assign.png" class="align-center" src="../../../_images/EB_Channel_Assign.png"/>
 <ul class="simple">
-<li><p>Channels 13 to 27: These are internal channels within the MCU used for voltage monitoring. These 15 channels cannot be deleted, and their thresholds and monitoring modes are not configurable.</p></li>
-<li><p>Channels 0-8: Customer-defined channels, configured according to the customer’s actual usage scenario.</p></li>
+<li><p>Channels 13 ~ 27: These are internal channels within the MCU used for voltage monitoring. These 15 channels must strictly adhere to their default configuration; they must not be deleted, nor may their thresholds or monitoring modes be altered. Any modifications may result in unexpected issues—such as ADC self-test failures or boot anomalies.</p></li>
+<li><p>Channels 0 ~ 8: Customer-defined channels, configured according to the customer’s actual usage scenario.</p></li>
 </ul>
 </section>
 <section id="main-configuration-process-for-custom-channels">
@@ -1236,7 +1236,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

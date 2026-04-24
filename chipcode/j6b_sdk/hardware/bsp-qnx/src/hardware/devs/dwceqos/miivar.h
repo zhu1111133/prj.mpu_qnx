@@ -128,6 +128,7 @@ struct mii_softc {
 	u_int mii_media_status;		/* last active status */
 	
 	struct callout phy_co;
+	void* mem_mapped;
 };
 typedef struct mii_softc mii_softc_t;
 
