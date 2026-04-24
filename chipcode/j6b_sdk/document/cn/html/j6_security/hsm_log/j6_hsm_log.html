@@ -47,7 +47,7 @@
   
   
     <title>13.1. 概述</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -482,7 +482,7 @@
 <h1 id="id2"><span class="section-number">13.2. </span>实现说明<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h1>
 <p>目前存取的是HSM log服务启动之后的HSM log，之前的HSM log并不保存。HSM log的存取流程如下：</p>
 <p><img alt="image1" src="../../_images/image1.jpeg"/></p>
-<p>kernel启动后，会启动HSM log服务，HSM log服务会初始化log buf并告诉hsm，让hsm写入log，HSM log服务会轮询调用OP-TEE的接口获取log，OP-TEE实际从ddr中获取log，并返回log，HSM log服务将log存入/log分区。</p>
+<p>kernel启动后，会启动HSM log服务，HSM log服务会初始化log buf并告诉HSM，让HSM写入log，HSM log服务会轮询调用OP-TEE的接口获取log，OP-TEE实际从ddr中获取log，并返回log，HSM log服务将log存入/log分区。</p>
 </section>
 <section id="id3">
 <h1 id="id3"><span class="section-number">13.3. </span>使用说明<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h1>

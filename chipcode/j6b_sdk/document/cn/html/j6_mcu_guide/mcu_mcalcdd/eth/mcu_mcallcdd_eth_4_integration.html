@@ -47,7 +47,7 @@
   
   
     <title>3.5.5. 集成指导</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -687,14 +687,14 @@
 <section id="ethgeneral">
 <h3 id="ethgeneral"><span class="section-number">3.5.5.1.1. </span>示例：EthGeneral<a class="headerlink" href="#ethgeneral" title="Link to this heading">¶</a></h3>
 <p>EthGeneral配置集为Eth模块不特定于控制器的通用配置，以下为一种参考配置：</p>
-<img alt="../../../_images/image236.png" class="align-center" src="../../../_images/image236.png"/>
+<img alt="../../../_images/image230.png" class="align-center" src="../../../_images/image230.png"/>
 <ul class="simple">
 <li><p>ETH模块索引号EthIndex和最大控制器数EthMaxCtrlsSupported为不可配置参数。</p></li>
 <li><p>ETH主函数周期EthMainFunctionPeriod以实际调度为准，该项配置在代码中不生效。</p></li>
 <li><p>DET开发错误上报、驱动版本获取API、TX/RX统计值获取API以及全局时间支持API可通过勾选框决定是否使能。</p></li>
 <li><p>默认情况下，Tx Buffer申请顺序需要和发送顺序保持一样，如果要乱序发送，需要勾选EthSupportOutOfOrderSend选项。</p></li>
 </ul>
-<img alt="../../../_images/image323.png" class="align-center" src="../../../_images/image323.png"/>
+<img alt="../../../_images/image325.png" class="align-center" src="../../../_images/image325.png"/>
 <ul class="simple">
 <li><p>IPv4/ICMP/UDP/TCP校验和卸载特性需要同时被开启/关闭。</p></li>
 <li><p>若需使用多核，EthMulticoreSupport要被使能。</p></li>
@@ -740,12 +740,12 @@
 <ul class="simple">
 <li><p>这是出口端调度器的引用，一个控制器只支持一个调度器。</p></li>
 </ul>
-<img alt="../../../_images/image1117.png" class="align-center" src="../../../_images/image1117.png"/>
+<img alt="../../../_images/image1118.png" class="align-center" src="../../../_images/image1118.png"/>
 <ul class="simple">
 <li><p>调度器为必要配置项，MAC支持Qos多种调度算法，推荐使用SP严格优先级调度。</p></li>
 <li><p>参数EthTotalPacketsPerCycle只在调度算法为WEIGHTED_ROUND_ROBIN时可配置，EthTotalQuantumPerCycle只在调度算法为DEFICIT_WEIGHTED_ROUND_ROBIN时可配置，具体含义可以参考 <a class="reference internal" href="mcu_mcallcdd_eth_2_configuration.html#eth"><span class="std std-ref">ETH配置说明</span></a>。</p></li>
 </ul>
-<img alt="../../../_images/image1211.png" class="align-center" src="../../../_images/image1211.png"/>
+<img alt="../../../_images/image1214.png" class="align-center" src="../../../_images/image1214.png"/>
 <ul class="simple">
 <li><p>每个配置的TX FIFO都需要被调度器引用。</p></li>
 </ul>
@@ -769,11 +769,11 @@
 <li><p>门控列表的执行周期为EthGateConfigCycleTime，扩展时间为EthGateConfigExtendTime，单位为纳秒。</p></li>
 <li><p>帧抢占未使能时，EthReleaseAdvanceTime和EthHoldAdvanceTime两项参数不生效，具体含义参考 <a class="reference internal" href="mcu_mcallcdd_eth_2_configuration.html#eth"><span class="std std-ref">ETH配置说明</span></a>。若使能帧抢占，则需要在EthPreemptionClassification中对每一个配置的FIFO定义抢占类型（可抢占/快速）。</p></li>
 </ul>
-<img alt="../../../_images/image1510.png" class="align-center" src="../../../_images/image1510.png"/>
+<img alt="../../../_images/image159.png" class="align-center" src="../../../_images/image159.png"/>
 <ul class="simple">
 <li><p>每个门控列表的间隔可单独配置，为EthCtrlConfigInterval。</p></li>
 </ul>
-<img alt="../../../_images/image167.png" class="align-center" src="../../../_images/image167.png"/>
+<img alt="../../../_images/image168.png" class="align-center" src="../../../_images/image168.png"/>
 <ul class="simple">
 <li><p>在每个门控列表中，每个FIFO的状态可配置OPEN/CLOSE状态。</p></li>
 </ul>
@@ -801,7 +801,7 @@ EthIf_MainFunctionTx() 和 EthIf_MainFunctionRx_xxx()。</p>
 </section>
 <section id="id7">
 <h3 id="id7"><span class="section-number">3.5.5.3.3. </span>中断模式下的数据传输<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image196.png" class="align-center" src="../../../_images/image196.png"/>
+<img alt="../../../_images/image195.png" class="align-center" src="../../../_images/image195.png"/>
 </section>
 <section id="id8">
 <h3 id="id8"><span class="section-number">3.5.5.3.4. </span>轮询模式下的数据接收<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
@@ -948,12 +948,12 @@ every reset.</p></td>
 <h3 id="ethecucpartitionref"><span class="section-number">3.5.5.6.2. </span>示例：EthEcucPartitionRef<a class="headerlink" href="#ethecucpartitionref" title="Link to this heading">¶</a></h3>
 <p>为了将ETH驱动绑定在其他核心上，需要在EthEcucPartitionRef中进一步关联所使用的分区配置。
 值得注意的是，若关联的配置未进行使用，工具会进行报错，下图表示ETH驱动绑定在EcuC分区1(映射至core1)</p>
-<img alt="../../../_images/image237.png" class="align-center" src="../../../_images/image237.png"/>
+<img alt="../../../_images/image236.png" class="align-center" src="../../../_images/image236.png"/>
 </section>
 <section id="id13">
 <h3 id="id13"><span class="section-number">3.5.5.6.3. </span>示例：EthCtrlConfig<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
 <p>在EthCtrlConfig配置中使能EthCtrlEcucPartitionRef选项并选择关联的分区配置即可将该ETH控制器驱动绑定在EcuC分区1(即core1)，如下图</p>
-<img alt="../../../_images/image245.png" class="align-center" src="../../../_images/image245.png"/>
+<img alt="../../../_images/image246.png" class="align-center" src="../../../_images/image246.png"/>
 </section>
 </section>
 </section>

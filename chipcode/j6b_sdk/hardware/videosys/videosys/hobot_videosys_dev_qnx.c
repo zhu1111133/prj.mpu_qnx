@@ -77,8 +77,8 @@ static int32_t videosys_wait_all_client_exit(void)
 				(g_videosys_dev->client_count[i] == 0U), CLIENT_EXIT_TIMEOUT);
 		if (ret <= 0) {
 			g_videosys_dev->state = (uint32_t)VIDEOSYS_STATE_BUSY;
-			osal_pr_info("%s: remain client_count[%d] = %d.\n",
-					__func__, i, g_videosys_dev->client_count[i]);
+			osal_pr_info("%s: ret = %d, remain client_count[%d] = %d.\n",
+					__func__, ret, i, g_videosys_dev->client_count[i]);
 			return -EBUSY;
 		}
 	}
@@ -136,6 +136,7 @@ int32_t videosys_register_client(uint32_t modules, int32_t tgid)
 	client->tgid = tgid;
 	(void)osal_list_add(&client->node, &g_videosys_dev->client_list);
 	g_videosys_dev->client_count[modules]++;
+	g_videosys_dev->total_client_count++;
 	g_videosys_dev->state = (uint32_t)VIDEOSYS_STATE_BUSY;
 
 	osal_sema_up(&g_videosys_dev->client_sem);
@@ -173,6 +174,12 @@ int32_t videosys_unregister_client(uint32_t modules, int32_t tgid)
 			osal_kfree(temp);
 			g_videosys_dev->client_count[modules]--;
 			g_videosys_dev->total_client_count--;
+
+			if ((g_videosys_dev->state == (uint32_t)VIDEOSYS_STATE_PRE_EXIT) &&
+				(g_videosys_dev->client_count[modules] == 0U)) {
+				osal_wake_up(&g_videosys_dev->client_exit_wait_q[modules]);
+				(void)osal_pr_info("%s:%d: wake_up modules(%d).\n", __func__, __LINE__, modules);
+			}
 			break;
 		}
 	}

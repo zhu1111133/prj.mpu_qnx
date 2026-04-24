@@ -37,6 +37,68 @@
 void* g_stl_handle = NULL;
 struct workqueue_struct *system_wq;
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+#define LINE_MAX_LEN 256u
+static int8_t *trim(int8_t *str)
+{
+	size_t len;
+	size_t i;
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	while (isspace((uint8_t)*str)) {
+		str++;
+	}
+	if (*str == (int8_t)'\0') {
+		return str;
+	}
+	len = strlen((const char *)str);
+	i = len;
+	//coverity[misra_c_2012_rule_10_1_violation:SUPPRESS], ## violation reason SYSSW_V_10.1_01
+	while ((i > 0U) && isspace((unsigned char)str[i - 1U])) {
+		i--;
+	}
+	str[i] = (int8_t)'\0';
+	return str;
+}
+
+static int32_t parse_config(const int8_t *filename, int32_t *sen_num)
+{
+	int8_t *key, *val, *p, *eq;
+	int8_t line[LINE_MAX_LEN];
+	int32_t len;
+	FILE *fp;
+	fp = fopen(filename, "r");
+	if (fp == NULL) {
+		vio_warn("unable to open %s file\n", filename);
+		return -1;
+	}
+	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason  SYSSW_V_10.3_01
+	while (fgets(line, sizeof(line), fp) != NULL) {
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason  SYSSW_V_10.3_01
+		len = strcspn(line, "\r\n");
+		line[(uint32_t)len] = '\0';
+		p = trim(line);
+		if ((*p == (int8_t)'\0') || (*p == (int8_t)'#')) {
+			continue;
+		}
+		//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason  SYSSW_V_10.3_01
+		eq = strchr(p, '=');
+		if (eq == NULL) {
+			continue;
+		}
+		*eq = (int8_t)'\0';
+		key = trim(p);
+		//coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
+		val = trim(eq + 1);
+		if (strcmp(key, "sensor_num") == 0) {
+			//coverity[misra_c_2012_rule_21_7_violation:SUPPRESS], ## violation reason SYSSW_V_21.7.01
+			*sen_num = atoi(val);
+		}
+	}
+	(void)fclose(fp);
+	return 0;
+}
+#endif
+
 static void camsys_setlimit(void)
 {
 	struct rlimit64 rlim64;
@@ -75,6 +137,9 @@ static void camsys_setlimit(void)
 void parse_options(int argc, char *argv[])
 {
 	int c;
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	uint32_t sen_num = 0;
+#endif
 	static const char short_options[] = "t:s:m:c:i:g:S:";
 
 	while ((c = getopt(argc, argv, short_options)) != -1) {
@@ -82,6 +147,13 @@ void parse_options(int argc, char *argv[])
 			case 'S':
 				g_stl_handle = dlopen(optarg, RTLD_NOW);
 				vio_info("dlopen and dlsym start, so_file = %s, g_stl_handle = %pK\n", optarg, g_stl_handle);
+				break;
+			case 'c':
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+				if (parse_config(optarg, &sen_num) == 0) {
+					sensor_dev_set_defualt_num(sen_num);
+				}
+#endif
 				break;
 			default:
 				vio_err("Not valid para! %c\n", c);

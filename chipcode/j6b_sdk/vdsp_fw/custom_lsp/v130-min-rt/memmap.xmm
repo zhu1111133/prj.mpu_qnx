@@ -62,7 +62,7 @@ END sysram0
 
 BEGIN dram0
 0x23000000: dataRam : dram0 : 0x80000 : writable ;
- dram0_0 : C : 0x23000000 - 0x2307ffff : .dram0.rodata .dram0.data .stl.data .dram0.bss;
+ dram0_0 : C : 0x23000000 - 0x2307ffff : .dram0.rodata .dram0.data .dram0.bss;
 END dram0
 
 BEGIN dram1
@@ -99,7 +99,7 @@ BEGIN sram
  sram20 : C : 0xB2401378 - 0xB24013bf : .DoubleExceptionVector.literal;
  sram21 : F : 0xB24013c0 - 0xB24013ff : .DoubleExceptionVector.text;
  sram22 : C : 0xB2401400 - 0xB24015ff : .ResetHandler.literal .ResetHandler.text;
- sram23 : C : 0xB2401600 - 0xB3FDDFFF :  STACK :  HEAP : .resource_table .sram.rodata .clib.rodata .rtos.rodata .rodata .sram.literal .literal .rtos.literal .clib.literal .sram.text .stl.literal .stl.text .stl.poc.literal .stl.poc.text .text .clib.text .rtos.text .clib.data .clib.percpu.data .rtos.percpu.data .rtos.data .sram.data .data __llvm_prf_data __llvm_prf_cnts __llvm_prf_names __llvm_prf_vnds __llvm_covmap __llvm_covfun .note.gnu.build-id .clib.bss .clib.percpu.bss .rtos.percpu.bss .rtos.bss .sram.bss .bss;
+ sram23 : C : 0xB2401600 - 0xB3FDDFFF :  STACK :  HEAP : .resource_table .sram.rodata .clib.rodata .rtos.rodata .rodata .sram.literal .literal .rtos.literal .clib.literal .sram.text .stl.literal .stl.text .stl.data .stl.poc.literal .stl.poc.text .text .clib.text .rtos.text .clib.data .clib.percpu.data .rtos.percpu.data .rtos.data .sram.data .data __llvm_prf_data __llvm_prf_cnts __llvm_prf_names __llvm_prf_vnds __llvm_covmap __llvm_covfun .note.gnu.build-id .clib.bss .clib.percpu.bss .rtos.percpu.bss .rtos.bss .sram.bss .bss;
 END sram
 
 BEGIN noncached_v130

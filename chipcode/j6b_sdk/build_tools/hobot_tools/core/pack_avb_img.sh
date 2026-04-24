@@ -9,9 +9,6 @@ exec 2>&1
 . core-utils.sh
 # end
 
-# KMS ON/OFF: set AVBTOOL_CMD and KMS_SIGNING_PARAMS
-. "$(dirname "$0")/pack_avb_img_kms.sh"
-
 function pack_avb_boot()
 {
     local part_name=$1
@@ -29,14 +26,14 @@ function pack_avb_boot()
     fi
 
     mkdir -p "${avb_out_dir}"
-    echo "avbtool add_hash_footer to ${part_name}.img"
-    ${AVBTOOL_CMD} add_hash_footer \
+    echo "avbtool add_hashtree_footer to ${part_name}.img"
+    python3 avbtool add_hash_footer \
         --partition_name "${part_basename}" \
         --partition_size "${boot_size}" \
         --image "${boot_img}" \
-        ${KMS_SIGNING_PARAMS} \
+        --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
         --output_vbmeta_image "${avb_out_dir}/vbmeta_${part_name}.img" \
-        --key "${AVB_KEY_FOR_VBMETA}" \
+        --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
         --algorithm SHA256_RSA4096
 }
 
@@ -49,18 +46,18 @@ function pack_avb_fs()
     part_size=$(GPTParse.py -s "${part_name}_a:size")
 
     mkdir -p "${avb_out_dir}"
-    echo "avbtool add_hashtree_footer to ${part_name}.img part_size=${part_size} cmdline=$cmdline"
-    ${AVBTOOL_CMD} add_hashtree_footer \
+    echo "avbtool add_hashtree_footer to ${part_name}.img part_size="${part_size}" cmdline=$cmdline"
+    python3 avbtool add_hashtree_footer \
         --partition_name "${part_name}" \
         --partition_size "${part_size}" \
         --image "${part_img}" \
-        ${KMS_SIGNING_PARAMS} \
-        --key "${AVB_KEY_FOR_VBMETA}" \
+        --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
+        --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
         --algorithm SHA256_RSA4096 \
         --do_not_generate_fec \
         --do_not_append_vbmeta_image \
         --no_hashtree \
-        --internal_release_string ""  \
+        --internal_release_string \"\"  \
         --hash_algorithm sha256 \
         --output_vbmeta_image "$avb_out_dir/vbmeta_${part_name}.img" || {
             echo "make ${part_name} vbmeta add footer failed!"
@@ -78,17 +75,17 @@ function pack_avb_system()
     part_size=$(GPTParse.py -s "${part_name}_a:size")
 
     mkdir -p "${avb_out_dir}"
-    echo "avbtool add_hashtree_footer to ${part_name}.img part_size=${part_size} cmdline=$cmdline"
+    echo "avbtool add_hashtree_footer to ${part_name}.img part_size="${part_size}" cmdline=$cmdline"
     if [ "${is_hashtree_verity}" == "True" ]; then
-        ${AVBTOOL_CMD} add_hashtree_footer \
+        python3 avbtool add_hashtree_footer \
         --partition_name "${part_name}" \
         --partition_size "${part_size}" \
         --image "${part_img}" \
-        ${KMS_SIGNING_PARAMS} \
-        --key "${AVB_KEY_FOR_VBMETA}" \
+        --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
+        --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
         --algorithm SHA256_RSA4096 \
         --do_not_generate_fec \
-        --internal_release_string ""  \
+        --internal_release_string \"\"  \
         --hash_algorithm sha256 \
         --output_vbmeta_image "$avb_out_dir/vbmeta_${part_name}.img" || {
             echo "make ${part_name} vbmeta add footer failed!"
@@ -96,6 +93,7 @@ function pack_avb_system()
         }
 	fi
 }
+
 function pack_avb_add_verifysetup()
 {
     local part_name=$1
@@ -121,6 +119,7 @@ function pack_avb_add_verifysetup()
         cp ${avb_out_dir}/${part_name}_hash_info.txt ${TARGET_DEPLOY_DIR}/rootfs/etc/hbverity/
     fi
 }
+
 function pack_avb_vbmeta()
 {
     if [[ $part_name == *_r ]]; then
@@ -138,15 +137,15 @@ function pack_avb_vbmeta()
         if [ "$qnx" != "y" ]; then
             local include_system="--include_descriptors_from_image ${avb_out_dir}/vbmeta_system.img"
         fi
-        cmdline="${cmdline}$(gen_dm_verity_cmdline "system")"
+        cmdline="${cmdline}$(gen_dm_verity_cmdline "system" "\$(SYSTEM_PART)")"
     fi
 
     if [ "$qnx" != "y" ]; then
-        ${AVBTOOL_CMD} make_vbmeta_image \
+        python3 avbtool make_vbmeta_image \
             --output ${vbmeta_img} \
-            ${KMS_SIGNING_PARAMS} \
+            --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
             --algorithm SHA256_RSA4096 \
-            --key "${AVB_KEY_FOR_VBMETA}" \
+            --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
             --kernel_cmdline "${cmdline}" \
                 ${include_boot} \
                 ${include_system} || {
@@ -154,11 +153,11 @@ function pack_avb_vbmeta()
                 exit 1
             }
     else
-        ${AVBTOOL_CMD} make_vbmeta_image \
+        python3 avbtool make_vbmeta_image \
             --output ${vbmeta_img} \
-            ${KMS_SIGNING_PARAMS} \
+            --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
             --algorithm SHA256_RSA4096 \
-            --key "${AVB_KEY_FOR_VBMETA}" \
+            --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
             --kernel_cmdline "${cmdline}" \
             ${include_boot} || {
                 echo "Failed! ******************"
@@ -190,11 +189,11 @@ function pack_avb_vbmeta_append()
         echo "dm-verity closed"
     fi
 
-    ${AVBTOOL_CMD} make_vbmeta_image \
+    python3 avbtool make_vbmeta_image \
         --output ${vbmeta_img} \
-        ${KMS_SIGNING_PARAMS} \
+        --signing_helper_with_files ${SRC_SECURE_TOOLS_DIR}/avb_pack.sh \
         --algorithm SHA256_RSA4096 \
-        --key "${AVB_KEY_FOR_VBMETA}" \
+        --key ${PART_CRYPT_KEY_PATH}/avb/shared.priv.pem \
         --kernel_cmdline "${cmdline}" \
         ${include_boot} \
         ${include_system} || {

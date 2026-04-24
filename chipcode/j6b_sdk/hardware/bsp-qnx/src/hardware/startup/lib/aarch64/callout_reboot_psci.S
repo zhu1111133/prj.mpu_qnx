@@ -48,7 +48,15 @@ CALLOUT_START(reboot_psci_smc, 0, 0)
 	ldr		x2, [x0, #SP_PRIVATE_FLAGS]
 	tst		x2, #SYSTEM_PRIVATE_FLAG_ABNORMAL_REBOOT
 	beq		spin_smc		// spin if ABNORMAL_REBOOT is NOT set
-
+	// smc for set panic reset_reason
+	mov		x0, #0x0014
+	movk		x0, #0x8200, lsl #16	// set fid
+	mov		x1, #0x1		// set s_cmd
+	mov		x2, #0x0002
+	movk		x2, #0xdead, lsl #16	// set magic
+	mov		x7, #0x0000
+	movk		x7, #0xdead, lsl #16	// set SMC_CLIENT_ID
+	smc		#0
 do_reboot_smc:
 	mov		x0,#0x0009
 	movk	x0,#0x8400, lsl #16

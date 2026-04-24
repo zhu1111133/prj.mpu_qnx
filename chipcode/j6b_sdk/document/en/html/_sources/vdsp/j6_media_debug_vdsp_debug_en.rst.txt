@@ -17,7 +17,7 @@ The logs of VDSP FW are not output to the serial port by default. Users can conf
    # disabled VDSP fw log to uart
    echo "uartlog.state=0" > /sys/module/hobot_remoteproc/parameters/bootargs
 
-It should be noted that the VDSP FW shares a serial port with other modules, such as BL31 and optee.
+It should be noted that the VDSP FW shares a serial port with other modules, such as BL31 and OP-TEE.
 If the VDSP FW outputs too many logs, it may block the log output of these modules and cause a watchdog.
 
 If there is no available serial port, users can log in to the board via SSH and the hrut_remoteproc_log service will be started by default in the background:

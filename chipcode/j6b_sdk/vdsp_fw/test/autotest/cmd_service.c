@@ -127,6 +127,7 @@ static struct auto_test_st auto_test_items[] = {
 	{"Vdsptracetest", .fptr.test_cb_wp = hb_trace_test_func},
 	{"vdsp_msg", .fptr.test_cb_wp = hb_vdsp_msg_test},
 	{"Vdspmsgapitest", .fptr.test_cb_wp = hb_msg_vdsp_api_test_func},
+	{"Vdspstltest", .fptr.test_cb_wp = hb_stl_test_func},
 };
 
 int32_t exec_auto_test(rpmsg_handle *handle_test, int8_t *buffer, int32_t *param)

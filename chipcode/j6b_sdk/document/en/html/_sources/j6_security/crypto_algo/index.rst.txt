@@ -6,4 +6,4 @@ Cryptography Algorithm
 .. toctree::
    :caption: Contents:
 
-   ./j6_security_crypto_algo_interface_qnx_en.rst
+   ./j6_security_crypto_algo_interface_en.rst

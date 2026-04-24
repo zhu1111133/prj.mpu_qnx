@@ -195,6 +195,19 @@ Info: Hardware information about the corresponding Flash ID. A new FlsMemInfo no
 
 XspiDsCfg: This parameter is not used. You can select any node.
 
+
+
+Fls EB supports WRSR operations. The configuration of the Status Register must strictly adhere to the specifications outlined in the corresponding Flash datasheet; for instance, with certain Flash devices, the Status Register can be used to configure parameters such as the Flash chip's drive strength.
+
+WrsrCmd can only be configured sequentially—specifically, WrsrCmd0; WrsrCmd0 & WrsrCmd1; or WrsrCmd0 & WrsrCmd1 & WrsrCmd2.
+
+Each set of SrVal entries can only be configured sequentially—for example, you may configure Sr0Val0; Sr0Val0 & Sr0Val1; or Sr0Val0 & Sr0Val1 & Sr0Val2.
+
+.. image:: media_en/wrsr.png
+    :align: center
+
+
+
 Adding a New FlsMemInfo Node
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -227,11 +240,6 @@ Flags: If the flag is 1, the corresponding switch to 4 address mode, will use th
 
 Selecting the Specified Flash Particle
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-In the following figure, if FlashConfigUsed is not selected, the code automatically reads the external Flash ID and matches the configured Flash list one by one. If the matching succeeds, the parameters of the Flash are used.
-
-.. image:: media_en/image25.png
-    :align: center
-
 If the specified Flash is selected, the code will only match the Flash information. If the matching succeeds, this parameter is used. Otherwise, it fails. It will not match other Flash information.
 
 .. image:: media_en/image26.png

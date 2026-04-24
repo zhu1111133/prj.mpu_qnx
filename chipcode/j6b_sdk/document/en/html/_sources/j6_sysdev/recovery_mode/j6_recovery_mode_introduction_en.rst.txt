@@ -9,7 +9,7 @@ In the J6X recovery mode, after repeated boot failures (eight times), the system
 
 Methods for Entering Recovery Mode:
 
--   Active entry into recovery mode using the \ ``reboot recovery``\ command in the Acore console (passes specific boot parameters on AON SRAM to enter recovery mode on the next reboot).
+-   Active entry into recovery mode using the ``reboot recovery`` command in the Acore console (passes specific boot parameters on AON SRAM to enter recovery mode on the next reboot).
 
 -   Passive entry into recovery mode after eight consecutive boot failures (on the ninth attempt).
 
@@ -30,7 +30,7 @@ In J6X, the recovery boot flow includes both MCU and Main domains:
 
 .. code:: text
 
-   s1: The BootROM loads and start the HSM recovery.
+   s1: The BootROM loads and starts the HSM recovery.
    s2: The HSM checks the boot mode; if it is recovery mode, it decrypts and verifies the SBL from the recovery partition and starts it.
    s3: The SBL loads the MCU domain image from the recovery partition into a designated location in SRAM.
    s4: The SBL verifies the digital signature of the image loaded into SRAM and starts the MCU and other associated images.
@@ -156,7 +156,7 @@ The generated image can be found at:
 
 .. code:: bash
 
-   $PRODUCT_IMAGE_DIR/recovery_img$  ##The generated recovery image is in this directory
+   $PRODUCT_IMAGE_DIR/recovery_img  ##The generated recovery image is in this directory
 
 Flashing the Recovery Image
 ----------------------------------------
@@ -168,7 +168,7 @@ Flashing the Recovery Image
 
 .. code:: bash
 
-   cd $PRODUCT_IMAGE_DIR/  ## Navigate to img_package directory
+   cd $PRODUCT_IMAGE_DIR  ## Navigate to img_package directory
    ./flash_all.sh    ##This will flash the recovery image if the recovery image is generated
 
 
@@ -199,7 +199,7 @@ Exiting Recovery Mode
    ./flash_all.sh    ##Flash complete image to restore the system
 
 
-注意事项
+Precautions
 ---------------------
 
 In the QNX system, to streamline the recovery system, we by default only enable the most basic functions such as UART and eMMC.

@@ -130,7 +130,7 @@ uint8_t \*message, size_t msg_len, uint8_t \*mac, size_t \*mac_len);
 [Parameter Description]
 
 [IN]
-gmac_config: Parameters for the GMAC algorithm, including algorithm type, IV, key, etc. Refer to :ref:`Data Structure Definitions <libhb_crypto data structure definition>`.
+gmac_config: Parameters for the GMAC algorithm, including algorithm type, IV, key, etc. Refer to :ref:`Data Structure Definitions <libhb_crypto data structure definition>`
 
 [IN] message: Data address
 
@@ -145,7 +145,7 @@ mac_len: On input, the allocated memory size for mac; on output, the actual leng
 
 TEEC_SUCCESS: Success
 
-Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
+Others: Refer to :ref:`Error Codes <libhb_crypto error code>`
 
 [Function Description]
 
@@ -192,7 +192,7 @@ uint8_t \*in, size_t inlen, uint8_t \*out, size_t \*outlen);
 
 [Parameter Description]
 
-ecies_config: ECIES algorithm parameters, including curve type, operation mode, key, etc., refer to :ref:`Data Structure Definition <libhb_crypto data structure definition>`.
+ecies_config: ECIES algorithm parameters, including curve type, operation mode, key, etc., refer to :ref:`Data Structure Definition <libhb_crypto data structure definition>`
 
 [IN] in: Plaintext address
 
@@ -201,13 +201,13 @@ ecies_config: ECIES algorithm parameters, including curve type, operation mode, 
 [OUT] out: Ciphertext address
 
 [INOUT]
-outlen: Input is the allocated memory size of out, output is the actual length of the ciphertext in out, in bytes. The output length varies depending on the curve type or HMAC type.
+outlen: Input is the allocated memory size of out, output is the actual length of the ciphertext in out, in bytes. The output length varies depending on the curve type or HMAC type
 
 [Return Value]
 
 TEEC_SUCCESS: Success
 
-Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
+Others: Refer to :ref:`Error Codes <libhb_crypto error code>`
 
 [Function Description]
 
@@ -265,7 +265,7 @@ uint8_t \*in, size_t inlen, uint8_t \*out, size_t \*outlen);
 [Parameter Description]
 
 [IN]
-ecies_config: ECIES algorithm parameters, including curve type, operation mode, key, etc. Refer to :ref:`Data Structure Definitions <libhb_crypto data structure definition>`.
+ecies_config: ECIES algorithm parameters, including curve type, operation mode, key, etc. Refer to :ref:`Data Structure Definitions <libhb_crypto data structure definition>`
 
 [IN] in: Ciphertext address
 
@@ -280,7 +280,7 @@ outlen: Input is the allocated memory size of out, output is the actual length o
 
 TEEC_SUCCESS: Success
 
-Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
+Others: Refer to :ref:`Error Codes <libhb_crypto error code>`
 
 [Function Description]
 
@@ -344,7 +344,7 @@ int hb_get_hwrng(void \*buf, size_t len);
 
 TEEC_SUCCESS: Success
 
-Others: Refer to :ref:`Error Codes <libhb_crypto error code>`.
+Others: Refer to :ref:`Error Codes <libhb_crypto error code>`
 
 [Function Description]
 
@@ -693,9 +693,9 @@ new [keylen] keytype=[type]
 
 Example: new 1024 keytype=A1000030
 
-1024 specifies the key length, and keytype specifies the key type. For key type definitions, refer to :ref:`Key Types <secure_storage key type>`.
+1024 specifies the key length, and keytype specifies the key type. For key type definitions, refer to :ref:`Key Types <secure_storage key type>`
 
-If the option is of type "new", creates a key of the specified key type on the given keyring, with the key name set to the content specified by description.
+If the option is of type "new", creates a key of the specified key type on the given keyring, with the key name set to the content specified by description
 
 - [IN] size_t plen: Length of the input option when creating the key
 
@@ -707,7 +707,7 @@ If the option is of type "new", creates a key of the specified key type on the g
 
 - Success: Key ID of the created key
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..
 
@@ -764,7 +764,7 @@ This function reads the payload of a secure key. The secure key payload read fro
 
 - Success: Returns the length of data placed in the buffer. If the buffer is too small, returns the required buffer size, and the buffer content is invalid
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..
 
@@ -825,7 +825,7 @@ Note: The caller must have read or search permission for this key. The key must 
 
 - Success: Returns the length of data placed in the buffer. If the buffer is too small, returns the required buffer size, and the buffer content is invalid
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..
 
@@ -875,7 +875,7 @@ Note: The caller must have write permission for this key.
 
 - [IN] key_serial_t id: Key ID
 
-- [OUT] const void \*payload: Option for the hb_st_key_update interface
+- [IN] const void \*payload: Option for the hb_st_key_update interface
 
 ..
 
@@ -895,7 +895,7 @@ keydata is the hexadecimal representation of the ciphertext key read by hb_st_sk
 
 - Success: Returns HBST_OK
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..
 
@@ -966,9 +966,9 @@ Note: The caller must have read and search permissions for this key, and the key
 
 [Return Value]
 
-- Success: Returns the length of data placed in the buffer. If buffer is NULL, returns the required buffer size.
+- Success: Returns the length of data placed in the buffer. If buffer is NULL, returns the required buffer size
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..
 
@@ -1014,7 +1014,7 @@ Revoke a TEE key.
 
 - Success: HBST_OK
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..
 
@@ -1038,15 +1038,15 @@ int64_t hb_st_key_clear_all(void);
 
 [Function Description]
 
-This function clears all keys managed by OPTEE.
+This function clears all keys managed by OP-TEE.
 
 ..
 
 [Return Value]
 
-- Success: Returns HBST_OK.
+- Success: Returns HBST_OK
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..
 
@@ -1084,9 +1084,9 @@ This function reads information of all secure keys stored in TEE.
 
 [Return Value]
 
-- Success: Returns HBST_OK.
+- Success: Returns HBST_OK
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..
 
@@ -1137,7 +1137,7 @@ The user service program saves the key_data to the file specified by key_name.
 
 - [IN] char \*key_name: Key storage name
 
-- [IN] key_data: Key data information. The plaintext content in the payload of key_data supports only raw keys for symmetric keys, and only PEM format keys for other types of asymmetric keys.
+- [IN] key_data: Key data information. The plaintext content in the payload of key_data supports only raw keys for symmetric keys, and only PEM format keys for other types of asymmetric keys
 
 ..
 
@@ -1145,7 +1145,7 @@ The user service program saves the key_data to the file specified by key_name.
 
 - Success: HBST_OK
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..
 
@@ -1198,7 +1198,7 @@ The user service program reads the header information of the data from key_name.
 
 - [IN] char \*key_name: Key storage name
 
-- [OUT] key_data: Key data information, hb_key_meta_data
+- [INOUT] key_data: Key data information, hb_key_meta_data. The store_made in key_data is used as input to determine which storage medium to query data from
 
 ..
 
@@ -1206,7 +1206,7 @@ The user service program reads the header information of the data from key_name.
 
 - Success: HBST_OK
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..  
 
@@ -1252,7 +1252,7 @@ The user service program deletes the key data specified in the input parameters.
 
 - Success: HBST_OK
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..  
 
@@ -1294,7 +1294,7 @@ The user service program deletes the key specified in the input parameters.
 
 - Success: HBST_OK
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..  
 
@@ -1328,7 +1328,7 @@ Imports a key read from secure storage into TEE.
 
 - [IN] char \*key_name: Storage path for the key when key_name != NULL; if key_name == NULL, the key_data must be fully populated
 
-- [IN] key_data: Key data information. The plaintext payload in key_data supports raw (unformatted) keys for symmetric keys, and PEM format for other types of asymmetric keys.
+- [IN] key_data: Key data information. The plaintext payload in key_data supports raw (unformatted) keys for symmetric keys, and PEM format for other types of asymmetric keys
 
 ..
 
@@ -1336,7 +1336,7 @@ Imports a key read from secure storage into TEE.
 
 - Success: Key ID of the imported key
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..
 
@@ -1388,11 +1388,11 @@ Imports a key read from the secure storage area into TEE.
 
 [Parameter Description]
 
-- [IN] char \*key_name: The storage address of the key when key_name != NULL; if key_name == NULL, the key_data must be fully populated.
+- [IN] char \*key_name: The storage address of the key when key_name != NULL; if key_name == NULL, the key_data must be fully populated
 
-- [IN] key_data: Key data information. The plaintext content in the payload of key_data supports raw format keys only for symmetric keys, and PEM format keys only for other types of asymmetric keys.
+- [IN] key_data: Key data information. The plaintext content in the payload of key_data supports raw format keys only for symmetric keys, and PEM format keys only for other types of asymmetric keys
 
-- [IN] const char \*description: Description of the key.
+- [IN] const char \*description: Description of the key
 
 ..
 
@@ -1400,9 +1400,9 @@ Imports a key read from the secure storage area into TEE.
 
 [Return Value]
 
-- Success: Returns the key ID of the imported key.
+- Success: Returns the key ID of the imported key
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..
 
@@ -1441,7 +1441,7 @@ If main_prefix and backup_prefix are assigned NULL, default name prefixes will b
 
 - Success: HBST_OK
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..
 
@@ -1472,7 +1472,7 @@ int64_t hb_st_key_deinit(void);
 
 [Function Description]
 
-Deinitialization
+Deinitialization.
 
 ..
 
@@ -1480,7 +1480,7 @@ Deinitialization
 
 - Success: HBST_OK
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..
 
@@ -1511,7 +1511,7 @@ int64_t hb_st_key_search(key_serial_t ringid, const char \*type, const char \*de
 
 [Function Description]
 
-Search for a specified key
+Search for a specified key.
 
 [Parameter Description]
 
@@ -1529,7 +1529,7 @@ Search for a specified key
 
 - Success: Returns keyid
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..
 
@@ -1560,7 +1560,7 @@ int64_t hb_st_file_store(const char \*data_name, hb_key_meta_data \*file_data, u
 
 [Function Description]
 
-Store sensitive data; certificate files can be stored as sensitive data
+Store sensitive data; certificate files can be stored as sensitive data.
 
 [Parameter Description]
 
@@ -1574,9 +1574,9 @@ Store sensitive data; certificate files can be stored as sensitive data
 
 [Return Value]
 
-- Success: Returns the length of encrypted data if outbuf != NULL. Returns HBST_OK if outbuf == NULL.
+- Success: Returns the length of encrypted data if outbuf != NULL. Returns HBST_OK if outbuf == NULL
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..  
 
@@ -1619,7 +1619,7 @@ Reads stored sensitive data. The output outbuf is a pointer to hb_key_meta_data*
 
 - [IN] hb_key_meta_data \*file_data: File information descriptor
 
-- [OUT] unsigned char \*\*outbuf: The decrypted output data includes the hb_key_meta_data header.
+- [OUT] unsigned char \*\*outbuf: The decrypted output data includes the hb_key_meta_data header
 
 ..
 
@@ -1627,7 +1627,7 @@ Reads stored sensitive data. The output outbuf is a pointer to hb_key_meta_data*
 
 - Success: Returns HBST_OK
 
-- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`SecureStorage error code <secure_error_code>`
 
 ..  
 
@@ -1663,15 +1663,15 @@ int64_t hb_st_get_keyid_by_usage(uint32_t key_flag, uint32_t key_usage)
 
 [Function Description]
 
-Obtain the key ID that meets both the key_flag and key_usage requirements
+Obtain the key ID that meets both the key_flag and key_usage requirements.
 
 [Parameter Description]
 
-- [IN] uint32_t key_flag: Flags that the queried key must possess. The key satisfies this requirement if at least one bit in its flags matches key_flag.
+- [IN] uint32_t key_flag: Flags that the queried key must possess. The key satisfies this requirement if at least one bit in its flags matches key_flag
 
 For supported key_flag values, refer to :ref:`Key Permission Flags <keyflag>`
 
-- [IN] uint32_t key_usage: Usage of the key. The key satisfies this requirement if its usage exactly matches key_usage.
+- [IN] uint32_t key_usage: Usage of the key. The key satisfies this requirement if its usage exactly matches key_usage
 
 For supported key_usage values, refer to :ref:`Usage Scenarios <keyusage>`
 
@@ -1747,7 +1747,7 @@ Registers with the secure storage service.
 
 - Success: Returns file descriptor (fd) upon successful registration
 
-- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`
 
 ..
 
@@ -1787,7 +1787,7 @@ Registers with the secure storage service using a customer-provided key.
 
 - Success: Returns file descriptor (fd) upon successful registration
 
-- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`
 
 ..
 
@@ -1830,7 +1830,7 @@ Requests encryption service from the secure storage.
 
 - Success: Returns HB_PERSIST_OK
 
-- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`
 
 ..
 
@@ -1874,7 +1874,7 @@ Requests decryption service from the secure storage.
 
 - Success: Returns HB_PERSIST_OK
 
-- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`
 
 ..
 
@@ -1918,7 +1918,7 @@ Requests deletion of data from the secure storage service. Deletes data from RPM
 
 - Success: Returns HB_PERSIST_OK
 
-- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`
 
 ..  
 
@@ -1950,11 +1950,11 @@ Requests the secure storage service to delete data.
 
 [Parameter Description]
 
-- [IN] fd: Connection established with the secure storage service.
+- [IN] fd: Connection established with the secure storage service
 
-- [IN] file_name: Name of the file to be deleted.
+- [IN] file_name: Name of the file to be deleted
 
-- [IN] persistdata: Information of the file to be deleted.
+- [IN] persistdata: Information of the file to be deleted
 
 ..
 
@@ -1962,7 +1962,7 @@ Requests the secure storage service to delete data.
 
 - Success: Returns HB_PERSIST_OK
 
-- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`
 
 ..  
 
@@ -1995,7 +1995,7 @@ Requests the secure storage service to unregister the connection.
 
 [Parameter Description]
 
-- [IN] fd: Connection established with the secure storage service.
+- [IN] fd: Connection established with the secure storage service
 
 ..
 
@@ -2003,7 +2003,7 @@ Requests the secure storage service to unregister the connection.
 
 - Success: Returns HB_PERSIST_OK
 
-- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`.
+- Failure: Returns an error code. Refer to :ref:`Persist error code <persist_error_code>`
 
 ..  
 

@@ -47,7 +47,7 @@
   
   
     <title>2.1. Introduction</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -1171,8 +1171,8 @@ It includes both conventional information-security software solutions as describ
 </section>
 <section id="secure-boot">
 <h1 id="secure-boot"><span class="section-number">2.3. </span>Secure Boot<a class="headerlink" href="#secure-boot" title="Link to this heading">¶</a></h1>
-<p>J6X supports multiple boot modes to meet requirements at different stages. They can be classified along the two dimensions below; BootMode can be switched via Bootstrap PINs—see the Bootstrap PIN description for details.
-Likewise, BootMode can be disabled through customer-area eFuse bits—see the eFuse Mapping description for details.</p>
+<p>J6X supports multiple boot modes to meet requirements at different stages. They can be classified along the two dimensions below; BootMode can be switched via Bootstrap PINs, see the Bootstrap PIN description for details.
+Likewise, BootMode can be disabled through customer-area eFuse bits, see the eFuse Mapping description for details.</p>
 <p>Secure Boot can be found in: <a class="reference internal" href="../secure_boot/index.html"><span class="doc">Secure Boot</span></a>.</p>
 <p>Bootstrap PIN description can be found in: <a class="reference internal" href="../../j6_bringup/board_configure/boot_strap_check_en.html"><span class="doc">Boot Strap Check</span></a>.</p>
 <p>eFuse Mapping can be found in (customer eFuse area chapter): <a class="reference internal" href="../provision/index.html"><span class="doc">provision_tool User Manual</span></a>.</p>
@@ -1187,7 +1187,7 @@ Likewise, BootMode can be disabled through customer-area eFuse bits—see the eF
 <h2 id="boot-modes"><span class="section-number">2.3.2. </span>Boot Modes<a class="headerlink" href="#boot-modes" title="Link to this heading">¶</a></h2>
 <section id="bootmode1">
 <h3 id="bootmode1"><span class="section-number">2.3.2.1. </span>BootMode1<a class="headerlink" href="#bootmode1" title="Link to this heading">¶</a></h3>
-<img alt="" class="align-center" src="../../_images/image73.png"/>
+<img alt="" class="align-center" src="../../_images/image74.png"/>
 <p>BootMode1 is the standard boot method:</p>
 <ol class="arabic simple">
 <li><p>HSM Boot ROM loads HSM Firmware.</p></li>
@@ -1197,7 +1197,7 @@ Likewise, BootMode can be disabled through customer-area eFuse bits—see the eF
 </section>
 <section id="bootmode3">
 <h3 id="bootmode3"><span class="section-number">2.3.2.2. </span>BootMode3<a class="headerlink" href="#bootmode3" title="Link to this heading">¶</a></h3>
-<img alt="" class="align-center" src="../../_images/image84.png"/>
+<img alt="" class="align-center" src="../../_images/image83.png"/>
 <p>BootMode3 is a method that bypasses HSM Firmware:</p>
 <ol class="arabic simple">
 <li><p>HSM Boot ROM loads Host SBL.</p></li>
@@ -1209,9 +1209,9 @@ Likewise, BootMode can be disabled through customer-area eFuse bits—see the eF
 <h2 id="multi-level-verification"><span class="section-number">2.3.3. </span>Multi-level Verification<a class="headerlink" href="#multi-level-verification" title="Link to this heading">¶</a></h2>
 <img alt="" class="align-center" src="../../_images/j6b_secureboot.png"/>
 <ol class="arabic simple">
-<li><p>bootrom loads IVT and HSCP, decrypts and authenticates them with HCK4; bootrom loads HSM_FW, decrypts and verifies it with HRK2.</p></li>
+<li><p>bootrom loads IVT, HSCP and IVF, decrypts and authenticates them with HCK4; bootrom loads HSM_FW, decrypts and verifies it with HRK2.</p></li>
 <li><p>HSM_FW decrypts and verifies KeyImage with HUK2. KeyImage contains customer-customized keys, including those required for the authenticity and integrity of subsequent firmware images.</p></li>
-<li><p>HSM_FW decrypts and verifies SBL with the keys in KTK.</p></li>
+<li><p>HSM_FW decrypts and verifies SBL with HUK2.</p></li>
 <li><p>SBL loads MCU fw and verifies its integrity and authenticity.</p></li>
 <li><p>MCU loads SPL and verifies its integrity and authenticity.</p></li>
 <li><p>SPL loads BL31, OP-TEE, U-Boot and verifies their integrity and authenticity.</p></li>
@@ -1300,7 +1300,7 @@ Likewise, BootMode can be disabled through customer-area eFuse bits—see the eF
 <h2 id="before-vs-after-ota"><span class="section-number">2.5.1. </span>Before vs. After OTA<a class="headerlink" href="#before-vs-after-ota" title="Link to this heading">¶</a></h2>
 <p>Before OTA: layout of each firmware in the OTA package.
 After OTA: actual firmwares flashed on storage.</p>
-<p>Data comparison on storage before and after OTA:</p>
+<p>The following is a comparison of the data in storage before and after OTA when the lifecycle is equal to OHP:</p>
 <img alt="" class="align-center" src="../../_images/j6b_ota_fw.png"/>
 <p>The following partitions have changed before and after the OTA</p>
 <ul>
@@ -1316,13 +1316,25 @@ After OTA: actual firmwares flashed on storage.</p>
 <p>After OTA: the KeyImage from the package is re-encrypted with HUK2 and saved to flash.</p>
 </div></blockquote>
 </li>
+<li><p>SBL firmware:</p>
+<blockquote>
+<div><p>In OTA package: SBL is encrypted with KTK whose value has been burned into eFuse.</p>
+<p>After OTA: the SBL from the package is re-encrypted with HUK2 and saved to flash.</p>
+</div></blockquote>
+</li>
+<li><p>MCU/SPL firmware:</p>
+<blockquote>
+<div><p>In OTA package: MCU/SPL is encrypted with KTK whose value has been burned into eFuse.</p>
+<p>After OTA: the MCU/SPL from the package is re-encrypted with HUK4 and saved to flash.</p>
+</div></blockquote>
+</li>
 </ul>
 </section>
 <section id="hsm-ota-flow">
 <h2 id="hsm-ota-flow"><span class="section-number">2.5.2. </span>HSM OTA Flow<a class="headerlink" href="#hsm-ota-flow" title="Link to this heading">¶</a></h2>
 <p>This section describes the OTA upgrade flow for HSM_FW
-and KeyImage.</p>
-<p>For the overall package OTA flow, refer to <a class="reference internal" href="../../j6_sysdev/ota/index.html"><span class="doc">OTA</span></a>.</p>
+and KeyImage when the lifecycle is greater than or equal to OHP.</p>
+<p>For the overall package OTA flow, refer to: <a class="reference internal" href="../../j6_sysdev/ota/index.html"><span class="doc">OTA</span></a>.</p>
 <p>Note: the HSM OTA process is completed during the full-package OTA upgrade without customer involvement; however, when building the OTA package, customers must manage the keys involved in the build-system packaging process.</p>
 <img alt="" class="align-center" src="../../_images/j6b_ota_stepv2.png"/>
 <p>Upgrading HSM_FW and KeyImage through OTA requires no development work; customers can simply follow the steps below.</p>
@@ -1350,7 +1362,7 @@ automatically encrypts data when users write and stores it in eMMC; when users r
 </section>
 <section id="secure-debug">
 <h1 id="secure-debug"><span class="section-number">2.7. </span>Secure Debug<a class="headerlink" href="#secure-debug" title="Link to this heading">¶</a></h1>
-<p>For the detailed secure-debug flow, refer to <a class="reference internal" href="../secure_debug/index.html"><span class="doc">secure_debug</span></a>.</p>
+<p>For the detailed secure-debug flow, refer to <a class="reference internal" href="../secure_debug/index.html"><span class="doc">Secure Debug</span></a>.</p>
 <p>J6X opens secure debug for the Host, implemented via the HSM DAM module.</p>
 <section id="debug-authentication-mode">
 <h2 id="debug-authentication-mode"><span class="section-number">2.7.1. </span>Debug Authentication Mode<a class="headerlink" href="#debug-authentication-mode" title="Link to this heading">¶</a></h2>
@@ -1378,7 +1390,7 @@ automatically encrypts data when users write and stores it in eMMC; when users r
 </li>
 <li><p>2’b01</p>
 <p>RIP lifecycle: secure debug can never be enabled.</p>
-<p>IPD and RMA lifecycles: secure debug requires authentication.</p>
+<p>IFD and RMA lifecycles: secure debug requires authentication.</p>
 <p>Other lifecycles: secure debug can be enabled without authentication.</p>
 </li>
 <li><p>2’b1X</p>
@@ -1451,7 +1463,7 @@ libarmce
 </section>
 <section id="id1">
 <h2 id="id1"><span class="section-number">2.9.2. </span>System Architecture<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
-<img alt="" class="align-center" src="../../_images/image44.png"/>
+<img alt="" class="align-center" src="../../_images/image46.png"/>
 <p>HSM contains the following components:</p>
 <ol class="arabic simple">
 <li><p>Dual Lock R52+: lock-step R52+ CPU core</p></li>
@@ -1566,7 +1578,7 @@ For third-party library vulnerability remediation plans, customers may contact t
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

@@ -65,8 +65,8 @@ class Mpc4MpuConanfile(ConanFile):
     def requirements(self):
         if self.conf.get("user.mpc4_mpu:target_build_enabled", False):
             #integrate QNX toolchain
-            self.requires("qnx_build_tools_arm/8.0.2.1.0.1.02206t202512102320l-2@compiler-team/qoshrop_exp_c2_release")
-
+            # self.requires("qnx_build_tools_arm/8.0.2.1.0.1.02206t202512102320l-2@compiler-team/qoshrop_exp_c2_release")
+            self.requires("qnx_toolchain/2.0.0@horizon_sdk/release")
             # integrate VRTE packages: SDK, target and VRTEB
             self.requires("prp-class1-sdk-package-conan2/23.4.0@vrte-ci-prj13/stable")
             self.requires("prp-class1-target-package-conan2/23.4.0@vrte-ci-prj13/stable")
@@ -125,8 +125,9 @@ class Mpc4MpuConanfile(ConanFile):
         if self.conf.get("user.mpc4_mpu:target_build_enabled", False):
             ### QNX toolchain integration ###
             # Get the path to the qnx_toolchain package
-            qnx_dep = self.dependencies["qnx_build_tools_arm"]
-            qnx_package_path = os.path.join(qnx_dep.package_folder, "qos802")
+            qnx_dep = self.dependencies["qnx_toolchain"]
+            #qnx_package_path = os.path.join(qnx_dep.package_folder, "qnx800")
+            qnx_package_path = qnx_dep.package_folder
             
             # Generate script qnxsdp_setup.sh
             qnxsdp_env_path = os.path.join(qnx_package_path, "qnxsdp-env.sh")
