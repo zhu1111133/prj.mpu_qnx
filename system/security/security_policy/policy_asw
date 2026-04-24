@@ -1,0 +1,51 @@
+allow aos_esme_default_t self:ability {
+    nonroot
+    mem_lock
+    mem_phys
+    pgrp
+    priority
+    prot_exec
+    iofunc/exec
+    network/jailroot
+    spawn
+    settypeid:aos_esme_default_t
+    signal
+    spawn_setgid
+    spawn_setuid
+    wait
+};
+
+allow aos_esme_default_t {
+    devb_sdmmc_hobotj6x_t
+}:channel connect;
+
+allow aos_amp_default_t self:ability {
+    nonroot
+    mem_lock
+    mem_phys
+    pgrp
+    priority
+    prot_exec
+    map_fixed
+    signal:41-46
+    iofunc/exec
+    network/jailroot
+    xprocess_query:0
+};
+
+allow aos_amp_default_t {
+    ramdisk_t
+    mailbox_t
+    rtc_t
+    devb_sdmmc_hobotj6x_t
+    boardinfo_t
+    hb_mem_mgr_t
+    remoteproc_t
+    bpu_t
+    camsys_t
+    slogger2_t
+    random_t
+    i2c_j6_t
+    gpio_t
+    io_sock_t
+}:channel connect;
