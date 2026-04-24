@@ -471,7 +471,7 @@ Functional Behaviour
    The Key Injection application shall return the result of the key injection operation stored in the global result variable as the response result code when IPC subfunction 0x03 is received.
 
 .. req-sw:: Key injection IPC response message format
-  :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECTION_17
+  :id: REQ_SW_SYSTEM_SECURITY_RPMB_KEY_INJECT_17
   :da_safety_integrity: QM
   :derives: CB_507472, CB_507471, CB_276406, CB_507473
   :da_general_comment: Reviewed by NJN6KOR, DBE6KOR. 
