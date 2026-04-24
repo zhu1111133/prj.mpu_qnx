@@ -64,11 +64,11 @@ using ActualGearEnum = enum class ActualGearEnumType : UInt8 {
 
 /// Constant expressions to handle Error value
 /// Constant expression to hold the factor required to compute the Vehicle Speed from physical value to raw value
-constexpr FLoat g_vehicleSpeed_factor_f32 = 0.01;
+constexpr FLoat g_vehicleSpeed_factor_f32 = 0.01F;
 /// Constant expressions to handle Error value
-constexpr UInt32 g_signal_ErrorValue_u32 = 0xFFFFFFFE;
-constexpr UInt16 g_signal_ErrorValue_u16 = 0xFFFE;
-constexpr UInt8 g_signal_ErrorValue_u8 = 0xFE;
+constexpr UInt32 g_signal_ErrorValue_u32 = 0xFFFFFFFEU;
+constexpr UInt16 g_signal_ErrorValue_u16 = static_cast<UInt16>(0xFFFEU);
+constexpr UInt8 g_signal_ErrorValue_u8 = static_cast<UInt8>(0xFEU);
 
 /* PRQA S 1040 EOF #RB_DEVIATION_PJ-W3_qacpp_1040 */
 #pragma pack(push)
