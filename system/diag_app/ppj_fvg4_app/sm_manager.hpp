@@ -10,6 +10,9 @@
 #include <string>
 #include <utility>
 #include <functional>
+
+#define SHUTDOWN_SIM 0
+
 //#include <cstdio>
 //PRQA S 2313,2400,2328,3363,4117,4126,2400,2203,2323,3080,3242,2427,2336,3516,1800 EOF
 namespace SMConfig {
@@ -78,13 +81,13 @@ class SMManager {
 public:
 
     static SMManager& Instance() {
-        static SMManager instance;
-        return instance;
+        static SMManager agent_instance;
+        return agent_instance;
     }
 
     static SMManager& ControllerInstance() {
-        static SMManager instance;
-        return instance;
+        static SMManager controller_instance;
+        return controller_instance;
     }
 
     void Initialize(const std::string& sms_id = SMConfig::SMS_ID,
@@ -92,10 +95,14 @@ public:
                     const std::string& proxy_name = "DiagApp_SM_Mgr") {
     if (m_initialized.load())
     {
+        printf("[SM-MGR] %s: Already initialized, skipping.\n", proxy_name.c_str());
         return;
     }
         
     const std::lock_guard<std::mutex> lock(m_mutex);
+    
+        printf("[SM-MGR] %s: Initializing with SMS=%s TO=%s (instance=%p)\n",
+            proxy_name.c_str(), sms_id.c_str(), to_id.c_str(), static_cast<void*>(this));
         
     // [SM-MGR] Initializing State Machine Proxy...
      m_proxy = std::make_unique<StateMachineInOutProxy>(
@@ -116,9 +123,10 @@ public:
 
         if (m_proxy && m_proxy->isConnected()) {
             m_initialized.store(true);
-            //[SM-MGR] Connected successfully. Ready for DID requests.
+            printf("[SM-MGR] %s: Connected successfully. Ready for state requests.\n", proxy_name.c_str());
         } else {
-            //[SM-MGR] ERROR: Failed to connect to State Machine.
+            printf("[SM-MGR] %s: ERROR - Failed to connect to State Machine after %u retries.\n",
+                   proxy_name.c_str(), 20U - retries);
         }
     }
 
@@ -192,8 +200,12 @@ public:
         const std::lock_guard<std::mutex> lock(m_mutex);
 
         if (!m_initialized.load() || !m_proxy) {
+            printf("[SM-MGR] ERROR: TriggerToOff called but SM not initialized.\n");
             return "ERR_NOT_READY";
         }
+
+        printf("[SM-MGR] TriggerToOff: Sending Controller SMS RequestState(trigger=%u, S_Startup->S_Shutdown)\n",
+               SMConfig::CTRL_TRIG_STARTUP_TO_SHUTDOWN);
 
         // Send RequestState via SMS (Controller) proxy - this is the write path per AUTOSAR standard.
         const bool success = m_proxy->setState(
@@ -201,18 +213,24 @@ public:
             std::chrono::seconds(5));
 
         if (!success) {
+            printf("[SM-MGR] ERROR: TriggerToOff - RequestState returned false.\n");
             return "ERR_TRANSITION_FAILED";
         }
 
+        printf("[SM-MGR] TriggerToOff: RequestState succeeded, waiting for state transition...\n");
         std::this_thread::sleep_for(std::chrono::milliseconds(300));
 
         // Read back result via TriggerOut Controller proxy - this is the read path per AUTOSAR standard.
         std::string currentState;
         bool inTransition{false};
         if (m_proxy->getState(currentState, inTransition)) {
+            printf("[SM-MGR] TriggerToOff: Current state after shutdown request: '%s' (in_transition=%s)\n",
+                   currentState.c_str(),
+                   inTransition ? "true" : "false");
             return currentState;
         }
 
+        printf("[SM-MGR] ERROR: TriggerToOff - Failed to read state after transition.\n");
         return "ERR_READ_STATE_FAILED";
     }
 
