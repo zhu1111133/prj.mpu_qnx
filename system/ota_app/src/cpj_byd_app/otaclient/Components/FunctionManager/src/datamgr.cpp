@@ -82,7 +82,7 @@ void DataMgr::setVehicleSafeCondition(const String& key, const String& value, co
         Log_Warn(m_logger) << "unkown operator! " << oper;
     }
     const VehicleCondition con{key, value, oper, func, result};
-    Log_Info(m_logger) << "condition: " << key << " " << oper << value << "result: " << std::hex << static_cast<int>(result) << std::dec;
+    Log_Info(m_logger) << "condition: " << key << " " << oper << value << "result: " << std::hex << static_cast<UInt16>(result) << std::dec;
     m_vehicleConditionVec.push_back(con);
 }
 

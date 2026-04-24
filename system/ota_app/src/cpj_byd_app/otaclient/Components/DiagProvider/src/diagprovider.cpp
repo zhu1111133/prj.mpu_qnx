@@ -166,7 +166,7 @@ DiagProvider::DiagProvider(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
                           std::bind(&DiagProvider::diagGetActiveBootChainRes, this, std::placeholders::_1));
     registerEventCallback(MsgId::kDiagMd5Check,
                           std::bind(&DiagProvider::diagFileMd5ValidationRes, this, std::placeholders::_1));
-	registerEventCallback(MsgId::kDiagSecurityVerify,
+    registerEventCallback(MsgId::kDiagSecurityVerify,
                           std::bind(&DiagProvider::diagSecurityVerifyRes, this, std::placeholders::_1));
 }
 void DiagProvider::startServer()
@@ -533,7 +533,7 @@ Future<RID_FF12_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
     const SeqId id = m_event.setMsgId(*msgPtr.get()); /*PRQA S 0469 ++*/
     safeMapEmplace(id, std::move(p));
     m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
-    // Do NOT wait here — result arrives asynchronously via diagVersionInstallationRes callback
+    // Do NOT wait here,result arrives asynchronously via diagVersionInstallationRes callback
     return f;
 }
 

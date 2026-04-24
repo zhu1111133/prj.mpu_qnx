@@ -99,6 +99,24 @@ inline std::string toString(const bosch::bsw::Vector<uint8_t>& data)
     std::ignore = std::for_each(data.begin(), data.end(), [&out](bosch::bsw::Vector<uint8_t>::value_type v) { out << std::hex << static_cast<bosch::bsw::UInt32>(v) << " "; }); /*PRQA S 3133 ++*/
     return out.str();
 }
+
+inline const char* gearToString(const bosch::bsw::otaclient::ActualGearEnum gear) noexcept
+{
+    switch (gear) {
+        case bosch::bsw::otaclient::ActualGearEnum::UNDEFINED:
+            return "UNDEFINED";
+        case bosch::bsw::otaclient::ActualGearEnum::GearP:
+            return "P";
+        case bosch::bsw::otaclient::ActualGearEnum::GearR:
+            return "R";
+        case bosch::bsw::otaclient::ActualGearEnum::GearN:
+            return "N";
+        case bosch::bsw::otaclient::ActualGearEnum::GearD:
+            return "D";
+        default:
+            return "UNDEFINED";
+    }
+}
 }  // namespace
 
 namespace bosch
@@ -272,19 +290,13 @@ void VehicleDataRequester::queryMcuVehicleData()
         VectorVehicleData vectorVehicleData{};
 
         const UInt32 vehicleSpeed = reqVehicleSpeed();
-        Log_Debug(m_paraRef.log) << "[resp] Vehicle Speed Raw = " << vehicleSpeed << ", Phy = " << static_cast<Double>((vehicleSpeed) * g_vehicleSpeed_factor_f32);
-        vectorVehicleData.push_back({"Speed", std::to_string(static_cast<Double>(vehicleSpeed) * g_vehicleSpeed_factor_f32)});
+        const Double vehicleSpeedPhy = static_cast<Double>(vehicleSpeed) * g_vehicleSpeed_factor_f32;
+        Log_Debug(m_paraRef.log) << "[resp] Vehicle Speed Raw = " << vehicleSpeed << ", Phy = " << vehicleSpeedPhy;
+        vectorVehicleData.push_back({"Speed", std::to_string(vehicleSpeedPhy)});
         
         const ActualGearEnum actualGear = static_cast<ActualGearEnum>(reqGearPosition());
         Log_Debug(m_paraRef.log) << "[resp] GearPosition: " << std::hex << static_cast<int>(actualGear) << std::dec;
-        static Map<ActualGearEnum, String> sActualGearMap{
-            {ActualGearEnum::UNDEFINED, "UNDEFINED"},
-            {ActualGearEnum::GearP, "P"},
-            {ActualGearEnum::GearR, "R"},
-            {ActualGearEnum::GearN, "N"},
-            {ActualGearEnum::GearD, "D"},
-        };
-        vectorVehicleData.push_back({"Gear", sActualGearMap.at(actualGear)});
+        vectorVehicleData.push_back({"Gear", String{gearToString(actualGear)}});
         
         const UInt16 voltage = reqVoltage();
         Log_Debug(m_paraRef.log) << "[resp] Voltage = " << static_cast<UInt16>(voltage);
@@ -363,8 +375,8 @@ UInt16 VehicleDataRequester::reqVoltage()
     if (result > 0 && response_msg[0] == static_cast<UInt8>(IPCRequesID::Voltage)) {
         UInt8 resp_length = response_msg[1];
         if(resp_length == 2) {
-            UInt16 l_voltageRaw = ((static_cast<UInt16>(response_msg[2]) << 8)  |
-                                         (static_cast<UInt16>(response_msg[3])));      
+            UInt16 l_voltageRaw = static_cast<UInt16>((static_cast<UInt32>(response_msg[2]) << 8U) |
+                                         static_cast<UInt32>(response_msg[3]));
             return l_voltageRaw;
         } else {
             Log_Warn(m_paraRef.log) << "[resp] wrong Resp_size" << resp_length << "received from MCU";
