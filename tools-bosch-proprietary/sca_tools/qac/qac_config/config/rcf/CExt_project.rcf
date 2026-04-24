@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rcf version="1.0" name="default">
-  <rulegroup name="RB-C V24.0_H2024.2">
-    <rule help="__bosch_help__/rb_Group01.html" active="yes" id="rb01">
+  <rulegroup name="RB-C V25.0_H2025.2">
+    <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group01.html" active="yes" id="rb01">
       <text>Not justified now</text>
       <enforcement>
         <message mapped="no" component="qac" id="0490"/>
@@ -113,7 +113,7 @@
         <message mapped="no" component="qac" id="4589"/>
       </enforcement>
     </rule>
-    <rule help="__bosch_help__/rb_Group02.html" active="yes" id="rb02">
+    <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group02.html" active="yes" id="rb02">
       <text>Remains open</text>
       <enforcement>
         <message mapped="no" component="qac" id="0838"/>
@@ -130,7 +130,6 @@
         <message mapped="no" component="qac" id="3132"/>
         <message mapped="no" component="qac" id="3892"/>
         <message mapped="no" component="qac" id="4599"/>
-        <message mapped="no" component="qac" id="4700"/>
       </enforcement>
     </rule>
     <rule help="" active="yes" id="rb04">
@@ -141,12 +140,6 @@
         <message mapped="no" component="dataflow" id="2824"/>
         <message mapped="no" component="dataflow" id="2834"/>
         <message mapped="no" component="dataflow" id="2844"/>
-        <message mapped="no" component="dataflow" id="2892"/>
-        <message mapped="no" component="dataflow" id="2893"/>
-        <message mapped="no" component="dataflow" id="2902"/>
-        <message mapped="no" component="dataflow" id="2903"/>
-        <message mapped="no" component="dataflow" id="2907"/>
-        <message mapped="no" component="dataflow" id="2908"/>
         <message mapped="no" component="dataflow" id="2911"/>
         <message mapped="no" component="dataflow" id="2912"/>
         <message mapped="no" component="dataflow" id="2913"/>
@@ -202,23 +195,9 @@
         <message mapped="no" component="dataflow" id="4926"/>
         <message mapped="no" component="dataflow" id="4927"/>
         <message mapped="no" component="dataflow" id="4928"/>
-        <message mapped="no" component="dataflow" id="4931"/>
-        <message mapped="no" component="dataflow" id="4932"/>
-        <message mapped="no" component="dataflow" id="4936"/>
-        <message mapped="no" component="dataflow" id="4937"/>
         <message mapped="no" component="dataflow" id="4941"/>
         <message mapped="no" component="dataflow" id="4942"/>
         <message mapped="no" component="dataflow" id="4943"/>
-        <message mapped="no" component="dataflow" id="4951"/>
-        <message mapped="no" component="dataflow" id="4952"/>
-        <message mapped="no" component="dataflow" id="4966"/>
-        <message mapped="no" component="dataflow" id="4967"/>
-        <message mapped="no" component="dataflow" id="4971"/>
-        <message mapped="no" component="dataflow" id="4972"/>
-        <message mapped="no" component="dataflow" id="4995"/>
-        <message mapped="no" component="dataflow" id="4996"/>
-        <message mapped="no" component="dataflow" id="4997"/>
-        <message mapped="no" component="dataflow" id="4998"/>
       </enforcement>
     </rule>
     <rule help="" active="yes" id="rb09">
@@ -248,7 +227,7 @@
         <message mapped="no" component="dataflow" id="4924"/>
       </enforcement>
     </rule>
-    <rule help="" active="yes" id="rb0192">
+    <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group0192.html" active="yes" id="rb0192">
       <text>Remains open, is new or changed in HELIX 2019.2</text>
       <enforcement>
         <message mapped="no" component="qac" id="0582"/>
@@ -274,7 +253,6 @@
         <message mapped="no" component="qac" id="0705"/>
         <message mapped="no" component="qac" id="0809"/>
         <message mapped="no" component="qac" id="0847"/>
-        <message mapped="no" component="qac" id="0870"/>
         <message mapped="no" component="qac" id="1142"/>
         <message mapped="no" component="qac" id="1143"/>
         <message mapped="no" component="qac" id="1151"/>
@@ -320,7 +298,6 @@
         <message mapped="no" component="dataflow" id="4716"/>
         <message mapped="no" component="dataflow" id="4717"/>
         <message mapped="no" component="dataflow" id="4718"/>
-        <message mapped="no" component="dataflow" id="4729"/>
         <message mapped="no" component="dataflow" id="4751"/>
         <message mapped="no" component="dataflow" id="4752"/>
         <message mapped="no" component="dataflow" id="4753"/>
@@ -334,9 +311,6 @@
         <message mapped="no" component="dataflow" id="4851"/>
         <message mapped="no" component="dataflow" id="4852"/>
         <message mapped="no" component="dataflow" id="4853"/>
-        <message mapped="no" component="dataflow" id="4856"/>
-        <message mapped="no" component="dataflow" id="4857"/>
-        <message mapped="no" component="dataflow" id="4858"/>
         <message mapped="no" component="dataflow" id="4859"/>
         <message mapped="no" component="dataflow" id="4861"/>
         <message mapped="no" component="dataflow" id="4862"/>
@@ -344,17 +318,11 @@
         <message mapped="no" component="dataflow" id="4864"/>
         <message mapped="no" component="dataflow" id="4869"/>
         <message mapped="no" component="dataflow" id="4874"/>
-        <message mapped="no" component="dataflow" id="4876"/>
-        <message mapped="no" component="dataflow" id="4877"/>
-        <message mapped="no" component="dataflow" id="4878"/>
         <message mapped="no" component="dataflow" id="4879"/>
         <message mapped="no" component="dataflow" id="4884"/>
         <message mapped="no" component="dataflow" id="4886"/>
         <message mapped="no" component="dataflow" id="4887"/>
         <message mapped="no" component="dataflow" id="4888"/>
-        <message mapped="no" component="dataflow" id="4891"/>
-        <message mapped="no" component="dataflow" id="4892"/>
-        <message mapped="no" component="dataflow" id="4893"/>
         <message mapped="no" component="dataflow" id="4894"/>
         <message mapped="no" component="dataflow" id="4896"/>
         <message mapped="no" component="dataflow" id="4897"/>
@@ -364,12 +332,6 @@
         <message mapped="no" component="dataflow" id="4902"/>
         <message mapped="no" component="dataflow" id="4903"/>
         <message mapped="no" component="dataflow" id="4904"/>
-        <message mapped="no" component="dataflow" id="4906"/>
-        <message mapped="no" component="dataflow" id="4907"/>
-        <message mapped="no" component="dataflow" id="4908"/>
-        <message mapped="no" component="dataflow" id="4911"/>
-        <message mapped="no" component="dataflow" id="4912"/>
-        <message mapped="no" component="dataflow" id="4913"/>
         <message mapped="no" component="dataflow" id="4914"/>
       </enforcement>
     </rule>
@@ -398,7 +360,44 @@
         <message mapped="no" component="dataflow" id="4802"/>
       </enforcement>
     </rule>
-    <rule help="__bosch_help__/rb_Group0.html" active="yes" id="rb0">
+    <rule help="" active="yes" id="rb0252">
+      <text>Remains open, is new or changed in Perforce 2025.2 since 2024.4</text>
+      <enforcement>
+        <message mapped="no" component="qac" id="0376"/>
+        <message mapped="no" component="qac" id="0377"/>
+        <message mapped="no" component="qac" id="1245"/>
+        <message mapped="no" component="qac" id="1246"/>
+        <message mapped="no" component="qac" id="1247"/>
+        <message mapped="no" component="qac" id="1320"/>
+        <message mapped="no" component="dataflow" id="1604"/>
+        <message mapped="no" component="dataflow" id="1606"/>
+        <message mapped="no" component="dataflow" id="1607"/>
+        <message mapped="no" component="dataflow" id="1608"/>
+        <message mapped="no" component="dataflow" id="1614"/>
+        <message mapped="no" component="dataflow" id="1619"/>
+        <message mapped="no" component="qac" id="3378"/>
+        <message mapped="no" component="qac" id="3481"/>
+        <message mapped="no" component="dataflow" id="3575"/>
+        <message mapped="no" component="dataflow" id="3584"/>
+        <message mapped="no" component="dataflow" id="3591"/>
+        <message mapped="no" component="dataflow" id="3592"/>
+        <message mapped="no" component="dataflow" id="3596"/>
+        <message mapped="no" component="dataflow" id="3597"/>
+        <message mapped="no" component="dataflow" id="3598"/>
+        <message mapped="no" component="dataflow" id="3599"/>
+        <message mapped="no" component="dataflow" id="3686"/>
+        <message mapped="no" component="dataflow" id="3687"/>
+        <message mapped="no" component="dataflow" id="3688"/>
+        <message mapped="no" component="dataflow" id="3689"/>
+        <message mapped="no" component="qac" id="5039"/>
+        <message mapped="no" component="qac" id="5040"/>
+        <message mapped="no" component="qac" id="5042"/>
+        <message mapped="no" component="qac" id="5044"/>
+        <message mapped="no" component="qac" id="5046"/>
+        <message mapped="no" component="qac" id="5047"/>
+      </enforcement>
+    </rule>
+    <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group0.html" active="yes" id="rb0">
       <text>Ignore always</text>
       <enforcement>
         <message mapped="no" component="qac" id="0180"/>
@@ -451,7 +450,6 @@
         <message mapped="no" component="qac" id="1135"/>
         <message mapped="no" component="qac" id="1148"/>
         <message mapped="no" component="qac" id="1149"/>
-        <message mapped="no" component="qac" id="1197"/>
         <message mapped="no" component="qac" id="1212"/>
         <message mapped="no" component="qac" id="1253"/>
         <message mapped="no" component="qac" id="1255"/>
@@ -596,17 +594,28 @@
         <message mapped="no" component="qac" id="4527"/>
         <message mapped="no" component="qac" id="4532"/>
         <message mapped="no" component="qac" id="4533"/>
+        <message mapped="no" component="qac" id="4534"/>
         <message mapped="no" component="qac" id="4542"/>
         <message mapped="no" component="qac" id="4543"/>
         <message mapped="no" component="qac" id="4544"/>
         <message mapped="no" component="qac" id="4588"/>
         <message mapped="no" component="qac" id="4590"/>
+        <message mapped="no" component="qac" id="5043"/>
       </enforcement>
     </rule>
-    <rule help="__bosch_help__/rb_Group1.html" active="yes" id="rb1">
+    <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group0.html" active="yes" id="rb0Platform">
+      <text>Ignore always, Maybe interesting for platform code.</text>
+      <enforcement>
+        <message mapped="no" component="qac" id="1032"/>
+        <message mapped="no" component="qac" id="1040"/>
+        <message mapped="no" component="qac" id="1197"/>
+        <message mapped="no" component="qac" id="3638"/>
+      </enforcement>
+    </rule>
+    <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group1.html" active="yes" id="rb1">
       <text>All C-Files, Ignore never</text>
       <enforcement>
-        <rule help="__bosch_help__/rb_Group1u.html" active="yes" id="rb1u">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group1u.html" active="yes" id="rb1u">
           <text>All C-Files, Ignore never, undefined behaviour</text>
           <enforcement>
             <message mapped="yes" component="qac" id="0160"/>
@@ -722,6 +731,8 @@
             <message mapped="yes" component="qac" id="1167"/>
             <message mapped="yes" component="qac" id="1169"/>
             <message mapped="yes" component="qac" id="1215"/>
+            <message mapped="yes" component="dataflow" id="1601"/>
+            <message mapped="yes" component="dataflow" id="1611"/>
             <message mapped="yes" component="dataflow" id="2776"/>
             <message mapped="yes" component="dataflow" id="2777"/>
             <message mapped="yes" component="qac" id="2790"/>
@@ -752,12 +763,13 @@
             <message mapped="yes" component="qac" id="3437"/>
             <message mapped="yes" component="qac" id="3438"/>
             <message mapped="yes" component="qac" id="3475"/>
+            <message mapped="yes" component="dataflow" id="3519"/>
             <message mapped="yes" component="dataflow" id="4846"/>
             <message mapped="yes" component="dataflow" id="4880"/>
             <message mapped="yes" component="dataflow" id="4881"/>
           </enforcement>
         </rule>
-        <rule help="__bosch_help__/rb_Group1ui.html" active="yes" id="rb1ui">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group1ui.html" active="yes" id="rb1ui">
           <text>All C-Files, Ignore never, undefined behaviour indirectly</text>
           <enforcement>
             <message mapped="yes" component="qac" id="0324"/>
@@ -788,9 +800,14 @@
             <message mapped="yes" component="qac" id="3225"/>
             <message mapped="yes" component="qac" id="3335"/>
             <message mapped="yes" component="qac" id="4140"/>
+            <message mapped="yes" component="dataflow" id="4931"/>
+            <message mapped="yes" component="dataflow" id="4936"/>
+            <message mapped="yes" component="dataflow" id="4951"/>
+            <message mapped="yes" component="dataflow" id="4995"/>
+            <message mapped="yes" component="dataflow" id="4996"/>
           </enforcement>
         </rule>
-        <rule help="__bosch_help__/rb_Group1se.html" active="yes" id="rb1se">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group1se.html" active="yes" id="rb1se">
           <text>All C-Files, Ignore never, syntax error</text>
           <enforcement>
             <message mapped="yes" component="qac" id="0231"/>
@@ -897,7 +914,7 @@
             <message mapped="yes" component="qac" id="3664"/>
           </enforcement>
         </rule>
-        <rule help="__bosch_help__/rb_Group1ce.html" active="yes" id="rb1ce">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group1ce.html" active="yes" id="rb1ce">
           <text>All C-Files, Ignore never, constraint error</text>
           <enforcement>
             <message mapped="yes" component="qac" id="0232"/>
@@ -908,6 +925,8 @@
             <message mapped="yes" component="qac" id="0323"/>
             <message mapped="yes" component="qac" id="0327"/>
             <message mapped="yes" component="qac" id="0338"/>
+            <message mapped="yes" component="qac" id="0366"/>
+            <message mapped="yes" component="qac" id="0367"/>
             <message mapped="yes" component="qac" id="0422"/>
             <message mapped="yes" component="qac" id="0423"/>
             <message mapped="yes" component="qac" id="0426"/>
@@ -1090,7 +1109,7 @@
             <message mapped="yes" component="qac" id="3244"/>
           </enforcement>
         </rule>
-        <rule help="__bosch_help__/rb_Group1res.html" active="yes" id="rb1res">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group1res.html" active="yes" id="rb1res">
           <text>All C-Files, Ignore never, reserved identifier</text>
           <enforcement>
             <message mapped="yes" component="qac" id="0602"/>
@@ -1113,7 +1132,7 @@
             <message mapped="yes" component="qac" id="4624"/>
           </enforcement>
         </rule>
-        <rule help="__bosch_help__/rb_Group1err.html" active="yes" id="rb1err">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group1err.html" active="yes" id="rb1err">
           <text>All C-Files, Ignore never, error - illegal usage</text>
           <enforcement>
             <message mapped="yes" component="qac" id="1047"/>
@@ -1161,7 +1180,7 @@
             <message mapped="yes" component="qac" id="1498"/>
           </enforcement>
         </rule>
-        <rule help="__bosch_help__/rb_Group1i.html" active="yes" id="rb1i">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group1i.html" active="yes" id="rb1i">
           <text>All C-Files, Ignore never, important</text>
           <enforcement>
             <message mapped="yes" component="qac" id="0243"/>
@@ -1253,6 +1272,9 @@
             <message mapped="yes" component="qac" id="3675"/>
             <message mapped="yes" component="qac" id="3676"/>
             <message mapped="yes" component="qac" id="4452"/>
+            <message mapped="yes" component="dataflow" id="4856"/>
+            <message mapped="yes" component="dataflow" id="4876"/>
+            <message mapped="yes" component="dataflow" id="4891"/>
             <message mapped="yes" component="dataflow" id="4895"/>
             <message mapped="yes" component="dataflow" id="4916"/>
             <message mapped="yes" component="dataflow" id="4917"/>
@@ -1261,11 +1283,12 @@
             <message mapped="yes" component="dataflow" id="4955"/>
             <message mapped="yes" component="dataflow" id="4956"/>
             <message mapped="yes" component="dataflow" id="4957"/>
+            <message mapped="yes" component="dataflow" id="4971"/>
             <message mapped="yes" component="dataflow" id="4981"/>
             <message mapped="yes" component="dataflow" id="4986"/>
           </enforcement>
         </rule>
-        <rule help="__bosch_help__/rb_Group1ns.html" active="yes" id="rb1ns">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group1ns.html" active="yes" id="rb1ns">
           <text>All C-Files, Ignore never, not supported std-feature</text>
           <enforcement>
             <message mapped="yes" component="qac" id="0202"/>
@@ -1351,6 +1374,9 @@
             <message mapped="yes" component="dataflow" id="2817"/>
             <message mapped="yes" component="dataflow" id="2818"/>
             <message mapped="yes" component="dataflow" id="2819"/>
+            <message mapped="yes" component="dataflow" id="4911"/>
+            <message mapped="yes" component="dataflow" id="4912"/>
+            <message mapped="yes" component="dataflow" id="4913"/>
             <message mapped="yes" component="dataflow" id="4991"/>
             <message mapped="yes" component="dataflow" id="4992"/>
             <message mapped="yes" component="dataflow" id="4993"/>
@@ -1392,12 +1418,27 @@
             <message mapped="yes" component="qac" id="5036"/>
           </enforcement>
         </rule>
+        <rule help="" active="yes" id="rb1sec">
+          <text>All C-Files, Ignore never, security vulnerability</text>
+          <enforcement>
+            <message mapped="yes" component="dataflow" id="3581"/>
+            <message mapped="yes" component="dataflow" id="3586"/>
+          </enforcement>
+        </rule>
+        <rule help="" active="yes" id="rb138">
+          <text>All C-Files, May write a seperate document, that this is uncritical</text>
+          <enforcement>
+            <message mapped="yes" component="qac" id="0870"/>
+            <message mapped="yes" component="qac" id="3645"/>
+            <message mapped="yes" component="qac" id="3646"/>
+          </enforcement>
+        </rule>
       </enforcement>
     </rule>
-    <rule help="__bosch_help__/rb_Group3.html" active="yes" id="rb3">
+    <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group3.html" active="yes" id="rb3">
       <text>Only DA/AD files</text>
       <enforcement>
-        <rule help="__bosch_help__/rb_Group35.html" active="yes" id="rb35">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group35.html" active="yes" id="rb35">
           <text>Annotate with default reason if intended.</text>
           <enforcement>
             <message mapped="no" component="qac" id="0686"/>
@@ -1409,31 +1450,26 @@
             <message mapped="no" component="qac" id="2003"/>
             <message mapped="no" component="qac" id="2021"/>
             <message mapped="no" component="dataflow" id="2956"/>
-            <message mapped="no" component="qac" id="3115"/>
             <message mapped="no" component="qac" id="3206"/>
             <message mapped="no" component="qac" id="3314"/>
-            <message mapped="no" component="qac" id="3638"/>
           </enforcement>
         </rule>
-        <rule help="__bosch_help__/rb_Group363.html" active="yes" id="rb363">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group363.html" active="yes" id="rb363">
           <text>Reasons to deviate: Either it cannot happen (data-flow) or is intended</text>
           <enforcement>
+            <message mapped="no" component="dataflow" id="2877"/>
             <message mapped="no" component="dataflow" id="2897"/>
             <message mapped="no" component="dataflow" id="2898"/>
+            <message mapped="no" component="dataflow" id="2907"/>
+            <message mapped="no" component="dataflow" id="2908"/>
             <message mapped="no" component="dataflow" id="2917"/>
             <message mapped="no" component="dataflow" id="2918"/>
             <message mapped="no" component="dataflow" id="2952"/>
             <message mapped="no" component="dataflow" id="2953"/>
+            <message mapped="no" component="dataflow" id="2967"/>
+            <message mapped="no" component="dataflow" id="2968"/>
             <message mapped="no" component="dataflow" id="2977"/>
             <message mapped="no" component="dataflow" id="2978"/>
-            <message mapped="no" component="dataflow" id="4727"/>
-            <message mapped="no" component="dataflow" id="4728"/>
-          </enforcement>
-        </rule>
-        <rule help="__bosch_help__/rb_Group463.html" active="yes" id="rb463">
-          <text>Reasons to deviate: Either it cannot happen (data-flow) or is intended</text>
-          <enforcement>
-            <message mapped="no" component="dataflow" id="2877"/>
             <message mapped="no" component="dataflow" id="2990"/>
             <message mapped="no" component="dataflow" id="2991"/>
             <message mapped="no" component="dataflow" id="2992"/>
@@ -1443,9 +1479,15 @@
             <message mapped="no" component="dataflow" id="2996"/>
             <message mapped="no" component="dataflow" id="2997"/>
             <message mapped="no" component="dataflow" id="2998"/>
+            <message mapped="no" component="dataflow" id="4727"/>
+            <message mapped="no" component="dataflow" id="4728"/>
+            <message mapped="no" component="dataflow" id="4729"/>
+            <message mapped="no" component="dataflow" id="4907"/>
+            <message mapped="no" component="dataflow" id="4908"/>
+            <message mapped="no" component="dataflow" id="4967"/>
           </enforcement>
         </rule>
-        <rule help="__bosch_help__/rb_Group364.html" active="yes" id="rb364">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group364.html" active="yes" id="rb364">
           <text>Reasons to deviate: The warned behavior is intended and not critical</text>
           <enforcement>
             <message mapped="no" component="qac" id="0310"/>
@@ -1476,7 +1518,9 @@
             <message mapped="no" component="qac" id="2895"/>
             <message mapped="no" component="dataflow" id="2896"/>
             <message mapped="no" component="qac" id="2905"/>
+            <message mapped="no" component="dataflow" id="2906"/>
             <message mapped="no" component="dataflow" id="2951"/>
+            <message mapped="no" component="dataflow" id="2966"/>
             <message mapped="no" component="dataflow" id="2976"/>
             <message mapped="no" component="dataflow" id="2982"/>
             <message mapped="no" component="dataflow" id="2983"/>
@@ -1532,13 +1576,18 @@
             <message mapped="no" component="qac" id="4461"/>
             <message mapped="no" component="qac" id="4462"/>
             <message mapped="no" component="qac" id="4492"/>
-            <message mapped="no" component="qac" id="4534"/>
             <message mapped="no" component="dataflow" id="4726"/>
+            <message mapped="no" component="dataflow" id="4906"/>
+            <message mapped="no" component="dataflow" id="4966"/>
           </enforcement>
         </rule>
-        <rule help="__bosch_help__/rb_Group365.html" active="yes" id="rb365">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group365.html" active="yes" id="rb365">
           <text>Reason to suppress: It is ensured that fault warned about cannot happen (data-flow warnings)</text>
           <enforcement>
+            <message mapped="no" component="dataflow" id="1602"/>
+            <message mapped="no" component="dataflow" id="1603"/>
+            <message mapped="no" component="dataflow" id="1612"/>
+            <message mapped="no" component="dataflow" id="1613"/>
             <message mapped="no" component="dataflow" id="2668"/>
             <message mapped="no" component="dataflow" id="2669"/>
             <message mapped="no" component="dataflow" id="2761"/>
@@ -1555,6 +1604,7 @@
             <message mapped="no" component="dataflow" id="2802"/>
             <message mapped="no" component="dataflow" id="2803"/>
             <message mapped="no" component="dataflow" id="2804"/>
+            <message mapped="no" component="dataflow" id="2812"/>
             <message mapped="no" component="dataflow" id="2813"/>
             <message mapped="no" component="dataflow" id="2823"/>
             <message mapped="no" component="dataflow" id="2827"/>
@@ -1569,33 +1619,45 @@
             <message mapped="no" component="dataflow" id="2872"/>
             <message mapped="no" component="dataflow" id="2885"/>
             <message mapped="no" component="dataflow" id="2886"/>
-            <message mapped="no" component="dataflow" id="2906"/>
+            <message mapped="no" component="dataflow" id="2892"/>
+            <message mapped="no" component="dataflow" id="2893"/>
+            <message mapped="no" component="dataflow" id="2902"/>
+            <message mapped="no" component="dataflow" id="2903"/>
             <message mapped="no" component="dataflow" id="2933"/>
             <message mapped="no" component="dataflow" id="2937"/>
             <message mapped="no" component="dataflow" id="2938"/>
             <message mapped="no" component="dataflow" id="2939"/>
             <message mapped="no" component="dataflow" id="2959"/>
             <message mapped="no" component="dataflow" id="2963"/>
-            <message mapped="no" component="dataflow" id="2966"/>
-            <message mapped="no" component="dataflow" id="2967"/>
-            <message mapped="no" component="dataflow" id="2968"/>
             <message mapped="no" component="dataflow" id="2973"/>
             <message mapped="no" component="dataflow" id="3537"/>
+            <message mapped="no" component="dataflow" id="3582"/>
+            <message mapped="no" component="dataflow" id="3583"/>
+            <message mapped="no" component="dataflow" id="3587"/>
+            <message mapped="no" component="dataflow" id="3588"/>
             <message mapped="no" component="dataflow" id="4837"/>
             <message mapped="no" component="dataflow" id="4838"/>
             <message mapped="no" component="dataflow" id="4847"/>
             <message mapped="no" component="dataflow" id="4848"/>
+            <message mapped="no" component="dataflow" id="4857"/>
+            <message mapped="no" component="dataflow" id="4858"/>
             <message mapped="no" component="dataflow" id="4866"/>
             <message mapped="no" component="dataflow" id="4867"/>
             <message mapped="no" component="dataflow" id="4868"/>
+            <message mapped="no" component="dataflow" id="4877"/>
+            <message mapped="no" component="dataflow" id="4878"/>
             <message mapped="no" component="dataflow" id="4882"/>
             <message mapped="no" component="dataflow" id="4883"/>
+            <message mapped="no" component="dataflow" id="4892"/>
+            <message mapped="no" component="dataflow" id="4893"/>
             <message mapped="no" component="dataflow" id="4947"/>
+            <message mapped="no" component="dataflow" id="4972"/>
             <message mapped="no" component="dataflow" id="4982"/>
             <message mapped="no" component="dataflow" id="4987"/>
+            <message mapped="no" component="qac" id="5025"/>
           </enforcement>
         </rule>
-        <rule help="__bosch_help__/rb_Group37.html" active="yes" id="rb37">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group37.html" active="yes" id="rb37">
           <text>Correct always, ignore never, simple correction</text>
           <enforcement>
             <message mapped="no" component="qac" id="0242"/>
@@ -1666,12 +1728,16 @@
             <message mapped="no" component="qac" id="3635"/>
             <message mapped="no" component="qac" id="3636"/>
             <message mapped="no" component="qac" id="3637"/>
+            <message mapped="no" component="qac" id="3641"/>
+            <message mapped="no" component="qac" id="3642"/>
+            <message mapped="no" component="qac" id="3643"/>
+            <message mapped="no" component="qac" id="3644"/>
             <message mapped="no" component="qac" id="3661"/>
             <message mapped="no" component="qac" id="3662"/>
             <message mapped="no" component="dataflow" id="4836"/>
           </enforcement>
         </rule>
-        <rule help="__bosch_help__/rb_Group38.html" active="yes" id="rb38">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group38.html" active="yes" id="rb38">
           <text>Correct always, ignore never, critical (only globally allowed exceptions)</text>
           <enforcement>
             <message mapped="no" component="qac" id="0305"/>
@@ -1681,7 +1747,7 @@
             <message mapped="no" component="qac" id="5137"/>
           </enforcement>
         </rule>
-        <rule help="__bosch_help__/rb_Group39.html" active="yes" id="rb39">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group39.html" active="yes" id="rb39">
           <text>Correct always, ignore never, critical</text>
           <enforcement>
             <message mapped="no" component="qac" id="0240"/>
@@ -1780,7 +1846,6 @@
             <message mapped="no" component="dataflow" id="2786"/>
             <message mapped="no" component="dataflow" id="2789"/>
             <message mapped="no" component="dataflow" id="2798"/>
-            <message mapped="no" component="dataflow" id="2812"/>
             <message mapped="no" component="dataflow" id="2820"/>
             <message mapped="no" component="dataflow" id="2821"/>
             <message mapped="no" component="dataflow" id="2822"/>
@@ -1801,12 +1866,14 @@
             <message mapped="no" component="dataflow" id="2980"/>
             <message mapped="no" component="qac" id="3003"/>
             <message mapped="no" component="qac" id="3101"/>
+            <message mapped="no" component="qac" id="3115"/>
             <message mapped="no" component="qac" id="3200"/>
             <message mapped="no" component="qac" id="3202"/>
             <message mapped="no" component="qac" id="3210"/>
             <message mapped="no" component="qac" id="3213"/>
             <message mapped="no" component="qac" id="3221"/>
             <message mapped="no" component="qac" id="3222"/>
+            <message mapped="no" component="qac" id="3226"/>
             <message mapped="no" component="qac" id="3260"/>
             <message mapped="no" component="qac" id="3261"/>
             <message mapped="no" component="qac" id="3262"/>
@@ -1819,6 +1886,7 @@
             <message mapped="no" component="qac" id="3322"/>
             <message mapped="no" component="qac" id="3326"/>
             <message mapped="no" component="qac" id="3327"/>
+            <message mapped="no" component="qac" id="3336"/>
             <message mapped="no" component="qac" id="3339"/>
             <message mapped="no" component="qac" id="3340"/>
             <message mapped="no" component="qac" id="3342"/>
@@ -1940,10 +2008,16 @@
             <message mapped="no" component="dataflow" id="4871"/>
             <message mapped="no" component="dataflow" id="4872"/>
             <message mapped="no" component="dataflow" id="4873"/>
+            <message mapped="no" component="dataflow" id="4932"/>
+            <message mapped="no" component="dataflow" id="4937"/>
+            <message mapped="no" component="dataflow" id="4952"/>
             <message mapped="no" component="dataflow" id="4961"/>
             <message mapped="no" component="dataflow" id="4962"/>
             <message mapped="no" component="dataflow" id="4976"/>
             <message mapped="no" component="dataflow" id="4977"/>
+            <message mapped="no" component="dataflow" id="4997"/>
+            <message mapped="no" component="dataflow" id="4998"/>
+            <message mapped="no" component="qac" id="5041"/>
             <message mapped="no" component="qac" id="8501"/>
             <message mapped="no" component="qac" id="8502"/>
             <message mapped="no" component="qac" id="8503"/>
@@ -1952,8 +2026,8 @@
         </rule>
       </enforcement>
     </rule>
-    <rule help="__bosch_help__/rb_Group7.html" active="yes" id="rb7">
-      <text>Recommendation</text>
+    <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group7.html" active="yes" id="rb7">
+      <text>Advisory</text>
       <enforcement>
         <message mapped="no" component="qac" id="0795"/>
         <message mapped="no" component="qac" id="1340"/>
@@ -1966,6 +2040,7 @@
         <message mapped="no" component="dataflow" id="2981"/>
         <message mapped="no" component="dataflow" id="2985"/>
         <message mapped="no" component="dataflow" id="2986"/>
+        <message mapped="no" component="qac" id="3005"/>
         <message mapped="no" component="qac" id="3116"/>
         <message mapped="no" component="qac" id="3122"/>
         <message mapped="no" component="qac" id="3214"/>
@@ -1975,9 +2050,10 @@
         <message mapped="no" component="dataflow" id="3516"/>
         <message mapped="no" component="qac" id="4640"/>
         <message mapped="no" component="qac" id="4641"/>
+        <message mapped="no" component="qac" id="5045"/>
       </enforcement>
     </rule>
-    <rule help="__bosch_help__/rb_Group8.html" active="yes" id="rb8">
+    <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group8.html" active="yes" id="rb8">
       <text>QAC-Annotation error in code. Has to be solved.</text>
       <enforcement>
         <message mapped="yes" component="qac" id="3104"/>
@@ -2006,7 +2082,13 @@
         <message mapped="yes" component="qac" id="4835"/>
       </enforcement>
     </rule>
-    <rule help="__bosch_help__/rb_Group9.html" active="yes" id="rb9">
+    <rule help="" active="yes" id="rbMetric">
+      <text>Only as Informnation for Q-Analyst</text>
+      <enforcement>
+        <message mapped="no" component="qac" id="4700"/>
+      </enforcement>
+    </rule>
+    <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group9.html" active="yes" id="rb9">
       <text>QAC configuration problem, must be solved to get valid results.</text>
       <enforcement>
         <message mapped="yes" component="qac" id="0010"/>
@@ -2016,6 +2098,7 @@
         <message mapped="yes" component="qac" id="0050"/>
         <message mapped="yes" component="qac" id="0097"/>
         <message mapped="yes" component="qac" id="0159"/>
+        <message mapped="yes" component="qac" id="0368"/>
         <message mapped="yes" component="qac" id="0473"/>
         <message mapped="yes" component="qac" id="0818"/>
         <message mapped="yes" component="qac" id="0819"/>
@@ -2041,7 +2124,7 @@
         <message mapped="yes" component="qac" id="3117"/>
       </enforcement>
     </rule>
-    <rule help="__bosch_help__/rb_GroupInfo.html" active="yes" id="rbInfo">
+    <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_GroupInfo.html" active="yes" id="rbInfo">
       <text>Additional provided information to a warning. It's not a warning.</text>
       <enforcement>
         <message mapped="yes" component="qac" id="1561"/>
@@ -2060,6 +2143,7 @@
         <message mapped="yes" component="qac" id="1568"/>
         <message mapped="yes" component="dataflow" id="1568"/>
         <message mapped="yes" component="qac" id="1569"/>
+        <message mapped="yes" component="dataflow" id="1569"/>
         <message mapped="yes" component="qac" id="1570"/>
         <message mapped="yes" component="dataflow" id="1570"/>
         <message mapped="yes" component="qac" id="1571"/>
@@ -2114,10 +2198,10 @@
         <message mapped="yes" component="qac" id="3390"/>
       </enforcement>
     </rule>
-    <rule help="__bosch_help__/rb_GroupSpecial.html" active="yes" id="rbSpecial">
+    <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_GroupSpecial.html" active="yes" id="rbSpecial">
       <text>Ignore always, only for special features.</text>
       <enforcement>
-        <rule help="__bosch_help__/rb_GroupFeatures.html" active="yes" id="rbFeatures">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_GroupFeatures.html" active="yes" id="rbFeatures">
           <text>Ignore always, only for finding special features.</text>
           <enforcement>
             <message mapped="no" component="qac" id="0314"/>
@@ -2186,7 +2270,7 @@
             <message mapped="no" component="qac" id="4139"/>
           </enforcement>
         </rule>
-        <rule help="__bosch_help__/rb_GroupFeatures.html" active="yes" id="rbResources">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_GroupResources.html" active="yes" id="rbResources">
           <text>Ignore always, only for finding resource problems.</text>
           <enforcement>
             <message mapped="no" component="qac" id="1274"/>
@@ -2205,7 +2289,6 @@
           <enforcement>
             <message mapped="no" component="qac" id="1283"/>
             <message mapped="no" component="dataflow" id="2916"/>
-            <message mapped="no" component="qac" id="3226"/>
             <message mapped="no" component="dataflow" id="3518"/>
           </enforcement>
         </rule>
@@ -2215,7 +2298,7 @@
             <message mapped="no" component="qac" id="2211"/>
           </enforcement>
         </rule>
-        <rule help="__bosch_help__/rb_GroupKR.html" active="yes" id="rbK+R">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_GroupKR.html" active="yes" id="rbK+R">
           <text>Ignore always, only for supporting old compiler (e.g. K+R) not supporting standard C-Features</text>
           <enforcement>
             <message mapped="no" component="qac" id="0343"/>
@@ -2233,10 +2316,10 @@
             <message mapped="no" component="qac" id="3619"/>
           </enforcement>
         </rule>
-        <rule help="__bosch_help__/rb_GroupLimit.html" active="yes" id="rbLimit">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_GroupLimit.html" active="yes" id="rbLimit">
           <text>Ignore always, only to locate raised limits..</text>
           <enforcement>
-            <rule help="__bosch_help__/rb_GroupLimitC90.html" active="yes" id="rbLimitC90">
+            <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_GroupLimitC90.html" active="yes" id="rbLimitC90">
               <text>Ignore always, only to locate raised C90 limits..</text>
               <enforcement>
                 <message mapped="no" component="qac" id="0410"/>
@@ -2279,7 +2362,7 @@
         </rule>
       </enforcement>
     </rule>
-    <rule help="__bosch_help__/rb_GroupObsolete.html" active="yes" id="rbObsolete">
+    <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_GroupObsolete.html" active="yes" id="rbObsolete">
       <text>Obsolete according QA Systems</text>
       <enforcement>
         <message mapped="no" component="qac" id="1276"/>
@@ -2647,10 +2730,10 @@
         <message mapped="no" component="qac" id="4128"/>
       </enforcement>
     </rule>
-    <rule help="__bosch_help__/rb_GroupDoku.html" active="yes" id="rbDoku">
+    <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_GroupDoku.html" active="yes" id="rbDoku">
       <text>Documentation</text>
       <enforcement>
-        <rule help="__bosch_help__/rb_GroupDImpl.html" active="yes" id="rbDImpl">
+        <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_GroupDImpl.html" active="yes" id="rbDImpl">
           <text>Doc: Implementation defined</text>
           <enforcement>
             <message mapped="no" component="qac" id="0285"/>
@@ -2665,11 +2748,11 @@
       </enforcement>
     </rule>
   </rulegroup>
-  <rulegroup name="RB-Dataflow V24.0_H2024.2">
-    <rule help="__bosch_help__/rb_GroupSpecial.html" active="yes" id="rbSpecial">
+  <rulegroup name="RB-Dataflow V25.0_H2025.2">
+    <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_GroupSpecial.html" active="yes" id="rbSpecial">
       <text>Ignore always, only for special features.</text>
       <enforcement>
-        <rule help="__bosch_help__/rb_GroupFeatures.html" active="yes" id="rbC++">
+        <rule help="" active="yes" id="rbC++">
           <text>Only relevant for C++. Unclear if useful.</text>
           <enforcement>
             <message mapped="no" component="dataflow" id="2988"/>
@@ -2741,8 +2824,8 @@
       </enforcement>
     </rule>
   </rulegroup>
-  <rulegroup name="RB-Cert V24.0_H2024.2">
-    <rule help="" active="yes" id="rb01">
+  <rulegroup name="RB-Cert V25.0_H2025.2">
+    <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group01.html" active="yes" id="rb01">
       <text>Not justified now</text>
       <enforcement>
         <message mapped="no" component="qac" id="5005"/>
@@ -2750,7 +2833,6 @@
         <message mapped="no" component="qac" id="5008"/>
         <message mapped="no" component="qac" id="5019"/>
         <message mapped="no" component="qac" id="5020"/>
-        <message mapped="no" component="qac" id="5025"/>
         <message mapped="no" component="qac" id="5030"/>
       </enforcement>
     </rule>
@@ -2760,7 +2842,7 @@
         <message mapped="no" component="qac" id="5037"/>
       </enforcement>
     </rule>
-    <rule help="" active="yes" id="rb0192">
+    <rule help="//bosch.com/dfsrb/DfsDE/DIV/XC/Quality/SPARQ/CRuleset_WIN/V25.0_H2025.2/Help/rb_Group0192.html" active="yes" id="rb0192">
       <text>Remains open, is new or changed in HELIX 2019.2</text>
       <enforcement>
         <message mapped="no" component="qac" id="5038"/>

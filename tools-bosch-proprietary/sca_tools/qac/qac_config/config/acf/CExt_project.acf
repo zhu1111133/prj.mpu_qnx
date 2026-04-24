@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <acf xmlversion="2.0.0">
   <components>
-    <component name="qac" target="C" version="11.6.0"/>
-    <component name="qacpp" target="C++" version="6.6.0"/>
-    <component name="dataflow" target="C_CPP" version="1.6.0"/>
+    <component name="qac" target="C" version="12.1.0"/>
+    <component name="qacpp" target="C++" version="7.1.0"/>
+    <component name="dataflow" target="C_CPP" version="2.1.0"/>
   </components>
   <component_settings>
-    <input_to component="qac" target="C" version="11.6.0">
-      <option name="-remark " argument="*****Section m3cm Replacement Version V24.0_H2024.2********" />
+    <input_to component="qac" target="C" version="12.1.0">
+      <option name="-remark " argument="*****Section m3cm Replacement Version V25.0_H2025.2********" />
       <option name="-warncall " argument="malloc=5118" />
       <option name="-warncall " argument="calloc=5118" />
       <option name="-warncall " argument="free=5118" />
@@ -179,7 +179,9 @@
       <option name="-warncall " argument="srand=5143" />
       <option name="-warnmacroexpansion " argument="rand=5143" />
       <option name="-warnmacroexpansion " argument="srand=5143" />
-      <option name="-remark " argument="*****Section certccm Replacement Version V24.0_H2024.2********" />
+      <option name="-remark " argument="*****Section certccm Replacement Version V25.0_H2025.2********" />
+      <option name="-cre " argument="s|(# *pragma +warning *\( *default\b)|_QAC_WARN_DEFAULT_PRAGMA // \1|" />
+      <option name="-d " argument="_QAC_WARN_DEFAULT_PRAGMA=" />
       <option name="-warncall " argument="fscanf=5005" />
       <option name="-warncall " argument="scanf=5005" />
       <option name="-warncall " argument="vfscanf=5005" />
@@ -260,6 +262,9 @@
       <option name="-warncall " argument="asctime=5032" />
       <option name="-warncall " argument="readlink=5033" />
       <option name="-warncall " argument="pthread_kill=5034" />
+      <option name="-warncall " argument="GetFullPathName=5047" />
+      <option name="-warncall " argument="GetFullPathNameA=5047" />
+      <option name="-warncall " argument="GetFullPathNameW=5047" />
       <option name="-warncall " argument="getc=5036" />
       <option name="-warncall " argument="getwc=5036" />
       <option name="-warncall " argument="putc=5036" />
@@ -268,8 +273,84 @@
       <option name="-warnmacroexpansion " argument="atomic_init=5037" />
       <option name="-warncall " argument="atomic_init=5037" />
       <option name="-warncall " argument="strcpy=5038" />
-      <option name="-remark " argument="*****Section mta Replacement Version V24.0_H2024.2********" />
-      <option name="-remark " argument="*****Section Bosch Rules Version V24.0_H2024.2********" />
+      <option name="-warncall " argument="gets=5039" />
+      <option name="-warncall " argument="asctime=5040" />
+      <option name="-warncall " argument="ctime=5040" />
+      <option name="-warncall " argument="atof=5041" />
+      <option name="-warncall " argument="atoi=5041" />
+      <option name="-warncall " argument="atol=5041" />
+      <option name="-warncall " argument="atoll=5041" />
+      <option name="-warncall " argument="rewind=5041" />
+      <option name="-warncall " argument="setbuf=5041" />
+      <option name="-warncall " argument="fopen=5042" />
+      <option name="-warncall " argument="freopen=5042" />
+      <option name="-warncall " argument="bsearch=5043" />
+      <option name="-warncall " argument="fprintf=5043" />
+      <option name="-warncall " argument="fscanf=5043" />
+      <option name="-warncall " argument="fwprintf=5043" />
+      <option name="-warncall " argument="fwscanf=5043" />
+      <option name="-warncall " argument="getenv=5043" />
+      <option name="-warncall " argument="gmtime=5043" />
+      <option name="-warncall " argument="localtime=5043" />
+      <option name="-warncall " argument="mbsrtowcs=5043" />
+      <option name="-warncall " argument="mbstowcs=5043" />
+      <option name="-warncall " argument="memcpy=5043" />
+      <option name="-warncall " argument="memmove=5043" />
+      <option name="-warncall " argument="printf=5043" />
+      <option name="-warncall " argument="qsort=5043" />
+      <option name="-warncall " argument="scanf=5043" />
+      <option name="-warncall " argument="snprintf=5043" />
+      <option name="-warncall " argument="sprintf=5043" />
+      <option name="-warncall " argument="sscanf=5043" />
+      <option name="-warncall " argument="strcat=5043" />
+      <option name="-warncall " argument="strcpy=5043" />
+      <option name="-warncall " argument="strerror=5043" />
+      <option name="-warncall " argument="strlen=5043" />
+      <option name="-warncall " argument="strncat=5043" />
+      <option name="-warncall " argument="strncpy=5043" />
+      <option name="-warncall " argument="strtok=5043" />
+      <option name="-warncall " argument="swprintf=5043" />
+      <option name="-warncall " argument="swscanf=5043" />
+      <option name="-warncall " argument="vfprintf=5043" />
+      <option name="-warncall " argument="vfscanf=5043" />
+      <option name="-warncall " argument="vfwprintf=5043" />
+      <option name="-warncall " argument="vfwscanf=5043" />
+      <option name="-warncall " argument="vprintf=5043" />
+      <option name="-warncall " argument="vscanf=5043" />
+      <option name="-warncall " argument="vsnprintf=5043" />
+      <option name="-warncall " argument="vsprintf=5043" />
+      <option name="-warncall " argument="vsscanf=5043" />
+      <option name="-warncall " argument="vswprintf=5043" />
+      <option name="-warncall " argument="vswscanf=5043" />
+      <option name="-warncall " argument="vwprintf=5043" />
+      <option name="-warncall " argument="vwscanf=5043" />
+      <option name="-warncall " argument="wcrtomb=5043" />
+      <option name="-warncall " argument="wcscat=5043" />
+      <option name="-warncall " argument="wcscpy=5043" />
+      <option name="-warncall " argument="wcslen=5043" />
+      <option name="-warncall " argument="wcsncat=5043" />
+      <option name="-warncall " argument="wcsncpy=5043" />
+      <option name="-warncall " argument="wcsrtombs=5043" />
+      <option name="-warncall " argument="wcstok=5043" />
+      <option name="-warncall " argument="wcstombs=5043" />
+      <option name="-warncall " argument="wctomb=5043" />
+      <option name="-warncall " argument="wmemcpy=5043" />
+      <option name="-warncall " argument="wmemmove=5043" />
+      <option name="-warncall " argument="wprintf=5043" />
+      <option name="-warncall " argument="wscanf=5043" />
+      <option name="-warncall " argument="kill=5044" />
+      <option name="-warncall " argument="raise=5044" />
+      <option name="-warnmacroexpansion " argument="_QAC_WARN_DEFAULT_PRAGMA=5045" />
+      <option name="-warncall " argument="atof=5046" />
+      <option name="-warncall " argument="atoi=5046" />
+      <option name="-warncall " argument="atol=5046" />
+      <option name="-warncall " argument="atoll=5046" />
+      <option name="-warncall " argument="rewind=5046" />
+      <option name="-warncall " argument="setbuf=5046" />
+      <option name="-warncall " argument="ctime=5046" />
+      <option name="-remark " argument="*****Section mta Replacement Version V25.0_H2025.2********" />
+      <option name="-remark " argument="*****Section Bosch Rules Version V25.0_H2025.2********" />
+      <option name="-via " argument="${QAC_SETTINGS_COMPILER}" />
       <option name="-po " argument="df::function_timeout=60000" />
       <option name="-po " argument="df::analyse_header_functions=intra" />
       <option name="-po " argument="df::struct_last_array_member_size_1+" />
@@ -388,8 +469,8 @@
       <option name="-warnmacroexpansion " argument="FE_INVALID=5136" />
       <option name="-warnmacroexpansion " argument="FE_ALL_EXCEPT=5136" />
     </input_to>
-    <input_to component="dataflow" target="C_CPP" version="1.6.0">
-      <option name="-remark " argument="*****Section Bosch Rules Version V24.0_H2024.2********" />
+    <input_to component="dataflow" target="C_CPP" version="2.1.0">
+      <option name="-remark " argument="*****Section Bosch Rules Version V25.0_H2025.2********" />
       <option name="-po " argument="df::query_timeout=500" />
       <option name="-po " argument="df::function_timeout=60000" />
       <option name="-po " argument="df::inter=3" />
