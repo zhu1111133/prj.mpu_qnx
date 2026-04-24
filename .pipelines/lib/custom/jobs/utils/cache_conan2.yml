@@ -31,9 +31,12 @@ steps:
       # 8.8 GiB full-storage blob's tar save+restore overhead on Azure wipes
       # out the `conan install` time savings it buys. The 2.9 GiB tgz cache
       # retains all the Artifactory-egress savings at ~1/3 the transfer cost.
-      key: 'conan2_dl | "$(Agent.OS)" | $(CACHE_VERSION)'
+      # Namespace bumped to conan2_dl_v2 to force a cold re-save after the
+      # tgz-only cut (see tools/conan/bench_cache.sh). Old conan2_dl caches
+      # are left dormant and will expire on Azure's schedule.
+      key: 'conan2_dl_v2 | "$(Agent.OS)" | $(CACHE_VERSION)'
       restoreKeys: |
-        conan2_dl | "$(Agent.OS)"
+        conan2_dl_v2 | "$(Agent.OS)"
       path: $(CONAN_DOWNLOAD_CACHE_DIR)
     condition: eq(variables.USE_CACHE, 'true')
     continueOnError: true
