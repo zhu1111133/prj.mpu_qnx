@@ -9,56 +9,49 @@
 steps:
   - bash: |
       set -eo pipefail
-      CCACHE_CACHE_DIR="$(Pipeline.Workspace)/.ccache"
+      CCACHE_CACHE_DIR="$(Build.SourcesDirectory)/.ccache"
       mkdir -p "${CCACHE_CACHE_DIR}"
-      CCACHE_SCOPE_KEY="$(date +%Y%m%d)_$(( $(date +%-H) / 12 ))"  # 12-hour scope for ccache
       BRANCH_KEY="$(source_branch)"
       BRANCH_KEY="${BRANCH_KEY//\//_}"
-      echo "##vso[task.setvariable variable=CCACHE_DIR]$(Build.SourcesDirectory)/.ccache"
-      echo "##vso[task.setvariable variable=PIPELINE_CCACHE_DIR]${CCACHE_CACHE_DIR}"
+      echo "##vso[task.setvariable variable=CCACHE_DIR]${CCACHE_CACHE_DIR}"
       echo "##vso[task.setvariable variable=CCACHE_BASEDIR]$(Build.SourcesDirectory)"
       echo "##vso[task.setvariable variable=CCACHE_NOHASHDIR]1"
-      echo "##vso[task.setvariable variable=CCACHE_SCOPE_KEY]${CCACHE_SCOPE_KEY}"
       echo "##vso[task.setvariable variable=CONAN_CACHE_BRANCH_KEY]${BRANCH_KEY}"
-      if [ "$(FORCE_CCACHE_REFRESH)" == "True" ]; then
-        echo "##vso[task.setvariable variable=CCACHE_RESTORE_KEY_PREFIX]ccache_mpu_FORCE_NOMATCH"
-        echo "[INFO] FORCE_CCACHE_REFRESH enabled - will skip restore and regenerate cache"
-      else
-        echo "##vso[task.setvariable variable=CCACHE_RESTORE_KEY_PREFIX]ccache_mpu"
-      fi
-      echo "[INFO] CCACHE_DIR: $(Build.SourcesDirectory)/.ccache"
-      echo "[INFO] PIPELINE_CCACHE_DIR (cache location): ${CCACHE_CACHE_DIR}"
+      echo "[INFO] CCACHE_DIR: ${CCACHE_CACHE_DIR}"
       echo "[INFO] CCACHE_BASEDIR: $(Build.SourcesDirectory)"
       echo "[INFO] CCACHE_NOHASHDIR: 1 (path-independent hashing enabled)"
       echo "[INFO] FORCE_CCACHE_REFRESH: $(FORCE_CCACHE_REFRESH)"
-      echo "[INFO] Cache scope key (ccache): ${CCACHE_SCOPE_KEY}"
       echo "[INFO] Cache branch key: ${BRANCH_KEY}"
     displayName: Prepare ccache cache variables
 
+  # When FORCE_CCACHE_REFRESH is true, skip the Cache@2 step entirely so
+  # neither restore nor save runs. The ccache dir starts empty and the
+  # next non-forced build will save a fresh one.
   - task: Cache@2
     displayName: Cache - ccache
     inputs:
-      key: 'ccache_mpu | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CCACHE_SCOPE_KEY) | $(Build.BuildId) | $(CACHE_VERSION)'
+      # BuildId in the primary key is the save-always pattern:
+      # primary never matches -> save step runs on every successful build.
+      key: 'ccache_mpu | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(Build.BuildId) | $(CACHE_VERSION)'
+      # Layered fallback: same branch -> develop -> any OS cache.
+      # Feature branches now inherit from develop on their first build.
       restoreKeys: |
-        $(CCACHE_RESTORE_KEY_PREFIX) | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CCACHE_SCOPE_KEY)
-      path: $(Pipeline.Workspace)/.ccache
+        ccache_mpu | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)"
+        ccache_mpu | "$(Agent.OS)" | "develop"
+        ccache_mpu | "$(Agent.OS)"
+      path: $(Build.SourcesDirectory)/.ccache
       cacheHitVar: CCACHE_CACHE_RESTORED
-    condition: eq(variables.USE_CACHE, 'true')
+    condition: and(eq(variables.USE_CACHE, 'true'), ne(variables.FORCE_CCACHE_REFRESH, 'true'))
     continueOnError: true
 
   - bash: |
-      set -exo pipefail
-      CACHE_SRC="$(Pipeline.Workspace)/.ccache"
-      CACHE_DST="$(Build.SourcesDirectory)/.ccache"
-      if [ -d "${CACHE_SRC}" ] && [ "$(ls -A ${CACHE_SRC} 2>/dev/null)" ]; then
-        echo "[INFO] Copying ccache from ${CACHE_SRC} to ${CACHE_DST}"
-        mkdir -p "${CACHE_DST}"
-        rsync -a --delete "${CACHE_SRC}/" "${CACHE_DST}/"
-        echo "[INFO] ccache restored: $(du -sh ${CACHE_DST} | cut -f1)"
+      set -eo pipefail
+      CACHE_DIR="$(Build.SourcesDirectory)/.ccache"
+      mkdir -p "${CACHE_DIR}"
+      if [ -d "${CACHE_DIR}" ] && [ "$(ls -A ${CACHE_DIR} 2>/dev/null)" ]; then
+        echo "[INFO] ccache ready at ${CACHE_DIR} ($(du -sh ${CACHE_DIR} 2>/dev/null | cut -f1))"
       else
         echo "[INFO] No ccache to restore (cache miss or empty)"
-        mkdir -p "${CACHE_DST}"
       fi
-    displayName: Restore ccache to repo root
-    condition: and(eq(variables.USE_CACHE, 'true'), ne(variables.FORCE_CCACHE_REFRESH, 'true'))
+    displayName: Report ccache state
     continueOnError: true

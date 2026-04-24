@@ -9,25 +9,41 @@ steps:
       set -eo pipefail
       CONAN2_CACHE_DIR="$(Pipeline.Workspace)/.conan2"
       mkdir -p "${CONAN2_CACHE_DIR}"
-      CACHE_SCOPE_KEY="$(date +%Y%m%d)"  # daily scope for Conan2
       BRANCH_KEY="$(source_branch)"
       BRANCH_KEY="${BRANCH_KEY//\//_}"
       echo "##vso[task.setvariable variable=CONAN_HOME]${CONAN2_CACHE_DIR}"
-      echo "##vso[task.setvariable variable=CONAN_CACHE_SCOPE_KEY]${CACHE_SCOPE_KEY}"
       echo "##vso[task.setvariable variable=CONAN_CACHE_BRANCH_KEY]${BRANCH_KEY}"
       echo "[INFO] CONAN_HOME: ${CONAN2_CACHE_DIR}"
-      echo "[INFO] Cache scope key (conan): ${CACHE_SCOPE_KEY}"
       echo "[INFO] Cache branch key: ${BRANCH_KEY}"
     displayName: Prepare Conan2 cache variables
 
   - task: Cache@2
     displayName: Cache - Conan2
     inputs:
-      key: 'conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CONAN_CACHE_SCOPE_KEY) | conanfile.py | tools/conan/profiles/neutrino_armv8_qcc122_debug | tools/conan/profiles/ppj_fvg4_neutrino_armv8_qcc122_debug | $(CACHE_VERSION)'
+      # BuildId in the primary key is the save-always pattern so that
+      # every successful run persists newly installed packages.
+      # Profile glob hashes included fragments (inc/vrte, inc/ra6_btc, ...).
+      # mcubin/**/mcu_bin_versions.json is read by conanfile.py and changes
+      # the effective requirements, so it must invalidate the cache.
+      key: 'conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(Build.BuildId) | conanfile.py | tools/conan/profiles/** | mcubin/ppj_fvg4/mcu_bin_versions.json | $(CACHE_VERSION)'
       restoreKeys: |
-        conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)" | $(CONAN_CACHE_SCOPE_KEY)
+        conan2 | "$(Agent.OS)" | "$(CONAN_CACHE_BRANCH_KEY)"
+        conan2 | "$(Agent.OS)" | "develop"
+        conan2 | "$(Agent.OS)"
       path: $(Pipeline.Workspace)/.conan2
       cacheHitVar: CONAN_CACHE_RESTORED
     condition: eq(variables.USE_CACHE, 'true')
     continueOnError: true
 
+  - task: Cache@2
+    displayName: Cache - Conan2 download cache
+    inputs:
+      # Tarballs downloaded by conan are content-addressed and immutable.
+      # A coarse OS-scoped key is safe and drastically reduces artifactory
+      # traffic when CONAN_HOME is busted (e.g. profile change).
+      key: 'conan2_dl | "$(Agent.OS)" | $(CACHE_VERSION)'
+      restoreKeys: |
+        conan2_dl | "$(Agent.OS)"
+      path: $(CONAN_DOWNLOAD_CACHE_DIR)
+    condition: eq(variables.USE_CACHE, 'true')
+    continueOnError: true

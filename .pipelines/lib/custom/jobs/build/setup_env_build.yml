@@ -65,14 +65,30 @@ steps:
       mkdir -p $(CCACHE_DIR)
       mkdir -p $(CONAN_DOWNLOAD_CACHE_DIR)
       export CCACHE_BASEDIR="$(Build.SourcesDirectory)"
-      export CCACHE_SLOPPINESS="time_macros,include_file_mtime,include_file_ctime,file_stat_matches,pch_defines"
+      # file_stat_matches supersedes include_file_{mtime,ctime} so we drop the redundant entries.
+      export CCACHE_SLOPPINESS="time_macros,file_stat_matches,file_stat_matches_ctime,pch_defines"
       # CCACHE_NOHASHDIR: Do not include CWD in hash - critical for cache portability across agents
       export CCACHE_NOHASHDIR=1
+      # Hard size cap (enforced by ccache --cleanup via LRU) + compression to keep Azure upload fast.
+      export CCACHE_MAXSIZE=20G
+      export CCACHE_COMPRESS=true
+      export CCACHE_COMPRESSLEVEL=6
+      # Persist the size cap and reset stats so ccache -s after build shows per-build hit rate.
+      ccache -o max_size=20G || true
+      ccache -o compression=true || true
+      ccache -o compression_level=6 || true
+      ccache -z || true
+      echo "##vso[task.setvariable variable=CCACHE_SLOPPINESS]${CCACHE_SLOPPINESS}"
+      echo "##vso[task.setvariable variable=CCACHE_MAXSIZE]${CCACHE_MAXSIZE}"
+      echo "##vso[task.setvariable variable=CCACHE_COMPRESS]${CCACHE_COMPRESS}"
+      echo "##vso[task.setvariable variable=CCACHE_COMPRESSLEVEL]${CCACHE_COMPRESSLEVEL}"
       echo "[INFO] CONAN_HOME: ${CONAN_HOME}"
       echo "[INFO] CCACHE_DIR: $(CCACHE_DIR)"
       echo "[INFO] CCACHE_BASEDIR: ${CCACHE_BASEDIR}"
       echo "[INFO] CCACHE_SLOPPINESS: ${CCACHE_SLOPPINESS}"
       echo "[INFO] CCACHE_NOHASHDIR: ${CCACHE_NOHASHDIR}"
+      echo "[INFO] CCACHE_MAXSIZE: ${CCACHE_MAXSIZE}"
+      echo "[INFO] CCACHE_COMPRESS: ${CCACHE_COMPRESS} (level ${CCACHE_COMPRESSLEVEL})"
       echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
       GLOBAL_CONF="${CONAN_HOME}/global.conf"
       touch "${GLOBAL_CONF}"
@@ -82,4 +98,8 @@ steps:
       sed -i '/^core.download:download_cache=/d' "${GLOBAL_CONF}"
       printf '\ncore.download:download_cache=%s\n' "$(CONAN_DOWNLOAD_CACHE_DIR)" >> "${GLOBAL_CONF}"
       .devcontainer/setup_conan.sh
+      # Ensure ${CONAN_HOME}/profiles/default always exists (required by build.sh's
+      # `conan install`). --force keeps it idempotent: re-detects on a fresh cache,
+      # no-ops when a restored cache already has the profile.
+      conan profile detect --force
     displayName: Setup Conan environment

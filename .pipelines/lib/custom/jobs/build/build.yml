@@ -49,7 +49,6 @@ steps:
 
 - bash: |
     set -exo pipefail
-    conan profile detect --force
     echo "QNX_SHARED_LICENSE_FILE: $QNX_SHARED_LICENSE_FILE"
     echo "Contents of QNX_SHARED_LICENSE_FILE:"
     cat $QNX_SHARED_LICENSE_FILE
@@ -101,32 +100,55 @@ steps:
     set -exo pipefail
     echo "[INFO] CCACHE_DIR: ${CCACHE_DIR}"
     echo "[INFO] CCACHE_BASEDIR: ${CCACHE_BASEDIR:-<not set>}"
-    # echo "[INFO] CCACHE_SLOPPINESS: ${CCACHE_SLOPPINESS:-<not set>}"
+    echo "[INFO] CCACHE_SLOPPINESS: ${CCACHE_SLOPPINESS:-<not set>}"
     echo "[INFO] CCACHE_NOHASHDIR: ${CCACHE_NOHASHDIR:-<not set>}"
+    echo "[INFO] CCACHE_MAXSIZE: ${CCACHE_MAXSIZE:-<not set>}"
     if command -v ccache &> /dev/null; then
-      ccache -p | grep -E "base_dir|hash_dir" || true
-      ccache -s
+      ccache -p | grep -E "base_dir|hash_dir|max_size|compression" || true
+      ccache -s -v
     else
       echo "[WARN] ccache not found in PATH"
     fi
   displayName: Print ccache statistics
   continueOnError: true
 
-# Copy ccache from repo root back to pipeline workspace for caching
+# Pre-save cache maintenance: enforce size caps via native LRU eviction.
+# Runs before the Cache@2 save step at job completion so the uploaded cache
+# is bounded in size and stays fast to download on the next run.
 - bash: |
-    set -exo pipefail
-    CACHE_SRC="$(Build.SourcesDirectory)/.ccache"
-    CACHE_DST="$(Pipeline.Workspace)/.ccache"
-    if [ -d "${CACHE_SRC}" ] && [ "$(ls -A ${CACHE_SRC} 2>/dev/null)" ]; then
-      echo "[INFO] Copying ccache from ${CACHE_SRC} to ${CACHE_DST}"
-      mkdir -p "${CACHE_DST}"
-      rsync -a --delete "${CACHE_SRC}/" "${CACHE_DST}/"
-      echo "[INFO] ccache saved: $(du -sh ${CACHE_DST} | cut -f1)"
-    else
-      echo "[WARN] No ccache to save at ${CACHE_SRC}"
+    set -eo pipefail
+    echo "===== ccache: enforce size cap via LRU ====="
+    if command -v ccache &> /dev/null; then
+      ccache --cleanup || true
+      ccache -s -v || true
+      echo "[INFO] ccache size: $(du -sh ${CCACHE_DIR} 2>/dev/null | cut -f1)"
     fi
-  displayName: Save ccache to pipeline workspace
-  # Always save ccache to accumulate entries from each build
+
+    echo "===== conan: drop transient artifacts (sources, build dirs, downloads, temp) ====="
+    if command -v conan &> /dev/null; then
+      conan cache clean "*" --source --build --download --temp || true
+    fi
+
+    CONAN_HOME_DIR="${CONAN_HOME:-$(Pipeline.Workspace)/.conan2}"
+    if [ -d "${CONAN_HOME_DIR}" ]; then
+      CONAN_HOME_SIZE_GB=$(du -sBG "${CONAN_HOME_DIR}" 2>/dev/null | awk '{sub("G","",$1); print $1+0}')
+      echo "[INFO] CONAN_HOME size after clean: ${CONAN_HOME_SIZE_GB}G (cap 15G)"
+      if [ "${CONAN_HOME_SIZE_GB:-0}" -gt 15 ] && command -v conan &> /dev/null; then
+        echo "[INFO] CONAN_HOME over 15G, LRU-pruning packages older than 7d"
+        conan remove "*" --lru=7d --confirm || true
+        echo "[INFO] CONAN_HOME size after prune: $(du -sh ${CONAN_HOME_DIR} 2>/dev/null | cut -f1)"
+      fi
+    fi
+
+    DL_DIR="$(CONAN_DOWNLOAD_CACHE_DIR)"
+    if [ -d "${DL_DIR}" ]; then
+      DL_SIZE_GB=$(du -sBG "${DL_DIR}" 2>/dev/null | awk '{sub("G","",$1); print $1+0}')
+      echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR size: ${DL_SIZE_GB}G (soft cap 10G)"
+      if [ "${DL_SIZE_GB:-0}" -gt 10 ]; then
+        echo "##vso[task.logissue type=warning]Conan download cache exceeds 10G (${DL_SIZE_GB}G)"
+      fi
+    fi
+  displayName: Pre-save cache cleanup (LRU + transients)
   condition: eq(variables.USE_CACHE, 'true')
   continueOnError: true
 
