@@ -49,16 +49,16 @@ function install_package()
     if [ -d "ip_config_override/$RB_CUSTOMER_NAME" ]; then
         if [ -d "ip_config_override/${RB_CUSTOMER_NAME}/${PROJECT_VARIANT}" ]; then
             echo "Customer $RB_CUSTOMER_NAME has special ip_config_override files, copy them to opt folder."
-            cp ip_config_override/${RB_CUSTOMER_NAME}/${PROJECT_VARIANT}/* ${RB_INSTALL_PATH}/opt/
+            cp -rfP ip_config_override/${RB_CUSTOMER_NAME}/${PROJECT_VARIANT}/* ${RB_INSTALL_PATH}/opt/eth/
         else
             echo "Customer $RB_CUSTOMER_NAME has ip_config_override files, copy them to opt folder."
-            cp ip_config_override/${RB_CUSTOMER_NAME}/* ${RB_INSTALL_PATH}/opt/
+            cp -rfp ip_config_override/${RB_CUSTOMER_NAME}/* ${RB_INSTALL_PATH}/opt/eth/
         fi
     fi
 
     # copy "ip_config_override.txt" as how to
     if [ -f "ip_config_override/ip_config_override.txt" ]; then
-        cp -f ip_config_override/ip_config_override.txt ${RB_INSTALL_PATH}/opt/ip_config_override.txt
+        cp -fP ip_config_override/ip_config_override.txt ${RB_INSTALL_PATH}/opt/eth/ip_config_override.txt
     fi
 
 }
