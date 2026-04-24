@@ -614,6 +614,7 @@ allow hobot_log_t self:ability {
     priority:0-253
     iofunc/read
     able_create
+    iofunc/chown
     #iofunc/write
     #file/read
     #file/write

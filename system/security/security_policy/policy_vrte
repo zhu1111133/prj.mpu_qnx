@@ -322,6 +322,7 @@ allow rb_exmd_t self:ability {
     priority
     pgrp
     iofunc/chown
+    iofunc/exec
     rlimit
     sigev_thread
     signal
@@ -357,6 +358,7 @@ allow sshd_t self:ability {
     signal
     pgrp
     iofunc/chown
+    iofunc/exec
     map_fixed
     xprocess_query
     chroot

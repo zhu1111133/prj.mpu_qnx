@@ -1,7 +1,7 @@
 #!/bin/sh
 echo "VRTE: user startup running"
 
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/vrte/lib:/opt/vrte/usr/lib:/opt/vrte/exm-aap-execution-manager/config
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/proc/boot:/opt/vrte/lib:/opt/vrte/usr/lib:/opt/vrte/exm-aap-execution-manager/config
 export PROCESSIDENTIFIER=rb_exmd
 export ECUCFG_ENV_VAR_ROOTFOLDER="/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg"
 echo "VRTE: EXM: PROCESSIDENTIFIER=$PROCESSIDENTIFIER ECUCFG_ENV_VAR_ROOTFOLDER=$ECUCFG_ENV_VAR_ROOTFOLDER"
