@@ -4021,21 +4021,21 @@ index b4b408453a..83bb117e9f 100755
  
  #service hobot_qnx_kdump /system/bin/hobot-qnx-kdump
 diff --git a/chipcode/j6b_sdk/hbre/hbutils/security_policies/policy b/chipcode/j6b_sdk/hbre/hbutils/security_policies/policy
-index b7819f8a98..509c7db60d 100755
+index 09128196dd..7e32409c3f 100755
 --- a/chipcode/j6b_sdk/hbre/hbutils/security_policies/policy
 +++ b/chipcode/j6b_sdk/hbre/hbutils/security_policies/policy
-@@ -73,8 +73,8 @@ type pwr_mgmt_t;
- type safety_check_t;
+@@ -74,8 +74,8 @@ type safety_check_t;
+ type keyinject_app_t;
  
  ability iofunc/dup allow { root };
 -ability smmu/attach allow { root };
 -ability smmu/target allow { root };
-+ability smmu/attach allow { root nonroot };
++ability smmu/attach allow { root nonroot};
 +ability smmu/target allow { root nonroot};
  ability network/privport allow { root };
  ability network/rawsocket allow { root };
  ability network/reuseport allow { root };
-@@ -157,6 +157,7 @@ allow_attach pipe_t {
+@@ -158,6 +158,7 @@ allow_attach pipe_t {
      /dev/pipe
  };
  allow pipe_t self:ability {
@@ -4043,7 +4043,7 @@ index b7819f8a98..509c7db60d 100755
      pathspace
      prot_exec
      map_fixed
-@@ -548,6 +549,7 @@ allow_attach hb_powman_t {
+@@ -549,6 +550,7 @@ allow_attach hb_powman_t {
      /dev/name/local/pm_server
  };
  allow hb_powman_t self:ability {
@@ -4051,7 +4051,7 @@ index b7819f8a98..509c7db60d 100755
      priority:0-252
      channel_connect:ramdisk_t,initrc_t,devb_sdmmc_hobotj6x_t,reboot_ipc_t,camsys_t,hobot_litemmu_t,gpio_t,bpu_t,fusa_t,cpupower_t,videosys_t,remoteproc_t,slogger2_t,devc_ser8250_dw_t,i2c_j6_t,mailbox_t,hobot_vspi_t,io_sock_t
      network/jailroot
-@@ -570,6 +572,7 @@ allow cpupower_t {
+@@ -571,6 +573,7 @@ allow cpupower_t {
  
  # === Rules for type hobot_init_hb_hsm_log_server_sh_t ============
  allow hobot_init_hb_hsm_log_server_sh_t self:ability {
@@ -4059,7 +4059,7 @@ index b7819f8a98..509c7db60d 100755
      spawn
      fork
      prot_exec
-@@ -580,6 +583,7 @@ allow hobot_init_hb_hsm_log_server_sh_t self:ability {
+@@ -581,6 +584,7 @@ allow hobot_init_hb_hsm_log_server_sh_t self:ability {
  
  # === Rules for type hobot_log_start_t ============
  allow hobot_log_start_t self:ability {
@@ -4067,7 +4067,7 @@ index b7819f8a98..509c7db60d 100755
      spawn
      fork
      prot_exec
-@@ -588,8 +592,15 @@ allow hobot_log_start_t self:ability {
+@@ -589,8 +593,15 @@ allow hobot_log_start_t self:ability {
      priority:0-253
  };
  
@@ -4083,7 +4083,7 @@ index b7819f8a98..509c7db60d 100755
      mem_phys:0-281474976710655
      spawn
      fork
-@@ -601,8 +612,14 @@ allow hobot_log_t self:ability {
+@@ -602,8 +613,14 @@ allow hobot_log_t self:ability {
      smmu/target
      network/jailroot
      priority:0-253
@@ -4098,7 +4098,7 @@ index b7819f8a98..509c7db60d 100755
  # === Rules for type hobot_vspi_t ============
  allow_attach hobot_vspi_t {
      /dev/mtd*
-@@ -713,6 +730,7 @@ allow_attach io_sock_t {
+@@ -714,6 +731,7 @@ allow_attach io_sock_t {
      /dev/pf
  };
  allow io_sock_t self:ability {
@@ -4106,7 +4106,7 @@ index b7819f8a98..509c7db60d 100755
      getid
      pathspace
      rlimit:14
-@@ -730,6 +748,7 @@ allow io_sock_t self:ability {
+@@ -731,6 +749,7 @@ allow io_sock_t self:ability {
  
  # === Rules for type defaultip_t ============
  allow defaultip_t self:ability {
@@ -4114,7 +4114,7 @@ index b7819f8a98..509c7db60d 100755
      spawn
      fork
      prot_exec
-@@ -1175,6 +1194,7 @@ allow_attach devc_ser8250_dw_t {
+@@ -1176,6 +1195,7 @@ allow_attach devc_ser8250_dw_t {
  };
  # === Rules for type devc_ser8250_dw_t ============
  allow devc_ser8250_dw_t self:ability {
@@ -4122,7 +4122,7 @@ index b7819f8a98..509c7db60d 100755
      pathspace
      rsrcdbmgr
      session
-@@ -1225,6 +1245,7 @@ allow_attach mqueue_t {
+@@ -1226,6 +1246,7 @@ allow_attach mqueue_t {
      /dev/mqueue
  };
  allow mqueue_t self:ability {
@@ -4130,7 +4130,7 @@ index b7819f8a98..509c7db60d 100755
      pathspace
      confset:19-20,32
      prot_exec
-@@ -1262,6 +1283,7 @@ allow_attach random_t {
+@@ -1263,6 +1284,7 @@ allow_attach random_t {
      /dev/urandom
  };
  allow random_t self:ability {
@@ -4138,7 +4138,7 @@ index b7819f8a98..509c7db60d 100755
      pathspace
      mem_lock
      prot_exec
-@@ -1271,6 +1293,7 @@ allow random_t self:ability {
+@@ -1272,6 +1294,7 @@ allow random_t self:ability {
      channel_connect:slogger2_t,devb_ufs_t
      priority
      settypeid:random_t
@@ -4146,7 +4146,7 @@ index b7819f8a98..509c7db60d 100755
  };
  derive_type random_t run random_t;
  
-@@ -1291,6 +1314,7 @@ allow_attach ramdisk_t {
+@@ -1292,6 +1315,7 @@ allow_attach ramdisk_t {
      /userdata/tmp
  };
  allow ramdisk_t self:ability {
@@ -4154,7 +4154,7 @@ index b7819f8a98..509c7db60d 100755
      pathspace
      rsrcdbmgr
      mem_lock
-@@ -1598,6 +1622,7 @@ allow_attach devc_pty_t {
+@@ -1599,6 +1623,7 @@ allow_attach devc_pty_t {
      /dev/ptyp*
  };
  allow devc_pty_t self:ability {
@@ -4162,7 +4162,7 @@ index b7819f8a98..509c7db60d 100755
      pathspace
      rsrcdbmgr
      prot_exec
-@@ -1647,6 +1672,7 @@ allow_attach slogger2_t {
+@@ -1648,6 +1673,7 @@ allow_attach slogger2_t {
      /dev/console
  };
  allow slogger2_t self:ability {
@@ -4170,7 +4170,7 @@ index b7819f8a98..509c7db60d 100755
      pathspace
      prot_exec
      map_fixed
-@@ -1654,7 +1680,7 @@ allow slogger2_t self:ability {
+@@ -1655,7 +1681,7 @@ allow slogger2_t self:ability {
      channel_connect:random_t
      priority
      settypeid:slogger2_t
@@ -4179,8 +4179,8 @@ index b7819f8a98..509c7db60d 100755
  };
  derive_type slogger2_t run slogger2_t;
  
-@@ -1758,6 +1784,7 @@ allow_attach devb_sdmmc_hobotj6x_t {
-     /dataset
+@@ -1763,6 +1789,7 @@ allow_attach devb_sdmmc_hobotj6x_t {
+     /dev/qtd-dataset
  };
  allow devb_sdmmc_hobotj6x_t self:ability {
 +    nonroot
