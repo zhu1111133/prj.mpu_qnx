@@ -323,7 +323,11 @@ class ConanVersionExtractor:
             }
         }
 
-        selected_versions = project_versions.get(self.project_release, project_versions["ppj_fvg4"])
+        if self.project_release not in project_versions:
+            print(f"Error: Unknown project_release '{self.project_release}'. "
+                  f"Valid options: {', '.join(sorted(project_versions.keys()))}", file=sys.stderr)
+            return False
+        selected_versions = project_versions[self.project_release]
 
         new_config = {
             "conan_user": self.user,

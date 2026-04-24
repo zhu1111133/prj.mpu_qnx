@@ -158,7 +158,7 @@ stages:
               mkdir -p mcubin/ppj_fvg4/
               if [ "${{ parameters.conan_version }}" != "latest" ]; then
                 python3 $(Build.ArtifactStagingDirectory)/extract_conan_versioninfo.py \
-                  --package-name ppj_fvg4_sbl \
+                  --package-name ${{ parameters.downstream_release_project }} \
                   --channel ${{ parameters.conan_channel }} \
                   --remote ${{ parameters.conan_registry }} \
                   --output-path ${{ parameters.conan_version_file }} \
@@ -166,7 +166,7 @@ stages:
                   --input-version ${{ parameters.conan_version }}
               else
                 python3 $(Build.ArtifactStagingDirectory)/extract_conan_versioninfo.py \
-                  --package-name ppj_fvg4_sbl \
+                  --package-name ${{ parameters.downstream_release_project }} \
                   --channel ${{ parameters.conan_channel }} \
                   --remote ${{ parameters.conan_registry }} \
                   --project-release ${{ parameters.downstream_release_project }} \
