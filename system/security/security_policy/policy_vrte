@@ -358,7 +358,6 @@ allow sshd_t self:ability {
     signal
     pgrp
     iofunc/chown
-    iofunc/exec
     map_fixed
     xprocess_query
     chroot
