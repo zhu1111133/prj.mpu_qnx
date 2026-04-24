@@ -271,7 +271,11 @@ class ConanVersionExtractor:
                 "ppj_fvg4_app_2bb_b2": version_string,
                 "ppj_fvg4_app_1bb_b2": version_string,
                 "ppj_fvg4_app_2bb_b1_svc": version_string,
-                "ppj_fvg4_app_2bb_b2_svc": version_string
+                "ppj_fvg4_app_2bb_b2_svc": version_string,
+                "ppj_fvg4_dv_app_2bb_b2": version_string,
+                "ppj_fvg4_dv_app_1bb_b2": version_string,
+                "ppj_fvg4_series_2bb_b2": version_string,
+                "ppj_fvg4_series_1bb_b2": version_string
             },
             "cpj_byd": {
                 "cpj_byd_app_1b": version_string,
