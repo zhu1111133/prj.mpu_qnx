@@ -181,10 +181,10 @@ stages:
               fi
             
               # Add, commit and push the changes 
-              git add mcubin/ppj_fvg4/
+              git add mcubin/
               git status
               git diff --cached
-              git commit -m "MPCGIV-3738 Sync new MCU bins ${{ parameters.conan_registry }} / ${{ parameters.conan_channel }} / ${{ parameters.conan_version }}" \
+              git commit -m "MPCGIV-3738 Sync new MCU bins ${{ parameters.downstream_release_project }} ${{ parameters.conan_registry }} / ${{ parameters.conan_channel }} / ${{ parameters.conan_version }}" \
                -m "  - MCU branch: ${{ parameters.upstream_branch_name }}"
               
               git push origin "HEAD:$DOWNSTREAM_BRANCH"
