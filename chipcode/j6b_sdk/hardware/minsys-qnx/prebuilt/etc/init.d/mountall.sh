@@ -181,6 +181,14 @@ function mount_all
 	mount -t qnx6 /dev/ram0 /userdata/tmp
 	chmod 1777 /userdata/tmp
 
+
+	# Minimal first-boot log initialization (root-only)
+	for d in dsp0 kernel bl31 mcu optee bpu0; do
+		mkdir -p /log/$d
+		[ -f /log/$d/message ] || touch /log/$d/message
+	done
+
+
 	mkdir -p /log/coredump/
 	mkdir -p /ota/coredump/
 	rm -rf /tmp/initrc.pid
