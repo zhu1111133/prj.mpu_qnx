@@ -34,14 +34,33 @@ function install_package()
 {
     mkdir -p ${TARGET_DEPLOY_DIR}/opt/eth
 
+    # ETH logic
     if [ "${RB_CUSTOMER_NAME}" = "cpj_nissan" ]; then ### Now is only apply for nissan. If all project applied this interface, we can remove this wrapper if
-    
+
         if [ -f "${ROOT_PROJECT_PATH}/customers/${RB_CUSTOMER_NAME}/eth/defaultip_${PROJECT_VARIANT}.sh" ]; then
             cp -fP ${ROOT_PROJECT_PATH}/customers/${RB_CUSTOMER_NAME}/eth/defaultip_${PROJECT_VARIANT}.sh ${RB_INSTALL_PATH}/opt/eth/defaultip.sh
         else 
             cp -fP ${ROOT_PROJECT_PATH}/customers/${RB_CUSTOMER_NAME}/eth/defaultip.sh ${RB_INSTALL_PATH}/opt/eth/defaultip.sh
         fi
     fi
+
+    # ETH config
+    # if ip_config override files available?
+    if [ -d "ip_config_override/$RB_CUSTOMER_NAME" ]; then
+        if [ -d "ip_config_override/${RB_CUSTOMER_NAME}/${PROJECT_VARIANT}" ]; then
+            echo "Customer $RB_CUSTOMER_NAME has special ip_config_override files, copy them to opt folder."
+            cp ip_config_override/${RB_CUSTOMER_NAME}/${PROJECT_VARIANT}/* ${RB_INSTALL_PATH}/opt/
+        else
+            echo "Customer $RB_CUSTOMER_NAME has ip_config_override files, copy them to opt folder."
+            cp ip_config_override/${RB_CUSTOMER_NAME}/* ${RB_INSTALL_PATH}/opt/
+        fi
+    fi
+
+    # copy "ip_config_override.txt" as how to
+    if [ -f "ip_config_override/ip_config_override.txt" ]; then
+        cp -f ip_config_override/ip_config_override.txt ${RB_INSTALL_PATH}/opt/ip_config_override.txt
+    fi
+
 }
 
 function build_all() {
