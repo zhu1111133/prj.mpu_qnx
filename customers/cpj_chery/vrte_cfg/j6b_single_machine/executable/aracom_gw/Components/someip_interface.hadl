@@ -1988,6 +1988,7 @@ package RB.VRTE.ADCC {
 		event EventNtfDynamicObjectList_Drvg_2 of ADAS_arr_DynamicObjects_2
 		event EventNtfStaticObjectList_Drvg_2 of ADAS_arr_StaticObjects_2
 		event EventNtfRoadMarkerList_2 of ADAS_arr_RoadMarker_2
+		@size("40000")
 		event EventNtfRoadSurfaceMes of ADAS_strt_RoadSurfaceMesh
 	}
 
