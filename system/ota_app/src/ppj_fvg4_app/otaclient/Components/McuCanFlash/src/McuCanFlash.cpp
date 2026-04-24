@@ -41,11 +41,8 @@
 #include <signal.h>
 #include <stdint.h>
 /* PRQA S 4823 ++ */
-/* PRQA S 1061 ++ */ // qacpp-7.1.0:1061 suppression at line 41, 43
 
-#include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include "udsmessage.hpp"
 #include "message_diag.hpp"
 #include "otaclientpath.hpp"
@@ -106,7 +103,7 @@ McuCanFlash::McuCanFlash(ComponentParameterRef& paraRef, Event::Ptr eventPtr)
     // coco begin validated: callback invoked by event dispatch system -- cannot trigger in UT without real EventService
     registerEventCallback(MsgId::kDiagSecurityVerify,[this]( Message& msg){
         // Proper dynamic cast for msg
-        auto diagResult = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
+        const auto diagResult = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
         {
             if (diagResult) {
                 Log_Debug(m_paraRef.log) << "Received security verify event, processing result.";
@@ -218,7 +215,7 @@ void McuCanFlash::init()
 void McuCanFlash::McuDecodeUDSMsg(){
 
     // Lambda for sending default response
-    auto sendDefaultResponseLambda = [this](uint8_t sid, uint8_t result = 0) {
+    const auto sendDefaultResponseLambda = [this](uint8_t sid, uint8_t result = 0) {
           ServiceDefault_res l_ServiceDefault_res{};
           l_ServiceDefault_res.sid_res = sid;
           l_ServiceDefault_res.results = result;
@@ -276,7 +273,7 @@ void McuCanFlash::processService34(void){
     Log_Debug(m_paraRef.log) << "Service 34 file size"<<Service34_req_data.FileSize;
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
 
-    auto secureboot_result = ota_is_secureboot();
+    const auto secureboot_result = ota_is_secureboot();
     if (secureboot_result.is_secureboot == false) {
         if (secureboot_result.error != CmdlineParseError::Success) {
             Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", use non-secure container path:" << ota_paths::SW_PACKAGE_PATH;
@@ -290,7 +287,6 @@ void McuCanFlash::processService34(void){
     }
 
     Ser34_request_size = Service34_req_data.FileSize;
-    /* PRQA S 4117 ++ */ // QAC suppression: see line 77, 174, 254, 375, 381, 487
     Total_Size_recived =0;
     msgPtr->setFileSize(Ser34_request_size);  
     getEvent().sendEvent(EventId::EventFunctionManager, std::move(msgPtr));  
@@ -303,7 +299,7 @@ void McuCanFlash::processService36(void){
     m_Service36_res.nrc =0;       
     const Service36_req* Service36_req_data = reinterpret_cast<const Service36_req*>(McuUDSpayload); 
 	Log_Debug(m_paraRef.log) << "Enter Service 36";   
-    auto sendTransferDataEvent = [this](const Service36_req* req_data, uint16_t ipc_len) {
+    const auto sendTransferDataEvent = [this](const Service36_req* req_data, uint16_t ipc_len) {
         auto msgPtr = std::make_unique<DiagTransferDataReq>();
         msgPtr->setBlockCounter(req_data->blockSize);        
         data.assign(req_data->data, req_data->data + (ipc_len - 2)); /* PRQA S 3705 # Pointer arithmetic required for buffer slicing */
@@ -421,19 +417,19 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
     Service31_req l_Service31_req{};
     memcpy(&l_Service31_req, &McuUDSpayload[0], IPCRecivedDataLength); /* PRQA S 5017 # memcpy required for IPC data unpacking */
     // Lambda for secure container upgrade
-    auto secureContainerLambda = [this](const bosch::bsw::String& path) {
+    const auto secureContainerLambda = [this](const bosch::bsw::String& path) {
         Log_Debug(m_paraRef.log) << "Using secure container path: " << path;
         auto msgPtr = std::make_unique<DiagUpgradeStartReq>(true, true, true, true, true, path);
         m_event.sendEvent(EventId::EventFunctionManager, std::move(msgPtr));
     };
 
-    auto sendDefaultResponseLambda = [this](uint8_t sid, uint8_t result) {
+    const auto sendDefaultResponseLambda = [this](uint8_t sid, uint8_t result) {
                 ServiceDefault_res l_ServiceDefault_res{};
                 l_ServiceDefault_res.sid_res = sid;
                 l_ServiceDefault_res.results = result;
                 ipc_Mcu_response(reinterpret_cast<uint8_t*>(&l_ServiceDefault_res), sizeof(l_ServiceDefault_res));
     };
-    auto sendAndReset = [this]() {
+    const auto sendAndReset = [this]() {
             m_Service31_res.results = 0;
             ipc_Mcu_response(reinterpret_cast<uint8_t*>(&m_Service31_res), sizeof(m_Service31_res));
             m_installStatus = McuDiagGetResultDef::kInstalling;
@@ -444,7 +440,7 @@ uint8_t McuCanFlash::ConvertToCustomerError(ErrorCode errorCode) {
         case RID_DD03: {           // Lambda to set results, send response, and reset installation status
             reset();
             sendAndReset();            
-            auto secureboot_result = ota_is_secureboot();
+            const auto secureboot_result = ota_is_secureboot();
             if (secureboot_result.is_secureboot == true) {
                 // Send event to SecRequester
                 auto msgPtr = std::make_unique<DiagSecurityVerifyReq>();
@@ -489,7 +485,7 @@ void McuCanFlash::McuProcessDID(void){
 
         Service22_req l_Service22_req{};
         memcpy(&l_Service22_req, &McuUDSpayload[0], sizeof(l_Service22_req)); /* PRQA S 5017 # memcpy required for IPC data unpacking */
-        auto sendDefaultResponseLambda = [this](uint8_t sid, uint8_t result) {
+        const auto sendDefaultResponseLambda = [this](uint8_t sid, uint8_t result) {
             ServiceDefault_res l_ServiceDefault_res{};
             l_ServiceDefault_res.sid_res = sid;
             l_ServiceDefault_res.results = result;
@@ -543,7 +539,7 @@ void McuCanFlash:: McuResponseDID(Message& msg){
 Bool McuCanFlash::initialize_ipc()
 {
     bool is_ok = true; 
-    const char *json_path = g_ctx.ipcfhal_config;
+    const char* const json_path = g_ctx.ipcfhal_config;
     Int32 ret = 0;
 
     // --- Initialize RX channel ---
@@ -638,8 +634,8 @@ Int32 McuCanFlash::ipc_request_response(uint8_t data[]) {
     
     // 1. Send the request to MCU
     // 2. Wait for the response from MCU
-    Int32 timeout_ms = RES_TIMEOUT_VAL;
-    Int32 recv_ret = hb_ipcfhal_recv(data, MAX_RESP_BUFFER_SIZE, timeout_ms, &ipcf_generic_ch);
+    const Int32 timeout_ms = RES_TIMEOUT_VAL;
+    const Int32 recv_ret = hb_ipcfhal_recv(data, MAX_RESP_BUFFER_SIZE, timeout_ms, &ipcf_generic_ch);
   
     if (recv_ret != -IPCF_HAL_E_TIMEOUT && recv_ret < 0)
     {
@@ -658,7 +654,7 @@ Int32 McuCanFlash::ipc_request_response(uint8_t data[]) {
 Int32 McuCanFlash::ipc_Mcu_response(UInt8*request_msg , uint8_t size) {
     
     // 1. Send the request to MCU
-    Int32 send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg, size);
+    const Int32 send_ret = ipcfhal_send(&ipcf_generic_ch_tx, request_msg, size);
     if (send_ret < 0) {
         Log_Debug(m_paraRef.log) << " send to MCU failed!";
         return -1; 

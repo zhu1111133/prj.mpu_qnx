@@ -35,6 +35,7 @@
 #include "diagdeletehandler.hpp"
 #include "diaguploadhandler.hpp"
 #include "diagresumehandler.hpp"
+#include "serviceconditiontypes.hpp"
 
 namespace bosch
 {
@@ -89,6 +90,7 @@ private:
     ComponentParameterRef& m_paraRef;
     std::shared_ptr<DiagProvider> m_providerPtr;
     UInt64 m_maxNumberBlockLen{0};
+    checker::TransferDirection m_transferDirection{checker::TransferDirection::None};
 };
 
 }  // namespace otaclient
