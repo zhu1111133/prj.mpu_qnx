@@ -31,12 +31,12 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_01
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276526
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
@@ -44,7 +44,8 @@ The following chapter describes all requirements for `OTA dia read data by ident
                               c)Send 22 F0 F0
                               d)Expected response is 62 F0 F0 41/42
 
-   The SW shall send positive response. The response message format is as below:
+   The Exe_OTAClient process shall use DiagProvider to handle the read data by identifier service of DID F0F0 for current partition. 
+   The Exe_OTAClient process shall use BootChainProvider to read the current partition and share to the DiagProvider.
 
    .. code-block:: text
 
@@ -59,12 +60,12 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02
    :da_safety_integrity: QM
    :derives: CB_276524
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
@@ -72,7 +73,8 @@ The following chapter describes all requirements for `OTA dia read data by ident
                               c)Send 22 F0 F2
                               d)Expected response is 62 F0 F2 xx xx
 
-   The SW shall send positive response. The response message format is as below:
+   The Exe_OTAClient process shall use DiagProvider to handle the read data by identifier service of DID F0F2 for reprogramming status. 
+   The Exe_OTAClient process shall use FunctionManager to read the reprogramming status and share to the DiagProvider.
 
    .. code-block:: text
 
@@ -102,12 +104,12 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02_1
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276544
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a)Prepare software package which contains invalid software to cause install failed status                        
@@ -117,7 +119,8 @@ The following chapter describes all requirements for `OTA dia read data by ident
                               e)Request installation by sending 31 01 DD 03
                               f)Send 22 F0 F2 sequentially while installation, install failed status is expected
 
-   The SW shall send installFailed status:
+   The Exe_OTAClient process shall use DiagProvider to handle the read data by identifier service of DID F0F2 for reprogramming status. 
+   The Exe_OTAClient process shall use FunctionManager to handle the reprogramming failure and feedback to the DiagProvider.
 
    .. code-block:: text
 
@@ -146,12 +149,12 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02_2
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276544
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a)Prepare software package with supports partition sync and contains an invalid clone package                              
@@ -161,7 +164,8 @@ The following chapter describes all requirements for `OTA dia read data by ident
                               e)Request installation by sending 31 01 DD 03
                               f)Send 22 F0 F2 sequentially while installation, sync failed status is expected
 
-   The SW shall send SyncFailed status:
+   The Exe_OTAClient process shall use DiagProvider to handle the read data by identifier service of DID F0F2 for reprogramming status. 
+   The Exe_OTAClient process shall use FunctionManager to handle the sync failure and feedback to the DiagProvider.
 
    .. code-block:: text
 
@@ -190,12 +194,12 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_02_3
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276544
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a)Prepare software package with supports revert and contains an invalid clone package                          
@@ -205,7 +209,8 @@ The following chapter describes all requirements for `OTA dia read data by ident
                               e)Request installation by sending 31 01 DD 03
                               f)Send 22 F0 F2, revert failed status is expected
 
-   The SW shall send RevertFailed status:
+   The Exe_OTAClient process shall use DiagProvider to handle the read data by identifier service of DID F0F2 for reprogramming status. 
+   The Exe_OTAClient process shall use FunctionManager to handle the reverting failure and feedback to the DiagProvider.
 
    .. code-block:: text
 
@@ -234,12 +239,12 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_03
    :da_safety_integrity: QM
    :derives: CB_276524
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
@@ -247,7 +252,8 @@ The following chapter describes all requirements for `OTA dia read data by ident
                               c)Send 22 19 8D
                               d)Expected response is 62 19 8D xx xx xx xx xx xx xx xx xx xx xx xx xx xx xx
 
-   The SW shall send positive response. The response message format is as below:
+   The Exe_OTAClient process shall use DiagProvider to handle the read data by identifier service of DID 198D for SW version info. 
+   The SW version info is shared by the /opt/version file which will be part of the bsw image.
 
    .. code-block:: text
 
@@ -262,12 +268,12 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_04
    :da_safety_integrity: QM
    :derives: CB_276524
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
@@ -275,7 +281,8 @@ The following chapter describes all requirements for `OTA dia read data by ident
                               c)Send 22 F1 84
                               d)Expected response is 62 F1 84 xx xx xx xx xx xx xx xx xx xx
 
-   The SW shall send positive response. The response message format is as below:
+   The Exe_OTAClient process shall use DiagProvider to handle the read data by identifier service of DID F184 for fingerprint data. 
+   The fingerprint data is stored into the persist memory by 2E F1 84 request.
 
    .. code-block:: text
 
@@ -290,12 +297,12 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_05
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276544
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria: a)ECU power up and establish DoIP connection
@@ -303,7 +310,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
                               c)Send invalid DID.
                               d)NRC 31(Response code : 7F 22 31) is expected.
 
-   The SW shall send NRC 31 for any invalid DID with diagnostic read data by identifier request.
+   VRTE shall give a NRC 31 for the 'Request out of range', when received any unsupported DID with diagnostic read data by identifier request.
 
    .. code-block:: text
    
@@ -315,12 +322,12 @@ The following chapter describes all requirements for `OTA dia read data by ident
    :id: REQ_SW_PPJ_FVG4_OTA_OTACLIENT_DIA_RDBI_06
    :da_safety_integrity: QM
    :derives: CB_276524, CB_276544
-   :da_general_comment:
+   :da_general_comment: Reviewed with AEB2KOR
    :da_feature_name: PRG_MPC4_ECUProgramming_FNID_1673
    :da_test_platform: BSW_HoL
    :da_safety_relevance: NO
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_status: Agreed
    :da_cfr_index: Low
    :da_req_category: REQ
    :da_verification_criteria:
@@ -329,7 +336,7 @@ The following chapter describes all requirements for `OTA dia read data by ident
                               c)Send DID with invalid length
                               d)NRC 13(Response code : 7F 22 13) is expected.
 
-   The SW shall send NRC 13 for invalid length with diagnostic read data by identifier request.
+   VRTE shall give a NRC 13 for the 'Invalid message length', when received any invalid length with supported DID in diagnostic read data by identifier request.
    
    .. code-block:: text
    
