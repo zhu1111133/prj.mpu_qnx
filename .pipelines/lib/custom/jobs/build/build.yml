@@ -129,11 +129,14 @@ steps:
       conan cache clean "*" --source --build --download --temp || true
     fi
 
-    # CONAN_HOME / storage_path are job-local (NOT cached by Azure any more;
-    # see tools/conan/bench_cache.sh). Size is logged for ops visibility only.
-    STORAGE_DIR="$(CONAN_STORAGE_PATH)"
+    # Extracted-package storage now lives at the Conan default ${CONAN_HOME}/p
+    # (we no longer override core.cache:storage_path). It's job-local and NOT
+    # cached by Azure -- only the content-addressed tgz download cache below
+    # is persisted across jobs (see tools/conan/bench_cache.sh). Size is logged
+    # for ops visibility only.
+    STORAGE_DIR="${CONAN_HOME}/p"
     if [ -d "${STORAGE_DIR}" ]; then
-      echo "[INFO] CONAN_STORAGE_PATH size: $(du -sh ${STORAGE_DIR} 2>/dev/null | cut -f1) (job-local, not cached)"
+      echo "[INFO] ${STORAGE_DIR} size: $(du -sh ${STORAGE_DIR} 2>/dev/null | cut -f1) (job-local, not cached)"
     fi
 
     # Only the download cache is persisted across jobs; its size is the one

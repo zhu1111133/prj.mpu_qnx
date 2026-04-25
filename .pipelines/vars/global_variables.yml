@@ -105,12 +105,6 @@ variables:
   # don't explicitly mount hostCacheDirectory:containerCacheDirectory.
   - name: CONAN_DOWNLOAD_CACHE_DIR
     value: $(Pipeline.Workspace)/.conan_download_cache
-  # Storage path for extracted Conan packages + .conan.db. Separated from
-  # CONAN_HOME so it has a stable, well-known path. Intentionally NOT cached
-  # on CI (only the content-addressed tgz download cache above is cached);
-  # see tools/conan/bench_cache.sh for the benchmark that justifies this.
-  - name: CONAN_STORAGE_PATH
-    value: $(Pipeline.Workspace)/.conan2_storage
 
 # Variables for release artifactory release information
   - name: artifactory_release_base_path

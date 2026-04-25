@@ -9,15 +9,11 @@ steps:
       set -eo pipefail
       CONAN2_HOME_DIR="$(Pipeline.Workspace)/.conan2"
       mkdir -p "${CONAN2_HOME_DIR}"
-      # Create the download + storage dirs up-front so the Cache@2 Post-job
-      # save step can always tar the download cache, and so later steps can
-      # rely on the storage path existing, even if the build fails before
-      # setup_env_build.yml runs.
+      # Create the download dir up-front so the Cache@2 Post-job save step can
+      # always tar it, even if the build fails before setup_env_build.yml runs.
       mkdir -p "$(CONAN_DOWNLOAD_CACHE_DIR)"
-      mkdir -p "$(CONAN_STORAGE_PATH)"
       echo "##vso[task.setvariable variable=CONAN_HOME]${CONAN2_HOME_DIR}"
       echo "[INFO] CONAN_HOME             : ${CONAN2_HOME_DIR}"
-      echo "[INFO] CONAN_STORAGE_PATH     : $(CONAN_STORAGE_PATH)"
       echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
     displayName: Prepare Conan2 cache variables
 
@@ -40,8 +36,8 @@ steps:
       # any (possibly empty) save lands under that key, every later run
       # hits it and the Post-job save short-circuits ("already exists").
       # See docs/pipeline-caching.md Section 10.6 for the full post-mortem.
-      # To force a cold re-save: bump v1 -> v2 here AND in restoreKeys.
-      key: 'conan2_dl_v3 | "$(Agent.OS)" | v1'
+      # To force a cold re-save: bump v2 -> v3 here AND in restoreKeys.
+      key: 'conan2_dl_v3 | "$(Agent.OS)" | v2'
       restoreKeys: |
         conan2_dl_v3 | "$(Agent.OS)"
       path: $(CONAN_DOWNLOAD_CACHE_DIR)

@@ -64,7 +64,6 @@ steps:
       mkdir -p ${CONAN_HOME}
       mkdir -p $(CCACHE_DIR)
       mkdir -p $(CONAN_DOWNLOAD_CACHE_DIR)
-      mkdir -p $(CONAN_STORAGE_PATH)
       export CCACHE_BASEDIR="$(Build.SourcesDirectory)"
       # file_stat_matches supersedes include_file_{mtime,ctime} so we drop the redundant entries.
       export CCACHE_SLOPPINESS="time_macros,file_stat_matches,file_stat_matches_ctime,pch_defines"
@@ -90,21 +89,29 @@ steps:
       echo "[INFO] CCACHE_NOHASHDIR: ${CCACHE_NOHASHDIR}"
       echo "[INFO] CCACHE_MAXSIZE: ${CCACHE_MAXSIZE}"
       echo "[INFO] CCACHE_COMPRESS: ${CCACHE_COMPRESS} (level ${CCACHE_COMPRESSLEVEL})"
-      echo "[INFO] CONAN_STORAGE_PATH: $(CONAN_STORAGE_PATH)"
       echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
+      # Run the upstream conan setup FIRST: .devcontainer/setup_conan.sh calls
+      # `conan config install <git>`, which OVERWRITES ${CONAN_HOME}/global.conf
+      # wholesale. Any managed line we append BEFORE this call gets clobbered
+      # silently and `conan install` then falls back to the default
+      # ${CONAN_HOME}/p storage with no download cache (see the post-mortem in
+      # docs/pipeline-caching.md Section 10.7).
+      .devcontainer/setup_conan.sh
+      # Now that the upstream global.conf is in place, append our managed
+      # download-cache line. Mirror the local working setup: only
+      # `core.download:download_cache` is managed; the package storage stays at
+      # the default ${CONAN_HOME}/p (job-local, not cached on CI).
       GLOBAL_CONF="${CONAN_HOME}/global.conf"
       touch "${GLOBAL_CONF}"
       # Recover from a legacy malformed entry where download_cache was appended
       # to default_build_profile: "...jinjacore.download:download_cache=..." -> "...jinja".
       sed -i 's#\.jinjacore\.download:download_cache=[^[:space:]]*#.jinja#g' "${GLOBAL_CONF}"
-      # Keep only one managed line for each Conan cache key (idempotent re-run).
+      # Strip any pre-existing managed entries (idempotent re-run, and also
+      # removes a stray `core.cache:storage_path=` if the upstream config ever
+      # ships one) so we end up with exactly one managed line.
       sed -i '/^core\.download:download_cache=/d' "${GLOBAL_CONF}"
       sed -i '/^core\.cache:storage_path=/d'      "${GLOBAL_CONF}"
-      {
-        printf '\ncore.cache:storage_path=%s\n'    "$(CONAN_STORAGE_PATH)"
-        printf 'core.download:download_cache=%s\n' "$(CONAN_DOWNLOAD_CACHE_DIR)"
-      } >> "${GLOBAL_CONF}"
-      .devcontainer/setup_conan.sh
+      printf '\ncore.download:download_cache=%s\n' "$(CONAN_DOWNLOAD_CACHE_DIR)" >> "${GLOBAL_CONF}"
       # Ensure ${CONAN_HOME}/profiles/default always exists (required by build.sh's
       # `conan install`). --force keeps it idempotent: re-detects on a fresh cache,
       # no-ops when a restored cache already has the profile.
