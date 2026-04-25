@@ -12,34 +12,49 @@ steps:
       # Create the download dir up-front so the Cache@2 Post-job save step can
       # always tar it, even if the build fails before setup_env_build.yml runs.
       mkdir -p "$(CONAN_DOWNLOAD_CACHE_DIR)"
+      # Branch key: $(source_branch) with `/` replaced by `_`, mirroring the
+      # derivation in cache_ccache.yml. Used as the second-tier restoreKeys
+      # fragment so feature branches share a tgz cache lineage with develop.
+      BRANCH_KEY="$(source_branch)"
+      BRANCH_KEY="${BRANCH_KEY//\//_}"
       echo "##vso[task.setvariable variable=CONAN_HOME]${CONAN2_HOME_DIR}"
+      echo "##vso[task.setvariable variable=CONAN2_BRANCH_KEY]${BRANCH_KEY}"
       echo "[INFO] CONAN_HOME             : ${CONAN2_HOME_DIR}"
       echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
+      echo "[INFO] Conan tgz branch key   : ${BRANCH_KEY}"
     displayName: Prepare Conan2 cache variables
 
   - task: Cache@2
     displayName: Cache - Conan2 tgz
     inputs:
-      # Tarballs downloaded by conan are content-addressed and immutable.
-      # A coarse OS-scoped key is safe and drastically reduces Artifactory
-      # traffic. The extracted storage path and CONAN_HOME are intentionally
-      # NOT cached: the bench in tools/conan/bench_cache.sh showed that the
-      # 8.8 GiB full-storage blob's tar save+restore overhead on Azure wipes
-      # out the `conan install` time savings it buys. The 2.9 GiB tgz cache
-      # retains all the Artifactory-egress savings at ~1/3 the transfer cost.
+      # Key structure mirrors cache_ccache.yml's `ccache_mpu` key on purpose:
       #
-      # Namespace + version salt are both literal strings in YAML.
-      # We deliberately do NOT use $(CACHE_VERSION) here because it
-      # transitively depends on the `azure_cache_version` Azure DevOps
-      # variable group; if the group is not linked the literal
-      # "$(azure_cache_version)" gets baked into the cache key, and once
-      # any (possibly empty) save lands under that key, every later run
-      # hits it and the Post-job save short-circuits ("already exists").
-      # See docs/pipeline-caching.md Section 10.6 for the full post-mortem.
-      # To force a cold re-save: bump v2 -> v3 here AND in restoreKeys.
-      key: 'conan2_dl_v3 | "$(Agent.OS)" | v2'
+      #   <namespace> | "<OS>" | "<branch>" | <BuildId> | <CACHE_VERSION>
+      #
+      # The `$(Build.BuildId)` slot is the **save-always** trick: BuildId is
+      # unique per run, so the primary key never matches an existing entry,
+      # which forces Cache@2 to perform a Post-job save on every successful
+      # build. That is also what structurally immunises this key against the
+      # "literal $(azure_cache_version) poison" bug previously documented in
+      # docs/pipeline-caching.md Section 10.6: even if $(CACHE_VERSION)
+      # resolves to a literal string, BuildId still differs every run, so no
+      # single 0-byte entry can ever lock in. The `Cache.SkipSave` guard in
+      # build.yml stays as belt-and-braces against wasting Azure storage on
+      # an empty save.
+      #
+      # Restore ladder (top to bottom, first match wins):
+      #   1. same branch              -> hot cache for the same branch's prior runs
+      #   2. develop                  -> warm start on every feature branch
+      #   3. any cache for this OS    -> last-resort, still better than cold
+      #
+      # The brand-new `conan2_mpu` namespace is unreachable from any pre-fix
+      # `conan2_dl_v*` entry, so the historical zero-byte cache cannot leak in.
+      key: 'conan2_mpu | "$(Agent.OS)" | "$(CONAN2_BRANCH_KEY)" | $(Build.BuildId) | $(CACHE_VERSION)'
       restoreKeys: |
-        conan2_dl_v3 | "$(Agent.OS)"
+        conan2_mpu | "$(Agent.OS)" | "$(CONAN2_BRANCH_KEY)"
+        conan2_mpu | "$(Agent.OS)" | "develop"
+        conan2_mpu | "$(Agent.OS)"
       path: $(CONAN_DOWNLOAD_CACHE_DIR)
+      cacheHitVar: CONAN_TGZ_CACHE_RESTORED
     condition: eq(variables.USE_CACHE, 'true')
     continueOnError: true
