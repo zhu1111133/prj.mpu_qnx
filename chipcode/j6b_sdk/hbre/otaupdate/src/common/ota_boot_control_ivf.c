@@ -191,12 +191,18 @@ int32_t ota_mark_slot_boot_successful(int32_t slot) {
 
 	switch (slot) {
 	case (int32_t)SLOT_A:
+		if (SLOT_VALID_FLAG == ivf.slot_a_validity)
+			return 0;
 		ivf.slot_a_validity = SLOT_VALID_FLAG;
 		break;
 	case (int32_t)SLOT_B:
+		if (SLOT_VALID_FLAG == ivf.slot_b_validity)
+			return 0;
 		ivf.slot_b_validity = SLOT_VALID_FLAG;
 		break;
 	case (int32_t)SLOT_R:
+		if (SLOT_VALID_FLAG == ivf.slot_r_validity)
+			return 0;
 		ivf.slot_r_validity = SLOT_VALID_FLAG;
 		break;
 	default:

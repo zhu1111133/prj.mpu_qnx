@@ -47,7 +47,7 @@
   
   
     <title>1.4.2. 背景知识</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -636,7 +636,7 @@
 </ul>
 </div>
 <p>一般典型的VIO使用流程如下，其中Camera lib内各API所在位置有:</p>
-<p><img alt="image2" src="../../../_images/image3.jpeg"/></p>
+<p><img alt="image2" src="../../../_images/image32.jpeg"/></p>
 <div class="admonition tip">
 <p class="admonition-title">小技巧</p>
 <p>调试接入工作主要就是实现一个标准sensor库，嵌入到上述流程中被调用，实现接入。</p>
@@ -647,7 +647,7 @@
 <section id="camera">
 <h3 id="camera"><span class="section-number">1.4.2.2.1. </span>Camera结构<a class="headerlink" href="#camera" title="Link to this heading">¶</a></h3>
 <p>以下为一个典型车载用模组的简单结构：</p>
-<p><img alt="image3" src="../../../_images/image48.png"/></p>
+<p><img alt="image3" src="../../../_images/image415.png"/></p>
 <p>主要组成部分有：</p>
 <ul>
 <li><p>Lens：模组镜头，直接影响光成像效果，根据场景不同有长焦，广角等各类镜头。</p></li>
@@ -680,15 +680,15 @@
 <li><p>Sensor尺寸越大，允许的可视角越大。</p></li>
 <li><p>可视角越大，焦距越短。</p></li>
 </ul>
-<p><img alt="image4" src="../../../_images/image58.png"/></p>
+<p><img alt="image4" src="../../../_images/image515.png"/></p>
 <p>模组的Fov参数对接入调试无影响，但对效果有影响，因此在接入时也需确认模组Fov信息。</p>
 </section>
 <section id="id3">
 <h3 id="id3"><span class="section-number">1.4.2.2.3. </span>Sensor参数<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <p>Sensor本义为传感器，并不专指图像传感器(Image Sensor)，只是在Camera子系统中，Camera一般指成型的模组，Camera模组内主要组成为Image Sensor，此处为描述方便，由Sensor专指Camera模组内的Image Sensor。</p>
-<p><img alt="image5" src="../../../_images/image65.png"/></p>
+<p><img alt="image5" src="../../../_images/image69.png"/></p>
 <p>Sensor的成像原理简单描述如下：</p>
-<p><img alt="image6" src="../../../_images/image75.png"/></p>
+<p><img alt="image6" src="../../../_images/image79.png"/></p>
 <p>光源射入传感器前，有一层Filter layer滤光，使其底下的传感器只反应该类光的强度。</p>
 <p>如上sensor array传感器的采样值直接输出，即为RAW data。</p>
 <p>因此不同的Filter阵列排布直接影响对RAW数据的采集与处理，见下 <a class="reference internal" href="#bayer-pattern"><span class="std std-ref">bayer pattern</span></a>。</p>
@@ -793,14 +793,14 @@
 <ul class="simple">
 <li><p>一个像点的曝光读出过程</p></li>
 </ul>
-<p><img alt="image7" src="../../../_images/image86.png"/></p>
+<p><img alt="image7" src="../../../_images/image810.png"/></p>
 <p>sensor像点电荷清零，之后开始曝光积累电荷，等待曝光结束后准备读取。</p>
 <p>将像点放大器输出选择连接到AD转换，获取RAW值。</p>
 <ul class="simple">
 <li><p>Rolling shutter曝光</p></li>
 </ul>
 <p>该方式为CMOS Sensor典型的曝光方式，其曝光读出过程如下：</p>
-<p><img alt="image8" src="../../../_images/image97.png"/></p>
+<p><img alt="image8" src="../../../_images/image916.png"/></p>
 <p>主要有2个时间节点:</p>
 <ul class="simple">
 <li><p>Row Reset: 清零一行像素，开始从曝光(积累电荷)。</p></li>
@@ -820,7 +820,7 @@
 <section id="id11">
 <h3 id="id11"><span class="section-number">1.4.2.2.11. </span>读出顺序<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
 <p>Sensor有默认的RAW数据读取顺序，该顺序决定输出图像的方向。</p>
-<p><img alt="image9" src="../../../_images/image106.png"/></p>
+<p><img alt="image9" src="../../../_images/image108.png"/></p>
 <p>一般Sensor对该读出方向可配置:
 可用于输出图像上下/左右翻转，用于适配不同的安装场景。</p>
 </section>
@@ -833,7 +833,7 @@
 <li><p>长曝光图像(长帧)重点采集暗部信息。</p></li>
 </ul>
 <p>经过一定算法融合处理后，同时还原亮部与暗部信息。</p>
-<p><img alt="image10" src="../../../_images/image117.png"/></p>
+<p><img alt="image10" src="../../../_images/image1114.png"/></p>
 <ul>
 <li><p>HDR需Sensor输出不同曝光的图像数据，其输出方式也有不同选择：</p>
 <blockquote>
@@ -845,7 +845,7 @@
 </li>
 <li><p>由于HDR数据线性化后更省带宽，可获得更高的帧率，因此一般采用该类线性化压缩方式的HDR，该方式要求ISP具有线性化反解功能：</p></li>
 </ul>
-<p><img alt="image11" src="../../../_images/image125.png"/></p>
+<p><img alt="image11" src="../../../_images/image1211.png"/></p>
 <p>上图中将4个曝光的12bit采样值线性化后压缩为一个24bit的数据。</p>
 <p>注：但该24bit还不是最终直接输出的数据，还可以继续压缩转换，见下文 <a class="reference internal" href="#companding"><span class="std std-ref">COMPANDING</span></a>。</p>
 <div class="admonition note">
@@ -862,9 +862,9 @@
 <span id="id12"></span><h3 id="companding"><span class="section-number">1.4.2.2.13. </span>COMPANDING<a class="headerlink" href="#companding" title="Link to this heading">¶</a></h3>
 <p>对于上述HDR的PWL输出，虽然其已将多曝数据线性化后为24bit(示例)，但对于传输仍需占用大量带宽，为降低带宽需求，对该数据进行压缩处理，称之为COMPANDING。</p>
 <p>该压缩方式通过一组曲线拐点定义的PWL(piece−wise linear)曲线实现：</p>
-<p><img alt="image12" src="../../../_images/image134.png"/></p>
+<p><img alt="image12" src="../../../_images/image139.png"/></p>
 <p>该转换曲线由LUT(look−up table)定义，其由一组拐点组成，如下20-12的LUT：</p>
-<p><img alt="image13" src="../../../_images/image144.png"/></p>
+<p><img alt="image13" src="../../../_images/image146.png"/></p>
 <ul class="simple">
 <li><p>SENSOR内有寄存器可配置该LUT表。</p></li>
 <li><p>在使能COMPANDING后，SENSOR将使用该LUT表自动压缩计算后输出，如20bit-&gt;12bit。</p></li>
@@ -911,7 +911,7 @@
 <section id="test-pattern">
 <h3 id="test-pattern"><span class="section-number">1.4.2.2.16. </span>TEST PATTERN<a class="headerlink" href="#test-pattern" title="Link to this heading">¶</a></h3>
 <p>一般Sensor都有Test Pattern模式支持，该模式下Sensor按预定的数据进行输出，不依赖所处的场景与实际拍图，一般有Color Bar或灰度图等方式：</p>
-<p><img alt="image14" src="../../../_images/image153.png"/></p>
+<p><img alt="image14" src="../../../_images/image156.png"/></p>
 <p>该功能主要用于验证MIPI等输出通路是否正常，或其他测试使用。</p>
 <p>一般生产测试可能需要该模式的支持，由于其输出固定，可使用图像对比或md5sum确认通路是否正常，在接入调试时建议增加适配支持。</p>
 </section>
@@ -919,7 +919,7 @@
 <section id="serdes">
 <h2 id="serdes"><span class="section-number">1.4.2.3. </span>SerDes<a class="headerlink" href="#serdes" title="Link to this heading">¶</a></h2>
 <p>SerDes为SER(Serializer)与DES(Deserializer)的合称，其为数据传输的串行/解串对，此处专指Camera-SOC通路上使用的图像数据加串器/解串器，以下为Maxim的GMSL类型SerDes结构：</p>
-<p><img alt="image15" src="../../../_images/image163.png"/></p>
+<p><img alt="image15" src="../../../_images/image166.png"/></p>
 <p>如下为SerDes在系统中的结构示意:</p>
 <p><img alt="image16" src="../../../_images/image17.jpeg"/></p>
 <p>SER(Serializers)的主要功能有：</p>
@@ -951,7 +951,7 @@
 <section id="id14">
 <h3 id="id14"><span class="section-number">1.4.2.4.2. </span>协议结构<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
 <p>该协议为分层设计：</p>
-<p><img alt="image17" src="../../../_images/image184.png"/></p>
+<p><img alt="image17" src="../../../_images/image186.png"/></p>
 <ul class="simple">
 <li><p>Sensor及DES侧都是上述Transmitter，为MIPI CSI的发送侧。</p></li>
 <li><p>SER及J6则是上述Receiver，为MIPI CSI的接收侧。</p></li>
@@ -960,12 +960,12 @@
 <section id="id15">
 <h3 id="id15"><span class="section-number">1.4.2.4.3. </span>协议层定义<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h3>
 <p>协议层用于拆解数据收发，该层制定了虚拟通道与数据类型，满足多路不现格式图像的传输。</p>
-<p><img alt="image18" src="../../../_images/image194.png"/></p>
+<p><img alt="image18" src="../../../_images/image193.png"/></p>
 <p>常用的数据类型有:</p>
 <p><strong>RAW12(0x2C)</strong>: 由3个byte传2个pixel数据，传输时为LSB：</p>
-<p><img alt="image19" src="../../../_images/image204.png"/></p>
+<p><img alt="image19" src="../../../_images/image205.png"/></p>
 <p><strong>YUV422 8bit(0x1E)</strong>: 由2个byte传1个pixel数据，字节序为 <strong>UYVY</strong> ，传输时为LSB：</p>
-<p><img alt="image20" src="../../../_images/image219.png"/></p>
+<p><img alt="image20" src="../../../_images/image2111.png"/></p>
 <div class="admonition note">
 <p class="admonition-title">备注</p>
 <p>更多数据类型可见: <a class="reference internal" href="../../vio_config/j6_media_debug_vio_config_video_scenario_vin.html"><span class="doc">VIN配置</span></a>。</p>
@@ -980,7 +980,7 @@
 <li><p>支持多对DATA LANE传输数据，最大总带宽为: 2.5G * 4 -&gt; <strong>10Gbps</strong>。</p></li>
 <li><p>受限于Deserial性能，可能实际使用时最大只有2.5Gbps/lane。</p></li>
 </ul>
-<p><img alt="image21" src="../../../_images/image223.png"/></p>
+<p><img alt="image21" src="../../../_images/image224.png"/></p>
 <p>而CPHY则由3线ABC组成一个trio，传输速率由其本身的翻转频率决定。</p>
 <ul class="simple">
 <li><p>最大支持3trio使用，最大总带宽为: 2.5G * 2.28 * 3 -&gt; <strong>17.1Gbps</strong>。</p></li>
@@ -992,7 +992,7 @@
 <li><p>HS状态: 200mV上的高速差分，<strong>HS0 - N &gt; P, HS1 - P&gt;N</strong>。</p></li>
 </ul>
 <p>SOT(Start-of-Transmission)过程: <strong>LP11 -&gt; LP01 -&gt; LP00 -&gt; SoT</strong>。</p>
-<p><img alt="image22" src="../../../_images/image232.png"/></p>
+<p><img alt="image22" src="../../../_images/image234.png"/></p>
 <p>关于MIPI-CSI协议，更多请详见MIPI联盟的协议文档。</p>
 </section>
 <section id="j6-mipi-rx">

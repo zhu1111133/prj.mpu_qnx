@@ -141,7 +141,7 @@ int32_t hb_mbox_flush(uint8_t ipcm_id, uint8_t chan_id, uint32_t timeout)
 	}
 	ret = os_mbox_flush(ipcm_id, chan_id, timeout);
 	if (ret < 0) {
-		mbox_err("ipcm_id %d chan_id %d send timeout: %d\n",
+		mbox_warn("ipcm_id %d chan_id %d send timeout: %d\n",
 			  ipcm_id, chan_id, ret);
 
 		return ret;

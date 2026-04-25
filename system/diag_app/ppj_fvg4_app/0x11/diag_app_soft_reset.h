@@ -16,7 +16,7 @@ class EcuResetSoftResetHandler
 {
 public:
    
-   EcuResetSoftResetHandler( const ara::core::StringView& root_ctx );
+   explicit EcuResetSoftResetHandler( const ara::core::StringView& root_ctx );
 
  
    ~EcuResetSoftResetHandler() override;
@@ -31,7 +31,7 @@ public:
 
   
 private:
-   uint8_t tx_id_from_response = 0;
+   uint8_t tx_id_from_response{0};
 };
 
 } // namespace diagapp

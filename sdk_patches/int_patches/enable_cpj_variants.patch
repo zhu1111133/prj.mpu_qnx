@@ -1,6 +1,6 @@
 diff --git a/device/horizon/j6/kconfigs/bosch_cpj_byd_Kconfig b/device/horizon/j6/kconfigs/bosch_cpj_byd_Kconfig
 new file mode 100755
-index 0000000000..616815fcbf
+index 0000000000..c055abc8a0
 --- /dev/null
 +++ b/device/horizon/j6/kconfigs/bosch_cpj_byd_Kconfig
 @@ -0,0 +1,33 @@
@@ -12,21 +12,21 @@ index 0000000000..616815fcbf
 +    bool "Build package vrtes"
 +    default y
 +
-+source "boschadpter/packages/vrte/Kconfig"
++source "../../boschadpter/packages/vrte/Kconfig"
 +
 +# Place VRTE based app below
 +
-+source "boschadpter/packages/diag_app/Kconfig"
++source "../../boschadpter/packages/diag_app/Kconfig"
 +
-+source "boschadpter/packages/persistency_manager/Kconfig"
++source "../../boschadpter/packages/persistency_manager/Kconfig"
 +
-+source "boschadpter/packages/ota/Kconfig"
++source "../../boschadpter/packages/ota/Kconfig"
 +
 +endmenu
 +
 +# Place Non-VRTE based app below
 +
-+source "boschadpter/packages/secmanager/Kconfig"
++source "../../boschadpter/packages/secmanager/Kconfig"
 +
 +menu "dbg"
 +
@@ -39,7 +39,7 @@ index 0000000000..616815fcbf
 +
 diff --git a/device/horizon/j6/kconfigs/bosch_cpj_chery_Kconfig b/device/horizon/j6/kconfigs/bosch_cpj_chery_Kconfig
 new file mode 100644
-index 0000000000..616815fcbf
+index 0000000000..c055abc8a0
 --- /dev/null
 +++ b/device/horizon/j6/kconfigs/bosch_cpj_chery_Kconfig
 @@ -0,0 +1,33 @@
@@ -51,21 +51,21 @@ index 0000000000..616815fcbf
 +    bool "Build package vrtes"
 +    default y
 +
-+source "boschadpter/packages/vrte/Kconfig"
++source "../../boschadpter/packages/vrte/Kconfig"
 +
 +# Place VRTE based app below
 +
-+source "boschadpter/packages/diag_app/Kconfig"
++source "../../boschadpter/packages/diag_app/Kconfig"
 +
-+source "boschadpter/packages/persistency_manager/Kconfig"
++source "../../boschadpter/packages/persistency_manager/Kconfig"
 +
-+source "boschadpter/packages/ota/Kconfig"
++source "../../boschadpter/packages/ota/Kconfig"
 +
 +endmenu
 +
 +# Place Non-VRTE based app below
 +
-+source "boschadpter/packages/secmanager/Kconfig"
++source "../../boschadpter/packages/secmanager/Kconfig"
 +
 +menu "dbg"
 +
@@ -78,7 +78,7 @@ index 0000000000..616815fcbf
 +
 diff --git a/device/horizon/j6/kconfigs/bosch_cpj_gwm_Kconfig b/device/horizon/j6/kconfigs/bosch_cpj_gwm_Kconfig
 new file mode 100644
-index 0000000000..616815fcbf
+index 0000000000..c055abc8a0
 --- /dev/null
 +++ b/device/horizon/j6/kconfigs/bosch_cpj_gwm_Kconfig
 @@ -0,0 +1,33 @@
@@ -90,21 +90,21 @@ index 0000000000..616815fcbf
 +    bool "Build package vrtes"
 +    default y
 +
-+source "boschadpter/packages/vrte/Kconfig"
++source "../../boschadpter/packages/vrte/Kconfig"
 +
 +# Place VRTE based app below
 +
-+source "boschadpter/packages/diag_app/Kconfig"
++source "../../boschadpter/packages/diag_app/Kconfig"
 +
-+source "boschadpter/packages/persistency_manager/Kconfig"
++source "../../boschadpter/packages/persistency_manager/Kconfig"
 +
-+source "boschadpter/packages/ota/Kconfig"
++source "../../boschadpter/packages/ota/Kconfig"
 +
 +endmenu
 +
 +# Place Non-VRTE based app below
 +
-+source "boschadpter/packages/secmanager/Kconfig"
++source "../../boschadpter/packages/secmanager/Kconfig"
 +
 +menu "dbg"
 +
@@ -117,7 +117,7 @@ index 0000000000..616815fcbf
 +
 diff --git a/device/horizon/j6/kconfigs/bosch_cpj_isuzu_Kconfig b/device/horizon/j6/kconfigs/bosch_cpj_isuzu_Kconfig
 new file mode 100644
-index 0000000000..616815fcbf
+index 0000000000..c055abc8a0
 --- /dev/null
 +++ b/device/horizon/j6/kconfigs/bosch_cpj_isuzu_Kconfig
 @@ -0,0 +1,33 @@
@@ -129,21 +129,21 @@ index 0000000000..616815fcbf
 +    bool "Build package vrtes"
 +    default y
 +
-+source "boschadpter/packages/vrte/Kconfig"
++source "../../boschadpter/packages/vrte/Kconfig"
 +
 +# Place VRTE based app below
 +
-+source "boschadpter/packages/diag_app/Kconfig"
++source "../../boschadpter/packages/diag_app/Kconfig"
 +
-+source "boschadpter/packages/persistency_manager/Kconfig"
++source "../../boschadpter/packages/persistency_manager/Kconfig"
 +
-+source "boschadpter/packages/ota/Kconfig"
++source "../../boschadpter/packages/ota/Kconfig"
 +
 +endmenu
 +
 +# Place Non-VRTE based app below
 +
-+source "boschadpter/packages/secmanager/Kconfig"
++source "../../boschadpter/packages/secmanager/Kconfig"
 +
 +menu "dbg"
 +
@@ -156,7 +156,7 @@ index 0000000000..616815fcbf
 +
 diff --git a/device/horizon/j6/kconfigs/bosch_cpj_jetour_Kconfig b/device/horizon/j6/kconfigs/bosch_cpj_jetour_Kconfig
 new file mode 100644
-index 0000000000..616815fcbf
+index 0000000000..c055abc8a0
 --- /dev/null
 +++ b/device/horizon/j6/kconfigs/bosch_cpj_jetour_Kconfig
 @@ -0,0 +1,33 @@
@@ -168,21 +168,21 @@ index 0000000000..616815fcbf
 +    bool "Build package vrtes"
 +    default y
 +
-+source "boschadpter/packages/vrte/Kconfig"
++source "../../boschadpter/packages/vrte/Kconfig"
 +
 +# Place VRTE based app below
 +
-+source "boschadpter/packages/diag_app/Kconfig"
++source "../../boschadpter/packages/diag_app/Kconfig"
 +
-+source "boschadpter/packages/persistency_manager/Kconfig"
++source "../../boschadpter/packages/persistency_manager/Kconfig"
 +
-+source "boschadpter/packages/ota/Kconfig"
++source "../../boschadpter/packages/ota/Kconfig"
 +
 +endmenu
 +
 +# Place Non-VRTE based app below
 +
-+source "boschadpter/packages/secmanager/Kconfig"
++source "../../boschadpter/packages/secmanager/Kconfig"
 +
 +menu "dbg"
 +
@@ -195,7 +195,7 @@ index 0000000000..616815fcbf
 +
 diff --git a/device/horizon/j6/kconfigs/bosch_cpj_msil_Kconfig b/device/horizon/j6/kconfigs/bosch_cpj_msil_Kconfig
 new file mode 100755
-index 0000000000..616815fcbf
+index 0000000000..c055abc8a0
 --- /dev/null
 +++ b/device/horizon/j6/kconfigs/bosch_cpj_msil_Kconfig
 @@ -0,0 +1,33 @@
@@ -207,21 +207,21 @@ index 0000000000..616815fcbf
 +    bool "Build package vrtes"
 +    default y
 +
-+source "boschadpter/packages/vrte/Kconfig"
++source "../../boschadpter/packages/vrte/Kconfig"
 +
 +# Place VRTE based app below
 +
-+source "boschadpter/packages/diag_app/Kconfig"
++source "../../boschadpter/packages/diag_app/Kconfig"
 +
-+source "boschadpter/packages/persistency_manager/Kconfig"
++source "../../boschadpter/packages/persistency_manager/Kconfig"
 +
-+source "boschadpter/packages/ota/Kconfig"
++source "../../boschadpter/packages/ota/Kconfig"
 +
 +endmenu
 +
 +# Place Non-VRTE based app below
 +
-+source "boschadpter/packages/secmanager/Kconfig"
++source "../../boschadpter/packages/secmanager/Kconfig"
 +
 +menu "dbg"
 +
@@ -234,7 +234,7 @@ index 0000000000..616815fcbf
 +
 diff --git a/device/horizon/j6/kconfigs/bosch_cpj_nissan_Kconfig b/device/horizon/j6/kconfigs/bosch_cpj_nissan_Kconfig
 new file mode 100644
-index 0000000000..616815fcbf
+index 0000000000..c055abc8a0
 --- /dev/null
 +++ b/device/horizon/j6/kconfigs/bosch_cpj_nissan_Kconfig
 @@ -0,0 +1,33 @@
@@ -246,21 +246,21 @@ index 0000000000..616815fcbf
 +    bool "Build package vrtes"
 +    default y
 +
-+source "boschadpter/packages/vrte/Kconfig"
++source "../../boschadpter/packages/vrte/Kconfig"
 +
 +# Place VRTE based app below
 +
-+source "boschadpter/packages/diag_app/Kconfig"
++source "../../boschadpter/packages/diag_app/Kconfig"
 +
-+source "boschadpter/packages/persistency_manager/Kconfig"
++source "../../boschadpter/packages/persistency_manager/Kconfig"
 +
-+source "boschadpter/packages/ota/Kconfig"
++source "../../boschadpter/packages/ota/Kconfig"
 +
 +endmenu
 +
 +# Place Non-VRTE based app below
 +
-+source "boschadpter/packages/secmanager/Kconfig"
++source "../../boschadpter/packages/secmanager/Kconfig"
 +
 +menu "dbg"
 +

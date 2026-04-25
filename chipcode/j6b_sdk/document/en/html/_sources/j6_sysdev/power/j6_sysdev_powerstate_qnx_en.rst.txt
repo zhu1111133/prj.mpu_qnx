@@ -49,7 +49,7 @@ C1 (Off->MCU only)
 - Process:
 
   1. KL15 or similar triggers the VR5510 power-on sequence. VR5510, according to OTP configuration, powers the AON and MCU domains.
-  2. Romcode boots HSM and SBL.
+  2. ROM Code boots HSM and SBL.
   3. SBL boots AUTOSAR. At this point, the SOC enters the MCU only state.
 
 - API method: None.
@@ -101,15 +101,11 @@ C9 (Working->MCU only)
 
 .. important::
 
-  The hb_powman framework implements communication between clients and servers via INET sockets, so the corresponding network port permissions must be opened. The default port definitions currently used are as follows:
+  The hb_powman framework implements communication between clients and servers via UNIX sockets, so the corresponding socket file directory permissions must be opened. The default socket file path currently used is as follows:
 
-  File path: ``hbre/power-ctl/src/hb_powman/os/qnx/connect.c``
+  Code path: ``hbre/power-ctl/src/hb_powman/os/qnx/connect.c``
 
-  .. code:: c
-
-    #define HB_POWMAN_SERVER_IP   ("127.0.0.1")
-    #define HB_POWMAN_SERVER_PORT (50000)
-    #define HB_POWMAN_SERVER_PATH ("127.0.0.1:50000")
+  Socket path: ``/var/log/hb_powman.socket``
 
 
 .. For MCU API interfaces, please refer to :doc:`Application Programming Interface <../../j6_mcu_guide/mcu_mcalcdd/power_management/power_management_1_api>`

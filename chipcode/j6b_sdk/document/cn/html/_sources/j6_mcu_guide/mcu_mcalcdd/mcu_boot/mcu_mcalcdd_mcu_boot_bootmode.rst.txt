@@ -14,7 +14,7 @@ Serial NonSecure Boot由BootRom直接加载SBL镜像，SBL镜像依次加载SPL�
 .. image:: media/Nonsecure_Serial.png
     :align: center
 
-Serial NonSecure CAN Boot由BootRom直接加载SBL镜像，SBL镜像依次下载SPL、MCU、DTB、BL31、Optee、Uboot镜像，再执行MCU镜像，在MCU镜像中启动SPL，SPL镜像不加载Acore Boot相关镜像，直接执行Acore Boot操作。
+Serial NonSecure CAN Boot由BootRom直接加载SBL镜像，SBL镜像依次下载SPL、MCU、DTB、BL31、OP-TEE、Uboot镜像，再执行MCU镜像，在MCU镜像中启动SPL，SPL镜像不加载Acore Boot相关镜像，直接执行Acore Boot操作。
 
 .. image:: media/Nonsecure_Serial_CAN.png
     :align: center
@@ -35,7 +35,7 @@ Serial Secure Boot模式下，BootRom先加载HSM FW，由HSM FW加载SBL镜像�
 .. image:: media/Secure_Serial.png
     :align: center
 
-Serial Secure CAN Boot模式下，BootRom先加载HSM FW，由HSM FW加载SBL镜像，SBL镜像依次下载SPL、MCU、DTB、BL31、Optee、Uboot镜像，再执行MCU镜像，在MCU镜像中启动SPL，SPL镜像不加载Acore Boot相关镜像，直接执行Acore Boot操作。
+Serial Secure CAN Boot模式下，BootRom先加载HSM FW，由HSM FW加载SBL镜像，SBL镜像依次下载SPL、MCU、DTB、BL31、OP-TEE、Uboot镜像，再执行MCU镜像，在MCU镜像中启动SPL，SPL镜像不加载Acore Boot相关镜像，直接执行Acore Boot操作。
 
 .. image:: media/Secure_Serial_CAN.png
     :align: center

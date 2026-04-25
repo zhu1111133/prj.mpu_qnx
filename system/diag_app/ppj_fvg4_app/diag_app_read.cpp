@@ -43,6 +43,7 @@ Read_OTA_Mode::Read_OTA_Mode(const ara::core::StringView& root_ctx) :
 }
 // PRQA S 2323 --
 
+// PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<DataIdentifier_MyPort::Output> Read_OTA_Mode::Read(
     const ara::diag::MetaInfo& meta_info,
     ara::diag::CancellationHandler cancellation_handler)
@@ -50,7 +51,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> Read_OTA_Mode::Read(
     std::ignore = meta_info;
     std::ignore = cancellation_handler;
 
-   DataIdentifier_MyPort::Output output;
+    DataIdentifier_MyPort::Output output{};
   
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
 
@@ -92,29 +93,26 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
 
     
 
-    if (!g_ipc_is_ready) {
+    if (ipc_impl::g_ipc_ready == false) {
        
-         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         return promise.get_future();
     }
 
     
     const uint16_t did_to_request = MPU_DID;
-    std::vector<uint8_t> request_msg;
+    std::vector<std::uint8_t> request_msg;
     request_msg.push_back(SID_READ_DID); // SID
     request_msg.push_back(static_cast<uint8_t>(did_to_request >> BITS_PER_BYTE));   
     request_msg.push_back(static_cast<uint8_t>(did_to_request & G_CONST_MASK_VALUE)); 
 
-    std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
-    int result = ipc_request_response(request_msg, response_msg);
-    
-    if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
-        
-        output.value = response_msg[ARRAY_INDEX_3]; 
+    std::vector<std::uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+    const diagapp::IpcResult result = ipc_request_response(request_msg, response_msg);
+    if (result == diagapp::IpcResult::Ok && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID) {
+        output.value = response_msg[ARRAY_INDEX_3];
         promise.set_value(output);
     } else {
-       
-         promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
     }
     
     

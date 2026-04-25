@@ -109,8 +109,8 @@ It includes both conventional information-security software solutions as describ
 Secure Boot
 ==============
 
-J6X supports multiple boot modes to meet requirements at different stages. They can be classified along the two dimensions below; BootMode can be switched via Bootstrap PINs—see the Bootstrap PIN description for details.
-Likewise, BootMode can be disabled through customer-area eFuse bits—see the eFuse Mapping description for details.
+J6X supports multiple boot modes to meet requirements at different stages. They can be classified along the two dimensions below; BootMode can be switched via Bootstrap PINs, see the Bootstrap PIN description for details.
+Likewise, BootMode can be disabled through customer-area eFuse bits, see the eFuse Mapping description for details.
 
 Secure Boot can be found in: :doc:`Secure Boot <../secure_boot/index>`.
 
@@ -163,11 +163,11 @@ Multi-level Verification
    :align: center
    :alt:
 
-1. bootrom loads IVT and HSCP, decrypts and authenticates them with HCK4; bootrom loads HSM_FW, decrypts and verifies it with HRK2.
+1. bootrom loads IVT, HSCP and IVF, decrypts and authenticates them with HCK4; bootrom loads HSM_FW, decrypts and verifies it with HRK2.
 
 2. HSM_FW decrypts and verifies KeyImage with HUK2. KeyImage contains customer-customized keys, including those required for the authenticity and integrity of subsequent firmware images.
 
-3. HSM_FW decrypts and verifies SBL with the keys in KTK.
+3. HSM_FW decrypts and verifies SBL with HUK2.
 
 4. SBL loads MCU fw and verifies its integrity and authenticity.
 
@@ -278,7 +278,7 @@ Before vs. After OTA
 Before OTA: layout of each firmware in the OTA package.  
 After OTA: actual firmwares flashed on storage.
 
-Data comparison on storage before and after OTA:
+The following is a comparison of the data in storage before and after OTA when the lifecycle is equal to OHP:
 
 .. image:: ./media_en/j6b_ota_fw.png
    :align: center
@@ -299,13 +299,27 @@ The following partitions have changed before and after the OTA
 
     After OTA: the KeyImage from the package is re-encrypted with HUK2 and saved to flash.
 
+- SBL firmware:
+
+    In OTA package: SBL is encrypted with KTK whose value has been burned into eFuse.
+
+    After OTA: the SBL from the package is re-encrypted with HUK2 and saved to flash.
+
+
+- MCU/SPL firmware:
+
+    In OTA package: MCU/SPL is encrypted with KTK whose value has been burned into eFuse.
+
+    After OTA: the MCU/SPL from the package is re-encrypted with HUK4 and saved to flash.
+
+
 HSM OTA Flow
 --------------
 
 This section describes the OTA upgrade flow for HSM_FW
-and KeyImage.
+and KeyImage when the lifecycle is greater than or equal to OHP.
 
-For the overall package OTA flow, refer to :doc:`OTA <../../j6_sysdev/ota/index>`.
+For the overall package OTA flow, refer to: :doc:`OTA <../../j6_sysdev/ota/index>`.
 
 Note: the HSM OTA process is completed during the full-package OTA upgrade without customer involvement; however, when building the OTA package, customers must manage the keys involved in the build-system packaging process.
 
@@ -348,7 +362,7 @@ For detailed usage of FBE, refer to :doc:`FBE File Encryption <../fbe/index>`.
 Secure Debug
 ===============
 
-For the detailed secure-debug flow, refer to :doc:`secure_debug <../secure_debug/index>`.
+For the detailed secure-debug flow, refer to :doc:`Secure Debug <../secure_debug/index>`.
 
 J6X opens secure debug for the Host, implemented via the HSM DAM module.
 
@@ -387,7 +401,7 @@ Customers can select debug permissions via the Debug_Disable eFuse. Supported co
 
    RIP lifecycle: secure debug can never be enabled.
 
-   IPD and RMA lifecycles: secure debug requires authentication.
+   IFD and RMA lifecycles: secure debug requires authentication.
 
    Other lifecycles: secure debug can be enabled without authentication.
 

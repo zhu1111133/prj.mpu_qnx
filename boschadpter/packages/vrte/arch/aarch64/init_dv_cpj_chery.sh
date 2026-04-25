@@ -53,7 +53,7 @@ board_id=$(cat /sys/class/boardinfo/adc_boardid | tr -d ' \n')
 
 
 case "$board_id" in
-    0x14|0xCC1)
+    0x2890A28|0x48890AA8)
 		sleep 1
 		echo "start camera_dv_test"
 		chmod -R +x /opt/camera_dv_test/

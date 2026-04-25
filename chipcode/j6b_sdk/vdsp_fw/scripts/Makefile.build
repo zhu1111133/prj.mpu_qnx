@@ -28,7 +28,11 @@ else ifeq ("$(VDSP_TARGET_BUILD_TYPE)","release")
 CFLAGS += -O2
 else ifeq ("$(VDSP_TARGET_BUILD_TYPE)","releaseO3")
 CFLAGS += -O3
+ifeq ("$(HR_TARGET_PROJECT)", "j6b")
+# CFLAGS += -LNO:simd
+else
 CFLAGS += -LNO:simd
+endif
 else
 $(error "unsupport target build type:${VDSP_TARGET_BUILD_TYPE}, support-list:$(VDSP_TARGET_BUILD_TYPES)")
 endif
@@ -77,6 +81,11 @@ else ifeq ("$(HR_TARGET_PROJECT)","j6b")
 CFLAGS += -DCONFIG_ARCH_HOBOT_SOC_SIGIB=1
 else # default is SIGIE
 CFLAGS += -DCONFIG_ARCH_HOBOT_SOC_SIGIE=1
+endif
+
+ifeq ("$(HR_TARGET_PROJECT)", "j6b")
+CFLAGS += -safety
+LDFLAGS += -safety
 endif
 
 LDFLAGS += -mlsp=$(MLSP)

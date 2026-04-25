@@ -47,7 +47,7 @@
   
   
     <title>1. Security功能集成指导</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -501,7 +501,25 @@
 <span class="nb">echo</span><span class="w"> </span><span class="m">0</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/kernel/debug/pd_notify/gpio_notify<span class="w">  </span><span class="c1"># eFuse下电</span>
 </pre></div>
 </div>
-<p>eFuse的上电gpio的适配在MCU实现，参考：<a class="reference internal" href="../sample_doc/platform_samples/sample_doc_platform_samples_mcu_provision_sample.html#section-efusepwr"><span class="std std-ref">eFuse电源控制</span></a> 。</p>
+<p>eFuse上下电GPIO控制逻辑在MCU侧实现，相关适配信息需在对应的配置文件中进行配置。
+配置文件路径如下：</p>
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>mcu/Config/McalCdd/gen_boardname/Pmic/inc/Pmic_PBcfg.h<span class="w">  </span><span class="c1"># 头文件（配置声明）</span>
+</pre></div>
+</div>
+<p>用户需根据实际板级硬件设计及电气特性，对以下参数进行适配：</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="w">     </span><span class="cm">/* EFUSE上下电控制使能开关：</span>
+<span class="cm">      * - STD_ON：         启用 EFUSE 上下电控制</span>
+<span class="cm">      * - STD_OFF/未定义：  禁用 EFUSE 上下电控制</span>
+<span class="cm">      */</span>
+<span class="w">     </span><span class="cp">#define PMIC_EFUSE_PWR_CTRL_ENABLE            (STD_ON)</span>
+
+<span class="cm">/* EFUSE 上下电操作后到电源稳定所需的延时，具体数值需根据板级电气特性评估确定，单位：us */</span>
+<span class="w">     </span><span class="cp">#define EFUSE_POWER_OPS_DELAY                 (5000U)</span>
+
+<span class="w">     </span><span class="cm">/* 控制 EFUSE 上下电的 GPIO 管脚编号 */</span>
+<span class="w">     </span><span class="cp">#define PMIC_GPIO_EFUSE_PWR_EN                (75U)</span>
+</pre></div>
+</div>
 <p>涉及到eFuse操作的功能包括lifecycle和provision，相关章节是：<a class="reference internal" href="lifecycle/index.html"><span class="doc">Lifecycle介绍</span></a> 和 <a class="reference internal" href="provision/index.html"><span class="doc">provision_tool使用说明</span></a> 。</p>
 </section>
 <section id="op-tee">
