@@ -146,6 +146,47 @@ steps:
         echo "##vso[task.logissue type=warning]Conan download cache exceeds 10G (${DL_SIZE_GB}G)"
       fi
     fi
+
+    # Debug dump: human-readable breakdown of CONAN_DOWNLOAD_CACHE_DIR contents
+    # so cache hit/miss issues are diagnosable from the pipeline log alone
+    # (no need to SSH into an agent). The cache holds at most a few hundred
+    # tgz files at a few GiB total, so a full listing is bounded in size.
+    echo "===== CONAN_DOWNLOAD_CACHE_DIR contents (debug) ====="
+    if [ -d "${DL_DIR}" ]; then
+      echo "[DEBUG] Path        : ${DL_DIR}"
+      echo "[DEBUG] Total size  : $(du -sh "${DL_DIR}" 2>/dev/null | cut -f1)"
+      echo "[DEBUG] Total bytes : $(du -sb "${DL_DIR}" 2>/dev/null | cut -f1)"
+      DL_FILE_COUNT=$(find "${DL_DIR}" -type f 2>/dev/null | wc -l)
+      DL_DIR_COUNT=$(find "${DL_DIR}" -mindepth 1 -type d 2>/dev/null | wc -l)
+      echo "[DEBUG] File count  : ${DL_FILE_COUNT}"
+      echo "[DEBUG] Subdir count: ${DL_DIR_COUNT}"
+      echo "[DEBUG] Top-level layout:"
+      ls -lah "${DL_DIR}" 2>/dev/null | sed 's/^/  /' || true
+      if [ "${DL_FILE_COUNT}" -gt 0 ]; then
+        echo "[DEBUG] Per-file sizes (largest first):"
+        find "${DL_DIR}" -type f -exec du -h {} + 2>/dev/null \
+          | sort -hr \
+          | sed 's|'"${DL_DIR}"'/||' \
+          | awk '{printf "  %-10s %s\n", $1, $2}'
+      else
+        echo "[DEBUG] (no files in cache directory)"
+      fi
+    else
+      echo "[DEBUG] ${DL_DIR} does not exist"
+    fi
+    echo "===== end CONAN_DOWNLOAD_CACHE_DIR debug ====="
+
+    # Sanity floor: refuse to save a tiny / empty download cache, which would
+    # otherwise poison the Cache@2 key for every later run (the key is
+    # immutable once written, and Post-job save short-circuits with
+    # "already exists" -> permanent 0-byte cache hit). A real warm tgz cache
+    # is multi-GiB; <1 MiB means conan install never ran, wrote elsewhere,
+    # or failed early. See docs/pipeline-caching.md Section 10.6.
+    DL_SIZE_BYTES=$(du -sb "${DL_DIR}" 2>/dev/null | awk '{print $1+0}')
+    if [ "${DL_SIZE_BYTES:-0}" -lt 1048576 ]; then
+      echo "##vso[task.logissue type=warning]Conan download cache is ${DL_SIZE_BYTES}B (<1MiB); skipping Cache@2 save to avoid poisoning the key"
+      echo "##vso[task.setvariable variable=Cache.SkipSave]true"
+    fi
   displayName: Pre-save cache cleanup (LRU + transients)
   condition: eq(variables.USE_CACHE, 'true')
   continueOnError: true
