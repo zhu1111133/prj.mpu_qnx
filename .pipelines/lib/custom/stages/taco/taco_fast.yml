@@ -100,7 +100,8 @@ stages:
 
         - job: taco_${{ parameters.VARIANT.name }}_fetch
           timeoutInMinutes: 120
-          dependsOn: [SendHealthKPI, "taco_${{ parameters.VARIANT.name }}_trigger_${{ fast_variant }}"]
+          dependsOn:
+            - "taco_${{ parameters.VARIANT.name }}_trigger_${{ fast_variant }}"
           pool:
             name: $[ variables.${{ parameters.VARIANT.taco.pool }} ]
           workspace:
