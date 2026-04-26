@@ -26,7 +26,7 @@ default values
     opt/eth/ip_dwceqos0        - 10.44.0.28
     opt/eth/ip_mask_dwceqos0   - 255.255.255.0
     opt/eth/mac_addr_dwceqos0  - 02:50:51:00:00:0B
-    opt/eth/vlan0              - #IP,VLANID,PCP,MASK
+    opt/eth/vlan0              - #IP,VLANID,PCP,MASK,MAC
 
 How to configure dwceqos1?
 --------------------------
@@ -46,4 +46,4 @@ default values
     opt/eth/ip_dwceqos1        - 10.43.0.28
     opt/eth/ip_mask_dwceqos1   - 255.255.255.0
     opt/eth/mac_addr_dwceqos1  - 02:50:51:00:00:02
-    opt/eth/vlan1              - #IP,VLANID,PCP,MASK
+    opt/eth/vlan1              - #IP,VLANID,PCP,MASK,MAC
