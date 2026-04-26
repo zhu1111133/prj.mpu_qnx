@@ -36,12 +36,7 @@ function install_package()
 
     # ETH logic
     if [ "${RB_CUSTOMER_NAME}" = "cpj_nissan" ]; then ### Now is only apply for nissan. If all project applied this interface, we can remove this wrapper if
-
-        if [ -f "${ROOT_PROJECT_PATH}/customers/${RB_CUSTOMER_NAME}/eth/defaultip_${PROJECT_VARIANT}.sh" ]; then
-            cp -fP ${ROOT_PROJECT_PATH}/customers/${RB_CUSTOMER_NAME}/eth/defaultip_${PROJECT_VARIANT}.sh ${RB_INSTALL_PATH}/opt/eth/defaultip.sh
-        else 
-            cp -fP ${ROOT_PROJECT_PATH}/customers/${RB_CUSTOMER_NAME}/eth/defaultip.sh ${RB_INSTALL_PATH}/opt/eth/defaultip.sh
-        fi
+        cp -fP ${ROOT_PROJECT_PATH}/customers/${RB_CUSTOMER_NAME}/eth/defaultip.sh ${RB_INSTALL_PATH}/opt/eth/defaultip.sh
     fi
 
     # ETH config
