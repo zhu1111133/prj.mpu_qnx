@@ -117,9 +117,11 @@ stages:
 
               # Copy required Conan profiles to container cache
               # gcc-8-linux-x86_64 is needed by build.profile (include directive)
+              # build.profile is copied as 'default' so Conan has a default build profile
               echo "Setting up Conan profiles..."
               mkdir -p /home/AzDevOps_azpcontainer/.conan2/profiles
               cp tools/sdk_package_generate/conan_profiles/gcc-8-linux-x86_64 /home/AzDevOps_azpcontainer/.conan2/profiles/gcc-8-linux-x86_64
+              cp tools/sdk_package_generate/conan_profiles/build.profile /home/AzDevOps_azpcontainer/.conan2/profiles/default
               echo "Profiles set up successfully."
 
               chmod +x ./build.sh
