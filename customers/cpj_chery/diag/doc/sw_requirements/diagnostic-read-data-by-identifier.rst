@@ -62,6 +62,24 @@ This service is supported only in default session and extended session.
       +------------+-------------------------------------+---------------+---------------------------------------------------------------+
       | F195       | REQ_SW_CPJ_CHERY_DIAG_RDBI_21       | 9             | System Supplier ECU Software Version Number                   |
       +------------+-------------------------------------+---------------+---------------------------------------------------------------+
+      | F18C       | REQ_SW_CPJ_CHERY_DIAG_RDBI_22       | 36            | ECU Serial Number                                             |
+      +------------+-------------------------------------+---------------+---------------------------------------------------------------+
+      | F197       | REQ_SW_CPJ_CHERY_DIAG_RDBI_23       | 10            | System Name                                                   |
+      +------------+-------------------------------------+---------------+---------------------------------------------------------------+
+      | 4007       | REQ_SW_CPJ_CHERY_DIAG_RDBI_24       | 204           | Read EOL Parameter                                            |
+      +------------+-------------------------------------+---------------+---------------------------------------------------------------+
+      | 4C0F       | REQ_SW_CPJ_CHERY_DIAG_RDBI_25       | 204           | Read IOCAL Parameter                                          |
+      +------------+-------------------------------------+---------------+---------------------------------------------------------------+
+      | 470B       | REQ_SW_CPJ_CHERY_DIAG_RDBI_26       | 14            | Config Code In Dataset                                        |
+      +------------+-------------------------------------+---------------+---------------------------------------------------------------+
+      | 400F       | REQ_SW_CPJ_CHERY_DIAG_RDBI_27       | 12            | Aftersales Calibration Precondition Status                    |
+      +------------+-------------------------------------+---------------+---------------------------------------------------------------+
+      | 4010       | REQ_SW_CPJ_CHERY_DIAG_RDBI_28       | 12            | Aftersales Calibration Result                                 |
+      +------------+-------------------------------------+---------------+---------------------------------------------------------------+
+      | 4011       | REQ_SW_CPJ_CHERY_DIAG_RDBI_29       | 264           | Aftersales Calibration Result Delta                           |
+      +------------+-------------------------------------+---------------+---------------------------------------------------------------+
+      | 0102       | REQ_SW_CPJ_CHERY_DIAG_RDBI_30       | 19            | Front Camera Calibration Result                               |
+      +------------+-------------------------------------+---------------+---------------------------------------------------------------+
 
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID F031 - Vehicle Manufacturer Calibration Data Part Number
@@ -94,8 +112,7 @@ This service is supported only in default session and extended session.
    9. Request_Message              : 22 F0 31
    10. Response_Message            : 62 F0 31 + 16 Bytes Vehicle Manufacturer Calibration Data Part Number
    .. note::
-        Unused bytes are filled with 0x20.
-        For T18D, the value is "S0000050531", unused bytes are filled with 0x20.
+        The value is handled by MCU side.
 
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID F032 - Vehicle manufacturer calibration version number
@@ -128,8 +145,8 @@ This service is supported only in default session and extended session.
    9. Request_Message              : 22 F0 32
    10. Response_Message            : 62 F0 32 + 24 Bytes Vehicle manufacturer calibration version number
    .. note::
-        The format of Vehicle manufacturer calibration version number is "01.01.01".
-        Unused bytes are filled with 0x20.
+        The value is handled by MCU side.
+
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID F189 - vehicleManufacturerECUSoftwareVersionNumberDataIdentifier
    :id: REQ_SW_CPJ_CHERY_DIAG_RDBI_03
@@ -161,8 +178,8 @@ This service is supported only in default session and extended session.
    9. Request_Message              : 22 F1 89
    10. Response_Message            : 62 F1 89 + 24 Bytes vehicleManufacturerECUSoftwareVersionNumberDataIdentifier
    .. note::
-        The format of vehicleManufacturerECUSoftwareVersionNumberDataIdentifier is "01.01.01".
-        Unused bytes are filled with 0x20.
+        The value is handled by MCU side.
+
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID F013 - vehicleManufacturerLogisticSoftwarePartNumberDataIdentifier
    :id: REQ_SW_CPJ_CHERY_DIAG_RDBI_04
@@ -194,8 +211,7 @@ This service is supported only in default session and extended session.
    9. Request_Message              : 22 F0 13
    10. Response_Message            : 62 F0 13 + 16 Bytes vehicleManufacturerLogisticSoftwarePartNumberDataIdentifier
    .. note::
-        Unused bytes are filled with 0x20.
-        For T18D, the value is "S0000050530", unused bytes are filled with 0x20.
+        The value is handled by MCU side.
 
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID F190 - VINDataIdentifier
@@ -228,7 +244,7 @@ This service is supported only in default session and extended session.
    9. Request_Message              : 22 F1 90
    10. Response_Message            : 62 F1 90 + 17 Bytes VIN
    .. note::
-        The default VIN value is all 0xFF.
+        The value is handled by MCU side.
 
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID F011 - Vehicle Configuration
@@ -261,7 +277,7 @@ This service is supported only in default session and extended session.
    9. Request_Message              : 22 F0 11
    10. Response_Message            : 62 F0 11 + 900 Bytes Vehicle Configuration
    .. note::
-        The default Vehicle Configuration value is all 0x00.
+        The value is handled by MCU side.
 
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID F186 - ActiveDiagnosticSession
@@ -345,7 +361,7 @@ This service is supported only in default session and extended session.
         0: Not Supported
         1: Supported
 
-        The current response will be all 0xF9 0xB8 0x00 0x00.
+        The value is handled by MCU side.
 
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID 4080 - ADCC parameter configuration2
@@ -393,7 +409,7 @@ This service is supported only in default session and extended session.
         0: Not Supported
         1: Supported
 
-        The current response will be all 0x00.
+        The value is handled by MCU side.
 
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID 4001 - Battery Voltage
@@ -432,6 +448,8 @@ This service is supported only in default session and extended session.
         - **Unit**: V
         - **Conversion Formula**:: PhysicalValue (V) = (RawValue * 0.1) + 0
 
+        The value is handled by MCU side.
+
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID 4002 - Vehicle Speed
    :id: REQ_SW_CPJ_CHERY_DIAG_RDBI_11
@@ -469,7 +487,7 @@ This service is supported only in default session and extended session.
         - **Unit**: km/h
         - **Conversion Formula**:: PhysicalValue (km/h) = (RawValue * 0.0625) + 0
 
-        The current response will be all 0x00.
+        The value is handled by MCU side.
 
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID 4003 - Odometer
@@ -508,7 +526,7 @@ This service is supported only in default session and extended session.
         - **Unit**: km
         - **Conversion Formula**:: PhysicalValue (km) = (RawValue * 0.1) + 0
 
-        The current response will be all 0x00.
+        The value is handled by MCU side.
 
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID 4004 - Global real time
@@ -549,7 +567,7 @@ This service is supported only in default session and extended session.
         Byte 4: Minute, phy = raw, default raw value 0
         Byte 5: Second, phy = raw, default raw value 0
 
-        The current response will be all 0x00 0x01 0x01 0x00 0x00 0x00.
+        The value is handled by MCU side.
 
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID 4005 - Production Mode
@@ -585,7 +603,8 @@ This service is supported only in default session and extended session.
         The response value for Production Mode is as below:
         0x00: Normal Mode
         0x01: Production Mode
-        Default value is 0x00.
+
+        The value is handled by MCU side.
 
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID 4008 - ETH port link status
@@ -630,8 +649,6 @@ This service is supported only in default session and extended session.
         0: link down
         1: link up
 
-        The current response will be 0x00.
-
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID 4009 - Minimum SQI of the Ethernet port
    :id: REQ_SW_CPJ_CHERY_DIAG_RDBI_16
@@ -671,8 +688,6 @@ This service is supported only in default session and extended session.
         Byte 4: FLM minimum SQI
         Byte 5: FRM minimum SQI
 
-        The current response will be all 0x00.
-
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID 400B - Current port SQI
    :id: REQ_SW_CPJ_CHERY_DIAG_RDBI_17
@@ -711,8 +726,6 @@ This service is supported only in default session and extended session.
         Byte 3: ICC current SQI
         Byte 4: FLM current SQI
         Byte 5: FRM current SQI
-
-        The current response will be all 0x00.
 
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID 400C - Master/Slave status
@@ -757,8 +770,6 @@ This service is supported only in default session and extended session.
         0: Slave mode
         1: Master mode
 
-        The current response will be 0x00.
-
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID 400D - Test mode status
    :id: REQ_SW_CPJ_CHERY_DIAG_RDBI_19
@@ -798,8 +809,6 @@ This service is supported only in default session and extended session.
         Byte 4: FLM test mode status
         Byte 5: FRM test mode status
 
-        The current response will be all 0x00.
-
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID F193 - System Supplier ECU Hardware Version Number
    :id: REQ_SW_CPJ_CHERY_DIAG_RDBI_20
@@ -831,7 +840,7 @@ This service is supported only in default session and extended session.
    9. Request_Message              : 22 F1 93
    10. Response_Message            : 62 F1 93 + 9 Bytes System Supplier ECU Hardware Version Number
    .. note::
-        Unused bytes are filled with 0x20.
+        The value is handled by MCU side.
 
 
 .. req-sw:: CPJ_CHERY Read data by identifier service of DID F195 - System Supplier ECU Software Version Number
@@ -864,4 +873,301 @@ This service is supported only in default session and extended session.
    9. Request_Message              : 22 F1 95
    10. Response_Message            : 62 F1 95 + 9 Bytes System Supplier ECU Software Version Number
    .. note::
-        Unused bytes are filled with 0x20.
+        The value is handled by MCU side.
+
+
+.. req-sw:: CPJ_CHERY Read data by identifier service of DID F18C - ECU Serial Number
+   :id: REQ_SW_CPJ_CHERY_DIAG_RDBI_22
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: reviewed with tester team
+   :da_test_platform: BSW_HoL
+   :da_feature_name: Read DID
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a)Flash memory has to be erased or flash all image(MCU and MPU)
+                              b)Enter into Default/Extended session
+                              c)Enter 22 F1 8C
+                              d)Expected response is 62 F1 8C + 36 Bytes ECU Serial Number
+   :da_cfr_index: Low
+   :da_req_category: REQ
+
+   DID requirement description-
+
+   1. DID                          : F18C
+   2. DID_description              : ECU Serial Number
+   3. DID_read/write               : Read
+   4. read session                 : Default session, extended session
+   5. security_level               : NA
+   6. data_size                    : 36 Bytes
+   7. data_type                    : ASCII
+   8. transmitter_component        : NA
+   9. Request_Message              : 22 F1 8C
+   10. Response_Message            : 62 F1 8C + 36 Bytes ECU Serial Number
+   .. note::
+        The value is handled by MCU side.
+
+
+.. req-sw:: CPJ_CHERY Read data by identifier service of DID F197 - System Name
+   :id: REQ_SW_CPJ_CHERY_DIAG_RDBI_23
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: reviewed with tester team
+   :da_test_platform: BSW_HoL
+   :da_feature_name: Read DID
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a)Flash memory has to be erased or flash all image(MCU and MPU)
+                              b)Enter into Default/Extended session
+                              c)Enter 22 F1 97
+                              d)Expected response is 62 F1 97 + 10 Bytes System Name
+   :da_cfr_index: Low
+   :da_req_category: REQ
+
+   DID requirement description-
+
+   1. DID                          : F197
+   2. DID_description              : System Name
+   3. DID_read/write               : Read
+   4. read session                 : Default session, extended session
+   5. security_level               : NA
+   6. data_size                    : 10 Bytes
+   7. data_type                    : ASCII
+   8. transmitter_component        : NA
+   9. Request_Message              : 22 F1 97
+   10. Response_Message            : 62 F1 97 + 10 Bytes System Name
+   .. note::
+        The value is handled by MCU side.
+
+
+.. req-sw:: CPJ_CHERY Read data by identifier service of DID 4007 - Read EOL Parameter
+   :id: REQ_SW_CPJ_CHERY_DIAG_RDBI_24
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: reviewed with tester team
+   :da_test_platform: BSW_HoL
+   :da_feature_name: Read DID
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a)Flash memory has to be erased or flash all image(MCU and MPU)
+                              b)Enter into Default/Extended session
+                              c)Enter 22 40 07
+                              d)Expected response is 62 40 07 + 204 Bytes EOL Parameter
+   :da_cfr_index: Low
+   :da_req_category: REQ
+
+   DID requirement description-
+
+   1. DID                          : 4007
+   2. DID_description              : Read EOL Parameter
+   3. DID_read/write               : Read
+   4. read session                 : Default session, extended session
+   5. security_level               : NA
+   6. data_size                    : 204 Bytes
+   7. data_type                    : ASCII
+   8. transmitter_component        : NA
+   9. Request_Message              : 22 40 07
+   10. Response_Message            : 62 40 07 + 204 Bytes EOL Parameter
+   .. note::
+        The value is handled by MCU side.
+
+
+.. req-sw:: CPJ_CHERY Read data by identifier service of DID 4C0F - Read IOCAL Parameter
+   :id: REQ_SW_CPJ_CHERY_DIAG_RDBI_25
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: reviewed with tester team
+   :da_test_platform: BSW_HoL
+   :da_feature_name: Read DID
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a)Flash memory has to be erased or flash all image(MCU and MPU)
+                              b)Enter into Default/Extended session
+                              c)Enter 22 4C 0F
+                              d)Expected response is 62 4C 0F + 204 Bytes IOCAL Parameter
+   :da_cfr_index: Low
+   :da_req_category: REQ
+
+   DID requirement description-
+
+   1. DID                          : 4C0F
+   2. DID_description              : Read IOCAL Parameter
+   3. DID_read/write               : Read
+   4. read session                 : Default session, extended session
+   5. security_level               : NA
+   6. data_size                    : 204 Bytes
+   7. data_type                    : ASCII
+   8. transmitter_component        : NA
+   9. Request_Message              : 22 4C 0F
+   10. Response_Message            : 62 4C 0F + 204 Bytes IOCAL Parameter
+   .. note::
+        The value is handled by MCU side.
+
+
+.. req-sw:: CPJ_CHERY Read data by identifier service of DID 470B - Config Code In Dataset
+   :id: REQ_SW_CPJ_CHERY_DIAG_RDBI_26
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: reviewed with tester team
+   :da_test_platform: BSW_HoL
+   :da_feature_name: Read DID
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a)Flash memory has to be erased or flash all image(MCU and MPU)
+                              b)Enter into Default/Extended session
+                              c)Enter 22 47 0B
+                              d)Expected response is 62 47 0B + 14 Bytes Config Code In Dataset
+   :da_cfr_index: Low
+   :da_req_category: REQ
+
+   DID requirement description-
+
+   1. DID                          : 470B
+   2. DID_description              : Config Code In Dataset
+   3. DID_read/write               : Read
+   4. read session                 : Default session, extended session
+   5. security_level               : NA
+   6. data_size                    : 14 Bytes
+   7. data_type                    : ASCII
+   8. transmitter_component        : NA
+   9. Request_Message              : 22 47 0B
+   10. Response_Message            : 62 47 0B + 14 Bytes Config Code In Dataset
+   .. note::
+        The value is handled by MCU side.
+
+
+.. req-sw:: CPJ_CHERY Read data by identifier service of DID 400F - Aftersales Calibration Precondition Status
+   :id: REQ_SW_CPJ_CHERY_DIAG_RDBI_27
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: reviewed with tester team
+   :da_test_platform: BSW_HoL
+   :da_feature_name: Read DID
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a)Flash memory has to be erased or flash all image(MCU and MPU)
+                              b)Enter into Default/Extended session
+                              c)Enter 22 40 0F
+                              d)Expected response is 62 40 0F + 12 Bytes Aftersales Calibration Precondition Status
+   :da_cfr_index: Low
+   :da_req_category: REQ
+
+   DID requirement description-
+
+   1. DID                          : 400F
+   2. DID_description              : Aftersales Calibration Precondition Status
+   3. DID_read/write               : Read
+   4. read session                 : Default session, extended session
+   5. security_level               : NA
+   6. data_size                    : 12 Bytes
+   7. data_type                    : ASCII
+   8. transmitter_component        : NA
+   9. Request_Message              : 22 40 0F
+   10. Response_Message            : 62 40 0F + 12 Bytes Aftersales Calibration Precondition Status
+   .. note::
+        The value is handled by MCU side.
+
+
+.. req-sw:: CPJ_CHERY Read data by identifier service of DID 4010 - Aftersales Calibration Result
+   :id: REQ_SW_CPJ_CHERY_DIAG_RDBI_28
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: reviewed with tester team
+   :da_test_platform: BSW_HoL
+   :da_feature_name: Read DID
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a)Flash memory has to be erased or flash all image(MCU and MPU)
+                              b)Enter into Default/Extended session
+                              c)Enter 22 41 00
+                              d)Expected response is 62 41 00 + 12 Bytes Aftersales Calibration Result
+   :da_cfr_index: Low
+   :da_req_category: REQ
+
+   DID requirement description-
+
+   1. DID                          : 4010
+   2. DID_description              : Aftersales Calibration Result
+   3. DID_read/write               : Read
+   4. read session                 : Default session, extended session
+   5. security_level               : NA
+   6. data_size                    : 12 Bytes
+   7. data_type                    : ASCII
+   8. transmitter_component        : NA
+   9. Request_Message              : 22 41 00
+   10. Response_Message            : 62 41 00 + 12 Bytes Aftersales Calibration Result
+   .. note::
+        The value is handled by MCU side.
+
+
+.. req-sw:: CPJ_CHERY Read data by identifier service of DID 4011 - Aftersales Calibration Result Delta
+   :id: REQ_SW_CPJ_CHERY_DIAG_RDBI_29
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: reviewed with tester team
+   :da_test_platform: BSW_HoL
+   :da_feature_name: Read DID
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a)Flash memory has to be erased or flash all image(MCU and MPU)
+                              b)Enter into Default/Extended session
+                              c)Enter 22 40 11
+                              d)Expected response is 62 40 11 + 264 Bytes Aftersales Calibration Result Delta
+   :da_cfr_index: Low
+   :da_req_category: REQ
+
+   DID requirement description-
+
+   1. DID                          : 4011
+   2. DID_description              : Aftersales Calibration Result Delta
+   3. DID_read/write               : Read
+   4. read session                 : Default session, extended session
+   5. security_level               : NA
+   6. data_size                    : 264 Bytes
+   7. data_type                    : ASCII
+   8. transmitter_component        : NA
+   9. Request_Message              : 22 40 11
+   10. Response_Message            : 62 40 11 + 264 Bytes Aftersales Calibration Result Delta
+   .. note::
+        The value is handled by MCU side.
+
+
+.. req-sw:: CPJ_CHERY Read data by identifier service of DID 0102 - Front Camera Calibration Result
+   :id: REQ_SW_CPJ_CHERY_DIAG_RDBI_30
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: reviewed with tester team
+   :da_test_platform: BSW_HoL
+   :da_feature_name: Read DID
+   :da_safety_relevance: NO
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a)Flash memory has to be erased or flash all image(MCU and MPU)
+                              b)Enter into Default/Extended session
+                              c)Enter 22 01 02
+                              d)Expected response is 62 01 02 + 264 Bytes Front Camera Calibration Result
+   :da_cfr_index: Low
+   :da_req_category: REQ
+
+   DID requirement description-
+
+   1. DID                          : 0102
+   2. DID_description              : Front Camera Calibration Result
+   3. DID_read/write               : Read
+   4. read session                 : Default session, extended session
+   5. security_level               : NA
+   6. data_size                    : 264 Bytes
+   7. data_type                    : ASCII
+   8. transmitter_component        : NA
+   9. Request_Message              : 22 01 02
+   10. Response_Message            : 62 01 02 + 264 Bytes Front Camera Calibration Result
+   .. note::
+        The value is handled by MCU side.

@@ -47,7 +47,7 @@
   
   
     <title>1.2. camera diag sample</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -652,7 +652,7 @@
 <p>This sample is based on the currently implemented camera diagnostic architecture. The peripheral diagnostic function within libcam monitors the hardware status of peripherals and supports sending fault statuses to the MCU for processing, or notifying applications to handle them via event callbacks.
 If the diagnostic feature is enabled and the sending of diagnostic reports is activated, in <cite>libcam.so</cite>, the diagnostic sending API from <cite>libdiaglib.so</cite> will be referenced to send diagnostic information to the MCU, which will then process it on the MCU side.
 If an application registers a camera event callback function through the API, it will be notified via this callback when there is a change in the fault status, allowing the application to handle it.</p>
-<p><img alt="image0" src="../../_images/image139.png"/></p>
+<p><img alt="image0" src="../../_images/image120.png"/></p>
 <p>Camera peripheral diagnostic data pathway, by default, supports event callback notifications registered by applications, but does not send diagnostic reports to the MCU. This is provided as a sample, and users can customize it according to their actual project or application needs. This document provides the corresponding customization usage instructions.</p>
 </section>
 <section id="diagnostic-function-description">
@@ -703,7 +703,7 @@ If an application registers a camera event callback function through the API, it
 <section id="api-process-description">
 <h3 id="api-process-description"><span class="section-number">1.2.1.4. </span>API Process Description<a class="headerlink" href="#api-process-description" title="Link to this heading">¶</a></h3>
 <p>The following is the API call flow related to camera diagnostics:</p>
-<p><img alt="image1" src="../../_images/image226.png"/></p>
+<p><img alt="image1" src="../../_images/image213.png"/></p>
 <p>The <a class="reference internal" href="../../api/media_api/api_media_video_en.html#hb-cam-set-event-callback"><span class="std std-ref">hb_cam_set_event_callback</span></a> here is an optional call. If the application needs to handle camera diagnostic events, it can register the callback through this API after initialization. Subsequently, when a fault occurs or is resolved, the application will be notified via this callback for processing.</p>
 </section>
 </section>
@@ -1103,7 +1103,7 @@ For custom hardware and scenarios, it is necessary to configure according to the
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

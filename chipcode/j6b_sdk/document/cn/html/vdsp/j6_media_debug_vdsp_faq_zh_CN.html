@@ -47,7 +47,7 @@
   
   
     <title>4. FAQ</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -323,6 +323,10 @@
         <li class="md-nav__item"><a href="#id7" class="md-nav__link">4.18. VDSP 内存申请使用建议</a>
         </li>
         <li class="md-nav__item"><a href="#id8" class="md-nav__link">4.19. VDSP 退出、重启情况下的异常日志说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-safety" class="md-nav__link">4.20. VDSP -safety编译选项使用说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-memcpy" class="md-nav__link">4.21. VDSP memcpy性能说明</a>
         </li></ul>
             </nav>
         </li>
@@ -461,6 +465,20 @@
       <a href="#id8" class="md-nav__link">4.19. VDSP 退出、重启情况下的异常日志说明</a>
       
     
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#vdsp-safety" class="md-nav__link">4.20. VDSP -safety编译选项使用说明</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#vdsp-memcpy" class="md-nav__link">4.21. VDSP memcpy性能说明</a>
+      
+    
     </li></ul>
     
     </li></ul>
@@ -554,6 +572,10 @@
         <li class="md-nav__item"><a href="#id7" class="md-nav__link">4.18. VDSP 内存申请使用建议</a>
         </li>
         <li class="md-nav__item"><a href="#id8" class="md-nav__link">4.19. VDSP 退出、重启情况下的异常日志说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-safety" class="md-nav__link">4.20. VDSP -safety编译选项使用说明</a>
+        </li>
+        <li class="md-nav__item"><a href="#vdsp-memcpy" class="md-nav__link">4.21. VDSP memcpy性能说明</a>
         </li></ul>
             </nav>
         </li>
@@ -651,6 +673,7 @@
 <div class="highlight-C notranslate"><div class="highlight"><pre><span></span><span class="k">static</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="nf">cycle_check</span><span class="p">(</span><span class="kt">void</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">arg</span><span class="p">,</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">unused</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">countMax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span><span class="p">;</span>
+<span class="p">}</span>
 </pre></div>
 </div>
 </section>
@@ -676,11 +699,9 @@
 </section>
 <section id="ddrinline-eccvdsp">
 <h2 id="ddrinline-eccvdsp"><span class="section-number">4.17. </span>DDR开启Inline-ECC时VDSP使用限制<a class="headerlink" href="#ddrinline-eccvdsp" title="Link to this heading">¶</a></h2>
-<blockquote>
-<div><p>（1）VDSP高频大量的打印日志会增大DDR访问压力，建议单条日志不要太长。</p>
+<p>（1）VDSP高频大量的打印日志会增大DDR访问压力，建议单条日志不要太长。</p>
 <p>（2）VDSP访问DDR地址空间，建议开启Data-Cached。</p>
 <p>（3）VDSP若需要访问DDR Non-Cached地址空间，不要有大量数据连续访问，会增大DDR访问压力，若访问DDR Non-Cached数据量较大，建议使用Cadence提供的64位指令。具体可参考Xtensa® All Instructions：&lt;VDSP安装路径&gt;/xtensa/XtDevTools/downloads/RJ-2025.5/builds/v130_real_config_linux_with_stl/RJ-2025.5-linux/v130_real_config/html/ISA/OldISAhtml/all.html。</p>
-</div></blockquote>
 </section>
 <section id="id7">
 <h2 id="id7"><span class="section-number">4.18. </span>VDSP 内存申请使用建议<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
@@ -690,6 +711,16 @@
 <section id="id8">
 <h2 id="id8"><span class="section-number">4.19. </span>VDSP 退出、重启情况下的异常日志说明<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
 <p>（1）在重启或者退出流程中，可能有非预期的资源行为会导致出现异常打印，在没有影响到业务流程的情况下这种异常打印可以不用关注。</p>
+</section>
+<section id="vdsp-safety">
+<h2 id="vdsp-safety"><span class="section-number">4.20. </span>VDSP -safety编译选项使用说明<a class="headerlink" href="#vdsp-safety" title="Link to this heading">¶</a></h2>
+<p>（1）VDSP功能安全手册要求VDSP编译FuSa版本时带上-safety选项。开启-safety选项后有多项限制，详细信息请参考：XT-CLANG_SafetyManual_RJ_2025_5.pdf。</p>
+</section>
+<section id="vdsp-memcpy">
+<h2 id="vdsp-memcpy"><span class="section-number">4.21. </span>VDSP memcpy性能说明<a class="headerlink" href="#vdsp-memcpy" title="Link to this heading">¶</a></h2>
+<p>由于-safety mode不支持-LNO:simd选项，当开启-safety选项时，就不能开启-LNO:simd选项。因此关闭SIMD后，原本被SIMD优化的操作会退回原来的方式。比如影响非常明显的一个函数就是memcpy函数。simd对memcpy的影响如下：</p>
+<p>（1）优化等级为O3且开启-LNO:simd编译选项时，VDSP memcpy函数会优化成__vec_memcpy函数，其在DRAM之间搬运数据的带宽性能与__vec_memcpy一致。</p>
+<p>（2）优化等级为O3且不开启-LNO:simd编译选项时，VDSP memcpy函数在DRAM之间搬运数据的带宽性能远小于__vec_memcpy函数。用户若编译safety版本，且需要在DRAM之间搬运大量数据，则推荐使用__vec_memcpy函数。</p>
 </section>
 </section>
 

@@ -22,6 +22,22 @@
 #define ROUNDUP_VAL (32)
 
 /**
+ * The safety mode does not support the --whole-archive option.
+ * Therefore, some functions or variables need to be called to ensure that the relevant file is properly linked.
+ * Currently, only J6B is required to activate the safety mode, while J6EP does not need to do so.
+*/
+#if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
+extern struct remote_resource_table resources;
+void *force_ref_var0 = &resources;
+extern const struct xthal_MPU_entry __xt_mpu_init_table[];
+void *force_ref_var1 = (void *)&__xt_mpu_init_table;
+extern void __reset_hook(void);
+void * force_ref_fun0 = &__reset_hook;
+extern void uart_init(void);
+void * force_ref_fun1 = &uart_init;
+#endif
+
+/**
  * Purpose: Key word for different log level
  * Value: NA
  * Range: NA
@@ -87,7 +103,6 @@ static inline void vdsp_log_send_to_acore(const uint8_t *data, uint32_t num)
 	uint32_t write_index = 0, pos, free_log, ps;
 	uint32_t len, need_write;
 	uint32_t dsp_id;
-	int32_t ret;
 
 	ps = xos_disable_interrupts();
 	if (xthal_get_prid() == NUM_VDSP0) {
@@ -138,10 +153,7 @@ static inline void vdsp_log_send_to_acore(const uint8_t *data, uint32_t num)
 
 	if (mbox_log_ready()) {
 		dsp_id = xthal_get_prid();
-		ret = vdsp_vic_int_to_acore(dsp_id, IPI_REASON_LOG);
-		if(ret) {
-			printf("vdsp_vic_int_to_acore failed, ret = %d\n", ret);
-		}
+		(void)vdsp_vic_int_to_acore(dsp_id, IPI_REASON_LOG);
 	}
 }
 

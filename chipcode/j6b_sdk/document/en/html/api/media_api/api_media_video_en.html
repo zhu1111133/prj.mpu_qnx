@@ -47,7 +47,7 @@
   
   
     <title>2.1. Video Processing System</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -2704,7 +2704,7 @@ int32_t rotate);</p>
 <li><p>Failure: Returns a negative error code. Refer to <a class="reference internal" href="#vio-return"><span class="std std-ref">VIO Return Value Descriptions</span></a>.</p></li>
 </ul>
 <p>[Feature Description]</p>
-<p>Enable GDC processing (used in GDC offline mode; the corresponding GDC configuration binary must be set before running. J6E/M only supports GDC ID 0). This API is not recommended and can be replaced with hb_vio_run_gdc.</p>
+<p>Enable GDC processing (used in GDC offline mode; the corresponding GDC configuration binary must be set before running. J6B only supports GDC ID 0). This API is not recommended and can be replaced with hb_vio_run_gdc.</p>
 <p>[Sample Code] Refer to <a class="reference internal" href="#gdc-sample1-code"><span class="std std-ref">Sample Code</span></a>.</p>
 <p>The differences are as follows:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>pthread_mutex_lock<span class="o">(</span><span class="p">&amp;</span>GdcTest_lock<span class="o">)</span><span class="p">;</span>
@@ -3061,7 +3061,7 @@ int32_t rotate);</p>
 <p>[Parameter Description]</p>
 <ul class="simple">
 <li><p>[IN] uint32_t pipeline_id: Specifies the software data pipeline ID, within the range 0 to 23.</p></li>
-<li><p>[IN] uint32_t gdc_id: The ID of the corresponding GDC module, with valid values 0 or 1 (J6E/M supports only 0).</p></li>
+<li><p>[IN] uint32_t gdc_id: The ID of the corresponding GDC module, with valid values 0 (J6B supports only 0).</p></li>
 <li><p>[IN] const gdc_config_t *gdc_cfg: User-defined GDC configuration. The layout JSON file’s input and output do not require 16-bit alignment, but here the input and output widths must be aligned to 16 bits. For data structure, refer to <a class="reference internal" href="#gdc-config-t"><span class="std std-ref">gdc_config_t</span></a>.</p></li>
 <li><p>[IN] hb_vio_buffer_t *src_img_info: The buffer information that needs to be processed by the GDC. For data structure, refer to <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a>.</p></li>
 <li><p>[IN] hb_vio_buffer_t *dst_img_info: The image information after GDC processing is completed. For data structure, refer to <a class="reference internal" href="#hb-vio-buffer-t"><span class="std std-ref">hb_vio_buffer_t</span></a>.</p></li>
@@ -3073,7 +3073,7 @@ int32_t rotate);</p>
 <li><p>Failure: Returns a negative error code. Refer to <a class="reference internal" href="#vio-return"><span class="std std-ref">VIO Return Value Descriptions</span></a>.</p></li>
 </ul>
 <p>[Feature Description]</p>
-<p>Enable GDC processing (used in GDC offline mode with the configuration binary parameter input; J6E/M only supports GDC ID 0). Users need to obtain the write address src_img_info for the data to be processed through the hb_mem related interface or hb_vio_get_data corresponding to HB_VIO_GDC_FEEDBACK_SRC_DATA.  The address for the processed results, dst_img_info, should be obtained via the hb_mem related interface. The GDC processed results will be stored in dst_img_info.</p>
+<p>Enable GDC processing (used in GDC offline mode with the configuration binary parameter input; J6B only supports GDC ID 0). Users need to obtain the write address src_img_info for the data to be processed through the hb_mem related interface or hb_vio_get_data corresponding to HB_VIO_GDC_FEEDBACK_SRC_DATA.  The address for the processed results, dst_img_info, should be obtained via the hb_mem related interface. The GDC processed results will be stored in dst_img_info.</p>
 <p>[Sample Code]</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>TEST_F<span class="o">(</span>VpmGdcTest,<span class="w"> </span>gdc_process_adv_user<span class="o">)</span>
 <span class="o">{</span>
@@ -5471,7 +5471,6 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <span class="p">}</span><span class="w"> </span><span class="n">isp_context_t</span><span class="p">;</span>
 </pre></div>
 </div>
-<p>Pipes Property:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">For</span><span class="w"> </span><span class="n">more</span><span class="w"> </span><span class="n">ISP</span><span class="w"> </span><span class="n">parameters</span><span class="p">,</span><span class="w"> </span><span class="n">please</span><span class="w"> </span><span class="n">refer</span><span class="w"> </span><span class="n">to</span><span class="w"> </span><span class="n">the</span><span class="w"> </span><span class="n">externally</span><span class="w"> </span><span class="n">released</span><span class="w"> </span><span class="n">header</span><span class="w"> </span><span class="n">file</span><span class="w"> </span><span class="n">information</span><span class="p">.</span>
 </pre></div>
 </div>
@@ -6382,7 +6381,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <h2 id="vio-api-process"><span class="section-number">2.1.5. </span>VIO API Process<a class="headerlink" href="#vio-api-process" title="Link to this heading">¶</a></h2>
 <p>VPM provides channel control, information, and data retrieval for managing related hardware IPs. The final data and information are transmitted through the upper-layer image module to user’s BPU and MEDIA for further processing.</p>
 <p>he hardware IP input/output under VPM can have different working modes. Some IPs support both OTF (online) and DMA (offline) modes, some only support online mode, while others can operate in either mode. For overall data channel, refer to <a class="reference internal" href="../../j6_media_debug/vio_config/j6_media_debug_vio_config_video_scenario_overview_en.html#vio-scenario-hardware"><span class="std std-ref">Video Channel Hardware Illustration</span></a>. By selecting different module connection methods, various application scenarios can be constructed to support different input data processing.</p>
-<p>J6E/M chips have two sets of ISP-&gt;PYM, with consistent hardware attributes.</p>
+<p>J6B chips have two sets of ISP-&gt;PYM, with consistent hardware attributes.</p>
 <p>The following table shows the modes supported by each hardware IP:</p>
 <table>
 <thead>
@@ -6400,11 +6399,11 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <td><p>OTF</p></td>
 <td><p>OTF/DMA</p></td>
 </tr>
-<tr class="row-even"><td><p>ISP (0,1)</p></td>
+<tr class="row-even"><td><p>ISP (0)</p></td>
 <td><p>OTF/DMA</p></td>
 <td><p>OTF/DMA</p></td>
 </tr>
-<tr class="row-odd"><td><p>PYM (0,1)</p></td>
+<tr class="row-odd"><td><p>PYM (0)</p></td>
 <td><p>OTF/DMA</p></td>
 <td><p>DMA</p></td>
 </tr>
@@ -6459,7 +6458,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
 <li><p>sensor-&gt;cim-&gt;isp-&gt;yuv data-&gt;gdc-&gt;yuv data.</p></li>
 </ol>
 <p>The diagram is shown below:</p>
-<p><img alt="image11" src="../../_images/image1117.png"/></p>
+<p><img alt="image11" src="../../_images/image1118.png"/></p>
 </section>
 </section>
 </section>
@@ -6511,7 +6510,7 @@ free<span class="o">(</span>isp_statistics<span class="o">)</span><span class="p
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

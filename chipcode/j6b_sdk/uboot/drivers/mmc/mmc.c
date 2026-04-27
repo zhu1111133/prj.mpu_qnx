@@ -2265,7 +2265,7 @@ static int mmc_startup_v4(struct mmc *mmc)
 	memcpy(mmc->ext_csd, ext_csd, MMC_MAX_BLOCK_LEN);
 #endif
 	struct sci_boot_flags *boot_flags_p = (struct sci_boot_flags *)SCI_BOOT_FLAGS_BASE;
-	if ((boot_flags_p->boardid_adc_ch0 == 0xCC1) || (boot_flags_p->boardid_adc_ch0 == 0xCC2))
+	if (boot_flags_p->boardid_adc_ch0 == 0x48890AA8)
 	{
 		pr_debug("Force MMC version = %d\n", mmc_versions[MMC_VERSION_5_1]);
 		mmc->version = MMC_VERSION_5_1;

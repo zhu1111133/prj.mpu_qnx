@@ -1,5 +1,9 @@
+#ifdef UNIT_TEST
+#include "unit_test/phytool_ut/phytool_ut.h"
+#else
 #include "phytool.h"
 #include "nxp_tja11xx.h"
+#endif
 
 int phytool_ioctl(struct ifnet *ifp, caddr_t data)
 {

@@ -246,7 +246,7 @@ uint32_t len);
 
 - [IN] buf: Address of the data to be sent.
 
-- [IN] len: Length of data to be sent, range: 1 ~ 240.
+- [IN] len: Length of data to be sent, range: 1 - 240.
 
 ..
 
@@ -286,7 +286,7 @@ len);
 
 - [OUT] buf: Address for receiving data.
 
-- [IN] len: Length of data to receive, range: 1 ~ 240.
+- [IN] len: Length of data to receive, range: 1 - 240.
 
 ..
 
@@ -326,7 +326,7 @@ uint32_t len, uint32_t timeout);
 
 - [IN] buf: Address of the data to be sent.
 
-- [IN] len: Length of data to be sent, range: 1 ~ 240.
+- [IN] len: Length of data to be sent, range: 1 - 240.
 
 - [IN] timeout: Duration of blocking during sending.
 
@@ -424,7 +424,7 @@ len, uint32_t timeout);
 
 - [OUT] buf: Address for receiving data.
 
-- [IN] len: Length of data to receive, range: 1 ~ 240.
+- [IN] len: Length of data to receive, range: 1 - 240.
 
 - [IN] timeout: Duration of blocking during receiving.
 
@@ -638,7 +638,7 @@ int32_t len);
 
 - [IN] buf: Address of the data to be sent.
 
-- [IN] len: Length of data to be sent, range: 1 ~ 240.
+- [IN] len: Length of data to be sent, range: 1 - 240.
 
 ..
 
@@ -680,7 +680,7 @@ len);
 
 - [OUT] buf: Address for receiving data.
 
-- [IN] len: Length of data to receive, range: 1 ~ 240.
+- [IN] len: Length of data to receive, range: 1 - 240.
 
 ..
 
@@ -711,7 +711,7 @@ int32_t len, int32_t timeout);
 
 - [IN] buf: Address of the data to be sent.
 
-- [IN] len: Length of data to be sent, range: 1 ~ 240.
+- [IN] len: Length of data to be sent, range: 1 - 240.
 
 - [IN] timeout: Duration of blocking during sending.
 
@@ -816,7 +816,7 @@ len, int32_t timeout);
 
 - [OUT] buf: Address for receiving data.
 
-- [IN] len: Length of data to receive, range: 1 ~ 240.
+- [IN] len: Length of data to receive, range: 1 - 240.
 
 - [IN] timeout: Duration of blocking during receiving.
 
@@ -1018,7 +1018,7 @@ Initialize the IPCFHAL.
 		if (ret < 0) {
 			return ret;
 		}
-		ret = hb_ipcfhal_config(&channel));
+		ret = hb_ipcfhal_config(&channel);
 		if (ret < 0) {
 			(void)hb_ipcfhal_deinit(&channel);
 			(void)hb_ipcfhal_trans_err(ret, &p);
@@ -1347,7 +1347,7 @@ Initialize the IPCF HorizonHal.
 		if (ret < 0) {
 			return ret;
 		}
-		ret = HorizonHal_IPCF_Config(&channel));
+		ret = HorizonHal_IPCF_Config(&channel);
 		if (ret < 0) {
 			(void)HorizonHal_IPCF_Deinit(&channel);
 			return ret;
@@ -1779,7 +1779,7 @@ uint32_t align, void \*\* vaddr);
 
 - [IN] heap_id: Valid heap index, options: 0, 1.
 
-- [IN] reg_size: Size in bytes to allocate.
+- [IN] req_size: Size in bytes to allocate.
 
 - [IN] align: Alignment size for heap space.
 
@@ -3564,6 +3564,234 @@ recv msg reply from VDSP core
 [Sample Code]
 
 Refer to :ref:`hb_vdsp_start_with_msg_mode <hb_vdsp_start_with_msg_mode>`
+
+
+
+
+VDSP STL Interface
+----------------------------------------------------
+
+VDSP STL - Header File and Library
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- On VDSP side:
+
+  Header File: hb_vdsp_stl.h
+
+  Library: None
+
+.. _vdsp_stl_api_return:
+
+
+VDSP STL - API Return Values
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- None
+
+
+VDSP STL - API
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+hb_vdsp_stl_idma_check
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+[Function Declaration]
+
+void hb_vdsp_stl_idma_check(stl_dram_layout_t \*stl_dram0_p, stl_dram_layout_t \*stl_dram1_p);
+
+[Parameter Description]
+
+- [IN] stl_dram0_p: A pointer variable pointing to the dram0 address space.
+
+- [IN] stl_dram1_p: A pointer variable pointing to the dram1 address space.
+
+..
+
+[Return Value]
+
+- None
+
+..
+
+[Feature Description]
+
+Perform the VDSP iDMA self-check. If the self-check is successful, there will be no output. If the self-check fails, an error log will be generated and reported to FuSa.
+
+
+
+[Sample Code]
+
+Sample 1: Perform iDMA self-check after the iDMA task is completed.
+
+.. code:: c
+
+    #include <string.h>
+    #include <math.h>
+    #include <stdlib.h>
+    #include <xtensa/xtutil.h>
+    #include <xtensa/hal.h>
+    #include <xtensa/xtruntime.h>
+    #include <xtensa/idma.h>
+
+    #include "hb_vdsp_stl.h"
+
+    #define IMAGE_CHUNK_SIZE        (200U)
+    #define IMAGE_TEST_SIZE         (100U)
+    #define IDMA_XFER_SIZE          (IMAGE_CHUNK_SIZE)
+
+    IDMA_BUFFER_DEFINE(g_idma_1d_task, IDMA_1D_DESC, 1);
+    IDMA_BUFFER_DEFINE(g_idma_1d_buf, 1, IDMA_1D_DESC);
+
+    static int8_t _lmem1[IDMA_XFER_SIZE];
+    static int8_t IDMA_DRAM _lbuf1[IDMA_XFER_SIZE];
+
+    static stl_dram_layout_t test_stl_dram0 __attribute__((section(".dram0.data"))) = {0};
+    static stl_dram_layout_t test_stl_dram1 __attribute__((section(".dram1.data"))) = {0};
+
+    static void idma_cb_func (void* data)
+    {
+            printf("CALLBACK: Copy request for task @ %p is done. Outstanding: %d\n",
+                data, idma_task_status((idma_buffer_t*)data));
+    }
+
+    int32_t hb_idma_task_mode_add_then_sched_test()
+    {
+            int32_t i;
+            idma_status_t ret;
+            uint32_t test_cnt = 1000;
+
+            while(test_cnt--) {
+                    idma_init(0, MAX_BLOCK_2, 16, TICK_CYCLES_2, 0, NULL);
+
+                    idma_init_task(g_idma_1d_task, IDMA_1D_DESC, 1, idma_cb_func, g_idma_1d_task);
+                    idma_add_desc(g_idma_1d_task, _lbuf1, _lmem1, IMAGE_TEST_SIZE, 0);
+                    idma_schedule_task(g_idma_1d_task);
+
+                    while (idma_task_status(g_idma_1d_task) > 0) {
+                            idma_process_tasks();
+                    }
+
+                    idma_stop();
+
+                    // run idma check
+                    hb_vdsp_stl_idma_check(&test_stl_dram0, &test_stl_dram1);
+
+                    xos_thread_sleep_msec(10);
+            }
+
+            return 0;
+    }
+
+
+Sample 2: The iDMA task and iDMA self-check use status flags to control the execution.
+
+.. code:: c
+
+    #include <string.h>
+    #include <math.h>
+    #include <stdlib.h>
+    #include <xtensa/xtutil.h>
+    #include <xtensa/hal.h>
+    #include <xtensa/xtruntime.h>
+    #include <xtensa/idma.h>
+
+    #include "hb_vdsp_stl.h"
+
+    #define IMAGE_CHUNK_SIZE        (200U)
+    #define IMAGE_TEST_SIZE         (100U)
+    #define IDMA_XFER_SIZE          (IMAGE_CHUNK_SIZE)
+
+    IDMA_BUFFER_DEFINE(g_idma_1d_task, IDMA_1D_DESC, 1);
+    IDMA_BUFFER_DEFINE(g_idma_1d_buf, 1, IDMA_1D_DESC);
+
+    static int8_t _lmem1[IDMA_XFER_SIZE];
+    static int8_t IDMA_DRAM _lbuf1[IDMA_XFER_SIZE];
+
+    uint32_t g_idma_run_flag = 0;
+    static stl_dram_layout_t test_stl_dram0 __attribute__((section(".dram0.data"))) = {0};
+    static stl_dram_layout_t test_stl_dram1 __attribute__((section(".dram1.data"))) = {0};
+
+    void idma_check_thread(void)
+    {
+            while (hb_is_thread_stop() != 1) {
+                    if (g_idma_run_flag == 0) { //IDMA idle
+                            g_idma_run_flag = 1;
+                            hb_vdsp_stl_idma_check(&test_stl_dram0, &test_stl_dram1);
+                            g_idma_run_flag = 0;
+                            xos_thread_sleep_msec(133);
+                    } else {
+                            xos_thread_sleep_msec(10);
+                    }
+            }
+    }
+
+    static void idma_cb_func (void* data)
+    {
+            printf("CALLBACK: Copy request for task @ %p is done. Outstanding: %d\n",
+                data, idma_task_status((idma_buffer_t*)data));
+    }
+
+    int32_t hb_idma_task_mode_add_then_sched_test()
+    {
+            int32_t i;
+            idma_status_t ret;
+            uint32_t test_cnt = 1000;
+
+            while(test_cnt--) {
+                    if (g_idma_run_flag != 0) {
+                            continue;
+                    }
+                    g_idma_run_flag = 1; //Take up IDMA
+
+                    idma_init(0, MAX_BLOCK_2, 16, TICK_CYCLES_2, 0, NULL);
+
+                    idma_init_task(g_idma_1d_task, IDMA_1D_DESC, 1, idma_cb_func, g_idma_1d_task);
+                    idma_add_desc(g_idma_1d_task, _lbuf1, _lmem1, IMAGE_TEST_SIZE, 0);
+                    idma_schedule_task(g_idma_1d_task);
+
+                    while (idma_task_status(g_idma_1d_task) > 0) {
+                            idma_process_tasks();
+                    }
+
+                    idma_stop();
+
+                    g_idma_run_flag = 0; //Free IDMA
+
+                    xos_thread_sleep_msec(10);
+            }
+
+            return 0;
+    }
+
+[Explanation]
+
+
+(1) This interface can only be called when the iDMA status is IDLE or DONE.
+
+(2) The iDMA status can be obtained through the idma_get_state function provided by the vendor.
+
+(3) When this interface performs iDMA self-check, it will reinitialize iDMA and overwrite the initialization parameters configured by the user. Therefore, the user needs to manually initialize iDMA after the self-check. The iDMA initialization interface takes approximately 2 microseconds and has a relatively small impact on performance.
+
+(4) This interface does not support concurrent multi-thread usage.
+
+(5) This interface is called after VDSP is started. It cannot be called before or during VDSP starts, nor can it be called during or after VDSP stops.
+
+(6) This interface does not return a value. When the iDMA self-check fails, an error log will be printed and reported to FuSa.
+
+(7) If the self-check fails, the event id reported to FuSa is 41, and the first data of the payload is one of 126-129.
+
+(8) The first input parameter stl_dram0_p must be within the address range [0x23000000, 0x23080000 - sizeof(stl_dram_layout_t)] of dram0, and the second input parameter stl_dram1_p must be within the address range [0x23080000, 0x23100000 - sizeof(stl_dram_layout_t)] of dram1. If an abnormal address is passed, the function will print an error log and exit.
+
+(9) If either of the two input parameters is NULL, the function will print an error log and exit.
+
+(10) This interface recommends that users call it at a 133ms interval.
+
+(11) This interface does not check the timing of the call interval. The customer needs to ensure it according to their FTTI.
+
+(12) If the customer does not use this interface, they need to ensure the functional safety of the iDMA function themselves, such as adding CRC to the data transfer.
+
+
+
 
 Note
 --------------------------

@@ -47,7 +47,7 @@
   
   
     <title>18.1. J6X MCU Board ID Modification and Adaptation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -543,7 +543,7 @@
 <span class="w">        </span><span class="n">Sys_Lld_SetBits32</span><span class="p">(</span><span class="mh">0x20450004U</span><span class="p">,</span><span class="w"> </span><span class="n">BIT_10</span><span class="p">);</span><span class="w"> </span><span class="c1">//Set gpio Dir out</span>
 <span class="k">case</span><span class="w"> </span><span class="mh">0x4U</span><span class="p">:</span>
 <span class="w">    </span><span class="cm">/*MAIN_PWR_EN_M*/</span>
-<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">Sys_J6B_GetBoardVersion_Private</span><span class="p">(</span><span class="o">&amp;</span><span class="n">verison</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">E_OK</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">verison</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">EVMV2P0FLAG</span><span class="p">))</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">((</span><span class="n">Sys_J6B_GetBoardVersion_Private</span><span class="p">(</span><span class="o">&amp;</span><span class="n">version</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">E_OK</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span><span class="n">version</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">EVMV2P0FLAG</span><span class="p">))</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="n">Sys_Lld_SetBits32</span><span class="p">(</span><span class="mh">0x204800CCU</span><span class="p">,</span><span class="w"> </span><span class="n">BIT_0</span><span class="p">);</span><span class="w">  </span><span class="c1">//set pin mux to GPIO</span>
 <span class="w">        </span><span class="n">Sys_Lld_SetBits32</span><span class="p">(</span><span class="mh">0x204800CCU</span><span class="p">,</span><span class="w"> </span><span class="n">BIT_1</span><span class="p">);</span>
@@ -721,7 +721,7 @@
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

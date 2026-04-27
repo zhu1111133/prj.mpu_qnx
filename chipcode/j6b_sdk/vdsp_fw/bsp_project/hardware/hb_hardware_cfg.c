@@ -167,8 +167,6 @@ static int32_t mbox_send_notify_boot(uint32_t reason)
 	}
 	ret = hb_mbox_flush(MBOX_BOOT_IPCM, MBOX_BOOT_CHAN, MBOX_BOOT_TIMEOUT);
 	if (ret < 0) {
-		printf("%s[%d]:hb_mbox_flush failed: %d\n",
-						__func__, __LINE__, ret);
 		(void)xos_mutex_unlock(&g_mbox_boot_lock);
 		return ret;
 	}
@@ -268,8 +266,6 @@ static int32_t mbox_send_notify_log(uint32_t reason)
 	}
 	ret = hb_mbox_flush(MBOX_LOG_IPCM, MBOX_LOG_CHAN, MBOX_LOG_TIMEOUT);
 	if (ret < 0) {
-		printf("%s[%d]:hb_mbox_flush failed: %d\n",
-						__func__, __LINE__, ret);
 		(void)xos_mutex_unlock(&g_mbox_log_lock);
 		return ret;
 	}
@@ -518,7 +514,7 @@ else
 #if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
 void NMI_Handler()
 {
-	DSP_UART_OUT("NMI_Handler WWDT_READ_COUNTDOWN=0x%x\n", WWDT_READ_COUNTDOWN());
+	DSP_UART_OUT("NMI_Handler WWDT_READ_COUNTDOWN=0x%x WWDT_READ_STATUS=0x%x\n", WWDT_READ_COUNTDOWN(), WWDT_READ_STATUS());
 	hb_vdsp_reginter_handler0((void*)CPU_TRIG_VDSP_INTERRUPT0);
 }
 #endif

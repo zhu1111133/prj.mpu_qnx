@@ -11,7 +11,12 @@ INCS += -I$(TOP_PATH)/bsp_project/rpmsg/include
 INCS += -I$(TOP_PATH)/bsp_project/driver/watchdog
 INCS += -I$(TOP_PATH)/bsp_project/driver/uart
 INCS += -I$(TOP_PATH)/bsp_project/driver/timesync
+
+ifeq ("$(HR_TARGET_PROJECT)","j6b")
+LDFLAGS += -l$(BNAME)
+else
 LDFLAGS += -Wl,--whole-archive -l$(BNAME) -Wl,--no-whole-archive
+endif
 
 ifeq ("$(VDSP_TARGET_TEST_CASE)","yes")
 VDSP_TC_PATH ?= $(TOP_PATH)/test

@@ -1395,7 +1395,6 @@ int32_t idu_open(struct vio_video_ctx *vctx, uint32_t rst_en)
 	vctx->state = BIT((int32_t)VIO_VIDEO_OPEN);
 	//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_04
 	idu = (struct hobot_idu_dev *)vctx->device;
-	idu->subnode.mode = 0;
 #if defined (__linux__)
 	ret = mutex_lock_interruptible(&idu->mlock);
 	if (ret < 0) {
@@ -1445,6 +1444,7 @@ int32_t idu_open(struct vio_video_ctx *vctx, uint32_t rst_en)
 			return -EBUSY;
 		}
 #endif
+		idu->subnode.mode = 0;
 		osal_enable_irq((uint32_t)idu->irq);
 		osal_sema_init(&idu->hw_resource, 1);
 		osal_sema_init(&idu->done_resource, 0);

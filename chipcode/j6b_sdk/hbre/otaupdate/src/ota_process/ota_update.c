@@ -2407,8 +2407,8 @@ int32_t ota_verify_app_image(void)
 //coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_03
 static int32_t parse_version_info(const char* version_str, char *verbuf) {
 	int ret = -1;
-	// regex：str + space + str + space + yyyymmdd-hhmmss + space + anything (reserved for further additions)
-    const char* pattern = "^[^ ]+ [^ ]+ ([0-9]{8}-[0-9]{6})( .*)?$";
+	// regex：str + space + str + space + yyyymmdd-hhmmss
+	const char* pattern = "^[^ ]+ [^ ]+ ([0-9]{8}-[0-9]{6})$";
 	regex_t regex;
 	regmatch_t matches[2];  // matches[0]: whole match, matches[1]: captured group
 
@@ -2450,7 +2450,7 @@ static int32_t parse_version_info(const char* version_str, char *verbuf) {
 			OTA_LOGINFO("Extracted version date: %s\n", verbuf);
 		}
 	} else {
-		OTA_LOGINFO("No match found. Expected format: <field1> <field2> yyyymmdd-hhmmss <field3> <field4> ... (e.g., a b 20240315-102345 c d ...)\n");
+		OTA_LOGINFO("No match found. Expected format: <field1> <field2> yymmdd-hhmmss (e.g., a b 20240315-102345)\n");
 		ret = -2;  // No match
 	}
 

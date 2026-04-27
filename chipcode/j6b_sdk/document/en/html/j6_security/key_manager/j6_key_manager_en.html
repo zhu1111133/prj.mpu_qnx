@@ -47,7 +47,7 @@
   
   
     <title>12.1. Overall Introduction</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -763,21 +763,21 @@
 <tr class="row-even"><td><p>eFuse</p></td>
 <td><p>eFuse</p></td>
 <td><p>eFuse</p></td>
-<td><p>Key storage path: eFuseFile</p></td>
+<td><p>Key storage path: {eFuseFile}</p></td>
 <td><p>Replace the key content specified in efuse_keyregion.json</p></td>
 <td><p>Upgraded by provision_tool, only once</p></td>
 </tr>
-<tr class="row-odd"><td><p>keyimage</p></td>
+<tr class="row-odd"><td><p>KeyImage</p></td>
 <td><p>flash</p></td>
-<td><p>keyimage partition</p></td>
-<td><p>KimgDir/key_image.json</p></td>
+<td><p>KeyImage partition</p></td>
+<td><p>{KimgDir}/key_image.json</p></td>
 <td><p>Replace the key file specified in key_image.json</p></td>
 <td><p>OTA upgrade, unlimited times</p></td>
 </tr>
 <tr class="row-even"><td><p>flash_key</p></td>
 <td><p>flash</p></td>
 <td><p>fpt partition</p></td>
-<td><p>BdDir/ota/ota_p256_public.pem</p></td>
+<td><p>{BdDir}/ota/ota_p256_public.pem</p></td>
 <td><p>Replace ota_p256_public.pem</p></td>
 <td><p>fastboot upgrade, unlimited times</p></td>
 </tr>
@@ -791,7 +791,7 @@
 <tr class="row-even"><td><p>build system</p></td>
 <td><p>NA</p></td>
 <td><p>NA</p></td>
-<td><p>BdDir/</p></td>
+<td><p>{BdDir}/</p></td>
 <td><p>Replace the key files under the keys/ directory</p></td>
 <td><p>NA</p></td>
 </tr>
@@ -806,9 +806,9 @@
 </table>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1"># eFuse key storage path: eFuseFile</span>
 <span class="nv">eFuseFile</span><span class="o">={</span>sdk_dir<span class="o">}</span>/device/horizon/j6/secure_keys_files/efuse/efuse_keyregion.json
-<span class="c1"># keyimage code storage path: KimgDir</span>
+<span class="c1"># KeyImage code storage path: KimgDir</span>
 <span class="nv">KimgDir</span><span class="o">={</span>sdk_dir<span class="o">}</span>/build_tools/hobot_tools/keyimage_tools/
-<span class="c1"># keyimage key storage path: KmDir</span>
+<span class="c1"># KeyImage key storage path: KmDir</span>
 <span class="nv">KmDir</span><span class="o">={</span>sdk_dir<span class="o">}</span>/device/horizon/j6/secure_keys_files/keyimage/
 <span class="c1"># build system key storage path: BdDir</span>
 <span class="nv">BdDir</span><span class="o">={</span>sdk_dir<span class="o">}</span>/device/horizon/j6/secure_keys_files/
@@ -823,13 +823,13 @@
 <h1 id="all-key-list"><span class="section-number">12.2. </span>All Key List<a class="headerlink" href="#all-key-list" title="Link to this heading">¶</a></h1>
 <section id="common-key-list">
 <h2 id="common-key-list"><span class="section-number">12.2.1. </span>Common Key List<a class="headerlink" href="#common-key-list" title="Link to this heading">¶</a></h2>
-<p>The same symmetric key may correspond to different usage scenarios and therefore belong to different key categories. For example, some keys are both build-system keys (used to encrypt images) and keyimage keys (used to decrypt images during secure boot). For asymmetric key pairs, the public and private keys may also correspond to different usage scenarios and thus belong to different key categories. For instance, the private key is a build-system key used to sign images, while the public key is a keyimage key used to verify images during secure boot.</p>
+<p>The same symmetric key may correspond to different usage scenarios and therefore belong to different key categories. For example, some keys are both build-system keys (used to encrypt images) and KeyImage keys (used to decrypt images during secure boot). For asymmetric key pairs, the public and private keys may also correspond to different usage scenarios and thus belong to different key categories. For instance, the private key is a build-system key used to sign images, while the public key is a KeyImage key used to verify images during secure boot.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Cases<span class="w"> </span>where<span class="w"> </span>the<span class="w"> </span>same<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>or<span class="w"> </span>key<span class="w"> </span>pair<span class="o">)</span><span class="w"> </span>belongs<span class="w"> </span>to<span class="w"> </span>different<span class="w"> </span>categories:
-<span class="m">2</span>.aes128.repeat:<span class="w"> </span>both<span class="w"> </span>an<span class="w"> </span>eFuse<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>decrypt<span class="w"> </span>keyimage<span class="w"> </span>during<span class="w"> </span>OTA<span class="o">)</span><span class="w"> </span>and<span class="w"> </span>a<span class="w"> </span>build-system<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>encrypt<span class="w"> </span>keyimage<span class="o">)</span>.
-<span class="m">1</span>.eccp256:<span class="w"> </span>both<span class="w"> </span>a<span class="w"> </span>keyimage<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>verify<span class="w"> </span>the<span class="w"> </span>autosar/SPL<span class="w"> </span>image<span class="w"> </span>during<span class="w"> </span>secure<span class="w"> </span>boot<span class="o">)</span><span class="w"> </span>and<span class="w"> </span>a<span class="w"> </span>build-system<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>sign<span class="w"> </span>autosar/SPL<span class="o">)</span>.
-<span class="m">1</span>.rsa2048:<span class="w"> </span>both<span class="w"> </span>a<span class="w"> </span>keyimage<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>verify<span class="w"> </span>the<span class="w"> </span>TA<span class="w"> </span>file<span class="w"> </span>when<span class="w"> </span>loading<span class="w"> </span>TA<span class="o">)</span><span class="w"> </span>and<span class="w"> </span>a<span class="w"> </span>code<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>sign<span class="w"> </span>TA<span class="o">)</span>.
-<span class="m">2</span>.aes256.repeat:<span class="w"> </span>both<span class="w"> </span>a<span class="w"> </span>keyimage<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>decrypt<span class="w"> </span>the<span class="w"> </span>TA<span class="w"> </span>file<span class="w"> </span>when<span class="w"> </span>loading<span class="w"> </span>TA<span class="o">)</span><span class="w"> </span>and<span class="w"> </span>a<span class="w"> </span>code<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>encrypt<span class="w"> </span>TA<span class="o">)</span>.
-<span class="m">3</span>.aes256.repeat:<span class="w"> </span>both<span class="w"> </span>a<span class="w"> </span>keyimage<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>decrypt<span class="w"> </span>efuse_map.bin<span class="w"> </span>during<span class="w"> </span>provision<span class="o">)</span><span class="w"> </span>and<span class="w"> </span>a<span class="w"> </span>code<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>encrypt<span class="w"> </span>efuse_map.bin<span class="o">)</span>.
+<span class="m">2</span>.aes128.repeat:<span class="w"> </span>both<span class="w"> </span>an<span class="w"> </span>eFuse<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>decrypt<span class="w"> </span>KeyImage<span class="w"> </span>during<span class="w"> </span>OTA<span class="o">)</span><span class="w"> </span>and<span class="w"> </span>a<span class="w"> </span>build-system<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>encrypt<span class="w"> </span>KeyImage<span class="o">)</span>.
+<span class="m">1</span>.eccp256:<span class="w"> </span>both<span class="w"> </span>a<span class="w"> </span>KeyImage<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>verify<span class="w"> </span>the<span class="w"> </span>autosar/SPL<span class="w"> </span>image<span class="w"> </span>during<span class="w"> </span>secure<span class="w"> </span>boot<span class="o">)</span><span class="w"> </span>and<span class="w"> </span>a<span class="w"> </span>build-system<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>sign<span class="w"> </span>autosar/SPL<span class="o">)</span>.
+<span class="m">1</span>.rsa2048:<span class="w"> </span>both<span class="w"> </span>a<span class="w"> </span>KeyImage<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>verify<span class="w"> </span>the<span class="w"> </span>TA<span class="w"> </span>file<span class="w"> </span>when<span class="w"> </span>loading<span class="w"> </span>TA<span class="o">)</span><span class="w"> </span>and<span class="w"> </span>a<span class="w"> </span>code<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>sign<span class="w"> </span>TA<span class="o">)</span>.
+<span class="m">2</span>.aes256.repeat:<span class="w"> </span>both<span class="w"> </span>a<span class="w"> </span>KeyImage<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>decrypt<span class="w"> </span>the<span class="w"> </span>TA<span class="w"> </span>file<span class="w"> </span>when<span class="w"> </span>loading<span class="w"> </span>TA<span class="o">)</span><span class="w"> </span>and<span class="w"> </span>a<span class="w"> </span>code<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>encrypt<span class="w"> </span>TA<span class="o">)</span>.
+<span class="m">3</span>.aes256.repeat:<span class="w"> </span>both<span class="w"> </span>a<span class="w"> </span>KeyImage<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>decrypt<span class="w"> </span>efuse_map.bin<span class="w"> </span>during<span class="w"> </span>provision<span class="o">)</span><span class="w"> </span>and<span class="w"> </span>a<span class="w"> </span>code<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>encrypt<span class="w"> </span>efuse_map.bin<span class="o">)</span>.
 <span class="m">1</span>.rsa4096:<span class="w"> </span>both<span class="w"> </span>a<span class="w"> </span>code<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>by<span class="w"> </span>SPL<span class="w"> </span>to<span class="w"> </span>verify<span class="w"> </span>the<span class="w"> </span>next-level<span class="w"> </span>image<span class="o">)</span><span class="w"> </span>and<span class="w"> </span>a<span class="w"> </span>build-system<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>sign<span class="w"> </span>U-Boot,<span class="w"> </span>OP-TEE,<span class="w"> </span>etc.<span class="o">)</span>.
 <span class="m">2</span>.eccp256:<span class="w"> </span>both<span class="w"> </span>a<span class="w"> </span>flash<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>verify<span class="w"> </span>the<span class="w"> </span>software<span class="w"> </span>package<span class="w"> </span>during<span class="w"> </span>OTA<span class="o">)</span><span class="w"> </span>and<span class="w"> </span>a<span class="w"> </span>build-system<span class="w"> </span>key<span class="w"> </span><span class="o">(</span>used<span class="w"> </span>to<span class="w"> </span>sign<span class="w"> </span>the<span class="w"> </span>OTA<span class="w"> </span>package<span class="o">)</span>.
 </pre></div>
@@ -858,7 +858,7 @@
 <tr class="row-even"><td><p>1</p></td>
 <td><p>1.aes128: the 1st AES128 key, part of HUK (128 bit), stored uniquely in the build system</p></td>
 <td><p>eFuse</p></td>
-<td><p>eFuseFile</p></td>
+<td><p>{eFuseFile}</p></td>
 <td><p>HSM boot: derive huk2/huk3 based on HUK</p></td>
 <td><p>Replace with provision tool</p></td>
 <td><p>NA</p></td>
@@ -866,74 +866,74 @@
 <tr class="row-odd"><td><p>2</p></td>
 <td><p>2.aes128.repeat: the 2nd AES128 key, part of KTK (128 bit), duplicated in different build-system locations</p></td>
 <td><p>eFuse</p></td>
-<td><p>eFuseFile</p></td>
+<td><p>{eFuseFile}</p></td>
 <td><p>OTA: decrypt Keyimage</p></td>
 <td><p>Replace with provision tool</p></td>
-<td><p>BdDir/keyimage/header_keyimage_aes128_ohp.key</p></td>
+<td><p>{BdDir}/keyimage/header_keyimage_aes128_ohp.key</p></td>
 </tr>
 <tr class="row-even"><td><p>3</p></td>
 <td><p>3.aes128: the 3rd AES128 key, secure_csight_auth_passwd (128 bit), stored uniquely in the build system</p></td>
 <td><p>eFuse</p></td>
-<td><p>eFuseFile</p></td>
+<td><p>{eFuseFile}</p></td>
 <td><p>Secure debug: authenticate debug permission</p></td>
 <td><p>Replace with provision tool</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-odd"><td><p>4</p></td>
 <td><p>1.ecc.x509: the 1st ECC X.509 certificate</p></td>
-<td><p>keyimage</p></td>
-<td><p>KmDir/ca/CERT_EC_P256_ROOT_for_host.der</p></td>
+<td><p>KeyImage</p></td>
+<td><p>{KmDir}/ca/CERT_EC_P256_ROOT_for_host.der</p></td>
 <td><p>Secure debug: authenticate debug permission</p></td>
 <td><p>Replace target key file</p></td>
 <td><p>Customer server</p></td>
 </tr>
 <tr class="row-even"><td><p>5</p></td>
 <td><p>1.eccp256.pub: the 1st ECC-P256 public key</p></td>
-<td><p>keyimage</p></td>
-<td><p>KmDir/ecc/EC_P256_for_host_secureboot_verity_pub.pem</p></td>
+<td><p>KeyImage</p></td>
+<td><p>{KmDir}/ecc/EC_P256_for_host_secureboot_verity_pub.pem</p></td>
 <td><p>Secure boot: SBL verifies next-level image</p></td>
 <td><p>Replace target private-key file</p></td>
-<td><p>BdDir/ia_p256_private.pem</p></td>
+<td><p>{BdDir}/ia_p256_private.pem</p></td>
 </tr>
 <tr class="row-odd"><td><p>6</p></td>
 <td><p>2.eccp256.na: the 3rd ECC-P256 key</p></td>
-<td><p>keyimage</p></td>
-<td><p>KmDir/ecc/EC_P256_for_hsm_keyimage_verity_pub.pem</p></td>
+<td><p>KeyImage</p></td>
+<td><p>{KmDir}/ecc/EC_P256_for_hsm_keyimage_verity_pub.pem</p></td>
 <td><p>NA: not used, can be deleted</p></td>
 <td><p>NA</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-even"><td><p>7</p></td>
 <td><p>1.rsa2048.pub: the 1st RSA-2048 public key, private key also stored in OP-TEE code</p></td>
-<td><p>keyimage</p></td>
-<td><p>KmDir/rsa/RSA_2048_pub_for_ta_verify.pem</p></td>
+<td><p>KeyImage</p></td>
+<td><p>{KmDir}/rsa/RSA_2048_pub_for_ta_verify.pem</p></td>
 <td><p>Load TA: verify TA</p></td>
 <td><p>Replace target private-key file</p></td>
 <td><p>optee/keys/default_ta.pem</p></td>
 </tr>
 <tr class="row-odd"><td><p>8</p></td>
 <td><p>2.aes256.repeat: the 2nd AES256 key, duplicated in different build-system locations</p></td>
-<td><p>keyimage</p></td>
-<td><p>KmDir/sym/AES_256_for_loadta_in_keyimage.txt</p></td>
+<td><p>KeyImage</p></td>
+<td><p>{KmDir}/sym/AES_256_for_loadta_in_keyimage.txt</p></td>
 <td><p>Load TA: decrypt TA</p></td>
 <td><p>Replace target key file</p></td>
 <td><p>optee/ta/arch/arm/link.mk</p></td>
 </tr>
 <tr class="row-even"><td><p>9</p></td>
 <td><p>3.aes256.repeat: the 3rd AES256 key, duplicated in different build-system locations</p></td>
-<td><p>keyimage</p></td>
-<td><p>KmDir/sym/AES_256_for_efusemap_in_keyimage.txt</p></td>
+<td><p>KeyImage</p></td>
+<td><p>{KmDir}/sym/AES_256_for_efusemap_in_keyimage.txt</p></td>
 <td><p>Provision: decrypt efuse_map.bin</p></td>
 <td><p>Replace target key file</p></td>
-<td><p>eFuseMapDir/efusemap_pack.py</p></td>
+<td><p>{eFuseMapDir}/efusemap_pack.py</p></td>
 </tr>
 <tr class="row-odd"><td><p>10</p></td>
 <td><p>3.aes256.repeat: the 3rd AES256 key, duplicated in different build-system locations</p></td>
 <td><p>code key</p></td>
-<td><p>eFuseMapDir/efusemap_pack.py</p></td>
+<td><p>{eFuseMapDir}/efusemap_pack.py</p></td>
 <td><p>build: encrypt efuse_map.bin</p></td>
 <td><p>Replace target key</p></td>
-<td><p>KmDir/sym/AES_256_for_efusemap_in_keyimage.txt</p></td>
+<td><p>{KmDir}/sym/AES_256_for_efusemap_in_keyimage.txt</p></td>
 </tr>
 <tr class="row-even"><td><p>11</p></td>
 <td><p>2.aes256.repeat: the 2nd AES256 key, duplicated in different build-system locations</p></td>
@@ -941,15 +941,15 @@
 <td><p>optee/ta/arch/arm/link.mk</p></td>
 <td><p>Load TA: encrypt TA</p></td>
 <td><p>Replace target key</p></td>
-<td><p>KmDir/sym/AES_256_for_loadta_in_keyimage.txt</p></td>
+<td><p>{KmDir}/sym/AES_256_for_loadta_in_keyimage.txt</p></td>
 </tr>
 <tr class="row-odd"><td><p>12</p></td>
 <td><p>1.rsa2048.priv: the 1st RSA-2048 private key, also stored in the build system</p></td>
 <td><p>code key</p></td>
-<td><p>BdDir/optee/default_ta.pem</p></td>
+<td><p>{BdDir}/optee/default_ta.pem</p></td>
 <td><p>Load TA: sign TA</p></td>
 <td><p>Replace target key</p></td>
-<td><p>KmDir/rsa/RSA_2048_pub_for_ta_verify.pem</p></td>
+<td><p>{KmDir}/rsa/RSA_2048_pub_for_ta_verify.pem</p></td>
 </tr>
 <tr class="row-even"><td><p>13</p></td>
 <td><p>1.rsa4096.pub: the 1st RSA-4096 public key, private key stored elsewhere in build system</p></td>
@@ -957,44 +957,44 @@
 <td><p>uboot/common/spl/hb_sec_boot.c</p></td>
 <td><p>Secure boot: SPL verifies next-level image signature</p></td>
 <td><p>Replace target key</p></td>
-<td><p>BdDir/spl_rsa_common_img_priv.pem</p></td>
+<td><p>{BdDir}/spl_rsa_common_img_priv.pem</p></td>
 </tr>
 <tr class="row-odd"><td><p>14</p></td>
 <td><p>2.aes128.repeat: the 2nd AES128 key, duplicated in different build-system locations</p></td>
 <td><p>build system</p></td>
-<td><p>BdDir/keyimage/header_keyimage_aes128_ohp.key</p></td>
-<td><p>Encrypt keyimage in OTA package (lc&gt;=ohp)</p></td>
+<td><p>{BdDir}/keyimage/header_keyimage_aes128_ohp.key</p></td>
+<td><p>Encrypt KeyImage in OTA package (lc&gt;=ohp)</p></td>
 <td><p>NA (cannot replace)</p></td>
-<td><p>eFuseFile</p></td>
+<td><p>{eFuseFile}</p></td>
 </tr>
 <tr class="row-even"><td><p>15</p></td>
 <td><p>4.aes128.0: the 4th AES128 all-zero key</p></td>
 <td><p>build system</p></td>
-<td><p>BdDir/keyimage/header_keyimage_aes128.key</p></td>
-<td><p>build: encrypt keyimage in OTA package (lc&lt;ohp) (all-zero)</p></td>
+<td><p>{BdDir}/keyimage/header_keyimage_aes128.key</p></td>
+<td><p>build: encrypt KeyImage in OTA package (lc&lt;ohp) (all-zero)</p></td>
 <td><p>NA (cannot replace)</p></td>
 <td><p>NA</p></td>
 </tr>
 <tr class="row-odd"><td><p>16</p></td>
 <td><p>5.aes128.0: the 5th AES128 all-zero key</p></td>
 <td><p>build system</p></td>
-<td><p>BdDir/keyimage/header_keyimage_r_aes128.key</p></td>
-<td><p>build: encrypt keyimage in recovery software (all-zero)</p></td>
-<td><p>Replace target key file</p></td>
-<td><p>Keys in recovery keyimage must differ from main/backup partitions to avoid key leakage</p></td>
+<td><p>{BdDir}/keyimage/header_keyimage_r_aes128.key</p></td>
+<td><p>build: encrypt KeyImage in recovery software (all-zero)</p></td>
+<td><p>NA (cannot replace)</p></td>
+<td><p>NA</p></td>
 </tr>
 <tr class="row-even"><td><p>17</p></td>
 <td><p>1.eccp256.priv: the 1st ECC-P256 private key</p></td>
 <td><p>build system</p></td>
-<td><p>BdDir/ia_p256_private.pem</p></td>
+<td><p>{BdDir}/ia_p256_private.pem</p></td>
 <td><p>build: sign autosar/SPL</p></td>
 <td><p>Replace target key file</p></td>
-<td><p>KmDir/ecc/EC_P256_for_host_secureboot_verity.pem</p></td>
+<td><p>{KmDir}/ecc/EC_P256_for_host_secureboot_verity.pem</p></td>
 </tr>
 <tr class="row-odd"><td><p>18</p></td>
 <td><p>1.rsa4096.priv: the 1st RSA-4096 private key, public key stored elsewhere in build system</p></td>
 <td><p>build system</p></td>
-<td><p>BdDir/spl_rsa_common_img_priv.pem</p></td>
+<td><p>{BdDir}/spl_rsa_common_img_priv.pem</p></td>
 <td><p>build: sign U-Boot/OP-TEE etc.</p></td>
 <td><p>Replace target key file</p></td>
 <td><p>uboot/common/spl/hb_sec_boot.c</p></td>
@@ -1002,15 +1002,15 @@
 <tr class="row-even"><td><p>19</p></td>
 <td><p>2.eccp256.priv: the 2nd ECC-P256 private key</p></td>
 <td><p>build system</p></td>
-<td><p>BdDir/ota/ota_p256_private.pem</p></td>
+<td><p>{BdDir}/ota/ota_p256_private.pem</p></td>
 <td><p>build: sign OTA package</p></td>
 <td><p>Replace target key file</p></td>
-<td><p>BdDir/ota/ota_p256_public.pem</p></td>
+<td><p>{BdDir}/ota/ota_p256_public.pem</p></td>
 </tr>
 <tr class="row-odd"><td><p>20</p></td>
 <td><p>2.x509.cert: the 2nd X.509 certificate</p></td>
 <td><p>build system</p></td>
-<td><p>BdDir/module_signature.x509</p></td>
+<td><p>{BdDir}/module_signature.x509</p></td>
 <td><p>Linux ko module verification</p></td>
 <td><p>Replace target key file</p></td>
 <td><p>NA</p></td>
@@ -1018,7 +1018,7 @@
 <tr class="row-even"><td><p>21</p></td>
 <td><p>2.x509.priv: the 2nd X.509 certificate private key</p></td>
 <td><p>build system</p></td>
-<td><p>BdDir/module_signature.pem</p></td>
+<td><p>{BdDir}/module_signature.pem</p></td>
 <td><p>Linux ko module signing</p></td>
 <td><p>Replace target key file</p></td>
 <td><p>NA</p></td>
@@ -1026,21 +1026,21 @@
 <tr class="row-odd"><td><p>22</p></td>
 <td><p>2.eccp256.pub: the 2nd ECC-P256 public key</p></td>
 <td><p>flash key</p></td>
-<td><p>BdDir/ota/ota_p256_public.pem</p></td>
+<td><p>{BdDir}/ota/ota_p256_public.pem</p></td>
 <td><p>OTA: verify OTA package</p></td>
 <td><p>Replace target key file</p></td>
-<td><p>BdDir/ota/ota_p256_private.pem</p></td>
+<td><p>{BdDir}/ota/ota_p256_private.pem</p></td>
 </tr>
 </tbody>
 </table>
 <p>In summary, considering keys that do not need replacement and keys stored in two locations, customers actually need to replace 15 keys: 3 AES128, 4 AES256, 2 ECC-P256 pairs, 1 RSA-4096 pair, 1 RSA-2048 pair, and 2 X.509 certificates.</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>Note:
 <span class="m">1</span>.<span class="w"> </span>Customers<span class="w"> </span>can<span class="w"> </span>adjust<span class="w"> </span>the<span class="w"> </span>number<span class="w"> </span>of<span class="w"> </span>keys<span class="w"> </span>according<span class="w"> </span>to<span class="w"> </span>their<span class="w"> </span>needs.
-<span class="m">2</span>.<span class="w"> </span>Keys<span class="w"> </span><span class="k">in</span><span class="w"> </span>recovery<span class="w"> </span>keyimage<span class="w"> </span>must<span class="w"> </span>differ<span class="w"> </span>from<span class="w"> </span>main/backup<span class="w"> </span>partitions<span class="w"> </span>to<span class="w"> </span>avoid<span class="w"> </span>key<span class="w"> </span>leakage.
+<span class="m">2</span>.<span class="w"> </span>Keys<span class="w"> </span><span class="k">in</span><span class="w"> </span>recovery<span class="w"> </span>KeyImage<span class="w"> </span>must<span class="w"> </span>differ<span class="w"> </span>from<span class="w"> </span>main/backup<span class="w"> </span>partitions<span class="w"> </span>to<span class="w"> </span>avoid<span class="w"> </span>key<span class="w"> </span>leakage.
 </pre></div>
 </div>
 <p>For eFuse key replacement and provisioning, refer to <a class="reference internal" href="../provision/j6_security_provision-tool_en.html"><span class="doc">provision_tool Function Overview</span></a>.</p>
-<p>For keyimage key replacement, refer to <a class="reference internal" href="../secure_storage/j6_security_secure_storage_en.html"><span class="doc">Secure Storage</span></a>.</p>
+<p>For KeyImage key replacement, refer to <a class="reference internal" href="../secure_storage/j6_security_secure_storage_en.html"><span class="doc">Secure Storage</span></a>.</p>
 </section>
 <section id="derived-key-list">
 <h2 id="derived-key-list"><span class="section-number">12.2.2. </span>Derived Key List<a class="headerlink" href="#derived-key-list" title="Link to this heading">¶</a></h2>
@@ -1074,7 +1074,7 @@
 <tr class="row-odd"><td><p>huk2</p></td>
 <td><p>128</p></td>
 <td><p>Derived in bootrom, invisible outside HSM, never stored</p></td>
-<td><p>Re-encrypt keyimage during OTA</p></td>
+<td><p>Re-encrypt KeyImage during OTA</p></td>
 <td><p>root-huk</p></td>
 <td><p>NA</p></td>
 </tr>
@@ -1188,7 +1188,7 @@
 </tr>
 </tbody>
 </table>
-<p>Note: The current keyimage supports only AES, SM4, ECDSA-P256, ECDSA private, RSA private, ECDSA public, and RSA public. Horizon will provide support if customers need other types.</p>
+<p>Note: The current KeyImage supports only AES, SM4, ECDSA-P256, ECDSA private, RSA private, ECDSA public, and RSA public. Horizon will provide support if customers need other types.</p>
 </section>
 <section id="key-permission-management">
 <h2 id="key-permission-management"><span class="section-number">12.3.2. </span>Key Permission Management<a class="headerlink" href="#key-permission-management" title="Link to this heading">¶</a></h2>
@@ -1217,7 +1217,7 @@ Note:<span class="w"> </span>The<span class="w"> </span>keyid<span class="w"> </
 </div>
 <section id="usage-scenarios">
 <span id="keyusage"></span><h3 id="usage-scenarios"><span class="section-number">12.3.2.1. </span>Usage Scenarios<a class="headerlink" href="#usage-scenarios" title="Link to this heading">¶</a></h3>
-<p>Each key has a unique usage scenario KeyUsage. For newly added keys in keyimage, use KeyUsage values starting from 0x20.</p>
+<p>Each key has a unique usage scenario KeyUsage. For newly added keys in KeyImage, use KeyUsage values starting from 0x20.</p>
 <table>
 <colgroup>
 <col style="width: 25.0%"/>
@@ -1235,7 +1235,7 @@ Note:<span class="w"> </span>The<span class="w"> </span>keyid<span class="w"> </
 <td><p>0</p></td>
 <td><p>Default: used when no specific scenario is assigned.</p></td>
 </tr>
-<tr class="row-odd"><td><p>Upgrade keyimage</p></td>
+<tr class="row-odd"><td><p>Upgrade KeyImage</p></td>
 <td><p>1</p></td>
 <td><p>NA.</p></td>
 </tr>
@@ -1400,7 +1400,7 @@ Note:<span class="w"> </span>The<span class="w"> </span>keyid<span class="w"> </
 <th class="head"><p>Total</p></th>
 <th class="head"><p>Free</p></th>
 <th class="head"><p>Fixed occupied</p></th>
-<th class="head"><p>keyimage occupied</p></th>
+<th class="head"><p>KeyImage occupied</p></th>
 <th class="head"><p>Other occupied</p></th>
 </tr>
 </thead>
@@ -1522,7 +1522,7 @@ openssl<span class="w"> </span>pkey<span class="w"> </span>-in<span class="w"> <
 </section>
 <section id="keyimage">
 <span id="keyimage-key-config"></span><h2 id="keyimage"><span class="section-number">12.6.5. </span>KeyImage<a class="headerlink" href="#keyimage" title="Link to this heading">¶</a></h2>
-<p>When lifecycle &lt; OHP, keyimage loading and packaging both use 0key; in the OHP stage, loading uses HUK2 and packaging uses KTK. The corresponding key file is <code class="docutils literal notranslate"><span class="pre">{BdDir}/keyimage/header_keyimage_aes128_ohp.key</span></code>; when modifying it, the KTK in eFuse must also be replaced. Details are in <a class="reference internal" href="../provision/j6_security_provision-tool_en.html"><span class="doc">provision_tool Function Overview</span></a>.</p>
+<p>When lifecycle &lt; OHP, KeyImage loading and packaging both use 0key; in the OHP stage, loading uses HUK2 and packaging uses KTK. The corresponding key file is <code class="docutils literal notranslate"><span class="pre">{BdDir}/keyimage/header_keyimage_aes128_ohp.key</span></code>; when modifying it, the KTK in eFuse must also be replaced. Details are in <a class="reference internal" href="../provision/j6_security_provision-tool_en.html"><span class="doc">provision_tool Function Overview</span></a>.</p>
 <p>To replace <code class="docutils literal notranslate"><span class="pre">{BdDir}/keyimage/header_keyimage_aes128_ohp.key</span></code>:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="o">{</span>BdDir<span class="o">}</span>
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"de846547430d3946ef6b336a7265acce"</span><span class="w"> </span>&gt;<span class="w">  </span>keyimage/header_keyimage_aes128_ohp.key
@@ -1543,7 +1543,7 @@ openssl<span class="w"> </span>pkey<span class="w"> </span>-in<span class="w"> <
 </section>
 <section id="sbl">
 <h2 id="sbl"><span class="section-number">12.6.6. </span>SBL<a class="headerlink" href="#sbl" title="Link to this heading">¶</a></h2>
-<p>The key used to load SBL is the same as the key used to load keyimage; refer to <a class="reference internal" href="#keyimage-key-config"><span class="std std-ref">KeyImage</span></a>.</p>
+<p>The key used to load SBL is the same as the key used to load KeyImage; refer to <a class="reference internal" href="#keyimage-key-config"><span class="std std-ref">KeyImage</span></a>.</p>
 </section>
 <section id="nor-image-ia-signature">
 <h2 id="nor-image-ia-signature"><span class="section-number">12.6.7. </span>nor image IA signature<a class="headerlink" href="#nor-image-ia-signature" title="Link to this heading">¶</a></h2>
@@ -1623,7 +1623,7 @@ openssl<span class="w"> </span>rsa<span class="w"> </span>-in<span class="w"> </
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

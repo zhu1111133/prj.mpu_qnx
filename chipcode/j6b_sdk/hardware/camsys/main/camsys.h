@@ -121,6 +121,8 @@ struct camsys_thread_entity {
 
 #define CONFIG_HOBOT_MIPI_DEV_MAX_NUM 1
 
+#define CONFIG_HOBOT_SENSOR_NUM (12u)
+
 #endif
 
 /*MIPI driver CONFIG*/
@@ -131,8 +133,6 @@ struct camsys_thread_entity {
 #define CONFIG_HOBOT_MIPI_PHY
 #define CONFIG_HOBOT_DIAG_FUSA
 #define CONFIG_HOBOT_MIPI_CSI_HOST_STL
-
-#define CONFIG_HOBOT_SENSOR_NUM (12u)
 
 extern void *hobot_vin_node_thread(void *arg);
 extern int hobot_vin_vcon_module_init(void);
@@ -157,6 +157,8 @@ extern void *ide_thread(void *arg);
 extern void *mipidev_thread(void *arg);
 #ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 extern void *mipidsi_thread(void *arg);
+#else
+extern void sensor_dev_set_defualt_num(uint32_t sen_num);
 #endif
 extern void *mipidphy_thread(void *arg);
 extern int32_t hobot_mipi_csi_debug_init(void);

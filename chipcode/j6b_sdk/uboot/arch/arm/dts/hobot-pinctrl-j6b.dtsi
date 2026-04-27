@@ -534,6 +534,8 @@
 				pinconf {
 					groups = "peri_peri_rsto";
 					drive-strength = <2>;
+					bias-pull-up;
+					low-power-enable;
 				};
 			};
 			peri_gnssdetection: peri_gnssdetection_func {

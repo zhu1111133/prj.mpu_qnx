@@ -14,7 +14,11 @@
 #include "hb_cam_utility.h"
 #include "inc/sc361atstd_setting.h"
 #include "sensorstd_common.h"
+#ifdef RLC_SERDES_SUPPORT
 #include "./serial/rlc_serial.h"
+#else
+#include "./serial/max_serial.h"
+#endif
 #include "sensor_effect_common.h"
 #include "hb_i2c.h"
 #include <netinet/in.h>
@@ -90,10 +94,18 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
 		.serial_rclk_out = 0, // 0: serial rclk disabl, 1: serial_rclk enable
 		.rclk_mfp = 0,		  // if serial_rclk_out = 1, the rclk output on rclk_mfp
 	},
+	[BLDCA_M27F217D4P0A2_S2R0T8E5] = {
+		.serial_addr = 0x40,  // serial i2c addr
+		.sensor_addr = 0x30,  // sensor i2c addr
+		.eeprom_addr = 0x50,  // eeprom i2c addr
+		.serial_rclk_out = 1, // 0: serial rclk disabl, 1: serial_rclk enable
+		.rclk_mfp = 4,		  // if serial_rclk_out = 1, the rclk output on rclk_mfp
+	},
 };
 
 static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
 	SENSOR_EMADD(JGET_M24F217D4P0A2_S5R0T8E5, "0.0.1", "NULL", "NULL", &emode_data[JGET_M24F217D4P0A2_S5R0T8E5]),
+	SENSOR_EMADD(BLDCA_M27F217D4P0A2_S2R0T8E5, "0.0.1", "NULL", "NULL", &emode_data[BLDCA_M27F217D4P0A2_S2R0T8E5]),
 
 	SENSOR_EMEND(),
 };
@@ -125,10 +137,18 @@ static int32_t sensor_config_index_trig_shutter_mode(sensor_info_t *sensor_info)
 	uint32_t trig_pin_num = 0;
 	int32_t ser_trig_mfp;
 	uint8_t gpio_id;
+	#ifdef RLC_SERDES_SUPPORT
 	rlcdes_ops_t *rlcops;
+	#else
+	maxdes_ops_t *maxops;
+	#endif
 	uint8_t serial_addr = sensor_info->serial_addr & SHIFT_8BIT;
 	if ((deserial_if != NULL)) {
+		#ifdef RLC_SERDES_SUPPORT
 		rlcops = DESERIAL_RLCOPS(deserial_if);
+		#else
+		maxops = DESERIAL_MAXOPS(deserial_if);
+		#endif
 		ser_trig_mfp = vin_sensor_emode_parse(sensor_info, 'T');
 		if (ser_trig_mfp < 0) {
 			vin_err("sensor_mode_parse trig pin fail\n");
@@ -141,17 +161,26 @@ static int32_t sensor_config_index_trig_shutter_mode(sensor_info_t *sensor_info)
 			gpio_id = 1;
 		else
 			gpio_id = sensor_info->deserial_port;
+		#ifdef RLC_SERDES_SUPPORT
 		ret = rlcops->mfp_cfg(deserial_if, GPIO_TX_GMSL, gpio_id, sensor_info->deserial_port);
+		#else
+		ret = maxops->mfp_cfg(deserial_if, GPIO_TX_GMSL, gpio_id, sensor_info->deserial_port);
+		#endif
 		if (ret < 0) {
 			vin_err("%s mfp trig config fail !!!\n", deserial_if->deserial_name);
 			return ret;
 		}
+		#ifdef RLC_SERDES_SUPPORT
 		if (!strncmp(deserial_if->deserial_name, "rlc", 3))
 			ret = rlc_serial_mfp_config(sensor_info->bus_num, serial_addr,
 					ser_trig_mfp, GPIO_RX_GMSL, gpio_id);
 		else
 			ret = rlc_serial_mfp_config(sensor_info->bus_num, serial_addr,
 					ser_trig_mfp, GPIO_RX_GMSL, gpio_id);
+		#else
+		ret = max_serial_mfp_config(sensor_info->bus_num, serial_addr,
+				ser_trig_mfp, GPIO_RX_GMSL, gpio_id);
+		#endif
 		if (ret < 0) {
 			vin_err("serial mfp config fail\n");
 			return ret;
@@ -178,10 +207,18 @@ static int32_t sensor_config_index_trig_external_mode(sensor_info_t *sensor_info
 	uint32_t trig_pin_num = 0;
 	int32_t ser_trig_mfp;
 	uint8_t gpio_id;
+	#ifdef RLC_SERDES_SUPPORT
 	rlcdes_ops_t *rlcops;
+	#else
+	maxdes_ops_t *maxops;
+	#endif
 	uint8_t serial_addr = sensor_info->serial_addr & SHIFT_8BIT;
 	if ((deserial_if != NULL)) {
+		#ifdef RLC_SERDES_SUPPORT
 		rlcops = DESERIAL_RLCOPS(deserial_if);
+		#else
+		maxops = DESERIAL_MAXOPS(deserial_if);
+		#endif
 		ser_trig_mfp = vin_sensor_emode_parse(sensor_info, 'T');
 		if (ser_trig_mfp < 0) {
 			vin_err("sensor_mode_parse trig pin fail\n");
@@ -194,17 +231,26 @@ static int32_t sensor_config_index_trig_external_mode(sensor_info_t *sensor_info
 			gpio_id = 1;
 		else
 			gpio_id = sensor_info->deserial_port;
+		#ifdef RLC_SERDES_SUPPORT
 		ret = rlcops->mfp_cfg(deserial_if, GPIO_TX_GMSL, gpio_id, sensor_info->deserial_port);
+		#else
+		ret = maxops->mfp_cfg(deserial_if, GPIO_TX_GMSL, gpio_id, sensor_info->deserial_port);
+		#endif
 		if (ret < 0) {
 			vin_err("%s mfp trig config fail !!!\n", deserial_if->deserial_name);
 			return ret;
 		}
+		#ifdef RLC_SERDES_SUPPORT
 		if (!strncmp(deserial_if->deserial_name, "rlc", 3))
 			ret = rlc_serial_mfp_config(sensor_info->bus_num, serial_addr,
 					ser_trig_mfp, GPIO_RX_GMSL, gpio_id);
 		else
 			ret = rlc_serial_mfp_config(sensor_info->bus_num, serial_addr,
 					ser_trig_mfp, GPIO_RX_GMSL, gpio_id);
+		#else
+		ret = max_serial_mfp_config(sensor_info->bus_num, serial_addr,
+				ser_trig_mfp, GPIO_RX_GMSL, gpio_id);
+		#endif
 		if (ret < 0) {
 			vin_err("serial mfp config fail\n");
 			return ret;
@@ -242,13 +288,20 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 	int ret = RET_OK;
 	deserial_info_t *deserial_if = NULL;
 	deserial_if = (deserial_info_t *)sensor_info->deserial_info;
-
+	#ifdef RLC_SERDES_SUPPORT
 	ret = rlc_serial_init(sensor_info);
 	if (ret < 0)
 	{
 		vin_err("rlc serial init fail!\n");
 		return ret;
 	}
+	#else
+	ret = max_serial_init(sensor_info);
+	if (ret < 0) {
+		vin_err("max serial init fail!\n");
+		return ret;
+	}
+	#endif
 
 	if (sensor_info->fps == 20) {
 		usleep(100 * 1000);
@@ -276,7 +329,11 @@ static int32_t sensor_init(sensor_info_t *sensor_info)
 
 	if (sensor_info->deserial_info != NULL) {
 		/* sensor errb serial -> desrial mfp map */
+		#ifdef RLC_SERDES_SUPPORT
 		ret = rlc_serial_errb_mfp_map(sensor_info);
+		#else
+		ret = max_serial_errb_mfp_map(sensor_info);
+		#endif
 		if (ret < 0) {
 			if (ret == -FLAG_NOT_FIND) {
 				vin_warn("port:%d sensor errb not set mfp\n", sensor_info->port);
@@ -767,8 +824,11 @@ static int32_t sensor_diag_nodes_init(sensor_info_t *sensor_info)
 	// diag_node->fault_judging = cam_fps_check;
 	// cam_diag_node_register(diag_node);
 	//add camera serial diag
+	#ifdef RLC_SERDES_SUPPORT
 	rlc_serial_diag_nodes_init(sensor_info);
-
+	#else
+	max_serial_diag_nodes_init(sensor_info);
+	#endif
 
 	return 0;
 }

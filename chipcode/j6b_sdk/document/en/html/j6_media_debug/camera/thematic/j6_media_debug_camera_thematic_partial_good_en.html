@@ -47,7 +47,7 @@
   
   
     <title>1.6.6. Camera Topic: Startup with Faults</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -729,11 +729,11 @@ printf("updated loop %d good_mask 0x%x\n", loop, good_mask);
 <h3 id="changes-to-new-module-supports"><span class="section-number">1.6.6.3.5. </span>Changes to New Module Supports<a class="headerlink" href="#changes-to-new-module-supports" title="Link to this heading">¶</a></h3>
 <ul>
 <li><p>Old Version (using sensor configurations without <cite>std</cite> suffix, only for reference, not recommended)</p>
-<p><img alt="image1" src="../../../_images/image1111.png"/></p>
+<p><img alt="image1" src="../../../_images/image111.png"/></p>
 <p>When initializing deserializers in the sensor library, skip the IIC devices that fail during IIC writing and record the corresponding deserializer link, ultimately disabling that link.</p>
 </li>
 <li><p>New Version (modifications in the deserializer driver with sensor configurations using <cite>std</cite> suffix):
-<img alt="image2" src="../../../_images/image1121.png"/></p>
+<img alt="image2" src="../../../_images/image112.png"/></p>
 <p>For example, in the deserializer MAX96712, the <cite>max96712_link_enable</cite> is added. If the link lock check fails, restore the operation that the link enabled register to its previous value.</p>
 </li>
 </ul>
@@ -803,7 +803,7 @@ printf("updated loop %d good_mask 0x%x\n", loop, good_mask);
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

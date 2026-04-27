@@ -47,7 +47,7 @@
   
   
     <title>1.3. VDSP API</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -452,7 +452,21 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id25" class="md-nav__link">1.3.6. 注意</a>
+        <li class="md-nav__item"><a href="#vdsp-stl" class="md-nav__link">1.3.6. VDSP STL接口</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#stl" class="md-nav__link">1.3.6.1. STL 头文件和链接库</a>
+        </li>
+        <li class="md-nav__item"><a href="#stl-api" class="md-nav__link">1.3.6.2. STL API 返回值</a>
+        </li>
+        <li class="md-nav__item"><a href="#id25" class="md-nav__link">1.3.6.3. STL API</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hb-vdsp-stl-idma-check" class="md-nav__link">1.3.6.3.1. hb_vdsp_stl_idma_check</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id26" class="md-nav__link">1.3.7. 注意</a>
         </li></ul>
             </nav>
         </li>
@@ -497,7 +511,14 @@
     <li class="md-nav__item">
     
     
-      <a href="#id25" class="md-nav__link">1.3.6. 注意</a>
+      <a href="#vdsp-stl" class="md-nav__link">1.3.6. VDSP STL接口</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
+      <a href="#id26" class="md-nav__link">1.3.7. 注意</a>
       
     
     </li></ul>
@@ -830,7 +851,21 @@
         </li></ul>
             </nav>
         </li>
-        <li class="md-nav__item"><a href="#id25" class="md-nav__link">1.3.6. 注意</a>
+        <li class="md-nav__item"><a href="#vdsp-stl" class="md-nav__link">1.3.6. VDSP STL接口</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#stl" class="md-nav__link">1.3.6.1. STL 头文件和链接库</a>
+        </li>
+        <li class="md-nav__item"><a href="#stl-api" class="md-nav__link">1.3.6.2. STL API 返回值</a>
+        </li>
+        <li class="md-nav__item"><a href="#id25" class="md-nav__link">1.3.6.3. STL API</a><nav class="md-nav">
+              <ul class="md-nav__list">
+        <li class="md-nav__item"><a href="#hb-vdsp-stl-idma-check" class="md-nav__link">1.3.6.3.1. hb_vdsp_stl_idma_check</a>
+        </li></ul>
+            </nav>
+        </li></ul>
+            </nav>
+        </li>
+        <li class="md-nav__item"><a href="#id26" class="md-nav__link">1.3.7. 注意</a>
         </li></ul>
             </nav>
         </li>
@@ -1024,7 +1059,7 @@ uint32_t len);</p>
 <ul class="simple">
 <li><p>[IN] handle：代表rpmsg通信句柄</p></li>
 <li><p>[IN] buf：要发送的数据地址</p></li>
-<li><p>[IN] len：要发送的数据长度，可选值为: 1 ~ 240</p></li>
+<li><p>[IN] len：要发送的数据长度，可选值为: 1 - 240</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -1045,7 +1080,7 @@ len);</p>
 <ul class="simple">
 <li><p>[IN] handle：代表rpmsg通信句柄</p></li>
 <li><p>[OUT] buf：接收数据的地址</p></li>
-<li><p>[IN] len：接收数据的长度，可选值为: 1 ~ 240</p></li>
+<li><p>[IN] len：接收数据的长度，可选值为: 1 - 240</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -1066,7 +1101,7 @@ uint32_t len, uint32_t timeout);</p>
 <ul class="simple">
 <li><p>[IN] handle：代表rpmsg通信句柄</p></li>
 <li><p>[IN] buf：要发送的数据地址</p></li>
-<li><p>[IN] len：要发送的数据长度，可选值为: 1 ~ 240</p></li>
+<li><p>[IN] len：要发送的数据长度，可选值为: 1 - 240</p></li>
 <li><p>[IN] timeout：发送阻塞时长</p></li>
 </ul>
 <p>【返回值】</p>
@@ -1145,7 +1180,7 @@ len, uint32_t timeout);</p>
 <ul class="simple">
 <li><p>[IN] handle：代表rpmsg通信句柄</p></li>
 <li><p>[OUT] buf：接收数据的地址</p></li>
-<li><p>[IN] len：接收数据的长度，可选值为: 1 ~ 240</p></li>
+<li><p>[IN] len：接收数据的长度，可选值为: 1 - 240</p></li>
 <li><p>[IN] timeout：接收阻塞时间</p></li>
 </ul>
 <p>【返回值】</p>
@@ -1290,7 +1325,7 @@ int32_t len);</p>
 <ul class="simple">
 <li><p>[IN] handle：代表rpmsg通信句柄</p></li>
 <li><p>[IN] buf：要发送的数据地址</p></li>
-<li><p>[IN] len：要发送的数据长度，可选值为: 1 ~ 240</p></li>
+<li><p>[IN] len：要发送的数据长度，可选值为: 1 - 240</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -1311,7 +1346,7 @@ len);</p>
 <ul class="simple">
 <li><p>[IN] handle：代表rpmsg通信句柄</p></li>
 <li><p>[OUT] buf：接收数据的地址</p></li>
-<li><p>[IN] len：接收数据的长度，可选值为: 1 ~ 240</p></li>
+<li><p>[IN] len：接收数据的长度，可选值为: 1 - 240</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -1330,7 +1365,7 @@ int32_t len, int32_t timeout);</p>
 <ul class="simple">
 <li><p>[IN] handle：代表rpmsg通信句柄</p></li>
 <li><p>[IN] buf：要发送的数据地址</p></li>
-<li><p>[IN] len：要发送的数据长度，可选值为: 1 ~ 240</p></li>
+<li><p>[IN] len：要发送的数据长度，可选值为: 1 - 240</p></li>
 <li><p>[IN] timeout：发送阻塞时长</p></li>
 </ul>
 <p>【返回值】</p>
@@ -1415,7 +1450,7 @@ len, int32_t timeout);</p>
 <ul class="simple">
 <li><p>[IN] handle：代表rpmsg通信句柄</p></li>
 <li><p>[OUT] buf：接收数据的地址</p></li>
-<li><p>[IN] len：接收数据的长度，可选值为: 1 ~ 240</p></li>
+<li><p>[IN] len：接收数据的长度，可选值为: 1 - 240</p></li>
 <li><p>[IN] timeout：接收阻塞时间</p></li>
 </ul>
 <p>【返回值】</p>
@@ -1548,7 +1583,7 @@ len, int32_t timeout);</p>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_ipcfhal_config</span><span class="p">(</span><span class="o">&amp;</span><span class="n">channel</span><span class="p">));</span>
+<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hb_ipcfhal_config</span><span class="p">(</span><span class="o">&amp;</span><span class="n">channel</span><span class="p">);</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">hb_ipcfhal_deinit</span><span class="p">(</span><span class="o">&amp;</span><span class="n">channel</span><span class="p">);</span>
 <span class="w">                </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">hb_ipcfhal_trans_err</span><span class="p">(</span><span class="n">ret</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">p</span><span class="p">);</span>
@@ -1750,7 +1785,7 @@ len, int32_t timeout);</p>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="w">        </span><span class="p">}</span>
-<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HorizonHal_IPCF_Config</span><span class="p">(</span><span class="o">&amp;</span><span class="n">channel</span><span class="p">));</span>
+<span class="w">        </span><span class="n">ret</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">HorizonHal_IPCF_Config</span><span class="p">(</span><span class="o">&amp;</span><span class="n">channel</span><span class="p">);</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ret</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="p">(</span><span class="kt">void</span><span class="p">)</span><span class="n">HorizonHal_IPCF_Deinit</span><span class="p">(</span><span class="o">&amp;</span><span class="n">channel</span><span class="p">);</span>
 <span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
@@ -2038,7 +2073,7 @@ uint32_t align, void ** vaddr);</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] heap_id：有效的heap序号，可选值: 0, 1</p></li>
-<li><p>[IN] reg_size：分配的字节大小</p></li>
+<li><p>[IN] req_size：分配的字节大小</p></li>
 <li><p>[IN] align：heap空间对齐的大小</p></li>
 <li><p>[OUT] vaddr：分配buffer的起始地址</p></li>
 </ul>
@@ -3307,8 +3342,196 @@ hb_mem_heap_status_t *heap_status);</p>
 </section>
 </section>
 </section>
+<section id="vdsp-stl">
+<h2 id="vdsp-stl"><span class="section-number">1.3.6. </span>VDSP STL接口<a class="headerlink" href="#vdsp-stl" title="Link to this heading">¶</a></h2>
+<section id="stl">
+<h3 id="stl"><span class="section-number">1.3.6.1. </span>STL 头文件和链接库<a class="headerlink" href="#stl" title="Link to this heading">¶</a></h3>
+<ul>
+<li><p>VDSP侧</p>
+<p>头文件：hb_vdsp_stl.h</p>
+<p>链接库：无</p>
+</li>
+</ul>
+</section>
+<section id="stl-api">
+<span id="vdsp-stl-api-return"></span><h3 id="stl-api"><span class="section-number">1.3.6.2. </span>STL API 返回值<a class="headerlink" href="#stl-api" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>无</p></li>
+</ul>
+</section>
 <section id="id25">
-<h2 id="id25"><span class="section-number">1.3.6. </span>注意<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h2>
+<h3 id="id25"><span class="section-number">1.3.6.3. </span>STL API<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h3>
+<section id="hb-vdsp-stl-idma-check">
+<h4 id="hb-vdsp-stl-idma-check"><span class="section-number">1.3.6.3.1. </span>hb_vdsp_stl_idma_check<a class="headerlink" href="#hb-vdsp-stl-idma-check" title="Link to this heading">¶</a></h4>
+<p>【函数声明】</p>
+<p>void hb_vdsp_stl_idma_check(stl_dram_layout_t *stl_dram0_p, stl_dram_layout_t *stl_dram1_p);</p>
+<p>【参数描述】</p>
+<ul class="simple">
+<li><p>[IN] stl_dram0_p: 指向dram0地址空间的指针变量。</p></li>
+<li><p>[IN] stl_dram1_p: 指向dram1地址空间的指针变量。</p></li>
+</ul>
+<p>【返回值】</p>
+<ul class="simple">
+<li><p>无</p></li>
+</ul>
+<p>【功能描述】</p>
+<p>进行VDSP iDMA自检，若自检成功，则没有任何输出，若自检失败，则输出错误日志并上报FuSa。</p>
+<p>【示例代码】</p>
+<p>示例1：iDMA任务完成后执行iDMA自检</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;math.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;xtensa/xtutil.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;xtensa/hal.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;xtensa/xtruntime.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;xtensa/idma.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_vdsp_stl.h"</span>
+
+<span class="cp">#define IMAGE_CHUNK_SIZE        (200U)</span>
+<span class="cp">#define IMAGE_TEST_SIZE         (100U)</span>
+<span class="cp">#define IDMA_XFER_SIZE          (IMAGE_CHUNK_SIZE)</span>
+
+<span class="n">IDMA_BUFFER_DEFINE</span><span class="p">(</span><span class="n">g_idma_1d_task</span><span class="p">,</span><span class="w"> </span><span class="n">IDMA_1D_DESC</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="n">IDMA_BUFFER_DEFINE</span><span class="p">(</span><span class="n">g_idma_1d_buf</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">IDMA_1D_DESC</span><span class="p">);</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">int8_t</span><span class="w"> </span><span class="n">_lmem1</span><span class="p">[</span><span class="n">IDMA_XFER_SIZE</span><span class="p">];</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">int8_t</span><span class="w"> </span><span class="n">IDMA_DRAM</span><span class="w"> </span><span class="n">_lbuf1</span><span class="p">[</span><span class="n">IDMA_XFER_SIZE</span><span class="p">];</span>
+
+<span class="k">static</span><span class="w"> </span><span class="n">stl_dram_layout_t</span><span class="w"> </span><span class="n">test_stl_dram0</span><span class="w"> </span><span class="n">__attribute__</span><span class="p">((</span><span class="n">section</span><span class="p">(</span><span class="s">".dram0.data"</span><span class="p">)))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="k">static</span><span class="w"> </span><span class="n">stl_dram_layout_t</span><span class="w"> </span><span class="n">test_stl_dram1</span><span class="w"> </span><span class="n">__attribute__</span><span class="p">((</span><span class="n">section</span><span class="p">(</span><span class="s">".dram1.data"</span><span class="p">)))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">idma_cb_func</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">data</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"CALLBACK: Copy request for task @ %p is done. Outstanding: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">idma_task_status</span><span class="p">((</span><span class="n">idma_buffer_t</span><span class="o">*</span><span class="p">)</span><span class="n">data</span><span class="p">));</span>
+<span class="p">}</span>
+
+<span class="kt">int32_t</span><span class="w"> </span><span class="nf">hb_idma_task_mode_add_then_sched_test</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">        </span><span class="n">idma_status_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">test_cnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">while</span><span class="p">(</span><span class="n">test_cnt</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">idma_init</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">MAX_BLOCK_2</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="n">TICK_CYCLES_2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+
+<span class="w">                </span><span class="n">idma_init_task</span><span class="p">(</span><span class="n">g_idma_1d_task</span><span class="p">,</span><span class="w"> </span><span class="n">IDMA_1D_DESC</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">idma_cb_func</span><span class="p">,</span><span class="w"> </span><span class="n">g_idma_1d_task</span><span class="p">);</span>
+<span class="w">                </span><span class="n">idma_add_desc</span><span class="p">(</span><span class="n">g_idma_1d_task</span><span class="p">,</span><span class="w"> </span><span class="n">_lbuf1</span><span class="p">,</span><span class="w"> </span><span class="n">_lmem1</span><span class="p">,</span><span class="w"> </span><span class="n">IMAGE_TEST_SIZE</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">                </span><span class="n">idma_schedule_task</span><span class="p">(</span><span class="n">g_idma_1d_task</span><span class="p">);</span>
+
+<span class="w">                </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">idma_task_status</span><span class="p">(</span><span class="n">g_idma_1d_task</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">idma_process_tasks</span><span class="p">();</span>
+<span class="w">                </span><span class="p">}</span>
+
+<span class="w">                </span><span class="n">idma_stop</span><span class="p">();</span>
+
+<span class="w">                </span><span class="c1">// run idma check</span>
+<span class="w">                </span><span class="n">hb_vdsp_stl_idma_check</span><span class="p">(</span><span class="o">&amp;</span><span class="n">test_stl_dram0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">test_stl_dram1</span><span class="p">);</span>
+
+<span class="w">                </span><span class="n">xos_thread_sleep_msec</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>示例2：iDMA任务与iDMA自检通过状态标志控制执行</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;math.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;xtensa/xtutil.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;xtensa/hal.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;xtensa/xtruntime.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;xtensa/idma.h&gt;</span>
+
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"hb_vdsp_stl.h"</span>
+
+<span class="cp">#define IMAGE_CHUNK_SIZE        (200U)</span>
+<span class="cp">#define IMAGE_TEST_SIZE         (100U)</span>
+<span class="cp">#define IDMA_XFER_SIZE          (IMAGE_CHUNK_SIZE)</span>
+
+<span class="n">IDMA_BUFFER_DEFINE</span><span class="p">(</span><span class="n">g_idma_1d_task</span><span class="p">,</span><span class="w"> </span><span class="n">IDMA_1D_DESC</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="n">IDMA_BUFFER_DEFINE</span><span class="p">(</span><span class="n">g_idma_1d_buf</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">IDMA_1D_DESC</span><span class="p">);</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">int8_t</span><span class="w"> </span><span class="n">_lmem1</span><span class="p">[</span><span class="n">IDMA_XFER_SIZE</span><span class="p">];</span>
+<span class="k">static</span><span class="w"> </span><span class="kt">int8_t</span><span class="w"> </span><span class="n">IDMA_DRAM</span><span class="w"> </span><span class="n">_lbuf1</span><span class="p">[</span><span class="n">IDMA_XFER_SIZE</span><span class="p">];</span>
+
+<span class="kt">uint32_t</span><span class="w"> </span><span class="n">g_idma_run_flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">static</span><span class="w"> </span><span class="n">stl_dram_layout_t</span><span class="w"> </span><span class="n">test_stl_dram0</span><span class="w"> </span><span class="n">__attribute__</span><span class="p">((</span><span class="n">section</span><span class="p">(</span><span class="s">".dram0.data"</span><span class="p">)))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+<span class="k">static</span><span class="w"> </span><span class="n">stl_dram_layout_t</span><span class="w"> </span><span class="n">test_stl_dram1</span><span class="w"> </span><span class="n">__attribute__</span><span class="p">((</span><span class="n">section</span><span class="p">(</span><span class="s">".dram1.data"</span><span class="p">)))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">};</span>
+
+<span class="kt">void</span><span class="w"> </span><span class="nf">idma_check_thread</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">hb_is_thread_stop</span><span class="p">()</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_idma_run_flag</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">//IDMA idle</span>
+<span class="w">                        </span><span class="n">g_idma_run_flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">                        </span><span class="n">hb_vdsp_stl_idma_check</span><span class="p">(</span><span class="o">&amp;</span><span class="n">test_stl_dram0</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">test_stl_dram1</span><span class="p">);</span>
+<span class="w">                        </span><span class="n">g_idma_run_flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">                        </span><span class="n">xos_thread_sleep_msec</span><span class="p">(</span><span class="mi">133</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">xos_thread_sleep_msec</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="k">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">idma_cb_func</span><span class="w"> </span><span class="p">(</span><span class="kt">void</span><span class="o">*</span><span class="w"> </span><span class="n">data</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="n">printf</span><span class="p">(</span><span class="s">"CALLBACK: Copy request for task @ %p is done. Outstanding: %d</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span>
+<span class="w">            </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">idma_task_status</span><span class="p">((</span><span class="n">idma_buffer_t</span><span class="o">*</span><span class="p">)</span><span class="n">data</span><span class="p">));</span>
+<span class="p">}</span>
+
+<span class="kt">int32_t</span><span class="w"> </span><span class="nf">hb_idma_task_mode_add_then_sched_test</span><span class="p">()</span>
+<span class="p">{</span>
+<span class="w">        </span><span class="kt">int32_t</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="w">        </span><span class="n">idma_status_t</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
+<span class="w">        </span><span class="kt">uint32_t</span><span class="w"> </span><span class="n">test_cnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1000</span><span class="p">;</span>
+
+<span class="w">        </span><span class="k">while</span><span class="p">(</span><span class="n">test_cnt</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">g_idma_run_flag</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">                </span><span class="n">g_idma_run_flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="c1">//Take up IDMA</span>
+
+<span class="w">                </span><span class="n">idma_init</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="n">MAX_BLOCK_2</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="n">TICK_CYCLES_2</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="nb">NULL</span><span class="p">);</span>
+
+<span class="w">                </span><span class="n">idma_init_task</span><span class="p">(</span><span class="n">g_idma_1d_task</span><span class="p">,</span><span class="w"> </span><span class="n">IDMA_1D_DESC</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">idma_cb_func</span><span class="p">,</span><span class="w"> </span><span class="n">g_idma_1d_task</span><span class="p">);</span>
+<span class="w">                </span><span class="n">idma_add_desc</span><span class="p">(</span><span class="n">g_idma_1d_task</span><span class="p">,</span><span class="w"> </span><span class="n">_lbuf1</span><span class="p">,</span><span class="w"> </span><span class="n">_lmem1</span><span class="p">,</span><span class="w"> </span><span class="n">IMAGE_TEST_SIZE</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">                </span><span class="n">idma_schedule_task</span><span class="p">(</span><span class="n">g_idma_1d_task</span><span class="p">);</span>
+
+<span class="w">                </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">idma_task_status</span><span class="p">(</span><span class="n">g_idma_1d_task</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="n">idma_process_tasks</span><span class="p">();</span>
+<span class="w">                </span><span class="p">}</span>
+
+<span class="w">                </span><span class="n">idma_stop</span><span class="p">();</span>
+
+<span class="w">                </span><span class="n">g_idma_run_flag</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="c1">//Free IDMA</span>
+
+<span class="w">                </span><span class="n">xos_thread_sleep_msec</span><span class="p">(</span><span class="mi">10</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>【说明】</p>
+<p>（1）该接口只能在iDMA状态为IDLE或DONE的时候调用。</p>
+<p>（2）iDMA状态可以通过Vendor提供的idma_get_state函数获取。</p>
+<p>（3）该接口执行iDMA自检时会重新初始化iDMA，覆盖用户配置的初始化参数，因此用户需要在自检后手动初始化iDMA，iDMA初始化接口耗时约2us，对性能影响较小。</p>
+<p>（4）该接口不支持多线程并发使用。</p>
+<p>（5）该接口在VDSP启动之后调用。不能在VDSP启动前或启动期间调用，也不能在VDSP停止期间或停止后调用。</p>
+<p>（6）该接口没有返回值，当iDMA自检失败时会打印错误日志并上报FuSa。</p>
+<p>（7）该接口若自检失败，上报FuSa的event id为41，payload第一个数据为126-129中的一个。</p>
+<p>（8）该接口第一个入参stl_dram0_p必须在dram0地址范围[0x23000000, 0x23080000 - sizeof(stl_dram_layout_t)]，第二个入参stl_dram1_p必须在dram1地址范围[0x23080000, 0x23100000 - sizeof(stl_dram_layout_t)]，传入异常地址时函数会打印错误日志并退出。</p>
+<p>（9）该接口两个入参，任一为NULL，函数打印错误日志并退出。</p>
+<p>（10）该接口建议用户133ms周期调用。</p>
+<p>（11）该接口没有检查调用间隔的计时，需要客户根据自己的FTTI保证。</p>
+<p>（12）若客户不使用该接口，需要自行保证iDMA功能的功能安全，比如搬运数据带上CRC。</p>
+</section>
+</section>
+</section>
+<section id="id26">
+<h2 id="id26"><span class="section-number">1.3.7. </span>注意<a class="headerlink" href="#id26" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>VDSP消息转发接口与IPCFHAL接口是互斥的，只能使用其中一套接口。</p></li>
 <li><p>使用hb_vdsp_start_with_msg_mode接口会使能消息转发功能，只能使用消息转发接口，不能使用IPCFHAL接口。</p></li>
