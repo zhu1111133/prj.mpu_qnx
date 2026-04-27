@@ -94,11 +94,6 @@ static bool flag_initialized_tx = false;
 
 namespace diagapp {
 
-@@ -68,18 +70,39 @@ namespace diagapp {
- constexpr uint8_t ARRAY_INDEX_2 = 0x02U;
- constexpr uint8_t ARRAY_INDEX_3 = 0x03U;
-
-
 // Strongly-typed IPC result for QAC compliance
 enum class IpcResult : std::uint8_t {
     Ok = 0,
