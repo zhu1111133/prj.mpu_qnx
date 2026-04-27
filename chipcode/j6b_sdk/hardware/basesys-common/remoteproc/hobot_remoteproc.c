@@ -1600,14 +1600,15 @@ static void hobot_remoteproc_vdsp_ctrl_work(struct work_struct *work)
 			ktime_to_ms(ctrl_evt.create_time) / 1000ll, ktime_to_ms(ctrl_evt.create_time) % 1000ll);
 
 		switch (ctrl_evt.ctrl_cmd) {
-		case E_VDSP_CTRL_CMD_STL_RESET:
+		case E_VDSP_CTRL_CMD_STL_RESET: {
 			mutex_lock(&(pdata->mutex_msg_mode));
 			hobot_remoteproc_vdsp_ctrl_stl_handle(pdata, ctrl_evt.param1);
 			mutex_unlock(&(pdata->mutex_msg_mode));
 			//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.5_02
 			complete((struct completion*)ctrl_evt.priv_data);
 			break;
-		case E_VDSP_CTRL_CMD_RESET:
+		}
+		case E_VDSP_CTRL_CMD_RESET: {
 			if (((last_ctrl_evt.ctrl_cmd == E_VDSP_CTRL_CMD_RESET) || (last_ctrl_evt.ctrl_cmd == E_VDSP_CTRL_CMD_STL_RESET))
 				&& ((last_ctrl_evt.do_begin_time < ctrl_evt.create_time) && (ctrl_evt.create_time < last_ctrl_evt.do_end_time))) {
 				dev_warn(dev, "skip coredump due to it created while last ctrl_cmd:%d(%s) handling\n",
@@ -1619,7 +1620,8 @@ static void hobot_remoteproc_vdsp_ctrl_work(struct work_struct *work)
 			hobot_remoteproc_vdsp_ctrl_reset(pdata);
 			mutex_unlock(&(pdata->mutex_msg_mode));
 			break;
-		case E_VDSP_CTRL_CMD_COREDUMP:
+		}
+		case E_VDSP_CTRL_CMD_COREDUMP: {
 			if (((last_ctrl_evt.ctrl_cmd == E_VDSP_CTRL_CMD_RESET) || (last_ctrl_evt.ctrl_cmd == E_VDSP_CTRL_CMD_STL_RESET))
 				&& ((last_ctrl_evt.do_begin_time < ctrl_evt.create_time) && (ctrl_evt.create_time < last_ctrl_evt.do_end_time))) {
 				dev_warn(dev, "skip coredump due to it created while last ctrl_cmd:%d(%s) handling\n",
@@ -1628,6 +1630,7 @@ static void hobot_remoteproc_vdsp_ctrl_work(struct work_struct *work)
 				hobot_remoteproc_vdsp_ctrl_coredump(pdata);
 			}
 			break;
+		}
 		default:
 			dev_warn(dev, "ignore ctrl_cmd:%d\n", ctrl_evt.ctrl_cmd);
 			break;
@@ -1784,16 +1787,18 @@ static void vdsp_build_timesync_event(timesync_event *ts_evt, ktime_t offset, en
 		switch (ctrl_flag) {
 		case TIMESYNC_FORCE_UPDATE :
 		case TIMESYNC_WAIT_UPDATE :
-		case TIMESYNC_NONE :
+		case TIMESYNC_NONE : {
 			ktime_t monotime;
 			monotime = ktime_add(ktime_get_raw(), offset);
 			monotime = ktime_add(monotime, 500ll); // rounding off
 			ts_evt->monotime.sec = s64_2_u32(ktime_to_ms(monotime) / 1000ll);
 			ts_evt->monotime.usec = s64_2_u32(ktime_to_us(monotime) % 1000000ll);
 			break;
-		case TIMESYNC_DONE_UPDATE :
+		}
+		case TIMESYNC_DONE_UPDATE : {
 			ts_evt->monotime.usec = s64_2_u32(ktime_to_us(offset));
                     	break;
+		}
 		default :
                     	pr_warn("ctrl_flag[%d] is unexpected value\n", ctrl_flag);
 			//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01

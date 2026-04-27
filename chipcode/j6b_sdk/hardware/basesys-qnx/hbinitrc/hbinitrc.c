@@ -1561,7 +1561,7 @@ static long initrc_ioctl(struct file *filp, uint32_t cmd, ulong args)
 	struct sched_param param = {0};
 
 	switch (cmd) {
-	case GET_PIDLIST:
+	case GET_PIDLIST: {
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		//coverity[misra_c_2012_rule_11_5_violation:SUPPRESS], ## violation reason SYSSW_V_11.6_01
 		pid_t* list = osal_kzalloc(sizeof(pid_t) * service_count, OSAL_KMALLOC_KERNEL);
@@ -1580,7 +1580,8 @@ static long initrc_ioctl(struct file *filp, uint32_t cmd, ulong args)
         //coverity[resource_leak], ## violation reason:
         //coverity[misra_c_2012_rule_22_1_violation:SUPPRESS], ## violation reason SYSSW_V_22.1_01
 		break;
-	case PRE_REBOOT:
+    }
+	case PRE_REBOOT: {
 		param.sched_priority = 252;
 		(void)sched_setscheduler(0, SCHED_FIFO, &param);
 		is_monitor = 0;
@@ -1598,6 +1599,7 @@ static long initrc_ioctl(struct file *filp, uint32_t cmd, ulong args)
 		}
 
 		break;
+    }
 	default:
 	//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS], ## violation reason SYSSW_V_16.4_01
 		break;

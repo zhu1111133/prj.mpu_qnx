@@ -2939,7 +2939,7 @@ EXPORT_SYMBOL(rproc_set_firmware);
 static int rproc_validate(struct rproc *rproc)
 {
 	switch (rproc->state) {
-	case RPROC_OFFLINE:
+	case RPROC_OFFLINE: {
 		/*
 		 * An offline processor without a start()
 		 * function makes no sense.
@@ -2947,7 +2947,8 @@ static int rproc_validate(struct rproc *rproc)
 		if (!rproc->ops->start)
 			return -EINVAL;
 		break;
-	case RPROC_DETACHED:
+	}
+	case RPROC_DETACHED: {
 		/*
 		 * A remote processor in a detached state without an
 		 * attach() function makes not sense.
@@ -2962,6 +2963,7 @@ static int rproc_validate(struct rproc *rproc)
 		if (rproc->cached_table)
 			return -EINVAL;
 		break;
+	}
 	default:
 		/*
 		 * When adding a remote processor, the state of the device
