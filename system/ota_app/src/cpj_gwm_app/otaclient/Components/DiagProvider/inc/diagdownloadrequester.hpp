@@ -91,6 +91,7 @@ private:
     UInt64 m_maxNumberBlockLen{0};
     UInt8 m_upOrDown{0};
     UInt8 m_upFileKd{4};
+    Bool m_transferBySid38{false};
 };
 
 }  // namespace otaclient

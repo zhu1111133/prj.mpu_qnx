@@ -305,6 +305,15 @@
             <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
               <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-SERVICE-GENERIC-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticServiceGenericMapping_35</DIAGNOSTIC-COMMON-ELEMENT-REF>
             </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F1D9</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER">/Diagnostic_Description/DCM/UDS/ServiceInstances/RDBI_F1D9</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+            <DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
+              <DIAGNOSTIC-COMMON-ELEMENT-REF DEST="DIAGNOSTIC-DATA-PORT-MAPPING">/Diagnostic_Description/DCM/UDS/Mappings/DiagnosticDataPortMapping_459</DIAGNOSTIC-COMMON-ELEMENT-REF>
+            </DIAGNOSTIC-COMMON-ELEMENT-REF-CONDITIONAL>
           </ELEMENTS>
           <SERVICE-TABLES>
             <DIAGNOSTIC-SERVICE-TABLE-REF-CONDITIONAL>
@@ -726,6 +735,30 @@
                       </DATA-ELEMENTS>
                       <DID-SIZE>1</DID-SIZE>
                     </DIAGNOSTIC-DATA-IDENTIFIER>
+                    <DIAGNOSTIC-DATA-IDENTIFIER>
+                      <SHORT-NAME>DID_F1D9</SHORT-NAME>
+                      <ID>61913</ID>
+                      <DATA-ELEMENTS>
+                        <DIAGNOSTIC-PARAMETER>
+                          <BIT-OFFSET>0</BIT-OFFSET>
+                          <DATA-ELEMENTS>
+                            <DIAGNOSTIC-DATA-ELEMENT>
+                              <SHORT-NAME>DID_F1D9_PARAM_0_DDE_0</SHORT-NAME>
+                              <ARRAY-SIZE-SEMANTICS>FIXED-SIZE</ARRAY-SIZE-SEMANTICS>
+                              <MAX-NUMBER-OF-ELEMENTS>1</MAX-NUMBER-OF-ELEMENTS>
+                              <SW-DATA-DEF-PROPS>
+                                <SW-DATA-DEF-PROPS-VARIANTS>
+                                  <SW-DATA-DEF-PROPS-CONDITIONAL>
+                                    <BASE-TYPE-REF DEST="SW-BASE-TYPE">/AUTOSAR_Platform/BaseTypes/uint8</BASE-TYPE-REF>
+                                  </SW-DATA-DEF-PROPS-CONDITIONAL>
+                                </SW-DATA-DEF-PROPS-VARIANTS>
+                              </SW-DATA-DEF-PROPS>
+                            </DIAGNOSTIC-DATA-ELEMENT>
+                          </DATA-ELEMENTS>
+                        </DIAGNOSTIC-PARAMETER>
+                      </DATA-ELEMENTS>
+                      <DID-SIZE>1</DID-SIZE>
+                    </DIAGNOSTIC-DATA-IDENTIFIER>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -886,6 +919,11 @@
                       <ACCESS-PERMISSION-REF DEST="DIAGNOSTIC-ACCESS-PERMISSION">/Diagnostic_Description/DCM/AccessPermissions/AP_All</ACCESS-PERMISSION-REF>
                       <REQUEST-UPLOAD-CLASS-REF DEST="DIAGNOSTIC-REQUEST-UPLOAD-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/RequestUploadClass_0</REQUEST-UPLOAD-CLASS-REF>
                     </DIAGNOSTIC-REQUEST-UPLOAD>
+                    <DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
+                      <SHORT-NAME>RDBI_F1D9</SHORT-NAME>
+                      <DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F1D9</DATA-IDENTIFIER-REF>
+                      <READ-CLASS-REF DEST="DIAGNOSTIC-READ-DATA-BY-IDENTIFIER-CLASS">/Diagnostic_Description/DCM/UDS/ServiceClasses/ReadDataByIdentifierClass</READ-CLASS-REF>
+                    </DIAGNOSTIC-READ-DATA-BY-IDENTIFIER>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>
@@ -1481,6 +1519,16 @@
                       </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
                       <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_OTAClient_PD</PROCESS-REF>
                     </DIAGNOSTIC-SERVICE-GENERIC-MAPPING>
+                    <DIAGNOSTIC-DATA-PORT-MAPPING>
+                      <SHORT-NAME>DiagnosticDataPortMapping_459</SHORT-NAME>
+                      <DIAGNOSTIC-DATA-IDENTIFIER-REF DEST="DIAGNOSTIC-DATA-IDENTIFIER">/Diagnostic_Description/DCM/UDS/DataIdentifiers/DID_F1D9</DIAGNOSTIC-DATA-IDENTIFIER-REF>
+                      <P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                        <CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF DEST="ROOT-SW-COMPONENT-PROTOTYPE">/RB/VRTE/Executables/Exe_Diag_App/Exe_Diag_App_RootSwComponent</CONTEXT-ROOT-SW-COMPONENT-PROTOTYPE-REF>
+                        <CONTEXT-COMPONENT-PROTOTYPE-REF DEST="SW-COMPONENT-PROTOTYPE">/SwComponentTypes/DiagApp/diag_app_ApplicationComponent</CONTEXT-COMPONENT-PROTOTYPE-REF>
+                        <TARGET-P-PORT-PROTOTYPE-REF DEST="P-PORT-PROTOTYPE">/RB/DiagApp/DiagApp/PPortPrototype_DID_ReadWrite_Generic</TARGET-P-PORT-PROTOTYPE-REF>
+                      </P-PORT-PROTOTYPE-IN-EXECUTABLE-IREF>
+                      <PROCESS-REF DEST="PROCESS-DESIGN">/RB/VRTE/ProcessDesigns/Proc_Exe_Diag_App_PD</PROCESS-REF>
+                    </DIAGNOSTIC-DATA-PORT-MAPPING>
                   </ELEMENTS>
                 </AR-PACKAGE>
                 <AR-PACKAGE>

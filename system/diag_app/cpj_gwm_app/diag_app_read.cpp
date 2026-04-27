@@ -245,6 +245,15 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> GwmReadWrit
 
     switch (data_identifier)
     {
+        case DID_SW_INFO_F1D9:
+        {
+            std::vector<uint8_t> data(DID_LENGTH_F1D9);
+            // GenericDataIdentifier::responseData carries DID payload only.
+            data[ARRAY_INDEX_0] = 0x00;
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+            break;
+        }
         case DID_SW_INFO_F1BC:
         case DID_HW_INFO_F1BD:
         {
@@ -278,6 +287,7 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> GwmReadWrit
             }
             break;
         }
+        case DID_INSTALLATION_PROGRESS_F1AC:
         case DID_INSTALLATION_PROGRESS_F1BA:
         {
             // Response format: 8 bytes

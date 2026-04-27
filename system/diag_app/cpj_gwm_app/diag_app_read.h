@@ -26,12 +26,16 @@
 namespace diagapp {
 
 // ReadDataByIdentifier
+constexpr std::uint16_t DID_INSTALLATION_PROGRESS_F1AC = 0xF1AC;
+constexpr std::uint16_t DID_LENGTH_F1AC = 8;
 constexpr std::uint16_t DID_INSTALLATION_PROGRESS_F1BA = 0xF1BA;
 constexpr std::uint16_t DID_LENGTH_F1BA = 8;
 constexpr std::uint16_t DID_SW_INFO_F1BC = 0xF1BC;
 constexpr std::uint16_t DID_LENGTH_F1BC = 63;
 constexpr std::uint16_t DID_HW_INFO_F1BD = 0xF1BD;
 constexpr std::uint16_t DID_LENGTH_F1BD = 39;
+constexpr std::uint16_t DID_SW_INFO_F1D9 = 0xF1D9;
+constexpr std::uint16_t DID_LENGTH_F1D9 = 1;
 
 class MyReadWrite : public DataIdentifier_MyPort {
 public:
