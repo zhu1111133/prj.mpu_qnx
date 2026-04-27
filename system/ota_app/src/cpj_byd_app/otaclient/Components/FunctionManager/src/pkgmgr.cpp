@@ -86,7 +86,11 @@ Bool PkgMgr::parsePackage(swupdate::com::ErrorCode& errorCode)
     m_pkgInfoMap.clear();
 
     // parse manifest
-    std::ignore = parseManifest();
+    if (!parseManifest()) {
+        Log_Error(m_paraRef.log) << "parseManifest failed, package is invalid";
+        errorCode = swupdate::com::ErrorCode::PackageNotExist;
+        return false;
+    }
     logManifest();
     logConfig();
     // check disk space

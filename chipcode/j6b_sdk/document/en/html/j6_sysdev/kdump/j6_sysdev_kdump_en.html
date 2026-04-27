@@ -47,7 +47,7 @@
   
   
     <title>21.1. Kdump Introduction</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -521,7 +521,7 @@ However, the shutdown logs alone are often insufficient to clearly identify the 
 <h1 id="preparation"><span class="section-number">21.2. </span>Preparation<a class="headerlink" href="#preparation" title="Link to this heading">¶</a></h1>
 <ol class="arabic simple">
 <li><p>Obtain BlackBerry’s <code class="docutils literal notranslate"><span class="pre">kdumper-mem</span></code> binary and place it in <code class="docutils literal notranslate"><span class="pre">build_tools/Compiler/qnx800/target/qnx/aarch64le/boot/sys/kdumper-mem</span></code> (it must be placed in this exact path).</p></li>
-<li><p>Uncomment the <code class="docutils literal notranslate"><span class="pre">kdumper-mem</span> <span class="pre">-b0xB0000000</span> <span class="pre">-l32</span> <span class="pre">-v</span> <span class="pre">-c</span></code> line in hobot_j6b.build.</p></li>
+<li><p>Uncomment the kdumper and kdumper-mem line of dump kernel panic region in hobot_j6b.build.</p></li>
 <li><p>Uncomment the <code class="docutils literal notranslate"><span class="pre">hobot_qnx_kdump</span></code> service in <code class="docutils literal notranslate"><span class="pre">init_qnx.rc</span></code>.</p></li>
 <li><p>Reserve 32MB starting at 0xB0000000 as kdump_region in <code class="docutils literal notranslate"><span class="pre">qnxdts/hobot-j6b-soc.dtsi</span></code> and change the status from disabled to okay.</p></li>
 <li><p>Note: kdump is disabled by default because it requires 32MB of reserved DDR memory. Please enable it manually when debugging is required.</p></li>
@@ -593,7 +593,7 @@ target remote | build_tools/Compiler/qnx800/host/linux/x86_64/usr/bin/kdserver k
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

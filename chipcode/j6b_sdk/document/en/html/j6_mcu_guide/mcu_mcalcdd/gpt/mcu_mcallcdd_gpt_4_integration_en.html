@@ -47,7 +47,7 @@
   
   
     <title>3.8.5. Integration Guide</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -660,14 +660,14 @@
 <h3 id="example-gptgeneral"><span class="section-number">3.8.5.1.1. </span>Example: GptGeneral<a class="headerlink" href="#example-gptgeneral" title="Link to this heading">¶</a></h3>
 <p>The GptGeneral configuration set is a general configuration of the GPT module that is not specific to the hardware Channel, and the following is a reference configuration:</p>
 <p>GptGeneral Reference Configuration</p>
-<img alt="../../../_images/image224.png" class="align-center" src="../../../_images/image224.png"/>
-<img alt="../../../_images/image317.png" class="align-center" src="../../../_images/image317.png"/>
+<img alt="../../../_images/image225.png" class="align-center" src="../../../_images/image225.png"/>
+<img alt="../../../_images/image322.png" class="align-center" src="../../../_images/image322.png"/>
 </section>
 <section id="example-gptchannelconfiguration">
 <h3 id="example-gptchannelconfiguration"><span class="section-number">3.8.5.1.2. </span>Example: GptChannelConfiguration<a class="headerlink" href="#example-gptchannelconfiguration" title="Link to this heading">¶</a></h3>
 <p>The GptChannelConfiguration configuration set is the related configuration of the Gpt Channel. The following is a reference configuration:</p>
 <p>(The hardware Channel mapped by logical Channel0 is Instance2 Channel0, with the mode set to One-Shot, and the notification callback is set to NULL_PTR by default.)</p>
-<img alt="../../../_images/image414.png" class="align-center" src="../../../_images/image414.png"/>
+<img alt="../../../_images/image416.png" class="align-center" src="../../../_images/image416.png"/>
 </section>
 </section>
 <section id="initialization-and-scheduling">
@@ -684,15 +684,15 @@
 </section>
 <section id="gpt-continuous-mode">
 <h3 id="gpt-continuous-mode"><span class="section-number">3.8.5.3.2. </span>GPT Continuous Mode<a class="headerlink" href="#gpt-continuous-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image515.png" class="align-center" src="../../../_images/image515.png"/>
+<img alt="../../../_images/image516.png" class="align-center" src="../../../_images/image516.png"/>
 </section>
 <section id="gpt-one-shot-mode">
 <h3 id="gpt-one-shot-mode"><span class="section-number">3.8.5.3.3. </span>GPT One-shot Mode<a class="headerlink" href="#gpt-one-shot-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image68.png" class="align-center" src="../../../_images/image68.png"/>
+<img alt="../../../_images/image610.png" class="align-center" src="../../../_images/image610.png"/>
 </section>
 <section id="disable-enable-notifications">
 <h3 id="disable-enable-notifications"><span class="section-number">3.8.5.3.4. </span>Disable/Enable Notifications<a class="headerlink" href="#disable-enable-notifications" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image79.png" class="align-center" src="../../../_images/image79.png"/>
+<img alt="../../../_images/image710.png" class="align-center" src="../../../_images/image710.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -780,12 +780,12 @@ every reset.</p></td>
 <section id="multicore-usage-instructions">
 <h3 id="multicore-usage-instructions"><span class="section-number">3.8.5.5.2. </span>Multicore Usage Instructions<a class="headerlink" href="#multicore-usage-instructions" title="Link to this heading">¶</a></h3>
 <p>Configure multiple GPT channels using EB (Channel subject to actual conditions):</p>
-<img alt="../../../_images/image917.png" class="align-center" src="../../../_images/image917.png"/>
+<img alt="../../../_images/image918.png" class="align-center" src="../../../_images/image918.png"/>
 <p>Configure the OS to assign Channel interrupts to the required core (The interruption number is subject to actual conditions). Users can decide whether the GPT Channel calls and interrupt responses occur on the same core:</p>
-<img alt="../../../_images/image1114.png" class="align-center" src="../../../_images/image1114.png"/>
-<img alt="../../../_images/image129.png" class="align-center" src="../../../_images/image129.png"/>
+<img alt="../../../_images/image1116.png" class="align-center" src="../../../_images/image1116.png"/>
+<img alt="../../../_images/image1213.png" class="align-center" src="../../../_images/image1213.png"/>
 <p>Based on requirements, users can configure different channels for different instances. After a unified initialization, tasks bound to specific cores call the Gpt_StartTimer interface:</p>
-<img alt="../../../_images/image108.png" class="align-center" src="../../../_images/image108.png"/>
+<img alt="../../../_images/image109.png" class="align-center" src="../../../_images/image109.png"/>
 </section>
 </section>
 </section>
@@ -837,7 +837,7 @@ every reset.</p></td>
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

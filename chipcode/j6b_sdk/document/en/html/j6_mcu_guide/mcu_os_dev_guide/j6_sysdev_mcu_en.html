@@ -47,7 +47,7 @@
   
   
     <title>1.5. MCU Minimum System Development</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -666,7 +666,7 @@ bx  lr
 </div>
 </div></blockquote>
 </li>
-<li><p>MPU region4 corresponds to the MCU SRAM/DRAM area. <strong>Users can divide the SRAM into segments according to their own needs and configure attributes for each segment,</strong> such as Sharebility or Cacheability. The configuration in the startup code is for reference only.</p></li>
+<li><p>MPU region4 corresponds to the MCU SRAM/DRAM area. <strong>Users can divide the SRAM into segments according to their own needs and configure attributes for each segment,</strong> such as Shareability or Cacheability. The configuration in the startup code is for reference only.</p></li>
 </ol>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
@@ -879,7 +879,7 @@ which affects the MCU’s access to registers on the Acore side.</p></td>
 <td><p>0x3FF68000</p></td>
 <td><p>504K</p></td>
 <td><p>Space for MCU data, which has initialized value
-extra caution when change, refer to:
+extra caution when changing, refer to:
 <a class="reference internal" href="j6_sysdev_mcu_7_sram_partition_en.html#linker-script-and-yaml-special-address"><span class="std std-ref">Linker script and YAML special address</span></a></p></td>
 <td><p>read-only for Acore</p></td>
 </tr>
@@ -999,7 +999,7 @@ which will lead to an SError on Acore.</p></td>
 <tr class="row-even"><td><p>OPTEE_Reserved</p></td>
 <td><p>0x42000000</p></td>
 <td><p>30720K</p></td>
-<td><p>Space for optee use.</p></td>
+<td><p>Space for OP-TEE use.</p></td>
 <td><p>read/write for Acore</p></td>
 </tr>
 <tr class="row-odd"><td><p>CFG_REGION_Reserved</p></td>
@@ -1353,7 +1353,7 @@ MCR<span class="w"> </span>p15,<span class="w"> </span><span class="m">0</span>,
 </tr>
 <tr class="row-even"><td><p>[4:3]</p></td>
 <td><p>SH[1:0]</p></td>
-<td><p>sharebility attribute setting bit.</p></td>
+<td><p>Shareability attribute setting bit.</p></td>
 </tr>
 <tr class="row-odd"><td><p>[2:1]</p></td>
 <td><p>AP[2:1]</p></td>
@@ -1936,7 +1936,7 @@ provide<span class="o">(</span><span class="nv">eth_code_and_data_len</span><spa
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

@@ -1,3 +1,3 @@
 #!/bin/sh
 
-/bin/devmem 0x25009130 0x0 > /dev/null
+echo "peri_uart0_rxd peri_uart0" > /sys/kernel/debug/pinctrl@25009000-peri/pinmux-select

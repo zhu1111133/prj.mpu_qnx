@@ -61,7 +61,7 @@ bool g_reset_flag = false;
 
 // definition for the global IPC status flag.
 // It is declared with 'extern' in diag_app_ipc.h to be made visible to other source files.
-std::atomic<bool> g_ipc_is_ready{false};
+std::atomic<bool> g_ipc_ready{false};
 
 // Define the custom ioctl commands
 #define DWCEQOS_CMD_TESTMODE1       1000  // write command

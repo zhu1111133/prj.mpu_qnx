@@ -141,40 +141,40 @@ Operation Steps
 Take Lauterbach as an example.
 
 
-Required tools are in {sdk_dir}/tools/debugger_tools/trace32/j6b.  
+Required tools are in ``{sdk_dir}/tools/debugger_tools/trace32/j6b``.  
 
 For the case where 0x20240084 has NOT been written with 0x40:  
 
-First run j6b_hsm_auth.cmm to open Host debug permission control.  
+First run ``j6b_hsm_auth.cmm`` to open Host debug permission control.  
 
-To debug the MCU Domain, run j6b_attach_mcu.cmm to connect to the Host MCU core.  
+To debug the MCU Domain, run ``j6b_attach_mcu.cmm`` to connect to the Host MCU core.  
 
 To debug the Main Domain, set the software connection to system.down and execute in the MCU shell:
 
-.. code:: bash
+.. code:: console
 
    regwrite 0x20240084 0x40
 
-Then run j6b_a520_4core_attach.cmm to connect to the Host Main core.  
+Then run ``j6b_a520_4core_attach.cmm`` to connect to the Host Main core.  
 
 Note: When halting the Main Domain CPU, disable the watchdog first to avoid reset:
 
-.. code:: bash
+.. code:: console
 
    regwrite 0x21030004 0xf
    regwrite 0x21030004 0x0
 
 For the case where 0x20240084 has already been written with 0x40:  
 
-First run j6b_hsm_auth_3dap.cmm to open Host debug permission control.  
+First run ``j6b_hsm_auth_3dap.cmm`` to open Host debug permission control.  
 
-To debug the MCU Domain, run j6b_mcu_attach_3dap.cmm to connect to the Host MCU core.  
+To debug the MCU Domain, run ``j6b_mcu_attach_3dap.cmm`` to connect to the Host MCU core.  
 
-To debug the Main Domain, run j6b_a520_4core_attach.cmm to connect to the Host Main core.  
+To debug the Main Domain, run ``j6b_a520_4core_attach.cmm`` to connect to the Host Main core.  
 
 Note: When halting the Main Domain CPU, disable the watchdog first to avoid reset:
 
-.. code:: bash
+.. code:: console
 
    regwrite 0x21030004 0xf
    regwrite 0x21030004 0x0
@@ -184,9 +184,9 @@ Debug Content Changes
 **************************************
 
 
-When LC enters IFD and RMA, key authentication is required to open the debug path. The j6b_hsm_auth.cmm script needs to be updated to write the pre-burned Debug Authentication Key from eFuse into the Password register before triggering hardware authentication. The format of the added key-related section after modification is as follows.
+When LC enters IFD and RMA, key authentication is required to open the debug path. The ``j6b_hsm_auth.cmm`` script needs to be updated to write the pre-burned Debug Authentication Key from eFuse into the Password register before triggering hardware authentication. The format of the added key-related section after modification is as follows.
 
-.. code:: bash
+.. code:: text
 
    Data.Set APB3:0x20C15040 %Long 0x00000000
    Data.Set APB3:0x20C15044 %Long 0x00000000
@@ -205,11 +205,11 @@ Content Summary
 *******************
 
 
-j6b_hsm_auth.cmm and j6b_hsm_auth_3dap.cmm are used to perform authentication by accessing auth_reg. When LC is at or before OHP, it writes the corresponding authentication command into the register, configures the command as Host passwd authentication, and then triggers hardware authentication.
+``j6b_hsm_auth.cmm`` and ``j6b_hsm_auth_3dap.cmm`` are used to perform authentication by accessing auth_reg. When LC is at or before OHP, it writes the corresponding authentication command into the register, configures the command as Host passwd authentication, and then triggers hardware authentication.
 
-j6b_attach_mcu.cmm and j6b_mcu_attach_3dap.cmm are used to connect to the MCU Domain.
+``j6b_attach_mcu.cmm`` and ``j6b_mcu_attach_3dap.cmm`` are used to connect to the MCU Domain.
 
-j6b_a520_4core_attach.cmm is used to connect to the Main Domain.
+``j6b_a520_4core_attach.cmm`` is used to connect to the Main Domain.
 
 
 Authentication Using Non-Certified Software
@@ -223,40 +223,40 @@ Operation Method
 Take Lauterbach as an example.
 
 
-The required tools are located in {sdk_dir}/tools/debugger_tools/trace32/j6b.
+The required tools are located in ``{sdk_dir}/tools/debugger_tools/trace32/j6b``.
 
 For cases where 0x40 has not been written to 0x20240084.
 
-First execute j6b_hsm_auth_soft.cmm to open debug permission control for the Host.
+First execute ``j6b_hsm_auth_soft.cmm`` to open debug permission control for the Host.
 
-Then, if debugging the MCU Domain, execute j6b_attach_mcu.cmm to connect to the Host MCU core.
+Then, if debugging the MCU Domain, execute ``j6b_attach_mcu.cmm`` to connect to the Host MCU core.
 
 If debugging the Main Domain, set the software connection status to system.down and execute in the MCU shell.
 
-.. code:: bash
+.. code:: console
 
    regwrite 0x20240084 0x40
 
-Execute j6b_a520_4core_attach.cmm to connect to the Host Main core.
+Execute ``j6b_a520_4core_attach.cmm`` to connect to the Host Main core.
 
 Note: When debugging the Main Domain and pausing the CPU, first execute the following commands to disable the watchdog to avoid triggering a restart.
 
-.. code:: bash
+.. code:: console
 
    regwrite 0x21030004 0xf
    regwrite 0x21030004 0x0
 
 For cases where 0x40 has been written to 0x20240084 in advance.
 
-First execute j6b_hsm_auth_soft_3dap.cmm to open debug permission control for the Host.
+First execute ``j6b_hsm_auth_soft_3dap.cmm`` to open debug permission control for the Host.
 
-Then, if debugging the MCU Domain, execute j6b_mcu_attach_3dap.cmm to connect to the Host MCU core.
+Then, if debugging the MCU Domain, execute ``j6b_mcu_attach_3dap.cmm`` to connect to the Host MCU core.
 
-If debugging the Main Domain, execute j6b_a520_4core_attach.cmm to connect to the Host Main core.
+If debugging the Main Domain, execute ``j6b_a520_4core_attach.cmm`` to connect to the Host Main core.
 
 Note: When debugging the Main Domain and pausing the CPU, first execute the following commands to disable the watchdog to avoid triggering a restart.
 
-.. code:: bash
+.. code:: console
 
    regwrite 0x21030004 0xf
    regwrite 0x21030004 0x0
@@ -265,11 +265,11 @@ Content Summary
 **************************************
 
 
-j6b_hsm_auth_soft.cmm and j6b_hsm_auth_soft_3dap.cmm are used to perform authentication by accessing auth_reg. When LC is at or before OHP, it writes the corresponding authentication command into the register, writes the corresponding authentication command into the register, configures the command as Host software authentication, and then triggers software authentication.
+``j6b_hsm_auth_soft.cmm`` and ``j6b_hsm_auth_soft_3dap.cmm`` are used to perform authentication by accessing auth_reg. When LC is at or before OHP, it writes the corresponding authentication command into the register, writes the corresponding authentication command into the register, configures the command as Host software authentication, and then triggers software authentication.
 
-j6b_attach_mcu.cmm and j6b_mcu_attach_3dap.cmm are used to connect to the MCU Domain.
+``j6b_attach_mcu.cmm`` and ``j6b_mcu_attach_3dap.cmm`` are used to connect to the MCU Domain.
 
-j6b_a520_4core_attach.cmm is used to connect to the Main Domain.
+``j6b_a520_4core_attach.cmm`` is used to connect to the Main Domain.
 
 Symmetric Authentication
 +++++++++++++++++++++++++++++++
@@ -280,44 +280,44 @@ Operation Method
 Take the Windows TRACE32 debugger as an example.
 
 
-The required tools are located in {sdk_dir}/tools/debugger_tools/trace32/j6b.
+The required tools are located in ``{sdk_dir}/tools/debugger_tools/trace32/j6b``.
 
-Replace the DLL path in ctypes.cdll.LoadLibrary('xxx/t32api64.dll') inside sysdebug.py with your own path, usually under the TRACE32 installation.
+Replace the DLL path in ctypes.cdll.LoadLibrary('xxx/t32api64.dll') inside ``sysdebug.py`` with your own path, usually under the TRACE32 installation.
 
 For the case where 0x40 has not been written to 0x20240084.
 
-First run sysdebug.py to enable Debug permission control for the Host.
+First run ``sysdebug.py`` to enable Debug permission control for the Host.
 
-If debugging the MCU Domain, execute j6b_attach_mcu.cmm to connect to the Host MCU core.
+If debugging the MCU Domain, execute ``j6b_attach_mcu.cmm`` to connect to the Host MCU core.
 
 If debugging the Main Domain, set the software connection state to system.down and execute in the MCU shell:
 
-.. code:: bash
+.. code:: console
 
    regwrite 0x20240084 0x40
 
-Then execute j6b_a520_4core_attach.cmm to connect to the Host Main core.
+Then execute ``j6b_a520_4core_attach.cmm`` to connect to the Host Main core.
 
 Note: When pausing the CPU while debugging the Main Domain, first run the following commands to disable the watchdog to prevent a reboot.
 
-.. code:: bash
+.. code:: console
 
    regwrite 0x21030004 0xf
    regwrite 0x21030004 0x0
 
 For the case where 0x40 has already been written to 0x20240084 in advance.
 
-Modify the script executed in sysdebug.py from sysdebug_part1.cmm to sysdebug_part1_3dap.cmm.
+Modify the script executed in ``sysdebug.py`` from ``sysdebug_part1.cmm`` to ``sysdebug_part1_3dap.cmm``.
 
-Run sysdebug.py to enable Debug permission control for the Host.
+Run ``sysdebug.py`` to enable Debug permission control for the Host.
 
-If debugging the MCU Domain, execute j6b_mcu_attach_3dap.cmm to connect to the Host MCU core.
+If debugging the MCU Domain, execute ``j6b_mcu_attach_3dap.cmm`` to connect to the Host MCU core.
 
-If debugging the Main Domain, execute j6b_a520_4core_attach.cmm to connect to the Host Main core.
+If debugging the Main Domain, execute ``j6b_a520_4core_attach.cmm`` to connect to the Host Main core.
 
 Note: When pausing the CPU while debugging the Main Domain, first run the following commands to disable the watchdog to prevent a reboot.
 
-.. code:: bash
+.. code:: console
 
    regwrite 0x21030004 0xf
    regwrite 0x21030004 0x0
@@ -326,9 +326,9 @@ Note: When pausing the CPU while debugging the Main Domain, first run the follow
 Changes to Debug Content
 **************************************
 
-To ensure the correctness of the encryption result, the variable key in sysdebug.py must match the Debug Authentication Key stored on the board.
+To ensure the correctness of the encryption result, the variable key in ``sysdebug.py`` must match the Debug Authentication Key stored on the board.
 
-To guarantee the security of the Debug Authentication Key, the encrypt function in sysdebug.py should be replaced by a program executed on a server isolated from the operator; the script should only exchange random numbers and ciphertext.
+To guarantee the security of the Debug Authentication Key, the encrypt function in ``sysdebug.py`` should be replaced by a program executed on a server isolated from the operator; the script should only exchange random numbers and ciphertext.
 
 Workflow Diagram
 *******************
@@ -349,44 +349,44 @@ Operating Procedure
 Take the Windows TRACE32 debugger as an example.
 
 
-The required tools are located in {sdk_dir}/tools/debugger_tools/trace32/j6b.
+The required tools are located in ``{sdk_dir}/tools/debugger_tools/trace32/j6b``.
 
-Replace the DLL path in ctypes.cdll.LoadLibrary('xxx/t32api64.dll') inside asydebug.py with your own path, usually under the TRACE32 installation.
+Replace the DLL path in ctypes.cdll.LoadLibrary('xxx/t32api64.dll') inside ``asydebug.py`` with your own path, usually under the TRACE32 installation.
 
 For the case where 0x40 has not been written to 0x20240084.
 
-First run asydebug.py to enable Debug permission control for the Host.
+First run ``asydebug.py`` to enable Debug permission control for the Host.
 
-If debugging the MCU Domain, execute j6b_attach_mcu.cmm to connect to the Host MCU core.
+If debugging the MCU Domain, execute ``j6b_attach_mcu.cmm`` to connect to the Host MCU core.
 
 If debugging the Main Domain, set the software connection state to system.down and execute in the MCU shell:
 
-.. code:: bash
+.. code:: console
 
    regwrite 0x20240084 0x40
 
-Then execute j6b_a520_4core_attach.cmm to connect to the Host Main core.
+Then execute ``j6b_a520_4core_attach.cmm`` to connect to the Host Main core.
 
 Note: When pausing the CPU while debugging the Main Domain, first run the following commands to disable the watchdog to prevent a reboot.
 
-.. code:: bash
+.. code:: console
 
    regwrite 0x21030004 0xf
    regwrite 0x21030004 0x0
 
 For the case where 0x40 has already been written to 0x20240084 in advance.
 
-Modify the script executed in asydebug.py from asydebug_part1.cmm to asydebug_part1_3dap.cmm.
+Modify the script executed in ``asydebug.py`` from asydebug_part1.cmm to asydebug_part1_3dap.cmm.
 
-Run asydebug.py to enable Debug permission control for the Host.
+Run ``asydebug.py`` to enable Debug permission control for the Host.
 
-If debugging the MCU Domain, execute j6b_mcu_attach_3dap.cmm to connect to the Host MCU core.
+If debugging the MCU Domain, execute ``j6b_mcu_attach_3dap.cmm`` to connect to the Host MCU core.
 
-If debugging the Main Domain, execute j6b_a520_4core_attach.cmm to connect to the Host Main core.
+If debugging the Main Domain, execute ``j6b_a520_4core_attach.cmm`` to connect to the Host Main core.
 
 Note: When pausing the CPU while debugging the Main Domain, first run the following commands to disable the watchdog to prevent a reboot.
 
-.. code:: bash
+.. code:: console
 
    regwrite 0x21030004 0xf
    regwrite 0x21030004 0x0
@@ -396,9 +396,9 @@ Note: When pausing the CPU while debugging the Main Domain, first run the follow
 Changes to Debug Content
 **************************************
 
-At `asydebug/ec_usercertificate.der` in `asydebug_part1.cmm`, a DER-format certificate is required. This certificate is signed by the ecdsa-p256 certificate in keyimage. The private key used in the `asydebug.py` script is the one paired with this certificate.
+At ``asydebug/ec_usercertificate.der`` in ``asydebug_part1.cmm``, a DER-format certificate is required. This certificate is signed by the ecdsa-p256 certificate in keyimage. The private key used in the ``asydebug.py`` script is the one paired with this certificate.
 
-To keep the private key secure, the `secure_debug_sign` function in `asydebug.py` should be replaced by a program that runs on a server isolated from the operator; the script should exchange only the random number and the signature.
+To keep the private key secure, the ``secure_debug_sign`` function in ``asydebug.py`` should be replaced by a program that runs on a server isolated from the operator; the script should exchange only the random number and the signature.
 
 Workflow Diagram
 **************************************
@@ -428,15 +428,15 @@ Generating HB_APDP
    :align: center
    :alt:
 
-`uidlist.txt` lists every UID that the generated HB_APDP partition image supports for this run. `perm` stores permission information. Run the `make_hb_apdp.sh` script to produce the corresponding HB_APDP partition image. In addition, the private key paired with the ecdsa-p256 certificate in keyimage is required to sign the image for verification.
+``uidlist.txt`` lists every UID that the generated HB_APDP partition image supports for this run. ``perm`` stores permission information. Run the ``make_hb_apdp.sh`` script to produce the corresponding HB_APDP partition image. In addition, the private key paired with the ecdsa-p256 certificate in keyimage is required to sign the image for verification.
 
 Where:
 
-`perm` is a 32-bit binary file; each bit represents the permission for a configurable feature. See :ref:`Supported Permission Controls <support_apdp_perm>` for details.
+``perm`` is a 32-bit binary file; each bit represents the permission for a configurable feature. See :ref:`Supported Permission Controls <support_apdp_perm>` for details.
 
-`uidlist.txt` is a list of UIDs to be supported; every UID is 16 bytes long. It can be obtained from `/sys/class/boardinfo/soc_uid` and converted to the format required by the packaging script as follows.
+``uidlist.txt`` is a list of UIDs to be supported; every UID is 16 bytes long. It can be obtained from ``/sys/class/boardinfo/soc_uid`` and converted to the format required by the packaging script as follows.
 
-.. code:: bash
+.. code:: console
 
   cat /sys/class/boardinfo/soc_uid
   // obtain uid xxxxxxx

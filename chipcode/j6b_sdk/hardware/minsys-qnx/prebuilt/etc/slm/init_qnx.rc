@@ -84,6 +84,7 @@ service regmap /sbin/regmap
 
 service interrupt /system/sbin/interrupt
     waitfor /dev/irq_router
+    type interrupt_t
     id 1001 1001
 
 service pinctrl /system/sbin/pinctrl
@@ -250,7 +251,7 @@ service optee_setup /etc/init.d/optee_setup.sh
     depend service optee
     depend service eth
     depend service tee_supp_sh
-    depend hb_optee_reefs_reinit
+    depend service hb_optee_reefs_reinit
     oneshot
     type optee_setup_sh_t
 
@@ -322,7 +323,7 @@ service add_mdma /system/sbin/resource_seed dma=dwc-mdma,0,1
 #    type videosys_t
 #    id 1001 1001
 
-service camsys /system/sbin/camsys -S /system/lib/libcamsys_stl.so
+service camsys /system/sbin/camsys -S /system/lib/libcamsys_stl.so -c /userdata/camsys.cfg
     depend service hb_mem_mgr
     depend service reset
     depend service pinctrl
@@ -330,6 +331,7 @@ service camsys /system/sbin/camsys -S /system/lib/libcamsys_stl.so
     depend service fusa
     depend service hb_powman
     depend service ptp
+    waitfor /dev/mipi_phy 4000
     affinity 0
     type camsys_t
     id 1001 1001

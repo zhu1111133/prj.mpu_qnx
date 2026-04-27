@@ -47,7 +47,7 @@
   
   
     <title>3. Debugging Guide</title>
-    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -444,7 +444,7 @@
 <span class="nb">echo</span><span class="w"> </span><span class="s2">"uartlog.state=0"</span><span class="w"> </span>&gt;<span class="w"> </span>/sys/module/hobot_remoteproc/parameters/bootargs
 </pre></div>
 </div>
-<p>It should be noted that the VDSP FW shares a serial port with other modules, such as BL31 and optee.
+<p>It should be noted that the VDSP FW shares a serial port with other modules, such as BL31 and OP-TEE.
 If the VDSP FW outputs too many logs, it may block the log output of these modules and cause a watchdog.</p>
 <p>If there is no available serial port, users can log in to the board via SSH and the hrut_remoteproc_log service will be started by default in the background:</p>
 <div class="highlight-shell notranslate"><div class="highlight"><pre><span></span><span class="c1">#hrut_remoteproc_log --help can be used to view the parameter meanings and instructions</span>
@@ -658,7 +658,7 @@ ctrl+c<span class="w"> </span>//Cancel<span class="w"> </span>execution
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

@@ -47,7 +47,7 @@
   
   
     <title>15.2.7. eMMC 颗粒板级适配</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -616,14 +616,14 @@
 <p>eMMC板级适配测试主要通过training来确定如下各个模式下phy的sd delay和input delay值，以获得合适的timing时序，提高eMMC数据采样的稳定性。</p>
 <ul class="simple">
 <li><p>host phy 拥有调整delay机制，可以对输入和输出信号进行调相。</p></li>
-<li><p>低速（legacy，HS，DDR）模式的clk速率较低，数据宽度较宽，抗干扰性强。且soc设计上sd delay已经处于最佳值（能让卡在clk上升沿采数据时处于数据的中间），向后调delay会降低信号质量，故该部分可以固定用默认值0。对于input delay可以用training的方式获取一个合适的值（中间值）配置到设备树中。</p></li>
+<li><p>低速（legacy，HS，DDR）模式的clk速率较低，数据宽度较宽，抗干扰性强。且SoC设计上sd delay已经处于最佳值（能让卡在clk上升沿采数据时处于数据的中间），向后调delay会降低信号质量，故该部分可以固定用默认值0。对于input delay可以用training的方式获取一个合适的值（中间值）配置到设备树中。</p></li>
 <li><p>高速（HS200，HS400）模式的clk速率为200M，调整sd delay和input delay能显著改变信号采样时序。training原则是固定sd delay，并在此基础上每次启动通过training input delay来获得最佳的采样时序。不同颗粒的最佳sd delay可能不同，这个值也通过training获得，但只需在颗粒板级首次适配时做一次。</p></li>
 <li><p>不同型号厂商的eMMC颗粒对于参数影响较大。</p></li>
 <li><p>不同板子对于参数的影响较小（实测颗粒不变情况下，低速参数几乎不变，高速参数仅有小幅波动）。</p></li>
 </ul>
 <section id="sd-delay">
 <h2 id="sd-delay"><span class="section-number">15.2.7.1. </span>sd delay配置规则<a class="headerlink" href="#sd-delay" title="Link to this heading">¶</a></h2>
-<p>sd delay：指芯片soc侧发送到eMMC卡侧的信号数据通路相对于采样时钟的延时。由于采样时钟也是从芯片host侧发送到卡侧，与信号同源同向，故一般设计的默认值sd delay就满足最佳采样值。</p>
+<p>sd delay：指芯片SoC侧发送到eMMC卡侧的信号数据通路相对于采样时钟的延时。由于采样时钟也是从芯片host侧发送到卡侧，与信号同源同向，故一般设计的默认值sd delay就满足最佳采样值。</p>
 <table border="1">
 <thead>
 <tr>
@@ -663,7 +663,7 @@
 </section>
 <section id="input-delay">
 <h2 id="input-delay"><span class="section-number">15.2.7.2. </span>input delay 配置规则<a class="headerlink" href="#input-delay" title="Link to this heading">¶</a></h2>
-<p>input delay：指eMMC卡侧发送到芯片soc侧的信号数据通路相对于采样时钟的延时。由于采样时钟是从芯片host侧发送到卡侧，与信号不同源不同向，故受硬件影响相对较大。通常对高速模式影响比较明显（例如emmc协议在HS200上还设计了tuning机制）。</p>
+<p>input delay：指eMMC卡侧发送到芯片SoC侧的信号数据通路相对于采样时钟的延时。由于采样时钟是从芯片host侧发送到卡侧，与信号不同源不同向，故受硬件影响相对较大。通常对高速模式影响比较明显（例如emmc协议在HS200上还设计了tuning机制）。</p>
 <table border="1">
 <thead>
 <tr>
@@ -762,7 +762,7 @@ mmc set read input delay=0(start_val=0, end_val=19)
 </section>
 <section id="traininghs-modeinput-delay">
 <h3 id="traininghs-modeinput-delay"><span class="section-number">15.2.7.4.2. </span>training获取HS mode的input delay<a class="headerlink" href="#traininghs-modeinput-delay" title="Link to this heading">¶</a></h3>
-<p>HS模式数据宽度也相对较宽，时钟是50MHZ，最多可调20个点位，最佳选取点是最大成功范围的中间值（下面的示例最终选取3）。</p>
+<p>HS模式数据宽度也相对较宽，时钟是50MHz，最多可调20个点位，最佳选取点是最大成功范围的中间值（下面的示例最终选取3）。</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>Hobot$ mmc rescan 3   ##强制初始化为HS模式
 sdhci_hobot_phy_input_training: test delay[0]: set delay ret[0], training ret[0]
 sdhci_hobot_phy_input_training: test delay[1]: set delay ret[0], training ret[0]

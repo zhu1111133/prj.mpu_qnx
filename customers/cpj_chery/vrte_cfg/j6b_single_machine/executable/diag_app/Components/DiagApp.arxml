@@ -276,6 +276,34 @@
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_AftersalesCalibrationPreconditionStatus_400F_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Aftersales Calibration Precondition Status DID 400F</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_AftersalesCalibrationResult_4010_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Aftersales Calibration Result DID 4010</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_AftersalesCalibrationResultDelta_4011_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Aftersales Calibration Result Delta DID 4011</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PP_FrontCameraCalibrationResult_0102_Data</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Front Camera Calibration Result DID 0102</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-GENERIC-INTERFACE">/RB/DiagApp/DataIdentifierInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_Routine0203</SHORT-NAME>
                   <DESC>
                     <L-2 L="FOR-ALL">Port for check programming preconditions rid 0203</L-2>
@@ -285,14 +313,14 @@
                 <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_Routine4081</SHORT-NAME>
                   <DESC>
-                    <L-2 L="FOR-ALL">Port for EOL rid 4081</L-2>
+                    <L-2 L="FOR-ALL">Port for SVC EOL rid 4081</L-2>
                   </DESC>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/RB/DiagApp/DiagnosticRoutineInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_Routine4084</SHORT-NAME>
                   <DESC>
-                    <L-2 L="FOR-ALL">Port for IOCAL rid 4084</L-2>
+                    <L-2 L="FOR-ALL">Port for SVC IOCAL rid 4084</L-2>
                   </DESC>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/RB/DiagApp/DiagnosticRoutineInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
@@ -314,6 +342,27 @@
                   <SHORT-NAME>PPortPrototype_Routine4087</SHORT-NAME>
                   <DESC>
                     <L-2 L="FOR-ALL">Port for Ethernet Enable Test Mode rid 4087</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/RB/DiagApp/DiagnosticRoutineInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_Routine4082</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for SVC Aftersales EOL rid 4082</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/RB/DiagApp/DiagnosticRoutineInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_Routine800B</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Front Camera EOL rid 800B</L-2>
+                  </DESC>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/RB/DiagApp/DiagnosticRoutineInterface</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_Routine800C</SHORT-NAME>
+                  <DESC>
+                    <L-2 L="FOR-ALL">Port for Front Camera IOCAL rid 800C</L-2>
                   </DESC>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ROUTINE-GENERIC-INTERFACE">/RB/DiagApp/DiagnosticRoutineInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>

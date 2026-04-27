@@ -130,7 +130,7 @@ required interrupts for system service:
 | Ipc_HsmIpc1Ch4Isr  | As above    | 0      | HSM<-->MCU communication, needed by Crypto    |
 |                    |             |        | service                                       |
 +--------------------+-------------+--------+-----------------------------------------------+
-| Ipc_HsmIpc1Ch5Isr  | As above    | 0      | HSM<-->MCU communication, needed by hsm fusa  |
+| Ipc_HsmIpc1Ch5Isr  | As above    | 0      | HSM<-->MCU communication, needed by HSM fusa  |
 |                    |             |        | service                                       |
 +--------------------+-------------+--------+-----------------------------------------------+
 | Uart0_Isr          | As above    | 0      | Uart0 interrupt needed by shell service on    |

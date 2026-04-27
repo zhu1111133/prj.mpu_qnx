@@ -158,6 +158,7 @@ The following example supports thread status viewing for up to 64 threads:
    static int32_t cycle_check(void * arg, int32_t unused)
    {
 	   const int32_t countMax = 64;
+   }
 
 
 Adaptation Instructions for VDSP Exit Process
@@ -205,12 +206,32 @@ When DDR Enables Inline-ECC, There Are Usage Restrictions for VDSP
 
 VDSP Memory Allocation Usage Recommendations
 ------------------------------------------------
- (1) Currently, users can allocate memory through the external interface of libhbmem and then map it using VDSP's map interface for use by the VDSP firmware. However, in this scenario, an "import failed" log may appear when the application exits abnormally, but this does not affect the normal functioning of VDSP. The main reason is that memory reclamation through libhbmem may occur before the import operation when the application exits.
+(1) Currently, users can allocate memory through the external interface of libhbmem and then map it using VDSP's map interface for use by the VDSP firmware. However, in this scenario, an "import failed" log may appear when the application exits abnormally, but this does not affect the normal functioning of VDSP. The main reason is that memory reclamation through libhbmem may occur before the import operation when the application exits.
 
- (2) It is recommended that users allocate memory using the external interface of Libvdsp.
+(2) It is recommended that users allocate memory using the external interface of Libvdsp.
 
 Description of abnormal logs during VDSP exit and restart scenarios
 ----------------------------------------------------------------------
- (1) During restart or shutdown procedures, unexpected resource behavior may cause abnormal log entries. Such log entries can be safely ignored as long as they do not affect business processes.
+(1) During restart or shutdown procedures, unexpected resource behavior may cause abnormal log entries. Such log entries can be safely ignored as long as they do not affect business processes.
+
+
+
+
+
+VDSP -safety Compilation Option Usage Instructions
+----------------------------------------------------------------------
+
+(1) The VDSP functional safety manual requires that when compiling the FuSa version of VDSP, the -safety option should be included. After enabling the -safety option, there are several restrictions. For detailed information, please refer to: XT-CLANG_SafetyManual_RJ_2025_5.pdf.
+
+
+VDSP memcpy Performance Explanation
+----------------------------------------------------------------------
+
+Since the -safety mode does not support the -LNO:simd option, when the -safety option is enabled, the -LNO:simd option cannot be enabled either. Therefore, after disabling SIMD, the operations that were previously optimized by SIMD will revert to their original methods. For example, a function that is significantly affected is the memcpy function. The impact of SIMD on memcpy is as follows:
+
+(1) When the optimization level is set to O3 and the -LNO:simd compilation option is enabled, the VDSP memcpy function will be optimized into the __vec_memcpy function. Its bandwidth performance for transferring data between DRAMs is the same as that of __vec_memcpy.
+
+(2) When the optimization level is set to O3 and the -LNO:simd compilation option is not enabled, the bandwidth performance of the VDSP memcpy function for transferring data between DRAMs is significantly lower than that of the __vec_memcpy function. If the user compiles the safety version and needs to transfer a large amount of data between DRAMs, it is recommended to use the __vec_memcpy function.
+
 
 

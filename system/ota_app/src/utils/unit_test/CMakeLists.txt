@@ -78,9 +78,9 @@ target_include_directories(utils_utl_ut_test
         ${UTILS_SRC_ROOT}/per
 )
 
-# --- ota_app_Utils_Utl_Tests ---
+# --- ota_app_Utils_Utl_unittest ---
 add_gtest_rabbit(
-    NAME "ota_app_Utils_Utl_Tests"
+    NAME "ota_app_Utils_Utl_unittest"
     TEST_SOURCES
         ${UTILS_UT_ROOT}/utl/stringhelper_unittest.cpp
         ${UTILS_UT_ROOT}/utl/sourcelocation_unittest.cpp
@@ -110,7 +110,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-# --- ota_app_Utils_Zip_Tests ---
+# --- ota_app_Utils_Zip_unittest ---
 # Coverage note: Cannot reach 100% (4/12 = 33%) without modifying source code.
 # Uncovered branches:
 # - DelegateResult constructor (0/1): Only called during successful decompression
@@ -122,7 +122,7 @@ add_gtest_rabbit(
 # These require real ZIP files and Poco::Zip library execution paths that
 # cannot be simulated without providing actual ZIP archives in tests.
 add_gtest_rabbit(
-    NAME "ota_app_Utils_Zip_Tests"
+    NAME "ota_app_Utils_Zip_unittest"
     TEST_SOURCES
         ${UTILS_UT_ROOT}/zip/zipUtility_unittest.cpp
     SOURCES_UNDER_TEST
@@ -132,9 +132,9 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-# --- ota_app_Utils_App_Tests ---
+# --- ota_app_Utils_App_unittest ---
 add_gtest_rabbit(
-    NAME "ota_app_Utils_App_Tests"
+    NAME "ota_app_Utils_App_unittest"
     TEST_SOURCES
         ${UTILS_UT_ROOT}/app/executable_unittest.cpp
         ${UTILS_UT_ROOT}/app/eventservice_unittest.cpp
@@ -146,9 +146,9 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-# --- ota_app_Utils_Arc_Tests ---
+# --- ota_app_Utils_Arc_unittest ---
 add_gtest_rabbit(
-    NAME "ota_app_Utils_Arc_Tests"
+    NAME "ota_app_Utils_Arc_unittest"
     TEST_SOURCES
         ${UTILS_UT_ROOT}/arc/archive_unittest.cpp
         ${UTILS_UT_ROOT}/arc/tarwrapper_unittest.cpp
@@ -163,9 +163,9 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-# --- ota_app_Utils_Autosar_Tests ---
+# --- ota_app_Utils_Autosar_unittest ---
 add_gtest_rabbit(
-    NAME "ota_app_Utils_Autosar_Tests"
+    NAME "ota_app_Utils_Autosar_unittest"
     TEST_SOURCES
         ${UTILS_UT_ROOT}/autosar/aralogchannel_unittest.cpp
     SOURCES_UNDER_TEST
@@ -175,7 +175,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-# --- ota_app_Utils_Cmdline_Tests ---
+# --- ota_app_Utils_Cmdline_unittest ---
 # Coverage note: Cannot reach 100% (14/16 = 87.5%).
 # Uncovered branches in getopt() switch statement:
 # - case ':' (line 83): Only triggered when optstring starts with ':' and option
@@ -184,7 +184,7 @@ add_gtest_rabbit(
 # - default (line 93): Unreachable code - getopt only returns defined option chars,
 #   '?', ':' (if optstring starts with ':'), or -1. No other values possible.
 add_gtest_rabbit(
-    NAME "ota_app_Utils_Cmdline_Tests"
+    NAME "ota_app_Utils_Cmdline_unittest"
     TEST_SOURCES
         ${UTILS_UT_ROOT}/cmdline/cmdline_unittest.cpp
     SOURCES_UNDER_TEST
@@ -194,9 +194,9 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-# --- ota_app_Utils_Com_Tests ---
+# --- ota_app_Utils_Com_unittest ---
 add_gtest_rabbit(
-    NAME "ota_app_Utils_Com_Tests"
+    NAME "ota_app_Utils_Com_unittest"
     TEST_SOURCES
         ${UTILS_UT_ROOT}/com/eventmanager_unittest.cpp
         #${UTILS_UT_ROOT}/com/message_unittest.cpp
@@ -223,7 +223,7 @@ target_include_directories(utils_com_event_ut_lib
         ${UTILS_SRC_ROOT}/log
 )
 
-# --- ota_app_Utils_Com_Event_Tests ---
+# --- ota_app_Utils_Com_Event_unittest ---
 # Coverage note: Cannot reach 100% (7/9 = 78%) without modifying source code.
 # Uncovered branches in Event::~Event() destructor:
 # - catch (const std::exception& e) block (line 49): Only triggered if
@@ -233,7 +233,7 @@ target_include_directories(utils_com_event_ut_lib
 # These are defensive catch blocks that cannot be triggered without mocking
 # EventManager to throw exceptions, which would require source code changes.
 add_gtest_rabbit(
-    NAME "ota_app_Utils_Com_Event_Tests"
+    NAME "ota_app_Utils_Com_Event_unittest"
     TEST_SOURCES
         ${UTILS_UT_ROOT}/com/event_unittest.cpp
     SOURCES_UNDER_TEST
@@ -244,7 +244,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-# --- ota_app_Utils_Debug_Tests ---
+# --- ota_app_Utils_Debug_unittest ---
 # Coverage note: Cannot reach 100% (3/5 = 60%) without modifying source code.
 # Uncovered branches in Monkey::~Monkey() destructor:
 # - catch (const std::exception& e) block (line 50): Only triggered if
@@ -254,7 +254,7 @@ add_gtest_rabbit(
 # These are defensive catch blocks that cannot be triggered without mocking
 # Logger to throw exceptions, which would require source code changes.
 add_gtest_rabbit(
-    NAME "ota_app_Utils_Debug_Tests"
+    NAME "ota_app_Utils_Debug_unittest"
     TEST_SOURCES
         ${UTILS_UT_ROOT}/debug/monkey_unittest.cpp
     SOURCES_UNDER_TEST
@@ -264,7 +264,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-# --- ota_app_Utils_Fsm_Tests ---
+# --- ota_app_Utils_Fsm_unittest ---
 # Coverage note: Cannot reach 100% (3/7 = 43%) without modifying source code.
 # Uncovered code is switch_state() function (0/4 branches):
 # - This is a private method never called by any public API
@@ -273,7 +273,7 @@ add_gtest_rabbit(
 # - Would require either: (1) populating states_table, or (2) disabling the
 #   function with #if 0, both of which require source code modifications.
 add_gtest_rabbit(
-    NAME "ota_app_Utils_Fsm_Tests"
+    NAME "ota_app_Utils_Fsm_unittest"
     TEST_SOURCES
         ${UTILS_UT_ROOT}/fsm/finitestatemachine_unittest.cpp
     SOURCES_UNDER_TEST
@@ -283,7 +283,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-# --- ota_app_Utils_Hexparser_Tests ---
+# --- ota_app_Utils_Hexparser_unittest ---
 # Coverage note: Cannot reach 100% without modifying source code.
 # hexfileparse.cpp (7/8 = 87.5%):
 # - LoadFile() lseek failure branch (line 51): System call lseek() does not fail
@@ -292,7 +292,7 @@ add_gtest_rabbit(
 # - RecordCheck() function (0/3 branches): Private method never called by any
 #   public API - dead code that cannot be triggered without source modification.
 add_gtest_rabbit(
-    NAME "ota_app_Utils_Hexparser_Tests"
+    NAME "ota_app_Utils_Hexparser_unittest"
     TEST_SOURCES
         ${UTILS_UT_ROOT}/hexparser/hexfileparse_unittest.cpp
         ${UTILS_UT_ROOT}/hexparser/hexfileparseintel_unittest.cpp
@@ -304,7 +304,7 @@ add_gtest_rabbit(
         int::unittest_settings
 )
 
-# --- ota_app_Utils_Json_Tests ---
+# --- ota_app_Utils_Json_unittest ---
 # Only json_parser_factory.cpp reaches 100% C1/MCDC coverage.
 # All other files cannot reach 100% without modifying source code:
 #   - json_parser_whitespace.cpp: 13/14 (92.857%) - input.get(c) false branch (line 37)
@@ -322,7 +322,7 @@ add_gtest_rabbit(
 # (JSON_MEMORY_ERROR), deep recursion (JSON_CALL_ERROR), or malformed input edge
 # cases that cannot be simulated without mocking the memory allocator.
 add_gtest_rabbit(
-    NAME "ota_app_Utils_Json_Tests"
+    NAME "ota_app_Utils_Json_unittest"
     TEST_SOURCES
         ${UTILS_UT_ROOT}/json/json_parser_unittest.cpp
         ${UTILS_UT_ROOT}/json/json_parse_types_unittest.cpp
@@ -346,11 +346,11 @@ add_gtest_rabbit(
 add_library(utils_net_ut_includes INTERFACE)
 target_include_directories(utils_net_ut_includes INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/net/stub)
 
-# --- ota_app_Utils_Net_Tests ---
+# --- ota_app_Utils_Net_unittest ---
 # Coverage note: tcpclient.cpp contains no executable code (empty namespace only).
 # No tests needed.
 #add_gtest_rabbit(
-#    NAME "ota_app_Utils_Net_Tests"
+#    NAME "ota_app_Utils_Net_unittest"
 #    TEST_SOURCES
 #        ${UTILS_UT_ROOT}/net/tcpclient_unittest.cpp
 #        ${UTILS_UT_ROOT}/net/tcprequest_unittest.cpp
@@ -362,7 +362,7 @@ target_include_directories(utils_net_ut_includes INTERFACE ${CMAKE_CURRENT_SOURC
 #        int::unittest_settings
 #)
 
-# --- ota_app_Utils_Per_Tests ---
+# --- ota_app_Utils_Per_unittest ---
 # Coverage note: Cannot reach 100% (22/58 = 38%) without modifying source code.
 # Uncovered branches are defensive error handling paths:
 # - checkInit() failure path (m_config == nullptr)
@@ -375,7 +375,7 @@ target_include_directories(utils_net_ut_includes INTERFACE ${CMAKE_CURRENT_SOURC
 # simulated without mocking Poco::JSON or file system operations.
 # persistence.cpp contains no executable code (only commented-out constructor).
 add_gtest_rabbit(
-    NAME "ota_app_Utils_Per_Tests"
+    NAME "ota_app_Utils_Per_unittest"
     TEST_SOURCES
         ${UTILS_UT_ROOT}/per/jsonpersistence_unittest.cpp
     SOURCES_UNDER_TEST
@@ -415,9 +415,9 @@ target_include_directories(utils_log_ut_lib
         ${UTILS_SRC_ROOT}/debug
 )
 
-# --- ota_app_Utils_Log_Tests ---
+# --- ota_app_Utils_Log_unittest ---
 add_gtest_rabbit(
-    NAME "ota_app_Utils_Log_Tests"
+    NAME "ota_app_Utils_Log_unittest"
     TEST_SOURCES
         ${UTILS_UT_ROOT}/log/logger_unittest.cpp
         ${UTILS_UT_ROOT}/log/logcontext_unittest.cpp
@@ -446,19 +446,19 @@ add_gtest_rabbit(
 )
 
 add_dependencies(mpc4_mcu_app_all_unit_tests
-    ota_app_Utils_Utl_Tests
-    ota_app_Utils_Zip_Tests
-    ota_app_Utils_App_Tests
-    ota_app_Utils_Arc_Tests
-    ota_app_Utils_Autosar_Tests
-    ota_app_Utils_Cmdline_Tests
-    ota_app_Utils_Debug_Tests
-    ota_app_Utils_Com_Tests
-    ota_app_Utils_Com_Event_Tests
-    ota_app_Utils_Fsm_Tests
-    ota_app_Utils_Hexparser_Tests
-    ota_app_Utils_Json_Tests
-    #ota_app_Utils_Net_Tests
-    ota_app_Utils_Per_Tests
-    ota_app_Utils_Log_Tests
+    ota_app_Utils_Utl_unittest
+    ota_app_Utils_Zip_unittest
+    ota_app_Utils_App_unittest
+    ota_app_Utils_Arc_unittest
+    ota_app_Utils_Autosar_unittest
+    ota_app_Utils_Cmdline_unittest
+    ota_app_Utils_Debug_unittest
+    ota_app_Utils_Com_unittest
+    ota_app_Utils_Com_Event_unittest
+    ota_app_Utils_Fsm_unittest
+    ota_app_Utils_Hexparser_unittest
+    ota_app_Utils_Json_unittest
+    #ota_app_Utils_Net_unittest
+    ota_app_Utils_Per_unittest
+    ota_app_Utils_Log_unittest
 )

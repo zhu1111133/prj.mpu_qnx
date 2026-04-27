@@ -183,8 +183,15 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 
         auto l_diagRid02A2SwitchAbBankStart = m_providerPtr->diagRid02A2SwitchAbBankStart(reqData).get(); /*PRQA S 0469 ++*/
         Vector<UInt8> data{l_diagRid02A2SwitchAbBankStart.getPayload()};
-        operationOutput.responseData.assign(data.begin(), data.end());
 
+        // If DiagProvider/NSM indicated failure, return NRC22
+        if (!data.empty() && data[0] != static_cast<uint8_t>(RID_02A2_SwitchAbBank_StartAck::IndicatesType::Successful)) {
+            Log_Error(m_paraRef.log) << "RID_02A2: switch AB bank failed (NSM rejected or ota_tool error), returning NRC22";
+            promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
+            break;
+        }
+
+        operationOutput.responseData.assign(data.begin(), data.end());
         promise.set_value(operationOutput);
         Log_Trace(m_paraRef.log) << toString(data);
         Log_Info(m_paraRef.log) << "Start() for RID_02A2 switch AB bank done";
@@ -243,7 +250,7 @@ DiagDownloadRid::RequestResults(std::uint16_t routineId, ara::core::Span<const s
         // Dummy response: Successful = 0x20
         operationOutput.responseData.push_back(0x20);
         promise.set_value(operationOutput);
-        Log_Info(m_paraRef.log) << "RequestResults() for RID_C001 Done";
+        Log_Info(m_paraRef.log) << "RequestResults() for RID_C000 Done";
         break;
     }
     case RID_C001: {
