@@ -106,14 +106,12 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/add_calibration_l
 ```
 ## Arch patches
 Arch patches are provided in these PRs:<br>
-https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/932
-https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1172
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1265
 
 ```sh
 git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_bind_mailbox_core3.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_qnx_hang_secpol.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_max_vpu_instance.patch --whitespace=nowarn
-git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_ipc_instance0_16k.patch --whitespace=nowarn
 ```
 ## SECURITY patches
 Security patches were provided in this PR:<br>

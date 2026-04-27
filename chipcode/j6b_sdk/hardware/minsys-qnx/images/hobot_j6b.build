@@ -40,7 +40,7 @@
     # [+raw]
     LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/opt/lib:/usr/photon/lib:/usr/lib:/tmp:/etc:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci:/app/lib
     MM_CLEANUP_PRIO=30
-    [+keeplinked] procnto-smp-instr -mr -bl
+    [+keeplinked] procnto-smp-instr -mr -bl -P 220
 }
 
 [+script] .script = {
