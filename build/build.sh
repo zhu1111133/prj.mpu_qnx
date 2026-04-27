@@ -190,7 +190,10 @@ set_conan_profile() {
 setup_conan() {
     set_conan_profile
     echo "Installing conan dependencies with profile: $CONAN_PROFILE"
-    conan install . -pr:h ./tools/conan/profiles/${CONAN_PROFILE} -of _build
+    conan install . \
+        -pr:h ./tools/conan/profiles/${CONAN_PROFILE} \
+        -pr:b ./tools/sdk_package_generate/conan_profiles/build.profile \
+        -of _build
     source _build/qnxsdp_setup.sh
     source _build/vrte_setup.sh
 }
