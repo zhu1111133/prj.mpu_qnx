@@ -10,8 +10,8 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :derives: CB_823966, CB_823956, CB_823963
-   :da_status: Submitted
+   :derives: 
+   :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
@@ -32,8 +32,8 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :derives: CB_823966, CB_823956, CB_823963
-   :da_status: Submitted
+   :derives: 
+   :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
@@ -54,8 +54,8 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :derives: CB_823966, CB_823956, CB_823963
-   :da_status: Submitted
+   :derives: 
+   :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
@@ -76,8 +76,8 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :derives: CB_823966, CB_823956, CB_823963
-   :da_status: Submitted
+   :derives: 
+   :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
@@ -98,8 +98,8 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :derives: CB_823966, CB_823956, CB_823963
-   :da_status: Submitted
+   :derives: 
+   :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
@@ -120,8 +120,8 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :derives: CB_823966, CB_823956, CB_823963
-   :da_status: Submitted
+   :derives: 
+   :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
@@ -142,8 +142,8 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :derives: CB_823966, CB_823956, CB_823963
-   :da_status: Submitted
+   :derives: 
+   :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
@@ -164,8 +164,8 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :derives: CB_823966, CB_823956, CB_823963
-   :da_status: Submitted
+   :derives: 
+   :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
@@ -186,8 +186,8 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :derives: CB_823966, CB_823956, CB_823963
-   :da_status: Submitted
+   :derives: 
+   :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
@@ -208,8 +208,8 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :derives: CB_823966, CB_823956, CB_823963
-   :da_status: Submitted
+   :derives: 
+   :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
@@ -230,8 +230,8 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
-   :derives: CB_823966, CB_823956, CB_823963
-   :da_status: Submitted
+   :derives: 
+   :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "cat /sys/class/boardinfo/adc_boardid"
