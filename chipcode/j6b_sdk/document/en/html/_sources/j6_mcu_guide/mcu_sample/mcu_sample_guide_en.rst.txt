@@ -51,3 +51,8 @@ Store HSM log to flash
 --------------------------------
 
 For Store HSM log to flash Sample refer to :doc:`Store HSM log to flash Sample <../../sample_doc/platform_samples/sample_doc_platform_samples_mcu_store_hsmlog_to_flash_en>`.
+
+Store MCU log to flash
+--------------------------------
+
+For Store MCU log to flash Sample refer to :ref:`Log store to FLASH <Log Storage>`.

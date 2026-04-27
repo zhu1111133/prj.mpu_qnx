@@ -2,7 +2,7 @@
 	"dataset_common": {
 		"pre_cmd": [
 			"[ -d ${TARGET_DEPLOY_DIR}/dataset ] || mkdir -p ${TARGET_DEPLOY_DIR}/dataset",
-			"mk_qtd_fs.sh ${TARGET_DEPLOY_DIR}/dataset dataset 128"
+			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/dataset.build ${TARGET_DEPLOY_DIR}/dataset ${PRODUCT_IMAGE_DIR}/dataset.img"
 		],
 		"depends": ["boot_a"],
 		"medium": "emmc",

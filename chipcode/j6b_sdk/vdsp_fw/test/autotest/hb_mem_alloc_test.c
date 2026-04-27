@@ -25,7 +25,7 @@
 	else \
 		FAIL(f)
 
-#define MEM_STACK_SIZE (XOS_STACK_MIN_SIZE + 0x400)
+#define MEM_STACK_SIZE (XOS_STACK_MIN_SIZE + 1024 * 10)
 #define TEST_ALLOC_NUM		30
 #define INVALID_ALIGN		2
 #define INVALID_HEAP_ADDR	0x8000001
@@ -81,13 +81,13 @@ int32_t hb_mem_heap_initialize_test_param_check(void)
 	ret = hb_mem_heap_initialize(HB_MEMORY_HEAP_DRAM_0, start_vaddr[0], 0, align);
 	ASSERT_EQ(__FUNCTION__, ret, HB_MEM_ERR_INVALID_PARAMS);
 
-	ret = hb_mem_heap_initialize(HB_MEMORY_HEAP_DRAM_0, start_vaddr[0], 0x41000, align);
+	ret = hb_mem_heap_initialize(HB_MEMORY_HEAP_DRAM_0, start_vaddr[0], VDSP_DTCM_SIZE+0x1000, align);
 	ASSERT_EQ(__FUNCTION__, ret, HB_MEM_ERR_INVALID_PARAMS);
 
 	ret = hb_mem_heap_initialize(HB_MEMORY_HEAP_DRAM_1, start_vaddr[1], 0, align);
 	ASSERT_EQ(__FUNCTION__, ret, HB_MEM_ERR_INVALID_PARAMS);
 
-	ret = hb_mem_heap_initialize(HB_MEMORY_HEAP_DRAM_1, start_vaddr[1], 0x41000, align);
+	ret = hb_mem_heap_initialize(HB_MEMORY_HEAP_DRAM_1, start_vaddr[1], VDSP_DTCM_SIZE+0x1000, align);
 	ASSERT_EQ(__FUNCTION__, ret, HB_MEM_ERR_INVALID_PARAMS);
 
 	/* align param check */

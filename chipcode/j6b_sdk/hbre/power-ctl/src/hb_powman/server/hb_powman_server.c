@@ -68,6 +68,7 @@ static int32_t socket_listen_init(void)
 		err = errno;
 		//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 		//coverity[misra_c_2012_rule_22_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+		//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_01
 		pwr_log(LOG_ERR, "server: listen path:%s failed - %d %s\n", HB_POWMAN_SOCKET_PATH(), err, strerror(err));
 		close(g_server_ctx.listen_fd);
 		return -1;
@@ -75,6 +76,7 @@ static int32_t socket_listen_init(void)
 
 	//coverity[misra_c_2012_rule_20_7_violation:SUPPRESS], ## violation reason SYSSW_V_20.7_01
 	//coverity[misra_c_2012_rule_22_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+	//coverity[cert_str31_c_violation:SUPPRESS] ## violation reason SYSSW_V_CERTC_str31_01
 	pwr_log(LOG_INFO, "server: start listening on path:%s\n", HB_POWMAN_SOCKET_PATH());
 
 	return 0;

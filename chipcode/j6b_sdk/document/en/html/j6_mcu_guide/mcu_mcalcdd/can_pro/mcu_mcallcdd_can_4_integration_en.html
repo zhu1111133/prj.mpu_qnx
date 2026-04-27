@@ -47,7 +47,7 @@
   
   
     <title>3.2.5. Integration Guide</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -751,7 +751,7 @@
 <section id="cangeneral">
 <h4 id="cangeneral"><span class="section-number">3.2.5.1.1.1. </span>CanGeneral：<a class="headerlink" href="#cangeneral" title="Link to this heading">¶</a></h4>
 <p>Enable or disable corresponding features in the CAN driver by selecting or deselecting functions in <cite>CanGeneral</cite>.</p>
-<img alt="../../../_images/image21.png" class="align-center" src="../../../_images/image21.png"/>
+<img alt="../../../_images/image214.png" class="align-center" src="../../../_images/image214.png"/>
 </section>
 <section id="timestamp">
 <h4 id="timestamp"><span class="section-number">3.2.5.1.1.2. </span>Timestamp：<a class="headerlink" href="#timestamp" title="Link to this heading">¶</a></h4>
@@ -764,8 +764,8 @@
 <p>Set the symbolic name of the <cite>CanController</cite> in the configuration file through the <cite>Name</cite> parameter. Configure general controller settings, baud rate parameters, RAM block, and FIFO.</p>
 <section id="controllergeneral">
 <h4 id="controllergeneral"><span class="section-number">3.2.5.1.2.1. </span>ControllerGeneral<a class="headerlink" href="#controllergeneral" title="Link to this heading">¶</a></h4>
-<img alt="../../../_images/image31.png" class="align-center" src="../../../_images/image31.png"/>
-<img alt="../../../_images/image4.png" class="align-center" src="../../../_images/image4.png"/>
+<img alt="../../../_images/image314.png" class="align-center" src="../../../_images/image314.png"/>
+<img alt="../../../_images/image48.png" class="align-center" src="../../../_images/image48.png"/>
 <ul class="simple">
 <li><p>Select the hardware CAN channel for the current configuration.</p></li>
 <li><p>Set the processing mode to <strong>Polling</strong> or <strong>Interrupt</strong>.</p></li>
@@ -781,23 +781,23 @@
 <section id="baud-rate">
 <h4 id="baud-rate"><span class="section-number">3.2.5.1.2.3. </span>Baud Rate<a class="headerlink" href="#baud-rate" title="Link to this heading">¶</a></h4>
 <p>Each controller can configure multiple optional baud rate combinations.</p>
-<img alt="../../../_images/image5.png" class="align-center" src="../../../_images/image5.png"/>
+<img alt="../../../_images/image58.png" class="align-center" src="../../../_images/image58.png"/>
 <p>The default parameters for static initialization are selected through the configuration options:</p>
-<img alt="../../../_images/image6.png" class="align-center" src="../../../_images/image6.png"/>
+<img alt="../../../_images/image63.png" class="align-center" src="../../../_images/image63.png"/>
 </section>
 <section id="baud-rate-parameters">
 <h4 id="baud-rate-parameters"><span class="section-number">3.2.5.1.2.4. </span>Baud Rate Parameters<a class="headerlink" href="#baud-rate-parameters" title="Link to this heading">¶</a></h4>
 <p>CAN Configuration Example (500K, 80% Sampling Point):</p>
-<img alt="../../../_images/image71.png" class="align-center" src="../../../_images/image71.png"/>
+<img alt="../../../_images/image76.png" class="align-center" src="../../../_images/image76.png"/>
 <p>Disable FD-related parameters. Adjust frequency dividers and parameters based on clock and baud rate configurations.
 CANFD Configuration Example (500k + 2M, 80% Sampling Point):</p>
-<img alt="../../../_images/image81.png" class="align-center" src="../../../_images/image81.png"/>
+<img alt="../../../_images/image85.png" class="align-center" src="../../../_images/image85.png"/>
 <p>Activate FD-related parameters. Adjust frequency dividers and parameters accordingly. If <cite>CANFD</cite> dividers are not configured, the arbitration field divider coefficient will be used by default.</p>
 </section>
 <section id="baud-rates-of-5m-and-above">
 <h4 id="baud-rates-of-5m-and-above"><span class="section-number">3.2.5.1.2.5. </span>Baud Rates of 5M and Above<a class="headerlink" href="#baud-rates-of-5m-and-above" title="Link to this heading">¶</a></h4>
 <p>When configuring a baud rate of 5M or above, you need to configure compensation parameters. For example:</p>
-<img alt="../../../_images/image91.png" class="align-center" src="../../../_images/image91.png"/>
+<img alt="../../../_images/image913.png" class="align-center" src="../../../_images/image913.png"/>
 <p>Compensation Parameter Calculation Formula:
 TDC offset = (PropSeg + Seg1 + 1) * Fd Prescaler</p>
 </section>
@@ -816,18 +816,18 @@ TDC offset = (PropSeg + Seg1 + 1) * Fd Prescaler</p>
 - CAN0~CAN3 hardware objects can only associate with Block0~3.
 - CAN4~CAN9 hardware objects can associate with Block0~7, with Block0~3 freely configurable and Block4~7 fixed to a 64-byte payload.
 The total number of Mailboxes across all blocks cannot exceed <strong>128</strong>.</p>
-<img alt="../../../_images/image10.png" class="align-center" src="../../../_images/image10.png"/>
+<img alt="../../../_images/image104.png" class="align-center" src="../../../_images/image104.png"/>
 </section>
 <section id="activating-fifo-and-configuring-fifo-filter-types-optional">
 <h4 id="activating-fifo-and-configuring-fifo-filter-types-optional"><span class="section-number">3.2.5.1.2.7. </span>Activating FIFO and Configuring FIFO Filter Types (Optional)<a class="headerlink" href="#activating-fifo-and-configuring-fifo-filter-types-optional" title="Link to this heading">¶</a></h4>
 <p>Enhanced FIFO must be used if the controller employs FIFO.
 For example:</p>
-<img alt="../../../_images/image11.png" class="align-center" src="../../../_images/image11.png"/>
+<img alt="../../../_images/image1111.png" class="align-center" src="../../../_images/image1111.png"/>
 <p>Each controller can configure up to 128 filters for standard frames and 64 filters for extended frames. If the Rx of the same controller uses both Mailbox and Enhanced FIFO, then for filters that meet both requirements, Enhanced FIFO takes priority over Mailbox. The selectable filter types are as follows:</p>
 <p>MASK_FILTER_SCHEME: Specifies an ID and configures a MASK to ignore specific bits.</p>
 <p>RANGE_FILTER_SCHEME: Filters based on an ID range.</p>
 <p>TWO_FILTER_SCHEME: Filters based on two specific IDs.</p>
-<img alt="../../../_images/image121.png" class="align-center" src="../../../_images/image121.png"/>
+<img alt="../../../_images/image124.png" class="align-center" src="../../../_images/image124.png"/>
 <p><strong>RANGE_FILTER_SCHEME</strong></p>
 <p>When selecting RANGE_FILTER_SCHEME, at least two pairs of filters need to be configured, with one representing the low end of the ID range and the other representing the high end.
 In actual operation, the driver will sequentially check each configured pair. If the received ID is not within the range of a given pair, it will proceed to check the range of the next pair, continuing until all filter pairs have been checked.
@@ -841,7 +841,7 @@ As shown in the example above, the configuration ensures only frames with IDs 0x
 <h3 id="example-canhardwareobject"><span class="section-number">3.2.5.1.3. </span>Example: CanHardwareObject<a class="headerlink" href="#example-canhardwareobject" title="Link to this heading">¶</a></h3>
 <section id="transmit-hth-receive-hrh-units">
 <h4 id="transmit-hth-receive-hrh-units"><span class="section-number">3.2.5.1.3.1. </span>Transmit (Hth)/Receive (Hrh) Units<a class="headerlink" href="#transmit-hth-receive-hrh-units" title="Link to this heading">¶</a></h4>
-<img alt="../../../_images/image13.png" class="align-center" src="../../../_images/image13.png"/>
+<img alt="../../../_images/image134.png" class="align-center" src="../../../_images/image134.png"/>
 <p>The same CAN channel can configure one or more Hrh/Hth.
 Each Hrh/Hth configuration must reference the corresponding controller.
 The Default Baudrate configured in CanController determines whether the channel is CAN or CANFD.
@@ -850,11 +850,11 @@ The Tx ObjectID of all controllers must be configured after the Rx ObjectID.</p>
 <section id="hrh-using-mailbox">
 <h4 id="hrh-using-mailbox"><span class="section-number">3.2.5.1.3.2. </span>Hrh Using Mailbox<a class="headerlink" href="#hrh-using-mailbox" title="Link to this heading">¶</a></h4>
 <p>If Hrh uses a Mailbox, the type must be set to FULL, and the Count must be configured as 1:</p>
-<img alt="../../../_images/image14.png" class="align-center" src="../../../_images/image14.png"/>
+<img alt="../../../_images/image143.png" class="align-center" src="../../../_images/image143.png"/>
 <p>A filter must also be configured for Hrh. Otherwise, any ID message will preempt the use of that Mailbox. For example:</p>
-<img alt="../../../_images/image15.png" class="align-center" src="../../../_images/image15.png"/>
+<img alt="../../../_images/image153.png" class="align-center" src="../../../_images/image153.png"/>
 <p>If all Rx messages use the Mailbox method, the Enhance FIFO feature must be disabled:</p>
-<img alt="../../../_images/image16.png" class="align-center" src="../../../_images/image16.png"/>
+<img alt="../../../_images/image162.png" class="align-center" src="../../../_images/image162.png"/>
 </section>
 <section id="hth-using-mailbox">
 <h4 id="hth-using-mailbox"><span class="section-number">3.2.5.1.3.3. </span>Hth Using Mailbox<a class="headerlink" href="#hth-using-mailbox" title="Link to this heading">¶</a></h4>
@@ -862,7 +862,7 @@ The Tx ObjectID of all controllers must be configured after the Rx ObjectID.</p>
 When set to BASIC, the Count is limited by the maximum number of Mailboxes available in the configured block.
 When the Count is configured to be greater than 1, the Can Multiplexed Transmission option in CanGeneral must be enabled.
 In addition, when a Mailbox is configured for transmission, no filter configuration is required.</p>
-<img alt="../../../_images/image17.png" class="align-center" src="../../../_images/image17.png"/>
+<img alt="../../../_images/image172.png" class="align-center" src="../../../_images/image172.png"/>
 </section>
 <section id="hrh-using-enhanced-fifo">
 <h4 id="hrh-using-enhanced-fifo"><span class="section-number">3.2.5.1.3.4. </span>Hrh Using Enhanced FIFO<a class="headerlink" href="#hrh-using-enhanced-fifo" title="Link to this heading">¶</a></h4>
@@ -873,7 +873,7 @@ FIFO resources cannot be split among multiple Hrhs. They can only be allocated t
 <li><p>CAN3~CAN5 FIFO Depth: 64 bytes * 32</p></li>
 </ul>
 <p>For details on configuring filters, see <a class="reference internal" href="#activating-fifo-and-configuring-fifo-filter-types-optional">Activating FIFO and Configuring FIFO Filter Types (Optional)</a>.</p>
-<img alt="../../../_images/image18.png" class="align-center" src="../../../_images/image18.png"/>
+<img alt="../../../_images/image183.png" class="align-center" src="../../../_images/image183.png"/>
 </section>
 </section>
 <section id="example-configuration-code">
@@ -956,23 +956,23 @@ CAN driver initialization function: <cite>Can_Init(…)</cite>. When using polli
 The sequence is based on the <strong>AUTOSAR_SWS_CANInterface.pdf</strong>.</p>
 <section id="transmission-request">
 <h3 id="transmission-request"><span class="section-number">3.2.5.3.1. </span>Transmission Request<a class="headerlink" href="#transmission-request" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image211.png" class="align-center" src="../../../_images/image211.png"/>
+<img alt="../../../_images/image215.png" class="align-center" src="../../../_images/image215.png"/>
 </section>
 <section id="transmit-confirmation-interrupt-mode">
 <h3 id="transmit-confirmation-interrupt-mode"><span class="section-number">3.2.5.3.2. </span>Transmit Confirmation (interrupt mode)<a class="headerlink" href="#transmit-confirmation-interrupt-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image22.png" class="align-center" src="../../../_images/image22.png"/>
+<img alt="../../../_images/image221.png" class="align-center" src="../../../_images/image221.png"/>
 </section>
 <section id="receive-indication-interrupt-mode">
 <h3 id="receive-indication-interrupt-mode"><span class="section-number">3.2.5.3.3. </span>Receive Indication (interrupt mode)<a class="headerlink" href="#receive-indication-interrupt-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image23.png" class="align-center" src="../../../_images/image23.png"/>
+<img alt="../../../_images/image232.png" class="align-center" src="../../../_images/image232.png"/>
 </section>
 <section id="transmit-confirmation-polling-mode">
 <h3 id="transmit-confirmation-polling-mode"><span class="section-number">3.2.5.3.4. </span>Transmit Confirmation (polling mode)<a class="headerlink" href="#transmit-confirmation-polling-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image24.png" class="align-center" src="../../../_images/image24.png"/>
+<img alt="../../../_images/image243.png" class="align-center" src="../../../_images/image243.png"/>
 </section>
 <section id="receive-indication-polling-mode">
 <h3 id="receive-indication-polling-mode"><span class="section-number">3.2.5.3.5. </span>Receive Indication (polling mode)<a class="headerlink" href="#receive-indication-polling-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image25.png" class="align-center" src="../../../_images/image25.png"/>
+<img alt="../../../_images/image251.png" class="align-center" src="../../../_images/image251.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -1063,11 +1063,11 @@ every reset.</p></td>
 <ul class="simple">
 <li><p>Define the core IDs used in the <strong>EcucHardware</strong> under the EcuC module, as shown in the figure below:</p></li>
 </ul>
-<img alt="../../../_images/image26.png" class="align-center" src="../../../_images/image26.png"/>
+<img alt="../../../_images/image261.png" class="align-center" src="../../../_images/image261.png"/>
 <ul class="simple">
 <li><p>Create multiple <strong>EcucPartitions</strong> to associate with each core ID, as shown in the figure below:</p></li>
 </ul>
-<img alt="../../../_images/image27.png" class="align-center" src="../../../_images/image27.png"/>
+<img alt="../../../_images/image273.png" class="align-center" src="../../../_images/image273.png"/>
 </section>
 <section id="example-os">
 <h3 id="example-os"><span class="section-number">3.2.5.5.2. </span>Example: Os<a class="headerlink" href="#example-os" title="Link to this heading">¶</a></h3>
@@ -1082,18 +1082,18 @@ every reset.</p></td>
 <section id="example-cangeneral">
 <h3 id="example-cangeneral"><span class="section-number">3.2.5.5.3. </span>Example: CanGeneral<a class="headerlink" href="#example-cangeneral" title="Link to this heading">¶</a></h3>
 <p>To enable CAN’s multicore support function, check the option <strong>CAN Multicore Support</strong>  in CanGeneral, as shown in the figure below:</p>
-<img alt="../../../_images/image28.png" class="align-center" src="../../../_images/image28.png"/>
+<img alt="../../../_images/image284.png" class="align-center" src="../../../_images/image284.png"/>
 </section>
 <section id="example-canecucpartitionref">
 <h3 id="example-canecucpartitionref"><span class="section-number">3.2.5.5.4. </span>Example: CanEcucPartitionRef<a class="headerlink" href="#example-canecucpartitionref" title="Link to this heading">¶</a></h3>
 <p>To bind CAN channels to different cores, the partition configuration used needs to be further associated in CanEcucPartitionRef.
 If the associated configuration is not used, the tool will report an error. The following figure shows that the CAN channel is only bound to core0 and core1:</p>
-<img alt="../../../_images/image291.png" class="align-center" src="../../../_images/image291.png"/>
+<img alt="../../../_images/image294.png" class="align-center" src="../../../_images/image294.png"/>
 </section>
 <section id="id1">
 <h3 id="id1"><span class="section-number">3.2.5.5.5. </span>Example: CanController<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
 <p>In the CanController configuration, enable the <strong>Can Controller Ecuc Partition Ref</strong> option and associate the appropriate partition configuration to bind the CAN channel to the corresponding core, as shown in the figure below:</p>
-<img alt="../../../_images/image30.png" class="align-center" src="../../../_images/image30.png"/>
+<img alt="../../../_images/image302.png" class="align-center" src="../../../_images/image302.png"/>
 </section>
 <section id="id2">
 <h3 id="id2"><span class="section-number">3.2.5.5.6. </span>Example: Configuration Code<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
@@ -1266,7 +1266,7 @@ The following code snippet shows the MCU-specific symbol names for all configura
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

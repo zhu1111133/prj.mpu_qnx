@@ -47,7 +47,7 @@
   
   
     <title>4.1. Introduction</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -832,10 +832,10 @@
 <h1 id="solution-description"><span class="section-number">4.2. </span>Solution Description<a class="headerlink" href="#solution-description" title="Link to this heading">¶</a></h1>
 <section id="j6x-overall-information-security-architecture">
 <h2 id="j6x-overall-information-security-architecture"><span class="section-number">4.2.1. </span>J6X Overall Information Security Architecture<a class="headerlink" href="#j6x-overall-information-security-architecture" title="Link to this heading">¶</a></h2>
-<img alt="" class="img-zoomable align-center" src="../../_images/image126.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image15.png"/>
 <p>On the Acore side, secure storage is provided to external users via a library in REE, allowing customers to directly use secure storage, encryption/decryption, and other information security-related interfaces.</p>
 <p>On the Acore side, a Trusted Application (TA) for secure storage is provided in SEL0. Customers do not need secondary development. However, customers may also customize their own TA to achieve specific functionalities.</p>
-<p>On the MCU side, AutoSar standard interfaces are supported.</p>
+<p>On the MCU side, AUTOSAR standard interfaces are supported.</p>
 <p>On the MCU side, secure storage is implemented via keyimage. Currently, keyimage can only be updated via OTA and does not support dynamic storage or key updates during MCU runtime.</p>
 </section>
 </section>
@@ -844,7 +844,7 @@
 <section id="overall-solution">
 <h2 id="overall-solution"><span class="section-number">4.3.1. </span>Overall Solution<a class="headerlink" href="#overall-solution" title="Link to this heading">¶</a></h2>
 <p>The J6X Acore secure storage solution provides APIs through the libsecure_storage library to achieve functions such as key injection, export, and generation. Plaintext keys are stored in HSM or OP-TEE. Users can perform cryptographic operations using the OpenSSL interface by referencing keys via key ID.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image220.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image23.png"/>
 <p>Detailed explanation:</p>
 <table>
 <thead>
@@ -907,7 +907,7 @@
 <p>The hb_st_key_store interface supports saving keys to RPMB or REE FS used by OP-TEE. For interface details, refer to <a class="reference internal" href="../../api/basic_api/api_basic_Security_API_en.html#hb-st-key-store"><span class="std std-ref">hb_st_key_store</span></a>. When saving keys to RPMB or REE FS used by OP-TEE, the key content can be either plaintext or ciphertext and may include signature data. These contents are encrypted with KEK and then saved into RPMB or REE FS used by OP-TEE. The header information during saving must mark the encryption and signature status for proper processing when importing into the HSM.</p>
 <p>The hb_st_key_import interface supports importing keys saved in RPMB or REE FS used by OP-TEE into the HSM. For interface details, refer to <a class="reference internal" href="../../api/basic_api/api_basic_Security_API_en.html#hb-st-key-import"><span class="std std-ref">hb_st_key_import</span></a>. During the import process into the HSM, the data is first decrypted using KEK. Then, based on the flag information in the header, the key content is processed accordingly before being imported into the HSM.</p>
 <p>The workflow is illustrated below:</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image145.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image141.png"/>
 </section>
 <section id="hb-secure-save-ta">
 <h2 id="hb-secure-save-ta"><span class="section-number">4.3.3. </span>hb_secure_save TA<a class="headerlink" href="#hb-secure-save-ta" title="Link to this heading">¶</a></h2>
@@ -919,7 +919,7 @@
 <section id="hsm-key-export-and-subsequent-import">
 <h3 id="hsm-key-export-and-subsequent-import"><span class="section-number">4.3.3.2. </span>HSM Key Export and Subsequent Import<a class="headerlink" href="#hsm-key-export-and-subsequent-import" title="Link to this heading">¶</a></h3>
 <p>The following describes the process implemented in the hb_secure_save TA for exporting keys used in HSM from the HSM, and then re-importing them back into the HSM.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image127.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image121.png"/>
 <p>Detailed explanation:</p>
 <table>
 <thead>
@@ -930,7 +930,7 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>Kek</p></td>
+<tr class="row-even"><td><p>KEK</p></td>
 <td><p>AES</p></td>
 <td><p>Encrypts keys exported internally by OP-TEE</p></td>
 <td><p>Derived from HSM</p></td>
@@ -942,7 +942,7 @@
 <section id="op-tee-secure-storage-solution">
 <h2 id="op-tee-secure-storage-solution"><span class="section-number">4.3.4. </span>OP-TEE Secure Storage Solution<a class="headerlink" href="#op-tee-secure-storage-solution" title="Link to this heading">¶</a></h2>
 <p>Usage Note: J6X directly adopts the open-source OP-TEE secure storage solution. Users only need to understand it and do not need secondary development.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image411.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image45.png"/>
 </section>
 <section id="encrypted-keys-and-unique-key-per-device">
 <h2 id="encrypted-keys-and-unique-key-per-device"><span class="section-number">4.3.5. </span>Encrypted Keys and Unique Key per Device<a class="headerlink" href="#encrypted-keys-and-unique-key-per-device" title="Link to this heading">¶</a></h2>
@@ -952,7 +952,7 @@
 <li><p>Unique Key per Device: The key is derived by the HSM using the HUK (Hardware Unique Key) combined with unique ID and other information, ensuring each chip has a different key.</p></li>
 <li><p>Encrypted Nature: The derived key is not stored directly on the chip’s host side. Instead, it is re-derived by the HSM when needed. This ensures external attackers cannot directly obtain the key information.</p></li>
 </ol>
-<img alt="" class="img-zoomable align-center" src="../../_images/image510.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image56.png"/>
 </section>
 <section id="secure-storage-api">
 <h2 id="secure-storage-api"><span class="section-number">4.3.6. </span>Secure Storage API<a class="headerlink" href="#secure-storage-api" title="Link to this heading">¶</a></h2>
@@ -1069,13 +1069,13 @@ Currently, the keyimage contains the following keys.</p>
 <section id="packaging">
 <h2 id="packaging"><span class="section-number">4.4.2. </span>Packaging<a class="headerlink" href="#packaging" title="Link to this heading">¶</a></h2>
 <p>In the SDK released by Horizon, there is a DEMO for packaging keyimage.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image76.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image73.png"/>
 <section id="software-package-introduction">
 <h3 id="software-package-introduction"><span class="section-number">4.4.2.1. </span>Software Package Introduction<a class="headerlink" href="#software-package-introduction" title="Link to this heading">¶</a></h3>
 <section id="keyimage-bin-header">
 <h4 id="keyimage-bin-header"><span class="section-number">4.4.2.1.1. </span>keyimage.bin.header<a class="headerlink" href="#keyimage-bin-header" title="Link to this heading">¶</a></h4>
-<p>Header information of keyimage.bin, which can be configured via the JSON file in build_tools. In general, customers can directly use the default configuration.</p>
-<p>The keyimage.bin header information is automatically generated during the keyimage_tool compilation process.</p>
+<p>Header information of <code class="docutils literal notranslate"><span class="pre">keyimage.bin</span></code>, which can be configured via the JSON file in build_tools. In general, customers can directly use the default configuration.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">keyimage.bin</span></code> header information is automatically generated during the keyimage_tool compilation process.</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>Address offset</p></th>
@@ -1125,7 +1125,7 @@ Currently, the keyimage contains the following keys.</p>
 </section>
 <section id="keymaterial-header">
 <h4 id="keymaterial-header"><span class="section-number">4.4.2.1.2. </span>keymaterial.header<a class="headerlink" href="#keymaterial-header" title="Link to this heading">¶</a></h4>
-<p>Header information of keyimage.bin, which can be configured via the JSON file in build_tools. In general, customers can directly use the default configuration.</p>
+<p>Header information of <code class="docutils literal notranslate"><span class="pre">keyimage.bin</span></code>, which can be configured via the JSON file in build_tools. In general, customers can directly use the default configuration.</p>
 <p>Automatically generated during the keyimage_tool compilation process.</p>
 <table>
 <thead>
@@ -1243,11 +1243,11 @@ device/horizon/${HR_CHIP_DIR}/secure_keys_files/keyimage/rsa/RSA_2048_pub_for_ta
 <ol class="arabic simple">
 <li><p>Modify the following field: “KeyCount”: “0xa”, where 0xa indicates that the current keyimage contains 10 keys.</p></li>
 </ol>
-<img alt="" class="img-zoomable align-center" src="../../_images/image135.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image131.png"/>
 <ol class="arabic simple" start="2">
 <li><p>In the key_image.json file, configurations such as “key_material_header_element_1” can be referenced in the Key Attributes section of the <a class="reference internal" href="../key_manager/index.html"><span class="doc">key_manager</span></a>.</p></li>
 </ol>
-<img alt="" class="img-zoomable align-center" src="../../_images/image914.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image93.png"/>
 </section>
 <section id="ktk-management">
 <span id="ktkmanage"></span><h4 id="ktk-management"><span class="section-number">4.4.2.2.3. </span>KTK Management<a class="headerlink" href="#ktk-management" title="Link to this heading">¶</a></h4>
@@ -1259,20 +1259,20 @@ The J6X keyimage solution uses KTK to provide confidentiality protection for key
 <section id="packaging-commands">
 <h3 id="packaging-commands"><span class="section-number">4.4.2.3. </span>Packaging Commands<a class="headerlink" href="#packaging-commands" title="Link to this heading">¶</a></h3>
 <p>After completing the key replacement, follow the steps below in the  <code class="docutils literal notranslate"><span class="pre">build_tools/hobot_tools/keyimage_tools</span></code> directory to repack:</p>
-<p>Compile keyimage.bin.
-Two JSON configurations are provided by default: key_image_j6pb.json.</p>
-<p>Build Command: ./key_image.sh debug key_image_j6pb.json</p>
-<p>Generated Image: keyimage.bin</p>
-<p>Replace the keyimage.bin file in hbbin/keyimage with the newly generated keyimage.bin.
-Replace hbbin/keyimage/fips/keyimage.bin.</p>
-<p>Repackage the J6X image to generate keyimage.img.</p>
+<p>Compile <code class="docutils literal notranslate"><span class="pre">keyimage.bin</span></code>.
+Two JSON configurations are provided by default: <code class="docutils literal notranslate"><span class="pre">key_image_j6pb.json</span></code>.</p>
+<p>Build Command: <code class="docutils literal notranslate"><span class="pre">./key_image.sh</span> <span class="pre">debug</span> <span class="pre">key_image_j6pb.json</span></code></p>
+<p>Generated Image: <code class="docutils literal notranslate"><span class="pre">keyimage.bin</span></code></p>
+<p>Replace the <code class="docutils literal notranslate"><span class="pre">keyimage.bin</span></code> file in <code class="docutils literal notranslate"><span class="pre">hbbin/keyimage</span></code> with the newly generated <code class="docutils literal notranslate"><span class="pre">keyimage.bin</span></code>.
+Replace <code class="docutils literal notranslate"><span class="pre">hbbin/keyimage/fips/keyimage.bin</span></code>.</p>
+<p>Repackage the J6X image to generate <code class="docutils literal notranslate"><span class="pre">keyimage.bin</span></code>.</p>
 </section>
 </section>
 <section id="upgrade">
 <h2 id="upgrade"><span class="section-number">4.4.3. </span>Upgrade<a class="headerlink" href="#upgrade" title="Link to this heading">¶</a></h2>
 <p>Keyimage upgrade introduction. This section is for informational purposes only. Users can directly reuse Horizon’s solution without modifying software, only replacing the keys involved in <a class="reference internal" href="#keychange"><span class="std std-ref">key replacement</span></a>.</p>
 <p>It is worth noting that for the first production line upgrade on bare boards, Horizon’s provision_tool must be used to upgrade both keyimage and KTK. Subsequent upgrades can be performed via OTA.</p>
-<img alt="" class="img-zoomable align-center" src="../../_images/image1110.png"/>
+<img alt="" class="img-zoomable align-center" src="../../_images/image115.png"/>
 </section>
 </section>
 <section id="secure-storage-and-lifecycle">
@@ -1335,7 +1335,7 @@ Replace hbbin/keyimage/fips/keyimage.bin.</p>
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

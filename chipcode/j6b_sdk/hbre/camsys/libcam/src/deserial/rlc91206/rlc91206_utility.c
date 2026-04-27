@@ -213,7 +213,6 @@ int32_t rlc91206_link_enable(deserial_info_t *deserial_if, uint8_t link_mask)
 		return -1;
 	}
 
-#if 0
 	link_cfg = ret = hb_vin_i2c_read_reg16_data8(bus, slave_addr, LINK_REG); // current link |link
 	if (ret < 0)
 	{
@@ -222,6 +221,7 @@ int32_t rlc91206_link_enable(deserial_info_t *deserial_if, uint8_t link_mask)
 		return -1;
 	}
 
+#if 0
 	val = ret;
 	val |= link_mask;
 	vin_info("deserial%d %s link reg 0x%x = 0x%x mask 0x%x val = 0x%x\n",
@@ -260,43 +260,23 @@ int32_t rlc91206_link_enable(deserial_info_t *deserial_if, uint8_t link_mask)
 
 	// UNUSED
 	// ret = rlc91206_one_shot_reset(deserial_if, link_mask);
-	if (ret < 0)
-	{
-		vin_err("deserial%d %s one shot reset fail\n",
-				deserial_if->index, deserial_if->deserial_name);
-		return ret;
-	}
+	//if (ret < 0)
+	//{
+	//	vin_err("deserial%d %s one shot reset fail\n",
+	//			deserial_if->index, deserial_if->deserial_name);
+	//	return ret;
+	//}
 	usleep(100 * 1000);
 	ret = rlc91206_link_lock_check(deserial_if, link_mask);
 	if (ret < 0)
 	{
-		link_cfg_r = hb_vin_i2c_read_reg16_data8(bus, slave_addr, LINK_REG);
-		if (link_cfg_r >= 0)
-		{
-			if (link_cfg_r == val)
-			{
-				vin_info("deserial%d %s link not lock, restore reg 0x%x mask 0x%x val = 0x%x\n",
-						 deserial_if->index, deserial_if->deserial_name, LINK_REG, link_mask, link_cfg);
-			}
-			else
-			{
-				vin_warn("deserial%d %s link not lock 0x%x changed, restore reg 0x%x mask 0x%x val = 0x%x\n",
-						 deserial_if->index, deserial_if->deserial_name, link_cfg, LINK_REG, link_mask, link_cfg_r & (~link_mask));
-				link_cfg = link_cfg_r & (~link_mask);
-			}
-			(void)hb_vin_i2c_write_reg16_data8(bus, slave_addr, LINK_REG, link_cfg);
-		}
-		else
-		{
-			vin_err("deserial%d %s link not lock read failed, restore reg 0x%x mask 0x%x val = 0x%x ignore\n",
-					deserial_if->index, deserial_if->deserial_name, LINK_REG, link_mask, link_cfg);
-		}
+		// restore previous link_reg
+		hb_vin_i2c_write_reg16_data8(bus, slave_addr, LINK_REG, link_cfg);
+		hb_vin_i2c_write_reg16_data8(bus, slave_addr, UPDATE_I2C_CONFIG, UPDATE_I2C_CONFIG_VAL); // switch link
+		vin_err("deserial%d %s link not lock read failed, restore reg 0x%x mask 0x%x val = 0x%x, ret %d\n",
+					deserial_if->index, deserial_if->deserial_name, LINK_REG, link_mask, link_cfg, ret);
 	}
-	else
-	{
-		link_cfg = val;
-	}
-	vin_info("deserial%d %s 0x%x end %d as 0x%x\n", deserial_if->index, __func__, link_mask, ret, link_cfg);
+	vin_info("deserial%d %s 0x%x end %d \n", deserial_if->index, __func__, link_mask, ret);
 
 	return ret;
 }
@@ -441,9 +421,7 @@ static int32_t rlc91206_trig_mode_config(deserial_info_t *deserial_if,
 		deserial_if->index, deserial_if->deserial_name,
 		deserial_addr, deserial_link, trig_pin, reg_addr, val);
 	reg_addr = rlc91206_gpio_reg_mapping[trig_pin] + 5;
-	val = hb_vin_i2c_read_reg16_data8(bus, deserial_addr, reg_addr);
-	val |= BIT(deserial_link);
-	ret = hb_vin_i2c_write_reg16_data8(bus, deserial_addr, reg_addr, val);
+	ret = hb_vin_i2c_write_reg16_data8(bus, deserial_addr, reg_addr, LINK_ALL);
 	if (ret < 0) {
 		vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n",
 			bus, deserial_addr, reg_addr, val);

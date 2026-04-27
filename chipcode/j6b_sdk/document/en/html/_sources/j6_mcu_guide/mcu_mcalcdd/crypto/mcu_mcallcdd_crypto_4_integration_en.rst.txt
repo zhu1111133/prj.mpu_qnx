@@ -599,7 +599,7 @@ By default, HSM log uses the following resources. Users must adapt these setting
 
 .. code:: bash
 
-    #define HSM_LOG_SRAM_BUF_BASE_FORMCU       (0x3FFF6000u)   /* mcu sram address to store mcu log*/
+    #define HSM_LOG_SRAM_BUF_BASE_FORMCU       (0x3FFF6000u)   /* mcu sram address to store hsm log*/
     #define HSM_LOG_SRAM_MCUBUF_SIZE           (0x1000u)       /* mcu sram size*/
     #define HSM_LOG_FLASH_START                (0xE60000u)     /* flash address of log partition*/
     #define HSM_LOG_FLASH_PART_SIZE            (0x40000u)      /* flash size of log partition*/

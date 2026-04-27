@@ -10,7 +10,7 @@ This demo sample utilizes the HSM hardware engine via the user layer to perform 
 Software Architecture Description
 ------------------------------------------------------------------------
 Both libhb_crypto and the OpenSSL provider access OP-TEE by calling a Trusted Application (TA), and OP-TEE then forwards the request to the HSM for execution via IPC (Inter-Process Communication).
-For the specific supported algorithms, refer to: :doc:`Supported Algorithms <../../j6_security/crypto_algo/j6_security_crypto_algo_interface_qnx_en>`.
+For the specific supported algorithms, refer to: :doc:`Supported Algorithms <../../j6_security/crypto_algo/j6_security_crypto_algo_interface_en>`.
 
 The software architecture block diagram of libhb_crypto is shown below:
 

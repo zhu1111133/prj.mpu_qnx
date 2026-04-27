@@ -133,6 +133,21 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         reqDataLen = 2U;
         resDataLen = 3U;
     }
+    else if (RID_4082 == routineId)
+    {
+        reqDataLen = 2U;
+        resDataLen = 3U;
+    }
+    else if (RID_800B == routineId)
+    {
+        reqDataLen = 12U;
+        resDataLen = 1U;
+    }
+    else if (RID_800C == routineId)
+    {
+        reqDataLen = 0U;
+        resDataLen = 1U;
+    }
     else
     {
         /// do nothing
@@ -174,6 +189,9 @@ DiagCustomerRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         }
         case RID_4081:
         case RID_4084:
+        case RID_4082:
+        case RID_800B:
+        case RID_800C:
         {
             const std::vector<std::uint8_t> reqData{requestData.begin(), requestData.end()};
 
@@ -267,6 +285,9 @@ DiagCustomerRid::Stop(std::uint16_t routineId, ara::core::Span<const std::uint8_
     {
         case RID_4081:
         case RID_4084:
+        case RID_4082:
+        case RID_800B:
+        case RID_800C:
         {
             if (g_ipc_is_ready.load() == false)
             {
@@ -326,10 +347,36 @@ DiagCustomerRid::RequestResults(std::uint16_t routineId, ara::core::Span<const s
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::core::Promise<ara::diag::GenericRoutine::OperationOutput, ara::core::ErrorCode> promise;
 
+    uint8_t resDataLen = 0U;
+
+    if ((RID_4081 == routineId) || (RID_4084 == routineId))
+    {
+        resDataLen = 5U;
+    }
+    else if (RID_4082 == routineId)
+    {
+        resDataLen = 9U;
+    }
+    else if (RID_800B == routineId)
+    {
+        resDataLen = 3U;
+    }
+    else if (RID_800C == routineId)
+    {
+        resDataLen = 7U;
+    }
+    else
+    {
+        /// do nothing
+    }
+
     switch (routineId)
     {
         case RID_4081:
         case RID_4084:
+        case RID_4082:
+        case RID_800B:
+        case RID_800C:
         {
             if (g_ipc_is_ready.load() == false)
             {
@@ -359,7 +406,7 @@ DiagCustomerRid::RequestResults(std::uint16_t routineId, ara::core::Span<const s
                 else
                 {
                     std::cout << "[INFO] response_msg 0 is 71 " << std::endl;
-                    std::ignore = SetPositiveResponse(response_msg, 5U, promise);
+                    std::ignore = SetPositiveResponse(response_msg, resDataLen, promise);
                 }
             }
             else

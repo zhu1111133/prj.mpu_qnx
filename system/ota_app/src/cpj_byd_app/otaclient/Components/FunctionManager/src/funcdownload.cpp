@@ -23,7 +23,6 @@
 #include "message_diag.hpp"
 #include <fcntl.h>
 #include <unistd.h>
-#include <sys/types.h>
 #include "security_otacontainer_signatureverify.hpp"
 
 /* PRQA S 2442,5003 EOF */

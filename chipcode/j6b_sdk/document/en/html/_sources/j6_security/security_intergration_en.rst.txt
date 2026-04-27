@@ -21,7 +21,30 @@ Before performing eFuse operations, you must power up the eFuse; after the opera
    echo 0 > /sys/kernel/debug/pd_notify/gpio_notify  # eFuse power-down
 
 
-Adaptation of eFuse power-on GPIO in MCU implementation, refer to: :ref:`eFuse Power Control <section-efusepwr>` .
+The eFuse power-on/off GPIO control logic is implemented on the MCU side. The relevant adaptation information needs to be configured in the corresponding configuration file.
+The configuration file path is as follows:
+
+.. code:: shell
+
+   mcu/Config/McalCdd/gen_boardname/Pmic/inc/Pmic_PBcfg.h  # Header file (configuration declaration)
+
+Users need to adapt the following parameters according to the actual board-level hardware design and electrical characteristics:
+
+.. code:: c
+
+   /* Enable switch for EFUSE power-down control:
+   * - STD_ON:         Enable EFUSE power-down control
+   * - STD_OFF/Undefined: Disable EFUSE power-down control
+   */
+	#define PMIC_EFUSE_PWR_CTRL_ENABLE            (STD_ON)
+
+   /* The delay required for the power-up and power-down operations on the EFUSE before the power supply becomes stable.
+      The specific value needs to be determined based on the board-level electrical characteristics assessment. Unit: us */
+	#define EFUSE_POWER_OPS_DELAY                 (5000U)
+
+   /* The GPIO pin number for controlling the power on/off of the EFUSE */
+	#define PMIC_GPIO_EFUSE_PWR_EN                (75U)
+
 
 Functions that involve eFuse operations include lifecycle and provision; see the sections: :doc:`Lifecycle <./lifecycle/index>` and :doc:`provision_tool User Manual <./provision/index>`.
 

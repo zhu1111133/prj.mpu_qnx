@@ -3696,7 +3696,7 @@ int32_t isp_switch_crossbar(struct vio_node *vnode, uint32_t switch_slot)
 		sched_slot = acamera_frontend_mcfe_current_slot_read(phy_addr_isp(hw_id));
 		slot0_status = acamera_frontend_mcfe_slot_status_read(phy_addr_isp(hw_id), 0);
 		slot1_status = acamera_frontend_mcfe_slot_status_read(phy_addr_isp(hw_id), 1);
-		LOG(LOG_WARNING, "check status failed slot0_status=%d, slot1_status=%d, sched_slot=%d, switch_slot=%d",
+		LOG(LOG_WARNING, "check status slot0_status=%d, slot1_status=%d, sched_slot=%d, switch_slot=%d",
 		    slot0_status, slot1_status, sched_slot, switch_slot);
 	}
 

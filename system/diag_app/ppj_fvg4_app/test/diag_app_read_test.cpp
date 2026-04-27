@@ -9,14 +9,52 @@
 using namespace diagapp;
 using namespace testing;
 
+namespace {
+
+int g_test_ipc_mode = 0;
+std::vector<uint8_t> g_last_request;
+
+} // namespace
+
 // ------------------------------------------------------------
 // Globals referenced by production code (make sure they exist)
 // ------------------------------------------------------------
 bool g_reset_flag = false;                 // used by Read_OTA_Mode::Read() 
-std::atomic<bool> g_ipc_is_ready{true};    // used by MyReadWrite::Read()
 
-// If your existing test infra already defines this, remove one definition.
-int g_test_ipc_mode = 0;
+namespace ipc_impl {
+    std::atomic<bool> g_ipc_ready{true};
+}
+
+namespace diagapp {
+IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg,
+                               std::vector<std::uint8_t>& response_msg)
+{
+    g_last_request = request_msg;
+
+    if (response_msg.size() < 4U)
+    {
+        response_msg.resize(4U);
+    }
+
+    switch (g_test_ipc_mode)
+    {
+        case 0:
+            return IpcResult::NotOk;
+
+        case 1:
+            response_msg[ARRAY_INDEX_0] = 0x00U; // not POS_RESP_READ_DID
+            return IpcResult::Ok;
+
+        case 2:
+            response_msg[ARRAY_INDEX_0] = POS_RESP_READ_DID;
+            response_msg[ARRAY_INDEX_3] = 0x5AU; // payload byte read by production code
+            return IpcResult::Ok;
+
+        default:
+            return IpcResult::NotOk;
+    }
+}
+} // namespace diagapp
 
 // ------------------------------------------------------------
 // Test seams / stubs
@@ -30,40 +68,6 @@ extern "C" int system(const char* /*cmd*/)
     return g_fake_system_ret;
 }
 
-static std::vector<uint8_t> g_last_request;
-
-int ipc_request_response(const std::vector<uint8_t>& request_msg,
-                         std::vector<uint8_t>& response_msg)
-{
-    g_last_request = request_msg;
-
-    if (response_msg.size() < 4U)
-    {
-        response_msg.resize(4U);
-    }
-
-    switch (g_test_ipc_mode)
-    {
-        case 0:
-            // IPC failure (result <= 0) -> should go to NRC error branch
-            return 0;
-
-        case 1:
-            // IPC ok but wrong response SID -> NRC error branch 
-            response_msg[ARRAY_INDEX_0] = 0x00U; // not POS_RESP_READ_DID
-            return 1;
-
-        case 2:
-            // IPC ok + correct positive response -> success branch 
-            response_msg[ARRAY_INDEX_0] = POS_RESP_READ_DID;
-            response_msg[ARRAY_INDEX_3] = 0x5AU; // payload byte read by production code
-            return 1;
-
-        default:
-            return 0;
-    }
-}
-
 // ------------------------------------------------------------
 // Test fixture
 // ------------------------------------------------------------
@@ -72,7 +76,7 @@ class DiagAppReadTest : public ::testing::Test
 protected:
     void SetUp() override
     {
-        g_ipc_is_ready = true;
+        ipc_impl::g_ipc_ready = true;
         g_reset_flag = false;
 
         g_test_ipc_mode = 0;
@@ -110,7 +114,7 @@ TEST_F(DiagAppReadTest, Read_WhenIpcNotReady_ReturnsErrorPath)
     ara::diag::MetaInfo metaInfo;
     ara::diag::CancellationHandler cancellationHandler;
 
-    g_ipc_is_ready = false; // triggers early error return 
+    ipc_impl::g_ipc_ready = false; // triggers early error return 
     auto future = readWrite.Read(metaInfo, cancellationHandler);
 
     // We don't call future.get() to avoid API coupling; branch coverage is achieved.
@@ -125,7 +129,7 @@ TEST_F(DiagAppReadTest, Read_WhenIpcFails_ResultNonPositive_GoesToErrorPath)
     ara::diag::MetaInfo metaInfo;
     ara::diag::CancellationHandler cancellationHandler;
 
-    g_ipc_is_ready = true;
+    ipc_impl::g_ipc_ready = true;
     g_test_ipc_mode = 0; // ipc_request_response returns 0 -> error path 
     auto future = readWrite.Read(metaInfo, cancellationHandler);
 
@@ -140,7 +144,7 @@ TEST_F(DiagAppReadTest, Read_IpcPositiveButWrongResponseSid_GoesToErrorPath)
     ara::diag::MetaInfo metaInfo;
     ara::diag::CancellationHandler cancellationHandler;
 
-    g_ipc_is_ready = true;
+    ipc_impl::g_ipc_ready = true;
     g_test_ipc_mode = 1; // result > 0 but resp[0] != POS_RESP_READ_DID 
     auto future = readWrite.Read(metaInfo, cancellationHandler);
 
@@ -155,7 +159,7 @@ TEST_F(DiagAppReadTest, Read_IpcPositiveAndCorrectSid_GoesToSuccessPath_AndBuild
     ara::diag::MetaInfo metaInfo;
     ara::diag::CancellationHandler cancellationHandler;
 
-    g_ipc_is_ready = true;
+    ipc_impl::g_ipc_ready = true;
     g_test_ipc_mode = 2; // success branch: result > 0 and resp[0] == POS_RESP_READ_DID 
     auto future = readWrite.Read(metaInfo, cancellationHandler);
 

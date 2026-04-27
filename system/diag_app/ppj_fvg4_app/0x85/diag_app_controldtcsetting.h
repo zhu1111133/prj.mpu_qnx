@@ -14,13 +14,15 @@ class GenericControlDtcSettingUdsServiceAppl
 {
 public:
    // PRQA S 2203,2136,1041 EOF
-   GenericControlDtcSettingUdsServiceAppl( const ara::core::StringView& context );
+   explicit GenericControlDtcSettingUdsServiceAppl( const ara::core::StringView& context );
 
    ~GenericControlDtcSettingUdsServiceAppl() override;
 
-   virtual ara::core::Future<ara::diag::GenericUDSService::OperationOutput>HandleMessage( std::uint8_t sid, ara::core::Span<const std::uint8_t> request_data,
-                                                             const ara::diag::MetaInfo& meta_info,
-                                                             ara::diag::CancellationHandler cancellation_handler ) override;
+   ara::core::Future<ara::diag::GenericUDSService::OperationOutput> HandleMessage(
+       std::uint8_t sid,
+       ara::core::Span<const std::uint8_t> request_data,
+       const ara::diag::MetaInfo& meta_info,
+       ara::diag::CancellationHandler cancellation_handler) override;
 
 private:
    

@@ -40,7 +40,7 @@ def find_symbol(elf, name):
         raise RuntimeError("No .symtab found")
 
     for sym in symtab.iter_symbols():
-        if sym.name == name or sym.name.startswith(name + ".."):
+        if sym.name == name:
             return sym["st_value"], sym["st_size"]
     raise RuntimeError(f"Symbol '{name}' not found")
 
