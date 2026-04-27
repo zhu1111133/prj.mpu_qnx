@@ -15,7 +15,7 @@ copy_rpu_bin () {
     echo "rb_customer name is:$RB_CUSTOMER_NAME"
     echo "customer name is:$CUSTOMER"
     echo "DV_VARIANT option is: $DV_VARIANT"
-    echo "Series option is: $Series"
+    echo "Series option is: $SERIES"
     
     #choose the customer bin folder
     # if [ "$DV_VARIANT" = "true" ]; then
