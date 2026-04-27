@@ -2200,7 +2200,7 @@ static int32_t bpu_core_message_get(bpu_core_hw_inst_t *core, void *data, uint32
 	msg = bpu__message__unpack(NULL, len, data);
 	if (msg != NULL) {
 		switch (msg->type) {
-			case BPU__MESSAGE__TYPE__TYPE_STATUS:
+			case BPU__MESSAGE__TYPE__TYPE_STATUS: {
 				if (msg->status->st_type == (uint32_t)BPU_WDT) {
 					osal_spin_lock_irqsave(&host_core->spin_lock, &flags);
 					tmp_monitor->wdt_update_time = bpu_get_time_point();
@@ -2211,7 +2211,8 @@ static int32_t bpu_core_message_get(bpu_core_hw_inst_t *core, void *data, uint32
 					bpu_extra_ops_report(core, 0, msg->status->status, 2);
 				}
 				break;
-			case BPU__MESSAGE__TYPE__TYPE_INFO_SET_ACK:
+			}
+			case BPU__MESSAGE__TYPE__TYPE_INFO_SET_ACK: {
 				if (msg->info_ack->info_type == (uint32_t)INIT_INFO) {
 					if (msg->info_ack->status != 0u) {
 						bpu_core_message_init_info_send(core);
@@ -2220,15 +2221,17 @@ static int32_t bpu_core_message_get(bpu_core_hw_inst_t *core, void *data, uint32
 					}
 				}
 				break;
+			}
 			case BPU__MESSAGE__TYPE__TYPE_TASK:
 				/* code */
 				break;
-			case BPU__MESSAGE__TYPE__TYPE_TASK_ACK:
+			case BPU__MESSAGE__TYPE__TYPE_TASK_ACK: {
 				bpu_core_task_report(host_core, tmp_monitor->record_task_ptr[msg->task_ack->id]);
 				bpu_task_bypass_clear(tmp_monitor->record_task_ptr[msg->task_ack->id]);
 				tmp_monitor->record_task_ptr[msg->task_ack->id] = NULL;
 				break;
-			case BPU__MESSAGE__TYPE__TYPE_CTRL_ACK:
+			}
+			case BPU__MESSAGE__TYPE__TYPE_CTRL_ACK: {
 				if (msg->ctrl_ack->cmd == (uint32_t)BPU_FW_CANCEL_TASK) {
 					if ((tmp_monitor->record_task_ptr[msg->ctrl_ack->status] != NULL) && (msg->ctrl_ack->status != 0u)) {
 					}
@@ -2246,13 +2249,15 @@ static int32_t bpu_core_message_get(bpu_core_hw_inst_t *core, void *data, uint32
 				}
 				/* code */
 				break;
-			case BPU__MESSAGE__TYPE__TYPE_CTRL:
+			}
+			case BPU__MESSAGE__TYPE__TYPE_CTRL: {
 				if (msg->ctrl->cmd == (uint32_t)BPU_FW_DEBUG_TASK) {
 					osal_spin_lock_irqsave(&host_core->spin_lock, &flags);
 					bpu_core_task_event_to_user(host_core, msg->ctrl->arg, TASK_USER_DEFINE);
 					osal_spin_unlock_irqrestore(&host_core->spin_lock, &flags);
 				}
 				break;
+			}
 			default:
 				//coverity[misra_c_2012_rule_16_4_violation:SUPPRESS] ## violation reason SYSSW_V_16.4_01
 				break;
@@ -2432,7 +2437,7 @@ static int32_t bpu_core_hw_cmd(bpu_core_hw_inst_t *core, uint32_t cmd, uint64_t 
 		ret = bpu_core_message_ctrl_send(core, (uint32_t)BPU_EXCEPTION_EVENT, args);
 		break;
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
-	case FW_HEARTBEAT_TIME:
+	case FW_HEARTBEAT_TIME: {
 		uint64_t *tmp_timestamp;
 		if (args != 0u) {
 			//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS] ## violation reason SYSSW_V_11.4_01
@@ -2441,10 +2446,12 @@ static int32_t bpu_core_hw_cmd(bpu_core_hw_inst_t *core, uint32_t cmd, uint64_t 
 			ret = 1;
 		}
 		break;
-	default:
+	}
+	default: {
 		bpu_dev_err(host_core, "Invalid bpu state cmd[%d]\n", cmd);
 		ret = -EINVAL;
 		break;
+	}
 	}
 
 	return ret;

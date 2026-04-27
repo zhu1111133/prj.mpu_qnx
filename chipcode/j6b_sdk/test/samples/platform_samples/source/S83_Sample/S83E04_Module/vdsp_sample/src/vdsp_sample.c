@@ -109,7 +109,7 @@ static void parse_opts(int argc, char **argv)
 			case 'c':
 				cxt.case_name = optarg;
 				break;
-			case 0:
+			case 0: {
 				const char *opt = long_options[option_index].name;
 				if (!strcmp(opt, "test_time")) {
 					cxt.testtime = atoi(optarg);
@@ -117,6 +117,7 @@ static void parse_opts(int argc, char **argv)
 					cxt.loading = atoi(optarg);
 				}
 				break;
+			}
 			default:
 				usage(argv[0]);
 				break;

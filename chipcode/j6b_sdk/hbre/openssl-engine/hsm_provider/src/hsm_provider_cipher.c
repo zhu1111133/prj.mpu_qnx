@@ -29,63 +29,75 @@ static int hsm_provider_cipher_init_prepare(hb_skcipher_config *init_config, int
     switch (ciphertype) {
     case NID_aes_128_cbc:
     case NID_aes_192_cbc:
-    case NID_aes_256_cbc:
+    case NID_aes_256_cbc: {
         init_config->algo = TA_ALGO_AES_CBC;
         *keylen = HSM_KEYID_SIZE;
         break;
+    }
     case NID_aes_128_ecb:
     case NID_aes_192_ecb:
-    case NID_aes_256_ecb:
+    case NID_aes_256_ecb: {
         init_config->algo = TA_ALGO_AES_ECB;
         *keylen = HSM_KEYID_SIZE;
         break;
+    }
     case NID_aes_128_ctr:
     case NID_aes_192_ctr:
-    case NID_aes_256_ctr:
+    case NID_aes_256_ctr: {
         init_config->algo = TA_ALGO_AES_CTR;
         *keylen = HSM_KEYID_SIZE;
         break;
+    }
     case NID_aes_128_cfb128:
     case NID_aes_192_cfb128:
-    case NID_aes_256_cfb128:
+    case NID_aes_256_cfb128: {
         init_config->algo = TA_ALGO_AES_CFB;
         *keylen = HSM_KEYID_SIZE;
         break;
+    }
     case NID_aes_128_ofb128:
     case NID_aes_192_ofb128:
-    case NID_aes_256_ofb128:
+    case NID_aes_256_ofb128: {
         init_config->algo = TA_ALGO_AES_OFB;
         *keylen = HSM_KEYID_SIZE;
         break;
+    }
     case NID_aes_128_xts:
-    case NID_aes_256_xts:
+    case NID_aes_256_xts: {
         init_config->algo = TA_ALGO_AES_XTS;
         *keylen = 2 * HSM_KEYID_SIZE;
         break;
-    case NID_sm4_cbc:
+    }
+    case NID_sm4_cbc: {
         init_config->algo = TA_ALGO_SM4_CBC;
         *keylen = HSM_KEYID_SIZE;
         break;
-    case NID_sm4_ecb:
+    }
+    case NID_sm4_ecb: {
         init_config->algo = TA_ALGO_SM4_ECB;
         *keylen = HSM_KEYID_SIZE;
         break;
-    case NID_sm4_ctr:
+    }
+    case NID_sm4_ctr: {
         init_config->algo = TA_ALGO_SM4_CTR;
         *keylen = HSM_KEYID_SIZE;
         break;
-    case NID_sm4_cfb128:
+    }
+    case NID_sm4_cfb128: {
         init_config->algo = TA_ALGO_SM4_CFB;
         *keylen = HSM_KEYID_SIZE;
         break;
-    case NID_sm4_ofb128:
+    }
+    case NID_sm4_ofb128: {
         init_config->algo = TA_ALGO_SM4_OFB;
         *keylen = HSM_KEYID_SIZE;
         break;
-    case NID_sm4_xts:
+    }
+    case NID_sm4_xts: {
         init_config->algo = TA_ALGO_SM4_XTS;
         *keylen = 2 * HSM_KEYID_SIZE;
         break;
+    }
     default:
         Log_Error("[%s:%d] unsupported cipher type %d\n", __func__, __LINE__, ciphertype);
         return 0;
@@ -129,51 +141,56 @@ static int hsm_provider_get_skcipher_param(int nid, size_t *iv_len, unsigned lon
     case NID_aes_128_cbc:
     case NID_aes_192_cbc:
     case NID_aes_256_cbc:
-    case NID_sm4_cbc:
+    case NID_sm4_cbc: {
         *iv_len = AES_IV_LEN;
         *flag = (uint32_t)EVP_CIPH_CBC_MODE | AES_BLOCK_MODE_FLAGS;
         *aes_mode = (unsigned long)EVP_CIPH_CBC_MODE;
         break;
+    }
     case NID_aes_128_ecb:
     case NID_aes_192_ecb:
     case NID_aes_256_ecb:
-    case NID_sm4_ecb:
+    case NID_sm4_ecb: {
         *iv_len = 0;
         *flag = (uint32_t)EVP_CIPH_ECB_MODE | AES_BLOCK_MODE_FLAGS;
         *aes_mode = (unsigned long)EVP_CIPH_ECB_MODE;
         break;
+    }
     case NID_aes_128_ctr:
     case NID_aes_192_ctr:
     case NID_aes_256_ctr:
-    case NID_sm4_ctr:
+    case NID_sm4_ctr: {
         *iv_len = AES_IV_LEN;
         *flag = (uint32_t)EVP_CIPH_CTR_MODE | AES_STREAM_MODE_FLAGS;
         *aes_mode = (unsigned long)EVP_CIPH_CTR_MODE;
         break;
+    }
     case NID_aes_128_cfb128:
     case NID_aes_192_cfb128:
     case NID_aes_256_cfb128:
-    case NID_sm4_cfb128:
+    case NID_sm4_cfb128: {
         *iv_len = AES_IV_LEN;
         *flag = (uint32_t)EVP_CIPH_CFB_MODE | AES_STREAM_MODE_FLAGS;
         *aes_mode = (unsigned long)EVP_CIPH_CFB_MODE;
         break;
+    }
     case NID_aes_128_ofb128:
     case NID_aes_192_ofb128:
     case NID_aes_256_ofb128:
-    case NID_sm4_ofb128:
+    case NID_sm4_ofb128: {
         *iv_len = AES_IV_LEN;
         *flag = (uint32_t)EVP_CIPH_OFB_MODE | AES_STREAM_MODE_FLAGS;
         *aes_mode = (unsigned long)EVP_CIPH_OFB_MODE;
         break;
+    }
     case NID_aes_128_xts:
     case NID_aes_256_xts:
-    case NID_sm4_xts:
+    case NID_sm4_xts: {
         *iv_len = AES_IV_LEN;
         *flag = (uint32_t)EVP_CIPH_XTS_MODE | AES_STREAM_MODE_FLAGS | (uint32_t)EVP_CIPH_CUSTOM_IV;
         *aes_mode = (unsigned long)EVP_CIPH_XTS_MODE;
         break;
-
+    }
     default:
         return 0;
     }
