@@ -118,20 +118,24 @@ stages:
               # Copy required Conan profiles to both possible Conan cache locations
               # /tmp/.cache/conan  → CONAN_USER_HOME (Conan 1 style, set in global_variables.yml)
               # ~/.conan2          → CONAN_HOME default (Conan 2 style)
-              echo "Setting up Conan profiles..."
+              echo "Setting up Conan profiles and settings..."
               mkdir -p /tmp/.cache/conan/profiles
               mkdir -p /home/AzDevOps_azpcontainer/.conan2/profiles
               cp tools/sdk_package_generate/conan_profiles/gcc-8-linux-x86_64 /tmp/.cache/conan/profiles/gcc-8-linux-x86_64
               cp tools/sdk_package_generate/conan_profiles/build.profile /tmp/.cache/conan/profiles/default
+              cp tools/sdk_package_generate/conan_profiles/settings.yml /tmp/.cache/conan/settings.yml
               cp tools/sdk_package_generate/conan_profiles/gcc-8-linux-x86_64 /home/AzDevOps_azpcontainer/.conan2/profiles/gcc-8-linux-x86_64
               cp tools/sdk_package_generate/conan_profiles/build.profile /home/AzDevOps_azpcontainer/.conan2/profiles/default
-              echo "Profiles set up successfully."
+              cp tools/sdk_package_generate/conan_profiles/settings.yml /home/AzDevOps_azpcontainer/.conan2/settings.yml
+              cp tools/conan/profiles/neutrino_armv8_qcc122 /tmp/.cache/conan/profiles/neutrino_armv8_qcc122
+              cp tools/conan/profiles/neutrino_armv8_qcc122 /home/AzDevOps_azpcontainer/.conan2/profiles/neutrino_armv8_qcc122
+              echo "Profiles and settings set up successfully."
 
               # Add Artifactory remote so rabbit_conan and other private
               # packages can be resolved before build.sh runs
               echo "Adding Artifactory Conan remote..."
               conan remote add mpc4-develop https://artifactory-02.boschdevcloud.com/artifactory/api/conan/mpc4-conan-development-local --force
-              conan remote login mpc4-develop --password $(technical-user-token-bdc-artifactory-02) ${USER}@bosch.com
+              conan remote login mpc4-develop ${USER}@bosch.com --password $(technical-user-token-bdc-artifactory-02)
 
               chmod +x ./build.sh
               ./build.sh -P ${{ parameters.CUSTOMER }}
