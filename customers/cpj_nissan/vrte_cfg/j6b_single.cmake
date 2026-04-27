@@ -317,11 +317,11 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ================================
     # persistency_manager
     # ================================
-    install(FILES
-       ${FLATCFG_DIR}/str_proc_exe_persistency_manager__prp_class1_SWCL_flatcfg.bin
-       DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/persistency_manager/etc/ecu-cfg"
-       OPTIONAL
-    )
+    # install(FILES
+    #    ${FLATCFG_DIR}/str_proc_exe_persistency_manager__prp_class1_SWCL_flatcfg.bin
+    #    DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/persistency_manager/etc/ecu-cfg"
+    #    OPTIONAL
+    # )
     # ================================
     # NM
     # ================================
