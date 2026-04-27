@@ -14,8 +14,12 @@
         "5065@rb-lic-rlm-prqa-gl.de.bosch.com",
         "5065@rb-lic-prqa-cloud.bosch.tech"
     ],
+    "HELPER_SUPPRESS_FILE_LIST_S": [
+	"chipcode/j6b_sdk/out"
+    ],
+
     "QAC_SYNC_PATH_BLACKLIST": [
-        
+	"chipcode/j6b_sdk/out"
     ],
     "QAC_ANALYSIS_PATH_BLACKLIST": [
                 
