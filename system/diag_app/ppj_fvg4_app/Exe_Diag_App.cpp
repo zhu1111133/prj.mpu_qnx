@@ -97,7 +97,7 @@ void RegisterSessionChangeNotifiers()
 }
 } // anonymous namespace
 
-using Proxy  = ara::diag::internal::proxy::SessionControlProxy;
+/*using Proxy  = ara::diag::internal::proxy::SessionControlProxy;
 using Handle = ara::diag::internal::proxy::SessionControlProxy::HandleType;
 std::unique_ptr<ara::diag::internal::proxy::SessionControlProxy> m_sessionControlProxy;
 uint16_t                m_clientAddress { 0x0E80 };
@@ -137,7 +137,7 @@ void waitUntilHandleAvailable(std::atomic<bool>& enableCheck)
     }
 
     std::cout << "Check disabled before service became available" << std::endl;
-}
+} */
 
 namespace
 {
@@ -303,6 +303,8 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 }
 //PRQA S 2000, 4290, 3000, 3230, 4074, 3363, 3803 --
 
+void waitForServiceAndTrigger(uint16_t clientAddress);
+
 namespace Executable
 {
     static const ara::core::StringView COMPONENT_CONTEXT{"Exe_Diag_App/Exe_Diag_App_RootSwComponent"};
@@ -340,15 +342,9 @@ namespace Executable
             if (g_reset_flag != 0)
             {
                 g_reset_flag = 0;
-                //startSessionControlDiscovery();
-                std::atomic<bool> checkEnabled{true};
-                //const int ret = system("reboot");
-               // if (ret != 0)
-                {
-                    /* Handle error */
-                }
+                waitForServiceAndTrigger(0x0E80);
             }
-            waitUntilHandleAvailable(checkEnabled);
+
             // Execute cyclic monitoring logic for session change and update internal flags
             CyclicCheckAndSetFlag();
         }
@@ -372,6 +368,86 @@ namespace Executable
         Executable::stopMain = true;
     }
 } // namespace Executable
+
+namespace {
+    std::unique_ptr<ara::diag::internal::proxy::SessionControlProxy> m_sessionControlProxy;
+    std::mutex              m_mutex;
+    std::condition_variable m_cv;
+    bool                    m_triggered { false };
+    uint16_t                m_clientAddress { 0x0E80 };
+} // namespace
+
+void onServiceAvailable(
+    ara::com::ServiceHandleContainer<
+        ara::diag::internal::proxy::SessionControlProxy::HandleType> handles,
+    ara::com::FindServiceHandle /*findHandle*/)
+{
+    if (handles.empty())
+    {
+        std::printf("[DIAG] SessionControl service not yet available\n");
+        return;
+    }
+
+    std::lock_guard<std::mutex> lock(m_mutex);
+
+    // One-shot behavior
+    if (m_triggered)
+    {
+        return;
+    }
+
+    const auto& handle = handles.front();
+    const auto iidStr = handle.GetInstanceId().ToString();
+
+    std::printf("[DIAG] SessionControl service found, IID=%s\n",
+                std::string(iidStr.data(), iidStr.size()).c_str());
+
+    m_sessionControlProxy =
+        std::make_unique<ara::diag::internal::proxy::SessionControlProxy>(handle);
+
+    // Trigger Programming Session
+    m_sessionControlProxy->SetProgrammingSession(m_clientAddress);
+
+    m_triggered = true;
+    m_cv.notify_one();
+}
+
+void waitForServiceAndTrigger(uint16_t clientAddress)
+{
+    m_clientAddress = clientAddress;
+    m_triggered = false;
+
+    std::printf(
+        "[DIAG] Registering SessionControl discovery (client=0x%04X)\n",
+        clientAddress);
+
+    auto findResult =
+        ara::diag::internal::proxy::SessionControlProxy::StartFindService(
+            [](ara::com::ServiceHandleContainer<
+                   ara::diag::internal::proxy::SessionControlProxy::HandleType> handles,
+               ara::com::FindServiceHandle findHandle)
+            {
+                onServiceAvailable(std::move(handles), findHandle);
+            },
+            ara::com::InstanceIdentifier("1"));
+
+    if (!findResult.HasValue())
+    {
+        std::printf("[ERROR] StartFindService failed\n");
+        return;
+    }
+
+    // Wait until programming session triggered
+    {
+        std::unique_lock<std::mutex> lock(m_mutex);
+        m_cv.wait(lock, [] { return m_triggered; });
+    }
+
+    ara::diag::internal::proxy::SessionControlProxy::StopFindService(
+        findResult.Value());
+
+    std::printf("[DIAG] Programming session triggered successfully\n");
+}
 
 bool initialize_ipc()
 {
