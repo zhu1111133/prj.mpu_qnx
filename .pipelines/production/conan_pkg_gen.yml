@@ -125,6 +125,8 @@ stages:
               cp tools/sdk_package_generate/conan_profiles/build.profile /tmp/.cache/conan/profiles/default
               cp tools/sdk_package_generate/conan_profiles/gcc-8-linux-x86_64 /home/AzDevOps_azpcontainer/.conan2/profiles/gcc-8-linux-x86_64
               cp tools/sdk_package_generate/conan_profiles/build.profile /home/AzDevOps_azpcontainer/.conan2/profiles/default
+              cp tools/conan/profiles/neutrino_armv8_qcc122 /tmp/.cache/conan/profiles/neutrino_armv8_qcc122
+              cp tools/conan/profiles/neutrino_armv8_qcc122 /home/AzDevOps_azpcontainer/.conan2/profiles/neutrino_armv8_qcc122
               echo "Profiles set up successfully."
 
               chmod +x ./build.sh
