@@ -172,14 +172,9 @@ function update_system_version()
 {
 	# TODO Optimize the format of the system version number, "base version + date"
 	ID_NAME=$(id -u -n)
-	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
-		kms_suffix="kms_on"
-	else
-		kms_suffix="kms_off"
-	fi
-	version="$ID_NAME@$(hostname) ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S') ${kms_suffix}"
+	version="$ID_NAME@$(hostname) ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')"
 	if [ -n "${TAG_NAME}" ]; then
-		version="${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S') ${kms_suffix}"
+		version="${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')"
 	fi
 	if [ "$qnx" = "y" ]; then
 		if [ ! -d "${HR_TOP_DIR}/install/etc/" ]; then
