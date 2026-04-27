@@ -1,0 +1,13 @@
+diff --git a/hbbin/hsm/tools/mcu_elf2bin.py b/hbbin/hsm/tools/mcu_elf2bin.py
+index ce93f198dd..e161e33c49 100755
+--- a/hbbin/hsm/tools/mcu_elf2bin.py
++++ b/hbbin/hsm/tools/mcu_elf2bin.py
+@@ -40,7 +40,7 @@ def find_symbol(elf, name):
+         raise RuntimeError("No .symtab found")
+ 
+     for sym in symtab.iter_symbols():
+-        if sym.name == name:
++        if sym.name == name or sym.name.startswith(name + ".."):
+             return sym["st_value"], sym["st_size"]
+     raise RuntimeError(f"Symbol '{name}' not found")
+ 
