@@ -102,7 +102,8 @@ stages:
       - job: Build
         displayName: "./build.sh -P ${{ parameters.CUSTOMER }}"
         container: default_image
-        pool: $(default_pool)
+        pool:
+          name: $(default_pool)
         steps:
           - checkout: self
             clean: true
@@ -113,6 +114,14 @@ stages:
               echo " Customer    : ${{ parameters.CUSTOMER }}"
               echo " SDK Version : ${{ parameters.SDK_VERSION }}"
               echo "================================================"
+
+              # Copy required Conan profiles to container cache
+              # gcc-8-linux-x86_64 is needed by build.profile (include directive)
+              echo "Setting up Conan profiles..."
+              mkdir -p /home/AzDevOps_azpcontainer/.conan2/profiles
+              cp tools/sdk_package_generate/conan_profiles/gcc-8-linux-x86_64 /home/AzDevOps_azpcontainer/.conan2/profiles/gcc-8-linux-x86_64
+              echo "Profiles set up successfully."
+
               chmod +x ./build.sh
               ./build.sh -P ${{ parameters.CUSTOMER }}
             displayName: "Run build.sh"
@@ -148,7 +157,8 @@ stages:
       - job: Create_Conan1_Package
         displayName: "conan1/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan1"
         container: default_image
-        pool: $(default_pool)
+        pool:
+          name: $(default_pool)
         steps:
           - checkout: self
             clean: true
@@ -218,7 +228,8 @@ stages:
       - job: Create_Conan2_Package
         displayName: "conan2/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan2"
         container: default_image
-        pool: $(default_pool)
+        pool:
+          name: $(default_pool)
         steps:
           - checkout: self
             clean: true
@@ -249,7 +260,7 @@ stages:
               $(sdk_tools_root)/conan2/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan2
 
               echo "--- Packages in cache ---"
-              conan search j6bsdk
+              conan list j6bsdk
 
               # Capture full package reference for upload stage
               PKG_REF=$(conan list j6bsdk --format=text 2>/dev/null | grep "j6bsdk" | head -1 | tr -d '[:space:]')
@@ -257,8 +268,6 @@ stages:
               echo "##vso[task.setvariable variable=CONAN2_PKG_REF;isOutput=true]${PKG_REF}"
             displayName: "Run make_sdk_package.sh (Conan 2)"
             name: conan2_pkg
-            env:
-              CONAN_HOME: $(Pipeline.Workspace)/.conan2
 
   # =========================================================================
   # STAGE 3a — Upload Conan 1 to Artifactory
@@ -282,7 +291,8 @@ stages:
       - job: Upload_Conan1
         displayName: "conan upload --all → $(remote_name)"
         container: default_image
-        pool: $(default_pool)
+        pool:
+          name: $(default_pool)
         variables:
           CONAN1_PKG_REF: $[ stageDependencies.Conan1_Package.Create_Conan1_Package.outputs['conan1_pkg.CONAN1_PKG_REF'] ]
         steps:
@@ -329,7 +339,8 @@ stages:
       - job: Upload_Conan2
         displayName: "conan upload → $(remote_name)"
         container: default_image
-        pool: $(default_pool)
+        pool:
+          name: $(default_pool)
         variables:
           CONAN2_PKG_REF: $[ stageDependencies.Conan2_Package.Create_Conan2_Package.outputs['conan2_pkg.CONAN2_PKG_REF'] ]
         steps:
@@ -349,5 +360,4 @@ stages:
 
               echo "Upload complete."
             displayName: "conan upload (Conan 2)"
-            env:
-              CONAN_HOME: $(Pipeline.Workspace)/.conan2
+            
