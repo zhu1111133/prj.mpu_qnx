@@ -92,9 +92,42 @@ static bool flag_initialized = false;
 static ipcfhal_chan_t ipcf_generic_ch_tx;
 static bool flag_initialized_tx = false;
 
+namespace diagapp {
+
+@@ -68,18 +70,39 @@ namespace diagapp {
+ constexpr uint8_t ARRAY_INDEX_2 = 0x02U;
+ constexpr uint8_t ARRAY_INDEX_3 = 0x03U;
+
+
+// Strongly-typed IPC result for QAC compliance
+enum class IpcResult : std::uint8_t {
+    Ok = 0,
+    NotOk = 1,
+    ConfigFail = 2,
+    WrongConfiguration = 3,
+    NullPointer = 4,
+    ParamInvalid = 5,
+    LengthTooSmall = 6,
+    InitFailed = 7,
+    Uninit = 8,
+    BufferOverflow = 9,
+    AllocFail = 10,
+    Timeout = 11,
+    Reinit = 12,
+    Busy = 13,
+    ChannelInvalid = 14
+};
+
 // Implementation of the general request/response function
-int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
+IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg, std::vector<std::uint8_t>& response_msg){
 }
+
+IpcResult ipc_send_msg(const std::vector<std::uint8_t>& transmit_msg){
+
+}
+
+} // namespace diagapp
+
 
 /*thread arg*/
 struct th_arg_t {
@@ -135,10 +168,7 @@ static int ipcfhal_sendDiag(ipcfhal_chan_t* channel, const uint8_t* data, int le
     return 0;
 }
 
-int ipc_send_msg(const std::vector<uint8_t>& transmit_msg) 
-{
 
-}
 
 // Function to set test mode
 //PRQA S 2000,2314,2427 ++ 
