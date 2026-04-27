@@ -10,6 +10,7 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
+   :da_general_comment: This requirement is moving to respective DDR, eMMC and pinmux modules.Hence made Obsolete.   
    :derives: 
    :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
@@ -32,6 +33,7 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
+   :da_general_comment: This requirement is moving to respective DDR, eMMC and pinmux modules.Hence made Obsolete.
    :derives: 
    :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
@@ -54,6 +56,7 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
+   :da_general_comment: This requirement is moving to respective DDR, eMMC and pinmux modules.Hence made Obsolete.
    :derives: 
    :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
@@ -76,6 +79,7 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
+   :da_general_comment: This requirement is moving to respective DDR, eMMC and pinmux modules.Hence made Obsolete.
    :derives: 
    :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
@@ -98,6 +102,7 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
+   :da_general_comment: This requirement is moving to respective DDR, eMMC and pinmux modules.Hence made Obsolete.   
    :derives: 
    :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
@@ -120,6 +125,7 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
+   :da_general_comment: This requirement is moving to respective DDR, eMMC and pinmux modules.Hence made Obsolete.   
    :derives: 
    :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
@@ -142,6 +148,7 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
+   :da_general_comment: This requirement is moving to respective DDR, eMMC and pinmux modules.Hence made Obsolete.
    :derives: 
    :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
@@ -164,6 +171,7 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
+   :da_general_comment: This requirement is moving to respective DDR, eMMC and pinmux modules.Hence made Obsolete.
    :derives: 
    :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
@@ -186,6 +194,7 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
+   :da_general_comment: This requirement is moving to respective DDR, eMMC and pinmux modules.Hence made Obsolete.
    :derives: 
    :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
@@ -208,6 +217,7 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
+   :da_general_comment: This requirement is moving to respective DDR, eMMC and pinmux modules.Hence made Obsolete.
    :derives: 
    :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
@@ -230,6 +240,7 @@ The following chapter describes all requirements for `board variant`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
+   :da_general_comment: This requirement is moving to respective DDR, eMMC and pinmux modules.Hence made Obsolete.   
    :derives: 
    :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
