@@ -253,14 +253,7 @@ def _parse(_conf_d, gpt_path, gpt_out_file=g_env["out_gpt_config"]) -> dict:
         part_name = key
         if "PA_" in key or "PB_" in key:
             key = key[3:]
-        # Resolve sub_config path: use PARTITION_SUB_CONFIG_DIR override when set
-        # (set by partitions_kms_wrapper.py to sub_config_kms/ for KMS builds).
-        # Falls back to the default sub_config/ if the KMS file is missing,
-        # has invalid JSON, or doesn't contain the required attribute key.
-        _default_conf = gpt_path + "/sub_config/" + key + ".json"
-        _kms_dir = os.getenv('PARTITION_SUB_CONFIG_DIR')
-        _kms_file = os.path.join(_kms_dir, key + ".json") if _kms_dir else None
-        part_config_file = _kms_file if (_kms_file and os.path.isfile(_kms_file)) else _default_conf
+        part_config_file = gpt_path + "/sub_config/" + key + ".json"
         try:
             with open(part_config_file, "r") as f:
                 part_all_conf = json.load(f)
@@ -268,22 +261,8 @@ def _parse(_conf_d, gpt_path, gpt_out_file=g_env["out_gpt_config"]) -> dict:
                 raise OSError("config {} not in {}".format(
                     attr, part_config_file))
             parttion_table.append_part(part_name, part_all_conf[attr])
-        except (OSError, ValueError) as e:
-            if part_config_file != _default_conf:
-                logging.warning("[KMS] sub_config override {} failed ({}), "
-                                "falling back to default {}".format(
-                                    part_config_file, e, _default_conf))
-                try:
-                    with open(_default_conf, "r") as f:
-                        part_all_conf = json.load(f)
-                    if not part_all_conf.get(attr, None):
-                        raise OSError("config {} not in {}".format(
-                            attr, _default_conf))
-                    parttion_table.append_part(part_name, part_all_conf[attr])
-                except (OSError, ValueError) as e2:
-                    logging.error(e2)
-            else:
-                logging.error(e)
+        except OSError as e:
+            logging.error(e)
     # print(nor_partitions.partitions_list)
     conf_d["global"] = parttion_table.part_global
     conf_d["nor"] = convertJSON(parttion_table.nor_partitions_list)
@@ -294,8 +273,6 @@ def _parse(_conf_d, gpt_path, gpt_out_file=g_env["out_gpt_config"]) -> dict:
     with open(gpt_out_file, 'w') as f:
         f.write(json_data)
     return conf_d
-
-
 
 
 def parse_conf(config_path, gpt_out_file=g_env["out_gpt_config"]) -> dict:

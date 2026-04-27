@@ -79,44 +79,17 @@ function mk_ota_pack()
             ${SCRIPT_DIR}/mk_otapackage.py sys_pkg \
                 --image_dir ${source_dir}
             ;;
-        "sys_signed")
-            echo "create all_in_one_signed"
-            ${SCRIPT_DIR}/mk_otapackage.py sys_pkg_signed \
-                --image_dir ${source_dir}
-            ;;
         "full")
-            echo "create all_in_one_full"
+            echo "create all_in_one_full and all_in_one_full_signed"
             ${SCRIPT_DIR}/mk_otapackage.py full_pkg \
                 --image_dir ${source_dir}
-            ;;
-        "full_signed")
-            echo "create all_in_one_full_signed"
+
             ${SCRIPT_DIR}/mk_otapackage.py full_pkg_signed \
                 --image_dir ${source_dir}
             ;;
         "app")
             echo "create app "
             ${SCRIPT_DIR}/mk_otapackage.py app_pkg \
-                --image_dir ${source_dir}
-            ;;
-        "asw")
-            echo "create asw "
-            ${SCRIPT_DIR}/mk_otapackage.py asw_pkg \
-                --image_dir ${source_dir}
-            ;;
-        "bsw")
-            echo "create bsw "
-            ${SCRIPT_DIR}/mk_otapackage.py bsw_pkg \
-                --image_dir ${source_dir}
-            ;;
-        "asw_bsw")
-            echo "create asw_bsw "
-            ${SCRIPT_DIR}/mk_otapackage.py asw_bsw_pkg \
-                --image_dir ${source_dir}
-            ;;
-        "dataset")
-            echo "create dataset "
-            ${SCRIPT_DIR}/mk_otapackage.py dataset_pkg \
                 --image_dir ${source_dir}
             ;;
         "middleware")
@@ -126,8 +99,8 @@ function mk_ota_pack()
             ;;
         "clone")
             echo "create clone.zip "
-            ${SCRIPT_DIR}/mk_otapackage.py clone_pkg_signed \
-                --image_dir ${source_dir}
+            mk_otapackage.py clone_pkg_signed \
+                --image_dir "${PRODUCT_IMAGE_DIR}/"
             ;;
         "mcu")
             echo "create mcu_all_in_one"
@@ -210,30 +183,6 @@ function mk_inc_pack()
         "app")
             echo "create app_inc"
             ${SCRIPT_DIR}/mk_otapackage.py app_pkg_inc \
-                --old_pkg "$old_pkg" \
-                --ota_pkg "$new_pkg"
-            ;;
-        "asw")
-            echo "create asw_inc"
-            ${SCRIPT_DIR}/mk_otapackage.py asw_pkg_inc \
-                --old_pkg "$old_pkg" \
-                --ota_pkg "$new_pkg"
-            ;;
-        "bsw")
-            echo "create bsw_inc"
-            ${SCRIPT_DIR}/mk_otapackage.py bsw_pkg_inc \
-                --old_pkg "$old_pkg" \
-                --ota_pkg "$new_pkg"
-            ;;
-        "asw_bsw")
-            echo "create asw_bsw_inc"
-            ${SCRIPT_DIR}/mk_otapackage.py asw_bsw_pkg_inc \
-                --old_pkg "$old_pkg" \
-                --ota_pkg "$new_pkg"
-            ;;
-        "dataset")
-            echo "create dataset_inc"
-            ${SCRIPT_DIR}/mk_otapackage.py dataset_pkg_inc \
                 --old_pkg "$old_pkg" \
                 --ota_pkg "$new_pkg"
             ;;

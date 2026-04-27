@@ -16,6 +16,7 @@ if(MPC4_MPU_UNIT_TEST_ENABLED)
     add_subdirectory(system/ota_app/src/fv_app/unit_test)
     add_subdirectory(system/ota_app/src/ppj_fvg4_app/unit_test)
     add_subdirectory(system/ota_app/src/utils/unit_test)
+    add_subdirectory(system/security/unit_test)
 endif()
 
 #activate CCache

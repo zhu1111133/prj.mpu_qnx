@@ -6,14 +6,14 @@
 .. req-sw:: Public_CAN_Rx_Tx_Message_Verification
    :id: REQ_SW_SMOKE_TEST_001
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
+   :derives: CB_721975
+   :da_general_comment: reviewed with drn1cob, lkh6kor, upp7kor, skc1kor
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_public_can_message_verification
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: a)Flash the software.
                               b)Open the trace log using CANoe.
                               c)Cross-check the trace log against the database to ensure all defined messages are present.
@@ -24,14 +24,15 @@
 .. req-sw:: Private_CAN1_Rx_Tx_Message_Verification
    :id: REQ_SW_SMOKE_TEST_002
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
+   :derives: CB_721975
+   :da_general_comment: reviewed with drn1cob, lkh6kor, upp7kor, skc1kor
+       Rejection Reason - testcase is not yet implemented. it will be enabled back once the mapping testcase is available
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_private_can1_message_verification
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_status: Draft
+   :da_status: Rejected
    :da_verification_criteria: a)Flash the software.
                               b)Open the trace log using CANoe.
                               c)Cross-check the trace log against the database to ensure all defined messages are present.
@@ -42,14 +43,15 @@
 .. req-sw:: Private_CAN2_Rx_Tx_Message_Verification
    :id: REQ_SW_SMOKE_TEST_003
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
+   :derives: CB_721975
+   :da_general_comment: reviewed with drn1cob, lkh6kor, upp7kor, skc1kor
+       Rejection Reason - testcase is not yet implemented. it will be enabled back once the mapping testcase is available
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_private_can2_message_verification
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_status: Draft
+   :da_status: Rejected
    :da_verification_criteria: a)Flash the software.
                               b)Open the trace log using CANoe.
                               c)Cross-check the trace log against the database to ensure all defined messages are present.
@@ -60,14 +62,15 @@
 .. req-sw:: Private_CAN3_Rx_Tx_Message_Verification
    :id: REQ_SW_SMOKE_TEST_004
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
+   :derives: CB_721975
+   :da_general_comment: reviewed with drn1cob, lkh6kor, upp7kor, skc1kor
+       Rejection Reason - testcase is not yet implemented. it will be enabled back once the mapping testcase is available
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_private_can3_message_verification
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_status: Draft
+   :da_status: Rejected
    :da_verification_criteria: a)Flash the software.
                               b)Open the trace log using CANoe.
                               c)Cross-check the trace log against the database to ensure all defined messages are present.
@@ -78,14 +81,14 @@
 .. req-sw:: Diagnostic_Session_Transition_Verification
    :id: REQ_SW_SMOKE_TEST_005
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
+   :derives: CB_721782
+   :da_general_comment: reviewed with lkh6kor, njr5kor, upp7kor, skc1kor
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_diagnostic_session
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: b)Send request 10 01 and Expected Positive Response is  50 01 00 32 01 F4
                               c)Send request 10 03 and Expected Positive Response is  50 03 00 32 01 F4
                               d)Send request 10 01 and Expected Positive Response is  50 01 00 32 01 F4
@@ -99,14 +102,14 @@
 .. req-sw:: Read_Clear_DTC_Customer_Failure_Memory
    :id: REQ_SW_SMOKE_TEST_006
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
+   :derives: CB_721786, CB_721784
+   :da_general_comment: reviewed with lkh6kor, njr5kor, upp7kor, skc1kor
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_EOL_read_clear_dtc
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: a)Send Request in physical addressing: 10 01 and Expected Positive Response is  50 01 00 32 01 F4
                               b)Send Request in physical addressing: 19 02 09 and Expected Positive Response is  59 02 FF
                               c)Send Request in physical addressing: 14 FF FF FF and Expected Positive Response is  54
@@ -120,14 +123,14 @@
 .. req-sw:: RBEOL_Secure_Access_Verification
    :id: REQ_SW_SMOKE_TEST_007
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
+   :derives: CB_721868
+   :da_general_comment: reviewed with lkh6kor, njr5kor, upp7kor, skc1kor
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_RBOL_secure_access
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: a)Request 80B528C31EFD and Expected Response is C0B5
                               b)Request 80b57c68 and Expected Response is C0B501
                               c)Send RBEOL Security Unlock: 27 61 and Expected Positive Response is 67 61 + challenge
@@ -143,14 +146,14 @@
 .. req-sw:: Read_Clear_DTC_Bosch_Failure_Memory
    :id: REQ_SW_SMOKE_TEST_008
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
+   :derives: CB_721849, CB_721848
+   :da_general_comment: reviewed with lkh6kor, njr5kor, upp7kor, skc1kor
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_REOL_read_clear_dtc
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: a)Request 80B528C31EFD and Expected Response is C0B5
                               b)Request 80b57c68 and Expected Response is C0B501
                               c)Send RBEOL Security Unlock: 27 61 and Expected Positive Response is 67 61 + challenge
@@ -170,19 +173,19 @@
 .. req-sw:: Diagnostic_Commit_ID_Verification
    :id: REQ_SW_SMOKE_TEST_009
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
+   :derives: CB_721858
+   :da_general_comment: reviewed with lkh6kor, njr5kor, upp7kor, skc1kor
    :da_safety_relevance: No
    :da_feature_name: FEATURE_smoketest_commitID
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: a)Request 80B528C31EFD and Expected Response is C0B5
                               b)Request 80b57c68 and Expected Response is C0B501
                               c)Send RBEOL Security Unlock: 27 61 and Expected Positive Response is 67 61 + challenge
                               d)Send RBEOL Security Unlock: 27 62 + response Expected Positive Response is 67 62
-                              e)Read Request in RBEOL in physical addressing: 22 F1 DD  and Expected Positive Response is  62 F1 DD  + Commit ID in hex
+                              e)Read Request in RBEOL in physical addressing: 22 F1 DD  and Expected Positive Response with data bytes (Application SW Information)
    :da_cfr_index: Low
 
    The SW shall send positive response.
@@ -190,7 +193,11 @@
    Request 80b57c68 and Expected Response is C0B501
    Send RBEOL Security Unlock: 27 61 and Expected Positive Response is 67 61 + challenge
    Send RBEOL Security Unlock: 27 62 + response Expected Positive Response is 67 62
-   Read Request in RBEOL in physical addressing: 22 F1 DD  and Expected Positive Response is  62 F1 DD  + Commit ID in hex
+   Read Request in RBEOL in physical addressing: 22 F1 DD
+   The response code : 62 F1 DD XX..XX
+
+   Macros from vInfo.h are read as part of Application SW Information:
+   RBVINFO_BUILD_USER, RBVINFO_BUILD_TIME, RBVINFO_BUILD_DATE, RBVINFO_BUILD_ID, RBVINFO_GIT_REPO, RBVINFO_BUILD_GIT_COMMIT_ID, RBVINFO_BUILD_TYPE, RBVINFO_VARIANT_CU8, RBVINFO_HOST_CU8, RBVINFO_CUSTSWID_CU8
 
 .. req-sw:: Startup_Time_Measurement
    :id: REQ_SW_SMOKE_TEST_010
@@ -223,42 +230,17 @@
    Calculate the Startup Time = End Time - Start Time
    Compare the obtained Startup Time with expected Startup Time
 
-.. req-sw:: Diagnostic_Commit_ID_Verification
-   :id: REQ_SW_SMOKE_TEST_009
-   :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
-   :da_safety_relevance: No
-   :da_feature_name: FEATURE_smoketest_commitID
-   :da_security_relevance: No
-   :da_test_platform: BSW_HoL
-   :da_req_category: REQ
-   :da_status: Submitted
-   :da_verification_criteria: a)Request 80B528C31EFD and Expected Response is C0B5
-                              b)Request 80b57c68 and Expected Response is C0B501
-                              c)Send RBEOL Security Unlock: 27 61 and Expected Positive Response is 67 61 + challenge
-                              d)Send RBEOL Security Unlock: 27 62 + response Expected Positive Response is 67 62
-                              e)Read Request in RBEOL in physical addressing: 22 F1 DD  and Expected Positive Response is  62 F1 DD  + Commit ID in hex
-   :da_cfr_index: Low
-
-   The SW shall send positive response.
-   Request 80B528C31EFD and Expected Response is C0B5
-   Request 80b57c68 and Expected Response is C0B501
-   Send RBEOL Security Unlock: 27 61 and Expected Positive Response is 67 61 + challenge
-   Send RBEOL Security Unlock: 27 62 + response Expected Positive Response is 67 62
-   Read Request in RBEOL in physical addressing: 22 F1 DD  and Expected Positive Response is  62 F1 DD  + Commit ID in hex
-
 .. req-sw:: Diagnostic_Release_ID_Verification
    :id: REQ_SW_SMOKE_TEST_011
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
+   :derives: CB_721787
+   :da_general_comment: reviewed with lkh6kor, njr5kor, upp7kor, skc1kor
    :da_safety_relevance: No
    :da_feature_name: FEATURE_Diagnostic_Release_ID_Verification
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: a)Request 22198D and Expected Response is 62198D+ReleaseID(Hex)
    :da_cfr_index: Low
 
@@ -269,14 +251,14 @@
 .. req-sw:: UID_GID_Check
    :id: REQ_SW_SMOKE_TEST_013
    :da_safety_integrity: QM
-   :derives:
-   :da_general_comment:
+   :derives: CB_732511
+   :da_general_comment: reviewed with lkh6kor, njn6kor, skc1kor
    :da_safety_relevance: No
    :da_feature_name: FEATURE_UID_GID_Check
    :da_security_relevance: No
    :da_test_platform: BSW_HoL
    :da_req_category: REQ
-   :da_status: Submitted
+   :da_status: Agreed
    :da_verification_criteria: No applications should run as zero UID and GID
    :da_cfr_index: Low
 

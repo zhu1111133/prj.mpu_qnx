@@ -47,7 +47,7 @@
   
   
     <title>3.1. ARM TrustZone</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -665,7 +665,7 @@
 <h1 id="op-tee-overall-architecture"><span class="section-number">3.2. </span>OP-TEE Overall Architecture<a class="headerlink" href="#op-tee-overall-architecture" title="Link to this heading">¶</a></h1>
 <p>From a system architecture perspective, the diagram below shows the 64-bit platform system architecture after ARM TrustZone is enabled. The entire system is split into two worlds: the non-secure world on the left and the secure world on the right. The secure world can access resources in both worlds, whereas the non-secure world can access only non-secure resources; any attempt by the non-secure world to access secure resources triggers a hardware bus error and cannot succeed.</p>
 <p>Communication between the two worlds must go through ARM Trusted Firmware as a bridge. When the CPU is in the non-secure world and wishes to enter the secure world, it first enters ARM Trusted Firmware (via the ARM SMC instruction). The Secure Monitor code inside ARM Trusted Firmware switches the CPU from non-secure to secure identity, after which it enters the secure world with secure identity, and vice versa. This identity switch between secure and non-secure is performed entirely at the hardware level.</p>
-<img alt="" class="align-center" src="../../_images/image011.png"/>
+<img alt="" class="align-center" src="../../_images/image01.png"/>
 <p>Among current open-source projects for ARM TrustZone, OP-TEE is widely used. OP-TEE is an open-source project that implements a complete Trusted Execution Environment (TEE) and can run alongside a non-secure OS. OP-TEE consists of three parts: optee_os, optee_client, and optee_driver. The overall architecture is shown below:</p>
 <img alt="" class="align-center" src="../../_images/image02_qnx.png"/>
 </section>
@@ -739,7 +739,7 @@ I/TC: Primary CPU switching to normal world boot
 <section id="keys">
 <h2 id="keys"><span class="section-number">3.4.1. </span>Keys<a class="headerlink" href="#keys" title="Link to this heading">¶</a></h2>
 <p>TA signing and encryption rely on the keyimage. Two slots in the keyimage are reserved for TA signing and encryption keys. During secure-boot, HSM parses the keyimage and imports the keys into HSM. When OP-TEE loads a TA, it obtains the TA encryption and signing keys from HSM via IPC and parses the TA.</p>
-<img alt="" class="align-center" src="../../_images/image041.png"/>
+<img alt="" class="align-center" src="../../_images/image04.png"/>
 <p>For detailed keyimage usage, refer to <a class="reference internal" href="../secure_storage/j6_security_secure_storage_en.html#keyimage"><span class="std std-ref">keyimage</span></a>.</p>
 </section>
 <section id="signature">
@@ -1019,7 +1019,7 @@ sign/verify, encrypt/decrypt; rsa, ecdsa, sm2</p></td>
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

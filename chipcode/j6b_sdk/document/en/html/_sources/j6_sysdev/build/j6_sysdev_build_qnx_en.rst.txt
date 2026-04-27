@@ -1215,7 +1215,7 @@ hb_pack.py entry point; show help:
    USAGE:
        3: hb_pack.py add_mac:L2:fpt {img_path} {config_file}  # append MAC to fpt for lifecycle 2
 
-**3. hpack tolls usage**
+**3. hpack tools usage**
 
 Usually just run the wrapped mk_pkg.sh. In the fpt/hpack directory:
 

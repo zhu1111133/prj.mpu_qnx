@@ -29,6 +29,42 @@
 #include <xtensa/tie/xt_prefetch.h>
 #include <xtensa/tie/xt_mmu.h>
 #endif
+#include "hb_vdsp_stl_loop.h"
+
+#define STL_CASE_BEFORE_INTR_0()		\
+	uint32_t ps;				\
+	(void)xos_preemption_disable();		\
+	ps = xos_disable_interrupts()
+#define STL_CASE_AFTER_INTR_0()			\
+	xos_restore_interrupts(ps);		\
+	(void)xos_preemption_enable()
+#define STL_CASE_BEFORE_INTR_1()
+#define STL_CASE_AFTER_INTR_1()
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define STL_CASE_BEFORE_INTR(n) STL_CASE_BEFORE_INTR_##n()
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define STL_CASE_AFTER_INTR(n) STL_CASE_AFTER_INTR_##n()
+
+//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
+#define STL_CASE(interruptible, case_expr, _stl_eventid)						\
+	do {												\
+		int case_ret = 0;									\
+		uint32_t count_start, count_end;							\
+		count_start = XT_RSR_CCOUNT();								\
+		STL_CASE_BEFORE_INTR(interruptible);							\
+		case_ret = (case_expr);									\
+		STL_CASE_AFTER_INTR(interruptible);							\
+		count_end = XT_RSR_CCOUNT();								\
+		if (XTSTL_PASS != case_ret) {								\
+			DSP_ERR("STL Failed: " #case_expr " 0x%x\n", case_ret);				\
+			int send_ret = vdsp_diag_send_msg(_stl_eventid);				\
+			if (send_ret != 0) {								\
+				DSP_ERR("stl diag rpmsg send fail, ret is %d, stl_eventid:%d\n",	\
+					send_ret, (_stl_eventid));					\
+			}										\
+		}											\
+		DSP_DBG("STL CASE count cost:%6d %s\n", count_end - count_start, #case_expr);		\
+	} while(0)
 
 typedef enum stl_state {
 	E_STL_STATE_STOPPED = 0,
@@ -65,14 +101,6 @@ static void stl_poll();
 #define STL_REL_VERSION 0x00001510
 #endif
 
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
-static uint32_t dram0_test_buf[(XTSTL_DRAM0_BUF_BYTES/4)] __attribute__((aligned(XTSTL_DRAM0_BUF_BYTES), section(".dram0.data"))) = {0};
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
-static uint32_t idma_ecc_enc_dram0_test_buf[(XTSTL_IDMA_ECC_ENC_DRAM0_BUF_BYTES/4)] __attribute__((aligned(XTSTL_IDMA_ECC_ENC_DRAM0_BUF_BYTES), section(".dram0.data"))) = {0};
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
-static uint32_t dram1_test_buf[(XTSTL_DRAM1_BUF_BYTES/4)] __attribute__((aligned(XTSTL_DRAM1_BUF_BYTES), section(".dram1.data"))) = {0};
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
-static uint32_t idma_ecc_enc_dram1_test_buf[(XTSTL_IDMA_ECC_ENC_DRAM1_BUF_BYTES/4)] __attribute__((aligned(XTSTL_IDMA_ECC_ENC_DRAM1_BUF_BYTES), section(".dram1.data"))) = {0};
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIE) || defined (CONFIG_ARCH_HOBOT_SOC_SIGIP)
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static uint32_t iram0_test_buf[XCHAL_INST_FETCH_WIDTH/4] __attribute__((aligned(XCHAL_INST_FETCH_WIDTH), section(".iram0.text"))) = {0};
@@ -98,15 +126,7 @@ static uint32_t idma_sram_buf[XTSTL_IDMA_SRAM_BUF_BYTES/4] __attribute__((aligne
 static uint32_t idma_sram_buf[XTSTL_IDMA_SRAM_BUF_BYTES/4] __attribute__((aligned(XCHAL_IDMA_DATA_WIDTH), section(".sram.data"))) = {0};
 #endif
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
-static uint32_t idma_dram0_buf[XTSTL_IDMA_DRAM_BUF_BYTES/4] __attribute__((aligned(XCHAL_DATA_WIDTH), section(".dram0.data"))) = {0};
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
-static uint32_t idma_dram1_buf[XTSTL_IDMA_DRAM_BUF_BYTES/4] __attribute__((aligned(XCHAL_DATA_WIDTH), section(".dram1.data"))) = {0};
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static uint32_t idma_poll_limit = 1500;
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
-static uint32_t regfile_ls_buf_dram0[STL_MAX_REGFILE_WIDTH/4] __attribute__((aligned(STL_MAX_REGFILE_WIDTH), section(".dram0.data"))) = {0};
-//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
-static uint32_t regfile_ls_buf_dram1[STL_MAX_REGFILE_WIDTH/4] __attribute__((aligned(STL_MAX_REGFILE_WIDTH), section(".dram1.data"))) = {0};
 
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 #define TBEXIT (0xa3000)
@@ -124,6 +144,14 @@ static uint32_t* mpu_dummy_pointer = (uint32_t *) 0xB3FFC000U;
 //coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
 static uint32_t* mpu_dummy_pointer = (uint32_t *) 0xF3FFC000U;
 #endif
+
+#ifndef CONFIG_VDSP_STL_LOOP_DYNAMIC
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+static stl_dram_layout_t g_stl_dram0 __attribute__((section(".dram0.data"))) = {0};
+//coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
+static stl_dram_layout_t g_stl_dram1 __attribute__((section(".dram1.data"))) = {0};
+#endif //CONFIG_VDSP_STL_LOOP_DYNAMIC
+
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static rpmsg_handle *stl_handle = NULL;
 
@@ -216,46 +244,42 @@ static __attribute__((noinline, optnone)) int hb_xtstl_vec_reg_csrparity()
 }
 #endif
 
+static inline int32_t check_param_for_stl_dram(stl_dram_layout_t *stl_dram0_p, stl_dram_layout_t *stl_dram1_p)
+{
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	uint32_t stl_dram0_v = (uint32_t)stl_dram0_p;
+	//coverity[misra_c_2012_rule_11_4_violation:SUPPRESS], ## violation reason SYSSW_V_11.4_01
+	uint32_t stl_dram1_v = (uint32_t)stl_dram1_p;
+
+	if (stl_dram0_v == 0U || stl_dram1_v == 0U) {
+		DSP_ERR("%s()[%d] stl_dram0_p(0x%x) is NULL or stl_dram1_p(0x%x) is NULL\n",
+			__func__, __LINE__, stl_dram0_v, stl_dram1_v);
+		return -1;
+	}
+
+	if (stl_dram0_v < DRAM0_BASE_ADDR || stl_dram0_v + sizeof(stl_dram_layout_t) > DRAM0_BASE_ADDR + DRAM0_SIZE ||
+	    stl_dram1_v < DRAM1_BASE_ADDR || stl_dram1_v + sizeof(stl_dram_layout_t) > DRAM1_BASE_ADDR + DRAM1_SIZE) {
+		DSP_ERR("%s()[%d] stl_dram0_p(0x%x) out of range [0x%x, 0x%x] or stl_dram1_p(0x%x) out of range [0x%x, 0x%x]\n",
+			__func__, __LINE__,
+			stl_dram0_v, DRAM0_BASE_ADDR, DRAM0_BASE_ADDR + DRAM0_SIZE - sizeof(stl_dram_layout_t),
+			stl_dram1_v, DRAM1_BASE_ADDR, DRAM1_BASE_ADDR + DRAM1_SIZE - sizeof(stl_dram_layout_t));
+		return -1;
+	}
+
+	return 0;
+}
+
 //coverity[HIS_CCM:SUPPRESS], ## violation reason SYSSW_V_HIS_CCM_01
 //coverity[HIS_VOCF:SUPPRESS], ## violation reason SYSSW_V_HIS_VOCF_01
 //coverity[HIS_metric_violation:SUPPRESS], ## violation reason SYSSW_V_STMT_01
-static void stl_loop()
+static void stl_loop_internal(stl_dram_layout_t *stl_dram0_p, stl_dram_layout_t *stl_dram1_p)
 {
-	int32_t i = 0;
-#define STL_CASE_BEFORE_INTR_0()           \
-	uint32_t ps;                           \
-	(void)xos_preemption_disable();        \
-	ps = xos_disable_interrupts()
-#define STL_CASE_AFTER_INTR_0()            \
-	xos_restore_interrupts(ps);            \
-	(void)xos_preemption_enable()
-#define STL_CASE_BEFORE_INTR_1()
-#define STL_CASE_AFTER_INTR_1()
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define STL_CASE_BEFORE_INTR(n) STL_CASE_BEFORE_INTR_##n()
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define STL_CASE_AFTER_INTR(n) STL_CASE_AFTER_INTR_##n()
+	static uint64_t s_stl_loop_cnt = 0LLU;
+	static bool s_stl_loop_run = false;
 
-//coverity[misra_c_2012_rule_20_10_violation:SUPPRESS], ## violation reason SYSSW_V_20.10_01
-#define STL_CASE(interruptible, case_expr, _stl_eventid)             \
-	do {                                                             \
-		int case_ret = 0;                                            \
-		uint32_t count_start, count_end;                             \
-		count_start = XT_RSR_CCOUNT();                               \
-		STL_CASE_BEFORE_INTR(interruptible);                         \
-		case_ret = (case_expr);                                      \
-		STL_CASE_AFTER_INTR(interruptible);                          \
-		count_end = XT_RSR_CCOUNT();                                 \
-		if (XTSTL_PASS != case_ret) {                                \
-			DSP_ERR("STL Failed: " #case_expr " 0x%x\n", case_ret);  \
-			int send_ret = vdsp_diag_send_msg(_stl_eventid);         \
-			if (send_ret != 0) {                                     \
-				DSP_ERR("stl diag rpmsg send fail, ret is %d, stl_eventid:%d\n", \
-					send_ret, (_stl_eventid));                       \
-			}                                                        \
-		}                                                            \
-		DSP_DBG("STL CASE[%02d]: count cost:%6d %s\n", ++i, count_end - count_start, #case_expr); \
-	} while(0)                                                       \
+	if (check_param_for_stl_dram(stl_dram0_p, stl_dram1_p) != 0) {
+		return;
+	}
 
 	STL_CASE(1, xtstl_win_rot(), EventIdXtstl_winrotErr);
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
@@ -272,26 +296,26 @@ static void stl_loop()
 	STL_CASE(0, xtstl_dcacheb0_prot(), EventIdXtstl_dcacheb0protErr);
 	STL_CASE(0, xtstl_dcacheb1_prot(), EventIdXtstl_dcacheb1protErr);
 	STL_CASE(0, xtstl_dtag_prot(), EventIdXtstl_dtagprotErr);
-	STL_CASE(0, xtstl_dram_prot(dram0_test_buf, XTSTL_DRAM0_BUF_BYTES), EventIdXtstl_dramprot0Err);
+	STL_CASE(0, xtstl_dram_prot(stl_dram0_p->dram_test_buf, XTSTL_DRAM0_BUF_BYTES), EventIdXtstl_dramprot0Err);
 #endif
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
-	STL_CASE(0, xtstl_loadstore(dram0_test_buf), EventIdXtstl_loadstore0Err);
+	STL_CASE(0, xtstl_loadstore(stl_dram0_p->dram_test_buf), EventIdXtstl_loadstore0Err);
 #else
-	STL_CASE(1, xtstl_loadstore(dram0_test_buf), EventIdXtstl_loadstore0Err);
+	STL_CASE(1, xtstl_loadstore(stl_dram0_p->dram_test_buf), EventIdXtstl_loadstore0Err);
 #endif
-	STL_CASE(1, xtstl_sg(dram0_test_buf), EventIdXtstl_sg0Err);
-	STL_CASE(0, xtstl_sg_ecc_enc(dram0_test_buf), EventIdXtstl_sgeccenc0Err);
+	STL_CASE(1, xtstl_sg(stl_dram0_p->dram_test_buf), EventIdXtstl_sg0Err);
+	STL_CASE(0, xtstl_sg_ecc_enc(stl_dram0_p->dram_test_buf), EventIdXtstl_sgeccenc0Err);
 #if 0
 	// This testcase will trigger corrected ecc error 16
-	STL_CASE(0, xtstl_dram_prot(dram1_test_buf, XTSTL_DRAM1_BUF_BYTES), EventIdXtstl_dramprot1Err);
+	STL_CASE(0, xtstl_dram_prot(stl_dram1_p->dram_test_buf, XTSTL_DRAM1_BUF_BYTES), EventIdXtstl_dramprot1Err);
 #endif
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
-	STL_CASE(0, xtstl_loadstore(dram1_test_buf), EventIdXtstl_loadstore1Err);
+	STL_CASE(0, xtstl_loadstore(stl_dram1_p->dram_test_buf), EventIdXtstl_loadstore1Err);
 #else
-	STL_CASE(1, xtstl_loadstore(dram1_test_buf), EventIdXtstl_loadstore1Err);
+	STL_CASE(1, xtstl_loadstore(stl_dram1_p->dram_test_buf), EventIdXtstl_loadstore1Err);
 #endif
-	STL_CASE(1, xtstl_sg(dram1_test_buf), EventIdXtstl_sg1Err);
-	STL_CASE(0, xtstl_sg_ecc_enc(dram1_test_buf), EventIdXtstl_sgeccenc1Err);
+	STL_CASE(1, xtstl_sg(stl_dram1_p->dram_test_buf), EventIdXtstl_sg1Err);
+	STL_CASE(0, xtstl_sg_ecc_enc(stl_dram1_p->dram_test_buf), EventIdXtstl_sgeccenc1Err);
 	STL_CASE(0, xtstl_externint(sysram_test_buf, externint_ex_ops_en), EventIdXtstl_externintErr);
 	STL_CASE(1, xtstl_instfetch(), EventIdXtstl_instfetchErr);
 	STL_CASE(0, xtstl_sr(), EventIdXtstl_srErr);
@@ -300,13 +324,13 @@ static void stl_loop()
 	STL_CASE(1, xtstl_iram_loadstore(iram0_test_buf), EventIdXtstl_iramloadstoreErr);
 	STL_CASE(1, xtstl_iram0_l32r(), EventIdXtstl_iram0l32rErr);
 #endif
-	STL_CASE(1, xtstl_regfile_loadstore(regfile_ls_buf_dram0), EventIdXtstl_regfileloadstore0Err);
-	STL_CASE(1, xtstl_regfile_loadstore(regfile_ls_buf_dram1), EventIdXtstl_regfileloadstore1Err);
+	STL_CASE(1, xtstl_regfile_loadstore(stl_dram0_p->regfile_ls_buf_dram), EventIdXtstl_regfileloadstore0Err);
+	STL_CASE(1, xtstl_regfile_loadstore(stl_dram1_p->regfile_ls_buf_dram), EventIdXtstl_regfileloadstore1Err);
 #if 0
-	STL_CASE(1, xtstl_idma(idma_sram_buf, idma_dram0_buf), EventIdXtstl_idma0Err);
-	STL_CASE(0, xtstl_idma_ecc_enc(idma_ecc_enc_dram0_test_buf, idma_poll_limit), EventIdXtstl_idmaeccenc0Err);
-	STL_CASE(1, xtstl_idma(idma_sram_buf, idma_dram1_buf), EventIdXtstl_idma1Err);
-	STL_CASE(0, xtstl_idma_ecc_enc(idma_ecc_enc_dram1_test_buf, idma_poll_limit), EventIdXtstl_idmaeccenc1Err);
+	STL_CASE(1, xtstl_idma(idma_sram_buf, stl_dram0_p->idma_dram_buf), EventIdXtstl_idma0Err);
+	STL_CASE(0, xtstl_idma_ecc_enc(stl_dram0_p->idma_ecc_enc_dram_test_buf, idma_poll_limit), EventIdXtstl_idmaeccenc0Err);
+	STL_CASE(1, xtstl_idma(idma_sram_buf, stl_dram1_p->idma_dram_buf), EventIdXtstl_idma1Err);
+	STL_CASE(0, xtstl_idma_ecc_enc(stl_dram1_p->idma_ecc_enc_dram_test_buf, idma_poll_limit), EventIdXtstl_idmaeccenc1Err);
 #else
 	UNUSED(idma_poll_limit);
 #endif
@@ -324,6 +348,14 @@ static void stl_loop()
 	STL_CASE(0, xtstl_wwdt(), EventIdXtstl_wwdtErr);
 	//coverity[misra_c_2012_rule_2_2_violation:SUPPRESS], ## violation reason SYSSW_V_2.2_01
 	STL_CASE(1, hb_stl_wwdt_keyreg_check(), EventIdXtstl_hbwwdtkeyregcheckErr);
+
+	s_stl_loop_cnt++;
+	if (s_stl_loop_run == false) {
+		s_stl_loop_run = true;
+		DSP_INFO("%s()[%d] stl loop count %llu\n", __func__, __LINE__, s_stl_loop_cnt);
+	} else {
+		DSP_DBG("%s()[%d] stl loop count %llu\n", __func__, __LINE__, s_stl_loop_cnt);
+	}
 }
 
 static void stl_poll()
@@ -341,6 +373,8 @@ static void stl_poll()
 		}
 	}
 #endif
+#ifndef CONFIG_VDSP_STL_LOOP_DYNAMIC
+	DSP_INFO("%s: no-defined CONFIG_VDSP_STL_LOOP_DYNAMIC\n", __func__);
 #ifdef CONFIG_J6X_SPARKLER
 	//once
 #else
@@ -359,351 +393,15 @@ static void stl_poll()
 		XT_WER(wwdt_init_reg_val, wwdt_init_reg_addr);
 #endif
 		// set_testbench_exit_location((unsigned int *)TBEXIT);
-#if 1
-		stl_loop();
-#else
-		int32_t ret = 0;
-		int32_t result = 0;
-		uint32_t ps;
+		stl_loop_internal(&g_stl_dram0, &g_stl_dram1);
 
-		(void)xos_preemption_disable();
-		ps = xos_disable_interrupts();
-
-		result = xtstl_win_rot();
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_win_rot 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_winrotErr);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_winrotErr);
-			}
-		}
-
-		result = xtstl_icache_ways();
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_icache_ways 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_icachewaysErr);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_icachewaysErr);
-			}
-		}
-
-		// This testcase will trigger corrected ecc error 16
-		// result = xtstl_icache_prot_iram0();
-		// if(XTSTL_PASS != result) {
-		// 	DSP_ERR("STL Failed : xtstl_icache_prot_iram0 0x%x\n", result);
-		// 	ret = vdsp_diag_send_msg(EventIdXtstl_icacheprotiram0Err);
-		// 	if (ret != 0) {
-		// 		DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_icacheprotiram0Err);
-		// 	}
-		// }
-
-		// This testcase will trigger corrected ecc error 16
-		// result = xtstl_itag_prot_iram0();
-		// if(XTSTL_PASS != result) {
-		// 	DSP_ERR("STL Failed : xtstl_itag_prot_iram0 0x%x\n", result);
-		// 	ret = vdsp_diag_send_msg(EventIdXtstl_itagprotiram0Err);
-		// 	if (ret != 0) {
-		// 		DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_itagprotiram0Err);
-		// 	}
-		// }
-
-		// This testcase will cause cannot trigger interrupt to acore
-		// result = xtstl_dcache_ways();
-		// if(XTSTL_PASS != result) {
-		// 	DSP_ERR("STL Failed : xtstl_dcache_ways 0x%x\n", result);
-		// 	ret = vdsp_diag_send_msg(EventIdXtstl_dcachewaysErr);
-		// 	if (ret != 0) {
-		// 		DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_dcachewaysErr);
-		// 	}
-		// }
-
-		// This testcase will trigger corrected ecc error 16
-		// result = xtstl_iram_prot(iram0_test_buf);
-		// if(XTSTL_PASS != result) {
-		// 	DSP_ERR("STL Failed : xtstl_iram_prot 0x%x\n", result);
-		// 	ret = vdsp_diag_send_msg(EventIdXtstl_iramprotErr);
-		// 	if (ret != 0) {
-		// 		DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_iramprotErr);
-		// 	}
-		// }
-
-		// This testcase will trigger corrected ecc error 16
-		// result = xtstl_dcacheb0_prot();
-		// if(XTSTL_PASS != result) {
-		// 	DSP_ERR("STL Failed : xtstl_dcacheb0_prot 0x%x\n", result);
-		// 	ret = vdsp_diag_send_msg(EventIdXtstl_dcacheb0protErr);
-		// 	if (ret != 0) {
-		// 		DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_dcacheb0protErr);
-		// 	}
-		// }
-
-		// This testcase will trigger corrected ecc error 16
-		// result = xtstl_dcacheb1_prot();
-		// if(XTSTL_PASS != result) {
-		// 	DSP_ERR("STL Failed : xtstl_dcacheb1_prot 0x%x\n", result);
-		// 	ret = vdsp_diag_send_msg(EventIdXtstl_dcacheb1protErr);
-		// 	if (ret != 0) {
-		// 		DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_dcacheb1protErr);
-		// 	}
-		// }
-
-		// This testcase will trigger corrected ecc error 16
-		// result = xtstl_dtag_prot();
-		// if(XTSTL_PASS != result) {
-		// 	DSP_ERR("STL Failed : xtstl_dtag_prot 0x%x\n", result);
-		// 	ret = vdsp_diag_send_msg(EventIdXtstl_dtagprotErr);
-		// 	if (ret != 0) {
-		// 		DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_dtagprotErr);
-		// 	}
-		// }
-
-		// This testcase will trigger corrected ecc error 16
-		// result = xtstl_dram_prot(dram0_test_buf, XTSTL_DRAM0_BUF_BYTES);
-		// if(XTSTL_PASS != result) {
-		// 	DSP_ERR("STL Failed : xtstl_dram_prot 0x%x\n", result);
-		// 	ret = vdsp_diag_send_msg(EventIdXtstl_dramprot0Err);
-		// 	if (ret != 0) {
-		// 		DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_dramprot0Err);
-		// 	}
-		// }
-
-		result = xtstl_loadstore(dram0_test_buf);
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_loadstore 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_loadstore0Err);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_loadstore0Err);
-			}
-		}
-
-		result = xtstl_sg(dram0_test_buf);
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_sg 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_sg0Err);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_sg0Err);
-			}
-		}
-
-		result = xtstl_sg_ecc_enc(dram0_test_buf);
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_sg_ecc_enc 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_sgeccenc0Err);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_sgeccenc0Err);
-			}
-		}
-
-		// This testcase will trigger corrected ecc error 16
-		// result = xtstl_dram_prot(dram1_test_buf, XTSTL_DRAM1_BUF_BYTES);
-		// if(XTSTL_PASS != result) {
-		// 	DSP_ERR("STL Failed : xtstl_dram_prot 0x%x\n", result);
-		// 	ret = vdsp_diag_send_msg(EventIdXtstl_dramprot1Err);
-		// 	if (ret != 0) {
-		// 		DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_dramprot1Err);
-		// 	}
-		// }
-
-		result = xtstl_loadstore(dram1_test_buf);
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_loadstore 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_loadstore1Err);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_loadstore1Err);
-			}
-		}
-
-		result = xtstl_sg(dram1_test_buf);
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_sg 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_sg1Err);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_sg1Err);
-			}
-		}
-
-		result = xtstl_sg_ecc_enc(dram1_test_buf);
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_sg_ecc_enc 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_sgeccenc1Err);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_sgeccenc1Err);
-			}
-		}
-
-		result = xtstl_externint(sysram_test_buf, externint_ex_ops_en);
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_externint 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_externintErr);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_externintErr);
-			}
-		}
-
-		result = xtstl_instfetch();
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_instfetch 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_instfetchErr);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_instfetchErr);
-			}
-		}
-
-		result = xtstl_sr();
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_sr 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_srErr);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_srErr);
-			}
-		}
-
-		result = xtstl_er();
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_er 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_erErr);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_erErr);
-			}
-		}
-
-		result = xtstl_iram_loadstore(iram0_test_buf);
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_iram_loadstore 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_iramloadstoreErr);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_iramloadstoreErr);
-			}
-		}
-
-		result = xtstl_iram0_l32r();
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_iram0_l32r 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_iram0l32rErr);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_iram0l32rErr);
-			}
-		}
-
-		result = xtstl_regfile_loadstore(regfile_ls_buf_dram0);
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_regfile_loadstore 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_regfileloadstore0Err);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_regfileloadstore0Err);
-			}
-		}
-
-		result = xtstl_regfile_loadstore(regfile_ls_buf_dram1);
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_regfile_loadstore 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_regfileloadstore1Err);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_regfileloadstore1Err);
-			}
-		}
-#if 0
-		DSP_DBG("xtstl_idma idma_sram_buf-0x%x idma_dram0_buf-0x%x idma_dram1_buf-0x%x.\n", idma_sram_buf, idma_dram0_buf, idma_dram1_buf);
-		result = xtstl_idma(idma_sram_buf, idma_dram0_buf);
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_idma dram0 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_idma0Err);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_idma0Err);
-			}
-		}
-
-		result = xtstl_idma_ecc_enc(idma_ecc_enc_dram0_test_buf, idma_poll_limit);
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_idma_ecc_enc dram0 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_idmaeccenc0Err);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_idmaeccenc0Err);
-			}
-		}
-
-		result = xtstl_idma(idma_sram_buf, idma_dram1_buf);
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_idma dram1 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_idma1Err);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_idma1Err);
-			}
-		}
-
-		result = xtstl_idma_ecc_enc(idma_ecc_enc_dram1_test_buf, idma_poll_limit);
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_idma_ecc_enc dram1 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_idmaeccenc1Err);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_idmaeccenc1Err);
-			}
-		}
-#endif
-		result = xtstl_mpu();
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_mpu 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_mpuErr);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_mpuErr);
-			}
-		}
-
-		result = xtstl_mpu_entry(mpu_dummy_pointer);
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_mpu_entry 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_mpuentryErr);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_mpuentryErr);
-			}
-		}
-
-		uint32_t dataIndex = 0;
-		result = xtstl_dsp_vq8_all_noDspOpts(dataIndex);
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_dsp_vq8_all_noDspOpts 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_dspvq8allnoDspOptsErr);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_dspvq8allnoDspOptsErr);
-			}
-		}
-
-		result = xtstl_csrparity();
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_csrparity 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_csrparityErr);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_csrparityErr);
-			}
-		}
-
-#ifdef CONFIG_J6X_SPARKLER
-		result = xtstl_wwdt();
-		if(XTSTL_PASS != result) {
-			DSP_ERR("STL Failed : xtstl_wwdt 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_wwdtErr);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_wwdtErr);
-			}
-		}
-#endif
-		xos_restore_interrupts(ps);
-		(void)xos_preemption_enable();
-
-		result = hb_wwdt_keyreg_check();
-		if(0 != result) {
-			DSP_ERR("STL Failed : hb_wwdt_keyreg_check 0x%x\n", result);
-			ret = vdsp_diag_send_msg(EventIdXtstl_hbwwdtkeyregcheckErr);
-			if (ret != 0) {
-				DSP_ERR("stl diag rpmsg send fail,ret is %d,event id %d\n", ret, EventIdXtstl_hbwwdtkeyregcheckErr);
-			}
-		}
-#endif
 		ccount2 = XT_RSR_CCOUNT();
 		DSP_DBG("%s: STL Passed ALL cnt=%d, ccount1=%d, ccount2=%d.\n", __func__, ccount2-ccount1, ccount1, ccount2);
-
 		xos_thread_sleep_msec(STL_THREAD_TEST_PERIOD);
 	}
+#else
+	DSP_INFO("%s: defined CONFIG_VDSP_STL_LOOP_DYNAMIC\n", __func__);
+#endif //CONFIG_VDSP_STL_LOOP_DYNAMIC
 	DSP_INFO("%s: exit.\n", __func__);
 }
 
@@ -722,8 +420,8 @@ int32_t xtlx_correctecc_injection(char *recvbuf)
 	// xtstl_dcacheb0_prot();
 	// xtstl_dcacheb1_prot();
 	// xtstl_dtag_prot();
-	// xtstl_dram_prot(dram0_test_buf, XTSTL_DRAM0_BUF_BYTES);
-	// xtstl_dram_prot(dram1_test_buf, XTSTL_DRAM1_BUF_BYTES);
+	// xtstl_dram_prot(stl_dram0_p->dram_test_buf, XTSTL_DRAM0_BUF_BYTES);
+	// xtstl_dram_prot(stl_dram1_p->dram_test_buf, XTSTL_DRAM1_BUF_BYTES);
 
 	return 0;
 }
@@ -807,3 +505,27 @@ int32_t hb_stl_stop()
 
 	return ret;
 }
+
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_02
+void hb_vdsp_stl_loop(stl_dram_layout_t *stl_dram0_p, stl_dram_layout_t *stl_dram1_p)
+{
+#ifndef CONFIG_VDSP_STL_LOOP_DYNAMIC
+	//Do not support dynamic execution of stl_loop_internal
+#else
+	stl_loop_internal(stl_dram0_p, stl_dram1_p);
+#endif //CONFIG_VDSP_STL_LOOP_DYNAMIC
+}
+
+#if defined CONFIG_ARCH_HOBOT_SOC_SIGIB
+void hb_vdsp_stl_idma_check(stl_dram_layout_t *stl_dram0_p, stl_dram_layout_t *stl_dram1_p)
+{
+	if (check_param_for_stl_dram(stl_dram0_p, stl_dram1_p) != 0) {
+		return;
+	}
+
+	STL_CASE(0, xtstl_idma(idma_sram_buf, stl_dram0_p->idma_dram_buf), EventIdXtstl_idma0Err);
+	STL_CASE(0, xtstl_idma_ecc_enc(stl_dram0_p->idma_ecc_enc_dram_test_buf, idma_poll_limit), EventIdXtstl_idmaeccenc0Err);
+	STL_CASE(0, xtstl_idma(idma_sram_buf, stl_dram1_p->idma_dram_buf), EventIdXtstl_idma1Err);
+	STL_CASE(0, xtstl_idma_ecc_enc(stl_dram1_p->idma_ecc_enc_dram_test_buf, idma_poll_limit), EventIdXtstl_idmaeccenc1Err);
+}
+#endif

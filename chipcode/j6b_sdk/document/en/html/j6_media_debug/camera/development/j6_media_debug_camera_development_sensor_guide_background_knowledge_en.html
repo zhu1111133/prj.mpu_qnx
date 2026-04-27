@@ -47,7 +47,7 @@
   
   
     <title>1.4.2. Background Knowledge</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -679,7 +679,7 @@
 <li><p>The larger the sensor size, the larger the allowable viewing angle.</p></li>
 <li><p>The larger the viewing angle, the shorter the focal length.</p></li>
 </ul>
-<p><img alt="image4" src="../../../_images/image514.png"/></p>
+<p><img alt="image4" src="../../../_images/image513.png"/></p>
 <p>The Fov parameter of the module has no effect on the connection debugging, but it does have an effect on the effect. Therefore, it is necessary to confirm the module Fov information when connecting.</p>
 </section>
 <section id="sensor-parameters">
@@ -792,14 +792,14 @@
 <ul class="simple">
 <li><p>A single pixel exposure readout process</p></li>
 </ul>
-<p><img alt="image7" src="../../../_images/image810.png"/></p>
+<p><img alt="image7" src="../../../_images/image88.png"/></p>
 <p>The electric charge at each pixel needs to be cleared before being allowed to accumulate charge for exposure. After the exposure is complete, there is a delay before the data can be read.</p>
 <p>By connecting the output of the pixel amplifier to an AD converter, the RAW value can be obtained.</p>
 <ul class="simple">
 <li><p>Rolling Shutter Exposure</p></li>
 </ul>
 <p>Rolling shutter exposure is a common method of exposure used in CMOS sensors, and its exposure reading process is described below.</p>
-<p><img alt="image8" src="../../../_images/image916.png"/></p>
+<p><img alt="image8" src="../../../_images/image915.png"/></p>
 <p>Sensor operation can be divided into two key time periods:</p>
 <ul class="simple">
 <li><p>Row Reset: Resets a row of pixels to zero and begins accumulating charge for exposure.</p></li>
@@ -819,7 +819,7 @@
 <section id="reading-order">
 <h3 id="reading-order"><span class="section-number">1.4.2.2.11. </span>Reading Order<a class="headerlink" href="#reading-order" title="Link to this heading">¶</a></h3>
 <p>The sensor has a default reading order for RAW data that determines the orientation of the output image.</p>
-<p><img alt="image9" src="../../../_images/image107.png"/></p>
+<p><img alt="image9" src="../../../_images/image106.png"/></p>
 <p>Generally, the sensor’s reading direction can be configured to flip the image vertically or horizontally to adapt to different installation scenarios.</p>
 </section>
 <section id="hdr">
@@ -843,7 +843,7 @@
 </li>
 <li><p>Since HDR data is more bandwidth-efficient after being linearized, it can achieve higher frame rates. Therefore, HDR that uses this type of linearization compression method usually requires the ISP to have a linearization inverse function.</p></li>
 </ul>
-<p><img alt="image11" src="../../../_images/image128.png"/></p>
+<p><img alt="image11" src="../../../_images/image1210.png"/></p>
 <p>In the image above, the 12-bit sampled values from four different exposures are linearized and compressed into a 24-bit data format.</p>
 <p>Note: However, this compressed 24-bit data is not the final output yet. It can still be further compressed and converted, as discussed in the following section on <a class="reference internal" href="#companding"><span class="std std-ref">COMPANDING</span></a>.</p>
 <div class="admonition note">
@@ -862,7 +862,7 @@
 <p>This compression method uses a set of PWL (piece-wise linear) curves defined by inflection points to achieve compression:</p>
 <p><img alt="image12" src="../../../_images/image136.png"/></p>
 <p>The conversion curve is defined by a LUT (Look-Up Table), which consists of a set of inflection points. An example of a 20-12 LUT is shown below:</p>
-<p><img alt="image13" src="../../../_images/image146.png"/></p>
+<p><img alt="image13" src="../../../_images/image145.png"/></p>
 <ul class="simple">
 <li><p>There are registers inside the SENSOR that can configure the LUT table.</p></li>
 <li><p>After enabling COMPANDING, the SENSOR will automatically compress the calculation output using the LUT table, such as 20bit-&gt;12bit.</p></li>
@@ -909,7 +909,7 @@
 <section id="test-pattern">
 <h3 id="test-pattern"><span class="section-number">1.4.2.2.16. </span>TEST PATTERN<a class="headerlink" href="#test-pattern" title="Link to this heading">¶</a></h3>
 <p>Most sensors have Test Pattern mode, in which the sensor outputs data according to the predetermined pattern, regardless of the scene and actual shooting conditions. Generally, the Test Pattern includes Color Bar or Gray Scale pattern:</p>
-<p><img alt="image14" src="../../../_images/image154.png"/></p>
+<p><img alt="image14" src="../../../_images/image155.png"/></p>
 <p>This function is mainly used to verify whether MIPI and other output channels are functioning normally, or for other testing purposes.</p>
 <p>During production testing, this mode may be required for testing. Since the output is fixed, image comparison or md5sum can be used to confirm whether the channel is normal. It is recommended to add adaptation support when connecting and debugging cameras.</p>
 </section>
@@ -958,12 +958,12 @@
 <section id="protocol-layer">
 <h3 id="protocol-layer"><span class="section-number">1.4.2.4.3. </span>Protocol Layer<a class="headerlink" href="#protocol-layer" title="Link to this heading">¶</a></h3>
 <p>The protocol layer is used to break down data transmission and defines virtual channels and data types, which meet the requirements of multi-channel unlimited format image transmission.</p>
-<p><img alt="image18" src="../../../_images/image194.png"/></p>
+<p><img alt="image18" src="../../../_images/image192.png"/></p>
 <p>Commonly used data types include:</p>
 <p><strong>RAW12(0x2C)</strong>: 2 pixel data are transmitted by 3 bytes, transmitted in LSB format:</p>
-<p><img alt="image19" src="../../../_images/image204.png"/></p>
+<p><img alt="image19" src="../../../_images/image203.png"/></p>
 <p><strong>YUV422 8bit(0x1E)</strong>: 1 pixel data is transmitted by 2 bytes, byte order is <strong>UYVY</strong>, transmitted in LSB format:</p>
-<p><img alt="image20" src="../../../_images/image2110.png"/></p>
+<p><img alt="image20" src="../../../_images/image219.png"/></p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
 <p>For more data types, refer to: <a class="reference internal" href="../../vio_config/j6_media_debug_vio_config_video_scenario_vin_en.html"><span class="doc">VIN Configuration</span></a>.</p>
@@ -990,7 +990,7 @@
 <li><p>HS status: High-speed differential on <strong>HS0 - N &gt; P, HS1 - P&gt;N</strong>.</p></li>
 </ul>
 <p>SOT (tart-of-Transmission) process: <strong>LP11 -&gt; LP01 -&gt; LP00 -&gt; SoT</strong>.</p>
-<p><img alt="image22" src="../../../_images/image233.png"/></p>
+<p><img alt="image22" src="../../../_images/image234.png"/></p>
 <p>For more information about the MIPI-CSI protocol, refer to the MIPI Alliance’s protocol documentation.</p>
 </section>
 <section id="j6-mipi-rx">
@@ -1144,7 +1144,7 @@
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

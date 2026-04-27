@@ -47,7 +47,7 @@
   
   
     <title>1.4. Tool Function Introduction</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -433,7 +433,7 @@ Saving hardware register parameters and API parameters is illustrated in the fig
 Click on arrow 1 to open the dialog box, then select the option corresponding to arrow 2.</p>
 <p><img alt="image12" src="../../_images/image12_qnx.png"/></p>
 <p>control-tool Interface Illustration</p>
-<p><img alt="image13" src="../../_images/image137.png"/></p>
+<p><img alt="image13" src="../../_images/image133.png"/></p>
 <p>Parameter Saving Illustration</p>
 <section id="register-parameter-adjustment">
 <h3 id="register-parameter-adjustment"><span class="section-number">1.4.1.1. </span>Register Parameter Adjustment<a class="headerlink" href="#register-parameter-adjustment" title="Link to this heading">¶</a></h3>
@@ -444,19 +444,19 @@ Arrow 3 is the index of different sub-modules on this page.</p>
 <p>Register Debugging Page Illustration</p>
 <p>Registers marked in blue can be read and written, while those marked in black can only be read.
 As shown, arrow 1 indicates that the register can be read and written, while arrow 2 indicates that the register can only be read.
-When (0x) is highlighted, it displays in hexadecimal. Clicking on arrow 4 (<img alt="image16" src="../../_images/image165.png"/>) will refresh that register.</p>
+When (0x) is highlighted, it displays in hexadecimal. Clicking on arrow 4 (<img alt="image16" src="../../_images/image161.png"/>) will refresh that register.</p>
 <p><img alt="image17" src="../../_images/image17_qnx.png"/></p>
 <p>Register Parameter Illustration</p>
 <p>Register parameters can be of Boolean type, numerical type, or LUT type. Arrow 1 represents Boolean type parameters, with the checkbox indicating 1 when checked and 0 when unchecked.
 Arrow 2 represents numerical type parameters, with the parameter range limited by bit position. After modifying the parameter, press enter to update it.
-Arrow 3 represents LUT type, and clicking on the small book page (<img alt="image18" src="../../_images/image186.png"/>) allows for batch modification.</p>
+Arrow 3 represents LUT type, and clicking on the small book page (<img alt="image18" src="../../_images/image182.png"/>) allows for batch modification.</p>
 <p><img alt="image19" src="../../_images/image19_qnx.png"/></p>
 <p>Register Type Illustration</p>
 </section>
 <section id="algorithm-parameter-adjustment">
 <h3 id="algorithm-parameter-adjustment"><span class="section-number">1.4.1.2. </span>Algorithm Parameter Adjustment<a class="headerlink" href="#algorithm-parameter-adjustment" title="Link to this heading">¶</a></h3>
 <p>Click on arrow 1 (*calibration) to enter the register modification page. Arrow 2 lists different calibration parameter index items, and arrow 3 represents specific calibration parameters.
-Click (<img alt="image20" src="../../_images/image205.png"/>) to refresh calibration parameters. Users can click (<img alt="image21" src="../../_images/image2111.png"/>) to modify parameters in batches.
+Click (<img alt="image20" src="../../_images/image201.png"/>) to refresh calibration parameters. Users can click (<img alt="image21" src="../../_images/image212.png"/>) to modify parameters in batches.
 On the batch modification page, users can click <em>load from text file</em> to import a local txt file, click reload to update parameters, and click apply to apply the modified parameters to the system. Batch parameter modification is shown below.</p>
 <p><img alt="image22" src="../../_images/image22_qnx.png"/></p>
 <p>Algorithm Parameter Debugging Page Illustration</p>
@@ -468,7 +468,7 @@ On the batch modification page, users can click <em>load from text file</em> to 
 <p>Click on the API and select TREGISTERS page.
 When REGISTERS_SOURCE_ID is switched to SENSOR source, you can read and write sensor registers, reading and writing one byte of data at a time.
 Fill in the register address in REGISTERS_ADDRESS_ID, and REGISTERS_VALUE_ID displays the register value.
-Clicking (<img alt="image24" src="../../_images/image243.png"/>) reads the register value, updates REGISTERS_VALUE_ID, and pressing enter writes to the register.</p>
+Clicking (<img alt="image24" src="../../_images/image242.png"/>) reads the register value, updates REGISTERS_VALUE_ID, and pressing enter writes to the register.</p>
 <p><img alt="image25" src="../../_images/image25_qnx.png"/></p>
 <p>Read/Write Register Operation Illustration</p>
 <p>Click on the API and select TGENERAL page to switch and display the status information of different pipeline paths.
@@ -483,7 +483,7 @@ Print modules include AWB, AE, IRIDIX, etc. When a user selects a module and the
 Users can choose different modules and levels based on their requirements. LOG print control operation is illustrated below.</p>
 <p><img alt="image27" src="../../_images/image27_qnx.png"/></p>
 <p>LOG Print Control Operation Illustration</p>
-<p><img alt="image28" src="../../_images/image284.png"/></p>
+<p><img alt="image28" src="../../_images/image283.png"/></p>
 <p>LOG Print Illustration</p>
 </section>
 <section id="control-tool-page-rebuilding">
@@ -497,7 +497,7 @@ Click <em>Upload New Software API</em> to import a command.json file from the lo
 <li><p>To rebuild the page, the *.xml and command.json files can be obtained from the control-tool/content/ folder.</p></li>
 </ol>
 </div>
-<p><img alt="image29" src="../../_images/image294.png"/></p>
+<p><img alt="image29" src="../../_images/image293.png"/></p>
 <p>Page Rebuilding Illustration</p>
 </section>
 </section>
@@ -505,7 +505,7 @@ Click <em>Upload New Software API</em> to import a command.json file from the lo
 <h2 id="hbplayer"><span class="section-number">1.4.2. </span>hbplayer<a class="headerlink" href="#hbplayer" title="Link to this heading">¶</a></h2>
 <p>The version of hbplayer is determined by the project release. Higher versions will have more features. Hbplayer can preview and save yuv and raw image information.
 The tool interface is illustrated below. The explanations for each configuration option are shown in the table.</p>
-<p><img alt="image30" src="../../_images/image302.png"/></p>
+<p><img alt="image30" src="../../_images/image301.png"/></p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>Number</p></th>
@@ -572,7 +572,7 @@ The configuration options for static image information are shown in the table be
 <p class="admonition-title">Attention</p>
 <p>When opening raw/yuv images, users need to correctly configure the specific parameter information for the image, otherwise it will not open correctly or display errors.</p>
 </div>
-<p><img alt="image31" src="../../_images/image318.png"/></p>
+<p><img alt="image31" src="../../_images/image312.png"/></p>
 <p>Parameter Configuration Illustration</p>
 <table>
 <thead>
@@ -799,7 +799,7 @@ The adjustment of static image display is illustrated in the figure below.</p>
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

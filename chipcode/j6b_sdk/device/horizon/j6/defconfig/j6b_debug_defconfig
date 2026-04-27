@@ -7,7 +7,7 @@
 #
 # Docker configurations
 #
-export DOCKER_IMG="docker.hobot.cc/systemsoft/devenv/debian-12:latest"
+export DOCKER_IMG="artifactory-02.boschdevcloud.com/mpc4-docker-release-local/prj-mpu_qnx_j6b_sdk_2.0.0:latest"
 
 #
 # horizon

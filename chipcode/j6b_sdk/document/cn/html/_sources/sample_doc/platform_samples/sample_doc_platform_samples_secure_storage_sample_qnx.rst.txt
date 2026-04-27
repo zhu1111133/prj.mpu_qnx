@@ -10,7 +10,7 @@ Secure Storage Sample
 软件架构说明
 -------------
 
-按照调用的接口，将本demo分为两个部分，第一部分为persistence接口，通过调用persistence接口，访问安全存储服务，进行数据存储，称为hb_st_client_sample。第二部分为安全存储接口，通过调用secure storage api，与optee进行交互，实现密钥管理以及敏感数据存储，称为hb_st_api_sample。
+按照调用的接口，将本demo分为两个部分，第一部分为persistence接口，通过调用persistence接口，访问安全存储服务，进行数据存储，称为hb_st_client_sample。第二部分为安全存储接口，通过调用secure storage api，与OP-TEE进行交互，实现密钥管理以及敏感数据存储，称为hb_st_api_sample。
 
 
 软件架构框图如下图所示 ：
