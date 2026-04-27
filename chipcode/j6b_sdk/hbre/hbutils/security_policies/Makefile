@@ -18,6 +18,16 @@ build:
 all:
 install:
 	$(Q)mkdir -p ${OUT_DIR}
+	@echo "[secpol] ============================================"
+	@echo "[secpol] CUSTOMER_VARIANT       = $(CUSTOMER_VARIANT)"
+	@echo "[secpol] CUSTOMER_POLICY_FILE   = $(CUSTOMER_POLICY_FILE)"
+	@echo "[secpol] SEC_CUSTOMER_POLICY_FILE = $(SEC_CUSTOMER_POLICY_FILE)"
+	@echo "[secpol] SEC_BOSCH_POLICY_FILE  = $(SEC_BOSCH_POLICY_FILE)"
+	@echo "[secpol] SEC_ASW_POLICY_FILE    = $(SEC_ASW_POLICY_FILE)"
+	@echo "[secpol] SEC_VRTE_POLICY_FILE   = $(SEC_VRTE_POLICY_FILE)"
+	@echo "[secpol] SEC_DEFAULT_POLICY_FILE= $(SEC_DEFAULT_POLICY_FILE)"
+	@echo "[secpol] OUT_DIR                = $(OUT_DIR)"
+	@echo "[secpol] ============================================"
 	secpolcompile -o ${OUT_DIR}/secpol.bin \
 		${SEC_BOSCH_POLICY_FILE} \
 		${SEC_ASW_POLICY_FILE} \
