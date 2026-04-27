@@ -1,85 +1,145 @@
+diff --git a/build_tools/hobot_tools/core/build.sh b/build_tools/hobot_tools/core/build.sh
+index 522324c458..657011a249 100755
+--- a/build_tools/hobot_tools/core/build.sh
++++ b/build_tools/hobot_tools/core/build.sh
+@@ -172,9 +172,14 @@ function update_system_version()
+ {
+ 	# TODO Optimize the format of the system version number, "base version + date"
+ 	ID_NAME=$(id -u -n)
+-	version="$ID_NAME@$(hostname) ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')"
++	if [ "${PART_BUILD_WITH_KMS_KEYS}" = "y" ]; then
++		kms_suffix="kms_on"
++	else
++		kms_suffix="kms_off"
++	fi
++	version="$ID_NAME@$(hostname) ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S') ${kms_suffix}"
+ 	if [ -n "${TAG_NAME}" ]; then
+-		version="${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S')"
++		version="${TAG_NAME} ${HR_TARGET_MODE} $(date '+%Y%m%d-%H%M%S') ${kms_suffix}"
+ 	fi
+ 	if [ "$qnx" = "y" ]; then
+ 		if [ ! -d "${HR_TOP_DIR}/install/etc/" ]; then
 diff --git a/build_tools/hobot_tools/core/mk_qtd_fs.sh b/build_tools/hobot_tools/core/mk_qtd_fs.sh
-index 4bb345564d..3abeb9c495 100755
+index 4bb345564d..3c4c4c36a6 100755
 --- a/build_tools/hobot_tools/core/mk_qtd_fs.sh
 +++ b/build_tools/hobot_tools/core/mk_qtd_fs.sh
-@@ -2,16 +2,46 @@
+@@ -1,17 +1,88 @@
+ #!/bin/bash
  set -e
- echo "QTD build"
- PRIKEY_QTD=${QTD_KEY_PATH}/ec_private_key.pem
-+SCRIPT_PATH="${ROOT_PROJECT_PATH}/system/security/kms/script/kms_sign_qtd.sh"
-+echo "$2"
-+
-+if [ "$RB_BUILD_TYPE" = "release" ]; then
-+	echo "Build type is release: forcing QTD enabled"
-+	QTD_ENABLE="yes"
-+elif [ "$RB_BUILD_TYPE" = "debug" ]; then
-+	echo "Build type is debug: forcing QTD disabled"
-+	QTD_ENABLE="no"
-+else
-+	echo "Warning: BUILD_TYPE='${RB_BUILD_TYPE}' is unrecognised, falling back to QTD_ENABLE='${QTD_ENABLE}'"
-+fi
- 
- if [ "$QTD_ENABLE" = "yes" ]; then
- 	echo "******QTD enable*******"
-+	if [ "$2" == "system" ]; then
-         sed -i "s/\[num_sectors=[0-9]\+k\]/[num_sectors=$((($3 / 4) - 10))k]/" "${SRC_BLD_DIR}/$2.build"
- 	${QNX_HOST}/usr/bin/mkxfs -t qnx6fsimg ${SRC_BLD_DIR}/$2.build ${PRODUCT_IMAGE_DIR}/$2_tmp.img
+-echo "QTD build"
+-PRIKEY_QTD=${QTD_KEY_PATH}/ec_private_key.pem
+-
+-if [ "$QTD_ENABLE" = "yes" ]; then
+-	echo "******QTD enable*******"
+-        sed -i "s/\[num_sectors=[0-9]\+k\]/[num_sectors=$((($3 / 4) - 10))k]/" "${SRC_BLD_DIR}/$2.build"
+-	${QNX_HOST}/usr/bin/mkxfs -t qnx6fsimg ${SRC_BLD_DIR}/$2.build ${PRODUCT_IMAGE_DIR}/$2_tmp.img
 -	${QNX_HOST}/usr/bin/mkqfs qtd -s -vv -B 16384 -H sha256 -S ecdsa-sha256 -K ${PRIKEY_QTD} -P $3M -o ${PRODUCT_IMAGE_DIR}/$2.img ${PRODUCT_IMAGE_DIR}/$2_tmp.img
-+	${QNX_HOST}/usr/bin/mkqfs qtd -s -vv -B 16384 -H sha256 -S ecdsa-sha256 -Z "${SCRIPT_PATH} --in <hashfile> --out <sigfile>" -P $3M -o ${PRODUCT_IMAGE_DIR}/$2.img ${PRODUCT_IMAGE_DIR}/$2_tmp.img
-+	#${QNX_HOST}/usr/bin/mkqfs qtd -s -vv -B 16384 -H sha256 -S ecdsa-sha256 -K ${PRIKEY_QTD} -P $3M -o ${PRODUCT_IMAGE_DIR}/$2.img ${PRODUCT_IMAGE_DIR}/$2_tmp.img
-+	elif [ "$2" == "basesystem" ]; then
-+		sed -i "s/\[num_sectors=[0-9]\+k\]/[num_sectors=$((($3 / 4) - 2))k]/" "${SRC_BLD_DIR}/$2.build"
-+	${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/$2.build $1 ${PRODUCT_IMAGE_DIR}/$2_tmp.img
-+	${QNX_HOST}/usr/bin/mkqfs qtd -s -vv -B 16384 -H sha256 -S ecdsa-sha256 -Z "${SCRIPT_PATH} --in <hashfile> --out <sigfile>" -P $3M -o ${PRODUCT_IMAGE_DIR}/$2.img ${PRODUCT_IMAGE_DIR}/$2_tmp.img
-+	#${QNX_HOST}/usr/bin/mkqfs qtd -s -vv -B 16384 -H sha256 -S ecdsa-sha256 -K ${PRIKEY_QTD} -P $3M -o ${PRODUCT_IMAGE_DIR}/$2.img ${PRODUCT_IMAGE_DIR}/$2_tmp.img
-+	else 
-+		sed -i "s/\[num_sectors=[0-9]\+k\]/[num_sectors=$((($3 / 4) - 10))k]/" "${SRC_BLD_DIR}/$2.build"
-+	${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/$2.build $1 ${PRODUCT_IMAGE_DIR}/$2_tmp.img
-+	${QNX_HOST}/usr/bin/mkqfs qtd -s -vv -B 16384 -H sha256 -S ecdsa-sha256 -Z "${SCRIPT_PATH} --in <hashfile> --out <sigfile>" -P $3M -o ${PRODUCT_IMAGE_DIR}/$2.img ${PRODUCT_IMAGE_DIR}/$2_tmp.img
-+	#${QNX_HOST}/usr/bin/mkqfs qtd -s -vv -B 16384 -H sha256 -S ecdsa-sha256 -K ${PRIKEY_QTD} -P $3M -o ${PRODUCT_IMAGE_DIR}/$2.img ${PRODUCT_IMAGE_DIR}/$2_tmp.img
+-	rm -rf ${PRODUCT_IMAGE_DIR}/$2_tmp.img
++
++# Named parameters for clarity
++readonly DEVICE="$1"
++readonly PARTITION="$2"
++readonly SIZE_MB="$3"
++
++readonly PRIKEY_QTD="${QTD_KEY_PATH}/ec_private_key.pem"
++readonly SCRIPT_PATH="${ROOT_PROJECT_PATH}/system/security/kms/script/kms_sign_qtd.sh"
++readonly MKQFS="${QNX_HOST}/usr/bin/mkqfs"
++readonly MKXFS="${QNX_HOST}/usr/bin/mkxfs"
++readonly MKQNX6FSIMG="${QNX_HOST}/usr/bin/mkqnx6fsimg"
++readonly TMP_IMG="${PRODUCT_IMAGE_DIR}/${PARTITION}_tmp.img"
++readonly OUT_IMG="${PRODUCT_IMAGE_DIR}/${PARTITION}.img"
++readonly BUILD_FILE="${SRC_BLD_DIR}/${PARTITION}.build"
++
++echo "QTD build: partition=${PARTITION}, size=${SIZE_MB}M"
++
++# Resolve QTD_ENABLE from build type
++case "${RB_BUILD_TYPE}" in
++	release)
++		echo "Build type is release: forcing QTD enabled"
++		QTD_ENABLE="yes"
++		;;
++	debug)
++		echo "Build type is debug: forcing QTD disabled"
++		QTD_ENABLE="no"
++		;;
++	*)
++		echo "Warning: BUILD_TYPE='${RB_BUILD_TYPE}' is unrecognised, falling back to QTD_ENABLE='${QTD_ENABLE}'"
++		;;
++esac
++
++# Helper: patch num_sectors in the .build file
++patch_num_sectors() {
++	local overhead="$1"
++	local sectors=$(( (SIZE_MB / 4) - overhead ))
++	sed -i "s/\[num_sectors=[0-9]\+k\]/[num_sectors=${sectors}k]/" "${BUILD_FILE}"
++}
++
++# Helper: apply QTD signing to an existing tmp image, producing the final image
++run_mkqfs_qtd() {
++	if [ "${PART_BUILD_WITH_KMS_KEYS}" == "y" ]; then
++		"${MKQFS}" qtd -s -vv -B 16384 -H sha256 -S ecdsa-sha256 \
++			-Z "${SCRIPT_PATH} --in <hashfile> --out <sigfile>" \
++			-P "${SIZE_MB}M" -o "${OUT_IMG}" "${TMP_IMG}"
++	else
++		"${MKQFS}" qtd -s -vv -B 16384 -H sha256 -S ecdsa-sha256 \
++			-K "${PRIKEY_QTD}" \
++			-P "${SIZE_MB}M" -o "${OUT_IMG}" "${TMP_IMG}"
 +	fi
- 	rm -rf ${PRODUCT_IMAGE_DIR}/$2_tmp.img
++}
++
++if [ "${QTD_ENABLE}" == "yes" ]; then
++	echo "****** QTD enabled *******"
++
++	case "${PARTITION}" in
++		system)
++			patch_num_sectors 10
++			"${MKXFS}" -t qnx6fsimg "${BUILD_FILE}" "${TMP_IMG}"
++			;;
++		basesystem)
++			patch_num_sectors 2
++			"${MKQNX6FSIMG}" "${BUILD_FILE}" "${DEVICE}" "${TMP_IMG}"
++			;;
++		*)
++			patch_num_sectors 10
++			"${MKQNX6FSIMG}" "${BUILD_FILE}" "${DEVICE}" "${TMP_IMG}"
++			;;
++	esac
++
++	run_mkqfs_qtd
++	rm -rf "${TMP_IMG}"
  else
- 	echo "******QTD disabled*******"
+-	echo "******QTD disabled*******"
 -        sed -i "s/\[num_sectors=[0-9]\+k\]/[num_sectors=$(($3 / 4))k]/" "${SRC_BLD_DIR}/$2.build"
 -	${QNX_HOST}/usr/bin/mkxfs -t qnx6fsimg ${SRC_BLD_DIR}/$2.build ${PRODUCT_IMAGE_DIR}/$2.img
-+	if [ "$2" == "system" ]; then
-+			sed -i "s/\[num_sectors=[0-9]\+k\]/[num_sectors=$(($3 / 4))k]/" "${SRC_BLD_DIR}/$2.build"
-+		${QNX_HOST}/usr/bin/mkxfs -t qnx6fsimg ${SRC_BLD_DIR}/$2.build ${PRODUCT_IMAGE_DIR}/$2.img
-+	else 
-+		${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/$2.build $1 ${PRODUCT_IMAGE_DIR}/$2.img
++	echo "****** QTD disabled *******"
 +
-+	fi
++	case "${PARTITION}" in
++		system)
++			patch_num_sectors 0
++			"${MKXFS}" -t qnx6fsimg "${BUILD_FILE}" "${OUT_IMG}"
++			;;
++		*)
++			"${MKQNX6FSIMG}" "${BUILD_FILE}" "${DEVICE}" "${OUT_IMG}"
++			;;
++	esac
  fi
  echo "QTD build End"
 \ No newline at end of file
-diff --git a/device/horizon/j6/defconfig/j6b_mpc4_release_defconfig b/device/horizon/j6/defconfig/j6b_mpc4_release_defconfig
-index 7d53ac8bba..ed2981db9a 100644
---- a/device/horizon/j6/defconfig/j6b_mpc4_release_defconfig
-+++ b/device/horizon/j6/defconfig/j6b_mpc4_release_defconfig
-@@ -26,6 +26,7 @@ export J6B=y
- export HR_TARGET_VENDOR="horizon"
- export HR_TARGET_PROJECT="j6b"
- export HR_CHIP_DIR="j6"
-+export TAG_NAME="BSP_V0.9.5_1b_2b_v2.0"
- 
- #
- # src directory configuration
-diff --git a/device/horizon/j6/kconfigs/partition_Kconfig b/device/horizon/j6/kconfigs/partition_Kconfig
-index 5d9a1c75ca..f38767ced7 100644
---- a/device/horizon/j6/kconfigs/partition_Kconfig
-+++ b/device/horizon/j6/kconfigs/partition_Kconfig
-@@ -57,7 +57,7 @@ config QTD_KEY_PATH
- 
- config QTD_ENABLE
-     string "enable QTD"
--    default "no"
-+    default "yes"
- 
- config FLASH_MODEL
-     string "flash model"
+diff --git a/device/horizon/j6/partition_config_files/sub_config/asw.json b/device/horizon/j6/partition_config_files/sub_config/asw.json
+index db6739331e..7d0bcf98c2 100644
+--- a/device/horizon/j6/partition_config_files/sub_config/asw.json
++++ b/device/horizon/j6/partition_config_files/sub_config/asw.json
+@@ -5,7 +5,7 @@
+ 			"[ ! -d ${SRC_INSTALL_DIR}/testcase ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/testcase ${DEPLOY_ASW_DIR}",
+ 			"[ ! -d ${SRC_INSTALL_DIR}/sample ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/sample ${DEPLOY_ASW_DIR}",
+ 			"[ ! -d ${SRC_INSTALL_DIR}/utils ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/utils/* ${DEPLOY_ASW_DIR}/utils",
+-			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/asw.build ${DEPLOY_ASW_DIR} ${PRODUCT_IMAGE_DIR}/asw.img"
++			"mk_qtd_fs.sh ${DEPLOY_ASW_DIR} asw 1536"
+ 		],
+ 		"depends": ["boot_a"],
+ 		"medium": "emmc",
 diff --git a/device/horizon/j6/partition_config_files/sub_config/basesystem.json b/device/horizon/j6/partition_config_files/sub_config/basesystem.json
-index 98227d7029..ec3a92a7c1 100644
+index 98227d7029..5ccd7dc874 100644
 --- a/device/horizon/j6/partition_config_files/sub_config/basesystem.json
 +++ b/device/horizon/j6/partition_config_files/sub_config/basesystem.json
 @@ -3,7 +3,7 @@
@@ -91,13 +151,6 @@ index 98227d7029..ec3a92a7c1 100644
  		],
  		"depends": ["boot_a"],
  		"medium": "emmc",
-@@ -13,4 +13,4 @@
- 		"part_type": "AB",
- 		"size": "20m"
- 	}
--}
-+}
-\ No newline at end of file
 diff --git a/device/horizon/j6/partition_config_files/sub_config/bsw.json b/device/horizon/j6/partition_config_files/sub_config/bsw.json
 index 2e36c602bf..5001860465 100644
 --- a/device/horizon/j6/partition_config_files/sub_config/bsw.json
@@ -111,50 +164,70 @@ index 2e36c602bf..5001860465 100644
  		],
  		"depends": ["boot_a"],
  		"medium": "emmc",
-diff --git a/device/horizon/j6/secure_keys_files/qtd_keys/ec_public_key.pem b/device/horizon/j6/secure_keys_files/qtd_keys/ec_public_key.pem
-index 4b5f49de4d..e4163707a3 100644
---- a/device/horizon/j6/secure_keys_files/qtd_keys/ec_public_key.pem
-+++ b/device/horizon/j6/secure_keys_files/qtd_keys/ec_public_key.pem
-@@ -1,9 +1,9 @@
- -----BEGIN PUBLIC KEY-----
--MIIBMzCB7AYHKoZIzj0CATCB4AIBATAsBgcqhkjOPQEBAiEA/////wAAAAEAAAAA
--AAAAAAAAAAD///////////////8wRAQg/////wAAAAEAAAAAAAAAAAAAAAD/////
--//////////wEIFrGNdiqOpPns+u9VXaYhrxlHQawzFOw9jvOPD4n0mBLBEEEaxfR
--8uEsQkf4vOblY6RA8ncDfYEt6zOg9KE5RdiYwpZP40Li/hp/m47n60p8D54WK84z
--V2sxXs7LtkBoN79R9QIhAP////8AAAAA//////////+85vqtpxeehPO5ysL8YyVR
--AgEBA0IABBwoaT0yqfFcEoZObJ9hGgfbMnH3irE/pI9V1WErqVfzUNjPgMfPs+/q
--aZtSMGKU4zK1j/PBh9VxhdHRH0EOAH0=
-------END PUBLIC KEY-----
-+MIIBSzCCAQMGByqGSM49AgEwgfcCAQEwLAYHKoZIzj0BAQIhAP////8AAAABAAAA
-+AAAAAAAAAAAA////////////////MFsEIP////8AAAABAAAAAAAAAAAAAAAA////
-+///////////8BCBaxjXYqjqT57PrvVV2mIa8ZR0GsMxTsPY7zjw+J9JgSwMVAMSd
-+NgiG5wSTamZ44ROdJreBn36QBEEEaxfR8uEsQkf4vOblY6RA8ncDfYEt6zOg9KE5
-+RdiYwpZP40Li/hp/m47n60p8D54WK84zV2sxXs7LtkBoN79R9QIhAP////8AAAAA
-+//////////+85vqtpxeehPO5ysL8YyVRAgEBA0IABM1/iwgwrA4SEvypP1UO/9qY
-+lEutQcW9FctcsjiPpH95wTP+zxh/a9QiaHQBKfTsQjYGBlmKzDMvNmEmonPMbws=
-+-----END PUBLIC KEY-----
-\ No newline at end of file
+diff --git a/device/horizon/j6/partition_config_files/sub_config/dataset.json b/device/horizon/j6/partition_config_files/sub_config/dataset.json
+index 52cf841519..2f065a605e 100644
+--- a/device/horizon/j6/partition_config_files/sub_config/dataset.json
++++ b/device/horizon/j6/partition_config_files/sub_config/dataset.json
+@@ -2,7 +2,7 @@
+ 	"dataset_common": {
+ 		"pre_cmd": [
+ 			"[ -d ${TARGET_DEPLOY_DIR}/dataset ] || mkdir -p ${TARGET_DEPLOY_DIR}/dataset",
+-			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/dataset.build ${TARGET_DEPLOY_DIR}/dataset ${PRODUCT_IMAGE_DIR}/dataset.img"
++			"mk_qtd_fs.sh ${TARGET_DEPLOY_DIR}/dataset dataset 128"
+ 		],
+ 		"depends": ["boot_a"],
+ 		"medium": "emmc",
+diff --git a/hardware/minsys-qnx/images/hobot_j6b.build b/hardware/minsys-qnx/images/hobot_j6b.build
+index 6e336d1209..4394fc81d9 100644
+--- a/hardware/minsys-qnx/images/hobot_j6b.build
++++ b/hardware/minsys-qnx/images/hobot_j6b.build
+@@ -432,6 +432,7 @@ qnxdriver:x:1001
+ [uid=0 gid=0 perms=0744] /etc/init.d/hobot-appinit.sh = ../../../install/etc/init.d/hobot-appinit.sh
+ [uid=0 gid=0 perms=0744] /etc/init.d/hobot-log-service.sh = ../../../install/etc/init.d/hobot-log-service.sh
+ [uid=0 gid=0 perms=0744] /etc/init.d/ec_public_key.pem = ../../../device/horizon/j6/secure_keys_files/qtd_keys/ec_public_key.pem
++[uid=0 gid=0 perms=0744 optional] /etc/init.d/ec_public_key_kms.pem = ../../../install/etc/qtd_pub_key/ec_public_key_kms.pem
+ [uid=0 gid=0 perms=0744] /etc/init.d/pre_shutdown.sh=../../../install/etc/init.d/pre_shutdown.sh
+ [uid=0 gid=0 perms=0744] /etc/init.d/secure_pre_shutdown.sh=../../../install/etc/init.d/secure_pre_shutdown.sh
+ [uid=0 gid=0 perms=0744] /etc/init.d/post_shutdown.sh=../../../install/etc/init.d/post_shutdown.sh
 diff --git a/hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh b/hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh
-index b8aaf1a002..963040292b 100755
+index 9a2d24c60f..d10c4a969a 100755
 --- a/hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh
 +++ b/hardware/minsys-qnx/prebuilt/etc/init.d/mountall.sh
-@@ -80,6 +80,7 @@ function mount_part
+@@ -76,11 +76,19 @@ function mount_part
+ 			fi
+ 		else
+ 			echo "qtd mount $mount_part_name dev_name=$dev_name"
++			if grep -q "kms_on" /etc/version 2>/dev/null; then
++				echo "kms_on is found in version, use kms key for qtd"
++				qtd_key="/etc/init.d/ec_public_key_kms.pem"
++			else
++				echo "kms_on not found in version, use default key for qtd"
++				qtd_key="/etc/init.d/ec_public_key.pem"
++			fi
+ 			attempt=1
  			max_retries=3
  			while [ $attempt -le $max_retries ]; do
- 				mount -t qtd -o key=/etc/init.d/ec_public_key.pem,stats,verbose=1 /dev/$dev_name /dev/qtd-$mount_part_name
+-				mount -t qtd -o key=/etc/init.d/ec_public_key.pem,stats,verbose=1 /dev/$dev_name /dev/qtd-$mount_part_name
+-				[ $? -eq 0 ] && break || ((attempt++))
++				mount -t qtd -o key=${qtd_key},stats,verbose=1 /dev/$dev_name /dev/qtd-$mount_part_name; mount_result=$?
 +				echo "Mounting key"
- 				[ $? -eq 0 ] && break || ((attempt++))
++				[ $mount_result -eq 0 ] && break || ((attempt++))
  			done
  			if [ $attempt -gt $max_retries ]; then
-@@ -90,6 +91,7 @@ function mount_part
+ 				echo "qtd mount step1 failed, reboot"
+@@ -89,8 +97,9 @@ function mount_part
+ 			attempt=1
  			max_retries=3
  			while [ $attempt -le $max_retries ]; do
- 				mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name
+-				mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name
+-				[ $? -eq 0 ] && break || ((attempt++))
++				mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name; mount_result=$?
 +				echo "Mounting image"
- 				[ $? -eq 0 ] && break || ((attempt++))
++				[ $mount_result -eq 0 ] && break || ((attempt++))
  			done
  			if [ $attempt -gt $max_retries ]; then
-@@ -130,7 +132,7 @@ function qtd_enable
+ 				echo "qtd mount step2 failed, reboot"
+@@ -130,7 +139,7 @@ function qtd_enable
  {
  	local cmdline=`cat $cmdline`
  	#echo "cmdline=$cmdline"
@@ -163,22 +236,30 @@ index b8aaf1a002..963040292b 100755
  		echo "qtd was enabled"
  		return 1
  	else
-@@ -147,14 +149,16 @@ function mount_all
+@@ -147,18 +156,22 @@ function mount_all
  	get_slot_suffix
  	if [ "$qtd_enable_ret" -eq 1 ]; then
  		mount_part system"$slot_suffix" qtd
 +		mount_part bsw"$slot_suffix" qtd
 +		mount_part basesystem"$slot_suffix" qtd
++		mount_part dataset"$slot_suffix" qtd
++		mount_part asw"$slot_suffix" qtd
  	else
  		mount_part system"$slot_suffix"
 +		mount_part bsw"$slot_suffix"
 +		mount_part basesystem"$slot_suffix"
++		mount_part dataset"$slot_suffix"
++		mount_part asw"$slot_suffix"
  	fi
  	mount_part log
  	record_timestamp mount
- 	mount_part asw"$slot_suffix"
+-	mount_part asw"$slot_suffix"
 -	mount_part bsw"$slot_suffix"
 -	mount_part basesystem"$slot_suffix"
  	mount_part ota
  	mount_part userdata
  	mount_part calib
+-	mount_part dataset"$slot_suffix"
+ 	mount_part reserved
+ 	#mount -ur /app
+ 	mkdir -p /userdata/tmp
