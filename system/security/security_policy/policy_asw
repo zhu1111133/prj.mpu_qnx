@@ -1,3 +1,6 @@
+type aos_esme_default_t;
+type aos_amp_default_t;
+
 allow aos_esme_default_t self:ability {
     nonroot
     mem_lock

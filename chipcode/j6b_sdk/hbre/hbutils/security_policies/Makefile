@@ -3,8 +3,13 @@ OUT_DIR = $(OUTPUT_BUILD_DIR)/hbre/security_policies
 SEC_BOSCH_POLICY_FILE = ${HR_TOP_DIR}/../../system/security/security_policy/policy_bosch
 SEC_ASW_POLICY_FILE = ${HR_TOP_DIR}/../../system/security/security_policy/policy_asw
 SEC_VRTE_POLICY_FILE = ${HR_TOP_DIR}/../../system/security/security_policy/policy_vrte
-SEC_DEFAULT_POLICY_FILE = ${HR_TOP_DIR}/../../system/security/security_policy/policy_default
-SEC_CUSTOMER_POLICY_FILE = ${HR_TOP_DIR}/../../system/security/security_policy/policy_customer
+SEC_DEFAULT_POLICY_FILE = ${HR_TOP_DIR}/../../system/security/security_policy/default_bosch
+
+CUSTOMER_VARIANT ?= $(RB_CUSTOMER_NAME)
+CUSTOMER_POLICY_FILE = ${HR_TOP_DIR}/../../customers/$(CUSTOMER_VARIANT)/security/policy/policy_customer
+DEFAULT_CUSTOMER_POLICY_FILE = ${HR_TOP_DIR}/../../customers/ppj_fvg4/security/policy/policy_customer
+
+SEC_CUSTOMER_POLICY_FILE = $(if $(wildcard $(CUSTOMER_POLICY_FILE)),$(CUSTOMER_POLICY_FILE),$(DEFAULT_CUSTOMER_POLICY_FILE))
 
 .PHONY: build install clean
 
@@ -13,8 +18,6 @@ build:
 all:
 install:
 	$(Q)mkdir -p ${OUT_DIR}
-	# @test -f ${SEC_POLICY_FILE} && echo "Found policy file: ${SEC_POLICY_FILE}" || (echo "ERROR: Policy file not found: ${SEC_POLICY_FILE}" && exit 1)
-	# secpolcompile -o ${OUT_DIR}/secpol.bin ${SEC_POLICY_FILE} default
 	secpolcompile -o ${OUT_DIR}/secpol.bin \
 		${SEC_BOSCH_POLICY_FILE} \
 		${SEC_ASW_POLICY_FILE} \
@@ -22,7 +25,6 @@ install:
 		${SEC_DEFAULT_POLICY_FILE} \
 		${SEC_CUSTOMER_POLICY_FILE}
 	$(Q)mkdir -p ${SRC_INSTALL_DIR}/proc/boot/
-
 	$(Q)install -d ${SRC_INSTALL_DIR}/proc/boot/
 	install $(OUT_DIR)/* ${SRC_INSTALL_DIR}/proc/boot/
 

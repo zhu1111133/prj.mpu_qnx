@@ -673,9 +673,7 @@ allow i2c_j6_t {
 derive_type i2c_j6_t run i2c_j6_t;
 
 # === Rules for type interrupt_t ============
-allow_attach interrupt_t {
-    /dev/irq_router
-};
+
 allow interrupt_t self:ability {
     nonroot
     pathspace
@@ -686,7 +684,7 @@ allow interrupt_t self:ability {
     priority:0-253
     map_fixed
     public_channel
-    channel_connect:slogger2_t,scmi_t,regmap_t,fusa_t,devb_ufs_t
+    channel_connect:slogger2_t,scmi_t,regmap_t,fusa_t,devb_ufs_t,devb_sdmmc_hobotj6x_t
     interrupt:0-1023
 };
 
@@ -1833,9 +1831,4 @@ allow pwr_mgmt_t self:ability {
     public_channel
     channel_connect:devb_sdmmc_hobotj6x_t
 };
-
-# === Rules for type interrupt_t ============
-allow interrupt_t {
-    devb_sdmmc_hobotj6x_t
-}:channel connect;
 
