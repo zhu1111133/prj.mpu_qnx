@@ -133,9 +133,12 @@ stages:
 
               # Add Artifactory remote so rabbit_conan and other private
               # packages can be resolved before build.sh runs
-              echo "Adding Artifactory Conan remote..."
+              # Add required Conan remotes
+              echo "Adding Artifactory Conan remotes..."
               conan remote add mpc4-develop https://artifactory-02.boschdevcloud.com/artifactory/api/conan/mpc4-conan-development-local --force
+              conan remote add ra6-conan-develop-local https://artifactory-02.boschdevcloud.com/artifactory/api/conan/ra6-conan-develop-local/ --force
               conan remote login mpc4-develop $(technical-user-name-artifactory-02) --password $(technical-user-token-bdc-artifactory-02)
+              conan remote login ra6-conan-develop-local $(technical-user-name-artifactory-02) --password $(technical-user-token-bdc-artifactory-02)
 
               chmod +x ./build.sh
               ./build.sh -P ${{ parameters.CUSTOMER }}
