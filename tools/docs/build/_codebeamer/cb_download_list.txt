@@ -1,0 +1,2 @@
+https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-develop-local/mpc4-mcu-bsw/docs-as-code/codebeamer/prod/byd/schema_v1.0/17/363219/baselines/FVG4_DOORS_Migration_needs.json
+https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-develop-local/mpc4-mcu-bsw/docs-as-code/codebeamer/prod/byd/schema_v1.0/17/362460/baselines/MPC4_260216_needs.json
