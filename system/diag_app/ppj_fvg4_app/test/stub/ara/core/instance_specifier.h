@@ -20,9 +20,13 @@ private:
 class String {
 public:
     String() = default;
+    String(const String&) = default;
+    String& operator=(const String&) = default;
     String(const StringView& sv) {}
     String(const char* s) {}
+    String(const std::string& s) {}
     String operator+(const std::string& other) const { return String(); }
+    String operator+(const char* other) const { return String(); }
 };
 
 class InstanceSpecifier {

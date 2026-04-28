@@ -29,42 +29,46 @@ std::vector<std::uint8_t> g_soft_reset_last_ack;
 
 }  // namespace
 
-int ipc_request_response(const std::vector<std::uint8_t>& request_msg,
-                         std::vector<std::uint8_t>& response_msg)
+namespace diagapp {
+
+IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg,
+                               std::vector<std::uint8_t>& response_msg)
 {
     g_soft_reset_last_request = request_msg;
 
     switch (g_soft_reset_ipc_mode)
     {
         case SoftResetIpcMode::kFail:
-            return 0;
+            return IpcResult::NotOk;
 
         case SoftResetIpcMode::kWrongSid:
             response_msg.resize(2U);
             response_msg[ARRAY_INDEX_0] = 0x00U;
             response_msg[1] = 0x7BU;
-            return 1;
+            return IpcResult::Ok;
 
         case SoftResetIpcMode::kSuccessWithTxId:
             response_msg.resize(2U);
             response_msg[ARRAY_INDEX_0] = POS_RESP_ECU_RESET;
             response_msg[1] = 0x7BU;
-            return 1;
+            return IpcResult::Ok;
 
         case SoftResetIpcMode::kSuccessWithShortResponse:
             response_msg.resize(1U);
             response_msg[ARRAY_INDEX_0] = POS_RESP_ECU_RESET;
-            return 1;
+            return IpcResult::Ok;
     }
 
-    return 0;
+    return IpcResult::NotOk;
 }
 
-int ipc_send_msg(const std::vector<std::uint8_t>& transmit_msg)
+IpcResult ipc_send_msg(const std::vector<std::uint8_t>& transmit_msg)
 {
     g_soft_reset_last_ack = transmit_msg;
-    return 1;
+    return IpcResult::Ok;
 }
+
+}  // namespace diagapp
 
 namespace diagapp {
 

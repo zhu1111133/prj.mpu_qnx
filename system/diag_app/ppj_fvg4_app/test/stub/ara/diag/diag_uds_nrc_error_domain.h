@@ -16,8 +16,8 @@ namespace diag {
  */
 enum class DiagUdsNrcErrc : int32_t
 {
-   
    kConditionsNotCorrect                                   = 0x22, ///< According to ISO.
+   kRequestSequenceError                                   = 0x24,
                                        
 };
 

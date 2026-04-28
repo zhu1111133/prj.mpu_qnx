@@ -27,8 +27,10 @@ std::uint8_t g_clear_dtc_txid = 0U;
 
 }  // namespace
 
-int ipc_request_response(const std::vector<std::uint8_t>& request_msg,
-                         std::vector<std::uint8_t>& response_msg)
+namespace diagapp {
+
+IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg,
+                               std::vector<std::uint8_t>& response_msg)
 {
     g_clear_dtc_requests.push_back(request_msg);
     response_msg.assign(MAX_RESP_BUFFER_SIZE, 0U);
@@ -36,11 +38,11 @@ int ipc_request_response(const std::vector<std::uint8_t>& request_msg,
     switch (g_clear_dtc_mode)
     {
         case ClearDtcIpcMode::kFail:
-            return 0;
+            return IpcResult::NotOk;
 
         case ClearDtcIpcMode::kWrongFirstResponse:
             response_msg[0] = POS_RESP_CLEAR_DTC;
-            return 1;
+            return IpcResult::Ok;
 
         case ClearDtcIpcMode::kPendingThenPositive:
             if (g_clear_dtc_requests.size() == 1U)
@@ -48,21 +50,23 @@ int ipc_request_response(const std::vector<std::uint8_t>& request_msg,
                 g_clear_dtc_txid = 0x5AU;
                 response_msg[0] = NRC_78;
                 response_msg[1] = g_clear_dtc_txid;
-                return 1;
+                return IpcResult::Ok;
             }
 
             if (g_clear_dtc_requests.size() == 2U)
             {
                 response_msg[0] = NRC_78;
-                return 1;
+                return IpcResult::Ok;
             }
 
             response_msg[0] = POS_RESP_CLEAR_DTC;
-            return 1;
+            return IpcResult::Ok;
     }
 
-    return 0;
+    return IpcResult::NotOk;
 }
+
+}  // namespace diagapp
 
 namespace diagapp {
 
