@@ -34,9 +34,6 @@
                       <ADMIN-DATA>
                         <SDGS>
                           <SDG GID="VRTE">
-                            <SDG GID="dependencies">
-                              <SD GID="RUNNING">dlt_daemon</SD>
-                            </SDG>
                             <SD GID="uid">2004</SD>
                             <SD GID="gid">2004</SD>
                             <SD GID="sgid">500</SD>

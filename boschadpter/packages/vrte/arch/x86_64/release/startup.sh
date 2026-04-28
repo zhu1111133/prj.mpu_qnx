@@ -85,7 +85,7 @@ fi
 # if [ ! -d /opt/vrte/ucm-pkgmanager/per ]; then
 # 	mkdir -pm 0700 /opt/vrte/ucm-pkgmanager/per
 # 	chown 2000:2000 /opt/vrte/ucm-pkgmanager/per
-fi
+# fi
 
 # path_swc_db_folder as defined in machinemanifest 
 # if [ ! -d /opt/vrte/ucm-pkgmanager/ucmdb ]; then

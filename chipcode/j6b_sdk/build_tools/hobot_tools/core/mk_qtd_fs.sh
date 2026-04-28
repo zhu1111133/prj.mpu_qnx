@@ -64,6 +64,12 @@ if [ "${QTD_ENABLE}" == "yes" ]; then
 			patch_num_sectors 2
 			sudo -E  "${MKQNX6FSIMG}" "${BUILD_FILE}" "${DEVICE}" "${TMP_IMG}"
 			;;
+		bsw)
+			patch_num_sectors 10
+			# bsw.build has all entries with =${DEPLOY_BSW_DIR}/... absolute paths;
+			# omit source_dir to avoid auto-discovery 'Entry redefined' conflicts.
+			sudo -E  "${MKQNX6FSIMG}" "${BUILD_FILE}" "${TMP_IMG}"
+			;;
 		*)
 			patch_num_sectors 10
 			sudo -E  "${MKQNX6FSIMG}" "${BUILD_FILE}" "${DEVICE}" "${TMP_IMG}"
@@ -79,6 +85,11 @@ else
 		system)
 			patch_num_sectors 0
 			sudo -E "${MKXFS}" -t qnx6fsimg "${BUILD_FILE}" "${OUT_IMG}"
+			;;
+		bsw)
+			# bsw.build has all entries with =${DEPLOY_BSW_DIR}/... absolute paths;
+			# omit source_dir to avoid auto-discovery 'Entry redefined' conflicts.
+			sudo -E "${MKQNX6FSIMG}" "${BUILD_FILE}" "${OUT_IMG}"
 			;;
 		*)
 			sudo -E "${MKQNX6FSIMG}" "${BUILD_FILE}" "${DEVICE}" "${OUT_IMG}"
