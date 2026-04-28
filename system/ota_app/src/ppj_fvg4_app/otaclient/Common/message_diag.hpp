@@ -395,8 +395,6 @@ public:
         : MessageDiag{MessageInfo(MsgType::kPrcRes, MsgId::kDiagUpgradeStart)}
     {
     }
-
-private:
 };
 
 class DiagGetVehicleStatusReq : public MessageDiag

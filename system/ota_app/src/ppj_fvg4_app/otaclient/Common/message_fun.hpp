@@ -911,6 +911,33 @@ public:
     }
 };
 
+class FuncRestoreBootChainReq : public MessageFunc
+{
+public:
+    explicit FuncRestoreBootChainReq()
+        : MessageFunc{MessageInfo(MsgType::kPrcReq, MsgId::kFuncRestoreBootChain)}
+    {
+    }
+};
+
+class FuncRestoreBootChainRes : public MessageFunc
+{
+public:
+    explicit FuncRestoreBootChainRes(Bool result)
+        : MessageFunc{MessageInfo(MsgType::kPrcRes, MsgId::kFuncRestoreBootChain)}
+        , m_result{result}
+    {
+    }
+
+    Bool getResult() const
+    {
+        return m_result;
+    }
+
+private:
+    Bool m_result;
+};
+
 }  // namespace otaclient
 }  // namespace bsw
 }  // namespace bosch
