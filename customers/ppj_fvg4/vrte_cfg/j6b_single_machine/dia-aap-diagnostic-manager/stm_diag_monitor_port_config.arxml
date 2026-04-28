@@ -37,10 +37,6 @@
                       <SHORT-NAME>RP_DiagnosticMonitor_CM</SHORT-NAME>
                       <REQUIRED-INTERFACE-TREF DEST="DIAGNOSTIC-MONITOR-INTERFACE">/RB/VRTE/StateManagement/DiagnosticMonitor</REQUIRED-INTERFACE-TREF>
                     </R-PORT-PROTOTYPE>
-                    <R-PORT-PROTOTYPE>
-                      <SHORT-NAME>RP_DiagnosticMonitor_PlatformFG</SHORT-NAME>
-                      <REQUIRED-INTERFACE-TREF DEST="DIAGNOSTIC-MONITOR-INTERFACE">/RB/VRTE/StateManagement/DiagnosticMonitor</REQUIRED-INTERFACE-TREF>
-                    </R-PORT-PROTOTYPE>
                   </PORTS>
                   <INTERNAL-BEHAVIORS>
                     <ADAPTIVE-SWC-INTERNAL-BEHAVIOR>
@@ -79,20 +75,6 @@
                           <ASSIGNED-PORTS>
                             <ROLE-BASED-PORT-ASSIGNMENT>
                               <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/StateManagement/SwComponentType_stm_diag/RP_DiagnosticMonitor_MachineFG</PORT-PROTOTYPE-REF>
-                              <ROLE>DiagnosticMonitor</ROLE>
-                            </ROLE-BASED-PORT-ASSIGNMENT>
-                          </ASSIGNED-PORTS>
-                          <SERVICE-NEEDS>
-                            <DIAGNOSTIC-EVENT-NEEDS>
-                              <SHORT-NAME>DiagnosticEventNeeds</SHORT-NAME>
-                            </DIAGNOSTIC-EVENT-NEEDS>
-                          </SERVICE-NEEDS>
-                        </SWC-SERVICE-DEPENDENCY>
-                        <SWC-SERVICE-DEPENDENCY>
-                          <SHORT-NAME>SwcServiceDependency_3</SHORT-NAME>
-                          <ASSIGNED-PORTS>
-                            <ROLE-BASED-PORT-ASSIGNMENT>
-                              <PORT-PROTOTYPE-REF DEST="R-PORT-PROTOTYPE">/RB/VRTE/StateManagement/SwComponentType_stm_diag/RP_DiagnosticMonitor_PlatformFG</PORT-PROTOTYPE-REF>
                               <ROLE>DiagnosticMonitor</ROLE>
                             </ROLE-BASED-PORT-ASSIGNMENT>
                           </ASSIGNED-PORTS>

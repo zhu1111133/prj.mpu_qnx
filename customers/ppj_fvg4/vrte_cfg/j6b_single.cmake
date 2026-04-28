@@ -106,7 +106,25 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # Not included from VRTE delivery
 
     # stm-app-state-manager
-    # Fully included
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/Agent_01_Skel_IPC_Instance.arxml")  # remove
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/com_grants.arxml")  # override
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/Controller_Skel_IPC_Instance.arxml") # override
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/project_IPC_Deployment.arxml") # override
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/TriggerOutAgent_01_Skel_IPC_Instance.arxml")
+    # list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/TriggerOutController_Skel_IPC_Instance.arxml") => Reuse
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/UpdateAllowed_IPC_Instance.arxml")
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/UpdateRequest_Client_IPC_Instance.arxml")
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/explicit_ipc/UpdateRequest_Skel_IPC_Instance.arxml")
+    # list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-datatypes.arxml") => Reuse
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-provided-port-triggerout_statemachine.arxml") # override
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-provided-port-update_allowed.arxml") # remove
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-provided-port-update_request.arxml") # remove
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-required-port-sms.arxml") # override
+    # list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-sms.arxml") => Reuse
+    # list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-triggerout-statemachine.arxml") => Reuse
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-update_allowed.arxml") # remove
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-update_request.arxml") # remove
+    list(REMOVE_ITEM PRP_ARXML "${VRTE_SDK_ROOT}/share/arxml_integration/stm-app-state-manager/stm-aap-state-manager-update_request_datatypes.arxml") # remove
 
     # ---------------------------------------------------------------------------------------
     # Project override arxmls from standard VRTE delivery
@@ -122,7 +140,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/stm_diag_DEXT.arxml"
         "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/stm_diag_monitor_port_config.arxml"
         "${EXECUTION_TARGET_PREFIX}/dia-aap-diagnostic-manager/stm-aap-state-manager-component-ecuresetrequest.arxml"
-        )
+    )
 
     # ExecutionManifest
     file(GLOB_RECURSE EXM_BASE "${EXECUTION_TARGET_PREFIX}/ExecutionManifest/*.arxml")
@@ -132,7 +150,7 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
         "${EXECUTION_TARGET_PREFIX}/MachineManifest/*.arxml"
         "${EXECUTION_TARGET_PREFIX}/MachineStates.arxml"
         "${EXECUTION_TARGET_PREFIX}/prpClass1_SWCluster.arxml"
-        )
+    )
 
     # Persistency
 
@@ -143,7 +161,13 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ServiceInstanceManifest
 
     # stm-app-state-manager
-
+    file(GLOB_RECURSE STM_BASE
+        "${EXECUTION_TARGET_PREFIX}/stm-app-state-manager/explicit_ipc/com_grants.arxml"
+        "${EXECUTION_TARGET_PREFIX}/stm-app-state-manager/explicit_ipc/Controller_Skel_IPC_Instance.arxml"
+        "${EXECUTION_TARGET_PREFIX}/stm-app-state-manager/explicit_ipc/project_IPC_Deployment.arxml"        
+        "${EXECUTION_TARGET_PREFIX}/stm-app-state-manager/stm-aap-state-manager-provided-port-triggerout_statemachine.arxml"
+        "${EXECUTION_TARGET_PREFIX}/stm-app-state-manager/stm-aap-state-manager-required-port-sms.arxml"
+    )
 
     # ---------------------------------------------------------------------------------------
     # Project specific APPs arxmls
@@ -160,9 +184,9 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # Final ARXML set
     # ---------------------------------------------------------------------------------------
     set (APPS_ARXML 
-        ${DIAG_BASE} ${M_BASE} ${EXM_BASE}
+        ${DIAG_BASE} ${M_BASE} ${EXM_BASE} ${STM_BASE}
         ${DIAG_APP} ${ARACOM_GW} ${OTA_CLIENT} ${PKG_MANAGER} ${VPKG_MANAGER} ${PERSISTENCY_MANAGER} ${STM_APP}
-        )
+    )
 
 
     message("CMAKE_CXX_COMPILER_TARGET ${CMAKE_CXX_COMPILER_TARGET}")

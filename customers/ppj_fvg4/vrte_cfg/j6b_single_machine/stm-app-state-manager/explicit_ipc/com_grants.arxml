@@ -1,0 +1,43 @@
+<?xml version="1.0" ?>
+<AUTOSAR xmlns="http://autosar.org/schema/r4.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://autosar.org/schema/r4.0 AUTOSAR_00050.xsd">
+    <AR-PACKAGES>
+        <AR-PACKAGE>
+            <SHORT-NAME>RB</SHORT-NAME>
+            <AR-PACKAGES>
+                <AR-PACKAGE>
+                    <SHORT-NAME>VRTE</SHORT-NAME>
+                    <AR-PACKAGES>
+                        <AR-PACKAGE>
+                            <SHORT-NAME>ComGrants</SHORT-NAME>
+                            <ELEMENTS>
+                                <COM-OFFER-SERVICE-GRANT>
+                                    <SHORT-NAME>Controller_Skel_offer_grant</SHORT-NAME>
+                                    <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/Controller_Skel</SERVICE-INSTANCE-REF>
+                                </COM-OFFER-SERVICE-GRANT>
+                                <COM-METHOD-GRANT>
+                                    <SHORT-NAME>RequestState_Controller_Skel_method_grant</SHORT-NAME>
+                                    <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/Controller_Skel</SERVICE-INSTANCE-REF>
+                                    <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-METHOD-DEPLOYMENT">/RB/VRTE/UserDefinedServiceInterfaceDeployments/Controller_SMS_deployment/RequestState</SERVICE-DEPLOYMENT-REF>
+                                </COM-METHOD-GRANT>
+                                <COM-OFFER-SERVICE-GRANT>
+                                    <SHORT-NAME>TriggerOutController_Skel_offer_grant</SHORT-NAME>
+                                    <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/TriggerOutController_Skel</SERVICE-INSTANCE-REF>
+                                </COM-OFFER-SERVICE-GRANT>
+                                <COM-FIELD-GRANT>
+                                    <SHORT-NAME>Notifier_TriggerOutController_Skel_field_grant</SHORT-NAME>
+                                    <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/TriggerOutController_Skel</SERVICE-INSTANCE-REF>
+                                    <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-FIELD-DEPLOYMENT">/RB/VRTE/UserDefinedServiceInterfaceDeployments/Controller_TriggerOut_deployment/Notifier</SERVICE-DEPLOYMENT-REF>
+                                </COM-FIELD-GRANT>
+                                <COM-FIELD-GRANT>
+                                    <SHORT-NAME>Notifier_TriggerOutAgent_01_Skel_field_grant</SHORT-NAME>
+                                    <SERVICE-INSTANCE-REF DEST="PROVIDED-USER-DEFINED-SERVICE-INSTANCE">/RB/VRTE/ProvidedUserDefinedServiceInstances/TriggerOutAgent_01_Skel</SERVICE-INSTANCE-REF>
+                                    <SERVICE-DEPLOYMENT-REF DEST="USER-DEFINED-FIELD-DEPLOYMENT">/RB/VRTE/UserDefinedServiceInterfaceDeployments/Agent_01_TriggerOut_deployment/Notifier</SERVICE-DEPLOYMENT-REF>
+                                </COM-FIELD-GRANT>
+                            </ELEMENTS>
+                        </AR-PACKAGE>
+                    </AR-PACKAGES>
+                </AR-PACKAGE>
+            </AR-PACKAGES>
+        </AR-PACKAGE>
+    </AR-PACKAGES>
+</AUTOSAR>
