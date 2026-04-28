@@ -17,11 +17,28 @@ public:
     }
 
     void set_value(const T& value) {
-       
+        (void)value;
     }
 
     void SetError(const E& error) {
-        
+        (void)error;
+    }
+};
+
+template<typename E>
+class Promise<void, E> {
+public:
+    Promise() = default;
+
+    Future<void, E> get_future() {
+        return Future<void, E>();
+    }
+
+    void set_value() {
+    }
+
+    void SetError(const E& error) {
+        (void)error;
     }
 };
 

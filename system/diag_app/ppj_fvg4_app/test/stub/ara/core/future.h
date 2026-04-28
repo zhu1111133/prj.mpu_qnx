@@ -11,7 +11,21 @@ template<typename T, typename E = ErrorCode>
 class Future {
 public:
     Future() = default;
-    
+
+    T get()
+    {
+        return T{};
+    }
+};
+
+template<typename E>
+class Future<void, E> {
+public:
+    Future() = default;
+
+    void get()
+    {
+    }
 };
 
 } // namespace core
