@@ -120,9 +120,9 @@ inline CmdlineResult ota_get_cached_cmdline()
     static size_t cmdline_len = 0;
     static bool cache_initialized = false;
     if (!cache_initialized) {
-        int32_t fd = open(CMDLINE_PATH, O_RDONLY);
+        const int32_t fd = open(CMDLINE_PATH, O_RDONLY);
         if (fd >= 0) {
-            ssize_t count = read(fd, cmdline_cache, sizeof(cmdline_cache) - 1U);
+            const ssize_t count = read(fd, cmdline_cache, sizeof(cmdline_cache) - 1U);
             if (count > 0) {
                 cmdline_cache[count] = '\0';
                 cmdline_len = static_cast<size_t>(count);
@@ -155,26 +155,26 @@ inline ParseIntResult ota_parse_cmdline_int(const char* option_name, int32_t def
     }
     
     // Get cached cmdline
-    CmdlineResult cmdline_result = ota_get_cached_cmdline();
+    const CmdlineResult cmdline_result = ota_get_cached_cmdline();
     if (cmdline_result.cmdline == nullptr) {
         return {false, default_val, cmdline_result.error};
     }
     
     // Build full option string: "option_name="
     char search_str[512] = {0};
-    int32_t ret = snprintf(search_str, sizeof(search_str), "%s=", option_name);
+    const int32_t ret = snprintf(search_str, sizeof(search_str), "%s=", option_name);
     if (ret < 0 || static_cast<size_t>(ret) >= sizeof(search_str)) {
         return {false, default_val, CmdlineParseError::OptionTooLong};
     }
     
     // Find option
-    const char* c_option = strnstr(cmdline_result.cmdline, search_str, cmdline_result.len);
+    const char* const c_option = strnstr(cmdline_result.cmdline, search_str, cmdline_result.len);
     if (c_option == nullptr) {
         return {false, default_val, CmdlineParseError::InvalidOption};
     }
     
     // Move to value position
-    size_t search_len = strnlen(search_str, sizeof(search_str));
+    const size_t search_len = strnlen(search_str, sizeof(search_str));
     const char* p = &c_option[search_len];
     
     // Skip leading spaces
@@ -184,11 +184,11 @@ inline ParseIntResult ota_parse_cmdline_int(const char* option_name, int32_t def
     
     // Parse number
     char* endptr = nullptr;
-    int64_t temp = strtol(p, &endptr, 0);
+    const int64_t temp = strtol(p, &endptr, 0);
     if (temp > INT32_MAX || temp < INT32_MIN) {
         return {false, default_val, CmdlineParseError::InvalidValue};
     }
-    int32_t value = static_cast<int32_t>(temp);
+    const int32_t value = static_cast<int32_t>(temp);
     
     // Check parse success
     if (endptr == p) {
@@ -211,28 +211,28 @@ inline ParseStrResult ota_parse_cmdline_str(const char* option_name)
     }
     
     // Get cached cmdline
-    CmdlineResult cmdline_result = ota_get_cached_cmdline();
+    const CmdlineResult cmdline_result = ota_get_cached_cmdline();
     if (cmdline_result.cmdline == nullptr) {
         return {false, "", cmdline_result.error};
     }
-    const char* cmdline = cmdline_result.cmdline;
-    size_t cmdline_len = cmdline_result.len;
+    const char* const cmdline = cmdline_result.cmdline;
+    const size_t cmdline_len = cmdline_result.len;
     
     // Build full option string: "option_name="
     char search_str[512] = {0};
-    int32_t ret = snprintf(search_str, sizeof(search_str), "%s=", option_name);
+    const int32_t ret = snprintf(search_str, sizeof(search_str), "%s=", option_name);
     if (ret < 0 || static_cast<size_t>(ret) >= sizeof(search_str)) {
         return {false, "", CmdlineParseError::OptionTooLong};
     }
     
     // Find option
-    const char* c_option = strnstr(cmdline, search_str, cmdline_len);
+    const char* const c_option = strnstr(cmdline, search_str, cmdline_len);
     if (c_option == nullptr) {
         return {false, "", CmdlineParseError::InvalidOption};
     }
     
     // Move to value position
-    size_t search_len = strnlen(search_str, sizeof(search_str));
+    const size_t search_len = strnlen(search_str, sizeof(search_str));
     const char* p = &c_option[search_len];
     
     // Skip leading spaces
@@ -254,7 +254,7 @@ inline ParseStrResult ota_parse_cmdline_str(const char* option_name)
 //@return struct containing parse success flag, slot value, and error code
 inline GetCurSlotResult ota_get_cur_slot()
 {
-    auto parse_result = ota_parse_cmdline_str(SLOT_SUFFIX_OPTION);
+    const auto parse_result = ota_parse_cmdline_str(SLOT_SUFFIX_OPTION);
     
     if (!parse_result.success) {
         return {false, 0, parse_result.error};
@@ -277,7 +277,7 @@ inline GetCurSlotResult ota_get_cur_slot()
 //@return struct containing secureboot flag and error code
 inline IsSecurebootResult ota_is_secureboot()
 {
-    auto result = ota_parse_cmdline_int(SECUREBOOT_OPTION, 0);
+    const auto result = ota_parse_cmdline_int(SECUREBOOT_OPTION, 0);
     
     if (result.success) {
         return {result.value == 1, CmdlineParseError::Success};

@@ -34,7 +34,6 @@
 /* BEGIN AUTO-GENERATED QAC SUPPRESSIONS */
 /* PRQA S 1050, 2322, 2442, 2528, 3700, 3721, 4117, 4120, 4126, 4151, 5003 # justified deviation: legacy code, risk assessed, tracked in ticket XYZ */
 /* PRQA S 4822 ++ */
-/* PRQA L:5003 # (optional) re-enable last rule; remove or adjust as needed */
 /* generated: 2026-03-03 16:17:49 */
 /* END AUTO-GENERATED QAC SUPPRESSIONS */
 

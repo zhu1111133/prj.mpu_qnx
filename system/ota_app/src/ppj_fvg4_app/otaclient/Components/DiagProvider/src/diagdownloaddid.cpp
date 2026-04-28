@@ -85,12 +85,12 @@ inline const bosch::bsw::otaclient::checker::ServiceCheckStrategy* FindStrategy(
 {
     const auto& strategies = bosch::bsw::otaclient::checker::g_serviceStrategies;
     const auto it = std::find_if(
-        strategies.begin(),
-        strategies.end(),
-        [sid](const bosch::bsw::otaclient::checker::ServiceCheckStrategy& strategy) { return strategy.serviceId == sid; });
+        strategies.cbegin(),
+        strategies.cend(),
+        [sid](const bosch::bsw::otaclient::checker::ServiceCheckStrategy& strategy) -> bool { return strategy.serviceId == sid; });
 
     // coco begin validated: stub g_serviceStrategies always contains the searched SID; end() / nullptr branch unreachable in UT.
-    return (it != strategies.end()) ? &(*it) : nullptr;
+    return (it != strategies.cend()) ? &(*it) : nullptr;
     // coco end
 }
 }  // namespace
@@ -280,7 +280,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
             payload.push_back(readYear);
             payload.push_back(readMonth);
             payload.push_back(readDay);
-            payload.insert(payload.end(), serial.begin(), serial.end());
+            payload.insert(payload.cend(), serial.cbegin(), serial.cend());
             DID_F184_FingerPrintDataReadingAck fingerPrintDataReading(readSupplier, readYear, readMonth, readDay, std::move(serial));
             Vector<UInt8> data{fingerPrintDataReading.getPayload()};
             Log_Info(m_paraRef.log) << "[DiagDownloadDid] Read fingerprint: return data size: " << data.size();
@@ -338,13 +338,13 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
                 if (!activeBootChain.empty()) {
                     if (activeBootChain == "A") {
                         Log_Info(m_paraRef.log) << "activeBootChain A";
-                        data.push_back('A'); /*PRQA S 3715 EOF*/
+                        data.push_back(static_cast<UInt8>(0x41U));
                         operationOutput.responseData.assign(data.begin(), data.end());
                         promise.set_value(operationOutput);
                     }
                     else if (activeBootChain == "B") {
                         Log_Info(m_paraRef.log) << "activeBootChain B";
-                        data.push_back('B');
+                        data.push_back(static_cast<UInt8>(0x42U));
                         operationOutput.responseData.assign(data.begin(), data.end());
                         promise.set_value(operationOutput);
                     }
@@ -472,9 +472,22 @@ Bool DiagDownloadDid::JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String d
         return ret;
     }
 
+    constexpr unsigned char kPrintableMin{0x20U};
+    constexpr unsigned char kPrintableMax{0x7EU};
+    constexpr unsigned char kHorizontalTab{0x09U};
+    constexpr unsigned char kLineFeed{0x0AU};
+    constexpr unsigned char kVerticalTab{0x0BU};
+    constexpr unsigned char kFormFeed{0x0CU};
+    constexpr unsigned char kCarriageReturn{0x0DU};
+
     for (unsigned char item : data) {
-        /* PRQA S 3145, 5404 EOF */
-        if ((std::isprint(item) != 0) || (std::isspace(item) != 0)) {
+        const bool isPrintable = (item >= kPrintableMin) && (item <= kPrintableMax);
+        const bool isWhitespace = (item == kHorizontalTab)
+            || (item == kLineFeed)
+            || (item == kVerticalTab)
+            || (item == kFormFeed)
+            || (item == kCarriageReturn);
+        if (isPrintable || isWhitespace) {
             // valid character
             ret = true;
         }

@@ -63,11 +63,11 @@ inline const bosch::bsw::otaclient::checker::ServiceCheckStrategy* FindStrategy(
 {
     const auto& strategies = bosch::bsw::otaclient::checker::g_serviceStrategies;
     const auto it = std::find_if(
-        strategies.begin(),
-        strategies.end(),
-        [sid](const bosch::bsw::otaclient::checker::ServiceCheckStrategy& strategy) { return strategy.serviceId == sid; });
+        strategies.cbegin(),
+        strategies.cend(),
+        [sid](const bosch::bsw::otaclient::checker::ServiceCheckStrategy& strategy) -> bool { return strategy.serviceId == sid; });
 
-    return (it != strategies.end()) ? &(*it) : nullptr;
+    return (it != strategies.cend()) ? &(*it) : nullptr;
 }
 }  // namespace
 
