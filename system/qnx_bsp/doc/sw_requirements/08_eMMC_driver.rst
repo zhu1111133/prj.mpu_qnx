@@ -128,3 +128,48 @@ The following chapter describes all requirements for `eMMC driver`.
    /dev/emmc0.qnx6.nvm
    
    /dev/emmc0.qnx6.rootfs
+
+.. req-sw:: eMMC driver variant handling of Uboot
+   :id: REQ_SW_QNXBSP_EMMC_08
+   :da_safety_integrity: QM    
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: 1)Power on MPC4 and jump into uboot by using MPU serial port any key input within 3 seconds.
+                              2)Get eMMC pin status by using command 'pinmux status -a'.
+   :da_cfr_index: Low
+   :da_test_platform: Review
+   :da_req_category: REQ
+
+   eMMC driver variant handling of Uboot according to Board ID, board ID info 'boardid_adc_ch0' can be obtained from structure 'sci_boot_flags' which address defined by 'SCI_BOOT_FLAGS_BASE'.
+
+   Refer to file: 'j6b_sdk/uboot/drivers/mmc/hobot_mmc_pinmux.h' and 'j6b_sdk/uboot/drivers/mmc/hobot-sdhci.c'.
+
+   'SCI_BOOT_FLAGS_BASE' board ID info origin from 'AON_SRAM_ADC', definition path: 'j6b_sdk/uboot/arch/arm/mach-hobot/include/mach/hb_j6b_aon.h'.
+
+   4bytes ADC0 board ID definition as follow:
+
+   Reserved(3): Byte0 bit0-2
+
+   ION(1): Byte0 bit3
+
+   SVC(1): Byte0 bit4
+
+   MPU Veh Eth(2): Byte0 bit5-6
+
+   eMMC Size(2): Byte0 bit7, Byte1 bit0
+
+   DDR Size(2): Byte1 bit1-2
+
+   SOC(4): Byte1 bit3-6
+
+   Sample(6): Byte1 bit7, Byte2 bit0-4
+
+   Variant(4): Byte2 bit5-7, Byte3 bit0
+
+   Project(7): Byte3 bit1-7
+
+   Note: The latest FVG4_Static_Configuration version v1.8
+
+   Link: https://sites.inside-share5.bosch.com/sites/187820/Documents/Forms/All%20Documents%20without%20Revision%20Sets.aspx?RootFolder=%2Fsites%2F187820%2FDocuments%2F02%5FSYS%2F02%5FARC%2FStatic%20Configuration
+
