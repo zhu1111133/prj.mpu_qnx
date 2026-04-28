@@ -1130,11 +1130,29 @@ Future<RID_C000_StartAck> DiagProvider::diag_RID_C000_Start(const Vector<UInt8>&
                                  << static_cast<UInt32>(magic[3]) << "]"
                                  << " isValidMagic=" << isValidMagic;
 
-        // --- 3. ZIP End-of-Central-Directory (EOCD) check ---
-        // EOCD signature 50 4B 05 06 must exist in the last 65557 bytes (22-byte min EOCD + 65535-byte max comment).
-        // Searching backward confirms the ZIP is structurally complete (not truncated).
+        // --- 3. ZIP EOCD parse + Central Directory walk + per-entry CRC-32 check ---
+        // Searches backward for EOCD, parses it to locate the Central Directory,
+        // walks every CD entry, and verifies the CRC-32 of each compressed data chunk.
+        // This detects mid-file byte corruption that header/EOCD signature checks alone miss.
         bool eocdFound = false;
+        bool crcAllOk  = false;
         if (actualFileSize >= 22U) {
+            // Build CRC-32 lookup table once (standard PKZIP/ISO-HDLC polynomial 0xEDB88320).
+            // Note: single-threaded diag path; no mutex needed for the init flag.
+            static UInt32 s_crc32Table[256] = {};
+            static bool   s_crc32TableReady  = false;
+            if (!s_crc32TableReady) {
+                for (UInt32 n = 0U; n < 256U; ++n) {
+                    UInt32 c = n;
+                    for (int k = 0; k < 8; ++k) {
+                        c = ((c & 1U) != 0U) ? (0xEDB88320U ^ (c >> 1U)) : (c >> 1U);
+                    }
+                    s_crc32Table[n] = c;
+                }
+                s_crc32TableReady = true;
+            }
+
+            // Search last 65557 bytes for EOCD signature PK\x05\x06
             constexpr UInt64 kEocdMaxSearchSize = 65557U;  // 22 + 65535
             const UInt64 searchSize = std::min(actualFileSize, kEocdMaxSearchSize);
             zipStream.clear();
@@ -1142,22 +1160,141 @@ Future<RID_C000_StartAck> DiagProvider::diag_RID_C000_Start(const Vector<UInt8>&
             std::vector<unsigned char> tailBuf(static_cast<std::size_t>(searchSize));
             zipStream.read(reinterpret_cast<char*>(tailBuf.data()), static_cast<std::streamsize>(searchSize));
             const std::streamsize bytesRead = zipStream.gcount();
-            // Search backward for EOCD signature: 50 4B 05 06
+
+            std::streamsize eocdIdx = -1;
             for (std::streamsize i = bytesRead - 4; i >= 0; --i) {
-                if (tailBuf[static_cast<std::size_t>(i)]     == 0x50U &&
-                    tailBuf[static_cast<std::size_t>(i) + 1] == 0x4BU &&
-                    tailBuf[static_cast<std::size_t>(i) + 2] == 0x05U &&
-                    tailBuf[static_cast<std::size_t>(i) + 3] == 0x06U) {
+                if (tailBuf[static_cast<std::size_t>(i)]      == 0x50U &&
+                    tailBuf[static_cast<std::size_t>(i) + 1U] == 0x4BU &&
+                    tailBuf[static_cast<std::size_t>(i) + 2U] == 0x05U &&
+                    tailBuf[static_cast<std::size_t>(i) + 3U] == 0x06U) {
+                    eocdIdx   = i;
                     eocdFound = true;
                     break;
                 }
             }
+            Log_Debug(m_paraRef.log) << "C000: eocdFound=" << eocdFound;
+
+            if (eocdFound && ((eocdIdx + 22) <= bytesRead)) {
+                // Parse EOCD:
+                //   offset+10 (2 bytes): total central directory entries
+                //   offset+16 (4 bytes): offset of central directory from start of disk
+                const std::size_t ei = static_cast<std::size_t>(eocdIdx);
+                const UInt16 totalEntries = static_cast<UInt16>(tailBuf[ei + 10U]) |
+                                             (static_cast<UInt16>(tailBuf[ei + 11U]) << 8);
+                const UInt32 cdOffset    = static_cast<UInt32>(tailBuf[ei + 16U])        |
+                                           (static_cast<UInt32>(tailBuf[ei + 17U]) << 8) |
+                                           (static_cast<UInt32>(tailBuf[ei + 18U]) << 16)|
+                                           (static_cast<UInt32>(tailBuf[ei + 19U]) << 24);
+                Log_Debug(m_paraRef.log) << "C000: totalEntries=" << totalEntries
+                                         << " cdOffset=0x" << std::hex << cdOffset;
+
+                // Walk Central Directory entries and verify CRC-32 for each compressed chunk
+                crcAllOk = true;
+                constexpr std::size_t kChunkSize = 65536U;
+                std::vector<unsigned char> dataBuf(kChunkSize);
+                UInt32 entryFileOffset = cdOffset;
+
+                for (UInt16 entry = 0U; (entry < totalEntries) && crcAllOk; ++entry) {
+                    // Read 46-byte Central Directory file header
+                    zipStream.clear();
+                    zipStream.seekg(static_cast<std::streamoff>(entryFileOffset), std::ios::beg);
+                    unsigned char cdHdr[46] = {};
+                    zipStream.read(reinterpret_cast<char*>(cdHdr), sizeof(cdHdr));
+                    if (zipStream.gcount() < static_cast<std::streamsize>(sizeof(cdHdr))) {
+                        Log_Error(m_paraRef.log) << "C000: entry=" << entry << " CD header short read";
+                        crcAllOk = false;
+                        break;
+                    }
+                    // Verify CD entry magic: PK\x01\x02
+                    if (cdHdr[0] != 0x50U || cdHdr[1] != 0x4BU ||
+                        cdHdr[2] != 0x01U || cdHdr[3] != 0x02U) {
+                        Log_Error(m_paraRef.log) << "C000: entry=" << entry << " bad CD magic";
+                        crcAllOk = false;
+                        break;
+                    }
+                    const UInt32 storedCRC   = static_cast<UInt32>(cdHdr[16])        |
+                                               (static_cast<UInt32>(cdHdr[17]) << 8) |
+                                               (static_cast<UInt32>(cdHdr[18]) << 16)|
+                                               (static_cast<UInt32>(cdHdr[19]) << 24);
+                    const UInt32 compSize    = static_cast<UInt32>(cdHdr[20])        |
+                                               (static_cast<UInt32>(cdHdr[21]) << 8) |
+                                               (static_cast<UInt32>(cdHdr[22]) << 16)|
+                                               (static_cast<UInt32>(cdHdr[23]) << 24);
+                    const UInt16 fileNameLen = static_cast<UInt16>(cdHdr[28]) | (static_cast<UInt16>(cdHdr[29]) << 8);
+                    const UInt16 extraLen    = static_cast<UInt16>(cdHdr[30]) | (static_cast<UInt16>(cdHdr[31]) << 8);
+                    const UInt16 commentLen  = static_cast<UInt16>(cdHdr[32]) | (static_cast<UInt16>(cdHdr[33]) << 8);
+                    const UInt32 localOffset = static_cast<UInt32>(cdHdr[42])        |
+                                               (static_cast<UInt32>(cdHdr[43]) << 8) |
+                                               (static_cast<UInt32>(cdHdr[44]) << 16)|
+                                               (static_cast<UInt32>(cdHdr[45]) << 24);
+
+                    // Read 30-byte local file header to find compressed data start offset
+                    zipStream.clear();
+                    zipStream.seekg(static_cast<std::streamoff>(localOffset), std::ios::beg);
+                    unsigned char lhdr[30] = {};
+                    zipStream.read(reinterpret_cast<char*>(lhdr), sizeof(lhdr));
+                    if (zipStream.gcount() < static_cast<std::streamsize>(sizeof(lhdr))) {
+                        Log_Error(m_paraRef.log) << "C000: entry=" << entry << " local header short read";
+                        crcAllOk = false;
+                        break;
+                    }
+                    // Verify local header magic: PK\x03\x04
+                    if (lhdr[0] != 0x50U || lhdr[1] != 0x4BU ||
+                        lhdr[2] != 0x03U || lhdr[3] != 0x04U) {
+                        Log_Error(m_paraRef.log) << "C000: entry=" << entry << " bad local header magic";
+                        crcAllOk = false;
+                        break;
+                    }
+                    const UInt16 lhFileNameLen = static_cast<UInt16>(lhdr[26]) | (static_cast<UInt16>(lhdr[27]) << 8);
+                    const UInt16 lhExtraLen    = static_cast<UInt16>(lhdr[28]) | (static_cast<UInt16>(lhdr[29]) << 8);
+                    const UInt32 dataOffset    = localOffset + 30U
+                                                 + static_cast<UInt32>(lhFileNameLen)
+                                                 + static_cast<UInt32>(lhExtraLen);
+
+                    // Compute CRC-32 over compressed data in kChunkSize chunks (no extraction)
+                    zipStream.clear();
+                    zipStream.seekg(static_cast<std::streamoff>(dataOffset), std::ios::beg);
+                    UInt32 accumCRC = 0xFFFFFFFFU;
+                    UInt32 remaining = compSize;
+                    bool readOk = true;
+                    while (remaining > 0U) {
+                        const std::size_t toRead = static_cast<std::size_t>(
+                            std::min(remaining, static_cast<UInt32>(kChunkSize)));
+                        zipStream.read(reinterpret_cast<char*>(dataBuf.data()),
+                                       static_cast<std::streamsize>(toRead));
+                        const std::streamsize gotBytes = zipStream.gcount();
+                        if (gotBytes <= 0) { readOk = false; break; }
+                        for (std::streamsize b = 0; b < gotBytes; ++b) {
+                            accumCRC = s_crc32Table[(accumCRC ^ static_cast<UInt32>(dataBuf[static_cast<std::size_t>(b)])) & 0xFFU]
+                                       ^ (accumCRC >> 8U);
+                        }
+                        remaining -= static_cast<UInt32>(gotBytes);
+                    }
+                    const UInt32 computedCRC = accumCRC ^ 0xFFFFFFFFU;
+
+                    if (!readOk || (computedCRC != storedCRC)) {
+                        Log_Error(m_paraRef.log) << "C000: entry=" << entry
+                                                 << " CRC mismatch stored=0x" << std::hex << storedCRC
+                                                 << " computed=0x" << std::hex << computedCRC;
+                        crcAllOk = false;
+                        break;
+                    }
+
+                    // Advance to next CD entry (fixed 46 bytes + variable-length fields)
+                    entryFileOffset += 46U + static_cast<UInt32>(fileNameLen)
+                                          + static_cast<UInt32>(extraLen)
+                                          + static_cast<UInt32>(commentLen);
+                }
+
+                if (crcAllOk) {
+                    Log_Debug(m_paraRef.log) << "C000: all " << totalEntries << " entries CRC-32 verified OK";
+                }
+            }
         }
-        Log_Debug(m_paraRef.log) << "C000: eocdFound=" << eocdFound;
 
         zipStream.close();
 
-        if (sizeValid && isValidMagic && eocdFound) {
+        if (sizeValid && isValidMagic && eocdFound && crcAllOk) {
             indicate = RID_C000_StartAck::IndicatesType::Successful;
             Log_Info(m_paraRef.log) << "C000: file consistency check PASSED";
         }
@@ -1165,7 +1302,8 @@ Future<RID_C000_StartAck> DiagProvider::diag_RID_C000_Start(const Vector<UInt8>&
             Log_Error(m_paraRef.log) << "C000: file consistency check FAILED"
                                      << " sizeValid=" << sizeValid
                                      << " isValidMagic=" << isValidMagic
-                                     << " eocdFound=" << eocdFound;
+                                     << " eocdFound=" << eocdFound
+                                     << " crcAllOk=" << crcAllOk;
         }
     }
     else {
