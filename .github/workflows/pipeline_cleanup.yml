@@ -59,7 +59,6 @@ jobs:
             "customers/cpj_jetour"
             "customers/cpj_byd"
             "ppj_fvg4"
-            ""        # platform variant — docs live at deployment root
           )
 
           PR_NUMBER="${{ github.event.pull_request.number }}"
@@ -67,11 +66,7 @@ jobs:
           FAILED=0
 
           for PROJECT in "${PROJECTS[@]}"; do
-            if [ -z "$PROJECT" ]; then
-              DELETE_PATH="pr-${PR_NUMBER}"
-            else
-              DELETE_PATH="${PROJECT}/pr-${PR_NUMBER}"
-            fi
+            DELETE_PATH="${PROJECT}/pr-${PR_NUMBER}"
 
             # For ppj_fvg4, the PR path may be set as the redirect-from-root path.
             # Pass redirect_from_root_path=ppj_fvg4/latest so the redirect is updated
@@ -125,7 +120,6 @@ jobs:
             "customers/cpj_jetour"
             "customers/cpj_byd"
             "ppj_fvg4"
-            ""        # platform variant — docs live at deployment root
           )
 
           BRANCH_NAME="${{ github.event.ref }}"
@@ -133,11 +127,7 @@ jobs:
           FAILED=0
 
           for PROJECT in "${PROJECTS[@]}"; do
-            if [ -z "$PROJECT" ]; then
-              DELETE_PATH="${BRANCH_NAME}"
-            else
-              DELETE_PATH="${PROJECT}/${BRANCH_NAME}"
-            fi
+            DELETE_PATH="${PROJECT}/${BRANCH_NAME}"
 
             # For ppj_fvg4, the branch path may be set as the redirect-from-root path.
             # Pass redirect_from_root_path=ppj_fvg4/latest so the redirect is updated
