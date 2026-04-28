@@ -34,6 +34,11 @@ namespace log
 {
 using namespace bosch::bsw::swupdate::utl; /*PRQA S 2519 EOF*/
 
+LogContext::LogContext(LogLevel level, const utl::SourceLocation& location, const Char* module)
+    : LogContext{level, location.getFilename(), location.getFunction(), location.getLine(), module}
+{
+}
+
 LogContext::LogContext(const LogLevel level, const Char* file, const Char* function, UInt32 line, const Char* module)
     : std::basic_ios<char>{}
     , std::ostringstream{} /* PRQA S 4052 EOF #RB_DEVIATION_PJ-W3_qacpp_4052 */
