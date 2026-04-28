@@ -1,0 +1,33 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "hpatchz",
+    srcs = [
+        "builds/android_ndk_jni_mk/hpatch.c",
+        "file_for_patch.c",
+        "libHDiffPatch/HPatch/patch.c",
+    ] + glob(["builds/**/*.h", "dirDiffPatch/**/*.h", "libHDiffPatch/**/*.h", "libParallel/**/*.h"], allow_empty = True),
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "libHDiffPatch/HPatch",
+    ],
+    defines = [
+        "_CompressPlugin_zlib",
+        "_FILE_OFFSET_BITS=64",
+        "_LARGEFILE_SOURCE",
+    ],
+    copts = [
+        "-Os",
+        "-Wno-misleading-indentation",
+        "-Wno-unused-but-set-variable",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "hpatchz_headers",
+    actual = ":hpatchz",
+    visibility = ["//visibility:public"],
+)

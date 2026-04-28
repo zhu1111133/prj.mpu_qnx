@@ -1,0 +1,24 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "cjson",
+    srcs = [
+        "cJSON.c",
+    ],
+    hdrs = glob(["**/*.h", "**/*.hpp", "**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+    ],
+    defines = [
+        "EXT_LF64SRC",
+        "__EXT_LF64SRC",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "cjson_headers",
+    actual = ":cjson",
+    visibility = ["//visibility:public"],
+)
