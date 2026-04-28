@@ -26,6 +26,7 @@
 #include "sm_manager.hpp"
 
 bool g_reset_flag = false;
+bool g_programming_session = false;
 #include <ara/diag/conversation.h>  
 #include <ara/diag/internal/sessioncontrol_proxy.h>
 #include <ara/exec/execution_client.h>
@@ -240,11 +241,20 @@ void CyclicCheckAndSetFlag()
     // If there is a transition into programming since last cycle, handle once
     if(g_enteredProgrammingSession.exchange(false, std::memory_order_acq_rel))
     {
-        bool otaUpdateRequested = IsOtaUpdateRequested();
-        if(otaUpdateRequested == true)
-       {
-            EnableOTA();
-            RewriteOtaFile();
+      //  bool otaUpdateRequested = IsOtaUpdateRequested();
+       // if(otaUpdateRequested == true)
+       if (g_programming_session != 0)
+        {
+            g_programming_session = 0;
+            
+           // EnableOTA();
+           // RewriteOtaFile();
+        }
+        else{
+            // Try to set OTA flag
+            const int ret = system("sh -c 'echo ABFC > /ota/ota_mode_signature.txt'"); //PRQA S 2427, 5024, 5031, 5368
+
+            g_reset_flag = true;
         }
     }
 }
@@ -342,6 +352,16 @@ namespace Executable
             if (g_reset_flag != 0)
             {
                 g_reset_flag = 0;
+                const int ret = system("reboot");
+                if (ret != 0)
+                {
+                    /* Handle error */
+                }
+               // waitForServiceAndTrigger(0x0E80);
+            }
+            if (g_programming_session != 0)
+            {
+               // g_programming_session = 0;
                 waitForServiceAndTrigger(0x0E80);
             }
 
@@ -692,7 +712,7 @@ int main(int argc, char **argv)
     while (Executable::stopMain == false)
     {
         app.Run();
-        std::this_thread::sleep_for(std::chrono::seconds(5));
+        std::this_thread::sleep_for(std::chrono::seconds(1));
     }
 
     printf("[INFO] Application shutting down\n");

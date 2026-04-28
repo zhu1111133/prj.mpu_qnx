@@ -6,6 +6,7 @@
 
 #include <iostream>
 #include <cstdint>
+#include <ara/diag/conversation.h>  
 
 using diagapp::SID_READ_DID;
 using diagapp::POS_RESP_READ_DID;
@@ -55,9 +56,9 @@ ara::core::Future<DataIdentifier_MyPort::Output> Read_OTA_Mode::Read(
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
 
  // Try to set OTA flag
-   // const int ret = system("sh -c 'echo ABFC > /ota/ota_mode_signature.txt'"); //PRQA S 2427, 5024, 5031, 5368
+   /* const int ret = system("sh -c 'echo ABFC > /ota/ota_mode_signature.txt'"); //PRQA S 2427, 5024, 5031, 5368
 
-  /*  if (ret != 0)
+    if (ret != 0)
     {
         // Return NRC (Negative Response Code)
         promise.SetError(
@@ -66,7 +67,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> Read_OTA_Mode::Read(
         return promise.get_future();
     }*/
 
-    g_reset_flag = true;
+    g_programming_session = true;
 
     output.value = 0x00; // success payload
     promise.set_value(output);
@@ -90,9 +91,23 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
   
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
 
+     ara::core::Vector<ara::diag::Conversation::ConversationRef> rbdy_session;
+            rbdy_session = ara::diag::Conversation::GetAllConversations();
+            std::uint8_t session = 0U;
+            if(!rbdy_session.empty())
+            {
+                for(ara::diag::Conversation& conversation : rbdy_session)
+                {
+                    session=(std::uint8_t)conversation.GetDiagnosticSession().Value();
+                }
+            }
+
+            output.value = session;
+
+            promise.set_value(output);
     
 
-    if (!g_ipc_is_ready) {
+  /*  if (!g_ipc_is_ready) {
        
          promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
         return promise.get_future();
@@ -117,6 +132,8 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
          promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
     }
     
+    
+    return promise.get_future();*/
     
     return promise.get_future();
 }
