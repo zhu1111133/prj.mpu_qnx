@@ -6,9 +6,9 @@ General Description
 --------------
 1. OTA container has plain A-core images and R-core images (HSM, key image, sbl, mcu and spl) encrypted and signed inside it.
 2. OTA container is encrypted and signed (certificate + signature) before deployment.
-3. The usecase public key is part of the certificate which is signed with the root private key.
+3. The usecase public key is part of the certificate, which is signed with the root private key.
 4. OTA container is signed with usecase private key.
-5. The root public key is securely stored in ECU(RPMB) which is used to verify the certificate of OTA container.
+5. The root public key is securely stored in ECU(KeyImage) which is used to verify the certificate of OTA container.
 6. The usecase public key is extracted from the verified certificate and used to verify the signature of OTA container.
 7. Failure mechanism or retry mechanism in not planned currently for OTA.
 8. Only after successful signature verification and decryption of the OTA container,
@@ -49,12 +49,12 @@ General Description
 	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: Review
 	:da_verification_criteria: Confirm that the usecase public key used to verify R-core images signature and root public key used to
-							   verify certificate in header of OTA container are different and stored at different places (FPT and RPMB respectively) securely.
+							   verify certificate in header of OTA container are different and stored at different places (FPT and KeyImage respectively) securely.
 	:da_cfr_index: Low
 	:da_req_category: REQ
 
 	Usecase public Key used to verify R-core image signature and root public key used to verify certificate in header of OTA container are different and stored
-	at different places (FPT and RPMB respectively) securely.
+	at different places (FPT and KeyImage respectively) securely.
 
 .. req-sw:: Functionality of OTA - OTA General Security - 3.
 	:id: REQ_SW_SYSTEM_SECURITY_OTA_03
@@ -110,12 +110,12 @@ OTA Container Signing and verification
 	:da_status: Submitted
 	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: Debugger_HoL
-	:da_verification_criteria: Confirm that the target system first verifies the OTA container certificate using the root public key stored in RPMB.
+	:da_verification_criteria: Confirm that the target system first verifies the OTA container certificate using the root public key stored in KeyImage.
 	                           Only if the certificate is valid, the signature of the OTA container is verified using the usecase public key extracted from the certificate, before processing the update.
 	:da_cfr_index: Low
 	:da_req_category: REQ
 
-	The target system shall first verify the OTA container certificate using the root public key stored in RPMB.
+	The target system shall first verify the OTA container certificate using the root public key stored in KeyImage.
 	Only if the certificate is valid, the signature of the OTA container shall be verified using the usecase public key extracted from the certificate, before processing the update.
 
 .. req-sw:: Functionality of OTA - Handling of Invalid OTA Container certificate.
@@ -203,11 +203,11 @@ OTA Container Signing and verification
 	:da_status: Submitted
 	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: Review
-	:da_verification_criteria: Confirm that the public key used to verify the OTA container certificate is securely stored in the RPMB (Replay Protected Memory Block).
+	:da_verification_criteria: Confirm that the public key used to verify the OTA container certificate is securely stored in the KeyImage.
 	:da_cfr_index: Low
 	:da_req_category: REQ
 
-	The public key used to verify the OTA container certificate shall be securely stored in the RPMB (Replay Protected Memory Block).
+	The public key used to verify the OTA container certificate shall be securely stored in the KeyImage.
 	The public key for signature verification shall be extracted from the verified certificate.
 
 
@@ -221,8 +221,8 @@ OTA Container Signing and verification
 	:da_status: Submitted
 	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
 	:da_test_platform: BSW_HoL
-	:da_verification_criteria: Inject an invalid public key used for certificate verification and confirm that the target system rejects the OTA update during signature verification.
-							   1. Provision a deliberately invalid root public key into the RPMB of a test ECU.
+	:da_verification_criteria: Patch an invalid public key used for certificate verification and confirm that the target system rejects the OTA update during signature verification.
+							   1. Provision a deliberately invalid root public key into the KeyImage of a test ECU.
 							   2. Prepare a valid OTA container (correctly signed and encrypted).
 							   3. Transfer the valid OTA container to the test ECU.
 							   4. Trigger the OTA update process on the target.
