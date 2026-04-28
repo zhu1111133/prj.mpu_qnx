@@ -195,7 +195,7 @@ stages:
               if ! conan remote list | grep -q "$(remote_name)"; then
                 echo "Adding remote: $(remote_name)"
                 conan remote add $(remote_name) $(artifactory_conan_url)
-                conan user -r $(remote_name) $(technical-user-name-artifactory-02)
+                conan user -r $(remote_name) -p $(technical-user-token-bdc-artifactory-02) $(technical-user-name-artifactory-02)
               fi
 
               # Pass SDK version as first argument ($1) to the script.
