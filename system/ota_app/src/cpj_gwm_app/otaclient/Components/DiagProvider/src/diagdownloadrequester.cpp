@@ -78,6 +78,8 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
     if (nullptr != m_providerPtr) {
         if (SID_REQ_TRANSFER_FILE_38 == sid) {
+            // Reset m_upOrDown to prevent stale state from previous transfer session
+            m_upOrDown = 0;
             // sid38 nrc 13 > 31, minium len >= 5
             // length check:
             // requestData not include sid, while SID_38_MINIUM_DATA_LENGTH including complete message length.
@@ -94,6 +96,11 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
                     setMaxNumberOfBlockLength(maxBlockLen);
                     operationOutput.responseData.assign(data.begin(), data.end());
                     promise.set_value(operationOutput);
+                    // Only set m_upOrDown for 38 03 (ReplaceFile) flow
+                    if (reqData[0] == static_cast<UInt8>(WorkMode::ReplaceFile)) {
+                        m_upOrDown = SID_REQ_TRANSFER_FILE_38;
+                        Log_Info(m_paraRef.log) << "[DiagDownloadRequester] 38 03 ReplaceFile flow activated";
+                    }
                 }
                 else {
                     ara::diag::DiagUdsNrcErrc udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
@@ -107,14 +114,13 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
                 }
 
                 m_providerPtr->resetTransferDataCounter();
-                Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request transfer file";
+                Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request transfer file - 38";
             }
         }
         else if (SID_REQ_DOWNLOAD_34 == sid) {
             //XBE3SZH - 20251028
             //need implement 34 service condition check here
 
-            m_upOrDown = SID_REQ_DOWNLOAD_34;
             Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request download - 34";
             if (reqData.size() < SID_34_MINIUM_DATA_LENGTH - 1) {
                 promise.SetError(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat);
@@ -126,6 +132,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
                 Vector<UInt8> data{diagRequestingtoDownloadAck.getPayload()};
                 Log_Trace(m_paraRef.log) << toString(data);
                 if (not diagRequestingtoDownloadAck.hasError()) {
+                    m_upOrDown = SID_REQ_DOWNLOAD_34;
                     const UInt64 maxBlockLen = diagRequestingtoDownloadAck.getMaxNumberOfBlockLength();
                     setMaxNumberOfBlockLength(maxBlockLen);
                     Log_Info(m_paraRef.log) << "[DiagDownloadRequester] maxBlockLen is "<< maxBlockLen ;
@@ -149,7 +156,6 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
         }
         else if(SID_REQ_UPLOAD_35 == sid)
         {
-            m_upOrDown = SID_REQ_UPLOAD_35;
             UDS_35_Requestingtoupload udsuploadreq{};
             if (udsuploadreq.deserialzeMsg(reqData)) {
                     Log_Info(m_paraRef.log) << "[DiagUpload] 35 memoryAddress is "<< (int)udsuploadreq.memoryAddress[0]<<" "<<(int)udsuploadreq.memoryAddress[1]<<" "<<(int)udsuploadreq.memoryAddress[2]<<" "<<(int)udsuploadreq.memoryAddress[3];
@@ -186,6 +192,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
             Vector<UInt8> data{diagRequestingtouploadAck.getPayload()};
             Log_Trace(m_paraRef.log) << toString(data);
             if (not diagRequestingtouploadAck.hasError()) {
+                m_upOrDown = SID_REQ_UPLOAD_35;
                 const UInt64 maxBlockLen = diagRequestingtouploadAck.getMaxNumberOfBlockLength();
                 setMaxNumberOfBlockLength(maxBlockLen);
                 Log_Info(m_paraRef.log) << "[DiagUpload] 35 maxBlockLen is "<< maxBlockLen ;
@@ -209,7 +216,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
 
         }
         else if (SID_TRANS_DATA_36 == sid) {
-            if(m_upOrDown == SID_REQ_DOWNLOAD_34)
+            if((m_upOrDown == SID_REQ_DOWNLOAD_34)||(m_upOrDown == SID_REQ_TRANSFER_FILE_38))
             {
                 // sid36 nrc 13 > 24 > 73 > 31, previous state should be sid36 or sid38
                 UInt64 maxBlockLen = getMaxNumberOfBlockLength();
@@ -261,11 +268,15 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
                 }
 
             }
+            else {
+                promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestSequenceError);
+                Log_Warn(m_paraRef.log) << "SID_TRANS_DATA_36 request sequence error, m_upOrDown: " << std::hex << static_cast<UInt32>(m_upOrDown);
+            }
         }
         else if (SID_REQ_EXIT_DOWNLOAD_37 == sid) {
             // sid nrc priority 24 > 13, first judge sequence
             UDS_37_RequestingtoExitDownloadingModeAck diagRequestingtoExitDownloadingModeAck{};
-            if(m_upOrDown == SID_REQ_DOWNLOAD_34)
+            if((m_upOrDown == SID_REQ_DOWNLOAD_34)||(m_upOrDown == SID_REQ_TRANSFER_FILE_38))
             {
                 diagRequestingtoExitDownloadingModeAck = m_providerPtr->handlerDiagRequestingtoExitDownloadingMode(reqData.size());
             }
@@ -273,6 +284,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
             Log_Trace(m_paraRef.log) << toString(data);
             if (not diagRequestingtoExitDownloadingModeAck.hasError()) {
                 setMaxNumberOfBlockLength(0);
+                m_upOrDown = 0;
                 operationOutput.responseData.assign(data.begin(), data.end());
                 promise.set_value(operationOutput);
             }

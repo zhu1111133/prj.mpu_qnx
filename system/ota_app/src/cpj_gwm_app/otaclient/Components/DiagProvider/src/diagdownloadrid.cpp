@@ -129,6 +129,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
     const Vector<UInt8> reqData{requestData.begin(), requestData.end()};
     //    std::vector<uint8_t> data(requestData.begin(), requestData.end());
     switch (routineId) {
+    case RID_PROGRAM_DEPENDENCY_CHECK:
     case RID_PROGRAM_DEPENDENCY_CHECK_gwm: {
         // Response data of positive respone message
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
