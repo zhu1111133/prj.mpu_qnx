@@ -273,7 +273,7 @@ The following chapter describes all requirements for `OTA dia upload download se
       Recv: 7F 38 31
 
 .. req-sw:: Diagnostic Request file transfer service NRC - Request sequence error
-   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_9
+   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_10
    :da_safety_integrity: QM
    :derives: CB_846471
    :da_general_comment: Reviewed with peer developer and test engineer
@@ -299,7 +299,7 @@ The following chapter describes all requirements for `OTA dia upload download se
       Recv: 7F 38 24
 
 .. req-sw:: Diagnostic Request file transfer service NRC - Security Access Denied
-   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_10
+   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_11
    :da_safety_integrity: QM
    :derives: CB_846658
    :da_general_comment: Reviewed with peer developer and test engineer
@@ -324,7 +324,7 @@ The following chapter describes all requirements for `OTA dia upload download se
       Recv: 7F 38 33
 
 .. req-sw:: RoutineControl service for diagnostics NRC - Service not supported in active session
-   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_11
+   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_12
    :da_safety_integrity: QM
    :derives: CB_846662
    :da_general_comment: Reviewed with peer developer and test engineer
@@ -345,7 +345,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    .. code-block:: text
 
 .. req-sw:: Diagnostic Transfer data service NRC - Invalid message length or format
-   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_10
+   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_13
    :da_safety_integrity: QM
    :derives: CB_846461
    :da_general_comment: Reviewed with peer developer and test engineer
@@ -370,7 +370,7 @@ The following chapter describes all requirements for `OTA dia upload download se
       Recv: 7F 36 13
 
 .. req-sw:: Diagnostic Transfer data service NRC - Request sequence error
-   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_11
+   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_14
    :da_safety_integrity: QM
    :derives: CB_846849
    :da_general_comment: Reviewed with peer developer and test engineer
@@ -395,7 +395,7 @@ The following chapter describes all requirements for `OTA dia upload download se
       Recv: 7F 36 24
 
 .. req-sw:: Diagnostic Transfer data service NRC - Wrong block sequence counter
-   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_12
+   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_15
    :da_safety_integrity: QM
    :derives: CB_846853
    :da_general_comment: Reviewed with peer developer and test engineer
@@ -421,7 +421,7 @@ The following chapter describes all requirements for `OTA dia upload download se
       Recv: 7F 36 73
 
 .. req-sw:: Diagnostic Transfer data service NRC - Service not supported in active session
-   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_13
+   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_16
    :da_safety_integrity: QM
    :derives: CB_846854
    :da_general_comment: Reviewed with peer developer and test engineer
@@ -440,7 +440,7 @@ The following chapter describes all requirements for `OTA dia upload download se
    The SW shall send NRC 7F for 'Service not supported in active session', when received a 36 service not suupported in the current session.
 
 .. req-sw:: Diagnostic Transfer exit service NRC - Invalid message length or format
-   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_13
+   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_17
    :da_safety_integrity: QM
    :derives: CB_846467
    :da_general_comment: Reviewed with peer developer and test engineer
@@ -465,7 +465,7 @@ The following chapter describes all requirements for `OTA dia upload download se
       Recv: 7F 37 13
 
 .. req-sw:: Diagnostic Transfer exit service NRC - Request sequence error
-   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_14
+   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_18
    :da_safety_integrity: QM
    :derives: CB_847158
    :da_general_comment: Reviewed with peer developer and test engineer
@@ -490,7 +490,7 @@ The following chapter describes all requirements for `OTA dia upload download se
       Recv: 7F 37 24
 
 .. req-sw:: Diagnostic Transfer exit service NRC - Service not supported in active session
-   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_13
+   :id: REQ_SW_BYD_OTA_OTACLIENT_DIA_UPLOAD_DOWNLOAD_19
    :da_safety_integrity: QM
    :derives: CB_847159
    :da_general_comment: Reviewed with peer developer and test engineer
