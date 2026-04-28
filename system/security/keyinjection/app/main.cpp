@@ -319,6 +319,10 @@ namespace Executable
         std::atomic<bool> KeyInjectionApp::stopMain{false};
 } // namespace Executable
 
+// guard to ensure that main() from app is not executed while compiling for gtest 
+// to ensure there is no deadlock
+// TODO: Will be moved to common file across security
+#ifndef SECURITY_APP_UNIT_TEST
 int main(int argc, char *argv[]) //PRQA S 1509 # Independent executable entry point by architecture design
 {
     // Suppress unused parameter warnings
@@ -357,3 +361,5 @@ int main(int argc, char *argv[]) //PRQA S 1509 # Independent executable entry po
 
     return EXIT_SUCCESS;
 }
+#endif
+

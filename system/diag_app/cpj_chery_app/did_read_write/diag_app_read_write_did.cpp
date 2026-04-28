@@ -8,6 +8,8 @@
 
 namespace diagapp {
 
+constexpr auto kPollTimeout = std::chrono::milliseconds(25000);
+
 cust_DIDList g_didList[] = {
     {DID_F031, DID_LENGTH_F031},
     {DID_F032, DID_LENGTH_F032},
@@ -34,7 +36,11 @@ cust_DIDList g_didList[] = {
     {DID_F197, DID_LENGTH_F197},
     {DID_4007, DID_LENGTH_4007},
     {DID_4C0F, DID_LENGTH_4C0F},
-    {DID_470B, DID_LENGTH_470B}
+    {DID_470B, DID_LENGTH_470B},
+    {DID_400F, DID_LENGTH_400F},
+    {DID_4010, DID_LENGTH_4010},
+    {DID_4011, DID_LENGTH_4011},
+    {DID_0102, DID_LENGTH_0102}
 };
 const size_t g_didListSize = sizeof(g_didList) / sizeof(g_didList[0]);
 
@@ -67,6 +73,7 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     ara::core::Promise<ara::diag::GenericDataIdentifier::OperationOutput, ara::core::ErrorCode> promise;
     // we make a promise of OperationOutput and ErrorCode (default if not written)
     ara::diag::GenericDataIdentifier::OperationOutput operationOutput{};
+    uint8_t txid = 0;
     // Response data of positive respone message
     switch (dataIdentifier)
     {
@@ -90,6 +97,10 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
         case DID_4007:
         case DID_4C0F:
         case DID_470B:
+        case DID_400F:
+        case DID_4010:
+        case DID_4011:
+        case DID_0102:
         {
             if (g_ipc_is_ready.load() == false)
             {
@@ -109,23 +120,79 @@ DiagCustomerDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
             request_msg.push_back(static_cast<uint8_t>(dataIdentifier >> BITS_PER_BYTE));
             request_msg.push_back(static_cast<uint8_t>(dataIdentifier & G_CONST_MASK_VALUE));
 
-            std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE); 
+            std::vector<uint8_t> response_msg(MAX_RESP_BUFFER_SIZE);
             const std::int32_t result = diagapp::ipc_request_response(request_msg, response_msg);
             if (result != 0)
             {
                 std::cout << "diagapp::ipc_request_response:" << result << std::endl;
             }
 
-            if (result > 0 && response_msg[ARRAY_INDEX_0] == POS_RESP_READ_DID)
+            if (result > 0)
             {
-                const std::uint16_t l_did_length_u16 = g_didList[index].m_length_u16;
-                operationOutput.responseData.assign(response_msg.begin() + ARRAY_INDEX_3, response_msg.begin() + ARRAY_INDEX_3 + l_did_length_u16);
-                promise.set_value(operationOutput);
+                if (response_msg[0] == NRC_78)
+                {
+                    txid = response_msg[1];
+                    std::cout << "[INFO] response_msg 1: " << static_cast<int>(txid) << std::endl;
+                }
+                const auto poll_start_time = std::chrono::high_resolution_clock::now();
+
+                while (response_msg[0] == NRC_78)
+                {
+                    const auto elapsed = std::chrono::high_resolution_clock::now() - poll_start_time;
+                    if (elapsed > kPollTimeout)
+                    {
+                        std::cout << "[ERROR] Polling timeout exceeded " << std::endl;
+                        txid++;
+                        // if txid reaches 0, reset to 1
+                        if (txid == 0)
+                        {
+                            txid = 1;
+                        }
+                    }
+                    
+                    std::cout << "[INFO] response_msg 0 is NRC78 " << std::endl;
+                    std::vector<uint8_t> poll_msg;
+                    poll_msg.push_back(SID_READ_DID);
+                    poll_msg.push_back(txid);
+                    response_msg.resize(MAX_RESP_BUFFER_SIZE);
+                    std::int32_t poll_result = diagapp::ipc_request_response(poll_msg, response_msg);
+                    std::ignore = poll_result;
+                    if (response_msg[0] == NRC_78)
+                    {
+                        std::this_thread::sleep_for(std::chrono::milliseconds(10));
+                    }
+                    else
+                    {
+                        break;
+                    }
+                }
+
+                if (response_msg[0] == NRC_22)
+                {
+                    std::cout << "[INFO] response_msg 0 is NRC22 " << std::endl;
+                    promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+                }
+                else if (response_msg[0] == NRC_10)
+                {
+                    std::cout << "[INFO] response_msg 0 is NRC10 " << std::endl;
+                    promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kGeneralReject));
+                }
+                else
+                {
+                    std::cout << "[INFO] response_msg 0 is 62 " << std::endl;
+                    const std::uint16_t l_did_length_u16 = g_didList[index].m_length_u16;
+                    operationOutput.responseData.assign(response_msg.begin() + ARRAY_INDEX_3, response_msg.begin() + ARRAY_INDEX_3 + l_did_length_u16);
+                    promise.set_value(operationOutput);
+                }
+
+                return promise.get_future();
             }
             else
             {
                 promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect));
+                return promise.get_future();
             }
+
             break;
         }
         case DID_F186:

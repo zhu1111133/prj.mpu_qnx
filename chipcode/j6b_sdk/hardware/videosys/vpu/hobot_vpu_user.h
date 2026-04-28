@@ -18,7 +18,11 @@
 
 #define VPU_DEV_NAME "vpu"
 
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 #define MAX_NUM_VPU_INSTANCE            (32U)	// 4 -> 32
+#else
+#define MAX_NUM_VPU_INSTANCE            (6U)
+#endif
 #define MAX_VPU_INST_HANDLE_SIZE            (48U)	/* DO NOT CHANGE THIS VALUE */
 #define VDI_NUM_LOCK_HANDLES                (5U)
 

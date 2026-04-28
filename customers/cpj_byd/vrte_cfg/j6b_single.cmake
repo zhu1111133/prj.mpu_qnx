@@ -33,7 +33,7 @@ file(GLOB_RECURSE PHM_COM_ARXML
 # This is a globbing expression, it adds all .arxml file in the project to the lis ${PA3_ARXML}
 
 file(GLOB_RECURSE PLATFORM "${EXECUTION_TARGET_PREFIX}/ExecutionManifest/*.arxml")
-file(GLOB_RECURSE PERSISTENCY_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/persistency_manager/arxml/*.arxml")
+# file(GLOB_RECURSE PERSISTENCY_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/persistency_manager/arxml/*.arxml")
 file(GLOB_RECURSE M_BASE  "${EXECUTION_TARGET_PREFIX}/machine_manifest/*.arxml")
 
 #file(GLOB_RECURSE DIAG_APP "${EXECUTION_TARGET_PREFIX}/executable/diag_app/Components/*.arxml")
@@ -52,7 +52,8 @@ file(GLOB_RECURSE STM_APP "${EXECUTION_TARGET_PREFIX}/executable/stm_app/*.arxml
 #remove all arxml files from stm-aap-state-manager-project
 # This is VERY project specific!
 #set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${INTERFACES_ALL} ${SAMPLEAPP} ${IT_UsrDocMethod} ${MDIAG} ${ESM} ${ESMTEST} ${EVM} ${EVMTest} ${EINC_SERVER} ${LCM} ${APP_MONITOR} ${Timesync} ${Thermal} ${LogServer} ${VARIANT} ${OTA_CLIENT} ${VEHICLE_DRIVER} ${VEHICLE_STATE_MANAGER} ${DSSAD} ${SECM} ${SOMEIP_ETS} ${PKG_MANAGER} ${VPKG_MANAGER} ${FLASH_ADAPTER} ${FDBUS} ${PESME} ${HWMONITOR} ${PESME_IF} ${DV_DIAG})
-set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${DIAG_APP} ${ARACOM_GW} ${OTA_CLIENT} ${PKG_MANAGER} ${VPKG_MANAGER} ${PERSISTENCY_MANAGER} ${STM_APP})
+# set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${DIAG_APP} ${ARACOM_GW} ${OTA_CLIENT} ${PKG_MANAGER} ${VPKG_MANAGER} ${PERSISTENCY_MANAGER} ${STM_APP})
+set (APPS_ARXML ${PLATFORM} ${M_BASE} ${COMMON} ${DIAG_APP} ${ARACOM_GW} ${OTA_CLIENT} ${PKG_MANAGER} ${VPKG_MANAGER} ${STM_APP})
 
 #list(REMOVE_ITEM APPS_ARXML "${ROOT_PROJECT_PATH}/com/vrte/interfaces/PHMContributions_W3_Master.arxml")
 #list(REMOVE_ITEM APPS_ARXML "${ROOT_PROJECT_PATH}/com/vrte/interfaces/PhmRecoveryNotificationMapping_W3_Master.arxml")
@@ -307,11 +308,11 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ================================
     # persistency_manager
     # ================================
-    install(FILES
-       ${FLATCFG_DIR}/str_proc_exe_persistency_manager__prp_class1_SWCL_flatcfg.bin
-       DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/persistency_manager/etc/ecu-cfg"
-       OPTIONAL
-    )
+    # install(FILES
+    #    ${FLATCFG_DIR}/str_proc_exe_persistency_manager__prp_class1_SWCL_flatcfg.bin
+    #    DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/persistency_manager/etc/ecu-cfg"
+    #    OPTIONAL
+    # )
     # ================================
     # NM
     # ================================

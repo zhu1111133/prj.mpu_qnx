@@ -14,6 +14,9 @@ constexpr std::uint16_t RID_4084 = 0x4084;
 constexpr std::uint16_t RID_4085 = 0x4085;
 constexpr std::uint16_t RID_4086 = 0x4086;
 constexpr std::uint16_t RID_4087 = 0x4087;
+constexpr std::uint16_t RID_4082 = 0x4082;
+constexpr std::uint16_t RID_800B = 0x800B;
+constexpr std::uint16_t RID_800C = 0x800C;
 
 class DiagCustomerRid : public ara::diag::GenericRoutine
 {

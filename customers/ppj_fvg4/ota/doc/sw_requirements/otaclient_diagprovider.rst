@@ -15,7 +15,6 @@ The following chapter describes all requirements for `diagprovider`.
    :da_security_relevance: No
    :da_status: Agreed
    :da_cfr_index: Low
-   :da_test_platform: Review
    :da_test_platform: Debugger_HoL
    :da_verification_criteria: a)ECU power up and establish DoIP connection
                               b)Request system to enter OTA mode
