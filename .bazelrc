@@ -1,0 +1,10 @@
+# QNX aarch64 cross-compilation
+build:qnx --platforms=//toolchain/qnx_aarch64:qnx_aarch64_platform
+build:qnx --host_platform=@platforms//host
+
+# Pass HOME so wrappers can locate the QNX SDP in the Conan2 cache
+build --action_env=HOME
+
+# Default to QNX cross-compilation
+build --config=qnx
+common --lockfile_mode=off

@@ -1,0 +1,28 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "jsoncpp",
+    srcs = [
+        "src/lib_json/json_reader.cpp",
+        "src/lib_json/json_value.cpp",
+        "src/lib_json/json_writer.cpp",
+    ] + glob(["src/**/*.h"], allow_empty = True),
+    hdrs = glob(["include/**/*.h", "include/**/*.hpp", "include/**/*.inl"], allow_empty = True),
+    textual_hdrs = glob(["**/*.c", "**/*.inl"], allow_empty = True),
+    includes = [
+        ".",
+        "include",
+        "src",
+        "src/lib_json",
+    ],
+    copts = [
+        "-g",
+    ],
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "jsoncpp_headers",
+    actual = ":jsoncpp",
+    visibility = ["//visibility:public"],
+)
