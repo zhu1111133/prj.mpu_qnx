@@ -37,3 +37,4 @@
 #define RBVINFO_ANTENNA_CU8          { 'u' }
 
 #endif
+
