@@ -62,6 +62,7 @@ add_rst_prolog = ""
 
 # General information about the project. Should from conf_custom.py
 project = "mpc4-mpu-qnx-isuzu"
+elefanto_namespace = "urn:mpc4-mpu-qnx-isuzu:"
 html_show_copyright = False
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
