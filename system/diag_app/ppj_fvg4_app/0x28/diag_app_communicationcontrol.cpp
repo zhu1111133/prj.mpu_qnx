@@ -15,6 +15,11 @@
 
 namespace diagapp { 
 //PRQA S 2017,2323,4632,4331,2008,1800,4117,4102,3008,3010,4687,2427 EOF
+namespace
+{
+constexpr std::size_t kCommunicationControlRequestLength{2U};
+}
+
 GenericCommunicationControlUdsServiceAppl::GenericCommunicationControlUdsServiceAppl(const ara::core::StringView& context)
    : ara::diag::GenericUDSService{ara::core::InstanceSpecifier(ara::core::String(context) + "/diag_app_ApplicationComponent/PPortPrototype_CustomService_0x28")}
 {
@@ -35,6 +40,13 @@ ara::core::Future<ara::diag::GenericUDSService::OperationOutput> GenericCommunic
     std::ignore = cancellation_handler;
 
     ara::core::Promise<GenericUDSService::OperationOutput, ara::core::ErrorCode> promise;
+
+    if (request_data.size() != kCommunicationControlRequestLength)
+    {
+        promise.SetError(ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat));
+        return promise.get_future();
+    }
+
     std::vector<std::uint8_t> request_msg;
     request_msg.push_back(sid);
     for (const auto& byte : request_data) {
