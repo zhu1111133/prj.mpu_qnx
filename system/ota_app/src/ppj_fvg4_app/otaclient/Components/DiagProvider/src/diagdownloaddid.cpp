@@ -225,7 +225,7 @@ DiagDownloadDid::Read(std::uint16_t dataIdentifier, const ara::diag::MetaInfo& m
     auto future = promise.get_future();
 
     constexpr uint16_t kReadDataByIdentifierSid = 0x22u;
-    const checker::ServiceCheckStrategy* strategyPtr = FindStrategy(kReadDataByIdentifierSid);
+    const checker::ServiceCheckStrategy* const strategyPtr = FindStrategy(kReadDataByIdentifierSid);
 
     // coco begin validated: stub g_serviceStrategies always contains SID 0x22; nullptr unreachable in UT.
     if (strategyPtr == nullptr) {
@@ -480,7 +480,7 @@ Bool DiagDownloadDid::JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String d
     constexpr unsigned char kFormFeed{0x0CU};
     constexpr unsigned char kCarriageReturn{0x0DU};
 
-    for (unsigned char item : data) {
+    for (const unsigned char item : data) {
         const bool isPrintable = (item >= kPrintableMin) && (item <= kPrintableMax);
         const bool isWhitespace = (item == kHorizontalTab)
             || (item == kLineFeed)
@@ -515,7 +515,7 @@ DiagDownloadDid::Write(std::uint16_t dataIdentifier, ara::core::Span<const std::
     auto future = promise.get_future();
 
     constexpr uint16_t kWriteDataByIdentifierSid = 0x2Eu;
-    const checker::ServiceCheckStrategy* strategyPtr = FindStrategy(kWriteDataByIdentifierSid);
+    const checker::ServiceCheckStrategy* const strategyPtr = FindStrategy(kWriteDataByIdentifierSid);
 
     // coco begin validated: stub g_serviceStrategies always contains SID 0x2E; nullptr unreachable in UT.
     if (strategyPtr == nullptr) {

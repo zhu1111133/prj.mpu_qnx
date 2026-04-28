@@ -391,7 +391,7 @@ void UCMMRequester::activateReq(Message& msg) /*PRQA S 2755 EOF*/
     ara::core::Future<ara::ucm::vpkgmgr::OutputActivate> future = m_araproxy->Activate();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::seconds(30 * 60)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << __func__ << " Timeout(30 minutes)";
+        Log_Error(m_paraRef.log) << "activateReq Timeout(30 minutes)";
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivateFailed);
         // for time out case, set error code directly, not get it from ucm
         m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::ActivationFailed);
@@ -410,7 +410,7 @@ void UCMMRequester::activateReq(Message& msg) /*PRQA S 2755 EOF*/
     else {
         const ara::ucm::vpkgmgr::OutputActivate& out = result.Value();
         if (out.error_code != ApplicationErrorType::Ok) {
-            Log_Error(m_paraRef.log) << __func__ << " Activate error: " << static_cast<Int32>(out.error_code) << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
+            Log_Error(m_paraRef.log) << "activateReq Activate error: " << static_cast<Int32>(out.error_code) << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
             resCode = static_cast<swupdate::com::ErrorCode>(out.error_code);
         }
     }
@@ -468,7 +468,7 @@ void UCMMRequester::executeFinishInBackground(swupdate::com::SeqId seqId)
         swupdate::com::ErrorCode resCode = swupdate::com::ErrorCode::Ok;
 
         if (status == ara::core::future_status::timeout) {
-            Log_Error(m_paraRef.log) << __func__ << " Timeout(30 minutes)";
+            Log_Error(m_paraRef.log) << "executeFinishInBackground Timeout(30 minutes)";
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloneFailed);
             // for time out case, set error code directly, not get it from ucm
             m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::CloneFailed);
@@ -597,7 +597,7 @@ void UCMMRequester::transferSoftwarePackageData(FuncTransferSoftwarePackageDataR
         ara::core::Future<ara::ucm::vpkgmgr::OutputTransferStart> future = m_araproxy->TransferStart(pkgPtr->getPackageName());
         // wait_for will return immediately once future is ready
         if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
-            Log_Error(m_paraRef.log) << __func__ << " TransferStart Timeout " << pkgPtr->getPackageName();
+            Log_Error(m_paraRef.log) << "transferSoftwarePackageData TransferStart Timeout " << pkgPtr->getPackageName();
             sendError(spkgReq->getMsgId(), spkgReq->getSeqId(), spkgReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
             return;
         }
@@ -630,7 +630,7 @@ void UCMMRequester::transferSoftwarePackageData(FuncTransferSoftwarePackageDataR
             incTransferDataCnt();
             ara::core::Future<ara::ucm::vpkgmgr::OutputTransferData> future = tryTransferData(softwarePackageId, dataBlock, blockCounter, pkgPtr->getPackageName(), 3);
             if (!future.valid()) {
-                Log_Warn(m_paraRef.log) << __func__ << " TransferData Timeout " << pkgPtr->getPackageName();
+                Log_Warn(m_paraRef.log) << "transferSoftwarePackageData TransferData Timeout " << pkgPtr->getPackageName();
                 sendError(spkgReq->getMsgId(), spkgReq->getSeqId(), spkgReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
                 return;
             }
@@ -645,7 +645,7 @@ void UCMMRequester::transferSoftwarePackageData(FuncTransferSoftwarePackageDataR
             else {
                 const ara::ucm::vpkgmgr::OutputTransferData& out = result.Value();
                 if (out.error_code != ApplicationErrorType::Ok) {
-                    Log_Error(m_paraRef.log) << __func__ << " error: " << static_cast<Int32>(out.error_code) << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
+                    Log_Error(m_paraRef.log) << "transferSoftwarePackageData error: " << static_cast<Int32>(out.error_code) << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
                     sendError(spkgReq->getMsgId(), spkgReq->getSeqId(), spkgReq->getSrcId(), static_cast<swupdate::com::ErrorCode>(out.error_code));
                     return;
                 }
@@ -681,7 +681,7 @@ void UCMMRequester::transferSoftwarePackageData(FuncTransferSoftwarePackageDataR
         ara::core::Future<ara::ucm::vpkgmgr::OutputTransferExit> future = m_araproxy->TransferExit(softwarePackageId);
         // wait_for will return immediately once future is ready
         if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
-            Log_Error(m_paraRef.log) << __func__ << " TransferExit Timeout " << pkgPtr->getPackageName();
+            Log_Error(m_paraRef.log) << "transferSoftwarePackageData TransferExit Timeout " << pkgPtr->getPackageName();
             sendError(spkgReq->getMsgId(), spkgReq->getSeqId(), spkgReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
             return;
         }
@@ -696,7 +696,7 @@ void UCMMRequester::transferSoftwarePackageData(FuncTransferSoftwarePackageDataR
         else {
             const ara::ucm::vpkgmgr::OutputTransferExit& out = result.Value();
             if (out.error_code != ApplicationErrorType::Ok) {
-                Log_Error(m_paraRef.log) << __func__ << " error: " << static_cast<Int32>(out.error_code) << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
+                Log_Error(m_paraRef.log) << "transferSoftwarePackageData error: " << static_cast<Int32>(out.error_code) << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
                 sendError(spkgReq->getMsgId(), spkgReq->getSeqId(), spkgReq->getSrcId(), static_cast<swupdate::com::ErrorCode>(out.error_code));
                 return;
             }
@@ -714,7 +714,7 @@ ara::core::Future<ara::ucm::vpkgmgr::OutputTransferData> UCMMRequester::tryTrans
         // wait_for will return immediately once future is ready
         future = m_araproxy->TransferData(softwarePackageId, dataBlock, blockCounter);
         if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
-            Log_Warn(m_paraRef.log) << __func__ << " TransferData Timeout " << pkgName;
+            Log_Warn(m_paraRef.log) << "tryTransferData TransferData Timeout " << pkgName;
             Log_Info(m_paraRef.log) << "try resend block counter " << blockCounter << " " << pkgName << " " << tryNum;
             std::ignore = sleep(5);
         }
@@ -758,7 +758,7 @@ void UCMMRequester::transferVehiclePackageHeaderReq(Message& msg)
     ara::core::Future<ara::ucm::vpkgmgr::OutputTransferVehiclePackage> future = m_araproxy->TransferVehiclePackage(vpkgPtr->packageSize());
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << __func__ << " TransferVehiclePackage Timeout";
+        Log_Error(m_paraRef.log) << "transferVehiclePackageReq TransferVehiclePackage Timeout";
         sendError(vpkgReq->getMsgId(), vpkgReq->getSeqId(), vpkgReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
         return;
     }
@@ -819,7 +819,7 @@ void UCMMRequester::transferVehiclePackageDataReq(Message& msg)
             ara::core::Future<ara::ucm::vpkgmgr::OutputTransferData> future = m_araproxy->TransferData(m_vpkgTransferId, dataBlock, blockCounter);
             // wait_for will return immediately once future is ready
             if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
-                Log_Error(m_paraRef.log) << __func__ << " TransferData Timeout";
+                Log_Error(m_paraRef.log) << "transferVehiclePackageDataReq TransferData Timeout";
                 sendError(dataReq->getMsgId(), dataReq->getSeqId(), dataReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
                 return;
             }
@@ -834,7 +834,7 @@ void UCMMRequester::transferVehiclePackageDataReq(Message& msg)
             else {
                 const ara::ucm::vpkgmgr::OutputTransferData& out = result.Value();
                 if (out.error_code != ApplicationErrorType::Ok) {
-                    Log_Error(m_paraRef.log) << __func__ << " error: " << static_cast<Int32>(out.error_code) << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
+                    Log_Error(m_paraRef.log) << "transferVehiclePackageDataReq error: " << static_cast<Int32>(out.error_code) << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
                     sendError(dataReq->getMsgId(), dataReq->getSeqId(), dataReq->getSrcId(), static_cast<swupdate::com::ErrorCode>(out.error_code));
                     return;
                 }
@@ -862,7 +862,7 @@ void UCMMRequester::transferVehiclePackageDataReq(Message& msg)
         ara::core::Future<ara::ucm::vpkgmgr::OutputTransferExit> future = m_araproxy->TransferExit(m_vpkgTransferId);
         // wait_for will return immediately once future is ready
         if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
-            Log_Error(m_paraRef.log) << __func__ << " TransferExit Timeout";
+            Log_Error(m_paraRef.log) << "transferVehiclePackageDataReq TransferExit Timeout";
             sendError(dataReq->getMsgId(), dataReq->getSeqId(), dataReq->getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
             return;
         }
@@ -877,7 +877,7 @@ void UCMMRequester::transferVehiclePackageDataReq(Message& msg)
         else {
             const ara::ucm::vpkgmgr::OutputTransferExit& out = result.Value();
             if (out.error_code != ApplicationErrorType::Ok) {
-                Log_Error(m_paraRef.log) << __func__ << " error: " << static_cast<Int32>(out.error_code) << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
+                Log_Error(m_paraRef.log) << "transferVehiclePackageDataReq error: " << static_cast<Int32>(out.error_code) << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
                 sendError(dataReq->getMsgId(), dataReq->getSeqId(), dataReq->getSrcId(), static_cast<swupdate::com::ErrorCode>(out.error_code));
                 return;
             }
@@ -938,7 +938,7 @@ void UCMMRequester::executeRevertInBackground(swupdate::com::SeqId seqId)
         swupdate::com::ErrorCode resCode = swupdate::com::ErrorCode::Ok;
 
         if (status == ara::core::future_status::timeout) {
-            Log_Error(m_paraRef.log) << __func__ << " Timeout(30 minutes)";
+            Log_Error(m_paraRef.log) << "executeRevertFinishInBackground Timeout(30 minutes)";
             m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kRevertFailed);
             // for time out case, set error code directly, not get it from ucm
             m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::RevertFailed);
@@ -1038,7 +1038,7 @@ void UCMMRequester::cancelAsRollbackReq(Message& msg)
     ara::core::Future<ara::ucm::vpkgmgr::OutputRollback> future = m_araproxy->Rollback();
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << __func__ << " Timeout";
+        Log_Error(m_paraRef.log) << "cancelAsRollbackReq Timeout";
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kRollbackFailed);
         // set error code directly when timeout, not get it from ucm
         m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::RollbackFailed);
@@ -1051,7 +1051,7 @@ void UCMMRequester::cancelAsRollbackReq(Message& msg)
     if (result.HasValue()) {
         const ara::ucm::vpkgmgr::OutputRollback& out = result.Value();
         if (out.error_code != ApplicationErrorType::Ok) {
-            Log_Error(m_paraRef.log) << __func__ << " Rollback error: " << static_cast<Int32>(out.error_code) << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
+            Log_Error(m_paraRef.log) << "cancelAsRollbackReq Rollback error: " << static_cast<Int32>(out.error_code) << " " << static_cast<swupdate::com::ErrorCode>(out.error_code);
             resCode = static_cast<swupdate::com::ErrorCode>(out.error_code);
         }
     }
@@ -1099,7 +1099,7 @@ void UCMMRequester::getCampaignHistoryReq(Message& msg)
     ara::core::Future<ara::ucm::vpkgmgr::OutputGetCampaignHistory> future = m_araproxy->GetCampaignHistory(0, 0);
     // wait_for will return immediately once future is ready
     if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
-        Log_Error(m_paraRef.log) << __func__ << " Timeout";
+        Log_Error(m_paraRef.log) << "getCampaignHistoryReq Timeout";
         sendError(msg.getMsgId(), msg.getSeqId(), msg.getSrcId(), swupdate::com::ErrorCode::ProxyCallTimeout);
         return;
     }
@@ -1157,7 +1157,7 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
         ara::core::Future<ara::ucm::vpkgmgr::OutputGetUpgradeResult> future = m_araproxy->GetUpgradeResult();
         // wait_for will return immediately once future is ready
         if (future.wait_for(std::chrono::seconds(20)) == ara::core::future_status::timeout) {
-            Log_Error(m_paraRef.log) << __func__ << " Timeout";
+            Log_Error(m_paraRef.log) << "checkCampaignFinished Timeout";
             continue;
         }
         const ara::core::Result<ara::ucm::vpkgmgr::OutputGetUpgradeResult, ara::core::ErrorCode> result = future.GetResult();
@@ -1210,9 +1210,10 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             // std::ignore = sleep(2);
             // need to set flag to distinguish StartUpdate/StartRevert/StartActivate phase as we do activate in Update mode now
             Log_Info(m_paraRef.log) << "set ota mode to OTA_MODE_REQUEST";
-            const Int32 ret = system("echo ABFC > /ota/ota_mode_signature.txt"); //PRQA S 3160, 5024, 5031, 5368
-            if (ret != 0)
-            {
+            std::ofstream modeSignature{"/ota/ota_mode_signature.txt", std::ios::out | std::ios::trunc};
+            modeSignature << "ABFC\n";
+            modeSignature.flush();
+            if (!modeSignature.good()) {
                 Log_Error(m_paraRef.log) << "Write ABFC to ota_mode_signature.txt failed!";
             }
             OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, false);

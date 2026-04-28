@@ -127,7 +127,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
     ctx.transferDirection = m_transferDirection;
     ctx.identifiedSubId = 0u;    // set subid to 0
 
-    const checker::ServiceCheckStrategy* strategyPtr = FindStrategy(static_cast<uint16_t>(sid));
+    const checker::ServiceCheckStrategy* const strategyPtr = FindStrategy(static_cast<uint16_t>(sid));
     // coco begin validated: stub g_serviceStrategies contains all tested SIDs; nullptr unreachable in UT.
     if (strategyPtr == nullptr) {
         Log_Error(m_paraRef.log) << "Config Error: No strategy found for SID 0x" << std::hex << static_cast<int>(sid);

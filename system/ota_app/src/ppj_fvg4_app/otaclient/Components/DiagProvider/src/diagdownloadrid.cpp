@@ -116,13 +116,13 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 
         if (strategyPtr != nullptr) {
             // 1.2 prepare input, need check withh diag / VRTE how to get these info
-            uint8_t currentSession = 2; // TODO: m_providerPtr->GetCurrentSession();
-            uint8_t currentSecLevel = 0x02; // TODO: m_providerPtr->GetCurrentSecurityLevel();
-            uint32_t progStateMask = 0xFFFFFFFFu; // TODO: Get real state
+            const uint8_t currentSession = 2; // TODO: m_providerPtr->GetCurrentSession();
+            const uint8_t currentSecLevel = 0x02; // TODO: m_providerPtr->GetCurrentSecurityLevel();
+            const uint32_t progStateMask = 0xFFFFFFFFu; // TODO: Get real state
             
             // suppress bit, need check with VRTE
-            bool isSuppressPosResp = (!requestData.empty()) && ((requestData[0] & 0x80u) != 0);
-            bool isFunctionalRequest = false; // TODO: Check metaInfo?
+            const bool isSuppressPosResp = (!requestData.empty()) && ((requestData[0] & 0x80u) != 0);
+            const bool isFunctionalRequest = false; // TODO: Check metaInfo?
 
             checker::CheckContext ctx{};
             ctx.currentSession = currentSession;
@@ -195,7 +195,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
 
-        auto secureboot_result = ota_is_secureboot();
+        const auto secureboot_result = ota_is_secureboot();
         if (secureboot_result.is_secureboot == false) {
             if (secureboot_result.error != CmdlineParseError::Success) {
                 Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", skip signature verify and return success";
@@ -241,7 +241,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
         }
         
         // coco begin validated: stub getSecureBootMode returns 0; secure boot install path and nested security-verify failure branch unreachable in UT.
-        auto secureboot_result = ota_is_secureboot();
+        const auto secureboot_result = ota_is_secureboot();
         if (secureboot_result.is_secureboot == false) {
             if (secureboot_result.error != CmdlineParseError::Success) {
                 Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", skip signature verify.";

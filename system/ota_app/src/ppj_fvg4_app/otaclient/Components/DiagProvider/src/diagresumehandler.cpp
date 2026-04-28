@@ -96,7 +96,7 @@ Future<UDS_34_RequestingtoDownloadAck> DiagResumeHandler::transferReq(UDS_34_Req
     auto msgPtr = std::make_unique<DiagRequestDownloadReq>();
     Log_Info(m_paraRef.log) << "Download req by 34";
 
-    auto secureboot_result = ota_is_secureboot();
+    const auto secureboot_result = ota_is_secureboot();
     if (secureboot_result.is_secureboot == false) {
         if (secureboot_result.error != CmdlineParseError::Success) {
             Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", use non-secure container path:" << ota_paths::SW_PACKAGE_PATH;

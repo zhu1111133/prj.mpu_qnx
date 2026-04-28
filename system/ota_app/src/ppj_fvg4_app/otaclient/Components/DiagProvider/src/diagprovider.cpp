@@ -624,7 +624,7 @@ Future<RID_DD03_VersionInstallationStartAck> DiagProvider::diagVersionInstallati
     Future<RID_DD03_VersionInstallationStartAck> f = p.get_future();
 // PRQA S 2442    ++ // Auto-added QAC suppression
 // PRQA S 5003    ++ // Auto-added QAC suppression
-    auto secureboot_result = ota_is_secureboot();
+    const auto secureboot_result = ota_is_secureboot();
     if (secureboot_result.is_secureboot == false) {
         if (secureboot_result.error != CmdlineParseError::Success) {
             Log_Warn(m_paraRef.log) << "Parse secureboot option failed with error: " << static_cast<Int32>(secureboot_result.error) << ", install with non-sec container path:" << ota_paths::SW_PACKAGE_PATH;

@@ -470,9 +470,9 @@ void VdaRequester::notifyProgress()
 
     DiagGetResultInd::DiagGetResultDef diagResult = upgradeResultType2DiagResult(m_paraRef.dataMgr->getUpgradeResult(), OtaPersistence::getEnableRollbackFlag(m_paraRef.persistence, false), OtaPersistence::getStartActivateFlag(m_paraRef.persistence, false));
 /* PRQA S 3803 ++ */
-    Percent progress = m_paraRef.dataMgr->getProgress();
-    String detailInfo = m_paraRef.dataMgr->getUpgradeDetailInfo();
-    ErrorCode errorCode = m_paraRef.dataMgr->getUpgradeErrorCode();
+    const Percent progress = m_paraRef.dataMgr->getProgress();
+    const String detailInfo = m_paraRef.dataMgr->getUpgradeDetailInfo();
+    const ErrorCode errorCode = m_paraRef.dataMgr->getUpgradeErrorCode();
 
     /* PRQA S 4126 EOF #RB_DEVIATION_PJ-W3_qacpp_4126 */
     auto msgPtr = std::make_unique<DiagGetResultInd>(diagResult, progress);
