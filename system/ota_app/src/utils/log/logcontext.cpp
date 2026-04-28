@@ -32,8 +32,6 @@ namespace swupdate
 {
 namespace log
 {
-using namespace bosch::bsw::swupdate::utl; /*PRQA S 2519 EOF*/
-
 LogContext::LogContext(LogLevel level, const utl::SourceLocation& location, const Char* module)
     : LogContext{level, location.getFilename(), location.getFunction(), location.getLine(), module}
 {

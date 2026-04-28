@@ -21,6 +21,7 @@
 #define OTACLIENT_CMDLINE_HPP
 
 #include "typesdefine.hpp"
+#include <array>
 #include <fcntl.h>
 #include <string.h> // PRQA S 1014 # strlen/strcmp from <cstring> used directly in this file; explicit include required for portability
 #include <unistd.h>
@@ -116,13 +117,13 @@ inline const char* strnstr(const char* haystack, const char* needle, size_t n) {
 //@return struct containing pointer to cmdline, its length, and error code
 inline CmdlineResult ota_get_cached_cmdline()
 {
-    static char cmdline_cache[2048] = {0};
+    static std::array<char, 2048> cmdline_cache{};
     static size_t cmdline_len = 0;
     static bool cache_initialized = false;
     if (!cache_initialized) {
         const int32_t fd = open(CMDLINE_PATH, O_RDONLY);
         if (fd >= 0) {
-            const ssize_t count = read(fd, cmdline_cache, sizeof(cmdline_cache) - 1U);
+            const ssize_t count = read(fd, cmdline_cache.data(), cmdline_cache.size() - 1U);
             if (count > 0) {
                 cmdline_cache[count] = '\0';
                 cmdline_len = static_cast<size_t>(count);
@@ -139,7 +140,7 @@ inline CmdlineResult ota_get_cached_cmdline()
         }
     }
     
-    return {cmdline_cache, cmdline_len, CmdlineParseError::Success};
+    return {cmdline_cache.data(), cmdline_len, CmdlineParseError::Success};
 }
 
 //Parse an integer option value from cmdline
@@ -161,20 +162,20 @@ inline ParseIntResult ota_parse_cmdline_int(const char* option_name, int32_t def
     }
     
     // Build full option string: "option_name="
-    char search_str[512] = {0};
-    const int32_t ret = snprintf(search_str, sizeof(search_str), "%s=", option_name);
-    if (ret < 0 || static_cast<size_t>(ret) >= sizeof(search_str)) {
+    std::array<char, 512> search_str{};
+    const int32_t ret = snprintf(search_str.data(), search_str.size(), "%s=", option_name);
+    if (ret < 0 || static_cast<size_t>(ret) >= search_str.size()) {
         return {false, default_val, CmdlineParseError::OptionTooLong};
     }
     
     // Find option
-    const char* const c_option = strnstr(cmdline_result.cmdline, search_str, cmdline_result.len);
+    const char* const c_option = strnstr(cmdline_result.cmdline, search_str.data(), cmdline_result.len);
     if (c_option == nullptr) {
         return {false, default_val, CmdlineParseError::InvalidOption};
     }
     
     // Move to value position
-    const size_t search_len = strnlen(search_str, sizeof(search_str));
+    const size_t search_len = strnlen(search_str.data(), search_str.size());
     const char* p = &c_option[search_len];
     
     // Skip leading spaces
@@ -219,20 +220,20 @@ inline ParseStrResult ota_parse_cmdline_str(const char* option_name)
     const size_t cmdline_len = cmdline_result.len;
     
     // Build full option string: "option_name="
-    char search_str[512] = {0};
-    const int32_t ret = snprintf(search_str, sizeof(search_str), "%s=", option_name);
-    if (ret < 0 || static_cast<size_t>(ret) >= sizeof(search_str)) {
+    std::array<char, 512> search_str{};
+    const int32_t ret = snprintf(search_str.data(), search_str.size(), "%s=", option_name);
+    if (ret < 0 || static_cast<size_t>(ret) >= search_str.size()) {
         return {false, "", CmdlineParseError::OptionTooLong};
     }
     
     // Find option
-    const char* const c_option = strnstr(cmdline, search_str, cmdline_len);
+    const char* const c_option = strnstr(cmdline, search_str.data(), cmdline_len);
     if (c_option == nullptr) {
         return {false, "", CmdlineParseError::InvalidOption};
     }
     
     // Move to value position
-    const size_t search_len = strnlen(search_str, sizeof(search_str));
+    const size_t search_len = strnlen(search_str.data(), search_str.size());
     const char* p = &c_option[search_len];
     
     // Skip leading spaces
