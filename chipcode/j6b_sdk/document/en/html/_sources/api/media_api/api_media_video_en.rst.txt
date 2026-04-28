@@ -2065,7 +2065,7 @@ int32_t rotate);
 
 [Feature Description]
 
-Enable GDC processing (used in GDC offline mode; the corresponding GDC configuration binary must be set before running. J6E/M only supports GDC ID 0). This API is not recommended and can be replaced with hb_vio_run_gdc.
+Enable GDC processing (used in GDC offline mode; the corresponding GDC configuration binary must be set before running. J6B only supports GDC ID 0). This API is not recommended and can be replaced with hb_vio_run_gdc.
 
 
 [Sample Code] Refer to :ref:`Sample Code <gdc_sample1_code>`.
@@ -2498,7 +2498,8 @@ int32_t rotate);
 
 - [IN] uint32_t pipeline_id: Specifies the software data pipeline ID, within the range 0 to 23.
 
-- [IN] uint32_t gdc_id: The ID of the corresponding GDC module, with valid values 0 or 1 (J6E/M supports only 0).
+
+- [IN] uint32_t gdc_id: The ID of the corresponding GDC module, with valid values 0 (J6B supports only 0).
 
 - [IN] const gdc_config_t \*gdc_cfg: User-defined GDC configuration. The layout JSON file's input and output do not require 16-bit alignment, but here the input and output widths must be aligned to 16 bits. For data structure, refer to :ref:`gdc_config_t <gdc_config_t>`.
 
@@ -2516,7 +2517,8 @@ int32_t rotate);
 
 [Feature Description]
 
-Enable GDC processing (used in GDC offline mode with the configuration binary parameter input; J6E/M only supports GDC ID 0). Users need to obtain the write address src_img_info for the data to be processed through the hb_mem related interface or hb_vio_get_data corresponding to HB_VIO_GDC_FEEDBACK_SRC_DATA.  The address for the processed results, dst_img_info, should be obtained via the hb_mem related interface. The GDC processed results will be stored in dst_img_info.
+
+Enable GDC processing (used in GDC offline mode with the configuration binary parameter input; J6B only supports GDC ID 0). Users need to obtain the write address src_img_info for the data to be processed through the hb_mem related interface or hb_vio_get_data corresponding to HB_VIO_GDC_FEEDBACK_SRC_DATA.  The address for the processed results, dst_img_info, should be obtained via the hb_mem related interface. The GDC processed results will be stored in dst_img_info.
 
 
 [Sample Code]
@@ -5648,7 +5650,6 @@ ISP Context Data Structure Definition:
       uint32_t len;//Length of context data.
    } isp_context_t;
 
-Pipes Property:
 
 .. code:: c
 
@@ -6602,7 +6603,8 @@ VPM provides channel control, information, and data retrieval for managing relat
 
 he hardware IP input/output under VPM can have different working modes. Some IPs support both OTF (online) and DMA (offline) modes, some only support online mode, while others can operate in either mode. For overall data channel, refer to :ref:`Video Channel Hardware Illustration <vio_scenario_hardware>`. By selecting different module connection methods, various application scenarios can be constructed to support different input data processing.
 
-J6E/M chips have two sets of ISP->PYM, with consistent hardware attributes.
+
+J6B chips have two sets of ISP->PYM, with consistent hardware attributes.
 
 The following table shows the modes supported by each hardware IP:
 
@@ -6612,8 +6614,8 @@ IP                Input Mode          Output Mode
 ================= =================== ===========
 MIPI              OTF                 OTF
 CIM               OTF                 OTF/DMA
-ISP (0,1)         OTF/DMA             OTF/DMA
-PYM (0,1)         OTF/DMA             DMA
+ISP (0)           OTF/DMA             OTF/DMA
+PYM (0)           OTF/DMA             DMA
 PYM 4             DMA                 DMA
 GDC               DMA                 DMA
 ================= =================== ===========

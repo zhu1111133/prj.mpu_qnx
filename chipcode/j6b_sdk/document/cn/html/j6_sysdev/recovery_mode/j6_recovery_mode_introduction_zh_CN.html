@@ -47,7 +47,7 @@
   
   
     <title>20.1. recovery boot介绍</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -604,7 +604,7 @@
 <p>J6X recovery模式指在系统连续启动失败多次后（8次），在下次启动时系统可通过加载固化在Flash和块设备特定位置的备份系统来启动，并在这个精简系统中尝试恢复系统，主要分为recovery boot和recovery系统两个部分。</p>
 <p>约定进入recovery的几种方法：</p>
 <ul class="simple">
-<li><p>Acore控制台输入<code class="docutils literal notranslate"><span class="pre">reboot</span> <span class="pre">recovery</span></code>主动进入（会在AON SRAM上面传递特定启动参数，并让下次重启进入recovery模式）</p></li>
+<li><p>Acore控制台输入 <code class="docutils literal notranslate"><span class="pre">reboot</span> <span class="pre">recovery</span></code> 主动进入（会在AON SRAM上面传递特定启动参数，并让下次重启进入recovery模式）</p></li>
 <li><p>系统启动多次失败之后被动进入recovery（单次上电连续启动失败8次后，则会在第9次启动时进入recovery）</p></li>
 </ul>
 <p>具体模式与slot切换细节请参考MCU Boot方案设计：<a class="reference internal" href="../../j6_mcu_guide/mcu_mcalcdd/mcu_boot/mcu_mcalcdd_mcu_boot_development_guide.html#id1"><span class="std std-ref">整体Boot流程</span></a>。</p>
@@ -636,7 +636,7 @@ s10：可以在recovery rootfs中执行系统还原。
 <h2 id="id3"><span class="section-number">20.1.2. </span>recovery系统默认支持的功能<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <section id="mcu-recovery">
 <h3 id="mcu-recovery"><span class="section-number">20.1.2.1. </span>MCU recovery 系统功能<a class="headerlink" href="#mcu-recovery" title="Link to this heading">¶</a></h3>
-<p>地平线默认使用主分区的MCU镜像当作recovery的MCU镜像来用，故MCU recovery系统与主分区的MCU系统功能一致。</p>
+<p>地平线默认使用主分区的MCU镜像作为recovery的MCU镜像，故MCU recovery系统与主分区的MCU系统功能一致。</p>
 </section>
 <section id="acore-recovery">
 <h3 id="acore-recovery"><span class="section-number">20.1.2.2. </span>Acore recovery 系统功能<a class="headerlink" href="#acore-recovery" title="Link to this heading">¶</a></h3>
@@ -790,7 +790,7 @@ make<span class="w"> </span>menuconfig<span class="w">  </span><span class="c1">
 </pre></div>
 </div>
 <p>生成的recovery镜像在如下目录：</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">$PRODUCT_IMAGE_DIR</span>/recovery_img$<span class="w">  </span><span class="c1">##生成的recovery镜像在此目录下</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">$PRODUCT_IMAGE_DIR</span>/recovery_img<span class="w">  </span><span class="c1">##生成的recovery镜像在此目录下</span>
 </pre></div>
 </div>
 </section>
@@ -801,7 +801,7 @@ make<span class="w"> </span>menuconfig<span class="w">  </span><span class="c1">
 <li><p>注意：recovery镜像需要在lifecycle小于4（OHP）之前烧录。OHP之后系统会对原有的recovery镜像进行重加密，此时通过常规的fastboot与dd的方式无法再更新recovery镜像，烧进去也起不来。（因为没有重加密）</p></li>
 <li><p>方法一：生成recovery后直接使用fastboot flash_all烧写。</p></li>
 </ul>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="nv">$PRODUCT_IMAGE_DIR</span>/<span class="w">  </span><span class="c1">## 进入到img_package目录</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span><span class="nv">$PRODUCT_IMAGE_DIR</span><span class="w">  </span><span class="c1">## 进入到img_package目录</span>
 ./flash_all.sh<span class="w">    </span><span class="c1">##如果生成了recovery镜像，则默认会烧写recovery</span>
 </pre></div>
 </div>

@@ -173,6 +173,10 @@ struct level3_map_setting {
 
 #define TURN_ON_STL_PERIOD_CHECK 1
 #define TURN_OFF_STL_PERIOD_CHECK 2
+#ifdef __QNX__
+#define SHUTDOWN_STL_PERIOD_FLAG   3u
+#endif
+
 #define SELFCHECK_FUSA_INTR_MAX 20u
 
 /*

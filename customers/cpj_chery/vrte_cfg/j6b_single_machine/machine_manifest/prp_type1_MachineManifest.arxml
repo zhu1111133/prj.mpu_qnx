@@ -1425,7 +1425,7 @@
                               <SD GID="doIpProtocolVersion">3</SD>
                               <SD GID="ethernetName">vlan69</SD>
                               <SD GID="oemSpecificRoutingActivationResponseBytesUsed">true</SD>
-                              <SD GID="vin">0</SD>
+                              <SD GID="vin">00000000000000000</SD>
                               <SD GID="tcpBufferSize">32768</SD>
                               <SDG GID="GenericTpConnection">
                                 <SDG-CAPTION>
@@ -1508,7 +1508,7 @@
                           <START-ADDRESS>58368</START-ADDRESS>
                         </DO-IP-REQUEST-CONFIGURATION>
                       </REQUEST-CONFIGURATIONS>
-                      <VIN-INVALIDITY-PATTERN>255</VIN-INVALIDITY-PATTERN>
+                      <VIN-INVALIDITY-PATTERN>0</VIN-INVALIDITY-PATTERN>
                     </DO-IP-INSTANTIATION>
                   </MODULE-INSTANTIATIONS>
                 </MACHINE>

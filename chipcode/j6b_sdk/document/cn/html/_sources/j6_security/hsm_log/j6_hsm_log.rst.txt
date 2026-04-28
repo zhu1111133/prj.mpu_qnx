@@ -10,7 +10,7 @@
 
 |image1|
 
-kernel启动后，会启动HSM log服务，HSM log服务会初始化log buf并告诉hsm，让hsm写入log，HSM log服务会轮询调用OP-TEE的接口获取log，OP-TEE实际从ddr中获取log，并返回log，HSM log服务将log存入/log分区。
+kernel启动后，会启动HSM log服务，HSM log服务会初始化log buf并告诉HSM，让HSM写入log，HSM log服务会轮询调用OP-TEE的接口获取log，OP-TEE实际从ddr中获取log，并返回log，HSM log服务将log存入/log分区。
 
 使用说明
 ==============

@@ -33,7 +33,7 @@
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_02
 static XosThread wtd_thread_tcb;
 //coverity[misra_c_2012_rule_8_9_violation:SUPPRESS], ## violation reason SYSSW_V_8.9_03
-static uint8_t wtd_thread_stack[HB_THREAD_STACK_SIZE_1];
+static uint8_t wtd_thread_stack[HB_THREAD_STACK_SIZE_1] __attribute__((aligned(8)));
 
 static int8_t g_wwdt_injected = 0;
 static int8_t g_wwdt_inited = 0;

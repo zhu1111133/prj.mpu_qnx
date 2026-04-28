@@ -29,7 +29,7 @@ int32_t hb_vpu_unregister_client(int32_t tgid)
 {
 	return videosys_unregister_client(VIDEOSYS_MODULE_VPU, tgid);
 }
-
+//coverity[misra_c_2012_rule_8_7_violation:SUPPRESS], ## violation reason SYSSW_V_8.7_01
 int32_t hb_vpu_set_all_client_exit(void)
 {
 	return videosys_complete_module_exit(VIDEOSYS_MODULE_VPU);

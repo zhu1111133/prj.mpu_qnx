@@ -110,7 +110,7 @@ Acore Build系统增加MCU镜像
 
 
 - 文件路径： ``hbbin/mcubin/j6b_mcubin_r.json``
-- 功能说明：使用Build系统打包，根据json文件打包对应MCU镜像生成Reocvery镜像
+- 功能说明：使用Build系统打包，根据json文件打包对应MCU镜像生成Recovery镜像
 - 添加说明：添加对应MCU镜像
 
 如（以下仅供参考）：

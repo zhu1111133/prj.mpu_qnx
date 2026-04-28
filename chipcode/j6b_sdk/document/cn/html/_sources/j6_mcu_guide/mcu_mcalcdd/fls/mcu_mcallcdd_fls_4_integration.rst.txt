@@ -195,6 +195,17 @@ Info: 对应的Flash一些ID硬件信息。下面会介绍新增一个FlsMemInfo
 
 XspiDsCfg: 该参数暂不使用，可以随便选择一个节点。
 
+
+Fls EB 提供 WRSR 操作，Status Register的配置需要严格按照对应Flash手册进行配置，如部分flash可通过 Status Register配置FLASH颗粒驱动能力等。
+
+WrsrCmd只能顺序配置，即可配置WrsrCmd0 或 WrsrCmd0 & WrsrCmd1 或 WrsrCmd0&WrsrCmd1&WrsrCmd2；
+
+每组SrVal只能顺序配置，如可以配置Sr0Val0 或 Sr0Val0&Sr0Val1 或 Sr0Val0&Sr0Val1&Sr0Val2；
+
+.. image:: media/wrsr.png
+    :align: center
+
+
 新增一个FlsMemInfo节点
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -227,11 +238,6 @@ Flags: 该标志如果为1，则对应切4地址模式，会使用通用指令�
 
 选择指定Flash颗粒
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-如下图，如果FlashConfigUsed没有选中，代码会自动读取外部Flash Id与已配置的Flash列表进行逐一匹配，如果匹配成功就使用该Flash的参数。
-
-.. image:: media/image25.png
-    :align: center
-
 如果选中指定的Flash，则代码只会匹配这个Flash信息，如果配成功就使用该参数，否则失败。不会再去匹配其他Flash信息。
 
 .. image:: media/image26.png

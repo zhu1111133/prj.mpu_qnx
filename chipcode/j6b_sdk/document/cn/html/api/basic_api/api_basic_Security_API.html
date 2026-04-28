@@ -47,7 +47,7 @@
   
   
     <title>1.4. Security API</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -708,7 +708,7 @@ mac_len：输入时为mac的申请内存长度，输出时为gmac值的实际长
 <p>TEEC_SUCCESS：成功</p>
 <p>其他：参考 <a class="reference internal" href="#id1"><span class="std std-ref">错误码描述</span></a></p>
 <p>【功能描述】</p>
-<p>生成gmac接口，支持aes和sm4算法。</p>
+<p>gmac生成接口，支持aes和sm4算法。</p>
 <p>【示例代码】</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">TEEC_Result</span><span class="w"> </span><span class="n">ret</span><span class="p">;</span>
 <span class="kt">uint8_t</span><span class="w"> </span><span class="n">gmac</span><span class="p">[</span><span class="mi">16</span><span class="p">];</span>
@@ -1173,7 +1173,7 @@ id。</p>
 <p>示例：new 1024 keytype= A1000030</p>
 <p>1024指定key长度，keytype指定密钥的类型，密钥类型定义参考 <a class="reference internal" href="#secure-storage"><span class="std std-ref">密钥类型</span></a></p>
 <p>若option为new类型，则在给定keyring上，创建一个给定key
-type类型的密钥，且密钥名为description指定的内容。</p>
+type类型的密钥，且密钥名为description指定的内容</p>
 <ul class="simple">
 <li><p>[IN] size_t plen：创建密钥时为输入的option长度</p></li>
 <li><p>[IN] key_serial_t ringid：keyring的id，当前支持user keyring，该值取-4</p></li>
@@ -1290,12 +1290,12 @@ key密钥的公钥payload，导出的payload格式为pem格式。</p>
 <p>【函数声明】</p>
 <p>int64_t hb_st_key_update(key_serial_t id, const void *payload, size_t plen);</p>
 <p>【功能描述】</p>
-<p>这个函数用于更新TEE中secure key密钥的信息，密钥需要使用hb_st_skey_read导出的密文密钥</p>
+<p>这个函数用于更新TEE中secure key密钥的信息，密钥需要使用hb_st_skey_read导出的密文密钥。</p>
 <p>注意：调用者需要具有该key的write权限。</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] key_serial_t id：key id</p></li>
-<li><p>[OUT] const void *payload：hb_st_key_update接口的option</p></li>
+<li><p>[IN] const void *payload：hb_st_key_update接口的option</p></li>
 </ul>
 <p>其中option取值为：</p>
 <p>update [keydata]</p>
@@ -1349,7 +1349,7 @@ key密钥的公钥payload，导出的payload格式为pem格式。</p>
 <p>【功能描述】</p>
 <p>这个函数用于读取TEE中secure
 key密钥，读出的密钥内容是被客户定制密钥加密过的。</p>
-<p>注意：调用者需要具有该key的read权限和search权限，且该密钥必须为对称密钥。客户密钥是客户提前写入在OPTEE的TA中的。</p>
+<p>注意：调用者需要具有该key的read权限和search权限，且该密钥必须为对称密钥。客户密钥是客户提前写入在OP-TEE的TA中的。</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] key_serial_t id：key id</p></li>
@@ -1359,7 +1359,7 @@ key密钥，读出的密钥内容是被客户定制密钥加密过的。</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：返回放入缓冲区的数据长度。如果buffer为NULL，则将返回所需缓冲区的大小。</p></li>
+<li><p>成功：返回放入缓冲区的数据长度。如果buffer为NULL，则将返回所需缓冲区的大小</p></li>
 <li><p>失败：返回错误码，参考 <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>【示例代码】</p>
@@ -1380,7 +1380,7 @@ key密钥，读出的密钥内容是被客户定制密钥加密过的。</p>
 <p>【函数声明】</p>
 <p>int64_t hb_st_key_invalidate(key_serial_t id);</p>
 <p>【功能描述】</p>
-<p>撤销一个TEE的key</p>
+<p>撤销一个TEE的key。</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] key_serial_t id：key id</p></li>
@@ -1402,10 +1402,10 @@ key密钥，读出的密钥内容是被客户定制密钥加密过的。</p>
 <p>【函数声明】</p>
 <p>int64_t hb_st_key_clear_all(void);</p>
 <p>【功能描述】</p>
-<p>这个函数用于清除所有OPTEE中管理的密钥。</p>
+<p>这个函数用于清除所有OP-TEE中管理的密钥。</p>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：返回HBST_OK。</p></li>
+<li><p>成功：返回HBST_OK</p></li>
 <li><p>失败：返回错误码，参考 <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>【示例代码】</p>
@@ -1431,7 +1431,7 @@ key密钥的信息。</p>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
-<li><p>成功：返回HBST_OK。</p></li>
+<li><p>成功：返回HBST_OK</p></li>
 <li><p>失败：返回错误码，参考 <a class="reference internal" href="#secure-error-code"><span class="std std-ref">SecureStorage error code</span></a></p></li>
 </ul>
 <p>【示例代码】</p>
@@ -1514,7 +1514,7 @@ key密钥的信息。</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] char *key_name：密钥保存名称</p></li>
-<li><p>[OUT] key_data：key的数据信息，hb_key_meta_data</p></li>
+<li><p>[INOUT] key_data：key的数据信息，hb_key_meta_data。key_data中的store_mode作为输入决定从哪个存储介质查询数据</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -1686,7 +1686,7 @@ key密钥的信息。</p>
 <p>【函数声明】</p>
 <p>int64_t hb_st_key_deinit(void);</p>
 <p>【功能描述】</p>
-<p>反初始化</p>
+<p>反初始化。</p>
 <p>【返回值】</p>
 <ul class="simple">
 <li><p>成功：HBST_OK</p></li>
@@ -1707,7 +1707,7 @@ key密钥的信息。</p>
 <p>【函数声明】</p>
 <p>int64_t hb_st_key_search(key_serial_t ringid, const char *type, const char *description, key_serial_t destringid);</p>
 <p>【功能描述】</p>
-<p>搜索指定密钥</p>
+<p>搜索指定密钥。</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] key_serial_t ringid：keyring的id，当前支持user keyring，该值取-4</p></li>
@@ -1735,7 +1735,7 @@ key密钥的信息。</p>
 <p>【函数声明】</p>
 <p>int64_t hb_st_file_store(const char *data_name, hb_key_meta_data *file_data, unsigned char **outbuf);</p>
 <p>【功能描述】</p>
-<p>对于敏感数据进行存储，可以将证书文件作为敏感数据进行储存</p>
+<p>对于敏感数据进行存储，可以将证书文件作为敏感数据进行储存。</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] const char *data_name：文件名</p></li>
@@ -1768,7 +1768,7 @@ key密钥的信息。</p>
 <p>【函数声明】</p>
 <p>int64_t hb_st_file_load(const char *data_name, hb_key_meta_data *file_data, unsigned char **outbuf);</p>
 <p>【功能描述】</p>
-<p>对于储存的敏感数据进行读取，读取出的outbuf为一个指向hb_key_meta_data *的指针，敏感数据明文长度在outbuf的keydata_len当中，敏感数据明文在outbuf-&gt;payload当中</p>
+<p>对于储存的敏感数据进行读取，读取出的outbuf为一个指向hb_key_meta_data *的指针，敏感数据明文长度在outbuf的keydata_len当中，敏感数据明文在outbuf-&gt;payload当中。</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] const char *data_name：文件名</p></li>
@@ -1803,7 +1803,7 @@ key密钥的信息。</p>
 <p>【函数声明】</p>
 <p>int64_t hb_st_get_keyid_by_usage(uint32_t key_flag, uint32_t key_usage)</p>
 <p>【功能描述】</p>
-<p>获取同时满足key_flag与key_usage要求的keyid</p>
+<p>获取同时满足key_flag与key_usage要求的keyid。</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] uint32_t key_flag：查询的密钥具有的flag，密钥的flag需要至少有一个bit满足key_flag的要求</p></li>
@@ -1838,7 +1838,7 @@ key密钥的信息。</p>
 <span class="cp">#define HB_PERSIST_ERROR_NOACCESS            (-20002)   </span><span class="cm">/**&lt; persist no access error */</span>
 
 <span class="cp">#define HB_PERSIST_ERROR_MALLOC              (-20003)   </span><span class="cm">/**&lt; persist malloc error */</span>
-<span class="cp">#define HB_PERSIST_ERROR_SOCKET              (-20004)   </span><span class="cm">/**&lt; persist socket errop */</span>
+<span class="cp">#define HB_PERSIST_ERROR_SOCKET              (-20004)   </span><span class="cm">/**&lt; persist socket error */</span>
 <span class="cp">#define HB_PERSIST_ERROR_CONNECT             (-20005)   </span><span class="cm">/**&lt; persist connect error */</span>
 <span class="cp">#define HB_PERSIST_ERROR_BIND                (-20006)   </span><span class="cm">/**&lt; persist bind error */</span>
 <span class="cp">#define HB_PERSIST_ERROR_LISTEN              (-20007)   </span><span class="cm">/**&lt; persist listen error */</span>
@@ -1933,7 +1933,7 @@ key密钥的信息。</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] fd：与安全存储服务建立起来的连接</p></li>
-<li><p>[INOUT] persistdata：需要解密的文件信息，以及解密结果。</p></li>
+<li><p>[INOUT] persistdata：需要解密的文件信息，以及解密结果</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -1958,7 +1958,7 @@ key密钥的信息。</p>
 <p>【参数描述】</p>
 <ul class="simple">
 <li><p>[IN] fd：与安全存储服务建立起来的连接</p></li>
-<li><p>[IN] file_name：需要删除的文件名称。</p></li>
+<li><p>[IN] file_name：需要删除的文件名称</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">
@@ -1982,9 +1982,9 @@ key密钥的信息。</p>
 <p>向安全存储服务请求删除信息。</p>
 <p>【参数描述】</p>
 <ul class="simple">
-<li><p>[IN] fd：与安全存储服务建立起来的连接。</p></li>
-<li><p>[IN] file_name：需要删除的文件名称。</p></li>
-<li><p>[IN] persistdata：需要删除的文件信息。</p></li>
+<li><p>[IN] fd：与安全存储服务建立起来的连接</p></li>
+<li><p>[IN] file_name：需要删除的文件名称</p></li>
+<li><p>[IN] persistdata：需要删除的文件信息</p></li>
 </ul>
 <p>【返回值】</p>
 <ul class="simple">

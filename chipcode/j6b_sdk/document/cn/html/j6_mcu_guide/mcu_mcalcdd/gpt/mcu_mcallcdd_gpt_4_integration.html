@@ -47,7 +47,7 @@
   
   
     <title>3.8.5. 集成指导</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -662,13 +662,13 @@
 <p>GptGeneral配置集为GPT模块不特定于硬件Channel的通用配置，以下为一种参考配置：</p>
 <p>GptGeneral 参考配置</p>
 <img alt="../../../_images/image225.png" class="align-center" src="../../../_images/image225.png"/>
-<img alt="../../../_images/image314.png" class="align-center" src="../../../_images/image314.png"/>
+<img alt="../../../_images/image320.png" class="align-center" src="../../../_images/image320.png"/>
 </section>
 <section id="gptchannelconfiguration">
 <h3 id="gptchannelconfiguration"><span class="section-number">3.8.5.1.2. </span>举例：GptChannelConﬁguration<a class="headerlink" href="#gptchannelconfiguration" title="Link to this heading">¶</a></h3>
 <p>GptChannelConﬁguration配置集为Gpt Channel的相关配置，以下为一种参考配置：</p>
 <p>(其中，逻辑Channel0映射的硬件Channel为Instance2 Channel0，模式为One-Shot，通知回调默认为NULL_PTR)</p>
-<img alt="../../../_images/image413.png" class="align-center" src="../../../_images/image413.png"/>
+<img alt="../../../_images/image416.png" class="align-center" src="../../../_images/image416.png"/>
 </section>
 </section>
 <section id="id3">
@@ -681,19 +681,19 @@
 <p>如下序列图来自AUTOSAR_SWS_GPTDriver.pdf。</p>
 <section id="gpt-init">
 <h3 id="gpt-init"><span class="section-number">3.8.5.3.1. </span>GPT init<a class="headerlink" href="#gpt-init" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image810.png" class="align-center" src="../../../_images/image810.png"/>
+<img alt="../../../_images/image811.png" class="align-center" src="../../../_images/image811.png"/>
 </section>
 <section id="gpt-continuous-mode">
 <h3 id="gpt-continuous-mode"><span class="section-number">3.8.5.3.2. </span>GPT continuous mode<a class="headerlink" href="#gpt-continuous-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image514.png" class="align-center" src="../../../_images/image514.png"/>
+<img alt="../../../_images/image516.png" class="align-center" src="../../../_images/image516.png"/>
 </section>
 <section id="gpt-one-shot-mode">
 <h3 id="gpt-one-shot-mode"><span class="section-number">3.8.5.3.3. </span>GPT one-shot mode<a class="headerlink" href="#gpt-one-shot-mode" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image67.png" class="align-center" src="../../../_images/image67.png"/>
+<img alt="../../../_images/image610.png" class="align-center" src="../../../_images/image610.png"/>
 </section>
 <section id="disable-enable-notifications">
 <h3 id="disable-enable-notifications"><span class="section-number">3.8.5.3.4. </span>Disable/Enable Notifications<a class="headerlink" href="#disable-enable-notifications" title="Link to this heading">¶</a></h3>
-<img alt="../../../_images/image79.png" class="align-center" src="../../../_images/image79.png"/>
+<img alt="../../../_images/image710.png" class="align-center" src="../../../_images/image710.png"/>
 </section>
 </section>
 <section id="memmap">
@@ -781,12 +781,12 @@ every reset.</p></td>
 <section id="id6">
 <h3 id="id6"><span class="section-number">3.8.5.5.2. </span>多核使用说明<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <p>EB配置多个Channel使用（Channel以实际为准）：</p>
-<img alt="../../../_images/image913.png" class="align-center" src="../../../_images/image913.png"/>
+<img alt="../../../_images/image917.png" class="align-center" src="../../../_images/image917.png"/>
 <p>OS配置Channel中断到需要的Core上（中断号以实际为准），GPT Channel的调用和中断响应是否在同一核心可以由用户自己决定：</p>
-<img alt="../../../_images/image1113.png" class="align-center" src="../../../_images/image1113.png"/>
-<img alt="../../../_images/image129.png" class="align-center" src="../../../_images/image129.png"/>
+<img alt="../../../_images/image1115.png" class="align-center" src="../../../_images/image1115.png"/>
+<img alt="../../../_images/image1212.png" class="align-center" src="../../../_images/image1212.png"/>
 <p>用户根据需求，配置不同Instance的不同Channel，在统一的init之后，通过Gpt_StartTimer接口被绑定核心的Task调用：</p>
-<img alt="../../../_images/image108.png" class="align-center" src="../../../_images/image108.png"/>
+<img alt="../../../_images/image109.png" class="align-center" src="../../../_images/image109.png"/>
 </section>
 </section>
 </section>

@@ -21,7 +21,7 @@ struct flip_thread_arg {
 #define FLIP_STRESSTEST_THREAD_PRIO		6
 #define FLIP_STRESSTEST_THREAD_MAXCNT		6
 #define FLIP_STRESSTEST_THREAD_MAXLOADING	100
-#define FLIP_STACK_SIZE				(XOS_STACK_MIN_SIZE + 0x100)
+#define FLIP_STACK_SIZE				(XOS_STACK_MIN_SIZE + 1024 * 10)
 
 static XosThread flipstresstest_thread_tcb[FLIP_STRESSTEST_THREAD_MAXCNT];
 static uint8_t flipstresstest_thread_stack[FLIP_STRESSTEST_THREAD_MAXCNT][FLIP_STACK_SIZE];

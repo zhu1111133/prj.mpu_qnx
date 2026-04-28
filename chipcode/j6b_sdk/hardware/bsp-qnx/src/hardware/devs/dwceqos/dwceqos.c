@@ -465,6 +465,7 @@ dwceqos_transmit_locked(struct dwceqos_softc *sc)
 	uint32_t	mss;
 	struct dwceqos_hwdesc	hwdesc;
 	static uint64_t netmap_va_pa_offset = 0;
+	int		netmap_fast_path = 0;  // Flag: using netmap fast path (skip dmamap operations)
 
 	mtx_assert(&(sc)->tx_mtx, MA_OWNED);
 	if (((if_getdrvflags(sc->ifp) & IFF_DRV_RUNNING) == 0) ||
@@ -483,6 +484,7 @@ dwceqos_transmit_locked(struct dwceqos_softc *sc)
 		m0 = drbr_peek(sc->ifp, sc->br);
 		remap = 0;
 		tq_pkt_xbytes = 0;
+		netmap_fast_path = 0;  // Reset flag for each packet
 		if (m0 == NULL) {
 			break;
 		}
@@ -510,11 +512,14 @@ retry:
 								sc->txbuf_map[sc->txbuf_idx_head].map, m0, sc->seg, &nsegs, 0);
 				netmap_va_pa_offset = (uint64_t)m0->m_data - (uint64_t)sc->seg[0].ds_addr;
 			} else {
+				// Netmap fast path: use pre-calculated VA-PA offset
+				// Skip bus_dmamap_load to avoid stale slist issue
 				assert(m0->m_next == NULL);
 				nsegs = 1;
 				sc->seg[0].ds_addr = (uint64_t)m0->m_data - netmap_va_pa_offset;
 				sc->seg[0].ds_len = m0->m_len;
 				error = 0;
+				netmap_fast_path = 1;  // Mark as fast path
 			}
 		} else {
 			if (netmap_va_pa_offset != 0) {
@@ -559,8 +564,11 @@ retry:
 			drbr_putback(sc->ifp, sc->br, m0);
 			break;
 		}
-		bus_dmamap_sync(sc->txbuf_tag,
-		    sc->txbuf_map[sc->txbuf_idx_head].map, BUS_DMASYNC_PREWRITE);
+		// Skip bus_dmamap_sync in netmap fast path to avoid stale slist issue
+		if (!netmap_fast_path) {
+			bus_dmamap_sync(sc->txbuf_tag,
+			    sc->txbuf_map[sc->txbuf_idx_head].map, BUS_DMASYNC_PREWRITE);
+		}
 		sc->txbuf_map[sc->txbuf_idx_head].mbuf = m0;
 		BPF_MTAP(ifp, m0);
 		++enqueued;
@@ -615,7 +623,7 @@ retry:
 					}
 				}
 				hwdesc.des3 |= TDES3_FD;
-
+				//coverity[FORWARD_NULL:SUPPRESS], ## false alarm
 				/* check if this packet needs PTP processing */
 				if (PTP_TX_TIMESTAMP(m_temp)) {
 					is_ptp_packet = 1;
@@ -627,6 +635,7 @@ retry:
 				hwdesc.des2 = sc->seg[i].ds_len & TDES2_HL_B1L_MASK;
 				hwdesc.des3 = m0->m_pkthdr.len & TDES3_FL_TPL_MASK;
 			}
+			//coverity[FORWARD_NULL:SUPPRESS], ## false alarm
 			tq_pkt_xbytes += m_temp->m_len;
 
 			/* Last Descriptor of the packet */

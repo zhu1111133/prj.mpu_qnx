@@ -47,7 +47,7 @@
   
   
     <title>1.2. camera diag sample</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -651,7 +651,7 @@
 <section id="id2">
 <h3 id="id2"><span class="section-number">1.2.1.1. </span>软件架构说明<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <p>本sample基于现已实现的camera诊断架构，libcam内的外设诊断功能对外设硬件状态进行监测，并支持将故障状态发送给MCU处理，或通过事件回调方式通知应用处理。若打开诊断功能且使能诊断报告发送时，在libcam.so中会引用libdiaglib.so中的诊断发送API，将诊断信息发送给MCU，再由MCU侧进行处理。若应用通过API注册了camera的事件回调处理函数，则会在故障状态变化时，通过该回调通知到应用进行处理。</p>
-<p><img alt="image0" src="../../_images/image137.png"/></p>
+<p><img alt="image0" src="../../_images/image127.png"/></p>
 <p>camera外设诊断数据通路，默认支持应用注册的事件回调通知，但不发送诊断报告给MCU，此处以sample形式提供，用户可根据实际项目或应用需要，进行定制，本文提供相应的定制使用说明。</p>
 </section>
 <section id="id3">
@@ -702,7 +702,7 @@
 <section id="api">
 <h3 id="api"><span class="section-number">1.2.1.4. </span>API流程说明<a class="headerlink" href="#api" title="Link to this heading">¶</a></h3>
 <p>以下为camera诊断中相关的API调用流程：</p>
-<p><img alt="image1" src="../../_images/image226.png"/></p>
+<p><img alt="image1" src="../../_images/image217.png"/></p>
 <p>此处的 <a class="reference internal" href="../../api/media_api/api_media_video.html#hb-cam-set-event-callback"><span class="std std-ref">hb_cam_set_event_callback</span></a> 为可选调用，若应用需要处理camera诊断事件，可在初始化完成之后通过该API进行回调注册，之后在有故障发生或恢复时会通过该回调通知应用处理。</p>
 </section>
 </section>
