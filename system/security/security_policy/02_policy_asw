@@ -33,6 +33,7 @@ allow aos_amp_default_t self:ability {
     signal:41-46
     iofunc/exec
     network/jailroot
+    public_channel
     xprocess_query:0
 };
 
