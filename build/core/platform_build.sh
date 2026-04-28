@@ -24,8 +24,6 @@ platform_setup()
 
     source envsetup.sh full
 
-    echo "[INFO] CCACHE_DIR after envsetup: ${CCACHE_DIR}"
-
     tmp_environment_variables=$HR_TOP_DIR/out/tmp_environment_variables.sh
     if [ -e $tmp_environment_variables ]; then
         rm -rf $tmp_environment_variables
