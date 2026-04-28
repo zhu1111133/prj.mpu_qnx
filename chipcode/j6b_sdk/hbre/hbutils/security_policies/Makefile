@@ -1,16 +1,5 @@
 OUT_DIR = $(OUTPUT_BUILD_DIR)/hbre/security_policies
 
-SEC_BOSCH_POLICY_FILE = ${HR_TOP_DIR}/../../system/security/security_policy/policy_bosch
-SEC_ASW_POLICY_FILE = ${HR_TOP_DIR}/../../system/security/security_policy/policy_asw
-SEC_VRTE_POLICY_FILE = ${HR_TOP_DIR}/../../system/security/security_policy/policy_vrte
-SEC_DEFAULT_POLICY_FILE = ${HR_TOP_DIR}/../../system/security/security_policy/default_bosch
-
-CUSTOMER_VARIANT ?= $(RB_CUSTOMER_NAME)
-CUSTOMER_POLICY_FILE = ${HR_TOP_DIR}/../../customers/$(CUSTOMER_VARIANT)/security/policy/policy_customer
-DEFAULT_CUSTOMER_POLICY_FILE = ${HR_TOP_DIR}/../../customers/ppj_fvg4/security/policy/policy_customer
-
-SEC_CUSTOMER_POLICY_FILE = $(if $(wildcard $(CUSTOMER_POLICY_FILE)),$(CUSTOMER_POLICY_FILE),$(DEFAULT_CUSTOMER_POLICY_FILE))
-
 .PHONY: build install clean
 
 build:
@@ -18,23 +7,9 @@ build:
 all:
 install:
 	$(Q)mkdir -p ${OUT_DIR}
-	@echo "[secpol] ============================================"
-	@echo "[secpol] CUSTOMER_VARIANT       = $(CUSTOMER_VARIANT)"
-	@echo "[secpol] CUSTOMER_POLICY_FILE   = $(CUSTOMER_POLICY_FILE)"
-	@echo "[secpol] SEC_CUSTOMER_POLICY_FILE = $(SEC_CUSTOMER_POLICY_FILE)"
-	@echo "[secpol] SEC_BOSCH_POLICY_FILE  = $(SEC_BOSCH_POLICY_FILE)"
-	@echo "[secpol] SEC_ASW_POLICY_FILE    = $(SEC_ASW_POLICY_FILE)"
-	@echo "[secpol] SEC_VRTE_POLICY_FILE   = $(SEC_VRTE_POLICY_FILE)"
-	@echo "[secpol] SEC_DEFAULT_POLICY_FILE= $(SEC_DEFAULT_POLICY_FILE)"
-	@echo "[secpol] OUT_DIR                = $(OUT_DIR)"
-	@echo "[secpol] ============================================"
-	secpolcompile -o ${OUT_DIR}/secpol.bin \
-		${SEC_BOSCH_POLICY_FILE} \
-		${SEC_ASW_POLICY_FILE} \
-		${SEC_VRTE_POLICY_FILE} \
-		${SEC_DEFAULT_POLICY_FILE} \
-		${SEC_CUSTOMER_POLICY_FILE}
+	secpolcompile -o ${OUT_DIR}/secpol.bin policy default
 	$(Q)mkdir -p ${SRC_INSTALL_DIR}/proc/boot/
+
 	$(Q)install -d ${SRC_INSTALL_DIR}/proc/boot/
 	install $(OUT_DIR)/* ${SRC_INSTALL_DIR}/proc/boot/
 
