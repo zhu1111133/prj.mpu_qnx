@@ -592,7 +592,71 @@ The following chapter describes all requirements for `OTA dia routine control se
 
    The SW shall print debug logs for traceability, including the file path and the header-check result.
 
-   The request and response message format is as below:
+   **Routine Overview**
+
+   .. code-block:: text
+
+      @startuml FOTA_RID_C000_ZipCheck_Diagram
+      !pragma layout smetana
+      top to bottom direction
+      left to right direction
+
+      title RID C000 – Package ZIP Format Check
+
+      package VRTE #AAFFAA {
+          package DoIP #AAFFAA {
+          }
+      }
+
+      package Exe_OTAClient #AAFFAA {
+          class DiagDownloadRid {
+              +Start()
+          }
+
+          class DiagProvider #Yellow {
+              +diag_RID_C000_Start()
+              --
+              -sizeValid    : bool
+              -isValidMagic : bool
+              -eocdFound    : bool
+              -crcAllOk     : bool
+          }
+
+          class OtaPersistence {
+              +getFileDownloadedSize() : UInt64
+          }
+
+          class SwPackageFile {
+              ..SW_PACKAGE_PATH..
+              ../ota/bsw/update.zip..
+          }
+
+          DoIP            -->  DiagDownloadRid : 31 01 C0 00
+          DiagDownloadRid -->  DiagProvider    : diag_RID_C000_Start()
+          DiagProvider    -->  OtaPersistence  : getFileDownloadedSize()
+          DiagProvider    -->  SwPackageFile   : ifstream binary read
+          DiagProvider    -->  DiagDownloadRid : 71 01 C0 00 RI
+      }
+
+      note bottom of DiagProvider
+        4-stage check (no decompression / no extraction):
+
+        1. sizeValid     : actualFileSize == getFileDownloadedSize()
+        2. isValidMagic  : bytes[0..3] == PK\x03\x04
+        3. eocdFound     : PK\x05\x06 found in last 65 557 bytes,
+                           EOCD parsed -> cdOffset, totalEntries
+        4. crcAllOk      : for each CD entry:
+                             verify PK\x01\x02 magic at cdOffset
+                             seek to local header -> PK\x03\x04
+                             read compressed data in 64 KiB chunks
+                             CRC-32 (poly 0xEDB88320) computed incrementally
+                             compare vs stored CRC in Central Directory entry
+
+        All 4 pass  ->  RI = 0x20 (Successful)
+        Any fail    ->  RI = 0x21 (Failure)
+      end note
+
+      @enduml
 
    .. code-block:: text
 
@@ -625,6 +689,18 @@ The following chapter describes all requirements for `OTA dia routine control se
                0x22 = Inprogress
 
       Implementation note:
-         - The check reads only the zip header signature (PK\x03\x04) from ``SW_PACKAGE_PATH``.
-         - No unzip/extract operation is performed by RID C000.
+         - Check 1 – file size: actual file size must equal the size recorded at download time.
+         - Check 2 – ZIP magic: bytes 0–3 of the file must be ``PK\x03\x04`` (local file header signature).
+         - Check 3 – EOCD + Central Directory + per-entry CRC-32 (no extraction):
+            a. Searches backward in the last 65 557 bytes for the EOCD signature ``PK\x05\x06``.
+            b. Parses the EOCD to locate the Central Directory offset and total entry count.
+            c. Walks every Central Directory entry; verifies ``PK\x01\x02`` magic at each entry.
+            d. For each entry, seeks to the Local File Header (``PK\x03\x04``), then reads the
+               compressed data in 64 KiB chunks and computes a standard CRC-32
+               (PKZIP/ISO-HDLC polynomial, 0xEDB88320) incrementally.
+            e. Compares the computed CRC-32 with the value stored in the Central Directory entry.
+               Any mismatch — including corruption of even a single byte of compressed data —
+               causes the check to fail.
+         - All four checks must pass for RI = 0x20 (Successful).
+         - No decompression/extraction is performed.
 
