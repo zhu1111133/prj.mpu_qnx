@@ -424,7 +424,7 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
         // coco end
        
         if (remainingBytes > 0) {
-            // coco begin validated: g_stub_evp_digest_update_ret controls all EVP_DigestUpdate calls; through Otacontainer_Signature_Verify, setting it to 0 causes the first calculateHash call (array mode, line 545) to fail before the file-mode call is reached; identical cleanup pattern validated by CalculateHash_DigestFinalFail
+            // coco begin validated: g_stub_evp_digest_update_ret controls all EVP_DigestUpdate calls; through Otacontainer_Signature_Verify, setting it to 0 causes the first calculateHash call (array mode, step 3 user cert hash) to fail before the file-mode call (step 6 container hash) is reached; identical cleanup pattern validated by CalculateHash_DigestFinalFail
             if (EVP_DigestUpdate(ctx, buffer.data(), remainingBytes) != 1) { // PRQA S 3000 # buffer is valid and contains remainingBytes of data from last read
                 Log_Debug(m_paraRef.log)  << "EVP_DigestUpdate failed.\n";
                 file.close();
@@ -445,7 +445,7 @@ uint8_t calculateHash(ComponentParameterRef& m_paraRef, const std::string &file_
         // coco end
        
         Log_Debug(m_paraRef.log)  << "Processing array data of size " << arraySize << " bytes\n";
-        // coco begin validated: g_stub_evp_digest_update_ret controls all EVP_DigestUpdate calls uniformly; through Otacontainer_Signature_Verify this produces the expected hash_result!=0 at line 547; identical cleanup pattern (EVP_MD_CTX_free, return rv) validated by CalculateHash_DigestFinalFail
+        // coco begin validated: g_stub_evp_digest_update_ret controls all EVP_DigestUpdate calls uniformly; through Otacontainer_Signature_Verify this produces hash_result!=0 at the step 3 user cert hash check, preventing step 6 from being reached; identical cleanup pattern (EVP_MD_CTX_free, return rv) validated by CalculateHash_DigestFinalFail
         if (EVP_DigestUpdate(ctx, arrayData, arraySize) != 1) {
             Log_Debug(m_paraRef.log)  << "EVP_DigestUpdate failed.\n";
             EVP_MD_CTX_free(ctx);
@@ -573,7 +573,7 @@ SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef & m_pa
         // Step 6: Calculate hash of the container/package file
         std::vector<uint8_t> hash_str_container;
         const uint8_t container_hash = calculateHash(m_paraRef,package_file_path, EVP_sha256(), hash_str_container);
-        // coco begin validated: calculateHash uses shared global stubs (g_stub_evp_ctx_new_ok, g_stub_evp_digest_init_ret, g_stub_evp_digest_update_ret, g_stub_evp_digest_final_ret); any failure setting causes the first calculateHash call (array mode, line 545) to fail at line 547 before this point is reached
+        // coco begin validated: calculateHash uses shared global stubs (g_stub_evp_ctx_new_ok, g_stub_evp_digest_init_ret, g_stub_evp_digest_update_ret, g_stub_evp_digest_final_ret); any failure setting causes the first calculateHash call (array mode, step 3 user cert hash) to return non-zero before this point (step 6 container hash) is reached
         if (container_hash != 0) {
             Log_Debug(m_paraRef.log)  << "Failed to calculate container file hash\n";
             return SignatureVerifyResult::E_CONTAINER_HASH_FAIL;
@@ -596,12 +596,10 @@ SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef & m_pa
             public_key_pem_vector.size(),
             user_key_id,
             user_key_meta_data);
-        // coco begin validated: import_ecdsa_key uses same stubs (g_stub_key_init_ret, g_stub_key_import_ret) as init_ImportKey at step 4a; any stub failure is caught by the earlier root key import. Only malloc failure could reach here, which cannot be triggered in UT
         if (user_import_result != EcdsaVerifyResult::E_SUCCESS) {
             Log_Debug(m_paraRef.log) << "Failed to import user public key\n";
             return SignatureVerifyResult::E_CONTAINER_SIGNATURE_VERIFY_FAIL;
         }
-        // coco end
 
         // Step 8b: Verify container signature using the imported user key ID
         const EcdsaVerifyResult verify_result_container = hsm_akcipher_ecdsa_verify(m_paraRef,
@@ -613,7 +611,7 @@ SignatureVerifyResult Otacontainer_Signature_Verify(ComponentParameterRef & m_pa
 
         hb_st_key_deinit();
  
-        // coco begin validated: verify_result_container false outcome requires g_stub_akcipher_verify_ret to fail only on the second hsm_akcipher_ecdsa_verify call; shared stub controls both calls so failure at step 4b prevents reaching step 8b
+        // coco begin validated: verify_result_container false outcome requires g_stub_akcipher_verify_ret to fail only on the second hsm_akcipher_ecdsa_verify call (step 8b); shared stub controls both calls so failure at step 4 (cert signature verify) prevents reaching step 8b
         if (verify_result_container == EcdsaVerifyResult::E_SUCCESS) {
             Log_Debug(m_paraRef.log)  << "Container signature verification successful\n";
             return SignatureVerifyResult::E_SUCCESS;        
