@@ -19,7 +19,15 @@
 @prefix fno: <https://w3id.org/function/ontology#> .
 @prefix func: <urn:x-evn-master:x_idea_functions:> .
 @prefix metadata: <http://topbraid.org/metadata#> .
-@prefix mpc4-mcu-bsw-byd: <urn:mpc4-mcu-bsw-byd:> .
+@prefix mpc4-mpu-qnx: <urn:mpc4-mpu-qnx:> .
+@prefix mpc4-mpu-qnx-nissan: <urn:mpc4-mpu-qnx-nissan:> .
+@prefix mpc4-mpu-qnx-msil: <urn:mpc4-mpu-qnx-msil:> .
+@prefix mpc4-mpu-qnx-isuzu: <urn:mpc4-mpu-qnx-isuzu:> .
+@prefix mpc4-mpu-qnx-byd: <urn:mpc4-mpu-qnx-byd:> .
+@prefix mpc4-mpu-qnx-gwm: <urn:mpc4-mpu-qnx-gwm:> .
+@prefix mpc4-mpu-qnx-chery: <urn:mpc4-mpu-qnx-chery:> .
+@prefix mpc4-mpu-qnx-jetour: <urn:mpc4-mpu-qnx-jetour:> .
+@prefix mpc4-mpu-qnx-ppj-fvg4: <urn:mpc4-mpu-qnx-ppj-fvg4:> .
 @prefix ns1: <http://semantic.bosch.com/bosch-meta-o:/v1/:> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix prj-core-o: <http://semantic.bosch.com/prj-core-ontology-v3/> .
@@ -2973,7 +2981,7 @@ das-o:DesignDecisionDocument a owl:Class,
     rdfs:label "Design Decision Document" ;
     das-o:hasPackage das-o:DesignDecisionDocumentPackage ;
     rdfs:subClassOf das-o:Artifact ;
-    mpc4-mcu-bsw-byd:needsType "ddd" .
+    mpc4-mpu-qnx:needsType "ddd" .
 
 das-o:Efficiency a das-o:Scope ;
     rdfs:label "Efficiency" .
@@ -3010,7 +3018,7 @@ das-o:FunctionalSafetyRequirement a owl:Class,
     rdfs:label "Functional Safety Requirement" ;
     das-o:hasPackage das-o:SafetyPackage ;
     rdfs:subClassOf das-o:StakeholderRequirement ;
-    mpc4-mcu-bsw-byd:needsType "safety-fsr" .
+    mpc4-mpu-qnx:needsType "safety-fsr" .
 
 das-o:GTest a das-o:SWTestDesignTechnique ;
     rdfs:label "GTest" ;
@@ -3347,84 +3355,84 @@ das-o:SafetyGoal a owl:Class,
     rdfs:label "Safety Goal" ;
     das-o:hasPackage das-o:SafetyPackage ;
     rdfs:subClassOf das-o:Artifact ;
-    mpc4-mcu-bsw-byd:needsType "safety-sg" .
+    mpc4-mpu-qnx:needsType "safety-sg" .
 
 das-o:SecurityAsset a owl:Class,
         sh:NodeShape ;
     rdfs:label "Security Asset" ;
     das-o:hasPackage das-o:SecurityPackage ;
     rdfs:subClassOf das-o:Artifact ;
-    mpc4-mcu-bsw-byd:needsType "sec-ast" .
+    mpc4-mpu-qnx:needsType "sec-ast" .
 
 das-o:SecurityAssumption a owl:Class,
         sh:NodeShape ;
     rdfs:label "Security Assumption" ;
     das-o:hasPackage das-o:SecurityPackage ;
     rdfs:subClassOf das-o:Artifact ;
-    mpc4-mcu-bsw-byd:needsType "sec-asm" .
+    mpc4-mpu-qnx:needsType "sec-asm" .
 
 das-o:SecurityClaim a owl:Class,
         sh:NodeShape ;
     rdfs:label "Security Claim" ;
     das-o:hasPackage das-o:SecurityPackage ;
     rdfs:subClassOf das-o:Artifact ;
-    mpc4-mcu-bsw-byd:needsType "sec-sc" .
+    mpc4-mpu-qnx:needsType "sec-sc" .
 
 das-o:SecurityControl a owl:Class,
         sh:NodeShape ;
     rdfs:label "Security Control" ;
     das-o:hasPackage das-o:SecurityPackage ;
     rdfs:subClassOf das-o:Artifact ;
-    mpc4-mcu-bsw-byd:needsType "sec-ctrl" .
+    mpc4-mpu-qnx:needsType "sec-ctrl" .
 
 das-o:SecurityDamageScenario a owl:Class,
         sh:NodeShape ;
     rdfs:label "Security Damage Scenario" ;
     das-o:hasPackage das-o:SecurityPackage ;
     rdfs:subClassOf das-o:Artifact ;
-    mpc4-mcu-bsw-byd:needsType "sec-ds" .
+    mpc4-mpu-qnx:needsType "sec-ds" .
 
 das-o:SecurityGoal a owl:Class,
         sh:NodeShape ;
     rdfs:label "Security Goal" ;
     das-o:hasPackage das-o:SecurityPackage ;
     rdfs:subClassOf das-o:Artifact ;
-    mpc4-mcu-bsw-byd:needsType "sec-goal" .
+    mpc4-mpu-qnx:needsType "sec-goal" .
 
 das-o:SecurityMisuseCase a owl:Class,
         sh:NodeShape ;
     rdfs:label "Security Misuse Case" ;
     das-o:hasPackage das-o:SecurityPackage ;
     rdfs:subClassOf das-o:Artifact ;
-    mpc4-mcu-bsw-byd:needsType "sec-muc" .
+    mpc4-mpu-qnx:needsType "sec-muc" .
 
 das-o:SecurityResidualRisk a owl:Class,
         sh:NodeShape ;
     rdfs:label "Security Residual Risk" ;
     das-o:hasPackage das-o:SecurityPackage ;
     rdfs:subClassOf das-o:Artifact ;
-    mpc4-mcu-bsw-byd:needsType "sec-resrisk" .
+    mpc4-mpu-qnx:needsType "sec-resrisk" .
 
 das-o:SecurityRisk a owl:Class,
         sh:NodeShape ;
     rdfs:label "Security Risk" ;
     das-o:hasPackage das-o:SecurityPackage ;
     rdfs:subClassOf das-o:Artifact ;
-    mpc4-mcu-bsw-byd:needsType "sec-risk" .
+    mpc4-mpu-qnx:needsType "sec-risk" .
 
 das-o:SecurityThreat a owl:Class,
         sh:NodeShape ;
     rdfs:label "Security Threat" ;
     das-o:hasPackage das-o:SecurityPackage ;
     rdfs:subClassOf das-o:Artifact ;
-    mpc4-mcu-bsw-byd:needsType "sec-th" .
+    mpc4-mpu-qnx:needsType "sec-th" .
 
 das-o:SecurityThreatScenario a owl:Class,
         sh:NodeShape ;
     rdfs:label "Security Threat Scenario" ;
     das-o:hasPackage das-o:SecurityPackage ;
     rdfs:subClassOf das-o:Artifact ;
-    mpc4-mcu-bsw-byd:needsType "sec-scen" .
+    mpc4-mpu-qnx:needsType "sec-scen" .
 
 das-o:SeverityMedium a das-o:Severity ;
     rdfs:label "Medium" .
@@ -3557,7 +3565,7 @@ das-o:SystemComponent a owl:Class,
     rdfs:label "System Component" ;
     das-o:hasPackage das-o:ArchitecturePackage ;
     rdfs:subClassOf das-o:Component ;
-    mpc4-mcu-bsw-byd:needsType "comp-sys" .
+    mpc4-mpu-qnx:needsType "comp-sys" .
 
 das-o:SystemHILCANoe a das-o:TestPlatform ;
     rdfs:label "SystemHIL_CANoe " .
@@ -3610,7 +3618,7 @@ das-o:TestExecutionLog a owl:Class,
     rdfs:subClassOf eng-verificationvalidation-o:TestExecutionLog,
         das-o:Artifact ;
     sh:property das-o:TestExecutionLog-refersToTestProcedure ;
-    mpc4-mcu-bsw-byd:needsType "test-execution" .
+    mpc4-mpu-qnx:needsType "test-execution" .
 
 das-o:TestOutcome a owl:Class,
         sh:NodeShape ;
@@ -3624,7 +3632,7 @@ das-o:TestOutcome a owl:Class,
         das-o:TestOutcome-iteration ;
     sh:rule das-o:VariantInputForTestOutcome ;
     sh:sparql das-o:constrainToTestCasePvInputForTestOutcome ;
-    mpc4-mcu-bsw-byd:needsType "test-outcome" .
+    mpc4-mpu-qnx:needsType "test-outcome" .
 
 das-o:TestScript-estimatedExecutionDuration a sh:PropertyShape ;
     teamwork:definedIn <urn:x-evn-master:x_org_xc_adda_eng_das_ontology_v1> ;
@@ -3737,12 +3745,12 @@ das-o:description a owl:DatatypeProperty ;
 das-o:doorsLink a owl:DatatypeProperty ;
     rdfs:label "doors link" ;
     rdfs:comment "Link to requirement in DOORS." ;
-    mpc4-mcu-bsw-byd:needsOption "da_doors_link" .
+    mpc4-mpu-qnx:needsOption "da_doors_link" .
 
 das-o:enterpriseArchitectUsedInDiagram a owl:ObjectProperty ;
     rdfs:label "ea used in diagram" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "ea_used_in_diagram" .
+    mpc4-mpu-qnx:needsOption "ea_used_in_diagram" .
 
 das-o:floatMIn a owl:DatatypeProperty ;
     rdfs:label "Float MIn" ;
@@ -3759,9 +3767,9 @@ das-o:floatValue a owl:DatatypeProperty ;
 das-o:hasArchitecture a owl:ObjectProperty ;
     rdfs:label "has architecture" ;
     rdfs:subPropertyOf bosch-standardrelation-o:has ;
-    mpc4-mcu-bsw-byd:needsOption "architecture" .
+    mpc4-mpu-qnx:needsOption "architecture" .
 
-das-o:hasAsil mpc4-mcu-bsw-byd:needsOption "asil" .
+das-o:hasAsil mpc4-mpu-qnx:needsOption "asil" .
 
 das-o:hasAutomotiveSafetyIntegrityLevel a owl:ObjectProperty ;
     rdfs:label "has Automotive Safety Integrity Level" ;
@@ -3770,42 +3778,42 @@ das-o:hasAutomotiveSafetyIntegrityLevel a owl:ObjectProperty ;
 das-o:hasConformityRelevant a owl:ObjectProperty ;
     rdfs:label "has conformity relevant" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "conformity_relevant" .
+    mpc4-mpu-qnx:needsOption "conformity_relevant" .
 
 das-o:hasDesignDecisionDocumentApprovalState a owl:ObjectProperty ;
     rdfs:label "has ddd approval state" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "ddd_approval_state" .
+    mpc4-mpu-qnx:needsOption "ddd_approval_state" .
 
 das-o:hasDesignDecisionDocumentHost a owl:ObjectProperty ;
     rdfs:label "has ddd host" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "ddd_host" .
+    mpc4-mpu-qnx:needsOption "ddd_host" .
 
 das-o:hasDesignDecisionDocumentSystemElements a owl:ObjectProperty ;
     rdfs:label "has ddd system elements" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "ddd_system_elements" .
+    mpc4-mpu-qnx:needsOption "ddd_system_elements" .
 
 das-o:hasEnterpriseArchitectElementGuid a owl:ObjectProperty ;
     rdfs:label "has ea element guid" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "ea_element_guid" .
+    mpc4-mpu-qnx:needsOption "ea_element_guid" .
 
 das-o:hasEnterpriseArchitectHtmlLink a owl:ObjectProperty ;
     rdfs:label "has ea html link" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "ea_html_link" .
+    mpc4-mpu-qnx:needsOption "ea_html_link" .
 
 das-o:hasEnterpriseArchitectType a owl:ObjectProperty ;
     rdfs:label "has ea type" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "ea_type" .
+    mpc4-mpu-qnx:needsOption "ea_type" .
 
 das-o:hasFeature a owl:ObjectProperty ;
     rdfs:label "has feature" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "feature" .
+    mpc4-mpu-qnx:needsOption "feature" .
 
 das-o:hasProjectManagementOffice a owl:ObjectProperty ;
     rdfs:label "has Project Management Office" ;
@@ -3824,42 +3832,42 @@ das-o:hasSWTestCategory a owl:ObjectProperty ;
 das-o:hasSWTestLevel a owl:ObjectProperty ;
     rdfs:label "has SW Test Level" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "has_test_level" .
+    mpc4-mpu-qnx:needsOption "has_test_level" .
 
 das-o:hasSafeState a owl:ObjectProperty ;
     rdfs:label "has safe state" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "da_safe_state" .
+    mpc4-mpu-qnx:needsOption "da_safe_state" .
 
 das-o:hasSecurityAttackFeasibilityLevel a owl:ObjectProperty ;
     rdfs:label "has security attack feasibility level" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "security_attack_feasibility_level" .
+    mpc4-mpu-qnx:needsOption "security_attack_feasibility_level" .
 
 das-o:hasSecurityImpactCategory a owl:ObjectProperty ;
     rdfs:label "has security impact category" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "security_impact_category" .
+    mpc4-mpu-qnx:needsOption "security_impact_category" .
 
 das-o:hasSecurityImpactRating a owl:ObjectProperty ;
     rdfs:label "has security impact rating" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "security_impact_rating" .
+    mpc4-mpu-qnx:needsOption "security_impact_rating" .
 
 das-o:hasSecurityProperty a owl:ObjectProperty ;
     rdfs:label "has security property" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "security_property" .
+    mpc4-mpu-qnx:needsOption "security_property" .
 
 das-o:hasSecurityResponsibleParty a owl:ObjectProperty ;
     rdfs:label "has security responsible party" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "security_responsible_party" .
+    mpc4-mpu-qnx:needsOption "security_responsible_party" .
 
 das-o:hasSecurityRiskLevel a owl:ObjectProperty ;
     rdfs:label "has security risk level" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "security_risk_level" .
+    mpc4-mpu-qnx:needsOption "security_risk_level" .
 
 das-o:hasSoftwareEvaluationTool a owl:ObjectProperty ;
     rdfs:label "has software evaluation tool" ;
@@ -3876,22 +3884,22 @@ das-o:hasTeam a owl:ObjectProperty ;
 das-o:hasTestEquipment a owl:ObjectProperty ;
     rdfs:label "has test equipment" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "test_equipment" .
+    mpc4-mpu-qnx:needsOption "test_equipment" .
 
 das-o:hasTestMethod a owl:ObjectProperty ;
     rdfs:label "has test method" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "test_method" .
+    mpc4-mpu-qnx:needsOption "test_method" .
 
 das-o:hasTestSteps a owl:ObjectProperty ;
     rdfs:label "has test steps" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "test_steps" .
+    mpc4-mpu-qnx:needsOption "test_steps" .
 
 das-o:hasTestSummary a owl:ObjectProperty ;
     rdfs:label "has test summary" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "test_summary" .
+    mpc4-mpu-qnx:needsOption "test_summary" .
 
 das-o:hasTestType a owl:ObjectProperty ;
     rdfs:label "has test type" ;
@@ -3900,17 +3908,17 @@ das-o:hasTestType a owl:ObjectProperty ;
 das-o:hasTestVerificationCriteria a owl:ObjectProperty ;
     rdfs:label "has test verification criteria" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "test_verification_criteria" .
+    mpc4-mpu-qnx:needsOption "test_verification_criteria" .
 
 das-o:hasTimingRequirements a owl:ObjectProperty ;
     rdfs:label "has timing requirements" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "da_timing_requirements" .
+    mpc4-mpu-qnx:needsOption "da_timing_requirements" .
 
 das-o:hasVariant a owl:ObjectProperty ;
     rdfs:label "has variant" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "variants" .
+    mpc4-mpu-qnx:needsOption "variants" .
 
 das-o:hasVersion a owl:ObjectProperty ;
     rdfs:label "has version" ;
@@ -4763,17 +4771,17 @@ sh:zeroOrOnePath a rdf:Property ;
 
 <urn:meta-schema:isTypeOf> rdfs:subPropertyOf bosch-standardrelation-o:relatesTo .
 
-mpc4-mcu-bsw-byd:needsLink a owl:DatatypeProperty ;
-    rdfs:label "mpc4-mcu-bsw-byd needs link" ;
-    rdfs:comment "this data type property maps a given object property to an explicit needs link in mpc4-mcu-bsw-byd" .
+mpc4-mpu-qnx:needsLink a owl:DatatypeProperty ;
+    rdfs:label "mpc4-mpu-qnx needs link" ;
+    rdfs:comment "this data type property maps a given object property to an explicit needs link in mpc4-mpu-qnx" .
 
-mpc4-mcu-bsw-byd:needsOption a owl:DatatypeProperty ;
-    rdfs:label "mpc4-mcu-bsw-byd needs option" ;
-    rdfs:comment "this data type property maps a given data type (or object) property to an explicit needs option in mpc4-mcu-bsw-byd" .
+mpc4-mpu-qnx:needsOption a owl:DatatypeProperty ;
+    rdfs:label "mpc4-mpu-qnx needs option" ;
+    rdfs:comment "this data type property maps a given data type (or object) property to an explicit needs option in mpc4-mpu-qnx" .
 
-mpc4-mcu-bsw-byd:needsType a owl:DatatypeProperty ;
-    rdfs:label "mpc4-mcu-bsw-byd needs type" ;
-    rdfs:comment "this data type property maps a given class to an explicit needs type in mpc4-mcu-bsw-byd" .
+mpc4-mpu-qnx:needsType a owl:DatatypeProperty ;
+    rdfs:label "mpc4-mpu-qnx needs type" ;
+    rdfs:comment "this data type property maps a given class to an explicit needs type in mpc4-mpu-qnx" .
 
 <urn:x-evn-master:x_idea_functions> a owl:Ontology ;
     rdfs:label "x_idea_functions" ;
@@ -5632,7 +5640,7 @@ eng-core-o:version a owl:DatatypeProperty ;
     rdfs:comment "to allow version-precise baselining in configuration management (prerequisite for baselining) <br>- in case the version is not defined, selection of the version is flexible in configuration management based on rules"^^rdf:HTML ;
     rdfs:domain eng-core-o:EngineeringWorkProduct ;
     rdfs:range xsd:string ;
-    mpc4-mcu-bsw-byd:needsOption "version" .
+    mpc4-mpu-qnx:needsOption "version" .
 
 eng-requirementcore-o: a owl:Ontology ;
     rdfs:label "eng-RequirementCore-Ontology-v1" ;
@@ -6013,12 +6021,12 @@ eng-requirementcore-o:createdBy a owl:ObjectProperty ;
     rdfs:domain eng-requirementcore-o:AdministrativeData ;
     rdfs:range bosch-core-o:NaturalPerson ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "created_by" .
+    mpc4-mpu-qnx:needsOption "created_by" .
 
 eng-requirementcore-o:createdOn a owl:DatatypeProperty ;
     rdfs:label "created On" ;
     rdfs:comment "Date on which the artifact was created" ;
-    mpc4-mcu-bsw-byd:needsOption "created_on" .
+    mpc4-mpu-qnx:needsOption "created_on" .
 
 eng-requirementcore-o:customerAcceptanceOfValidationStatus a owl:ObjectProperty ;
     rdfs:label "customer Acceptance Of ValidationStatus" ;
@@ -6042,7 +6050,7 @@ eng-requirementcore-o:groupsRequirement a owl:ObjectProperty ;
     rdfs:domain eng-requirementcore-o:SpecificationArtifact ;
     rdfs:range eng-requirementcore-o:SpecificationArtifact ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "groups_requirement" .
+    mpc4-mpu-qnx:needsOption "groups_requirement" .
 
 eng-requirementcore-o:hasCurrentRequirementResponsiblePerson a owl:ObjectProperty ;
     rdfs:label "has Current Requirement Responsible Person" ;
@@ -6050,14 +6058,14 @@ eng-requirementcore-o:hasCurrentRequirementResponsiblePerson a owl:ObjectPropert
     rdfs:domain eng-requirementcore-o:Requirement ;
     rdfs:range bosch-core-o:NaturalPerson ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "responsible_person" .
+    mpc4-mpu-qnx:needsOption "responsible_person" .
 
 eng-requirementcore-o:hasDocumentSource a owl:ObjectProperty ;
     rdfs:label "has Document Source" ;
     rdfs:domain eng-requirementcore-o:Requirement ;
     rdfs:range <http://semantic.bosch.com/itdm-technicaldocument-ontology-v1/TechnicalDocumentIteration> ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "document_source" .
+    mpc4-mpu-qnx:needsOption "document_source" .
 
 eng-requirementcore-o:hasRootSpecificationArtifact a owl:ObjectProperty ;
     rdfs:label "has Root Specification Artifact" ;
@@ -6071,7 +6079,7 @@ eng-requirementcore-o:isAssumption a owl:ObjectProperty ;
     rdfs:domain eng-requirementcore-o:Requirement ;
     rdfs:range eng-requirementcore-o:YesNo ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "is_assumption" .
+    mpc4-mpu-qnx:needsOption "is_assumption" .
 
 eng-requirementcore-o:isBaseline a owl:DatatypeProperty ;
     rdfs:label "is Baseline" .
@@ -6081,17 +6089,17 @@ eng-requirementcore-o:modifiedBy a owl:ObjectProperty ;
     rdfs:domain eng-requirementcore-o:AdministrativeData ;
     rdfs:range bosch-core-o:NaturalPerson ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "modified_by" .
+    mpc4-mpu-qnx:needsOption "modified_by" .
 
 eng-requirementcore-o:modifiedOn a owl:DatatypeProperty ;
     rdfs:label "modified On" ;
     rdfs:comment "Date of latest change" ;
-    mpc4-mcu-bsw-byd:needsOption "modified_on" .
+    mpc4-mpu-qnx:needsOption "modified_on" .
 
 eng-requirementcore-o:name a owl:DatatypeProperty ;
     rdfs:label "name" ;
     rdfs:comment "The human readable and understandable name of this object" ;
-    mpc4-mcu-bsw-byd:needsOption "title" .
+    mpc4-mpu-qnx:needsOption "title" .
 
 eng-requirementcore-o:requirementCategory a owl:ObjectProperty ;
     rdfs:label "requirement Category" ;
@@ -6099,22 +6107,22 @@ eng-requirementcore-o:requirementCategory a owl:ObjectProperty ;
     rdfs:domain eng-requirementcore-o:Requirement ;
     rdfs:range eng-requirementcore-o:RequirementCategory ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "req_category" .
+    mpc4-mpu-qnx:needsOption "req_category" .
 
 eng-requirementcore-o:safetyLevel a owl:DatatypeProperty ;
     rdfs:label "safety Level" ;
     rdfs:comment "Defines the relevance of the requirement for safety engineering according to a defined standard.<br /><br />Note1: For non-automotive ISO61508 defines safety level values<br /><br />Note2: For automotive ISO26262 is the functional safety standard which defines ASILs<br /><br />Note3: The following value list should be used for ASIL: <br />QM, A, B, C, D, QM(A), QM(B), QM(C), QM(D), A(A), A(B), A(C), A(D), B(B), B(C), B(D), C(C), C(D), D(D)" ;
-    mpc4-mcu-bsw-byd:needsOption "safety_level" .
+    mpc4-mpu-qnx:needsOption "safety_level" .
 
 eng-requirementcore-o:securityLevel a owl:DatatypeProperty ;
     rdfs:label "security Level" ;
     rdfs:comment "Defines the relevance of the requirement for security engineering according to a defined standard.<br /><br />Note1: For automotive ISO21434 cyber security standard defines Cybersecurty Assurance Level (CAL) which are defined as CAL1, CAL2, CAL3, CAL4<br />" ;
-    mpc4-mcu-bsw-byd:needsOption "sec_level" .
+    mpc4-mpu-qnx:needsOption "sec_level" .
 
 eng-requirementcore-o:sequenceNumber a owl:DatatypeProperty ;
     rdfs:label "sequence Number" ;
     rdfs:comment "The order of artifact related to the grouping SpecificaitonArtifact<br /><br />Note: Typically the grouping artifact would be a heading. Sometimes a hierarchy of requirements can be seen in some tool implementations" ;
-    mpc4-mcu-bsw-byd:needsOption "sequence_number" .
+    mpc4-mpu-qnx:needsOption "sequence_number" .
 
 eng-requirementcore-o:stakeholderIdentifier a owl:DatatypeProperty ;
     rdfs:label "stakeholder Identifier" ;
@@ -7101,7 +7109,7 @@ eng-verificationvalidation-o:VerificationAndValidationStrategy-isIncludedByOrgan
 eng-verificationvalidation-o:actualResult a owl:DatatypeProperty ;
     rdfs:label "actual Result" ;
     rdfs:comment "The behavior produced/observed when a component or system is tested [ISTQB]<br>EXAMPLE Outputs to hardware, changes to data, reports, and communication messages sent<br>[ISO 29119-1:2013, as Actual Results]"^^rdf:HTML ;
-    mpc4-mcu-bsw-byd:needsOption "actual_result" .
+    mpc4-mpu-qnx:needsOption "actual_result" .
 
 eng-verificationvalidation-o:canRevealDefect a owl:ObjectProperty ;
     rdfs:label "can Reveal Defect" ;
@@ -7142,7 +7150,7 @@ eng-verificationvalidation-o:documentsReviewParticipant a owl:ObjectProperty ;
 
 eng-verificationvalidation-o:estimatedExecutionDuration a owl:DatatypeProperty ;
     rdfs:label "estimated Execution Duration" ;
-    mpc4-mcu-bsw-byd:needsOption "duration" .
+    mpc4-mpu-qnx:needsOption "duration" .
 
 eng-verificationvalidation-o:evaluatesTestItem a owl:ObjectProperty ;
     rdfs:label "evaluates Test Item" ;
@@ -7153,12 +7161,12 @@ eng-verificationvalidation-o:evaluatesTestItem a owl:ObjectProperty ;
 eng-verificationvalidation-o:executionInstruction a owl:DatatypeProperty ;
     rdfs:label "execution Instruction" ;
     rdfs:comment "Step for running a test on a component or system producing actual results. [adapted from ISTQB]"^^rdf:HTML ;
-    mpc4-mcu-bsw-byd:needsOption "instruction" .
+    mpc4-mpu-qnx:needsOption "instruction" .
 
 eng-verificationvalidation-o:executionStartTime a owl:DatatypeProperty ;
     rdfs:label "execution Start Time" ;
     rdfs:comment "Point in time when the test script execution was started"^^rdf:HTML ;
-    mpc4-mcu-bsw-byd:needsOption "execution_start_time" .
+    mpc4-mpu-qnx:needsOption "execution_start_time" .
 
 eng-verificationvalidation-o:hasPlannedParticipant a owl:ObjectProperty ;
     rdfs:label "has Planned Participant" ;
@@ -7263,7 +7271,7 @@ eng-verificationvalidation-o:isParameterizedByInputTestData a owl:ObjectProperty
     rdfs:domain eng-verificationvalidation-o:TestCase ;
     rdfs:range eng-verificationvalidation-o:InputTestData ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "test_data" .
+    mpc4-mpu-qnx:needsOption "test_data" .
 
 eng-verificationvalidation-o:isPartOfTestProcedure a owl:ObjectProperty ;
     rdfs:label "is Part Of Test Procedure" ;
@@ -7276,7 +7284,7 @@ eng-verificationvalidation-o:isPartOfTestSpecification a owl:ObjectProperty ;
     rdfs:domain eng-verificationvalidation-o:TestCase ;
     rdfs:range eng-verificationvalidation-o:TestSpecification ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "test_specification" .
+    mpc4-mpu-qnx:needsOption "test_specification" .
 
 eng-verificationvalidation-o:isPerformedUsingStaticAnalysisTool a owl:ObjectProperty ;
     rdfs:label "is Performed Using Static Analysis Tool" ;
@@ -7307,7 +7315,7 @@ eng-verificationvalidation-o:isSpecifiedInTestScript a owl:ObjectProperty ;
     rdfs:domain eng-verificationvalidation-o:TestCase ;
     rdfs:range eng-verificationvalidation-o:TestScript ;
     rdfs:subPropertyOf das-o:isSpecifiedBy ;
-    mpc4-mcu-bsw-byd:needsOption "test_script" .
+    mpc4-mpu-qnx:needsOption "test_script" .
 
 eng-verificationvalidation-o:isSpecifiedbyTestScript a owl:ObjectProperty ;
     rdfs:label "is Specified by Test Script" ;
@@ -7439,7 +7447,7 @@ eng-verificationvalidation-o:refersToTestItem a owl:ObjectProperty ;
     rdfs:domain eng-verificationvalidation-o:TestExecutionLog ;
     rdfs:range eng-verificationvalidation-o:TestItem ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "refers_to_test_item" .
+    mpc4-mpu-qnx:needsOption "refers_to_test_item" .
 
 eng-verificationvalidation-o:refersToTestStatusMetrics a owl:ObjectProperty ;
     rdfs:label "refers To Test Status Metrics" ;
@@ -7491,7 +7499,7 @@ eng-verificationvalidation-o:reviewer a owl:ObjectProperty ;
     rdfs:domain eng-verificationvalidation-o:TestDesignArtifact ;
     rdfs:range bosch-core-o:NaturalPerson ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "reviewer" .
+    mpc4-mpu-qnx:needsOption "reviewer" .
 
 eng-verificationvalidation-o:scope a owl:DatatypeProperty ;
     rdfs:label "Scope" .
@@ -7539,7 +7547,7 @@ eng-verificationvalidation-o:testType a owl:ObjectProperty ;
     rdfs:domain eng-verificationvalidation-o:TestCase ;
     rdfs:range eng-verificationvalidation-o:TestType ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "test_type" .
+    mpc4-mpu-qnx:needsOption "test_type" .
 
 eng-verificationvalidation-o:testsTestItem a owl:ObjectProperty ;
     rdfs:label "tests Test Item" ;
@@ -10534,7 +10542,7 @@ x-idea-mc-red:isRequirementStatusOf a owl:ObjectProperty ;
 x-idea-mc-red:tag a owl:DatatypeProperty ;
     rdfs:label "tag" ;
     rdfs:comment "Additional tag for an entity." ;
-    mpc4-mcu-bsw-byd:needsOption "tags" .
+    mpc4-mpu-qnx:needsOption "tags" .
 
 das-o:Activity-activityType a sh:PropertyShape ;
     sh:class das-o:ActivityType ;
@@ -12061,7 +12069,7 @@ das-o:Resource a owl:Class,
     das-o:hasPackage das-o:ArchitecturePackage ;
     rdfs:subClassOf das-o:Artifact ;
     sh:property das-o:Resource-isUsedBy ;
-    mpc4-mcu-bsw-byd:needsType "resource" .
+    mpc4-mpu-qnx:needsType "resource" .
 
 das-o:Resource-isUsedBy a sh:PropertyShape ;
     sh:class das-o:Interface ;
@@ -12791,7 +12799,7 @@ das-o:accepts a owl:ObjectProperty ;
     rdfs:label "accepts" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isAcceptedWith ;
-    mpc4-mcu-bsw-byd:needsLink "sec_accepts" .
+    mpc4-mpu-qnx:needsLink "sec_accepts" .
 
 das-o:actualProjectEffort a owl:DatatypeProperty ;
     rdfs:label "actual Project Effort" .
@@ -12920,7 +12928,7 @@ das-o:belongsToTestOutcome a owl:ObjectProperty ;
 das-o:changeID a owl:DatatypeProperty ;
     rdfs:label "change ID" ;
     rdfs:comment "Contains the reason for the changes motivated internally or by official Change Request. Mandatory in case of change request." ;
-    mpc4-mcu-bsw-byd:needsOption "da_change_id" .
+    mpc4-mpu-qnx:needsOption "da_change_id" .
 
 das-o:changeRequestAnalysisInternal a owl:DatatypeProperty ;
     rdfs:label "change request analysis internal" .
@@ -12959,13 +12967,13 @@ das-o:correspondingImpact a owl:ObjectProperty ;
     rdfs:label "corresponding impact" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isPartOf ;
-    mpc4-mcu-bsw-byd:needsLink "sec_scen_damage" .
+    mpc4-mpu-qnx:needsLink "sec_scen_damage" .
 
 das-o:correspondingMisuseCase a owl:ObjectProperty ;
     rdfs:label "corresponding misuse case" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:correspondingThreat ;
-    mpc4-mcu-bsw-byd:needsLink "sec_misuse" .
+    mpc4-mpu-qnx:needsLink "sec_misuse" .
 
 das-o:customerRating a owl:DatatypeProperty ;
     rdfs:label "customer rating" .
@@ -12981,11 +12989,11 @@ das-o:discusses a owl:ObjectProperty ;
     rdfs:label "discusses" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isDiscussedBy ;
-    mpc4-mcu-bsw-byd:needsLink "discusses" .
+    mpc4-mpu-qnx:needsLink "discusses" .
 
 das-o:enumValues a owl:DatatypeProperty ;
     rdfs:label "enum Values" ;
-    mpc4-mcu-bsw-byd:needsOption "da_enum_values" .
+    mpc4-mpu-qnx:needsOption "da_enum_values" .
 
 das-o:escalationLevel a owl:DatatypeProperty ;
     rdfs:label "escalation Level" .
@@ -13049,11 +13057,11 @@ das-o:hasChangeType a owl:ObjectProperty ;
 
 das-o:hasComment a owl:DatatypeProperty ;
     rdfs:label "has Comment" ;
-    mpc4-mcu-bsw-byd:needsOption "comment" .
+    mpc4-mpu-qnx:needsOption "comment" .
 
 das-o:hasCycleTime a owl:DatatypeProperty ;
     rdfs:label "hasCycleTime" ;
-    mpc4-mcu-bsw-byd:needsOption "da_signal_cycletime" .
+    mpc4-mpu-qnx:needsOption "da_signal_cycletime" .
 
 das-o:hasDASProjectType a owl:ObjectProperty ;
     rdfs:label "has DAS project type" ;
@@ -13065,11 +13073,11 @@ das-o:hasEvaluationTool a owl:ObjectProperty ;
 
 das-o:hasFlowDirection a owl:DatatypeProperty ;
     rdfs:label "has Flow Direction" ;
-    mpc4-mcu-bsw-byd:needsOption "flow_direction" .
+    mpc4-mpu-qnx:needsOption "flow_direction" .
 
 das-o:hasInitValuePhysic a owl:DatatypeProperty ;
     rdfs:label "has Init Value Physic" ;
-    mpc4-mcu-bsw-byd:needsOption "da_signal_initvalue" .
+    mpc4-mpu-qnx:needsOption "da_signal_initvalue" .
 
 das-o:hasMasterOfRole a owl:ObjectProperty ;
     rdfs:label "has Master of Role" ;
@@ -13081,11 +13089,11 @@ das-o:hasMaturityLevel a owl:ObjectProperty ;
 
 das-o:hasMaxValuePhysic a owl:DatatypeProperty ;
     rdfs:label "has Max Value Physic" ;
-    mpc4-mcu-bsw-byd:needsOption "da_signal_range_max" .
+    mpc4-mpu-qnx:needsOption "da_signal_range_max" .
 
 das-o:hasMinValuePhysic a owl:DatatypeProperty ;
     rdfs:label "has Min Value Physic" ;
-    mpc4-mcu-bsw-byd:needsOption "da_signal_range_min" .
+    mpc4-mpu-qnx:needsOption "da_signal_range_min" .
 
 das-o:hasPackage a owl:ObjectProperty ;
     rdfs:label "package" ;
@@ -13095,11 +13103,11 @@ das-o:hasRequirementCategory a owl:ObjectProperty ;
     rdfs:label "has Requirement Category" ;
     rdfs:comment "Contains the category of the requirement." ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "da_req_category" .
+    mpc4-mpu-qnx:needsOption "da_req_category" .
 
 das-o:hasResolution a owl:DatatypeProperty ;
     rdfs:label "has Resolution" ;
-    mpc4-mcu-bsw-byd:needsOption "da_signal_factor" .
+    mpc4-mpu-qnx:needsOption "da_signal_factor" .
 
 das-o:hasRiskEvaluationcurrent a owl:ObjectProperty ;
     rdfs:label "has Risk Evaluation (current)" ;
@@ -13110,11 +13118,11 @@ Note: this property is change history relevant.""" ;
 
 das-o:hasSize a owl:DatatypeProperty ;
     rdfs:label "has Size" ;
-    mpc4-mcu-bsw-byd:needsOption "size" .
+    mpc4-mpu-qnx:needsOption "size" .
 
 das-o:hasTextTable a owl:DatatypeProperty ;
     rdfs:label "has Text Table" ;
-    mpc4-mcu-bsw-byd:needsOption "da_signal_texttable" .
+    mpc4-mpu-qnx:needsOption "da_signal_texttable" .
 
 das-o:immediateContainmentAction a owl:ObjectProperty ;
     rdfs:label "immediate containment action" ;
@@ -13127,7 +13135,7 @@ das-o:implements a owl:ObjectProperty ;
     rdfs:label "implements" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isImplementedBy ;
-    mpc4-mcu-bsw-byd:needsLink "implements" .
+    mpc4-mpu-qnx:needsLink "implements" .
 
 das-o:implementsFeature a owl:ObjectProperty ;
     rdfs:label "implements feature" ;
@@ -13189,7 +13197,7 @@ das-o:isAllocatedFrom a owl:ObjectProperty ;
     rdfs:label "is allocated from" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isAllocatedTo ;
-    mpc4-mcu-bsw-byd:needsLink "allocates" .
+    mpc4-mpu-qnx:needsLink "allocates" .
 
 das-o:isAllocatedTo a owl:ObjectProperty ;
     rdfs:label "is allocated to" ;
@@ -13205,7 +13213,7 @@ das-o:isClassifiedBy a owl:ObjectProperty ;
     rdfs:label "is classified by" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf bosch-standardrelation-o:classifies ;
-    mpc4-mcu-bsw-byd:needsLink "parameter_type" .
+    mpc4-mpu-qnx:needsLink "parameter_type" .
 
 das-o:isComponentOf a owl:ObjectProperty ;
     rdfs:label "is component of" ;
@@ -13297,7 +13305,7 @@ das-o:isTrackedBy a owl:ObjectProperty ;
     rdfs:label "is tracked by" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:tracks ;
-    mpc4-mcu-bsw-byd:needsLink "tracks" .
+    mpc4-mpu-qnx:needsLink "tracks" .
 
 das-o:isTransferredWith a owl:ObjectProperty ;
     rdfs:label "is transferred with" ;
@@ -13308,24 +13316,24 @@ das-o:isValidatedByTestCase a owl:ObjectProperty ;
     rdfs:label "is validated by Test Case" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf eng-verificationvalidation-o:validatesRequirement ;
-    mpc4-mcu-bsw-byd:needsLink "validated_by" .
+    mpc4-mpu-qnx:needsLink "validated_by" .
 
 das-o:iteration a owl:DatatypeProperty ;
     rdfs:label "iteration" ;
     rdfs:comment "according to naming convention of the project" ;
-    mpc4-mcu-bsw-byd:needsOption "iteration" .
+    mpc4-mpu-qnx:needsOption "iteration" .
 
 das-o:leadsTo a owl:ObjectProperty ;
     rdfs:label "leads to" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:consequenceOf ;
-    mpc4-mcu-bsw-byd:needsLink "sec_damage" .
+    mpc4-mpu-qnx:needsLink "sec_damage" .
 
 das-o:mitigates a owl:ObjectProperty ;
     rdfs:label "mitigates" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isMitigatedBy ;
-    mpc4-mcu-bsw-byd:needsLink "sec_mitigates" .
+    mpc4-mpu-qnx:needsLink "sec_mitigates" .
 
 das-o:originalFixVersion a owl:DatatypeProperty ;
     rdfs:label "original fix version" .
@@ -13336,11 +13344,11 @@ das-o:performanceLevel a owl:ObjectProperty ;
 
 das-o:postcondition a owl:DatatypeProperty ;
     rdfs:label "postcondition" ;
-    mpc4-mcu-bsw-byd:needsOption "postcondition" .
+    mpc4-mpu-qnx:needsOption "postcondition" .
 
 das-o:precondition a owl:DatatypeProperty ;
     rdfs:label "precondition" ;
-    mpc4-mcu-bsw-byd:needsOption "precondition" .
+    mpc4-mpu-qnx:needsOption "precondition" .
 
 das-o:previousFixVersion a owl:DatatypeProperty ;
     rdfs:label "previous fix version" .
@@ -13371,7 +13379,7 @@ das-o:reduces a owl:ObjectProperty ;
     rdfs:label "reduces" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isReducedTo ;
-    mpc4-mcu-bsw-byd:needsLink "sec_reduces" .
+    mpc4-mpu-qnx:needsLink "sec_reduces" .
 
 das-o:releaseNotes a owl:DatatypeProperty ;
     rdfs:label "release notes" .
@@ -13396,7 +13404,7 @@ das-o:requires a owl:ObjectProperty ;
     rdfs:label "requires" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isRequiredBy ;
-    mpc4-mcu-bsw-byd:needsLink "requires" .
+    mpc4-mpu-qnx:needsLink "requires" .
 
 das-o:riskIndicator a owl:DatatypeProperty ;
     rdfs:label "riskIndicator" .
@@ -13440,7 +13448,7 @@ das-o:supports a owl:ObjectProperty ;
     rdfs:label "supports" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isSupportedBy ;
-    mpc4-mcu-bsw-byd:needsLink "sec_supports" .
+    mpc4-mpu-qnx:needsLink "sec_supports" .
 
 das-o:team a owl:ObjectProperty ;
     rdfs:label "team" ;
@@ -13455,7 +13463,7 @@ das-o:testCase a owl:ObjectProperty ;
 
 das-o:ticket a owl:DatatypeProperty ;
     rdfs:label "ticket" ;
-    mpc4-mcu-bsw-byd:needsOption "da_ticket" .
+    mpc4-mpu-qnx:needsOption "da_ticket" .
 
 das-o:top5Risks a owl:DatatypeProperty ;
     rdfs:label "top 5 risks" .
@@ -13469,7 +13477,7 @@ das-o:transfers a owl:ObjectProperty ;
     rdfs:label "transfers" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isTransferredWith ;
-    mpc4-mcu-bsw-byd:needsLink "sec_transfers" .
+    mpc4-mpu-qnx:needsLink "sec_transfers" .
 
 das-o:usesSequence a owl:ObjectProperty ;
     rdfs:label "uses sequence" ;
@@ -14153,11 +14161,11 @@ eng-core-o:representsEngineeringWorkProduct a owl:ObjectProperty ;
 eng-requirementcore-o:comment a owl:DatatypeProperty ;
     rdfs:label "Comment" ;
     rdfs:comment "Further information like editorial notes" ;
-    mpc4-mcu-bsw-byd:needsOption "da_general_comment" .
+    mpc4-mpu-qnx:needsOption "da_general_comment" .
 
 eng-requirementcore-o:identifier a owl:DatatypeProperty ;
     rdfs:label "identifier" ;
-    mpc4-mcu-bsw-byd:needsOption "id" .
+    mpc4-mpu-qnx:needsOption "id" .
 
 eng-verificationvalidation-o: a owl:Ontology ;
     rdfs:label "eng-VerificationValidation-Ontology-v2" ;
@@ -14235,7 +14243,7 @@ eng-verificationvalidation-o:VerificationAndValidationPolicy a owl:Class,
 eng-verificationvalidation-o:approvalAuthority a owl:DatatypeProperty ;
     rdfs:label "approval Authority" ;
     rdfs:comment "Identifies the designated persons who have the responsibility for signing off on the test documentation<br>or record (possibly electronically). It may also include reviewers and pertinent managers. [ISO 29119-3:2021]"^^rdf:HTML ;
-    mpc4-mcu-bsw-byd:needsOption "approval_authority" .
+    mpc4-mpu-qnx:needsOption "approval_authority" .
 
 eng-verificationvalidation-o:automationStatus a owl:ObjectProperty ;
     rdfs:label "automation Status" ;
@@ -14244,7 +14252,7 @@ eng-verificationvalidation-o:automationStatus a owl:ObjectProperty ;
     rdfs:domain eng-verificationvalidation-o:TestScript ;
     rdfs:range eng-verificationvalidation-o:AutomationStatus ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "automation" .
+    mpc4-mpu-qnx:needsOption "automation" .
 
 eng-verificationvalidation-o:callsTestScript a owl:ObjectProperty ;
     rdfs:label "calls Test Script" ;
@@ -14252,17 +14260,17 @@ eng-verificationvalidation-o:callsTestScript a owl:ObjectProperty ;
     rdfs:range eng-verificationvalidation-o:TestScript ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf eng-verificationvalidation-o:isCalledByTestScript ;
-    mpc4-mcu-bsw-byd:needsLink "calls" .
+    mpc4-mpu-qnx:needsLink "calls" .
 
 eng-verificationvalidation-o:canBeRunInTestEnvironment a owl:DatatypeProperty ;
     rdfs:label "can Be Run In Test Environment" ;
     rdfs:comment "Test Environment the test script has been designed for"^^rdf:HTML ;
-    mpc4-mcu-bsw-byd:needsOption "test_env" .
+    mpc4-mpu-qnx:needsOption "test_env" .
 
 eng-verificationvalidation-o:expectedResult a owl:DatatypeProperty ;
     rdfs:label "expected Result" ;
     rdfs:comment "The observable predicted behavior of a test item under specified conditions based on its test basis. Synonym: Expected Behavior, Expected Outcome [ISTQB]<br><br>Specifies the expected outputs and behaviour required of the test item in response to the inputs that are given to the test item when it is in its precondition state. Provides the expected values (with tolerances where appropriate) for each required output. Expected results include success or pass/failed criteria, failures to check for, etc. [ISO 29119-3:2013]<br><br>BBM Process Compass: referred in requirements for SYS Test Specification."^^rdf:HTML ;
-    mpc4-mcu-bsw-byd:needsOption "expected_result" .
+    mpc4-mpu-qnx:needsOption "expected_result" .
 
 eng-verificationvalidation-o:identifier a owl:DatatypeProperty ;
     rdfs:label "Identifier",
@@ -14275,7 +14283,7 @@ eng-verificationvalidation-o:isCalledByTestScript a owl:ObjectProperty ;
     rdfs:range eng-verificationvalidation-o:TestScript ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf eng-verificationvalidation-o:callsTestScript ;
-    mpc4-mcu-bsw-byd:needsLink "called_by" .
+    mpc4-mpu-qnx:needsLink "called_by" .
 
 eng-verificationvalidation-o:isOriginatedByTestOutcome a owl:ObjectProperty ;
     rdfs:label "is Originated By Test Outcome" ;
@@ -14299,7 +14307,7 @@ eng-verificationvalidation-o:isReferredByTestOutcome a owl:ObjectProperty ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf eng-verificationvalidation-o:refersToTestCase ;
     sh:group das-o:InferredAttributes ;
-    mpc4-mcu-bsw-byd:needsLink "test_outcome" .
+    mpc4-mpu-qnx:needsLink "test_outcome" .
 
 eng-verificationvalidation-o:name a owl:DatatypeProperty ;
     rdfs:label "Name",
@@ -14323,14 +14331,14 @@ eng-verificationvalidation-o:refersToTestCase a owl:ObjectProperty ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf eng-verificationvalidation-o:isReferredByTestOutcome ;
     sh:group das-o:ExplicitAttributes ;
-    mpc4-mcu-bsw-byd:needsOption "test_case" .
+    mpc4-mpu-qnx:needsOption "test_case" .
 
 eng-verificationvalidation-o:refersToTestProcedure a owl:ObjectProperty ;
     rdfs:label "refers To Test Procedure" ;
     rdfs:domain eng-verificationvalidation-o:TestExecutionLog ;
     rdfs:range eng-verificationvalidation-o:TestProcedure ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "refers_to_test_procedure" .
+    mpc4-mpu-qnx:needsOption "refers_to_test_procedure" .
 
 eng-verificationvalidation-o:testCaseResult a owl:ObjectProperty ;
     rdfs:label "test Case Result" ;
@@ -14339,7 +14347,7 @@ eng-verificationvalidation-o:testCaseResult a owl:ObjectProperty ;
     rdfs:range eng-verificationvalidation-o:TestCaseResult ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:belongsToTestOutcome ;
-    mpc4-mcu-bsw-byd:needsLink "test_case_result" .
+    mpc4-mpu-qnx:needsLink "test_case_result" .
 
 eng-verificationvalidation-o:testDesignTechnique a owl:ObjectProperty ;
     rdfs:label "test Design Technique" ;
@@ -14347,12 +14355,12 @@ eng-verificationvalidation-o:testDesignTechnique a owl:ObjectProperty ;
     rdfs:domain eng-verificationvalidation-o:TestCase ;
     rdfs:range eng-verificationvalidation-o:TestDesignTechnique ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "test_design_technique" .
+    mpc4-mpu-qnx:needsOption "test_design_technique" .
 
 eng-verificationvalidation-o:testInput a owl:DatatypeProperty ;
     rdfs:label "test Input" ;
     rdfs:comment "Inputs are the data information used to drive test execution. Specifies each action required to bring the test item into a state where the expected result can be compared to the actual results. <br>NOTE This can require provision of input data and/or events, e.g. button clicks, to the test item. Some of the input data can be specified by value, while others may be specified by name. Constant tables, transaction files, databases, files, terminal messages, memory resident areas, and values passed by the operating system can be considered. [ISO 29119-3:2021]"^^rdf:HTML ;
-    mpc4-mcu-bsw-byd:needsOption "test_input" .
+    mpc4-mpu-qnx:needsOption "test_input" .
 
 eng-verificationvalidation-o:testLevel a owl:ObjectProperty ;
     rdfs:label "test Level" ;
@@ -14360,7 +14368,7 @@ eng-verificationvalidation-o:testLevel a owl:ObjectProperty ;
     rdfs:domain eng-verificationvalidation-o:TestCase ;
     rdfs:range eng-verificationvalidation-o:TestLevel ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "test_level" .
+    mpc4-mpu-qnx:needsOption "test_level" .
 
 eng-verificationvalidation-o:validatesRequirement a owl:ObjectProperty ;
     rdfs:label "validates Requirement" ;
@@ -14368,7 +14376,7 @@ eng-verificationvalidation-o:validatesRequirement a owl:ObjectProperty ;
     rdfs:range eng-requirementcore-o:Requirement ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isValidatedByTestCase ;
-    mpc4-mcu-bsw-byd:needsLink "validates" .
+    mpc4-mpu-qnx:needsLink "validates" .
 
 prj-core-o:ExpectedMonetaryValueAfterMeasures a owl:Class,
         sh:NodeShape ;
@@ -14609,7 +14617,7 @@ x-idea-mc-red:hasVerificationCriteria a owl:ObjectProperty ;
     rdfs:label "has  verification criteria" ;
     rdfs:comment "Verification criteria of the requirement." ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "da_verification_criteria" .
+    mpc4-mpu-qnx:needsOption "da_verification_criteria" .
 
 x-idea-mc-red:isAutomotiveSafetyIntegrityLevelOf a owl:ObjectProperty ;
     rdfs:label "is Automotive Safety Integrity Level of" ;
@@ -14708,14 +14716,14 @@ das-o:SoftwareComponent a owl:Class,
     rdfs:label "Software Component" ;
     das-o:hasPackage das-o:ArchitecturePackage ;
     rdfs:subClassOf das-o:Component ;
-    mpc4-mcu-bsw-byd:needsType "comp-sw" .
+    mpc4-mpu-qnx:needsType "comp-sw" .
 
 das-o:StakeholderRequirement a owl:Class,
         sh:NodeShape ;
     rdfs:label "Stakeholder Requirement" ;
     das-o:hasPackage das-o:RequirementsPackage ;
     rdfs:subClassOf das-o:Requirement ;
-    mpc4-mcu-bsw-byd:needsType "req-stk" .
+    mpc4-mpu-qnx:needsType "req-stk" .
 
 das-o:SubPropertyRule a sh:SPARQLRule ;
     rdfs:label "Infers super-property from sub-property" ;
@@ -14730,7 +14738,7 @@ das-o:SystemRequirementL3 a owl:Class,
 Variants: Reference Configurations use different main processing units which are documented as variant attributes in the specifications.""" ;
     rdfs:subClassOf das-o:SystemRequirement ;
     sh:property das-o:SystemRequirementL3-satisfiesRequirement ;
-    mpc4-mcu-bsw-byd:needsType "req-sys-l3" .
+    mpc4-mpu-qnx:needsType "req-sys-l3" .
 
 das-o:TestCategory a owl:Class,
         sh:NodeShape ;
@@ -14794,7 +14802,7 @@ das-o:correspondingThreat a owl:ObjectProperty ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:correspondingMisuseCase,
         das-o:isPartOf ;
-    mpc4-mcu-bsw-byd:needsLink "sec_scen_threat" .
+    mpc4-mpu-qnx:needsLink "sec_scen_threat" .
 
 das-o:costOfMeasuresEuro a owl:DatatypeProperty ;
     rdfs:label "cost of Measures (Euro)" .
@@ -14847,7 +14855,7 @@ das-o:hasActivityType a owl:ObjectProperty ;
 
 das-o:hasCFRComment a owl:DatatypeProperty ;
     rdfs:label "has CFR comment" ;
-    mpc4-mcu-bsw-byd:needsOption "da_cfr_comment" .
+    mpc4-mpu-qnx:needsOption "da_cfr_comment" .
 
 das-o:hasComponent a owl:ObjectProperty ;
     rdfs:label "has component" ;
@@ -14858,7 +14866,7 @@ das-o:hasFlowObjectType a owl:ObjectProperty ;
     rdfs:label "has Flow Object Type" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isPartOfInterface ;
-    mpc4-mcu-bsw-byd:needsLink "has_flow_object_type" .
+    mpc4-mpu-qnx:needsLink "has_flow_object_type" .
 
 das-o:hasGeneralComment a owl:DatatypeProperty ;
     rdfs:label "general comment" ;
@@ -14870,7 +14878,7 @@ das-o:hasImplementationStatus a owl:ObjectProperty ;
     rdfs:comment "Shows if the requirement is fully implemented, corresponding to \"DA_Variant_Implemented\"." ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isImplementationStatusOf ;
-    mpc4-mcu-bsw-byd:needsOption "da_implemented" .
+    mpc4-mpu-qnx:needsOption "da_implemented" .
 
 das-o:hasInterface a owl:ObjectProperty ;
     rdfs:label "has Interface" ;
@@ -14889,29 +14897,29 @@ das-o:hasResource a owl:ObjectProperty ;
     rdfs:label "has Resource" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isUsedBy ;
-    mpc4-mcu-bsw-byd:needsLink "has_resource" .
+    mpc4-mpu-qnx:needsLink "has_resource" .
 
 das-o:hasSafetyComment a owl:DatatypeProperty ;
     rdfs:label "safety comment" ;
     rdfs:comment "A Requirement may have a safety comment" ;
-    mpc4-mcu-bsw-byd:needsOption "da_safety_comment" .
+    mpc4-mpu-qnx:needsOption "da_safety_comment" .
 
 das-o:hasScenarioId a owl:ObjectProperty ;
     rdfs:label "has scenario id" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isScenarioOf ;
-    mpc4-mcu-bsw-byd:needsOption "scenario_id" .
+    mpc4-mpu-qnx:needsOption "scenario_id" .
 
 das-o:hasSecurityRelevance a owl:DatatypeProperty ;
     rdfs:label "security relevance" ;
     rdfs:comment "<yes, no>" ;
-    mpc4-mcu-bsw-byd:needsOption "da_security_relevance" .
+    mpc4-mpu-qnx:needsOption "da_security_relevance" .
 
 das-o:hasVariantOutput a owl:ObjectProperty ;
     rdfs:label "has variant output" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isVariantOutputOf ;
-    mpc4-mcu-bsw-byd:needsLink "da_variants" .
+    mpc4-mpu-qnx:needsLink "da_variants" .
 
 das-o:hasVerificationCriteria a owl:ObjectProperty ;
     rdfs:label "has  verification criteria" ;
@@ -14951,7 +14959,7 @@ das-o:isComposedOf a owl:ObjectProperty ;
     rdfs:label "is Composed Of" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isPartOf ;
-    mpc4-mcu-bsw-byd:needsLink "is_composed_of" .
+    mpc4-mpu-qnx:needsLink "is_composed_of" .
 
 das-o:isContainedInSoftwareComponent a owl:ObjectProperty ;
     rdfs:label "is contained in software component" ;
@@ -14992,7 +15000,7 @@ das-o:isInterfaceOf a owl:ObjectProperty ;
     rdfs:label "is interface of" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:hasInterface ;
-    mpc4-mcu-bsw-byd:needsLink "is_interface_of" .
+    mpc4-mpu-qnx:needsLink "is_interface_of" .
 
 das-o:isLinkedByTestCase a owl:ObjectProperty ;
     rdfs:label "is linked by Test Case" ;
@@ -15005,7 +15013,7 @@ das-o:isPartOfInterface a owl:ObjectProperty ;
     rdfs:label "is Part Of Interface" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:hasFlowObjectType ;
-    mpc4-mcu-bsw-byd:needsLink "is_part_of_interface" .
+    mpc4-mpu-qnx:needsLink "is_part_of_interface" .
 
 das-o:isPartOfProject a owl:ObjectProperty ;
     rdfs:label "is part of project" ;
@@ -15032,13 +15040,13 @@ das-o:isReviewedBy a owl:ObjectProperty ;
     rdfs:label "is reviewed by" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:reviews ;
-    mpc4-mcu-bsw-byd:needsLink "is_reviewed_by" .
+    mpc4-mpu-qnx:needsLink "is_reviewed_by" .
 
 das-o:isSatisfiedBy a owl:ObjectProperty ;
     rdfs:label "is satisfied by" ;
     rdfs:subPropertyOf das-o:relates ;
     owl:inverseOf das-o:satisfies ;
-    mpc4-mcu-bsw-byd:needsLink "satisfied_by" .
+    mpc4-mpu-qnx:needsLink "satisfied_by" .
 
 das-o:isScenarioOf a owl:ObjectProperty ;
     rdfs:label "is scenario of" ;
@@ -15064,7 +15072,7 @@ das-o:isUsedBy a owl:ObjectProperty ;
     rdfs:comment "it is used by something - the inverse should also be -uses" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:hasResource ;
-    mpc4-mcu-bsw-byd:needsLink "is_used_by" .
+    mpc4-mpu-qnx:needsLink "is_used_by" .
 
 das-o:isUsedByTestCase a owl:ObjectProperty ;
     rdfs:label "is used by test case" ;
@@ -15103,7 +15111,7 @@ das-o:originatesFrom a owl:ObjectProperty ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:inducesRisk,
         das-o:securityAsset ;
-    mpc4-mcu-bsw-byd:needsLink "sec_relevance",
+    mpc4-mpu-qnx:needsLink "sec_relevance",
         "sec_scenario" .
 
 das-o:precedes a owl:ObjectProperty ;
@@ -15137,7 +15145,7 @@ das-o:satisfies a owl:ObjectProperty ;
     rdfs:label "satisfies" ;
     rdfs:subPropertyOf das-o:relates ;
     owl:inverseOf das-o:isSatisfiedBy ;
-    mpc4-mcu-bsw-byd:needsLink "satisfies" .
+    mpc4-mpu-qnx:needsLink "satisfies" .
 
 das-o:satisfiesSystemRequirement a owl:ObjectProperty ;
     rdfs:label "satisfies system requirement" ;
@@ -15260,7 +15268,7 @@ eng-requirementcore-o:RequirementsSpecification a owl:Class,
 eng-requirementcore-o:content a owl:DatatypeProperty ;
     rdfs:label "content" ;
     rdfs:comment "Description of a specification artifact" ;
-    mpc4-mcu-bsw-byd:needsOption "content" .
+    mpc4-mpu-qnx:needsOption "content" .
 
 eng-requirementcore-o:hasParameter a owl:ObjectProperty ;
     rdfs:label "has Parameter" ;
@@ -15268,7 +15276,7 @@ eng-requirementcore-o:hasParameter a owl:ObjectProperty ;
     rdfs:range eng-requirementcore-o:Parameter ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf x-idea-mc-red:isParameterOf ;
-    mpc4-mcu-bsw-byd:needsLink "da_has_parameter" .
+    mpc4-mpu-qnx:needsLink "da_has_parameter" .
 
 eng-requirementcore-o:parametrizesRequirement a owl:ObjectProperty ;
     rdfs:label "parametrizes Requirement" ;
@@ -15276,7 +15284,7 @@ eng-requirementcore-o:parametrizesRequirement a owl:ObjectProperty ;
     rdfs:range eng-requirementcore-o:Requirement ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:hasParameter ;
-    mpc4-mcu-bsw-byd:needsLink "parametrizes" .
+    mpc4-mpu-qnx:needsLink "parametrizes" .
 
 eng-requirementcore-o:priority a owl:ObjectProperty ;
     rdfs:label "priority" ;
@@ -15284,7 +15292,7 @@ eng-requirementcore-o:priority a owl:ObjectProperty ;
     rdfs:domain eng-requirementcore-o:Requirement ;
     rdfs:range eng-requirementcore-o:LowMidHighClassifier ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "priority" .
+    mpc4-mpu-qnx:needsOption "priority" .
 
 eng-requirementcore-o:status a owl:ObjectProperty ;
     rdfs:label "status" ;
@@ -15292,7 +15300,7 @@ eng-requirementcore-o:status a owl:ObjectProperty ;
     rdfs:domain eng-requirementcore-o:Requirement ;
     rdfs:range eng-requirementcore-o:RequirementStatus ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "req_status" .
+    mpc4-mpu-qnx:needsOption "req_status" .
 
 eng-verificationvalidation-o:TestStatusMetrics a owl:Class,
         sh:NodeShape ;
@@ -15341,7 +15349,7 @@ eng-verificationvalidation-o:originatesTestIncident a owl:ObjectProperty ;
     rdfs:range eng-verificationvalidation-o:TestIncident ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf eng-verificationvalidation-o:isOriginatedByTestOutcome ;
-    mpc4-mcu-bsw-byd:needsLink "originates_test_incident" .
+    mpc4-mpu-qnx:needsLink "originates_test_incident" .
 
 prj-core-o:ProjectActivity a owl:Class,
         sh:NodeShape ;
@@ -15491,7 +15499,7 @@ das-o:ArchitectureElement a owl:Class,
     rdfs:subClassOf das-o:Artifact ;
     sh:property das-o:ArchitectureElement-hasInterface,
         das-o:ArchitectureElement-isSpecifiedBy ;
-    mpc4-mcu-bsw-byd:needsType "architecture-element" .
+    mpc4-mpu-qnx:needsType "architecture-element" .
 
 das-o:ChangeType a owl:Class,
         sh:NodeShape ;
@@ -15521,7 +15529,7 @@ das-o:FlowObjectType a owl:Class,
         das-o:FlowObjectType-isComposedOf,
         das-o:FlowObjectType-isPartOfInterface,
         das-o:FlowObjectType-mapsTo ;
-    mpc4-mcu-bsw-byd:needsType "flow_object_type" .
+    mpc4-mpu-qnx:needsType "flow_object_type" .
 
 das-o:ImmediateContainmentAction a owl:Class,
         sh:NodeShape ;
@@ -15600,7 +15608,7 @@ das-o:SoftwareRequirement a owl:Class,
     sh:rule das-o:BoschRequirement-L4Rule,
         das-o:BoschRequirement-L5Rule,
         das-o:SubPropertyRule ;
-    mpc4-mcu-bsw-byd:needsType "req-sw" .
+    mpc4-mpu-qnx:needsType "req-sw" .
 
 das-o:Status a owl:Class ;
     rdfs:label "Status" ;
@@ -15612,7 +15620,7 @@ das-o:SystemRequirement a owl:Class,
     bosch-meta-o:businessTerm <http://semantic.bosch.com/DAS-ProLib-Glossary/SystemRequirement> ;
     das-o:hasPackage das-o:RequirementsPackage ;
     rdfs:subClassOf das-o:BoschRequirement ;
-    mpc4-mcu-bsw-byd:needsType "req-sys" .
+    mpc4-mpu-qnx:needsType "req-sys" .
 
 das-o:SystemRequirementL2 a owl:Class,
         sh:NodeShape ;
@@ -15621,7 +15629,7 @@ das-o:SystemRequirementL2 a owl:Class,
     rdfs:comment "L2-ADAs. Interface module containing signal specifications on the interface between ADAS network and other vehicle domains" ;
     rdfs:subClassOf das-o:SystemRequirement ;
     sh:property das-o:SystemRequirementL2-satisfiesRequirement ;
-    mpc4-mcu-bsw-byd:needsType "req-sys-l2" .
+    mpc4-mpu-qnx:needsType "req-sys-l2" .
 
 das-o:VariationPoint a owl:Class,
         sh:NodeShape ;
@@ -15637,19 +15645,19 @@ das-o:fulfills a owl:ObjectProperty ;
     rdfs:label "fulfills" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isFulfilledBy ;
-    mpc4-mcu-bsw-byd:needsLink "da_feature_name" .
+    mpc4-mpu-qnx:needsLink "da_feature_name" .
 
 das-o:hasCriticalityFeasibilityRiskIndex a owl:ObjectProperty ;
     rdfs:label "has Criticality Feasibility Risk Index" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isCriticalityFeasibilityRiskIndexOf ;
-    mpc4-mcu-bsw-byd:needsOption "da_cfr_index" .
+    mpc4-mpu-qnx:needsOption "da_cfr_index" .
 
 das-o:hasLevel a owl:ObjectProperty ;
     rdfs:label "has level" ;
     rdfs:subPropertyOf bosch-standardrelation-o:has ;
     owl:inverseOf das-o:isLevelOf ;
-    mpc4-mcu-bsw-byd:needsOption "da_level" .
+    mpc4-mpu-qnx:needsOption "da_level" .
 
 das-o:hasStatus a owl:ObjectProperty ;
     rdfs:label "has status" ;
@@ -15658,13 +15666,13 @@ das-o:hasStatus a owl:ObjectProperty ;
 das-o:hasTestCategory a owl:ObjectProperty ;
     rdfs:label "test category" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "test_category" .
+    mpc4-mpu-qnx:needsOption "test_category" .
 
 das-o:hasVariantInput a owl:ObjectProperty ;
     rdfs:label "has variant input" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isVariantInputOf ;
-    mpc4-mcu-bsw-byd:needsLink "da_variation_point" .
+    mpc4-mpu-qnx:needsLink "da_variation_point" .
 
 das-o:implementsRequirement a owl:ObjectProperty ;
     rdfs:label "implements requirement" ;
@@ -15682,7 +15690,7 @@ das-o:isReferencedBy a owl:ObjectProperty ;
     rdfs:label "is referenced by" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf bosch-standardrelation-o:references ;
-    mpc4-mcu-bsw-byd:needsLink "referenced_by" .
+    mpc4-mpu-qnx:needsLink "referenced_by" .
 
 das-o:isSafetyRelevanceOf a owl:ObjectProperty ;
     rdfs:label "is safety relevance of" ;
@@ -15696,30 +15704,30 @@ das-o:isTestedOnTestPlatform a owl:ObjectProperty ;
     rdfs:range das-o:TestPlatform ;
     rdfs:subPropertyOf bosch-standardrelation-o:references ;
     owl:inverseOf das-o:isTestPlatformFor ;
-    mpc4-mcu-bsw-byd:needsOption "da_test_platform" .
+    mpc4-mpu-qnx:needsOption "da_test_platform" .
 
 das-o:isVerifiedBy a owl:ObjectProperty ;
     rdfs:label "is verified by" ;
     rdfs:subPropertyOf das-o:relates ;
     owl:inverseOf das-o:verifies ;
-    mpc4-mcu-bsw-byd:needsLink "verified_by" .
+    mpc4-mpu-qnx:needsLink "verified_by" .
 
 das-o:mapsTo a owl:ObjectProperty ;
     rdfs:label "maps To" ;
     rdfs:comment "it maps to" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isMappedBy ;
-    mpc4-mcu-bsw-byd:needsLink "maps_to" .
+    mpc4-mpu-qnx:needsLink "maps_to" .
 
 das-o:maximumArraySize a owl:DatatypeProperty ;
     rdfs:label "maximum Array Size" ;
     rdfs:comment "The maximum of number of element in the array." ;
-    mpc4-mcu-bsw-byd:needsOption "da_max_capacity" .
+    mpc4-mpu-qnx:needsOption "da_max_capacity" .
 
 das-o:minimumArraySize a owl:DatatypeProperty ;
     rdfs:label "minimum Array Size" ;
     rdfs:comment "The minimum of number of element in the array." ;
-    mpc4-mcu-bsw-byd:needsOption "da_min_capacity" .
+    mpc4-mpu-qnx:needsOption "da_min_capacity" .
 
 das-o:reviewer a owl:ObjectProperty ;
     rdfs:label "reviewer" ;
@@ -15750,7 +15758,7 @@ Note: the standard relation prototype labels include a bracketed extension to di
 """ ;
     rdfs:subPropertyOf bosch-standardrelation-o:isUsedIn ;
     owl:inverseOf bosch-standardrelation-o:hasPart ;
-    mpc4-mcu-bsw-byd:needsOption "part_of" .
+    mpc4-mpu-qnx:needsOption "part_of" .
 
 cross-configurationmanagement-o:ConfigurationItem a owl:Class,
         sh:NodeShape ;
@@ -15834,7 +15842,7 @@ eng-verificationvalidation-o:status a owl:ObjectProperty ;
         eng-verificationvalidation-o:TestDocumentationArtifact ;
     rdfs:range eng-verificationvalidation-o:ArtifactStatus ;
     rdfs:subPropertyOf eng-requirementcore-o:status ;
-    mpc4-mcu-bsw-byd:needsOption "da_status" .
+    mpc4-mpu-qnx:needsOption "da_status" .
 
 eng-verificationvalidation-o:verifiesRequirement a owl:ObjectProperty ;
     rdfs:label "verifies Requirement" ;
@@ -15844,7 +15852,7 @@ eng-verificationvalidation-o:verifiesRequirement a owl:ObjectProperty ;
     rdfs:range eng-requirementcore-o:Requirement ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:requirementIsVerifiedBy ;
-    mpc4-mcu-bsw-byd:needsLink "verifies" .
+    mpc4-mpu-qnx:needsLink "verifies" .
 
 prj-core-o:ActualTaskCost a owl:Class,
         sh:NodeShape ;
@@ -16022,7 +16030,7 @@ das-o:Interface a owl:Class,
         das-o:Interface-hasInterface-inverse,
         das-o:Interface-hasResource,
         das-o:Interface-mapsTo ;
-    mpc4-mcu-bsw-byd:needsType "interface" .
+    mpc4-mpu-qnx:needsType "interface" .
 
 das-o:Parameter a owl:Class,
         sh:NodeShape ;
@@ -16059,18 +16067,18 @@ das-o:isImplementedBy a owl:ObjectProperty ;
     rdfs:label "is implemented by" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:implements ;
-    mpc4-mcu-bsw-byd:needsLink "implemented_by" .
+    mpc4-mpu-qnx:needsLink "implemented_by" .
 
 das-o:isRegressionType a owl:ObjectProperty ;
     rdfs:label "regression Type" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "test_regression" .
+    mpc4-mpu-qnx:needsOption "test_regression" .
 
 das-o:isSpecifiedBy a owl:ObjectProperty ;
     rdfs:label "is specified by" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:specifies ;
-    mpc4-mcu-bsw-byd:needsLink "specified_by" .
+    mpc4-mpu-qnx:needsLink "specified_by" .
 
 bosch-standardrelation-o:has a owl:ObjectProperty ;
     rdfs:label "has [Target Class]" ;
@@ -16101,12 +16109,12 @@ eng-requirementcore-o:Parameter a owl:Class,
 eng-requirementcore-o:maximumValue a owl:DatatypeProperty ;
     rdfs:label "maximum Value" ;
     rdfs:comment "Upper limit of value" ;
-    mpc4-mcu-bsw-byd:needsOption "da_max" .
+    mpc4-mpu-qnx:needsOption "da_max" .
 
 eng-requirementcore-o:minimumValue a owl:DatatypeProperty ;
     rdfs:label "minimum Value" ;
     rdfs:comment "Lower limit of value" ;
-    mpc4-mcu-bsw-byd:needsOption "da_min" .
+    mpc4-mpu-qnx:needsOption "da_min" .
 
 eng-requirementcore-o:unitOfMeasure a owl:ObjectProperty ;
     rdfs:label "unit Of Measure" ;
@@ -16114,7 +16122,7 @@ eng-requirementcore-o:unitOfMeasure a owl:ObjectProperty ;
     rdfs:domain eng-requirementcore-o:Parameter ;
     rdfs:range <http://semantic.bosch.com/cross-masterdata-ontology-v1/UnitofMeasure> ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
-    mpc4-mcu-bsw-byd:needsOption "da_unit" .
+    mpc4-mpu-qnx:needsOption "da_unit" .
 
 eng-verificationvalidation-o:AutomationStatus a owl:Class,
         sh:NodeShape ;
@@ -16267,7 +16275,7 @@ According  to ISO/IEC 26550:2015(en) Software and systems engineering — Refere
     sh:property das-o:Feature-isFulfilledByRequirement,
         das-o:Feature-isImplementedByProjectFeature,
         das-o:Feature-isLinkedByTestCase ;
-    mpc4-mcu-bsw-byd:needsType "feature" .
+    mpc4-mpu-qnx:needsType "feature" .
 
 das-o:MaturityLevel a owl:Class,
         sh:NodeShape ;
@@ -16297,7 +16305,7 @@ das-o:hasSafetyRelevance a owl:ObjectProperty ;
     rdfs:comment "" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isSafetyRelevanceOf ;
-    mpc4-mcu-bsw-byd:needsOption "da_safety_relevance" .
+    mpc4-mpu-qnx:needsOption "da_safety_relevance" .
 
 das-o:isPartOf a owl:ObjectProperty ;
     rdfs:label "is part of" ;
@@ -16310,7 +16318,7 @@ das-o:specifies a owl:ObjectProperty ;
     rdfs:label "specifies" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isSpecifiedBy ;
-    mpc4-mcu-bsw-byd:needsLink "specifies" .
+    mpc4-mpu-qnx:needsLink "specifies" .
 
 skos:DefinitionPropertyGroup a sh:PropertyGroup ;
     rdfs:label "Definition Property Group" .
@@ -16513,7 +16521,7 @@ x-idea-mc-red:hasAutomotiveSafetyIntegrityLevel a owl:ObjectProperty ;
     rdfs:label "has Automotive Safety Integrity Level" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf x-idea-mc-red:isAutomotiveSafetyIntegrityLevelOf ;
-    mpc4-mcu-bsw-byd:needsOption "da_safety_integrity" .
+    mpc4-mpu-qnx:needsOption "da_safety_integrity" .
 
 das-o:AttributeGroupTestSpecDetails a sh:PropertyGroup ;
     rdfs:label "Attribute Group: Test Spec Details" ;
@@ -16534,7 +16542,7 @@ bosch-standardrelation-o:references a owl:ObjectProperty ;
 Note: the standard relation prototype labels include a bracketed extension to distinguish them from normal model relations.""" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf das-o:isReferencedBy ;
-    mpc4-mcu-bsw-byd:needsLink "references" .
+    mpc4-mpu-qnx:needsLink "references" .
 
 cross-artifact-o:Artifact a owl:Class,
         sh:NodeShape ;
@@ -16656,19 +16664,19 @@ bosch-standardrelation-o:contains a owl:ObjectProperty ;
 """ ;
     rdfs:subPropertyOf bosch-standardrelation-o:hasChild ;
     owl:inverseOf bosch-standardrelation-o:isUsedIn ;
-    mpc4-mcu-bsw-byd:needsLink "contains" .
+    mpc4-mpu-qnx:needsLink "contains" .
 
 bosch-standardrelation-o:isUsedIn a owl:ObjectProperty ;
     rdfs:label "is Used In [Target Class]" ;
     rdfs:comment "see: http://semantic.bosch.com/bosch-standardrelation-taxonomy-v1/isUsedIn" ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf bosch-standardrelation-o:contains ;
-    mpc4-mcu-bsw-byd:needsLink "contained_id" .
+    mpc4-mpu-qnx:needsLink "contained_id" .
 
 eng-requirementcore-o:value a owl:DatatypeProperty ;
     rdfs:label "value" ;
     rdfs:comment "Numerical or categorical result assigned to a base measure, derived measure or indicator. (PSM 2010; ISO/IEC/IEEE 2007) " ;
-    mpc4-mcu-bsw-byd:needsOption "da_default_value" .
+    mpc4-mpu-qnx:needsOption "da_default_value" .
 
 eng-verificationvalidation-o:ReviewTechnique a owl:Class,
         sh:NodeShape ;
@@ -16724,7 +16732,7 @@ das-o:RequirementParameter a owl:Class,
         das-o:RequirementParameter-isParameterOf,
         das-o:RequirementParameter-maximumArraySize,
         das-o:RequirementParameter-minimumArraySize ;
-    mpc4-mcu-bsw-byd:needsType "par-req" .
+    mpc4-mpu-qnx:needsType "par-req" .
 
 sh:Warning a sh:Severity ;
     rdfs:label "Warning" ;
@@ -16847,7 +16855,7 @@ eng-requirementcore-o:satisfiesRequirement a owl:ObjectProperty ;
     rdfs:range eng-requirementcore-o:Requirement ;
     rdfs:subPropertyOf bosch-standardrelation-o:relatesTo ;
     owl:inverseOf x-idea-mc-red:isSatisfiedByRequirement ;
-    mpc4-mcu-bsw-byd:needsLink "derives" .
+    mpc4-mpu-qnx:needsLink "derives" .
 
 eng-verificationvalidation-o:IncidentStatus a owl:Class ;
     rdfs:label "Incident Status",
@@ -16954,7 +16962,7 @@ eng-verificationvalidation-o:TestSpecification a owl:Class,
         eng-verificationvalidation-o:TestSpecification-containsTestProcedure,
         eng-verificationvalidation-o:TestSpecification-containsTestScript,
         eng-verificationvalidation-o:TestSpecification-isReferencedByTestStatusReport ;
-    mpc4-mcu-bsw-byd:needsType "test-spec" .
+    mpc4-mpu-qnx:needsType "test-spec" .
 
 dash:ConstraintReificationShape a sh:NodeShape ;
     rdfs:label "Constraint reification shape" ;
@@ -17013,7 +17021,7 @@ das-o:TestCase a owl:Class,
         das-o:TestScript-automationStatus,
         das-o:TestScript-canBeRunInTestEnvironment ;
     sh:rule das-o:TestCaseRule ;
-    mpc4-mcu-bsw-byd:needsType "test-case" .
+    mpc4-mpu-qnx:needsType "test-case" .
 
 das-o:TestTrigger a owl:Class,
         sh:NodeShape ;
@@ -17350,5 +17358,5 @@ bosch-standardrelation-o:relatesTo a owl:SymmetricProperty ;
     rdfs:comment """definition see: http://semantic.bosch.com/bosch-standardrelation-taxonomy-v1/relatesTo
 
 Note: the standard relation prototype labels include a bracketed extension to distinguish them from normal model relations.""" ;
-    mpc4-mcu-bsw-byd:needsOption "relates" .
+    mpc4-mpu-qnx:needsOption "relates" .
 
