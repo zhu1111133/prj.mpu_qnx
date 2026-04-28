@@ -96,8 +96,6 @@ services:
             - /run/pcscd/pcscd.comm:/run/pcscd/pcscd.comm
             # mount volumes under /mnt this clarify that the files don't exist in the container
             - .:${HOME}/mnt/ws
-            - /mnt/wslg/.X11-unix:/tmp/.X11-unix/
-            - /mnt/wslg:/mnt/wslg
             
         working_dir: ${HOME}/mnt/ws
         environment:
@@ -109,9 +107,4 @@ services:
             - PASSWORD=${PASSWORD:-}
             - TERM=xterm-256color
             - QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm.de.bosch.com
-            - DISPLAY=${DISPLAY:-:0}
-            - WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-wayland-0}
-            - XDG_RUNTIME_DIR=/mnt/wslg/runtime-dir
-            - PULSE_SERVER=unix:/mnt/wslg/PulseServer
-            - LD_LIBRARY_PATH=/usr/lib/wsl/lib
 
