@@ -24,7 +24,7 @@ The keys can be dynamically injected into RPMB using UDS 0x31 Service RID 0xF1EC
      - 32 (in raw binary format)
    * - RPMB_ECDSA256_PUB (2)
      - TEE_TYPE_ECDSA_PUBLIC_KEY
-     - 178 (in .pem format)
+     - 182 (in .pem format)
    * - RPMB_RSA2048_PUB (3)
      - TEE_TYPE_RSA_PUBLIC_KEY
      - 460 (in .pem format)

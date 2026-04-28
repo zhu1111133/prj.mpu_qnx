@@ -34,10 +34,11 @@ namespace
 inline std::string toString(const bosch::bsw::otaclient::UDS_38_RequestingtoTransferFile& requestingtoTransferFile)
 {
     std::ostringstream out;
+    const std::string safeFilePath(requestingtoTransferFile.filePath.begin(), requestingtoTransferFile.filePath.end());
     out << "requestingtoTransferFile= ";
     //std::ios::fmtflags ostFlag(out.flags());
     out << "workmode: " << std::hex << static_cast<bosch::bsw::UInt32>(requestingtoTransferFile.workmode) << " ";
-    out << "filePath: " << requestingtoTransferFile.filePath.data() << " ";
+    out << "filePath: " << safeFilePath << " ";
     out << "dataForamt: " << std::hex << static_cast<bosch::bsw::UInt32>(requestingtoTransferFile.dataForamt) << " ";
     out << "fileSizeParameterLen: " << std::hex << static_cast<bosch::bsw::UInt32>(requestingtoTransferFile.fileSizeParameterLen) << " ";
     out << "fileSize: " << std::hex << requestingtoTransferFile.fileSize << " ";

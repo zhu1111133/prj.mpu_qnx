@@ -22,4 +22,9 @@ tools/docs/build/
 CMakeUserPresets.json
 local.keytab
 .idea/
-/build_bazel/
+
+# Bazel related
+build_bazel/
+MODULE.bazel.lock
+# constants_data.bzl is overwritten before every build (conanfile.py / bazel_build.sh).
+tools/bazel/constants_data.bzl
