@@ -1,3 +1,5 @@
+type keyinject_app_t;
+
 allow keyinject_app_t self:ability {
     nonroot
     priority:0-253

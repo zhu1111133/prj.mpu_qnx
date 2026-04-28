@@ -27,7 +27,7 @@ type rb_nm_t;
 # ability network/reuseport;
 # ability network/admin;
 # ability network/jailroot;
-ability iofunc/chown;
+# ability iofunc/chown;
 
 
 # default rules for all types
