@@ -134,6 +134,7 @@ The following chapter describes all requirements for `eMMC driver`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
+   :derives: CB_823956, CB_823963, CB_823966
    :da_status: Submitted
    :da_verification_criteria: 1)Power on MPC4 and jump into uboot by using MPU serial port any key input within 3 seconds.
                               2)Get eMMC pin status by using command 'pinmux status -a'.
