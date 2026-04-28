@@ -983,5 +983,54 @@ The following chapter describes all requirements for `Pinctrl`.
    :da_req_category: REQ
 
    The software shall initialize all port pins to a defined value during the power up of SoC, as described in the Pin Multiplex document. 
-   Note: The latest pinmux document from the folder below is used for implementation
+
+   Note: The latest pinmux document from the folder below is used for implementation.
+
    Link: https://sites.inside-share5.bosch.com/sites/187820/Documents/Forms/Revision%20Set/docsethomepage.aspx?ID=4667&FolderCTID=0x0120D52000910A0D1DAA2C7E41AFCA7DD00CBB50F90033310E7D1B62D840931B11D0FA78527D&List=7e1cc777-f424-46a8-b7de-3d921af68f2e&RootFolder=%2Fsites%2F187820%2FDocuments%2F04%5FHW%2FC03a%5FIMP%5FElectronics%2F01%5FModules%2FSOC%5FJ6B%2F01%2Edesign%2FPinMultiplexing%2FFVG4%5F1Box%5FHR%5FJ6B%5FBase%5FPinMultiplexing%5FAll%5FVariants%5FActual%2Exlsx%281%29&RecSrc=%2Fsites%2F187820%2FDocuments%2F04%5FHW%2FC03a%5FIMP%5FElectronics%2F01%5FModules%2FSOC%5FJ6B%2F01%2Edesign%2FPinMultiplexing%2FFVG4%5F1Box%5FHR%5FJ6B%5FBase%5FPinMultiplexing%5FAll%5FVariants%5FActual%2Exlsx%281%29&SortField=Created&SortDir=Desc
+
+.. req-sw:: MPU Pinctrl variant handling
+   :id: REQ_SW_QNXBSP_PINCTRL_66
+   :da_safety_integrity: QM
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :derives: CB_276633
+   :da_status: Submitted
+   :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start.
+                              2)Connect QNX console by UART serial port or ethernet SSH port.
+                              3)Using command "cat /sys/kernel/debug/pinctrl@24060000-cam/pinconf-pins"
+                              4)Using command "cat /sys/kernel/debug/pinctrl@25009000-peri/pinconf-pins"
+   :da_cfr_index: Low
+   :da_test_platform: Review
+   :da_req_category: REQ
+
+   MPU Pinctrl implemented by kernel DTS(device tree) files, which located path: 'j6b_sdk/hbbin/qnxdts' and 'j6b_sdk/uboot/arch/arm/dts'.
+
+   Kernel DTS files compiled to DTB files which can be used for board id variant selection during kernel boot stage.
+
+   Refer to file: 'j6b_sdk/device/horizon/j6/extlinux/extlinux.conf' and 'j6b_sdk/uboot/arch/arm/dts/hobot-j6b-boardcfg.dtsi'.
+
+   Pinctrl variant handling according to Board ID, the board ID 4bytes ADC0 definition as follow:
+
+   Reserved(3): Byte0 bit0-2
+
+   ION(1): Byte0 bit3
+
+   SVC(1): Byte0 bit4
+
+   MPU Veh Eth(2): Byte0 bit5-6
+
+   eMMC Size(2): Byte0 bit7, Byte1 bit0
+
+   DDR Size(2): Byte1 bit1-2
+
+   SOC(4): Byte1 bit3-6
+
+   Sample(6): Byte1 bit7, Byte2 bit0-4
+
+   Variant(4): Byte2 bit5-7, Byte3 bit0
+
+   Project(7): Byte3 bit1-7
+
+   Note: The latest FVG4_Static_Configuration version v1.8
+
+   Link: https://sites.inside-share5.bosch.com/sites/187820/Documents/Forms/All%20Documents%20without%20Revision%20Sets.aspx?RootFolder=%2Fsites%2F187820%2FDocuments%2F02%5FSYS%2F02%5FARC%2FStatic%20Configuration
