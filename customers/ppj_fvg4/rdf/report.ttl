@@ -1,0 +1,22 @@
+@prefix das-o: <http://semantic.bosch.com/x_org_xc_adda_eng_das_ontology_v1/> .
+@prefix mpc4-mpu-qnx: <urn:mpc4-mpu-qnx:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationReport ;
+    sh:conforms false ;
+    sh:result [ a sh:ValidationResult ;
+            sh:focusNode mpc4-mpu-qnx:REQ_SW_QNXBSP_PARTITION_03 ;
+            sh:resultMessage "CFR Index required for status agreed." ;
+            sh:resultPath das-o:hasCriticalityFeasibilityRiskIndex ;
+            sh:resultSeverity sh:Info ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape das-o:Requirement-hasCfrIndex ],
+        [ a sh:ValidationResult ;
+            sh:focusNode mpc4-mpu-qnx:REQ_SW_QNXBSP_PARTITION_03 ;
+            sh:resultMessage "Less than 1 values on mpc4-mpu-qnx:REQ_SW_QNXBSP_PARTITION_03->das-o:hasVerificationCriteria" ;
+            sh:resultPath das-o:hasVerificationCriteria ;
+            sh:resultSeverity sh:Info ;
+            sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+            sh:sourceShape das-o:BoschRequirement-hasVerificationCriteria ] .
+
