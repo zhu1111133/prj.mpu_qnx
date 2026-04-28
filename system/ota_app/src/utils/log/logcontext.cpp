@@ -45,15 +45,15 @@ LogContext::LogContext(const LogLevel level, const Char* file, const Char* funct
     , m_function{function}
     , m_line{line}
     , m_module{module}
-    , m_threadName{ThreadHelper::getThreadName()}
+    , m_threadName{utl::ThreadHelper::getThreadName()}
     , m_timeStamp{}
 {
     std::ostringstream oss;
     //    oss << TimeHelper::getTimeStr("%Y-%m-%d %H:%M:%S.")
-    oss << TimeHelper::Instance().getTimeStr("%H:%M:%S.")
+    oss << utl::TimeHelper::Instance().getTimeStr("%H:%M:%S.")
         << std::setw(3)
         << std::setfill('0')
-        << TimeHelper::Instance().getCurrentMillisecond() % 1000;
+        << utl::TimeHelper::Instance().getCurrentMillisecond() % 1000;
     m_timeStamp = oss.str();
     const UInt64 len = m_module.length();
     constexpr UInt64 maxLength = 13;
