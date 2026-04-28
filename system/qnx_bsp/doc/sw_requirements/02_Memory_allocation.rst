@@ -10,6 +10,7 @@ The following chapter describes all requirements for `memory allocation`.
    :da_safety_integrity: QM    
    :da_safety_relevance: No
    :da_security_relevance: No
+   :derives: 
    :da_status: Submitted
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 

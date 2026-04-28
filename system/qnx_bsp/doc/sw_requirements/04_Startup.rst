@@ -10,6 +10,7 @@ The following chapter describes all requirements for `startup`.
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_security_relevance: No
+   :derives: CB_838350, CB_838384
    :da_status: Submitted
    :da_verification_criteria: Verification through code review
    :da_cfr_index: Low
@@ -27,7 +28,8 @@ The following chapter describes all requirements for `startup`.
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_security_relevance: No
-   :da_status: Submitted
+   :da_generic_comment: Security policy will be considered in security requirement.
+   :da_status: Obsolete
    :da_verification_criteria: 1)Power on MPC4 and wait 30s for QNX OS start. 
                               2)Connect QNX console by UART serial port or ethernet SSH port. 
                               3)Using command "pidin -f_an" that all applications started from initqnx.rc have a type.
