@@ -400,7 +400,7 @@ def analyze_directory(comp_dir, target_type_override=None):
     # Follow make -C delegation: if the Makefile delegates to a subdirectory,
     # read that subdirectory's Makefiles too (appending their content).
     delegated_dir = None
-    for m in re.finditer(r'make\s+-C\s+(\S+)', all_text):
+    for m in re.finditer(r'(?:\$[\(\{]MAKE[\)\}]|\bmake)\s+(?:[\w-]+\s+)*-C\s+(\S+)', all_text):
         sub = m.group(1)
         sub_abs = os.path.normpath(os.path.join(comp_dir, sub))
         if os.path.isdir(sub_abs):
@@ -1184,11 +1184,74 @@ def _generate_single_target(target, comp_dir):
 # Directory Walker (recursive mode)
 # ═══════════════════════════════════════════════════════════════════════════════
 
+def _delegation_targets(dirpath):
+    """If the Makefile in dirpath only delegates building to subdirectories
+    (no local source files to compile), return the list of subdir names it
+    delegates to. Otherwise return [].
+
+    The component's BUILD.bazel should live at the parent (delegating) level
+    rather than inside each delegated subdir, since the parent represents the
+    logical component.
+    """
+    # If the directory has any local C/C++ sources, it's a real build dir
+    try:
+        for f in os.listdir(dirpath):
+            if f.endswith(('.c', '.cpp', '.cc', '.cxx', '.S', '.s')):
+                return []
+    except OSError:
+        return []
+
+    text = ''
+    for mf_name in ('Makefile', 'makefile', 'GNUmakefile'):
+        mf_path = os.path.join(dirpath, mf_name)
+        if os.path.isfile(mf_path):
+            try:
+                text += Path(mf_path).read_text(errors='replace') + '\n'
+            except Exception:
+                pass
+
+    if not text:
+        return []
+
+    targets = set()
+    # "$(MAKE) -C <subdir>" or "${MAKE} -C <subdir>"
+    for m in re.finditer(r'\$[\(\{]MAKE[\)\}]\s+(?:[\w=\-]+\s+)*-C\s+(\S+)', text):
+        sub = m.group(1).strip().rstrip('/')
+        # Skip variable references
+        if sub and not sub.startswith('$') and not sub.startswith('-'):
+            targets.add(sub)
+
+    # SUBDIRS/EARLY_DIRS/LATE_DIRS = a b c   (with recurse.mk)
+    if 'recurse.mk' in text or '$(MAKE)' in text or '${MAKE}' in text:
+        for m in re.finditer(
+            r'^\s*(?:SUB(?:_)?DIRS|EARLY_DIRS|LATE_DIRS|DIRS)\s*[:+]?=\s*([^\n#]+)',
+            text, re.MULTILINE):
+            for tok in m.group(1).split():
+                tok = tok.strip().rstrip('/')
+                if tok and not tok.startswith('$') and not tok.startswith('-'):
+                    targets.add(tok)
+
+    # Only treat as delegating if the listed subdirs actually exist
+    valid = []
+    for t in sorted(targets):
+        sub_path = os.path.join(dirpath, t)
+        if os.path.isdir(sub_path):
+            valid.append(t)
+    return valid
+
+
 def find_makefile_dirs(root_dir):
-    """Find all directories containing Makefiles under root_dir."""
+    """Find directories containing Makefiles under root_dir.
+
+    When a directory's Makefile only delegates to subdirectories (e.g.
+    "$(MAKE) -C src"), keep the PARENT (component-level) directory and
+    SKIP the delegated subdirectories. This keeps one BUILD.bazel per
+    logical component rather than one per Makefile.
+    """
     makefile_names = {'Makefile', 'makefile', 'GNUmakefile', 'Makefile.qnx',
                      'common.mk', 'Makefile.in'}
     dirs = []
+    skip_paths = set()
     for dirpath, dirnames, filenames in os.walk(root_dir):
         base = os.path.basename(dirpath)
         if base in ('out', 'build', '.git', 'DEBIAN', '__pycache__', 'node_modules'):
@@ -1196,7 +1259,17 @@ def find_makefile_dirs(root_dir):
             continue
         if makefile_names.intersection(filenames):
             dirs.append(dirpath)
-    return sorted(dirs)
+            # If this dir delegates to subdirs, mark them for skipping
+            for sub in _delegation_targets(dirpath):
+                skip_paths.add(os.path.abspath(os.path.join(dirpath, sub)))
+    # Filter out delegated subdirs (and any deeper dirs under them)
+    filtered = []
+    for d in dirs:
+        d_abs = os.path.abspath(d)
+        if any(d_abs == sp or d_abs.startswith(sp + os.sep) for sp in skip_paths):
+            continue
+        filtered.append(d)
+    return sorted(filtered)
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -2756,6 +2829,384 @@ def _write_build(target_or_targets, comp_dir, args, skip_deps=False):
     return True
 
 
+# ═══════════════════════════════════════════════════════════════════════════════
+# Kbuild support (obj-y += foo.o / obj-y += subdir/)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# Matches:  obj-y += ... | obj-m += ... | obj-$(CONFIG_X) += ... | obj-${CONFIG_X} += ...
+_KBUILD_OBJ_RE = re.compile(
+    r'^\s*(?:obj|objs|mobjs|libs|core|init|drivers|net|virt)-'
+    r'(?:y|m|n|\$\([^)]+\)|\$\{[^}]+\})\s*(?:\+|:|\?)?=\s*(.+?)\s*$',
+    re.MULTILINE,
+)
+
+
+def _kbuild_strip(text):
+    """Strip comments and join continuation lines for Kbuild parsing."""
+    text = re.sub(r'\\\n\s*', ' ', text)
+    text = re.sub(r'#.*$', '', text, flags=re.MULTILINE)
+    return text
+
+
+def parse_kbuild_makefile(mf_path):
+    """Parse one Kbuild Makefile.
+
+    Returns (object_stems, subdir_names) where:
+      - object_stems: list of basenames without .o (need to be resolved to .c/.cpp/.S)
+      - subdir_names: list of subdirectory names (Kbuild recurse targets)
+    Conditional obj-$(CONFIG_X) lines are treated as if CONFIG_X is set
+    (inclusive policy, matching preprocess_ifdef philosophy).
+    """
+    try:
+        text = Path(mf_path).read_text(errors='replace')
+    except OSError:
+        return [], []
+    text = _kbuild_strip(text)
+
+    objects = []
+    subdirs = []
+    mf_dir = os.path.dirname(mf_path)
+    for m in _KBUILD_OBJ_RE.finditer(text):
+        for tok in m.group(1).split():
+            tok = tok.strip()
+            if not tok or tok.startswith('$') or tok.startswith('-'):
+                continue
+            if tok.endswith('/'):
+                subdirs.append(tok.rstrip('/'))
+            elif tok.endswith('.o'):
+                objects.append(tok[:-2])
+            elif os.path.isdir(os.path.join(mf_dir, tok)):
+                # bare name referring to an existing subdir (kernel-style top-level)
+                subdirs.append(tok)
+    return objects, subdirs
+
+
+def is_kbuild_tree(root_dir):
+    """Return True if any Makefile under root_dir uses obj-y / obj-m / obj-$(...) syntax."""
+    pattern = re.compile(r'^\s*obj-(?:y|m|n|\$)', re.MULTILINE)
+    for dirpath, dirnames, filenames in os.walk(root_dir):
+        dirnames[:] = [d for d in dirnames
+                       if d not in ('out', 'build', '.git', '__pycache__', 'node_modules')]
+        for fn in filenames:
+            if fn in ('Makefile', 'makefile', 'GNUmakefile'):
+                try:
+                    snippet = Path(os.path.join(dirpath, fn)).read_text(errors='replace')
+                except OSError:
+                    continue
+                if pattern.search(snippet):
+                    return True
+    return False
+
+
+def _kbuild_resolve_obj(comp_dir, stem):
+    """Resolve a Kbuild .o stem to a real source file path relative to comp_dir.
+
+    Stems may include relative paths, e.g. 'subdir/foo'. Tries common C/C++/asm
+    extensions in priority order.
+    """
+    for ext in ('.c', '.cpp', '.cc', '.cxx', '.S', '.s'):
+        candidate = stem + ext
+        if os.path.isfile(os.path.join(comp_dir, candidate)):
+            return candidate
+    return None
+
+
+def analyze_kbuild_directory(comp_dir):
+    """Analyze a single Kbuild Makefile dir and return a BuildTarget.
+
+    - srcs from `obj-y += foo.o`
+    - deps from `obj-y += subdir/`  (as ':subdir' Bazel labels)
+    Returns None if no Kbuild Makefile is present.
+    """
+    comp_dir = os.path.abspath(comp_dir)
+    dir_name = os.path.basename(comp_dir)
+
+    mfs = []
+    for cand in ('Makefile', 'makefile', 'GNUmakefile'):
+        p = os.path.join(comp_dir, cand)
+        if os.path.isfile(p):
+            mfs.append(p)
+    if not mfs:
+        return None
+
+    all_objs = []
+    all_subs = []
+    for mf in mfs:
+        objs, subs = parse_kbuild_makefile(mf)
+        all_objs.extend(objs)
+        all_subs.extend(subs)
+
+    if not all_objs and not all_subs:
+        return None
+
+    target = BuildTarget()
+    target.name = dir_name
+    target.target_type = 'library'
+
+    srcs = []
+    for stem in all_objs:
+        resolved = _kbuild_resolve_obj(comp_dir, stem)
+        if resolved:
+            srcs.append(resolved)
+    target.srcs = _dedupe(srcs)
+
+    deps = []
+    for sub in _dedupe(all_subs):
+        if os.path.isdir(os.path.join(comp_dir, sub)):
+            deps.append(':' + sub)
+    target.deps = deps
+
+    return target
+
+
+
+def _kbuild_local_includes(pkg_dir):
+    """Return list of 'include'/'inc' (and their immediate subdirs) under pkg_dir."""
+    out = []
+    for cand in ('include', 'inc'):
+        full = os.path.join(pkg_dir, cand)
+        if os.path.isdir(full):
+            out.append(cand)
+            try:
+                for sub in sorted(os.listdir(full)):
+                    if os.path.isdir(os.path.join(full, sub)):
+                        out.append(cand + '/' + sub)
+            except OSError:
+                pass
+    return out
+
+
+def _kbuild_emit_target(target, comp_dir, header_dep_label=None, pkg_prefix=None):
+    """Emit BUILD.bazel content for a single Kbuild target.
+
+    pkg_prefix: workspace-relative path of comp_dir (e.g. 'chipcode/j6b_sdk/hbbin/ddr/drivers').
+                When provided, ':subdir' deps are rewritten to '//pkg_prefix/subdir:subdir'
+                because every Makefile dir becomes its own Bazel package.
+    """
+    lines = []
+    lines.append('load("@rules_cc//cc:defs.bzl", "cc_library")')
+    lines.append('')
+    lines.append('cc_library(')
+    lines.append('    name = "' + target.name + '",')
+
+    if target.srcs:
+        # If listing every Kbuild-mentioned source, just be explicit; this is
+        # accurate (no glob over-collection of unused .c files).
+        lines.append('    srcs = [')
+        for s in sorted(target.srcs):
+            lines.append('        "' + s + '",')
+        lines.append('    ],')
+
+    deps_full = []
+    if header_dep_label:
+        deps_full.append(header_dep_label)
+    for d in target.deps:
+        if d.startswith(':') and pkg_prefix:
+            sub = d[1:]
+            deps_full.append('//' + pkg_prefix + '/' + sub + ':' + sub)
+        else:
+            deps_full.append(d)
+    if deps_full:
+        lines.append('    deps = [')
+        for d in deps_full:
+            lines.append('        "' + d + '",')
+        lines.append('    ],')
+
+    lines.append('    visibility = ["//visibility:public"],')
+    lines.append(')')
+    lines.append('')
+    return '\n'.join(lines)
+
+
+def _kbuild_emit_header_lib(root_dir, header_dirs, lib_name, extra_deps=None):
+    """Emit a header-only cc_library covering root header dirs + subpackage header libs."""
+    if not header_dirs and not extra_deps:
+        return ''
+    parts = ['cc_library(', '    name = "' + lib_name + '",']
+    if header_dirs:
+        parts.append('    hdrs = glob(["**/*.h"], allow_empty = True),')
+        parts.append('    includes = [')
+        for h in header_dirs:
+            parts.append('        "' + h + '",')
+        parts.append('    ],')
+    if extra_deps:
+        parts.append('    deps = [')
+        for d in extra_deps:
+            parts.append('        "' + d + '",')
+        parts.append('    ],')
+    parts.append('    visibility = ["//visibility:public"],')
+    parts.append(')')
+    parts.append('')
+    return '\n'.join(parts) + '\n'
+
+
+
+def process_kbuild_tree(root_dir, args):
+    """Walk a Kbuild tree and generate one BUILD.bazel per Makefile dir.
+
+    Output structure:
+      <root>/BUILD.bazel       header-only lib + top cc_library aggregating children
+      <root>/<sub>/BUILD.bazel cc_library with srcs + deps to grand-children
+      ...
+    """
+    root_dir = os.path.abspath(root_dir)
+    root_name = os.path.basename(root_dir)
+
+    # Resolve workspace root for the header-lib label
+    ws_root = getattr(args, 'workspace_root', None) or _find_workspace_root(root_dir)
+
+    # Find every header directory anywhere in the tree, plus their
+    # immediate subdirs (Kbuild/Linux convention: <foo.h> may live in
+    # include/foo/foo.h served via -Iinclude/foo).
+    header_dirs = []
+    for dirpath, dirnames, _ in os.walk(root_dir):
+        dirnames[:] = [d for d in dirnames
+                       if d not in ('out', 'build', '.git', '__pycache__', 'node_modules')]
+        for d in list(dirnames):
+            if d in ('include', 'inc'):
+                full = os.path.join(dirpath, d)
+                rel_h = os.path.relpath(full, root_dir).replace(os.sep, '/')
+                header_dirs.append(rel_h)
+                # add immediate subdirs too
+                try:
+                    for sub in sorted(os.listdir(full)):
+                        sp = os.path.join(full, sub)
+                        if os.path.isdir(sp):
+                            header_dirs.append(rel_h + '/' + sub)
+                except OSError:
+                    pass
+    header_dirs = _dedupe(header_dirs)
+    header_lib_name = root_name + '_headers'
+    header_lib_label = None
+    if header_dirs:
+        rel = os.path.relpath(root_dir, ws_root).replace(os.sep, '/')
+        header_lib_label = '//' + rel + ':' + header_lib_name
+
+    # Collect every Kbuild Makefile dir + its target
+    targets_by_dir = {}
+    for dirpath, dirnames, filenames in os.walk(root_dir):
+        dirnames[:] = [d for d in dirnames
+                       if d not in ('out', 'build', '.git', '__pycache__', 'node_modules')]
+        if not any(fn in filenames for fn in ('Makefile', 'makefile', 'GNUmakefile')):
+            continue
+        target = analyze_kbuild_directory(dirpath)
+        if target is not None:
+            targets_by_dir[os.path.abspath(dirpath)] = target
+
+    if not targets_by_dir:
+        print('ERROR: No Kbuild Makefiles found under ' + root_dir, file=sys.stderr)
+        return False
+
+    # Discover per-subpackage header libs to aggregate into root ddr_headers
+    sub_hdr_labels = []
+    sub_hdr_blocks = {}  # pkg_dir -> extra cc_library text to append to its BUILD
+    for d in sorted(targets_by_dir.keys()):
+        if d == root_dir:
+            continue
+        local_inc = _kbuild_local_includes(d)
+        if not local_inc:
+            continue
+        rel_pkg = os.path.relpath(d, ws_root).replace(os.sep, '/')
+        hdr_name = os.path.basename(d) + '_hdrs'
+        sub_hdr_labels.append('//' + rel_pkg + ':' + hdr_name)
+        block = ['', 'cc_library(', '    name = "' + hdr_name + '",',
+                 '    hdrs = glob([' + ', '.join('"' + h + '/**/*.h"' for h in local_inc) + '], allow_empty = True),',
+                 '    includes = [']
+        for h in local_inc:
+            block.append('        "' + h + '",')
+        block += ['    ],', '    visibility = ["//visibility:public"],', ')', '']
+        sub_hdr_blocks[d] = '\n'.join(block)
+
+    # Generate include/generated/autoconf.h from a defconfig (Kbuild Kconfig output).
+    cfg_dir = os.path.join(root_dir, 'configs')
+    if os.path.isdir(cfg_dir):
+        wanted = getattr(args, 'kbuild_defconfig', None)
+        chosen = None
+        if wanted and os.path.isfile(os.path.join(cfg_dir, wanted)):
+            chosen = wanted
+        else:
+            cfgs = sorted(f for f in os.listdir(cfg_dir) if f.endswith('defconfig'))
+            if cfgs:
+                chosen = cfgs[0]
+        if chosen:
+            out_dir = os.path.join(root_dir, 'include', 'generated')
+            os.makedirs(out_dir, exist_ok=True)
+            ac_path = os.path.join(out_dir, 'autoconf.h')
+            lines_ac = ['/* Auto-generated from configs/' + chosen + ' by make2bazel.py */',
+                        '#ifndef __KBUILD_AUTOCONF_H__',
+                        '#define __KBUILD_AUTOCONF_H__']
+            with open(os.path.join(cfg_dir, chosen)) as fh:
+                for ln in fh:
+                    ln = ln.rstrip('\n')
+                    if not ln or ln.lstrip().startswith('#'):
+                        continue
+                    if '=' not in ln:
+                        continue
+                    k, v = ln.split('=', 1)
+                    k = k.strip()
+                    v = v.strip()
+                    if v == 'y':
+                        lines_ac.append('#define ' + k + ' 1')
+                    elif v == 'm':
+                        lines_ac.append('#define ' + k + '_MODULE 1')
+                    elif v == 'n' or v == '':
+                        continue
+                    else:
+                        lines_ac.append('#define ' + k + ' ' + v)
+            lines_ac.append('#endif')
+            Path(ac_path).write_text('\n'.join(lines_ac) + '\n')
+            print('  GENERATED: ' + ac_path + '  (from configs/' + chosen + ')')
+
+    # Emit BUILDs
+    created = 0
+    for d, t in sorted(targets_by_dir.items()):
+        is_root = (d == root_dir)
+        rel_pkg = os.path.relpath(d, ws_root).replace(os.sep, '/')
+        body = _kbuild_emit_target(t, d, header_dep_label=header_lib_label if not is_root else None, pkg_prefix=rel_pkg)
+        if is_root:
+            # Root file: load + header lib (if any) + root cc_library
+            content = 'load("@rules_cc//cc:defs.bzl", "cc_library")\n\n'
+            if header_dirs or sub_hdr_labels:
+                content += _kbuild_emit_header_lib(d, header_dirs, header_lib_name, extra_deps=sub_hdr_labels)
+            # Strip the duplicate load line from body for the root file
+            body_no_load = re.sub(r'^load\([^\n]*\n\n', '', body)
+            # Inject header_lib as a dep on the root target too
+            if header_lib_label and ('"' + header_lib_label + '"') not in body_no_load:
+                if 'deps = [' in body_no_load:
+                    body_no_load = body_no_load.replace(
+                        'deps = [\n',
+                        'deps = [\n        "' + header_lib_label + '",\n', 1)
+                else:
+                    body_no_load = body_no_load.replace(
+                        '    visibility',
+                        '    deps = [\n        "' + header_lib_label + '",\n    ],\n    visibility',
+                        1)
+            content += body_no_load
+        else:
+            content = body
+            if d in sub_hdr_blocks:
+                content += sub_hdr_blocks[d]
+
+        out_path = os.path.join(d, 'BUILD.bazel')
+        if not args.overwrite and os.path.isfile(out_path):
+            if args.verbose:
+                print('  SKIP: ' + out_path + ' (exists, use --overwrite)')
+            continue
+        if args.dry_run:
+            print('--- Would write: ' + out_path + ' ---')
+            print(content)
+            print('--- End ---\n')
+        else:
+            Path(out_path).write_text(content)
+            print('  CREATED: ' + out_path)
+        created += 1
+
+    action = 'would be created' if args.dry_run else 'created'
+    print('\nDone (Kbuild): {} BUILD files {} under {}'.format(created, action, root_dir))
+    return True
+
+
+
 def main():
     parser = argparse.ArgumentParser(
         description='Convert Makefile-based projects to Bazel BUILD files.',
@@ -2792,6 +3243,9 @@ Examples:
     parser.add_argument('--target-type', '-t',
                         choices=['library', 'binary', 'shared_library'],
                         help='Override target type detection')
+    parser.add_argument('--kbuild-defconfig', default=None,
+                        help='For Kbuild trees: defconfig basename under configs/. '
+                             'If omitted, the first configs/*defconfig is used.')
     parser.add_argument('--workspace-root', '-w',
                         help='Workspace root for computing Bazel labels')
     parser.add_argument('--overwrite', action='store_true',
@@ -2819,6 +3273,15 @@ Examples:
             print("ERROR: Log directory not found: " + args.log_dir, file=sys.stderr)
             sys.exit(1)
         process_log_dir(log_dir, args.directory, args)
+        return
+
+    # Auto-detect Kbuild trees (obj-y / obj-m / obj-$(CONFIG_X) syntax)
+    # and use Kbuild-aware per-directory generation.
+    if not args.recursive and is_kbuild_tree(args.directory):
+        if args.verbose:
+            print('Detected Kbuild tree, using per-directory cc_library generation.')
+        if not process_kbuild_tree(args.directory, args):
+            sys.exit(1)
         return
 
     # Recursive static parsing
