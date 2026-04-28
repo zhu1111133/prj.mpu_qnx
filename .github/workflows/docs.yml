@@ -119,7 +119,7 @@ jobs:
             UNIQUE_BUILD_DIR="$REPO_ROOT/customers/$VARIANT_FOLDER/.build"
           fi
 
-          # ── Determine PROJECT_NAME for PR comments ────────────────────
+          # ── Determine PROJECT_NAME (elefanto schema namespace) ────────
           case "$VARIANT_NAME" in
             nissan)   PROJECT_NAME="mpc4-mpu-qnx-nissan" ;;
             msil)     PROJECT_NAME="mpc4-mpu-qnx-msil" ;;
@@ -130,6 +130,7 @@ jobs:
             jetour)   PROJECT_NAME="mpc4-mpu-qnx-jetour" ;;
             ppj_fvg4) PROJECT_NAME="mpc4-mpu-qnx-ppj-fvg4" ;;
             platform) PROJECT_NAME="mpc4-mpu-qnx" ;;
+            *)        PROJECT_NAME="mpc4-mpu-qnx" ;;
           esac
 
           # ── JustDocs v2 constants ─────────────────────────────────────
