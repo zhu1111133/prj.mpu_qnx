@@ -371,6 +371,108 @@ ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> GwmReadWrit
             }
             break;
         }
+        case DID_INSTALLATION_PROGRESS_F1AC:
+        {
+            // Response format: 8 bytes
+            // [0]=0x2A [1]=0x2F [2]=0x11 [3]=0x3A [4]=status [5]=progress [6]=0x2F [7]=0x2A
+            // status: 0x00=success, 0x01=fail, 0x02=flashing, 0x03=no_flash_req
+            // progress: 0x00-0x64 (0-100%), 0xFF=not available
+            std::vector<uint8_t> data = {0x03, 0xFF};
+            bool needReboot = false;
+
+            // Read real-time progress from shared file written by ota_app (/tmp = tmpfs, <0.1ms)
+            uint8_t actualStatus = 0x03;
+            uint8_t actualProgress = 0xFF;
+            {
+                std::ifstream pf("/tmp/ota_bsw_install_progress");
+                if (pf.is_open()) {
+                    int s = 0x03;
+                    int p = 0xFF;
+                    long long ts = 0;
+                    if (pf >> s >> p >> ts) {
+                        // Check staleness: if data is older than 120s, treat as stale
+                        const long long now = static_cast<long long>(std::time(nullptr));
+                        if ((now - ts) <= 120) {
+                            actualStatus = static_cast<uint8_t>(s);
+                            actualProgress = static_cast<uint8_t>(p);
+                        } else {
+                            std::cout << "[WARN] F1AC: Progress file stale (age="
+                                      << (now - ts) << "s), using defaults" << std::endl;
+                        }
+                    }
+                }
+            }
+            data[0] = actualStatus;
+            data[1] = actualProgress;
+            std::cout << "[INFO] F1AC: Read progress file, status=" << static_cast<int>(actualStatus)
+                      << " progress=" << static_cast<int>(actualProgress) << std::endl;
+
+            // Apply same state machine as ota_app diagdownloaddid.cpp
+            if (getInstallCompleted()) {
+                data[0] = 0x00;
+                data[1] = 0x64;
+                std::cout << "[INFO] F1AC: Install already completed, report 100%" << std::endl;
+            } else if (getInstallProgressRebootedFlag()) {
+                const int rebootGapVal = readRebootGapFlag();
+                std::cout << "[INFO] F1AC: Rebooted, reboot_gap=" << rebootGapVal << std::endl;
+                if (rebootGapVal >= 3) {
+                    data[0] = 0x00;
+                    data[1] = 0x64;
+                    writeRebootGapFlag(0);
+                    setInstallProgressRebootedFlag(false);
+                    setInstallFirst97(false);
+                    setInstallCompleted(true);
+                    std::cout << "[INFO] F1AC: Second reboot done, report 100%, marked completed" << std::endl;
+                } else {
+                    data[0] = 0x02;
+                    data[1] = 0x62;
+                    std::cout << "[INFO] F1AC: First reboot done, report 98%" << std::endl;
+                }
+            } else if (actualProgress != 0xFF && actualProgress >= 0x64) {
+                if (!getInstallFirst97()) {
+                    data[0] = 0x02;
+                    data[1] = 0x61;
+                    setInstallFirst97(true);
+                    std::cout << "[INFO] F1AC: First time >=100%, report 97%" << std::endl;
+                } else {
+                    data[0] = 0x02;
+                    data[1] = 0x62;
+                    setInstallProgressRebootedFlag(true);
+                    writeRebootGapFlag(1);
+                    needReboot = true;
+                    std::cout << "[INFO] F1AC: Second time >=100%, report 98%, set reboot_gap=1, triggering reboot" << std::endl;
+                }
+            } else if (actualProgress != 0xFF && actualProgress >= 0x61) {
+                data[0] = 0x02;
+                data[1] = 0x61;
+                std::cout << "[INFO] F1AC: Progress 97-99%, clamp to 97%" << std::endl;
+            } else {
+                std::cout << "[INFO] F1AC: Normal progress, report actual value: "
+                          << static_cast<int>(actualProgress) << "%" << std::endl;
+            }
+
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+
+            // Trigger system reboot after returning 98% (same as ota_app: sleep 3s then reboot)
+            if (needReboot) {
+                std::thread([](){
+                    std::this_thread::sleep_for(std::chrono::seconds(3));
+                    std::cout << "[INFO] F1AC: Executing system reboot now" << std::endl;
+                    static_cast<void>(std::system("reboot")); // PRQA S 5031, 5368 # Intentional system reboot after OTA install
+                }).detach();
+            }
+            break;
+        }
+        case DID_ECU_TYPE_F1D9:
+        {
+            std::vector<uint8_t> data(DID_LENGTH_F1D9);
+            // GenericDataIdentifier::responseData carries DID payload only.
+            data[ARRAY_INDEX_0] = 0x00;
+            operationOutput.responseData.assign(data.begin(), data.end());
+            promise.set_value(operationOutput);
+            break;
+        }
         default:
         {
             std::cout << "[INFO] Unsupported DID:" << std::hex << data_identifier << std::endl;
