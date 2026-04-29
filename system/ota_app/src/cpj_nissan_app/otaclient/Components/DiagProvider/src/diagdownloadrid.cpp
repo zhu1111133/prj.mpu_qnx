@@ -257,32 +257,31 @@ DiagDownloadRid::RequestResults(std::uint16_t routineId, ara::core::Span<const s
     case RID_C001: {
         Log_Info(m_paraRef.log) << "RequestResults() for RID_C001";
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-
-        // Dummy response: Successful = 0x20
-        operationOutput.responseData.push_back(0x20);
-
-        // Progress
+        const auto C001Result = m_providerPtr->getRidC001LastResult();
+        operationOutput.responseData.push_back(static_cast<UInt8>(C001Result));
         operationOutput.responseData.push_back(m_providerPtr->getInstallProgress());
-
         promise.set_value(operationOutput);
-        Log_Info(m_paraRef.log) << "RequestResults() for RID_C001 Done";
+        Log_Info(m_paraRef.log) << "RequestResults() for RID_C001 Done, result=0x"
+                                << std::hex << static_cast<UInt32>(C001Result);
         break;
     }
     case RID_C002: {
         Log_Info(m_paraRef.log) << "RequestResults() for RID_C002";
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        // Dummy response: Successful = 0x20
-        operationOutput.responseData.push_back(0x20);
+        const auto C002Result = m_providerPtr->getRidC002LastResult();
+        operationOutput.responseData.push_back(static_cast<UInt8>(C002Result));
         promise.set_value(operationOutput);
-        Log_Info(m_paraRef.log) << "RequestResults() for RID_C002 Done";
+        Log_Info(m_paraRef.log) << "RequestResults() for RID_C002 Done, result=0x"
+                                << std::hex << static_cast<UInt32>(C002Result);
         break;
     }
     case RID_02A0_FOTA_STATUS: {
         Log_Info(m_paraRef.log) << "RequestResults() for RID_02A0 write FOTA status";
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        // Dummy response
-        operationOutput.responseData.push_back(static_cast<uint8_t>(RID_02A0_FotaStatus_StartAck::IndicatesType::Successful));
-        operationOutput.responseData.push_back(static_cast<uint8_t>(RID_02A0_FotaStatus_StartAck::FotaStatusType::Idle));
+        const auto ind    = m_providerPtr->getRid02A0LastIndicates();
+        const auto status = m_providerPtr->getRid02A0LastStatus();
+        operationOutput.responseData.push_back(static_cast<UInt8>(ind));
+        operationOutput.responseData.push_back(static_cast<UInt8>(status));
         promise.set_value(operationOutput);
         Log_Info(m_paraRef.log) << "RequestResults() for RID_02A0 write FOTA status Done";
         break;
@@ -290,9 +289,10 @@ DiagDownloadRid::RequestResults(std::uint16_t routineId, ara::core::Span<const s
     case RID_02A2_SWITCH_AB_BANK: {
         Log_Info(m_paraRef.log) << "RequestResults() for RID_02A2 switch AB bank";
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        // Dummy response
-        operationOutput.responseData.push_back(static_cast<uint8_t>(RID_02A2_SwitchAbBank_StartAck::IndicatesType::Successful));
-        operationOutput.responseData.push_back(static_cast<uint8_t>(RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA));
+        const auto ind  = m_providerPtr->getRid02A2LastIndicates();
+        const auto bank = m_providerPtr->getRid02A2LastBank();
+        operationOutput.responseData.push_back(static_cast<UInt8>(ind));
+        operationOutput.responseData.push_back(static_cast<UInt8>(bank));
         promise.set_value(operationOutput);
         Log_Info(m_paraRef.log) << "RequestResults() for RID_02A2 switch AB bank Done";
         break;

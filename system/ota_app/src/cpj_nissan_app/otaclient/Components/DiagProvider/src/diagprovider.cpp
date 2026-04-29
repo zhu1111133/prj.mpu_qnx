@@ -1353,6 +1353,7 @@ void DiagProvider::diag_RID_C001_Res(const Message& msg)
     auto* p = &ara::core::get<ara::core::Promise<RID_C001_StartAck, ara::core::ErrorCode>>(pr);  
 
     if (nullptr != p) {
+        m_rid_C001_LastResult = RID_C001_StartAck::IndicatesType::Successful;
         p->set_value(m_RID_C001_StartAck);
         Log_Info(m_paraRef.log) << "p->set_value(m_RID_C001_StartAck)";
         safeMapErase(msg.getSeqId());
@@ -1381,6 +1382,7 @@ Future<RID_C002_StartAck> DiagProvider::diag_RID_C002_Start(const Vector<UInt8>&
 
     if (currentBank != "A" && currentBank != "B") {
         Log_Error(m_paraRef.log) << "C002: cannot determine current active boot chain, aborting";
+        m_rid_C002_LastResult = RID_C002_StartAck::IndicatesType::Failure;
         p.set_value(RID_C002_StartAck{RID_C002_StartAck::IndicatesType::Failure});
         return f;
     }
@@ -1398,6 +1400,7 @@ Future<RID_C002_StartAck> DiagProvider::diag_RID_C002_Start(const Vector<UInt8>&
         RID_C002_StartAck::IndicatesType::Successful :
         RID_C002_StartAck::IndicatesType::Failure;
 
+    m_rid_C002_LastResult = l_indicate;
     p.set_value(RID_C002_StartAck{l_indicate});
     return f;
 }
@@ -1431,6 +1434,8 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
                 m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanBackToIdleReq>());
                 Promise<RID_02A0_FotaStatus_StartAck> p;
                 Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+                m_rid_02A0_LastIndicates = RID_02A0_FotaStatus_StartAck::IndicatesType::Successful;
+                m_rid_02A0_LastStatus    = static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus);
                 p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
                                                          static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus)});
                 return f;
@@ -1445,6 +1450,8 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
                 m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanCancelRequestReq>());
                 Promise<RID_02A0_FotaStatus_StartAck> p;
                 Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+                m_rid_02A0_LastIndicates = RID_02A0_FotaStatus_StartAck::IndicatesType::Successful;
+                m_rid_02A0_LastStatus    = static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus);
                 p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
                                                          static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus)});
                 return f;
@@ -1484,6 +1491,8 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
                 Log_Error(m_paraRef.log) << "NSM rejected InstallationComplete from kInstallationInProgress";
                 Promise<RID_02A0_FotaStatus_StartAck> p;
                 Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+                m_rid_02A0_LastIndicates = RID_02A0_FotaStatus_StartAck::IndicatesType::Failure;
+                m_rid_02A0_LastStatus    = static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus);
                 p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Failure,
                                                          static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus)});
                 return f;
@@ -1520,6 +1529,8 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
                 Log_Error(m_paraRef.log) << "NSM rejected ChangeToCopyingInProgress from kIdle";
                 Promise<RID_02A0_FotaStatus_StartAck> p;
                 Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+                m_rid_02A0_LastIndicates = RID_02A0_FotaStatus_StartAck::IndicatesType::Failure;
+                m_rid_02A0_LastStatus    = static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus);
                 p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Failure,
                                                          static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus)});
                 return f;
@@ -1545,6 +1556,8 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
                 m_event.sendEvent(EventId::EventNissanStateManager, std::make_unique<NissanActivationCompleteReq>());
                 Promise<RID_02A0_FotaStatus_StartAck> p;
                 Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+                m_rid_02A0_LastIndicates = RID_02A0_FotaStatus_StartAck::IndicatesType::Successful;
+                m_rid_02A0_LastStatus    = static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus);
                 p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Successful,
                                                         static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus)});
                 return f;
@@ -1558,6 +1571,8 @@ Future<RID_02A0_FotaStatus_StartAck> DiagProvider::diagRid02A0FotaStatusStart(co
 
     Promise<RID_02A0_FotaStatus_StartAck> p;
     Future<RID_02A0_FotaStatus_StartAck> f = p.get_future();
+    m_rid_02A0_LastIndicates = RID_02A0_FotaStatus_StartAck::IndicatesType::Failure;
+    m_rid_02A0_LastStatus    = static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus);
     p.set_value(RID_02A0_FotaStatus_StartAck{RID_02A0_FotaStatus_StartAck::IndicatesType::Failure,
                                                 static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus)});
     return f;
@@ -1572,6 +1587,8 @@ void DiagProvider::diagRid02A0FotaStatus02Res(const Message& msg)
     auto* p = &ara::core::get<ara::core::Promise<RID_02A0_FotaStatus_StartAck, ara::core::ErrorCode>>(pr);  
 
     if (nullptr != p) {
+        m_rid_02A0_LastIndicates = RID_02A0_FotaStatus_StartAck::IndicatesType::Successful;
+        m_rid_02A0_LastStatus    = RID_02A0_FotaStatus_StartAck::FotaStatusType::CopyingInProgress;
         p->set_value(l_diagRid02A0FotaStatusStartAck);
         Log_Info(m_paraRef.log) << "p->set_value(l_diagRid02A0FotaStatusStartAck)";
         safeMapErase(msg.getSeqId());
@@ -1593,6 +1610,8 @@ void DiagProvider::diagRid02A0FotaStatusCancelRes(const Message& msg)
     auto* p = &ara::core::get<ara::core::Promise<RID_02A0_FotaStatus_StartAck, ara::core::ErrorCode>>(pr);
 
     if (nullptr != p) {
+        m_rid_02A0_LastIndicates = RID_02A0_FotaStatus_StartAck::IndicatesType::Successful;
+        m_rid_02A0_LastStatus    = static_cast<RID_02A0_FotaStatus_StartAck::FotaStatusType>(currentStatus);
         p->set_value(l_ack);
         Log_Info(m_paraRef.log) << "diagRid02A0FotaStatusCancelRes: p->set_value (cancel ack)";
         safeMapErase(msg.getSeqId());
@@ -1702,11 +1721,15 @@ void DiagProvider::diagNissanSwitchRequestCallback(Message& msg)
             RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA :
             RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankB;
 
+        m_rid_02A2_LastIndicates = l_indicate;
+        m_rid_02A2_LastBank      = l_bankNum;
         p->set_value(RID_02A2_SwitchAbBank_StartAck{l_indicate, l_bankNum});
         Log_Info(m_paraRef.log) << "diagNissanSwitchRequestCallback() done - ota_tool " << (setret ? "succeeded" : "failed");
     } else {
         // NSM transition failed → return Failure so DiagDownloadRid can respond NRC22
         Log_Error(m_paraRef.log) << "NSM rejected switch request, returning Failure";
+        m_rid_02A2_LastIndicates = RID_02A2_SwitchAbBank_StartAck::IndicatesType::Failure;
+        m_rid_02A2_LastBank      = RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA;
         p->set_value(RID_02A2_SwitchAbBank_StartAck{
             RID_02A2_SwitchAbBank_StartAck::IndicatesType::Failure,
             RID_02A2_SwitchAbBank_StartAck::BankNumberType::BankA});
