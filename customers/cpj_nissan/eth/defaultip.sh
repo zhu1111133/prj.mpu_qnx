@@ -6,16 +6,17 @@
 # Delay
 arp_wait_for_if_ready() {
 	local iface="$1"
-	local timeout=10
+	local sleep_interval=0.01
+	local timeout=200
 	local count=0
 
 	while ! ifconfig "$iface" | grep -q "status: active"; do
+		sleep "$sleep_interval"
 		count=$((count + 1))
 		if [ "$count" -ge "$timeout" ]; then
-			echo "[ERROR]ETH: $iface is not ready after $timeout wait times" >&2
+			echo "ERROR: $iface is not ready after $(awk "BEGIN{print $count * $sleep_interval}") seconds" >&2
 			return 1
 		fi
-        sleep 1
 	done
 	return 0
 }
