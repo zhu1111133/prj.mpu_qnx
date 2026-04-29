@@ -150,6 +150,8 @@ stages:
               ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
               ARTIFACTORY02_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
               CONAN_HOME: /home/AzDevOps_azpcontainer/.conan2
+              SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
+              TERM: xterm
 
   # =========================================================================
   # STAGE 2a — Conan 1 Package Creation
