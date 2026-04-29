@@ -166,6 +166,10 @@ The following chapter describes all requirements for `OTA dia routine control se
                                  - Expected positive response: 71 01 02 A0 20 0B
                               e) Send 31 01 02 A0 04 (ChangeToCopyingInProgress from Idle)
                                  - Expected positive response: 71 01 02 A0 20 02
+                              f) After any 31 01 02 A0 XX (Start), send 31 03 02 A0 (RequestResults)
+                                 - Expected positive response: 71 03 02 A0 RI SF
+                                   where RI and SF mirror the routineInfo and statusFlag bytes
+                                   from the most recent 31 01 02 A0 response
    :da_cfr_index: Low
 
    The SW shall send a positive response for the subfunction 01 (StartRoutine) with routine identifier 0x02A0,
@@ -226,6 +230,22 @@ The following chapter describes all requirements for `OTA dia routine control se
                0x82 = UpdateErrorDetected
                0x83 = RollBackInProgress
                0x84 = RollbackComplete
+
+      Response code (31 03 – RequestResults):
+         | RCPR  | RCTP  | RID_HB | RID_LB | RI    | SF    |
+         | 71    | 03    | 02     | A0     | XX    | YY    |
+
+         Byte Description:
+            RI (XX) - mirrors the cached routineInfo from the most recent 31 01 02 A0 response.
+            SF (YY) - mirrors the cached statusFlag from the most recent 31 01 02 A0 response.
+               The SW stores both bytes in DiagProvider::m_rid_02A0_LastIndicates and
+               m_rid_02A0_LastStatus (defaults: 0x21 / 0x00) and returns them verbatim.
+
+      Implementation note:
+         - The last RoutineInfo and statusFlag from any 31 01 02 A0 execution are cached in
+           DiagProvider::m_rid_02A0_LastIndicates and DiagProvider::m_rid_02A0_LastStatus.
+         - 31 03 02 A0 (RequestResults) replays these two cached bytes without re-executing
+           the FOTA status change logic.
 
 
 .. req-sw:: RoutineControl service for FOTA system reset (RID 02A4)
@@ -329,6 +349,10 @@ The following chapter describes all requirements for `OTA dia routine control se
                               b) Send 31 01 02 A2 02 (select Bank B)
                                  - Expected positive response: 71 01 02 A2 20 02
                               c) If the boot chain set fails, expected response: 71 01 02 A2 21 XX
+                              d) After sending 31 01 02 A2 XX (Start), send 31 03 02 A2 (RequestResults)
+                                 - Expected positive response: 71 03 02 A2 RI BN
+                                   where RI and BN mirror the routineInfo and bankNumber bytes
+                                   from the most recent 31 01 02 A2 response
    :da_cfr_index: Low
 
    The SW shall send a positive response for the subfunction 01 (StartRoutine) with routine identifier 0x02A2,
@@ -438,6 +462,23 @@ The following chapter describes all requirements for `OTA dia routine control se
                0x01 = Bank A
                0x02 = Bank B
 
+      Response code (31 03 – RequestResults):
+         | RCPR  | RCTP  | RID_HB | RID_LB | RI    | BN    |
+         | 71    | 03    | 02     | A2     | XX    | YY    |
+
+         Byte Description:
+            RI (XX) - mirrors the cached routineInfo from the most recent 31 01 02 A2 response.
+            BN (YY) - mirrors the cached bankNumber from the most recent 31 01 02 A2 response.
+               The SW stores both bytes in DiagProvider::m_rid_02A2_LastIndicates and
+               m_rid_02A2_LastBank (defaults: 0x21 / 0x01) and returns them verbatim.
+
+      Implementation note:
+         - The result of the most recent 31 01 02 A2 (StartRoutine) — set via
+           diagNissanSwitchRequestCallback() — is cached in DiagProvider::m_rid_02A2_LastIndicates
+           and DiagProvider::m_rid_02A2_LastBank.
+         - 31 03 02 A2 (RequestResults) replays these two cached bytes without re-executing
+           the bank-switch logic.
+
 
 .. req-sw:: RoutineControl service for switch boot chain to opposite bank (RID C002)
    :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_10
@@ -456,6 +497,10 @@ The following chapter describes all requirements for `OTA dia routine control se
                                  - Expected positive response: 71 01 C0 02 20
                               c) If the current active bank cannot be determined or the switch fails,
                                  expected response: 71 01 C0 02 21
+                              d) After sending 31 01 C0 02 (Start), send 31 03 C0 02 (RequestResults)
+                                 - Expected positive response: 71 03 C0 02 XX
+                                   where XX mirrors the routineInfo byte from the most recent
+                                   31 01 C0 02 response (0x20 if switch succeeded, 0x21 if failed)
    :da_cfr_index: Low
 
    The SW shall send a positive response for the subfunction 01 (StartRoutine) with routine identifier 0xC002,
@@ -499,9 +544,20 @@ The following chapter describes all requirements for `OTA dia routine control se
                0x21 = Failure    (current bank unknown, or ota_tool call failed)
                0x22 = Inprogress
 
+      Response code (31 03 – RequestResults):
+         | RCPR  | RCTP  | RID_HB | RID_LB | RI    |
+         | 71    | 03    | C0     | 02     | XX    |
+
+         Byte Description:
+            RI (XX) - mirrors the cached routineInfo from the most recent 31 01 C0 02 response.
+               The SW stores the result in DiagProvider::m_rid_C002_LastResult
+               (default 0x21) and returns it verbatim.
+
       Implementation note:
          - Current bank is read via DiagGetActiveBootChainReq / diagGetActiveBootChainReq().get().
          - out.bootchain returns "A" or "B"; any other value (empty/unknown) results in RI = 0x21.
+         - The result of the most recent 31 01 C0 02 execution is cached in
+           DiagProvider::m_rid_C002_LastResult and replayed verbatim by 31 03 C0 02.
 
 .. req-sw:: RoutineControl service for self check / digest verify (RID FF06)
    :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_11
@@ -723,3 +779,80 @@ The following chapter describes all requirements for `OTA dia routine control se
          - The result is cached in DiagProvider::m_rid_C000_LastResult and replayed verbatim
            by 31 03 C0 00 (RequestResults).
 
+
+
+.. req-sw:: RoutineControl service for software package install (RID C001)
+   :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_13
+   :da_safety_integrity: QM
+   :derives:
+   :da_general_comment: No
+   :da_test_platform: BSW_HoL
+   :da_safety_relevance: No
+   :da_security_relevance: No
+   :da_status: Submitted
+   :da_verification_criteria: a) Trigger a valid software install via 31 01 C0 01, then query 31 03 C0 01
+                                 - Expected positive response: 71 03 C0 01 20 PP
+                                   where 0x20 mirrors the routineInfo from the most recent 31 01 C0 01 response
+                                   and PP is the current install progress percentage
+                              b) If the install start fails, send 31 03 C0 01
+                                 - Expected positive response: 71 03 C0 01 21 PP
+                                   where 0x21 mirrors the failure routineInfo from the most recent 31 01 C0 01
+   :da_cfr_index: Low
+
+   The SW shall send a positive response for the subfunction 01 (StartRoutine) with routine identifier 0xC001,
+   triggering the software package install. The routineInfo byte in the response indicates whether the install
+   request was accepted.
+
+   The SW shall cache the routineInfo result of the most recent ``31 01 C0 01`` (StartRoutine) and return that
+   cached result together with the current install progress byte when ``31 03 C0 01`` (RequestResults) is received.
+
+   The request and response message format is as below:
+
+   .. code-block:: text
+
+      e.g.:
+      Send: 31 01 C0 01
+      Recv: 71 01 C0 01 20
+
+      Request code:
+         | RC    | RCTP  | RID_HB | RID_LB |
+         | 31    | 01    | C0     | 01     |
+
+         Byte Description:
+            RC     - RoutineControl Request SID (0x31)
+            RCTP   - routineControlType / subFunction (0x01 = StartRoutine)
+            RID_HB - routineIdentifier high byte (0xC0)
+            RID_LB - routineIdentifier low byte  (0x01)
+            (no application payload bytes)
+
+      Response code (31 01 – StartRoutine):
+         | RCPR  | RCTP  | RID_HB | RID_LB | RI    |
+         | 71    | 01    | C0     | 01     | 20    |
+
+         Byte Description:
+            RCPR   - RoutineControl Response SID (0x71)
+            RCTP   - routineControlType (0x01)
+            RID_HB - routineIdentifier high byte (0xC0)
+            RID_LB - routineIdentifier low byte  (0x01)
+            RI     - routineInfo (result of the install request)
+               0x20 = Successful
+               0x21 = Failure
+               0x22 = Inprogress
+
+      Response code (31 03 – RequestResults):
+         | RCPR  | RCTP  | RID_HB | RID_LB | RI    | PP    |
+         | 71    | 03    | C0     | 01     | XX    | PP    |
+
+         Byte Description:
+            RI (XX) - mirrors the cached routineInfo from the most recent 31 01 C0 01 response.
+               The SW stores the result in DiagProvider::m_rid_C001_LastResult
+               (default 0x21) and returns it verbatim.
+            PP      - current install progress percentage (0x00–0x64), read from
+               DiagProvider::getInstallProgress().
+
+      Implementation note:
+         - The routineInfo result from diag_RID_C001_Start() is cached in
+           DiagProvider::m_rid_C001_LastResult (set inside diag_RID_C001_Res() at the
+           set_value() call, after the FunctionManager ack is received).
+         - 31 03 C0 01 (RequestResults) replays the cached RI byte and appends the current
+           install progress byte without re-triggering the install.
