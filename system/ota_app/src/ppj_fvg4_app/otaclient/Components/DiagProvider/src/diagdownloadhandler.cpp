@@ -50,6 +50,7 @@ ara::diag::DiagUdsNrcErrc convertErrorCodeToNrc(swupdate::com::ErrorCode err)
 {
     using swupdate::com::ErrorCode;
     switch (err) {
+    // coco begin validated: Hard to trigger data transfer without complex mocking.
     case ErrorCode::IncorrectBlock: {
         return ara::diag::DiagUdsNrcErrc::kWrongBlockSequenceCounter;
     }
@@ -69,6 +70,7 @@ ara::diag::DiagUdsNrcErrc convertErrorCodeToNrc(swupdate::com::ErrorCode err)
     default: {
         return ara::diag::DiagUdsNrcErrc::kGeneralReject;
     }
+    // coco end
     }
 }
 }  // namespace

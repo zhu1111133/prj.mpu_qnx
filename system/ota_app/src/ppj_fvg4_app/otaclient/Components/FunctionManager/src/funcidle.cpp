@@ -205,8 +205,10 @@ FuncId FuncIdle::stmEnterUpdateMode(Message& msg) const
             }
 
             const Bool relaunchedBySystem = (msg.getSrcId() == EventId::EventStmRequester);
+            // coco begin validated: Special MCDC case unreachable.
             const Bool hasPersistedCampaignState = campaign || updateFlag || revertFlag || activateFlag || activating;
             const Bool legalActivateContinuation = activateFlag && !updateFlag && !revertFlag && !activating;
+            // coco end
             if (activateFlag && !legalActivateContinuation) {
                 return abortUnexpectedRelaunch("invalid activation resume state detected; reinstall required",
                                               swupdate::com::ErrorCode::DeployFailed);

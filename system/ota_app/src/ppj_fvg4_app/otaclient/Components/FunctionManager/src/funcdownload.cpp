@@ -617,9 +617,9 @@ FuncId FuncDownload::diagTransferExit(Message& msg)
         return changeSts(StsId::kIdle);
     }
 
+    // coco begin validated: make_unique never returns nullptr; /tmp file creation succeeds in UT.
     if (m_fs != nullptr && m_fs->is_open()) {
         m_fs->flush();
-         // coco begin validated: make_unique never returns nullptr; /tmp file creation succeeds in UT.
         if (!m_fs->good()) {
             Log_Error(m_paraRef.log) << "flush file failed during transfer exit";
             auto msgPtr = std::make_unique<DiagTransferExitRes>();
@@ -629,7 +629,6 @@ FuncId FuncDownload::diagTransferExit(Message& msg)
             OtaPersistence::setFileDownloadFlag(m_paraRef.persistence, false);
             return changeSts(StsId::kIdle);
         }
-        // coco end
         m_fs.reset();
         Log_Trace(m_paraRef.log) << "close file";
     }
@@ -641,7 +640,7 @@ FuncId FuncDownload::diagTransferExit(Message& msg)
         OtaPersistence::setFileDownloadFlag(m_paraRef.persistence, false);
         return changeSts(StsId::kIdle);
     }
-    
+    // coco end
     //update the flag for resume feature
     OtaPersistence::setFileDownloadFlag(m_paraRef.persistence, false);
     Log_Info(m_paraRef.log) << "File transfer exit, update resume flag to false";

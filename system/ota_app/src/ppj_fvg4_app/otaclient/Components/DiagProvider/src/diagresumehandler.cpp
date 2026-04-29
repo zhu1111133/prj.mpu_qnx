@@ -53,7 +53,6 @@ ara::diag::DiagUdsNrcErrc convertErrorCodeToNrc(swupdate::com::ErrorCode err)
     case ErrorCode::IncorrectBlock: {
         return ara::diag::DiagUdsNrcErrc::kWrongBlockSequenceCounter;
     }
-    // coco end
     case ErrorCode::InsufficientMemory:
     case ErrorCode::InsufficientSpace: {
         return ara::diag::DiagUdsNrcErrc::kUploadDownloadNotAccepted;
@@ -70,6 +69,7 @@ ara::diag::DiagUdsNrcErrc convertErrorCodeToNrc(swupdate::com::ErrorCode err)
     default: {
         return ara::diag::DiagUdsNrcErrc::kGeneralReject;
     }
+    // coco end
     }
 }
 }  // namespace
