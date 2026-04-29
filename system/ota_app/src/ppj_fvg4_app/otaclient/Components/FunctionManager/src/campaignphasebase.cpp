@@ -19,8 +19,6 @@
 /// @version
 /// @remarks
 
-#include <cstdlib>
-
 #include "campaignphasebase.hpp"
 #include "logcontextcapturer.hpp"
 
@@ -153,7 +151,7 @@ bool CampaignPhaseBase::tryRequestHistory(Bool result, Bool needGetErrorCode, sw
 PhaseId CampaignPhaseBase::failAndIdle(const char* context) const
 {
     // A dynamic_cast on a response message failed. This means an unexpected message type
-    // reached this handler — an internal contract violation. Log it, clean persistent flags
+    // reached this handler - an internal contract violation. Log it, clean persistent flags
     // so subsequent boots do not re-enter a broken campaign, and return to Idle.
     Log_Error(m_paraRef.log) << context << ": unexpected message type, aborting campaign";
     m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::WrongMessageType);

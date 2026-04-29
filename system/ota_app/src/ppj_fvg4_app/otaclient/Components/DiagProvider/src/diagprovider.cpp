@@ -31,12 +31,7 @@
 
 namespace
 {
-// Internal request-response timeout for DiagProvider → FunctionManager/SecurityRequester messages.
-// These are in-process event dispatches; 10 s is chosen to be larger than any expected processing time
-// while still surfacing hangs rather than blocking the VRTE method handler indefinitely.
-// TODO(platform): replace f.wait() call sites with f.wait_for(kDiagInternalMsgTimeout) and return a
-// timeout NRC to the UDS tester when the deadline is exceeded. This requires resolving the pending
-// promise from the map on timeout, which is a larger refactor tracked separately.
+// Internal request-response timeout for DiagProvider -> FunctionManager/SecurityRequester messages.
 constexpr auto kDiagInternalMsgTimeout = std::chrono::seconds(10);
 constexpr auto kDiagSignVerifyTimeout = std::chrono::seconds(60);
 

@@ -50,20 +50,25 @@ ara::diag::DiagUdsNrcErrc convertErrorCodeToNrc(swupdate::com::ErrorCode err)
 {
     using swupdate::com::ErrorCode;
     switch (err) {
-    case ErrorCode::IncorrectBlock:
+    case ErrorCode::IncorrectBlock: {
         return ara::diag::DiagUdsNrcErrc::kWrongBlockSequenceCounter;
+    }
     case ErrorCode::InsufficientMemory:
-    case ErrorCode::InsufficientSpace:
+    case ErrorCode::InsufficientSpace: {
         return ara::diag::DiagUdsNrcErrc::kUploadDownloadNotAccepted;
+    }
     case ErrorCode::WrongMessageType:
-    case ErrorCode::FilePathInvalid:
+    case ErrorCode::FilePathInvalid: {
         return ara::diag::DiagUdsNrcErrc::kIncorrectMessageLengthOrInvalidFormat;
+    }
     case ErrorCode::CreateFolderFailed:
     case ErrorCode::FileNotOpen:
-    case ErrorCode::TransferFailed:
+    case ErrorCode::TransferFailed: {
         return ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure;
-    default:
+    }
+    default: {
         return ara::diag::DiagUdsNrcErrc::kGeneralReject;
+    }
     }
 }
 }  // namespace

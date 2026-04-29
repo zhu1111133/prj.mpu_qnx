@@ -1223,17 +1223,15 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
                 // The OTA mode signature file is read on the next boot to decide whether to enter
                 // the Activate phase. If the write fails, proceeding to reboot would leave the
                 // system in an unknown mode. Abort the success path and surface the error.
-                Log_Error(m_paraRef.log) << "Write ABFC to ota_mode_signature.txt failed (ret=" << ret
-                                         << "). Aborting activate transition.";
-                    m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kOtherFailures);
-                    // Use FileNotOpen as the closest available error code for a filesystem write failure.
-                    // TODO: add ErrorCode::OtaModeSignatureWriteFailed to errorcode.hpp for clarity.
-                    m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::FileNotOpen);
-                    notifyProgress();
-                    getEvent().sendEvent(kNewSeqId, EventId::EventFunctionManager,
-                                         std::make_unique<UcmmUpdateFinishReq>(false, true));
-                    break;
-                }
+                Log_Error(m_paraRef.log) << "Write ABFC to ota_mode_signature.txt failed (ret=" << ret << "). Aborting activate transition.";
+                m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kOtherFailures);
+                // Use FileNotOpen as the closest available error code for a filesystem write failure.
+                // TODO: add ErrorCode::OtaModeSignatureWriteFailed to errorcode.hpp for clarity.
+                m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::FileNotOpen);
+                notifyProgress();
+                getEvent().sendEvent(kNewSeqId, EventId::EventFunctionManager,std::make_unique<UcmmUpdateFinishReq>(false, true));
+                break;
+            }
             OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, false);
             // Enable the activate flag only after the mode signature is confirmed written.
             OtaPersistence::setStartActivateFlag(m_paraRef.persistence, true);

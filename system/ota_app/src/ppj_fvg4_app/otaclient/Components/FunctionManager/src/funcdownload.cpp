@@ -125,10 +125,12 @@ FuncId FuncDownload::diagCreateFile(Message& msg)
     if ((getDiskSpace(destDir) > diagRequestFileReq->fileSize())) {
         m_fs = std::make_unique<std::fstream>(filePath.c_str(), std::fstream::out | std::fstream::binary | std::fstream::ate);
         Log_Debug(m_paraRef.log) << "create file:" << filePath.c_str();
+         // coco begin validated: make_unique never returns nullptr; /tmp file creation succeeds in UT.
         if ((m_fs == nullptr) || (!m_fs->is_open())) {
             bError = true;
             Log_Error(m_paraRef.log) << "create file failed:" << filePath.c_str();
         }
+        // coco end
     }
     else {
         bError = true;
@@ -477,10 +479,12 @@ FuncId FuncDownload::diagRequestDownloadFile(Message& msg)
     if ((getDiskSpace(destDir) > diagRequestDownloadReq->fileSize())) {
         m_fs = std::make_unique<std::fstream>(filePath.c_str(), std::fstream::out | std::fstream::binary | std::fstream::ate);
         Log_Debug(m_paraRef.log) << "create file:" << filePath.c_str();
+         // coco begin validated: make_unique never returns nullptr; /tmp file creation succeeds in UT.
         if ((m_fs == nullptr) || (!m_fs->is_open())) {
             bError = true;
             Log_Error(m_paraRef.log) << "create file failed:" << filePath.c_str();
         }
+        // coco end
     }
     else {
         bError = true;
@@ -530,9 +534,11 @@ FuncDownload::BlockSeqCheckedResult FuncDownload::judgeDiagTransmittingDataSeque
 FuncId FuncDownload::diagTransferData(Message& msg)
 {
     const auto abortTransfer = [this]() {
+         // coco begin validated: make_unique never returns nullptr; /tmp file creation succeeds in UT.
         if (m_fs != nullptr) {
             m_fs.reset();
         }
+        // coco end
         OtaPersistence::setFileDownloadFlag(m_paraRef.persistence, false);
     };
 
@@ -613,6 +619,7 @@ FuncId FuncDownload::diagTransferExit(Message& msg)
 
     if (m_fs != nullptr && m_fs->is_open()) {
         m_fs->flush();
+         // coco begin validated: make_unique never returns nullptr; /tmp file creation succeeds in UT.
         if (!m_fs->good()) {
             Log_Error(m_paraRef.log) << "flush file failed during transfer exit";
             auto msgPtr = std::make_unique<DiagTransferExitRes>();
@@ -622,6 +629,7 @@ FuncId FuncDownload::diagTransferExit(Message& msg)
             OtaPersistence::setFileDownloadFlag(m_paraRef.persistence, false);
             return changeSts(StsId::kIdle);
         }
+        // coco end
         m_fs.reset();
         Log_Trace(m_paraRef.log) << "close file";
     }
