@@ -249,6 +249,7 @@ stages:
               # Inside the script: SDK_VERSION="${1:-0.8.0.trim_1.2.0_conan1}"
               # The script exports it and passes via -e flag to conan install.
               chmod +x $(sdk_tools_root)/conan1/make_sdk_package.sh
+              echo "Calling script with arg: ${{ parameters.SDK_VERSION }}_conan1"
               $(sdk_tools_root)/conan1/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan1
 
               echo "--- Packages in cache ---"
@@ -398,6 +399,7 @@ stages:
 
               # Re-create package on this fresh agent
               chmod +x $(sdk_tools_root)/conan1/make_sdk_package.sh
+              echo "Calling script with arg: ${{ parameters.SDK_VERSION }}_conan1"
               $(sdk_tools_root)/conan1/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan1
 
               # Add remote
