@@ -1,8 +1,8 @@
 diff --git a/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/defaultip.sh b/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/defaultip.sh
-index 003d0e113e..0551c3fa6c 100755
+index 003d0e113e..a102e89d26 100755
 --- a/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/defaultip.sh
 +++ b/chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/aarch64le/bin/defaultip.sh
-@@ -6,113 +6,122 @@ board_id=$(cat /sys/class/boardinfo/adc_boardid | tr -d ' \n')
+@@ -6,113 +6,123 @@ board_id=$(cat /sys/class/boardinfo/adc_boardid | tr -d ' \n')
  
  echo "Detected board_id = $board_id"
  
@@ -147,8 +147,8 @@ index 003d0e113e..0551c3fa6c 100755
 +		ifconfig vlan$VLANID create
 +		ifconfig vlan$VLANID vlan $VLANID vlandev dwceqos0
 +		ifconfig vlan$VLANID ether $MAC
-+		ifconfig vlan$VLANID $IP netmask $MASK up
 +		ifconfig vlan$VLANID vlanpcp $PCP
++		ifconfig vlan$VLANID $IP netmask $MASK up
 +		done < /opt/eth/vlan0
  	else
 -		echo "No vlan1"
@@ -156,7 +156,8 @@ index 003d0e113e..0551c3fa6c 100755
 +	fi
 +
 +	ifconfig dwceqos0 up
-+	ifconfig dwceqos0 tso
++	# ifconfig dwceqos0 tso
++	ifconfig dwceqos0 promisc
 +
 +	DEBUG_ETH_NODE="/dev/io-sock/devs-dwceqos.so/dwceqos1"
 +
@@ -200,8 +201,8 @@ index 003d0e113e..0551c3fa6c 100755
 +				ifconfig vlan$VLANID create
 +				ifconfig vlan$VLANID vlan $VLANID vlandev dwceqos1
 +				ifconfig vlan$VLANID ether $MAC
-+				ifconfig vlan$VLANID $IP netmask $MASK up
 +				ifconfig vlan$VLANID vlanpcp $PCP
++				ifconfig vlan$VLANID $IP netmask $MASK up
 +			done < /opt/eth/vlan1
 +		else
 +			echo "No vlan1"
