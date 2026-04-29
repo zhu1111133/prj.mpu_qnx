@@ -276,10 +276,8 @@ add_gtest_rabbit(
 add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VsmProvider_unittest)
 
 
-add_library(fv_app_vpkgfunctionmanager_ut_test STATIC
+add_library(fv_app_vpkgfunctionmanager_campaign_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionbase.cpp
-    # functionmanager.cpp: excluded from library - static methods conflict with functionmanager_stubs.cpp (setTransferState, setCampaignState)
-    # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager.cpp
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funcidle.cpp
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funchistory.cpp
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funccampaign.cpp
@@ -291,24 +289,23 @@ add_library(fv_app_vpkgfunctionmanager_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasevp.cpp
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/transfermgr.cpp
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/vehiclepackage.cpp
+    # Support sources required by VPkg, but excluded from this target's coverage filter.
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/manifestparser.cpp
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/jsonstore.cpp
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/datamgr.cpp
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/configstorer.cpp
 )
-target_include_directories(fv_app_vpkgfunctionmanager_ut_test
+target_include_directories(fv_app_vpkgfunctionmanager_campaign_ut_test
     PUBLIC
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/stub
         ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
 )
 
 add_gtest_rabbit(
-    NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_unittest"
+    NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Campaign_unittest"
     TEST_SOURCES
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager_stubs.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionbase_unittest.cpp
-        # functionmanager_unittest.cpp: excluded - source excluded from library (static method conflict with stubs)
-        # ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funcidle_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funchistory_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funccampaign_unittest.cpp
@@ -320,14 +317,8 @@ add_gtest_rabbit(
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasevp_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/transfermgr_unittest.cpp
         ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/vehiclepackage_unittest.cpp
-        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/manifestparser_unittest.cpp
-        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/jsonstore_unittest.cpp
-        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/datamgr_unittest.cpp
-        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/configstorer_unittest.cpp
     SOURCES_UNDER_TEST
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionbase.cpp
-        # functionmanager.cpp: excluded - static methods conflict with functionmanager_stubs.cpp; Ucm + ppj variants cover this filename in Coco report
-        # ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funcidle.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funchistory.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/funccampaign.cpp
@@ -339,16 +330,86 @@ add_gtest_rabbit(
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/campaignphasevp.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/transfermgr.cpp
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/vehiclepackage.cpp
-        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/manifestparser.cpp
-        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/jsonstore.cpp
-        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/datamgr.cpp
-        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/configstorer.cpp
     LIBRARIES
-        fv_app_vpkgfunctionmanager_ut_test
+        fv_app_vpkgfunctionmanager_campaign_ut_test
         int::unittest_settings
 )
 
-add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_unittest)
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Campaign_unittest)
+
+add_library(fv_app_vpkgfunctionmanager_manifestparser_ut_test STATIC
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/manifestparser.cpp
+    # Support sources required by ManifestParser, but covered by their own targets.
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/jsonstore.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/configstorer.cpp
+)
+target_include_directories(fv_app_vpkgfunctionmanager_manifestparser_ut_test
+    PUBLIC
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/stub
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
+)
+
+add_gtest_rabbit(
+    NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_ManifestParser_unittest"
+    TEST_SOURCES
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/manifestparser_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/manifestparser.cpp
+    LIBRARIES
+        fv_app_vpkgfunctionmanager_manifestparser_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_ManifestParser_unittest)
+
+add_library(fv_app_vpkgfunctionmanager_jsonstore_ut_test STATIC
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/jsonstore.cpp
+    # Support source required by JsonStorer singleton storage.
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/configstorer.cpp
+)
+target_include_directories(fv_app_vpkgfunctionmanager_jsonstore_ut_test
+    PUBLIC
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/stub
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
+)
+
+add_gtest_rabbit(
+    NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_JsonStore_unittest"
+    TEST_SOURCES
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/jsonstore_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/jsonstore.cpp
+    LIBRARIES
+        fv_app_vpkgfunctionmanager_jsonstore_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_JsonStore_unittest)
+
+add_library(fv_app_vpkgfunctionmanager_dataconfig_ut_test STATIC
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/datamgr.cpp
+    ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/configstorer.cpp
+)
+target_include_directories(fv_app_vpkgfunctionmanager_dataconfig_ut_test
+    PUBLIC
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/stub
+        ${FV_APP_TEST_ROOT}/Ucm/Components/PkgFunctionManager/src/stub
+)
+
+add_gtest_rabbit(
+    NAME "ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_DataConfig_unittest"
+    TEST_SOURCES
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/datamgr_unittest.cpp
+        ${FV_APP_TEST_ROOT}/Ucmm/Components/VpkgFunctionManager/src/configstorer_unittest.cpp
+    SOURCES_UNDER_TEST
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/datamgr.cpp
+        ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/configstorer.cpp
+    LIBRARIES
+        fv_app_vpkgfunctionmanager_dataconfig_ut_test
+        int::unittest_settings
+)
+
+add_dependencies(mpc4_mcu_app_all_unit_tests ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_DataConfig_unittest)
 
 add_library(fv_app_vpkgfunctionmanager_mgr_ut_test STATIC
     ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/pkgmgr.cpp
@@ -396,7 +457,7 @@ add_gtest_rabbit(
         ${FV_APP_SOURCE_ROOT}/Ucmm/Components/VpkgFunctionManager/src/functionmanager.cpp
     LIBRARIES
         fv_app_vpkgfunctionmanager_fm_ut_test
-        fv_app_vpkgfunctionmanager_ut_test
+        fv_app_vpkgfunctionmanager_campaign_ut_test
         int::unittest_settings
 )
 
@@ -435,7 +496,10 @@ if(TARGET test)
         ota_app_FvApp_Ucmm_Components_UcmRequester_unittest
         ota_app_FvApp_Ucmm_Components_VdaProvider_unittest
         ota_app_FvApp_Ucmm_Components_VsmProvider_unittest
-        ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_unittest
+        ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Campaign_unittest
+        ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_ManifestParser_unittest
+        ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_JsonStore_unittest
+        ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_DataConfig_unittest
         ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_Manager_unittest
         ota_app_FvApp_Ucmm_Components_VpkgFunctionManager_FuncMgr_unittest
         ota_app_FvApp_Ucm_Executable_unittest
