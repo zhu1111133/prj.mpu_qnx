@@ -214,10 +214,10 @@ stages:
               cp tools/sdk_package_generate/conan_profiles/settings.yml /home/AzDevOps_azpcontainer/.conan2/settings.yml
               cp tools/conan/profiles/neutrino_armv8_qcc122 /tmp/.cache/conan/profiles/neutrino_armv8_qcc122
               cp tools/conan/profiles/neutrino_armv8_qcc122 /home/AzDevOps_azpcontainer/.conan2/profiles/neutrino_armv8_qcc122
-              mkdir -p $(Pipeline.Workspace)/.conan1/profiles
-              cp tools/conan/profiles/neutrino_armv8_qcc122 $(Pipeline.Workspace)/.conan1/profiles/neutrino_armv8_qcc122
-              cp tools/sdk_package_generate/conan_profiles/build.profile $(Pipeline.Workspace)/.conan1/profiles/default
-              cp tools/sdk_package_generate/conan_profiles/gcc-8-linux-x86_64 $(Pipeline.Workspace)/.conan1/profiles/gcc-8-linux-x86_64
+              mkdir -p /tmp/.cache/conan/.conan/profiles
+              cp tools/conan/profiles/neutrino_armv8_qcc122 /tmp/.cache/conan/.conan/profiles/neutrino_armv8_qcc122
+              cp tools/sdk_package_generate/conan_profiles/build.profile /tmp/.cache/conan/.conan/profiles/default
+              cp tools/sdk_package_generate/conan_profiles/gcc-8-linux-x86_64 /tmp/.cache/conan/.conan/profiles/gcc-8-linux-x86_64
 
               # Activate Conan 1 virtualenv — not the container default
               source /opt/python/conan1/bin/activate
@@ -359,6 +359,9 @@ stages:
         variables:
           CONAN1_PKG_REF: $[ stageDependencies.Conan1_Package.Create_Conan1_Package.outputs['conan1_pkg.CONAN1_PKG_REF'] ]
         steps:
+          - checkout: self
+            clean: true
+
           - script: |
               echo "================================================"
               echo " Conan 1 — Upload"
@@ -367,6 +370,13 @@ stages:
               echo "================================================"
 
               source /opt/python/conan1/bin/activate
+
+              # Re-create package on this fresh agent
+              chmod +x $(sdk_tools_root)/conan1/make_sdk_package.sh
+              $(sdk_tools_root)/conan1/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan1
+
+              # Add remote
+              conan remote add $(remote_name) $(artifactory_conan_url) --force
 
               # Authenticate with technical user token
               conan user -r $(remote_name) \
@@ -407,6 +417,22 @@ stages:
         variables:
           CONAN2_PKG_REF: $[ stageDependencies.Conan2_Package.Create_Conan2_Package.outputs['conan2_pkg.CONAN2_PKG_REF'] ]
         steps:
+          - checkout: self
+            clean: true
+
+          - script: |
+              # Set up profiles and re-create package on this fresh agent
+              mkdir -p /home/AzDevOps_azpcontainer/.conan2/profiles
+              cp tools/sdk_package_generate/conan_profiles/gcc-8-linux-x86_64 /home/AzDevOps_azpcontainer/.conan2/profiles/gcc-8-linux-x86_64
+              cp tools/sdk_package_generate/conan_profiles/build.profile /home/AzDevOps_azpcontainer/.conan2/profiles/default
+              cp tools/sdk_package_generate/conan_profiles/settings.yml /home/AzDevOps_azpcontainer/.conan2/settings.yml
+              cp tools/conan/profiles/neutrino_armv8_qcc122 /home/AzDevOps_azpcontainer/.conan2/profiles/neutrino_armv8_qcc122
+              chmod +x $(sdk_tools_root)/conan2/make_sdk_package.sh
+              $(sdk_tools_root)/conan2/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan2
+            displayName: "Re-create Conan 2 package for upload"
+            env:
+              CONAN_HOME: /home/AzDevOps_azpcontainer/.conan2
+
           - script: |
               echo "================================================"
               echo " Conan 2 — Upload"
