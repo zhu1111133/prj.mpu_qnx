@@ -12,7 +12,8 @@
 		"lane_speed": 1200,
 		"deserial_gpio": {
 			"camerr_pin": [
-				4
+				5,
+				6
 			],
 			"trig_pin": [
 				0
