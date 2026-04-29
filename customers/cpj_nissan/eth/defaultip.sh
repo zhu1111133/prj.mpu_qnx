@@ -124,8 +124,8 @@ if [ -f /opt/eth/vlan0 ];then
         if ! is_valid_mac "$MAC"; then
             ifconfig vlan$VLANID ether $MAC
         fi
-        ifconfig "vlan$VLANID" "$IP" netmask "$MASK" up
         ifconfig "vlan$VLANID" vlanpcp "$PCP"
+        ifconfig "vlan$VLANID" "$IP" netmask "$MASK" up
 
     done < /opt/eth/vlan0
 else
@@ -187,8 +187,8 @@ if [ -e "$DEBUG_ETH_NODE" ]; then
             if ! is_valid_mac "$MAC"; then
                 ifconfig vlan$VLANID ether $MAC
             fi
-            ifconfig "vlan$VLANID" "$IP" netmask "$MASK" up
             ifconfig "vlan$VLANID" vlanpcp "$PCP"
+            ifconfig "vlan$VLANID" "$IP" netmask "$MASK" up
 
         done < /opt/eth/vlan1
     else
@@ -200,8 +200,9 @@ if [ -e "$DEBUG_ETH_NODE" ]; then
 fi
 
 ####### ETH: ARP static setting
-echo "ETH: Setting up ARP entries"
+echo "[INFO]ETH: Setting up ARP static entries"
 if [ -f /opt/eth/arps_enable ];then
+    echo "[INFO]ETH: ARP enable"
     while IFS=',' read -r IP MAC IFACE || [ -n "$IP" ]
     do
         #ignore # line
@@ -216,5 +217,5 @@ if [ -f /opt/eth/arps_enable ];then
 
     done < /opt/eth/arps_enable
 else
-    echo "[INFO]ETH: No ARP static setting enable"
+    echo "[INFO]ETH: ARP disable"
 fi

@@ -35,7 +35,7 @@ function install_package()
     mkdir -p ${TARGET_DEPLOY_DIR}/opt/eth
 
     # ETH logic
-    if [ "${RB_CUSTOMER_NAME}" = "cpj_nissan" ]; then ### Now is only apply for nissan. If all project applied this interface, we can remove this wrapper if
+    if [ "${RB_CUSTOMER_NAME}" != "ppj_fvg4" ]; then ### NOT apply for ppj_fvg4
         cp -fP ${ROOT_PROJECT_PATH}/customers/${RB_CUSTOMER_NAME}/eth/defaultip.sh ${RB_INSTALL_PATH}/opt/eth/defaultip.sh
     fi
 

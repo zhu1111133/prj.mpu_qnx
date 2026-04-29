@@ -59,15 +59,16 @@ else
 		ifconfig vlan$VLANID create
 		ifconfig vlan$VLANID vlan $VLANID vlandev dwceqos0
 		ifconfig vlan$VLANID ether $MAC
-		ifconfig vlan$VLANID $IP netmask $MASK up
 		ifconfig vlan$VLANID vlanpcp $PCP
+		ifconfig vlan$VLANID $IP netmask $MASK up
 		done < /opt/eth/vlan0
 	else
 		echo "No vlan0"
 	fi
 
 	ifconfig dwceqos0 up
-	ifconfig dwceqos0 tso
+	# ifconfig dwceqos0 tso
+	ifconfig dwceqos0 promisc
 
 	DEBUG_ETH_NODE="/dev/io-sock/devs-dwceqos.so/dwceqos1"
 
@@ -111,8 +112,8 @@ else
 				ifconfig vlan$VLANID create
 				ifconfig vlan$VLANID vlan $VLANID vlandev dwceqos1
 				ifconfig vlan$VLANID ether $MAC
-				ifconfig vlan$VLANID $IP netmask $MASK up
 				ifconfig vlan$VLANID vlanpcp $PCP
+				ifconfig vlan$VLANID $IP netmask $MASK up
 			done < /opt/eth/vlan1
 		else
 			echo "No vlan1"
