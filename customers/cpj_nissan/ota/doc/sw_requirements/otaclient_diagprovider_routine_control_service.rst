@@ -572,7 +572,7 @@ The following chapter describes all requirements for `OTA dia routine control se
          - If RI = 0x21, RS is always 0x01 (error sentinel).
 
 
-.. req-sw:: RoutineControl service for package zip format check (RID C000)
+.. req-sw:: RoutineControl service for package integrity check (RID C000)
    :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_ROUTINE_CONTROL_12
    :da_safety_integrity: QM
    :derives:
@@ -585,10 +585,18 @@ The following chapter describes all requirements for `OTA dia routine control se
                                  - Expected positive response: 71 01 C0 00 20
                               b) If ``SW_PACKAGE_PATH`` is missing, unreadable, or not a valid zip file, send 31 01 C0 00
                                  - Expected positive response: 71 01 C0 00 21
+                              c) After sending 31 01 C0 00 (Start), send 31 03 C0 00 (RequestResults)
+                                 - Expected positive response: 71 03 C0 00 XX
+                                   where XX mirrors the routineInfo byte from the most recent 31 01 C0 00 response
+                                   (0x20 if the last Start passed, 0x21 if the last Start failed)
    :da_cfr_index: Low
 
    The SW shall validate whether the software package file at ``SW_PACKAGE_PATH`` is a real zip file and can be opened,
    without unzipping the file. The validation result shall be returned by the routineInfo byte in the positive response.
+
+   The SW shall cache the result of the most recent ``31 01 C0 00`` (StartRoutine) and return the same result
+   when ``31 03 C0 00`` (RequestResults) is received, so that the tester can re-read the outcome without
+   re-triggering the full integrity check.
 
    The SW shall print debug logs for traceability, including the file path and the header-check result.
 
@@ -674,7 +682,7 @@ The following chapter describes all requirements for `OTA dia routine control se
             RID_HB - routineIdentifier high byte (0xC0)
             RID_LB - routineIdentifier low byte  (0x00)
 
-      Response code:
+      Response code (31 01 – StartRoutine):
          | RCPR  | RCTP  | RID_HB | RID_LB | RI    |
          | 71    | 01    | C0     | 00     | 20    |
 
@@ -687,6 +695,15 @@ The following chapter describes all requirements for `OTA dia routine control se
                0x20 = Successful (file exists, can be opened, and zip header is valid)
                0x21 = Failure    (file not found, cannot be opened, or invalid zip header)
                0x22 = Inprogress
+
+      Response code (31 03 – RequestResults):
+         | RCPR  | RCTP  | RID_HB | RID_LB | RI    |
+         | 71    | 03    | C0     | 00     | XX    |
+
+         Byte Description:
+            RI (XX) - mirrors the cached routineInfo from the most recent 31 01 C0 00 response.
+               The SW stores the result from DiagProvider::diag_RID_C000_Start() in
+               m_rid_C000_LastResult (default Failure / 0x21) and returns it verbatim.
 
       Implementation note:
          - Check 1 – file size: actual file size must equal the size recorded at download time.
@@ -703,4 +720,6 @@ The following chapter describes all requirements for `OTA dia routine control se
                causes the check to fail.
          - All four checks must pass for RI = 0x20 (Successful).
          - No decompression/extraction is performed.
+         - The result is cached in DiagProvider::m_rid_C000_LastResult and replayed verbatim
+           by 31 03 C0 00 (RequestResults).
 
