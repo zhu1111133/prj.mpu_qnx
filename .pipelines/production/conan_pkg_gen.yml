@@ -214,6 +214,10 @@ stages:
               cp tools/sdk_package_generate/conan_profiles/settings.yml /home/AzDevOps_azpcontainer/.conan2/settings.yml
               cp tools/conan/profiles/neutrino_armv8_qcc122 /tmp/.cache/conan/profiles/neutrino_armv8_qcc122
               cp tools/conan/profiles/neutrino_armv8_qcc122 /home/AzDevOps_azpcontainer/.conan2/profiles/neutrino_armv8_qcc122
+              mkdir -p $(Pipeline.Workspace)/.conan1/profiles
+              cp tools/conan/profiles/neutrino_armv8_qcc122 $(Pipeline.Workspace)/.conan1/profiles/neutrino_armv8_qcc122
+              cp tools/sdk_package_generate/conan_profiles/build.profile $(Pipeline.Workspace)/.conan1/profiles/default
+              cp tools/sdk_package_generate/conan_profiles/gcc-8-linux-x86_64 $(Pipeline.Workspace)/.conan1/profiles/gcc-8-linux-x86_64
 
               # Activate Conan 1 virtualenv — not the container default
               source /opt/python/conan1/bin/activate
@@ -320,11 +324,13 @@ stages:
               conan list j6bsdk
 
               # Capture full package reference for upload stage
-              PKG_REF=$(conan list j6bsdk --format=text 2>/dev/null | grep "j6bsdk" | head -1 | tr -d '[:space:]')
+              PKG_REF=$(conan list j6bsdk --format=text 2>/dev/null | grep "j6bsdk/" | head -1 | tr -d '[:space:]')
               echo "Package reference: ${PKG_REF}"
               echo "##vso[task.setvariable variable=CONAN2_PKG_REF;isOutput=true]${PKG_REF}"
             displayName: "Run make_sdk_package.sh (Conan 2)"
             name: conan2_pkg
+            env:
+              CONAN_HOME: /home/AzDevOps_azpcontainer/.conan2
 
   # =========================================================================
   # STAGE 3a — Upload Conan 1 to Artifactory
@@ -407,6 +413,9 @@ stages:
               echo " Remote      : $(remote_name)"
               echo " Package ref : $(CONAN2_PKG_REF)"
               echo "================================================"
+
+              # Add remote before authenticating
+              conan remote add $(remote_name) $(artifactory_conan_url) --force
 
               # Authenticate — Conan 2 uses remote login not user
               conan remote login $(remote_name) $(technical-user-name-artifactory-02) \
