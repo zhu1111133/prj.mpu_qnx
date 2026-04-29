@@ -244,7 +244,7 @@ namespace Executable
 		{
 			std::uint32_t result = EXIT_FAILURE;
 			std::uint32_t result2 = EXIT_FAILURE;
-			static bool firstRun = true;
+			bool firstRun = true;
 			if (firstRun)
 			{
 				firstRun = false;

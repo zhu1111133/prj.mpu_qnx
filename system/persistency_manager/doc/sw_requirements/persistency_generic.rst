@@ -93,29 +93,3 @@ The following chapter describes all requirements for `persistency_manager`.
    :da_cfr_index: Low
 
    The emmc calib partition should not be updatable via OTA.   
-
-   .. req-sw:: Data Integrity Protection During Write Operations
-      :id: REQ_SW_FV_IF_PDM_GENERIC_04
-      :da_safety_integrity: ASIL B
-      :derives:
-      :da_general_comment: 
-      :da_safety_relevance: FUSA
-      :da_security_relevance: No
-      :da_status: Submitted
-      :da_verification_criteria: Unit test shall verify that each write operation stores the payload together with a CRC checksum generated from the written data.
-      :da_cfr_index: Low
-
-      For every write operation to Key-Value or File Storage, the persistency module shall compute a CRC checksum over the payload and store the checksum together with the corresponding persisted data.
-
-   .. req-sw:: Data Integrity Validation During Read Operations
-      :id: REQ_SW_FV_IF_PDM_GENERIC_05
-      :da_safety_integrity: ASIL B
-      :derives:
-      :da_general_comment: 
-      :da_safety_relevance: FUSA
-      :da_security_relevance: No
-      :da_status: Submitted
-      :da_verification_criteria: Unit test shall verify that each read operation recalculates the CRC checksum, compares it with the stored checksum, and returns an error if the values differ.
-      :da_cfr_index: Low
-
-      For every read operation from Key-Value or File Storage, the persistency module shall recalculate the CRC checksum over the retrieved payload and compare it with the stored checksum. If the checksum values do not match, the module shall reject the data and return an error indicating an integrity failure.
