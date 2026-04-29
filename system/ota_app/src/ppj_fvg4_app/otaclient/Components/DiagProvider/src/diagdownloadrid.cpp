@@ -256,14 +256,12 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             Log_Warn(m_paraRef.log) << "Secure boot enabled, start security verify.";
             const auto diagSecurityVerifyAck = m_providerPtr->diagSecurityVerify().get(); /*PRQA S 0469 ++ */
             if (diagSecurityVerifyAck.getIndicates() == static_cast<UInt8>(SecurityVerifyStartAck::IndicatesType::Successful)) {
-    
                 Log_Warn(m_paraRef.log) << "Security verify passed, start installation.";
                 auto diagVersionInstallationAck = m_providerPtr->diagVersionInstallation(reqData).get(); /*PRQA S 0469 ++*/
                 Vector<UInt8> data{diagVersionInstallationAck.getPayload()};
                 operationOutput.responseData.assign(data.begin(), data.end());
                 Log_Trace(m_paraRef.log) << toString(data);
-            }   
-            else {
+            } else {
                 //Log_Error(m_paraRef.log) << "Skip installation due to security verify failed indicate: " << std::dec << static_cast<Int32>(diagSecurityVerifyAck.getIndicates());
                 RID_DD03_VersionInstallationStartAck riddd03SigVerify{RID_DD03_VersionInstallationStartAck::IndicatesType::SignatureVerifyResult_FAIL};
                 Vector<UInt8> data{riddd03SigVerify.getPayload()};

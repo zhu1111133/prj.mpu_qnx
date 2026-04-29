@@ -247,7 +247,8 @@ void StmRequester::funcSystemModeChangeReq(Message& msg)
         Log_Info(m_paraRef.log) << "set ota mode to DEFAULT";
         std::ofstream modeSignature{"/ota/ota_mode_signature.txt", std::ios::out | std::ios::trunc};
         modeSignature << "0000\n";
-        if (!modeSignature.flush().good()) {
+        modeSignature.flush();
+        if (!modeSignature.good()) {
             Log_Error(m_paraRef.log) << "Write 0000 to ota_mode_signature.txt failed!";
         }
 

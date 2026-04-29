@@ -699,7 +699,7 @@ Int16 PkgMgr::compareVersions(const String& ver1, const String& ver2) const
             return part1 < part2 ? -1 : 1;  //  ver1 < ver2 return -1; ver1 > ver2 return 1
         }
 
-        constexpr Int32 dotCharacter{0x2E};
+        constexpr Int32 dotCharacter{0x2E}; /*PRQA S 2427 # Int32 is the project-standard type alias; fundamental type usage is intentional for stream::peek() comparison */
         if (stream1.peek() == dotCharacter) {
             std::ignore = stream1.ignore();
         }
