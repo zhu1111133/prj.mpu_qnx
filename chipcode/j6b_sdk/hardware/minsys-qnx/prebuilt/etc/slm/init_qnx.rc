@@ -7,12 +7,14 @@
 service slog /bin/slogger2
     waitfor /dev/shmem/slogger2
     type slogger2_t
+    id 6020 6020
     class early
     depend service secpolpush
 
 service pipe /sbin/pipe
     waitfor /dev/pipe
     type pipe_t
+    id 6020 6020
     class early
     depend service slog
     depend service secpolpush
@@ -28,6 +30,7 @@ service boardinfo /sbin/boardinfo
 service emmc /sbin/devb-sdmmc-hobotj6x cam cache async=25,maxio=512k:512K sdmmc partitions=on,priority=10 sdio pm=500:10000,addr=0x2500e200,irq=132,emmc,hs=ice_preserve:v4 blk cache=5m,maxio=1024,naming=0#@
     waitfor /dev/hd7
     class early
+    id 325 325
     depend service slog
     depend service secpolpush
     depend service fusa
@@ -37,6 +40,7 @@ service ramdisk /sbin/devb-ram ram capacity=1 blk ramdisk=8m,cache=512k,vnode=25
     waitfor /dev/ram0
     depend service emmc
     type ramdisk_t
+    id 6140 6140
     class early
     depend service slog
     depend service secpolpush
@@ -45,6 +49,7 @@ service mount /etc/init.d/mountall.sh mount
     waitfor /tmp/initrc.pid
     depend service emmc
     depend service ramdisk
+    #id 6133 6133
     oneshot
     class early
     depend service slog
@@ -54,6 +59,7 @@ service uart1 /sbin/devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x25005000^2,1
     waitfor /dev/ser1
     depend service pinctrl
     depend service slog
+    id 326 326
     type devc_ser8250_dw_t
     class early
 
@@ -61,6 +67,7 @@ service uart1 /sbin/devc-ser8250-dw -b921600 -c200000000/16 -e -F 0x25005000^2,1
 service mqueue /sbin/mqueue
     waitfor /dev/mqueue
     type mqueue_t
+    id 6020 6020
     class early
     depend service slog
     depend service secpolpush
@@ -68,6 +75,7 @@ service mqueue /sbin/mqueue
 service random /usr/sbin/random
     waitfor /dev/random
     type random_t
+    id 6133 6133
     class early
     depend service slog
     depend service secpolpush
@@ -171,6 +179,7 @@ service mailbox /system/sbin/mailbox
     id 1001 1001
 
 service devc-pty /system/sbin/devc-pty
+    id 6023 6023
     type devc_pty_t
 
 service rtc /system/sbin/rtc
@@ -186,11 +195,13 @@ service global_time /system/sbin/global_time
     id 1001 1001
 
 service dumper /usr/sbin/dumper -d /log/coredump -N 5
+    id 107 107
     type dumper_t
 
 service eth /system/sbin/io-sock -m fdt -m phy_fdt -d dwceqos
     depend service pinctrl
     depend service gpio
+    id 6029 6029
     waitfor /dev/io-sock/devs-dwceqos.so/dwceqos0
     type io_sock_t
 
@@ -302,6 +313,7 @@ service defaultip /system/bin/defaultip.sh
     depend service eth_ready
     depend service byname
     oneshot
+    id 101 101
     type defaultip_t
 
 service ddr_monitor /system/sbin/ddr_monitor
@@ -345,55 +357,64 @@ service bootloader_log /system/sbin/bootloader_log
 
 service hobot-log /system/bin/hobot-log
     depend service bootloader_log
-    waitfor /tmp/hb_log_restart_flag 40000
+    waitfor /userdata/tmp/hb_log_restart_flag 40000
     type hobot_log_t
+    id 109 109
     class later
 
 service hobot-log-renm /system/usr/bin/python3 /system/bin/hobot-log-rename.py /log -m auto
     waitfor /tmp/hb_log_rename_restart_flag 10000
     depend service hobot-log
     type hobot_log_start_t
+    id 109 109  
     class later
 
 service hobot-log-qnx /system/bin/hobot-log-start qnx_all
     depend service hobot-log
     type hobot_log_start_t
+    id 109 109
     class later
 
 service hobot-log-bl31 /system/bin/hobot-log-start bl31
     depend service hobot-log
     depend service bl31_log
     type hobot_log_start_t
+    id 109 109
     class later
 
 service hobot-log-dsp0 /system/bin/hobot-log-start dsp0
     depend service hobot-log
     depend service remoteproc
     type hobot_log_start_t
+    id 109 109
     class later
 
 service hobot-log-mcu /system/bin/hobot-log-start mcu
     depend service hobot-log
     depend service remoteproc
     type hobot_log_start_t
+    id 109 109
     class later
 
 service hobot-log-bpu0 /system/bin/hobot-log-start bpu0
     depend service hobot-log
     depend service bpu
     type hobot_log_start_t
+    id 109 109
     class later
 
 service hobot-log-optee /system/bin/hobot-log-start optee
     depend service hobot-log
     type hobot_log_start_t
     class later
+    id 109 109
 
 service hobot-log-hsm /system/bin/hobot-init-hb_hsm_log_server.sh
     depend service hobot-log
     depend service optee
     depend service tee_supp_sh
     oneshot
+    id 106 106
     type hobot_init_hb_hsm_log_server_sh_t
     class later
 
@@ -409,17 +430,20 @@ service fusa_period_sh /system/bin/fusa_period_open.sh
     depend service stl_service
     oneshot
     class later
+    id 104 104
     type fusa_period_open_sh_t
 
 service reboot_ipc /usr/sbin/reboot_ipc
     depend service regmap
     depend service hb_powman
+    id 6090 6090
     waitfor /sys/kernel/debug/reboot_reason/reboot_reason
     type reboot_ipc_t
 
 service hb_powman /usr/sbin/hb_powman_server
     type hb_powman_t
     class early
+    id 6080 6080
     depend service slog
     depend service secpolpush
 
@@ -429,6 +453,7 @@ service cpupower /system/sbin/cpupower
     id 1001 1001
 
 service pwr_mgmt /system/sbin/pwr_mgmt
+    id 346 346
     type pwr_mgmt_t
 
 #service hobot_qnx_kdump /system/bin/hobot-qnx-kdump
