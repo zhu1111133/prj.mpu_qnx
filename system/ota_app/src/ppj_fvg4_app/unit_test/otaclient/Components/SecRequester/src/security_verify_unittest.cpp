@@ -27,6 +27,7 @@ extern int         g_stub_pkey_public_check_ret;
 extern bool        g_stub_bio_new_ok;
 extern int         g_stub_pem_write_bio_ret;
 extern long        g_stub_bio_mem_len;
+extern int64_t     g_stub_root_key_id_ret;
 
 namespace {
 
@@ -62,6 +63,7 @@ protected:
         g_stub_bio_new_ok            = true;
         g_stub_pem_write_bio_ret     = 1;
         g_stub_bio_mem_len           = 10;
+        g_stub_root_key_id_ret       = 1;
     }
 
     void TearDown() override {
@@ -215,32 +217,6 @@ TEST_F(SecurityVerifyTest, ConvertRawEcdsaToPem_Success) {
     EXPECT_FALSE(pem.empty());
 }
 
-// ── init_ImportKey tests ────────────────────────────────────────────────
-
-TEST_F(SecurityVerifyTest, InitImportKey_KeyInitFail) {
-    g_stub_key_init_ret = -1;
-    int64_t key_id = -1;
-    char path[] = "/test/path";
-    auto r = init_ImportKey(*paraRef, path, key_id);
-    EXPECT_EQ(r, EcdsaVerifyResult::E_KEY_INIT_FAIL);
-}
-
-TEST_F(SecurityVerifyTest, InitImportKey_KeyImportFail) {
-    g_stub_key_import_ret = -1;
-    int64_t key_id = -1;
-    char path[] = "/test/path";
-    auto r = init_ImportKey(*paraRef, path, key_id);
-    EXPECT_EQ(r, EcdsaVerifyResult::E_KEY_IMPORT_FAIL);
-}
-
-TEST_F(SecurityVerifyTest, InitImportKey_Success) {
-    int64_t key_id = -1;
-    char path[] = "/test/path";
-    auto r = init_ImportKey(*paraRef, path, key_id);
-    EXPECT_EQ(r, EcdsaVerifyResult::E_SUCCESS);
-    EXPECT_GE(key_id, 0);
-}
-
 // ── import_ecdsa_key tests ──────────────────────────────────────────────
 
 TEST_F(SecurityVerifyTest, ImportEcdsaKey_KeyInitFail) {
@@ -329,6 +305,15 @@ TEST_F(SecurityVerifyTest, SignatureVerify_UserCertHashFail) {
     EXPECT_EQ(r, SignatureVerifyResult::E_USER_CERT_HASH_FAIL);
 }
 
+TEST_F(SecurityVerifyTest, SignatureVerify_RootKeyFetchFail) {
+    g_stub_root_key_id_ret = -1;
+    std::string ecdsa_path = "/tmp/ut_verify_ecdsa_rootfail.bin";
+    std::vector<uint8_t> ecdsa_data(ECDSA_TOTAL_SIZE, 0xAA);
+    createTempFile(ecdsa_path, ecdsa_data);
+    auto r = Otacontainer_Signature_Verify(*paraRef, "package.bin", ecdsa_path);
+    EXPECT_EQ(r, SignatureVerifyResult::E_ROOT_KEY_FETCH_FAIL);
+}
+
 TEST_F(SecurityVerifyTest, SignatureVerify_CertSignatureVerifyFail) {
     g_stub_akcipher_verify_ret = TEEC_ERROR_BUSY;
     std::string ecdsa_path = "/tmp/ut_verify_ecdsa_certfail.bin";
@@ -346,6 +331,18 @@ TEST_F(SecurityVerifyTest, SignatureVerify_PublicKeyExtractionFail) {
     createTempFile(ecdsa_path, ecdsa_data);
     auto r = Otacontainer_Signature_Verify(*paraRef, "package.bin", ecdsa_path);
     EXPECT_EQ(r, SignatureVerifyResult::E_PUBLIC_KEY_EXTRACTION_FAIL);
+}
+
+TEST_F(SecurityVerifyTest, SignatureVerify_UserKeyImportFail) {
+    g_stub_key_import_ret = -1;
+    std::string ecdsa_path = "/tmp/ut_verify_ecdsa_ukimportfail.bin";
+    std::string pkg_path = "/tmp/ut_verify_pkg_ukimportfail.bin";
+    std::vector<uint8_t> ecdsa_data(ECDSA_TOTAL_SIZE, 0xAA);
+    ecdsa_data[PUBLIC_KEY_OFFSET] = 0x04;
+    createTempFile(ecdsa_path, ecdsa_data);
+    createTempFile(pkg_path, "package content");
+    auto r = Otacontainer_Signature_Verify(*paraRef, pkg_path, ecdsa_path);
+    EXPECT_EQ(r, SignatureVerifyResult::E_CONTAINER_SIGNATURE_VERIFY_FAIL);
 }
 
 TEST_F(SecurityVerifyTest, SignatureVerify_FullSuccess) {

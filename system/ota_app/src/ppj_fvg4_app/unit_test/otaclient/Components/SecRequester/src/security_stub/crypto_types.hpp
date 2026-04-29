@@ -82,6 +82,7 @@ int64_t hb_st_keydesc_import(const char* path, hb_key_meta_data* meta, const cha
 int64_t hb_st_key_import(const char* path, hb_key_meta_data* meta);
 void    hb_st_key_invalidate(int64_t key_id);
 void    hb_st_key_delete(const char* path, hb_key_meta_data* meta);
+int64_t hb_st_get_keyid_by_usage(uint32_t key_flag, uint32_t key_usage);
 
 // ── HSM symmetric cipher functions ─────────────────────────────────────
 TEEC_Result hb_skcipher_init(struct hb_crypto_st* ctx, hb_skcipher_config* cfg);
