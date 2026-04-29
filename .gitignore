@@ -22,3 +22,7 @@ tools/docs/build/
 CMakeUserPresets.json
 local.keytab
 .idea/
+.vscode/
+.github/agents
+.github/skills
+.github/instructions

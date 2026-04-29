@@ -16,8 +16,6 @@ COMPILE_COMMANDS_COMBINE_SCRIPT="${REPO_ROOT}/.pipelines/lib/custom/jobs/build/c
 
 mkdir -p "$(dirname "$OUTPUT_JSON")"
 
-container_user="$(whoami)"
-
 echo "📂 Repo root: $REPO_ROOT"
 echo "📦 Packages dir: $PACKAGES_DIR"
 echo "📄 Output JSON: $OUTPUT_JSON"
@@ -35,7 +33,7 @@ find "$PACKAGES_DIR" -name "compile_commands.json" -type f | while read -r file;
     "$file"
 
   sed -i \
-    -e "s|/home/${container_user}|AGENT_CONTAINER_HOME|g" \
+    -e "s|${CONAN_HOME:-${HOME}/.conan2}|AGENT_CONAN_HOME|g" \
     "$file"
 done
 
