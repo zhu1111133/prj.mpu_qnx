@@ -39,6 +39,9 @@ variables:
   - group: kafka-credentials
   - template: /.pipelines/vars/global_variables.yml
   - template: /.pipelines/vars/containers.yml
+  # Override FORCE_CCACHE_REFRESH with pipeline parameter value
+  - name: FORCE_CCACHE_REFRESH
+    value: ${{ parameters.FORCE_CCACHE_REFRESH }}
 
 resources:
   containers:
@@ -58,6 +61,11 @@ resources:
       ref: refs/heads/feature/taco-inline
 
 parameters:
+  - name: FORCE_CCACHE_REFRESH
+    displayName: Force ccache refresh (skip restore, regenerate cache)
+    type: boolean
+    default: false
+
   - name: VARIANTS
     displayName: Stage Configuration of Variants
     type: object
