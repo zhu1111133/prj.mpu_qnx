@@ -34,7 +34,7 @@
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_OTAClient</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_VpkgManager</CONTAINED-PROCESS-REF>
                     <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_PkgManager</CONTAINED-PROCESS-REF>
-                    <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_persistency_manager</CONTAINED-PROCESS-REF>
+                    <!-- <CONTAINED-PROCESS-REF DEST="PROCESS">/RB/VRTE/Processes/Proc_Exe_persistency_manager</CONTAINED-PROCESS-REF> -->
                   </CONTAINED-PROCESS-REFS>
                   <DIAGNOSTIC-EXTRACT-REF DEST="DIAGNOSTIC-CONTRIBUTION-SET">/Diagnostic_Description/DiagContributionSet</DIAGNOSTIC-EXTRACT-REF>
                   <MODULE-INSTANTIATION-REFS>

@@ -11,13 +11,15 @@ copy_rpu_bin () {
     echo "rb_customer name is:$RB_CUSTOMER_NAME"
     echo "customer name is:$CUSTOMER"
     echo "DV_VARIANT option is: $DV_VARIANT"
-    echo "Series option is: $Series"
+    echo "Series option is: $SERIES"
     
     #choose the customer bin folder
     if [ "$DV_VARIANT" = "true" ]; then
         VEHICLE_RPU_BIN_PATH=$(echo "${CUSTOMER}_dv" | tr '[:upper:]' '[:lower:]')
-    elif [ "$Series" = "true" ]; then
+        CONSUME_MCU_BINS_FROM_CONAN="False"
+    elif [ "$SERIES" = "true" ]; then
         VEHICLE_RPU_BIN_PATH=$(echo "${CUSTOMER}_series" | tr '[:upper:]' '[:lower:]')
+        CONSUME_MCU_BINS_FROM_CONAN="False"
     else
         VEHICLE_RPU_BIN_PATH=$(echo "${CUSTOMER}" | tr '[:upper:]' '[:lower:]')
     fi
@@ -69,6 +71,7 @@ copy_rpu_bin () {
     TARGET_RPU_APP_RECOVERY_BIN=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6E_Midtrim_A_recovery.bin
     TARGET_RPU_SBL_BIN=${PF_SDK_ROOT}/hbbin/mcubin/sbl/${BUILD_TYPE}/J6_BootLoader_DEBUG.bin
     TARGET_RPU_SBL_PKG=${PF_SDK_ROOT}/hbbin/mcubin/sbl/${BUILD_TYPE}/sbl.pkg
+    TARGET_RPU_APP_BIN_2BB2_CHERY=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_2BB_CHERY_V1.0.bin    
 
     TARGET_CUST_APP_BIN_1B=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/${RPU_BIN_IMAGE_NAME}_app_1b.bin
     TARGET_CUST_APP_BIN_2B=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/${RPU_BIN_IMAGE_NAME}_app_2b.bin
@@ -98,10 +101,13 @@ copy_rpu_bin () {
         copy_bin ${SOURCE_RPU_APP_BIN_1BB2} ${TARGET_RPU_APP_BIN_1BB2}
     elif [ "${CUSTOMER}_${project_variant}" = "cpj_chery_pf" ]; then
         copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2}
+        copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2_CHERY}
     elif [ "${CUSTOMER}_${project_variant}" = "cpj_chery_e0va" ]; then
         copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2}
+        copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2_CHERY}
     elif [ "${CUSTOMER}_${project_variant}" = "cpj_chery_t18d" ]; then
         copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2}
+        copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2_CHERY}
     elif [ "$CUSTOMER" = "cpj_jetour" ]; then
         copy_bin ${SOURCE_RPU_APP_BIN_1BB2} ${TARGET_RPU_APP_BIN_1BB2}
     elif [ "$CUSTOMER" = "cpj_gwm" ]; then
