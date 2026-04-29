@@ -194,19 +194,42 @@ bool IsOtaUpdateRequested(void)
 }
 //PRQA S 2410 --
 
+//PRQA S 2410 ++ 
+bool IsOtaprocessisrunning(void)
+{
+    bool flag = false;
+    char buf[32];
+
+    FILE* fp = fopen("/ota/ota_mode_signature.txt", "r");
+    if (fp != nullptr)
+    {
+        if (fgets(buf, sizeof(buf), fp) != nullptr)
+        {
+            /* remove newline if present */
+            //PRQA S 5029, 5223, 2839, 2956 ++
+            buf[strcspn(buf, "\r\n")] = '\0';
+            //PRQA S 5029, 5223, 2839, 2956 --
+
+            if (strcmp(buf, "5C91") == 0)
+            {
+                flag = true;
+            }
+        }
+        std::ignore = fclose(fp);
+    }
+
+    return flag;
+}
+//PRQA S 2410 --
+
 void CyclicCheckAndSetFlag()
 {
     // If there is a transition into programming since last cycle, handle once
     if(g_enteredProgrammingSession.exchange(false, std::memory_order_acq_rel))
     {
-      //  bool otaUpdateRequested = IsOtaUpdateRequested();
-       // if(otaUpdateRequested == true)
        if (g_programming_session != 0)
         {
             g_programming_session = 0;
-            
-           // EnableOTA();
-           // RewriteOtaFile();
         }
         else{
             // Try to set OTA flag
@@ -273,6 +296,7 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 //PRQA S 2000, 4290, 3000, 3230, 4074, 3363, 3803 --
 
 void waitForServiceAndTrigger(uint16_t clientAddress);
+void EnsureProgrammingSessionDuringOta();
 namespace Executable
 {
     static const ara::core::StringView COMPONENT_CONTEXT{"Exe_Diag_App/Exe_Diag_App_RootSwComponent"};
@@ -327,10 +351,8 @@ namespace Executable
                     /* Handle error */
                 }
             }
-            if (g_programming_session != 0)
-            {
-                waitForServiceAndTrigger(0x0E80);
-            }
+
+            EnsureProgrammingSessionDuringOta();
             // Execute cyclic monitoring logic for session change and update internal flags
             CyclicCheckAndSetFlag();
         }
@@ -434,6 +456,23 @@ void waitForServiceAndTrigger(uint16_t clientAddress)
         findResult.Value());
 
     std::printf("[DIAG] Programming session triggered successfully\n");
+}
+
+void EnsureProgrammingSessionDuringOta()
+{
+    if (IsOtaprocessisrunning() == false)
+    {
+        return;
+    }
+    else
+    {
+        const std::uint8_t session = g_lastSession.load(std::memory_order_acquire);
+        if (session != kProgrammingSession)
+        {
+            g_programming_session = true;
+            waitForServiceAndTrigger(0x0E80);
+        }
+    }
 }
 
 namespace diagapp {
@@ -602,8 +641,6 @@ void cleanup_ipc()
     }
 }
 
-
-#ifndef DV_TEST
 int main(int argc, char **argv)
 {
     std::ignore = argc;
@@ -692,4 +729,3 @@ int main(int argc, char **argv)
 
     return EXIT_SUCCESS;
 }
-#endif

@@ -3,7 +3,6 @@
 #include <ara/core/error_code.h>
 #include "ara/diag/diag_uds_nrc_error_domain.h"
 
-
 #include <iostream>
 #include <cstdint>
 #include <ara/diag/conversation.h>  
@@ -12,9 +11,6 @@ using diagapp::SID_READ_DID;
 using diagapp::POS_RESP_READ_DID;
 using diagapp::ARRAY_INDEX_0;
 using diagapp::MAX_RESP_BUFFER_SIZE;
-
-
-
 namespace diagapp {
 
 MyReadWrite::MyReadWrite(const ara::core::StringView& root_ctx) :
@@ -58,6 +54,8 @@ Read_Active_Session::Read_Active_Session(const ara::core::StringView& root_ctx) 
 {
     std::cout << "[INFO] Read active session constructor called" << std::endl;
 }
+
+
 // PRQA S 2008 # Signature required by base class/interface; cannot change to reference.
 ara::core::Future<DataIdentifier_MyPort::Output> Read_OTA_Mode::Read(
     const ara::diag::MetaInfo& meta_info,
@@ -70,7 +68,19 @@ ara::core::Future<DataIdentifier_MyPort::Output> Read_OTA_Mode::Read(
   
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
 
-    g_programming_session = true;
+     // Try to set OTA flag
+    const int ret = system("sh -c 'echo ABFC > /ota/ota_mode_signature.txt'"); //PRQA S 2427, 5024, 5031, 5368
+
+    if (ret != 0)
+    {
+        // Return NRC (Negative Response Code)
+        promise.SetError(
+            ara::core::ErrorCode(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect)
+        );
+        return promise.get_future();
+    }
+
+    g_reset_flag = true;
 
     output.value = 0x00; // success payload
     promise.set_value(output);
@@ -123,7 +133,7 @@ ara::core::Future<DataIdentifier_MyPort::Output> MyReadWrite::Read(
 }
 // PRQA S 2008 --
 
-// PRQA S 2008 ++
+// PRQA S 2008, 3080++
 // Justification: ara::diag::CancellationHandler is AUTOSAR Adaptive API type;
 // passing by value is required by the framework interface.
 ara::core::Future<DataIdentifier_MyPort::Output> Read_Active_Session::Read(
@@ -137,11 +147,11 @@ ara::core::Future<DataIdentifier_MyPort::Output> Read_Active_Session::Read(
   
     ara::core::Promise<DataIdentifier_MyPort::Output> promise;
 
-     ara::core::Vector<ara::diag::Conversation::ConversationRef> rbdy_session;
-     rbdy_session = ara::diag::Conversation::GetAllConversations();
-     std::uint8_t session = 0U;
-     if(!rbdy_session.empty())
-     {
+    ara::core::Vector<ara::diag::Conversation::ConversationRef> rbdy_session;
+    rbdy_session = ara::diag::Conversation::GetAllConversations();
+    std::uint8_t session = 0U;
+    if(!rbdy_session.empty())
+    {
         for(ara::diag::Conversation& conversation : rbdy_session)
         {
             session=(std::uint8_t)conversation.GetDiagnosticSession().Value();
@@ -154,6 +164,6 @@ ara::core::Future<DataIdentifier_MyPort::Output> Read_Active_Session::Read(
     
     return promise.get_future();
 }
-// PRQA S 2008 --
+// PRQA S 2008, 3080 --
 
 } // namespace diagapp
