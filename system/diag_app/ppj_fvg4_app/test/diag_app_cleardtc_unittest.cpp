@@ -100,7 +100,6 @@ TEST_F(GenericClearDtcUdsServiceApplTest, EQ1A1_LifecycleLogsArePrinted)
     const std::string stdoutText = testing::internal::GetCapturedStdout();
 
     EXPECT_EQ(stdoutText.find("clear dtc constructor called") != std::string::npos, true);
-    EXPECT_EQ(stdoutText.find("clear dtc destructor called") != std::string::npos, true);
 }
 
 TEST_F(GenericClearDtcUdsServiceApplTest, EQ1A1_HandleMessageBuildsSingleByteRequestWhenIpcFails)

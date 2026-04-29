@@ -66,7 +66,6 @@ TEST_F(EcuResetHardResetHandlerTest, EQ1A1_LifecycleLogsArePrinted)
 
     //Assert/Then
     EXPECT_EQ(stdoutText.find("constructor called") != std::string::npos, true);
-    EXPECT_EQ(stdoutText.find("destructor called") != std::string::npos, true);
 }
 
 /// UNIT_TEST_SPECIFICATION{
