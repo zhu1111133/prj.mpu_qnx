@@ -1,0 +1,52 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+cc_library(
+    name = "teec",
+    srcs = [
+        "src/tee_client_api.c",
+        "src/teec_trace.c",
+    ],
+    hdrs = glob(
+        [
+            "include/**/*.h",
+            "include/**/*.hpp",
+            "include/**/*.inl",
+        ],
+        allow_empty = True,
+    ),
+    copts = [
+        "-Ichipcode/j6b_sdk/external/optee_client/inc",
+        "-Ichipcode/j6b_sdk/external/optee_client/public",
+        '-DBINARY_PREFIX=\\"LT\\"',
+    ],
+    implementation_deps = [
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_headers",
+    ],
+    includes = [
+        ".",
+        "include",
+        "src",
+    ],
+    textual_hdrs = glob(
+        [
+            "**/*.c",
+            "**/*.inl",
+        ],
+        allow_empty = True,
+    ),
+    visibility = ["//visibility:public"],
+)
+
+alias(
+    name = "libteec_headers",
+    actual = ":teec",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "teec_libs",
+    srcs = [
+        ":teec",
+    ],
+    visibility = ["//visibility:public"],
+)

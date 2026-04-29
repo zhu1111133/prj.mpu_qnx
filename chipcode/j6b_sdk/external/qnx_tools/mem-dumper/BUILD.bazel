@@ -1,0 +1,46 @@
+load("@rules_cc//cc:defs.bzl", "cc_binary")
+
+cc_binary(
+    name = "mem-dumper",
+    srcs = [
+        "mem-dumper.c",
+    ] + glob(
+        [
+            "**/*.h",
+            "**/*.hpp",
+        ],
+        allow_empty = True,
+    ),
+    copts = [
+        "-Ichipcode/j6b_sdk/install/usr/include",
+        "-Wall",
+        '-DQH_LOG_USER_CONTEXT_NAME=\\"mem-dumper\\"',
+    ],
+    defines = [
+        "CONFIG_ARCH_HOBOT_SOC_SIGIB=y",
+        "ENABLE_OSAL_PR_SLOG2",
+    ],
+    includes = [
+        ".",
+        "aarch64",
+        "aarch64/le",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//chipcode/j6b_sdk/install:install_headers",
+    ],
+)
+
+alias(
+    name = "mem-dumper_headers",
+    actual = ":mem-dumper",
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "mem-dumper_libs",
+    srcs = [
+        ":mem-dumper",
+    ],
+    visibility = ["//visibility:public"],
+)

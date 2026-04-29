@@ -20,5 +20,15 @@ filegroup(
     srcs = [
         "//chipcode/j6b_sdk/external/cjson:cjson_libs",
         "//chipcode/j6b_sdk/external/hpatchz:hpatchz_libs",
+        "//chipcode/j6b_sdk/external/jsoncpp:jsoncpp_libs",
+        "//chipcode/j6b_sdk/external/liblog:liblog_libs",
+        "//chipcode/j6b_sdk/external/minizip:minizip_libs",
+        "//chipcode/j6b_sdk/external/optee_client:optee_client_libs",
+        "//chipcode/j6b_sdk/external/optee_client/libckteec:ckteec_libs",
+        "//chipcode/j6b_sdk/external/optee_client/libteec:teec_libs",
+        "//chipcode/j6b_sdk/external/optee_client/tee-supplicant:tee-supplicant_libs",
+        "//chipcode/j6b_sdk/external/qnx_tools/devmem:devmem_libs",
+        "//chipcode/j6b_sdk/external/qnx_tools/mem-dumper:mem-dumper_libs",
+        "//chipcode/j6b_sdk/external/zlib:zlib_libs",
     ],
 )
