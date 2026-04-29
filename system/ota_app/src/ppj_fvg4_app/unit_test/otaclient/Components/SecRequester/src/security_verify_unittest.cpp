@@ -333,6 +333,18 @@ TEST_F(SecurityVerifyTest, SignatureVerify_PublicKeyExtractionFail) {
     EXPECT_EQ(r, SignatureVerifyResult::E_PUBLIC_KEY_EXTRACTION_FAIL);
 }
 
+TEST_F(SecurityVerifyTest, SignatureVerify_UserKeyImportFail) {
+    g_stub_key_import_ret = -1;
+    std::string ecdsa_path = "/tmp/ut_verify_ecdsa_ukimportfail.bin";
+    std::string pkg_path = "/tmp/ut_verify_pkg_ukimportfail.bin";
+    std::vector<uint8_t> ecdsa_data(ECDSA_TOTAL_SIZE, 0xAA);
+    ecdsa_data[PUBLIC_KEY_OFFSET] = 0x04;
+    createTempFile(ecdsa_path, ecdsa_data);
+    createTempFile(pkg_path, "package content");
+    auto r = Otacontainer_Signature_Verify(*paraRef, pkg_path, ecdsa_path);
+    EXPECT_EQ(r, SignatureVerifyResult::E_CONTAINER_SIGNATURE_VERIFY_FAIL);
+}
+
 TEST_F(SecurityVerifyTest, SignatureVerify_FullSuccess) {
     std::string ecdsa_path = "/tmp/ut_verify_ecdsa_ok.bin";
     std::string pkg_path = "/tmp/ut_verify_pkg_ok.bin";

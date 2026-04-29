@@ -211,37 +211,11 @@ OTA Container Signing and verification
 	The public key for signature verification shall be extracted from the verified certificate.
 
 
-.. req-sw:: Functionality of OTA - Handling of Invalid Public Key.
-	:id: REQ_SW_SYSTEM_SECURITY_OTA_10
-	:da_safety_integrity: QM
-	:derives: CB_276429
-	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
-	:da_safety_relevance: NO
-	:da_security_relevance: Yes
-	:da_status: Submitted
-	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
-	:da_test_platform: BSW_HoL
-	:da_verification_criteria: Patch an invalid public key used for certificate verification and confirm that the target system rejects the OTA update during signature verification.
-							   1. Provision a deliberately invalid root public key into the KeyImage of a test ECU.
-							   2. Prepare a valid OTA container (correctly signed and encrypted).
-							   3. Transfer the valid OTA container to the test ECU.
-							   4. Trigger the OTA update process on the target.
-							   5. Observe the OTA security module logs or return codes.
-							   6. Confirm that certificate verification fails and an error is reported.
-							   7. Confirm that the target does NOT proceed to signature verification, decryption, or image installation.
-							   8. Verify the target remains in its previous valid state and continues to operate with the pre-OTA software.
-	:da_cfr_index: Low
-	:da_req_category: REQ
-
-	If the public key used for OTA container certificate verification is invalid, the target system shall reject the update during signature verification.
-
-
-
 OTA Container Encryption and decryption
 --------------
 
 .. req-sw:: Functionality of OTA - Encryption of OTA Container.
-	:id: REQ_SW_SYSTEM_SECURITY_OTA_11
+	:id: REQ_SW_SYSTEM_SECURITY_OTA_10
 	:da_safety_integrity: QM
 	:derives: CB_276426
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
@@ -264,7 +238,7 @@ OTA Container Encryption and decryption
 
 
 .. req-sw:: Functionality of OTA - Decryption on Target.
-	:id: REQ_SW_SYSTEM_SECURITY_OTA_12
+	:id: REQ_SW_SYSTEM_SECURITY_OTA_11
 	:da_safety_integrity: QM
 	:derives: CB_276430
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
@@ -286,7 +260,7 @@ OTA Container Encryption and decryption
 	The target system shall decrypt the OTA container using the correct key and algorithm before processing the update.
 
 .. req-sw:: Functionality of OTA - Hash comparison after decryption.
-	:id: REQ_SW_SYSTEM_SECURITY_OTA_13
+	:id: REQ_SW_SYSTEM_SECURITY_OTA_12
 	:da_safety_integrity: QM
 	:derives: CB_276430
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
@@ -303,7 +277,7 @@ OTA Container Encryption and decryption
 
 
 .. req-sw:: Functionality of OTA - Key Management for Decryption
-	:id: REQ_SW_SYSTEM_SECURITY_OTA_14
+	:id: REQ_SW_SYSTEM_SECURITY_OTA_13
 	:da_safety_integrity: QM
 	:derives: CB_276430
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
@@ -320,7 +294,7 @@ OTA Container Encryption and decryption
 
 
 .. req-sw:: Functionality of OTA - Handling of Invalid Decryption Key.
-	:id: REQ_SW_SYSTEM_SECURITY_OTA_15
+	:id: REQ_SW_SYSTEM_SECURITY_OTA_14
 	:da_safety_integrity: QM
 	:derives: CB_276430
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
@@ -345,7 +319,7 @@ OTA Container Encryption and decryption
 	If the decryption key used for OTA container decryption is invalid, the target system shall reject the update during decryption.
 
 .. req-sw:: Functionality of OTA - Handling of Invalid IV.
-	:id: REQ_SW_SYSTEM_SECURITY_OTA_16
+	:id: REQ_SW_SYSTEM_SECURITY_OTA_15
 	:da_safety_integrity: QM
 	:derives: CB_276430
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
@@ -375,7 +349,7 @@ OTA R-core Image Signing
 
 
 .. req-sw:: Functionality of OTA - Image Selection Based on Lifecycle and OHP.
-	:id: REQ_SW_SYSTEM_SECURITY_OTA_17
+	:id: REQ_SW_SYSTEM_SECURITY_OTA_16
 	:da_safety_integrity: QM
 	:derives: CB_276431, CB_507493, CB_507491, CB_276459
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
@@ -392,7 +366,7 @@ OTA R-core Image Signing
 	Otherwise, the image without OHP shall be used.
 
 .. req-sw:: Functionality of OTA - R Core Image Signing.
-	:id: REQ_SW_SYSTEM_SECURITY_OTA_18
+	:id: REQ_SW_SYSTEM_SECURITY_OTA_17
 	:da_safety_integrity: QM
 	:derives: CB_276426
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
@@ -409,7 +383,7 @@ OTA R-core Image Signing
 
 
 .. req-sw:: Functionality of OTA - R core Image Signature Verification on Target.
-	:id: REQ_SW_SYSTEM_SECURITY_OTA_19
+	:id: REQ_SW_SYSTEM_SECURITY_OTA_18
 	:da_safety_integrity: QM
 	:derives: CB_276431
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
@@ -431,7 +405,7 @@ OTA R-core Image Signing
 
 
 .. req-sw:: Functionality of OTA - Handling of Invalid Signature on R core Images
-	:id: REQ_SW_SYSTEM_SECURITY_OTA_20
+	:id: REQ_SW_SYSTEM_SECURITY_OTA_19
 	:da_safety_integrity: QM
 	:derives: CB_276431
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
@@ -449,7 +423,7 @@ OTA R-core Image Signing
 
 
 .. req-sw:: Functionality of OTA - Handling of Invalid Data on R core Images
-	:id: REQ_SW_SYSTEM_SECURITY_OTA_21
+	:id: REQ_SW_SYSTEM_SECURITY_OTA_20
 	:da_safety_integrity: QM
 	:derives: CB_276431
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
@@ -467,7 +441,7 @@ OTA R-core Image Signing
 
 
 .. req-sw:: Functionality of OTA - Key Management.
-	:id: REQ_SW_SYSTEM_SECURITY_OTA_22
+	:id: REQ_SW_SYSTEM_SECURITY_OTA_21
 	:da_safety_integrity: QM
 	:derives: CB_276431
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
@@ -484,7 +458,7 @@ OTA R-core Image Signing
 
 
 .. req-sw:: Functionality of OTA - Handling of Invalid Key.
-	:id: REQ_SW_SYSTEM_SECURITY_OTA_23
+	:id: REQ_SW_SYSTEM_SECURITY_OTA_22
 	:da_safety_integrity: QM
 	:derives: CB_276431
 	:da_general_comment: Reviewed with DBE6KOR and KDD6KOR
@@ -492,7 +466,7 @@ OTA R-core Image Signing
 	:da_security_relevance: Yes
 	:da_status: Submitted
 	:da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
-	:da_test_platform: BSW_HoL
+	:da_test_platform: Debugger_HoL
 	:da_verification_criteria: Attempt to verify a R core image with an invalid usecase public key and confirm that the target system rejects the update during signature verification.
 	:da_cfr_index: Low
 	:da_req_category: REQ
