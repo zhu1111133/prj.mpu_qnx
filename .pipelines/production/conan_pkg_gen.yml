@@ -107,6 +107,7 @@ stages:
         steps:
           - checkout: self
             clean: true
+            lfs: true
 
           - script: |
               echo "================================================"
