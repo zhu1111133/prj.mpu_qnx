@@ -144,7 +144,7 @@ Review
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_OTA_Key_Management_Decryption
    :da_status: draft
    :tags: SYSTEM_SECURITY_OTA
-   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_14
+   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_13
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
@@ -174,7 +174,7 @@ Review
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_OTA_Image_Selection_OHP_Lifecycle
    :da_status: draft
    :tags: SYSTEM_SECURITY_OTA
-   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_17
+   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_16
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
@@ -205,7 +205,7 @@ Review
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_OTA_RCore_Image_Signing_Algorithm
    :da_status: draft
    :tags: SYSTEM_SECURITY_OTA
-   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_18
+   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_17
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
@@ -236,7 +236,7 @@ Review
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_OTA_Key_Management_RCore_Verification
    :da_status: Approved
    :tags: SYSTEM_SECURITY_OTA
-   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_22
+   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_21
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
@@ -305,7 +305,7 @@ Debugger_HoL
    :testcase_name: TEST_CASE_SYSTEM_SECURITY_OTA_Hash_Comparison_After_Decryption
    :da_status: Approved
    :tags: SYSTEM_SECURITY_OTA
-   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_13
+   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_12
    :da_safety_integrity: QM
    :da_safety_relevance: No
    :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
@@ -333,3 +333,41 @@ Debugger_HoL
      3. Confirm that the computed hash is compared against the hash value stored in the OTA header at offset 0xE00–0xE1F.
      4. Verify that the hash comparison passes for the valid OTA container and the update is allowed to proceed.
      5. Confirm that the hash comparison step is executed before any R-core image installation begins.
+
+
+.. test-case:: R-core image signature verification rejection with invalid usecase public key - Debugger_HoL
+   :id: TEST_CASE_SYSTEM_SECURITY_OTA_Invalid_Key_RCore_Signature_Verification
+   :testcase_name: TEST_CASE_SYSTEM_SECURITY_OTA_Invalid_Key_RCore_Signature_Verification
+   :da_status: draft
+   :tags: SYSTEM_SECURITY_OTA
+   :verifies: REQ_SW_SYSTEM_SECURITY_OTA_22
+   :da_safety_integrity: QM
+   :da_safety_relevance: No
+   :da_feature_name: OTA_MPC4_OverTheAirUpdateTarget_FNID_1076
+   :test_level: Software qualification test level
+   :test_category: Debugger_HoL
+   :da_test_platform: Debugger_HoL
+   :test_env: Debugger_HoL
+   :automation: Manual
+   :test_regression: No regression
+   :test_design_technique: Requirements-based testing
+   :precondition: 1. Flash the ECU with the software under test.
+                  2. Prepare a valid OTA container (correctly signed and encrypted) with correctly signed R-core images.
+                  3. Provision a deliberately invalid usecase public key into the FPT of the test ECU.
+                  4. Ensure certificate and signature verifications for the OTA container are expected to pass (OTA header is untouched and container keys are valid).
+   :expected_result: PASS
+   :test_input: Software Requirement Specification
+   :instruction: Verify that when an invalid usecase public key is provisioned in the FPT, the target system
+                 rejects the OTA update during R-core image signature verification and does not proceed to
+                 image installation.
+   :owner: GJG2KOR
+
+   **Test Steps**:
+
+     1. Trigger the OTA update process on the target.
+     2. Allow OTA container certificate verification and container signature verification to complete successfully (OTA header is valid).
+     3. Allow decryption and hash comparison to complete successfully.
+     4. Observe the return status of the signature verification using the invalid usecase public key provisioned in the FPT.
+     5. Confirm that signature verification fails and an error is reported for the R-core image under test.
+     6. Confirm that the target does NOT proceed to image installation after the verification failure.
+     7. Verify the target remains in its previous valid state and continues to operate with the pre-OTA software.
