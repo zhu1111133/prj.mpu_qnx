@@ -132,34 +132,14 @@ stages:
               cp tools/conan/profiles/neutrino_armv8_qcc122 /home/AzDevOps_azpcontainer/.conan2/profiles/neutrino_armv8_qcc122
               echo "Profiles and settings set up successfully."
 
-              # # Download QNX license file from Artifactory
-              # echo "Downloading QNX license file..."
-              # LICENSE_PATH=/tmp/qnx_license.dat
-
-              # # Try with artifactory-02 credentials first
-              # curl -f -u $(technical-user-name-artifactory-02):$(technical-user-token-bdc-artifactory-02) \
-              #   -o ${LICENSE_PATH} \
-              #   "https://artifactory.boschdevcloud.com/artifactory/tcc-deb-local/tools/qnx-build-tools-arm/qnx_license_file/licenses" \
-              #   2>/dev/null
-
-              # # If that fails, try with standard credentials
-              # if [ $? -ne 0 ]; then
-              #   echo "Retrying with alternate credentials..."
-              #   curl -f -u $(technical-user-name):$(technical-user-token-bdc-artifactory) \
-              #     -o ${LICENSE_PATH} \
-              #     "https://artifactory.boschdevcloud.com/artifactory/tcc-deb-local/tools/qnx-build-tools-arm/qnx_license_file/licenses" \
-              #     2>/dev/null
-              # fi
-
-              # if [ $? -eq 0 ]; then
-              #   echo "QNX license file downloaded successfully."
-              #   export SNPSLMD_LICENSE_FILE=${LICENSE_PATH}
-              # else
-              #   echo "ERROR: Could not download QNX license file from Artifactory."
-              #   echo "Please ensure a valid QNX license exists at:"
-              #   echo "https://artifactory.boschdevcloud.com/artifactory/tcc-deb-local/tools/qnx-build-tools-arm/qnx_license_file/licenses"
-              #   exit 1
-              # fi
+              # Download QNX license file and set up license
+              echo "Setting up QNX license..."
+              curl -H "X-JFrog-Art-Api:$(technical-user-token-bdc-artifactory-02)" \
+                -O https://artifactory-02.boschdevcloud.com/artifactory/mpc4-generic-release-local/qnx_license_file/licenses
+              mkdir -p ~/.qnx/license && cp licenses ~/.qnx/license/
+              touch ~/.flexlmrc
+              echo "QNXLM_LICENSE_FILE=6287@rb-lic-qnxlm-xc-cloud.bosch.tech" > ~/.flexlmrc
+              echo "QNX license set up successfully."
 
               # Add Artifactory remote so rabbit_conan and other private
               # packages can be resolved before build.sh runs
