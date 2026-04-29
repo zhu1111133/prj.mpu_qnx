@@ -98,48 +98,6 @@ void RegisterSessionChangeNotifiers()
 }
 } // anonymous namespace
 
-/*using Proxy  = ara::diag::internal::proxy::SessionControlProxy;
-using Handle = ara::diag::internal::proxy::SessionControlProxy::HandleType;
-std::unique_ptr<ara::diag::internal::proxy::SessionControlProxy> m_sessionControlProxy;
-uint16_t                m_clientAddress { 0x0E80 };
- 
-void waitUntilHandleAvailable(std::atomic<bool>& enableCheck)
-{
-    using Proxy  = ara::diag::internal::proxy::SessionControlProxy;
-    using Handle = Proxy::HandleType;
-
-    const ara::com::InstanceIdentifier instance("1");
-
-    while (enableCheck.load())
-    {
-        const ara::core::Result<
-            ara::com::ServiceHandleContainer<Handle>> result =
-            Proxy::FindService(instance);
-
-        if (result.HasValue())
-        {
-            const auto& handleList = result.Value();
-
-            if (handleList.size() == 1U)
-            {
-                Handle handle = handleList[0];
-
-                Proxy proxy(handle);
-                proxy.SetProgrammingSession(0x0E80);
-                checkEnabled.store(false);
-
-                std::cout << "Service handle found, proceeding..." << std::endl;
-                return;   
-            }
-        }
-
-        // Service not ready yet → wait and retry
-        std::this_thread::sleep_for(std::chrono::seconds(1));
-    }
-
-    std::cout << "Check disabled before service became available" << std::endl;
-} */
-
 namespace
 {
 void EnableOTA(void)
@@ -324,7 +282,7 @@ namespace Executable
     {
     public:
         // PRQA S 2203,2323,3803 EOF
-        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mRead_OTA_Mode(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx}),mGenericReadDtcUdsServiceAppl(root_ctx),mGenericClearDtcUdsServiceAppl(root_ctx),mGenericCommunicationControlUdsServiceAppl(root_ctx),mGenericControlDtcSettingUdsServiceAppl(root_ctx)
+        App(const ara::core::StringView& root_ctx) :mMyReadWrite(root_ctx),mRead_OTA_Mode(root_ctx),mRead_Active_Session(root_ctx),mEcuResetHandlerHard(root_ctx),mEcuResetHandlerSoft(root_ctx),mSecurityAccessAppl(ara::core::String{root_ctx}),mGenericReadDtcUdsServiceAppl(root_ctx),mGenericClearDtcUdsServiceAppl(root_ctx),mGenericCommunicationControlUdsServiceAppl(root_ctx),mGenericControlDtcSettingUdsServiceAppl(root_ctx)
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -334,6 +292,7 @@ namespace Executable
             printf("[INFO] Initializing application\n");
             mMyReadWrite.Offer();
             mRead_OTA_Mode.Offer();
+            mRead_Active_Session.Offer();
             mEcuResetHandlerHard.Offer();
             mEcuResetHandlerSoft.Offer();
             mSecurityAccessAppl.Offer();
@@ -372,6 +331,7 @@ namespace Executable
     private:
         diagapp::MyReadWrite mMyReadWrite;
         diagapp::Read_OTA_Mode mRead_OTA_Mode;
+        diagapp::Read_Active_Session mRead_Active_Session;
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         diagapp::EcuResetSoftResetHandler mEcuResetHandlerSoft;
         ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
