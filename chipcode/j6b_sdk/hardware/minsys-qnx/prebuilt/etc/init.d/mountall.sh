@@ -38,7 +38,7 @@ function mount_part
 
 	local dev_name="hd0.${partition_uuid}.${mount_part_name}"
 
-	if [ "$mount_part_name" != "app_param" ] && [ "$mount_part_name" != "userdata_custom" ]; then
+	if [ "$mount_part_name" != "app_param" ]; then
 		mount_part_name=${mount_part_name%_*}
 	fi
 
@@ -84,7 +84,7 @@ function mount_part
 				qtd_key="/etc/init.d/ec_public_key.pem"
 			fi
 			attempt=1
-			max_retries=1 # Patch from HR, commit id: b3777fad8278406b00e60dac4e65bf4661cfb268, patch: fbfceb83ad9dbdeaa0c8138c255af122615978c8
+			max_retries=3
 			while [ $attempt -le $max_retries ]; do
 				mount -t qtd -o key=${qtd_key},stats,verbose=1 /dev/$dev_name /dev/qtd-$mount_part_name; mount_result=$?
 				echo "Mounting key"
@@ -95,7 +95,7 @@ function mount_part
 				reboot
 			fi
 			attempt=1
-			max_retries=1 # Patch from HR, commit id: b3777fad8278406b00e60dac4e65bf4661cfb268, patch: fbfceb83ad9dbdeaa0c8138c255af122615978c8
+			max_retries=3
 			while [ $attempt -le $max_retries ]; do
 				mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name; mount_result=$?
 				echo "Mounting image"
@@ -158,26 +158,37 @@ function mount_all
 		mount_part system"$slot_suffix" qtd
 		mount_part bsw"$slot_suffix" qtd
 		mount_part basesystem"$slot_suffix" qtd
-		mount_part dataset"$slot_suffix" qtd
 		mount_part asw"$slot_suffix" qtd
+		mount_part dataset"$slot_suffix" qtd
 	else
 		mount_part system"$slot_suffix"
 		mount_part bsw"$slot_suffix"
 		mount_part basesystem"$slot_suffix"
-		mount_part dataset"$slot_suffix"
 		mount_part asw"$slot_suffix"
+		mount_part dataset"$slot_suffix"
 	fi
 	mount_part log
+	chmod 1777 /log
 	record_timestamp mount
 	mount_part ota
 	mount_part userdata
 	mount_part calib
-	mount_part userdata_custom
+	mount_part reserved
 	#mount -ur /app
 	mkdir -p /userdata/tmp
 	mkdir -p /userdata/vrte_dlt
 	mkqnx6fs -q /dev/ram0
 	mount -t qnx6 /dev/ram0 /userdata/tmp
+	chmod 1777 /userdata/tmp
+
+
+	# Minimal first-boot log initialization (root-only)
+	for d in dsp0 kernel bl31 mcu optee bpu0; do
+		mkdir -p /log/$d
+		[ -f /log/$d/message ] || touch /log/$d/message
+	done
+
+
 	mkdir -p /log/coredump/
 	mkdir -p /ota/coredump/
 	rm -rf /tmp/initrc.pid
@@ -233,6 +244,6 @@ elif [ "$1" == "byname" ]; then
 	get_info
 	make_byname_links
 	cp -f /etc/version /userdata/version
-	secure_board_modify_vspi
+	secure_board_modify_vspi &
 	touch /tmp/byname_done
 fi
