@@ -135,9 +135,21 @@ stages:
               # Download QNX license file from Artifactory
               echo "Downloading QNX license file..."
               LICENSE_PATH=/tmp/qnx_license.dat
+
+              # Try with artifactory-02 credentials first
               curl -f -u $(technical-user-name-artifactory-02):$(technical-user-token-bdc-artifactory-02) \
                 -o ${LICENSE_PATH} \
-                "https://artifactory.boschdevcloud.com/artifactory/tcc-deb-local/tools/qnx-build-tools-arm/qnx_license_file/licenses"
+                "https://artifactory.boschdevcloud.com/artifactory/tcc-deb-local/tools/qnx-build-tools-arm/qnx_license_file/licenses" \
+                2>/dev/null
+
+              # If that fails, try with standard credentials
+              if [ $? -ne 0 ]; then
+                echo "Retrying with alternate credentials..."
+                curl -f -u $(technical-user-name):$(technical-user-token-bdc-artifactory) \
+                  -o ${LICENSE_PATH} \
+                  "https://artifactory.boschdevcloud.com/artifactory/tcc-deb-local/tools/qnx-build-tools-arm/qnx_license_file/licenses" \
+                  2>/dev/null
+              fi
 
               if [ $? -eq 0 ]; then
                 echo "QNX license file downloaded successfully."
