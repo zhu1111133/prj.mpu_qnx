@@ -27,7 +27,6 @@ type rb_nm_t;
 # ability network/reuseport;
 # ability network/admin;
 # ability network/jailroot;
-# ability iofunc/chown;
 
 
 # default rules for all types
@@ -56,6 +55,8 @@ allow arapipcd_t self:ability {
     mem_lock
     public_channel
     pgrp
+    iofunc/exec
+    iofunc/read
 };
 
 
@@ -65,7 +66,7 @@ allow someip_domain_gateway_t self:ability {
     channel_connect:arapipcd_t
     pgrp
     network/jailroot
-    channel_connect:crypto_t
+    channel_connect:crypto_t,io_sock_t
 };
 #==========================================
 
@@ -77,7 +78,7 @@ allow rb_dm_t self:ability {
     nonroot
     mem_lock
     network/jailroot
-    channel_connect:arapipcd_t
+    channel_connect:arapipcd_t,io_sock_t
     channel_connect:crypto_t # TLS
     sigev_thread
     pgrp #required because of starting through ExM
@@ -250,7 +251,7 @@ allow ara_apps_t self:ability {
     map_fixed
     pgrp
     network/jailroot
-    channel_connect:crypto_t,arapipcd_t
+    channel_connect:arapipcd_t,mailbox_t,slogger2_t
 };
 #==========================================
 
@@ -322,6 +323,8 @@ allow rb_exmd_t self:ability {
     priority
     pgrp
     iofunc/chown
+    iofunc/exec
+    iofunc/read
     rlimit
     sigev_thread
     signal
@@ -332,7 +335,7 @@ allow rb_exmd_t self:ability {
     # Extra abilities (clockset,interrupt,io) have been added for ptpd_master_t and ptpd_slave_t
     gain_priv:clockset,interrupt
     # Extra abilities to support test type loopback_dev_t
-    channel_connect:loopback_dev_t
+    channel_connect:loopback_dev_t,devb_sdmmc_hobotj6x_t,pipe_t,mailbox_t,slogger2_t,io_sock_t
     rsrcdbmgr
     settypeid:someip_domain_gateway_t,arapipcd_t,rb_dm_t,crypto_t,rb_phmd_t,rb_watchdog_t,dltd_t,dltqnx_t,idsm_t,ucm_vpkgmanager_t,stm_t,stmshutdown_t,ucm_pkgmanager_t,ara_apps_t,tsyncd_t,ptpd_slave_t,ptpd_master_t,loopback_dev_t,rb_nm_t,loopback_dev_t__run
 };
@@ -357,6 +360,8 @@ allow sshd_t self:ability {
     signal
     pgrp
     iofunc/chown
+    iofunc/exec
+    iofunc/read
     map_fixed
     xprocess_query
     chroot
@@ -371,14 +376,10 @@ allow sshd_t self:ability {
     rlimit
     sigev_thread
     signal
-    # extra abilities (xprocess_query,fork,reboot) to launch exmd_t
-    gain_priv:pathspace,io,reboot
-    # Extra abilities (clockset,interrupt,io) to launch exmd_t
-    gain_priv:clockset,interrupt
     # Extra abilities to support launch of other processes using on command from ssh terminal
-    channel_connect:loopback_dev_t,arapipcd_t,rb_watchdog_t,crypto_t
+    channel_connect:loopback_dev_t,arapipcd_t,rb_watchdog_t,crypto_t,devb_sdmmc_hobotj6x_t,pipe_t,mailbox_t,slogger2_t,io_sock_t
     rsrcdbmgr
-                   settypeid:someip_domain_gateway_t,arapipcd_t,rb_dm_t,crypto_t,rb_phmd_t,rb_watchdog_t,dltd_t,dltqnx_t,idsm_t,ucm_vpkgmanager_t,stm_t,stmshutdown_t,ucm_pkgmanager_t,ara_apps_t,tsyncd_t,ptpd_slave_t,ptpd_master_t,loopback_dev_t,rb_nm_t,loopback_dev_t__run,sshd_child_t,rb_exmd_t
+    settypeid:someip_domain_gateway_t,arapipcd_t,rb_dm_t,crypto_t,rb_phmd_t,rb_watchdog_t,dltd_t,dltqnx_t,idsm_t,ucm_vpkgmanager_t,stm_t,stmshutdown_t,ucm_pkgmanager_t,ara_apps_t,tsyncd_t,ptpd_slave_t,ptpd_master_t,loopback_dev_t,rb_nm_t,loopback_dev_t__run,sshd_child_t,rb_exmd_t
 
 };
 
