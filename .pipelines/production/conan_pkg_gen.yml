@@ -157,7 +157,7 @@ stages:
               git lfs pull
               echo "LFS pull complete"
               file chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/toolchain/aarch64-linux-hb-gcc_12.2.0_amd64.deb
-              
+
               echo "Setting up toolchain files..."
               mkdir -p chipcode/j6b_sdk/prebuilt/toolchain
               cp chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/toolchain/aarch64-linux-hb-gcc_12.2.0_amd64.deb \
@@ -255,7 +255,8 @@ stages:
               # The script exports it and passes via -e flag to conan install.
               chmod +x $(sdk_tools_root)/conan1/make_sdk_package.sh
               echo "Calling script with arg: ${{ parameters.SDK_VERSION }}_conan1"
-              $(sdk_tools_root)/conan1/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan1
+              export SDK_VERSION="${{ parameters.SDK_VERSION }}_conan1"
+              $(sdk_tools_root)/conan1/make_sdk_package.sh
 
               echo "--- Packages in cache ---"
               conan search j6bsdk
@@ -338,7 +339,8 @@ stages:
               # The script exports it — Conan 2 inherits from shell env automatically.
               # No -e flag needed unlike Conan 1.
               chmod +x $(sdk_tools_root)/conan2/make_sdk_package.sh
-              $(sdk_tools_root)/conan2/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan2
+              export SDK_VERSION="${{ parameters.SDK_VERSION }}_conan2"
+              $(sdk_tools_root)/conan2/make_sdk_package.sh
 
               echo "--- Packages in cache ---"
               conan list j6bsdk
@@ -405,7 +407,8 @@ stages:
               # Re-create package on this fresh agent
               chmod +x $(sdk_tools_root)/conan1/make_sdk_package.sh
               echo "Calling script with arg: ${{ parameters.SDK_VERSION }}_conan1"
-              $(sdk_tools_root)/conan1/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan1
+              export SDK_VERSION="${{ parameters.SDK_VERSION }}_conan1"
+              $(sdk_tools_root)/conan1/make_sdk_package.sh
 
               # Add remote
               conan remote add $(remote_name) $(artifactory_conan_url) --force
@@ -462,7 +465,9 @@ stages:
               conan remote add $(remote_name) $(artifactory_conan_url) --force
               conan remote login $(remote_name) $(technical-user-name-artifactory-02) --password $(technical-user-token-bdc-artifactory-02)
               chmod +x $(sdk_tools_root)/conan2/make_sdk_package.sh
-              $(sdk_tools_root)/conan2/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan2
+              export SDK_VERSION="${{ parameters.SDK_VERSION }}_conan2"
+              $(sdk_tools_root)/conan2/make_sdk_package.sh
+
             displayName: "Re-create Conan 2 package for upload"
             env:
               CONAN_HOME: /home/AzDevOps_azpcontainer/.conan2
