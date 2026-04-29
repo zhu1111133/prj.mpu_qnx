@@ -218,6 +218,7 @@ stages:
               cp tools/conan/profiles/neutrino_armv8_qcc122 /tmp/.cache/conan/.conan/profiles/neutrino_armv8_qcc122
               cp tools/sdk_package_generate/conan_profiles/build.profile /tmp/.cache/conan/.conan/profiles/default
               cp tools/sdk_package_generate/conan_profiles/gcc-8-linux-x86_64 /tmp/.cache/conan/.conan/profiles/gcc-8-linux-x86_64
+              cp tools/sdk_package_generate/conan_profiles/settings.yml /tmp/.cache/conan/.conan/settings.yml
 
               # Activate Conan 1 virtualenv — not the container default
               source /opt/python/conan1/bin/activate
@@ -427,6 +428,8 @@ stages:
               cp tools/sdk_package_generate/conan_profiles/build.profile /home/AzDevOps_azpcontainer/.conan2/profiles/default
               cp tools/sdk_package_generate/conan_profiles/settings.yml /home/AzDevOps_azpcontainer/.conan2/settings.yml
               cp tools/conan/profiles/neutrino_armv8_qcc122 /home/AzDevOps_azpcontainer/.conan2/profiles/neutrino_armv8_qcc122
+              conan remote add $(remote_name) $(artifactory_conan_url) --force
+              conan remote login $(remote_name) $(technical-user-name-artifactory-02) --password $(technical-user-token-bdc-artifactory-02)
               chmod +x $(sdk_tools_root)/conan2/make_sdk_package.sh
               $(sdk_tools_root)/conan2/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan2
             displayName: "Re-create Conan 2 package for upload"
