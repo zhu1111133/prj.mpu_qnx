@@ -385,6 +385,17 @@ stages:
 
               source /opt/python/conan1/bin/activate
 
+              echo "CONAN_USER_HOME is: $CONAN_USER_HOME"
+              ls -la $CONAN_USER_HOME/.conan/profiles/ 2>/dev/null || echo ".conan/profiles not found"
+              ls -la $CONAN_USER_HOME/profiles/ 2>/dev/null || echo "profiles not found"
+
+              # Set up Conan 1 profiles on this fresh agent
+              mkdir -p /tmp/.cache/conan/.conan/profiles
+              cp tools/conan/profiles/neutrino_armv8_qcc122 /tmp/.cache/conan/.conan/profiles/neutrino_armv8_qcc122
+              cp tools/sdk_package_generate/conan_profiles/build.profile /tmp/.cache/conan/.conan/profiles/default
+              cp tools/sdk_package_generate/conan_profiles/gcc-8-linux-x86_64 /tmp/.cache/conan/.conan/profiles/gcc-8-linux-x86_64
+              cp tools/sdk_package_generate/conan_profiles/settings.yml /tmp/.cache/conan/.conan/settings.yml
+
               # Re-create package on this fresh agent
               chmod +x $(sdk_tools_root)/conan1/make_sdk_package.sh
               $(sdk_tools_root)/conan1/make_sdk_package.sh ${{ parameters.SDK_VERSION }}_conan1
