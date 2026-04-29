@@ -183,8 +183,8 @@ service global_time /system/sbin/global_time
     type global_time_t
     id 1001 1001
 
-service dumper /usr/sbin/dumper -d /log/coredump -N 5
-    type dumper_t
+#service dumper /usr/sbin/dumper -d /log/coredump -N 5
+    #type dumper_t
 
 service eth /system/sbin/io-sock -m fdt -m phy_fdt -d dwceqos
     depend service pinctrl
@@ -224,12 +224,12 @@ service reset /system/sbin/reset
     type reset_t
     id 1001 1001
 
-service watchdog /system/sbin/watchdog
-    depend service regmap
-    depend service reset
-    waitfor /sys/devices/platform/soc/210C0000.wdt
-    type watchdog_t
-    id 1001 1001
+#service watchdog /system/sbin/watchdog
+#    depend service regmap
+#    depend service reset
+#    waitfor /sys/devices/platform/soc/210C0000.wdt
+#    type watchdog_t
+#    id 1001 1001
 
 service optee /system/sbin/optee
     waitfor /dev/teepriv0
