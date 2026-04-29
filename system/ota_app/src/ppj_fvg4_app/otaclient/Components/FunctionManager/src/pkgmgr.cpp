@@ -699,7 +699,7 @@ Int16 PkgMgr::compareVersions(const String& ver1, const String& ver2) const
             return part1 < part2 ? -1 : 1;  //  ver1 < ver2 return -1; ver1 > ver2 return 1
         }
 
-        const auto dotCharacter = std::stringstream::traits_type::to_int_type('.');
+        constexpr Int32 dotCharacter{0x2E};
         if (stream1.peek() == dotCharacter) {
             std::ignore = stream1.ignore();
         }
