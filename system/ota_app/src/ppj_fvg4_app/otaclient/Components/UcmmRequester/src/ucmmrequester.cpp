@@ -1212,8 +1212,7 @@ void UCMMRequester::checkCampaignFinished(const std::chrono::steady_clock::time_
             Log_Info(m_paraRef.log) << "set ota mode to OTA_MODE_REQUEST";
             std::ofstream modeSignature{"/ota/ota_mode_signature.txt", std::ios::out | std::ios::trunc};
             modeSignature << "ABFC\n";
-            modeSignature.flush();
-            if (!modeSignature.good()) {
+            if (!modeSignature.flush().good()) {
                 Log_Error(m_paraRef.log) << "Write ABFC to ota_mode_signature.txt failed!";
             }
             OtaPersistence::setStartUpdateFlag(m_paraRef.persistence, false);

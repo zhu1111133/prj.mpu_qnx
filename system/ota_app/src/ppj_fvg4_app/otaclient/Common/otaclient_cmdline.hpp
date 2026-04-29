@@ -125,8 +125,9 @@ inline CmdlineResult ota_get_cached_cmdline()
         if (fd >= 0) {
             const ssize_t count = read(fd, cmdline_cache.data(), cmdline_cache.size() - 1U);
             if (count > 0) {
-                cmdline_cache[count] = '\0';
-                cmdline_len = static_cast<size_t>(count);
+                const size_t count_as_size = static_cast<size_t>(count);
+                cmdline_cache[count_as_size] = '\0';
+                cmdline_len = count_as_size;
             } else {
                 cmdline_cache[0] = '\0';
                 cmdline_len = 0;

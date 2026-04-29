@@ -254,7 +254,7 @@ DiagDownloadRid::Start(std::uint16_t routineId, ara::core::Span<const std::uint8
             Log_Trace(m_paraRef.log) << toString(data);
         } else {
             Log_Warn(m_paraRef.log) << "Secure boot enabled, start security verify.";
-                const auto diagSecurityVerifyAck = m_providerPtr->diagSecurityVerify().get(); /*PRQA S 0469 ++ */
+            const auto diagSecurityVerifyAck = m_providerPtr->diagSecurityVerify().get(); /*PRQA S 0469 ++ */
             if (diagSecurityVerifyAck.getIndicates() == static_cast<UInt8>(SecurityVerifyStartAck::IndicatesType::Successful)) {
     
                 Log_Warn(m_paraRef.log) << "Security verify passed, start installation.";

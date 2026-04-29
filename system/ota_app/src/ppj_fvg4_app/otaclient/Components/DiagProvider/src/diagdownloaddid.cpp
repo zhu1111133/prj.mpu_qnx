@@ -23,7 +23,6 @@
 #include <ara/diag/diag_uds_nrc_error_domain.h> /*PRQA S 1012 ++*/
 #include <ara/diag/generic_data_identifier.h>   /*PRQA S 1012 ++*/
 #include <memory>
-#include <cctype>
 #include <fstream>
 #include <algorithm>
 #include <array>
