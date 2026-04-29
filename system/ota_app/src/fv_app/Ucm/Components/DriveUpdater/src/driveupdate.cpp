@@ -312,13 +312,13 @@ Bool DriveUpdate::clone()
         // if there is no clone package, do not clone and return true now
         return true;
     }
-    Bool ret = processUpdate(ota_paths::CLONE_ZIP.c_str());
+    const Bool ret = processUpdate(ota_paths::CLONE_ZIP.c_str());
     return ret;
 }
 
 Bool DriveUpdate::revert()
 {
-    Bool ret = clone();
+    const Bool ret = clone();
     // if (ret) {
     //     ret = updateNorFlashMain();
     // }
@@ -492,7 +492,7 @@ void DriveUpdate::storeDeployChain()
 
 Bool DriveUpdate::checkDeploy()
 {
-    Bool ret = checkDeployImpl();
+    const Bool ret = checkDeployImpl();
     clearFlags();
     return ret;
 }

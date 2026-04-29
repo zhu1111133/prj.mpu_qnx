@@ -885,7 +885,7 @@ Future<RID_DD0F_BlockPartitionSwitchStartAck> DiagProvider::diagBlockPartitionSw
         Log_Info(m_paraRef.log) << "Block partition switch flag set to true";
     }
 
-    RID_DD0F_BlockPartitionSwitchStartAck ack{indicates};
+    const RID_DD0F_BlockPartitionSwitchStartAck ack{indicates};
     p.set_value(ack);
     return f;
 }
@@ -926,13 +926,13 @@ void DiagProvider::diagSecurityVerifyRes(Message& msg)
         const DiagSecurityVerifyRes* const diagSecurityVerifyRes = dynamic_cast<DiagSecurityVerifyRes*>(&msg);
         if (diagSecurityVerifyRes != nullptr) {
             SecurityVerifyStartAck::IndicatesType type{SecurityVerifyStartAck::IndicatesType::Successful};
-            DiagSecurityVerifyRes::SecurityVerifyResult result = diagSecurityVerifyRes->getSecurityVerifyResult();
+            const DiagSecurityVerifyRes::SecurityVerifyResult result = diagSecurityVerifyRes->getSecurityVerifyResult();
             type = static_cast<SecurityVerifyStartAck::IndicatesType>(result);
 
             const SecurityVerifyStartAck securityVerifyStartAck{type};
             auto pr = safeMapAt(msg.getSeqId());
             //Promise<SecurityVerifyStartAck>* const p = pr.get<Promise<SecurityVerifyStartAck>>();
-            auto* p = &ara::core::get<ara::core::Promise<SecurityVerifyStartAck, ara::core::ErrorCode>>(pr);  
+            auto* const p = &ara::core::get<ara::core::Promise<SecurityVerifyStartAck, ara::core::ErrorCode>>(pr);
             // coco begin validated: &ara::core::get returns a reference, taking its address can never yield nullptr.
             if (nullptr != p) {
                 p->set_value(securityVerifyStartAck);
