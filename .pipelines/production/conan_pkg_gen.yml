@@ -153,6 +153,11 @@ stages:
               conan remote login ra6-conan-develop-local $(technical-user-name-artifactory-02) --password $(technical-user-token-bdc-artifactory-02)
 
               # Copy LFS toolchain files to expected location
+              # Pull LFS files explicitly
+              git lfs pull
+              echo "LFS pull complete"
+              file chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/toolchain/aarch64-linux-hb-gcc_12.2.0_amd64.deb
+              
               echo "Setting up toolchain files..."
               mkdir -p chipcode/j6b_sdk/prebuilt/toolchain
               cp chipcode/j6b_sdk/hardware/minsys-qnx/prebuilt/toolchain/aarch64-linux-hb-gcc_12.2.0_amd64.deb \
