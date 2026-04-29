@@ -28,7 +28,10 @@
 #include "sm_manager.hpp"
 
 bool g_reset_flag = false;
+bool g_programming_session = false;
 #include <ara/diag/conversation.h>  
+#include <ara/diag/internal/sessioncontrol_proxy.h>
+#include <ara/exec/execution_client.h>
 //PRQA S 3160,3160,5228,2701,3840,2427,2314,5024,3080,4117,3718,5031,5368,4038,4126,2839,5223,5017,5029 EOF
 
 
@@ -40,6 +43,7 @@ namespace
 constexpr std::uint8_t kProgrammingSession{0x02U};
 std::atomic_bool g_enteredProgrammingSession{false};
 std::atomic_uint8_t g_lastSession{0U};
+std::atomic<bool> checkEnabled{false};
 } // anonymous namespace
 // PRQA S 2000, 2642, 2012 ++
 
@@ -195,11 +199,20 @@ void CyclicCheckAndSetFlag()
     // If there is a transition into programming since last cycle, handle once
     if(g_enteredProgrammingSession.exchange(false, std::memory_order_acq_rel))
     {
-        bool otaUpdateRequested = IsOtaUpdateRequested();
-        if(otaUpdateRequested == true)
-       {
-            EnableOTA();
-            RewriteOtaFile();
+      //  bool otaUpdateRequested = IsOtaUpdateRequested();
+       // if(otaUpdateRequested == true)
+       if (g_programming_session != 0)
+        {
+            g_programming_session = 0;
+            
+           // EnableOTA();
+           // RewriteOtaFile();
+        }
+        else{
+            // Try to set OTA flag
+            const int ret = system("sh -c 'echo ABFC > /ota/ota_mode_signature.txt'"); //PRQA S 2427, 5024, 5031, 5368
+
+            g_reset_flag = true;
         }
     }
 }
@@ -259,6 +272,7 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 }
 //PRQA S 2000, 4290, 3000, 3230, 4074, 3363, 3803 --
 
+void waitForServiceAndTrigger(uint16_t clientAddress);
 namespace Executable
 {
     static const ara::core::StringView COMPONENT_CONTEXT{"Exe_Diag_App/Exe_Diag_App_RootSwComponent"};
@@ -271,6 +285,7 @@ namespace Executable
         explicit App(const ara::core::StringView& root_ctx) 
             : mMyReadWrite{root_ctx},
               mRead_OTA_Mode{root_ctx},
+			  mRead_Active_Session(root_ctx),
               mEcuResetHandlerHard{root_ctx},
               mEcuResetHandlerSoft{root_ctx},
               mSecurityAccessAppl{ara::core::String{root_ctx}},
@@ -287,6 +302,7 @@ namespace Executable
             std::cout << "[INFO] Initializing application" << std::endl;
             std::ignore = mMyReadWrite.Offer();
             std::ignore = mRead_OTA_Mode.Offer();
+            std::ignore = mRead_Active_Session.Offer();
             std::ignore = mEcuResetHandlerHard.Offer();
             std::ignore = mEcuResetHandlerSoft.Offer();
             std::ignore = mSecurityAccessAppl.Offer();
@@ -311,6 +327,10 @@ namespace Executable
                     /* Handle error */
                 }
             }
+            if (g_programming_session != 0)
+            {
+                waitForServiceAndTrigger(0x0E80);
+            }
             // Execute cyclic monitoring logic for session change and update internal flags
             CyclicCheckAndSetFlag();
         }
@@ -318,6 +338,7 @@ namespace Executable
     private:
         diagapp::MyReadWrite mMyReadWrite;
         diagapp::Read_OTA_Mode mRead_OTA_Mode;
+        diagapp::Read_Active_Session mRead_Active_Session;
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         diagapp::EcuResetSoftResetHandler mEcuResetHandlerSoft;
         ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;
@@ -334,6 +355,86 @@ namespace Executable
         Executable::stopMain = true;
     }
 } // namespace Executable
+
+namespace {
+    std::unique_ptr<ara::diag::internal::proxy::SessionControlProxy> m_sessionControlProxy;
+    std::mutex              m_mutex;
+    std::condition_variable m_cv;
+    bool                    m_triggered { false };
+    uint16_t                m_clientAddress { 0x0E80 };
+} // namespace
+
+void onServiceAvailable(
+    ara::com::ServiceHandleContainer<
+        ara::diag::internal::proxy::SessionControlProxy::HandleType> handles,
+    ara::com::FindServiceHandle /*findHandle*/)
+{
+    if (handles.empty())
+    {
+        std::printf("[DIAG] SessionControl service not yet available\n");
+        return;
+    }
+
+    std::lock_guard<std::mutex> lock(m_mutex);
+
+    // One-shot behavior
+    if (m_triggered)
+    {
+        return;
+    }
+
+    const auto& handle = handles.front();
+    const auto iidStr = handle.GetInstanceId().ToString();
+
+    std::printf("[DIAG] SessionControl service found, IID=%s\n",
+                std::string(iidStr.data(), iidStr.size()).c_str());
+
+    m_sessionControlProxy =
+        std::make_unique<ara::diag::internal::proxy::SessionControlProxy>(handle);
+
+    // Trigger Programming Session
+    m_sessionControlProxy->SetProgrammingSession(m_clientAddress);
+
+    m_triggered = true;
+    m_cv.notify_one();
+}
+
+void waitForServiceAndTrigger(uint16_t clientAddress)
+{
+    m_clientAddress = clientAddress;
+    m_triggered = false;
+
+    std::printf(
+        "[DIAG] Registering SessionControl discovery (client=0x%04X)\n",
+        clientAddress);
+
+    auto findResult =
+        ara::diag::internal::proxy::SessionControlProxy::StartFindService(
+            [](ara::com::ServiceHandleContainer<
+                   ara::diag::internal::proxy::SessionControlProxy::HandleType> handles,
+               ara::com::FindServiceHandle findHandle)
+            {
+                onServiceAvailable(std::move(handles), findHandle);
+            },
+            ara::com::InstanceIdentifier("1"));
+
+    if (!findResult.HasValue())
+    {
+        std::printf("[ERROR] StartFindService failed\n");
+        return;
+    }
+
+    // Wait until programming session triggered
+    {
+        std::unique_lock<std::mutex> lock(m_mutex);
+        m_cv.wait(lock, [] { return m_triggered; });
+    }
+
+    ara::diag::internal::proxy::SessionControlProxy::StopFindService(
+        findResult.Value());
+
+    std::printf("[DIAG] Programming session triggered successfully\n");
+}
 
 namespace diagapp {
 
