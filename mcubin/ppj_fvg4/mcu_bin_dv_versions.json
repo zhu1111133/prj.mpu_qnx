@@ -1,0 +1,8 @@
+{
+  "conan_user": "mpc4_mcu",
+  "conan_channel": "stable",
+  "versions": {
+    "ppj_fvg4_dv_app_1bb_c0": "20260429+78097+9e5ad648",
+    "ppj_fvg4_sbl": "20260429+78097+9e5ad648"
+  }
+}

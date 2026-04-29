@@ -82,9 +82,29 @@ class Mpc4MpuConanfile(ConanFile):
                 generic = f"{base_dir}/mcubin/{customer}/mcu_bin_versions.json"
                 print("genric", generic)
 
+                dv_variant = os.environ.get("DV_VARIANT", "false").strip().lower() == "true"
+                series = os.environ.get("SERIES", "false").strip().lower() == "true"
+
+                print(f"DV_VARIANT is set to {dv_variant}, SERIES is set to {series}")
+
                 project_variant = os.environ.get("PROJECT_VARIANT", "").strip()
                 print(f"variant is, {project_variant}")
-                variant_file = f"{base_dir}/mcubin/{customer}/mcu_bin_{project_variant}_versions.json" if project_variant else None
+
+                variant_file = None
+
+                # ✅ DV build → force DV versions file
+                if dv_variant:
+                    variant_file = f"{base_dir}/mcubin/{customer}/mcu_bin_dv_versions.json"
+
+                # ✅ Series build → use series variant file (if any)
+                elif series and project_variant:
+                    variant_file = f"{base_dir}/mcubin/{customer}/mcu_bin_{project_variant}_versions.json"
+
+                # ✅ Fallback → generic
+                mcu_bin_versions_path = (
+                    variant_file if (variant_file and os.path.isfile(variant_file)) else generic
+                )
+
 
                 mcu_bin_versions_path = variant_file if (variant_file and os.path.isfile(variant_file)) else generic
 
@@ -172,6 +192,7 @@ class Mpc4MpuConanfile(ConanFile):
                 "app_2bb_b2_svc": "APP_2BB_B2_SVC_MCU_BIN_PATH",
                 "dv_app_2bb_b2":  "DV_APP_2BB_B2_MCU_BIN_PATH",
                 "dv_app_1bb_b2":  "DV_APP_1BB_B2_MCU_BIN_PATH",
+                "dv_app_1bb_c0":  "DV_APP_1BB_C0_MCU_BIN_PATH",
                 "series_2bb_b2":  "SERIES_2BB_B2_MCU_BIN_PATH",
                 "series_1bb_b2":  "SERIES_1BB_B2_MCU_BIN_PATH",
             }
@@ -195,6 +216,7 @@ class Mpc4MpuConanfile(ConanFile):
                     for suffix, env_name in OPTIONAL_MCU_PKGS.items():
                         # ✅ SBL is common, everything else is customer-specific
                         dep_key = "ppj_fvg4_sbl" if suffix == "sbl" else f"{customer}_{suffix}"
+                        print ("Looking for dep_key", dep_key, "in deps_host", deps_host.keys())
                         
 
                         if dep_key in deps_host:
