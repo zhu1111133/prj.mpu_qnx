@@ -232,6 +232,10 @@ stages:
               # Activate Conan 1 virtualenv — not the container default
               source /opt/python/conan1/bin/activate
 
+              echo "Pipeline.Workspace = $(Pipeline.Workspace)"
+              echo "CONAN_USER_HOME = $CONAN_USER_HOME"
+              ls -la $CONAN_USER_HOME/profiles/ 2>/dev/null || echo "profiles dir not found"
+
               echo "Conan version: $(conan --version)"
 
               # Add remote if missing
