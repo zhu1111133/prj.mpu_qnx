@@ -152,6 +152,7 @@ public:
     void kNissanDiagReprogrammingCallback(Message& msg);
 
     UInt8 getInstallProgress() const;
+    RID_C000_StartAck::IndicatesType getRidC000LastResult() const { return m_rid_C000_LastResult; }
 
     void kDiagUpgradeStartCallback(const Message& msg);
     enum class SrcReqType : UInt8 {RID_DD03, RID_C001, RID_02A0_02, RID_02A0_CANCEL, RID_02A4};
@@ -193,6 +194,7 @@ private:
 
     DiagGetResultInd::DiagGetResultDef m_installStatus{DiagGetResultInd::DiagGetResultDef::kInstalling};
     UInt8 m_installProgress{0};
+    RID_C000_StartAck::IndicatesType m_rid_C000_LastResult{RID_C000_StartAck::IndicatesType::Failure};
 
     DiagFOTAStatus::DiagFOTAStatusDef m_DiagProviderFOTAStatus{DiagFOTAStatus::DiagFOTAStatusDef::kIdle};
     UInt8 m_DiagSession = 0x01;

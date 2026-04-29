@@ -247,10 +247,11 @@ DiagDownloadRid::RequestResults(std::uint16_t routineId, ara::core::Span<const s
     case RID_C000: {
         Log_Info(m_paraRef.log) << "RequestResults() for RID_C000";
         ara::diag::GenericRoutine::OperationOutput operationOutput{};
-        // Dummy response: Successful = 0x20
-        operationOutput.responseData.push_back(0x20);
+        const auto C000Result = m_providerPtr->getRidC000LastResult();
+        operationOutput.responseData.push_back(static_cast<UInt8>(C000Result));
         promise.set_value(operationOutput);
-        Log_Info(m_paraRef.log) << "RequestResults() for RID_C000 Done";
+        Log_Info(m_paraRef.log) << "RequestResults() for RID_C000 Done, result=0x"
+                                << std::hex << static_cast<UInt32>(C000Result);
         break;
     }
     case RID_C001: {

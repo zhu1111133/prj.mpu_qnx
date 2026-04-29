@@ -1310,6 +1310,7 @@ Future<RID_C000_StartAck> DiagProvider::diag_RID_C000_Start(const Vector<UInt8>&
         Log_Error(m_paraRef.log) << "C000: cannot open file: " << ota_paths::SW_PACKAGE_PATH;
     }
 
+    m_rid_C000_LastResult = indicate;
     p.set_value(RID_C000_StartAck{indicate});
     return f;
 }
