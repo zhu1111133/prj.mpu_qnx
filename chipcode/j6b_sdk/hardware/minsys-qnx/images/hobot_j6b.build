@@ -68,7 +68,7 @@
 
 	waitfor /dev/pf
 	#enable firewal
-	etc/init.d/firewall.sh &
+	#etc/init.d/firewall.sh &
 
 	[+session] ksh &
 
