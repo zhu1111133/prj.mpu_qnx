@@ -10,8 +10,6 @@ else
 	echo "APP: start not found"
 fi
 
-ifconfig dwceqos0 delete 10.44.0.28
-ifconfig dwceqos0 0.0.0.0 netmask 255.255.255.0 up
 ifconfig vlan2 create
 if_up -p vlan2
 ifconfig vlan2 vlan 2 vlandev dwceqos0

@@ -106,14 +106,12 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/int_patches/add_calibration_l
 ```
 ## Arch patches
 Arch patches are provided in these PRs:<br>
-https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/932
-https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1172
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1265
 
 ```sh
 git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_bind_mailbox_core3.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_qnx_hang_secpol.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_max_vpu_instance.patch --whitespace=nowarn
-git apply --directory=chipcode/j6b_sdk sdk_patches/arch_patches/arch_ipc_instance0_16k.patch --whitespace=nowarn
 ```
 ## SECURITY patches
 Security patches were provided in this PR:<br>
@@ -122,7 +120,6 @@ https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/260
 ```sh
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_keyimage_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/secure_serial_scriptAdoptive_changes.patch --whitespace=nowarn
-git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_firewall_custvar_changes.patch --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes_v01.patch  --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes_v02.patch  --whitespace=nowarn
 git apply --directory=chipcode/j6b_sdk sdk_patches/security_patches/security_buildscripts_changes_v03.patch --whitespace=nowarn
@@ -157,6 +154,7 @@ https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1077
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1105
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1158
 https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1178
+https://github.boschdevcloud.com/mpc4/prj.mpu_qnx/pull/1285
 
 ```sh
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/01_patch_ota_version_check_disable.patch
@@ -165,6 +163,7 @@ git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/03_patch_ota_scri
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/04_patch_ota_script_add_kms_config.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/05_patch_ota_adjust_parse_version.patch
 git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/06_patch_ota_script_grant_access.patch
+git apply --directory=chipcode/j6b_sdk sdk_patches/ota_patches/07_patch_ota_pkg_script_sdk_2.0.0.patch
 ```
 
 ## BSP V3 patches

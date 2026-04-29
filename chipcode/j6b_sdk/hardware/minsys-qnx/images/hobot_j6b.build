@@ -40,7 +40,7 @@
     # [+raw]
     LD_LIBRARY_PATH=/usr/hobot/lib/sensor:/proc/boot:/lib:/usr/lib:/lib/dll:/opt/lib:/usr/photon/lib:/usr/lib:/tmp:/etc:/system/lib:/system/usr/lib:/system/lib/dll:/lib/dll/pci:/app/lib
     MM_CLEANUP_PRIO=30
-    [+keeplinked] procnto-smp-instr -mr -bl
+    [+keeplinked] procnto-smp-instr -mr -bl -P 220
 }
 
 [+script] .script = {
@@ -67,8 +67,8 @@
 	waitfor /dev/service_ctl 10
 
 	waitfor /dev/pf
-	pfctl -f /etc/pf.conf
-	pfctl -e
+	#enable firewal
+	etc/init.d/firewall.sh &
 
 	[+session] ksh &
 
@@ -300,6 +300,7 @@ fi
 [uid=0 gid=0 perms=644] /etc/runtime_config=../../../install/etc/runtime_config
 [uid=0 gid=0 perms=644] /etc/pf.os=../../../install/etc/pf.os
 [uid=0 gid=0 perms=644] /etc/pf.conf=../../../install/etc/pf.conf
+[uid=0 gid=0 perms=644] /etc/pf_bosch.conf=../../../install/etc/pf_bosch.conf
 [uid=0 gid=0 perms=644] /etc/slm/init_qnx.rc=../../../install/etc/slm/init_qnx.rc
 [uid=0 gid=0 perms=755] /usr/bin/safety_check.sh=../../../install/aarch64le/bin/safety_check.sh
 ################################################################################################
@@ -434,6 +435,7 @@ qnxdriver:x:1001
 [uid=0 gid=0 perms=0744] /etc/init.d/pre_shutdown.sh=../../../install/etc/init.d/pre_shutdown.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/secure_pre_shutdown.sh=../../../install/etc/init.d/secure_pre_shutdown.sh
 [uid=0 gid=0 perms=0744] /etc/init.d/post_shutdown.sh=../../../install/etc/init.d/post_shutdown.sh
+[uid=0 gid=0 perms=0744] /etc/init.d/firewall.sh = ../../../install/etc/init.d/firewall.sh
 [uid=0 gid=0 perms=0755] /sbin/regmap=../../../install/aarch64le/sbin/regmap
 
 # for emmc booting and root fs mount
