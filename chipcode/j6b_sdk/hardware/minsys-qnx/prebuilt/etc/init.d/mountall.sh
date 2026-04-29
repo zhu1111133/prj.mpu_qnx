@@ -84,7 +84,7 @@ function mount_part
 				qtd_key="/etc/init.d/ec_public_key.pem"
 			fi
 			attempt=1
-			max_retries=3
+			max_retries=1 # Patch from HR, commit id: b3777fad8278406b00e60dac4e65bf4661cfb268
 			while [ $attempt -le $max_retries ]; do
 				mount -t qtd -o key=${qtd_key},stats,verbose=1 /dev/$dev_name /dev/qtd-$mount_part_name; mount_result=$?
 				echo "Mounting key"
@@ -95,7 +95,7 @@ function mount_part
 				reboot
 			fi
 			attempt=1
-			max_retries=3
+			max_retries=1 # Patch from HR, commit id: b3777fad8278406b00e60dac4e65bf4661cfb268
 			while [ $attempt -le $max_retries ]; do
 				mount -t qnx6 /dev/qtd-$mount_part_name /$mount_part_name; mount_result=$?
 				echo "Mounting image"
