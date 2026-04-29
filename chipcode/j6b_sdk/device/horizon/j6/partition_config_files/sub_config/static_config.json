@@ -11,6 +11,6 @@
 		"part_type": "PERMANENT",
 		"nose_support": true,	
 		"multi_img": true,			
-		"size": "64k"
+		"size": "32k"
 	}
 }
