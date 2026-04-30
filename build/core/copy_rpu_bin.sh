@@ -186,6 +186,7 @@ copy_rpu_bin () {
     TARGET_RPU_APP_BIN_1B=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_1B_B0_V1.0.bin
     TARGET_RPU_APP_BIN_2B=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_2B_B0_V1.0.bin
     TARGET_RPU_APP_BIN_1BB2=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_1BB_B2_V1.0.bin
+    TARGET_RPU_APP_BIN_1BC0=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_1BB_C0_V1.0.bin
     TARGET_RPU_APP_BIN_2BB2=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_2BB_B2_V1.0.bin
     TARGET_RPU_APP_BIN_1BC0=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_1BB_C0_V1.0.bin
     TARGET_RPU_APP_BIN_2B_B_B1_SVC=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_2B_B1_SVC_V1.0.bin
@@ -215,7 +216,9 @@ copy_rpu_bin () {
         copy_bin ${SOURCE_RPU_APP_BIN_1BB2} ${TARGET_RPU_APP_BIN_1BB2}
         echo "SOURCE_RPU_APP_BIN_1BB2 is :${SOURCE_RPU_APP_BIN_1BB2}"
         copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2}
-        echo "SOURCE_RPU_APP_BIN_2BB2 is :${SOURCE_RPU_APP_BIN_2BB2}"
+        if [ "$DV_VARIANT" = "true" ]; then
+            copy_bin ${SOURCE_RPU_APP_BIN_1BC0} ${TARGET_RPU_APP_BIN_1BC0}
+        fi
         copy_bin ${SOURCE_RPU_APP_BIN_2B_B_B1_SVC} ${TARGET_RPU_APP_BIN_2B_B_B1_SVC}
         echo "SOURCE_RPU_APP_BIN_2B_B_B1_SVC is :${SOURCE_RPU_APP_BIN_2B_B_B1_SVC}"
         copy_bin ${SOURCE_RPU_APP_BIN_2B_B_B2_SVC} ${TARGET_RPU_APP_BIN_2B_B_B2_SVC}
