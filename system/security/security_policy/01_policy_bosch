@@ -1683,7 +1683,7 @@ allow slogger2_t self:ability {
     channel_connect:random_t
     priority
     settypeid:slogger2_t
-    xprocess_query:0,1001,325,6140,6020,6080,6090,326,109,252
+    xprocess_query:0,1001,325,6140,6020,6080,6090,326,109,252,6001
 };
 derive_type slogger2_t run slogger2_t;
 
