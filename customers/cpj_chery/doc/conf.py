@@ -33,8 +33,7 @@ from das_metamodel.needs import REQ as requirement
 from das_metamodel import DAS
 # NOT intended to be overwritten, but extendable.
 
-# -- Project information -----------------------------------------------------
-project = "prj-mpu-qnx-chery"
+
 
 # path config
 mpu_repo = str(Path(subprocess.check_output("git rev-parse --show-toplevel".split()).decode().strip()))
@@ -62,7 +61,8 @@ add_rst_prolog = ""
 # -- General configuration -----------------------------------------------------------------------------------
 
 # General information about the project. Should from conf_custom.py
-project = "mpc4-mpu-qnx"
+project = "mpc4-mpu-qnx-chery"
+elefanto_namespace = "urn:mpc4-mpu-qnx-chery:default"
 html_show_copyright = False
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the
