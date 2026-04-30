@@ -270,14 +270,6 @@ bool IsSleepRequestMessage(const std::vector<uint8_t>& msg)
 
     return (msg.size() == 1U) && (msg[0] == kStmSleepShutdownRequestByte);
 }
-
-#if SHUTDOWN_SIM
-// Simulation trigger state shared between the SIGUSR1 handler and the worker thread.
-// Set to true by the signal handler; consumed (and cleared) in the worker loop.
-static constexpr const char* kSimShutdownTriggerFile{"/tmp/sim_ctrl_shutdown"};
-std::atomic_bool g_sim_shutdown_requested{false};
-#endif // SHUTDOWN_SIM
-
 } // unnamed namespace
 
 #define MODULE_NAME         "Exe_Diag_App"
@@ -599,7 +591,7 @@ int stm_ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_m
 //   Polls the STM RX channel (ch6, MCU->MPU) for an incoming sleep request.
 //   On reception, requests the SM_CORE Controller to transition to shutdown via the
 //   Controller SMS proxy (write path, AUTOSAR standard: RequestState triggers 1002).
-//   This causes a graceful S_Startup -> S_Off transition, allowing all Adaptive
+//   This causes a graceful S_Startup -> S_ShutdownVrte transition, allowing all Adaptive
 //   BSW applications to safely terminate. An ACK is then sent back to the MCU over
 //   the STM TX channel (ch7) indicating success or failure.
 void ProcessControllerSleepRequest()
@@ -617,14 +609,6 @@ void ProcessControllerSleepRequest()
         return;
     }
 
-    // Log raw bytes received from MCU for debugging
-    printf("[STM-IPC] Received %d byte(s) from MCU:", recv_ret);
-    for (const uint8_t byte : recv_buf)
-    {
-        printf(" 0x%02X", byte);
-    }
-    printf("\n");
-
     if (!IsSleepRequestMessage(recv_buf))
     {
         printf("[STM-IPC] Unknown message from MCU (expected sleep request 0x%02X). Ignoring.\n",
@@ -632,101 +616,48 @@ void ProcessControllerSleepRequest()
         return;
     }
 
-    printf("[STM-IPC] Sleep request received from MCU. Requesting SM_CORE -> S_Off and triggering system shutdown.\n");
-
-    // Request state transition via Controller SMS proxy (write path, AUTOSAR standard).
-    // TriggerToOff() internally calls RequestState(CTRL_TRIG_STARTUP_TO_OFF=1002).
-    const std::string off_result = SMManager::ControllerInstance().TriggerToOff();
-
-    // Map result string to typed enum for a definitive success check
-    const ControllerSmState result_state = ParseControllerSmState(off_result);
-    const bool set_off_ok =
-        (result_state == ControllerSmState::kShutdown) ||
-        (result_state == ControllerSmState::KShutdownVrte);
-
-    // Send ACK to MCU **FIRST** over STM TX channel (ch7: MPU -> MCU) before shutdown.
+    // DESIGN NOTE: The MCU sleep request is a SAFETY-CRITICAL command.
+    // The MCU operates a watchdog timer on this request: if MPU does not ACK within
+    // the timeout window, the MCU will trigger a forced PMIC power-off regardless.
+    // A forced PMIC shutdown is uncontrolled and will terminate everything (including
+    // any active OTA session, diagnostics, or file I/O) without any cleanup.
+    // Therefore, this ACK + graceful shutdown sequence is ALWAYS executed
+    // unconditionally -- no application state (OTA active, diagnostics in progress,
+    // etc.) shall block or delay it. A graceful S_ShutdownVrte is always preferable
+    // to a forced PMIC kill.
+    //
+    // Send ACK to MCU **FIRST** over STM TX channel (ch7: MPU -> MCU) BEFORE calling
+    // TriggerToOff(). This is critical: TriggerToOff() sends RequestState(1002) to
+    // SM_CORE which immediately starts the shutdown cascade. EM will then send SIGTERM
+    // (and eventually SIGKILL) to this very process. If the ACK is sent after
+    // TriggerToOff(), EM can terminate Exe_Diag_App before the ACK line is reached.
+    // Sending "shutdown accepted" (7) here is safe because we are unconditionally about
+    // to trigger the transition.
     // Single-byte response per stm_apuSoc0States_ten protocol:
-    //   stm_apuSoc0ShutdownOngoing_e (7) = shutdown accepted (success)
-    //   stm_apuSoc0InvalidState_e    (9) = transition failed (failure)
-    const std::vector<uint8_t> ack_msg{
-        set_off_ok ? kStmShutdownOngoingByte : kStmInvalidStateByte};
-    (void)stm_ipc_send_msg(ack_msg);
-
-    printf("[STM-IPC] Sleep ACK sent (%s). Transition result=%s\n",
-           set_off_ok ? "stm_apuSoc0ShutdownOngoing_e=7" : "stm_apuSoc0InvalidState_e=9",
-           off_result.c_str());
-
-    // Give MCU a moment to receive the ACK before triggering cascade shutdown
-    std::this_thread::sleep_for(std::chrono::milliseconds(100));
-
-    // Do not force local app termination here.
-    // Let STM/EM orchestration drive shutdown cascade according to MachineManifest.
-    printf("[STM-IPC] ACK delivered; waiting for STM/EM managed shutdown sequence.\n");
-}
-
-// ============================================================
-// CONTROLLER SHUTDOWN SIMULATION  (SHUTDOWN_SIM build only)
-// ============================================================
-// Enable by adding -DSHUTDOWN_SIM to the compiler flags, e.g.:
-//   add_compile_definitions(SHUTDOWN_SIM)   # in CMakeLists.txt, or
-//   cmake -DCMAKE_CXX_FLAGS="-DSHUTDOWN_SIM" ...
-//
-// Two trigger methods (no MCU hardware required):
-//   Signal-based : kill -USR1 <pid>              (from any shell)
-//   File-based   : touch /tmp/sim_ctrl_shutdown  (from any shell)
-//
-// Both paths exercise the identical code that ProcessControllerSleepRequest()
-// uses when a real MCU sleep-request byte arrives on the STM IPC RX channel:
-//   1. SMManager::ControllerInstance().TriggerToOff()
-//      -> RequestState(CTRL_TRIG_STARTUP_TO_OFF=1002)
-//      -> SM_CORE: S_Startup -> S_Off
-//   2. ACK byte sent back over the STM TX channel (ch7, MPU->MCU).
-// ============================================================
-#if SHUTDOWN_SIM
-static void SimulateControllerSleepRequest()
-{
-    if (!SMManager::ControllerInstance().IsReady())
+    //   stm_apuSoc0ShutdownOngoing_e (7) = shutdown accepted
+    const std::vector<uint8_t> ack_msg{kStmShutdownOngoingByte};
+    const int ack_ret = stm_ipc_send_msg(ack_msg);
+    if (ack_ret >= 0)
     {
-        printf("[SIM-SHUTDOWN] SMManager not ready; cannot simulate shutdown.\n");
-        return;
-    }
-
-    printf("[SIM-SHUTDOWN] Injecting synthetic MCU sleep request -> SM_CORE S_ShutdownVrte...\n");
-
-    // Request S_Startup -> S_Off via Controller SMS proxy (same as real path).
-    const std::string off_result = SMManager::ControllerInstance().TriggerToOff();
-    const ControllerSmState result_state   = ParseControllerSmState(off_result);
-    const bool              set_off_ok     =
-        (result_state == ControllerSmState::kShutdown) ||
-        (result_state == ControllerSmState::KShutdownVrte);
-
-    // Send simulated ACK over STM TX channel (ch7: MPU -> MCU).
-    const std::vector<uint8_t> ack_msg{
-        set_off_ok ? kStmShutdownOngoingByte : kStmInvalidStateByte};
-    (void)stm_ipc_send_msg(ack_msg);
-
-    printf("[SIM-SHUTDOWN] Transition result='%s', ACK sent (%s).\n",
-           off_result.c_str(),
-           set_off_ok ? "stm_apuSoc0ShutdownOngoing_e=7" : "stm_apuSoc0InvalidState_e=9");
-
-    if (set_off_ok)
-    {
-        printf("[SIM-SHUTDOWN] Simulation complete. Waiting for STM/EM managed shutdown.\n");
+        printf("[STM-IPC] Sleep ACK sent (stm_apuSoc0ShutdownOngoing_e=7) to MCU.\n");
     }
     else
     {
-        printf("[SIM-SHUTDOWN] WARNING: Transition to S_Off failed (result='%s').\n",
-               off_result.c_str());
+        printf("[STM-IPC] ERROR: Failed to send sleep ACK to MCU (ret=%d).\n", ack_ret);
     }
-}
 
-// SIGUSR1 handler: sets the simulation flag so the worker thread picks it up
-// on its next iteration (signal-safe: only writes an atomic).
-static void SimShutdownSignalHandler(std::int32_t /*sig*/)
-{
-    g_sim_shutdown_requested.store(true, std::memory_order_release);
+    // Small delay to allow the IPC layer to flush the ACK frame into the shared-memory
+    // ring buffer before the shutdown cascade can terminate this process.
+    std::this_thread::sleep_for(std::chrono::milliseconds(50));
+
+    // Now trigger SM_CORE Controller shutdown via SMS proxy (write path, AUTOSAR standard).
+    // TriggerToOff() internally calls RequestState(CTRL_TRIG_STARTUP_TO_OFF=1002).
+    // EM may terminate this process during or shortly after this call — that is expected.
+    printf("[STM-IPC] Requesting SM_CORE -> S_ShutdownVrte.\n");
+    (void)SMManager::ControllerInstance().TriggerToOff();
+
+    printf("[STM-IPC] Shutdown triggered. Waiting for STM/EM managed shutdown sequence.\n");
 }
-#endif // SHUTDOWN_SIM
 
 // Implementation of the general request/response function
 int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg) {
@@ -877,18 +808,6 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
-#if SHUTDOWN_SIM
-    signal_ret = std::signal(SIGUSR1, &SimShutdownSignalHandler);
-    if (signal_ret == SIG_ERR)
-    {
-        fprintf(stderr, "[ERROR] Failed to register SIGUSR1 simulation handler\n");
-        return EXIT_FAILURE;
-    }
-    printf("[SIM-SHUTDOWN] Controller shutdown simulation ENABLED (no MCU required).\n");
-    printf("[SIM-SHUTDOWN]   Signal : kill -USR1 %d\n", static_cast<int>(getpid()));
-    printf("[SIM-SHUTDOWN]   File   : touch %s\n", kSimShutdownTriggerFile);
-#endif // SHUTDOWN_SIM
-
     // Add for STM state request
     SMManager::Instance().Initialize(); // PRQA S 4038
     SMManager::ControllerInstance().Initialize(
@@ -969,29 +888,7 @@ int main(int argc, char **argv)
             // Only sleep-request reception is polled here.
             // The Init->Running notification is handled event-driven
             // via the TriggerOut Notifier callback registered above.
-#if SHUTDOWN_SIM
-            // --- Simulation path (no MCU hardware needed) ---
-            // Priority: signal flag > trigger file > real IPC poll
-            if (g_sim_shutdown_requested.exchange(false, std::memory_order_acq_rel))
-            {
-                // SIGUSR1 was received; simulate shutdown immediately.
-                SimulateControllerSleepRequest();
-            }
-            else if (access(kSimShutdownTriggerFile, F_OK) == 0)
-            {
-                // Trigger file detected; consume it and simulate shutdown.
-                (void)remove(kSimShutdownTriggerFile);
-                printf("[SIM-SHUTDOWN] Trigger file '%s' detected.\n", kSimShutdownTriggerFile);
-                SimulateControllerSleepRequest();
-            }
-            else
-            {
-                // No simulation trigger; poll the real STM IPC channel as normal.
-                ProcessControllerSleepRequest();
-            }
-#else
             ProcessControllerSleepRequest();
-#endif // SHUTDOWN_SIM
         }
     });
 
