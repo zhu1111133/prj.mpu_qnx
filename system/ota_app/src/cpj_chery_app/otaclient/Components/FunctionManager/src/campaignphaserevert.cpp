@@ -186,8 +186,8 @@ PhaseId CampaignPhaseRevert::cancelAsRevertRes(Message& msg)
         // request enter normal mode
         Log_Info(m_paraRef.log) << "UCMMRequester request system mode change --> normal";
         m_event.sendEvent(msg.getSeqId(), EventId::EventStmRequester, std::make_unique<FuncSystemModeChangeReq>(FuncSystemModeChangeReq::SystemModeType::kNormal));
-        // OtaPersistence::setReportFinalSucceedFlag(m_paraRef.persistence, true);
-        // Log_Info(m_paraRef.log) << "set system mode to 1 - normal mode.";
+        OtaPersistence::setReportFinalSucceedFlag(m_paraRef.persistence, true);
+        Log_Info(m_paraRef.log) << "set system mode to 1 - normal mode.";
 
         // For OTA, should request reboot system by ourself
         const Bool shouldReboot = !OtaPersistence::getRebootIndependentlyAfterUpdateFlag(m_paraRef.persistence, false);

@@ -26,7 +26,7 @@
 #include "logger.hpp"
 //#include "daprovider.hpp"
 #include "functionmanager.hpp"
-//#include "stmrequester.hpp"
+#include "stmrequester.hpp"
 #include "ucmmrequester.hpp"
 //#include "variantrequester.hpp"
 #include "vehicledatarequester.hpp"
@@ -79,7 +79,7 @@ public:
         FunctionManager::Ptr functionManager,
         DiagProvider::Ptr diagProvider,
         //DaProvider::Ptr daProvider,
-        //StmRequester::Ptr stmRequester,
+        StmRequester::Ptr stmRequester,
         UCMMRequester::Ptr ucmmRequester,
         //VariantRequester::Ptr variantRequester,
         VehicleDataRequester::Ptr vehicleDataRequester,
@@ -104,7 +104,7 @@ private:
     FunctionManager::Ptr m_functionManager{nullptr};
     DiagProvider::Ptr m_diagProvider{nullptr};
     //DaProvider::Ptr m_daProvider{nullptr};
-    //StmRequester::Ptr m_stmRequester{nullptr};
+    StmRequester::Ptr m_stmRequester{nullptr};
     UCMMRequester::Ptr m_ucmmRequester{nullptr};
     //VariantRequester::Ptr m_variantRequester{nullptr};
     VehicleDataRequester::Ptr m_vehicleDataRequester{nullptr};
