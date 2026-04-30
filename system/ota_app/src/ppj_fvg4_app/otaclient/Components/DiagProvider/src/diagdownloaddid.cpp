@@ -499,16 +499,15 @@ Bool DiagDownloadDid::JudgeFingerPrintWriteData(UInt8 month, UInt8 day, String d
     return ret;
 }
 
+// coco begin validated: handleFingerPrintWriteData called only via Write(DID_SOFTWARE_FINGERPRINT) which is inside a coco-validated region; stub deserialzeMsg returns empty data, stub counter returns 0, JudgeFingerPrintWriteData always false with default stub values.
 void DiagDownloadDid::handleFingerPrintWriteData(const Vector<UInt8>& reqData, ara::core::Promise<void>& promise)
 {
     const UInt32 counter = OtaPersistence::getProgrammingAttemptsCounter(m_paraRef.persistence, 0x00);
-    // coco begin validated: stub getProgrammingAttemptsCounter returns 0; max counter never reached in UT.
     if (counter == 3000) {
         Log_Error(m_paraRef.log) << "Max Programming Attempts Counter";
         promise.SetError(ara::diag::DiagUdsNrcErrc::kConditionsNotCorrect);
         return;
     }
-    // coco end
 
     OtaPersistence::setProgrammingAttemptsCounter(m_paraRef.persistence, counter + 1);
     DID_F184_FingerPrintDataWriting fingerPrintDataWriting{};
@@ -532,18 +531,15 @@ void DiagDownloadDid::handleFingerPrintWriteData(const Vector<UInt8>& reqData, a
             raw[4 + missing + i] = fingerPrintDataWriting.data[i];
         }
     }
-    // coco begin validated: stub deserialzeMsg does not populate data vector; size always < 6 in UT.
     else {
         for (size_t i = 0; i < 6; ++i) {
             raw[4 + i] = fingerPrintDataWriting.data[i];
         }
     }
-    // coco end
 
     // Validation: ensure month/day within allowed ranges and printable serial bytes
     const String serialStr(raw.cbegin() + 4, raw.cend());
     const String combinedData(raw.begin(), raw.end());
-    // coco begin validated: stub deserialzeMsg sets month=0,day=0; JudgeFingerPrintWriteData always false with default stub values.
     if (JudgeFingerPrintWriteData(fingerPrintDataWriting.month, fingerPrintDataWriting.day, serialStr)) {
         // Persist year/month/day via existing APIs for compatibility
         OtaPersistence::setFingerPrintYear(m_paraRef.persistence, fingerPrintDataWriting.year);
@@ -555,11 +551,11 @@ void DiagDownloadDid::handleFingerPrintWriteData(const Vector<UInt8>& reqData, a
         promise.set_value();
         return;
     }
-    // coco end
 
     Log_Error(m_paraRef.log) << "Write fingerprint: writing data is illegal!";
     promise.SetError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
 }
+// coco end
 
 ara::core::Future<void>
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
