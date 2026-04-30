@@ -435,7 +435,7 @@ variants:
       datastore_path: ".std_tools_config/sca/qac/qac_config_common.json,
                        .std_tools_config/sca/qac/qac_config_sdk_patched.json,
                        .std_tools_config/sca/qac/qac_config_cct_QNX_C.json,
-                       .std_tools_config/sca/qac/qac_config_ruleset_C.json"
+                       .std_tools_config/sca/qac/qac_config_ruleset_Cext.json"
       merge_base: origin/develop
       artifactory_baseline_url: https://artifactory-02.boschdevcloud.com/artifactory
       artifactory_baseline_folder: mpc4-generic-temp-local/cx-pipelines-swq-baselines/prj.mpu_qnx/sdk_patched_C/helix/baseline/
