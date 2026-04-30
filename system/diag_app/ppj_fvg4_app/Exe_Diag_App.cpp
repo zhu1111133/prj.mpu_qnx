@@ -598,8 +598,8 @@ int stm_ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_m
 // ProcessControllerSleepRequest:
 //   Polls the STM RX channel (ch6, MCU->MPU) for an incoming sleep request.
 //   On reception, requests the SM_CORE Controller to transition to shutdown via the
-//   Controller SMS proxy (write path, AUTOSAR standard: RequestState triggers 1000).
-//   This causes a graceful S_Startup -> S_Shutdown transition, allowing all Adaptive
+//   Controller SMS proxy (write path, AUTOSAR standard: RequestState triggers 1002).
+//   This causes a graceful S_Startup -> S_Off transition, allowing all Adaptive
 //   BSW applications to safely terminate. An ACK is then sent back to the MCU over
 //   the STM TX channel (ch7) indicating success or failure.
 void ProcessControllerSleepRequest()
@@ -632,17 +632,17 @@ void ProcessControllerSleepRequest()
         return;
     }
 
-    printf("[STM-IPC] Sleep request received from MCU. Requesting SM_CORE -> S_Shutdown and triggering system shutdown.\n");
+    printf("[STM-IPC] Sleep request received from MCU. Requesting SM_CORE -> S_Off and triggering system shutdown.\n");
 
     // Request state transition via Controller SMS proxy (write path, AUTOSAR standard).
-    // TriggerToOff() internally calls RequestState(CTRL_TRIG_STARTUP_TO_SHUTDOWN=1000).
+    // TriggerToOff() internally calls RequestState(CTRL_TRIG_STARTUP_TO_OFF=1002).
     const std::string off_result = SMManager::ControllerInstance().TriggerToOff();
 
     // Map result string to typed enum for a definitive success check
     const ControllerSmState result_state = ParseControllerSmState(off_result);
     const bool set_off_ok =
         (result_state == ControllerSmState::kShutdown) ||
-        (result_state == ControllerSmState::kOff);
+        (result_state == ControllerSmState::KShutdownVrte);
 
     // Send ACK to MCU **FIRST** over STM TX channel (ch7: MPU -> MCU) before shutdown.
     // Single-byte response per stm_apuSoc0States_ten protocol:
@@ -678,8 +678,8 @@ void ProcessControllerSleepRequest()
 // Both paths exercise the identical code that ProcessControllerSleepRequest()
 // uses when a real MCU sleep-request byte arrives on the STM IPC RX channel:
 //   1. SMManager::ControllerInstance().TriggerToOff()
-//      -> RequestState(CTRL_TRIG_STARTUP_TO_SHUTDOWN=1000)
-//      -> SM_CORE: S_Startup -> S_Shutdown
+//      -> RequestState(CTRL_TRIG_STARTUP_TO_OFF=1002)
+//      -> SM_CORE: S_Startup -> S_Off
 //   2. ACK byte sent back over the STM TX channel (ch7, MPU->MCU).
 // ============================================================
 #if SHUTDOWN_SIM
@@ -691,14 +691,14 @@ static void SimulateControllerSleepRequest()
         return;
     }
 
-    printf("[SIM-SHUTDOWN] Injecting synthetic MCU sleep request -> SM_CORE S_Shutdown...\n");
+    printf("[SIM-SHUTDOWN] Injecting synthetic MCU sleep request -> SM_CORE S_ShutdownVrte...\n");
 
-    // Request S_Startup -> S_Shutdown via Controller SMS proxy (same as real path).
+    // Request S_Startup -> S_Off via Controller SMS proxy (same as real path).
     const std::string off_result = SMManager::ControllerInstance().TriggerToOff();
     const ControllerSmState result_state   = ParseControllerSmState(off_result);
     const bool              set_off_ok     =
         (result_state == ControllerSmState::kShutdown) ||
-        (result_state == ControllerSmState::kOff);
+        (result_state == ControllerSmState::KShutdownVrte);
 
     // Send simulated ACK over STM TX channel (ch7: MPU -> MCU).
     const std::vector<uint8_t> ack_msg{
@@ -715,7 +715,7 @@ static void SimulateControllerSleepRequest()
     }
     else
     {
-        printf("[SIM-SHUTDOWN] WARNING: Transition to S_Shutdown failed (result='%s').\n",
+        printf("[SIM-SHUTDOWN] WARNING: Transition to S_Off failed (result='%s').\n",
                off_result.c_str());
     }
 }

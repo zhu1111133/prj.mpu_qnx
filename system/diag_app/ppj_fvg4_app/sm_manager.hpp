@@ -25,17 +25,20 @@ namespace SMConfig {
     // SM_CORE (Controller) trigger IDs from MachineManifest ARXML (Functionality_Type: Controller)
     // Trigger 1000: S_Startup -> S_Shutdown  (graceful shutdown)
     // Trigger 1001: S_Startup -> S_Restart   (system restart)
+    // Trigger 1002: S_Startup -> S_ShutdownVrte (graceful Vrte termination)
     constexpr uint32_t CTRL_TRIG_STARTUP_TO_SHUTDOWN = 1000U;
     constexpr uint32_t CTRL_TRIG_STARTUP_TO_RESTART  = 1001U;
+    constexpr uint32_t CTRL_TRIG_STARTUP_TO_OFF      = 1002U;
 
     // SM_CORE Controller state name strings as defined in MachineManifest ARXML.
     // Reading these states uses TriggerOut_Controller_StateMachine proxy (Notifier field).
-    static constexpr const char* CTRL_STATE_STARTUP   = "S_Startup";     // Controller active/running
-    static constexpr const char* CTRL_STATE_SHUTDOWN  = "S_Shutdown";    // Graceful shutdown
-    static constexpr const char* CTRL_STATE_OFF       = "S_Off";         // Powered off
-    static constexpr const char* CTRL_STATE_RESTART   = "S_Restart";     // Restart in progress
-    static constexpr const char* CTRL_STATE_RECOVERY  = "S_RecoveryMode"; // Error recovery
-    static constexpr const char* CTRL_STATE_VERIFY    = "S_Verify";      // OTA verify
+    static constexpr const char* CTRL_STATE_STARTUP         = "S_Startup";     // Controller active/running
+    static constexpr const char* CTRL_STATE_SHUTDOWN        = "S_Shutdown";    // Graceful shutdown
+    static constexpr const char* CTRL_STATE_OFF             = "S_Off";         // Powered off
+    static constexpr const char* CTRL_STATE_RESTART         = "S_Restart";     // Restart in progress
+    static constexpr const char* CTRL_STATE_RECOVERY        = "S_RecoveryMode";// Error recovery
+    static constexpr const char* CTRL_STATE_VERIFY          = "S_Verify";      // OTA verify
+    static constexpr const char* CTRL_STATE_SHUTDOWN_VRTE   = "S_ShutdownVrte";// Graceful Vrte Shutdown 
 
     // Agent02 / InstanceSpecifier paths (for SMS read/write and TriggerOut)
     static constexpr const char* SMS_ID = "Exe_Diag_App/Exe_Diag_App_RootSwComponent/SwComponentPrototype_SMM/RP_SMS_Agent_02";
@@ -54,25 +57,27 @@ namespace SMConfig {
 // State names are sourced from MachineManifest ARXML (Functionality_Type: Controller).
 // ---------------------------------------------------------------------------
 enum class ControllerSmState : uint8_t {
-    kUnknown  = 0U, // State not yet known (before first TriggerOut notification)
-    kStartup  = 1U, // S_Startup: Controller is active and system is running
-    kShutdown = 2U, // S_Shutdown: Graceful shutdown in progress
-    kOff      = 3U, // S_Off: Powered off
-    kRestart  = 4U, // S_Restart: System restart in progress
-    kRecovery = 5U, // S_RecoveryMode: Error recovery active
-    kVerify   = 6U, // S_Verify: OTA verification phase
+    kUnknown        = 0U, // State not yet known (before first TriggerOut notification)
+    kStartup        = 1U, // S_Startup: Controller is active and system is running
+    kShutdown       = 2U, // S_Shutdown: Graceful shutdown in progress
+    kOff            = 3U, // S_Off: Powered off
+    kRestart        = 4U, // S_Restart: System restart in progress
+    kRecovery       = 5U, // S_RecoveryMode: Error recovery active
+    kVerify         = 6U, // S_Verify: OTA verification phase
+    KShutdownVrte   = 7U, // S_ShutdownVrte: Graceful VRTE Termination in progress
 };
 
 // Parse a TriggerOut state-result string into the typed ControllerSmState enum.
 // Called after GetCurrentState() which reads via TriggerOut proxy (read path).
 inline ControllerSmState ParseControllerSmState(const std::string& state_str)
 {
-    if (state_str.find(SMConfig::CTRL_STATE_STARTUP)  != std::string::npos) { return ControllerSmState::kStartup;  }
-    if (state_str.find(SMConfig::CTRL_STATE_SHUTDOWN) != std::string::npos) { return ControllerSmState::kShutdown; }
-    if (state_str.find(SMConfig::CTRL_STATE_OFF)      != std::string::npos) { return ControllerSmState::kOff;      }
-    if (state_str.find(SMConfig::CTRL_STATE_RESTART)  != std::string::npos) { return ControllerSmState::kRestart;  }
-    if (state_str.find(SMConfig::CTRL_STATE_RECOVERY) != std::string::npos) { return ControllerSmState::kRecovery; }
-    if (state_str.find(SMConfig::CTRL_STATE_VERIFY)   != std::string::npos) { return ControllerSmState::kVerify;   }
+    if (state_str.find(SMConfig::CTRL_STATE_STARTUP)        != std::string::npos) { return ControllerSmState::kStartup;         }
+    if (state_str.find(SMConfig::CTRL_STATE_SHUTDOWN)       != std::string::npos) { return ControllerSmState::kShutdown;        }
+    if (state_str.find(SMConfig::CTRL_STATE_OFF)            != std::string::npos) { return ControllerSmState::kOff;             }
+    if (state_str.find(SMConfig::CTRL_STATE_RESTART)        != std::string::npos) { return ControllerSmState::kRestart;         }
+    if (state_str.find(SMConfig::CTRL_STATE_RECOVERY)       != std::string::npos) { return ControllerSmState::kRecovery;        }
+    if (state_str.find(SMConfig::CTRL_STATE_VERIFY)         != std::string::npos) { return ControllerSmState::kVerify;          }
+    if (state_str.find(SMConfig::CTRL_STATE_SHUTDOWN_VRTE)  != std::string::npos) { return ControllerSmState::KShutdownVrte;    }
     return ControllerSmState::kUnknown;
 }
 
@@ -195,29 +200,29 @@ public:
 
     // Request SM_CORE Controller to transition to shutdown via Controller proxy (write path).
     // AUTOSAR standard: RequestState is sent via StateMachineService (SMS) proxy.
-    // Trigger 1000 initiates S_Startup -> S_Shutdown per MachineManifest ARXML.
+    // Trigger 1002 initiates S_Startup -> S_ShutdownVrte per MachineManifest ARXML.
     std::string TriggerToOff() {
         const std::lock_guard<std::mutex> lock(m_mutex);
 
         if (!m_initialized.load() || !m_proxy) {
-            printf("[SM-MGR] ERROR: TriggerToOff called but SM not initialized.\n");
+            printf("[SM-MGR] ERROR: TriggerToShutdownVrte called but SM not initialized.\n");
             return "ERR_NOT_READY";
         }
 
-        printf("[SM-MGR] TriggerToOff: Sending Controller SMS RequestState(trigger=%u, S_Startup->S_Shutdown)\n",
-               SMConfig::CTRL_TRIG_STARTUP_TO_SHUTDOWN);
+        printf("[SM-MGR] TriggerToShutdownVrte: Sending Controller SMS RequestState(trigger=%u, S_Startup->S_ShutdownVrte)\n",
+               SMConfig::CTRL_TRIG_STARTUP_TO_OFF);
 
         // Send RequestState via SMS (Controller) proxy - this is the write path per AUTOSAR standard.
         const bool success = m_proxy->setState(
-            SMConfig::CTRL_TRIG_STARTUP_TO_SHUTDOWN,
+            SMConfig::CTRL_TRIG_STARTUP_TO_OFF,
             std::chrono::seconds(5));
 
         if (!success) {
-            printf("[SM-MGR] ERROR: TriggerToOff - RequestState returned false.\n");
+            printf("[SM-MGR] ERROR: TriggerToShutdownVrte - RequestState returned false.\n");
             return "ERR_TRANSITION_FAILED";
         }
 
-        printf("[SM-MGR] TriggerToOff: RequestState succeeded, waiting for state transition...\n");
+        printf("[SM-MGR] TriggerToShutdownVrte: RequestState succeeded, waiting for state transition...\n");
         std::this_thread::sleep_for(std::chrono::milliseconds(300));
 
         // Read back result via TriggerOut Controller proxy - this is the read path per AUTOSAR standard.
@@ -230,7 +235,7 @@ public:
             return currentState;
         }
 
-        printf("[SM-MGR] ERROR: TriggerToOff - Failed to read state after transition.\n");
+        printf("[SM-MGR] ERROR: TriggerToShutdownVrte - Failed to read state after transition.\n");
         return "ERR_READ_STATE_FAILED";
     }
 
