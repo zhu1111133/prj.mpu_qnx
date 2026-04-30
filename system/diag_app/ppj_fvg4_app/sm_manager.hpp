@@ -132,7 +132,7 @@ public:
     }
     catch (const std::exception& e)
     {
-        (void)e;
+        static_cast<void>(e);
         m_initialized.store(false);
         m_proxy.reset();
     }
@@ -194,7 +194,7 @@ public:
             const std::lock_guard<std::mutex> lock(m_mutex);
             if (m_proxy)
             {
-                (void)m_proxy->SetStateChangeCallback(callback);
+                static_cast<void>(m_proxy->SetStateChangeCallback(callback));
 
                 // The first TriggerOut notification may be emitted before callback
                 // registration during startup. Replay one current-state snapshot so
@@ -203,13 +203,13 @@ public:
                 bool in_transition_snapshot{false};
                 if (m_proxy->getState(state_snapshot, in_transition_snapshot))
                 {
-                    (void)callback(state_snapshot, in_transition_snapshot);
+                    static_cast<void>(callback(state_snapshot, in_transition_snapshot));
                 }
             }
         }
         catch (const std::exception& e)
         {
-            (void)e;
+            static_cast<void>(e);
         }
         catch (...)
         {
@@ -321,7 +321,7 @@ public:
 
 private:
     void PollState(long elapsed) { //PRQA S 2427 #fundamental type unavoidable
-        (void)elapsed;   // suppress unused parameter warning
+        static_cast<void>(elapsed);   // suppress unused parameter warning
         std::string stateStr;
         bool inTransition = false;
         if (m_proxy.getState(stateStr, inTransition)) {
