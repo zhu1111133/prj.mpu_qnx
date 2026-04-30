@@ -154,14 +154,14 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     file(GLOB_RECURSE PKG_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/ota_app/pkg_manager/*.arxml")
     file(GLOB_RECURSE VPKG_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/ota_app/vpkg_manager/*.arxml")
     file(GLOB_RECURSE STM_APP "${EXECUTION_TARGET_PREFIX}/executable/stm_app/*.arxml")
-    file(GLOB_RECURSE PERSISTENCY_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/persistency_manager/arxml/*.arxml")
+    # file(GLOB_RECURSE PERSISTENCY_MANAGER "${EXECUTION_TARGET_PREFIX}/executable/persistency_manager/arxml/*.arxml")
 
     # ---------------------------------------------------------------------------------------
     # Final ARXML set
     # ---------------------------------------------------------------------------------------
     set (APPS_ARXML 
         ${DIAG_BASE} ${M_BASE} ${EXM_BASE}
-        ${DIAG_APP} ${ARACOM_GW} ${OTA_CLIENT} ${PKG_MANAGER} ${VPKG_MANAGER} ${PERSISTENCY_MANAGER} ${STM_APP}
+        ${DIAG_APP} ${ARACOM_GW} ${OTA_CLIENT} ${PKG_MANAGER} ${VPKG_MANAGER} ${STM_APP}
         )
 
 
@@ -354,11 +354,11 @@ IF(EXISTS "${VRTE_SDK_ROOT}/share")
     # ================================
     # persistency_manager
     # ================================
-    install(FILES
-       ${FLATCFG_DIR}/str_proc_exe_persistency_manager__prp_class1_SWCL_flatcfg.bin
-       DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/persistency_manager/etc/ecu-cfg"
-       OPTIONAL
-    )
+    # install(FILES
+    #    ${FLATCFG_DIR}/str_proc_exe_persistency_manager__prp_class1_SWCL_flatcfg.bin
+    #    DESTINATION "${CMAKE_INSTALL_PREFIX}/opt/app/persistency_manager/etc/ecu-cfg"
+    #    OPTIONAL
+    # )
     # ================================
     # NM
     # ================================
