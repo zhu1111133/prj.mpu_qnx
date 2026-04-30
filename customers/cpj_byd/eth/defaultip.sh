@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/ksh
 
 #---for  cpj_byd proj---
 

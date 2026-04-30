@@ -1,0 +1,6 @@
+Package: PKG_NAME
+Version: PKG_VERSION
+Depends: PKG_DEPEND
+Architecture: PKG_ARCH
+Maintainer: nat2hc@bosch.com
+Description: Contains ETH config. It is used to manager and run ETH config
