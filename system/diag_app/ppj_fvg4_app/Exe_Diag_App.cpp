@@ -57,6 +57,7 @@ namespace {
 void RewriteOtaFile(void)
 {  
     const sm::SystemCallResult ret = system("echo 5C91 > /ota/ota_mode_signature.txt");
+    g_programming_session = true;
     if (ret != 0)
     {
         /* Handle error */
@@ -416,6 +417,7 @@ void onServiceAvailable(
 
     // Trigger Programming Session
     m_sessionControlProxy->SetProgrammingSession(m_clientAddress);
+    g_programming_session = false;
 
     m_triggered = true;
     m_cv.notify_one();
@@ -467,9 +469,8 @@ void EnsureProgrammingSessionDuringOta()
     else
     {
         const std::uint8_t session = g_lastSession.load(std::memory_order_acquire);
-        if (session != kProgrammingSession)
+        if ( (session != kProgrammingSession) && (g_programming_session == true) )
         {
-            g_programming_session = true;
             waitForServiceAndTrigger(0x0E80);
         }
     }
