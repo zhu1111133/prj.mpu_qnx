@@ -455,7 +455,7 @@ void waitForServiceAndTrigger(uint16_t clientAddress)
     // Wait until programming session triggered
     {
         std::unique_lock<std::mutex> lock(m_mutex);
-        m_cv.wait(lock, [] { return m_triggered; });
+        m_cv.wait(lock, []() -> bool { return m_triggered; });
     }
 
     ara::diag::internal::proxy::SessionControlProxy::StopFindService(
