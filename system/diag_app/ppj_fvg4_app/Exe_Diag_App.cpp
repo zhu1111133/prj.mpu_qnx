@@ -4,6 +4,7 @@
 #include <csignal>
 #include <thread>
 #include <atomic>
+#include <array>
 #include <utility>
 #include <iostream>
 #include "diag_app_read.h"
@@ -26,20 +27,18 @@
 
 // Add for STM state request
 #include "sm_manager.hpp"
-
-bool g_reset_flag = false;
-bool g_programming_session = false;
-#include <ara/diag/conversation.h>  
+#include <ara/diag/conversation.h>
 #include <ara/diag/internal/sessioncontrol_proxy.h>
-#include <ara/exec/execution_client.h>
 //PRQA S 3160,3160,5228,2701,3840,2427,2314,5024,3080,4117,3718,5031,5368,4038,4126,2839,5223,5017,5029 EOF
 
+bool g_reset_flag{false};
 
 
 // ...existing code...
 
 namespace
 {
+bool g_programming_session{false};
 constexpr std::uint8_t kProgrammingSession{0x02U};
 std::atomic_bool g_enteredProgrammingSession{false};
 std::atomic_uint8_t g_lastSession{0U};
@@ -171,19 +170,19 @@ void EnableOTA(void)
 bool IsOtaUpdateRequested(void)
 {
     bool flag = false;
-    char buf[32];
+    std::array<char, 32U> buf{};
 
     FILE* fp = fopen("/ota/ota_mode_signature.txt", "r");
     if (fp != nullptr)
     {
-        if (fgets(buf, sizeof(buf), fp) != nullptr)
+        if (fgets(buf.data(), static_cast<int>(buf.size()), fp) != nullptr)
         {
             /* remove newline if present */
             //PRQA S 5029, 5223, 2839, 2956 ++
-            buf[strcspn(buf, "\r\n")] = '\0';
+            buf[strcspn(buf.data(), "\r\n")] = '\0';
             //PRQA S 5029, 5223, 2839, 2956 --
 
-            if (strcmp(buf, "FDE8") == 0)
+            if (strcmp(buf.data(), "FDE8") == 0)
             {
                 flag = true;
             }
@@ -199,19 +198,19 @@ bool IsOtaUpdateRequested(void)
 bool IsOtaprocessisrunning(void)
 {
     bool flag = false;
-    char buf[32];
+    std::array<char, 32U> buf{};
 
     FILE* fp = fopen("/ota/ota_mode_signature.txt", "r");
     if (fp != nullptr)
     {
-        if (fgets(buf, sizeof(buf), fp) != nullptr)
+        if (fgets(buf.data(), static_cast<int>(buf.size()), fp) != nullptr)
         {
             /* remove newline if present */
             //PRQA S 5029, 5223, 2839, 2956 ++
-            buf[strcspn(buf, "\r\n")] = '\0';
+            buf[strcspn(buf.data(), "\r\n")] = '\0';
             //PRQA S 5029, 5223, 2839, 2956 --
 
-            if (strcmp(buf, "5C91") == 0)
+            if (strcmp(buf.data(), "5C91") == 0)
             {
                 flag = true;
             }
