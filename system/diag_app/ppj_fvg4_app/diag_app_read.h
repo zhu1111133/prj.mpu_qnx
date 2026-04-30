@@ -4,7 +4,6 @@
 extern bool g_reset_flag;
 
 #include <diagapp/dataidentifier_myport.h>
-#include <ara/diag/internal/sessioncontrol_proxy.h>
 
 namespace diagapp {
 
