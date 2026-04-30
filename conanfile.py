@@ -97,7 +97,7 @@ class Mpc4MpuConanfile(ConanFile):
                     variant_file = f"{base_dir}/mcubin/{customer}/mcu_bin_dv_versions.json"
 
                 # ✅ Series build → use series variant file (if any)
-                elif series and project_variant:
+                elif series or project_variant:
                     variant_file = f"{base_dir}/mcubin/{customer}/mcu_bin_{project_variant}_versions.json"
 
                 # ✅ Fallback → generic
@@ -107,6 +107,7 @@ class Mpc4MpuConanfile(ConanFile):
 
 
                 mcu_bin_versions_path = variant_file if (variant_file and os.path.isfile(variant_file)) else generic
+                print(f"Using MCU bin versions file at: {mcu_bin_versions_path}")
 
                 if not os.path.isfile(mcu_bin_versions_path):
                     tried = [p for p in [variant_file, generic] if p]

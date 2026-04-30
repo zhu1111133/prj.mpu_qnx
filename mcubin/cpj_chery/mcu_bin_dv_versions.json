@@ -1,8 +1,8 @@
 {
   "conan_user": "mpc4_mcu",
-  "conan_channel": "stable",
+  "conan_channel": "test",
   "versions": {
-    "cpj_chery_dv_app_2bb_b2": "20260429+78110+fe5dfe3f",
-    "ppj_fvg4_sbl": "20260429+78110+fe5dfe3f"
+    "cpj_chery_dv_app_2bb_b2": "20260429+78158+996eb259",
+    "ppj_fvg4_sbl": "20260429+78158+996eb259"
   }
 }

@@ -18,17 +18,17 @@ SERIES="$(sanitize "${SERIES:-}")"
 DV_VARIANT="$(printf '%s' "$DV_VARIANT" | tr '[:upper:]' '[:lower:]')"
 SERIES="$(printf '%s' "$SERIES" | tr '[:upper:]' '[:lower:]')"
 
-APP_1B_MCU_BIN_PATH="$(sanitize "$APP_1B_MCU_BIN_PATH:-")"
-APP_2B_MCU_BIN_PATH="$(sanitize "$APP_2B_MCU_BIN_PATH:-")"
-APP_1BB_B2_MCU_BIN_PATH="$(sanitize "$APP_1BB_B2_MCU_BIN_PATH:-")"
-APP_2BB_B2_MCU_BIN_PATH="$(sanitize "$APP_2BB_B2_MCU_BIN_PATH:-")"
-APP_2BB_B1_SVC_MCU_BIN_PATH="$(sanitize "$APP_2BB_B1_SVC_MCU_BIN_PATH:-")"
-APP_2BB_B2_SVC_MCU_BIN_PATH="$(sanitize "$APP_2BB_B2_SVC_MCU_BIN_PATH:-")"
-DV_APP_1BB_B2_MCU_BIN_PATH="$(sanitize "$DV_APP_1BB_B2_MCU_BIN_PATH:-")"
-DV_APP_2BB_B2_MCU_BIN_PATH="$(sanitize "$DV_APP_2BB_B2_MCU_BIN_PATH:-")"
-SERIES_1BB_B2_MCU_BIN_PATH="$(sanitize "$SERIES_1BB_B2_MCU_BIN_PATH:-")"
-SERIES_2BB_B2_MCU_BIN_PATH="$(sanitize "$SERIES_2BB_B2_MCU_BIN_PATH:-")"
-SBL_MCU_BIN_PATH="$(sanitize "$SBL_MCU_BIN_PATH:-")"
+APP_1B_MCU_BIN_PATH="$(sanitize "${APP_1B_MCU_BIN_PATH:-}")"
+APP_2B_MCU_BIN_PATH="$(sanitize "${APP_2B_MCU_BIN_PATH:-}")"
+APP_1BB_B2_MCU_BIN_PATH="$(sanitize "${APP_1BB_B2_MCU_BIN_PATH:-}")"
+APP_2BB_B2_MCU_BIN_PATH="$(sanitize "${APP_2BB_B2_MCU_BIN_PATH:-}")"
+APP_2BB_B1_SVC_MCU_BIN_PATH="$(sanitize "${APP_2BB_B1_SVC_MCU_BIN_PATH:-}")"
+APP_2BB_B2_SVC_MCU_BIN_PATH="$(sanitize "${APP_2BB_B2_SVC_MCU_BIN_PATH:-}")"
+DV_APP_1BB_B2_MCU_BIN_PATH="$(sanitize "${DV_APP_1BB_B2_MCU_BIN_PATH:-}")"
+DV_APP_2BB_B2_MCU_BIN_PATH="$(sanitize "${DV_APP_2BB_B2_MCU_BIN_PATH:-}")"
+SERIES_1BB_B2_MCU_BIN_PATH="$(sanitize "${SERIES_1BB_B2_MCU_BIN_PATH:-}")"
+SERIES_2BB_B2_MCU_BIN_PATH="$(sanitize "${SERIES_2BB_B2_MCU_BIN_PATH:-}")"
+SBL_MCU_BIN_PATH="$(sanitize "${SBL_MCU_BIN_PATH:-}")"
 
 dbg "SANITIZED FLAGS → DV_VARIANT='${DV_VARIANT}', SERIES='${SERIES}'"
 
@@ -134,25 +134,25 @@ copy_rpu_bin () {
         dbg "DV_VARIANT=true → overriding 1B/2B source with DV 1BB/2BB"
 
         if [[ -n "${DV_APP_1BB_B2_MCU_BIN_PATH:-}" ]]; then
-            SOURCE_RPU_APP_BIN_1B="${DV_APP_1BB_B2_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
-            SOURCE_RPU_APP_BIN_1BB2="$SOURCE_RPU_APP_BIN_1B"
-            dbg "DV 1BB_B2 overrides → SOURCE_RPU_APP_BIN_1B=$SOURCE_RPU_APP_BIN_1B"
+            SOURCE_RPU_APP_BIN_1BB2="${DV_APP_1BB_B2_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+            #SOURCE_RPU_APP_BIN_1BB2="$SOURCE_RPU_APP_BIN_1B"
+            dbg "DV 1BB_B2 overrides → SOURCE_RPU_APP_BIN_1BB2=$SOURCE_RPU_APP_BIN_1BB2"
         else
             dbg "DV_APP_1BB_B2_MCU_BIN_PATH not set"
         fi
 
         if [[ -n "${DV_APP_2BB_B2_MCU_BIN_PATH:-}" ]]; then
-            SOURCE_RPU_APP_BIN_2B="${DV_APP_2BB_B2_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
-            SOURCE_RPU_APP_BIN_2BB2="$SOURCE_RPU_APP_BIN_2B"
-            dbg "DV 2BB_B2 overrides → SOURCE_RPU_APP_BIN_2B=$SOURCE_RPU_APP_BIN_2B"
+            SOURCE_RPU_APP_BIN_2BB2="${DV_APP_2BB_B2_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+            #SOURCE_RPU_APP_BIN_2BB2="$SOURCE_RPU_APP_BIN_2B"
+            dbg "DV 2BB_B2 overrides → SOURCE_RPU_APP_BIN_2BB2=$SOURCE_RPU_APP_BIN_2BB2"
         else
             dbg "DV_APP_2BB_B2_MCU_BIN_PATH not set"
         fi
 
         if [[ -n "${DV_APP_1BB_C0_MCU_BIN_PATH:-}" ]]; then
-            SOURCE_RPU_APP_BIN_2B="${DV_APP_1BB_C0_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
-            SOURCE_RPU_APP_BIN_2BB2="$SOURCE_RPU_APP_BIN_2B"
-            dbg "DV 1BB_C0 overrides → SOURCE_RPU_APP_BIN_2B=$SOURCE_RPU_APP_BIN_2B"
+            SOURCE_RPU_APP_BIN_1BC0="${DV_APP_1BB_C0_MCU_BIN_PATH}/rpu_mpc4_ghsarm_app.bin"
+            #SOURCE_RPU_APP_BIN_2BB2="$SOURCE_RPU_APP_BIN_2B"
+            dbg "DV 1BB_C0 overrides → SOURCE_RPU_APP_BIN_1BC0=$SOURCE_RPU_APP_BIN_1BC0"
         else
             dbg "DV_APP_1BB_C0_MCU_BIN_PATH not set"
         fi
@@ -187,6 +187,7 @@ copy_rpu_bin () {
     TARGET_RPU_APP_BIN_2B=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_2B_B0_V1.0.bin
     TARGET_RPU_APP_BIN_1BB2=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_1BB_B2_V1.0.bin
     TARGET_RPU_APP_BIN_2BB2=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_2BB_B2_V1.0.bin
+    TARGET_RPU_APP_BIN_1BC0=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_1BB_C0_V1.0.bin
     TARGET_RPU_APP_BIN_2B_B_B1_SVC=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_2B_B1_SVC_V1.0.bin
     TARGET_RPU_APP_BIN_2B_B_B2_SVC=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6B_MCU_MPC4_2BB_B2_SVC_V1.0.bin    
     TARGET_RPU_APP_RECOVERY_BIN=${PF_SDK_ROOT}/hbbin/mcubin/mcu_product_${BUILD_TYPE}/J6E_Midtrim_A_recovery.bin
@@ -212,15 +213,24 @@ copy_rpu_bin () {
     # Select the MCU binary corresponding to the project hardware.
     if [ "$CUSTOMER" = "ppj_fvg4" ]; then
         copy_bin ${SOURCE_RPU_APP_BIN_1BB2} ${TARGET_RPU_APP_BIN_1BB2}
+        echo "SOURCE_RPU_APP_BIN_1BB2 is :${SOURCE_RPU_APP_BIN_1BB2}"
         copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2}
+        echo "SOURCE_RPU_APP_BIN_2BB2 is :${SOURCE_RPU_APP_BIN_2BB2}"
         copy_bin ${SOURCE_RPU_APP_BIN_2B_B_B1_SVC} ${TARGET_RPU_APP_BIN_2B_B_B1_SVC}
+        echo "SOURCE_RPU_APP_BIN_2B_B_B1_SVC is :${SOURCE_RPU_APP_BIN_2B_B_B1_SVC}"
         copy_bin ${SOURCE_RPU_APP_BIN_2B_B_B2_SVC} ${TARGET_RPU_APP_BIN_2B_B_B2_SVC}
+        echo "SOURCE_RPU_APP_BIN_2B_B_B2_SVC is :${SOURCE_RPU_APP_BIN_2B_B_B2_SVC}"
+        copy_bin ${SOURCE_RPU_APP_BIN_1BC0} ${TARGET_RPU_APP_BIN_1BC0}
+        echo "SOURCE_RPU_APP_BIN_1BC0 is :${SOURCE_RPU_APP_BIN_1BC0}"
     elif [ "${CUSTOMER}_${project_variant}" = "cpj_nissan_l42p" ]; then
         copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2}
         copy_bin ${SOURCE_RPU_APP_BIN_2B_B_B2_SVC} ${TARGET_RPU_APP_BIN_2B_B_B2_SVC}
     elif [ "${CUSTOMER}_${project_variant}" = "cpj_nissan_pk2c" ]; then
         copy_bin ${SOURCE_RPU_APP_BIN_1BB2} ${TARGET_RPU_APP_BIN_1BB2}
     elif [ "${CUSTOMER}_${project_variant}" = "cpj_chery_pf" ]; then
+        copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2}
+        copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2_CHERY}
+    elif [ "${CUSTOMER}" = "cpj_chery" ]; then
         copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2}
         copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2_CHERY}
     elif [ "${CUSTOMER}_${project_variant}" = "cpj_chery_e0va" ]; then
@@ -253,6 +263,12 @@ copy_bin() {
     # Skip if source is empty (package not provided)
     if [ -z "$source" ]; then
         echo "[INFO] Skipping copy: source not defined"
+        return 0
+    fi
+
+    # Skip if target is empty
+    if [ -z "$target" ]; then
+        echo "[INFO] Skipping copy: target not defined"
         return 0
     fi
 
