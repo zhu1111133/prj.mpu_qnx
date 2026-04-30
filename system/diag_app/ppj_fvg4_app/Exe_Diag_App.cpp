@@ -218,13 +218,13 @@ constexpr std::int32_t kHrPollTimeoutMs{200};
 //   sleep request = stm_apuSoc0ShutdownOngoing_e (7)
 //   running notif = stm_apuSoc0OnRunning_e (2)
 constexpr std::uint8_t kStmSleepShutdownRequestByte{
-    static_cast<std::uint8_t>(stm_apuSoc0States_ten::stm_apuSoc0ShutdownOngoing_e)};
+    static_cast<std::uint8_t>(stm::stm_apuSoc0States_ten::stm_apuSoc0ShutdownOngoing_e)};
 constexpr std::uint8_t kStmRunningNotificationByte{
-    static_cast<std::uint8_t>(stm_apuSoc0States_ten::stm_apuSoc0OnRunning_e)};
+    static_cast<std::uint8_t>(stm::stm_apuSoc0States_ten::stm_apuSoc0OnRunning_e)};
 constexpr std::uint8_t kStmShutdownOngoingByte{
-    static_cast<std::uint8_t>(stm_apuSoc0States_ten::stm_apuSoc0ShutdownOngoing_e)};
+    static_cast<std::uint8_t>(stm::stm_apuSoc0States_ten::stm_apuSoc0ShutdownOngoing_e)};
 constexpr std::uint8_t kStmInvalidStateByte{
-    static_cast<std::uint8_t>(stm_apuSoc0States_ten::stm_apuSoc0InvalidState_e)};
+    static_cast<std::uint8_t>(stm::stm_apuSoc0States_ten::stm_apuSoc0InvalidState_e)};
 // Diagnostic IPC channel config keys (existing channels 2/3)
 constexpr const char* kIpcDiagRxCfgName{"cpu2mcu_ins4ch2"};
 constexpr const char* kIpcDiagTxCfgName{"cpu2mcu_ins4ch3"};
@@ -462,6 +462,9 @@ bool initialize_ipc()
     return is_ok; 
 }
 
+} // namespace diagapp
+
+namespace stm {
 
 // initialize_stm_ipc:
 //   Opens and configures the two HR IPC channels dedicated to Controller state
@@ -482,7 +485,7 @@ bool initialize_stm_ipc()
         ret = hb_ipcfhal_getchan_byjson(kIpcStmRxCfgName, &ipcf_stm_ch, json_path);
         if (ret < 0)
         {
-            printf("[ERROR] STM RX channel getchan failed!\n");
+            std::cerr << "[ERROR] STM RX channel getchan failed!" << std::endl;
             is_ok = false;
         }
 
@@ -491,7 +494,7 @@ bool initialize_stm_ipc()
             ret = hb_ipcfhal_init(&ipcf_stm_ch);
             if (ret < 0)
             {
-                printf("[ERROR] STM RX channel init failed!\n");
+                std::cerr << "[ERROR] STM RX channel init failed!" << std::endl;
                 is_ok = false;
             }
         }
@@ -501,7 +504,7 @@ bool initialize_stm_ipc()
             ret = hb_ipcfhal_config(&ipcf_stm_ch);
             if (ret < 0)
             {
-                printf("[ERROR] STM RX channel config failed!\n");
+                std::cerr << "[ERROR] STM RX channel config failed!" << std::endl;
                 is_ok = false;
             }
         }
@@ -518,7 +521,7 @@ bool initialize_stm_ipc()
         ret = hb_ipcfhal_getchan_byjson(kIpcStmTxCfgName, &ipcf_stm_ch_tx, json_path);
         if (ret < 0)
         {
-            printf("[ERROR] STM TX channel getchan failed!\n");
+            std::cerr << "[ERROR] STM TX channel getchan failed!" << std::endl;
             is_ok = false;
         }
 
@@ -527,7 +530,7 @@ bool initialize_stm_ipc()
             ret = hb_ipcfhal_init(&ipcf_stm_ch_tx);
             if (ret < 0)
             {
-                printf("[ERROR] STM TX channel init failed!\n");
+                std::cerr << "[ERROR] STM TX channel init failed!" << std::endl;
                 is_ok = false;
             }
         }
@@ -537,7 +540,7 @@ bool initialize_stm_ipc()
             ret = hb_ipcfhal_config(&ipcf_stm_ch_tx);
             if (ret < 0)
             {
-                printf("[ERROR] STM TX channel config failed!\n");
+                std::cerr << "[ERROR] STM TX channel config failed!" << std::endl;
                 is_ok = false;
             }
         }
@@ -550,7 +553,7 @@ bool initialize_stm_ipc()
 
     if (is_ok)
     {
-        printf("[INFO] STM IPC channels initialized successfully.\n");
+        std::cout << "[INFO] STM IPC channels initialized successfully." << std::endl;
     }
 
     return is_ok;
@@ -559,27 +562,27 @@ bool initialize_stm_ipc()
 // stm_ipc_send_msg: Transmits a message to MCU via STM TX channel (ch7, MPU->MCU).
 // AUTOSAR SMS proxy (Controller) triggers the state request; this function sends the
 // accompanying notification/ACK byte over the raw HR IPC path.
-int stm_ipc_send_msg(const std::vector<uint8_t>& transmit_msg)
+IpcResult stm_ipc_send_msg(const std::vector<uint8_t>& transmit_msg)
 {
     const int send_ret = ipcfhal_send(&ipcf_stm_ch_tx,
                                       transmit_msg.data(),
                                       static_cast<int>(transmit_msg.size()));
     if (send_ret < 0)
     {
-        printf("STM IPC: send to MCU failed!\n");
-        return -1;
+        std::cerr << "STM IPC: send to MCU failed!" << std::endl;
+        return IpcResult::NotOk;
     }
-    return send_ret;
+    return IpcResult::Ok;
 }
 
 // stm_ipc_receive_msg: Receives a message from MCU via STM RX channel (ch6, MCU->MPU).
 // The state returned by the Notifier field (TriggerOut Controller proxy) is the
 // authoritative source of truth; this function receives the raw sleep-request byte.
-int stm_ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_ms)
+IpcResult stm_ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_ms)
 {
     if (max_len == 0)
     {
-        return 0;
+        return IpcResult::LengthTooSmall;
     }
 
     buf.resize(max_len);
@@ -587,18 +590,18 @@ int stm_ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_m
 
     if ((recv_ret != -IPCF_HAL_E_TIMEOUT) && (recv_ret < 0))
     {
-        printf("stm_ipc_receive_msg: recv failed: %d\n", recv_ret);
-        return recv_ret;
+        std::cerr << "stm_ipc_receive_msg: recv failed: " << recv_ret << std::endl;
+        return IpcResult::NotOk;
     }
 
     if (recv_ret == -IPCF_HAL_E_TIMEOUT)
     {
         buf.clear();
-        return recv_ret;
+        return IpcResult::Timeout;
     }
 
     buf.resize(static_cast<size_t>(recv_ret));
-    return recv_ret;
+    return IpcResult::Ok;
 }
 
 // ProcessControllerSleepRequest:
@@ -617,16 +620,19 @@ void ProcessControllerSleepRequest()
 
     // Receive via STM RX channel (ch6: MCU -> MPU)
     std::vector<uint8_t> recv_buf{};
-    const int recv_ret = stm_ipc_receive_msg(recv_buf, kSmp1KbLen, kHrPollTimeoutMs);
-    if (recv_ret <= 0)
+    const IpcResult recv_ret = stm_ipc_receive_msg(recv_buf, kSmp1KbLen, kHrPollTimeoutMs);
+    if (recv_ret != IpcResult::Ok)
     {
         return;
     }
 
     if (!IsSleepRequestMessage(recv_buf))
     {
-        printf("[STM-IPC] Unknown message from MCU (expected sleep request 0x%02X). Ignoring.\n",
-               kStmSleepShutdownRequestByte);
+        std::cerr << "[STM-IPC] Unknown message from MCU (expected sleep request 0x"
+                  << std::hex
+                  << static_cast<unsigned int>(kStmSleepShutdownRequestByte)
+                  << std::dec
+                  << "). Ignoring." << std::endl;
         return;
     }
 
@@ -650,14 +656,17 @@ void ProcessControllerSleepRequest()
     // Single-byte response per stm_apuSoc0States_ten protocol:
     //   stm_apuSoc0ShutdownOngoing_e (7) = shutdown accepted
     const std::vector<uint8_t> ack_msg{kStmShutdownOngoingByte};
-    const int ack_ret = stm_ipc_send_msg(ack_msg);
-    if (ack_ret >= 0)
+    const IpcResult ack_ret = stm_ipc_send_msg(ack_msg);
+    if (ack_ret == IpcResult::Ok)
     {
-        printf("[STM-IPC] Sleep ACK sent (stm_apuSoc0ShutdownOngoing_e=7) to MCU.\n");
+        std::cout << "[STM-IPC] Sleep ACK sent (stm_apuSoc0ShutdownOngoing_e=7) to MCU."
+                  << std::endl;
     }
     else
     {
-        printf("[STM-IPC] ERROR: Failed to send sleep ACK to MCU (ret=%d).\n", ack_ret);
+        std::cerr << "[STM-IPC] ERROR: Failed to send sleep ACK to MCU (ret="
+                  << static_cast<unsigned int>(ack_ret)
+                  << ")." << std::endl;
     }
 
     // Small delay to allow the IPC layer to flush the ACK frame into the shared-memory
@@ -667,11 +676,16 @@ void ProcessControllerSleepRequest()
     // Now trigger SM_CORE Controller shutdown via SMS proxy (write path, AUTOSAR standard).
     // TriggerToOff() internally calls RequestState(CTRL_TRIG_STARTUP_TO_OFF=1002).
     // EM may terminate this process during or shortly after this call — that is expected.
-    printf("[STM-IPC] Requesting SM_CORE -> S_ShutdownVrte.\n");
+    std::cout << "[STM-IPC] Requesting SM_CORE -> S_ShutdownVrte." << std::endl;
     (void)SMManager::ControllerInstance().TriggerToOff();
 
-    printf("[STM-IPC] Shutdown triggered. Waiting for STM/EM managed shutdown sequence.\n");
+    std::cout << "[STM-IPC] Shutdown triggered. Waiting for STM/EM managed shutdown sequence."
+              << std::endl;
 }
+
+} // namespace stm
+
+namespace diagapp {
 
 // Implementation of the general request/response function
 IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg, std::vector<std::uint8_t>& response_msg) {
@@ -791,9 +805,9 @@ int main(int argc, char **argv)
         return EXIT_FAILURE; // Exit immediately.
     }
 
-    if (!initialize_stm_ipc())
+    if (!stm::initialize_stm_ipc())
     {
-        fprintf(stderr, "[ERROR] STM IPC initialization failed. Application exits.\n");
+        std::cerr << "[ERROR] STM IPC initialization failed. Application exits." << std::endl;
         return EXIT_FAILURE;
     }
     // m2cpp-5226 # Use of std::signal is intentional for graceful shutdown
@@ -853,16 +867,18 @@ int main(int argc, char **argv)
             {
                 const std::vector<std::uint8_t> running_msg{
                     kStmRunningNotificationByte};
-                const int send_ret = stm_ipc_send_msg(running_msg);
-                if (send_ret >= 0)
+                const stm::IpcResult send_ret = stm::stm_ipc_send_msg(running_msg);
+                if (send_ret == stm::IpcResult::Ok)
                 {
-                    printf("[STM-IPC] SM_CORE entered S_Startup (kStartup). "
-                           "Running notification (stm_apuSoc0OnRunning_e=2) sent to MCU.\n");
+                    std::cout << "[STM-IPC] SM_CORE entered S_Startup (kStartup). "
+                              << "Running notification (stm_apuSoc0OnRunning_e=2) sent to MCU."
+                              << std::endl;
                 }
                 else
                 {
-                    printf("[STM-IPC] ERROR: Failed to send running notification to MCU (ret=%d).\n",
-                           send_ret);
+                    std::cerr << "[STM-IPC] ERROR: Failed to send running notification to MCU (ret="
+                              << static_cast<unsigned int>(send_ret)
+                              << ")." << std::endl;
                 }
             }
         });
@@ -892,7 +908,7 @@ int main(int argc, char **argv)
             // Only sleep-request reception is polled here.
             // The Init->Running notification is handled event-driven
             // via the TriggerOut Notifier callback registered above.
-            ProcessControllerSleepRequest();
+            stm::ProcessControllerSleepRequest();
         }
     });
 
