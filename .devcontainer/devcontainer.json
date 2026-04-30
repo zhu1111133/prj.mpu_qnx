@@ -37,7 +37,8 @@
 		"shd101wyy.markdown-preview-enhanced",
 		"rioj7.command-variable",
 		"augustocdias.tasks-shell-input",
-		"${containerEnv:HelixQAC_ROOT}/../../ide_plugins/vs_code/p4savscodeextension.vsix"
+		"${containerEnv:HelixQAC_ROOT}/../../ide_plugins/vs_code/p4savscodeextension.vsix",
+		"GitHub.copilot-chat"
 	],
 	"containerEnv": {
 		"CONAN_USER_HOME": "${localEnv:CONAN_USER_HOME:~}",
