@@ -122,9 +122,9 @@ enum class stm_apuSoc0States_ten : std::uint8_t
 };
 
 // STM IPC public interface (separate from diagapp IPC API)
-bool initialize_stm_ipc();
+IpcResult initialize_stm_ipc();
 IpcResult stm_ipc_send_msg(const std::vector<std::uint8_t>& transmit_msg);
-IpcResult stm_ipc_receive_msg(std::vector<std::uint8_t>& buf, std::size_t max_len, int timeout_ms);
+IpcResult stm_ipc_receive_msg(std::vector<std::uint8_t>& buf, std::size_t max_len, std::int32_t timeout_ms);
 void ProcessControllerSleepRequest();
 
 } // namespace stm

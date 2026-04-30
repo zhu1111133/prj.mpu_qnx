@@ -46,7 +46,7 @@ public:
     // subscription when the state machine state changes (event-driven, not polled).
     // The callback receives the new state string and the in-transition flag.
     // Must be called before or after Initialize(); thread-safe w.r.t. proxy init.
-    void SetStateChangeCallback(std::function<void(const std::string&, bool)> callback);
+    void SetStateChangeCallback(const std::function<void(const std::string&, bool)>& callback);
 
     bool isConnected() const { return m_isConnected; }
 };

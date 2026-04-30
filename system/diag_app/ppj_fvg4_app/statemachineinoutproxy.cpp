@@ -64,9 +64,10 @@ StateMachineInOutProxy::StateMachineInOutProxy(const std::string& f_name,
                                                const std::string& f_smsID,
                                                const std::string& f_toID)
     : m_smsProxy{nullptr}
+    , m_toProxy{nullptr}
     , m_name(f_name)
     , m_isConnected{false}
-    , m_toProxy{nullptr}
+    , m_stateChangeCallback{}
 {
     LogInfo(m_name, "Initializing STM Proxy...");
 
@@ -127,7 +128,7 @@ StateMachineInOutProxy::StateMachineInOutProxy(const std::string& f_name,
 
                 // Invoke the registered state-change callback (event-driven).
                 // This fires exactly once per state change from the middleware
-                // notification thread — no polling required.
+                // notification thread - no polling required.
                 if (m_stateChangeCallback)
                 {
                     m_stateChangeCallback(currentState, inTransition);
@@ -215,9 +216,9 @@ bool StateMachineInOutProxy::setState(uint32_t f_targetState,
 }
 
 void StateMachineInOutProxy::SetStateChangeCallback(
-    std::function<void(const std::string&, bool)> callback)
+    const std::function<void(const std::string&, bool)>& callback)
 {
-    m_stateChangeCallback = std::move(callback);
+    m_stateChangeCallback = callback;
 }
 
 //PRQA S 4287, 3242, 1041 ++

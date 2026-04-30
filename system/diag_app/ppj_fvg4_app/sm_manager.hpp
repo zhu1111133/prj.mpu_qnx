@@ -10,6 +10,7 @@
 #include <string>
 #include <utility>
 #include <functional>
+#include <exception>
 
 //#include <cstdio>
 //PRQA S 2313,2400,2328,3363,4117,4126,2400,2203,2323,3080,3242,2427,2336,3516,1800 EOF
@@ -65,19 +66,21 @@ enum class ControllerSmState : uint8_t {
     KShutdownVrte   = 7U, // S_ShutdownVrte: Graceful VRTE Termination in progress
 };
 
+namespace SMConfig {
 // Parse a TriggerOut state-result string into the typed ControllerSmState enum.
 // Called after GetCurrentState() which reads via TriggerOut proxy (read path).
 inline ControllerSmState ParseControllerSmState(const std::string& state_str)
 {
-    if (state_str.find(SMConfig::CTRL_STATE_STARTUP)        != std::string::npos) { return ControllerSmState::kStartup;         }
-    if (state_str.find(SMConfig::CTRL_STATE_SHUTDOWN)       != std::string::npos) { return ControllerSmState::kShutdown;        }
-    if (state_str.find(SMConfig::CTRL_STATE_OFF)            != std::string::npos) { return ControllerSmState::kOff;             }
-    if (state_str.find(SMConfig::CTRL_STATE_RESTART)        != std::string::npos) { return ControllerSmState::kRestart;         }
-    if (state_str.find(SMConfig::CTRL_STATE_RECOVERY)       != std::string::npos) { return ControllerSmState::kRecovery;        }
-    if (state_str.find(SMConfig::CTRL_STATE_VERIFY)         != std::string::npos) { return ControllerSmState::kVerify;          }
-    if (state_str.find(SMConfig::CTRL_STATE_SHUTDOWN_VRTE)  != std::string::npos) { return ControllerSmState::KShutdownVrte;    }
+    if (state_str.find(CTRL_STATE_STARTUP)        != std::string::npos) { return ControllerSmState::kStartup;      }
+    if (state_str.find(CTRL_STATE_SHUTDOWN)       != std::string::npos) { return ControllerSmState::kShutdown;     }
+    if (state_str.find(CTRL_STATE_OFF)            != std::string::npos) { return ControllerSmState::kOff;          }
+    if (state_str.find(CTRL_STATE_RESTART)        != std::string::npos) { return ControllerSmState::kRestart;      }
+    if (state_str.find(CTRL_STATE_RECOVERY)       != std::string::npos) { return ControllerSmState::kRecovery;     }
+    if (state_str.find(CTRL_STATE_VERIFY)         != std::string::npos) { return ControllerSmState::kVerify;       }
+    if (state_str.find(CTRL_STATE_SHUTDOWN_VRTE)  != std::string::npos) { return ControllerSmState::KShutdownVrte; }
     return ControllerSmState::kUnknown;
 }
+} // namespace SMConfig
 
 // Event trigger state change
 class SMManager {
@@ -96,37 +99,48 @@ public:
     void Initialize(const std::string& sms_id = SMConfig::SMS_ID,
                     const std::string& to_id = SMConfig::TO_ID,
                     const std::string& proxy_name = "DiagApp_SM_Mgr") {
-    if (m_initialized.load())
+    try
     {
-        printf("[SM-MGR] %s: Already initialized, skipping.\n", proxy_name.c_str());
-        return;
-    }
-        
-    const std::lock_guard<std::mutex> lock(m_mutex);
-    
-    // [SM-MGR] Initializing State Machine Proxy...
-     m_proxy = std::make_unique<StateMachineInOutProxy>(
-             proxy_name,
-             sms_id,
-             to_id
-        );
-        
+        if (m_initialized.load())
+        {
+            return;
+        }
+
+        const std::lock_guard<std::mutex> lock(m_mutex);
+
+        // [SM-MGR] Initializing State Machine Proxy...
+        m_proxy = std::make_unique<StateMachineInOutProxy>(
+                proxy_name,
+                sms_id,
+                to_id
+            );
+
         using RetryCount = std::uint32_t;
         RetryCount retries = 20U;
 
-        
-    while ((retries > 0U) && (!m_proxy || !m_proxy->isConnected()))
-    {
-        --retries;
-        std::this_thread::sleep_for(std::chrono::milliseconds(100));
-    }
+        while ((retries > 0U) && (!m_proxy || !m_proxy->isConnected()))
+        {
+            --retries;
+            std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        }
 
         if (m_proxy && m_proxy->isConnected()) {
             m_initialized.store(true);
         } else {
-            printf("[SM-MGR] %s: ERROR - Failed to connect to State Machine after %u retries.\n",
-                   proxy_name.c_str(), 20U - retries);
+            // Connection failure is reflected by m_initialized=false.
         }
+    }
+    catch (const std::exception& e)
+    {
+        (void)e;
+        m_initialized.store(false);
+        m_proxy.reset();
+    }
+    catch (...)
+    {
+        m_initialized.store(false);
+        m_proxy.reset();
+    }
     }
 
     bool IsReady() const { 
@@ -174,21 +188,32 @@ public:
     // The callback fires exactly once per state change from the middleware
     // notification thread -- no polling required.
     // Call after Initialize() to ensure m_proxy is valid.
-    void SetStateChangeCallback(std::function<void(const std::string&, bool)> callback) {
-        const std::lock_guard<std::mutex> lock(m_mutex);
-        if (m_proxy)
+    void SetStateChangeCallback(const std::function<void(const std::string&, bool)>& callback) {
+        try
         {
-            m_proxy->SetStateChangeCallback(callback);
-
-            // The first TriggerOut notification may be emitted before callback
-            // registration during startup. Replay one current-state snapshot so
-            // startup-only transitions (kUnknown -> kStartup) are not missed.
-            std::string state_snapshot{};
-            bool in_transition_snapshot{false};
-            if (m_proxy->getState(state_snapshot, in_transition_snapshot))
+            const std::lock_guard<std::mutex> lock(m_mutex);
+            if (m_proxy)
             {
-                callback(state_snapshot, in_transition_snapshot);
+                (void)m_proxy->SetStateChangeCallback(callback);
+
+                // The first TriggerOut notification may be emitted before callback
+                // registration during startup. Replay one current-state snapshot so
+                // startup-only transitions (kUnknown -> kStartup) are not missed.
+                std::string state_snapshot{};
+                bool in_transition_snapshot{false};
+                if (m_proxy->getState(state_snapshot, in_transition_snapshot))
+                {
+                    (void)callback(state_snapshot, in_transition_snapshot);
+                }
             }
+        }
+        catch (const std::exception& e)
+        {
+            (void)e;
+        }
+        catch (...)
+        {
+            // Intentionally ignored to prevent exception propagation.
         }
     }
 
@@ -199,7 +224,6 @@ public:
         const std::lock_guard<std::mutex> lock(m_mutex);
 
         if (!m_initialized.load() || !m_proxy) {
-            printf("[SM-MGR] ERROR: TriggerToShutdownVrte called but SM not initialized.\n");
             return "ERR_NOT_READY";
         }
         // Send RequestState via SMS (Controller) proxy - this is the write path per AUTOSAR standard.
@@ -208,7 +232,6 @@ public:
             std::chrono::seconds(5));
 
         if (!success) {
-            printf("[SM-MGR] ERROR: TriggerToShutdownVrte - RequestState returned false.\n");
             return "ERR_TRANSITION_FAILED";
         }
         std::this_thread::sleep_for(std::chrono::milliseconds(300));
@@ -220,7 +243,6 @@ public:
             return currentState;
         }
 
-        printf("[SM-MGR] ERROR: TriggerToShutdownVrte - Failed to read state after transition.\n");
         return "ERR_READ_STATE_FAILED";
     }
 
