@@ -30,7 +30,6 @@
 # 2) if it is the first time running it may ask you for the password several times
 # 3) one connected you can use "File: Open Folder" to navigate to the desired folder
 
-version: "3.7"  # optional since v1.27.0
 services:
     build-env:
         build:
@@ -97,6 +96,7 @@ services:
             - /run/pcscd/pcscd.comm:/run/pcscd/pcscd.comm
             # mount volumes under /mnt this clarify that the files don't exist in the container
             - .:${HOME}/mnt/ws
+            
         working_dir: ${HOME}/mnt/ws
         environment:
             - ARTIFACTORY_TOKEN=${ARTIFACTORY_TOKEN:-}

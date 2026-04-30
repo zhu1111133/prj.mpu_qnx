@@ -1,0 +1,20 @@
+type keyinject_app_t;
+
+allow keyinject_app_t self:ability {
+    nonroot
+    priority:0-253
+    spawn
+};
+
+allow keyinject_app_t {
+    ramdisk_t
+    devb_sdmmc_hobotj6x_t
+    mailbox_t
+    slogger2_t
+    random_t
+    optee_t
+    optee_setup_sh_t
+    tee_supp_sh_t
+    devb_ufs_t
+    initrc_t
+}:channel connect;
