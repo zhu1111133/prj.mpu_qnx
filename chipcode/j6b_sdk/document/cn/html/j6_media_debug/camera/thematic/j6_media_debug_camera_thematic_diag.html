@@ -47,7 +47,7 @@
   
   
     <title>1.6.4. Camera专题: 诊断实现与使用说明</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -1466,7 +1466,7 @@ id)的转换，暂定以回调函数方式实现，具体项目需实现该函�
 <section id="report">
 <h3 id="report"><span class="section-number">1.6.4.3.4. </span>report组件<a class="headerlink" href="#report" title="Link to this heading">¶</a></h3>
 <p>诊断report线程会等monitor组件那边post信号量，如果等到则从diag_list中dequeue出diag_node，按照规则把diag_id映射成module id，event id，可进行故障信息打印，同时可以根据场景需要通过不同的方式发送该诊断信息。</p>
-<p><img alt="image5" src="../../../_images/image951.png"/></p>
+<p><img alt="image5" src="../../../_images/image95.png"/></p>
 </section>
 <section id="id6">
 <h3 id="id6"><span class="section-number">1.6.4.3.5. </span>设备组件<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
@@ -1513,7 +1513,7 @@ lib对外提供的诊断初始化接口，负责各诊断功能节点的注册�
 <p>Deserial诊断实现时，考虑到有些硬件设计时没有考虑到ERRB /LOCK
 pin的使用，代码逻辑上提供了纯轮询方案，json文件中不配置ERRB /LOCK
 pin也能使用诊断功能。</p>
-<p><img alt="image6" src="../../../_images/image961.png"/></p>
+<p><img alt="image6" src="../../../_images/image96.png"/></p>
 </section>
 <section id="id8">
 <h4 id="id8"><span class="section-number">1.6.4.3.5.2. </span>Sensor设备<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h4>
@@ -1579,7 +1579,7 @@ lib对外提供的诊断初始化接口，负责各诊断功能节点的注册�
 </tr>
 </tbody>
 </table>
-<p><img alt="image7" src="../../../_images/image971.png"/></p>
+<p><img alt="image7" src="../../../_images/image97.png"/></p>
 </section>
 <section id="poc">
 <h4 id="poc"><span class="section-number">1.6.4.3.5.3. </span>POC设备<a class="headerlink" href="#poc" title="Link to this heading">¶</a></h4>

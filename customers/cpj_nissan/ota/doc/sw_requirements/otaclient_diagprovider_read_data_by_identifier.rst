@@ -204,18 +204,30 @@ The following chapter describes all requirements for `OTA dia read data by ident
 
    The SW shall send positive response containing the resume download status information.
    The resumeIdentifier indicates whether a file download is in progress and can be resumed.
-   The addressOrFileAndLengthFormatIdentifier indicates the byte length of memoryAddressOrFileInfo and remainedSize fields.
-   The memoryAddressOrFileInfo indicates the current file position (number of bytes already downloaded on disk).
+   The addressOrFileAndLengthFormatIdentifier indicates the byte length of infoField and remainedSize fields.
+   The infoField is 8 bytes whose content depends on the download service type that was last used:
+
+   - If the last download used service **38** (RequestTransferFile): infoField shall be the fixed ASCII string ``TECU.bin``
+     (8 bytes: 54 45 43 55 2E 62 69 6E = ``0x544543552E62696E`` as big-endian UInt64).
+   - If the last download used service **34** (RequestDownload): infoField shall be the memoryAddress
+     received in the $34 request (8 bytes).
+
    The remainedSize indicates the number of bytes remaining to complete the file download.
 
    The request and response message format is as below:
 
    .. code-block:: text
 
-      e.g:
+      e.g. (service 38 flow):
       resumeIdentifier: 0x01 (download in progress)
-      addressOrFileAndLengthFormatIdentifier: 0x88 (8 bytes address + 8 bytes size)
-      memoryAddressOrFileInfo: 24162305 bytes already downloaded
+      addressOrFileAndLengthFormatIdentifier: 0x88 (8 bytes infoField + 8 bytes size)
+      infoField: 54 45 43 55 2E 62 69 6E ("TECU.bin")
+      remainedSize: 285936728 bytes remaining
+
+      e.g. (service 34 flow):
+      resumeIdentifier: 0x01 (download in progress)
+      addressOrFileAndLengthFormatIdentifier: 0x88 (8 bytes infoField + 8 bytes size)
+      infoField: memoryAddress from $34 request (8 bytes)
       remainedSize: 285936728 bytes remaining
 
       Request code:
@@ -227,8 +239,12 @@ The following chapter describes all requirements for `OTA dia read data by ident
             DID_HB - dataIdentifier high byte
             DID_LB - dataIdentifier low byte
 
-      Response code:
-         | RDBIPR | DID_HB | DID_LB | RI | AFLFID |          MAFI_B1 ... MAFI_Bn           |           RS_B1 ... RS_Bn              |
+      Response code (service 38 flow):
+         | RDBIPR | DID_HB | DID_LB | RI | AFLFID |   MAFI_B1 ... MAFI_B8 ("TECU.bin")    |           RS_B1 ... RS_Bn              |
+         |   62   |   F0   |   A1   | 01 |   88   | 54  45  43  55  2E  62  69  6E         | 00  00  00  00  11  0B  0C  58         |
+
+      Response code (service 34 flow):
+         | RDBIPR | DID_HB | DID_LB | RI | AFLFID |   MAFI_B1 ... MAFI_B8 (memoryAddress)  |           RS_B1 ... RS_Bn              |
          |   62   |   F0   |   A1   | 01 |   88   | 00  00  00  00  01  70  B0  01         | 00  00  00  00  11  0B  0C  58         |
 
          Byte Description:
@@ -237,16 +253,19 @@ The following chapter describes all requirements for `OTA dia read data by ident
             DID_LB          - dataIdentifier low byte (A1h)
             RI              - resumeIdentifier (00h = no resume, 01h = resume available)
             AFLFID          - addressOrFileAndLengthFormatIdentifier (88h = 8 byte address + 8 byte size)
-            MAFI_B1..MAFI_Bn - memoryAddressOrFileInfo (8 bytes, file position / bytes already downloaded)
+            MAFI_B1..MAFI_Bn - memoryAddressOrFileInfo (8 bytes):
+                               * service 38: fixed ASCII "TECU.bin" = ``0x544543552E62696E`` (big-endian UInt64)
+                               * service 34: memoryAddress (8 bytes, file position / bytes already downloaded)
             RS_B1..RS_Bn    - remainedSize (8 bytes, compressed file size minus file position)
 
       Note:
-         - RI = 0x00: No file download in progress. MAFI and RS fields are all zeros.
+         - RI = 0x00: No file download in progress. INFO and RS fields are all zeros.
          - RI = 0x01: File download in progress, can be resumed.
-           MAFI = actual file size on disk at /ota/bsw/update.zip (same as filePosition in $38 mode 0x06 response).
-           RS = total compressed file size (from $38 request) minus MAFI.
-         - AFLFID is hardcoded to 0x88 (8 bytes for memoryAddressOrFileInfo, 8 bytes for remainedSize).
-         - Total payload size: 1 (RI) + 1 (AFLFID) + 8 (MAFI) + 8 (RS) = 18 bytes.
+           INFO (service 38) = fixed ASCII "TECU.bin" = ``0x544543552E62696E`` (big-endian UInt64).
+           INFO (service 34) = memoryAddress received in the $34 request.
+           RS = total compressed file size minus filePosition on disk.
+         - AFLFID is hardcoded to 0x88 (8 bytes for infoField, 8 bytes for remainedSize).
+         - Total payload size: 1 (RI) + 1 (AFLFID) + 8 (INFO) + 8 (RS) = 18 bytes.
 
 .. req-sw:: read data by identifier service of DID F0A0 - FOTA Status
    :id: REQ_SW_CPJ_NISSAN_OTA_OTACLIENT_DIA_RDBI_09

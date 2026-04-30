@@ -417,7 +417,7 @@ static int32_t rlc91210_trig_mode_config(deserial_info_t *deserial_if,
 		deserial_addr, deserial_link, trig_pin, reg_addr, val);
 	reg_addr = rlc91210_gpio_reg_mapping[trig_pin] + 5;
 	val = deserial_link + 1;
-	ret = hb_vin_i2c_write_reg16_data8(bus, deserial_addr, reg_addr, val);
+	ret = hb_vin_i2c_write_reg16_data8(bus, deserial_addr, reg_addr, 0x3);
 	if (ret < 0) {
 		vin_err("write %d@0x%x reg 0x%x val 0x%x write fail\n",
 			bus, deserial_addr, reg_addr, val);

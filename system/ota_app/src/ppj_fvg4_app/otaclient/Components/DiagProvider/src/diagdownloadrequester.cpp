@@ -124,6 +124,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
     ctx.progStateMask = 0xFFFFFFFFu;  // TODO: map to real program state
     ctx.isFunctionalRequest = false;  // TODO: derive from metaInfo if required
     ctx.isSuppressPosRespMsgBitSet = false;
+    ctx.transferDirection = m_transferDirection;
     ctx.identifiedSubId = 0u;    // set subid to 0
 
     const checker::ServiceCheckStrategy* strategyPtr = FindStrategy(static_cast<uint16_t>(sid));
@@ -154,10 +155,25 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
         if (!diagRequestingtoTransferFileAck.hasError()) {
             const UInt64 maxBlockLen = diagRequestingtoTransferFileAck.getMaxNumberOfBlockLength();
             setMaxNumberOfBlockLength(maxBlockLen);
+            if (!reqData.empty()) {
+                const UInt8 modeOfOperation = reqData[0];
+                if (modeOfOperation == static_cast<UInt8>(WorkMode::ReadFile)) {
+                    m_transferDirection = checker::TransferDirection::Upload;
+                }
+                else if (modeOfOperation == static_cast<UInt8>(WorkMode::AddFile)
+                         || modeOfOperation == static_cast<UInt8>(WorkMode::ReplaceFile)
+                         || modeOfOperation == static_cast<UInt8>(WorkMode::ResumeFile)) {
+                    m_transferDirection = checker::TransferDirection::Download;
+                }
+                else {
+                    m_transferDirection = checker::TransferDirection::None;
+                }
+            }
             operationOutput.responseData.assign(data.begin(), data.end());
             promise.set_value(operationOutput);
         }
         else {
+            m_transferDirection = checker::TransferDirection::None;
             ara::diag::DiagUdsNrcErrc udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
             if (diagRequestingtoTransferFileAck.getUdsNrcError(udsNrcErrc)) {
                 promise.SetError(udsNrcErrc);
@@ -167,7 +183,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
         }
         // coco end
         m_providerPtr->resetTransferDataCounter();
-        Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request transfer file";
+        Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request file service.";
     }
     else if (SID_REQ_DOWNLOAD_34 == sid) {
         Log_Info(m_paraRef.log) << "[DiagDownloadRequester] request download - 34";
@@ -180,11 +196,13 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
         if (!diagRequestingtoDownloadAck.hasError()) {
             const UInt64 maxBlockLen = diagRequestingtoDownloadAck.getMaxNumberOfBlockLength();
             setMaxNumberOfBlockLength(maxBlockLen);
+            m_transferDirection = checker::TransferDirection::Download;
             Log_Info(m_paraRef.log) << "[DiagDownloadRequester] maxBlockLen is " << maxBlockLen;
             operationOutput.responseData.assign(data.begin(), data.end());
             promise.set_value(operationOutput);
         }
         else {
+            m_transferDirection = checker::TransferDirection::None;
             ara::diag::DiagUdsNrcErrc udsNrcErrc{ara::diag::DiagUdsNrcErrc::kGeneralReject};
             if (diagRequestingtoDownloadAck.getUdsNrcError(udsNrcErrc)) {
                 Log_Info(m_paraRef.log) << "SID_REQ_TRANSFER_FILE_34 HandleMessage failed!";
@@ -219,7 +237,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
         auto diagTransmittingDataAck = m_providerPtr->handlerDiagTransmittingData(reqData);
         Vector<UInt8> data{diagTransmittingDataAck.getPayload()};
         // coco begin validated: stub handlerDiagTransmittingData error_/hasError/getUdsNrcError behavior fixed in UT.
-        if (not diagTransmittingDataAck.hasError()) {
+        if (!diagTransmittingDataAck.hasError()) {
             operationOutput.responseData.assign(data.begin(), data.end());
             promise.set_value(operationOutput);
         }
@@ -244,6 +262,7 @@ DiagDownloadRequester::HandleMessage(std::uint8_t sid,
 
         if (!diagRequestingtoExitDownloadingModeAck.hasError()) {
             setMaxNumberOfBlockLength(0);
+            m_transferDirection = checker::TransferDirection::None;
             operationOutput.responseData.assign(data.begin(), data.end());
             promise.set_value(operationOutput);
         } 

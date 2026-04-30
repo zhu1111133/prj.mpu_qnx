@@ -5,9 +5,11 @@
 #include <atomic>
 #include <cstddef>
 
- // Global flag to indicate the status of the IPC initialization. Set to true on success.
- // Other modules should check this before attempting IPC calls.
- extern std::atomic<bool> g_ipc_is_ready;
+namespace ipc_impl {
+    // IPC status flag - Global but organized within namespace
+    // PRQA S 3218 # Required for IPC state sharing; global scope justified.
+    extern std::atomic<bool> g_ipc_ready;
+}
 
 namespace diagapp {
 
@@ -68,7 +70,25 @@ namespace diagapp {
  constexpr uint8_t ARRAY_INDEX_2 = 0x02U;
  constexpr uint8_t ARRAY_INDEX_3 = 0x03U;
 
-} // namespace diagapp
+
+// Strongly-typed IPC result for QAC compliance
+enum class IpcResult : std::uint8_t {
+    Ok = 0,
+    NotOk = 1,
+    ConfigFail = 2,
+    WrongConfiguration = 3,
+    NullPointer = 4,
+    ParamInvalid = 5,
+    LengthTooSmall = 6,
+    InitFailed = 7,
+    Uninit = 8,
+    BufferOverflow = 9,
+    AllocFail = 10,
+    Timeout = 11,
+    Reinit = 12,
+    Busy = 13,
+    ChannelInvalid = 14
+};
 
 // ---------------------------------------------------------------------------
 // STM IPC shared state enum: MPU <-> MCU exchange protocol (STM IPC ch6/ch7).
@@ -89,16 +109,19 @@ enum class stm_apuSoc0States_ten : std::uint8_t
   stm_apuSoc0InvalidState_e     = 9U, // Invalid / negative response
 };
 
-// Initialize IPC channel
+
+} // namespace diagapp
+
+namespace diagapp {
+
+// PRQA S 2000 # Required global function for IPC interface; legacy/compatibility.
 bool initialize_ipc();
 
 
-int ipc_request_response(const std::vector<uint8_t>& request_msg, std::vector<uint8_t>& response_msg);
+IpcResult ipc_request_response(const std::vector<std::uint8_t>& request_msg, std::vector<std::uint8_t>& response_msg);
+IpcResult ipc_send_msg(const std::vector<std::uint8_t>& transmit_msg);
+IpcResult ipc_receive_msg(std::vector<std::uint8_t>& buf, std::size_t max_len, std::int32_t timeout_ms);
 
-int ipc_send_msg(const std::vector<uint8_t>& transmit_msg);
-
-// Receive a message from MCU via IPC. On success returns number of bytes received (>0),
-// returns -IPCF_HAL_E_TIMEOUT on timeout, or a negative error code on failure.
-int ipc_receive_msg(std::vector<uint8_t>& buf, size_t max_len, int timeout_ms);
+} // namespace diagapp
 
 #endif

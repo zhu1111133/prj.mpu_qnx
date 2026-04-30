@@ -83,17 +83,28 @@ variables:
   - name: hostCacheDirectory
     value: /agent/_work/_temp/.cache
   - name: CCACHE_DIR
-    value: $(containerCacheDirectory)/ccache
+    value: $(Build.SourcesDirectory)/.ccache
   - name: CACHE_VERSION
     value: $(azure_cache_version)
   - name: USE_CACHE
     value: true
+  # Default value - override via FORCE_CCACHE_REFRESH pipeline parameter in develop.yml/pr_develop.yml
+  - name: FORCE_CCACHE_REFRESH
+    value: false
 
 # Variables for determining CONAN environment
+  - name: CONAN_HOME
+    value: $(Pipeline.Workspace)/.conan2
+  - name: CONAN_CACHE_SCOPE
+    value: daily
   - name: CONAN_USER_HOME
     value: $(containerCacheDirectory)/conan
+  # Must live under Pipeline.Workspace so the path is identical inside the
+  # build container and on the host agent. Host-side Post-job Cache@2 cannot
+  # see anything written under $(containerCacheDirectory) in pipelines that
+  # don't explicitly mount hostCacheDirectory:containerCacheDirectory.
   - name: CONAN_DOWNLOAD_CACHE_DIR
-    value: $(CONAN_USER_HOME)/conan_download_cache
+    value: $(Pipeline.Workspace)/.conan_download_cache
 
 # Variables for release artifactory release information
   - name: artifactory_release_base_path

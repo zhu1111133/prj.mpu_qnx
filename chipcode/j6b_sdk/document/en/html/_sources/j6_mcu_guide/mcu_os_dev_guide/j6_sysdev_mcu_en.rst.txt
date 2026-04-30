@@ -104,7 +104,7 @@ Taking the startup code of GreenHills as an example:
 
 			//.....Other parts omitted
 
-3. MPU region4 corresponds to the MCU SRAM/DRAM area. **Users can divide the SRAM into segments according to their own needs and configure attributes for each segment,** such as Sharebility or Cacheability. The configuration in the startup code is for reference only.
+3. MPU region4 corresponds to the MCU SRAM/DRAM area. **Users can divide the SRAM into segments according to their own needs and configure attributes for each segment,** such as Shareability or Cacheability. The configuration in the startup code is for reference only.
 
 .. attention::
 
@@ -282,7 +282,7 @@ MCU Image Layout
 | MCU_BSS             | 0x3FEB4000    | 720K   | The area used for bss data, actual versions may vary                                                          |no access for Acore |
 +---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
 | MCU_DATA            | 0x3FF68000    | 504K   | Space for MCU data, which has initialized value                                                               |read-only for Acore |
-|                     |               |        | extra caution when change, refer to:                                                                          |                    |
+|                     |               |        | extra caution when changing, refer to:                                                                        |                    |
 |                     |               |        | :ref:`Linker script and YAML special address <Linker script and YAML special address>`                        |                    |
 +---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
 | LOG_SHARE_Reserved  | 0x3FFE6000    | 8K     | Space for storing MCU logs, where the logs will be overwritten in a circular manner.                          |read/write for Acore|
@@ -330,7 +330,7 @@ MCU Image Layout
 +---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
 | XDOMAIN_B_Rserved   | 0x42000000    | 5120K  | Space for cross domain use.                                                                                   |read/write for Acore|
 +---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
-| OPTEE_Reserved      | 0x42000000    | 30720K | Space for optee use.                                                                                          |read/write for Acore|
+| OPTEE_Reserved      | 0x42000000    | 30720K | Space for OP-TEE use.                                                                                         |read/write for Acore|
 +---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
 | CFG_REGION_Reserved | 0x43E00000    | 4K     | Space for ddr info .                                                                                          |read/write for Acore|
 +---------------------+---------------+--------+---------------------------------------------------------------------------------------------------------------+--------------------+
@@ -671,7 +671,7 @@ Then, write to the PRLAR register:
 +--------+---------+---------------------------------------------------------------------------------------------------------------------------------------+
 | [5]    | None    | Reserved bit.                                                                                                                         |
 +--------+---------+---------------------------------------------------------------------------------------------------------------------------------------+
-| [4:3]  | SH[1:0] | sharebility attribute setting bit.                                                                                                    |
+| [4:3]  | SH[1:0] | Shareability attribute setting bit.                                                                                                   |
 +--------+---------+---------------------------------------------------------------------------------------------------------------------------------------+
 | [2:1]  | AP[2:1] | Access permission setting bit.                                                                                                        |
 +--------+---------+---------------------------------------------------------------------------------------------------------------------------------------+

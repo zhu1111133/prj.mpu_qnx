@@ -2503,6 +2503,9 @@ int32_t rotate);
 - [IN] uint32_t pipeline_id：范围0 ~ 23，对应数据的软件通路标识。
 
 
+- [IN] uint32_t gdc_id：对应gdc模块id，取值0（J6B只支持0）。
+
+
 - [IN] const gdc_config_t \*gdc_cfg：用户自定义的gdc配置，layout json文件的输入输出不需要16bit对齐，但是这里需要保证输入和输出的宽的16bit对齐，数据结构参考 :ref:`gdc_config_t <gdc_config_t>` 。
 
 - [IN] hb_vio_buffer_t \*src_img_info：需要处理gdc的buffer信息，数据结构参考 :ref:`hb_vio_buffer_t <hb_vio_buffer_t>` 。
@@ -2518,6 +2521,9 @@ int32_t rotate);
 - 失败：异常为负值错误码，参考 :ref:`VIO 返回值说明 <VIO_return>` 。
 
 【功能描述】
+
+
+使能gdc进行处理（gdc offline模式使用，并传入cfg bin 参数，J6B只支持gdc id 0），用户需要通过 hb_mem 相关接口或hb_vio_get_data对应
 
 HB_VIO_GDC_FEEDBACK_SRC_DATA获取需要处理数据写入地址src_img_info，通过
 hb_mem相关接口获取处理结果地址dst_img_info，gdc处理完成的结果会存入dst_img_info中。
@@ -6729,6 +6735,18 @@ VPM提供管理相关硬件IP的通路控制，信息以及数据获取，最终
 module传递给使用者BPU以及MEDIA进行相应处理。
 
 VPM下的硬件IP的输入输出可以有不同工作模式，部分IP可以支持OTF（online）/DMA（offline）两种方式，部分IP只能工作在online模式，部分IP可以工作在online或offline模式，整体的数据通路参考 :ref:`视频通路硬件示意 <vio_scenario_hardware>` 。通过选择不同的模块连接方式，可以组成不同的使用场景，以支持不同输入数据处理。
+
+
+================= =================== ====================
+ IP                输入方式             输出方式
+================= =================== ====================
+ MIPI    		       OTF                  OTF
+ CIM               OTF  		            OTF/DMA
+ ISP（0）          OTF/DMA		          OTF/DMA
+ PYM（0）          OTF/DMA              DMA
+ PYM 4             DMA  		            DMA
+ GDC               DMA                  DMA
+================= =================== ====================
 
 
 下面4个章节是典型的api调用流程展示，推荐用户参照API调用顺序使用，避免引入其他问题。

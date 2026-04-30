@@ -1,18 +1,9 @@
 # How to use eMMC in QNX
 
-The J6X QNX system natively supports eMMC drivers. We can initialize eMMC and load the eMMC partitions using the following command.
+The J6X QNX system natively supports eMMC drivers, and only supports operating in HS400es mode. We can initialize eMMC and load the eMMC partitions using the following command.
 
 ```
-devb-sdmmc-hobotj6x sdio addr=0x2500e200,irq=132,emmc blk naming=0#@ &
-
-##sdio configuration
-addr=addr         The address of the interface
-irq=req           The interrupt used by the controller
-emmc              eMMC device is connected to the interface
-##blk configuration
-blk               Open the blk dev support
-##naming
-naming=0#@        Set the partition name with GPT part name
+devb-sdmmc-hobotj6x cam cache async=25,maxio=512k:512K sdmmc partitions=on,priority=10 sdio pm=500:10000,addr=0x2500e200,irq=132,emmc,hs=ice_preserve:v4 blk cache=42m,maxio=1024,naming=0#@
 
 ```
 

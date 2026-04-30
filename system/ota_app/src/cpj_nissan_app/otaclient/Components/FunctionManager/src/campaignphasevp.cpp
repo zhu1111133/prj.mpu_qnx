@@ -123,7 +123,7 @@ PhaseId CampaignPhaseVp::startVehiclePackageReq(const Message& msg)
         m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncUpdateResultInd>(swupdate::com::UpgradeResultType::kPreInstallFailed, "parse package error", errorCode));
     }
     m_endPercent = true;
-    m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, 100);
+    m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, stsId == StsId::kCancelling ? 0 : 100);
     notifyProgress();
 
     return changeSts(stsId);

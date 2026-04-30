@@ -26,14 +26,11 @@
 #define XTSTL_WRONG_CNFG			0x434E4647 //ASCII "CNFG"
 #define XTSTL_RUNNING_ICACHED			0x49434552 //ASCII "ICER"
 
-#define XTSTL_DRAM0_BUF_BYTES			128
-#define XTSTL_IDMA_ECC_ENC_DRAM0_BUF_BYTES	128
 #define XTSTL_DRAM1_BUF_BYTES			128
 #define XTSTL_IDMA_ECC_ENC_DRAM1_BUF_BYTES	128
 #define XTSTL_DCACHE_BUF_BYTES			64
 #define XTSTL_ICACHE_BUF_BYTES			128
 
-#define STL_MAX_REGFILE_WIDTH			256
 #define STL_PIF_WIDTH				0x00000080
 #define STL_NONCACHED_ADDR			0xB3FF0000
 #define STL_NONCACHED_SIZE			0x10000
@@ -80,7 +77,7 @@ extern int xtstl_er();
 extern int xtstl_idma(uint32_t*, uint32_t*);
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int xtstl_idma_ecc_enc(uint32_t* dram_buf, uint32_t poll_limit);
-#define XTSTL_IDMA_DRAM_BUF_BYTES 2080
+
 #define XTSTL_IDMA_SRAM_BUF_BYTES 1024
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int xtstl_sg(uint32_t*);
@@ -123,12 +120,9 @@ static inline int set_mmu_access (void* vaddr, uint32_t size, int32_t accessRigh
 #define XTSTL_WRONG_CNFG			0x434E4647 //ASCII "CNFG"
 #define XTSTL_RUNNING_ICACHED			0x49434552 //ASCII "ICER"
 
-#define XTSTL_DRAM0_BUF_BYTES			256
-#define XTSTL_IDMA_ECC_ENC_DRAM0_BUF_BYTES	256
 #define XTSTL_DRAM1_BUF_BYTES			256
 #define XTSTL_IDMA_ECC_ENC_DRAM1_BUF_BYTES	256
 
-#define STL_MAX_REGFILE_WIDTH			512
 #define STL_PIF_WIDTH				0x00000080
 #define STL_NONCACHED_ADDR			0xF3FF0000
 #define STL_NONCACHED_SIZE			0x10000
@@ -185,7 +179,7 @@ extern int xtstl_er();
 extern int xtstl_idma(uint32_t*, uint32_t*);
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int xtstl_idma_ecc_enc(uint32_t* dram_buf, uint32_t poll_limit);
-#define XTSTL_IDMA_DRAM_BUF_BYTES 1056
+
 #define XTSTL_IDMA_SRAM_BUF_BYTES 512
 //coverity[misra_c_2012_rule_8_6_violation:SUPPRESS], ## violation reason SYSSW_V_8.6_01
 extern int xtstl_sg(uint32_t*);

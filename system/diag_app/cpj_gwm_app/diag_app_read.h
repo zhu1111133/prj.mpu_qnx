@@ -25,11 +25,35 @@
 
 namespace diagapp {
 
+// ReadDataByIdentifier
+constexpr std::uint16_t DID_INSTALLATION_PROGRESS_F1BA = 0xF1BA;
+constexpr std::uint16_t DID_LENGTH_F1BA = 8;
+constexpr std::uint16_t DID_SW_INFO_F1BC = 0xF1BC;
+constexpr std::uint16_t DID_LENGTH_F1BC = 63;
+constexpr std::uint16_t DID_HW_INFO_F1BD = 0xF1BD;
+constexpr std::uint16_t DID_LENGTH_F1BD = 39;
+
 class MyReadWrite : public DataIdentifier_MyPort {
 public:
-     MyReadWrite(const ara::core::StringView& root_ctx);
-    
+    MyReadWrite(const ara::core::StringView& root_ctx);
+
     ara::core::Future<DataIdentifier_MyPort::Output> Read(
+        const ara::diag::MetaInfo& meta_info,
+        ara::diag::CancellationHandler cancellation_handler) override;
+};
+
+class GwmReadWrite : public ara::diag::GenericDataIdentifier {
+public:
+    GwmReadWrite(const ara::core::StringView& root_ctx);
+
+    ara::core::Future<ara::diag::GenericDataIdentifier::OperationOutput> Read(
+        std::uint16_t data_identifier,
+        const ara::diag::MetaInfo& meta_info,
+        ara::diag::CancellationHandler cancellation_handler) override;
+
+    ara::core::Future<void> Write(
+        std::uint16_t data_identifier,
+        ara::core::Span<const std::uint8_t> request_data,
         const ara::diag::MetaInfo& meta_info,
         ara::diag::CancellationHandler cancellation_handler) override;
 };

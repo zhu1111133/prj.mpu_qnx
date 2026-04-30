@@ -1,6 +1,0 @@
-lib_*.so
-*.c
-*.o
-*.tar.gz
-j2cf
-*.json

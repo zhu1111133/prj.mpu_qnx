@@ -1,0 +1,37 @@
+type default;
+type subsshd_t;
+
+allow_attach default {
+    /...
+    pipe:/
+    mqueue:/
+    mount:/
+    dumper+:/proc/dumper
+    socket+:/dev/socket/*
+    /proc/boot
+    /dev/mem
+    /dev/mmap
+    /proc/device-tree/*
+};
+
+# === Rules for type default ============
+allow default self:ability {
+    nonroot
+    pathspace
+    mem_phys:0-281474976710655
+    mem_phys:2879389696-2880008191
+    prot_exec
+    io:0-1
+    priority:0-253
+    map_fixed
+    public_channel
+    iofunc/exec
+    channel_connect:slogger2_t,scmi_t,random_t,ramdisk_t
+};
+
+allow subsshd_t self:ability {
+    setuid:15
+    setgid:6
+};
+
+derive_type default privsep subsshd_t;

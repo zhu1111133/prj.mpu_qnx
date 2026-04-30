@@ -47,7 +47,7 @@
   
   
     <title>3.19.5. Integration Guide</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -713,7 +713,7 @@
 <li><p>UART Multicore Support: Enables multicore support.</p></li>
 <li><p>UART Development Error Detection: Enables error detection support.</p></li>
 <li><p>Disable UART Runtime Error Detection: Disables runtime error detection.</p></li>
-<li><p>Provide UART VersionInfo Api: Specifies whether to provide the UART version API.</p></li>
+<li><p>Provide UART VersionInfo Api: Specifies whether to provide the UART version Api.</p></li>
 <li><p>UART Callback Capability: Enables or disables callback functionality.</p></li>
 <li><p>UART Callback: Sets the name of the callback function.</p></li>
 </ul>
@@ -852,14 +852,13 @@ every reset.</p></td>
 <li><p>The initialization function must be called only once, initializing all UART channels.</p></li>
 <li><p>A single UART channel can only be used on one core and cannot span across multiple cores.</p></li>
 <li><p>Different UART channels can be used independently on different cores.</p></li>
-<li><p>When using UART asynchronous interfaces, the corresponding UART or DMA interrupts must be bound to a specific core. Refer to the section <cite>UART Interrupt Core Binding</cite> for details.</p></li>
+<li><p>When using UART asynchronous interfaces, the corresponding UART or DMA interrupts must be bound to a specific core. Refer to: <a class="reference internal" href="#uart-interrupt-core-binding"><span class="std std-ref">UART Interrupt Core Binding</span></a>。</p></li>
 <li><p>UART supports multi-core configuration under the AUTOSAR specification through the EcuC and Os modules of the EB tool.</p></li>
 </ul>
 </section>
 <section id="uart-interrupt-core-binding">
-<h3 id="uart-interrupt-core-binding"><span class="section-number">3.19.5.5.2. </span>UART Interrupt Core Binding<a class="headerlink" href="#uart-interrupt-core-binding" title="Link to this heading">¶</a></h3>
-<p>The UART asynchronous mode is divided into interrupt mode and DMA mode.
-The core binding methods for each are as follows: UART Asynchronous Interrupt Mode Core Binding and UART Asynchronous DMA Mode Core Binding.</p>
+<span id="id1"></span><h3 id="uart-interrupt-core-binding"><span class="section-number">3.19.5.5.2. </span>UART Interrupt Core Binding<a class="headerlink" href="#uart-interrupt-core-binding" title="Link to this heading">¶</a></h3>
+<p>The UART asynchronous mode is divided into two modes: interrupt mode and DMA mode. The description of the core connection is as follows:</p>
 <section id="uart-asynchronous-interrupt-mode-core-binding">
 <h4 id="uart-asynchronous-interrupt-mode-core-binding"><span class="section-number">3.19.5.5.2.1. </span>UART Asynchronous Interrupt Mode Core Binding<a class="headerlink" href="#uart-asynchronous-interrupt-mode-core-binding" title="Link to this heading">¶</a></h4>
 <p>In interrupt mode, the UART channel interrupts must be bound to a core in the OS configuration. For example:</p>
@@ -881,13 +880,13 @@ The core binding methods for each are as follows: UART Asynchronous Interrupt Mo
 </div>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
-<p>UART0 is by default used by the Shell and Log functions of the Service in the Horizon reference project, and has been bound to a core.</p>
+<p>In the reference project, UART0 is by default used by the Shell and Log functions of the Service, and core binding has been added.</p>
 </div>
 </section>
 <section id="uart-asynchronous-dma-mode-core-binding">
 <h4 id="uart-asynchronous-dma-mode-core-binding"><span class="section-number">3.19.5.5.2.2. </span>UART Asynchronous DMA Mode Core Binding<a class="headerlink" href="#uart-asynchronous-dma-mode-core-binding" title="Link to this heading">¶</a></h4>
-<p>In DMA mode, all UART channels are fixed to use <cite>pdmach0</cite>. Thus, <cite>pdmach0_isr</cite> only needs to be bound to any core.</p>
-<p>Additionally, integrate the DMA interrupt processing function into the <cite>pdmach0</cite> interrupt handler:</p>
+<p>In DMA mode, all UART channels are fixed to use <cite>pdmach0</cite>. Thus, <cite>PDMA0_Ch0Isr</cite> only needs to be bound to any core.</p>
+<p>Additionally, integrate the DMA interrupt processing function into the <cite>PDMA0_Ch0Isr</cite> interrupt handler:</p>
 <div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="n">ISR</span><span class="p">(</span><span class="n">PDMA0_Ch0Isr</span><span class="p">)</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">Dma_IrqHandler</span><span class="p">(</span><span class="n">MCU_PDMA_UARTx</span><span class="p">);</span><span class="w"> </span><span class="c1">// Replace 'x' with the actual UART interface number being used</span>
@@ -901,7 +900,7 @@ The core binding methods for each are as follows: UART Asynchronous Interrupt Mo
 <section id="asynchronous-data-receive-notes">
 <h2 id="asynchronous-data-receive-notes"><span class="section-number">3.19.5.6. </span>Asynchronous Data Receive Notes<a class="headerlink" href="#asynchronous-data-receive-notes" title="Link to this heading">¶</a></h2>
 <img alt="../../../_images/Uart_AsyncDataReceive.png" class="align-center" src="../../../_images/Uart_AsyncDataReceive.png"/>
-<p>Refer to Horizon sample code: mcu/samples/Uart_Async_Receive.</p>
+<p>For sample code reference, please refer to <code class="docutils literal notranslate"><span class="pre">mcu/samples/Uart_Async_Receive</span></code>.</p>
 <ol class="arabic simple">
 <li><p>Uart_AsyncDataReceive() enables the UART receive interrupt and waits for data input.</p></li>
 <li><p>After receiving a segment of data continuously on the Rx signal line, if no new data arrives within 4 bits of communication duration, a Timeout interrupt is triggered, then executing the callback function.</p></li>
@@ -913,14 +912,14 @@ The core binding methods for each are as follows: UART Asynchronous Interrupt Mo
 <p>Since the execution occurs in an interrupt context, the system also expects the internal design of the callback function to consume as little time as possible.</p>
 </div>
 <ol class="arabic simple" start="5">
-<li><p>The parameter BufferSize of Uart_AsyncDataReceive must be larger than the data frame length, i.e., BufferSize &gt; max(n, m). Otherwise, data truncation may occur.</p></li>
+<li><p>The parameter BufferSize of Uart_AsyncDataReceive must be larger than the data frame length. Otherwise, data truncation may occur.</p></li>
 </ol>
 </section>
 <section id="asynchronous-data-transmit-notes">
 <h2 id="asynchronous-data-transmit-notes"><span class="section-number">3.19.5.7. </span>Asynchronous Data Transmit Notes<a class="headerlink" href="#asynchronous-data-transmit-notes" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p>Uart_AsyncDataTrans() enables the UART transmission empty interrupt and waits for data output.</p></li>
-<li><p>None data wrote to the Tx signal line triggers an idle interrupt, then data will be wrote in the interrupt handling function.</p></li>
+<li><p>An idle interrupt is generated when the Tx line has no data to transmit. Subsequent data is written within the interrupt service routine.</p></li>
 </ol>
 <div class="admonition attention">
 <p class="admonition-title">Attention</p>
@@ -977,7 +976,7 @@ The core binding methods for each are as follows: UART Asynchronous Interrupt Mo
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

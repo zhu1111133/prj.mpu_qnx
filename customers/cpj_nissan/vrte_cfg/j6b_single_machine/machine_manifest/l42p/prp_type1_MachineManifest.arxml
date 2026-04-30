@@ -1476,7 +1476,7 @@
                       </ADMIN-DATA>
                       <EID>187723572641798</EID>
                       <GID>0</GID>
-                      <LOGICAL-ADDRESS>128</LOGICAL-ADDRESS>
+                      <LOGICAL-ADDRESS>17</LOGICAL-ADDRESS>
                       <MAX-REQUEST-BYTES>2097172</MAX-REQUEST-BYTES>
                       <NETWORK-INTERFACES>
                         <DO-IP-NETWORK-CONFIGURATION>
@@ -1492,24 +1492,9 @@
                       </NETWORK-INTERFACES>
                       <REQUEST-CONFIGURATIONS>
                         <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>57344</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>57344</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>128</END-ADDRESS>
+                          <END-ADDRESS>17</END-ADDRESS>
                           <REQUEST-TYPE>PHYSICAL</REQUEST-TYPE>
-                          <START-ADDRESS>128</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>58368</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>58368</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>61197</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>61197</START-ADDRESS>
+                          <START-ADDRESS>17</START-ADDRESS>
                         </DO-IP-REQUEST-CONFIGURATION>
                       </REQUEST-CONFIGURATIONS>
                     </DO-IP-INSTANTIATION>
@@ -1566,7 +1551,7 @@
                       </ADMIN-DATA>
                       <EID>187723572641798</EID>
                       <GID>0</GID>
-                      <LOGICAL-ADDRESS>128</LOGICAL-ADDRESS>
+                      <LOGICAL-ADDRESS>17</LOGICAL-ADDRESS>
                       <MAX-REQUEST-BYTES>2097172</MAX-REQUEST-BYTES>
                       <NETWORK-INTERFACES>
                         <DO-IP-NETWORK-CONFIGURATION>
@@ -1582,24 +1567,9 @@
                       </NETWORK-INTERFACES>
                       <REQUEST-CONFIGURATIONS>
                         <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>57344</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>57344</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>128</END-ADDRESS>
+                          <END-ADDRESS>17</END-ADDRESS>
                           <REQUEST-TYPE>PHYSICAL</REQUEST-TYPE>
-                          <START-ADDRESS>128</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>58368</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>58368</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>61197</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>61197</START-ADDRESS>
+                          <START-ADDRESS>17</START-ADDRESS>
                         </DO-IP-REQUEST-CONFIGURATION>
                       </REQUEST-CONFIGURATIONS>
                     </DO-IP-INSTANTIATION>
@@ -1656,7 +1626,7 @@
                       </ADMIN-DATA>
                       <EID>187723572641798</EID>
                       <GID>0</GID>
-                      <LOGICAL-ADDRESS>128</LOGICAL-ADDRESS>
+                      <LOGICAL-ADDRESS>17</LOGICAL-ADDRESS>
                       <MAX-REQUEST-BYTES>2097172</MAX-REQUEST-BYTES>
                       <NETWORK-INTERFACES>
                         <DO-IP-NETWORK-CONFIGURATION>
@@ -1672,24 +1642,9 @@
                       </NETWORK-INTERFACES>
                       <REQUEST-CONFIGURATIONS>
                         <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>57344</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>57344</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>128</END-ADDRESS>
+                          <END-ADDRESS>17</END-ADDRESS>
                           <REQUEST-TYPE>PHYSICAL</REQUEST-TYPE>
-                          <START-ADDRESS>128</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>58368</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>58368</START-ADDRESS>
-                        </DO-IP-REQUEST-CONFIGURATION>
-                        <DO-IP-REQUEST-CONFIGURATION>
-                          <END-ADDRESS>61197</END-ADDRESS>
-                          <REQUEST-TYPE>FUNCTIONAL</REQUEST-TYPE>
-                          <START-ADDRESS>61197</START-ADDRESS>
+                          <START-ADDRESS>17</START-ADDRESS>
                         </DO-IP-REQUEST-CONFIGURATION>
                       </REQUEST-CONFIGURATIONS>
                     </DO-IP-INSTANTIATION>
