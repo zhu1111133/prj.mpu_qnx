@@ -18,7 +18,9 @@
     "QAC_SYNC_PATH_BLACKLIST": [
         "system/ota_app/3rdparty",
         "AGENT_HOME_DIR/.conan2",
-        "/__w/\\d+/.conan2",
+        "/__w/1/.conan2",
+        "/__w/2/.conan2",
+        "/__w/3/.conan2",
         "chipcode",
         "system/emmcdvtestapp/src/emmctestapp.cpp",
         "system/ota_app/src/ppj_fvg4_app/otaclient/Components/SecRequester/src/SecRequester.cpp",
@@ -30,7 +32,9 @@
     "QAC_ANALYSIS_PATH_BLACKLIST": [
         "system/ota_app/3rdparty",
         "AGENT_HOME_DIR/.conan2",
-        "/__w/\\d+/.conan2",
+        "/__w/1/.conan2",
+        "/__w/2/.conan2",
+        "/__w/3/.conan2",
         "chipcode",
         "system/emmcdvtestapp/src/emmctestapp.cpp",
         "system/ota_app/src/ppj_fvg4_app/otaclient/Components/SecRequester/src/SecRequester.cpp",
