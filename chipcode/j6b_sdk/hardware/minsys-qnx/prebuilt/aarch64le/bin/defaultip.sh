@@ -60,7 +60,7 @@ else
 fi
 
 ifconfig dwceqos0 up
-ifconfig dwceqos0 tso
+# ifconfig dwceqos0 tso
 
 DEBUG_ETH_NODE="/dev/io-sock/devs-dwceqos.so/dwceqos1"
 
@@ -112,7 +112,7 @@ if [ -e "$DEBUG_ETH_NODE" ]; then
 	fi
 
 	ifconfig dwceqos1 up
-	ifconfig dwceqos1 tso
+	# ifconfig dwceqos1 tso
 fi
 
 exit 0
