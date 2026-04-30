@@ -295,8 +295,11 @@ static int ipcfhal_send(ipcfhal_chan_t* channel, const uint8_t* data, int len)
 }
 //PRQA S 2000, 4290, 3000, 3230, 4074, 3363, 3803 --
 
+namespace {
 void waitForServiceAndTrigger(uint16_t clientAddress);
 void EnsureProgrammingSessionDuringOta();
+}
+
 namespace Executable
 {
     static const ara::core::StringView COMPONENT_CONTEXT{"Exe_Diag_App/Exe_Diag_App_RootSwComponent"};
@@ -386,6 +389,8 @@ namespace {
     uint16_t                m_clientAddress { 0x0E80 };
 } // namespace
 
+namespace {
+
 void onServiceAvailable(
     ara::com::ServiceHandleContainer<
         ara::diag::internal::proxy::SessionControlProxy::HandleType> handles,
@@ -474,6 +479,8 @@ void EnsureProgrammingSessionDuringOta()
         }
     }
 }
+
+} // namespace
 
 namespace diagapp {
 
@@ -628,7 +635,7 @@ IpcResult ipc_receive_msg(std::vector<std::uint8_t>& buf, std::size_t max_len, s
 }
 
 } // namespace diagapp
-void cleanup_ipc()
+static void cleanup_ipc()
 {
     std::cout << "Cleaning up IPC channels." << std::endl;
     if (flag_initialized)
