@@ -277,6 +277,12 @@ class ConanVersionExtractor:
                 "ppj_fvg4_series_2bb_b2": version_string,
                 "ppj_fvg4_series_1bb_b2": version_string
             },
+            "ppj_fvg4_dv": {
+                "ppj_fvg4_dv_app_2bb_b2": version_string,
+                "ppj_fvg4_dv_app_1bb_b2": version_string,
+                "ppj_fvg4_dv_app_1bb_c0": version_string,
+                "ppj_fvg4_sbl": version_string
+            },
             "cpj_byd": {
                 "cpj_byd_app_1b": version_string,
                 "cpj_byd_app_1bb_b2": version_string,
@@ -288,6 +294,10 @@ class ConanVersionExtractor:
             },
             "cpj_chery_e0va": {
                 "cpj_chery_app_2bb_b2": version_string,
+                "ppj_fvg4_sbl": version_string
+            },
+            "cpj_chery_dv": {
+                "cpj_chery_dv_app_2bb_b2": version_string,
                 "ppj_fvg4_sbl": version_string
             },
             "cpj_chery_pf": {
@@ -309,6 +319,13 @@ class ConanVersionExtractor:
             },
             "cpj_msil": {
                 "cpj_msil_app_2b": version_string,
+                "ppj_fvg4_sbl": version_string
+            },
+            "cpj_nissan": {
+                "cpj_nissan_app_1b": version_string,
+                "cpj_nissan_app_1bb_b2": version_string,
+                "cpj_nissan_app_2b": version_string,
+                "cpj_nissan_app_2bb_b2_svc": version_string,
                 "ppj_fvg4_sbl": version_string
             },
             "cpj_nissan_l42p": {
