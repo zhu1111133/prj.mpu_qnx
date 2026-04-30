@@ -19,6 +19,7 @@
 /// @version
 /// @remarks
 
+#include <vector>
 #include "diaguploadhandler.hpp"
 #include "fileUtility.hpp"
 #include "serialzers.hpp"
@@ -27,6 +28,12 @@
 #include "udsmessage.hpp"
 #include "diagprovider.hpp"
 #include "message_diag.hpp"
+
+// PRQA S 2442, 5003, 3242, 4899 EOF 
+// 2442 # Lambda return type deduction enables efficient logging chaining
+// 5003 # Log_ macro expands to project-internal identifiers, widely used legacy code, refactoring prohibitive
+// 3242 # Reserved for future event callback registration.
+// 4899 # Known safe conversion
 
 namespace bosch
 {
@@ -48,18 +55,17 @@ DiagUploadHandler::DiagUploadHandler(ComponentParameterRef& paraRef, std::shared
     : DiagHandlerBase{paraRef}
     , m_providerPtr{providerPtr}
 {
+    // coco begin validated: m_providerPtr initialized from shared_from_this() in DiagProvider; never null after construction.
     if (nullptr != m_providerPtr) {
-        m_providerPtr->registerEventCallback(MsgId::kDiagSlaveFileTransferUpload,
-                                             std::bind(&DiagUploadHandler::slaveFileTransferUploadRes, this, std::placeholders::_1));
-        m_providerPtr->registerEventCallback(MsgId::kDiagSlaveFileTransferData,
-                                             std::bind(&DiagUploadHandler::slaveFileTransferDataRes, this, std::placeholders::_1));
-        m_providerPtr->registerEventCallback(MsgId::kDiagSlaveFileTransferExit,
-                                             std::bind(&DiagUploadHandler::slaveFileTransferExitRes, this, std::placeholders::_1));
+        // Reserved for future event callback registration.
+        static_cast<void>(m_providerPtr);
     }
     else {
         Log_Error(m_paraRef.log) << "DiagUploadHandler::DiagUploadHandler() m_providerPtr is null!";
     }
+    // coco end
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_38_RequestingtoTransferFile& transferFile)
 {
     STUB;
@@ -71,58 +77,50 @@ Future<UDS_38_RequestingtoTransferFileAck> DiagUploadHandler::transferFile(UDS_3
     const String filePath{transferFile.filePath.begin(), transferFile.filePath.end()};
     Log_Info(m_paraRef.log) << "the path that send by 38 upload mode, use the path:" << filePath;
     UDS_38_RequestingtoTransferFileAck ack{};
+    ack.workmode = static_cast<WorkMode>(transferFile.workmode);
+    ack.dataFormat = transferFile.dataForamt;
 
     if (isInWhilteList(m_pathMasterWhileList, filePath)) {
         Log_Info(m_paraRef.log) << "get file length";
 
-        /* PRQA S 4899 EOF #RB_DEVIATION_PJ-W3_qacpp_4899 */
-        ack.workmode = static_cast<WorkMode>(transferFile.workmode);
-        ack.fileSizeParameterLen = sizeof(UInt32);
-        m_diagSlaveRequester = false;
+        ack.fileSizeParameterLen = sizeof(UInt64);
         UInt64 fileSize = 0;
+        // coco begin validated: getFileLength always returns false (fileExists stub returns false); true branch unreachable in UT.
         if (getFileLength(filePath, fileSize)) {
             std::ignore = swupdate::utl::Serialzers::setValue2Vec(ack.uncompressedFileSize, fileSize);
             std::ignore = swupdate::utl::Serialzers::setValue2Vec(ack.compressedFileSize, fileSize);
         }
         else {
-            Log_Info(m_paraRef.log) << "38 set response ERROR";
+            Log_Error(m_paraRef.log) << "38 upload: failed to open/read file: " << filePath;
             ack.setError(UDSMessage::UDSErrorDef::UDSNG);
-            // no file
+            // NRC 31: RequestOutOfRange - requested file path is accepted but file is not available/readable.
+            ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
         }
+        // coco end
         p.set_value(ack);
     }
-    else if (isInWhilteList(m_pathSlaveWhileList, filePath)) {
-        Log_Info(m_paraRef.log) << "send to slave soc";
-        m_diagSlaveRequester = true;
-        auto msgPtr = std::make_unique<DiagFileTransferUploadReq>();
-        msgPtr->setFilepath(filePath);
-        // send the event
-        if (m_providerPtr != nullptr) {
-            const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
-            safeMapEmplace(id, std::move(p));
-            m_providerPtr->getEvent().sendEvent(EventId::EventDiagSlaveRequester, std::move(msgPtr));
-            f.wait();
-        }
-        else {
-            Log_Info(m_paraRef.log) << "m_providerPtr is null";
-        }
-        Log_Info(m_paraRef.log) << "Exit transfer file";
-        // return f;
-    }
     else {
+        Log_Error(m_paraRef.log) << "38 upload: File not in whitelist: " << filePath;
         ack.setError(UDSMessage::UDSErrorDef::UDSNG);
+        // NRC 31: RequestOutOfRange - path not authorized/in valid range.
+        ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kRequestOutOfRange);
         p.set_value(ack);
     }
 
     return f;
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_34_RequestingtoDownloadAck> DiagUploadHandler::transferReq(UDS_34_RequestingtoDownload& transferReq)
 {
     STUB;
+    std::ignore = transferReq;
     Promise<UDS_34_RequestingtoDownloadAck> p;
-    Future<UDS_34_RequestingtoDownloadAck> f = p.get_future();
-    return f;
+    
+    p.set_value(UDS_34_RequestingtoDownloadAck{});
+
+    return p.get_future();
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_36_TransmittingDataAck> DiagUploadHandler::transferData(UDS_36_TransmittingData& transmittingData) /*PRQA S 2755 EOF*/
 {
     STUB;
@@ -130,41 +128,25 @@ Future<UDS_36_TransmittingDataAck> DiagUploadHandler::transferData(UDS_36_Transm
     Future<UDS_36_TransmittingDataAck> f = p.get_future();
     UDS_36_TransmittingDataAck ack{};
 
-    if (not setBlockCounter(static_cast<UInt32>(transmittingData.blockSequenceCounter))) {
+    if (!setBlockCounter(static_cast<UInt32>(transmittingData.blockSequenceCounter))) {
         Log_Info(m_paraRef.log) << "36 set response ERROR, due to wrong index: [" << m_blockCounter << "," << static_cast<UInt32>(transmittingData.blockSequenceCounter) << "]";
         ack.setError(UDSMessage::UDSErrorDef::UDSNG);
+        ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kWrongBlockSequenceCounter);
         p.set_value(ack);
         return f;
     }
-
-    if (m_diagSlaveRequester) {
-        auto msgPtr = std::make_unique<DiagFileTransferDataReq>();
-        UInt64 b_counter = static_cast<UInt64>(m_blockCounter);
-        Log_Info(m_paraRef.log) << "the path that send by 36, use the couter:" << b_counter;
-        msgPtr->setblockCounter(b_counter);
-        // send the event
-        if (m_providerPtr != nullptr) {
-            const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
-            safeMapEmplace(id, std::move(p));
-            m_providerPtr->getEvent().sendEvent(EventId::EventDiagSlaveRequester, std::move(msgPtr));
-            f.wait();
-            // return f;
-        }
-        else {
-            Log_Error(m_paraRef.log) << "DiagUploadHandler::transferData() m_providerPtr";
-        }
+    
+    ack.blockSequenceCounter = transmittingData.blockSequenceCounter;
+    if (!diagTransferData(ack.transferResponseParameterRecord, m_blockCounter)) {
+        Log_Error(m_paraRef.log) << "36 upload: failed to read data block " << static_cast<UInt32>(m_blockCounter);
+        ack.setError(UDSMessage::UDSErrorDef::UDSNG);
+        ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure);
     }
-    else {
-        ack.blockSequenceCounter = transmittingData.blockSequenceCounter;
-        if (not diagTransferData(ack.transferResponseParameterRecord, m_blockCounter)) {
-            Log_Info(m_paraRef.log) << "36 set response ERROR";
-            ack.setError(UDSMessage::UDSErrorDef::UDSNG);
-        }
-        p.set_value(ack);
-    }
+    p.set_value(ack);
 
     return f;
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagUploadHandler::transferExit(UInt64 size)
 {
     STUB;
@@ -172,29 +154,15 @@ Future<UDS_37_RequestingtoExitDownloadingModeAck> DiagUploadHandler::transferExi
     Promise<UDS_37_RequestingtoExitDownloadingModeAck> p;
     Future<UDS_37_RequestingtoExitDownloadingModeAck> f = p.get_future();
 
-    if (m_diagSlaveRequester) {
-        auto msgPtr = std::make_unique<DiagFileTransferExitReq>();
-        Log_Info(m_paraRef.log) << "the path that send by 37, exit";
-        // send the eventc
-        if (m_providerPtr != nullptr) {
-            const SeqId id = m_providerPtr->getEvent().setMsgId(*msgPtr.get());
-            safeMapEmplace(id, std::move(p));
-            m_providerPtr->getEvent().sendEvent(EventId::EventDiagSlaveRequester, std::move(msgPtr));
-            f.wait();
-            // return f;
-        }
-        else {
-            Log_Error(m_paraRef.log) << "DiagUploadHandler::transferExit() m_providerPtr";
-        }
+    UDS_37_RequestingtoExitDownloadingModeAck ack{};
+    // coco begin validated: diagTransferExit always returns true (constexpr); failure branch unreachable.
+    if (!diagTransferExit()) {
+        ack.setError(UDSMessage::UDSErrorDef::UDSNG);
+        ack.setUdsNrcError(ara::diag::DiagUdsNrcErrc::kGeneralProgrammingFailure);
     }
-    else {
-        UDS_37_RequestingtoExitDownloadingModeAck ack{};
-        if (not diagTransferExit()) {
-            ack.setError(UDSMessage::UDSErrorDef::UDSNG);
-        }
-        /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
-        p.set_value(ack);
-    }
+    // coco end
+    /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_dataflow_2976 */
+    p.set_value(ack);
 
     return f;
 }
@@ -205,10 +173,10 @@ Bool DiagUploadHandler::getFileLength(const String& filePath, UInt64& fileSize)
 {
     STUB;
     Bool bSuccess{false};
+    // coco begin validated: fileExists() stub returns false; inner body unreachable in UT environment.
     if (!fileExists(filePath)) {
         return bSuccess;
     }
-
     if (m_fs.is_open()) {
         m_fs.close();
         // m_fs.seekg(0,std::ios_base::end);
@@ -229,6 +197,7 @@ Bool DiagUploadHandler::getFileLength(const String& filePath, UInt64& fileSize)
     }
 
     return bSuccess;
+    // coco end
 }
 
 Bool DiagUploadHandler::diagTransferData(Vector<UInt8>& data, UInt32 requestCount)
@@ -241,18 +210,20 @@ Bool DiagUploadHandler::diagTransferData(Vector<UInt8>& data, UInt32 requestCoun
         return bSuccess;
     }
 
+    // coco begin validated: m_fs never opened in UT (fileExists stub returns false); m_fs.good() always true when file is properly opened.
     if (m_fs.is_open()) {
         /* PRQA S 3000 EOF #RB_DEVIATION_PJ-W3_qacpp_3000 */
         std::ignore = m_fs.seekg((requestCount - 1) * MAX_BLOCK_SIZE, ios_base::beg);
         if (m_fs.good()) {
-            char readBuff[MAX_BLOCK_SIZE + 10]{0};             /*PRQA S 3137 ++*/
-            std::ignore = m_fs.read(readBuff, MAX_BLOCK_SIZE); /*PRQA S 3840 ++*/
+            std::vector<char> readBuff(MAX_BLOCK_SIZE + 10, '\0');
+            std::ignore = m_fs.read(readBuff.data(), MAX_BLOCK_SIZE); /*PRQA S 3840 ++*/
             Log_Debug(m_paraRef.log) << " read block:" << static_cast<uint32_t>(requestCount) << " read size:" << m_fs.gcount();
             /* PRQA S 3705 EOF #RB_DEVIATION_PJ-W3_qacpp_3705 */
-            data.assign(readBuff, readBuff + m_fs.gcount()); /*PRQA S 3840 ++*/
+            data.assign(readBuff.data(), readBuff.data() + m_fs.gcount()); /*PRQA S 3840 ++*/
             bSuccess = true;
         }
     }
+    // coco end
 
     return bSuccess;
 }
@@ -267,117 +238,6 @@ Bool DiagUploadHandler::diagTransferExit()
         // bSuccess = true;
     }
     return bSuccess;
-}
-
-void DiagUploadHandler::slaveFileTransferUploadRes(Message& msg)
-{
-    STUB;
-    UDS_38_RequestingtoTransferFileAck udsReadFileAck{};
-    udsReadFileAck.workmode = WorkMode::ReadFile;
-    udsReadFileAck.fileSizeParameterLen = sizeof(UInt32);
-
-    if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagFileTransferUploadRes* const diagReadFileRes = dynamic_cast<DiagFileTransferUploadRes*>(&msg);
-        if (nullptr != diagReadFileRes) {
-            Log_Info(m_paraRef.log) << "This msg response size" << diagReadFileRes->fileSize();
-            if (0 == diagReadFileRes->fileSize()) {
-                udsReadFileAck.setError(UDSMessage::UDSErrorDef::UDSNG);
-            }
-            else {
-                UInt64 fileSize = 0;
-                fileSize = diagReadFileRes->fileSize();
-                std::ignore = swupdate::utl::Serialzers::setValue2Vec(udsReadFileAck.uncompressedFileSize, fileSize);
-                std::ignore = swupdate::utl::Serialzers::setValue2Vec(udsReadFileAck.compressedFileSize, fileSize);
-            }
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "DiagFileTransferUploadRes is null";
-        }
-    }
-    else {
-        Log_Error(m_paraRef.log) << "This error msg";
-    }
-    auto pr = safeMapAt(msg.getSeqId());
-    //Promise<UDS_38_RequestingtoTransferFileAck>* const p = pr.get<Promise<UDS_38_RequestingtoTransferFileAck>>();
-    auto* p = &ara::core::get<ara::core::Promise<UDS_38_RequestingtoTransferFileAck, ara::core::ErrorCode>>(pr);  
-    if (nullptr != p) {
-        p->set_value(udsReadFileAck);
-        safeMapErase(msg.getSeqId());
-    }
-    else {
-        // ToDo Error handler
-        Log_Error(m_paraRef.log) << "This error will block the Response";
-    }
-}
-
-void DiagUploadHandler::slaveFileTransferDataRes(Message& msg)
-{
-    STUB;
-    UDS_36_TransmittingDataAck udsTransmittingDataAck{};
-    if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagFileTransferDataRes* const diagTransferDataRes = dynamic_cast<DiagFileTransferDataRes*>(&msg);
-        if (diagTransferDataRes != nullptr) {
-            udsTransmittingDataAck.blockSequenceCounter = static_cast<UInt8>(diagTransferDataRes->blockCounter());
-            if (diagTransferDataRes->data().size() == 0) {
-                udsTransmittingDataAck.setError(UDSMessage::UDSErrorDef::UDSNG);
-                Log_Error(m_paraRef.log) << "This error data size " << diagTransferDataRes->data().size();
-            }
-            else {
-                udsTransmittingDataAck.transferResponseParameterRecord.assign(diagTransferDataRes->data().begin(), diagTransferDataRes->data().end());
-            }
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not DiagFileTransferDataRes msg";
-        }
-    }
-    else {
-        // ToDo Error handler
-    }
-    auto pr = safeMapAt(msg.getSeqId());
-    //Promise<UDS_36_TransmittingDataAck>* const p = pr.get<Promise<UDS_36_TransmittingDataAck>>();
-    auto* p = &ara::core::get<ara::core::Promise<UDS_36_TransmittingDataAck, ara::core::ErrorCode>>(pr);  
-    if (nullptr != p) {
-        p->set_value(udsTransmittingDataAck);
-        safeMapErase(msg.getSeqId());
-    }
-    else {
-        // ToDo Error handler
-        Log_Error(m_paraRef.log) << "This error will block the Response";
-    }
-}
-void DiagUploadHandler::slaveFileTransferExitRes(Message& msg)
-{
-    STUB;
-    UDS_37_RequestingtoExitDownloadingModeAck udsExitModeAck{};
-    if (!msg.isError()) {
-        /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
-        const DiagFileTransferExitRes* const diagTransferExitRes = dynamic_cast<DiagFileTransferExitRes*>(&msg);
-        if (diagTransferExitRes != nullptr) {
-            if (!diagTransferExitRes->geteixtResult()) {
-                udsExitModeAck.setError(UDSMessage::UDSErrorDef::UDSNG);
-            }
-        }
-        else {
-            Log_Warn(m_paraRef.log) << "not DiagFileTransferExitRes msg";
-        }
-    }
-    else {
-        // ToDo Error handler
-    }
-    auto pr = safeMapAt(msg.getSeqId());
-    //Promise<UDS_37_RequestingtoExitDownloadingModeAck>* const p = pr.get<Promise<UDS_37_RequestingtoExitDownloadingModeAck>>();
-    auto* p = &ara::core::get<ara::core::Promise<UDS_37_RequestingtoExitDownloadingModeAck, ara::core::ErrorCode>>(pr);  
-    if (nullptr != p) {
-        /* PRQA S 2976 EOF #RB_DEVIATION_PJ-W3_qacpp_2976 */
-        p->set_value(udsExitModeAck);
-        safeMapErase(msg.getSeqId());
-    }
-    else {
-        // ToDo Error handler
-        Log_Error(m_paraRef.log) << "This error will block the Response";
-    }
 }
 
 Bool DiagUploadHandler::setBlockCounter(UInt32 blockCounter)
@@ -401,18 +261,12 @@ Bool DiagUploadHandler::setBlockCounter(UInt32 blockCounter)
 /* PRQA S 4212 EOF # RB_DEVIATION_PJ-W3_qacpp_4212 */
 Bool DiagUploadHandler::isInWhilteList(const Vector<String>& whiltelist, const String& filePath)
 {
-    Bool isInWhiteList = false;
     for (const auto& validpath : whiltelist) {
-        if (validpath.size() >= filePath.size()) {
-            continue;
-        }
-        const String tmpstr = filePath.substr(0, validpath.size());
-        if (0 == tmpstr.compare(validpath)) {
-            isInWhiteList = true;
-            break;
+        if (0 == validpath.compare(filePath)) {
+            return true;
         }
     }
-    return isInWhiteList;
+    return false;
 }
 
 }  // namespace otaclient

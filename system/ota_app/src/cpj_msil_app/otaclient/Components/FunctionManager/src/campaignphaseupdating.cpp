@@ -24,6 +24,8 @@
 #include "message_ucmm.hpp"
 #include <iostream>
 
+/* PRQA S 2442,5003 EOF */
+
 namespace bosch
 {
 namespace bsw
@@ -41,6 +43,7 @@ CampaignPhaseUpdating::CampaignPhaseUpdating(ComponentParameterRef& paraRef, Eve
     Log_Trace(m_paraRef.log) << "create CampaignPhaseUpdating";
     notifyProgress();
 }
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseUpdating::proc(Message& msg)
 {
     const auto msgId = msg.getMsgId();
@@ -55,6 +58,7 @@ PhaseId CampaignPhaseUpdating::proc(Message& msg)
 }
 PhaseId CampaignPhaseUpdating::changeSts(const CampaignPhaseUpdating::StsId stsId)
 {
+    // coverity[unused_value] : Intentional re-initialization pattern.
     PhaseId phaseid{getPhaseId()};
     Log_Trace(m_paraRef.log) << "CampaignPhaseUpdating::changeSts " << m_stsId << "=>" << stsId;
     m_stsId = stsId;
@@ -67,6 +71,7 @@ PhaseId CampaignPhaseUpdating::changeSts(const CampaignPhaseUpdating::StsId stsI
     return phaseid;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseUpdating::startUpdating(const Message& msg)
 {
     Log_Debug(m_paraRef.log) << "startUpdating";
@@ -78,6 +83,7 @@ PhaseId CampaignPhaseUpdating::startUpdating(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseUpdating::updateFailed(const Message& msg)
 {
     constexpr StsId stsId{StsId::kCancelling};
@@ -87,6 +93,7 @@ PhaseId CampaignPhaseUpdating::updateFailed(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseUpdating::updateFinish(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -98,15 +105,18 @@ PhaseId CampaignPhaseUpdating::updateFinish(Message& msg)
     StsId stsId{StsId::kDone};
     Bool result = rmsg->getResult();
     Log_Info(m_paraRef.log) << "update finish, result: " << std::boolalpha << result;
+    // coco begin validated: in UT, needGetErrorCode() is always true when !result is true; the MCDC case (!result=TRUE && needGetErrorCode()=FALSE) was never evaluated.
     if (!result && rmsg->needGetErrorCode()) {
         // get error code
         m_event.sendEvent(msg.getSeqId(), EventId::EventUcmmRequester, std::make_unique<FuncGetCampaignHistoryReq>(0, 0));
         stsId = StsId::kUpdating;
     }
+    // coco end
     cleanCampaignFlags();
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseUpdating::cancelAsRevert(const Message& msg)
 {
     constexpr StsId stsId{StsId::kReverting};

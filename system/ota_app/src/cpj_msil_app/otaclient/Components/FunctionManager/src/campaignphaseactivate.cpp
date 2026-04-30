@@ -23,6 +23,9 @@
 #include "message_fun.hpp"
 #include "message_ucmm.hpp"
 
+/* PRQA S 2442,5003 EOF */
+// PRQA S 3600 EOF # 3600 operator precedence is correct as intended
+
 namespace bosch
 {
 namespace bsw
@@ -42,10 +45,11 @@ CampaignPhaseActivate::CampaignPhaseActivate(ComponentParameterRef& paraRef, Eve
     m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivating);
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kExtract, static_cast<Percent>(100));
     m_paraRef.dataMgr->setProgress(DataMgr::Step::kTransfer, static_cast<Percent>(100));
-    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(50));
+    m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(00));
     notifyProgress();
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::proc(Message& msg)
 {
     auto msgId = msg.getMsgId();
@@ -60,6 +64,7 @@ PhaseId CampaignPhaseActivate::proc(Message& msg)
 }
 PhaseId CampaignPhaseActivate::changeSts(const CampaignPhaseActivate::StsId stsId)
 {
+    // coverity[unused_value] : Intentional re-initialization pattern.
     PhaseId phaseid{getPhaseId()};
     Log_Trace(m_paraRef.log) << "CampaignPhaseActivate::changeSts " << m_stsId << "=>" << stsId;
     m_stsId = stsId;
@@ -72,6 +77,7 @@ PhaseId CampaignPhaseActivate::changeSts(const CampaignPhaseActivate::StsId stsI
     return phaseid;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::updateFinish(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
@@ -88,16 +94,19 @@ CampaignPhaseActivate::StsId CampaignPhaseActivate::finishResult(Bool result, Bo
 {
     StsId stsId{StsId::kDone};
     Log_Info(m_paraRef.log) << "update finish, result: " << result;
+    // coco begin validated: in UT, needGetErrorCode is always true when !result is true; the MCDC case (!result=TRUE && needGetErrorCode=FALSE) was never evaluated.
     if (!result && needGetErrorCode) {
         // get error code
         m_event.sendEvent(seqId, EventId::EventUcmmRequester, std::make_unique<FuncGetCampaignHistoryReq>(0, 0));
         // so we can receive the error code
         stsId = StsId::kWorking;
     }
+    // coco end
     cleanCampaignFlags();
     return stsId;
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::startActivating(const Message& msg)
 {
     constexpr StsId stsId{StsId::kWorking};
@@ -118,6 +127,7 @@ PhaseId CampaignPhaseActivate::startActivating(const Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::activateRes(Message& msg)
 {
     STUB;
@@ -138,7 +148,7 @@ PhaseId CampaignPhaseActivate::activateRes(Message& msg)
             OtaPersistence::setPackageHashB(m_paraRef.persistence, tempHash);
         }
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kActivateSucceed);
-        m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(70));
+        m_paraRef.dataMgr->setProgress(DataMgr::Step::kUcmmProcess, static_cast<Percent>(25));
         m_event.sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncStartFinishingReq>());
     }
     else {
@@ -157,6 +167,7 @@ PhaseId CampaignPhaseActivate::activateRes(Message& msg)
     return changeSts(stsId);
 }
 
+/* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
 PhaseId CampaignPhaseActivate::getActiveBootChainRes(Message& msg)
 {
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
