@@ -94,7 +94,9 @@ copy_rpu_bin () {
     if [ "$CUSTOMER" = "ppj_fvg4" ]; then
         copy_bin ${SOURCE_RPU_APP_BIN_1BB2} ${TARGET_RPU_APP_BIN_1BB2}
         copy_bin ${SOURCE_RPU_APP_BIN_2BB2} ${TARGET_RPU_APP_BIN_2BB2}
-        copy_bin ${SOURCE_RPU_APP_BIN_1BC0} ${TARGET_RPU_APP_BIN_1BC0}
+        if [ "$DV_VARIANT" = "true" ]; then
+            copy_bin ${SOURCE_RPU_APP_BIN_1BC0} ${TARGET_RPU_APP_BIN_1BC0}
+        fi
         copy_bin ${SOURCE_RPU_APP_BIN_2B_B_B1_SVC} ${TARGET_RPU_APP_BIN_2B_B_B1_SVC}
         copy_bin ${SOURCE_RPU_APP_BIN_2B_B_B2_SVC} ${TARGET_RPU_APP_BIN_2B_B_B2_SVC}
     elif [ "${CUSTOMER}_${project_variant}" = "cpj_nissan_l42p" ]; then
