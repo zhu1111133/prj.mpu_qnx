@@ -34,9 +34,10 @@
 #include "typesconvert.hpp"
 #include "commonconst.hpp"
 
-/* PRQA S 2442,5003 EOF */
+/* PRQA S 2442,5003, 2976 EOF */
 // PRQA S 2427 EOF # 2427 fundamental type in interface
 // PRQA S 3722 EOF # 3722 implicit type conversion in function call
+// PRQA S 2976 EOF # 2976 Future is default-constructed then assigned from TransferData() before every wait_for/use; reviewed manually.
 
 namespace
 {
