@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <acf xmlversion="2.0.0">
   <components>
-    <component name="qac" target="C" version="12.1.0"/>
-    <component name="qacpp" target="C++" version="7.1.0"/>
-    <component name="dataflow" target="C_CPP" version="2.1.0"/>
+    <component name="qac" target="C" version="12.3.0"/>
+    <component name="qacpp" target="C++" version="7.3.0"/>
+    <component name="dataflow" target="C_CPP" version="2.3.0"/>
   </components>
   <component_settings>
-    <input_to component="qac" target="C" version="12.1.0">
-      <option name="-remark " argument="*****Section m3cm Replacement Version V25.0_H2025.2********" />
+    <input_to component="qac" target="C" version="12.3.0">
+      <option name="-remark " argument="*****Section m3cm Replacement Version V25.1_P2025.4********" />
       <option name="-warncall " argument="malloc=5118" />
       <option name="-warncall " argument="calloc=5118" />
       <option name="-warncall " argument="free=5118" />
@@ -91,6 +91,15 @@
       <option name="-warncall " argument="sprintf=5129" />
       <option name="-warncall " argument="sscanf=5129" />
       <option name="-warncall " argument="vsprintf=5129" />
+      <option name="-warncall " argument="snprintf=5124" />
+      <option name="-warncall " argument="vfscanf=5124" />
+      <option name="-warncall " argument="vscanf=5124" />
+      <option name="-warncall " argument="vsnprintf=5124" />
+      <option name="-warncall " argument="vsscanf=5124" />
+      <option name="-warncall " argument="swprintf=5124" />
+      <option name="-warncall " argument="swscanf=5124" />
+      <option name="-warncall " argument="vswprintf=5124" />
+      <option name="-warncall " argument="vswscanf=5124" />
       <option name="-warnmacroexpansion " argument="setjmp=5137" />
       <option name="-warncall " argument="setjmp=5137" />
       <option name="-warncall " argument="longjmp=5137" />
@@ -179,7 +188,7 @@
       <option name="-warncall " argument="srand=5143" />
       <option name="-warnmacroexpansion " argument="rand=5143" />
       <option name="-warnmacroexpansion " argument="srand=5143" />
-      <option name="-remark " argument="*****Section certccm Replacement Version V25.0_H2025.2********" />
+      <option name="-remark " argument="*****Section certccm Replacement Version V25.1_P2025.4********" />
       <option name="-cre " argument="s|(# *pragma +warning *\( *default\b)|_QAC_WARN_DEFAULT_PRAGMA // \1|" />
       <option name="-d " argument="_QAC_WARN_DEFAULT_PRAGMA=" />
       <option name="-warncall " argument="fscanf=5005" />
@@ -348,8 +357,8 @@
       <option name="-warncall " argument="rewind=5046" />
       <option name="-warncall " argument="setbuf=5046" />
       <option name="-warncall " argument="ctime=5046" />
-      <option name="-remark " argument="*****Section mta Replacement Version V25.0_H2025.2********" />
-      <option name="-remark " argument="*****Section Bosch Rules Version V25.0_H2025.2********" />
+      <option name="-remark " argument="*****Section mta Replacement Version V25.1_P2025.4********" />
+      <option name="-remark " argument="*****Section Bosch Rules Version V25.1_P2025.4********" />
       <option name="-via " argument="${QAC_SETTINGS_COMPILER}" />
       <option name="-po " argument="df::function_timeout=60000" />
       <option name="-po " argument="df::analyse_header_functions=intra" />
@@ -469,8 +478,8 @@
       <option name="-warnmacroexpansion " argument="FE_INVALID=5136" />
       <option name="-warnmacroexpansion " argument="FE_ALL_EXCEPT=5136" />
     </input_to>
-    <input_to component="dataflow" target="C_CPP" version="2.1.0">
-      <option name="-remark " argument="*****Section Bosch Rules Version V25.0_H2025.2********" />
+    <input_to component="dataflow" target="C_CPP" version="2.3.0">
+      <option name="-remark " argument="*****Section Bosch Rules Version V25.1_P2025.4********" />
       <option name="-po " argument="df::query_timeout=500" />
       <option name="-po " argument="df::function_timeout=60000" />
       <option name="-po " argument="df::inter=3" />
