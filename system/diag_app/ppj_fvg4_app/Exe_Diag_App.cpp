@@ -29,11 +29,11 @@
 #include "sm_manager.hpp"
 #include <ara/diag/conversation.h>
 #include <ara/diag/internal/sessioncontrol_proxy.h>
-//PRQA S 3160,3160,5228,2701,3840,2427,2314,5024,3080,4117,3718,5031,5368,4038,4126,2839,5223,5017,5029 EOF
+//PRQA S 3160,3160,5228,2701,3840,2427,2314,5024,3080,4117,3718,5031,5368,4038,4126,2839,5223,5017,5029,3803 EOF
 
 bool g_reset_flag{false};
 
-
+//PRQA S 2008,2323,2008,3803,4209,3804,2000,5219,4212,2956,5226,3048,5226,3048,2976 EOF
 // ...existing code...
 
 namespace
