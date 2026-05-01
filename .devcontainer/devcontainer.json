@@ -41,7 +41,6 @@
 	],
 	"containerEnv": {
 		"CONAN_USER_HOME": "${localEnv:CONAN_USER_HOME:~}",
-		"CONAN_HOME": "${localEnv:CONAN_HOME:~/.conan2}",
-		"CCACHE_DIR": "${localEnv:CCACHE_DIR:~}"
+		"CONAN_HOME": "${localEnv:CONAN_HOME:~/.conan2}"
 	}
 }
