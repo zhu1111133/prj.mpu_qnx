@@ -1,0 +1,60 @@
+# Copyright (C) 2025 Robert Bosch GmbH.
+# The reproduction, distribution and utilization of this file as well
+# as the communication of its contents to others without express
+# authorization is prohibited. Offenders will be held liable for the
+# payment of damages. All rights reserved in the event of the grant of
+# a patent, utility model or design.
+steps:
+  - bash: |
+      set -eo pipefail
+      CONAN2_HOME_DIR="$(Pipeline.Workspace)/.conan2"
+      mkdir -p "${CONAN2_HOME_DIR}"
+      # Create the download dir up-front so the Cache@2 Post-job save step can
+      # always tar it, even if the build fails before setup_env_build.yml runs.
+      mkdir -p "$(CONAN_DOWNLOAD_CACHE_DIR)"
+      # Branch key: $(source_branch) with `/` replaced by `_`, mirroring the
+      # derivation in cache_ccache.yml. Used as the second-tier restoreKeys
+      # fragment so feature branches share a tgz cache lineage with develop.
+      BRANCH_KEY="$(source_branch)"
+      BRANCH_KEY="${BRANCH_KEY//\//_}"
+      echo "##vso[task.setvariable variable=CONAN_HOME]${CONAN2_HOME_DIR}"
+      echo "##vso[task.setvariable variable=CONAN2_BRANCH_KEY]${BRANCH_KEY}"
+      echo "[INFO] CONAN_HOME             : ${CONAN2_HOME_DIR}"
+      echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
+      echo "[INFO] Conan tgz branch key   : ${BRANCH_KEY}"
+    displayName: Prepare Conan2 cache variables
+
+  - task: Cache@2
+    displayName: Cache - Conan2 tgz
+    inputs:
+      # Key structure mirrors cache_ccache.yml's `ccache_mpu` key on purpose:
+      #
+      #   <namespace> | "<OS>" | "<branch>" | <BuildId> | <CACHE_VERSION>
+      #
+      # The `$(Build.BuildId)` slot is the **save-always** trick: BuildId is
+      # unique per run, so the primary key never matches an existing entry,
+      # which forces Cache@2 to perform a Post-job save on every successful
+      # build. That is also what structurally immunises this key against the
+      # "literal $(azure_cache_version) poison" bug previously documented in
+      # docs/pipeline-caching.md Section 10.6: even if $(CACHE_VERSION)
+      # resolves to a literal string, BuildId still differs every run, so no
+      # single 0-byte entry can ever lock in. The `Cache.SkipSave` guard in
+      # build.yml stays as belt-and-braces against wasting Azure storage on
+      # an empty save.
+      #
+      # Restore ladder (top to bottom, first match wins):
+      #   1. same branch              -> hot cache for the same branch's prior runs
+      #   2. develop                  -> warm start on every feature branch
+      #   3. any cache for this OS    -> last-resort, still better than cold
+      #
+      # The brand-new `conan2_mpu` namespace is unreachable from any pre-fix
+      # `conan2_dl_v*` entry, so the historical zero-byte cache cannot leak in.
+      key: 'conan2_mpu | "$(Agent.OS)" | "$(CONAN2_BRANCH_KEY)" | $(Build.BuildId) | $(CACHE_VERSION)'
+      restoreKeys: |
+        conan2_mpu | "$(Agent.OS)" | "$(CONAN2_BRANCH_KEY)"
+        conan2_mpu | "$(Agent.OS)" | "develop"
+        conan2_mpu | "$(Agent.OS)"
+      path: $(CONAN_DOWNLOAD_CACHE_DIR)
+      cacheHitVar: CONAN_TGZ_CACHE_RESTORED
+    condition: eq(variables.USE_CACHE, 'true')
+    continueOnError: true
