@@ -39,7 +39,6 @@ ensure_someip_server_mac()
 
 ensure_someip_alias_ip
 ensure_someip_server_mac
-pfctl -d
 
 echo "BSW: App initialization"
 

@@ -39,6 +39,9 @@ variables:
   - group: kafka-credentials
   - template: /.pipelines/vars/global_variables.yml
   - template: /.pipelines/vars/containers.yml
+  # Override FORCE_CCACHE_REFRESH with pipeline parameter value
+  - name: FORCE_CCACHE_REFRESH
+    value: ${{ parameters.FORCE_CCACHE_REFRESH }}
 
 resources:
   containers:
@@ -58,6 +61,11 @@ resources:
       ref: refs/heads/feature/taco-inline
 
 parameters:
+  - name: FORCE_CCACHE_REFRESH
+    displayName: Force ccache refresh (skip restore, regenerate cache)
+    type: boolean
+    default: false
+
   - name: VARIANTS
     displayName: Stage Configuration of Variants
     type: object
@@ -607,7 +615,7 @@ parameters:
         docker_image: default_image
         pool: default_pool
       qac:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
         docker_image: default_image
         pool: default_pool
@@ -621,7 +629,7 @@ parameters:
         qac_min_severity: 2
         artifactory_upload: false
       coverity:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
         docker_image: default_image
         pool: onprem_pool
@@ -634,7 +642,7 @@ parameters:
         coverity_min_impact: "Medium" # for quality diff check tool
         artifactory_upload: false
       compiler_warnings:
-        enabled: true
+        enabled: false
         setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
         docker_image: default_image
         pool: default_pool

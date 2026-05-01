@@ -84,8 +84,7 @@ PhaseId CampaignPhaseFinish::updateFinish(Message& msg)
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const UcmmUpdateFinishReq* const rmsg = dynamic_cast<UcmmUpdateFinishReq*>(&msg);
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not UcmmUpdateFinishReq message";
-        return getPhaseId();
+        return failAndIdle("CampaignPhaseFinish::updateFinish");
     }
     const StsId stsId = finishResult(rmsg->getResult(), rmsg->needGetErrorCode(), msg.getSeqId());
     return changeSts(stsId);
@@ -93,16 +92,8 @@ PhaseId CampaignPhaseFinish::updateFinish(Message& msg)
 
 CampaignPhaseFinish::StsId CampaignPhaseFinish::finishResult(Bool result, Bool needGetErrorCode, swupdate::com::SeqId seqId) const
 {
-    StsId stsId{StsId::kDone};
     Log_Info(m_paraRef.log) << "update finish, result: " << result;
-    if (!result && needGetErrorCode) {
-        // get error code
-        m_event.sendEvent(seqId, EventId::EventUcmmRequester, std::make_unique<FuncGetCampaignHistoryReq>(0, 0));
-        // so we can receive the error code
-        stsId = StsId::kWorking;
-    }
-    cleanCampaignFlags();
-    return stsId;
+    return tryRequestHistory(result, needGetErrorCode, seqId) ? StsId::kWorking : StsId::kDone;
 }
 
 /* coverity[uncaught_exception] SYSSW_V_UNCAUGHT_02: Non-throwing per AUTOSAR AP design; Will check and fix in future release. */
@@ -146,8 +137,7 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
     /* PRQA S 3400 EOF #RB_DEVIATION_PJ-W3_qacpp_3400 */
     const FuncFinishRes* const rmsg = dynamic_cast<FuncFinishRes*>(&msg);
     if (nullptr == rmsg) {
-        Log_Error(m_paraRef.log) << "not FuncFinishRes message";
-        return getPhaseId();
+        return failAndIdle("CampaignPhaseFinish::finishRes");
     }
     if (rmsg->getFinishResult() == FuncFinishRes::FinishResult::kSucceed) {
         m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloneSucceed);
@@ -191,11 +181,8 @@ PhaseId CampaignPhaseFinish::finishRes(Message& msg)
         }
     }
     else {
-        // we have nothing to do with clone failed
-        m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloneFailed);
-        // do not get error code from ucm, set directly
-        m_paraRef.dataMgr->setUpgradeErrorCode(ErrorCode::CloneFailed);
-        std::ignore = finishResult(false, false, rmsg->getSeqId());
+           m_paraRef.dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kCloneFailed);
+           std::ignore = finishResult(false, true, rmsg->getSeqId());
     }
     notifyProgress();
 

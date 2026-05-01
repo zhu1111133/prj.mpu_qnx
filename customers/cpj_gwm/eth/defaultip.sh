@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/bin/ksh
 
 #---for  ppj_fvg4 proj---
 
