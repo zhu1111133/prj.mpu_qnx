@@ -3,7 +3,7 @@
 		"pre_cmd": [
 			"[ -d ${DEPLOY_BASESYS_DIR}/ ] || mkdir -p ${DEPLOY_BASESYS_DIR}/",
 			"[ ! -d ${SRC_INSTALL_DIR}/hobot ] && exit 0 || cp -r ${SRC_INSTALL_DIR}/hobot/* ${DEPLOY_BASESYS_DIR}",
-			"[ ! -d ${SRC_INSTALL_DIR}/hobot ] && exit 0 || rm ${DEPLOY_BASESYS_DIR}/lib/sensor/libar0233.so",
+			"[ ! -d ${SRC_INSTALL_DIR}/hobot ] && exit 0 || rm -rf ${DEPLOY_BASESYS_DIR}/lib/sensor && mkdir -p ${DEPLOY_BASESYS_DIR}/lib/sensor",
 			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/basesystem.build ${DEPLOY_BASESYS_DIR} ${PRODUCT_IMAGE_DIR}/basesystem.img"
 		],
 		"depends": ["boot_a"],
