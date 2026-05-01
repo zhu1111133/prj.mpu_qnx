@@ -4,77 +4,111 @@ echo "Build VRTE package..."
 
 . core-utils.sh
 
+SUDO_CMD=()
+
+init_privilege_mode()
+{
+    if [ "$(id -u)" -eq 0 ]; then
+        SUDO_CMD=()
+        return 0
+    fi
+
+    if sudo -n true 2>/dev/null; then
+        SUDO_CMD=(sudo -n)
+        return 0
+    fi
+
+    echo "ERROR: sudo non-interactive access is required for metadata-preserving install copy." >&2
+    return 1
+}
+
+run_or_sudo()
+{
+    "${SUDO_CMD[@]}" "$@"
+    return $?
+}
+
+ensure_dir()
+{
+    run_or_sudo mkdir -p "$1"
+}
+
+copy_any()
+{
+    local src="$1"
+    local dst="$2"
+    echo "Copying $src to $dst"
+    # -a preserves mode, ownership, timestamps, links, and directories recursively.
+    run_or_sudo cp -a -- "$src" "$dst"
+}
+
+copy_glob_any()
+{
+    local pattern="$1"
+    local dst="$2"
+    local matches=()
+
+    shopt -s nullglob
+    matches=( $pattern )
+    shopt -u nullglob
+
+    if [ ${#matches[@]} -eq 0 ]; then
+        return 0
+    fi
+
+    for m in "${matches[@]}"; do
+        copy_any "$m" "$dst"
+    done
+}
+
 function install_package()
 {
-    mkdir -p ${TARGET_DEPLOY_DIR}/opt/vrte/etc
-    cp ${ROOT_PROJECT_PATH}/buildinfo.txt ${RB_INSTALL_PATH}/opt/
-    mkdir -p ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/ara-timesync ${RB_INSTALL_PATH}/opt/vrte/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/crypto_daemon ${RB_INSTALL_PATH}/opt/vrte/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/bin ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/ecu-cfg ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/dlt_message_filter.conf ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/dlt-qnx-system.conf ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/dlt.conf ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/dlt_gateway.conf ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dev-aap-dlt/etc/dlt-slog2ctxt.json ${RB_INSTALL_PATH}/opt/vrte/dev-aap-dlt/etc/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/dia-diagnostic-manager ${RB_INSTALL_PATH}/opt/vrte/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/etc ${RB_INSTALL_PATH}/opt/vrte/.
-    mkdir -p ${RB_INSTALL_PATH}/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/exm-aap-execution-manager/bin                                                  ${RB_INSTALL_PATH}/opt/vrte/exm-aap-execution-manager/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/exm__prp_class1_SWCL_flatcfg.bin         ${RB_INSTALL_PATH}/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/log_rb_exmd__prp_class1_SWCL_flatcfg.bin ${RB_INSTALL_PATH}/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/phm_rb_exmd__prp_class1_SWCL_flatcfg.bin ${RB_INSTALL_PATH}/opt/vrte/exm-aap-execution-manager/etc/ecu-cfg/
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/lib ${RB_INSTALL_PATH}/opt/vrte/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/nm-network-manager ${RB_INSTALL_PATH}/opt/vrte/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/prp-os-addons ${RB_INSTALL_PATH}/opt/vrte/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-aptpd2 ${RB_INSTALL_PATH}/opt/vrte/.
-    # commenting below line since the file is not generated
-    # rm "$OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-com/etc/ecu-cfg/someip_publisher_process__prp_class1_SWCL_flatcfg.bin"
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/rb-com ${RB_INSTALL_PATH}/opt/vrte/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/saf-aap-platform-health-management ${RB_INSTALL_PATH}/opt/vrte/.
-    mkdir -p ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/lib ${RB_INSTALL_PATH}/opt/vrte/stm-project/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/etc ${RB_INSTALL_PATH}/opt/vrte/stm-project/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/bin/rb-stm-shutdown-os ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/stm-project/bin/rb-stm ${RB_INSTALL_PATH}/opt/vrte/stm-project/bin/.
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte/usr ${RB_INSTALL_PATH}/opt/vrte/.
+    ensure_dir "${TARGET_DEPLOY_DIR}/opt/vrte/etc"
+    ensure_dir "${RB_INSTALL_PATH}/opt"
+    copy_any "${ROOT_PROJECT_PATH}/buildinfo.txt" "${RB_INSTALL_PATH}/opt/"
+    copy_any "$OUT_DIR/_bin_$VRTEB_ARCH/opt/vrte" "${RB_INSTALL_PATH}/opt/."
 
     # copy ecu-cfg files of diag_app
-    mkdir -p ${RB_INSTALL_PATH}/opt/app/diag_app/
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/diag_app/* ${RB_INSTALL_PATH}/opt/app/diag_app/
+    ensure_dir "${RB_INSTALL_PATH}/opt/app/diag_app/"
+    copy_any "$OUT_DIR/_bin_$VRTEB_ARCH/opt/app/diag_app/." "${RB_INSTALL_PATH}/opt/app/diag_app/"
     # copy ecu-cfg files of ota_app
-    mkdir -p ${RB_INSTALL_PATH}/opt/app/ota_app/
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/ota_app/* ${RB_INSTALL_PATH}/opt/app/ota_app/
+    ensure_dir "${RB_INSTALL_PATH}/opt/app/ota_app/"
+    copy_any "$OUT_DIR/_bin_$VRTEB_ARCH/opt/app/ota_app/." "${RB_INSTALL_PATH}/opt/app/ota_app/"
     # copy ecu-cfg files of aracom_gateway
-    mkdir -p ${RB_INSTALL_PATH}/opt/app/aracom_gateway/
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/aracom_gateway/* ${RB_INSTALL_PATH}/opt/app/aracom_gateway/
+    ensure_dir "${RB_INSTALL_PATH}/opt/app/aracom_gateway/"
+    copy_any "$OUT_DIR/_bin_$VRTEB_ARCH/opt/app/aracom_gateway/." "${RB_INSTALL_PATH}/opt/app/aracom_gateway/"
     # copy ecu-cfg files of persistency_manager
-    # mkdir -p ${RB_INSTALL_PATH}/opt/app/persistency_manager/
-    # cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/persistency_manager/* ${RB_INSTALL_PATH}/opt/app/persistency_manager/
+    ensure_dir "${RB_INSTALL_PATH}/opt/app/persistency_manager/"
+    copy_any "$OUT_DIR/_bin_$VRTEB_ARCH/opt/app/persistency_manager/." "${RB_INSTALL_PATH}/opt/app/persistency_manager/"
+    
+    echo "End of Installing VRTE application target files to ${RB_INSTALL_PATH}/opt/vrte/"
 
-    cp -f arch/$TARGET_ARCHITECTURE/startup.sh ${RB_INSTALL_PATH}/opt/vrte/etc/startup.sh
+    copy_any "arch/aarch64/release/startup.sh" "${RB_INSTALL_PATH}/opt/vrte/etc/startup.sh"
+    
     
     if [ -f "arch/$TARGET_ARCHITECTURE/init_$RB_CUSTOMER_NAME.sh" ]; then
-        cp -f arch/$TARGET_ARCHITECTURE/init_$RB_CUSTOMER_NAME.sh ${RB_INSTALL_PATH}/opt/init.sh
+        copy_any "arch/$TARGET_ARCHITECTURE/init_$RB_CUSTOMER_NAME.sh" "${RB_INSTALL_PATH}/opt/init.sh"
     else
-        cp -f arch/$TARGET_ARCHITECTURE/init.sh ${RB_INSTALL_PATH}/opt/init.sh
+        copy_any "arch/$TARGET_ARCHITECTURE/init.sh" "${RB_INSTALL_PATH}/opt/init.sh"
     fi
+
+    echo "copied startup.sh and init.sh to ${RB_INSTALL_PATH}/opt/vrte/etc/ and ${RB_INSTALL_PATH}/opt/ respectively"
 
     # if ip_config override files available?
     if [ -d "ip_config_override/$RB_CUSTOMER_NAME" ]; then
         if [ -d "ip_config_override/${RB_CUSTOMER_NAME}/${PROJECT_VARIANT}" ]; then
             echo "Customer $RB_CUSTOMER_NAME has special ip_config_override files, copy them to opt folder."
-            cp ip_config_override/${RB_CUSTOMER_NAME}/${PROJECT_VARIANT}/* ${RB_INSTALL_PATH}/opt/
+            copy_glob_any "ip_config_override/${RB_CUSTOMER_NAME}/${PROJECT_VARIANT}/*" "${RB_INSTALL_PATH}/opt/"
         else
             echo "Customer $RB_CUSTOMER_NAME has ip_config_override files, copy them to opt folder."
-            cp ip_config_override/${RB_CUSTOMER_NAME}/* ${RB_INSTALL_PATH}/opt/
+            copy_glob_any "ip_config_override/${RB_CUSTOMER_NAME}/*" "${RB_INSTALL_PATH}/opt/"
         fi
     fi
+    echo "copied ip_config_override files to ${RB_INSTALL_PATH}/opt/"
 
     # copy "ip_config_override.txt" as how to
     if [ -f "ip_config_override/ip_config_override.txt" ]; then
-        cp -f ip_config_override/ip_config_override.txt ${RB_INSTALL_PATH}/opt/ip_config_override.txt
+        copy_any "ip_config_override/ip_config_override.txt" "${RB_INSTALL_PATH}/opt/ip_config_override.txt"
     fi
 
     #DV_ test variant overrides the init.sh
@@ -84,11 +118,13 @@ function install_package()
             mkdir -p ${RB_INSTALL_PATH}/opt/camera_dv_test/
             cp -rfP "${ROOT_PROJECT_PATH}/test/camera_dv_test_cpj_chery_e0va/." "${RB_INSTALL_PATH}/opt/camera_dv_test/"
         else
-            cp -f arch/$TARGET_ARCHITECTURE/init_dv.sh ${RB_INSTALL_PATH}/opt/init.sh
-            mkdir -p ${RB_INSTALL_PATH}/opt/camera_dv_test/
-            cp -rfP "${ROOT_PROJECT_PATH}/test/camera_dv_test/." "${RB_INSTALL_PATH}/opt/camera_dv_test/"
+            copy_any -f arch/$TARGET_ARCHITECTURE/init_dv.sh ${RB_INSTALL_PATH}/opt/init.sh
+            ensure_dir -p ${RB_INSTALL_PATH}/opt/camera_dv_test/
+            copy_any -rfP "${ROOT_PROJECT_PATH}/test/camera_dv_test/." "${RB_INSTALL_PATH}/opt/camera_dv_test/"
         fi
     fi
+
+    echo "End of Installing VRTE target files to ${RB_INSTALL_PATH}/opt/vrte/"
 }
 
 function update_software_version()
@@ -165,10 +201,14 @@ mkdir -p ${OUT_DIR}
 
 echo "$HR_TOP_DIR/out/tmp_environment_variables.sh"
 
+
 if [ -e $HR_TOP_DIR/out/tmp_environment_variables.sh ]; then
 	echo "source tmp environment variables ..."
 	source $HR_TOP_DIR/out/tmp_environment_variables.sh
 fi
+
+init_privilege_mode || exit 1
+
 
 cmd=$1
 if [ "$cmd" = "clean" ]; then
