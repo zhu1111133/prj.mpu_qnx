@@ -8,7 +8,7 @@ set(BUILD_VARIANT "$ENV{RB_BUILD_TYPE}")
 message(STATUS "Security policy - build variant: ${BUILD_VARIANT}")
 
 if(BUILD_VARIANT STREQUAL "debug")
-    set(SECPOL_SRC "${CMAKE_CURRENT_SOURCE_DIR}/enable_secpolgen_dev.sh")
+    set(SECPOL_SRC "${CMAKE_CURRENT_SOURCE_DIR}/03_SECPOL_ACTIVATE.sh")
     message(STATUS "Using dev secpol script")
 else()
     set(SECPOL_SRC "${CMAKE_CURRENT_SOURCE_DIR}/enable_secpolgen_release.sh")

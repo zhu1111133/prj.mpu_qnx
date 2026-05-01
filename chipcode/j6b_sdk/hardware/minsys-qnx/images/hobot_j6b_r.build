@@ -88,6 +88,7 @@
 [type=link] /bin/sh=/bin/ksh
 [type=link] /dev/console=/dev/ser1
 [type=link] /tmp=/userdata/tmp
+[type=link] /var/tmp=/tmp
 [type=link] /var/log=/tmp
 [type=link] /usr/tmp=/tmp
 
@@ -540,7 +541,7 @@ libiconv.so.1
 /bin/secpollaunch=secpollaunch
 /bin/secpolmonitor=secpolmonitor
 /bin/secpolpush=secpolpush
-/proc/boot/secpol.bin=../../../install/aarch64le/proc/boot/secpol.bin
+/proc/boot/secpol.bin=../../../install/aarch64le/var/tmp/secpol.bin
 
 /sbin/mqueue=mqueue
 /sbin/pipe=pipe

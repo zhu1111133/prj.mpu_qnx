@@ -1,0 +1,117 @@
+# == AOS-internal secpol file for platform testing purpose ==
+# This file does not reflect a secure implementation as a customer project would need
+# Therefore, do not use outside AOS context.
+
+#===========================================================================
+# NOTE - As you are not using the -bl procnto option, it is not possible for
+#        security policies to be as secure as they could be.
+#===========================================================================
+
+# This represents a policy that should allow a system to perform all the
+# same actions as have been observed since the policy generator has been
+# running.
+
+# Adapted from secpol_qnx8.txt provided by the middleware team.
+# Standard Bosch/VRTE declarations from the original file are omitted here
+# because they already come from the mandatory policy stack and redeclaring them
+# causes secpolcompile conflicts.
+
+## - AOS-specific type declarations (not in mandatory policies)
+type ksh_t;
+type robot_t;
+type sshd_t__privsep;
+type secpolgen_t;
+type aos_esme_default_t;
+type aos_amp_default_t;
+type enable_spawn_ptype;
+type disable_spawn_ptype;
+type tracelogger_t;
+## -
+
+## - AOS Ops Secpol Debugging requirements
+allow secpolgen_t self:ability {
+    nonroot
+    pathspace
+    mem_phys
+    prot_exec
+    interrupt:2147418112
+    io
+    trace
+    map_fixed
+    public_channel
+};
+
+allow_attach secpolgen_t /dev/secpolgenerate/...;
+allow_attach ksh_t /dev/secpolgenerate/...;
+allow_attach secpolgen_t /dev/name/local/_tracelog;
+# Allow block driver to mount AOS partition at /opt/aos
+allow_attach devb_sdmmc_hobotj6x_t {
+/opt/aos
+mount+:/opt/aos
+};
+## -
+
+## - AOS application requirements
+# === Rules for type aos_esme_default_t ============
+allow aos_esme_default_t self:ability {
+    nonroot
+    noinherit
+    mem_lock
+    mem_phys
+    pgrp
+    priority
+    prot_exec
+    map_fixed
+    spawn
+    settypeid:aos_amp_default_t
+    settypeid:aos_esme_default_t
+    signal
+    spawn_setgid
+    spawn_setuid
+    setgid
+    wait
+    iofunc/chown
+};
+
+allow aos_esme_default_t self : ability  { 
+    gain_priv:io
+    gain_priv:network/privport
+    gain_priv:network/rawsocket
+    gain_priv:network/jailroot
+    gain_priv:channel_connect
+};
+
+# === Rules for type aos_amp_default_t ============
+allow aos_amp_default_t self:ability {
+    nonroot
+    noinherit
+    mem_lock
+    mem_phys
+    priority
+    prot_exec
+    map_fixed
+    signal:41-46
+    pgrp
+};
+
+allow disable_spawn_ptype self:ability {
+    nonroot
+    pgrp
+    prot_exec
+    priority
+    map_fixed
+};
+
+allow tracelogger_t self:ability {
+    nonroot
+    pathspace
+    mem_phys
+    prot_exec
+    interrupt:2147418112
+    io
+    trace
+    map_fixed
+    public_channel
+    channel_connect:secpolgen_t
+};
+## -

@@ -49,22 +49,23 @@
 
 	display_msg Welcome to J6B QNX...
 
-	# Setup Environment variables
-	ENV=/etc/profile
-
+    # Setup Environment variables
 	LOGLEVEL=3
 	QH_LOG_CONFIG_CTX=all:slog2=info
 	QH_LOG_CONFIG_SLOG2="high:min_sev=warning;low:pages=32;flags:discard_newline"
 	QH_LOG_CONFIG_SLOG2__camsys="high:pages=8,min_sev=warning;low:pages=128;flags:discard_newline"
 	LIBC_STRINGS=aarch64_neon
 
-    secpolpush
+    # Policy activation is handled by enable_secpolgen.sh (single path).
+    #secpolpush
 
-    #enable secpolgenerate
-    #etc/init.d/enable_secpolgen.sh
+    etc/init.d/enable_secpolgen.sh
 
     #on -u 0 secpolgenerate -v -u -t 50
-    on -u 0 secpolgenerate -l -v     #monitoring,restricted,verbose,slog2 mode
+    #on -u 0 secpolgenerate -l -v     #monitoring,restricted,verbose,slog2 mode
+
+    # ENV for subsequent session shells
+	ENV=/etc/profile
 
 	[pri=10r] on -T initrc_t hbinitrc -f /etc/slm/init_qnx.rc -m 1 -s 0 &
 
@@ -103,6 +104,7 @@
 [type=link] /tmp=/userdata/tmp
 [type=link] /var/log=/tmp
 [type=link] /usr/tmp=/tmp
+[type=link] /var/tmp=/tmp
 [type=link] /data=/userdata
 [type=link] /app=/asw
 
@@ -703,7 +705,7 @@ libbz2.so.1
 [uid=0 gid=0 perms=0555] /bin/secpollaunch=secpollaunch
 [uid=0 gid=0 perms=0555] /bin/secpolmonitor=secpolmonitor
 [uid=0 gid=0 perms=0555] /bin/secpolpush=secpolpush
-[uid=0 gid=0 perms=644] /proc/boot/secpol.bin=../../../install/aarch64le/proc/boot/secpol.bin
+[uid=0 gid=0 perms=644] /proc/boot/secpol.bin=../../../install/aarch64le/var/tmp/secpol.bin
 
 /sbin/mqueue=mqueue
 /sbin/pipe=pipe
