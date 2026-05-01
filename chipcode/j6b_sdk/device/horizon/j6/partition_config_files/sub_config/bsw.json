@@ -2,7 +2,7 @@
 	"bsw_common": {
 		"pre_cmd": [
 			"[ -d ${DEPLOY_BSW_DIR}/ ] || mkdir -p ${DEPLOY_BSW_DIR}/",
-			"${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/bsw.build ${PRODUCT_IMAGE_DIR}/bsw.img"
+			"sudo -E ${QNX_HOST}/usr/bin/mkqnx6fsimg ${SRC_BLD_DIR}/bsw.build ${PRODUCT_IMAGE_DIR}/bsw.img"
 		],
 		"depends": ["boot_a"],
 		"medium": "emmc",
