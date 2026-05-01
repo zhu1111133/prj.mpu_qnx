@@ -6,13 +6,13 @@
 
 [uid=0 gid=0 perms=0755] /etc/buildinfo.txt=${DEPLOY_BSW_DIR}/buildinfo.txt
 [uid=0 gid=0 perms=0755] /etc/init.sh==${DEPLOY_BSW_DIR}/init.sh
-[uid=0 gid=0 perms=0755] /etc/ip_config_override.txt=${DEPLOY_BSW_DIR}/ip_config_override.txt
-[uid=0 gid=0 perms=0755] /etc/ip_dwceqos0=${DEPLOY_BSW_DIR}/ip_dwceqos0
-[uid=0 gid=0 perms=0755] /etc/ip_dwceqos1=${DEPLOY_BSW_DIR}/ip_dwceqos1
-[uid=0 gid=0 perms=0755] /etc/ip_mask_dwceqos0=${DEPLOY_BSW_DIR}/ip_mask_dwceqos0
-[uid=0 gid=0 perms=0755] /etc/ip_mask_dwceqos1=${DEPLOY_BSW_DIR}/ip_mask_dwceqos1
-[uid=0 gid=0 perms=0755] /etc/mac_addr_dwceqos0=${DEPLOY_BSW_DIR}/mac_addr_dwceqos0
-[uid=0 gid=0 perms=0755] /etc/mac_addr_dwceqos1=${DEPLOY_BSW_DIR}/mac_addr_dwceqos1
+#[uid=0 gid=0 perms=0755] /etc/ip_config_override.txt=${DEPLOY_BSW_DIR}/ip_config_override.txt
+#[uid=0 gid=0 perms=0755] /etc/ip_dwceqos0=${DEPLOY_BSW_DIR}/ip_dwceqos0
+#[uid=0 gid=0 perms=0755] /etc/ip_dwceqos1=${DEPLOY_BSW_DIR}/ip_dwceqos1
+#[uid=0 gid=0 perms=0755] /etc/ip_mask_dwceqos0=${DEPLOY_BSW_DIR}/ip_mask_dwceqos0
+#[uid=0 gid=0 perms=0755] /etc/ip_mask_dwceqos1=${DEPLOY_BSW_DIR}/ip_mask_dwceqos1
+#[uid=0 gid=0 perms=0755] /etc/mac_addr_dwceqos0=${DEPLOY_BSW_DIR}/mac_addr_dwceqos0
+#[uid=0 gid=0 perms=0755] /etc/mac_addr_dwceqos1=${DEPLOY_BSW_DIR}/mac_addr_dwceqos1
 [uid=0 gid=0 perms=0755] /etc/version=${DEPLOY_BSW_DIR}/version
 
 [uid=0 gid=0 type=dir dperms=0755] /vrte
