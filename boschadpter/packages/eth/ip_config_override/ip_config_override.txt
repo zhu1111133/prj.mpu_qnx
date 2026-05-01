@@ -1,0 +1,49 @@
+IP_CONFIG_OVERRIDE_FEATURE
+--------------------------
+This feature is to override the default IPs assigned
+
+Ethernet devices
+----------------
+dwceqos0 - OnBoard Ethernet
+dwceqos1 - Debug Ethernet
+
+
+How to configure dwceqos0?
+--------------------------
+create files 
+    opt/eth/ip_dwceqos0
+    opt/eth/ip_mask_dwceqos0
+    opt/eth/mac_addr_dwceqos0
+    opt/eth/vlan0
+
+Change the configuration
+    ip_dwceqos0            - for ip_address
+    ip_mask_dwceqos0       - for net_mask
+    mac_addr_dwceqos0      - for mac_address
+    vlan0                  - for vlan of dwceqos0 if
+
+default values
+    opt/eth/ip_dwceqos0        - 10.44.0.28
+    opt/eth/ip_mask_dwceqos0   - 255.255.255.0
+    opt/eth/mac_addr_dwceqos0  - 02:50:51:00:00:0B
+    opt/eth/vlan0              - #IP,VLANID,PCP,MASK,MAC
+
+How to configure dwceqos1?
+--------------------------
+create files 
+    opt/eth/ip_dwceqos1
+    opt/eth/ip_mask_dwceqos1
+    opt/eth/mac_addr_dwceqos1
+    opt/eth/vlan1
+
+Change the configuration
+    ip_dwceqos1            - for ip_address
+    ip_mask_dwceqos1       - for net_mask
+    mac_addr_dwceqos1      - for mac_address
+    vlan1                  - for vlan of dwceqos0 if
+
+default values
+    opt/eth/ip_dwceqos1        - 10.43.0.28
+    opt/eth/ip_mask_dwceqos1   - 255.255.255.0
+    opt/eth/mac_addr_dwceqos1  - 02:50:51:00:00:02
+    opt/eth/vlan1              - #IP,VLANID,PCP,MASK,MAC

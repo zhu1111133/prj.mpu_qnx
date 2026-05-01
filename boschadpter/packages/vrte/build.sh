@@ -92,6 +92,7 @@ function install_package()
         copy_any "arch/$TARGET_ARCHITECTURE/init.sh" "${RB_INSTALL_PATH}/opt/init.sh"
     fi
 
+
     echo "copied startup.sh and init.sh to ${RB_INSTALL_PATH}/opt/vrte/etc/ and ${RB_INSTALL_PATH}/opt/ respectively"
 
     # if ip_config override files available?
