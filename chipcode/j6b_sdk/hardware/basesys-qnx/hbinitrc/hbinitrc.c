@@ -886,7 +886,7 @@ void start_service(Service *local_services, bool boot_flag) {
         ret = -1;
         while ((ret != 0) && (secpol_count < MAX_SECPOL_TIMEOUT)) {
             //coverity[misra_c_2012_rule_10_3_violation:SUPPRESS], ## violation reason SYSSW_V_10.3_02
-            ret = secpol_transition_type(NULL, "testinitrc_t", SECPOL_TYPE_NAME);
+            ret = secpol_transition_type(NULL, "initrc_t", SECPOL_TYPE_NAME);
             secpol_count++;
             osal_msleep(1);
         }

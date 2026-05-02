@@ -50,8 +50,8 @@ function install_package()
     mkdir -p ${RB_INSTALL_PATH}/opt/app/aracom_gateway/
     cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/aracom_gateway/* ${RB_INSTALL_PATH}/opt/app/aracom_gateway/
     # copy ecu-cfg files of persistency_manager
-    mkdir -p ${RB_INSTALL_PATH}/opt/app/persistency_manager/
-    cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/persistency_manager/* ${RB_INSTALL_PATH}/opt/app/persistency_manager/
+    # mkdir -p ${RB_INSTALL_PATH}/opt/app/persistency_manager/
+    # cp -rfP $OUT_DIR/_bin_$VRTEB_ARCH/opt/app/persistency_manager/* ${RB_INSTALL_PATH}/opt/app/persistency_manager/
 
     cp -f arch/$TARGET_ARCHITECTURE/startup.sh ${RB_INSTALL_PATH}/opt/vrte/etc/startup.sh
     
@@ -59,22 +59,6 @@ function install_package()
         cp -f arch/$TARGET_ARCHITECTURE/init_$RB_CUSTOMER_NAME.sh ${RB_INSTALL_PATH}/opt/init.sh
     else
         cp -f arch/$TARGET_ARCHITECTURE/init.sh ${RB_INSTALL_PATH}/opt/init.sh
-    fi
-
-    # if ip_config override files available?
-    if [ -d "ip_config_override/$RB_CUSTOMER_NAME" ]; then
-        if [ -d "ip_config_override/${RB_CUSTOMER_NAME}/${PROJECT_VARIANT}" ]; then
-            echo "Customer $RB_CUSTOMER_NAME has special ip_config_override files, copy them to opt folder."
-            cp ip_config_override/${RB_CUSTOMER_NAME}/${PROJECT_VARIANT}/* ${RB_INSTALL_PATH}/opt/
-        else
-            echo "Customer $RB_CUSTOMER_NAME has ip_config_override files, copy them to opt folder."
-            cp ip_config_override/${RB_CUSTOMER_NAME}/* ${RB_INSTALL_PATH}/opt/
-        fi
-    fi
-
-    # copy "ip_config_override.txt" as how to
-    if [ -f "ip_config_override/ip_config_override.txt" ]; then
-        cp -f ip_config_override/ip_config_override.txt ${RB_INSTALL_PATH}/opt/ip_config_override.txt
     fi
 
     #DV_ test variant overrides the init.sh

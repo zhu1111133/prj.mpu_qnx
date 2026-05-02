@@ -66,6 +66,7 @@ private:
     PhaseId startActivating(const Message& msg);
     PhaseId activateRes(Message& msg);
     PhaseId getActiveBootChainRes(Message& msg);
+    PhaseId restoreBootChainRes(Message& msg);
     PhaseId updateFinish(Message& msg);
     StsId finishResult(Bool result, Bool needGetErrorCode, swupdate::com::SeqId seqId) const;
 
@@ -91,6 +92,7 @@ private:
         {MsgId::kFuncGetCampaignHistory, std::bind(&CampaignPhaseActivate::getCampaignHistoryRes, this, std::placeholders::_1)},
         {MsgId::kFuncActivate, std::bind(&CampaignPhaseActivate::activateRes, this, std::placeholders::_1)},
         {MsgId::kFuncGetActiveBootChain, std::bind(&CampaignPhaseActivate::getActiveBootChainRes, this, std::placeholders::_1)},
+        {MsgId::kFuncRestoreBootChain, std::bind(&CampaignPhaseActivate::restoreBootChainRes, this, std::placeholders::_1)},
     };
 
     Map<StsId, PhaseMap> m_stsMap{
