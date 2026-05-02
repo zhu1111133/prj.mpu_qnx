@@ -40,12 +40,16 @@ allow secpolgen_t self:ability {
     map_fixed
     public_channel
 };
+allow secpolgen_t self:ability {
+    channel_connect:slogger2_t
+};
 
 allow_attach secpolgen_t /dev/secpolgenerate/...;
 allow_attach ksh_t /dev/secpolgenerate/...;
 allow_attach secpolgen_t /dev/name/local/_tracelog;
 # Allow block driver to mount AOS partition at /opt/aos
 allow_attach devb_sdmmc_hobotj6x_t {
+/
 /opt/aos
 mount+:/opt/aos
 };

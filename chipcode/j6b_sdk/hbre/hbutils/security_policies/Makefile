@@ -33,7 +33,6 @@ install:
 	@echo "[secpol] SEC_CUSTOMER_POLICY_FILE   = $(SEC_CUSTOMER_POLICY_FILE)"
 	@echo "[secpol] SEC_DEFAULT_POLICY_FILE    = $(SEC_DEFAULT_POLICY_FILE)"
 	@echo "[secpol] OUT_DIR                    = $(OUT_DIR)"
-	@echo "[secpol] TARGET_SECPOL_BIN          = ${SRC_INSTALL_DIR}/var/tmp/secpol.bin"
 	@echo "[secpol] ========================================================="
 
 	secpolcompile -o ${OUT_DIR}/secpol.bin \
@@ -43,9 +42,9 @@ install:
 		${SEC_PLATFORM_POLICY_FILE} \
 		${SEC_DEFAULT_POLICY_FILE} \
 		${SEC_CUSTOMER_POLICY_FILE}
-	$(Q)mkdir -p ${SRC_INSTALL_DIR}/var/tmp/
-	$(Q)install -d ${SRC_INSTALL_DIR}/var/tmp/
-	install $(OUT_DIR)/* ${SRC_INSTALL_DIR}/var/tmp/
+	$(Q)mkdir -p ${SRC_INSTALL_DIR}/proc/boot/
+	$(Q)install -d ${SRC_INSTALL_DIR}/proc/boot/
+	install $(OUT_DIR)/* ${SRC_INSTALL_DIR}/proc/boot/
 
 clean:
 	rm -f $(OUT_DIR)/*
