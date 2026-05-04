@@ -471,6 +471,7 @@ function build_img
 		PATH=$PATH:$QNX_HOST/usr/bin:$QNX_CONFIGURATION/bin:$QNX_BASE/jre/bin:$QNX_BASE/host/common/bin
 	fi
 
+	echo "LAXMI Args passed: ${@:1}"
 	partitions.py -m "${@:1}"
 	if [ x"${USE_MINI_HSM}" == x"true" ];then
 		cp ${PRODUCT_IMAGE_DIR}/fpt_nose.img ${PRODUCT_IMAGE_DIR}/fpt.img
