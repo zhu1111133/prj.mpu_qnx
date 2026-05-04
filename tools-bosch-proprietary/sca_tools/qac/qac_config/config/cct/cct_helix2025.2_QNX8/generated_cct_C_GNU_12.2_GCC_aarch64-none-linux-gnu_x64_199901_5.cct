@@ -6,8 +6,8 @@
 * "HOST": "x64",
 * "TARGET": "aarch64-none-linux-gnu",
 * "SOURCE_LANGUAGE": "C",
-* "COMPILER_CMD": "/home/dno4hc/mnt/ws/chipcode/j6b_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-gcc",
-* "COMPILER_ADDITIONAL_ARGS" : ["-std=gnu99","-fdiagnostics-show-option","-Wall","-Wcast-align","-Werror-implicit-function-declaration","-Wextra","-Wfloat-equal","-Wformat-nonliteral","-Wformat-security","-Wformat=2","-Winit-self","-Wmissing-declarations","-Wmissing-format-attribute","-Wmissing-include-dirs","-Wmissing-noreturn","-Wmissing-prototypes","-Wnested-externs","-Wpointer-arith","-Wshadow","-Wstrict-prototypes","-Wswitch-default","-Wwrite-strings","-Wno-missing-field-initializers","-Wno-format-zero-length","-Wno-c2x-extensions","-Wdeclaration-after-statement","-Wredundant-decls","-Wold-style-definition","-Wstrict-aliasing=2","-Wundef","-Os","-g3","-fpic","-mstrict-align","-mno-outline-atomics","-Wno-redundant-decls","-Wno-switch-default","-Wno-declaration-after-statement","-nostdinc","-isystem","/home/dno4hc/mnt/ws/chipcode/j6b_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin/../lib/gcc/aarch64-none-linux-gnu/12.2.1/include"],
+* "COMPILER_CMD": "${QAC_SOURCE_ROOT}/chipcode/j6b_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin/aarch64-none-linux-gnu-gcc",
+* "COMPILER_ADDITIONAL_ARGS" : ["-std=gnu99","-fdiagnostics-show-option","-Wall","-Wcast-align","-Werror-implicit-function-declaration","-Wextra","-Wfloat-equal","-Wformat-nonliteral","-Wformat-security","-Wformat=2","-Winit-self","-Wmissing-declarations","-Wmissing-format-attribute","-Wmissing-include-dirs","-Wmissing-noreturn","-Wmissing-prototypes","-Wnested-externs","-Wpointer-arith","-Wshadow","-Wstrict-prototypes","-Wswitch-default","-Wwrite-strings","-Wno-missing-field-initializers","-Wno-format-zero-length","-Wno-c2x-extensions","-Wdeclaration-after-statement","-Wredundant-decls","-Wold-style-definition","-Wstrict-aliasing=2","-Wundef","-Os","-g3","-fpic","-mstrict-align","-mno-outline-atomics","-Wno-redundant-decls","-Wno-switch-default","-Wno-declaration-after-statement","-nostdinc","-isystem","${QAC_SOURCE_ROOT}/chipcode/j6b_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/bin/../lib/gcc/aarch64-none-linux-gnu/12.2.1/include"],
 * "ADDITIONAL_INCLUDES": "DATA/GNU_GCC-gcc/Stub",
 * "INCLUDE_LIST" : [
 *    {"INCLUDE_STRUCTURE": {
@@ -44,8 +44,8 @@
 -cre "s/(typedef\s+)(un)?(signed)?\s*int\s+(\w+)\s+__attribute__\(\(_*mode_*\(_*([QHSDIF]+)_*\)\)\)/\1 __QAC_MODE_\5_INT_TYPE(\2) \4/"
 
 * CIP replacement
--q "/home/dno4hc/mnt/ws/chipcode/j6b_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/lib/gcc/aarch64-none-linux-gnu/12.2.1/include"
--si "/home/dno4hc/mnt/ws/chipcode/j6b_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/lib/gcc/aarch64-none-linux-gnu/12.2.1/include"
+-q "${QAC_SOURCE_ROOT}/chipcode/j6b_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/lib/gcc/aarch64-none-linux-gnu/12.2.1/include"
+-si "${QAC_SOURCE_ROOT}/chipcode/j6b_sdk/out/host/toolchain/arm-gnu-toolchain-12.2.rel1-x86_64-aarch64-none-linux-gnu/lib/gcc/aarch64-none-linux-gnu/12.2.1/include"
 
 * preprocessor symbol definitions
 -sd __aarch64__="1"

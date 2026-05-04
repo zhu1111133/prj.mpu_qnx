@@ -7,7 +7,7 @@
 * "TARGET": "x86_64-linux-gnu",
 * "SOURCE_LANGUAGE": "C",
 * "COMPILER_CMD": "/usr/bin/cc",
-* "COMPILER_ADDITIONAL_ARGS" : ["-Wall","-Wstrict-prototypes","-O2","-fomit-frame-pointer","-std=gnu11","-idirafterinclude","-idirafter/home/dno4hc/mnt/ws/chipcode/j6b_sdk/uboot/include","-idirafter/home/dno4hc/mnt/ws/chipcode/j6b_sdk/uboot/arch/arm/include"],
+* "COMPILER_ADDITIONAL_ARGS" : ["-Wall","-Wstrict-prototypes","-O2","-fomit-frame-pointer","-std=gnu11","-idirafterinclude","-idirafter${QAC_SOURCE_ROOT}/chipcode/j6b_sdk/uboot/include","-idirafter${QAC_SOURCE_ROOT}/chipcode/j6b_sdk/uboot/arch/arm/include"],
 * "ADDITIONAL_INCLUDES": "DATA/GNU_GCC-gcc/Stub",
 * "INCLUDE_LIST" : [
 *    {"INCLUDE_STRUCTURE": {
@@ -52,12 +52,12 @@
 -si "/usr/include/x86_64-linux-gnu"
 -q "/usr/include"
 -si "/usr/include"
--q "/home/dno4hc/mnt/ws/chipcode/j6b_sdk/uboot/include"
--si "/home/dno4hc/mnt/ws/chipcode/j6b_sdk/uboot/include"
--q "/home/dno4hc/mnt/ws/chipcode/j6b_sdk/uboot/arch/arm/include"
--si "/home/dno4hc/mnt/ws/chipcode/j6b_sdk/uboot/arch/arm/include"
--q "/home/dno4hc/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build/uboot/include"
--si "/home/dno4hc/mnt/ws/chipcode/j6b_sdk/out/debug-qnx-64/build/uboot/include"
+-q "${QAC_SOURCE_ROOT}/chipcode/j6b_sdk/uboot/include"
+-si "${QAC_SOURCE_ROOT}/chipcode/j6b_sdk/uboot/include"
+-q "${QAC_SOURCE_ROOT}/chipcode/j6b_sdk/uboot/arch/arm/include"
+-si "${QAC_SOURCE_ROOT}/chipcode/j6b_sdk/uboot/arch/arm/include"
+-q "${QAC_SOURCE_ROOT}/chipcode/j6b_sdk/out/debug-qnx-64/build/uboot/include"
+-si "${QAC_SOURCE_ROOT}/chipcode/j6b_sdk/out/debug-qnx-64/build/uboot/include"
 
 * preprocessor symbol definitions
 -sd __amd64="1"

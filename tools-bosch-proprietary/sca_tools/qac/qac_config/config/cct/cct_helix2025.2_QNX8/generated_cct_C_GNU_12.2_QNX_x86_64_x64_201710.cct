@@ -6,7 +6,7 @@
 * "HOST": "x64",
 * "TARGET": "x86_64",
 * "SOURCE_LANGUAGE": "C",
-* "COMPILER_CMD": "/home/dno4hc/.conan2/p/qnx_b3f21a67855a22/p/qos802/host/linux/x86_64/usr/bin/qcc",
+* "COMPILER_CMD": "/home/drn6kor/.conan2/p/qnx_b3f21a67855a22/p/qos802/host/linux/x86_64/usr/bin/qcc",
 * "COMPILER_ADDITIONAL_ARGS" : ["-fno-common","-O1","-fno-aggressive-loop-optimizations","-g","-Wall","-Wextra","-Wconversion","-Wuninitialized","-Wstrict-aliasing","-Wcast-align","-Wundef","-pedantic"],
 * "ADDITIONAL_INCLUDES": "DATA/GNU_GCC-gcc/Stub",
 * "INCLUDE_LIST" : [
@@ -44,10 +44,10 @@
 -cre "s/(typedef\s+)(un)?(signed)?\s*int\s+(\w+)\s+__attribute__\(\(_*mode_*\(_*([QHSDIF]+)_*\)\)\)/\1 __QAC_MODE_\5_INT_TYPE(\2) \4/"
 
 * CIP replacement
--q "/home/dno4hc/.conan2/p/qnx_b3f21a67855a22/p/qos802/target/qnx/usr/include"
--si "/home/dno4hc/.conan2/p/qnx_b3f21a67855a22/p/qos802/target/qnx/usr/include"
--q "/home/dno4hc/.conan2/p/qnx_b3f21a67855a22/p/qos802/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include"
--si "/home/dno4hc/.conan2/p/qnx_b3f21a67855a22/p/qos802/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include"
+-q "/home/drn6kor/.conan2/p/qnx_b3f21a67855a22/p/qos802/target/qnx/usr/include"
+-si "/home/drn6kor/.conan2/p/qnx_b3f21a67855a22/p/qos802/target/qnx/usr/include"
+-q "/home/drn6kor/.conan2/p/qnx_b3f21a67855a22/p/qos802/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include"
+-si "/home/drn6kor/.conan2/p/qnx_b3f21a67855a22/p/qos802/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include"
 
 * preprocessor symbol definitions
 -sd __amd64="1"
@@ -464,6 +464,6 @@
 -it enum="unsigned int, signed int, unsigned long, signed long"
 -u-
 
--q "/home/dno4hc/.conan2/p/qnx_b3f21a67855a22/p/qos802/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include"
+-q "/home/drn6kor/.conan2/p/qnx_b3f21a67855a22/p/qos802/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include"
 
--si "/home/dno4hc/.conan2/p/qnx_b3f21a67855a22/p/qos802/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include"
+-si "/home/drn6kor/.conan2/p/qnx_b3f21a67855a22/p/qos802/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include"

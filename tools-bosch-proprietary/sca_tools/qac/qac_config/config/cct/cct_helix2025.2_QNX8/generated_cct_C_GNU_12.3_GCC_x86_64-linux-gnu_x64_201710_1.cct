@@ -494,6 +494,6 @@
 -it enum="unsigned int, signed int, unsigned long, signed long"
 -u-
 
--q "/home/dno4hc/.conan2/p/qnx_b3f21a67855a22/p/qos802/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include"
+-q "/home/drn6kor/.conan2/p/qnx_b3f21a67855a22/p/qos802/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include"
 
--si "/home/dno4hc/.conan2/p/qnx_b3f21a67855a22/p/qos802/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include"
+-si "/home/drn6kor/.conan2/p/qnx_b3f21a67855a22/p/qos802/host/linux/x86_64/usr/lib/gcc/x86_64-pc-nto-qnx8.0.0/12.2.0/include"
