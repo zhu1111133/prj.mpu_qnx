@@ -109,6 +109,7 @@ allow aos_amp_default_t self:ability {
     pgrp
     iofunc/read
     iofunc/exec
+    fork
 };
 
 allow aos_amp_default_t {
@@ -123,6 +124,7 @@ allow disable_spawn_ptype self:ability {
     priority
     map_fixed
     spawn_setuid:120
+    spawn_setgid:220
 };
 
 allow tracelogger_t self:ability {
