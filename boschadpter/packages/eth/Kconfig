@@ -1,0 +1,38 @@
+menu "eth"
+
+config HB_PKG_ETH
+    depends on HB_COMP_VRTES
+    bool "Build package ETH"
+    default y
+
+config HB_PKG_ETH_USE_REMOTE
+    depends on HB_PKG_ETH
+    bool "Using remote packages"
+    default n
+
+config HB_PKG_ETH_VERSION
+    depends on HB_PKG_ETH
+    string "deb version"
+    default "1.0.0"
+
+config HB_PKG_ETH_DEV_DEB
+    depends on HB_PKG_ETH && !HB_PKG_ETH_USE_REMOTE
+    bool "dev-deb"
+    default y
+
+config HB_PKG_ETH_RUNTIME_DEB
+    depends on HB_PKG_ETH && !HB_PKG_ETH_USE_REMOTE
+    bool "runtime-deb"
+    default y
+
+config HB_PKG_ETH_SRC_TAR
+    depends on HB_PKG_ETH && !HB_PKG_ETH_USE_REMOTE
+    bool "src-tar"
+
+config HB_PKG_ETH_PATH
+    depends on HB_PKG_ETH && !HB_PKG_ETH_USE_REMOTE
+    string "Path to package ETH"
+    default "../../boschadpter/packages/eth"
+
+endmenu
+

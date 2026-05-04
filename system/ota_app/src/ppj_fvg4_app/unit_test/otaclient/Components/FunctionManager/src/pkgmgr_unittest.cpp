@@ -140,6 +140,16 @@ TEST_F(PkgMgrTest, ParsePackage_PrepareDirFails) {
     EXPECT_EQ(ec, ErrorCode::CreateFolderFailed);
 }
 
+TEST_F(PkgMgrTest, ParsePackage_ParseManifestFails) {
+    mgr->setPackagePath("/tmp/ut_fm_work/package.zip");
+    g_stub_file_exists_ref() = true;
+    g_stub_create_dir_ref() = true;
+    g_stub_decompress_ref() = false;
+    ErrorCode ec = ErrorCode::Ok;
+    EXPECT_FALSE(mgr->parsePackage(ec));
+    EXPECT_EQ(ec, ErrorCode::PackageNotExist);
+}
+
 TEST_F(PkgMgrTest, ParsePackage_CheckSpaceFails) {
     mgr->setPackagePath("/tmp/ut_fm_work/package.zip");
     g_stub_file_exists_ref() = true;
