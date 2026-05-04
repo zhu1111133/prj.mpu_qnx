@@ -310,7 +310,7 @@ namespace Executable
 {
     static const ara::core::StringView COMPONENT_CONTEXT{"Exe_Diag_App/Exe_Diag_App_RootSwComponent"};
     static volatile std::atomic<bool> stopMain{false};
-    static std::atomic<bool> stopMainWorker{false};
+    std::atomic<bool> stopMainWorker{false};
 
     class App
     {
