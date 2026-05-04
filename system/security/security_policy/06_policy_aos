@@ -122,6 +122,7 @@ allow disable_spawn_ptype self:ability {
     prot_exec
     priority
     map_fixed
+    spawn_setuid:120
 };
 
 allow tracelogger_t self:ability {
