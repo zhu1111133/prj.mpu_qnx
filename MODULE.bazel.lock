@@ -190,6 +190,19 @@
   },
   "selectedYankedVersions": {},
   "moduleExtensions": {
+    "//tools/bazel/toolchains/qnx_aarch64_new:extensions.bzl%qnx_sdp_detect": {
+      "general": {
+        "bzlTransitiveDigest": "BRGa8AvayAjaZB2SkSMXFhNm9KpzLhZDAxw2eBeLdMk=",
+        "usagesDigest": "WpL/kckUHw8M+o8CBLA8r8K6qP2zzMqDhAGTaC4Geec=",
+        "recordedInputs": [],
+        "generatedRepoSpecs": {
+          "qnx_sdp": {
+            "repoRuleId": "@@//tools/bazel/toolchains/qnx_aarch64_new:detect_qnx_sdp.bzl%detect_qnx_sdp",
+            "attributes": {}
+          }
+        }
+      }
+    },
     "@@pybind11_bazel+//:internal_configure.bzl%internal_configure_extension": {
       "general": {
         "bzlTransitiveDigest": "06cynZ1bCvvy8zHPrrDlXq+Z68xmjctHpfFxi+zEpJY=",

@@ -19,6 +19,13 @@ build:qnx_aarch64 --action_env=QNX_TARGET
 build:qnx_aarch64 --action_env=QNX_BASE
 build:qnx_aarch64 --action_env=MKFILES_ROOT
 
+# New Cross-compile for AArch64 QNX 8.0 (ntoaarch64-gcc 12.2.0 via Conan)
+build:qnx_aarch64_new --platforms=//tools/bazel/toolchains/qnx_aarch64_new:qnx_aarch64_platform
+
+# Pass Conan-generated QNX environment variables into QNX actions only.
+build:qnx_aarch64_new --action_env=QNX_HOST
+build:qnx_aarch64_new --action_env=QNX_TARGET
+
 # Debug: verbose subcommands + sandbox inspection
 common:debug --output_filter=ALL
 common:debug --subcommands=pretty_print
