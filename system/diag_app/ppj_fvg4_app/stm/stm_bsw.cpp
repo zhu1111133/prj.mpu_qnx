@@ -155,7 +155,7 @@ void RegisterStmControllerStartupNotifier()
                 else
                 {
                     std::cerr << "[STM-IPC] ERROR: Failed to send running notification to MCU (ret="
-                              << static_cast<unsigned int>(send_ret)
+                              << static_cast<std::uint32_t>(send_ret)
                               << ")." << std::endl;
                 }
             }
@@ -174,7 +174,7 @@ void RegisterStmControllerStartupNotifier()
  *                          signal the worker to exit gracefully.
  * @return A joinable std::thread handle for the spawned worker.
  */
-std::thread StartStmHrIpcWorker(volatile std::atomic<bool>& stopMain)
+std::thread StartStmHrIpcWorker(std::atomic<bool>& stopMain)
 {
     return std::thread([&stopMain]()
     {
@@ -416,7 +416,7 @@ void ProcessControllerSleepRequest()
     {
         std::cerr << "[STM-IPC] Unknown message from MCU (expected sleep request 0x"
                   << std::hex
-                  << static_cast<unsigned int>(kStmSleepShutdownRequestByte)
+                  << static_cast<std::uint32_t>(kStmSleepShutdownRequestByte)
                   << std::dec
                   << "). Ignoring." << std::endl;
         return;
@@ -432,7 +432,7 @@ void ProcessControllerSleepRequest()
     else
     {
         std::cerr << "[STM-IPC] ERROR: Failed to send sleep ACK to MCU (ret="
-                  << static_cast<unsigned int>(ack_ret)
+                  << static_cast<std::uint32_t>(ack_ret)
                   << ")." << std::endl;
     }
 

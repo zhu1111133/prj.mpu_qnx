@@ -78,7 +78,7 @@ void RegisterStmControllerStartupNotifier();
  *                          signal graceful exit.
  * @return A joinable std::thread handle for the spawned worker.
  */
-std::thread StartStmHrIpcWorker(volatile std::atomic_bool& stopMain);
+std::thread StartStmHrIpcWorker(std::atomic_bool& stopMain);
 
 /**
  * @brief Opens and configures the Controller HR IPC channels (ch6 and ch7).
