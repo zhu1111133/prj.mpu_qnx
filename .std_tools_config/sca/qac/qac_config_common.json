@@ -1,5 +1,5 @@
 {
-    "SYNC_TYPE": "MONITOR",
+    "SYNC_TYPE": "AUTO_CCT",
     "ANALYZE_PARAMS": "--file-based-analysis --force-complete --show-timings --retry 2 --assemble-support-analytics --generate-preprocessed-source",
     "MAXIMUM_PARALLEL_WORKERS": 8,
     "QAC_WITH_SUMMARY": true,
