@@ -39,6 +39,7 @@ allow secpolgen_t self:ability {
     trace
     map_fixed
     public_channel
+    channel_connect:devb_sdmmc_hobotj6x_t
 };
 allow secpolgen_t self:ability {
     channel_connect:slogger2_t
@@ -69,11 +70,14 @@ allow aos_esme_default_t self:ability {
     spawn
     settypeid:aos_amp_default_t
     settypeid:aos_esme_default_t
+    settypeid:disable_spawn_ptype
     signal
     spawn_setgid
     spawn_setuid
     setgid
     wait
+    iofunc/read
+    iofunc/exec
     iofunc/chown
 };
 
@@ -84,6 +88,10 @@ allow aos_esme_default_t self : ability  {
     gain_priv:network/jailroot
     gain_priv:channel_connect
 };
+
+allow aos_esme_default_t {
+    devb_sdmmc_hobotj6x_t
+}:channel connect;
 
 # === Rules for type aos_amp_default_t ============
 allow aos_amp_default_t self:ability {
@@ -96,7 +104,14 @@ allow aos_amp_default_t self:ability {
     map_fixed
     signal:41-46
     pgrp
+    iofunc/read
+    iofunc/exec
 };
+
+allow aos_amp_default_t {
+    ramdisk_t
+    devb_sdmmc_hobotj6x_t
+}:channel connect;
 
 allow disable_spawn_ptype self:ability {
     nonroot
@@ -117,5 +132,6 @@ allow tracelogger_t self:ability {
     map_fixed
     public_channel
     channel_connect:secpolgen_t
+    channel_connect:devb_sdmmc_hobotj6x_t
 };
 ## -
