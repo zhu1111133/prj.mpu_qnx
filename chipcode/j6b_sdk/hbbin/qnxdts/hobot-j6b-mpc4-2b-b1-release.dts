@@ -222,6 +222,19 @@
 			bias-disable;
 		};
 	};
+
+	// rx_enabled state: both TX and RX as UART (enabled via diag)
+	peri_uart0_rx_enabled: peri_uart0_rx_enabled_func {
+		pinmux {
+			function = "peri_uart0";
+			pins = "peri_uart0_txd", "peri_uart0_rxd";
+		};
+		pinconf {
+			pins = "peri_uart0_txd", "peri_uart0_rxd";
+			drive-strength = <2>;
+			bias-disable;
+		};
+	};
 	// MPC4 VCON
 	vcon_gpios_479: vcon_gpios_479_func {
 		pinmux {
@@ -412,8 +425,9 @@
 	phy-reset = <480>;
 };
 &uart0 {
-	pinctrl-names = "default";
-	pinctrl-0 = <&peri_uart0_mpc4>;
+	pinctrl-names = "default", "rx_enabled";
+	pinctrl-0 = <&peri_uart0_mpc4>;       /* default: RX as GPIO (disabled) */
+	pinctrl-1 = <&peri_uart0_rx_enabled>; /* rx_enabled: RX as UART (enabled via diag) */
 };
 //example pinctrl code for viper
 // &vin_vcon0 {

@@ -75,15 +75,15 @@
     # Wait for serial device to be created by uart1 service
     waitfor /dev/ser1 10
 
-    # Force uart0 back to default state (RX as GPIO) on normal boot.
-    /bin/uart0_pinctrl_enable default
 
-    # Now reopen the serial console
-    reopen /dev/ser1
+@RELEASE_ONLY@    # Force uart0 back to default state (RX as GPIO) on normal boot.
+@RELEASE_ONLY@    /bin/uart0_pinctrl_enable default
 
-    # Keep console RX disabled in UART termios as an additional safeguard.
-    stty -cread
+@RELEASE_ONLY@    # Now reopen the serial console
+@RELEASE_ONLY@    reopen /dev/ser1
 
+@RELEASE_ONLY@    # Keep console RX disabled in UART termios as an additional safeguard.
+@RELEASE_ONLY@    stty -cread
 	waitfor /dev/pf
 	#enable firewal
 	etc/init.d/firewall.sh &
@@ -600,7 +600,7 @@ libbz2.so.1
 [uid=0 gid=0 perms=755] /sbin/boardinfo=../../../install/aarch64le/sbin/boardinfo
 [uid=0 gid=0 perms=755] /sbin/hbinitrc=../../../install/aarch64le/sbin/hbinitrc
 [uid=0 gid=0 perms=744] /bin/enable_uart.sh=../../../install/aarch64le/bin/enable_uart.sh
-[uid=0 gid=0 perms=755] /bin/uart0_pinctrl_enable=../../../install/aarch64le/bin/uart0_pinctrl_enable
+@RELEASE_ONLY@[uid=0 gid=0 perms=755] /bin/uart0_pinctrl_enable=../../../install/aarch64le/bin/uart0_pinctrl_enable
 
 ## UFS
 ## UFS
