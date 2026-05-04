@@ -2433,9 +2433,10 @@ static int32_t bpu_core_hw_cmd(bpu_core_hw_inst_t *core, uint32_t cmd, uint64_t 
 		}
 		break;
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
-	case BPU_EXCEPTION:
+	case BPU_EXCEPTION: {
 		ret = bpu_core_message_ctrl_send(core, (uint32_t)BPU_EXCEPTION_EVENT, args);
 		break;
+	}
 	//coverity[misra_c_2012_rule_10_3_violation:SUPPRESS] ## violation reason SYSSW_V_10.3_02
 	case FW_HEARTBEAT_TIME: {
 		uint64_t *tmp_timestamp;

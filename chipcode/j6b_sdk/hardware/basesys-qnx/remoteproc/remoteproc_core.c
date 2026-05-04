@@ -2589,10 +2589,11 @@ static void rproc_crash_handler_work(struct work_struct *work)
 	if (!rproc->recovery_disabled)
 		rproc_trigger_recovery(rproc);
 
-out:
+out: {
 #if !defined(RPROC_QNX)
 	pm_relax(rproc->dev.parent);
 #endif
+}
 }
 
 /**
