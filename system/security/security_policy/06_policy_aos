@@ -39,6 +39,8 @@ allow secpolgen_t self:ability {
     trace
     map_fixed
     public_channel
+    xprocess_query:0
+    signal:0
     channel_connect:devb_sdmmc_hobotj6x_t
 };
 allow secpolgen_t self:ability {
@@ -60,6 +62,7 @@ mount+:/opt/aos
 # === Rules for type aos_esme_default_t ============
 allow aos_esme_default_t self:ability {
     nonroot
+    fork
     noinherit
     mem_lock
     mem_phys
