@@ -76,14 +76,15 @@
     waitfor /dev/ser1 10
 
 
-@RELEASE_ONLY@    # Force uart0 back to default state (RX as GPIO) on normal boot.
-@RELEASE_ONLY@    /bin/uart0_pinctrl_enable default
+    @RELEASE_ONLY@    # Force uart0 back to default state (RX as GPIO) on normal boot.
+    @RELEASE_ONLY@    /bin/uart0_pinctrl_enable default
 
-@RELEASE_ONLY@    # Now reopen the serial console
-@RELEASE_ONLY@    reopen /dev/ser1
+    # Now reopen the serial console
+    reopen /dev/ser1
 
-@RELEASE_ONLY@    # Keep console RX disabled in UART termios as an additional safeguard.
-@RELEASE_ONLY@    stty -cread
+    @RELEASE_ONLY@    # Keep console RX disabled in UART termios as an additional safeguard.
+    @RELEASE_ONLY@    stty -cread
+
 	waitfor /dev/pf
 	#enable firewal
 	etc/init.d/firewall.sh &
