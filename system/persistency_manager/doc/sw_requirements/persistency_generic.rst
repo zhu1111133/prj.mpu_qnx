@@ -92,90 +92,102 @@ The following chapter describes all requirements for `persistency_manager`.
    :da_verification_criteria: No
    :da_cfr_index: Low
 
-   The emmc calib partition should not be updatable via OTA.   
+   The emmc calib partition shall not be updatable via OTA application.   
 
 .. req-sw:: Data Integrity Protection During Write Operations
    :id: REQ_SW_FV_IF_PDM_GENERIC_04
    :da_safety_integrity: ASIL B
-   :derives:
+   :derives: CB_722050
    :da_general_comment: Reviewed with IEV5KOR, ITG3KOR and VMT2KOR
-                        PDM software shall use CRC-32 IEEE 802.3 (0x04C11DB7) as the checksum algorithm for ensuring data integrity during write operations.
    :da_safety_relevance: FUSA
    :da_security_relevance: No
    :da_status: Submitted
    :da_cfr_index: Low
    :da_test_platform: Debugger_HoL
    :da_verification_criteria:
-      Power on ECU
-      trigger the data write operation
-      take the dump of the data from the partition where data is stored
-      calculate the CRC value using the same algorithm and compare with the stored CRC value
+                           1. Power on the system.
+                           2. Trigger the data write operation for the target application.
+                           3. Retrieve the stored data from the designated storage location example (/userdata/pdm)
+                           4. Compute the CRC using the defined algorithm.
+                           5. Compare the computed CRC with the stored CRC to verify data integrity
+
 
    The PDM software shall ensure data integrity during write operations by generating a CRC checksum and storing it together with the persisted data
+   
+   Note:
+   PDM software shall use CRC-32 IEEE 802.3 (0x04C11DB7) as the checksum algorithm for ensuring data integrity during write operations.
 
 .. req-sw:: Data Integrity Validation During Read Operations
    :id: REQ_SW_FV_IF_PDM_GENERIC_05
    :da_safety_integrity: ASIL B
-   :derives:
+   :derives: CB_722050
    :da_general_comment: Reviewed with IEV5KOR, ITG3KOR and VMT2KOR
-                        PDM software shall use CRC-32 IEEE 802.3 (0x04C11DB7) as the checksum algorithm for ensuring data integrity during read operations.
    :da_safety_relevance: FUSA
    :da_security_relevance: No
    :da_status: Submitted
    :da_cfr_index: Low
    :da_test_platform: Debugger_HoL
    :da_verification_criteria:
-      Power on ECU
-      trigger the data write operation and validate it is stored in the partition
-      take the dump of the data from the partition where data is stored
-      corrupt the stored data or CRC value in the partition where data is stored
-      Restart the ECU 
-      check the fault m_FAULT_MPU_PDM_INTEGRITY_FAILURE is raised due to integrity failure
+                           1. Power on the system.
+                           2. Trigger a data write operation and ensure data is stored successfully example (/userdata/pdm)
+                           3. Perform a read operation for the stored data.
+                           4. Compute CRC using the defined algorithm during the read process.
+                           5. Verify the computed CRC matches the stored CRC value for valid data.
+                           6. Introduce data corruption and perform a read operation.
+                           7. Verify CRC mismatch is detected and default data is send to the application.
+                           8. Check the fault m_FAULT_MPU_PDM_INTEGRITY_FAILURE is raised due to integrity failure.
 
    The PDM software shall validate the integrity of persisted data during read operations by recalculating the CRC checksum and comparing it with the stored checksum.
+
+   Note:
+   PDM software shall use CRC-32 IEEE 802.3 (0x04C11DB7) as the checksum algorithm for ensuring data integrity during write operations.
 
 .. req-sw:: Default PDM Data when Integrity Validation Fails
    :id: REQ_SW_FV_IF_PDM_GENERIC_06
    :da_safety_integrity: ASIL B
-   :derives:
-   :da_general_comment: 
-                        Reviewed with IEV5KOR, ITG3KOR and VMT2KOR
-                        PDM software shall use CRC-32 IEEE 802.3 (0x04C11DB7) as the checksum algorithm for ensuring data integrity during read operations.
+   :derives: CB_722050
+   :da_general_comment: Reviewed with IEV5KOR, ITG3KOR and VMT2KOR
    :da_safety_relevance: FUSA
    :da_security_relevance: No
    :da_status: Submitted
    :da_cfr_index: Low
    :da_test_platform: Debugger_HoL
    :da_verification_criteria:
-      Power on ECU
-      trigger the data write operation and validate it is stored in the partition
-      take the dump of the data from the partition where data is stored
-      corrupt the stored data or CRC value in the partition where data is stored
-      Restart the ECU 
-      check the default value is send via PDM
-      check fault m_FAULT_MPU_PDM_INTEGRITY_FAILURE is raised due to integrity failure
+                           1. Power on the system.
+                           2. Trigger a data write operation and ensure data is stored successfully example (/userdata/pdm)
+                           3. Perform a read operation for the stored data.
+                           4. Compute CRC using the defined algorithm during the read process.
+                           5. Verify the computed CRC matches the stored CRC value for valid data.
+                           6. Introduce data corruption and perform a read operation.
+                           7. Verify CRC mismatch is detected and default data is send to the application.
+                          
 
    The PDM software shall validate the integrity of persisted data during read operations by recalculating the CRC checksum and comparing it with the stored checksum.
 
+   Note:
+   PDM software shall use CRC-32 IEEE 802.3 (0x04C11DB7) as the checksum algorithm for ensuring data integrity during write operations.
 
 .. req-sw:: Fault for PDM Data when Integrity Validation Fails
    :id: REQ_SW_FV_IF_PDM_GENERIC_07
    :da_safety_integrity: ASIL B
    :derives:
-   :da_general_comment: 
-                     Reviewed with IEV5KOR, ITG3KOR and VMT2KOR
-                     PDM software shall use CRC-32 IEEE 802.3 (0x04C11DB7) as the checksum algorithm for ensuring data integrity during read operations.
+   :da_general_comment: Reviewed with IEV5KOR, ITG3KOR and VMT2KOR
    :da_safety_relevance: FUSA
    :da_security_relevance: No
    :da_status: Submitted
    :da_cfr_index: Low
    :da_test_platform: Debugger_HoL
    :da_verification_criteria:
-      Power on ECU
-      trigger the data write operation and validate it is stored in the partition
-      take the dump of the data from the partition where data is stored
-      corrupt the stored data or CRC value in the partition where data is stored
-      Restart the ECU 
-      check the fault m_FAULT_MPU_PDM_INTEGRITY_FAILURE is raised due to integrity failure
+                           1. Power on the system.
+                           2. Trigger a data write operation and ensure data is stored successfully example (/userdata/pdm)
+                           3. Perform a read operation for the stored data.
+                           4. Compute CRC using the defined algorithm during the read process.
+                           5. Verify the computed CRC matches the stored CRC value for valid data.
+                           6. Introduce data corruption and perform a read operation.
+                           7. Verify CRC mismatch is detected and default data is sent to the application.
+                           8. Check the fault m_FAULT_MPU_PDM_INTEGRITY_FAILURE is raised due to integrity failure
 
    The PDM software shall validate the integrity of persisted data during read operations by recalculating the CRC checksum and comparing it with the stored checksum.
+
+   Note:
+   PDM software shall use CRC-32 IEEE 802.3 (0x04C11DB7) as the checksum algorithm for ensuring data integrity during write operations.
