@@ -602,7 +602,7 @@ static int hsm_provider_cbc_ecb_do_stream_update(PROV_HSM_CIPHER_CTX *ctx, unsig
         out += outl;
     }
 
-save_remain:
+save_remain: {
     //coverity[misra_c_2012_rule_18_4_violation:SUPPRESS], ## violation reason SYSSW_V_18.4_01
     const unsigned char *last_block = tmpbuffer + return_len;
     size_t remain = total_len - return_len;
@@ -615,6 +615,7 @@ save_remain:
         tmpbuffer = NULL;
     }
     return (int)return_len;
+}
 }
 
 /**
