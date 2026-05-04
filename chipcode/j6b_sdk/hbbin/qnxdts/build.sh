@@ -57,6 +57,28 @@ function build_dtb () {
 
 }
 
+function update_extlinux_conf () {
+	set -e
+	local EXTLINUX_CONF_PATH="$(dirname "${MODULE_CUR_DIR}")/device/horizon/j6/extlinux/extlinux.conf"
+	
+	if [ ! -f "$EXTLINUX_CONF_PATH" ]; then
+		echo "Warning: extlinux.conf not found at $EXTLINUX_CONF_PATH"
+		return 0
+	fi
+	
+	echo "Updating extlinux.conf default entry based on build mode: ${HR_TARGET_MODE}"
+	
+	if [ "${HR_TARGET_MODE}" = "debug" ]; then
+		# Set default to debug kernel entry by removing any -release suffix
+		sed -i 's/^default \(.*\)-kernel-release/default \1-kernel/' "$EXTLINUX_CONF_PATH"
+	elif [ "${HR_TARGET_MODE}" = "release" ]; then
+		# Set default to release kernel entry by adding -release suffix
+		sed -i 's/^default \(.*\)-kernel$/default \1-kernel-release/' "$EXTLINUX_CONF_PATH"
+	fi
+	
+	echo "Updated default entry in extlinux.conf to: $(grep '^default' "$EXTLINUX_CONF_PATH")"
+}
+
 function build_dtb_all () {
 	if [ "${HR_TARGET_MODE}" = "debug" ]; then
 		build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-1b-b0.dts
@@ -80,6 +102,9 @@ function build_dtb_all () {
 	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-1b-ion-ext.dts
 	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2bb-svc.dts
 	build_dtb -I$MODULE_CUR_DIR/include $MODULE_CUR_DIR/hobot-j6b-mpc4-2bb-b2-svc.dts
+	
+	# Update extlinux.conf to use correct kernel entry based on build mode
+	update_extlinux_conf
 }
 
 function all()
