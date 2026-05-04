@@ -37,4 +37,5 @@ filegroup(
     srcs = [
         ":cjson",
     ],
+    visibility = ["//visibility:public"],
 )

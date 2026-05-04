@@ -26,3 +26,21 @@ platform(
         "@platforms//cpu:aarch64",
     ],
 )
+
+platform(
+    name = "linux_aarch64_new",
+    constraint_values = [
+        "@platforms//os:linux",
+        "@platforms//cpu:aarch64",
+    ],
+)
+
+# ── AArch64 QNX 8.0 (Neutrino) ───────────────────────────────────────────────
+platform(
+    name = "qnx_aarch64_new",
+    constraint_values = [
+        "@platforms//os:qnx",
+        "@platforms//cpu:aarch64",
+    ],
+)
+

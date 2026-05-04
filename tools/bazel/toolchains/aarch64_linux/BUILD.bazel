@@ -25,18 +25,18 @@ filegroup(name = "empty")
 
 cc_toolchain(
     name = "aarch64_linux_cc_toolchain",
-    toolchain_identifier = "aarch64-linux-gnu",
-    toolchain_config     = ":aarch64_linux_config",
-    all_files            = ":empty",
-    compiler_files       = ":empty",
-    linker_files         = ":empty",
-    ar_files             = ":empty",
-    objcopy_files        = ":empty",
-    strip_files          = ":empty",
-    dwp_files            = ":empty",
-    dynamic_runtime_lib  = ":empty",
-    static_runtime_lib   = ":empty",
+    all_files = ":empty",
+    ar_files = ":empty",
+    compiler_files = ":empty",
+    dwp_files = ":empty",
+    dynamic_runtime_lib = ":empty",
+    linker_files = ":empty",
+    objcopy_files = ":empty",
+    static_runtime_lib = ":empty",
+    strip_files = ":empty",
     supports_param_files = True,
+    toolchain_config = ":aarch64_linux_config",
+    toolchain_identifier = "aarch64-linux-gnu",
 )
 
 # ── Toolchain registration ────────────────────────────────────────────────────
@@ -53,6 +53,6 @@ toolchain(
         "@platforms//os:linux",
         "@platforms//cpu:aarch64",
     ],
-    toolchain      = ":aarch64_linux_cc_toolchain",
+    toolchain = ":aarch64_linux_cc_toolchain",
     toolchain_type = "@rules_cc//cc:toolchain_type",
 )

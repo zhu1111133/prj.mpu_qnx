@@ -19,6 +19,8 @@ def _detect_qnx_sdp_impl(repository_ctx):
         "QNX_SDP = \"" + qnx_sdp + "\"\n" +
         "WORKSPACE_ROOT = \"" + ws_root + "\"\n"
     ))
+    print("Detected QNX SDP at: " + qnx_sdp)
+    print("Set QNX_SDP in defs.bzl for use in toolchain configuration.")
 
     repository_ctx.file("BUILD.bazel", content = "")
 

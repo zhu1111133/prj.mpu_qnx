@@ -78,4 +78,5 @@ filegroup(
         ":hpatchzS",
         ":hpatchz",
     ],
+    visibility = ["//visibility:public"],
 )

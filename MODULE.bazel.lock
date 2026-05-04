@@ -190,9 +190,22 @@
   },
   "selectedYankedVersions": {},
   "moduleExtensions": {
+    "//tools/bazel/toolchains/aarch64_linux_new:extensions.bzl%aarch64_linux_tc_detect": {
+      "general": {
+        "bzlTransitiveDigest": "Oq67L+0xUl9wSHdGL2j7Gx4JXYja9sAgyvaFFU9jJ8w=",
+        "usagesDigest": "fwR29ndq2GVNTbCpVEdRb9Jslbagci6yxBMEdkRaYjY=",
+        "recordedInputs": [],
+        "generatedRepoSpecs": {
+          "aarch64_linux_tc": {
+            "repoRuleId": "@@//tools/bazel/toolchains/aarch64_linux_new:detect_aarch64_linux_tc.bzl%detect_aarch64_linux_tc",
+            "attributes": {}
+          }
+        }
+      }
+    },
     "//tools/bazel/toolchains/qnx_aarch64_new:extensions.bzl%qnx_sdp_detect": {
       "general": {
-        "bzlTransitiveDigest": "BRGa8AvayAjaZB2SkSMXFhNm9KpzLhZDAxw2eBeLdMk=",
+        "bzlTransitiveDigest": "PcgBTflrFpnoPC73r8RiB9KTaWcTvffzuuC0LD6rSGY=",
         "usagesDigest": "WpL/kckUHw8M+o8CBLA8r8K6qP2zzMqDhAGTaC4Geec=",
         "recordedInputs": [],
         "generatedRepoSpecs": {
