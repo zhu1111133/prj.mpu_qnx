@@ -309,7 +309,8 @@ void EnsureProgrammingSessionDuringOta();
 namespace Executable
 {
     static const ara::core::StringView COMPONENT_CONTEXT{"Exe_Diag_App/Exe_Diag_App_RootSwComponent"};
-    static std::atomic<bool> stopMain{false};
+    static volatile std::atomic<bool> stopMain{false};
+    static std::atomic<bool> stopMainWorker{false};
 
     class App
     {
@@ -384,6 +385,7 @@ namespace Executable
         static_cast<void>(signal);
         std::cout << "[INFO] Received signal, shutting down..." << std::endl;
         Executable::stopMain = true;
+        Executable::stopMainWorker = true;
     }
 } // namespace Executable
 
@@ -749,7 +751,7 @@ int main(int argc, char **argv)
     // STM BSW: Spawn dedicated HR IPC worker thread that polls ch6 for MCU sleep/shutdown
     // requests; on stm_apuSoc0ShutdownOngoing_e (value 7), sends ACK over ch7 then triggers
     // SM_CORE Controller -> S_ShutdownVrte. Thread exits when stopMain flag is set.
-    std::thread hr_ipc_worker = stm::StartStmHrIpcWorker(Executable::stopMain);
+    std::thread hr_ipc_worker = stm::StartStmHrIpcWorker(Executable::stopMainWorker);
     const bool otaUpdateRequested = IsOtaUpdateRequested();
     if (otaUpdateRequested == true)
     {
