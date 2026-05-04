@@ -25,11 +25,14 @@
 #include <ctime>
 #include <cstdint>
 #include <string>
+#include <iostream>
+#include <fstream>
+#include <vector>
 #include "shared_memory.hpp"
 
 #define DEFAULT_SHM_REQ_BUFFER_NAME "/stil_req_buffer"
 #define DEFAULT_SHM_RES_BUFFER_NAME "/stil_res_buffer"
-#define DEFAULT_SHM_BUFFER_SIZE (size_t)1024*5  // 5kB
+#define DEFAULT_SHM_BUFFER_SIZE (size_t)1024*12000  // 12MB
 
 // Print macros
 #define pr_fmt(fmt)         "[stil_routine] " fmt
@@ -46,15 +49,17 @@ extern slog2_buffer_t slog2_buff;  // slogger2 buffer declared in the cpp
         slog2f(slog2_buff, code, sev, __buf); \
     } while (0)
 
-#define pr_slog2_info(fmt, ...)	pr_slog(0, SLOG2_INFO, fmt, ##__VA_ARGS__)
-#define pr_slog2_err(fmt, ...)	pr_slog(0, SLOG2_ERROR, fmt, ##__VA_ARGS__)
-#define pr_slog2_warn(fmt, ...)	pr_slog(0, SLOG2_WARNING, fmt, ##__VA_ARGS__)
-#define pr_slog2_debug(fmt, ...)	pr_slog(0, SLOG2_DEBUG1, fmt, ##__VA_ARGS__)
+#define pr_slog2_info(fmt, ...)	    pr_slog(0, SLOG2_INFO, fmt, ##__VA_ARGS__)
+#define pr_slog2_err(fmt, ...)	    pr_slog(0, SLOG2_ERROR, fmt, ##__VA_ARGS__)
+#define pr_slog2_warn(fmt, ...)	    pr_slog(0, SLOG2_WARNING, fmt, ##__VA_ARGS__)
+#define pr_slog2_debug(fmt, ...)    pr_slog(0, SLOG2_DEBUG1, fmt, ##__VA_ARGS__)
 
 void slog2Init();
 timespec getFutureTime(uint32_t timeout_ms);
 timespec getTime();
 uint8_t* getShmBuff(const char* name, size_t size);
+bool readFile2Buffer(const std::string& filename, uint8_t* data, size_t* size);
+bool writeBuffer2File(const std::string& filename, const uint8_t* data, size_t size);
 
 struct buffer{
     uint8_t* data;

@@ -30,7 +30,7 @@ void slog2Init()
     buffer_config.buffer_config[0].num_pages = 8;
 
     if (slog2_register(&buffer_config, &slog2_buff, 0) == -1) {
-        pr_info("Error registering slogger2 buffer set!\n");
+        pr_slog2_err("Error registering slogger2 buffer set!");
     }
 }
 
@@ -59,11 +59,83 @@ uint8_t* getShmBuff(const char* name, size_t size) {
     
     // open the shared memory
     if (!shm.open()) {
-        pr_info("failed to open shared memory: %s\n", name);
+        pr_slog2_err("Failed to open shared memory: %s", name);
         return nullptr;
     }
     ptr = (uint8_t*)shm.get_address();
     
     // Closed and unlinked by the creator of the shared memory, do not close or unlink here to keep the data available
     return ptr;
+}
+
+bool readFile2Buffer(const std::string& filename, uint8_t* data, size_t* size) {
+    // Null pointer check
+    if (data == nullptr || size == nullptr) {
+        pr_slog2_err("Error: nullptr pointer parameter!");
+        return false;
+    }
+    
+    // Open file in binary mode
+    std::ifstream file(filename, std::ios::binary | std::ios::ate);
+    
+    if (!file.is_open()) {
+        pr_slog2_err("Failed to open file!(%s)", filename);
+        return false;
+    }
+    
+    // Get file size
+    std::streamsize fileSize = file.tellg();
+    file.seekg(0, std::ios::beg);
+    
+    if (fileSize <= 0) {
+        pr_slog2_err("Empty file or size determination error!(%s)", filename);
+        file.close();
+        return false;
+    }
+ 
+    // Read data
+    if (!file.read(reinterpret_cast<char*>(data), fileSize)) {
+        pr_slog2_err("Error reading file!(%s)", filename);
+        *size = 0;
+        file.close();
+        return false;
+    }
+    
+    *size = static_cast<size_t>(fileSize);
+    file.close();
+    return true;
+}
+
+// Write byte array to file using uint8_t* pointer
+bool writeBuffer2File(const std::string& filename, const uint8_t* data, size_t size) {
+    // Null pointer check
+    if (data == nullptr) {
+        pr_slog2_err("Error: nullptr pointer parameter!");
+        return false;
+    }
+    
+    // Open file in binary write mode
+    std::ofstream file(filename, std::ios::binary | std::ios::trunc);
+    
+    if (!file.is_open()) {
+        pr_slog2_err("Failed to open file for writing!(%s)",filename);
+        return false;
+    }
+    
+    // Empty array check
+    if (size == 0) {
+        pr_slog2_err("Warning: Writing empty array!");
+        file.close();
+        return true;
+    }
+    
+    // Write data
+    if (!file.write(reinterpret_cast<const char*>(data), size)) {
+        pr_slog2_err("Error writing to file!(%s)", filename);
+        file.close();
+        return false;
+    }
+    
+    file.close();
+    return true;
 }

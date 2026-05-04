@@ -58,8 +58,8 @@
             "args": [
                 "-r",
                 "chipcode/j6b_sdk/rb/stil/rid02/dep",
-                "root@10.43.0.28:/tmp/"
-                //"root@10.44.0.28:/tmp/"
+                //"root@10.43.0.28:/tmp/"
+                "root@10.44.0.28:/tmp/"
             ],
             "presentation": {
                 "reveal": "silent",

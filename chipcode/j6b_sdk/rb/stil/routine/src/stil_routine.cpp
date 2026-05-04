@@ -84,8 +84,8 @@ void StilService::processing(const StilRequest* req, StilResponse* res) {
 
     sidxx_req_t reqParams;
     sidxx_res_t resParams;
-    buffer reqRawDataBuf;
-    buffer resRawDataBuf;
+    buffer reqRawDataBuf = {nullptr, 0};
+    buffer resRawDataBuf = {nullptr, 0};
 
     pr_slog2_info("Service xx called with request parameter length: %d", req->params.len);
 
@@ -129,10 +129,8 @@ void StilRoutine::signalHandler(int signum) {
 // Helper functions implementation
 void StilRoutine::printUsage() {
     pr_info("usage: %s [-R/-r/-L/-l/-s/-v/-h]\n", name.c_str());
-    pr_info("\t-R\trequest buffer name (default: %s)\n", req_buff_name);
-    pr_info("\t-r\tresponse buffer name (default: %s)\n, ", res_buff_name);
-    pr_info("\t-L\trequest length\n");
-    pr_info("\t-l\tresponse max length\n");
+    pr_info("\t-R\trequest bin file name (default: %s)\n", req_file_name);
+    pr_info("\t-r\tresponse bin file name (default: %s)\n, ", res_file_name);
     pr_info("\t-s\trun service directly with parameters\n");
     pr_info("\t-v\tversion info\n");
     pr_info("\t-h\tthis help\n");
@@ -152,8 +150,6 @@ bool StilRoutine::parseOptions(int32_t argc, char *argv[]) {
     const char short_options[] =
 		"R:"    // request buffer name
         "r:"    // response buffer name
-        "L:"    // request length
-		"l:"    // response buffer length
         "s:"    // run service
         "v"     // version info
 		"h";    // help
@@ -162,38 +158,18 @@ bool StilRoutine::parseOptions(int32_t argc, char *argv[]) {
         switch (cmd_ret) {
             case 'R':
                 if (sizeof(optarg) < 2 || optarg[0] == '#') {
-                    pr_info("missing or invalid request buffer name! (%s)\n", optarg);	
+                    pr_info("missing or invalid request file name! (%s)\n", optarg);	
                     return false;
                 }
-                req_buff_name = optarg;
+                req_file_name = optarg;
                 break;
 
             case 'r':
                 if (sizeof(optarg) < 2 || optarg[0] == '#') {
-                    pr_info("missing or invalid response buffer name! (%s)\n", optarg);	
+                    pr_info("missing or invalid response file name! (%s)\n", optarg);	
                     return false;
                 }
-                res_buff_name = optarg;
-                break;
-
-            case 'L':
-                // check if optarg is a valid number
-                try {
-                    req_buff_size = std::stoul(optarg);
-                } catch (const std::exception& e) {
-                    pr_info("invalid request buffer length! (%s)\n", optarg);
-                    return false;
-                }
-                break;
-
-            case 'l':
-                // check if optarg is a valid number
-                try {
-                    res_buff_size = std::stoul(optarg);
-                } catch (const std::exception& e) {
-                    pr_info("invalid response buffer length! (%s)\n", optarg);
-                    return false;
-                }
+                res_file_name = optarg;
                 break;
 
             case 's':
@@ -238,6 +214,30 @@ void StilRoutine::versionInfoService(StilResponse* res){
     res->setStatusCode(STIL_GLOBAL_OK);
 }
 
+bool StilRoutine::readReq2Buff(uint8_t* buff){
+    // buffer structure: uint32 size + byte[] payload 
+    uint32_t size = 0;
+    // read req file to the index 4
+    if(readFile2Buffer(DEFAULT_REQ_FILENAME, buff+sizeof(uint32_t), (size_t*)&size)){
+        // add buffer size to the index 0
+        memcpy(buff, &size, sizeof(uint32_t));
+        return true;
+    }
+    return false;
+}
+
+bool StilRoutine::writeBuff2Res(uint8_t* buff){
+    // buffer structure: uint32 size + byte[] payload 
+    uint32_t size = 0;
+    // get buffer size form index 0
+    memcpy(&size, buff, sizeof(uint32_t));
+    // write res file
+    if(writeBuffer2File(DEFAULT_RES_FILENAME, buff+sizeof(uint32_t), (size_t)size)){
+        return true;
+    }
+    return false;
+}
+
 // Static service wrapper for pthread
 void* StilRoutine::serviceWrapper(void* arg) {
     struct thread_args* args = static_cast<struct thread_args*>(arg);
@@ -260,13 +260,25 @@ int StilRoutine::run(int argc, char *argv[]) {
     slog2Init();
 
     // Parse arguments 
-    parseOptions(argc, argv);
+    if(!parseOptions(argc, argv)){
+        return -1;
+    }
+
+    // Get shared memory pointers
+    uint8_t* req = getShmBuff(DEFAULT_SHM_RES_BUFFER_NAME, DEFAULT_SHM_BUFFER_SIZE);
+    uint8_t* res = getShmBuff(DEFAULT_SHM_REQ_BUFFER_NAME, DEFAULT_SHM_BUFFER_SIZE);
 
     if(dir_service_id == 0x00){
-        // Init request from shared memory
-        request.init(getShmBuff(req_buff_name, req_buff_size));
-        // Init response from shared memory
-        response.init(getShmBuff(res_buff_name, res_buff_size));
+        // Read request from file system
+        if(readReq2Buff(req)){
+            // Init request from shared memory
+            request.init(req);
+            // Init response from shared memory
+            response.init(res);
+        }
+        else{
+            return -1;
+        }
     }
     else{
         // ToDo
@@ -335,5 +347,10 @@ int StilRoutine::run(int argc, char *argv[]) {
             }
             break;
 	}
+
+    // Write response to filesystem
+    if(!writeBuff2Res(res)){
+        return -1;
+    }
     return 0;
 }

@@ -50,6 +50,9 @@
 #define ROUTINE_COMP_DATE           __DATE__
 #define ROUTINE_COMP_TIME           __TIME__
 
+#define DEFAULT_REQ_FILENAME        "stil_req"
+#define DEFAULT_RES_FILENAME        "stil_res"
+
 class StilRequest {
 public:
     StilRequest();
@@ -172,7 +175,8 @@ private:
     void printVersionInfo();
     bool parseOptions(int32_t argc, char *argv[]);
     void versionInfoService(StilResponse* res);
-
+    bool readReq2Buff(uint8_t* buff);
+    bool writeBuff2Res(uint8_t* buff);
     // Static callback methods
     static void signalHandler(int signum);
     static void* serviceWrapper(void* arg);
@@ -180,10 +184,8 @@ private:
     // Variables
     StilRequest request;
     StilResponse response;
-    const char* req_buff_name = DEFAULT_SHM_REQ_BUFFER_NAME;
-    const char* res_buff_name = DEFAULT_SHM_RES_BUFFER_NAME;
-    uint32_t req_buff_size = DEFAULT_SHM_BUFFER_SIZE;
-    uint32_t res_buff_size = DEFAULT_SHM_BUFFER_SIZE;
+    const char* req_file_name = DEFAULT_REQ_FILENAME;
+    const char* res_file_name = DEFAULT_RES_FILENAME;
     uint8_t service_id;
     
     char dir_service_id = 0x00;

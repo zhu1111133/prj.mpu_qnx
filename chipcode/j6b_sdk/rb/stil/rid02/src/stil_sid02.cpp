@@ -186,15 +186,15 @@ void sid02::processing(const StilRequest* req, StilResponse* res){
 
     sid02_req_t reqParams;
     sid02_res_t resParams;
-    buffer reqRawDataBuf;
-    buffer resRawDataBuf;
+    buffer reqRawDataBuf = {nullptr, 0};
+    buffer resRawDataBuf = {nullptr, 0};
 
     pr_slog2_info("Service 0x02 called with request parameter length: %d", req->params.len);
 
     // get request parameters
     if(getReqParams<sid02_req_t>(&reqParams, req, &reqRawDataBuf)){
 
-        int32_t ret/* = cameraInitAndCapture(vio_cfg_file, cam_cfg_file, DEFAULT_FRAMES_TO_CAPTURE)*/;
+        int32_t ret = 0/* = cameraInitAndCapture(vio_cfg_file, cam_cfg_file, DEFAULT_FRAMES_TO_CAPTURE)*/;
 
         if (ret < 0) {
             pr_slog2_err("cameraInitAndCapture failed with error %d", ret);
