@@ -337,6 +337,12 @@ static int32_t vdsp_cdev_open(
 
 	struct hobot_vdsp_dev_data *p = vdsp_dev->vdsp_pdev->dev.driver_data;
 	struct vdsp_ocb_data *ocb_data = osal_calloc(1, sizeof(struct vdsp_ocb_data));
+	if (ocb_data == NULL) {
+		iofunc_ocb_detach(ctp, ocb);
+		free(ocb);
+		pr_err("vdsp%d alloc vdsp_ocb_data error\n", vdsp_dev->id);
+		return -ENOMEM;
+	}
 	ocb_data->vdsp_dev = vdsp_dev;
 	ocb_data->filp.private_data = &p->miscdev;
 	ocb->reserved = ocb_data;
@@ -344,6 +350,7 @@ static int32_t vdsp_cdev_open(
 	ret = vdsp_fops_get(ocb)->open(NULL, &ocb_data->filp);
 	if (ret != 0) {
 		pr_err("vdsp%d open drv failed with ret:%d\n", vdsp_dev->id, ret);
+		free(ocb_data);
 		iofunc_ocb_detach(ctp, ocb);
 		osal_free(ocb);
 	}

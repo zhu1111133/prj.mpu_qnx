@@ -18,7 +18,7 @@
                       <BYTE-ORDER>MOST-SIGNIFICANT-BYTE-FIRST</BYTE-ORDER>
                       <IS-DYNAMIC-LENGTH-FIELD-SIZE>false</IS-DYNAMIC-LENGTH-FIELD-SIZE>
                       <SESSION-HANDLING>SESSION-HANDLING-INACTIVE</SESSION-HANDLING>
-                      <SIZE-OF-ARRAY-LENGTH-FIELD>0</SIZE-OF-ARRAY-LENGTH-FIELD>
+                      <SIZE-OF-ARRAY-LENGTH-FIELD>4</SIZE-OF-ARRAY-LENGTH-FIELD>
                       <SIZE-OF-STRING-LENGTH-FIELD>4</SIZE-OF-STRING-LENGTH-FIELD>
                       <SIZE-OF-STRUCT-LENGTH-FIELD>0</SIZE-OF-STRUCT-LENGTH-FIELD>
                       <SIZE-OF-UNION-LENGTH-FIELD>4</SIZE-OF-UNION-LENGTH-FIELD>
@@ -29,8 +29,12 @@
                 <TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
                   <SHORT-NAME>transpropstoservintelemmappset_j6b_transpropstoservintelemmapp_1</SHORT-NAME>
                   <EVENT-REFS>
-                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/MPC/NaviPathUserSelectStsService/EventiSAMapNotify</EVENT-REF>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/MPC/NaviPathUserSelectStsService/EventiSAMapPositionNotify</EVENT-REF>
+                    <EVENT-REF DEST="VARIABLE-DATA-PROTOTYPE">/RB/VRTE/MPC/NaviPathUserSelectStsService/EventiSAMapHorizonDataNotify</EVENT-REF>
                   </EVENT-REFS>
+                  <METHOD-REFS>
+                    <METHOD-REF DEST="CLIENT-SERVER-OPERATION">/RB/VRTE/MPC/NaviPathUserSelectStsService/iSAMapFullDataRR</METHOD-REF>
+                  </METHOD-REFS>
                   <TRANSFORMATION-PROPS-REF DEST="AP-SOMEIP-TRANSFORMATION-PROPS">/RB/VRTE/TransformationProps/transpropset_j6b/apsomeiptransprop_j6b</TRANSFORMATION-PROPS-REF>
                 </TRANSFORMATION-PROPS-TO-SERVICE-INTERFACE-ELEMENT-MAPPING>
               </ELEMENTS>

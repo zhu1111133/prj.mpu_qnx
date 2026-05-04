@@ -1,0 +1,374 @@
+diff --git a/.pipelines/lib/custom/jobs/build/build.yml b/.pipelines/lib/custom/jobs/build/build.yml
+index f91d20307f..87bb0bda30 100644
+--- a/.pipelines/lib/custom/jobs/build/build.yml
++++ b/.pipelines/lib/custom/jobs/build/build.yml
+@@ -67,7 +67,7 @@ steps:
+     if [ "$DV_VARIANT" = "true" ]; then
+       VARIANT_name_prefix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f1,2)
+       VARIANT_name_suffix=$(echo "${{ parameters.VARIANT.name }}" | cut -d'_' -f3)
+-      if [ -n "${VARIANT_name_suffix}" ] && [ "${VARIANT_name_prefix}" != "ppj_fvg4" ]; then
++      if [ -n "${VARIANT_name_suffix}" ]; then
+         $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -d true -v ${VARIANT_name_suffix} -s $SW_RELEASE_VERSION
+       else
+         $(Build.Repository.LocalPath)/build.sh -P ${VARIANT_name_prefix} -d true -s $SW_RELEASE_VERSION
+diff --git a/.pipelines/lib/custom/jobs/doxygen/doxygen.yml b/.pipelines/lib/custom/jobs/doxygen/doxygen.yml
+index f039573d2e..8d53fffaa5 100644
+--- a/.pipelines/lib/custom/jobs/doxygen/doxygen.yml
++++ b/.pipelines/lib/custom/jobs/doxygen/doxygen.yml
+@@ -41,15 +41,20 @@ parameters:
+ - name: ARTIFACTORY_UPLOAD
+   type: boolean
+   default: false
+-- name: RELEASE_VERSION
+-  type: string
+-  default: "none"
+ 
+ steps:
+ 
+   - ${{ if ne(parameters.VARIANT.doxygen.setup_env, 'none') }}:
+     - template: ${{ parameters.VARIANT.doxygen.setup_env }}
+ 
++  - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
++    - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_release_artifacts.yml
++      parameters:
++        USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
++        VARIANT: ${{ parameters.VARIANT }}
++        ARTIFACTORY_UPLOAD: ${{ parameters.ARTIFACTORY_UPLOAD }}
++        USE_BUILD_ARTIFACTS: ${{ parameters.USE_BUILD_ARTIFACTS }}
++
+   - bash: |
+       set -exo pipefail
+       echo doxygen for ${{parameters.DOXYGEN_VARIANT}}
+@@ -85,19 +90,8 @@ steps:
+       path: $(Build.ArtifactStagingDirectory)/${{parameters.DOXYGEN_VARIANT}}
+       publish_on_fail: true
+ 
+-  - ${{ if eq(parameters.ARTIFACTORY_UPLOAD, true) }}:
+-    - template: /.pipelines/lib/sofa/jobs/utils/download_and_prepare_release_artifacts.yml
+-      parameters:
+-        USE_ONPREM_AGENT: ${{ parameters.USE_ONPREM_AGENT }}
+-        VARIANT: ${{ parameters.VARIANT }}
+-        ARTIFACTORY_UPLOAD: ${{ parameters.ARTIFACTORY_UPLOAD }}
+-        USE_BUILD_ARTIFACTS: ${{ parameters.USE_BUILD_ARTIFACTS }}
+-        RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
+-
++  - ${{ if eq(parameters.VARIANT.doxygen.artifactory_upload, true) }}:
+     - template: /.pipelines/lib/sofa/jobs/utils/publish_artifacts_to_artifactory.yml
+       parameters:
+-        source_file_pattern: "${{ parameters.DOXYGEN_VARIANT }}/doxygen.tar.gz"
+-        ${{ if or(eq(variables['Build.SourceBranch'], 'refs/heads/develop'), startsWith(variables['Build.SourceBranch'], 'refs/heads/release/')) }}:
+-          target_repo_path: $(artifactory_dev_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/doxygen/
+-        ${{ else }}:
+-          target_repo_path: $(artifactory_temp_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/doxygen/
++        source_file_pattern: "${{ parameters.DOXYGEN_VARIANT }}/**"
++        target_repo_path: $(artifactory_dev_base_path)/release_quality_artifacts/$(RELEASE_VERSION)/doxygen/
+diff --git a/.pipelines/lib/custom/stages/doxygen/doxygen.yml b/.pipelines/lib/custom/stages/doxygen/doxygen.yml
+index 90c958f9ab..69c79b63c9 100644
+--- a/.pipelines/lib/custom/stages/doxygen/doxygen.yml
++++ b/.pipelines/lib/custom/stages/doxygen/doxygen.yml
+@@ -30,12 +30,6 @@
+ parameters:
+ - name: VARIANT
+   type: object
+-- name: RELEASE_VERSION
+-  type: string
+-  default: 'none'
+-- name: UPLOAD_DOXYGEN_ARTIFACTS
+-  type: boolean
+-  default: true
+ 
+ stages:
+ - stage: doxygen_${{ parameters.VARIANT.name }}
+@@ -64,5 +58,4 @@ stages:
+         parameters:
+           VARIANT: ${{ parameters.VARIANT }}
+           DOXYGEN_VARIANT: ${{ doxygen_variant }}
+-          ARTIFACTORY_UPLOAD: ${{ parameters.UPLOAD_DOXYGEN_ARTIFACTS }}
+-          RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
++          ARTIFACTORY_UPLOAD: ${{ parameters.VARIANT.doxygen.artifactory_upload }}
+diff --git a/.pipelines/production/ppj_fvg4/release.yml b/.pipelines/production/ppj_fvg4/release.yml
+index b03b5fdc05..421dc70409 100644
+--- a/.pipelines/production/ppj_fvg4/release.yml
++++ b/.pipelines/production/ppj_fvg4/release.yml
+@@ -91,13 +91,10 @@ parameters:
+         splunk_oem: "Platform"
+         artifactory_upload: false
+       doxygen:
+-        enabled: true
+-        setup_env: /.pipelines/lib/custom/jobs/doxygen/setup_env_doxygen.yml
++        enabled: false
++        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_doxygen.yml
+         docker_image: default_image
+         pool: default_pool
+-        doxygen_variants: ["doxygen_ppj_fvg4"]
+-        splunk_upload: false
+-        artifactory_upload: true
+       coverage:
+         enabled: false
+         setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
+@@ -165,7 +162,7 @@ stages:
+         VARIANT: ${{ variant }}
+         SW_RELEASE_VERSION: ${{ parameters.sw_release_version }}
+ 
+-    - ${{ if eq(variant.taco.enabled, true) }}:
++    - ${{ if eq(variant.taco.enabled, 'true') }}:
+       - template: /.pipelines/lib/custom/stages/taco/taco.yml
+         parameters:
+           VARIANT: ${{ variant }}
+diff --git a/.pipelines/production/release_mpu_quality_artifacts.yml b/.pipelines/production/release_mpu_quality_artifacts.yml
+index eb07eb73ea..9748298abd 100644
+--- a/.pipelines/production/release_mpu_quality_artifacts.yml
++++ b/.pipelines/production/release_mpu_quality_artifacts.yml
+@@ -22,127 +22,110 @@ resources:
+       env:
+         ARTIFACTORY_BDC_TOKEN: $(technical-user-token-bdc-artifactory-02)
+         SNPSLMD_LICENSE_FILE: 1708@rb-lic-snpslmd-ms-cloud.bosch.tech
++        
+ 
+   pipelines:
+-    - pipeline: release_pipeline
+-      source: '\02_mpu_qnx\ppj_fvg4\MPC4.prj.mpu_qnx.RELEASE'
+-      trigger:
+-        branches:
+-        - develop
++  - pipeline: release_pipeline
++    source: 'MPC4.prj.mpu_qnx.RELEASE'
++    trigger:
++      branches:
++      - develop
+ 
+ parameters:
+-  - name: RELEASE_VERSION
+-    displayName: "Release Version (Optional)"
+-    type: string
+-    default: "none"
++- name: RELEASE_VERSION
++  displayName: "Release Version (Optional)"
++  type: string
++  default: "none"
+ 
+-  - name: UPLOAD_DOXYGEN_ARTIFACTS
+-    displayName: 'Upload Doxygen Artifacts to Artifactory'
+-    type: boolean
+-    default: true
+-
+-  - name: VARIANTS
+-    displayName: Stage Configuration of Variants
+-    type: object
+-    default:
+-      - name: ppj_fvg4
+-        build:
+-          enabled: true
+-          setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
+-          docker_image: default_image
+-          pool: default_pool
+-        qac:
+-          enabled: true
+-          setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
+-          docker_image: default_image
+-          pool: default_pool
+-          qac_variants: ["ppj_fvg4_CPP"]
+-          quality_diff_check: false
+-          jira_ticket_automation: false
+-          quality_diff_check_dry_run: false
+-          qac_min_severity: 2
+-          splunk_upload: false
+-          splunk_variant: "ppj_fvg4"
+-          splunk_oem: "Platform"
+-          artifactory_upload: true
+-        coverity:
+-          enabled: true
+-          setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
+-          docker_image: default_image
+-          pool: onprem_pool
+-          quality_diff_check: true
+-          jira_ticket_automation: true
+-          quality_diff_check_dry_run: false
+-          coverity_min_impact: "Medium" # for quality diff check tool
+-          splunk_upload: false
+-          splunk_variant: "ppj_fvg4"
+-          splunk_oem: "Platform"
+-          artifactory_upload: true
+-        compiler_warnings:
+-          enabled: true
+-          setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
+-          docker_image: default_image
+-          pool: default_pool
+-          quality_diff_check: true
+-          jira_ticket_automation: true
+-          quality_diff_check_dry_run: false
+-          warning_min_severity: 0
+-          splunk_upload: false
+-          splunk_variant: "ppj_fvg4"
+-          splunk_oem: "Platform"
+-          artifactory_upload: true
+-        doxygen:
+-          enabled: true
+-          setup_env: /.pipelines/lib/custom/jobs/doxygen/setup_env_doxygen.yml
+-          docker_image: default_image
+-          pool: default_pool
+-          doxygen_variants: ["doxygen_ppj_fvg4"]
+-          splunk_upload: false
+-          artifactory_upload: true
+-        unittests:
+-          enabled: true
+-          setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
+-          docker_image: default_image
+-          pool: default_pool
+-          unittest_variants: ["ut_gcc_ppj_fvg4"]
+-          splunk_upload: false
+-          splunk_variant: "ppj_fvg4"
+-          splunk_oem: "Platform"
+-          artifactory_upload: true
+-        coverage:
+-          enabled: true
+-          setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
+-          docker_image: default_image
+-          pool: default_pool
+-          coverage_variants: ["coco_gcc_ppj_fvg4"]
+-          splunk_coverage_variants: ["coco_gcc_ppj_fvg4"]
+-          splunk_upload: false
+-          splunk_variant: "ppj_fvg4"
+-          splunk_oem: "Platform"
+-          artifactory_upload: true
++- name: VARIANTS
++  displayName: Stage Configuration of Variants
++  type: object
++  default:
++    - name: ppj_fvg4
++      build:
++        enabled: true
++        setup_env: /.pipelines/lib/custom/jobs/build/setup_env_build.yml
++        docker_image: default_image
++        pool: default_pool
++      qac:
++        enabled: true
++        setup_env: /.pipelines/lib/custom/jobs/sca/qac/setup_env_qac.yml
++        docker_image: default_image
++        pool: default_pool
++        qac_variants: ["ppj_fvg4_CPP"]
++        quality_diff_check: false
++        jira_ticket_automation: false
++        quality_diff_check_dry_run: false
++        qac_min_severity: 2
++        splunk_upload: false
++        splunk_variant: "ppj_fvg4"
++        splunk_oem: "Platform"
++        artifactory_upload: true
++      coverity:
++        enabled: true
++        setup_env: /.pipelines/lib/custom/jobs/sca/coverity/setup_env_coverity.yml
++        docker_image: default_image
++        pool: onprem_pool
++        quality_diff_check: true
++        jira_ticket_automation: true
++        quality_diff_check_dry_run: false
++        coverity_min_impact: "Medium" # for quality diff check tool
++        splunk_upload: false
++        splunk_variant: "ppj_fvg4"
++        splunk_oem: "Platform"
++        artifactory_upload: true
++      compiler_warnings:
++        enabled: true
++        setup_env: /.pipelines/lib/custom/jobs/sca/compiler_warnings/setup_env_compiler_warnings.yml
++        docker_image: default_image
++        pool: default_pool
++        quality_diff_check: true
++        jira_ticket_automation: true
++        quality_diff_check_dry_run: false
++        warning_min_severity: 0
++        splunk_upload: false
++        splunk_variant: "ppj_fvg4"
++        splunk_oem: "Platform"
++        artifactory_upload: true
++      doxygen:
++        enabled: false
++        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_doxygen.yml
++        docker_image: default_image
++        pool: default_pool
++      unittests:
++        enabled: true
++        setup_env: /.pipelines/lib/custom/jobs/unittest/setup_env_unittest.yml
++        docker_image: default_image
++        pool: default_pool
++        unittest_variants: ["ut_gcc_ppj_fvg4"]
++        splunk_upload: false
++        splunk_variant: "ppj_fvg4"
++        splunk_oem: "Platform"
++        artifactory_upload: true
++      coverage:
++        enabled: true
++        setup_env: /.pipelines/lib/custom/jobs/coverage/setup_env_coverage.yml
++        docker_image: default_image
++        pool: default_pool
++        coverage_variants: ["coco_gcc_ppj_fvg4"]
++        splunk_coverage_variants: ["coco_gcc_ppj_fvg4"]
++        splunk_upload: false
++        splunk_variant: "ppj_fvg4"
++        splunk_oem: "Platform"
++        artifactory_upload: true
+ 
+ stages:
+-  - template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
+-
+-  - ${{ each variant in parameters.VARIANTS }}:
+-    - template: /.pipelines/lib/sofa/stages/sca/sca_full.yml
+-      parameters:
+-        VARIANT: ${{ variant }}
+-        RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
+-
+-    - template: /.pipelines/lib/custom/stages/unittest/unittest.yml
+-      parameters:
+-        VARIANT: ${{ variant }}
+-        RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
+-
+-    - template: /.pipelines/lib/custom/stages/coverage/coverage_full.yml
+-      parameters:
+-        VARIANT: ${{ variant }}
+-        RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
+-
+-    - ${{ if eq(variant.doxygen.enabled, true) }}:
+-        - template: /.pipelines/lib/custom/stages/doxygen/doxygen.yml
+-          parameters:
+-            VARIANT: ${{ variant }}
+-            RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
+-            UPLOAD_DOXYGEN_ARTIFACTS: ${{ parameters.UPLOAD_DOXYGEN_ARTIFACTS }}
++- template: /.pipelines/lib/sofa/stages/utils/pipeline_preparation.yml
++- ${{ each variant in parameters.VARIANTS }}:
++  - template: /.pipelines/lib/sofa/stages/sca/sca_full.yml
++    parameters:
++      VARIANT: ${{ variant }}
++      RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
++  - template: /.pipelines/lib/custom/stages/unittest/unittest.yml
++    parameters:
++      VARIANT: ${{ variant }}
++      RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
++  - template: /.pipelines/lib/custom/stages/coverage/coverage_full.yml
++    parameters:
++      VARIANT: ${{ variant }}
++      RELEASE_VERSION: ${{ parameters.RELEASE_VERSION }}
+diff --git a/mcubin/ppj_fvg4/mcu_bin_versions.json b/mcubin/ppj_fvg4/mcu_bin_versions.json
+index 8203d09a79..a9a07af7d6 100644
+--- a/mcubin/ppj_fvg4/mcu_bin_versions.json
++++ b/mcubin/ppj_fvg4/mcu_bin_versions.json
+@@ -2,12 +2,12 @@
+   "conan_user": "mpc4_mcu",
+   "conan_channel": "test",
+   "versions": {
+-    "ppj_fvg4_app_1b": "20260415+72238+d2176bc2",
+-    "ppj_fvg4_app_2b": "20260415+72238+d2176bc2",
+-    "ppj_fvg4_sbl": "20260415+72238+d2176bc2",
+-    "ppj_fvg4_app_2bb_b2": "20260415+72238+d2176bc2",
+-    "ppj_fvg4_app_1bb_b2": "20260415+72238+d2176bc2",
+-    "ppj_fvg4_app_2bb_b1_svc": "20260415+72238+d2176bc2",
+-    "ppj_fvg4_app_2bb_b2_svc": "20260415+72238+d2176bc2"
++    "ppj_fvg4_app_1b": "20260414+71760+239c327d",
++    "ppj_fvg4_app_2b": "20260414+71760+239c327d",
++    "ppj_fvg4_sbl": "20260414+71760+239c327d",
++    "ppj_fvg4_app_2bb_b2": "20260414+71760+239c327d",
++    "ppj_fvg4_app_1bb_b2": "20260414+71760+239c327d",
++    "ppj_fvg4_app_2bb_b1_svc": "20260414+71760+239c327d",
++    "ppj_fvg4_app_2bb_b2_svc": "20260414+71760+239c327d"
+   }
+ }
+\ No newline at end of file

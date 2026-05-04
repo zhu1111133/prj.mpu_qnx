@@ -13,6 +13,7 @@ fi
 # VLAN list
 vlans="
 69 192.168.69.11 4
+62 192.168.62.11 4
 "
 
 echo "$vlans" | while read vlanid ip pcp; do
@@ -27,11 +28,21 @@ echo "$vlans" | while read vlanid ip pcp; do
   ifconfig $iface $ip/24 up
 done
 
+arp -s 192.168.62.31 02:51:52:00:00:1F
+arp -s 192.168.62.32 02:51:52:00:00:20
 
 echo "BSW: App initialization"
 
 # Temporary remount to rw : to be fixed
 mount -o remount,rw /opt/ /opt/
+
+# Key inject APP
+if [ -x /opt/app/secmanager/bin/keyinject_app ]; then
+ 	echo "KEYINJECT_APP: Found and executable, starting..."
+ 	nohup /opt/app/secmanager/bin/keyinject_app > /dev/slog2/stdout 2>&1 &
+else
+ 	echo "KEYINJECT_APP: Not found or not executable, skipping."
+fi
 
 if [ -f /opt/vrte/etc/startup.sh ]; then
 	echo "VRTE: startup found, executing..."

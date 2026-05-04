@@ -4532,6 +4532,7 @@ Int32 mc_video_setup_videoenc_params(media_codec_context_t * ctx,
 		}
 
 		if ((extended_sequential ==  (int32_t)FORMAT_P10_16BIT_LSB)
+			|| (extended_sequential == (int32_t)FORMAT_P10_16BIT_MSB)
 #ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
 			|| (enc_params->pix_fmt >= MC_PIXEL_FORMAT_NV12_Y10C8 &&
 		enc_params->pix_fmt <= MC_PIXEL_FORMAT_NV21_Y10C8_LSB)

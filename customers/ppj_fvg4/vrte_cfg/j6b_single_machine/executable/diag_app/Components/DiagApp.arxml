@@ -74,6 +74,10 @@
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_MyPort</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>
                 <P-PORT-PROTOTYPE>
+                  <SHORT-NAME>PPortPrototype_Read_Active_Session</SHORT-NAME>
+                  <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-DATA-IDENTIFIER-INTERFACE">/RB/DiagApp/DataIdentifier_MyPort</PROVIDED-INTERFACE-TREF>
+                </P-PORT-PROTOTYPE>
+                <P-PORT-PROTOTYPE>
                   <SHORT-NAME>PPortPrototype_EcuHardReset</SHORT-NAME>
                   <PROVIDED-INTERFACE-TREF DEST="DIAGNOSTIC-ECU-RESET-INTERFACE">/RB/DiagApp/DiagnosticEcuResetInterface</PROVIDED-INTERFACE-TREF>
                 </P-PORT-PROTOTYPE>

@@ -1675,6 +1675,10 @@ s32 cim_subdev_start(struct vio_video_ctx *vctx, u32 tpn_fps)
 	cim_priv_attr->irq_time = 0;
 	osal_clear_bit((u8)CIM_PRE_STOP, &subdev->state);
 	osal_clear_bit((u8)CIM_STOP, &subdev->state);
+#ifdef __QNX__
+	cim_priv_attr->drop_cur_frame = 0;
+#endif
+
 	ipi_index = cim_priv_attr->ipi_index;
 	cim->frame_done_checker[ipi_index] = 0;
 	cim->dma_en_checker[ipi_index] = 0;
@@ -2862,6 +2866,7 @@ static s32 cim_frame_ctrl(struct vin_node_subdev *subdev, u8 need_sync)
 	struct cim_statistics *stats;
 	u32 match_flag;
 
+
 	vin_dev = subdev->vin_node_dev;
 	cim = cim_get_dev(vin_dev->hw_id);
 	cim_priv_attr = cim_get_priv_by_subdev(subdev);
@@ -2949,6 +2954,9 @@ static s32 cim_frame_ctrl(struct vin_node_subdev *subdev, u8 need_sync)
 
 	if (osal_test_bit((u8)CIM_PRE_STOP, &subdev->state) && skip_next_frame == 1) {
 		cim_set_ipi_enable(cim->base_reg, ipi_index, 1);
+#ifdef __QNX__
+		cim_priv_attr->drop_cur_frame = 1;
+#endif
 		cim_set_drop_info(vnode->flow_id, vnode->frameid.frame_id);
 		skip_next_frame = 0;
 	}
@@ -3517,8 +3525,20 @@ static void cim_handle_wch_done_status(struct j6_cim_dev *cim, u8 ipi_channel,
 		}
 		if (cim_priv_attr->soft_embeded_en)
 			cim_separate_embedded_data(vdev, vnode->och_subdev[VIN_EMB]);
-		if (q_cnt > 0u)
+		if (q_cnt > 0u) {
+#ifdef __QNX__
+			vio_dbg("[S%d] %s: drop_cur_frame = %d\n", vnode->flow_id, __func__, cim_priv_attr->drop_cur_frame);
+			if (cim_priv_attr->drop_cur_frame == 0u) {
+				vio_frame_done(vdev);
+			} else {
+				cim_priv_attr->drop_cur_frame = 0;
+				vio_frame_ndone(vdev);
+			}
+#else
 			vio_frame_done(vdev);
+#endif
+		}
+
 		stats->dma_done_cnt[MAIN_WR_CH]++;
 	}
 	if (irq_ipi->wch_frame_done[ROI_WR_CH]) {

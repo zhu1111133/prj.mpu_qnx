@@ -1097,7 +1097,7 @@ static int32_t hb_disp_init_dev(uint32_t disp_id, disp_cfg_t *disp_cfg)
 #if defined (CONFIG_ARCH_HOBOT_SOC_SIGIB)
 	idu_get_dpi_clk_rate(disp_handle[disp_id]->idu_vnode_fd, &dpi_clk);
 	//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
-	if (dpi_clk == MAX_PLUS_IDU_PCLK) {
+	if ((dpi_clk == MAX_PLUS_IDU_PCLK) && (0 != disp_cfg->output_cfg.csi_tx_cfg.fps)) {
 		//coverity[misra_c_2012_rule_10_4_violation:SUPPRESS], ## violation reason SYSSW_V_10.4_01
 		disp_cfg->output_cfg.timing.pix_rate = MAX_PLUS_IDU_PCLK / 1000U;
 		ret = idu_cal_timing_param(disp_cfg->output_cfg.width,

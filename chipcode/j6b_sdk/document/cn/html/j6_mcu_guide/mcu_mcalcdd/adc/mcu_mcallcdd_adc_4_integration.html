@@ -47,7 +47,7 @@
   
   
     <title>3.1.5. 集成指导</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -1090,8 +1090,8 @@ every reset.</p></td>
 <h3 id="id13"><span class="section-number">3.1.5.7.1. </span>通道分配<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
 <img alt="../../../_images/EB_Channel_Assign.png" class="align-center" src="../../../_images/EB_Channel_Assign.png"/>
 <ul class="simple">
-<li><p>Channel13~Channel27：Mcu内部用于电压监控的通道，这15路通道不能删除，阈值、监控模式也都不可配置</p></li>
-<li><p>Channel0~Channel8：客户自定义通道，根据客户实际使用场景进行配置</p></li>
+<li><p>Channel13 ~ Channel27：Mcu 内部用于电压监控的通道，这 15 路通道须严格按照默认配置，不可删除，阈值、监控模式也都不可更改，若进行修改，可能出现非预期问题，例如 ADC 自检失败，启动异常等</p></li>
+<li><p>Channel0 ~ Channel8：客户自定义通道，根据客户实际使用场景进行配置</p></li>
 </ul>
 </section>
 <section id="id14">

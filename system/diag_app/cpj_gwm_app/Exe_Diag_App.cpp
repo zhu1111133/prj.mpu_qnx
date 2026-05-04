@@ -13,6 +13,7 @@
 #include "diag_app_hard_reset.h"
 #include "diag_app_soft_reset.h"
 #include "diag_app_secure_access.h"
+#include "diag_app_routine_control.h"
 #include "diag_app_reportsupportdtc.h"
 #include "diag_app_cleardtc.h"
 #include "diag_app_communicationcontrol.h"
@@ -656,6 +657,8 @@ namespace Executable
     public:
         App(const ara::core::StringView& root_ctx)
             : mMyReadWrite(root_ctx)
+            , mGwmReadWrite(root_ctx)
+            , mGwmGenericRid(root_ctx)
             , mEcuResetHandlerHard(root_ctx)
             , mEcuResetHandlerSoft(root_ctx)
             , mSecurityAccessAppl(ara::core::String{root_ctx})
@@ -671,10 +674,10 @@ namespace Executable
                                        "PPortPrototype_SecaLvl29",
                                        SEC_LEVEL29_SUBFUN_29,
                                        SEC_LEVEL29_SUBFUN_2A)
-			, mGenericCommunicationControlUdsServiceAppl(root_ctx)
-			, mGenericControlDtcSettingUdsServiceAppl(root_ctx)
-			, mGenericReadDtcUdsServiceAppl(root_ctx)
-			, mGenericClearDtcUdsServiceAppl(root_ctx)
+            , mGenericReadDtcUdsServiceAppl(root_ctx)
+            , mGenericClearDtcUdsServiceAppl(root_ctx)
+            , mGenericCommunicationControlUdsServiceAppl(root_ctx)
+            , mGenericControlDtcSettingUdsServiceAppl(root_ctx)
         {
             printf("[INFO] App constructor called\n");   
         }
@@ -683,6 +686,8 @@ namespace Executable
         {
             printf("[INFO] Initializing application\n");
             mMyReadWrite.Offer();
+            mGwmReadWrite.Offer();
+            mGwmGenericRid.Offer();
             mEcuResetHandlerHard.Offer();
             mEcuResetHandlerSoft.Offer();
 			mSecurityAccessAppl.Offer();
@@ -702,6 +707,8 @@ namespace Executable
 
     private:
         diagapp::MyReadWrite mMyReadWrite;
+        diagapp::GwmReadWrite mGwmReadWrite;
+        diagapp::DiagCustomerRid mGwmGenericRid;
         diagapp::EcuResetHardResetHandler mEcuResetHandlerHard;
         diagapp::EcuResetSoftResetHandler mEcuResetHandlerSoft;
 		ara::diag::swc1::SecurityAccessAppl mSecurityAccessAppl;

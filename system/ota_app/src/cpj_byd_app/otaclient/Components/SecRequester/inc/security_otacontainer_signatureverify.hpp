@@ -16,13 +16,13 @@ namespace otaclient {
 // Define constants for better code maintainability
 constexpr size_t E_CONST_VALUE_THREE = 3;
 constexpr size_t E_CONST_VALUE_FIVE = 5;
-constexpr size_t CERT_SIGNATURE_OFFSET = 223;
+constexpr size_t CERT_SIGNATURE_OFFSET = 213;
 constexpr size_t CERT_SIGNATURE_SIZE = 64;    // Typical ECDSA P256 signature size
-constexpr size_t PUBLIC_KEY_OFFSET = 67;
+constexpr size_t PUBLIC_KEY_OFFSET = 58;
 constexpr size_t PUBLIC_KEY_SIZE = 65;        // Typical ECDSA P256 public key size (uncompressed)
-constexpr size_t CONTAINER_SIGNATURE_OFFSET = 287;
-constexpr size_t CERT_CONTENT_END_OFFSET = 222;
-constexpr size_t ECDSA_TOTAL_SIZE = 351;
+constexpr size_t CONTAINER_SIGNATURE_OFFSET = 277;
+constexpr size_t CERT_CONTENT_END_OFFSET = 212;
+constexpr size_t ECDSA_TOTAL_SIZE = 341;
  
 enum class SignatureVerifyResult : uint8_t {
     E_SUCCESS = 0,

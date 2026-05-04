@@ -16,6 +16,9 @@
 #include "hobot_sensor_ops.h"
 #include "camera_subdev.h"
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+extern sensor_iq_ctx_t *calib_param_ctx;
+#endif
 static struct vio_callback_ops *ynr_ops;
 //coverity[misra_c_2012_rule_5_8_violation:SUPPRESS], ## violation reason SYSSW_V_5.8_01
 static struct vio_callback_ops *cim_ops;
@@ -264,7 +267,9 @@ static inline void *sensor_iq_get_calib_data(sensor_iq_ctx_ptr_t p_ictx, uint32_
 //coverity[HIS_STMT:SUPPRESS], ## violation reason SYSSW_V_HIS_STMT_01
 sensor_iq_ctx_ptr_t sensor_iq_get_ctx(uint32_t flow_id)
 {
+#ifndef CONFIG_ARCH_HOBOT_SOC_SIGIB
 	static sensor_iq_ctx_t calib_param_ctx[SENSOR_IQ_MAX_CTX_NUM];
+#endif
 	struct os_dev *dev = sensor_osdev_get(flow_id);
 
 	if (flow_id >= SENSOR_IQ_MAX_CTX_NUM) {
@@ -272,7 +277,14 @@ sensor_iq_ctx_ptr_t sensor_iq_get_ctx(uint32_t flow_id)
 		return NULL;
 	}
 
+#ifdef CONFIG_ARCH_HOBOT_SOC_SIGIB
+	if (calib_param_ctx != NULL && flow_id < sensor_global()->sen_num)
+		return &calib_param_ctx[flow_id];
+	else
+		return NULL;
+#else
 	return &calib_param_ctx[flow_id];
+#endif
 }
 
 // check calibration param right or not

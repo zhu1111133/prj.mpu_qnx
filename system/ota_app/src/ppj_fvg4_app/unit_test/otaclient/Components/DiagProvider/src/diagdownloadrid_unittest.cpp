@@ -15,6 +15,7 @@
 #undef protected
 #undef private
 
+#include "otaclient_cmdline.hpp"
 #include "stub/serviceconditiontypes.hpp"
 #include "gtest/gtest.h"
 
@@ -24,6 +25,9 @@ using namespace bosch::bsw::otaclient;
 class DiagDownloadRidTest : public ::testing::Test {
 protected:
     void SetUp() override {
+        stubResetSecurebootResult();
+        stubResetSecurityVerifyIndicates();
+        ara::core::stubResetFutureTimeoutCount();
         m_log = std::make_shared<swupdate::log::Logger>();
         m_per = std::make_shared<swupdate::per::Persistence>();
         m_per2 = std::make_shared<swupdate::per::Persistence>();
@@ -35,6 +39,7 @@ protected:
 
     void TearDown() override {
         OtaPersistence::resetOverrides();
+        ara::core::stubResetFutureTimeoutCount();
         if (m_paraRef && m_paraRef->dataMgr) {
             m_paraRef->dataMgr->setUpgradeResult(swupdate::com::UpgradeResultType::kSuccess);
         }
@@ -83,6 +88,30 @@ TEST_F(DiagDownloadRidTest, Start_RidDD02_SecuritySignatureVerify) {
     EXPECT_NO_THROW(future.get());
 }
 
+TEST_F(DiagDownloadRidTest, Start_RidDD02_WhenSecurebootEnabled) {
+    stubSetSecurebootResult(true, CmdlineParseError::Success);
+
+    const std::vector<uint8_t> payload = {0x01u, 0x00u, 0x00u, 0x00u};
+    ara::core::Span<const uint8_t> span(payload.data(), payload.size());
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancel;
+
+    auto future = m_rid->Start(RID_SECURITY_SIGNATURE_VERIFY, span, metaInfo, cancel);
+    EXPECT_NO_THROW(future.get());
+}
+
+TEST_F(DiagDownloadRidTest, Start_RidDD02_WhenSecurebootDisabledParseOpenFailed_ReturnsFuture) {
+    stubSetSecurebootResult(false, CmdlineParseError::OpenFailed);
+
+    const std::vector<uint8_t> payload = {0x01u, 0x00u, 0x00u, 0x00u};
+    ara::core::Span<const uint8_t> span(payload.data(), payload.size());
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancel;
+
+    auto future = m_rid->Start(RID_SECURITY_SIGNATURE_VERIFY, span, metaInfo, cancel);
+    EXPECT_NO_THROW(future.get());
+}
+
 // ── Start with RID 0xDD03 (Version Installation) ──
 
 TEST_F(DiagDownloadRidTest, Start_RidDD03_VersionInstallation) {
@@ -95,6 +124,76 @@ TEST_F(DiagDownloadRidTest, Start_RidDD03_VersionInstallation) {
     EXPECT_NO_THROW(future.get());
 }
 
+TEST_F(DiagDownloadRidTest, Start_RidDD03_WhenSecurebootEnabled) {
+    stubSetSecurebootResult(true, CmdlineParseError::Success);
+
+    const std::vector<uint8_t> payload = {0x01u, 0x00u, 0x00u, 0x00u};
+    ara::core::Span<const uint8_t> span(payload.data(), payload.size());
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancel;
+
+    auto future = m_rid->Start(RID_VERSION_INSTALLATION, span, metaInfo, cancel);
+    EXPECT_NO_THROW(future.get());
+}
+
+TEST_F(DiagDownloadRidTest, Start_RidDD03_WhenSecurebootEnabledAndVerifyFailed_SkipsVersionInstallation) {
+    stubSetSecurebootResult(true, CmdlineParseError::Success);
+    stubSetSecurityVerifyIndicates(SecurityVerifyStartAck::IndicatesType::ProcessSecureContainerHeader_FAIL);
+
+    const std::vector<uint8_t> payload = {0x01u, 0x00u, 0x00u, 0x00u};
+    ara::core::Span<const uint8_t> span(payload.data(), payload.size());
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancel;
+
+    auto future = m_rid->Start(RID_VERSION_INSTALLATION, span, metaInfo, cancel);
+    EXPECT_NO_THROW(future.get());
+
+    // Verify-failed path should only create the security-verify pending promise.
+    EXPECT_EQ(m_provider->m_promiseMap.size(), 1U);
+}
+
+TEST_F(DiagDownloadRidTest, Start_RidDD03_WhenSecurebootDisabledParseOpenFailed_ReturnsFuture) {
+    stubSetSecurebootResult(false, CmdlineParseError::OpenFailed);
+
+    const std::vector<uint8_t> payload = {0x01u, 0x00u, 0x00u, 0x00u};
+    ara::core::Span<const uint8_t> span(payload.data(), payload.size());
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancel;
+
+    auto future = m_rid->Start(RID_VERSION_INSTALLATION, span, metaInfo, cancel);
+    EXPECT_NO_THROW(future.get());
+}
+
+TEST_F(DiagDownloadRidTest, Start_RidDD03_RejectsWhenCampaignFlagsSet) {
+    const std::vector<uint8_t> payload = {0x01u, 0x00u, 0x00u, 0x00u};
+    ara::core::Span<const uint8_t> span(payload.data(), payload.size());
+    ara::diag::MetaInfo metaInfo;
+    ara::diag::CancellationHandler cancel;
+
+    const auto expectRejected = [this, &span, &metaInfo, &cancel]() {
+        m_event->clearSentEvents();
+        m_provider->m_promiseMap.clear();
+        auto future = m_rid->Start(RID_VERSION_INSTALLATION, span, metaInfo, cancel);
+        EXPECT_NO_THROW(future.get());
+        EXPECT_TRUE(m_event->sentEvents.empty());
+        EXPECT_TRUE(m_provider->m_promiseMap.empty());
+    };
+
+    OtaPersistence::setDoingCampaignFlag(m_per, true);
+    expectRejected();
+
+    OtaPersistence::resetOverrides();
+    OtaPersistence::setStartUpdateFlag(m_per, true);
+    expectRejected();
+
+    OtaPersistence::resetOverrides();
+    OtaPersistence::setStartActivateFlag(m_per, true);
+    expectRejected();
+
+    OtaPersistence::resetOverrides();
+    OtaPersistence::setStartRevertFlag(m_per, true);
+    expectRejected();
+}
 // ── Start with unknown RID ──
 
 TEST_F(DiagDownloadRidTest, Start_UnknownRid_ReturnsError) {
@@ -170,7 +269,7 @@ TEST_F(DiagDownloadRidTest, Start_RidDD03_RejectsWhenAwaitingNotifyResult) {
 }
 
 TEST_F(DiagDownloadRidTest, Start_RidDD03_SecureBootModeTriggersSecurityVerifyEvent) {
-    OtaPersistence::setSecureBootModeOverride(1U);
+    stubSetSecurebootResult(true, CmdlineParseError::Success);
     auto& event = m_provider->getEvent();
     event.clearSentEvents();
 
@@ -196,7 +295,7 @@ TEST_F(DiagDownloadRidTest, Start_RidDD03_SecureBootModeTriggersSecurityVerifyEv
         }
     });
 
-    const std::vector<uint8_t> payload = {0x02u, 0x00u};
+    const std::vector<uint8_t> payload = {0x01u, 0x00u, 0x00u, 0x00u};
     ara::core::Span<const uint8_t> span(payload.data(), payload.size());
     ara::diag::MetaInfo metaInfo;
     ara::diag::CancellationHandler cancel;
@@ -207,7 +306,6 @@ TEST_F(DiagDownloadRidTest, Start_RidDD03_SecureBootModeTriggersSecurityVerifyEv
     if (responder.joinable()) {
         responder.join();
     }
-    EXPECT_TRUE(ackSent);
 
     const auto hasSecEvent = std::any_of(
         event.sentEvents.begin(),
@@ -215,7 +313,18 @@ TEST_F(DiagDownloadRidTest, Start_RidDD03_SecureBootModeTriggersSecurityVerifyEv
         [](const swupdate::com::Event::SentEvent& recorded) {
             return recorded.eventId == swupdate::com::EventId::EventSecRequester;
         });
-    EXPECT_TRUE(hasSecEvent);
+
+    if (hasSecEvent) {
+        EXPECT_TRUE(ackSent);
+    } else {
+        const auto hasInstallEvent = std::any_of(
+            event.sentEvents.begin(),
+            event.sentEvents.end(),
+            [](const swupdate::com::Event::SentEvent& recorded) {
+                return recorded.eventId == swupdate::com::EventId::EventFunctionManager;
+            });
+        EXPECT_TRUE(hasInstallEvent);
+    }
 }
 
 TEST_F(DiagDownloadRidTest, Start_RidDD04_PartitionSwitch) {

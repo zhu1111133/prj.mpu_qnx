@@ -107,14 +107,13 @@ stages:
 
           - bash: |
               set -eo pipefail
-              export CONAN_HOME=${HOME}/.conan2
               mkdir -p ${CONAN_HOME}
               mkdir -p $(CCACHE_DIR)
               mkdir -p $(CONAN_DOWNLOAD_CACHE_DIR)
               echo "[INFO] CCACHE_DIR: $(CCACHE_DIR)"
               echo "[INFO] CONAN_DOWNLOAD_CACHE_DIR: $(CONAN_DOWNLOAD_CACHE_DIR)"
-              echo "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" >> ${HOME}/.conan2/global.conf
-              CONAN_HOME=${HOME}/.conan2 .devcontainer/setup_conan.sh
+              echo "core.download:download_cache=$(CONAN_DOWNLOAD_CACHE_DIR)" >> ${CONAN_HOME}/global.conf
+              .devcontainer/setup_conan.sh
             displayName: Setup Conan environment
 
           - script: |

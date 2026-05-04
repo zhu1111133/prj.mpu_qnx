@@ -10,20 +10,20 @@
     :header: "密钥类别", "存储介质", "存储位置", "SDK存放路径", "替换方法", "升级方式"
     :widths: 5, 10, 10, 10, 10, 15
 
-    "eFuse", "eFuse", "eFuse", "密钥保存路径为：eFuseFile", "替换efuse_keyregion.json指定的密钥内容", "provision_tool升级，只能升级一次"
-    "keyimage", "flash", "keyimage分区", "KimgDir/key_image.json", "替换key_image.json中指定的密钥文件", "OTA升级，次数无限制"
-    "flash_key", "flash", "fpt分区", "BdDir/ota/ota_p256_public.pem", "替换ota_p256_public.pem", "fastboot升级，次数无限制"
+    "eFuse", "eFuse", "eFuse", "密钥保存路径为：{eFuseFile}", "替换efuse_keyregion.json指定的密钥内容", "provision_tool升级，只能升级一次"
+    "KeyImage", "flash", "KeyImage分区", "{KimgDir}/key_image.json", "替换key_image.json中指定的密钥文件", "OTA升级，次数无限制"
+    "flash_key", "flash", "fpt分区", "{BdDir}/ota/ota_p256_public.pem", "替换ota_p256_public.pem", "fastboot升级，次数无限制"
     "code key", "emmc", "U-Boot、OP-TEE源码", "uboot/;optee/", "直接更改源码里的定义密钥内容", "OTA升级，次数无限制"
-    "build系统", "NA", "NA", "BdDir/", "替换keys/目录下的密钥文件", "NA"
+    "build系统", "NA", "NA", "{BdDir}/", "替换keys/目录下的密钥文件", "NA"
     "派生密钥", "SRAM", "HSM/OP-TEE", "NA", "NA", "NA"
 
 .. code:: shell
 
 	# eFuse 密钥保存路径为：eFuseFile
 	eFuseFile={sdk_dir}/device/horizon/j6/secure_keys_files/efuse/efuse_keyregion.json
-	# keyimage代码保存路径：KimgDir
+	# KeyImage代码保存路径：KimgDir
 	KimgDir={sdk_dir}/build_tools/hobot_tools/keyimage_tools/
-	# keyimage密钥保存路径：KmDir
+	# KeyImage密钥保存路径：KmDir
 	KmDir={sdk_dir}/device/horizon/j6/secure_keys_files/keyimage/
 	# build系统中密钥保存路径：BdDir
 	BdDir={sdk_dir}/device/horizon/j6/secure_keys_files/
@@ -38,16 +38,16 @@
 通用密钥列表
 ---------------------
 
-相同的对称密钥可能对应不同的使用场景，因此归属不同的密钥类别，比如有的密钥既属于build系统密钥，用于镜像加密，又属于keyimage密钥，用于secureboot时解密镜像。非对称密钥的公、私钥对也可能对应不同的使用场景，因此公、私钥归属不同的密钥类别，比如私钥属于build系统密钥，用于镜像签名，而公钥属于keyimage密钥，用于secureboot时验签镜像。
+相同的对称密钥可能对应不同的使用场景，因此归属不同的密钥类别，比如有的密钥既属于build系统密钥，用于镜像加密，又属于KeyImage密钥，用于secureboot时解密镜像。非对称密钥的公、私钥对也可能对应不同的使用场景，因此公、私钥归属不同的密钥类别，比如私钥属于build系统密钥，用于镜像签名，而公钥属于KeyImage密钥，用于secureboot时验签镜像。
 
 .. code:: shell
 
     同一把（或同一对）密钥归属不同密钥类别的情况如下：
-    2.aes128.repeat:既属于eFuse类密钥，用于OTA时解密keyimage，又属于build系统密钥，用于加密keyimage。
-    1.eccp256:既属于keyimage密钥，用于secureboot时验签autosar/SPL镜像，又属于build系统密钥，用于签名autosar/SPL。
-    1.rsa2048:既属于keyimage密钥，用于加载TA时验签TA文件，又属于code key，用于签名TA。
-    2.aes256.repeat:既属于keyimage密钥，用于加载TA时解密TA文件，又属于code key，用于加密TA。
-    3.aes256.repeat:既属于keyimage密钥，用于provision时解密efuse_map.bin，又属于code key，用于加密efuse_map.bin。
+    2.aes128.repeat:既属于eFuse类密钥，用于OTA时解密KeyImage，又属于build系统密钥，用于加密KeyImage。
+    1.eccp256:既属于KeyImage密钥，用于secureboot时验签autosar/SPL镜像，又属于build系统密钥，用于签名autosar/SPL。
+    1.rsa2048:既属于KeyImage密钥，用于加载TA时验签TA文件，又属于code key，用于签名TA。
+    2.aes256.repeat:既属于KeyImage密钥，用于加载TA时解密TA文件，又属于code key，用于加密TA。
+    3.aes256.repeat:既属于KeyImage密钥，用于provision时解密efuse_map.bin，又属于code key，用于加密efuse_map.bin。
     1.rsa4096:既属于code key，用于SPL验签下一级镜像，又属于build系统密钥，用于签名U-Boot、OP-TEE等。
     2.eccp256:既属于flash key，用于OTA时对软件包验签，又属于build系统密钥，用于OTA软件包签名。
 
@@ -55,28 +55,28 @@
     :header: "序号", "名称及含义", "密钥类别", "密钥位置", "使用场景", "替换方法", "关联密钥位置"
     :widths: 5, 15, 10, 10, 10, 10, 10
 
-    "1", "1.aes128：表示第1把aes128类型的密钥，HUK部分密钥（128bit），存放于build系统中唯一位置", "eFuse", "eFuseFile", "HSM启动：基于HUK密钥派生huk2/huk3", "使用provision灌装工具替换", "NA"
-    "2", "2.aes128.repeat：表示第2把aes128类型的密钥，KTK部分密钥（128bit），重复存放于build系统中不同位置", "eFuse", "eFuseFile", "OTA：解密Keyimage", "使用provision灌装工具替换", "BdDir/keyimage/header_keyimage_aes128_ohp.key"
-    "3", "3.aes128：表示第3把aes128类型的密钥，secure_csight_auth_passwd(128bit)，且存放于build系统中唯一位置", "eFuse", "eFuseFile", "Secure debug：debug权限鉴权", "使用provision灌装工具替换", "NA"
-    "4", "1.ecc.x509 ：表示第1把ECC类型的X509证书", "keyimage", "KmDir/ca/CERT_EC_P256_ROOT_for_host.der", "Secure debug：debug权限鉴权", "替换目标密钥文件", "客户服务器"
-    "5", "1.eccp256.pub：表示第1把eccp256类型公钥", "keyimage", "KmDir/ecc/EC_P256_for_host_secureboot_verity_pub.pem", "Secure boot：sbl使用该公钥对下一级镜像进行验签", "替换目标私钥文件", "BdDir/ia_p256_private.pem"
-    "6", "2.eccp256.na：表示第3把eccp256类型密钥", "keyimage", "KmDir/ecc/EC_P256_for_hsm_keyimage_verity_pub.pem", "NA：暂未使用，可以删除", "NA", "NA"
-    "7", "1.rsa2048.pub：表示第1把rsa2048类型公钥，且私钥还存放于OP-TEE code中", "keyimage", "KmDir/rsa/RSA_2048_pub_for_ta_verify.pem", "Load TA：验签TA", "替换目标私钥文件", "optee/keys/default_ta.pem"
-    "8", "2.aes256.repeat：表示第2把aes256类型的密钥，且重复存放于build系统中不同位置", "keyimage", "KmDir/sym/AES_256_for_loadta_in_keyimage.txt", "Load  TA：解密TA", "替换目标密钥文件", "optee/ta/arch/arm/link.mk"
-    "9", "3.aes256.repeat：表示第3把aes256类型的密钥，且重复存放于build系统中不同位置", "keyimage", "KmDir/sym/AES_256_for_efusemap_in_keyimage.txt", "Provision：解密efuse_map.bin", "替换目标密钥文件", "eFuseMapDir/efusemap_pack.py"
-    "10", "3.aes256.repeat：表示第3把aes256类型的密钥，且重复存放于build系统中不同位置", "code key", "eFuseMapDir/efusemap_pack.py", "build：加密efuse_map.bin", "替换目标密钥", "KmDir/sym/AES_256_for_efusemap_in_keyimage.txt"
-    "11", "2.aes256.repeat：表示第2把aes256类型的密钥，且重复存放于build系统中不同位置", "code key", "optee/ta/arch/arm/link.mk", "Load TA：TA加密", "替换目标密钥", "KmDir/sym/AES_256_for_loadta_in_keyimage.txt"
-    "12", "1.rsa2048.priv：表示第1把rsa2048类型私钥，且私钥还存放于build系统中", "code key", "BdDir/optee/default_ta.pem", "Load TA：TA签名", "替换目标密钥", "KmDir/rsa/RSA_2048_pub_for_ta_verify.pem"
-    "13", "1.rsa4096.pub：表示第1把rsa4096类型的公钥，且私钥存放于build系统中不同位置", "code key", "uboot/common/spl/hb_sec_boot.c", "Secure boot:SPL验签下一级镜像签名", "替换目标密钥", "BdDir/spl_rsa_common_img_priv.pem"
-    "14", "2.aes128.repeat：表示第2把aes128类型的密钥，且重复存放于build系统中不同位置", "build系统", "BdDir/keyimage/header_keyimage_aes128_ohp.key", "加密OTA软件包中的keyimage(lc>=ohp)", "NA(不能替换)", "eFuseFile"
-    "15", "4.aes128.0：表示第4把aes128类型的全0密钥", "build系统", "BdDir/keyimage/header_keyimage_aes128.key", "build：加密 OTA软件包中keyimage (lc<ohp)（全0）", "NA(不能替换)", "NA"
-    "16", "5.aes128.0：表示第5把aes128类型的全0密钥", "build系统", "BdDir/keyimage/header_keyimage_r_aes128.key", "build：加密recovery软件里的keyimage（全0）", "替换目标密钥文件", "recovery中的keyimage里包含的密钥一定是要和主备分区中的key做区分，否则会有密钥泄露的风险"
-    "17", "1.eccp256.priv：表示第1把eccp256类型私钥", "build系统", "BdDir/ia_p256_private.pem", "build：签名autosar/SPL", "替换目标密钥文件", "KmDir/ecc/EC_P256_for_host_secureboot_verity.pem"
-    "18", "1.rsa4096.priv：表示第1把rsa4096类型的私钥，且公钥存放于build系统中不同位置", "build系统", "BdDir/spl_rsa_common_img_priv.pem", "build：签名U-Boot/OP-TEE等", "替换目标密钥文件", "uboot/common/spl/hb_sec_boot.c"
-    "19", "2.eccp256.priv：表示第2把eccp256类型私钥", "build系统", "BdDir/ota/ota_p256_private.pem", "build：签名OTA软件包", "替换目标密钥文件", "BdDir/ota/ota_p256_public.pem"
-    "20", "2.x509.cert：表示第2把x509类型证书", "build系统", "BdDir/module_signature.x509", "Linux ko模块验签", "替换目标密钥文件", "NA"
-    "21", "2.x509.priv：表示第2把x509类型证书私钥", "build系统", "BdDir/module_signature.pem", "Linux ko模块签名", "替换目标密钥文件", "NA"
-    "22", "2.eccp256.pub：表示第2把eccp256类型公钥", "flash key", "BdDir/ota/ota_p256_public.pem", "OTA：验签OTA软件包", "替换目标密钥文件", "BdDir/ota/ota_p256_private.pem"
+    "1", "1.aes128：表示第1把aes128类型的密钥，HUK部分密钥（128bit），存放于build系统中唯一位置", "eFuse", "{eFuseFile}", "HSM启动：基于HUK密钥派生huk2/huk3", "使用provision灌装工具替换", "NA"
+    "2", "2.aes128.repeat：表示第2把aes128类型的密钥，KTK部分密钥（128bit），重复存放于build系统中不同位置", "eFuse", "{eFuseFile}", "OTA：解密KeyImage", "使用provision灌装工具替换", "{BdDir}/keyimage/header_keyimage_aes128_ohp.key"
+    "3", "3.aes128：表示第3把aes128类型的密钥，secure_csight_auth_passwd(128bit)，且存放于build系统中唯一位置", "eFuse", "{eFuseFile}", "Secure debug：debug权限鉴权", "使用provision灌装工具替换", "NA"
+    "4", "1.ecc.x509 ：表示第1把ECC类型的X509证书", "KeyImage", "{KmDir}/ca/CERT_EC_P256_ROOT_for_host.der", "Secure debug：debug权限鉴权", "替换目标密钥文件", "客户服务器"
+    "5", "1.eccp256.pub：表示第1把eccp256类型公钥", "KeyImage", "{KmDir}/ecc/EC_P256_for_host_secureboot_verity_pub.pem", "Secure boot：SBL使用该公钥对下一级镜像进行验签", "替换目标私钥文件", "{BdDir}/ia_p256_private.pem"
+    "6", "2.eccp256.na：表示第3把eccp256类型密钥", "KeyImage", "{KmDir}/ecc/EC_P256_for_hsm_keyimage_verity_pub.pem", "NA：暂未使用，可以删除", "NA", "NA"
+    "7", "1.rsa2048.pub：表示第1把rsa2048类型公钥，且私钥还存放于OP-TEE code中", "KeyImage", "{KmDir}/rsa/RSA_2048_pub_for_ta_verify.pem", "Load TA：验签TA", "替换目标私钥文件", "optee/keys/default_ta.pem"
+    "8", "2.aes256.repeat：表示第2把aes256类型的密钥，且重复存放于build系统中不同位置", "KeyImage", "{KmDir}/sym/AES_256_for_loadta_in_keyimage.txt", "Load  TA：解密TA", "替换目标密钥文件", "optee/ta/arch/arm/link.mk"
+    "9", "3.aes256.repeat：表示第3把aes256类型的密钥，且重复存放于build系统中不同位置", "KeyImage", "{KmDir}/sym/AES_256_for_efusemap_in_keyimage.txt", "Provision：解密efuse_map.bin", "替换目标密钥文件", "{eFuseMapDir}/efusemap_pack.py"
+    "10", "3.aes256.repeat：表示第3把aes256类型的密钥，且重复存放于build系统中不同位置", "code key", "{eFuseMapDir}/efusemap_pack.py", "build：加密efuse_map.bin", "替换目标密钥", "{KmDir}/sym/AES_256_for_efusemap_in_keyimage.txt"
+    "11", "2.aes256.repeat：表示第2把aes256类型的密钥，且重复存放于build系统中不同位置", "code key", "optee/ta/arch/arm/link.mk", "Load TA：TA加密", "替换目标密钥", "{KmDir}/sym/AES_256_for_loadta_in_keyimage.txt"
+    "12", "1.rsa2048.priv：表示第1把rsa2048类型私钥，且私钥还存放于build系统中", "code key", "{BdDir}/optee/default_ta.pem", "Load TA：TA签名", "替换目标密钥", "{KmDir}/rsa/RSA_2048_pub_for_ta_verify.pem"
+    "13", "1.rsa4096.pub：表示第1把rsa4096类型的公钥，且私钥存放于build系统中不同位置", "code key", "uboot/common/spl/hb_sec_boot.c", "Secure boot:SPL验签下一级镜像签名", "替换目标密钥", "{BdDir}/spl_rsa_common_img_priv.pem"
+    "14", "2.aes128.repeat：表示第2把aes128类型的密钥，且重复存放于build系统中不同位置", "build系统", "{BdDir}/keyimage/header_keyimage_aes128_ohp.key", "加密OTA软件包中的KeyImage(lc>=ohp)", "NA(不能替换)", "{eFuseFile}"
+    "15", "4.aes128.0：表示第4把aes128类型的全0密钥", "build系统", "{BdDir}/keyimage/header_keyimage_aes128.key", "build：加密 OTA软件包中KeyImage (lc<ohp)（全0）", "NA(不能替换)", "NA"
+    "16", "5.aes128.0：表示第5把aes128类型的全0密钥", "build系统", "{BdDir}/keyimage/header_keyimage_r_aes128.key", "build：加密recovery软件里的KeyImage（全0）", "NA(不能替换)", "NA"
+    "17", "1.eccp256.priv：表示第1把eccp256类型私钥", "build系统", "{BdDir}/ia_p256_private.pem", "build：签名autosar/SPL", "替换目标密钥文件", "{KmDir}/ecc/EC_P256_for_host_secureboot_verity.pem"
+    "18", "1.rsa4096.priv：表示第1把rsa4096类型的私钥，且公钥存放于build系统中不同位置", "build系统", "{BdDir}/spl_rsa_common_img_priv.pem", "build：签名U-Boot/OP-TEE等", "替换目标密钥文件", "uboot/common/spl/hb_sec_boot.c"
+    "19", "2.eccp256.priv：表示第2把eccp256类型私钥", "build系统", "{BdDir}/ota/ota_p256_private.pem", "build：签名OTA软件包", "替换目标密钥文件", "{BdDir}/ota/ota_p256_public.pem"
+    "20", "2.x509.cert：表示第2把x509类型证书", "build系统", "{BdDir}/module_signature.x509", "Linux ko模块验签", "替换目标密钥文件", "NA"
+    "21", "2.x509.priv：表示第2把x509类型证书私钥", "build系统", "{BdDir}/module_signature.pem", "Linux ko模块签名", "替换目标密钥文件", "NA"
+    "22", "2.eccp256.pub：表示第2把eccp256类型公钥", "flash key", "{BdDir}/ota/ota_p256_public.pem", "OTA：验签OTA软件包", "替换目标密钥文件", "{BdDir}/ota/ota_p256_private.pem"
 
 综上，考虑到不需要替换的密钥以及同一把（或同一对）密钥存放于两个位置的情况，客户实际需要替换的密钥为15把，其中3个Aes128、4个Aes256、2对ecc-p256、1对rsa4096、1对rsa2048、2个x509证书。
 
@@ -84,11 +84,11 @@
 
     值得注意的是:
     1.客户可以根据自身需求调整密钥个数。
-    2.recovery中的keyimage里包含的密钥一定是要和主备分区中的key做区分，否则会有密钥泄露的风险。
+    2.recovery中的KeyImage里包含的密钥一定是要和主备分区中的key做区分，否则会有密钥泄露的风险。
 
 eFuse密钥替换、灌装可以参考 :doc:`provision_tool功能简介 <../provision/j6_security_provision-tool>` 。
 
-keyimage密钥替换可以参考 :doc:`安全存储 <../secure_storage/j6_security_secure_storage_zh_CN>` 。
+KeyImage密钥替换可以参考 :doc:`安全存储 <../secure_storage/j6_security_secure_storage_zh_CN>` 。
 
 
 派生密钥列表
@@ -101,7 +101,7 @@ keyimage密钥替换可以参考 :doc:`安全存储 <../secure_storage/j6_securi
     :widths: 5, 5, 15, 15, 10, 15
 
     "root-huk", "128", "客户定义，并使用provision_tool工具烧录到eFuse，HSM之外不可见", "作为派生密钥的根", "NA", "NA"
-    "huk2", "128", "bootrom中派生，HSM之外不可见，不落盘", "OTA过程用huk2重加密keyimage", "root-huk", "NA"
+    "huk2", "128", "bootrom中派生，HSM之外不可见，不落盘", "OTA过程用huk2重加密KeyImage", "root-huk", "NA"
     "rpmb-huk", "128", "HSM_FW中派生，明文导出到TEE，不落盘，一机一密", "OP-TEE中Rpmb安全存储的根密钥", "root-huk，uid，iv", "使用AES-CBC算法和PBKDF2方式派生"
     "tee-kek", "256", "HSM_FW中派生，明文导出到TEE，不落盘，一机一密", "OP-TEE中密钥管理模块的根密钥", "root-huk，uid，iv", "使用AES-CBC算法和PBKDF2方式派生"
     "fbe key", "256", "OP-TEE中派生，TEE中明文，不落盘，一机一密", "fbe功能的密钥", "tee-kek，passwd，salt", "使用PBKDF2方式派生后，再用AES-ECB算法加密"
@@ -147,7 +147,7 @@ keyimage密钥替换可以参考 :doc:`安全存储 <../secure_storage/j6_securi
     "ECDSA_PUB", "2", "10/11/12", "256/384/521", "ECC公钥，10：表示P256；11：表示P384；12：表示P521。"
     "CERT", "50", "NA", "8192", "X.509证书，当前只支持1个证书，仅用于secure debug鉴权使用。"
 
-注意：当前版本的keyimage中仅支持：AES、SM4、ECDSA-P256、ECDSA私钥、RSA私钥、ECDSA公钥和RSA公钥类型，客户如果需要添加其他类型，地平线会提供支持。
+注意：当前版本的KeyImage中仅支持：AES、SM4、ECDSA-P256、ECDSA私钥、RSA私钥、ECDSA公钥和RSA公钥类型，客户如果需要添加其他类型，地平线会提供支持。
 
 密钥权限管理
 ---------------------
@@ -182,14 +182,14 @@ keyimage密钥替换可以参考 :doc:`安全存储 <../secure_storage/j6_securi
 使用场景
 ~~~~~~~~~~~~~~~
 
-单个密钥对应的使用场景KeyUsage是唯一的，建议客户新添加到keyimage的密钥，KeyUsage字段的取值从0x20开始。
+单个密钥对应的使用场景KeyUsage是唯一的，建议客户新添加到KeyImage的密钥，KeyUsage字段的取值从0x20开始。
 
 .. csv-table::
     :header: "使用场景", "取值", "描述"
     :widths: 15, 10, 35
 
     "一般用途", "0", "默认用途：未特别指定即为默认值。"
-    "升级keyimage", "1", "NA。"
+    "升级KeyImage", "1", "NA。"
     "安全启动：启动SBL", "2", "用于启动SBL镜像。"
     "安全启动：启动SPL", "3", "用于启动Acore镜像。"
     "安全启动：启动OP-TEE", "4", "NA。"
@@ -242,7 +242,7 @@ Key slot使用情况介绍
 ======================
 
 .. csv-table::
-    :header: "key slot类型", "最大密钥长度", "总数", "空闲", "固定占用数", "keyimage占用", "其他占用"
+    :header: "key slot类型", "最大密钥长度", "总数", "空闲", "固定占用数", "KeyImage占用", "其他占用"
     :widths: 10, 10, 10, 10, 10, 10, 10
 
     "symmetric", "512bit", "92", "67", "14", "6", "5"
@@ -370,7 +370,7 @@ eFuse map文件是 ``{eFuseFile}`` ，替换 ``HRKRegion`` 字段如下：
 KeyImage
 -----------
 
-keyimage在lifecycle小于OHP时镜像加载和打包都使用0key；在OHP阶段时，镜像加载用HUK2，镜像打包使用KTK，对应的key文件是 ``{BdDir}/keyimage/header_keyimage_aes128_ohp.key``, 修改时相应eFuse中的KTK也要替换，具体细节参考 :doc:`provision_tool功能简介 <../provision/j6_security_provision-tool>` 。
+KeyImage在lifecycle小于OHP时镜像加载和打包都使用0key；在OHP阶段时，镜像加载用HUK2，镜像打包使用KTK，对应的key文件是 ``{BdDir}/keyimage/header_keyimage_aes128_ohp.key``, 修改时相应eFuse中的KTK也要替换，具体细节参考 :doc:`provision_tool功能简介 <../provision/j6_security_provision-tool>` 。
 
 ``{BdDir}keyimage/header_keyimage_aes128_ohp.key`` 替换方法如下：
 
@@ -396,7 +396,7 @@ eFuse map文件是 ``{eFuseFile}`` ，替换字段如下：
 SBL
 --------------
 
-加载SBL使用的key与加载keyimage时使用的key一致，参考 :ref:`keyimage <keyimage_key_config>` 。
+加载SBL使用的key与加载KeyImage时使用的key一致，参考 :ref:`KeyImage <keyimage_key_config>` 。
 
 nor镜像IA签名
 ---------------

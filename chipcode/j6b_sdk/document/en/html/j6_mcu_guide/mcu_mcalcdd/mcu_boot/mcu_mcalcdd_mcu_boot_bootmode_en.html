@@ -47,7 +47,7 @@
   
   
     <title>3.24.2. MCU Boot Mode</title>
-    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../../_static/css/table-style.css?v=14dd7b0d" />
@@ -140,7 +140,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -652,7 +652,7 @@
 <h2 id="serial-secure-boot"><span class="section-number">3.24.2.4. </span>Serial Secure Boot<a class="headerlink" href="#serial-secure-boot" title="Link to this heading">¶</a></h2>
 <p>In Serial Secure Boot mode, the BootRom first loads the HSM firmware, which then loads the SBL image. The SBL image loads the SPL and MCU images in sequence. The MCU image starts the SPL, and the SPL image guides the Acore Boot.</p>
 <img alt="../../../_images/Secure_Serial_en.png" class="align-center" src="../../../_images/Secure_Serial_en.png"/>
-<p>In Serial Secure CAN Boot mode, the BootROM first loads the HSM FW, which then loads the SBL image. The SBL image sequentially downloads the SPL, MCU, DTB, BL31, Optee, and Uboot images, and then executes the MCU image.  The SPL is started within the MCU image. The SPL image does not load any images related to Acore Boot, but directly performs the Acore Boot operation.</p>
+<p>In Serial Secure CAN Boot mode, the BootROM first loads the HSM FW, which then loads the SBL image. The SBL image sequentially downloads the SPL, MCU, DTB, BL31, OP-TEE, and Uboot images, and then executes the MCU image.  The SPL is started within the MCU image. The SPL image does not load any images related to Acore Boot, but directly performs the Acore Boot operation.</p>
 <img alt="../../../_images/Secure_Serial_CAN_en.png" class="align-center" src="../../../_images/Secure_Serial_CAN_en.png"/>
 </section>
 <section id="flash-secure-boot">
@@ -709,7 +709,7 @@
               
           </div>
             Last updated on
-              Feb 10, 2026.
+              Mar 24, 2026.
             <br/>
         </div>
       </div>

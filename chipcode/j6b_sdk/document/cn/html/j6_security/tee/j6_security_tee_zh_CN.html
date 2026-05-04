@@ -47,7 +47,7 @@
   
   
     <title>3.1. ARM TrustZone</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=75810a84" />
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=83e35b93" />
     <link rel="stylesheet" type="text/css" href="../../_static/material.css?v=79c92029" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/custom-style.css?v=83094113" />
     <link rel="stylesheet" type="text/css" href="../../_static/css/table-style.css?v=14dd7b0d" />
@@ -141,7 +141,7 @@
   <div class="md-flex__cell md-flex__cell--shrink dropdown">
     <button class="dropdownbutton">Versions</button>
     <div class="dropdown-content md-hero">
-          <a title="v1.0.0" href="">v1.0.0</a>
+          <a title="v2.0.0" href="">v2.0.0</a>
       
     </div>
   </div>
@@ -666,7 +666,7 @@
 <h1 id="op-tee"><span class="section-number">3.2. </span>OP-TEE总体架构<a class="headerlink" href="#op-tee" title="Link to this heading">¶</a></h1>
 <p>从系统架构角度看，如下是启用了ARM TrustZone技术后的64位平台系统架构图。整个系统被分成了两个世界：左边是非安全世界，右边是安全世界。安全世界可以访问两个世界的所有资源，非安全世界只能访问非安全世界的资源，如果非安全世界访问安全世界的资源，则将产生系统硬件总线报错等异常，是无法获取到资源的。</p>
 <p>这两个世界之间的往来需要通过ARM Trusted Firmware作为桥梁。当CPU处于非安全世界时，如果想进入安全世界则需要先进入ARM Trusted Firmware（通过ARM的SMC硬件指令），在ARM Trusted Firmware里的Secure Monitor代码会把CPU从非安全身份切换成安全的身份，然后再以安全身份进入安全世界。反之亦然。这个是完全从硬件级别上进行的安全和非安全身份转变。</p>
-<img alt="" class="align-center" src="../../_images/image012.png"/>
+<img alt="" class="align-center" src="../../_images/image01.png"/>
 <p>目前用于ARM TrustZone技术的开源项目中，使用比较广泛的是OP-TEE。OP-TEE是一个开源工程，完整的实现了一个可信执行环境（TEE），可以配合非安全的OS运行。OP-TEE包含optee_os、optee_client、optee_driver三部分。总体架构图如下图所示：</p>
 <img alt="" class="align-center" src="../../_images/image02_qnx.png"/>
 </section>
@@ -740,7 +740,7 @@ I/TC: Primary CPU switching to normal world boot
 <section id="id6">
 <h2 id="id6"><span class="section-number">3.4.1. </span>密钥<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
 <p>TA签名和加密功能需要配合keyimage使用。在keyimage中，预留了两个slot，用于存放TA签名和加密的密钥。secureboot启动过程中，HSM会解析keyimage并将密钥导入到HSM中保存，OP-TEE加载TA时，通过IPC从HSM中获取TA加密和签名密钥，对TA进行解析。</p>
-<img alt="" class="align-center" src="../../_images/image041.png"/>
+<img alt="" class="align-center" src="../../_images/image04.png"/>
 <p>关于keyimage的详细使用介绍，参考  <a class="reference internal" href="../secure_storage/j6_security_secure_storage_zh_CN.html#keyimage"><span class="std std-ref">keyimage</span></a>。</p>
 </section>
 <section id="id7">
@@ -959,10 +959,10 @@ E/LD:   0x4002910c
 </section>
 <section id="pkcs11-ta">
 <h2 id="pkcs11-ta"><span class="section-number">3.4.8. </span>Pkcs11 TA<a class="headerlink" href="#pkcs11-ta" title="Link to this heading">¶</a></h2>
-<p>TEE底层加解密算法有2种实现方式：一种是基于HSM实现，如Hobot TA中使用的密码学算法；另一种是基于Optee OS内部算法库实现，即本节介绍的Pkcs11 TA中使用的密码学算法。</p>
+<p>TEE底层加解密算法有2种实现方式：一种是基于HSM实现，如Hobot TA中使用的密码学算法；另一种是基于OP-TEE OS内部算法库实现，即本节介绍的Pkcs11 TA中使用的密码学算法。</p>
 <ul class="simple">
-<li><p>TEE基于Optee Os算法库实现的TA，支持的算法类型包括：AES/RSA/ECDSA/SHA224/SHA256/SHA384/SHA512/HMAC。</p></li>
-<li><p>TEE基于Optee Os算法库实现的TA，GP接口的使用方式符合GP标准。</p></li>
+<li><p>TEE基于OP-TEE OS算法库实现的TA，支持的算法类型包括：AES/RSA/ECDSA/SHA224/SHA256/SHA384/SHA512/HMAC。</p></li>
+<li><p>TEE基于OP-TEE OS算法库实现的TA，GP接口的使用方式符合GP标准。</p></li>
 <li><p>用户使用Pkcs11 TA，需要在REE侧自研（或移植）上层用户库，地平线不提供上层库的支持。</p></li>
 <li><p>移植开源pkcs11_tool工具，作为Pkcs11 TA的调试Sample，客户可以使用该工具进行功能调试，且其使用方式遵循开源标准。使用示例如下：<code class="docutils literal notranslate"><span class="pre">/app/sample/S83_Sample/S83E08_Crypto/optee_pkcs11_sample/bin/pkcs11-tool</span> <span class="pre">--module</span> <span class="pre">/system/lib/libckteec.so</span> <span class="pre">--slot-index</span> <span class="pre">0</span> <span class="pre">--init-token</span> <span class="pre">--label</span> <span class="pre">softtoken0</span> <span class="pre">--so-pin</span> <span class="pre">123456</span> <span class="pre">--init-pin</span> <span class="pre">--pin</span> <span class="pre">654321</span></code>。</p></li>
 </ul>

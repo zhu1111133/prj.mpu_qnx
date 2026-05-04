@@ -56,7 +56,7 @@ parameters:
 
   - name: fetchDepth
     type: number
-    default: 0 # https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/steps-checkout?view=azure-pipelines#shallow-fetch
+    default: 1 # shallow clone; check_files deepens as needed. https://learn.microsoft.com/en-us/azure/devops/pipelines/yaml-schema/steps-checkout?view=azure-pipelines#shallow-fetch
 
 steps:
   - task: Cache@2
@@ -75,10 +75,10 @@ steps:
 
   - checkout: ${{ parameters.repo }}
     clean: ${{ parameters.clean }}
-    lfs: ${{ parameters.lfs }}
+    lfs: false  # LFS smudge skipped during checkout; git lfs pull runs separately below
     path: ${{ parameters.path }}
     submodules: ${{ parameters.submodules }}
-    # fetchFilter: tree:0  # WARNING: treeless checkout will break LFS
+    fetchFilter: blob:none
     fetchDepth: ${{ parameters.fetchDepth }}
     condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false))
 
@@ -92,6 +92,17 @@ steps:
       GITHUB_USERNAME: $(technical-user-name)
       GITHUB_TOKEN: $(technical-user-token-github)
 
+  - ${{ if eq(parameters.lfs, true) }}:
+    - bash: |
+        set -exo pipefail
+        git lfs install --local
+        echo "[INFO] Pulling LFS objects (excluding heavy test/benchmark data)..."
+        git lfs pull
+      displayName: Fetch LFS objects
+      condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false))
+      env:
+        GITHUB_USERNAME: $(technical-user-name)
+        GITHUB_TOKEN: $(technical-user-token-github)
 
   - bash: |
       if [[ -z "${SYSTEM_PULLREQUEST_TARGETBRANCH}" ]]; then
@@ -100,13 +111,16 @@ steps:
         TARGET_BRANCH=${SYSTEM_PULLREQUEST_TARGETBRANCH}
       fi
 
+      # Fetch enough history for the diff against the target branch.
+      # Use --unshallow for shallow repos (incompatible with --deepen).
       if [[ $(git rev-parse --is-shallow-repository) == true ]]; then
-        git fetch origin $TARGET_BRANCH --unshallow --no-recurse-submodules
+        git fetch --unshallow origin $TARGET_BRANCH --no-recurse-submodules
       else
         git fetch origin $TARGET_BRANCH --no-recurse-submodules
       fi
 
       git diff origin/$TARGET_BRANCH HEAD --name-only -- "*.c" "*.h" "*.cpp" "*.hpp" "*.inl" > $(Build.Repository.LocalPath)/build/compiler_for_files.txt
+      cat $(Build.Repository.LocalPath)/build/compiler_for_files.txt
 
       # Skip further steps if file is empty, set SKIP flag for later usage, which to skip sca, qac as needed
       if [ ! -s "$(Build.Repository.LocalPath)/build/compiler_for_files.txt" ]; then
@@ -121,6 +135,8 @@ steps:
       fi
     name: check_files
     displayName: Checking for changed source files
+    # condition: or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false))
+    condition: and(eq(variables['Build.Reason'], 'PullRequest'), or(ne(variables.GIT_CHECKOUT_RESTORED, 'true'), eq(${{ parameters.use_cache }}, false)))
     env:
       GITHUB_USERNAME: $(technical-user-name)
       GITHUB_TOKEN: $(technical-user-token-github)

@@ -826,6 +826,27 @@ void UCMMRequester::cancelAsRevertReq(Message& msg)
     }
     notifyProgress();
 
+    // Call Finish() to reset UCMM back to idle state after Revert().
+    // Without this, a failed Revert (e.g. NotAbleToRevertPackages after cold boot)
+    // leaves UCMM in a non-idle state, causing subsequent TransferVehiclePackage
+    // to fail with ServiceBusy.
+    Log_Info(m_paraRef.log) << "cancelAsRevertReq: calling Finish() to reset UCMM state";
+    ara::core::Future<ara::ucm::vpkgmgr::OutputFinish> finishFuture = m_araproxy->Finish();
+    if (finishFuture.wait_for(std::chrono::seconds(30)) == ara::core::future_status::timeout) {
+        Log_Error(m_paraRef.log) << "cancelAsRevertReq: Finish() timeout";
+    } else {
+        const auto finishResult = finishFuture.GetResult();
+        if (finishResult.HasValue()) {
+            if (finishResult.Value().error_code != ApplicationErrorType::Ok) {
+                Log_Error(m_paraRef.log) << "cancelAsRevertReq: Finish error: " << static_cast<Int32>(finishResult.Value().error_code);
+            } else {
+                Log_Info(m_paraRef.log) << "cancelAsRevertReq: Finish() OK, UCMM reset to idle";
+            }
+        } else {
+            Log_Error(m_paraRef.log) << "cancelAsRevertReq: Finish no value error: " << finishResult.Error();
+        }
+    }
+
     getEvent().sendEvent(msg.getSeqId(), EventId::EventFunctionManager, std::make_unique<FuncCancelAsRevertRes>(resCode == swupdate::com::ErrorCode::Ok));
 }
 

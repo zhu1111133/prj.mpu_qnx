@@ -60,7 +60,7 @@ Here request is send via doip to mpu and routed to mcu and then mcu performs the
                               e) NRC 13(Response code : 7F 85 13) is expected.
    :da_cfr_index: Low
 
-   The SW shall send NRC 13 for invalid length for request seed and send key request.
+   The SW shall send NRC 13 for invalid length.
 
 .. req-sw:: Disable and Enable DTC
    :id: REQ_SW_DIAG_CONTROLDTC_04
