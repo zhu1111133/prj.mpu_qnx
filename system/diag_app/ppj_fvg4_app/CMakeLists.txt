@@ -195,7 +195,7 @@ endif()
 add_executable(${PROJECT_NAME}
     ${MAIN_SOURCE}
     diag_app_read.cpp
-    stm_bsw.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/stm/stm_bsw.cpp
     ${CMAKE_BINARY_DIR}/gen/diagapp/dataidentifier_myport.cpp
     # Local implementations for EcuReset handlers (located in 0x11)
     ${CMAKE_CURRENT_SOURCE_DIR}/0x11/diag_app_hard_reset.cpp
@@ -227,6 +227,7 @@ target_include_directories(${PROJECT_NAME}
    
     PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
+	${CMAKE_CURRENT_SOURCE_DIR}/stm
 	${CMAKE_CURRENT_SOURCE_DIR}/0x11
     ${CMAKE_CURRENT_SOURCE_DIR}/0x27
     ${CMAKE_CURRENT_SOURCE_DIR}/0x19

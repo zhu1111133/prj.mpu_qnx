@@ -46,8 +46,6 @@ bool g_programming_session{false};
 constexpr std::uint8_t kProgrammingSession{0x02U};
 std::atomic_bool g_enteredProgrammingSession{false};
 std::atomic_uint8_t g_lastSession{0U};
-std::atomic_uint8_t g_prevControllerState{
-static_cast<std::uint8_t>(ControllerSmState::kUnknown)};
 std::atomic<bool> checkEnabled{false};
 } // anonymous namespace
 // PRQA S 2000, 2642, 2012 ++
@@ -657,6 +655,7 @@ static void cleanup_ipc()
     {
         hb_ipcfhal_deinit(&ipcf_generic_ch_tx);
     }
+    // STM BSW: Release Controller HR IPC channels (ch6 RX, ch7 TX) on application exit.
     stm::deinitialize_stm_ipc();
 }
 
@@ -665,71 +664,9 @@ namespace
 void InitializeStmStateManagers()
 {
     SMManager::Instance().Initialize(); // PRQA S 4038
+    // STM BSW: Initialize SM_CORE Controller SMS/TriggerOut proxies for the
+    // S_Startup -> S_ShutdownVrte request-state path (Controller SM).
     stm::InitializeStmController();
-}
-
-void RegisterStmControllerStartupNotifier()
-{
-    SMManager::ControllerInstance().SetStateChangeCallback(
-        [](const std::string& state, bool in_transition)
-        {
-            // Ignore intermediate transition-in-progress callbacks to preserve s_prev
-            // until the state is stable and the notification can actually be sent.
-            if (in_transition)
-            {
-                return;
-            }
-
-            const ControllerSmState curr = SMConfig::ParseControllerSmState(state);
-            const ControllerSmState prev = static_cast<ControllerSmState>(
-                g_prevControllerState.exchange(static_cast<std::uint8_t>(curr),
-                                              std::memory_order_acq_rel));
-
-            // Detect first-ever stable entry into S_Startup (kUnknown -> kStartup).
-            // kUnknown is the initial value before any state has been observed.
-            // S_Startup is the SM_CORE operational state per MachineManifest ARXML.
-            if ((prev == ControllerSmState::kUnknown) &&
-                (curr == ControllerSmState::kStartup))
-            {
-                const stm::IpcResult send_ret = stm::NotifyControllerRunningToMcu();
-                if (send_ret == stm::IpcResult::Ok)
-                {
-                    std::cout << "[STM-IPC] SM_CORE entered S_Startup (kStartup). "
-                              << "Running notification (stm_apuSoc0OnRunning_e=2) sent to MCU."
-                              << std::endl;
-                }
-                else
-                {
-                    std::cerr << "[STM-IPC] ERROR: Failed to send running notification to MCU (ret="
-                              << static_cast<unsigned int>(send_ret)
-                              << ")." << std::endl;
-                }
-            }
-        });
-}
-
-std::thread StartStmHrIpcWorker()
-{
-    return std::thread([]()
-    {
-        while (!Executable::stopMain.load())
-        {
-            // Only sleep-request reception is polled here.
-            // The Init->Running notification is handled event-driven
-            // via the TriggerOut Notifier callback registered above.
-            stm::ProcessControllerSleepRequest();
-        }
-    });
-}
-
-void HandleInitialStmOtaRequest()
-{
-    const bool otaUpdateRequested = IsOtaUpdateRequested();
-    if (otaUpdateRequested == true)
-    {
-        EnableOTA();
-        RewriteOtaFile();
-    }
 }
 } // anonymous namespace
 
@@ -760,6 +697,9 @@ int main(int argc, char **argv)
         return EXIT_FAILURE; // Exit immediately.
     }
 
+    // STM BSW: Open dedicated Controller HR IPC channels:
+    //   ch6 (MCU -> MPU): receive sleep/shutdown request messages from MCU.
+    //   ch7 (MPU -> MCU): send running notification and sleep ACK to MCU.
     if (stm::initialize_stm_ipc() != stm::IpcResult::Ok)
     {
         std::cerr << "[ERROR] STM IPC initialization failed. Application exits." << std::endl;
@@ -782,8 +722,11 @@ int main(int argc, char **argv)
         return EXIT_FAILURE;
     }
 
+    // STM BSW: Initialize OTA SM instance (pre-existing) and Controller SM instance.
     InitializeStmStateManagers();
-    RegisterStmControllerStartupNotifier();
+    // STM BSW: Register state-change callback on Controller SMS proxy; on first stable entry
+    // into S_Startup, sends stm_apuSoc0OnRunning_e (value 2) to MCU over ch7.
+    stm::RegisterStmControllerStartupNotifier();
     
     if (!SMManager::Instance().IsReady()) {
     } else {
@@ -803,8 +746,16 @@ int main(int argc, char **argv)
 
     RegisterSessionChangeNotifiers();
 
-    std::thread hr_ipc_worker = StartStmHrIpcWorker();
-    HandleInitialStmOtaRequest();
+    // STM BSW: Spawn dedicated HR IPC worker thread that polls ch6 for MCU sleep/shutdown
+    // requests; on stm_apuSoc0ShutdownOngoing_e (value 7), sends ACK over ch7 then triggers
+    // SM_CORE Controller -> S_ShutdownVrte. Thread exits when stopMain flag is set.
+    std::thread hr_ipc_worker = stm::StartStmHrIpcWorker(Executable::stopMain);
+    const bool otaUpdateRequested = IsOtaUpdateRequested();
+    if (otaUpdateRequested == true)
+    {
+        EnableOTA();
+        RewriteOtaFile();
+    }
     while (Executable::stopMain == false)
     {
         app.Run();
