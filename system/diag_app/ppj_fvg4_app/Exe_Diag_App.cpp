@@ -16,6 +16,7 @@
 #include "diag_app_cleardtc.h"
 #include "diag_app_communicationcontrol.h"
 #include "diag_app_controldtcsetting.h"
+#include "ServiceValidationApp.h"
 
 //ipc header files 
 #include "hb_ipcf_hal.h"
@@ -319,7 +320,8 @@ namespace Executable
               mGenericReadDtcUdsServiceAppl{root_ctx},
               mGenericClearDtcUdsServiceAppl{root_ctx},
               mGenericCommunicationControlUdsServiceAppl{root_ctx},
-              mGenericControlDtcSettingUdsServiceAppl{root_ctx}
+              mGenericControlDtcSettingUdsServiceAppl{root_ctx},
+			  mServiceValidationAppl{root_ctx}
         {
             std::cout << "[INFO] App constructor called" << std::endl;   
         }
@@ -337,6 +339,7 @@ namespace Executable
             std::ignore = mGenericClearDtcUdsServiceAppl.Offer();
             std::ignore = mGenericCommunicationControlUdsServiceAppl.Offer();
             std::ignore = mGenericControlDtcSettingUdsServiceAppl.Offer();
+            std::ignore = mServiceValidationAppl.Offer();
             std::cout << "[INFO] Service offered" << std::endl;
         }
 
