@@ -92,43 +92,6 @@ enum class IpcResult : std::uint8_t {
 
 } // namespace diagapp
 
-// ---------------------------------------------------------------------------
-// STM IPC shared state enum: MPU <-> MCU exchange protocol (STM IPC ch6/ch7).
-// Mirrors the MCU-side stm_apuSoc0States_ten typedef enum exactly so that
-// both sides use the same byte values over the IPC channels.
-// ---------------------------------------------------------------------------
-namespace stm {
-
-enum class IpcResult : std::uint8_t
-{
-  Ok = 0,
-  NotOk = 1,
-  LengthTooSmall = 2,
-  Timeout = 3
-};
-
-enum class stm_apuSoc0States_ten : std::uint8_t
-{
-  stm_apuSoc0NoStm_e            = 0U, // No STM active
-  stm_apuSoc0Init_e             = 1U, // MCU STM in Init phase
-  stm_apuSoc0OnRunning_e        = 2U, // MPU -> MCU: system reached running state
-  stm_apuSoc0OnSafeState_e      = 3U, // Safe-state active
-  stm_apuSoc0OnLowPowerMode_e   = 4U, // Reserved for future use (not active in current protocol)
-  stm_apuSoc0OnProgramming_e    = 5U, // Programming (OTA) mode
-  stm_apuSoc0OnRbEol_e          = 6U, // RB EOL mode
-  stm_apuSoc0ShutdownOngoing_e  = 7U, // Active sleep/shutdown value in current protocol
-  stm_apuSoc0NumOfStates_e      = 8U, // Sentinel -- not a real state
-  stm_apuSoc0InvalidState_e     = 9U, // Invalid / negative response
-};
-
-// STM IPC public interface (separate from diagapp IPC API)
-IpcResult initialize_stm_ipc();
-IpcResult stm_ipc_send_msg(const std::vector<std::uint8_t>& transmit_msg);
-IpcResult stm_ipc_receive_msg(std::vector<std::uint8_t>& buf, std::size_t max_len, std::int32_t timeout_ms);
-void ProcessControllerSleepRequest();
-
-} // namespace stm
-
 namespace diagapp {
 
 // PRQA S 2000 # Required global function for IPC interface; legacy/compatibility.
