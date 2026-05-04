@@ -1,7 +1,7 @@
 {
-    "RCF_FILE": "tools-bosch-proprietary/sca_tools/qac/qac_config/config/rcf/helix2024.4_CPP_2.8.0.rcf",
-    "ACF_FILE": "tools-bosch-proprietary/sca_tools/qac/qac_config/config/acf/helix2025.2_CPP_modified.acf",
-    "USER_MESSAGES": "tools-bosch-proprietary/sca_tools/qac/qac_config/user_library/user_messages/helix2024.4_CPP_2.8.0_messages.xml",
+    "RCF_FILE": "tools-bosch-proprietary/sca_tools/qac/qac_config/config/rcf/perforce2025.4_CPP_2.9.0.rcf",
+    "ACF_FILE": "tools-bosch-proprietary/sca_tools/qac/qac_config/config/acf/Helix2025.4_CPP.acf",
+    "USER_MESSAGES": "tools-bosch-proprietary/sca_tools/qac/qac_config/user_library/user_messages/perforce2025.4_CPP_2.9.0_messages.xml",
     "QAC_MODULES": "qacpp-7.1.0",
     "SYNC_TYPE_JSON_PATH_PATTERN_WHITELIST": "\\.cpp$"
 }
